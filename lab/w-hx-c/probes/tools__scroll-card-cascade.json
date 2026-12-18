@@ -1,0 +1,101 @@
+{
+ "url": "https://horizonx.so/tools/scroll-card-cascade",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Scroll Card Cascade",
+ "metaTitle": "Scroll Card Cascade: Interactive Gallery | HorizonX",
+ "metaDesc": "Scroll Card Cascade: A scroll-driven gallery of square picture cards on a black stage. Try it free in your browser.",
+ "blurb": "Square picture cards that fan out, step forward one by one and fold back into a single hero card as the page scrolls.",
+ "groups": [
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 05 ma with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 05 ma with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "24",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll speed",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Follow",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.025",
+   "value": "0.125"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.2942,
+  "hover": 0.2864,
+  "click": 0.1744,
+  "drag": 0.0188,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

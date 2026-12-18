@@ -1,0 +1,183 @@
+{
+ "url": "https://horizonx.so/tools/spring-tag-input",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Spring Tag Input",
+ "metaTitle": "Spring Tag Input: Animated Tag Input Field | HorizonX",
+ "metaDesc": "Spring Tag Input is an animated tag input field: new tags spring out of the caret and removed ones burst into droplets. Try it free in your browser.",
+ "blurb": "A tag field where every change moves on a spring: tags grow out of the caret, suggestions fly into the field and removed tags burst into droplets.",
+ "groups": [
+  "Copy",
+  "Tags",
+  "Layout",
+  "Palette",
+  "Motion",
+  "Preview",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "Skills"
+  },
+  {
+   "kind": "text",
+   "label": "Hint",
+   "value": "Press Enter or comma to add"
+  },
+  {
+   "kind": "text",
+   "label": "Placeholder",
+   "value": "Add a skill"
+  },
+  {
+   "kind": "text",
+   "label": "Starting tags (comma separated)",
+   "value": "Design, Svelte, Typography"
+  },
+  {
+   "kind": "text",
+   "label": "Suggestions (comma separated)",
+   "value": "Typography, Figma, Motion, Accessibility"
+  },
+  {
+   "kind": "range",
+   "label": "Tag limit",
+   "min": "3",
+   "max": "12",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "radio",
+   "label": "Suggestion row:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Suggestion row:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "30",
+   "max": "120",
+   "step": "1",
+   "value": "86"
+  },
+  {
+   "kind": "range",
+   "label": "Field width",
+   "min": "300",
+   "max": "560",
+   "step": "4",
+   "value": "420"
+  },
+  {
+   "kind": "radio",
+   "label": "Tag style:tinted",
+   "value": "tinted",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Tag style:mono",
+   "value": "mono",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Card",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Field",
+   "value": "#f7f7f7"
+  },
+  {
+   "kind": "color",
+   "label": "Border",
+   "value": "#e4e4e4"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Secondary text",
+   "value": "#6b6b6b"
+  },
+  {
+   "kind": "color",
+   "label": "Focus and counter",
+   "value": "#5b4bff"
+  },
+  {
+   "kind": "range",
+   "label": "Spring bounce",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.02",
+   "value": "0.32"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:loop",
+   "value": "loop",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Figma",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 55,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0109,
+  "hover": 0.0088,
+  "click": 0.0121,
+  "drag": 0.013,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "url": "https://horizonx.so/tools/glow-grid",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Glow Grid",
+ "metaTitle": "Glow Grid: Glowing Tile Hero Background | HorizonX",
+ "metaDesc": "Glow Grid is a glowing tile hero: coloured light escapes through the seams of a dark grid around your logo. Export it as HTML, React or Svelte.",
+ "blurb": "A dark tile grid lit from behind, with light escaping through the seams and a floating logo block that tilts toward the pointer.",
+ "groups": [
+  "Logo",
+  "Copy",
+  "Light",
+  "Grid",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · logo with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Logo size",
+   "min": "20",
+   "max": "72",
+   "step": "1",
+   "value": "48"
+  },
+  {
+   "kind": "radio",
+   "label": "Copy:shown",
+   "value": "shown",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Copy:hidden",
+   "value": "hidden",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Top left",
+   "value": "Platform: HorizonX"
+  },
+  {
+   "kind": "text",
+   "label": "Top centre",
+   "value": "Library: UI kits + code"
+  },
+  {
+   "kind": "text",
+   "label": "Top right",
+   "value": "Built for: Vibecoding"
+  },
+  {
+   "kind": "text",
+   "label": "Tagline",
+   "value": "The premium UI and code library for the "
+  },
+  {
+   "kind": "color",
+   "label": "Glow colour",
+   "value": "#6626e6"
+  },
+  {
+   "kind": "range",
+   "label": "Intensity",
+   "min": "0.3",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Tile size",
+   "min": "0.7",
+   "max": "1.25",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Seam width",
+   "min": "0.02",
+   "max": "0.16",
+   "step": "0.002",
+   "value": "0.058"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "0.3",
+   "step": "0.005",
+   "value": "0.115"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "0",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1200"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "320",
+   "max": "1080",
+   "step": "10",
+   "value": "760"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 2,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.0317,
+  "hover": 0.0707,
+  "click": 0.0877,
+  "drag": 0.0826,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

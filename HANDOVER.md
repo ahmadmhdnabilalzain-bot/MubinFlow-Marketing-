@@ -9,6 +9,13 @@
   component-library (ui-library; monthly toggle removed, 4nr), hx-a,
   hx-b, hx-d, hx-d2, hx-d3 (squashed). Libraries are internal: none is
   at the reference floor yet (4nt), so none reaches a client.
+- 23:30 UTC: hx-b re-squashed (d7ef1b3bb): 714 rows, no sounds (part
+  a owns them), 2428 files pull-verified. hx-a still capturing; hx-c
+  told the new b shape. PR 57 (effects lift) waits on the owner's
+  approval of about USD 0.50 for judging; social-templates waits on
+  the owner's approval of a dated refused-at-source list for the two
+  wearesocial Arabic pictures (its safety check would not take the
+  lead's word for a gate change).
 - Evidence: prior.sha256 holds only wearesocial home-ar-d1/df,
   refused at source (Cloudflare block, 403). w-social-templates is
   told to record them as refused in code and judge on the rest.

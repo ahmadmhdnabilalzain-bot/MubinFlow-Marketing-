@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turns study.mjs rows into org/horizonx-catalogue/a.json (indent 1,
-// lines under 80 characters) and writes shots.sha256.
-//   node lab/w-hx-a/build-catalogue.mjs rows.json [measure.json]
+// lines under 80 characters) and the sha256 lists.
+//   node lab/w-hx-a/build-catalogue.mjs sounds.json others.json measure.json
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -9,8 +9,16 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '../..');
 // A page counts as sampled when its full capture is on disk.
-const sampled = (slug) => fs.existsSync(path.join(ROOT,
-  'lab/w-hx-a/shots/capture', slug)) ? slug : null;
+const CAP = path.join(ROOT, 'lab/w-hx-a/shots/capture');
+const sampled = (slug) => fs.existsSync(path.join(CAP, slug,
+  'manifest.json')) ? slug : null;
+
+/** Why a page has no full capture: the last line of its capture log. */
+export function whyNot(slug) {
+  const f = path.join(CAP, `${slug}.log`);
+  if (!fs.existsSync(f)) return 'capture not run';
+  return fs.readFileSync(f, 'utf8').trim().split('\n').pop().slice(0, 60);
+}
 const M = 'packages/media-gen/src/';
 const OURS = {
   voice: [`${M}eleven-speak.ts`, `${M}eleven-voice.ts`],
@@ -122,7 +130,9 @@ function mediaRow(r, meas, slug) {
       : 'paid: membership',
     heard: { clips: m.clips ?? [], images: m.images ?? 0, glb: m.glb ?? 0 },
     capture: { images: m.images ?? 0, clips: (m.clips ?? []).length,
-      pageSample: sampled(slug) },
+      pageSample: sampled(slug),
+      page: Boolean(sampled(slug)),
+      ...(sampled(slug) ? {} : { notSeen: whyNot(slug) }) },
     ours: fam === 'other' ? OTHER[sp.Subcategory] ?? HOLD.other
       : HOLD[fam], lacks: [LACK_ITEM] };
 }
@@ -157,28 +167,40 @@ export function rowFor(r, meas = {}) {
     lacks: LACKS };
 }
 
+const rel = (f) => f.replace('lab/w-hx-a/', '');
+const line = (f) => `${crypto.createHash('sha256')
+  .update(fs.readFileSync(path.join(ROOT, f))).digest('hex')}  ${rel(f)}`;
+
+/** sha256 lines for the media of every row (not the page captures). */
 export function listFor(rows) {
-  const out = [];
-  const add = (f) => out.push(`${crypto.createHash('sha256')
-    .update(fs.readFileSync(path.join(ROOT, f))).digest('hex')}  ${
-    f.replace('lab/w-hx-a/', '')}`);
-  for (const r of rows) for (const f of r.files ?? []) add(f.path);
+  return rows.flatMap((r) => r.files ?? []).map((f) => line(f.path));
+}
+
+/** sha256 lines for every full page capture, in repository paths. */
+export function captureList() {
   const cap = path.join(ROOT, 'lab/w-hx-a/shots/capture');
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(
     (e) => e.isDirectory() ? walk(path.join(d, e.name))
       : /\.(png|webm|webp|jpg)$/.test(e.name) ? [path.join(d, e.name)] : []);
-  for (const f of walk(cap)) add(path.relative(ROOT, f));
-  return out;
+  return walk(cap).map((f) => line(path.relative(ROOT, f))).sort();
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const rows = JSON.parse(fs.readFileSync(process.argv[2]));
-  const meas = process.argv[3]
-    ? JSON.parse(fs.readFileSync(process.argv[3])) : {};
+  const [sounds, others, measured] = process.argv.slice(2);
+  const rows = [...JSON.parse(fs.readFileSync(sounds)),
+    ...JSON.parse(fs.readFileSync(others)).filter(
+      (r) => r.type !== 'AudioObject')];
+  const meas = JSON.parse(fs.readFileSync(measured));
   const out = path.join(ROOT, 'org/horizonx-catalogue');
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'a.json'),
     `${JSON.stringify(rows.map((r) => rowFor(r, meas)), null, 1)}\n`);
-  fs.writeFileSync(path.join(ROOT, 'lab/w-hx-a/shots.sha256'),
-    `${listFor(rows).join('\n')}\n`);
+  const lab = path.join(ROOT, 'lab/w-hx-a');
+  const w = (n, ls) => fs.writeFileSync(path.join(lab, n),
+    `${ls.join('\n')}\n`);
+  w('shots.sha256', listFor(rows));
+  const caps = captureList();
+  for (let i = 0; i * 2500 < caps.length; i++) {
+    w(`captures-${i + 1}.sha256`, caps.slice(i * 2500, (i + 1) * 2500));
+  }
 }

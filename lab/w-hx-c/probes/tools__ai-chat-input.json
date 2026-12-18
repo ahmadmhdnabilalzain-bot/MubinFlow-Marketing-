@@ -1,0 +1,169 @@
+{
+ "url": "https://horizonx.so/tools/ai-chat-input",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "AI Chat Input",
+ "metaTitle": "AI Chat Input: Interactive Inputs | HorizonX",
+ "metaDesc": "AI Chat Input: A quiet, cardless AI prompt input where three detached media actions flow into one dominant prompt capsule and its five-bar voice control.",
+ "blurb": "A polished prompt field with camera, image, file and animated voice actions.",
+ "groups": [
+  "Copy",
+  "Layout",
+  "Fewer layout controls",
+  "Palette",
+  "Motion",
+  "Preview",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Placeholder",
+   "value": "Ask Anything..."
+  },
+  {
+   "kind": "range",
+   "label": "Text size",
+   "min": "14",
+   "max": "22",
+   "step": "1",
+   "value": "17"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "50",
+   "max": "160",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Field width",
+   "min": "220",
+   "max": "520",
+   "step": "1",
+   "value": "285"
+  },
+  {
+   "kind": "range",
+   "label": "Field height",
+   "min": "48",
+   "max": "80",
+   "step": "1",
+   "value": "64"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "4",
+   "max": "20",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "16",
+   "max": "40",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "color",
+   "label": "Surface",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#656565"
+  },
+  {
+   "kind": "color",
+   "label": "Icons",
+   "value": "#747474"
+  },
+  {
+   "kind": "color",
+   "label": "Voice action",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Focus ring",
+   "value": "#171717"
+  },
+  {
+   "kind": "range",
+   "label": "Transition",
+   "min": "100",
+   "max": "600",
+   "step": "25",
+   "value": "250"
+  },
+  {
+   "kind": "radio",
+   "label": "State:auto",
+   "value": "auto",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "State:idle",
+   "value": "idle",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "State:focus",
+   "value": "focus",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "State:voice",
+   "value": "voice",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 0,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 142,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.03,
+  "hover": 0.023,
+  "click": 0.0238,
+  "drag": 0.012,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

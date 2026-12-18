@@ -1,0 +1,349 @@
+{
+ "url": "https://horizonx.so/tools/paper-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Paper Carousel",
+ "metaTitle": "Paper Carousel: Interactive Carousel for WebGL | HorizonX",
+ "metaDesc": "Paper Carousel: A card carousel drawn in WebGL with three.js. Try it free in your browser.",
+ "blurb": "A looping WebGL carousel where the centre card lies flat and its neighbours crumple into paper balls, showing the white back of the sheet, and smooth out again as they reach the middle.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "Cards",
+  "Paper",
+  "Fewer paper controls",
+  "Light",
+  "Motion",
+  "Interaction",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Card image. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Shape:1:1",
+   "value": "1:1",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Shape:4:5",
+   "value": "4:5",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Shape:3:4",
+   "value": "3:4",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cards in view",
+   "min": "3",
+   "max": "9",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "0",
+   "max": "25",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Card radius",
+   "min": "0",
+   "max": "20",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Crumple",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Wad profile:progressive",
+   "value": "progressive",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wad profile:uniform",
+   "value": "uniform",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Folds",
+   "min": "0",
+   "max": "6",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Fold sharpness",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.85"
+  },
+  {
+   "kind": "color",
+   "label": "Paper back",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Crease memory",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.15"
+  },
+  {
+   "kind": "range",
+   "label": "Roll",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.27"
+  },
+  {
+   "kind": "range",
+   "label": "Paper grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Fold seed",
+   "min": "1",
+   "max": "99",
+   "step": "1",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Light angle",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "-30"
+  },
+  {
+   "kind": "radio",
+   "label": "Shadow:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Shadow:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Shadow opacity",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow blur",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow distance",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Step time",
+   "min": "0.4",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Hold",
+   "min": "0",
+   "max": "6",
+   "step": "0.1",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:forward",
+   "value": "forward",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:backward",
+   "value": "backward",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:horizontal",
+   "value": "horizontal",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:both",
+   "value": "both",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Show arrows:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Show arrows:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "720"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Pause carousel",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 59,
+ "iframes": 0,
+ "videos": 199,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1018,
+  "hover": 0.1019,
+  "click": 0.0165,
+  "drag": 0.1006,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

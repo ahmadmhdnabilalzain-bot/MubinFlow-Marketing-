@@ -1,0 +1,37 @@
+{
+ "url": "https://horizonx.so/collections/webgl-experiences",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Three.js Examples & WebGL Experiences",
+ "metaTitle": "Three.js Examples & WebGL Experiences · HorizonX",
+ "metaDesc": "Explore Three.js examples and interactive WebGL experiences: particle systems, shaders, globes and browser simulators. Study and adapt real-time 3D.",
+ "blurb": "",
+ "groups": [
+  "Resources",
+  "",
+  "English"
+ ],
+ "controls": [
+  {
+   "kind": "email",
+   "label": "Email address",
+   "value": ""
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 106,
+ "iframes": 0,
+ "videos": 47,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.083,
+  "hover": 0.0618,
+  "click": 0.0262,
+  "drag": 0.1694,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

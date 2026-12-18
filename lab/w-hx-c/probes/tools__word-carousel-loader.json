@@ -1,0 +1,181 @@
+{
+ "url": "https://horizonx.so/tools/word-carousel-loader",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Word Carousel Loader",
+ "metaTitle": "Word Carousel Loader: Interactive Loader | HorizonX",
+ "metaDesc": "Word Carousel Loader: A stack of words slides up one row at a time beside a fixed label, pausing on each, overshooting its stop and easing back.",
+ "blurb": "A loading message whose last word cycles through a list you write.",
+ "groups": [
+  "Copy",
+  "Ink",
+  "Type",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Static text",
+   "value": "loading"
+  },
+  {
+   "kind": "text",
+   "label": "Words (comma separated)",
+   "value": "buttons, forms, switches, cards"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Static text tone",
+   "min": "20",
+   "max": "100",
+   "step": "5",
+   "value": "55"
+  },
+  {
+   "kind": "range",
+   "label": "Text size",
+   "min": "12",
+   "max": "64",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:300",
+   "value": "300",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:400",
+   "value": "400",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:500",
+   "value": "500",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:600",
+   "value": "600",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:700",
+   "value": "700",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Row height",
+   "min": "1.1",
+   "max": "2.4",
+   "step": "0.05",
+   "value": "1.6"
+  },
+  {
+   "kind": "range",
+   "label": "Gap after text",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.25"
+  },
+  {
+   "kind": "range",
+   "label": "Cycle duration",
+   "min": "600",
+   "max": "12000",
+   "step": "100",
+   "value": "4000"
+  },
+  {
+   "kind": "range",
+   "label": "Hold",
+   "min": "0",
+   "max": "90",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Overshoot",
+   "min": "0",
+   "max": "12",
+   "step": "0.5",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fade",
+   "min": "0",
+   "max": "45",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1440",
+   "step": "10",
+   "value": "1040"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0054,
+  "hover": 0.0053,
+  "click": 0.0055,
+  "drag": 0.0052,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

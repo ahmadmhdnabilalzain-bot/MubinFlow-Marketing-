@@ -1,0 +1,162 @@
+{
+ "url": "https://horizonx.so/textures/retro-matrix-default-look",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Midnight Terminal",
+ "metaTitle": "Midnight Terminal: Retro Terminal Text Effect | HorizonX",
+ "metaDesc": "Midnight Terminal: online retro terminal text effect. Rebuild your media out of a grid of terminal marks on a black field. Edit Midnight Terminal live.",
+ "blurb": "Rebuild your media out of a grid of terminal marks on a black field. Edit Midnight Terminal live.",
+ "groups": [
+  "Assets",
+  "Grid",
+  "Color",
+  "Tone",
+  "More tone controls 2",
+  "Motion",
+  "Finish",
+  "Fewer finish controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · retro matrix with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · retro matrix with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · retro matrix with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Screen style:Marks",
+   "value": "Marks",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Screen style:Jumbotron",
+   "value": "Jumbotron",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cell size",
+   "min": "3",
+   "max": "40",
+   "step": "1",
+   "value": "9"
+  },
+  {
+   "kind": "range",
+   "label": "Mark weight",
+   "min": "5",
+   "max": "40",
+   "step": "1",
+   "value": "34"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#d7dee2"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#05070a"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "26"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "-6"
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animate rain:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animate rain:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Rain",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Scanlines",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "22"
+  },
+  {
+   "kind": "range",
+   "label": "Background removal",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 54,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "url": "https://horizonx.so/tools/motion-column",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Motion Column",
+ "metaTitle": "Motion Column: Interactive Carousel for GSAP | HorizonX",
+ "metaDesc": "Motion Column: A GSAP-driven parallax carousel. Set direction, tilt, pinned phrases and layer timing, then export a self-contained HTML file.",
+ "blurb": "A looping card column where background, data and type travel at three different speeds and a phrase pins in frame while its card keeps moving.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Scene",
+  "Fewer scene controls",
+  "Timing",
+  "Easing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:up",
+   "value": "up",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:down",
+   "value": "down",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:left",
+   "value": "left",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Tilt:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Tilt:pan",
+   "value": "pan",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Tilt:uniform",
+   "value": "uniform",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Tilt:alternate",
+   "value": "alternate",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Scale center:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Scale center:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Solo:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Solo:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "120",
+   "max": "480",
+   "step": "2",
+   "value": "320"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "38"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "range",
+   "label": "Offset X",
+   "min": "-160",
+   "max": "160",
+   "step": "0.5",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Offset Y",
+   "min": "-160",
+   "max": "160",
+   "step": "0.5",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fade",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "range",
+   "label": "Step duration",
+   "min": "0.6",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.8"
+  },
+  {
+   "kind": "range",
+   "label": "Parallax depth",
+   "min": "0.5",
+   "max": "5",
+   "step": "0.1",
+   "value": "2.5"
+  },
+  {
+   "kind": "range",
+   "label": "Layer stagger",
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "11"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 1",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0.33"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 2",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 3",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 4",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0605,
+  "hover": 0.0699,
+  "click": 0.0848,
+  "drag": 0.0888,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

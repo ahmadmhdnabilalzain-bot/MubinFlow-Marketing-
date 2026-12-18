@@ -1,0 +1,306 @@
+{
+ "url": "https://horizonx.so/textures/winged-reverie",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Winged Reverie",
+ "metaTitle": "Winged Reverie: ASCII Sculpture Effect | HorizonX",
+ "metaDesc": "Turn sculpture imagery into an ASCII character effect. Try it free in your browser.",
+ "blurb": "A winged marble figure dissolves into ivory letters and punctuation. Sculptural ASCII in a wide, editable composition.",
+ "groups": [
+  "Assets",
+  "Grid",
+  "More grid controls 3",
+  "Field",
+  "Shape",
+  "Ink",
+  "Fewer ink controls",
+  "Tone",
+  "More tone controls 3",
+  "Scan",
+  "Fewer scan controls",
+  "Finish"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · winged source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · winged source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · winged source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Columns",
+   "min": "30",
+   "max": "240",
+   "step": "1",
+   "value": "180"
+  },
+  {
+   "kind": "text",
+   "label": "Character ramp (dark to light)",
+   "value": " .,:;~!/?7JY5PG&B@"
+  },
+  {
+   "kind": "radio",
+   "label": "Invert:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Invert:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cell tiles",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Dark lattice",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Field fill:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Field fill:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Field colour",
+   "value": "#000000"
+  },
+  {
+   "kind": "radio",
+   "label": "Light from:luminance",
+   "value": "luminance",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Light from:subject",
+   "value": "subject",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Glyphs on tiles",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Cell shape:glyph",
+   "value": "glyph",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Cell shape:dot",
+   "value": "dot",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Cell shape:cross",
+   "value": "cross",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cloth grid",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Size jitter",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Colour:mono",
+   "value": "mono",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Colour:duotone",
+   "value": "duotone",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Colour:original",
+   "value": "original",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#f2f1e9"
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#f2f1e9"
+  },
+  {
+   "kind": "range",
+   "label": "Photo colour",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Photo background",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Character opacity",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-60",
+   "max": "60",
+   "step": "1",
+   "value": "-10"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-60",
+   "max": "100",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "radio",
+   "label": "Scan treatment:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Scan treatment:monochrome",
+   "value": "monochrome",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Scan annotations",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "text",
+   "label": "Left label",
+   "value": "sample / 01"
+  },
+  {
+   "kind": "text",
+   "label": "Right label",
+   "value": "sample / 02"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "24",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Scanlines",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Paper grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 58,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0013,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

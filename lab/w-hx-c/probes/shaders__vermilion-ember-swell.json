@@ -1,0 +1,205 @@
+{
+ "url": "https://horizonx.so/shaders/vermilion-ember-swell",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Vermilion Ember Swell",
+ "metaTitle": "Vermilion Ember Swell: WebGL Shader Background | HorizonX",
+ "metaDesc": "Vermilion Ember Swell: animated WebGL shader background. Try it free in your browser.",
+ "blurb": "Smooth 3D shader gradient blending vermilion and soft opal tones with customizable speed, colors, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief 4",
+  "Transform 9",
+  "Grade 8",
+  "Camera 6",
+  "Warp 6",
+  "Effects 6",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#0a0204"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#600e0c"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#bc1a12"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#f43820"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#ffa260"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Newsprint / LED Backdrop",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Silk / Accordion Comb Mode",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "1.9"
+  },
+  {
+   "kind": "range",
+   "label": "Matrix Wave Amplitude",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Secondary Comb Teeth",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Crease & Matrix Contrast",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Organic Matrix Warp",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.49"
+  },
+  {
+   "kind": "range",
+   "label": "Rotational Halftone Twist",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Crease Bevel Span",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Phosphor Dot Specular",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.72"
+  },
+  {
+   "kind": "range",
+   "label": "Highlight Rim Boost",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "CMYK Registration Offset",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Matrix Wireframe:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Matrix Wireframe:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0004,
+  "hover": 0.0004,
+  "click": 0.0004,
+  "drag": 0.0004,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

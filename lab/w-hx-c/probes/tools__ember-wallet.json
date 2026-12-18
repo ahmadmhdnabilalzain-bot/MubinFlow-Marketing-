@@ -1,0 +1,195 @@
+{
+ "url": "https://horizonx.so/tools/ember-wallet",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Ember Wallet",
+ "metaTitle": "Ember Wallet: Interactive Cards | HorizonX",
+ "metaDesc": "Ember Wallet: A CSS and SVG wallet whose three metallic cards fan open, lift on selection and reveal illustrative details. Try it free in your browser.",
+ "blurb": "A sculpted wallet with iridescent cards, a stitched ember-lit pocket and spring-like interaction.",
+ "groups": [
+  "Copy",
+  "Balance",
+  "Cards",
+  "More cards controls 3",
+  "Wallet",
+  "Palette",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Heading",
+   "value": "Wallet"
+  },
+  {
+   "kind": "text",
+   "label": "Card mark",
+   "value": "VISA"
+  },
+  {
+   "kind": "text",
+   "label": "Cardholder",
+   "value": "ALEX MORGAN"
+  },
+  {
+   "kind": "text",
+   "label": "Currency symbol",
+   "value": "$"
+  },
+  {
+   "kind": "range",
+   "label": "Total balance",
+   "min": "0",
+   "max": "25000",
+   "step": "1",
+   "value": "4018"
+  },
+  {
+   "kind": "text",
+   "label": "Card 1 name",
+   "value": "Aurora"
+  },
+  {
+   "kind": "text",
+   "label": "Card 2 name",
+   "value": "Spectrum"
+  },
+  {
+   "kind": "text",
+   "label": "Card 3 name",
+   "value": "Obsidian"
+  },
+  {
+   "kind": "range",
+   "label": "Wallet width",
+   "min": "240",
+   "max": "590",
+   "step": "2",
+   "value": "548"
+  },
+  {
+   "kind": "radio",
+   "label": "Opening state:Closed",
+   "value": "Closed",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Opening state:Open",
+   "value": "Open",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Selected card:0",
+   "value": "0",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Selected card:1",
+   "value": "1",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Selected card:2",
+   "value": "2",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Selected card:3",
+   "value": "3",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Pocket glow",
+   "value": "#b52222"
+  },
+  {
+   "kind": "color",
+   "label": "Case colour",
+   "value": "#303030"
+  },
+  {
+   "kind": "color",
+   "label": "Text colour",
+   "value": "#f6f6f6"
+  },
+  {
+   "kind": "range",
+   "label": "Glow intensity",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.85"
+  },
+  {
+   "kind": "range",
+   "label": "Spring duration",
+   "min": "0",
+   "max": "1400",
+   "step": "20",
+   "value": "720"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer tilt",
+   "min": "0",
+   "max": "12",
+   "step": "0.5",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "320",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "320",
+   "max": "1080",
+   "step": "10",
+   "value": "720"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0024,
+  "hover": 0.0402,
+  "click": 0.0261,
+  "drag": 0.0409,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

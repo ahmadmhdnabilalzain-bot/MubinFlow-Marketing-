@@ -1,0 +1,137 @@
+{
+ "url": "https://horizonx.so/tools/morph-marquee",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Morph Marquee",
+ "metaTitle": "Morph Marquee: Interactive Scroll Effect for GSAP | HorizonX",
+ "metaDesc": "Morph Marquee: A scroll-driven marquee on a black stage. Try it free in your browser.",
+ "blurb": "An endless text and symbol row that reverses with the scroll direction, turning the symbol and morphing it into a second shape. Bring your own SVGs and text.",
+ "groups": [
+  "Shapes",
+  "Marquee",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Choose an SVG logo",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Choose an SVG logo",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Marquee text",
+   "value": "Make it move"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "40",
+   "max": "240",
+   "step": "1",
+   "value": "140"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "200",
+   "step": "1",
+   "value": "60"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fade",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Loop time",
+   "min": "4",
+   "max": "30",
+   "step": "0.5",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll push",
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Symbol turn",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Upload 3 files. Press Escape to clear",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Upload or drop an SVG logo, up to 4 MB",
+  "Upload or drop an SVG logo, up to 4 MB"
+ ],
+ "canvases": 0,
+ "svgs": 56,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Members only Export the code Get the HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0516,
+  "hover": 0.0486,
+  "click": 0.0509,
+  "drag": 0.0504,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

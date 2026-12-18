@@ -1,0 +1,55 @@
+{
+ "url": "https://horizonx.so/de",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "UI-Kits und Code zum schnelleren Gestalten und Entwickeln. UI-Kits und Codezum schnelleren Gestalten und Entwickeln.",
+ "metaTitle": "HorizonX | UI-Kits, Texturen, Shader und Mockups für Vibe Coder",
+ "metaDesc": "Animierte Shader-Hintergründe, Texturen, Mockups, Figma-UI-Kits und interaktive React-Komponenten, bereit für Claude Code, Cursor, Codex und Lovable.",
+ "blurb": "",
+ "groups": [
+  "Ressourcen",
+  "",
+  "Bibliothek durchsuchen",
+  "Mitglied werden",
+  "Herunterladen und umsetzen.",
+  "Kann ich Assets von HorizonX in kommerzi",
+  "Muss ich Produkte einzeln kaufen?",
+  "Wie funktionieren die Downloadlimits?",
+  "Hat mein KI-Coding-Agent (MCP) eigene Li",
+  "Kann ich HorizonX auch außerhalb der Web",
+  "Wie viele Mockup-Exporte erhalte ich?",
+  "In welchen Formaten werden die Assets be",
+  "Bekomme ich Updates für Produkte, die ic",
+  "Kann ich mein Abonnement jederzeit kündi",
+  "Wer erstellt die Produkte auf HorizonX?",
+  "Deutsch"
+ ],
+ "controls": [
+  {
+   "kind": "email",
+   "label": "Email address",
+   "value": ""
+  }
+ ],
+ "toolbar": [
+  "Pause animation",
+  "Wie funktionieren die Downloadlimits?",
+  "Hat mein KI-Coding-Agent (MCP) eigene Li",
+  "Wie viele Mockup-Exporte erhalte ich?"
+ ],
+ "canvases": 1,
+ "svgs": 233,
+ "iframes": 0,
+ "videos": 22,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0.1415,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

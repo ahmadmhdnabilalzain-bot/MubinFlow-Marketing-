@@ -1,0 +1,114 @@
+{
+ "url": "https://horizonx.so/tools/unlock-wave-card",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Unlock Wave Card",
+ "metaTitle": "Unlock Wave Card: Interactive Cards for WebGL | HorizonX",
+ "metaDesc": "Unlock Wave Card: A dark deal-memo card with a perforated ticket stub. Try it free in your browser.",
+ "blurb": "A paywall card that unlocks with a distortion wave: the content behind it ripples in from the lock badge while a colour beam starts circling the frame, and Lock again runs the wave back.",
+ "groups": [
+  "Card",
+  "Wave",
+  "Light",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Northwind Robotics"
+  },
+  {
+   "kind": "range",
+   "label": "Price",
+   "min": "10",
+   "max": "500",
+   "step": "10",
+   "value": "120"
+  },
+  {
+   "kind": "range",
+   "label": "Balance",
+   "min": "0",
+   "max": "2000",
+   "step": "10",
+   "value": "480"
+  },
+  {
+   "kind": "radio",
+   "label": "Wave colours:colorful",
+   "value": "colorful",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wave colours:ocean",
+   "value": "ocean",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wave colours:sunset",
+   "value": "sunset",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wave colours:green",
+   "value": "green",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Relock speed",
+   "min": "1",
+   "max": "6",
+   "step": "0.1",
+   "value": "4.6"
+  },
+  {
+   "kind": "range",
+   "label": "Aurora lap",
+   "min": "3",
+   "max": "12",
+   "step": "0.5",
+   "value": "6"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#0b0c0f"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 53,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0035,
+  "hover": 0.0053,
+  "click": 0.0041,
+  "drag": 0.0051,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

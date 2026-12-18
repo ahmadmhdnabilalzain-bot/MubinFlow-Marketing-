@@ -1,0 +1,130 @@
+{
+ "url": "https://horizonx.so/cursors/magnet-lines",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Compass Field",
+ "metaTitle": "Compass Field cursor: Cursors by HorizonX",
+ "metaDesc": "A grid of thin compass needles that all swing to face your pointer. The needles closest to it light up in the signal colour; the rest stay quiet grey.",
+ "blurb": "Exported cursors need a mouse or trackpad. On phones and tablets they stay off and the page keeps its normal touch behaviour. You can still drag on the stage here to try each one.",
+ "groups": [
+  "",
+  "SOUND AND VIBRATION(3)"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "16",
+   "max": "80",
+   "step": "2",
+   "value": "32"
+  },
+  {
+   "kind": "range",
+   "label": "Reach",
+   "min": "60",
+   "max": "480",
+   "step": "10",
+   "value": "200"
+  },
+  {
+   "kind": "range",
+   "label": "Needle length",
+   "min": "3",
+   "max": "24",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Field ease",
+   "min": "0.03",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Signal needles",
+   "min": "0",
+   "max": "9",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "color",
+   "label": "Needles colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Needles second colour",
+   "value": "#a3a3a3"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Signal colour",
+   "value": "#ff5a1f"
+  },
+  {
+   "kind": "color",
+   "label": "Signal second colour",
+   "value": "#ff5a1f"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  }
+ ],
+ "toolbar": [
+  "Multiplayer",
+  "Reset all",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export format: HTML",
+  "Copy code"
+ ],
+ "canvases": 1,
+ "svgs": 12,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export asHTMLSvelteReact",
+  "Use in your AI agent Connect HorizonX once and your agent can search and export the HorizonX catalogue on its own, cursors included. Step 2 asks it to export the selected cursor with your settings. 1 · Connect Claude Code Codex CLI Cursor Add to Cursor 2 · Ask HTML Svelte React Prompt Using claude.ai or ChatGPT? Add HorizonX from the Claude directory or ChatGPT apps, then paste the same prompt.",
+  "Members only Export the cursor Get it as HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0088,
+  "click": 0.0074,
+  "drag": 0.0076,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

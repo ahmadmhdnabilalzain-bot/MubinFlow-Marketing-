@@ -1,0 +1,140 @@
+{
+ "url": "https://horizonx.so/tools/curved-ribbon-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Curved Ribbon Carousel",
+ "metaTitle": "Curved Ribbon Carousel: Interactive Carousel | HorizonX",
+ "metaDesc": "Curved Ribbon Carousel: A zero-dependency WebGL2 curved ribbon carousel on a deep studio stage. Try it free in your browser.",
+ "blurb": "A single-row concave 3D ribbon of square cards gliding continuously past a fixed camera with a gentle editorial tilt.",
+ "groups": [
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "Ribbon",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · 05 retrato ambar with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · 05 retrato ambar with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Card images. They fill the sample slot",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card gap",
+   "min": "0.04",
+   "max": "0.32",
+   "step": "0.02",
+   "value": "0.14"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "0.12",
+   "step": "0.005",
+   "value": "0.025"
+  },
+  {
+   "kind": "range",
+   "label": "Curvature",
+   "min": "0.2",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "0",
+   "max": "22",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Depth fade",
+   "min": "0",
+   "max": "0.85",
+   "step": "0.05",
+   "value": "0.55"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2.4",
+   "step": "0.05",
+   "value": "0.65"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#0b0d14"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Members only Export the code Get the HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0827,
+  "hover": 0.09,
+  "click": 0.0889,
+  "drag": 0.1058,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

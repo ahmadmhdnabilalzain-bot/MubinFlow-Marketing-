@@ -1,0 +1,147 @@
+{
+ "url": "https://horizonx.so/tools/luminous-card",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Luminous Card",
+ "metaTitle": "Luminous Card: Interactive Cards | HorizonX",
+ "metaDesc": "Luminous Card: A card that lights from the inside. Try it free in your browser.",
+ "blurb": "A dark card whose slit turns into a light source when the cursor arrives.",
+ "groups": [
+  "Copy",
+  "Card",
+  "Fewer card controls",
+  "Light",
+  "Palette",
+  "Motion",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Midnight Atlas"
+  },
+  {
+   "kind": "text",
+   "label": "Description",
+   "value": "Every coastline redrawn by the tide that"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "96",
+   "max": "520",
+   "step": "2",
+   "value": "320"
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "120",
+   "max": "680",
+   "step": "2",
+   "value": "428"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Corner brackets",
+   "min": "0",
+   "max": "200",
+   "step": "1",
+   "value": "71"
+  },
+  {
+   "kind": "range",
+   "label": "Hover lift",
+   "min": "0",
+   "max": "24",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "radio",
+   "label": "Activation:hover",
+   "value": "hover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Activation:always",
+   "value": "always",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Light intensity",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "70"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Surface",
+   "value": "#171717"
+  },
+  {
+   "kind": "range",
+   "label": "Transition",
+   "min": "0",
+   "max": "1600",
+   "step": "10",
+   "value": "400"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy",
+  "Show copy"
+ ],
+ "canvases": 1,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0029,
+  "hover": 0.0022,
+  "click": 0.0098,
+  "drag": 0.0109,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

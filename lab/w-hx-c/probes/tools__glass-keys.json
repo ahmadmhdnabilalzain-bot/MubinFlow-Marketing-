@@ -1,0 +1,132 @@
+{
+ "url": "https://horizonx.so/tools/glass-keys",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Glass Keys",
+ "metaTitle": "Glass Keys: Interactive Selectors for WebGL | HorizonX",
+ "metaDesc": "Glass Keys: A selector made of frosted glass keys, drawn in raw WebGL2 over real radio buttons. Try it free in your browser.",
+ "blurb": "A wall of frosted glass keys lit from behind in WebGL: the light follows the pointer, a press sinks the key, and the release sends a wave of light through the glass while the pane rings.",
+ "groups": [
+  "Look",
+  "Sound",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Blue:azure",
+   "value": "azure",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Blue:indigo",
+   "value": "indigo",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blue:cobalt",
+   "value": "cobalt",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Selected key:rim",
+   "value": "rim",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Selected key:sunk",
+   "value": "sunk",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Selected key:glow",
+   "value": "glow",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Show labels:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Show labels:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Sound:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Sound:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Glass sound:thin",
+   "value": "thin",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Glass sound:thick",
+   "value": "thick",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Glass sound:frosted",
+   "value": "frosted",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "100",
+   "step": "5",
+   "value": "100"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 59,
+ "iframes": 0,
+ "videos": 142,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.0305,
+  "hover": 0.1866,
+  "click": 0.281,
+  "drag": 0.2134,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "url": "https://horizonx.so/tools/spike-orb",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Spike Orb",
+ "metaTitle": "Spike Orb: Interactive Orbs for Three.js | HorizonX",
+ "metaDesc": "Spike Orb: A spiked metal orb rendered in real time with three.js. Try it free in your browser.",
+ "blurb": "A dark metal orb covered in 14,000 rounded spikes in three.js, its lobes flowing and morphing in a seamless 2 second loop under a dark studio light.",
+ "groups": [
+  "Spikes",
+  "Surface",
+  "Material",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Spike count",
+   "min": "4000",
+   "max": "20000",
+   "step": "1000",
+   "value": "14000"
+  },
+  {
+   "kind": "range",
+   "label": "Spike length",
+   "min": "0.02",
+   "max": "0.1",
+   "step": "0.005",
+   "value": "0.055"
+  },
+  {
+   "kind": "range",
+   "label": "Lobe depth",
+   "min": "0.02",
+   "max": "0.18",
+   "step": "0.005",
+   "value": "0.09"
+  },
+  {
+   "kind": "range",
+   "label": "Lobe scale",
+   "min": "0.6",
+   "max": "2.6",
+   "step": "0.05",
+   "value": "1.3"
+  },
+  {
+   "kind": "color",
+   "label": "Metal colour",
+   "value": "#3a3f45"
+  },
+  {
+   "kind": "range",
+   "label": "Roughness",
+   "min": "0.25",
+   "max": "0.85",
+   "step": "0.01",
+   "value": "0.55"
+  },
+  {
+   "kind": "range",
+   "label": "Studio light",
+   "min": "0.2",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "0.65"
+  },
+  {
+   "kind": "range",
+   "label": "Edge glow",
+   "min": "0",
+   "max": "0.3",
+   "step": "0.01",
+   "value": "0.04"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Morph",
+   "min": "0.1",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.42"
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1040",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Orb size",
+   "min": "0.4",
+   "max": "0.92",
+   "step": "0.01",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Play anyway",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0107,
+  "hover": 0.0097,
+  "click": 0.0086,
+  "drag": 0.0456,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

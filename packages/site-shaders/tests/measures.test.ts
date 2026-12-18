@@ -10,9 +10,16 @@ import { MARKETING_EFFECT_NAMES } from "../src/effects";
 
 const file = path.resolve(__dirname,
   "../../../lab/w-effects-beat/measures.json");
-const m = JSON.parse(readFileSync(file, "utf8")) as { rows: {
-  effect: string; fps: number; live: boolean; snippetKb: number;
-  pageGzipKb: number; firstLoadKb: number }[] };
+type Row = { effect: string; fps: number; live: boolean;
+  snippetKb: number; pageGzipKb: number; firstLoadKb: number };
+const read = (f: string) => JSON.parse(readFileSync(f, "utf8")) as
+  { rows: Row[] };
+/** The lifted effects (w-effects-lift) were measured again, in their
+ * own file; its rows stand in for the earlier file's. */
+const lift = read(path.resolve(__dirname,
+  "../../../lab/w-effects-lift/measures.json"));
+const m = { rows: [...lift.rows, ...read(file).rows.filter((x) =>
+  !lift.rows.some((y) => y.effect === x.effect))] };
 /** The most an effect's page may weigh on first load, in KB: the page
  * compressed, its still and, for the card effects, its atlas. */
 const MAX_FIRST_LOAD_KB = 700;

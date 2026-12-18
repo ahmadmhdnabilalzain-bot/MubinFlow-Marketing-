@@ -1,0 +1,108 @@
+{
+ "url": "https://horizonx.so/shaders/filament-flow",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Filament Flow",
+ "metaTitle": "Filament Flow: Animated Line Shader Background | HorizonX",
+ "metaDesc": "Filament Flow: animated WebGL line shader background. Try it free in your browser.",
+ "blurb": "Silver filament sheets drift through ragged folds and dark cavities, with continuous organic flow and an optional transparent background.",
+ "groups": [
+  "Colors",
+  "Look",
+  "More look controls 2",
+  "Motion",
+  "More motion controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Filaments",
+   "value": "#e7e9eb"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence",
+   "min": "0",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Filament density",
+   "min": "0.4",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1.3"
+  },
+  {
+   "kind": "range",
+   "label": "Filament weight",
+   "min": "0.5",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "0.6",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "0.3",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.65"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 33,
+ "iframes": 0,
+ "videos": 11,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2275,
+  "hover": 0.2498,
+  "click": 0.2041,
+  "drag": 0.2686,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

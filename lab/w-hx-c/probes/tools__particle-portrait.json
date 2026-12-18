@@ -1,0 +1,147 @@
+{
+ "url": "https://horizonx.so/tools/particle-portrait",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Particle Portrait",
+ "metaTitle": "Particle Portrait: Interactive Pointer Effect | HorizonX",
+ "metaDesc": "Particle Portrait: A complete photograph beneath a silver particle cloud with procedural depth, perspective-scaled points and parallax.",
+ "blurb": "An intact photographic portrait with floating silver particles, perspective depth and pointer dispersion.",
+ "groups": [
+  "Assets",
+  "Particles",
+  "Fewer particles controls",
+  "Hover",
+  "Motion",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · portrait depth with a local file",
+   "value": ""
+  },
+  {
+   "kind": "color",
+   "label": "Color",
+   "value": "#e8f2ff"
+  },
+  {
+   "kind": "range",
+   "label": "Density",
+   "min": "20",
+   "max": "100",
+   "step": "5",
+   "value": "70"
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "0.7",
+   "max": "2",
+   "step": "0.05",
+   "value": "1.25"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "75"
+  },
+  {
+   "kind": "range",
+   "label": "Highlight threshold",
+   "min": "15",
+   "max": "180",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Vertical coverage",
+   "min": "20",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "30",
+   "max": "250",
+   "step": "5",
+   "value": "110"
+  },
+  {
+   "kind": "range",
+   "label": "Dispersion",
+   "min": "0",
+   "max": "160",
+   "step": "5",
+   "value": "65"
+  },
+  {
+   "kind": "range",
+   "label": "Return speed",
+   "min": "2",
+   "max": "16",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Drift",
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.1",
+   "value": "0.7"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#e9e4dc"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0571,
+  "hover": 0.0538,
+  "click": 0.0583,
+  "drag": 0.0614,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

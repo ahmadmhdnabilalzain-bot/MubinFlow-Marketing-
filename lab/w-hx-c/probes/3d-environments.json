@@ -1,0 +1,126 @@
+{
+ "url": "https://horizonx.so/3d-environments",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "3D Environments",
+ "metaTitle": "3D Environments: Real-time three.js Scenes | HorizonX",
+ "metaDesc": "Real-time three.js 3D environments with full source code: landscapes, water, skies, interiors and abstract scenes for web heroes and backgrounds.",
+ "blurb": "",
+ "groups": [
+  "3D Environments",
+  "",
+  "All",
+  "More +11",
+  "Featured",
+  "Filter",
+  "3D Environments  33"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "All 3D Environments",
+   "value": "3D Environments"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Landscapes",
+   "value": "Landscapes"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Water & coasts",
+   "value": "Water & coasts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Skies & space",
+   "value": "Skies & space"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Interiors",
+   "value": "Interiors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Abstract",
+   "value": "Abstract"
+  },
+  {
+   "kind": "search",
+   "label": "Search 3D Environments",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Most viewed",
+    "Best of the week",
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search 3D Environments",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "All 3D Environments 33",
+   "value": "3D Environments"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Landscapes 10",
+   "value": "Landscapes"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Water & coasts 8",
+   "value": "Water & coasts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Abstract 6",
+   "value": "Abstract"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Interiors 5",
+   "value": "Interiors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Skies & space 4",
+   "value": "Skies & space"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 80,
+ "iframes": 0,
+ "videos": 12,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0821,
+  "hover": 0.0701,
+  "click": 0.0892,
+  "drag": 0.1326,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

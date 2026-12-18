@@ -1,0 +1,267 @@
+{
+ "url": "https://horizonx.so/mockups/ajar-box-mockup",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Half-Open Box Mockup",
+ "metaTitle": "Half-Open Box Mockup: 3D Mockup Generator | HorizonX",
+ "metaDesc": "Half-Open Box Mockup: 3D mockup generator. Export PNG, JPG, MP4 video or an HTML embed, no watermark. Try it free in your browser.",
+ "blurb": "A 3D half-open box mockup: your print on a corrugated carton with its flaps raised into a peak, on a light grey backdrop.",
+ "groups": [
+  "Artwork",
+  "Object",
+  "Camera",
+  "Lights",
+  "Background",
+  "Box",
+  "Shadow",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · print with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · print with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · print with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Fit:cover",
+   "value": "cover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Fit:contain",
+   "value": "contain",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Fill color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:hero",
+   "value": "hero",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:front",
+   "value": "front",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:high",
+   "value": "high",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:side",
+   "value": "side",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:back",
+   "value": "back",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "-28"
+  },
+  {
+   "kind": "range",
+   "label": "Lean",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Position X",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Position Y",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "0.4",
+   "max": "2.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Perspective",
+   "min": "8",
+   "max": "60",
+   "step": "1",
+   "value": "26"
+  },
+  {
+   "kind": "radio",
+   "label": "Board:kraft",
+   "value": "kraft",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Board:white",
+   "value": "white",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Board:black",
+   "value": "black",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Print finish:matte",
+   "value": "matte",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Print finish:satin",
+   "value": "satin",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Print finish:gloss",
+   "value": "gloss",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:still",
+   "value": "still",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:float",
+   "value": "float",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:sway",
+   "value": "sway",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:turntable",
+   "value": "turntable",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:orbit",
+   "value": "orbit",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:spin",
+   "value": "spin",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:flip",
+   "value": "flip",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:tilt",
+   "value": "tilt",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:pendulum",
+   "value": "pendulum",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:bounce",
+   "value": "bounce",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:push",
+   "value": "push",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Export",
+  "Reset scene",
+  "Play timeline"
+ ],
+ "canvases": 1,
+ "svgs": 41,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export mockup The shot as you see it, as an image, a video or an embed. Format PNG Image, lossless JPG Image, small file MP4 Video, H.264 HTML Interactive embed Frame Fill 9:16 4:5 1:1 16:9 The editor’s shape Size 1× · 1600 × 1522 2× · 3200 × 3044 Transparent background Removes the background, for your own layout. Shadows and anything the box stands on stay; switch those off in the panel for the box alone. Export PNG · 3200 × 3044"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0.1986,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

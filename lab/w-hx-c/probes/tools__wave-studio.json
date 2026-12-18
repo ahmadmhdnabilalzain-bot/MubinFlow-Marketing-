@@ -1,0 +1,29 @@
+{
+ "url": "https://horizonx.so/tools/wave-studio",
+ "ok": true,
+ "status": 404,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Page not found",
+ "metaTitle": "404 · Page not found | HorizonX",
+ "metaDesc": "",
+ "blurb": "",
+ "groups": [],
+ "controls": [],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 1,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0.0143,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "url": "https://horizonx.so/shaders/comet-streaks",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Comet Streaks",
+ "metaTitle": "Comet Streaks: Animated Line Shader Background | HorizonX",
+ "metaDesc": "Comet Streaks: animated WebGL line shader background. Try it free in your browser.",
+ "blurb": "White-hot comets fall diagonally across HorizonX ink, fading through silver into graphite, with glowing heads, depth and a tilt-shift focus band.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Fewer look controls",
+  "Motion",
+  "More motion controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Head",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Body",
+   "value": "#d9d9d9"
+  },
+  {
+   "kind": "color",
+   "label": "Tail",
+   "value": "#2a2a2a"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#171717"
+  },
+  {
+   "kind": "range",
+   "label": "Lanes",
+   "min": "16",
+   "max": "96",
+   "step": "1",
+   "value": "48"
+  },
+  {
+   "kind": "range",
+   "label": "Streak width",
+   "min": "0.4",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Streak length",
+   "min": "0.4",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fall angle",
+   "min": "10",
+   "max": "80",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Streak coverage",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Head glow",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Tail fade",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt-shift blur",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Focus band",
+   "min": "0.02",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Focus angle",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "52"
+  },
+  {
+   "kind": "range",
+   "label": "Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.25"
+  },
+  {
+   "kind": "range",
+   "label": "Background opacity",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Variation",
+   "min": "1",
+   "max": "99",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Fall speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 33,
+ "iframes": 0,
+ "videos": 11,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.1438,
+  "hover": 0.1589,
+  "click": 0.1222,
+  "drag": 0.1864,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

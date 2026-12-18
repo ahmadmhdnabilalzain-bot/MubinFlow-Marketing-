@@ -1,0 +1,139 @@
+{
+ "url": "https://horizonx.so/tools/opal-loop",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Opal Loop",
+ "metaTitle": "Opal Loop: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Opal Loop: A procedural Three.js glass sculpture with rounded helical relief, a milky refractive core and cyan, lilac and pale-gold highlights.",
+ "blurb": "A rounded opalescent glass sphere with sculpted spiral bands and shifting iridescent reflections.",
+ "groups": [
+  "Shape",
+  "Glass",
+  "Light",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Sphere size",
+   "min": "0.5",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "-1.2",
+   "max": "1.2",
+   "step": "0.02",
+   "value": "0.38"
+  },
+  {
+   "kind": "color",
+   "label": "Tint",
+   "value": "#f6f5ff"
+  },
+  {
+   "kind": "range",
+   "label": "Roughness",
+   "min": "0.04",
+   "max": "0.5",
+   "step": "0.005",
+   "value": "0.075"
+  },
+  {
+   "kind": "range",
+   "label": "Transmission",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Iridescence",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1.05"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1000",
+   "step": "10",
+   "value": "620"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy install command: npx shadcn@latest "
+ ],
+ "canvases": 1,
+ "svgs": 34,
+ "iframes": 0,
+ "videos": 76,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Members only Export the code Get the HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0.06,
+  "hover": 0.0247,
+  "click": 0.0634,
+  "drag": 0.0499,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

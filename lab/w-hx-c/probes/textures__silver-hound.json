@@ -1,0 +1,267 @@
+{
+ "url": "https://horizonx.so/textures/silver-hound",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Silver Hound",
+ "metaTitle": "Silver Hound: Monochrome Dither Portrait | HorizonX",
+ "metaDesc": "Preview a monochrome dither effect on a portrait. Try it free in your browser.",
+ "blurb": "A soft monochrome shepherd portrait with silver-like grain. Tune focus and grain live.",
+ "groups": [
+  "Assets",
+  "Type",
+  "Fewer type controls",
+  "Dither",
+  "More dither controls 1",
+  "Ink",
+  "Fewer ink controls",
+  "Tone",
+  "More tone controls 10"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · silver hound source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · silver hound source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · silver hound source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Text",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Type treatment:Print",
+   "value": "Print",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Type treatment:Marquee",
+   "value": "Marquee",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Type treatment:Scaled",
+   "value": "Scaled",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cell size",
+   "min": "4",
+   "max": "100",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "radio",
+   "label": "Split mode:Text in shadows",
+   "value": "Text in shadows",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Split mode:Text in highlights",
+   "value": "Text in highlights",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Split mode:Dither only",
+   "value": "Dither only",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Text split threshold",
+   "min": "0.05",
+   "max": "0.95",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Bayer 2x2",
+   "value": "Bayer 2x2",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Bayer 4x4",
+   "value": "Bayer 4x4",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Bayer 8x8",
+   "value": "Bayer 8x8",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:1-bit threshold",
+   "value": "1-bit threshold",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Halftone circle",
+   "value": "Halftone circle",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Film grain",
+   "value": "Film grain",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Stardust",
+   "value": "Stardust",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Blue noise",
+   "value": "Blue noise",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Toner",
+   "value": "Toner",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Dither pixel size",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Star flares",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Mono",
+   "value": "Mono",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Multi",
+   "value": "Multi",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Original",
+   "value": "Original",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Tinted",
+   "value": "Tinted",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Luminous",
+   "value": "Luminous",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Toned",
+   "value": "Toned",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Foreground",
+   "value": "#000000"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#eeefec"
+  },
+  {
+   "kind": "color",
+   "label": "Midtone (Toned)",
+   "value": "#516a88"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "20",
+   "step": "0.1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Background removal",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:on",
+   "value": "on",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 55,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0012,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

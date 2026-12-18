@@ -1,0 +1,137 @@
+{
+ "url": "https://horizonx.so/shaders/light-warp",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Light Warp",
+ "metaTitle": "Light Warp: Animated Line Shader Background | HorizonX",
+ "metaDesc": "Light Warp: animated WebGL line shader background. Try it free in your browser.",
+ "blurb": "Warm light streaks rushing through a bent hourglass, with chromatic fringes, hot white cores and drifting stardust.",
+ "groups": [
+  "Colors",
+  "Look",
+  "More look controls 5",
+  "Motion",
+  "Fewer motion controls"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Warm streaks",
+   "value": "#ff8a45"
+  },
+  {
+   "kind": "color",
+   "label": "Cool glints",
+   "value": "#63dcff"
+  },
+  {
+   "kind": "color",
+   "label": "Violet glints",
+   "value": "#a877ff"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "0.5",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Waist width",
+   "min": "0.08",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Flare",
+   "min": "0",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Twist",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.1"
+  },
+  {
+   "kind": "range",
+   "label": "Strands",
+   "min": "40",
+   "max": "240",
+   "step": "1",
+   "value": "120"
+  },
+  {
+   "kind": "range",
+   "label": "Streak length",
+   "min": "0.4",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1.2"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.3",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1.2"
+  },
+  {
+   "kind": "range",
+   "label": "Flow speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Timeline offset",
+   "min": "0",
+   "max": "10",
+   "step": "0.05",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 33,
+ "iframes": 0,
+ "videos": 17,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.1434,
+  "hover": 0.1549,
+  "click": 0.1194,
+  "drag": 0.1829,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

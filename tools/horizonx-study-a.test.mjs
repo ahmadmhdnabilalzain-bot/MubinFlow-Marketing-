@@ -1,6 +1,7 @@
-// Part a of the HorizonX study: every URL in the first 3156 of the
-// sorted /explore list (up to low-dwarf-upset-04-voice) has a row;
-// every row holds a real file of ours or a gap, and is measured.
+// Part a of the HorizonX study: every sound URL and every non-sound
+// URL of the first half of the sorted /explore list (up to
+// low-dwarf-upset-04-voice) has a row; every row holds a real file of
+// ours or a gap, is measured, and has a full page capture or a reason.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,8 +10,9 @@ import { kindOf, rowFor } from '../lab/w-hx-a/build-catalogue.mjs';
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url),
   'utf8');
 const rows = () => JSON.parse(read('org/horizonx-catalogue/a.json'));
-const listed = () => read('lab/w-hx-a/explore-a.txt').split('\n')
-  .filter(Boolean).map((u) => new URL(u).pathname);
+const listed = () => ['sitemap-sounds', 'nonsound-list'].flatMap(
+  (f) => read(`lab/w-hx-a/${f}.txt`).split('\n').filter(Boolean)
+    .map((u) => new URL(u).pathname));
 
 const pageKind = (r) => ['category page', 'index'].includes(r.kind);
 const measured = (r) => r.family === 'sound'
@@ -28,6 +30,9 @@ export function problems(rs, urls, exists = fs.existsSync) {
         out.push(`missing file ${f}`);
       }
     }
+    if (r.family !== 'sound' && !r.capture?.page && !r.capture?.notSeen) {
+      out.push(`no page capture or reason: ${r.url}`);
+    }
     if (!r.capture?.notSeen && !measured(r)) {
       out.push(`not measured or captured: ${r.url}`);
     }
@@ -39,9 +44,9 @@ export function problems(rs, urls, exists = fs.existsSync) {
   return out;
 }
 
-test('the sounds sitemap has 3156 URLs, all with rows', () => {
+test('the study has 5599 URLs, all with rows', () => {
   const urls = listed();
-  assert.equal(urls.length, 3156);
+  assert.equal(urls.length, 5599);
   assert.deepEqual(problems(rows(), urls), []);
 });
 

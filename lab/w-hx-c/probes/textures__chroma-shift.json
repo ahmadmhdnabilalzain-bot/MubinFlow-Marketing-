@@ -1,0 +1,138 @@
+{
+ "url": "https://horizonx.so/textures/chroma-shift",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Chroma Shift",
+ "metaTitle": "Chroma Shift | HorizonX Textures",
+ "metaDesc": "Pull the colour channels of a photo apart into red and cyan fringes.",
+ "blurb": "Pull the colour channels of a photo apart into red and cyan fringes.",
+ "groups": [
+  "Assets",
+  "Lens",
+  "Finish",
+  "More finish controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · chroma shift source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Chroma Shift",
+   "value": "Chroma Shift",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Anaglyph",
+   "value": "Anaglyph",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Light Leak",
+   "value": "Light Leak",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Separation",
+   "min": "4",
+   "max": "120",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Split angle",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "range",
+   "label": "Lens falloff",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "color",
+   "label": "Leading fringe",
+   "value": "#ff0000"
+  },
+  {
+   "kind": "color",
+   "label": "Trailing fringe",
+   "value": "#0000ff"
+  },
+  {
+   "kind": "range",
+   "label": "Scanline drift",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Scanlines",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1.4"
+  },
+  {
+   "kind": "range",
+   "label": "Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Seed",
+   "min": "1",
+   "max": "999",
+   "step": "1",
+   "value": "17"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0004,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

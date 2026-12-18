@@ -1,0 +1,101 @@
+{
+ "url": "https://horizonx.so/shaders/stripe-gradient",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Stripe Gradient",
+ "metaTitle": "Stripe Gradient: Animated Gradient Background | HorizonX",
+ "metaDesc": "Create an animated gradient with flowing folds. Tune colour, scale and motion live. Try it free in your browser.",
+ "blurb": "Soft flowing gradient folds in the HorizonX white, ink, silver and graphite palette.",
+ "groups": [
+  "Colors",
+  "Look",
+  "More look controls 1",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "White",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Silver",
+   "value": "#d9d9d9"
+  },
+  {
+   "kind": "color",
+   "label": "Graphite",
+   "value": "#2a2a2a"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Flow depth",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Softness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.65"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 32,
+ "iframes": 0,
+ "videos": 15,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0496,
+  "hover": 0.0139,
+  "click": 0.0104,
+  "drag": 0.0125,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "url": "https://horizonx.so/tools/cinema-ticket",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Cinema Ticket",
+ "metaTitle": "Cinema Ticket: Interactive Cards | HorizonX",
+ "metaDesc": "Cinema Ticket: A full cinema ticket on a dark navy stage. Try it free in your browser.",
+ "blurb": "A full cinema ticket whose stub tears off along the dotted line by drag or Enter, and whose printed face peels from the bottom-left corner to reveal the film trailer playing inside the ticket.",
+ "groups": [
+  "Ticket text",
+  "Size",
+  "Colours"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Film",
+   "value": "Neon Harbor"
+  },
+  {
+   "kind": "text",
+   "label": "Starts",
+   "value": "19:30"
+  },
+  {
+   "kind": "text",
+   "label": "Ends",
+   "value": "22:16"
+  },
+  {
+   "kind": "text",
+   "label": "Runtime",
+   "value": "2h 46m"
+  },
+  {
+   "kind": "text",
+   "label": "Hall",
+   "value": "07 IMAX"
+  },
+  {
+   "kind": "text",
+   "label": "Seat",
+   "value": "H12"
+  },
+  {
+   "kind": "text",
+   "label": "Date",
+   "value": "2026/04/18"
+  },
+  {
+   "kind": "range",
+   "label": "Ticket scale",
+   "min": "0.55",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Ticket top",
+   "value": "#10275c"
+  },
+  {
+   "kind": "color",
+   "label": "Ticket bottom",
+   "value": "#0a1a43"
+  },
+  {
+   "kind": "color",
+   "label": "Stub top",
+   "value": "#3366f6"
+  },
+  {
+   "kind": "color",
+   "label": "Stub bottom",
+   "value": "#1f48d2"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#f3f6ff"
+  },
+  {
+   "kind": "color",
+   "label": "Secondary text",
+   "value": "#9db1de"
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#7ea6ff"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 43,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0087,
+  "hover": 0.0106,
+  "click": 0.0139,
+  "drag": 0.0144,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "url": "https://horizonx.so/tools/glyph-rocker",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Glyph Rocker",
+ "metaTitle": "Glyph Rocker: Interactive Switch | HorizonX",
+ "metaDesc": "Glyph Rocker: A theme switch built as a small scene: a rounded slab seen from three quarters, rocking on a hinge. Try it free in your browser.",
+ "blurb": "A day and night switch shaped like a seesaw. Light leaks from under the raised end as ASCII characters, and the sun flies over the hinge to land as the moon.",
+ "groups": [
+  "Switch",
+  "Light",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Day label",
+   "value": "DAY"
+  },
+  {
+   "kind": "text",
+   "label": "Night label",
+   "value": "NIGHT"
+  },
+  {
+   "kind": "text",
+   "label": "Accessible name",
+   "value": "Dark mode"
+  },
+  {
+   "kind": "color",
+   "label": "Day glow",
+   "value": "#ffad33"
+  },
+  {
+   "kind": "color",
+   "label": "Night glow",
+   "value": "#8b97ff"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Toggle time",
+   "min": "400",
+   "max": "2500",
+   "step": "50",
+   "value": "1150"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer orbit",
+   "min": "0",
+   "max": "15",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0096,
+  "hover": 0.0105,
+  "click": 0.5343,
+  "drag": 0.5275,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

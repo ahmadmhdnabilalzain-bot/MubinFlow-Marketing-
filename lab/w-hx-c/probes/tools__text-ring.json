@@ -1,0 +1,171 @@
+{
+ "url": "https://horizonx.so/tools/text-ring",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Text Ring",
+ "metaTitle": "Text Ring: Rotating Circular Text Animation | HorizonX",
+ "metaDesc": "Set a phrase around a circle, repeated until the lap closes exactly, turning slowly. It winds up or stops with the pointer. Try it free in your browser.",
+ "blurb": "A phrase set around a circle and repeated until the lap closes exactly, turning slowly and answering the pointer by winding up, stopping or shrinking.",
+ "groups": [
+  "Text",
+  "Type",
+  "Fewer type controls",
+  "Motion",
+  "Pointer",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Words (comma-separated)",
+   "value": "RING, TEXT"
+  },
+  {
+   "kind": "text",
+   "label": "Separator",
+   "value": "⁕"
+  },
+  {
+   "kind": "range",
+   "label": "Type size",
+   "min": "8",
+   "max": "96",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "range",
+   "label": "Weight",
+   "min": "100",
+   "max": "900",
+   "step": "100",
+   "value": "700"
+  },
+  {
+   "kind": "color",
+   "label": "Type",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Ring size",
+   "min": "120",
+   "max": "400",
+   "step": "4",
+   "value": "320"
+  },
+  {
+   "kind": "range",
+   "label": "Narrowest gap",
+   "min": "0",
+   "max": "0.4",
+   "step": "0.005",
+   "value": "0.02"
+  },
+  {
+   "kind": "range",
+   "label": "Seconds per turn",
+   "min": "1",
+   "max": "90",
+   "step": "0.5",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Start delay",
+   "min": "0",
+   "max": "5",
+   "step": "0.1",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:clockwise",
+   "value": "clockwise",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:anticlockwise",
+   "value": "anticlockwise",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "On hover:speed",
+   "value": "speed",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "On hover:pause",
+   "value": "pause",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "On hover:scale",
+   "value": "scale",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "On hover:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Seconds per turn on hover",
+   "min": "1",
+   "max": "8",
+   "step": "0.1",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Scale on hover",
+   "min": "0.4",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.02,
+  "hover": 0.0148,
+  "click": 0.0187,
+  "drag": 0.0224,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,5 @@
+MCP endpoint: needs sign-in, not called | https://horizonx.so/api/mcp
+sign-in or payment page: not opened | https://horizonx.so/checkout?plan=max
+sign-in or payment page: not opened | https://horizonx.so/checkout?plan=pro
+sign-in or payment page: not opened | https://horizonx.so/checkout?plan=starter
+sign-in or payment page: not opened | https://horizonx.so/login

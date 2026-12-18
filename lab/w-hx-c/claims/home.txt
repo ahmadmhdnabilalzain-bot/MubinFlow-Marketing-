@@ -1,0 +1,118 @@
+# Claims on the home page, what-is-horizonx and about-us.
+# Block: "@ <page> | <holder> | <kind>" then the quoted words.
+@ / | catalogue | positioning
+The Internet's #1 premium UI library & tools
+@ / | catalogue | catalogue
+1000+ products by our team and chosen creators, plus open-source
+libraries.
+@ /sounds | catalogue | catalogue
+6700+ products in one subscription
+@ / | effects | capability
+Animated heroes and real-time WebGL effects you can tune and export.
+@ / | figma | capability
+Each product ships as a Figma file or as code, as named on its page.
+@ / | texture | capability
+Recolour textures, retune shaders and stage mockups in the browser.
+@ / | mockup | capability
+Recolour textures, retune shaders and stage mockups in the browser.
+(stage mockups)
+@ / | legal | terms
+Commercial licence, MCP access for your agent. Cancel anytime.
+@ / | mcp | capability
+Commercial licence, MCP access for your agent. Cancel anytime.
+(MCP access)
+@ / | micro | capability
+Interactive components you can configure in the browser and export as
+code.
+@ / | texture | capability
+Editable finishes for your own images. Tune the look in the browser and
+export it.
+@ / | catalogue | capability
+UI kits, templates and design assets, reviewed by the HorizonX team.
+@ / | reach | reach
+Since then: 19,400+ downloads served here.
+@ /pricing | reach | reach
+Join 22,000+ creators. 19,400+ downloads. Rated 5.0 on Gumroad
+@ /what-is-horizonx | micro | capability
+production-ready React and Tailwind CSS components
+@ /what-is-horizonx | figma | capability
+Figma UI kits and templates alongside production-ready React and
+Tailwind CSS components
+@ /what-is-horizonx | cursor | capability
+Cursors: tune interactive cursors in the browser and copy them into
+your site as HTML, Svelte or React code.
+@ /what-is-horizonx | game | capability
+Game Assets and Sounds: weapons, characters, sprites, game UI and
+sound effects for your game, in every plan.
+@ /what-is-horizonx | sound | capability
+Game Assets and Sounds: weapons, characters, sprites, game UI and
+sound effects for your game, in every plan.
+(sound effects)
+@ /what-is-horizonx | logo | capability
+Logoipsum: free placeholder logos for mockups and prototypes, no plan
+needed.
+@ /what-is-horizonx | catalogue | capability
+Monthly drops: new components and templates land while you are
+subscribed.
+@ /what-is-horizonx | designsystem | capability
+Give AI agents coherent design constraints so generated interfaces
+stay consistent, accessible and on-brand.
+@ /what-is-horizonx | texture | capability
+Textures, shaders and mockups: turn images and video into visual
+effects, tune live WebGL backgrounds, or stage your designs on devices
+and products, then export them on every plan.
+@ /what-is-horizonx | effects | capability
+Interactive tools: configure and export code from the catalogue.
+@ /about-us | catalogue | capability
+New production-ready designs land in the library every week.
+@ /about-us | legal | terms
+We also curate selected open-source and public-domain work, which
+keeps its original license.
+@ /about-us | creators | capability
+Independent creators we review add their own work, credited under
+their name.
+@ /about-us | catalogue | positioning
+Every asset ships polished and complete. No throwaway mockups.
+@ /vibecoding | designsystem | capability
+A strong template supplies decisions the prompt would otherwise need
+to rediscover: type scale, spacing rhythm, responsive behavior,
+navigation, page hierarchy, interaction patterns
+@ /vibecoding | quality | capability
+Production Readiness Checklist ... to review responsive behavior,
+accessibility, states, performance, and maintainability before release
+@ /vibecoding | ai | capability
+Define the interface contract with the Vibe Coding UI Specification.
+@ /vibecoding | content | capability
+Vibecoding is a fast, conversational way to build software
+@ /resources | content | capability
+Practical, vendor-neutral tools for vibe coders, designers and
+developers. Use them to define the system before coding and verify the
+result before shipping.
+@ /compare/horizonx-vs-untitled-ui | rival | capability
+Source of competitor facts: Untitled UI’s public site ... fetched
+2026-09-05. Prices marked “as of Sept 2026” were verified there
+@ /compare/horizonx-vs-untitled-ui | figma | capability
+Both: Figma files and production code under one membership.
+@ /open-source | oss | capability
+Free React showpieces from the HorizonX catalogue: real WebGL
+components you copy into your project with the shadcn CLI and own.
+@ /open-source | mcp | capability
+MCP server and skill
+@ /creators | creators | capability
+Publish original components, templates and UI kits made only for
+HorizonX. Every 15 approved points unlocks a $200 batch at Creator.
+@ /community | community | capability
+Share what you build, learn from other makers, get real feedback.
+@ /brand-facts | legal | terms
+Sounds: CC0 1.0. 1,346 sounds in WAV and MP3 in the verified catalog.
+@ /brand-facts | legal | terms
+3D models: CC0 1.0. 520 glTF 2.0 models in the verified catalog.
+@ /brand-facts | mockup | capability
+Mockups are watermark-free. Paid plans support 2K and 4K image exports
+and up to 1080p MP4.
+@ /brand-facts | logo | capability
+75 free placeholder logos for mockups and prototypes. Copy SVG without
+an account; SVG/PNG downloads and editor exports need a free account.
+@ /brand-facts | icon | capability
+12 third-party SVG icon libraries keep their own licenses, such as
+MIT, ISC or Apache 2.0, included in the downloads.

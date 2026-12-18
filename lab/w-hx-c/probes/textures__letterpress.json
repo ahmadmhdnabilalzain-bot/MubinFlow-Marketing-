@@ -1,0 +1,151 @@
+{
+ "url": "https://horizonx.so/textures/letterpress",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Letterpress",
+ "metaTitle": "Letterpress | HorizonX Textures",
+ "metaDesc": "Print an image from two flat inks on soft paper. Edit Letterpress live.",
+ "blurb": "Print an image from two flat inks on soft paper. Edit Letterpress live.",
+ "groups": [
+  "Assets",
+  "Print",
+  "Letterpress",
+  "Paper",
+  "Tone",
+  "More tone controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · letterpress source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Print process:Pop Dots",
+   "value": "Pop Dots",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Print process:Letterpress",
+   "value": "Letterpress",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Inks:1",
+   "value": "1",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Inks:2",
+   "value": "2",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Ink level",
+   "min": "0.15",
+   "max": "0.85",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow ink level",
+   "min": "0.15",
+   "max": "0.95",
+   "step": "0.01",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Shape smoothing",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Ink speckle",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Deboss depth",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Misregister",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#5a9bd4"
+  },
+  {
+   "kind": "color",
+   "label": "Shadow ink",
+   "value": "#a52a1c"
+  },
+  {
+   "kind": "color",
+   "label": "Paper colour",
+   "value": "#eeeae1"
+  },
+  {
+   "kind": "range",
+   "label": "Paper grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "0.6",
+   "max": "1.8",
+   "step": "0.01",
+   "value": "1.1"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0004,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

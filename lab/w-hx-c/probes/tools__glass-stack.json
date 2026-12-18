@@ -1,0 +1,141 @@
+{
+ "url": "https://horizonx.so/tools/glass-stack",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Glass Stack",
+ "metaTitle": "Glass Stack: Interactive Gallery | HorizonX",
+ "metaDesc": "Glass Stack: Seven thin glass plates lie in a vertical stack seen in perspective on a near-black stage, so the stack reads as an hourglass around a soft…",
+ "blurb": "Thin glass plates stacked in perspective like an hourglass. Hover a plate and it stands up to face you with its picture while the rest fold away.",
+ "groups": [
+  "Plates",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "Card",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Plate size",
+   "min": "60",
+   "max": "120",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Plate spacing",
+   "min": "40",
+   "max": "160",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Glass glow",
+   "min": "0",
+   "max": "200",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Open size",
+   "min": "100",
+   "max": "160",
+   "step": "2",
+   "value": "142"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer tilt",
+   "min": "0",
+   "max": "15",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Motion time",
+   "min": "300",
+   "max": "1600",
+   "step": "50",
+   "value": "900"
+  },
+  {
+   "kind": "radio",
+   "label": "Captions:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Captions:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050505"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1311,
+  "hover": 0.1586,
+  "click": 0.1444,
+  "drag": 0.1431,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

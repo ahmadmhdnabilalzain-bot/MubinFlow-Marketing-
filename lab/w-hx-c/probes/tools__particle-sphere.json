@@ -1,0 +1,177 @@
+{
+ "url": "https://horizonx.so/tools/particle-sphere",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Particle Sphere",
+ "metaTitle": "Particle Sphere: Interactive Pointer Effect | HorizonX",
+ "metaDesc": "Particle Sphere: A Fibonacci sphere rendered as a point cloud that keeps turning until the pointer reaches it, then displaces where the cursor lands and…",
+ "blurb": "Ten thousand points on a spinning sphere the cursor pushes out of shape.",
+ "groups": [
+  "Sphere",
+  "Motion",
+  "Interaction",
+  "Fewer interaction controls",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Particles",
+   "min": "1000",
+   "max": "20000",
+   "step": "500",
+   "value": "10000"
+  },
+  {
+   "kind": "range",
+   "label": "Particle size",
+   "min": "1",
+   "max": "10",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Sphere scale",
+   "min": "1",
+   "max": "10",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "color",
+   "label": "Sphere colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Smoothing",
+   "min": "0",
+   "max": "10",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:clockwise",
+   "value": "clockwise",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:anticlockwise",
+   "value": "anticlockwise",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Stop on hover:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Stop on hover:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor physics:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor physics:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Drag speed",
+   "min": "0",
+   "max": "10",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Cursor radius",
+   "min": "0",
+   "max": "300",
+   "step": "5",
+   "value": "75"
+  },
+  {
+   "kind": "range",
+   "label": "Cursor strength",
+   "min": "0",
+   "max": "10",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Click force",
+   "min": "0",
+   "max": "20",
+   "step": "1",
+   "value": "5"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.2269,
+  "hover": 0.2271,
+  "click": 0.2238,
+  "drag": 0.2173,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

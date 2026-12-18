@@ -1,0 +1,166 @@
+{
+ "url": "https://horizonx.so/tools/halo-button",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Halo Button",
+ "metaTitle": "Halo Button: Interactive Buttons | HorizonX",
+ "metaDesc": "Halo Button: A primary button drawn from the HorizonX size scale, with a conic gradient turning behind its edge and a star field drifting across its face.",
+ "blurb": "The design system primary call to action, with a gradient ring turning behind it.",
+ "groups": [
+  "Label",
+  "Layout",
+  "Style",
+  "Ring",
+  "Stars"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Text",
+   "value": "Initialize"
+  },
+  {
+   "kind": "radio",
+   "label": "Arrow:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Arrow:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "30",
+   "max": "140",
+   "step": "1",
+   "value": "34"
+  },
+  {
+   "kind": "radio",
+   "label": "Control:sm",
+   "value": "sm",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Control:md",
+   "value": "md",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Control:lg",
+   "value": "lg",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Corner:full",
+   "value": "full",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Corner:lg",
+   "value": "lg",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Corner:md",
+   "value": "md",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Variant:primary",
+   "value": "primary",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Variant:secondary",
+   "value": "secondary",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Tone:ink",
+   "value": "ink",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Tone:paper",
+   "value": "paper",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "1",
+   "max": "14",
+   "step": "0.5",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "0",
+   "max": "6",
+   "step": "0.5",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Strength",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.55"
+  },
+  {
+   "kind": "range",
+   "label": "Stars",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.18"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0059,
+  "hover": 0.0017,
+  "click": 0.0033,
+  "drag": 0.0032,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

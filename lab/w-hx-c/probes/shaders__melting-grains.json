@@ -1,0 +1,97 @@
+{
+ "url": "https://horizonx.so/shaders/melting-grains",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Melting Grains",
+ "metaTitle": "Melting Grains: Animated WebGL Particle Shader | HorizonX",
+ "metaDesc": "Melting Grains: animated WebGL particle shader background. Try it free in your browser.",
+ "blurb": "A serpentine amber front reveals densely packed, champagne-lit microbeads across a charcoal surface.",
+ "groups": [
+  "Colors",
+  "Look",
+  "More look controls 1",
+  "Motion",
+  "Fewer motion controls"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Charcoal",
+   "value": "#282828"
+  },
+  {
+   "kind": "color",
+   "label": "Amber",
+   "value": "#dd8c42"
+  },
+  {
+   "kind": "color",
+   "label": "Champagne",
+   "value": "#fff3d5"
+  },
+  {
+   "kind": "range",
+   "label": "Composition size",
+   "min": "0.5",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Grain density",
+   "min": "65",
+   "max": "170",
+   "step": "1",
+   "value": "108"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.4",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1.15"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Timeline offset",
+   "min": "0",
+   "max": "4.25",
+   "step": "0.01",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 33,
+ "iframes": 0,
+ "videos": 15,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.1863,
+  "hover": 0.179,
+  "click": 0.1815,
+  "drag": 0.1851,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

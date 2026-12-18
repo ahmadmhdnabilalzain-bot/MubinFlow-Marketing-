@@ -1,0 +1,163 @@
+{
+ "url": "https://horizonx.so/tools/save-slide-button",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Save Slide Button",
+ "metaTitle": "Save Slide Button: Interactive Buttons | HorizonX",
+ "metaDesc": "Save Slide Button: On hover the label fades where it stands and the icon travels into the room it leaves, so the control changes completely without moving…",
+ "blurb": "A save button whose label steps aside so the icon can take its place.",
+ "groups": [
+  "Button",
+  "Fewer button controls",
+  "Colour",
+  "Motion 7",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "State:rest",
+   "value": "rest",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "State:hover",
+   "value": "hover",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "Save"
+  },
+  {
+   "kind": "range",
+   "label": "Text size",
+   "min": "12",
+   "max": "48",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:400",
+   "value": "400",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:600",
+   "value": "600",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:800",
+   "value": "800",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:1000",
+   "value": "1000",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Padding Y",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Padding X",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Icon gap",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.3"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#212121"
+  },
+  {
+   "kind": "color",
+   "label": "Background on hover",
+   "value": "#000000"
+  },
+  {
+   "kind": "color",
+   "label": "Label",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Icon",
+   "value": "#9b9999"
+  },
+  {
+   "kind": "color",
+   "label": "Icon on hover",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0113,
+  "hover": 0.01,
+  "click": 0.0093,
+  "drag": 0.0063,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

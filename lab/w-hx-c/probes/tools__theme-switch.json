@@ -1,0 +1,102 @@
+{
+ "url": "https://horizonx.so/tools/theme-switch",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Theme Switch",
+ "metaTitle": "Theme Switch: Animated Dark Mode Toggle | HorizonX",
+ "metaDesc": "Theme Switch is an animated dark mode toggle: a frosted glass switch with a glowing light. Restyle the theme toggle and export it as HTML, Svelte or React.",
+ "blurb": "A frosted-glass theme switch with a warm orange lamp and sculpted grip.",
+ "groups": [
+  "Switch",
+  "Light",
+  "Glass",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "180",
+   "max": "720",
+   "step": "2",
+   "value": "568"
+  },
+  {
+   "kind": "color",
+   "label": "Glow colour",
+   "value": "#ff7108"
+  },
+  {
+   "kind": "range",
+   "label": "Glow intensity",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Frost opacity",
+   "min": "0.2",
+   "max": "1",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Duration",
+   "min": "0",
+   "max": "1200",
+   "step": "20",
+   "value": "520"
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "320",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "240",
+   "max": "960",
+   "step": "10",
+   "value": "560"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0049,
+  "hover": 0.0023,
+  "click": 0.0021,
+  "drag": 0.0045,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}
