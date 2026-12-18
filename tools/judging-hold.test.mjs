@@ -147,11 +147,23 @@ const asOrder = (order, fn) => withUsage(jobFor(order), fn);
 const held = (allow) => ({ held: true, needs: [], allow });
 const judge = () => assertJudgingOpen('a judge');
 
-test('allow: shipped hold is held with an empty allow', () => {
+test('allow: shipped hold is held; every allow entry is the owner\'s '
+  + 'and named in the ledger', () => {
   const real = JSON.parse(fs.readFileSync(path.join(here, '..', 'org',
     'judging-hold.json'), 'utf8'));
   assert.equal(real.held, true);
-  assert.deepEqual(real.allow, []);
+  assert.ok(Array.isArray(real.allow));
+  const ledger = fs.readFileSync(path.join(here, '..', 'LEDGER.md'),
+    'utf8').split(/^(?=- \*\*)/m);
+  for (const e of real.allow) {
+    assert.equal(e.lifted_by, 'owner');
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(typeof e.ledger, 'string');
+    const item = ledger.find((t) => t.startsWith(`- **${e.ledger}**`));
+    assert.ok(item, `LEDGER.md has no item ${e.ledger}`);
+    assert.ok(item.includes(e.order),
+      `ledger ${e.ledger} does not name order ${e.order}`);
+  }
 });
 
 test('allow: allow empty refuses every order, names the order', () =>

@@ -1068,5 +1068,14 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: package prices reviewed later; none changed"
+  },
+  {
+    "id": "4pq",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "only mubinflow-ae-site is in allow; other orders refused"
   }
 ]

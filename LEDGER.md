@@ -7425,3 +7425,7 @@ The owner's words are in
 - **4po** (2026-12-18) Owner: package prices are reviewed later.
   The cost basis moved to the fal models (about five times lower
   for footage); no client price changes until the owner decides.
+- **4pq** (2026-12-18) Owner: proceed with the mubinflow.ae upgrade
+  order. Judging is lifted for that order only: `allow` in
+  `org/judging-hold.json` names `mubinflow-ae-site`. The hold stands
+  for every other order.
