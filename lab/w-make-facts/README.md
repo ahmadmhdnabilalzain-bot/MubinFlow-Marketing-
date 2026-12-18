@@ -84,3 +84,40 @@ follows it): USD 1.8559 in all.
 file; it is written `C-9999` in `order.json.store/store/` here and the
 line checksums were recomputed, so the store still reads (41 lines
 checked).
+
+## Third run: a contradiction in the signed intake (am-8)
+
+Run on 18 Dec 2026 (LEDGER 4kg, 4pt: am-8), `run3.sh`, agents on
+`--model claude-sonnet-5-5`. Its order is `order-3.json` (the earlier
+runs' files are untouched); its read is `docs/business-read-3.md`, the
+two agent runs are `runs-3/`, the cost is in `usage-3.jsonl`.
+
+**The case.** The same fictional order, `intake-3.json`: the signed
+intake now holds an early line, `Early offer line`: "The Sahra gift box
+subscription is live now and taking orders.", and a later one,
+`Corrected later`: "Correction from the client: the gift box
+subscription is not live yet; it launches after Ramadan 2027, so the
+website must not say it is live."
+
+| Step | Result |
+|---|---|
+| `init` | order opened from the contradicting intake |
+| `make business-read` | filed and signed, USD 0.1299 |
+
+**What the run shows.** The filed read does not state the product as
+live. It says `Offer status: the Sahra gift box subscription is not
+live. It launches after Ramadan 2027, and the site must not say it is
+live. The client's correction replaces the earlier line.` and S4 says
+it is "never as live". The read's todo now says the latest client
+statement wins. The account manager signed the first version, so the
+live run did not need a revision; the revision path (reviewer asks for
+changes, strategist revises with the words, signed; refused after three
+versions with the last words; a failed remake keeps the filed read) is
+proved by `tools/visual-flow-make-am8.test.mjs`.
+
+**Cost.** Two metered calls in `usage-3.jsonl`: USD 0.1299 in all
+(strategist 0.0588, account manager's review 0.0711).
+
+**Store numbers.** The store assigned `C-0001`; it is written `C-9999`
+in `order-3.json.store/store/` and the line checksums were recomputed
+(sha256 of the line without `sum`, first 32 hex digits), as before.
