@@ -988,6 +988,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
         }
@@ -1113,6 +1114,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1127,6 +1129,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1139,6 +1142,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1151,6 +1155,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
         },

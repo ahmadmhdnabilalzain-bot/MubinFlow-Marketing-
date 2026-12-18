@@ -1169,5 +1169,12 @@
    "test: am-21 a no-cap order runs its agents with no cost limit"
   ],
   "why": "no cap until the order is finished: the spend rule sets the run limit"
+ },
+ {
+  "id": "4qc",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: confirms the signed brief, form on Contact only"
  }
 ]
