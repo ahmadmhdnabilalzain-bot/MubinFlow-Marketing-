@@ -104,6 +104,21 @@
       "from": "agent",
       "text": "Thank you. I've noted that we won't use the logo from your current site. We'll wait for your official files, so please resend them in a format that opens, ideally SVG. Fonts are ours to choose. Here is the exact list of what we will deliver: 1. Home page with eight product cards (Marketing and Insurance Brokers live; six coming-soon cards with name and \"Coming soon\"); Marketing \"Start\" links to your existing Marketing site. 2. MubinFlow for Insurance Brokers page, with \"Book a demo\" going to Contact with Insurance Brokers preselected. 3. About, Privacy and Terms pages. 4. Contact page with a demo request form and product choice, sending by email to your team's inbox (address set by you in the order account). 5. English and Arabic (Modern Standard Arabic), full right-to-left. 6. Ultra-luxury, minimal design with calm modern motion, using your colours (never pure white) and your official logo once it opens. Fonts are chosen by us. 7. Footer: \"MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\", \"DET Dubai Trader Licence No. 1633275\" and \"© 2026 QuotesDone Technologies\". No TRN. 8. Placeholder page copy and pictures, marked as placeholders for you, plus your two product descriptions and app screenshots. 9. Final preview for your approval. Your team then points mubinflow.ae at the site. Please type Confirmed if this is right.",
       "at": "2026-12-18T06:38:45.161Z"
+    },
+    {
+      "from": "agent",
+      "text": "Here is the exact list of what we will deliver: 1. Home page with eight product cards (Marketing and Insurance Brokers live; six coming-soon cards with name and \"Coming soon\"). Marketing \"Start\" links to your existing Marketing site. 2. MubinFlow for Insurance Brokers page, with \"Book a demo\" going to Contact with Insurance Brokers preselected. 3. About, Privacy and Terms pages. 4. Contact page with a demo request form and product choice, sending by email to your team's inbox (address set by you in the order account). 5. English and Arabic (Modern Standard Arabic), full right-to-left. 6. Ultra-luxury, minimal design with calm modern motion, using your colours (never pure white) and your official logo once it opens. Fonts are chosen by us. 7. Footer: \"MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\", \"DET Dubai Trader Licence No. 1633275\" and \"© 2026 QuotesDone Technologies\". No TRN. 8. Placeholder page copy and pictures, marked as placeholders for you, plus your two product descriptions and app screenshots. 9. Final preview for your approval. Your team then points mubinflow.ae at the site. Your team still needs to resend the logo files in a format that opens, and we need them before the build starts. If this list is right, please type Confirmed.",
+      "at": "2026-12-18T06:40:03.664Z"
+    },
+    {
+      "from": "client",
+      "text": "Almost right, but one change to item 8. We don't want placeholders. We want finished page copy written by your team in English and Arabic, and finished pictures made for us, plus our two product descriptions and real app screenshots. Nothing on the site should be marked as a placeholder at launch. I'll also send the logo files again so they open. After that, please read the list back once more.",
+      "at": "2026-12-18T06:40:03.664Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, understood: finished copy and pictures, with nothing marked as a placeholder. Here is the updated list. 1. Home page with eight product cards (Marketing and Insurance Brokers live; six coming-soon cards with name and \"Coming soon\"). Marketing \"Start\" links to your existing Marketing site. 2. MubinFlow for Insurance Brokers page, with \"Book a demo\" going to Contact with Insurance Brokers preselected. 3. About, Privacy and Terms pages. The Privacy and Terms wording is yours. We do not draft legal terms, so please supply it or tell us to carry over the text from your current site. 4. Contact page with a demo request form and product choice, sending by email to your team's inbox (address set by you in the order account). 5. English and Arabic (Modern Standard Arabic), full right-to-left. 6. Ultra-luxury, minimal design with calm modern motion, using your colours (never pure white) and your official logo once it opens. Fonts are chosen by us. 7. Footer: \"MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\", \"DET Dubai Trader Licence No. 1633275\" and \"© 2026 QuotesDone Technologies\". No TRN. 8. Finished page copy in English and Arabic written by our team, and finished pictures made for you, plus your two product descriptions and your real app screenshots. Nothing marked as a placeholder at launch. 9. Final preview for your approval. Your team then points mubinflow.ae at the site. Please resend the logo files in a format that opens before the build starts. If this list is right, please type Confirmed.",
+      "at": "2026-12-18T06:40:03.664Z"
     }
   ],
   "floor": {
@@ -156,12 +171,12 @@
       "at": "2026-12-18T06:38:45.161Z"
     },
     "licence": {
-      "value": "DET Dubai Trader Licence No. 1633275; footer lines: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.' and '© 2026 QuotesDone Technologies'; no TRN",
-      "at": "2026-12-18T06:38:45.161Z"
+      "value": "DET Dubai Trader Licence No. 1633275; no TRN",
+      "at": "2026-12-18T06:40:03.664Z"
     },
     "maintainer": {
       "value": "Client's own team updates text after launch; no prices on the site",
-      "at": "2026-12-18T06:38:45.161Z"
+      "at": "2026-12-18T06:40:03.664Z"
     }
   },
   "benchmarks": [
@@ -181,17 +196,17 @@
   },
   "deliverables": {
     "list": [
-      "Home page with eight product cards (Marketing and Insurance Brokers live; six coming-soon cards with name and \"Coming soon\"); Marketing \"Start\" links to your existing Marketing site.",
+      "Home page with eight product cards (Marketing and Insurance Brokers live; six coming-soon cards with name and \"Coming soon\"). Marketing \"Start\" links to your existing Marketing site.",
       "MubinFlow for Insurance Brokers page, with \"Book a demo\" going to Contact with Insurance Brokers preselected.",
-      "About, Privacy and Terms pages.",
+      "About, Privacy and Terms pages. The Privacy and Terms wording is yours. We do not draft legal terms, so please supply it or tell us to carry over the text from your current site.",
       "Contact page with a demo request form and product choice, sending by email to your team's inbox (address set by you in the order account).",
       "English and Arabic (Modern Standard Arabic), full right-to-left.",
       "Ultra-luxury, minimal design with calm modern motion, using your colours (never pure white) and your official logo once it opens. Fonts are chosen by us.",
       "Footer: \"MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\", \"DET Dubai Trader Licence No. 1633275\" and \"© 2026 QuotesDone Technologies\". No TRN.",
-      "Placeholder page copy and pictures, marked as placeholders for you, plus your two product descriptions and app screenshots.",
+      "Finished page copy in English and Arabic written by our team, and finished pictures made for you, plus your two product descriptions and your real app screenshots. Nothing marked as a placeholder at launch.",
       "Final preview for your approval. Your team then points mubinflow.ae at the site."
     ],
-    "sha256": "9fc7746d86b5b93187b1564efd66f2b501097e1c14bcb311574c7b063b719a71"
+    "sha256": "4271d8de6b888271cd4ace8045873c7b26e90e6531203926e4ada72e94181dc3"
   },
   "brief": {
     "Business": "MubinFlow, made by QuotesDone Technologies, Dubai. Sector-specific CRM and ERP systems for UAE companies; eight products: Marketing and Insurance Brokers live; six coming soon.",
@@ -200,15 +215,17 @@
     "Contact": "The MubinFlow team, through this order's account.",
     "Conversion goal": "Primary: Marketing card 'Start' to existing Marketing site. Secondary: 'Book a demo' for Insurance Brokers to Contact with product preselected.",
     "Why us": "Marketing and operations in one place, built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost; agency service plus software, one sector at a time.",
-    "Taste": "References lusion.co and obys.agency. Ultra-luxury and minimal, modern motion, calm, never loud; offer clear in seconds.",
-    "Brand": "Existing brand. Client declined the current-site logo; official logo files uploaded but unreadable, client will resend in an openable format (client checks, before build starts). Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. No fixed fonts; we choose.",
-    "Assets": "Client lacks page copy (supplies footer details and two live product descriptions) and photos (app screenshots usable). Placeholders marked.",
+    "Taste": "References lusion.co and obys.agency. Ultra-luxury, minimal, calm modern motion, never loud; offer clear in seconds.",
+    "Brand": "Existing brand. Client declined the current-site logo; official logo files unreadable so far. Client resends in an openable format before build starts (client checks and sends). Colours #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. Fonts chosen by us.",
+    "Assets": "Client lacks page copy (supplies footer details and two live product descriptions) and photos (app screenshots usable). Placeholders marked for the client.",
     "Scope": "Home, Insurance Brokers, About, Contact, Privacy, Terms. Email form only. English and Arabic (MSA), full RTL.",
     "Still to settle": "Brand confirmation and fonts (client), licence/TRN for footer, maintainer after launch, then read-back.",
-    "Launch and domain": "Client owns mubinflow.ae and its team holds the login and points it after approving the final preview. No fixed date. Form inbox set by client in order account.",
-    "Footer and maintenance": "Licence line and company lines as given; no TRN. Client team updates text after launch; no prices on site."
+    "Launch and domain": "Client owns mubinflow.ae; its team holds the login and points it after approving the final preview. No fixed date. Form inbox set in the order account. No password taken.",
+    "Footer and maintenance": "Company lines and DET Dubai Trader Licence No. 1633275 as given; no TRN. Client team updates text after launch; no prices.",
+    "Awaiting": "Client types Confirmed; client resends openable logo files before build starts.",
+    "Assets and copy": "Client lacks page copy and photos. Client wants finished copy (EN/AR) and finished pictures by us, no placeholders at launch, plus its two product descriptions and real app screenshots. Privacy and Terms wording supplied by client; we do not draft legal terms."
   },
-  "briefVersion": 8,
+  "briefVersion": 10,
   "uploads": [
     {
       "name": "mubinflow-wordmark-ink.svg",
@@ -334,7 +351,7 @@
     "fonts": [],
     "tone": [
       {
-        "note": "Ultra-luxury and minimal, modern motion, calm and premium, never loud; never pure white",
+        "note": "Ultra-luxury and minimal, calm, premium, never loud; never pure white",
         "from": "client-upload"
       }
     ],
@@ -414,17 +431,18 @@
     "enough": true,
     "gaps": [],
     "later": [
-      "The \"Still to settle\" line lists licence/TRN and maintainer as open, but the footer and maintenance lines already settle both (licence No. 1633275, no TRN, client team updates text). Tidy the line so it matches.",
-      "Brand confirmation and fonts are open. The brief says we choose the fonts, so record who confirms the brand and by when.",
-      "The logo files were unreadable. The brief says the client checks and resends before build starts, but it gives no date. Add one.",
-      "The survey did not look for a logo (logoFound is unknown). Check the live site's logo use once the resent files open.",
-      "The Arabic copy source is not stated. Say whether placeholder Arabic text is machine-drafted or supplied by the client.",
-      "The two live product descriptions and the app screenshots are promised by the client. Add a delivery date for them."
+      "Resolve the contradiction in Assets: it says placeholders are marked for the client, but the deliverables and Assets and copy say finished copy and pictures with no placeholders at launch. Use the second version.",
+      "Privacy and Terms wording: record who supplies it and by when, or whether the text is carried over from the current site.",
+      "The logo files in uploads show blank summaries, and favicon-32.png is unreadable. Record the date by which the client resends openable files, and who checks them.",
+      "Remove the stale 'licence/TRN for footer' item in Still to settle, since the licence number is already given and there is no TRN.",
+      "Fonts are chosen by us and the brand confirmation is pending. Confirm this on the read-back.",
+      "Say who writes the Arabic copy and who checks it.",
+      "Say whether the two live product descriptions and the app screenshots have been received."
     ],
     "by": "account-manager",
-    "briefVersion": 8,
+    "briefVersion": 10,
     "scenario": "upgrade",
-    "at": "2026-12-18T06:38:45.161Z"
+    "at": "2026-12-18T06:40:03.664Z"
   },
   "ready": true,
   "startedAt": "2026-12-18T06:32:43.373Z"
