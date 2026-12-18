@@ -791,5 +791,7 @@
   { "id": "4ou", "class": "rule", "grade": "missing", "evidence": [],
     "why": "owner: a full breakdown of every video (4ou)" },
   { "id": "4ov", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: the Astra film is a video quality reference (4ov)" }
+    "why": "owner: the Astra film is a video quality reference (4ov)" },
+  { "id": "4ow", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: the Solace film is a second video reference (4ow)" }
 ]

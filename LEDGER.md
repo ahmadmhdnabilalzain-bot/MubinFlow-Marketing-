@@ -7277,3 +7277,9 @@ The owner's words are in
   floor for every video kind (story, ad, video-deliverable), with its
   motion note (4or) as its evidence, so every video we make is judged
   beside it. Unit w-motion-notes.
+- **4ow** (2026-12-18) Owner, on a third film (a 28 s product film,
+  kept in the private repo as
+  lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also
+  good for test with google and as a reference". Fact: it joins the
+  Gemini test set (4or) and the video reference floor under 4ov, with
+  the same note-as-evidence check; 4ov's test covers both films.
