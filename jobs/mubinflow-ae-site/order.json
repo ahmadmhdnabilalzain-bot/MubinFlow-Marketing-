@@ -1,0 +1,84 @@
+{
+  "brand": {
+    "kind": "existing",
+    "logo": {
+      "file": "mubinflow-wordmark-ink.svg",
+      "from": "client-upload"
+    },
+    "colours": [
+      {
+        "hex": "10151C",
+        "from": "client-upload"
+      },
+      {
+        "hex": "232B36",
+        "from": "client-upload"
+      },
+      {
+        "hex": "F4F6F8",
+        "from": "client-upload"
+      },
+      {
+        "hex": "434C59",
+        "from": "client-upload"
+      },
+      {
+        "hex": "5B6471",
+        "from": "client-upload"
+      },
+      {
+        "hex": "AEB7C4",
+        "from": "client-upload"
+      },
+      {
+        "hex": "F7C948",
+        "from": "client-upload"
+      }
+    ],
+    "fonts": [],
+    "tone": [
+      {
+        "note": "Ultra-luxury and minimal, calm and premium, never loud; never pure white",
+        "from": "client-upload"
+      }
+    ],
+    "confirmedByClient": true
+  },
+  "guidelinesOrdered": false,
+  "sector": "software",
+  "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
+  "client": "mubinflow",
+  "signed": [],
+  "orderId": "mubinflow-ae-site",
+  "payments": [],
+  "job": "agency-only",
+  "scenario": "upgrade",
+  "ownSite": true,
+  "orderVersion": 1,
+  "pictures": 0,
+  "intake": {
+    "kind": "chat",
+    "file": "lab/w-site-mubinflow/intake/signed-intake.json"
+  },
+  "benchmarks": [
+    {
+      "id": "b1",
+      "url": "https://lusion.co/",
+      "like": "Real 3D scene and smooth scroll motion; feels engineered, not decorated.",
+      "dir": "clients/mubinflow-ae-site/mubinflow-ae-site/b1"
+    },
+    {
+      "id": "b2",
+      "url": "https://obys.agency/",
+      "like": "Confident type, generous space, motion that guides through the page.",
+      "dir": "clients/mubinflow-ae-site/mubinflow-ae-site/b2"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": true,
+    "logo": false
+  },
+  "records": [],
+  "sent": []
+}
