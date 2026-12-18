@@ -1,0 +1,123 @@
+{
+  "brand": {
+    "kind": "existing",
+    "logo": {
+      "file": "logo.svg",
+      "from": "current-site"
+    },
+    "colours": [
+      {
+        "hex": "C9A227",
+        "from": "current-site"
+      }
+    ],
+    "fonts": [],
+    "tone": [],
+    "confirmedByClient": true
+  },
+  "guidelinesOrdered": false,
+  "sector": "food-drink",
+  "sectorWords": "A family tea room and pastry kitchen in Sharjah that also caters trays.",
+  "client": "sahra-date-kitchen",
+  "signed": [],
+  "orderId": "sahra-site",
+  "payments": [],
+  "job": "client",
+  "scenario": "upgrade",
+  "ownSite": false,
+  "orderVersion": 1,
+  "pictures": 0,
+  "intake": {
+    "kind": "chat",
+    "file": "lab/w-make-facts/intake.json"
+  },
+  "benchmarks": [
+    {
+      "id": "b1",
+      "url": "https://example.com/",
+      "like": "a calm single page",
+      "dir": "clients/sahra-date-kitchen/sahra-site/b1"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": false,
+    "logo": false
+  },
+  "records": [
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-make-facts/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T14:44:42.083+04:00",
+      "finished": "2026-12-18T14:47:37.904+04:00",
+      "costUsd": 0.640839,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-make-facts/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T14:47:38.008+04:00",
+      "finished": "2026-12-18T14:48:02.342+04:00",
+      "costUsd": 0.110113,
+      "orderFileVersion": 1,
+      "verdict": "approved"
+    }
+  ],
+  "sent": [],
+  "names": {
+    "en": "Sahra Date Kitchen",
+    "ar": "مطبخ سحرا للتمر"
+  },
+  "businessRead": {
+    "file": "lab/w-make-facts/docs/business-read.md",
+    "version": 1,
+    "writtenBy": "marketing-strategist",
+    "signedBy": "account-manager",
+    "costUsd": 0.163239
+  },
+  "awaiting": [
+    {
+      "artifact": "client-brief",
+      "version": 2,
+      "since": "2026-12-18T14:48:02.348+04:00",
+      "doc": "lab/w-make-facts/docs/client-brief.json"
+    }
+  ],
+  "remakes": [
+    {
+      "at": "2026-12-18T10:44:39.878Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "lab/w-make-facts/superseded/2026-12-18T10-44-39-878Z-business-read.md"
+    },
+    {
+      "at": "2026-12-18T10:48:02.346Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "lab/w-make-facts/superseded/2026-12-18T10-48-02-346Z-client-brief.doc.json",
+      "records": "lab/w-make-facts/superseded/2026-12-18T10-48-02-346Z-client-brief.records.json"
+    }
+  ]
+}

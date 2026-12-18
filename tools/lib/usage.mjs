@@ -50,12 +50,17 @@ export const lastRefusal = () => refusal;
 /** Runs `fn` with a caller: { job, step, role, root?, dir? }. */
 export const withUsage = (ctx, fn) => store.run(ctx, fn);
 
+/** The keys of `o` that hold a value: a caller that names no job (or
+ * no root) leaves the environment's, it does not blank it. */
+const defined = (o) => Object.fromEntries(Object.entries(o ?? {})
+  .filter(([, v]) => v !== undefined));
+
 /** The caller of a paid call: the environment, then withUsage. */
 export function usageContext() {
   const e = process.env;
   return { job: e.MF_USAGE_JOB, step: e.MF_USAGE_STEP,
     role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT,
-    order: e.MF_USAGE_ORDER, ...store.getStore() };
+    order: e.MF_USAGE_ORDER, ...defined(store.getStore()) };
 }
 
 /** The job folder of a job number under a jobs root, or null. */

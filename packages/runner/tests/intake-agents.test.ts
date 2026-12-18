@@ -68,6 +68,21 @@ describe("the intake agent over the runner", () => {
     expect(seen[0]!.first).toMatch(/"count": 2/);
     expect(seen[0]!.first).toMatch(/"name": "b.psd",\s+"read": false/);
   });
+  it("am-6: a file sent again is listed once, read when any send was",
+    async () => {
+      const seen: SessionRequest[] = [];
+      const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+        limits: LIMITS, session: session(async (r) => {
+          await r.dispatch("reply", { say: "ok" });
+        }, seen) });
+      const ups = [{ name: "f.png", read: false, summary: "x", at: "1" },
+        { name: "f.png", read: true, summary: "a favicon", at: "2" }];
+      await agent({ ...input, state: { ...(state as object),
+        uploads: ups } as never });
+      const first = seen[0]!.first;
+      expect(first.match(/"name": "f.png"/g)).toHaveLength(1);
+      expect(first).toMatch(/"name": "f.png",\s+"read": true/);
+    });
   it("fails loudly with no answer or a wrong shape", async () => {
     const mk = (act: (r: SessionRequest) => Promise<void>) =>
       runnerIntakeAgent({ root: ROOT, model: "m", limits: LIMITS,

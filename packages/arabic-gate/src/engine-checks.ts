@@ -9,6 +9,8 @@ import {
   marketingCheckArabicText, marketingCompareTranscript,
 } from "@payroll/engine/marketing";
 import { marketingArabicRules } from "./rules";
+import { marketingKeptBrandFaults } from "./brand-kept";
+import type { MarketingKeptBrand } from "./brand-kept";
 import type {
   MarketingArabicFinding, MarketingArabicLine,
 } from "./types";
@@ -55,7 +57,7 @@ const BRAND = { numerals: { default: "western" as const }, terms: [],
 
 /** Engine faults of each line (advice does not count). */
 export function marketingEngineFaults(
-  lines: readonly MarketingArabicLine[],
+  lines: readonly MarketingArabicLine[], kept?: MarketingKeptBrand,
 ): MarketingArabicFinding[] {
   const out: MarketingArabicFinding[] = [];
   for (const l of lines) {
@@ -73,7 +75,8 @@ export function marketingEngineFaults(
     }
     out.push(...marketingBilingualFaults(l));
   }
-  return [...out, ...marketingArabicRules(lines)];
+  return [...out, ...marketingArabicRules(lines),
+    ...(kept ? marketingKeptBrandFaults(lines, kept) : [])];
 }
 
 /** After a rewrite: what the writer dropped of the original's

@@ -23,11 +23,17 @@
             "type": "object",
             "properties": {
               "logo": {"type": "string", "minLength": 1, "maxLength": 200},
-              "colours": {
+              "files": {
                 "minItems": 1,
                 "maxItems": 8,
                 "type": "array",
                 "items": {"$ref": "#/$defs/__schema22"}
+              },
+              "colours": {
+                "minItems": 1,
+                "maxItems": 8,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema23"}
               }
             },
             "required": ["logo", "colours"],
@@ -40,12 +46,12 @@
       "pages": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema23"}
+        "items": {"$ref": "#/$defs/__schema24"}
       },
       "checks": {
         "minItems": 2,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "approval": {
         "type": "object",
@@ -519,15 +525,16 @@
       },
       "__schema19": {"type": "string", "minLength": 1, "maxLength": 300},
       "__schema21": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
-      "__schema22": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
-      "__schema23": {
+      "__schema22": {"type": "string", "minLength": 1, "maxLength": 200},
+      "__schema23": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema24": {
         "type": "object",
         "properties": {
-          "page": {"$ref": "#/$defs/__schema24"},
+          "page": {"$ref": "#/$defs/__schema25"},
           "pictures": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema24"}
+            "items": {"$ref": "#/$defs/__schema25"}
           },
           "words": {"type": "string", "const": "live-text"},
           "layout": {"type": "string", "minLength": 1, "maxLength": 300},
@@ -536,11 +543,11 @@
         "required": ["page", "pictures", "words", "layout", "layers"],
         "additionalProperties": false
       },
-      "__schema24": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema25": {
+      "__schema25": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema26": {
         "type": "object",
         "properties": {
-          "page": {"$ref": "#/$defs/__schema24"},
+          "page": {"$ref": "#/$defs/__schema25"},
           "by": {
             "type": "string",
             "enum": ["quality-reviewer", "cro-specialist"]

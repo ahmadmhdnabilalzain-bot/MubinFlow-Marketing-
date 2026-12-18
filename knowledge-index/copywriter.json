@@ -2336,21 +2336,21 @@
   ]},
   {"file":
    "names-and-taglines.md",
-   "hash":"16808252c5",
+   "hash":"63d0e83b07",
    "tags":[
-   "names","arabic","line","reading","spelled","claims","client's",
+   "names","arabic","line","client's","reading","spelled","claims",
    "tested"
   ],"sections":[
    [1,1,"Playbook: names and taglines"],
    [5,2,"Trigger"],
    [13,2,"Studied work"],
    [32,2,"Facts that shape the work"],
-   [46,2,"Steps"],
-   [83,2,"Mistakes"],
-   [92,2,"Methods and UAE check, read 2026-12-14 [S14124]"],
-   [128,2,"Decision rules"],
-   [137,2,"Traps"],
-   [144,2,"Choosing"]
+   [48,2,"Steps"],
+   [85,2,"Mistakes"],
+   [94,2,"Methods and UAE check, read 2026-12-14 [S14124]"],
+   [130,2,"Decision rules"],
+   [139,2,"Traps"],
+   [146,2,"Choosing"]
   ]},
   {"file":
    "paid-ad-copy.md",

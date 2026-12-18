@@ -1,0 +1,48 @@
+$ visual-flow init lab/w-make-facts/order.json --intake lab/w-make-facts/intake.json --job client --client sahra-date-kitchen --order-id sahra-site
+order opened: lab/w-make-facts/order.json
+
+$ visual-flow make lab/w-make-facts/order.json business-read --job-number C-9999-J002 --model claude-sonnet-5-5 --name-en Sahra Date Kitchen --name-ar مطبخ سحرا للتمر
+REFUSED make-read-shape: 0 statements; the council needs 5 (paragraphs starting S1, S2...)
+
+$ visual-flow make lab/w-make-facts/order.json client-brief --job-number C-9999-J002 --model claude-sonnet-5-5
+REFUSED make-no-read: client-brief: no business read; no work
+
+# first attempt: the strategist wrote "**S1.**" in bold, the shape rule refused it (0.0603); second try the same (0.0320, not filed here); then the todo was changed to ask plain S1..S5 and the make was run again:
+
+$ visual-flow make lab/w-make-facts/order.json business-read --job-number C-9999-J002 --model claude-sonnet-5-5 --name-en Sahra Date Kitchen --name-ar مطبخ سحرا للتمر
+RECORDED business-read by marketing-strategist, signed by account-manager (USD 0.0997)
+
+$ visual-flow make lab/w-make-facts/order.json client-brief --job-number C-9999-J002 --model claude-sonnet-5-5
+RECORDED client-brief make by client-onboarding (USD 0.5937)
+RECORDED client-brief sign-off by account-manager (approved) (USD 0.1220)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+
+# SECOND RUN (run2.sh, am-6 and am-7): the favicon sent four times, the read and the brief made, then made again
+
+$ visual-flow init lab/w-make-facts/order.json --intake lab/w-make-facts/intake.json --job client --client sahra-date-kitchen --order-id sahra-site
+old order kept as superseded: /home/user/MubinFlow-Marketing-/lab/w-make-facts/superseded-orders/2026-12-18T10-39-40-480Z-order.json
+order opened: lab/w-make-facts/order.json
+
+$ visual-flow make lab/w-make-facts/order.json business-read --job-number C-9999-J002 --model claude-sonnet-5-5 --name-en Sahra Date Kitchen --name-ar مطبخ سحرا للتمر
+RECORDED business-read by marketing-strategist, signed by account-manager (USD 0.1104)
+
+$ visual-flow make lab/w-make-facts/order.json client-brief --job-number C-9999-J002 --model claude-sonnet-5-5
+RECORDED client-brief make by client-onboarding (USD 0.6960)
+RECORDED client-brief sign-off by account-manager (approved) (USD 0.1353)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+
+# remake: nothing downstream has used the read; the brief is unsigned
+$ visual-flow make lab/w-make-facts/order.json business-read --job-number C-9999-J002 --model claude-sonnet-5-5
+RECORDED business-read by marketing-strategist, signed by account-manager (USD 0.1632)
+
+$ visual-flow make lab/w-make-facts/order.json client-brief --job-number C-9999-J002 --model claude-sonnet-5-5
+RECORDED client-brief make by client-onboarding (USD 0.6408)
+RECORDED client-brief sign-off by account-manager (approved) (USD 0.1101)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+
+$ visual-flow init lab/w-make-facts/order-3.json --intake lab/w-make-facts/intake-3.json --job client --client sahra-date-kitchen --order-id sahra-site
+order opened: lab/w-make-facts/order-3.json
+
+$ visual-flow make lab/w-make-facts/order-3.json business-read --job-number C-9999-J003 --model claude-sonnet-5-5 --name-en Sahra Date Kitchen --name-ar مطبخ سحرا للتمر
+RECORDED business-read by marketing-strategist, signed by account-manager (USD 0.1299)
+

@@ -7,7 +7,8 @@ import {
   marketingArabicChatFaults,
 } from "@payroll/marketing-arabic-gate/chat";
 import {
-  MARKETING_INTAKE_FIELDS, MarketingBrandSource, MarketingSector,
+  MARKETING_INTAKE_FIELDS, MarketingBrandSource, marketingLogoSignProblems,
+  MarketingSector,
   marketingSectorIsNew, type MarketingAssetsMissing,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -158,6 +159,8 @@ function brandOf(st: MarketingIntakeChatState,
   if (!p.success || unsure) return { value: st.brandSource, problems: [
     "brandSource: existing needs the logo, colours and the client's "
     + "confirmation (confirmedByClient true); none is {kind: none}"] };
+  const joined = marketingLogoSignProblems(p.data);
+  if (joined.length > 0) return { value: st.brandSource, problems: joined };
   return { value: p.data, problems: [] as string[] };
 }
 

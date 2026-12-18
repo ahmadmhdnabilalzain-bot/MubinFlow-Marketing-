@@ -1,0 +1,6 @@
+$ (cwd = copy of the real order) MF_USAGE_JOB=INT-mubinflow-ae-site MF_JOBS_ROOT=$COPY/jobs/mubinflow-ae-site node --import tsx tools/visual-flow.mjs council jobs/mubinflow-ae-site/order.json --rehearse --job-number INT-mubinflow-ae-site --run-dir $COPY/run1 --screens lab/w-site-mubinflow/council/screens.json
+
+intake brandSource.logo.file =
+      "file": "mubinflow-wordmark-ink.svg, mubinflow-wordmark-paper.svg, favicon.svg, app-icon-180.png",
+
+REHEARSAL PASSED: the whole flow, every gate and the record step (3 scripted members, USD 0)

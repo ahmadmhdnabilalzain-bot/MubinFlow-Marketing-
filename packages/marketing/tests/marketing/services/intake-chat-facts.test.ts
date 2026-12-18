@@ -4,7 +4,8 @@
 // not ask for.
 import { describe, expect, it } from "vitest";
 import {
-  marketingPlaceholderFaults, marketingUploadFaults,
+  marketingDistinctFiles, marketingPlaceholderFaults, marketingTurnFiles,
+  marketingUploadFaults,
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, chatRig,
@@ -116,3 +117,53 @@ describe("am-2: no placeholders the client did not ask for", () => {
       expect(marketingPlaceholderFaults(list, st as never)).toHaveLength(1);
     });
 });
+
+describe("am-4: a filed document matches the record of the uploads", () => {
+  const SENT = /\b(?:upload(?:ed|s)?|sent|received)\b/i;
+  const files = Array.from({ length: 8 }, (_, i) => ({
+    name: `shot-${i + 1}.png`, read: true }));
+  it("am-4: a count of uploaded screens is judged only in a sentence "
+    + "that says they were sent", () => {
+    expect(marketingUploadFaults("Nine demo screens uploaded.", files, 8,
+      SENT)).toHaveLength(1);
+    expect(marketingUploadFaults("Eight demo screens uploaded.", files, 8,
+      SENT)).toEqual([]);
+    expect(marketingUploadFaults("Plan 3 hero images per page.", files, 8,
+      SENT)).toEqual([]);
+    expect(marketingUploadFaults("Nine screens uploaded.", [], 0, SENT))
+      .toHaveLength(1);
+  });
+});
+
+describe("am-6: a file sent again is one file, read when any send was",
+  () => {
+    const at = "2026-12-18T09:00:00.000Z";
+    const sends = [{ name: "favicon-32.png", read: false, at: "t1" },
+      { name: "a.png", read: true, at: "t1" },
+      { name: "favicon-32.png", read: true, at },
+      { name: "favicon-32.png", read: true, at: "t3" }];
+    it("am-6: the distinct files, read when any send of one was", () => {
+      expect(marketingDistinctFiles(sends)).toEqual([
+        { name: "favicon-32.png", read: true, at },
+        { name: "a.png", read: true, at: "t1" }]);
+    });
+    it("am-6: the files of the turn carry the any-send read status",
+      () => {
+        const st = { turns: [{ from: "client", at,
+          text: "x [the client uploaded favicon-32.png: it]" }],
+        uploads: sends };
+        expect(marketingTurnFiles(st as never)).toEqual([
+          { name: "favicon-32.png", read: true }]);
+      });
+    it("am-6: a count of files is judged on the distinct files, a count "
+      + "of uploads on the sends", () => {
+      const f = marketingDistinctFiles(sends)
+        .map((u) => ({ name: u.name, read: u.read }));
+      const bad = (say: string) => marketingUploadFaults(say, f, 4,
+        undefined, 2);
+      expect(bad("You sent 4 uploads in all.")).toEqual([]);
+      expect(bad("You sent 4 files.")).toHaveLength(1);
+      expect(bad("The 2 files all read.")).toEqual([]);
+      expect(bad("The favicon-32.png is unreadable.")).toHaveLength(1);
+    });
+  });

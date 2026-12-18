@@ -41,5 +41,67 @@
       "ceilingUsd": 0.0169,
       "from": "w-gemini-cache (invented)"
     }
+  },
+  "timing": {
+    "note": [
+      "Per-ask wall-clock and turn limits of the council's Claude seats,",
+      "by phase and model, in one place (read by council-member.ts). They",
+      "are hang guards: a seat that truly hangs is stopped at them. The",
+      "whole council stays held to its five minutes (contract).",
+      "Measured on the paid run of order mubinflow-ae-site (run3,",
+      "members.jsonl): brainstorm Sonnet 11.7 and 19.1 s, Opus 26.1 s;",
+      "draft Sonnet 28.5, 29.3 and 36.5 s (a repair turn). The Opus draft",
+      "made 17 tool calls in 70 s and was stopped by the old turn limit of",
+      "20, reported as 150 seconds: the turns, not the clock, were short.",
+      "A limit is about three times the largest measure; an Opus draft is",
+      "not yet measured to its end, so it is held to 180 s and 60 turns."
+    ],
+    "perPhase": {
+      "brainstorm": {
+        "measuredSeconds": {
+          "sonnet": 19.1,
+          "opus": 26.1
+        },
+        "sonnetSeconds": 60,
+        "opusSeconds": 90,
+        "turns": 30
+      },
+      "draft": {
+        "measuredSeconds": {
+          "sonnet": 36.5,
+          "opus": null
+        },
+        "sonnetSeconds": 120,
+        "opusSeconds": 180,
+        "turns": 60
+      },
+      "review": {
+        "measuredSeconds": {
+          "sonnet": null,
+          "opus": null
+        },
+        "sonnetSeconds": 90,
+        "opusSeconds": 135,
+        "turns": 40
+      },
+      "distinct": {
+        "measuredSeconds": {
+          "sonnet": null,
+          "opus": null
+        },
+        "sonnetSeconds": 60,
+        "opusSeconds": 90,
+        "turns": 40
+      },
+      "bench": {
+        "measuredSeconds": {
+          "sonnet": null,
+          "opus": null
+        },
+        "sonnetSeconds": 60,
+        "opusSeconds": 60,
+        "turns": 1
+      }
+    }
   }
 }

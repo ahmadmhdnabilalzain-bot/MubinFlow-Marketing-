@@ -4,7 +4,8 @@
 // agent. A pure function of the chat's record.
 import { createHash } from "node:crypto";
 import {
-  MarketingSignedIntake, type MarketingIntakeChatState,
+  marketingLogoSignProblems, MarketingSignedIntake,
+  type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
   marketingChatProblems, marketingChatReviewed, marketingChatScenario,
@@ -23,6 +24,7 @@ export function marketingSignIntake(st: MarketingIntakeChatState,
   if (st.status === "open" || st.confirmedAt === undefined) {
     problems.push("the client has not confirmed the intake");
   }
+  problems.push(...marketingLogoSignProblems(st.brandSource));
   const scenario = marketingChatScenario(st);
   if (problems.length > 0 || st.confirmedAt === undefined || !scenario) {
     return { ok: false, problems };

@@ -9,6 +9,24 @@ const HEX = /^[0-9A-F]{6}$/;
 const FROM = ['client-upload', 'current-site'];
 const up = (h) => String(h).replace(/^#/, '').toUpperCase();
 
+/** The files of a kept logo, primary first: one file, a list, or a
+ * legacy string joined by commas or semicolons (the twin of the
+ * contract's `marketingLogoFiles`; am-9). */
+export function logoFiles(file) {
+  const parts = (Array.isArray(file) ? file : [file])
+    .flatMap((f) => String(f ?? '').split(/[,;]/))
+    .map((f) => f.trim()).filter((f) => f.length > 0);
+  return [...new Set(parts)];
+}
+
+/** Whether a draft's logo is a kept one: any kept file, or a list or
+ * joined string made only of kept files. */
+export function logoKept(logo, kept) {
+  const named = logoFiles(logo);
+  const have = logoFiles(kept?.files ?? kept?.logo);
+  return named.length > 0 && named.every((f) => have.includes(f));
+}
+
 /** Why a recorded brand source is not one; [] when it is. */
 export function sourceShapeProblems(src) {
   if (src?.kind === 'none') return [];
@@ -16,7 +34,8 @@ export function sourceShapeProblems(src) {
     return ['brand source: it is not "existing" or "none"'];
   }
   const out = [];
-  if (!src.logo?.file || !FROM.includes(src.logo?.from)) {
+  if (logoFiles(src.logo?.file).length === 0
+    || !FROM.includes(src.logo?.from)) {
     out.push('brand source: the logo has no file or no origin');
   }
   const cols = list(src.colours);
@@ -47,7 +66,9 @@ export function brandConditions(order) {
 export function brandKept(order) {
   const s = order?.brand;
   if (s?.kind === 'existing') {
-    return { logo: s.logo.file, colours: s.colours.map((c) => up(c.hex)) };
+    const files = logoFiles(s.logo.file);
+    return { logo: files[0], files,
+      colours: s.colours.map((c) => up(c.hex)) };
   }
   const l = order?.logoJob;
   if (s?.kind === 'none' && l?.approved === true && l.file) {
@@ -102,7 +123,7 @@ export function conceptBrandProblems(c, kept) {
     out.push(`concept ${c.id}: the brand colour ${h} is not in its `
       + 'palette; an existing brand is kept');
   }
-  if (c.logo !== kept.logo) {
+  if (!logoKept(c.logo, kept)) {
     out.push(c.logo ? `concept ${c.id}: it replaces the logo; an `
       + 'existing brand is kept' : `concept ${c.id}: it does not carry `
       + 'the recorded logo');
@@ -115,7 +136,7 @@ export function designBrandProblems(body, kept) {
   if (!kept) return [];
   const b = body?.brand;
   const out = [];
-  if (b?.logo !== kept.logo) {
+  if (!logoKept(b?.logo, kept)) {
     out.push(b?.logo ? 'website-design: it replaces the logo; an '
       + 'existing brand is kept' : 'website-design: it does not carry '
       + 'the recorded logo');

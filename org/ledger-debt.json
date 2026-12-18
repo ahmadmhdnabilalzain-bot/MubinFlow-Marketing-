@@ -852,11 +852,12 @@
  },
  {
   "id": "4pu",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "brand-name-latin",
-  "plan": "make takes the Latin name; copy refuses transliteration",
+  "plan": "wire the kept-brand copy check into the live Arabic gate",
   "files": [
-   "tools/lib/make-rules.mjs"
+   "packages/arabic-gate/src/brand-kept.ts",
+   "tools/arabic-gate.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"

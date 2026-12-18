@@ -72,6 +72,123 @@
     "The client's own word on its own site; an agent takes it as ",
     "said. No agent fault, so no fix and no test."
    ]
+  },
+  {
+   "id": "am-4",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "what": [
+    "The client brief said 'Nine demo screens uploaded' when eight were ",
+    "sent and read, and called a file unreadable that the record has read."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "tools/lib/make-facts.mjs",
+    "tools/lib/make-text.mjs",
+    "tools/lib/visual-flow-make.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-facts.test.mjs",
+    "name": "am-4: a count that stays wrong is refused, nothing is filed"
+   }
+  },
+  {
+   "id": "am-5",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "marketing-strategist",
+   "what": [
+    "The business read opened with talk of the agent's own tools and ",
+    "session (a tool it could not call)."
+   ],
+   "fix": [
+    "tools/lib/make-meta.mjs",
+    "tools/lib/make-read.mjs",
+    "tools/lib/visual-flow-make.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-facts.test.mjs",
+    "name": "am-5: the business read is checked the same way"
+   }
+  },
+  {
+   "id": "am-6",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "what": [
+    "Called a file unreadable that a later send of it had read (a file ",
+    "sent again is one file, read when any send of it was read)."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "packages/marketing/src/marketing/services/intake-chat.ts",
+    "packages/runner/src/intake-agents.ts",
+    "tools/lib/make-facts.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-am6.test.mjs",
+    "name": "am-6: an unreadable claim on a re-sent file is caught"
+   }
+  },
+  {
+   "id": "am-7",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "marketing-strategist",
+   "what": [
+    "Bolded the statement labels of the business read, which the ",
+    "council needs as plain S1..S5."
+   ],
+   "fix": [
+    "tools/lib/make-read.mjs",
+    "tools/lib/make-rules.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-am6.test.mjs",
+    "name": "am-7: bold statement labels are revised once, then accepted"
+   }
+  },
+  {
+   "id": "am-8",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "marketing-strategist",
+   "what": [
+    "Stated as live a product the client had corrected to not live; ",
+    "the reviewer asked for changes and the read was refused, not ",
+    "revised."
+   ],
+   "fix": [
+    "tools/lib/make-read.mjs",
+    "tools/lib/make-text.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-am8.test.mjs",
+    "name": "am-8: a read the reviewer returns is revised and signed"
+   }
+  },
+  {
+   "id": "am-9",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "what": [
+    "Wrote four logo files as one comma-joined string into the ",
+    "one-file logo field, so the council dropped every draft."
+   ],
+   "fix": [
+    "packages/contract/src/marketing-brand-source.ts",
+    "packages/marketing/src/marketing/services/intake-chat-apply.ts",
+    "packages/marketing/src/marketing/services/intake-chat-sign.ts",
+    "packages/marketing/src/marketing/services/council-prompts.ts",
+    "tools/lib/brand-source.mjs"
+   ],
+   "test": {
+    "file": "tools/brand-source.test.mjs",
+    "name": "am-9: a draft keeps the brand with any kept logo file"
+   }
   }
  ]
 }
