@@ -21,7 +21,8 @@ async function slide(c: Ctx, i: number): Promise<string> {
   const beat = c.spec.beats[Math.min(i, c.spec.beats.length - 1)]!;
   c.ledger.allow("pictures", 0);
   const p = await c.seams.pictures.picture({ prompt: beat.picture,
-    index: i, width: w, height: h }, c.dir);
+    index: i, width: w, height: h,
+    ...(c.fixes.length > 0 ? { fixes: c.fixes } : {}) }, c.dir);
   c.ledger.charge("pictures", p.costAedMicros);
   const got = await probe(p.file);
   c.log.add("pictures", `slide ${i + 1}: ${got.width}x${got.height} from `

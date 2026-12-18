@@ -2,6 +2,7 @@
 import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
+import { marketingVisualKindOf } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
 import { marketingResumePaid } from "./pay-period";
 import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
@@ -9,6 +10,9 @@ import type { MarketingView } from "./orchestrator-facts";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts, MarketingWalk,
 } from "./orchestrator";
+import {
+  marketingBackTodo, marketingJudgeLoop, type MarketingJudgeLoopResult,
+} from "./judge-loop";
 import { marketingLessonTodo } from "./orchestrator-lesson";
 import { marketingTaskId } from "./orchestrator-todo";
 import {
@@ -215,11 +219,54 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   return { step: s, task: o.task, paid: money === "paid" };
 }
 
+/** Whether the step is a maker's on a piece the judge scores. */
+const judgedMake = (s: MarketingStep) => (s.kind === "start"
+  || s.kind === "submit") && s.by !== "person" && s.by !== "client"
+  && marketingVisualKindOf(s.artifact) !== null;
+
+/** A piece the judge did not pass: told to the operator with every
+ * round's verdict, and the task stopped. Never silent (LEDGER 4oi). */
+async function stopPiece(p: Ports, r: MarketingReady, w: MarketingWalk,
+  out: Exclude<MarketingJudgeLoopResult, { status: "pass" }>):
+  Promise<string> {
+  const s = r.step;
+  const why = out.status === "held"
+    ? `the judge sent it back ${out.rounds.length} times: held for the `
+      + "operator" : out.why;
+  const now = await p.clock.now();
+  await marketingSetTask(p.store, r.task.client, r.task.id, "blocked",
+    { reason: "no-progress", at: now.ok ? now.instant
+      : "1970-01-01T00:00:00.000Z", note: why });
+  await tellOnce(p, r.task.client, r.task.id, "judge-held");
+  w.held = [...(w.held ?? []), { artifact: s.artifact,
+    version: s.version, ...(s.key === undefined ? {} : { key: s.key }),
+    why, verdicts: out.rounds.map((x) => x.verdict) }];
+  return out.status;
+}
+
+/** The judge's loop for a maker's piece (LEDGER 4oi): judged, sent
+ * back to the same agent with the reasons quoted, made again, judged
+ * again, to the round limit. Without a judge the flow does not judge. */
+async function judged(p: Ports, d: Deps, r: MarketingReady,
+  w: MarketingWalk, state: string): Promise<string> {
+  if (state !== "done" || d.judge === undefined || !judgedMake(r.step)) {
+    return state;
+  }
+  const { step, task } = r;
+  const out = await marketingJudgeLoop({
+    judge: ({ round }) => d.judge!({ client: task.client, step, round }),
+    remake: async ({ reasons }) => await run(p, d,
+      { ...step, kind: "submit" }, { ...task,
+        todo: marketingBackTodo(step, reasons) }) === "done" });
+  return out.status === "pass" ? state : stopPiece(p, r, w, out);
+}
+
 /** Runs a step made ready, and notes it in the walk with its times. */
 export async function marketingExecuteStep(p: Ports, d: Deps,
   r: MarketingReady, w: MarketingWalk, batch = 1): Promise<string> {
   const from = await p.clock.now();
-  const state = await run(p, d, r.step, r.task);
+  const state = await judged(p, d, r, w,
+    await run(p, d, r.step, r.task));
   if (state === "pending") return state;
   const to = await p.clock.now();
   w.ran.push({ task: r.task.id, step: r.step.kind,

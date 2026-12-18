@@ -6649,9 +6649,11 @@
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "out-of-home",
         "platform-specs",
+        "taste",
         "uae-market",
         "website-guide",
         "zernio"
@@ -6667,6 +6669,7 @@
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "platform-specs",
         "taste",
@@ -6727,6 +6730,7 @@
         "ecommerce",
         "ffmpeg",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "media-generation",
         "motion-design",
@@ -6761,6 +6765,7 @@
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "platform-specs",
         "taste",
@@ -6783,6 +6788,7 @@
         "gemini",
         "higgsfield",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "media-generation",
         "motion-design",
@@ -6814,6 +6820,7 @@
         "ffmpeg",
         "higgsfield",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "media-generation",
         "motion-design",
@@ -6844,6 +6851,7 @@
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "platform-specs",
         "social-listening",
@@ -6864,6 +6872,7 @@
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "out-of-home",
         "platform-specs",
@@ -6886,8 +6895,10 @@
         "ecommerce",
         "elevenlabs",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "platform-specs",
+        "taste",
         "uae-market",
         "website-guide"
       ],
@@ -6923,6 +6934,7 @@
         "gemini",
         "higgsfield",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "media-generation",
         "out-of-home",
@@ -6947,6 +6959,7 @@
         "ecommerce",
         "google-data",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "platform-specs",
         "taste",
@@ -6967,6 +6980,7 @@
         "document-shapes",
         "ecommerce",
         "industry-playbooks",
+        "judge-standards",
         "measurement",
         "platform-specs",
         "taste",
@@ -7439,6 +7453,21 @@
         }
       }
     },
+    "judge-standards": {
+      "id": "judge-standards",
+      "path": "skills/judge-standards",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "marketing-strategist": {
       "id": "marketing-strategist",
       "path": "skills/marketing-strategist",
@@ -7808,6 +7837,13 @@
       "pack": "document-shapes",
       "gap": [
         "a role loads skills/document-shapes, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "judge-standards",
+      "gap": [
+        "a role loads skills/judge-standards, which",
         "org/packs.json does not list: not validated"
       ]
     },

@@ -8,13 +8,22 @@ import { coverShot, type Coverage, type ShotLine }
 import { bestOf, judgeTakes, type Verdict } from "./choose";
 import { ffmpeg } from "./ff";
 import type { Ledger } from "./ledger";
+import { Stop } from "./run";
 import type { Log } from "./log";
 import { measureTake } from "./measure";
 import type { TakeMaker, TakeRequest } from "./types";
 
+/** Most takes asked for one clip before the piece stops (LEDGER 4oi):
+ * the planned takes and the extra ones together. */
+export const TAKES_MAX = 6;
+
 export interface ShotCtx {
   maker: TakeMaker; ledger: Ledger; log: Log; dir: string;
   width: number; height: number; fps: number; rate: number;
+  /** The beat gate's fixes of the make before; empty on the first. */
+  fixes?: readonly string[];
+  /** Most takes for one clip; TAKES_MAX when unset. */
+  maxTakes?: number;
 }
 
 async function oneTake(c: ShotCtx, r: TakeRequest) {
@@ -39,12 +48,19 @@ async function bestClip(c: ShotCtx, shot: ShotLine, cover: Coverage,
   const want = { width: c.width, height: c.height, seconds: cover.clipS };
   const made: Awaited<ReturnType<typeof oneTake>>[] = [];
   const base = { shot, clip, width: c.width, height: c.height,
-    seconds: cover.clipS, fps: c.fps };
+    seconds: cover.clipS, fps: c.fps,
+    ...(c.fixes?.length ? { fixes: c.fixes } : {}) };
+  const most = Math.max(cover.takes, c.maxTakes ?? TAKES_MAX);
   for (let n = 1; n <= cover.takes; n++) {
     made.push(await oneTake(c, { ...base, take: n }));
   }
   let verdicts = judgeTakes(made, want);
   while (!bestOf(verdicts)) {
+    if (made.length >= most) {
+      throw new Stop("takes", `${shot.id} clip ${clip + 1}: none of `
+        + `${made.length} takes passed; no more are asked for`,
+      verdicts.flatMap((v) => v.reasons.map((x) => `take ${v.take}: ${x}`)));
+    }
     c.log.add("takes", `${shot.id} clip ${clip + 1}: none of ${made.length}`
       + " takes passed, asking for one more");
     made.push(await oneTake(c, { ...base, take: made.length + 1 }));

@@ -14,6 +14,9 @@ export type Micros = number;
 export interface TakeRequest {
   shot: ShotLine; clip: number; take: number;
   width: number; height: number; seconds: number; fps: number;
+  /** What the beat gate asked to change in the make before this one
+   * (LEDGER 4oi); empty on the first make. */
+  fixes?: readonly string[];
 }
 export interface Made { file: string; costAedMicros: Micros }
 
@@ -38,7 +41,8 @@ export interface SoundMaker {
 }
 export interface PictureMaker {
   picture(r: { prompt: string; index: number; width: number;
-    height: number }, dir: string): Promise<Made>;
+    height: number; fixes?: readonly string[] }, dir: string):
+    Promise<Made>;
 }
 /** Reads the words in a picture; the live form is the local Tesseract. */
 export interface Ocr {
@@ -93,6 +97,10 @@ export interface Refs {
   /** Blender's Python, when not at the usual place. */
   blenderPython?: string;
   social?: SocialRef;
+  /** Most makes of one piece: the first, then one more for each time
+   * the beat gate refuses and gives fixes (LEDGER 4oi). Default
+   * PIECE_MAKES_MAX. */
+  makes?: number;
 }
 
 export interface LogEntry { at: string; step: string; note: string }

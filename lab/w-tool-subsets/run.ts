@@ -12,7 +12,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marketingOk } from "../../packages/marketing/src/marketing/index";
-import { createRunner, sdkSession } from "../../packages/runner/src";
+import {
+  createRunner, sdkSession, serviceIds,
+} from "../../packages/runner/src";
 import { readAgentFile } from "../../packages/runner/src/definition";
 import { sessionTools } from "../../packages/runner/src/tools";
 import type { ModelSession, RunEvent, RunUsage }
@@ -95,7 +97,9 @@ for (const q of jobs) {
   const events: RunEvent[] = [];
   const turns: Turn[] = [];
   const shown: string[] = [];
-  const runner = createRunner({ root: ROOT, session: counted(sdkSession(
+  const runner = createRunner({ root: ROOT,
+    services: serviceIds(ROOT),
+    session: counted(sdkSession(
     process.env["MARKETING_RUNNER_CLAUDE"]), q.role, turns, shown), clock,
   limits: { maxTurns: 14, maxSeconds: 300, maxCostMicros: LIMIT },
   sink: { event: (e) => { events.push(e); } },

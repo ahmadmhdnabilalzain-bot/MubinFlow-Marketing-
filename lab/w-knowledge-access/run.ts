@@ -9,7 +9,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marketingOk } from "../../packages/marketing/src/marketing/index";
-import { createRunner, sdkSession } from "../../packages/runner/src";
+import {
+  createRunner, sdkSession, serviceIds,
+} from "../../packages/runner/src";
 import type { RunEvent } from "../../packages/runner/src/types";
 import { readAgentFile } from "../../packages/runner/src/definition";
 import { buildFullSystemPrompt } from "../../packages/runner/src/prompt";
@@ -56,7 +58,9 @@ for (const [kind, q] of wanted) {
     continue;
   }
   const events: RunEvent[] = [];
-  const runner = createRunner({ root: ROOT, session: shown(sdkSession(
+  const runner = createRunner({ root: ROOT,
+    services: serviceIds(ROOT),
+    session: shown(sdkSession(
     process.env["MARKETING_RUNNER_CLAUDE"]), q.role), clock,
   limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: limit },
   sink: { event: (e) => { events.push(e); } },

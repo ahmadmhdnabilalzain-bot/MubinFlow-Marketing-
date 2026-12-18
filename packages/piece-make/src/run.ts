@@ -17,6 +17,8 @@ export interface Ctx {
   spec: PieceSpec; sheet: PieceCost; refs: Refs; seams: Seams;
   profile: DeliveryProfile; canvas: Canvas; dir: string;
   ledger: Ledger; log: Log;
+  /** The beat gate's fixes of the make before, for the next make. */
+  fixes: string[];
 }
 
 /** A stop at a stage, with what to change. */
@@ -43,7 +45,7 @@ export function context(spec: PieceSpec, sheet: PieceCost, refs: Refs,
   fs.mkdirSync(dir, { recursive: true });
   return { spec, sheet, refs, seams, profile, dir, log: new Log(),
     canvas: { width: d.w, height: d.h, fps: profile.frameRate?.deliver ?? 30 },
-    ledger: new Ledger(sheet.lines) };
+    ledger: new Ledger(sheet.lines), fixes: [] };
 }
 
 export const sha256 = (f: string) => createHash("sha256")

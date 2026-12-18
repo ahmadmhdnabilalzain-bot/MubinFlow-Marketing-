@@ -814,61 +814,10 @@
  {
   "id": "4og",
   "grade": "partial",
-  "unit": "w-social-templates",
-  "plan": [
-   "Now: tools/lib/picture-fit.mjs asks the Claude seat whether each",
-   "picture shows the business in the copy; floor-social fails on a no;",
-   "a planted dental picture on a tea-house post fails. Then every",
-   "judge (floor-all, effects-beat, app screens) uses it and past",
-   "passes are judged again."
-  ],
+  "unit": "w-void-verdicts",
+  "plan": "picture-fit in effects-beat and the app-screen judge",
   "files": [
    "docs/briefs/w-social-templates.md"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4oi",
-  "grade": "missing",
-  "unit": "w-judge-loop",
-  "plan": [
-   "Live flow: a sent-back piece returns to its maker with the",
-   "verdict's reasons and notes, is judged again, held at the round",
-   "limit. Makers and reviewers get the judge's standards up front."
-  ],
-  "files": [
-   "docs/briefs/w-judge-loop.md"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
-  "id": "4ol",
-  "grade": "partial",
-  "unit": "w-judge-loop",
-  "plan": [
-   "One function builds the judge's and makers' knowledge; a test",
-   "fails if they differ in anything but the Opus seat."
-  ],
-  "files": [
-   "docs/briefs/w-judge-loop.md"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
-  "id": "4on",
-  "grade": "missing",
-  "unit": "w-pack-scope",
-  "plan": [
-   "org/pack-services.json maps packs to services",
-   "runner passes only in-scope packs to PackAccess and Knowledge",
-   "test: website-only job cannot open social packs"
-  ],
-  "files": [
-   "packages/runner/src/runner.ts",
-   "org/pack-services.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
@@ -884,6 +833,123 @@
   "files": [
    "org/verdict-void.json",
    "tools/lib/verdict-void.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4or",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": [
+   "tools/motion-notes.mjs: Gemini Flash notes + measured figures",
+   "judges read the notes, not frames, for motion"
+  ],
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4os",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": [
+   "length floor, 2 s timeline gaps, sections filled",
+   "short notes are redone, never used"
+  ],
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ou",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": [
+   "every section filled or code-confirmed none",
+   "test fails on a missing section"
+  ],
+  "files": [
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ov",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "Astra film in the video reference floor; its note is evidence",
+  "files": [
+   "org/reference-floor.json",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ox",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "remove every frame path to Claude; test fails on frames",
+  "files": [
+   "tools/lib/claude-ask.mjs",
+   "tools/lib/floor-run.mjs",
+   "packages/viewer-av/src/frames.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oy",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "7-part sheet in every note; makers brief video models with it",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "skills/judge-standards"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oz",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "archetype picks the sheet; makers brief with the same sheet",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "docs/standards/video-sheets.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pa",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "allow-list of two video models at every picking site",
+  "files": [
+   "org/video-models.json",
+   "packages/media-gen/src/hf-routing.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pc",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "remove every generation model but Nano Banana 3, Muse, Happy Wan",
+  "files": [
+   "packages/media-gen/src",
+   "tools/lib/usage-prices.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"

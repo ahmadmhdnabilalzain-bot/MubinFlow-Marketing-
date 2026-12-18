@@ -7,6 +7,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
+import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import {
@@ -99,7 +100,7 @@ export async function marketingEnsureTask(store: MarketingStore,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       todo: figures ?? marketingTodoOf(s, openItems(s, v),
-        returned(s, v), lessons?.() ?? ""),
+        returned(s, v), (lessons?.() ?? "") + marketingBriefLine(s, v)),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const w = await tx.create(client, "task", task);
@@ -135,14 +136,17 @@ retries: number, now: string): Promise<Step> {
 export async function marketingSetTask(store: MarketingStore,
   client: string, id: string, state: MarketingTask["state"],
   blocked?: { reason: NonNullable<MarketingTask["blockedReason"]>;
-    at: string }): Promise<MarketingAnswer<object, "store-failed">> {
+    at: string; note?: string }):
+  Promise<MarketingAnswer<object, "store-failed">> {
   const r = await store.transaction(client, async (tx) => {
     const t = await tx.get(client, "task", id);
     if (!t.ok) return marketingRefuse("store-failed", t.message);
     const { blockedReason: _r, blockedAt: _a, ...rest } = t.record;
     const next = blocked === undefined ? { ...rest, state }
       : { ...rest, state, blockedReason: blocked.reason,
-        blockedAt: blocked.at };
+        blockedAt: blocked.at,
+        ...(blocked.note === undefined ? {}
+          : { blockedNote: blocked.note.slice(0, 200) }) };
     const w = await tx.replace(client, "task", next, t.version);
     return w.ok ? marketingOk() : marketingRefuse("store-failed", w.message);
   });
