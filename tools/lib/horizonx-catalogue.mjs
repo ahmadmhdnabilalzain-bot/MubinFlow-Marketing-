@@ -45,11 +45,19 @@ export const urlOf = (r) => {
   return u.startsWith('/') ? `${SITE}${u}` : u;
 };
 
+/** Every .sha256 list a part keeps in lab/w-hx-<part>/ (as entries). */
+export function partEntries(root, part) {
+  const dir = path.join(root, 'lab', `w-hx-${part}`);
+  if (!fs.existsSync(dir)) return null;
+  const names = fs.readdirSync(dir).filter((f) => f.endsWith('.sha256'));
+  if (!names.length) return null;
+  return names.flatMap((n) => parseList(fs.readFileSync(path.join(dir, n),
+    'utf8'), `lab/w-hx-${part}/${n}`));
+}
+
 export function shotsList(root, part) {
-  const f = path.join(root, 'lab', `w-hx-${part}`, 'shots.sha256');
-  if (!fs.existsSync(f)) return null;
-  return new Set(parseList(fs.readFileSync(f, 'utf8'),
-    `lab/w-hx-${part}/shots.sha256`).map((e) => e.path));
+  const e = partEntries(root, part);
+  return e ? new Set(e.map((x) => x.path)) : null;
 }
 
 /** Returns a list of problems; empty means the catalogue holds.

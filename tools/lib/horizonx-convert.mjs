@@ -2,9 +2,7 @@
 // url, name, what, behaviour, controls, exports, licence, price, capture,
 // ours, gap with a unit. Every field they measured is kept: the ones that
 // have no place in the shape go under `measured` unchanged.
-import fs from 'node:fs';
-import path from 'node:path';
-import { parseList } from './references.mjs';
+import { partEntries } from './horizonx-catalogue.mjs';
 
 const SITE = 'https://horizonx.so';
 const flat = (x) => (Array.isArray(x) ? x.join('') : String(x ?? ''));
@@ -24,12 +22,9 @@ const DEFAULT_UNIT = 'w-hx-templates-library';
 
 /** slug -> paths held in a part's own .sha256 list. */
 export function heldBySlug(root, part) {
-  const rel = `lab/w-hx-${part}/shots.sha256`;
-  const f = path.join(root, rel);
   const out = new Map();
-  if (!fs.existsSync(f)) return { out, all: new Set() };
   const all = new Set();
-  for (const e of parseList(fs.readFileSync(f, 'utf8'), rel)) {
+  for (const e of partEntries(root, part) || []) {
     all.add(e.path);
     const m = /\/(?:items|shots)\/(?:items\/)?([^/]+)\//.exec(e.path);
     if (!m) continue;

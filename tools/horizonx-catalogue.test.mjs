@@ -102,12 +102,11 @@ test('d, d2 and d3 count as one part', () => {
   assert.deepEqual(run({ d2: [...parts.d2, dup] }), []);
 });
 
-test('a listed URL that gained a row fails', () => {
-  const row = structuredClone(parts.a[3]);
-  row.url = unassigned[0];
-  const bad = run({ b: [...parts.b, row] });
-  assert.ok(bad.includes(`${unassigned[0]} has a row: drop it from `
-    + 'unassigned'));
+test('a listed URL that has a row fails', () => {
+  const u = urlOf(parts.a[3]);
+  const bad = check({ root: ROOT, map, parts, lists,
+    unassigned: [...unassigned, u] });
+  assert.deepEqual(bad, [`${u} has a row: drop it from unassigned`]);
 });
 
 test('a part file that is missing fails', () => {
