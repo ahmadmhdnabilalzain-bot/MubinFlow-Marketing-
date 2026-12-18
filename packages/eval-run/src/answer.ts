@@ -5,7 +5,7 @@ import path from "node:path";
 import { MarketingTask } from "@payroll/contract";
 import type { MarketingClock } from "@payroll/marketing/marketing";
 import {
-  createRunner, type ModelSession, type RunEvent, type RunLimits,
+  createRunner, serviceIds, type ModelSession, type RunEvent, type RunLimits,
 } from "@payroll/marketing-runner";
 import { recordingHost, type Action } from "./host";
 import type { Scenario } from "./pack";
@@ -84,7 +84,9 @@ export async function answerScenario(a: { root: string; agent: string;
   const events: RunEvent[] = [];
   const over: ModelSession = { run: (r) => a.session.run(a.model
     ? { ...r, model: a.model } : r) };
+  // a scenario is no job: every service
   const runner = createRunner({ root: a.root, session: over, clock,
+    services: serviceIds(a.root),
     limits: a.limits, ids: () => a.id,
     sink: { event: (e) => {
       events.push(e);

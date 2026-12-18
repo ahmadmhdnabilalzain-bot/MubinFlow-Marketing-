@@ -7283,3 +7283,71 @@ The owner's words are in
   good for test with google and as a reference". Fact: it joins the
   Gemini test set (4or) and the video reference floor under 4ov, with
   the same note-as-evidence check; 4ov's test covers both films.
+- **4ox** (2026-12-18) Owner: "since google is used for videos study,
+  make sure sonnet or opus are not wasting tokens by splitting into
+  frames". Rule: no Claude call receives frames cut from a video;
+  Claude reads the Gemini note and the code-measured figures only.
+  One narrow exception, from 4na: a cropped still of each on-screen
+  Arabic caption, so Claude, not Gemini, reads the Arabic words.
+  Every frame path (claude-ask filmFrames, floor-run, viewer-av,
+  ig-study, beat-gate) is removed or routed to notes, and a test
+  fails if any Claude input carries video frames. Unit w-motion-notes.
+- **4oy** (2026-12-18) Owner, on what the Gemini note hands to Opus
+  or Sonnet: first six parts (format and style anchor, colour and
+  lighting, time-coded choreography, camera and lens, typography and
+  assets, synced sound), then "actually this way better even", a
+  seven-part sheet that replaces them: (1) visual anchors: opening
+  frame, end frame, style and texture; (2) canvas and delivery: aspect
+  ratio, safe zones (critical action in the centre 70%), duration and
+  tempo; (3) locked art direction: background, surface and one accent
+  colour as hex, material and lighting physics, environment; (4)
+  second-by-second choreography: hook 0-2 s, core action, settle and
+  lock-up in the last 2 s, with motion physics verbs; (5) virtual
+  camera: rig and move kept apart from object motion, lens and depth;
+  (6) typography: exact on-screen words in quotes, entry and exit,
+  words baked in versus overlay space left; (7) audio: impact cues
+  with timestamps, music bed tempo (BPM) and instruments. Rule: every
+  motion note is written as this sheet, on top of the 4ou sections;
+  figures (aspect, duration, cuts, loudness) stay measured by code;
+  Arabic words stay with Claude (4na). The same sheet is the brief
+  our video makers hand to a video model, so judge and makers share
+  it (4ol). Unit w-motion-notes (notes); maker brief: w-video-brief.
+- **4oz** (2026-12-18) Owner: the 4oy sheet is "for motion graphics.
+  and these could also be used for other types", giving a universal
+  pre-production sheet for live-action, UGC and cinematic video:
+  archetype; continuity anchors (start frame, talent, product,
+  location); subject, wardrobe and performance; cinematography (lens,
+  move, lighting, grade); time-coded action and dialogue (about 2.5
+  words a second at most); audio (voice, foley, room); realism
+  guardrails; a pre-flight checklist. Rule: a note names the archetype
+  and writes the matching sheet (both for a mixed film, by time
+  range); makers brief video models with the same sheet. Text in
+  docs/standards/video-sheets.md. Units w-motion-notes and
+  w-video-brief.
+- **4pa** (2026-12-18) Owner: "the only models for videos that we
+  will use from now on are: the new muse from meta, the new happy wan
+  from ali baba. these are the best in terms of cost to value." Rule:
+  video is made only by Muse Video 2.0 and Happy Wan (not Prime),
+  enforced by an allow-list in code with no fallback; footage costing
+  moves from Seedance (4hi) to the dearer of the two. Unit
+  w-video-models (docs/briefs/w-video-models.md).
+- **4pb** (2026-12-18) Owner, on 4oz and 4pa: the live-action sheet
+  and the two video models are "for ugc / cinematic / live action
+  videos / multi shot narratives"; "for vector ui motion design tools,
+  and customised work with walk throughs and such stuff i believe the
+  code have enough tools yea?" Fact: Muse Video 2.0 and Happy Wan make
+  live-action, UGC, cinematic and multi-shot work; vector and UI
+  motion, walkthroughs and custom motion are made by our code tools
+  (motion-html, mockup-studio, scene-kit, cursor-library, site
+  shaders), briefed with sheet A. Lead's check: motion-html has five
+  templates (logo reveal, kinetic type, lower third, captions, end
+  card) and no UI walkthrough or screen-flow template; that gap goes
+  to unit w-ui-motion.
+- **4pc** (2026-12-18) Owner: "and for images just nano banana 3.
+  anything else in the code remove it". Rule: pictures are made only
+  by Nano Banana 3; every other picture model, and every video model
+  but the two of 4pa, is removed from the code (adapters, routing
+  rows, prices, prompt dialects), not just blocked, and a test fails
+  if a model off the two lists is named in a generation path.
+  Non-generating tools (vector tracing, upscale-free crops, ffmpeg,
+  Blender) stay. Unit w-video-models, widened to w-gen-models.

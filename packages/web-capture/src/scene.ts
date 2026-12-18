@@ -12,6 +12,7 @@ import {
 } from "../../site-look/src/session";
 import { signInWall, WALL_WORDS } from "../../site-look/src/wall";
 import type { Gate } from "./gate";
+import { GPU_ARGS } from "./gpu";
 import { followLang } from "./lang";
 import { LCP_SCRIPT } from "./measures";
 import type { CaptureOptions } from "./types";
@@ -45,6 +46,12 @@ export type Scene = { page: Page; context: BrowserContext; net: Net;
 export type Locked = { browser: Browser; door: Door;
   refused: Map<string, string>; close(): Promise<void> };
 
+/** The flags of the browser: the lock, plus software WebGL in GPU
+ * mode, plus no 3D drawing in a lite try. */
+export const browserArgs = (door: string, o: CaptureOptions): string[] => [
+  ...lock(door), ...(o.gpu ? GPU_ARGS : []),
+  ...(o.lite ? ["--disable-3d-apis"] : [])];
+
 export async function lockedBrowser(o: CaptureOptions): Promise<Locked> {
   const refused = new Map<string, string>();
   const door = await startDoor({ ...(o.allowLocal ? { allowLocal: true }
@@ -54,7 +61,7 @@ export async function lockedBrowser(o: CaptureOptions): Promise<Locked> {
   if (!exe) { await door.close();
     throw new Failed("no Chromium was found on this machine"); }
   const browser = await chromium.launch({ executablePath: exe,
-    args: [...lock(door.address), ...(o.lite ? ["--disable-3d-apis"] : [])],
+    args: browserArgs(door.address, o),
   }).catch(async (e) => { await door.close();
     throw e; });
   return { browser, door, refused, close: async () => { door.stop();

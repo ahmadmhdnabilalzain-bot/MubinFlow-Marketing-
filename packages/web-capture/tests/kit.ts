@@ -174,6 +174,22 @@ const twin = (lang: string, other: string, label: string) =>
 <a href="/${other}">${label}</a> <a href="/a">A</a> <a href="/b">B</a>
 </body></html>`;
 
+/** A WebGL stage that draws its first frame after `?ms=` (a shader
+ * that takes long to compile in software); `loop` keeps drawing every
+ * frame, otherwise it draws once; `none` has no canvas at all. */
+const GL = (ms: number, loop: boolean) => `<!doctype html><html lang="en">
+<head><title>Shader</title>${VP}<style>body{margin:0;background:#111;
+color:#eee}canvas{display:block;width:390px;height:420px}</style></head>
+<body><h1>Glass shader</h1><p>${"Words above a stage. ".repeat(12)}</p>
+<a href="/a">A</a> <a href="/b">B</a> <a href="/c">C</a>
+<canvas id="c" width="390" height="420"></canvas><script>
+const g=document.getElementById("c").getContext("webgl");
+function draw(t){for(let i=0;i<7;i++){g.enable(g.SCISSOR_TEST);
+g.scissor(0,i*60,390,60);g.clearColor((i%3)/2,((i+1)%3)/2,((i+2)%3)/2,1);
+g.clear(g.COLOR_BUFFER_BIT);}
+${loop ? "requestAnimationFrame(draw);" : ""}}
+setTimeout(()=>{draw(0)},${ms});</script></body></html>`;
+
 export type Site = { url: string; seen: string[]; server: Server;
   close(): Promise<void> };
 
@@ -212,6 +228,10 @@ export async function site(): Promise<Site> {
       Buffer.concat([PNG, Buffer.alloc(70e6)]));
     if (u === "/big.mp4") return send("video/mp4", Buffer.alloc(3e6));
     if (u === "/purple") return send("text/html", PURPLE);
+    if (u === "/gl-slow") return send("text/html", GL(15000, true));
+    if (u === "/gl-fast") return send("text/html", GL(300, true));
+    if (u === "/gl-once") return send("text/html", GL(2500, false));
+    if (u === "/gl-never") return send("text/html", GL(900000, true));
     if (u === "/loader") return send("text/html", LOADER);
     if (u === "/inner") return send("text/html", INNER);
     if (u === "/late") return send("text/html", LATE);

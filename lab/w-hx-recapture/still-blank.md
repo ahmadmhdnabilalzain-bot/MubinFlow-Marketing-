@@ -1,0 +1,246 @@
+# Still blank or spinner after the GPU recapture
+
+235 pictures. Reasons (from the recapture log, canvas probe):
+
+- drawn-small: 79
+- no-canvas: 156
+
+Per part: {"d": {"drawn-small": 43, "no-canvas": 52}, "d2": {"drawn-small": 20, "no-canvas": 49}, "d3": {"drawn-small": 16, "no-canvas": 55}}
+
+## List
+
+- d shaders/azure-lilac-vortex phone spinner: canvas drew (varied 0.35) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/cerulean-cobalt-vermilion phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/cobalt-seafoam-silk phone spinner: canvas drew (varied 0.32) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/copper-cyan-filaments desktop spinner: canvas drew (varied 0.27) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/glacial-vertical-cascade phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/indigo-peach-contours phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/lilac-azure-sky desktop spinner: canvas drew (varied 0.27) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/pelagic-cyan-silk phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/solar-diagonal-beam phone spinner: canvas drew (varied 0.35) but the stage reads flat; page content sits outside the stage box or is small
+- d shaders/voronoi-cellular-membrane phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/amber-oil phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/astral-dust phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/bit-plate phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d textures/black-ice phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/blueprint phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d textures/chroma-shift phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/chrome-scales-default-look desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/chrome-scales-default-look phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d textures/contour-type-default-look desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/contour-type-default-look phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d textures/cyanotype-grain phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/drift-lines-default-look desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/drift-lines-default-look phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/echo-blur phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/film-grain-effect phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/gilded-weave phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/ivory-melt phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/jumbotron desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/letterpress phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/liquid-code phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/liquid-glass-strips phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/numeral-field desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/numeral-field phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/opaline-echo desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/opaline-echo phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/pixel-art-converter desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/pixel-art-converter phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/pixel-sort phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/pool-light-default-look desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/prism-strands desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/prism-strands phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/silver-hound desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/silver-hound phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/spectral-split-default-look desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/stardust-rim phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/xerox phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d textures/zero-bloom phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d tools/beacon-tabs phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/diagonal-fill-checkbox desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/diagonal-fill-checkbox phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/firework-todo-checkbox desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/firework-todo-checkbox phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/glass-exit-carousel phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/horizon-loader desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-apple-breathe desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-apple-breathe phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-bobbing-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-bobbing-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-breathing-glow desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-breathing-glow phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-comet-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-comet-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-dots-ring desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-dots-ring phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-dynamic-island desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-dynamic-island phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-fluid-dot-orbit desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-fluid-dot-orbit phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-haptic-ring desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-haptic-ring phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-liquid-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-liquid-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-orbiting-circles desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-orbiting-circles phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-pulse-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-pulse-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-ripple-effect desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-ripple-effect phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-square-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-square-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-symmetric-wave desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-symmetric-wave phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-twin-orbit desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/loader-twin-orbit phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/neumorphic-led-switch desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/neumorphic-led-switch phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/orb-composing desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/orb-composing phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/orb-listening desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/orb-listening phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/orb-solving desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/orb-solving phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/planetrise phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/type-reveal desktop blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d tools/type-reveal phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 shaders/borealis-slate-silk phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d2 shaders/crimson-amaranth-vortex phone spinner: canvas drew (varied 0.35) but the stage reads flat; page content sits outside the stage box or is small
+- d2 shaders/double-slit-wave-tank phone spinner: canvas drew (varied 0.20) but the stage reads flat; page content sits outside the stage box or is small
+- d2 shaders/molten-amber-silk phone spinner: canvas drew (varied 0.33) but the stage reads flat; page content sits outside the stage box or is small
+- d2 shaders/silkscreen-duotone-mesh phone spinner: canvas drew (varied 0.35) but the stage reads flat; page content sits outside the stage box or is small
+- d2 shaders/steel-storm-slash desktop spinner: canvas drew (varied 0.26) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/chrome-scales-default-look phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 textures/contour-type-default-look desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/contour-type-default-look phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 textures/film-grain-effect phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/liquid-glass-strips phone spinner: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/numeral-field desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/numeral-field phone spinner: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/pixel-sort phone spinner: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/prism-strands desktop spinner: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/prism-strands phone spinner: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/satin-dots desktop spinner: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/silver-hound desktop spinner: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/silver-hound phone spinner: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d2 textures/xerox phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d2 tools/cursor-grid desktop blank: canvas drew (varied 0.02) but the stage reads flat; page content sits outside the stage box or is small
+- d2 tools/cursor-grid phone blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d2 tools/entrance-sweep desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/glass-ak47-bloom phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-apple-scale-pulse desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-apple-scale-pulse phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-bouncing-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-bouncing-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-clock-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-clock-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-cross-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-cross-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-dual-arc desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-dual-arc phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-fade-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-fade-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-grid-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-grid-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-line-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-line-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-morph-dot-ring desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-morph-dot-ring phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-origami-shape desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-origami-shape phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-pulse-dot desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-pulse-dot phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-ring-sweep desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-ring-sweep phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-spring-dot-matrix desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-spring-dot-matrix phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-swirling-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-swirling-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-triple-dot-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-triple-dot-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-wave-physics-loader desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/loader-wave-physics-loader phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/orb-breathing desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/orb-breathing phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/orb-shaping desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/orb-shaping phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/orb-working desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/orb-working phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/prism-checkbox desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/prism-checkbox phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/task-checkbox desktop blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/task-checkbox phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/trail-innerscape phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/word-carousel-loader desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d2 tools/word-carousel-loader phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 shaders/concentric-fresnel-lens phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d3 shaders/lensed-einstein-lens phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d3 shaders/luminous-azure-flare phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d3 shaders/molten-bronze-swell phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d3 shaders/molten-rose-wave phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d3 shaders/periwinkle-sapphire-mist phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d3 shaders/veridian-strait-opal phone spinner: canvas drew (varied 0.36) but the stage reads flat; page content sits outside the stage box or is small
+- d3 shaders/violet-rosewater-arch phone spinner: canvas drew (varied 0.35) but the stage reads flat; page content sits outside the stage box or is small
+- d3 textures/amber-oil phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d3 textures/echo-blur desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d3 textures/liquid-code phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d3 textures/pixel-art-converter desktop blank: canvas drew (varied 0.04) but the stage reads flat; page content sits outside the stage box or is small
+- d3 textures/pixel-art-converter phone blank: canvas drew (varied 0.24) but the stage reads flat; page content sits outside the stage box or is small
+- d3 tools/bounce-tooltip desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/bounce-tooltip phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/cross-morph-checkbox desktop blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/cross-morph-checkbox phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/glyph-trail desktop spinner: canvas drew (varied 0.03) but the stage reads flat; page content sits outside the stage box or is small
+- d3 tools/glyph-trail phone blank: canvas drew (varied 0.02) but the stage reads flat; page content sits outside the stage box or is small
+- d3 tools/halo-button desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/halo-button phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-apple-pulse-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-apple-pulse-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-bounce-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-bounce-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-classic-spinner desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-classic-spinner phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-concentric-ring desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-concentric-ring phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-drop-dot desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-drop-dot phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-face-id-scan desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-face-id-scan phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-gears desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-gears phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-intersecting-rings desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-intersecting-rings phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-magnetic-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-magnetic-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-orbiting-dot desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-orbiting-dot phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-pulsating-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-pulsating-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-radar-sweep desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-radar-sweep phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-smooth-dot-shift desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-smooth-dot-shift phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-swapping-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-swapping-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-trailing-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-trailing-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-wave-dots desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/loader-wave-dots phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/neon-edge-button desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/neon-edge-button phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/orb-connecting desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/orb-connecting phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/orb-searching desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/orb-searching phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/orb-weaving desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/orb-weaving phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/relief-button desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/relief-button phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/save-slide-button desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/save-slide-button phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/tide-orb desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/tide-orb phone spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/trail-flow-follow phone blank: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/trail-perspective desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/trail-velocity desktop spinner: no WebGL canvas on the page; the small element is the component (a loader or similar)
+- d3 tools/wave-arcs desktop blank: canvas drew (varied 0.10) but the stage reads flat; page content sits outside the stage box or is small

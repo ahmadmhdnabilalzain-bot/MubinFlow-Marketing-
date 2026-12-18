@@ -13,6 +13,7 @@ import {
 import { Budget } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
+import { packsInScope } from "./pack-scope";
 import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
 import { asData, buildSystemPrompt } from "./prompt";
@@ -45,6 +46,11 @@ export type RunnerConfig = {
   /** The jobs folder of the usage gateway (LEDGER 4la): every paid
    * call a run makes is metered under the task's job and step. */
   jobsRoot?: string;
+  /** The services of the job (`org/services.json` ids), or a lookup
+   * of them for a task: the agent opens only the packs that serve them
+   * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
+  services?: readonly string[]
+    | ((t: MarketingTask) => Promise<readonly string[]>);
 };
 
 const sharedBlock = (text?: string): string => text
@@ -115,6 +121,16 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
       try { agent = readAgentFile(cfg.root, t.agent); } catch {
         return marketingRefuse("unavailable", "the agent's file cannot "
           + "be read");
+      }
+      try {
+        const services = typeof cfg.services === "function"
+          ? await cfg.services(t) : cfg.services ?? [];
+        agent = { ...agent, packs: packsInScope(cfg.root, agent.id,
+          agent.packs, services) };
+      } catch (e) {
+        return marketingRefuse("unavailable", "the job's services do not "
+          + `give the agent its packs: ${e instanceof Error ? e.message
+            : "failed"}`);
       }
       return marketingOk({ run: await one(cfg, stamp, agent, t, tools) });
     },

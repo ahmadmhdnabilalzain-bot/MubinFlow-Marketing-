@@ -98,7 +98,7 @@ test('4oq: real hold file lists the rules it needs', () => {
   const real = JSON.parse(fs.readFileSync(path.join(here, '..', 'org',
     'judging-hold.json'), 'utf8'));
   assert.deepEqual(real.needs, ['4og', '4oh', '4oi', '4ol', '4on',
-    '4op', '4oq', '4or', '4os', '4ou', '4ov']);
+    '4op', '4oq', '4or', '4os', '4ou', '4ov', '4ox', '4oy', '4oz']);
 });
 
 test('4oq: held:false with an unproven need stays held, names it', () =>
