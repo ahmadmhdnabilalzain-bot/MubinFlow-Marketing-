@@ -19,6 +19,9 @@ import {
   marketingPicturesOf,
   type MarketingPictures,
 } from "./marketing-floor-aspects";
+import {
+  MarketingCdVerdict, marketingCdGateProblems,
+} from "./marketing-cd-verdict";
 import floor from "../../../org/reference-floor.json";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
@@ -135,6 +138,9 @@ const shape = {
   ours: z.number(), floor: z.number() })),
   skipped: z.array(z.enum(MARKETING_FLOOR_CRITERIA)),
   notes: z.array(text(1, 300)).max(12),
+  /** The creative director's rubric (LEDGER 4oh): required of a pass
+   * for the kinds it covers, from MARKETING_CD_FROM. */
+  cd: MarketingCdVerdict.optional(),
   outcome: z.enum(["pass", "fail"]),
   at: Timestamp,
 };
@@ -188,10 +194,11 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
   out.push(...live);
   const pass = c.falls.length === 0 && af.length === 0
     && v.notSeen.length === 0 && v.references.length > 0
-    && v.liveGaps.length === 0 && live.length === 0;
+    && v.liveGaps.length === 0 && live.length === 0
+    && marketingCdGateProblems(v).length === 0;
   if (v.outcome !== (pass ? "pass" : "fail")) out.push("the outcome does "
-    + "not follow from the falls, the references not seen and the count "
-    + "of references judged");
+    + "not follow from the falls, the references not seen, the count "
+    + "of references judged and the creative-director rubric");
   if (c.skipped.length === MARKETING_FLOOR_CRITERIA.length) {
     out.push("ours was not judged on any point");
   }
@@ -253,7 +260,8 @@ unreachable?: readonly string[]): string[] {
 }
 
 type Row = Pick<Shape, "kind" | "subject" | "version" | "outcome"
-  | "references" | "notSeen" | "ours" | "aspects">;
+  | "references" | "notSeen" | "ours" | "aspects"> & { at?: string;
+  cd?: { pass: boolean } | undefined };
 
 /** Why a piece may not be shown or delivered: no verdict that passed
  * for this kind, subject and version beside every reference that has
@@ -265,7 +273,8 @@ export function marketingVisualShownProblems(verdicts: Row[],
   const name = `${want.kind} ${want.subject} ${want.version}`;
   const own = verdicts.filter((v) => v.kind === want.kind
     && v.subject === want.subject && v.version === want.version
-    && v.outcome === "pass");
+    && v.outcome === "pass" && marketingCdGateProblems({ kind: v.kind,
+      at: v.at ?? "", cd: v.cd }).length === 0);
   if (own.length === 0) return [`floor of the whole list: ${name} has no `
     + `passing verdict; it is not ${at}`];
   const gaps = own.map((v) => marketingVisualCoverageProblems(v, evidence,

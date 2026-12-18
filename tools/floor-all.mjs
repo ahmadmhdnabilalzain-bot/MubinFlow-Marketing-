@@ -13,6 +13,12 @@
 // (recording and lab figures), --probe a visual-probe.mjs folder (hover,
 // focus, menu, the phone at 390 and 360), --film the rendered mp4 of a
 // story or an ad. Without them each of those is a gap and fails.
+// The creative director's rubric (LEDGER 4oh, tools/cd-judge.mjs) is
+// asked of every kind it covers: --brief brief.json, --lang en|ar, and
+// the piece's words from --piece piece.json (a page's from --capture).
+// Every kind with pictures and copy also needs --business and --copy,
+// so that each picture is checked to show the business (LEDGER 4og);
+// a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,18 +31,27 @@ import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
 import {
   evidenceNow, pictureVersion, referencesOf,
 } from './lib/visual-floor.mjs';
+import { judgeCd, pieceFromCapture, readBrief, readPiece }
+  from './lib/cd-judge.mjs';
+import { misfits, pictureFit } from './lib/picture-fit.mjs';
+import rubric from '../org/cd-rubric.json' with { type: 'json' };
 
+const CD_KINDS = Object.keys(rubric.kinds);
+const FIT_KINDS = CD_KINDS.filter((k) => !['effect', 'app-screen']
+  .includes(k));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
-  '--capture', '--probe', '--film'];
+  '--capture', '--probe', '--film', '--piece', '--brief', '--lang',
+  '--business'];
+const LOOSE = ['--ours', '--copy'];
 
 export function parseArgs(argv) {
-  const a = { ours: [] };
+  const a = { ours: [], copy: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k === '--ours') {
+    if (LOOSE.includes(k)) {
       while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) {
-        a.ours.push(argv[++i]);
+        a[k.slice(2)].push(argv[++i]);
       }
     } else if (FLAGS.includes(k)) a[k.slice(2)] = argv[++i];
     else throw new Error(`unknown argument ${k}`);
@@ -45,6 +60,17 @@ export function parseArgs(argv) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   if (a.ours.length === 0) throw new Error('--ours names the pictures');
+  a.lang ??= 'en';
+  if (!['en', 'ar'].includes(a.lang)) throw new Error('--lang is en or ar');
+  const covered = CD_KINDS.includes(a.kind);
+  if (covered && !a.brief) throw new Error('--brief is required: the '
+    + `creative director's rubric covers a ${a.kind}`);
+  if (covered && !a.piece && !a.capture) {
+    throw new Error('--piece (or --capture) gives the words of the piece');
+  }
+  if (FIT_KINDS.includes(a.kind) && (!a.business || a.copy.length === 0)) {
+    throw new Error(`--business and --copy are required for a ${a.kind}`);
+  }
   if (referencesOf(a.kind).length === 0) {
     throw new Error(`no reference judges a ${a.kind}`);
   }
@@ -73,6 +99,23 @@ export function picturesOf(kind, evidence, base = root) {
   return { pictures: out, evidence: seen };
 }
 
+/** Picture fit (LEDGER 4og) and the rubric (4oh) of the kinds that
+ * need them: { fit, cd }; cd is undefined for a kind it does not cover. */
+async function rubricStep(a, seat, judge) {
+  if (!CD_KINDS.includes(a.kind)) return { fit: [], cd: undefined };
+  const fit = FIT_KINDS.includes(a.kind) ? await pictureFit({
+    business: a.business, copy: a.copy[0], copies: a.copy, files: a.ours,
+    ask: async (task, f) => (await judge({ task, files: [file(f)] })).text,
+  }) : [];
+  if (misfits(fit).length > 0) return { fit, cd: undefined };
+  const piece = a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
+    path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece);
+  const cd = await judgeCd({ kind: a.kind, lang: a.lang, judge: seat,
+    piece, brief: readBrief(a.brief), files: a.ours.map(file),
+    ask: (task, files) => judge({ task, files }) });
+  return { fit, cd };
+}
+
 export async function main(argv) {
   const a = parseArgs(argv);
   const ev = evidenceNow();
@@ -97,6 +140,17 @@ export async function main(argv) {
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat);
+  const { fit, cd } = await rubricStep(a, seat, judge);
+  if (misfits(fit).length > 0) {
+    fs.writeFileSync(a.out, JSON.stringify({ job: a.job,
+      subject: a.subject, judge: seat, outcome: 'fail', reason: 'a '
+      + 'picture does not show the business', fit }, null, 2) + '\n');
+    console.log(`floor ${a.kind} ${a.subject}: FAIL, a picture does not `
+      + `show ${a.business}`);
+    for (const x of misfits(fit)) console.log(`  ${x}`);
+    process.exitCode = 3;
+    return;
+  }
   const live = await gatherLive({ ids: Object.keys(pictures), m, root,
     refDir: refsDir(), ours: { capture: a.capture, probe: a.probe,
       film: a.film },
@@ -106,7 +160,7 @@ export async function main(argv) {
     new Date().toISOString(), shuffle: shuffler(a.seed === undefined
       ? undefined : Number(a.seed)) }, { kind: a.kind, subject: a.subject,
     version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
-    evidence, live });
+    evidence, live, ...(cd ? { cd } : {}) });
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
@@ -116,6 +170,8 @@ export async function main(argv) {
   for (const f of v.falls) console.log(`  falls short: ${f.criterion} `
     + `${f.ours} < ${f.floor}`);
   for (const g of v.liveGaps) console.log(`  not judged: ${g}`);
+  if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
+    : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
   if (v.outcome !== 'pass') process.exitCode = 3;
 }

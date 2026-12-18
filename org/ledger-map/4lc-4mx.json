@@ -727,9 +727,15 @@
   {
     "id": "4oh",
     "class": "rule",
-    "grade": "partial",
-    "evidence": [],
-    "why": "owner: the judge covers every creative-director aspect (4oh)"
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-cd.test.ts",
+      "packages/contract/tests/marketing-floor-all.test.ts",
+      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+      "tools/cd-judge.test.mjs",
+      "tools/visual-floor.test.mjs",
+      "tools/reference-consumers.test.mjs"
+    ]
   },
   {
     "id": "4oi",
