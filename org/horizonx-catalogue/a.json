@@ -215121,10 +215121,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -215273,10 +215279,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -215449,10 +215461,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -215766,10 +215784,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -215884,10 +215908,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -215923,10 +215954,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -216018,10 +216055,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -216066,10 +216109,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -216339,10 +216388,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -219441,10 +219497,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -219554,10 +219616,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -219803,10 +219871,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -219882,10 +219956,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220016,10 +220096,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220112,10 +220198,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220151,10 +220243,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220308,10 +220406,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220365,10 +220469,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220405,10 +220515,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220597,10 +220713,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220636,10 +220758,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220693,10 +220821,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220845,10 +220979,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220902,10 +221042,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220941,10 +221087,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -220981,10 +221133,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -221254,10 +221412,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -221349,10 +221513,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -221854,10 +222024,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -221893,10 +222070,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -221932,10 +222116,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -221971,10 +222162,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222010,10 +222208,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222049,10 +222254,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222088,10 +222300,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222127,10 +222346,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222166,10 +222392,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222205,10 +222438,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222244,10 +222484,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222283,10 +222530,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222322,10 +222576,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222361,10 +222622,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222400,10 +222668,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222787,10 +223062,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -222875,10 +223156,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -223044,10 +223331,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -223084,10 +223377,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -223163,10 +223462,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -223590,10 +223895,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -224315,10 +224626,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -224489,10 +224806,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -224568,10 +224891,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -224625,10 +224954,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -224899,10 +225234,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -224938,10 +225279,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -224978,10 +225325,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -225152,10 +225505,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -225229,10 +225588,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -225364,10 +225730,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -226717,10 +227089,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -227359,10 +227737,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -227549,10 +227933,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -227667,10 +228057,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -228978,10 +229374,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -229096,10 +229498,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -229231,10 +229639,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -230314,10 +230728,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -231012,10 +231432,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -231051,10 +231477,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -231147,10 +231579,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -231187,10 +231625,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -231322,10 +231766,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -232051,10 +232501,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -232129,10 +232585,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -232381,10 +232844,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -232437,10 +232906,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -232988,10 +233463,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -233317,10 +233798,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -233431,10 +233918,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -233666,10 +234159,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -234010,10 +234509,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -234067,10 +234572,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -234221,10 +234732,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -234552,10 +235070,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -234592,10 +235116,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -234631,10 +235161,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -235239,10 +235775,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -235589,10 +236132,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -235628,10 +236177,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -235668,10 +236223,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -235746,10 +236307,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -236213,10 +236780,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -236270,10 +236843,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -236497,10 +237076,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -236574,10 +237159,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -236613,10 +237204,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -236653,10 +237251,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -236693,10 +237297,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -237522,10 +238132,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -237579,10 +238195,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -237619,10 +238241,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -237659,10 +238287,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -237776,10 +238410,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -237816,10 +238456,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -238330,10 +238976,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -238660,10 +239312,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -238749,10 +239407,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239018,10 +239682,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239075,10 +239745,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239267,10 +239943,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239618,10 +240300,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239657,10 +240345,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239713,10 +240407,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239840,10 +240540,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -239995,10 +240702,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -240190,10 +240903,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -242199,10 +242918,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -242334,10 +243060,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -242724,10 +243456,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -242898,10 +243636,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -243061,10 +243805,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -243100,10 +243850,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -243796,10 +244552,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -243892,10 +244654,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -243932,10 +244700,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -243989,10 +244763,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244046,10 +244826,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244181,10 +244967,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244220,10 +245012,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244298,10 +245096,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244376,10 +245180,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244433,10 +245243,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244590,10 +245406,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244630,10 +245452,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244764,10 +245592,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244859,10 +245693,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244898,10 +245738,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -244938,10 +245785,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -245034,10 +245887,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -245147,10 +246006,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -245204,10 +246069,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -245774,10 +246645,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -245852,10 +246729,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -246203,10 +247087,16 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -246457,10 +247347,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -246496,10 +247392,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -246613,10 +247516,16 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  },
  {
@@ -246670,10 +247579,16 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "built in packages/page-templates (38 originals, EN+AR); not",
+   "judged against its capture yet: next change is a floor-all run",
+   "with the reference pulled; then a verdict file moves this row"
   ]
  }
 ]
