@@ -83,3 +83,21 @@ rule: two renders match frame for frame (a random ripple)
   with fault: exit 1 (FAILED as it must)
     tests/walkthrough.render.test.ts > a six-second walkthrough in each format > two renders match frame for frame
   fault removed: exit 0 (passes)
+
+-- added with the 4pk follow-up and the determinism fix (2026-12-18) --
+rule: 4pk: a spec that copies a reference note is refused
+  file: src/walkthrough/compile.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.notes.test.ts > a spec that copies a reference note is refused (4pk) > refuses a choreography brief that copies a note
+    tests/walkthrough.notes.test.ts > a spec that copies a reference note is refused (4pk) > refuses copied art direction
+  fault removed: exit 0 (passes)
+rule: 4pk: the client's own film is exempt
+  file: src/walkthrough/notes.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.notes.test.ts > a spec that copies a reference note is refused (4pk) > lets a client's own film's note through
+  fault removed: exit 0 (passes)
+rule: two renders match frame for frame (a random ripple)
+  file: src/templates/cursor-layer.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.render.test.ts > a six-second walkthrough in each format > two renders match frame for frame
+  fault removed: exit 0 (passes)

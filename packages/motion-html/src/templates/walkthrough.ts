@@ -6,6 +6,7 @@ import { anim, fadeOut, type Anim } from "../runtime";
 import { esc, formats, type BrandTokens, type Format } from "../tokens";
 import { compileWalkthrough } from "../walkthrough/compile";
 import { imageSize } from "../walkthrough/image-size";
+import type { NoteCheck } from "../walkthrough/notes";
 import type { Plan, Size } from "../walkthrough/plan";
 import type { WalkthroughInput } from "../walkthrough/spec";
 import { calloutLayer } from "./callouts";
@@ -67,17 +68,18 @@ function words(p: Plan): { html: string; anims: Anim[] } {
 /** Plan a walkthrough from a spec and the brand; the spec is checked
  * against every rule of sheet A and refused when it breaks one. */
 export function walkthroughPlan(t: BrandTokens,
-  input: WalkthroughInput, sizes?: Map<string, Size>): Plan {
+  input: WalkthroughInput, sizes?: Map<string, Size>,
+  notes?: NoteCheck): Plan {
   const spec = input as { screens?: { id: string; file: string }[] };
   const found = sizes ?? new Map((spec.screens ?? []).map((s) =>
     [s.id, imageSize(s.file)] as const));
   return compileWalkthrough(input, found, { ground: t.colours.ground,
-    accent: t.colours.accent });
+    accent: t.colours.accent }, notes);
 }
 
 export function walkthrough(t: BrandTokens, input: WalkthroughInput,
-  sizes?: Map<string, Size>): WalkthroughPiece {
-  const p = walkthroughPlan(t, input, sizes);
+  sizes?: Map<string, Size>, notes?: NoteCheck): WalkthroughPiece {
+  const p = walkthroughPlan(t, input, sizes, notes);
   const parts = [deviceFrame(p), screenFlow(p), calloutLayer(p),
     cursorLayer(p, t.colours.ink)];
   const w = words(p);

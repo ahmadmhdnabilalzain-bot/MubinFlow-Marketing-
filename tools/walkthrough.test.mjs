@@ -51,7 +51,7 @@ test('--check refuses a spec that misses a part, naming it', () => {
     /usage: walkthrough/);
 });
 
-function fixture() {
+function fixture(edit = (x) => x) {
   const dir = mkdtempSync(path.join(tmpdir(), 'wt-ok-'));
   const png = (n) => {
     const f = path.join(dir, `${n}.png`);
@@ -83,7 +83,7 @@ function fixture() {
     body: 'DejaVu Sans' } };
   const sp = path.join(dir, 'spec.json');
   const bp = path.join(dir, 'brand.json');
-  writeFileSync(sp, JSON.stringify(spec));
+  writeFileSync(sp, JSON.stringify(edit(spec)));
   writeFileSync(bp, JSON.stringify(brand));
   return { sp, bp };
 }
@@ -98,4 +98,19 @@ test('--check says ok for a valid spec; cues must match the taps', () => {
     '--derive-cues'], { encoding: 'utf8' });
   assert.equal(ok.status, 0, ok.stderr);
   assert.match(ok.stdout, /ok: 9:16 en phone, 6 s, 3 beats, 2 sound cues/);
+});
+
+test('4pk: a spec that copies a reference note is refused', async () => {
+  const { allNotes } = await import('./lib/note-overlap.mjs');
+  const note = allNotes().find((n) => n.timeline.length > 2);
+  const copied = note.timeline.map((e) => e.what).join(' ');
+  const { sp, bp } = fixture((s) => ({ ...s,
+    anchors: { ...s.anchors, opening: copied } }));
+  const args = [tool, sp, '--brand', bp, '--check', '--derive-cues'];
+  const r = spawnSync('node', args, { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /refused \(LEDGER 4pk\)/);
+  const own = spawnSync('node', [...args, '--own', note.sha256],
+    { encoding: 'utf8' });
+  assert.equal(own.status, 0, own.stderr);
 });

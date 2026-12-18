@@ -22,6 +22,9 @@ const pkg = path.join(root, 'packages', 'motion-html');
 const { marketingDeriveCues, marketingRenderWalkthrough, marketingWalkthrough,
   brandTokens, probe, saveFrame } = await import(
   path.join(pkg, 'src', 'index.ts'));
+const { allNotes } = await import(path.join(root, 'tools/lib/note-overlap.mjs'));
+const { SECTIONS } = await import(path.join(root, 'tools/lib/motion-notes.mjs'));
+const notes = { notes: allNotes(), sections: SECTIONS };
 const { seeker } = await import(path.join(pkg, 'tests', 'seek.ts'));
 
 const wi = process.argv.indexOf('--work');
@@ -99,7 +102,7 @@ for (const [name, brand, spec] of runs) {
   spec.audio.cues = marketingDeriveCues(spec);
   const file = path.join(out, `${name}.mp4`);
   say(`\n== ${name}: ${spec.audio.cues.length} cues`);
-  const piece = marketingWalkthrough(brand, spec);
+  const piece = marketingWalkthrough(brand, spec, undefined, notes);
   const at = seeker(piece.anims);
   for (const b of spec.choreography.beats) {
     if (b.verb !== 'tap' && b.verb !== 'point') continue;
@@ -107,7 +110,7 @@ for (const [name, brand, spec] of runs) {
     say(`  ${b.verb} at ${b.at}s: cursor ${tip.x.toFixed(1)},`
       + `${tip.y.toFixed(1)} in world px`);
   }
-  await marketingRenderWalkthrough(brand, spec, { out: file, sounds,
+  await marketingRenderWalkthrough(brand, spec, { out: file, sounds, notes,
     quality: 'looks', work: path.join(work, `${name}.work`) });
   const p = probe(file);
   const aud = JSON.parse(sh('ffprobe', ['-v', 'error', '-select_streams',
