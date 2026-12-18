@@ -1,0 +1,135 @@
+{
+  "job": "INT-social-templates",
+  "subject": "leaf-ar",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.190079,
+  "runs": 3,
+  "ours": {
+    "type": 8,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 7,
+    "clarity": 8,
+    "originality": 6
+  },
+  "best": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "imagery": 7,
+    "clarity": 5,
+    "originality": 6
+  },
+  "falls": [],
+  "outcome": "pass",
+  "each": [
+    {
+      "ours": {
+        "type": 8,
+        "colour": 8,
+        "layout": 7,
+        "imagery": 7,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 7,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 5
+        },
+        {
+          "type": 5,
+          "colour": 5,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 4,
+          "originality": 3
+        },
+        {
+          "type": 5,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 8,
+        "colour": 7,
+        "layout": 7,
+        "imagery": 7,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 3,
+          "imagery": 5,
+          "clarity": 4,
+          "originality": 2
+        },
+        {
+          "type": 5,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 8,
+        "colour": 7,
+        "layout": 8,
+        "imagery": 7,
+        "clarity": 9,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
+          "type": 5,
+          "colour": 5,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 3
+        },
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 6,
+          "clarity": 5,
+          "originality": 6
+        }
+      ]
+    }
+  ]
+}

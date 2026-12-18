@@ -9,6 +9,7 @@ import { HELD } from "./held";
 import { HEARTH } from "./hearth";
 import { LEDGER } from "./ledger";
 import { ARCH } from "./arch";
+import { LEAF } from "./leaf";
 import { MENU } from "./menu";
 import { MIRROR } from "./mirror";
 import { MONOLITH } from "./monolith";
@@ -19,7 +20,7 @@ import { STATEMENT } from "./statement";
 export const FAMILIES: FamilyDef[] = [HEARTH, CRUMB, MENU, ATELIER, POSTER,
   COLLAGE,
   LEDGER, STATEMENT, PANEL, BLUEPRINT, BILLBOARD, MONOLITH,
-  MIRROR, ARCH];
+  MIRROR, ARCH, LEAF];
 
 /** A family by id, for a client: a held family is refused. `own` lets the
  * tests and the studio's own proofs reach a held one. */
