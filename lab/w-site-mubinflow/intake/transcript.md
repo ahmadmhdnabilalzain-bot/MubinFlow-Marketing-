@@ -52,3 +52,10 @@ The six coming-soon products get no page of their own, just their card on Home w
 
 **Agent:** Thank you, I've noted the scope: Home with eight product cards, an Insurance Brokers page, About, Contact with a product choice, and Privacy and Terms. The form sends by email only, and the site is in English and Arabic (Modern Standard Arabic, full right-to-left). One problem: none of the logo files opened on our side. Please attach them again, ideally the SVGs. If they still won't open, we'll use the logo from your current site. Now the launch details. 1) Do you own the domain mubinflow.ae, and do you know who holds its login? Please don't send us any passwords. 2) By what date do you need the new site live? 3) Which email address should form requests go to, and who answers them?
 
+**Client (the lead, verbatim):** Here are the files again, as SVGs and PNGs.
+(1) Yes, we own mubinflow.ae, and our own team holds the login. We'll point it at the new site ourselves, only after we approve the final preview.
+(2) There's no fixed date. Quality comes first: we'd rather launch when it is right than launch early.
+(3) Form requests go to our team's inbox. We'll set the address in the order account at build time; please don't write it into the order. Our team answers every request. [uploads: mubinflow-wordmark-ink.svg,mubinflow-wordmark-paper.svg,favicon.svg,favicon-32.png,app-icon-180.png,source.js]
+
+**Agent:** Thank you, I've noted that you own mubinflow.ae and your team holds the login. You'll point it at the new site yourselves after you approve the final preview. I've also noted that there's no fixed launch date, and that form requests go to your team's inbox, with the address set in the order account at build time. The logo files still won't open on our side. 1) May we use the logo from your current site, with your colours (no pure white), and do you confirm that is your brand? If you have brand fonts, please name them. 2) Should the footer show a UAE trade licence number or a TRN? We only show what you give us. 3) Who will update text and prices after launch?
+
