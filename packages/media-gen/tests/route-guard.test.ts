@@ -47,7 +47,7 @@ describe("the paid gates, as pure checks", () => {
     expect(clearanceGuard("a", f)).toBeUndefined();
     expect(clearanceGuard("b", f)?.ok).toBe(false);
     expect(clearanceGuard("c", f)?.ok).toBe(false);
-    expect(clearanceGuard("higgsfield")).toBeUndefined();
+    expect(clearanceGuard("fal")).toBeUndefined();
   });
   it("briefGuard: an empty id is refused (4bt)", () => {
     for (const id of [undefined, "", "   "]) {

@@ -13,6 +13,6 @@ export {
   costMonth, costPiece, costText, renderSheet,
 } from "./sheet";
 export type { MonthCost, PieceCost } from "./sheet";
-export { FOUR_K_MICROS_PER_S, outputFor, STORY_NETWORK }
+export { outputFor, STORY_NETWORK }
   from "./network";
 export type { Output } from "./network";

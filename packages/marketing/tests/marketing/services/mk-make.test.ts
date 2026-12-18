@@ -15,7 +15,7 @@ describe.each([false, true])("with the store %s", (store) => {
           seed: 7, cost: 40_000, looked: "usable", usable: true,
           replayed: false, state: "made" });
         expect(a.output.file).toMatch(/media/);
-        expect(JSON.stringify(a.output)).not.toMatch(/openai|sunburst/);
+        expect(JSON.stringify(a.output)).not.toMatch(/google|nano|banana/i);
         expect(r.media.log).toHaveLength(1);
       });
     it("acts once for one key: a retry spends nothing", async () => {
@@ -88,10 +88,10 @@ describe.each([false, true])("with the store %s", (store) => {
       });
     it("answers not connected, naming the adapter, with no key",
       async () => {
-        const r = await mkRig({ notConnected: ["openai"] });
+        const r = await mkRig({ notConnected: ["fal"] });
         const a = ask(await (await maker(r)).call("media_make",
           make("still-one", "key-still-1")));
-        expect(said(a)).toMatch(/^not-connected: the adapter "openai"/);
+        expect(said(a)).toMatch(/^not-connected: the adapter "fal"/);
         expect(r.media.log).toHaveLength(0);
       });
   });

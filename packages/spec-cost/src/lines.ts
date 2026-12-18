@@ -3,11 +3,10 @@
 // from the ElevenLabs table, pictures from the picture table, and edit
 // hours at the operator's hourly rate. Amounts are AED micros.
 import {
-  AIM, ELEVEN_PRICES, GOOGLE_CURRENT_PRICES, lineCap, NB3_IMAGE_TOKENS,
-  priceOf,
+  AIM, ELEVEN_PRICES, FAL_IMAGE_TOKENS, FAL_PRICES, lineCap, priceOf,
 } from "@payroll/marketing-media-gen";
 import { coverShot } from "./coverage";
-import { FOUR_K_MICROS_PER_S, outputFor, type Output } from "./network";
+import { outputFor, type Output } from "./network";
 import type { PieceSpec } from "./shapes";
 import { COSTING_MICROS_PER_S, planShots } from "./shots";
 
@@ -15,7 +14,7 @@ export const USD_AED = 3.6725;
 /** Picture model for slides, stills and covers: the dearer of the two
  * picture models, at 4K (3,780 image tokens), LEDGER 4hi. */
 export const PICTURE_MODEL = "Nano Banana 3";
-export const PICTURE_ROW = "nano-banana-3:out-image";
+export const PICTURE_ROW = "google/nano-banana-3:out-image";
 /** Seconds of sound effect cut for each beat. */
 export const SFX_S_PER_BEAT = 2;
 
@@ -49,16 +48,14 @@ const media = (key: string, label: string, qty: number, unit: string,
  * the film kept (LEDGER 4de, 4fx). */
 function filmLines(spec: PieceSpec, rate: number, out: Output):
 Line[] {
+  if (out.fourK && spec.kind === "reel") throw new Error("a 4K film is "
+    + "not made: Happy Wan makes 1080p at most and Muse Video 2.0 720p "
+    + "(LEDGER 4pa); cost the reel at its delivered size");
   return planShots(spec, Math.min(out.width, out.height)).map((s) => {
     const c = coverShot(s, rate);
     const gen = Math.min(c.generatedS,
       Math.floor(lineCap(c.filmS, rate) * 100 + 1e-6) / 100);
     const unit = Math.max(s.route.micros, COSTING_MICROS_PER_S);
-    if (out.fourK) {
-      return media(`video4k:${s.id}`, `${s.model} ${s.cls} 4K`
-        + ` (${c.clips} clips)`, gen, "second",
-      Math.ceil(FOUR_K_MICROS_PER_S * gen));
-    }
     return media(`video:${s.id}`, `${s.model} ${s.cls} ${s.mode}`
       + ` ${out.width}x${out.height} (${c.clips} clips)`,
     gen, "second", Math.ceil(unit * gen), s.route.floor);
@@ -105,8 +102,8 @@ export function pictureCount(spec: PieceSpec): number {
 function pictureLines(spec: PieceSpec, rate: number): Line[] {
   const n = pictureCount(spec);
   return [media("pictures", `pictures (${PICTURE_MODEL} 4K)`, n,
-    "picture", priceOf(GOOGLE_CURRENT_PRICES, PICTURE_ROW,
-      n * NB3_IMAGE_TOKENS["4K"]) / rate)];
+    "picture", priceOf(FAL_PRICES, PICTURE_ROW,
+      n * FAL_IMAGE_TOKENS["4K"]!) / rate)];
 }
 
 const EDIT_BASE = { reel: 3, motion: 2, carousel: 0.5, picture: 0.5,

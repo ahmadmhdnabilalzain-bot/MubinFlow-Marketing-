@@ -131,11 +131,11 @@ describe("the breaker", () => {
       const b = new Breakers({ threshold: 1, coolDownMs: 10,
         now: () => t });
       const o = { ...opts(), attempts: 1 };
-      await guardedRead(b, "openai", seq(res(400)).http, req, o);
-      expect(b.state("openai")).toBe("closed");
-      await guardedRead(b, "openai", seq(res(500)).http, req, o);
+      await guardedRead(b, "elevenlabs", seq(res(400)).http, req, o);
+      expect(b.state("elevenlabs")).toBe("closed");
+      await guardedRead(b, "elevenlabs", seq(res(500)).http, req, o);
       t = 10;
-      await guardedRead(b, "openai", seq(res(500)).http, req, o);
-      expect(b.state("openai")).toBe("open");
+      await guardedRead(b, "elevenlabs", seq(res(500)).http, req, o);
+      expect(b.state("elevenlabs")).toBe("open");
     });
 });

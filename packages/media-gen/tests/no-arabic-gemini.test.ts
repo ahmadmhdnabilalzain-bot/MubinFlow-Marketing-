@@ -6,16 +6,15 @@ import { describe, expect, it } from "vitest";
 import {
   hasArabicScript, isArabicCode,
 } from "../src/arabic-guard";
-import { googleFilm } from "../src/google-film";
-import { googleImage } from "../src/google-image";
-import { googleNanoBanana3 } from "../src/google-current-image";
+import { falAdapter } from "../src/adapter-fal";
 import { geminiTranscribe } from "../src/stt-gemini";
 
 const AR = "اكتب هنا: مخبز الصباح";
 const AUDIO = { bytes: new Uint8Array([1, 2, 3]), mime: "audio/wav",
   name: "a.wav" };
 const bad = () => { throw new Error("a call was made"); };
-const req: any = { kind: "image", asked: {} };
+const req: any = { kind: "image", provider: "fal",
+  model: "nano_banana_3", asked: { width: 1024, height: 1024 } };
 
 describe("the Arabic guard", () => {
   it("sees Arabic script, not English or Arabic-Indic digits", () => {
@@ -31,9 +30,9 @@ describe("the Arabic guard", () => {
 });
 
 describe("Gemini refuses Arabic", () => {
-  it("a picture or film prompt with Arabic script", async () => {
+  it("a picture prompt with Arabic script", async () => {
     const sheet: any = { prompt: `a sign that says ${AR}` };
-    for (const a of [googleImage, googleNanoBanana3, googleFilm]) {
+    for (const a of [falAdapter]) {
       const e: any = await a.estimate(req, sheet, 0, {} as any);
       expect(e).toMatchObject({ ok: false, code: "invalid-input" });
       expect(e.message).toContain("Arabic");

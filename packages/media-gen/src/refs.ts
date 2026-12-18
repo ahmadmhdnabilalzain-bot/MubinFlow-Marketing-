@@ -30,9 +30,10 @@ export async function readReferences(files: MarketingFiles, client: string,
       ? "client-mismatch" as const : "not-found" as const, got.message);
     total += got.bytes.length;
     if (total > MAX_BYTES) return marketingRefuse("invalid-input" as const,
-      "the reference pictures together pass 14 MB, google's inline limit");
+      "the reference pictures together pass 14 MB, the inline limit");
     out.push({ mime, data: Buffer.from(got.bytes).toString("base64"),
-      ...(ref.role === "mask" ? { role: "mask" } : {}) });
+      ...(ref.role === "mask" || ref.role === "first-frame"
+        || ref.role === "last-frame" ? { role: ref.role } : {}) });
   }
   return marketingOk({ references: out });
 }

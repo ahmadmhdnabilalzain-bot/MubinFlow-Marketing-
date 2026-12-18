@@ -19,28 +19,28 @@ describe("lip-sync plan", () => {
     expect(planSpeech(ar, "ar", "nope").ok).toBe(false);
   });
   it("refuses a clip over the limit", () => {
-    const long = Array(40).fill("كلمة").join(" ");
-    expect(checkClip(long, "ar", "bytedance/seedance-2.5").ok).toBe(false);
-    expect(checkClip("مرحبا بكم", "ar", "bytedance/seedance-2.5").ok)
+    const long = Array(200).fill("كلمة").join(" ");
+    expect(checkClip(long, "ar", "muse_video_2_0").ok).toBe(false);
+    expect(checkClip("مرحبا بكم", "ar", "muse_video_2_0").ok)
       .toBe(true);
   });
   it("refuses one sentence longer than the room", () => {
-    const long = Array(40).fill("word").join(" ") + ".";
-    expect(planSpeech(long, "en", "bytedance/seedance-2.5").ok).toBe(false);
+    const long = Array(200).fill("word").join(" ") + ".";
+    expect(planSpeech(long, "en", "muse_video_2_0").ok).toBe(false);
   });
   it("splits long speech and makes every second shot a cut-away", () => {
-    const text = Array(6).fill("This is a sentence of about ten words " +
+    const text = Array(20).fill("This is a sentence of about ten words " +
       "said clearly here.").join(" ");
-    const p = planSpeech(text, "en", "bytedance/seedance-2.5");
+    const p = planSpeech(text, "en", "muse_video_2_0");
     expect(p.ok).toBe(true);
     if (!p.ok) return;
     expect(p.shots.length).toBeGreaterThan(2);
-    expect(p.shots.every((s) => s.seconds <= 8)).toBe(true);
+    expect(p.shots.every((s) => s.seconds <= 30)).toBe(true);
     expect(p.shots.map((s) => s.kind).slice(0, 2)).toEqual(["face",
       "cutaway"]);
   });
   it("refuses an empty script", () => {
-    expect(planSpeech("  ", "en", "bytedance/seedance-2.5").ok).toBe(false);
+    expect(planSpeech("  ", "en", "muse_video_2_0").ok).toBe(false);
   });
   it("estimates seconds from words", () => {
     expect(speechSeconds("one two three four five", "en")).toBeCloseTo(1.79,
@@ -48,10 +48,10 @@ describe("lip-sync plan", () => {
   });
   it("prices only a model with a quoted price", () => {
     const p = planSpeech("Hello there friend.", "en",
-      "bytedance/seedance-2.5");
+      "muse_video_2_0");
     if (!p.ok) throw new Error("plan");
-    expect(lipsyncCost(p, "bytedance/seedance-2.5")).toBeGreaterThan(0);
-    expect(lipsyncCost(p, "sand/magi-2")).toBeNull();
+    expect(lipsyncCost(p, "muse_video_2_0")).toBeGreaterThan(0);
+    expect(lipsyncCost(p, "nope")).toBeNull();
   });
 });
 
@@ -94,13 +94,13 @@ describe("attested usage and ranking", () => {
   });
   it("ranks no model before a proof has passed", () => {
     expect(rankByEvidence([])).toEqual([]);
-    expect(LIPSYNC_MODELS.length).toBeGreaterThan(3);
+    expect(LIPSYNC_MODELS.length).toBe(3);
   });
   it("ranks passing models by score, then price", () => {
     const e = (modelId: string, m: number, t = true) => ({ modelId,
       mouth: m, teeth: 5, hands: 5, transcriptMatch: t });
-    expect(rankByEvidence([e("sand/magi-2", 4), e("sync_so/lipsync-3", 5),
-      e("bytedance/seedance-2.5", 3), e("xai/grok-video-1.5", 5, false)]))
-      .toEqual(["sync_so/lipsync-3", "sand/magi-2"]);
+    expect(rankByEvidence([e("happy_wan", 4), e("sync_so/lipsync-3", 5),
+      e("muse_video_2_0", 3), e("muse_video_2_0", 5, false)]))
+      .toEqual(["sync_so/lipsync-3", "happy_wan"]);
   });
 });

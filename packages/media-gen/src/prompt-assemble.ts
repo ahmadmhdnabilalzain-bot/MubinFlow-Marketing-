@@ -2,7 +2,7 @@
 // least valuable clauses first. `keep` is the clause's rank: 1 is never
 // dropped, 9 goes first. Only clauses ranked 5 or more may be dropped;
 // the order of the rest is kept. The order follows the compression
-// rule the Seedance guides give: reference roles first, then the
+// rule the maker guides give: reference roles first, then the
 // opening state, the action and its end, the locks, and last the
 // exclusions, camera colour and sound.
 import { wordCount } from "./prompt-limits";

@@ -1,6 +1,5 @@
-// Site pictures (LEDGER 4jk, 4jw): Nano Banana 3 first, the studio
-// GPU only as the fallback when the first adapter is not connected and
-// the plan lists the fallback model. 4jy: the picture plan check runs
+// Site pictures (LEDGER 4jw, 4pc): Nano Banana 3 only, with no
+// fallback model. 4jy: the picture plan check runs
 // before any model is called.
 import { describe, expect, it } from "vitest";
 import { said, storeDoc, CLIENT } from "./m2a-kit";
@@ -9,22 +8,18 @@ import {
   marketingMakeRoute, MARKETING_MAKE_ROUTES,
 } from "../../../src/marketing/services/make-routes";
 
-const NB3 = "gemini-nano-banana-3";
-const OPENAI = "gpt-image-2.6-sunburst";
-const STUDIO = "z-image-turbo";
+const NB3 = "nano_banana_3";
 const route = (need: string) => marketingMakeRoute(
   MARKETING_MAKE_ROUTES, "picture", need);
 
 /** A rig whose plan asks `still-one` for a need, on a model. */
-async function rig(need: string, model: string, o: MkOptions = {},
-  fallbackModel?: string) {
+async function rig(need: string, model: string, o: MkOptions = {}) {
   const r = await mkRig({ ...o, plan: "none" });
   await storeDoc(r, "generation-plan", 1, "signed-off",
     { signOff: { by: "creative-director", date: "2026-12-06" } },
     CLIENT, false, (b: any) => {
       const body = planBody(b);
       body.assets[0].model = model;
-      if (fallbackModel) body.assets[0].fallbackModel = fallbackModel;
       body.assets[0].settings.push({ key: "need", value: need });
       return body;
     });
@@ -37,21 +32,19 @@ async function rig(need: string, model: string, o: MkOptions = {},
 }
 
 describe("the site picture route", () => {
-  it("names Nano Banana 3 for site imagery, studio as fallback", () => {
-    expect(route("site-imagery")).toMatchObject({ provider: "google",
-      model: NB3, makes: "image", dated: "2026-12-16",
-      fallback: { provider: "runpod", model: STUDIO } });
-    expect(route("site-imagery")?.reason).toContain("4jw");
+  it("names Nano Banana 3 for site imagery, with no fallback", () => {
+    expect(route("site-imagery")).toMatchObject({ provider: "fal",
+      model: NB3, makes: "image", dated: "2026-12-18" });
+    expect(route("site-imagery")).not.toHaveProperty("fallback");
+    expect(route("site-imagery")?.reason).toContain("4pc");
   });
-  it("names no other model on the site imagery row", () => {
-    const r = route("site-imagery");
-    expect(JSON.stringify(r)).not.toMatch(/gpt-image|openai/);
-  });
-  it("sends people to google and keeps the other needs", () => {
-    expect(route("people")).toMatchObject({ provider: "google" });
-    expect(route("people")?.fallback).toBeUndefined();
-    expect(route("any")?.fallback).toBeUndefined();
-    expect(route("food")).toMatchObject({ provider: "openai", model: OPENAI });
+  it("names no other model on any picture row", () => {
+    for (const need of ["any", "people", "food", "site-imagery"]) {
+      expect(JSON.stringify(route(need)))
+        .not.toMatch(/gpt-image|openai|runpod|z-image/);
+      expect(route(need)).toMatchObject({ provider: "fal",
+        model: NB3 });
+    }
   });
 });
 
@@ -99,60 +92,34 @@ describe("media_make: a site picture plan is checked first (4jy)", () => {
 });
 
 describe("media_make: a site picture", () => {
-  it("is made by google (Nano Banana 3) when it is connected", async () => {
+  it("is made by fal (Nano Banana 3) when it is connected", async () => {
     const { go, used } = await rig("site-imagery", NB3);
     const a = await go("site-key-1");
     expect(a.ok).toBe(true);
     expect(a.output.fallback).toBeUndefined();
-    expect(used()).toEqual([`google:${NB3}`]);
+    expect(used()).toEqual([`fal:${NB3}`]);
   });
-  it("is made by google for people", async () => {
-    const { go, used } = await rig("people", "gemini-nano-banana-3");
+  it("is made by fal for people", async () => {
+    const { go, used } = await rig("people", NB3);
     expect((await go("site-key-2")).ok).toBe(true);
-    expect(used()).toEqual(["google:gemini-nano-banana-3"]);
+    expect(used()).toEqual([`fal:${NB3}`]);
   });
-  it("falls back to the studio when google is off and the asset "
-    + "names the studio as its fallbackModel", async () => {
-    const { r, go, used } = await rig("site-imagery", NB3,
-      { notConnected: ["google"] }, STUDIO);
-    const a = await go("site-key-3");
-    expect(a.ok).toBe(true);
-    expect(a.output.fallback).toMatch(/fallback, runpod \(z-image-turbo\)/);
-    expect(a.output.fallback).toContain("google");
-    expect(used()).toEqual([`runpod:${STUDIO}`]);
-    const rows = await r.attempts.list(CLIENT, "k1");
-    expect(rows[0]).toMatchObject({ provider: "runpod", model: STUDIO });
+  it("is not made at all when fal is off: there is no fallback (4pc)",
+    async () => {
+      const { go, used } = await rig("site-imagery", NB3,
+        { notConnected: ["fal"] });
+      const a = await go("site-key-3");
+      expect(said(a)).toMatch(/^not-connected: the adapter "fal"/);
+      expect(used()).toEqual([]);
+    });
+  it("refuses a plan that names any other picture model", async () => {
+    for (const model of ["z-image-turbo", "gpt-image-2.6-sunburst"]) {
+      const { go, used } = await rig("site-imagery", model);
+      expect(said(await go("site-key-5"))).toMatch(/^plan-refused/);
+      expect(used()).toEqual([]);
+    }
   });
-  it("makes on google, not the fallback, when it is connected "
-    + "and the asset names a fallbackModel", async () => {
-    const { go, used } = await rig("site-imagery", NB3, {}, STUDIO);
-    expect((await go("site-key-7")).ok).toBe(true);
-    expect(used()).toEqual([`google:${NB3}`]);
-  });
-  it("still refuses a fallbackModel that is not the route's", async () => {
-    const { go, used } = await rig("site-imagery", NB3,
-      { notConnected: ["google"] }, "some-other-model");
-    const a = await go("site-key-8");
-    expect(said(a)).toMatch(/^plan-refused/);
-    expect(said(a)).toContain("fallbackModel");
-    expect(used()).toEqual([]);
-  });
-  it("refuses in words naming both models when the plan does not "
-    + "allow the fallback", async () => {
-    const { go, used } = await rig("site-imagery", NB3,
-      { notConnected: ["google"] });
-    const a = await go("site-key-4");
-    expect(said(a)).toMatch(/^plan-refused/);
-    expect(said(a)).toContain(NB3);
-    expect(said(a)).toContain(STUDIO);
-    expect(used()).toEqual([]);
-  });
-  it("never uses the fallback when google is connected", async () => {
-    const { go, used } = await rig("site-imagery", STUDIO);
-    expect(said(await go("site-key-5"))).toMatch(/^plan-refused/);
-    expect(used()).toEqual([]);
-  });
-  it("does not fall back after a paid call failed", async () => {
+  it("does not retry elsewhere after a paid call failed", async () => {
     const { r, go, used } = await rig("site-imagery", NB3);
     const calls: string[] = [];
     r.media.media.generate = async (_c, q) => {
@@ -162,7 +129,7 @@ describe("media_make: a site picture", () => {
     };
     const a = await go("site-key-6");
     expect(a.ok).toBe(false);
-    expect(calls).toEqual(["google"]);
+    expect(calls).toEqual(["fal"]);
     expect(used()).toEqual([]);
   });
 });

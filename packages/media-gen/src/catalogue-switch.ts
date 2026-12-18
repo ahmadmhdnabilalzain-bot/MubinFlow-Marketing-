@@ -3,8 +3,9 @@
 // only and is recorded as a plan change the Director sees; the plan's
 // estimate is re-checked before the second spend.
 import { z } from "zod";
-import { CATALOGUE, CATALOGUE_EXCLUDED, type Capability,
-  type CatalogueRow } from "./catalogue-data";
+import { CATALOGUE, type Capability, type CatalogueRow }
+  from "./catalogue-data";
+import { whyNotAllowed } from "./gen-models";
 
 export const ShotNeed = z.object({
   shot: z.string().min(1),
@@ -47,9 +48,8 @@ type Estimate = (model: string) => number | null;
 export function chooseForShot(input: ShotNeedIn,
   estimate: Estimate): ShotChoice {
   const n = ShotNeed.parse(input);
-  if (n.planned && CATALOGUE_EXCLUDED[n.planned]) return { ok: false,
-    shot: n.shot, message: `${n.planned} is not used: ${
-      CATALOGUE_EXCLUDED[n.planned]}` };
+  const off = n.planned ? whyNotAllowed("video", n.planned) : null;
+  if (off) return { ok: false, shot: n.shot, message: off };
   const skipped: string[] = [];
   const rows = [...CATALOGUE].sort((a, b) => a.rank - b.rank);
   for (const r of rows) {

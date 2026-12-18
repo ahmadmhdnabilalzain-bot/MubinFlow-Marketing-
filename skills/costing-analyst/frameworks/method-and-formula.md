@@ -29,7 +29,8 @@ flag a cost over half the price. No minimum price (4cl).
 
 ## Two owner rules on every line (LEDGER 4db, 4dc)
 - Best model for the kind of step: Claude at the model in
-  `org/runtime.json`, film on Seedance 2.5, pictures on GPT Image 2.6,
+  `org/runtime.json`, film on Muse Video 2.0 or Happy Wan, pictures on Nano
+  Banana 3,
   film reads on Gemini 4 Carbon, speech on Eleven v4. No Flash, Fast,
   Lite, Turbo or draft tier, and no trial pass.
 - Delivery size: every piece at the best upload size of its network

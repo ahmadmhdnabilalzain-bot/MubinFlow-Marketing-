@@ -16,38 +16,30 @@ export type MakeRoute = {
   makes: MarketingMediaKind;
   /** The day the row was set, and why. */
   dated: string; reason: string;
-  /** Used only when the adapter above is not connected (LEDGER 4jk). */
-  fallback?: { provider: string; model: string };
 };
 
 const D = "2026-12-07";
-const FILM = "LEDGER 4bg: film goes through Higgsfield's interface";
+const N = "2026-12-18";
+const PIC = "LEDGER 4pc: every picture is Nano Banana 3";
+const FILM = "LEDGER 4pa: film is Muse Video 2.0 or Happy Wan";
 
-/** The table as set; the host may give its own in the options. */
+/** The table as set; the host may give its own in the options. Only
+ * the models of org/gen-models.json: no fallback to another model. */
 export const MARKETING_MAKE_ROUTES: readonly MakeRoute[] = [
-  { kind: "picture", need: "any", provider: "openai",
-    model: "gpt-image-2.6-sunburst", makes: "image", dated: D,
-    reason: "LEDGER 4bg: pictures go to the makers' own interfaces" },
-  { kind: "picture", need: "people", provider: "google",
-    model: "gemini-nano-banana-3", makes: "image", dated: "2026-12-15",
-    reason: "LEDGER 4bg, 4jj: the latest Nano Banana, for people" },
-  // Site pictures (LEDGER 4jk, 4jw): Nano Banana 3, for its editing;
-  // the studio's own worker (engines/gpu-studio) only as the fallback,
-  // when the adapter above is not connected.
-  { kind: "picture", need: "site-imagery", provider: "google",
-    model: "gemini-nano-banana-3", makes: "image", dated: "2026-12-16",
-    reason: "LEDGER 4jw: site pictures on Nano Banana 3, for its editing",
-    fallback: { provider: "runpod", model: "z-image-turbo" } },
-  { kind: "film-from-still", need: "any", provider: "higgsfield",
-    model: "bytedance/seedance-2.5/image-to-video", makes: "video",
-    dated: D, reason: `${FILM}; first on the image-to-film board` },
-  { kind: "film-from-words", need: "any", provider: "higgsfield",
-    model: "bytedance/seedance-2.5/text-to-video", makes: "video",
-    dated: D, reason: `${FILM}; a text-to-film model it serves` },
+  { kind: "picture", need: "any", provider: "fal",
+    model: "nano_banana_3", makes: "image", dated: N,
+    reason: PIC },
+  { kind: "film-from-still", need: "any", provider: "fal",
+    model: "happy_wan", makes: "video", dated: N,
+    reason: `${FILM}; a still is a first frame, which only Happy Wan `
+      + "takes (the rule of w-gen-models)" },
+  { kind: "film-from-words", need: "any", provider: "fal",
+    model: "muse_video_2_0", makes: "video", dated: N,
+    reason: `${FILM}; Muse is the cheaper per second for a clip of `
+      + "words" },
   { kind: "film-from-still", need: "character-across-shots",
-    provider: "higgsfield",
-    model: "bytedance/seedance-2.5/reference-to-video", makes: "video",
-    dated: D, reason: `${FILM}; takes reference pictures` },
+    provider: "fal", model: "muse_video_2_0", makes: "video",
+    dated: N, reason: `${FILM}; takes up to 20 reference pictures` },
   { kind: "voice", need: "any", provider: "elevenlabs",
     model: "eleven_v4", makes: "voice", dated: D,
     reason: "LEDGER 4bg: voice, music and effects stay with ElevenLabs" },

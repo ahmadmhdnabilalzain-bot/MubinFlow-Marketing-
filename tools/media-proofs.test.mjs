@@ -144,8 +144,8 @@ test("4do: no Topaz file, adapter, key or vendor study remains", () => {
   const code = files.filter((f) => /^packages\/[^/]+\/(src|data)\//
     .test(f) && /\.(ts|json)$/.test(f));
   const hits = code.filter((f) => /topaz/i.test(read(f)));
-  // The only name left is the Higgsfield connector's own tool names.
-  assert.deepEqual(hits, ["packages/media-gen/src/hf-tool-index.ts"]);
+  // The Higgsfield tool index that held the name left with 4pc.
+  assert.deepEqual(hits, []);
   // File by file: joining all tracked files into one string nears
   // V8's string limit (about 543 MB tracked).
   assert.deepEqual(namesTopazKey(files), [], "a Topaz key is named");

@@ -2225,23 +2225,23 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-images.md",
-   "hash":"d13b86a65d",
+   "hash":"55094fc377",
    "tags":[
-   "text","generation","image","label","picture","prompts","real","tool"
+   "generation","text","image","label","picture","prompts","real","tool"
   ],"sections":[
    [1,1,"Playbook: AI image generation and retouching"],
    [6,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [68,2,"Repair route for a flawed picture"],
-   [90,2,"Time for the compliant alternative"],
-   [97,2,"Decision points"],
-   [106,2,"Quality gate"],
-   [112,2,"Output"],
-   [116,2,"Failure modes"],
-   [123,2,"Effort"],
-   [130,2,"Choosing"],
-   [145,2,"Traps"]
+   [67,2,"Repair route for a flawed picture"],
+   [89,2,"Time for the compliant alternative"],
+   [96,2,"Decision points"],
+   [105,2,"Quality gate"],
+   [111,2,"Output"],
+   [115,2,"Failure modes"],
+   [122,2,"Effort"],
+   [129,2,"Choosing"],
+   [144,2,"Traps"]
   ]},
   {"file":
    "art-direction-and-junior-review.md",
