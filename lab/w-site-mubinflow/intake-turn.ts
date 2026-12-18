@@ -99,9 +99,9 @@ if (cmd === "start") {
     + (filesArg ? ` [uploads: ${filesArg}]` : ""));
   const r = cmd === "confirm" ? await chat.confirm(CLIENT, text)
     : cmd === "upload" ? await chat.upload(CLIENT, filesArg!.split(",")
-      .map((name) => ({ name, bytes: readFileSync(path.join(
-        name === "source.js" || name === "palette.css" ? path.dirname(BRAND)
-          : BRAND, name)) })),
+      .map((name) => ({ name: path.basename(name), bytes: readFileSync(path.join(
+        name === "source.js" || name === "palette.css" || name.includes("/")
+          ? path.dirname(BRAND) : BRAND, name)) })),
     text) : await chat.reply(CLIENT, text);
   if (r.ok) log("Agent", r.say); else log("(refused)", `${r.code}: ${r.message}`);
   show(r);
