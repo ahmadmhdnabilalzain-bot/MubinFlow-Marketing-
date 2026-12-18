@@ -142,6 +142,38 @@ test('am-22: a read made on an older brief, or on none, is stale', () => {
   assert.deepEqual(staleReadProblems(at(3)), []);
 });
 
+function signedAt(w, intakeAt, signs) {
+  const base = read(w.file);
+  const f = path.resolve(base.intake.file);
+  write(f, { ...JSON.parse(fs.readFileSync(f, 'utf8')),
+    signedAt: intakeAt });
+  const dir = path.join(`${path.resolve(w.file)}.store`, 'store');
+  fs.mkdirSync(dir, { recursive: true });
+  const line = (at) => JSON.stringify({ n: 1, ops: [{ op: 'create',
+    args: ['job-history', { at, kind: 'sign-off', step: 'business-read',
+      client: base.client, jobNumber: 'J', seq: 2, by: {}, what: 'x' }] }] });
+  fs.writeFileSync(path.join(dir, `${base.client}.jsonl`),
+    signs.map(line).map((l) => `${l}\n`).join(''));
+  return { ...base, businessRead: { ...READ } };
+}
+
+test('am-24: a read with no brief version is judged by its sign-off '
+  + 'time against the intake\'s signed time', () => {
+  const w = order();
+  const at = '2026-12-18T07:34:00.000Z';
+  const after = signedAt(w, at, ['2026-12-18T11:34:00.000Z']);
+  assert.deepEqual(staleReadProblems(after, w.file), []);
+  const before = signedAt(w, at, ['2026-12-18T06:00:00.000Z']);
+  assert.match(staleReadProblems(before, w.file)[0],
+    /no recorded client brief version/);
+  const none = signedAt(w, at, []);
+  assert.match(staleReadProblems(none, w.file)[0], /make-read-stale/);
+  const old = signedAt(w, at, ['2026-12-18T11:34:00.000Z']);
+  old.businessRead.briefVersion = 1;
+  assert.match(staleReadProblems(old, w.file)[0],
+    /brief v1; the signed client brief is v2/);
+});
+
 test('am-22: the read records the brief it read; a stale one refuses '
   + 'the concept before any paid call', async () => {
   const w = order();

@@ -484,6 +484,25 @@
     "file": "tools/spend-rule.test.mjs",
     "name": "am-23:"
    }
+  },
+  {
+   "id": "am-24",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "A read made before am-22 records no brief version, so the stale ",
+    "gate refused every such order, and the read could not be remade ",
+    "once the council had run. A read with no version is now judged by ",
+    "evidence: its logged sign-off time against the intake's signed time."
+   ],
+   "fix": [
+    "tools/lib/read-brief.mjs"
+   ],
+   "test": {
+    "file": "tools/spend-rule.test.mjs",
+    "name": "am-24:"
+   }
   }
  ]
 }
