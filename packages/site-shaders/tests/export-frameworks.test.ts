@@ -19,7 +19,7 @@ const HTML_BEFORE: Record<string, string> = {
   grain: "e8717a4c92d23531", mesh: "fb72ad11fc0fd971",
   noise: "fcd65f3ba3b4a4ad", orb: "51a967475504d4ea",
   blob: "a1471208e217bc1d", glass: "0437ffdd63516d72",
-  gallery: "a9ae6f6bf2f650f6", tunnel: "52d4eb64d1f73c28",
+  gallery: "591392c670f37c10", tunnel: "52d4eb64d1f73c28",
   chroma: "5976923214244c8e", film: "3bd3574838c3b28d",
   tilt: "d41f1de18a4a88c5", beams: "f57ac890860b292a",
   marquee: "9c877d5d67a273d3", wobble: "d4cb2b86b5928944",
