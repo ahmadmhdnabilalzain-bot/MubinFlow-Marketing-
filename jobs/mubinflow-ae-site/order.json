@@ -48,7 +48,10 @@
   "sector": "software",
   "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
   "client": "mubinflow-ae-site",
-  "signed": [],
+  "signed": [
+    "client-brief",
+    "assessment-website"
+  ],
   "orderId": "mubinflow-ae-site",
   "payments": [],
   "job": "agency-only",
@@ -124,6 +127,103 @@
       "costUsd": 0.184085,
       "orderFileVersion": 1,
       "verdict": "approved"
+    },
+    {
+      "artifact": "client-brief",
+      "role": "owner",
+      "kind": "sign-off",
+      "verdict": "approved",
+      "typed": "Confirmed",
+      "round": 1,
+      "done": true,
+      "at": "2026-12-18T15:34:56.880+04:00",
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "costUsd": 0,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "web-developer",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:35:00.178+04:00",
+      "finished": "2026-12-18T15:36:34.536+04:00",
+      "costUsd": 0.533393,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "operations-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:36:34.660+04:00",
+      "finished": "2026-12-18T15:36:56.915+04:00",
+      "costUsd": 0.173647,
+      "orderFileVersion": 1,
+      "verdict": "changes-asked"
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "web-developer",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 2,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 1,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:36:56.995+04:00",
+      "finished": "2026-12-18T15:38:04.816+04:00",
+      "costUsd": 0.266812,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "operations-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 2,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 1,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T15:38:04.927+04:00",
+      "finished": "2026-12-18T15:38:24.246+04:00",
+      "costUsd": 0.135506,
+      "orderFileVersion": 1,
+      "verdict": "approved"
     }
   ],
   "sent": [],
@@ -147,14 +247,7 @@
     "signedBy": "account-manager",
     "costUsd": 0.245827
   },
-  "awaiting": [
-    {
-      "artifact": "client-brief",
-      "version": 4,
-      "since": "2026-12-18T15:10:06.737+04:00",
-      "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
-    }
-  ],
+  "awaiting": [],
   "remakes": [
     {
       "at": "2026-12-18T10:20:58.454Z",
