@@ -1098,7 +1098,8 @@
     "grade": "enforced",
     "evidence": [
       "tools/mistakes-of-agents.test.mjs",
-      "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts"
+      "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts",
+      "tools/visual-flow-make-facts.test.mjs"
     ],
     "why": "Each entry needs a fix and a test; checks tested."
   },
@@ -1112,5 +1113,19 @@
       "packages/arabic-gate/tests/brand-kept.test.ts"
     ],
     "why": "make and the profile keep a Latin brand; live gate copy check owed"
+  },
+  {
+    "id": "4pv",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "an owner answer for one order: the brief is confirmed"
+  },
+  {
+    "id": "4pw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "an owner go-ahead for one order, up to the concept pick"
   }
 ]

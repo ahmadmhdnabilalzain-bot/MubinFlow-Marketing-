@@ -72,6 +72,45 @@
     "The client's own word on its own site; an agent takes it as ",
     "said. No agent fault, so no fix and no test."
    ]
+  },
+  {
+   "id": "am-4",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "what": [
+    "The client brief said 'Nine demo screens uploaded' when eight were ",
+    "sent and read, and called a file unreadable that the record has read."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "tools/lib/make-facts.mjs",
+    "tools/lib/make-text.mjs",
+    "tools/lib/visual-flow-make.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-facts.test.mjs",
+    "name": "am-4: a count that stays wrong is refused, nothing is filed"
+   }
+  },
+  {
+   "id": "am-5",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "marketing-strategist",
+   "what": [
+    "The business read opened with talk of the agent's own tools and ",
+    "session (a tool it could not call)."
+   ],
+   "fix": [
+    "tools/lib/make-meta.mjs",
+    "tools/lib/make-read.mjs",
+    "tools/lib/visual-flow-make.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-facts.test.mjs",
+    "name": "am-5: the business read is checked the same way"
+   }
   }
  ]
 }
