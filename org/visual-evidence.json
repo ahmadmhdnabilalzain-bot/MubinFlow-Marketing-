@@ -9,11 +9,11 @@
   "git (LEDGER 4mg): listed with sha256 in lab/w-visual-evidence/",
   "shots.sha256; tools/visual-recapture.mjs makes them again.",
   "Each entry is studied on 15 aspects (LEDGER 4nu).",
-  "Each entry carries `sectors` (LEDGER 4oq): the business",
-  "sector of the site, from org/floor-guidelines.json where its id is",
-  "a study site; `general` for agencies, rivals, tool and component",
-  "sites that sell across every sector. Look up with",
-  "tools/lib/reference-index.mjs."
+  "Each entry carries `sectors` (LEDGER 4oq, 4pg): one or more",
+  "sector ids of org/floor-guidelines.json, never empty and never",
+  "`general`. Look up with tools/lib/reference-index.mjs.",
+  "An entry marked `retired` has no sector-specific case filed;",
+  "it is skipped by every lookup (LEDGER 4pg)."
  ],
  "entries": [
   {
@@ -22,7 +22,7 @@
    "pictureSource": "owner",
    "category": "brand",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-17",
    "url": "https://looka.com",
@@ -259,7 +259,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-17",
    "url": "https://brandmark.io/",
@@ -526,7 +526,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-17",
    "url": "https://www.brandcrowd.com/",
@@ -801,7 +801,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-17",
    "url": "https://blinq.me/",
@@ -1131,7 +1131,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-17",
    "url": "https://www.hihello.com/",
@@ -1477,7 +1477,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "date": "2026-12-17",
    "url": "https://skyne.com/",
@@ -1735,7 +1735,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "date": "2026-12-17",
    "url": "https://www.marrow.red/",
@@ -2040,7 +2040,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "url": "",
    "notSeen": {
@@ -2057,7 +2057,7 @@
    "source": "brand",
    "category": "brand",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-17",
    "url": "https://www.aimstyle.com/",
@@ -2371,7 +2371,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "general"
+    "health"
    ],
    "date": "2026-12-17",
    "url": "https://feedbird.com/",
@@ -2682,9 +2682,7 @@
    "id": "mixbloom",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "general"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.mixbloom.com/",
    "pictures": [
@@ -3004,9 +3002,7 @@
    "source": "social",
    "pictureSource": "owner",
    "category": "social",
-   "sectors": [
-    "general"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.lyfemarketing.com",
    "pictures": [
@@ -3270,9 +3266,7 @@
    "id": "99dollarsocial",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "general"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.99dollarsocial.com/",
    "pictures": [
@@ -3586,9 +3580,7 @@
    "id": "superside",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "general"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.superside.com/",
    "pictures": [
@@ -3904,7 +3896,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "general"
+    "food-drink"
    ],
    "date": "2026-12-17",
    "url": "https://vaynermedia.com/",
@@ -4192,7 +4184,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "general"
+    "health"
    ],
    "date": "2026-12-17",
    "url": "https://wearesocial.com/us/",
@@ -4514,7 +4506,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "general"
+    "consumer"
    ],
    "date": "2026-12-17",
    "url": "https://www.jellyfish.com/en-gb/",
@@ -4843,9 +4835,7 @@
    "id": "monks",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "general"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.monks.com/",
    "pictures": [
@@ -5155,9 +5145,7 @@
    "id": "whalar",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "general"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.whalar.com/",
    "pictures": [
@@ -5476,7 +5464,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "general"
+    "finance"
    ],
    "date": "2026-12-17",
    "url": "https://www.viralnation.com/",
@@ -5818,7 +5806,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "general"
+    "consumer"
    ],
    "date": "2026-12-17",
    "url": "https://www.ignitesocialmedia.com/",
@@ -6129,9 +6117,7 @@
    "id": "ogilvy",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "general"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.ogilvy.com/",
    "pictures": [
@@ -6444,7 +6430,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "general"
+    "food-drink"
    ],
    "date": "2026-12-17",
    "url": "https://www.edelman.com/",
@@ -6774,7 +6760,7 @@
    "source": "seo",
    "category": "seo",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "date": "2026-12-17",
    "url": "https://seosherpa.com/",
@@ -7044,7 +7030,7 @@
    "source": "seo",
    "category": "seo",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "date": "2026-12-17",
    "url": "https://www.ayrank.com/",
@@ -7378,7 +7364,7 @@
    "source": "seo",
    "category": "seo",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "date": "2026-12-17",
    "url": "https://www.digitalgravity.ae/",
@@ -7705,7 +7691,7 @@
    "source": "seo",
    "category": "seo",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "date": "2026-12-17",
    "url": "https://www.seotechexperts.ae/",
@@ -8000,7 +7986,7 @@
    "source": "seo",
    "category": "seo",
    "sectors": [
-    "general"
+    "consultancy"
    ],
    "date": "2026-12-17",
    "url": "https://www.mutant.ae/",
@@ -20147,7 +20133,7 @@
    "source": "blueprint",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-17",
    "url": "https://horizonx.so/collections",
@@ -20558,7 +20544,7 @@
    "source": "floor",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-18",
    "url": "https://ui.shadcn.com/docs/components",
@@ -20710,7 +20696,7 @@
    "source": "floor",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-18",
    "url": "https://www.radix-ui.com/themes/docs/components",
@@ -20868,7 +20854,7 @@
    "source": "floor",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-18",
    "url": "https://ui.aceternity.com",
@@ -21039,7 +21025,7 @@
    "source": "floor",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-18",
    "url": "https://magicui.design/docs/components",
@@ -21188,7 +21174,7 @@
    "source": "floor",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-18",
    "url": "https://tailwindcss.com/plus/ui-blocks",
@@ -21345,7 +21331,7 @@
    "source": "floor",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-18",
    "url": "https://www.untitledui.com/react/components",
@@ -21515,7 +21501,7 @@
    "source": "floor",
    "category": "website",
    "sectors": [
-    "general"
+    "software"
    ],
    "date": "2026-12-18",
    "url": "https://www.heroui.com/docs/components",

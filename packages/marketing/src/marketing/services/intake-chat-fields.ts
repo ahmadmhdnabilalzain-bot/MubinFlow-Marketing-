@@ -1,11 +1,14 @@
-// The gates of the intake chat (LEDGER 4lq, 4ls). The agent decides
-// what to ask; the code holds only: the floor of facts the business
-// cannot run without, the scenario that follows from the site fact,
-// and the problems that stop a hand-over.
+// The gates of the intake chat (LEDGER 4lq, 4ls, 4pj). The agent
+// asks the staged questions of the service in its own words; the code
+// holds: the required answers (the sector among them), the scenario
+// that follows from the site fact, the three guardrails (reference
+// sites or a style direction, the assets flag, the confirmed
+// deliverable list), and the problems that stop a hand-over.
 import {
-  MARKETING_INTAKE_FLOOR, type MarketingIntakeChatState,
+  MARKETING_INTAKE_FIELDS, type MarketingIntakeChatState,
   type MarketingIntakeScenario,
 } from "@payroll/contract";
+import { marketingDeliverablesHash } from "./intake-chat-sets";
 
 /** Text made safe for a record: no control or direction marks, one
  * line, at most `max` characters. */
@@ -33,31 +36,74 @@ export function marketingChatAddress(raw: string): string | null {
 }
 
 /** The scenario the site fact gives: an address is an upgrade, `none`
- * a new site, nothing yet is not known. */
+ * a new site, nothing yet is not known. A service with no site to
+ * survey is always `new`. */
 export function marketingChatScenario(
-  st: Pick<MarketingIntakeChatState, "floor">,
+  st: Pick<MarketingIntakeChatState, "floor" | "service">,
 ): MarketingIntakeScenario | null {
+  if (!MARKETING_INTAKE_FIELDS[st.service].site) return "new";
   const v = st.floor["site"]?.value;
   if (v === undefined) return null;
   return v.toLowerCase() === "none" ? "new" : "upgrade";
 }
 
-/** The floor facts not yet given. */
+/** The required answers not yet given. */
 export function marketingChatMissing(st: MarketingIntakeChatState):
 string[] {
-  return MARKETING_INTAKE_FLOOR.filter((f) => st.floor[f] === undefined);
+  return MARKETING_INTAKE_FIELDS[st.service].required.filter((f) =>
+    st.floor[f] === undefined);
+}
+
+/** The deliverable list is confirmed: the client typed the word on
+ * this very list. */
+export const marketingChatListConfirmed = (
+  st: Pick<MarketingIntakeChatState, "deliverables">): boolean => {
+  const d = st.deliverables;
+  return d !== undefined && d.confirmedAt !== undefined
+    && d.confirmedSha256 === marketingDeliverablesHash(d.list);
+};
+
+/** The guardrails of the set: why the brief is not whole yet. */
+function guardrailProblems(st: MarketingIntakeChatState): string[] {
+  const out: string[] = [];
+  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
+    out.push("no reference sites: propose the three style directions "
+      + "and have the client pick one");
+  }
+  if (st.assetsMissing === undefined) out.push("whether copy, photos and "
+    + "logo are missing is not recorded (assets)");
+  if (st.deliverables === undefined) out.push("no deliverable list: "
+    + "summarise exactly what will be delivered (deliverables)");
+  else if (!marketingChatListConfirmed(st)) out.push("the client has "
+    + "not typed the confirming word on the current deliverable list");
+  return out;
 }
 
 /** Every reason the brief cannot go to the reviewer or be handed
- * over, apart from the reviewer's yes and the client's confirmation. */
-export function marketingChatProblems(st: MarketingIntakeChatState):
-string[] {
+ * over, apart from the reviewer's yes. The deliverable list is confirmed
+ * by the client's own act at the end, so the turns before it pass
+ * `beforeConfirm` and leave that one out. */
+export function marketingChatProblems(st: MarketingIntakeChatState,
+  beforeConfirm = false): string[] {
   const out: string[] = [];
   const missing = marketingChatMissing(st);
-  if (missing.length > 0) out.push(`floor facts not given: ${
+  if (missing.length > 0) out.push(`required answers not given: ${
     missing.join(", ")}`);
-  if (marketingChatScenario(st) === "upgrade" && st.study === null) {
+  const need = MARKETING_INTAKE_FIELDS[st.service];
+  if (need.site && marketingChatScenario(st) === "upgrade"
+    && st.study === null) {
     out.push("an upgrade needs the survey of the client's site");
+  }
+  if (st.sector === undefined || st.sectorWords === undefined) {
+    out.push("the client's business sector is not recorded (asked "
+      + "first, in the client's own words)");
+  }
+  const g = guardrailProblems(st);
+  out.push(...(beforeConfirm && st.deliverables !== undefined
+    ? g.filter((p) => !p.includes("confirming word")) : g));
+  if (!need.brandSource) {
+    if (Object.keys(st.brief).length === 0) out.push("the brief is empty");
+    return out;
   }
   if (st.brandSource === undefined) out.push("whether the client has a "
     + "brand is not recorded");

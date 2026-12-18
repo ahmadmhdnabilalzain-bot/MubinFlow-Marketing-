@@ -26,6 +26,8 @@ export type QueueSpec = {
   state(j: Record<string, any>): "waiting" | "done" | { failed: string };
   /** The file's address in a result answer. */
   fileUrl(j: Record<string, any>): string | undefined;
+  /** The addresses of further files of the same answer, in order. */
+  moreUrls?(j: Record<string, any>): string[];
   /** What the file is called in a refusal; "film" if unset. */
   noun?: string;
   /** How a cancel is sent; "PUT" if unset. */
@@ -35,7 +37,8 @@ export type QueueSpec = {
   pollMs: number;
 };
 
-export type Queued = { bytes: Uint8Array; units?: string; id: string };
+export type Queued = { bytes: Uint8Array; units?: string; id: string;
+  more?: Uint8Array[] };
 
 const json = (r: HttpResponse): Record<string, any> | null => {
   try { return JSON.parse(new TextDecoder().decode(r.body)); } catch {
@@ -127,12 +130,23 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   }
   if (f.status !== 200 || f.body.length === 0) return unknownCharge(
     `${name}: ${a.id} made a ${noun} that could not be fetched`);
+  const more: Uint8Array[] = [];
+  for (const u of (j && s.moreUrls ? s.moreUrls(j) : [])) {
+    let g: HttpResponse;
+    try { g = await c.http({ method: "GET", url: u, headers: {} }); }
+    catch { g = { status: 0, headers: {}, body: new Uint8Array() }; }
+    if (!isHttps(u) || g.status !== 200 || g.body.length === 0) {
+      return unknownCharge(`${name}: ${a.id} made a ${noun} set with a `
+        + "file that could not be fetched");
+    }
+    more.push(g.body);
+  }
   await settleJob(join, { requestId: a.id, outcome: "done",
     status: "completed", fileUrl: url });
   const units = s.unitsHeader ? r.headers[s.unitsHeader.toLowerCase()]
     : undefined;
   return { ok: true as const, got: { bytes: f.body, id: a.id,
-    ...(units ? { units } : {}) } };
+    ...(units ? { units } : {}), ...(more.length ? { more } : {}) } };
 }
 
 const isHttps = (u: string) => {

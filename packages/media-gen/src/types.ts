@@ -7,8 +7,7 @@ import type {
 } from "@payroll/marketing/marketing";
 
 /** The providers this package has an adapter for. */
-export type ProviderId = "google" | "elevenlabs" | "openai" | "fal"
-  | "higgsfield" | "runpod" | "byteplus" | "sync";
+export type ProviderId = "google" | "elevenlabs" | "fal" | "runpod";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
 export type Purpose = "draft" | "finished";
@@ -26,21 +25,9 @@ export type ModelSettings =
 
 /** Limits the pages do not give, set by the host from a measured run. */
 export type Ceilings = {
-  /** Most image output tokens one OpenAI picture may use. */
-  openaiImageOutputTokens?: number;
-  /** Most image input tokens the reference pictures of one OpenAI
-   * edit may use; the pages give none per picture. */
-  openaiImageInputTokens?: number;
   /** Seconds one film frame takes to cut out on the RunPod GPU, from
    * a measured run; without it a film cut-out is not estimated. */
   runpodMatteSecondsPerFrame?: number;
-  /** Seconds one picture takes on the RunPod studio worker, from a
-   * measured run; without it a studio picture is not estimated. */
-  runpodStudioSecondsPerImage?: number;
-  /** How many times a Higgsfield "from" rate an estimate may be: the
-   * highest ratio of a quote to the rate, from a measured run. Without
-   * it a "from" row is not estimated. */
-  higgsfieldFromMultiple?: number;
 };
 
 /** What `estimate` is told besides the request. */
@@ -87,6 +74,11 @@ export type GeneratingMediaOptions = {
   /** The one gate before every paid call (LEDGER 4eb): a call with no
    * ticket from it is refused before a key is opened. */
   firstShot: import("./first-shot").FirstShotGate;
+  /** The reference notes a film or picture prompt is held against
+   * (LEDGER 4pk, copy-guard.ts): required, never defaulted. Resolving
+   * to undefined, or throwing, refuses the call. */
+  noteCheck: (client: string) =>
+    Promise<import("./copy-guard").NoteCheck | undefined>;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
   /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the
@@ -107,9 +99,6 @@ export type GeneratingMediaOptions = {
    * replaces the request's own provider and model. */
   models?: ModelSettings;
   ceilings?: Ceilings;
-  /** The id of the host's RunPod studio endpoint; the adapter reads
-   * RUNPOD_STUDIO_ENDPOINT_ID if this is unset. Never in an adapter. */
-  runpodStudioEndpoint?: string;
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;
@@ -135,14 +124,12 @@ export type CallContext = {
   relay?: string;
   filmDelivery: "inline" | "uri"; sleep: (ms: number) => Promise<void>;
   ceilings: Ceilings;
-  /** The host's RunPod studio endpoint id, when it set one. */
-  runpodStudioEndpoint?: string;
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;
   /** The reference pictures the sheet lists, read from Files. */
   references: { mime: string; data: string;
-    /** "mask" marks the edit mask; any other value is a picture. */
+    /** "mask", "first-frame" or "last-frame"; none is a picture. */
     role?: string }[];
 };
 
@@ -172,6 +159,8 @@ export type Made = {
   licence?: string;
   /** The seed the picture was made with, if one was used. */
   seed?: number;
+  /** Every file sent as a reference: label, type, size, hash. */
+  uploads?: import("./fal-upload").UploadRecord[];
 };
 
 /** An adapter's answer to a refusal or a failure. `charged` is set

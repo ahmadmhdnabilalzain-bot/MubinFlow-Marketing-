@@ -16,22 +16,19 @@
   ]},
   {"file":
    "adapters-today.md",
-   "hash":"345867ea3a",
+   "hash":"fc6a8e7620",
    "tags":[
-   "read","table","tokens","film","code","output","refused","thinking"
+   "read","code","tokens","table","film","output","price","refused"
   ],"sections":[
    [1,1,"The product's adapters"],
    [9,2,"Rules both adapters keep"],
    [19,2,"The viewer (viewer-av)"],
    [42,3,"Not yet supported (viewer)"],
    [56,3,"Cost of the defaults it does set"],
-   [66,2,"Film (google-film.ts)"],
-   [83,3,"Not yet supported (film)"],
-   [97,2,"Picture (google-image.ts)"],
-   [106,3,"Not yet supported (picture)"],
-   [115,2,"Keeping the code and the pack honest"],
-   [121,2,"Code added since the first reading (read 2026-12-14)"],
-   [150,2,"Choosing"]
+   [66,2,"Film and old picture adapters: removed (LEDGER 4pa, 4pc)"],
+   [72,2,"Keeping the code and the pack honest"],
+   [78,2,"Code added since the first reading (read 2026-12-14)"],
+   [102,2,"Choosing"]
   ]},
   {"file":
    "arabic-and-gulf.md",

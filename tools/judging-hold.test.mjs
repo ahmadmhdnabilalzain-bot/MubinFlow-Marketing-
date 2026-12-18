@@ -7,8 +7,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { judgingHeld, assertJudgingOpen }
   from './lib/judging-hold.mjs';
+import { withUsage, writeOrderId } from './lib/usage.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { pictureFit } from './lib/picture-fit.mjs';
 
@@ -127,3 +129,107 @@ test('4oq: held:false with no needs list stays held', () =>
     assert.equal(judgingHeld(), true);
     assert.throws(() => assertJudgingOpen('x'), HOLD);
   }));
+
+// Order lift: the owner lifts the hold for one named order.
+const LIFT = (order, over = {}) => ({ order, lifted_by: 'owner',
+  date: '2026-12-18', ledger: 'test', ...over });
+
+/** A jobs root with one job per order id; runs `fn` as each job. */
+function jobFor(order) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jh-jobs-'));
+  const dir = path.join(root, 'internal', 'INT-t');
+  fs.mkdirSync(dir, { recursive: true });
+  if (order) writeOrderId(dir, order);
+  return { dir };
+}
+
+const asOrder = (order, fn) => withUsage(jobFor(order), fn);
+const held = (allow) => ({ held: true, needs: [], allow });
+const judge = () => assertJudgingOpen('a judge');
+
+test('allow: shipped hold is held; every allow entry is the owner\'s '
+  + 'and named in the ledger', () => {
+  const real = JSON.parse(fs.readFileSync(path.join(here, '..', 'org',
+    'judging-hold.json'), 'utf8'));
+  assert.equal(real.held, true);
+  assert.ok(Array.isArray(real.allow));
+  const ledger = fs.readFileSync(path.join(here, '..', 'LEDGER.md'),
+    'utf8').split(/^(?=- \*\*)/m);
+  for (const e of real.allow) {
+    assert.equal(e.lifted_by, 'owner');
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(typeof e.ledger, 'string');
+    const item = ledger.find((t) => t.startsWith(`- **${e.ledger}**`));
+    assert.ok(item, `LEDGER.md has no item ${e.ledger}`);
+    assert.ok(item.includes(e.order),
+      `ledger ${e.ledger} does not name order ${e.order}`);
+  }
+});
+
+test('allow: allow empty refuses every order, names the order', () =>
+  withFile(tmp('h.json', held([])), () => asOrder('order-a', () => {
+    assert.throws(judge, /order order-a is not lifted; only the owner/);
+    assert.throws(judge, HOLD);
+  })));
+
+test('allow: allow A judges A, refuses B and a run with no order', () =>
+  withFile(tmp('h.json', held([LIFT('order-a')])), async () => {
+    await asOrder('order-a', () => assert.doesNotThrow(judge));
+    await asOrder('order-b', () => assert.throws(judge, /order-b/));
+    await asOrder(null, () => assert.throws(judge, /no order named/));
+    assert.throws(judge, /no order named/);
+  }));
+
+test('allow: an order only the environment names is not an order', () =>
+  withFile(tmp('h.json', held([LIFT('order-a')])), async () => {
+    const was = process.env.MF_USAGE_ORDER;
+    process.env.MF_USAGE_ORDER = 'order-a';
+    try { await asOrder(null, () => assert.throws(judge, HOLD)); }
+    finally {
+      if (was === undefined) delete process.env.MF_USAGE_ORDER;
+      else process.env.MF_USAGE_ORDER = was;
+    }
+  }));
+
+test('allow: a malformed allow entry opens nothing', async () => {
+  const bad = [LIFT('order-a', { lifted_by: 'lead' }),
+    LIFT('order-a', { lifted_by: undefined }),
+    LIFT('order-a', { date: '' }), LIFT('order-a', { ledger: undefined }),
+    LIFT('Order A'), 'order-a', null, LIFT(undefined)];
+  for (const e of bad) {
+    await withFile(tmp('h.json', held([e])), () =>
+      asOrder('order-a', () => assert.throws(judge, HOLD)));
+  }
+  await withFile(tmp('h.json', { held: true, needs: [], allow: 'order-a' }),
+    () => asOrder('order-a', () => assert.throws(judge, HOLD)));
+});
+
+test('allow: allow does not open a file that is not held', () =>
+  withMap({ held: false, needs: ['4zz'], allow: [LIFT('order-a')] }, [],
+    () => asOrder('order-a', () => assert.throws(judge, /unproven: 4zz/))));
+
+test('allow: ensureReferences and picture-fit follow allow', () =>
+  withFile(tmp('h.json', held([LIFT('order-a')])), async () => {
+    await asOrder('order-a', async () => {
+      assert.deepEqual(await ensureReferences({ pack: [] }), []);
+      const r = await pictureFit({ business: 'b', copy: 'c',
+        files: ['x.png'], ask: async () => 'FIT: yes\nREASON: ok' });
+      assert.equal(r[0].fits, true);
+    });
+    let asked = 0;
+    await asOrder('order-b', () => assert.rejects(ensureReferences(
+      { pack: [] }), /order-b/));
+    await asOrder('order-b', () => assert.rejects(pictureFit({
+      business: 'b', copy: 'c', files: ['x.png'],
+      ask: async () => { asked++; } }), /order-b/));
+    assert.equal(asked, 0);
+  }));
+
+test('allow: open-hold-for-tests still opens judging', () => {
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e',
+    'import "./tools/lib/open-hold-for-tests.mjs";'
+    + 'import { assertJudgingOpen } from "./tools/lib/judging-hold.mjs";'
+    + 'assertJudgingOpen("x");'], { cwd: path.join(here, '..'),
+    encoding: 'utf8', env: { ...process.env, MF_USAGE_JOB: '' } });
+  assert.equal(r.status, 0, r.stderr);
+});

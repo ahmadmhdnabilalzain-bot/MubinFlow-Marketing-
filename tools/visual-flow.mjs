@@ -15,6 +15,9 @@
 //     [--brand existing|none --brand-file source.json --guidelines yes
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
+//   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
+//     (LEDGER 4pr: the client changed the list after confirming; only
+//     before any step is recorded; the old intake is kept superseded)
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--rehearse | --preflight]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
@@ -26,6 +29,10 @@
 //     recorded as the council-record, and no concept starts without it)
 //   node tools/visual-flow.mjs logo <order.json> <logo.json>
 //     (the logo job delivered and approved by the client)
+//   node tools/visual-flow.mjs make <order.json> <artifact>
+//     --job-number <n>  (the agents make business-read, client-brief or
+//     assessment-website; run under tsx, LEDGER 4lc) and
+//     signoff <order.json> <artifact> --typed <word> [--by name]
 //   node tools/visual-flow.mjs next <order.json>
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
@@ -76,10 +83,13 @@ import {
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
+import { reintake } from './lib/visual-flow-reintake.mjs';
 import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
 import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
+import { makeDispatch } from './lib/visual-flow-make.mjs';
+import { sectorReadyProblems } from './lib/reference-index.mjs';
 import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
 import { floorCommand } from './lib/floor-cli.mjs';
 import { visualFloorCommand } from './lib/visual-floor-cli.mjs';
@@ -125,6 +135,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
     businessVersion: order.businessRead?.version }),
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
+  ...sectorReadyProblems(order),
   ...startProblems(rec.artifact, order.signed, needs),
     ...(rec.artifact === 'council-record' ? []
       : chainProblems(rec.artifact, order.signed, order.scenario)),
@@ -249,12 +260,14 @@ async function send(file, picture, opts) {
 
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
-  if (!['init', 'paid', 'next'].includes(cmd)) {
+  // make and signoff make and judge no picture: text products only
+  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff']
+    .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
-  const args = ['init', 'paid', 'next', 'council', ...NO_FILE]
+  const args = ['init', 'paid', 'next', 'reintake', 'council', ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -266,7 +279,12 @@ export async function main(argv) {
   }
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init') init(file, opts);
+  else if (cmd === 'reintake') reintake(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
+  else if (cmd === 'make' || cmd === 'signoff') {
+    await makeDispatch(cmd, file, rec, opts,
+      { read, write, needsOf, agents, root });
+  }
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'council') {
     await councilCommand(file, opts, { read, write, needsOf, refusals });

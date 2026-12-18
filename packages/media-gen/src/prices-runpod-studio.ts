@@ -2,12 +2,10 @@
 // from https://www.runpod.io/pricing: the "4090 PRO" 24 GB class at
 // USD 1.34 per hour. https://docs.runpod.io/serverless/pricing says
 // Serverless is billed per second, from the moment a worker starts to
-// the moment it stops (cold start, execution and the idle wait), and
-// that a model downloaded during cold start is billed too. The page
-// does not say whether the 1.34 figure is the flex or the active rate,
-// so the row says so. The model card says Z-Image-Turbo fits within
-// 16 GB of VRAM; the 24 GB PRO class is the row for headroom at
-// 2048 px in bf16 with no offload, not a measured need.
+// the moment it stops (cold start, execution and the idle wait). The
+// page does not say whether the 1.34 figure is the flex or the active
+// rate, so the row says so. The worker films built sites and renders
+// Blender shots; it makes no picture or video with a model.
 import type { PriceTable } from "./prices";
 
 const P = "https://www.runpod.io/pricing";

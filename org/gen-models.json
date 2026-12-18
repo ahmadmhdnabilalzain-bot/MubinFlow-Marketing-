@@ -1,0 +1,194 @@
+{
+ "note": "The only picture and video models (4pa to 4pc); no fallback.",
+ "readAt": "2026-12-18",
+ "picture": [
+  {
+   "id": "nano_banana_3",
+   "name": "Nano Banana 3",
+   "ledger": "4pc",
+   "maker": "Google",
+   "names": [
+    "nano_banana_3",
+    "google/nano-banana-3",
+    "google/nano-banana-3/edit",
+    "google/nano-banana-3/upsample",
+    "google/nano-banana-3/layer-decomposition",
+    "google/nano-banana-3/segment",
+    "google/nano-banana-3/dense-perception",
+    "google/nano-banana-3/svg-layering",
+    "google/nano-banana-3/video-to-image"
+   ],
+   "path": "fal.ai queue: 8 endpoints (generate, edit, ...)",
+   "why": "most parameters and functions: 8 endpoints, up to 18 fields",
+   "provider": "fal",
+   "functions": [
+    {
+     "fn": "generate",
+     "endpoint": "google/nano-banana-3"
+    },
+    {
+     "fn": "edit",
+     "endpoint": "google/nano-banana-3/edit"
+    },
+    {
+     "fn": "upsample",
+     "endpoint": "google/nano-banana-3/upsample"
+    },
+    {
+     "fn": "layers",
+     "endpoint": "google/nano-banana-3/layer-decomposition"
+    },
+    {
+     "fn": "segment",
+     "endpoint": "google/nano-banana-3/segment"
+    },
+    {
+     "fn": "dense-perception",
+     "endpoint": "google/nano-banana-3/dense-perception"
+    },
+    {
+     "fn": "svg-layering",
+     "endpoint": "google/nano-banana-3/svg-layering"
+    },
+    {
+     "fn": "video-to-image",
+     "endpoint": "google/nano-banana-3/video-to-image"
+    }
+   ]
+  }
+ ],
+ "video": [
+  {
+   "id": "muse_video_2_0",
+   "name": "Muse Video 2",
+   "ledger": "4pa",
+   "maker": "Meta",
+   "names": [
+    "muse_video_2_0",
+    "meta/muse-video-2/text-to-video",
+    "meta/muse-video-2/image-to-video",
+    "meta/muse-video-2/reference-to-video",
+    "meta/muse-video-2/video-to-video",
+    "meta/muse-video-2/continue-video"
+   ],
+   "path": "fal.ai queue: 5 endpoints; the only API that serves it",
+   "why": "fal has t2v, i2v, refs, v2v, continue; REST has no row",
+   "provider": "fal",
+   "functions": [
+    {
+     "fn": "text-to-video",
+     "endpoint": "meta/muse-video-2/text-to-video"
+    },
+    {
+     "fn": "image-to-video",
+     "endpoint": "meta/muse-video-2/image-to-video"
+    },
+    {
+     "fn": "reference-to-video",
+     "endpoint": "meta/muse-video-2/reference-to-video"
+    },
+    {
+     "fn": "video-to-video",
+     "endpoint": "meta/muse-video-2/video-to-video"
+    },
+    {
+     "fn": "continue-video",
+     "endpoint": "meta/muse-video-2/continue-video"
+    }
+   ]
+  },
+  {
+   "id": "happy_wan",
+   "name": "Happy Wan",
+   "ledger": "4pa",
+   "maker": "Falcon (Alibaba)",
+   "names": [
+    "happy_wan",
+    "alibaba/happy-wan/text-to-video",
+    "alibaba/happy-wan/image-to-video",
+    "alibaba/happy-wan/reference-to-video",
+    "alibaba/happy-wan/edit-video",
+    "alibaba/happy-wan/extend-video"
+   ],
+   "path": "fal.ai queue: 5 endpoints",
+   "why": "fal adds reference films on edit and extend, safety flag",
+   "provider": "fal",
+   "functions": [
+    {
+     "fn": "text-to-video",
+     "endpoint": "alibaba/happy-wan/text-to-video"
+    },
+    {
+     "fn": "image-to-video",
+     "endpoint": "alibaba/happy-wan/image-to-video"
+    },
+    {
+     "fn": "reference-to-video",
+     "endpoint": "alibaba/happy-wan/reference-to-video"
+    },
+    {
+     "fn": "edit-video",
+     "endpoint": "alibaba/happy-wan/edit-video"
+    },
+    {
+     "fn": "extend-video",
+     "endpoint": "alibaba/happy-wan/extend-video"
+    }
+   ]
+  }
+ ],
+ "exemptions": [
+  {
+   "path": "packages/contract/src/marketing-hidden-names.ts",
+   "reason": "names a client must never read; keeps removed ones"
+  },
+  {
+   "path": "tools/lib/gen-models.mjs",
+   "reason": "the scan's own list of removed model names"
+  },
+  {
+   "path": "packages/media-gen/src/fal-schemas.json",
+   "reason": "records Prime's parameters as asked; not allowed"
+  },
+  {
+   "path": "org/gen-models.json",
+   "reason": "its own recorded, not allowed, entry"
+  },
+  {
+   "area": "matte, tracing, ffmpeg, Blender, site films",
+   "reason": "cut-out, tracing, capture and rendering are not generation"
+  },
+  {
+   "area": "tests and lab history",
+   "reason": "tests name removed models to prove refusal; labs are history"
+  }
+ ],
+ "recorded": [
+  {
+   "id": "happy_wan_prime",
+   "note": "not allowed; parameters recorded only",
+   "functions": [
+    {
+     "fn": "text-to-video",
+     "endpoint": "alibaba/happy-wan/prime/text-to-video"
+    },
+    {
+     "fn": "image-to-video",
+     "endpoint": "alibaba/happy-wan/prime/image-to-video"
+    },
+    {
+     "fn": "reference-to-video",
+     "endpoint": "alibaba/happy-wan/prime/reference-to-video"
+    },
+    {
+     "fn": "edit-video",
+     "endpoint": "alibaba/happy-wan/prime/edit-video"
+    },
+    {
+     "fn": "extend-video",
+     "endpoint": "alibaba/happy-wan/prime/extend-video"
+    }
+   ]
+  }
+ ]
+}

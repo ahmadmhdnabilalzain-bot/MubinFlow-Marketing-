@@ -1,8 +1,8 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
 import {
-  marketingBriefFacts, marketingBriefSector, marketingVisualKindOf,
-  type MarketingAgentId, type MarketingClientBriefBody,
+  marketingVisualKindOf,
+  type MarketingAgentId,
   type MarketingTask,
 } from "@payroll/contract";
 import {
@@ -77,13 +77,14 @@ function returned(s: MarketingStep, v: MarketingView):
   return { status: d.envelope.status, by, notes, blocking };
 }
 
-/** The floor sector of the brief's business (its facts), for a step on
- * a judged piece; null for any other, or where no floor sector is its own. */
+/** The floor sector of the order, for a step on a judged piece (LEDGER
+ * 4pi): the sector the intake recorded on the client brief, never one
+ * guessed from the facts; null for any other piece. */
 function sectorOf(s: MarketingStep, v: MarketingView): string | null {
   if (marketingVisualKindOf(s.artifact) === null) return null;
   const doc = v.docs.find((d) => d.envelope.artifact === "client-brief");
-  return doc === undefined ? null : marketingBriefSector(
-    marketingBriefFacts(doc.body as Partial<MarketingClientBriefBody>));
+  const sector = (doc?.body as { sector?: unknown } | undefined)?.sector;
+  return typeof sector === "string" ? sector : null;
 }
 
 /** Makes the step's task if it is not there, in one transaction, and

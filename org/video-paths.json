@@ -1,0 +1,265 @@
+{
+ "ledger": [
+  "4ot",
+  "4ox"
+ ],
+ "note": [
+  "Every source file that cuts frames from a video, and what happens",
+  "to them (LEDGER 4ot, 4ox). notes: a model is given the note, not",
+  "frames. not-claude: code or a person only. open: frames reach a",
+  "model through a tool answer or the runner; each is debt under 4ox,",
+  "and the list can only shrink. tools/video-paths.test.mjs holds it."
+ ],
+ "paths": [
+  {
+   "path": "packages/brand-kit/scripts/proof.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/brand-kit/src/contact.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/contract/src/marketing-tools-media.ts",
+   "status": "open",
+   "why": "render tool answer holds frames, contact sheet"
+  },
+  {
+   "path": "packages/delivery-profiles/src/market-check.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/e2e-agency/src/sheet.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/edit/src/beat-check.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/edit/src/conform.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/edit/src/index.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/edit/src/look.ts",
+   "status": "open",
+   "why": "editing tool answer: contact sheet"
+  },
+  {
+   "path": "packages/edit/src/render.ts",
+   "status": "open",
+   "why": "editing tool answer: render stills"
+  },
+  {
+   "path": "packages/edit/src/review.ts",
+   "status": "open",
+   "why": "editing tool answer: before/after frames"
+  },
+  {
+   "path": "packages/edit/src/smart-cut.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/edit/src/takes.ts",
+   "status": "open",
+   "why": "editing tool answer: frames of takes"
+  },
+  {
+   "path": "packages/finish/src/grade-frames.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/finish/src/picture-check.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/finish/src/picture-encode.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/ig-study/src/ff.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/ig-study/src/report.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/toolhost-render.ts",
+   "status": "open",
+   "why": "render frames shown by the runner (out of scope)"
+  },
+  {
+   "path": "packages/media-studio/src/ff.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/media-studio/src/store.ts",
+   "status": "open",
+   "why": "frames stored for the runner to show"
+  },
+  {
+   "path": "packages/motion-html/src/probe.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/piece-make/src/ff.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/piece-make/src/readback.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/piece-make/src/recorded-sound.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/piece-make/src/social.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/piece-make/src/stills.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/scroll-kit/src/extract.ts",
+   "status": "open",
+   "why": "film frames for the scroll-building agent"
+  },
+  {
+   "path": "packages/scroll-kit/src/seam.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/studio/scripts/make-sounds.mjs",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/studio/src/average.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/studio/src/media.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/studio/src/scenes/encode.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/studio/src/scenes/job.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/video-tools/src/contact-sheet.ts",
+   "status": "open",
+   "why": "contact sheet for a viewer model"
+  },
+  {
+   "path": "packages/video-tools/src/index.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/video-tools/src/motion-checks.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/viewer-av/src/frames.ts",
+   "status": "notes",
+   "why": "stills only; a film gives null"
+  },
+  {
+   "path": "packages/viewer-av/src/notes.ts",
+   "status": "notes",
+   "why": "film notes and Arabic caption crops"
+  },
+  {
+   "path": "packages/viewer-frames/scripts/proof.ts",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "packages/viewer-frames/src/frames.ts",
+   "status": "open",
+   "why": "frame sampling for that viewer"
+  },
+  {
+   "path": "packages/viewer-frames/src/index.ts",
+   "status": "open",
+   "why": "frame sampling for that viewer"
+  },
+  {
+   "path": "packages/viewer-frames/src/viewer.ts",
+   "status": "open",
+   "why": "shows frames of a film to a model (pilot)"
+  },
+  {
+   "path": "packages/vision/src/collect.ts",
+   "status": "open",
+   "why": "tool answer pictures shown to the model"
+  },
+  {
+   "path": "packages/vision/src/scale.ts",
+   "status": "open",
+   "why": "scales those pictures"
+  },
+  {
+   "path": "tools/lib/live-ours.mjs",
+   "status": "notes",
+   "why": "code facts; the judge gets the film note"
+  },
+  {
+   "path": "tools/lib/motion-crops.mjs",
+   "status": "notes",
+   "why": "crop of an Arabic caption only (4na)"
+  },
+  {
+   "path": "tools/lib/shaders-beat.mjs",
+   "status": "notes",
+   "why": "code pixel check; judge gets the film note"
+  },
+  {
+   "path": "tools/props-3d.mjs",
+   "status": "not-claude",
+   "why": "ffmpeg or pixel work; no model call"
+  },
+  {
+   "path": "tools/shaders-beat.mjs",
+   "status": "notes",
+   "why": "rival film goes to the judge as its note"
+  }
+ ]
+}

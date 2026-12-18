@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
@@ -18,9 +19,7 @@ const PRICES = JSON.parse(fs.readFileSync(
 
 /** The paid hosts, by provider. Anything else is not metered. */
 export const PAID_HOSTS = {
-  "generativelanguage.googleapis.com": "google",
-  "mf-gemini-relay.mubinflow.workers.dev": "google",
-  "mf-google-relay.mubinflow.workers.dev": "google",
+  ...Object.fromEntries(GOOGLE_HOSTS.map((h) => [h, "google"])),
   "api.elevenlabs.io": "elevenlabs",
   "queue.fal.run": "fal", "queue.falrun.com": "fal", "fal.run": "fal",
   "api.higgsfield.ai": "higgsfield",
@@ -93,6 +92,7 @@ export function modelOf(r) {
     return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
   }
   if (r.provider === "elevenlabs") {
+    if (/speech-to-text/.test(r.path)) return "scribe_v3";
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
       ?? "unknown";
   }
@@ -163,7 +163,21 @@ function googleEstimate(r, name) {
 
 const minutes = (ms) => Math.max(ms / 60000, 1);
 
+/** Scribe speech-to-text (LEDGER 4ou): priced by the second of audio.
+ * The file's length is not in the request, so it is held at the worst
+ * case (a 32 kbps file); the answer's own `audio_duration_secs` gives
+ * the price paid. */
+function scribeEstimate(r) {
+  const row = "elevenlabs/scribe_v3";
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const secs = r.bytes / 16000;
+  return { micros: p.micros * secs, worstMicros: p.micros * r.bytes / 4000,
+    units: { seconds: secs }, rows: [row], basis: "estimate" };
+}
+
 function elevenEstimate(r, model) {
+  if (/speech-to-text/.test(r.path)) return scribeEstimate(r);
   const j = r.json ?? {};
   if (typeof j.text === "string") {
     const row = `elevenlabs/${model}`;
@@ -196,6 +210,44 @@ function perUnitEstimate(r, row, dflt) {
   basis: p.floor ? "floor" : "estimate" };
 }
 
+/** Scribe v2 on fal (tools/lib/fal-scribe.mjs): priced by the second of
+ * audio; the sound goes in as a data URI of a 32 kbps mp3 (4000 bytes a
+ * second), so its length gives the seconds. Keyterms add 30%. */
+function falScribeEstimate(r, row) {
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const uri = String(r.json?.audio_url ?? "");
+  const secs = uri.startsWith("data:")
+    ? Math.ceil(uri.length * 0.75 / 4000) : 300;
+  const more = r.json?.keyterms?.length ? 1.3 : 1;
+  return { micros: p.micros * secs * more, units: { seconds: secs },
+    rows: [row], basis: "estimate" };
+}
+
+/** A fal call: the endpoint names the model; film is by the second
+ * (Happy Wan at the body's tier, 1080p if none), a picture by its 1K
+ * image tokens and the number asked. */
+function falEstimate(r, model) {
+  const j = r.json ?? {};
+  if (/speech-to-text/.test(model)) {
+    return falScribeEstimate(r, `fal/${model}`);
+  }
+  if (/^meta\/muse-video-2\//.test(model)) {
+    return perUnitEstimate(r, "fal/muse-video-2:second", 5);
+  }
+  if (/^alibaba\/happy-wan\//.test(model)) {
+    return perUnitEstimate(r, `fal/alibaba/happy-wan:${
+      j.resolution ?? "1080p"}`, 5);
+  }
+  if (/^google\/nano-banana-3/.test(model)) {
+    const row = "fal/google/nano-banana-3:out-image";
+    const n = (Number(j.num_images) || 1) * 1120;
+    return { micros: priceRow(row).micros * n, units: { images: n },
+      rows: [row], basis: "estimate" };
+  }
+  return perUnitEstimate(r, `fal/${model}`, 5);
+}
+
 function runpodEstimate(r) {
   const row = "runpod/serverless:gpu-24gb-pro-second";
   const ms = r.json?.policy?.executionTimeout;
@@ -214,9 +266,8 @@ export function estimateCall(r) {
   let e;
   if (r.provider === "google") e = googleEstimate(r, model);
   else if (r.provider === "elevenlabs") e = elevenEstimate(r, model);
-  else if (r.provider === "fal") {
-    e = perUnitEstimate(r, `fal/${model}`, 5);
-  } else if (r.provider === "higgsfield") {
+  else if (r.provider === "fal") e = falEstimate(r, model);
+  else if (r.provider === "higgsfield") {
     e = perUnitEstimate(r, `higgsfield/${model}`, 5);
   } else e = runpodEstimate(r);
   return { ...e, model };
@@ -282,6 +333,13 @@ export function readAnswer(r, e, status, headers, body) {
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {
+    const secs = j?.audio_duration_secs;
+    const scribe = priceRow("elevenlabs/scribe_v3");
+    if (/speech-to-text/.test(r.path) && typeof secs === "number"
+      && scribe) {
+      return { micros: scribe.micros * secs, units: { seconds: secs },
+        requestId };
+    }
     const c = Number(headers["character-cost"]);
     const rate = priceRow(`elevenlabs/${e.model}`)?.micros;
     if (Number.isFinite(c) && c > 0 && rate !== undefined) {

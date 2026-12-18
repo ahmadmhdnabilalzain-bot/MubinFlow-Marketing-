@@ -6,6 +6,7 @@
 import {
   errorWords, keyRefused, providerWords, unknownCharge,
 } from "./answer";
+import { assertDoor, geminiHttp } from "./gemini-door";
 import { viaRelay } from "./relay";
 import type { CallContext, Failure, HttpResponse } from "./types";
 
@@ -43,11 +44,13 @@ export async function createInteraction(c: CallContext, body: object,
   extra: Record<string, string> = {}):
 Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
   let res: HttpResponse;
+  const req = { method: "POST" as const,
+    url: googleUrl(c, `${GOOGLE_BASE}/interactions`),
+    headers: { "content-type": "application/json",
+      ...keyHeader(c), ...extra }, body: JSON.stringify(body) };
+  assertDoor(req);
   try {
-    res = await c.http({ method: "POST",
-      url: googleUrl(c, `${GOOGLE_BASE}/interactions`),
-      headers: { "content-type": "application/json",
-        ...keyHeader(c), ...extra }, body: JSON.stringify(body) });
+    res = await geminiHttp(c, req);
   } catch {
     return unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");

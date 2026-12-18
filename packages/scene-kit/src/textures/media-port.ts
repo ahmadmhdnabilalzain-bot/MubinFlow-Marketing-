@@ -39,7 +39,7 @@ TexturePort {
       piece: o.piece, step: "generate", stepId: `texture-${++counter}`,
       component: o.component, kind: "image",
       provider: o.provider ?? "google",
-      model: o.model ?? "gemini-nano-banana-2.1", requestSheet: sheet,
+      model: o.model ?? "gemini-nano-banana-3", requestSheet: sheet,
       asked: { width: r.width, height: r.height, format: "png" },
     };
     const e = await media.estimate(o.client, call);

@@ -3,7 +3,9 @@
 // hash current), the visual evidence and the pictures, fetched by hash
 // from the references clone when not on this machine. Any gap throws
 // "references missing: ...", naming each one; nothing is skipped and no
-// smaller set is used. Twin of marketingEnsureReferences in
+// smaller set is used. With `videoNotes: { sector, job }` it also
+// describes the sector's reference videos that have no note (LEDGER
+// 4pf). Twin of marketingEnsureReferences in
 // packages/marketing (services/references.ts).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +14,7 @@ import {
   allLists, fetchOne, readList, refsDir, sha256,
 } from './references.mjs';
 import { assertJudgingOpen } from './judging-hold.mjs';
+import { ensureSectorNotes } from './sector-notes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -68,6 +71,23 @@ function pictureGap(p, root, refDir, held, got, lost) {
   return gap;
 }
 
+/** LEDGER 4pf: the order's sector is set, so the reference videos of
+ * exactly that sector with no note are described now, once each, under
+ * the order's job (MF_USAGE_JOB or `job`), before the maker or judge
+ * needs them. */
+async function sectorVideoNotes(n, o, env) {
+  const job = n.job ?? env.MF_USAGE_JOB;
+  if (!n.sector || !job) {
+    throw new Error('references missing: video notes need the order\'s '
+      + 'sector and job');
+  }
+  const { nowUae } = await import('./usage.mjs');
+  const usage = { job, step: 'motion-notes', role: 'motion-notes',
+    root: env.MF_JOBS_ROOT };
+  await ensureSectorNotes(n.sector, { usage, date: nowUae(),
+    root: o.root, ...(o.sectorOpts ?? {}) });
+}
+
 /** Checks packs, guidelines, evidence, files and pictures; fetches held
  * pictures by hash. Throws `references missing: ...` on any gap.
  * Returns the repository paths fetched. */
@@ -92,6 +112,7 @@ export async function ensureReferences(needs, o = {}) {
   if (lost.length) gaps.push(`no references clone at ${refDir}; held `
     + `pictures not on disk: ${lost.join(', ')}`);
   if (gaps.length) throw new Error(`references missing: ${gaps.join('; ')}`);
+  if (needs.videoNotes) await sectorVideoNotes(needs.videoNotes, o, env);
   return got;
 }
 

@@ -10,3 +10,25 @@ export type { Cue } from "./templates/captions";
 export { endCard } from "./templates/end-card";
 export { renderPiece, writeProject } from "./render";
 export { probe, sample, diff, saveFrame } from "./probe";
+export {
+  walkthrough as marketingWalkthrough,
+  walkthroughPlan as marketingWalkthroughPlan,
+  type WalkthroughPiece as MarketingWalkthroughPiece,
+} from "./templates/walkthrough";
+export {
+  parseWalkthrough as marketingParseWalkthrough,
+  WalkthroughRefused as MarketingWalkthroughRefused,
+  type WalkthroughSpec as MarketingWalkthroughSpec,
+  type WalkthroughInput as MarketingWalkthroughInput,
+  type Rect as MarketingRect,
+} from "./walkthrough/spec";
+export { deriveCues as marketingDeriveCues } from "./walkthrough/track";
+export { renderWalkthrough as marketingRenderWalkthrough }
+  from "./walkthrough/render";
+export { placeCues as marketingPlaceCues, mixArgs as marketingMixArgs }
+  from "./walkthrough/mix";
+export {
+  refuseCopiedWalkthrough as marketingRefuseCopiedWalkthrough,
+  walkthroughText as marketingWalkthroughText,
+  type NoteCheck as MarketingNoteCheck,
+} from "./walkthrough/notes";

@@ -103,7 +103,8 @@ Picture fit: Every picture shows the business and the subject its own copy
   piece whatever its other scores.
 References it is judged beside: feedbird, mixbloom, lyfemarketing,
   99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman.
+  whalar, viralnation, ignitesocialmedia, ogilvy, edelman, gpt-astra-intro,
+  solace-agent-mesh.
 ```
 
 ## The creative director's rubric
@@ -140,21 +141,8 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a ad. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- feedbird
-- mixbloom
-- lyfemarketing
-- 99dollarsocial
-- superside
-- vaynermedia
-- wearesocial
-- jellyfish
-- monks
-- whalar
-- viralnation
-- ignitesocialmedia
-- ogilvy
-- edelman
+9 references are judged beside a ad, in 4 sectors (consumer, finance,
+food-drink, health). Read only your job's sector in the [reference
+notes](reference-notes.md), and for video the owner films; every reference
+there is studied, never a favourite few.
 

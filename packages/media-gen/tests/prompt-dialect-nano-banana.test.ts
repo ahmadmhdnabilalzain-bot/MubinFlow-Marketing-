@@ -36,8 +36,10 @@ describe("nano banana dialect", () => {
     const r = nb({ background: "transparent" });
     expect(r.prompt).not.toContain("plain warm cream");
   });
-  it("refuses a photograph and keeps the clean zone otherwise", () => {
-    expect(buildPrompt(pic({ family: "nano-banana" })).ok).toBe(false);
+  it("makes a photograph too: every picture is Nano Banana 3 (4pc)", () => {
+    const r = buildPrompt(pic({ family: "nano-banana" }));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.prompt).toContain("Natural photographic detail");
     expect(nb().prompt).toContain("plain warm cream");
   });
 });

@@ -1,0 +1,142 @@
+{
+  "artifact": "client-brief",
+  "service": "organic-social",
+  "scenario": "new",
+  "client": "live-client",
+  "order": "o-live-1",
+  "version": 2,
+  "signedBy": "client-onboarding",
+  "signedAt": "2026-12-18T05:23:49.571Z",
+  "clientConfirmedAt": "2026-12-18T05:23:49.571Z",
+  "floor": {
+    "offer": {
+      "value": "Small-group reformer pilates classes and memberships; ideal buyer is women aged 25 to 45 living and working in Dubai Marina and JLT.",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "contact": {
+      "value": "Noor, manager, 056 000 0000",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "goal": {
+      "value": "Trial-class bookings first",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "whyUs": {
+      "value": "Classes max six people, coaches learn your name, calm space; positioned against big gym chains (no named competitors)",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "audience": {
+      "value": "Women aged 25 to 45 in Dubai only, mainly Dubai Marina and JLT; active on Instagram and TikTok. Facebook page exists but is not monitored.",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "feel": {
+      "value": "warm, helpful and community-minded",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "channels": {
+      "value": "Instagram and TikTok; Noor sends handles by 15 January 2027.",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "cadence": {
+      "value": "Four posts a week, mixing reels and carousels, plus daily stories",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "language": {
+      "value": "English only",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "community": {
+      "value": "Client's reception team answers comments and DMs, 8 am to 8 pm",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "access": {
+      "value": "Noor holds admin logins for Instagram and TikTok; she sends the handles and adds us as partner on both accounts by 15 January 2027. No passwords shared.",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "approvals": {
+      "value": "Noor approves posts herself, usually within a day.",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "launch": {
+      "value": "1 February 2027, confirmed by the client.",
+      "at": "2026-12-18T05:23:49.571Z"
+    },
+    "licence": {
+      "value": "No licence number needed on posts.",
+      "at": "2026-12-18T05:23:49.571Z"
+    }
+  },
+  "benchmarks": [
+    {
+      "handle": "@example.studio.one",
+      "platform": "instagram",
+      "like": "Calm, premium feel; feels real"
+    },
+    {
+      "handle": "@example.studio.two",
+      "platform": "instagram",
+      "like": "Warm, real members; feels real"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": false,
+    "logo": false
+  },
+  "deliverables": {
+    "list": [
+      "Four posts a week on Instagram and TikTok, mixing reels and carousels",
+      "Daily stories on Instagram",
+      "All written captions, in English only",
+      "Branded with your logo and colours, using your own phone photos and videos",
+      "Every post sent to you for approval before it goes live",
+      "First posts live on 1 February 2027",
+      "Handles and partner access: you send the handles and add us as a partner on both accounts by 15 January 2027. We never take passwords.",
+      "Your reception team answers comments and DMs, 8 am to 8 pm",
+      "No licence number shown on posts"
+    ],
+    "sha256": "f3aa674306e32c5ea5aa9f8ad3b1972d440796050a832f6a66205a4b95a81c05",
+    "confirmedSha256": "f3aa674306e32c5ea5aa9f8ad3b1972d440796050a832f6a66205a4b95a81c05",
+    "confirmedAt": "2026-12-18T05:23:49.571Z"
+  },
+  "brief": {
+    "Business": "Pulse Studio, boutique pilates studio in Dubai Marina. Contact: Noor (manager), 056 000 0000.",
+    "Offer and buyer": "Small-group reformer pilates classes and memberships for women aged 25 to 45 living and working in the Marina and JLT.",
+    "Goal": "Trial-class bookings first.",
+    "Why us": "Classes of six at most, coaches learn your name, calm space; versus big gym chains. No named competitors.",
+    "Audience": "Dubai only, mainly Marina and JLT. Instagram and TikTok. Facebook page is unmonitored and out of scope.",
+    "Taste": "References: @example.studio.one (Instagram; calm, premium, real), @example.studio.two (Instagram; warm, real members). Feel: warm, helpful and community-minded.",
+    "Assets": "Client has logo, brand colours, phone photos and videos of classes. No written captions: we write them.",
+    "Channels": "Instagram and TikTok. Noor sends handles by 15 January 2027.",
+    "Cadence": "Four posts a week, reels and carousels, plus daily stories.",
+    "Language": "English only.",
+    "Community": "Client's reception team answers comments and DMs, 8 am to 8 pm.",
+    "Access": "Noor holds admin logins and adds us as a partner on both accounts by 15 January 2027 (checked by us on that date). No passwords taken.",
+    "Approvals": "Noor approves posts herself, usually within a day.",
+    "Launch": "First posts live 1 February 2027, confirmed by the client.",
+    "Licence": "No licence number shown on posts."
+  },
+  "uploads": [],
+  "sectorWords": "boutique pilates studio in Dubai Marina selling small-group reformer pilates classes and memberships",
+  "sector": "fitness-wellness",
+  "websiteStudy": null,
+  "review": {
+    "enough": true,
+    "gaps": [],
+    "later": [
+      "Handles are not yet known. Noor sends them by 15 January 2027, and the brief says we check on that date.",
+      "No named brand colours or hex values. Ask for the logo and colour files at onboarding.",
+      "Volume and quality of the client's phone photos and videos are unconfirmed. Review them once received.",
+      "Facebook is out of scope. This is stated and not a blocker.",
+      "TikTok handle and partner-access steps may differ from Instagram. Confirm the steps in the access instructions."
+    ],
+    "by": "account-manager",
+    "briefVersion": 10,
+    "scenario": "new",
+    "at": "2026-12-18T05:23:49.571Z"
+  },
+  "transcript": {
+    "turns": 20,
+    "sha256": "b918b3f579b55c674cc5f189ab76f3cd94ecf1856d2f3eb33d484fd306e56d5f"
+  }
+}

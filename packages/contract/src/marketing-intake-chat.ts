@@ -6,8 +6,13 @@
 // "enough" on the current brief, and the client's own confirmation.
 import { z } from "zod";
 import { MarketingBrandSource } from "./marketing-brand-source";
+import {
+  MarketingAssetsMissing, MarketingBenchmark, MarketingDeliverables,
+  MarketingIntakeService,
+} from "./marketing-intake-stages";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { MarketingSector } from "./marketing-reference-index";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website"] as const;
@@ -24,12 +29,9 @@ export const MARKETING_INTAKE_SCENARIOS = ["upgrade", "new"] as const;
 export const MarketingIntakeScenario = z.enum(MARKETING_INTAKE_SCENARIOS);
 export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
 
-/** The floor: facts the business cannot run without. The service is
- * the order's. `site` is an address, or `none`. Nothing else is
- * required by code. */
-export const MARKETING_INTAKE_FLOOR = ["contact", "language", "site"] as const;
-export type MarketingIntakeFloorField =
-  (typeof MARKETING_INTAKE_FLOOR)[number];
+/** The answers of a conversation are kept in `floor`, by field id; the
+ * fields and which are required come from the service's question set
+ * (marketing-intake-stages.ts, LEDGER 4pj). */
 
 const At = z.strictObject({ value: marketingData(600), at: Timestamp });
 
@@ -87,12 +89,20 @@ export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
 export const MarketingIntakeChatState = z.strictObject({
   client: MarketingClientId,
   order: marketingData(100),
-  service: MarketingSignupService,
+  service: MarketingIntakeService,
   status: z.enum(["open", "confirmed", "handed-over"]),
   /** Set when the site fact is known: an address is `upgrade`. */
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(500),
-  floor: z.record(marketingData(20), At),
+  floor: z.record(marketingData(40), At),
+  /** Reference sites the client named, with what they like (4pj). */
+  benchmarks: z.array(MarketingBenchmark).max(5).default([]),
+  /** The style direction the client picked when it named no sites. */
+  directionPicked: marketingData(40).optional(),
+  /** Which assets the client lacks; absent until recorded. */
+  assetsMissing: MarketingAssetsMissing.optional(),
+  /** The exact list of what will be delivered, and its confirmation. */
+  deliverables: MarketingDeliverables.optional(),
   /** The draft brief: the agent's own headings, its own words. */
   brief: z.record(marketingData(60), marketingData(2000)),
   /** Rises each time the brief changes; a review is of one version. */
@@ -100,6 +110,12 @@ export const MarketingIntakeChatState = z.strictObject({
   uploads: z.array(MarketingIntakeUpload).max(40),
   /** Whether the client has a brand; absent until the agent records it. */
   brandSource: MarketingBrandSource.optional(),
+  /** The business sector, asked first (LEDGER 4ph, 4pi): the client's
+   * own words, the sector the agent resolved them to, and whether it is
+   * a sector the flow adds for this order. */
+  sectorWords: marketingData(300).optional(),
+  sector: MarketingSector.optional(),
+  sectorNew: z.boolean().optional(),
   /** On an upgrade, the client said in the chat it has no logo; needed
    * for brand `none`, beside the survey finding none (LEDGER 4lx). */
   noLogoConfirmedAt: Timestamp.optional(),
@@ -111,6 +127,13 @@ export const MarketingIntakeChatState = z.strictObject({
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),
+  /** The file of the signed intake, once handed over. */
+  signedRef: marketingData(200).optional(),
+  /** Each time the client changed the list after confirming: when,
+   * why, and the signed intake file it superseded (kept, not deleted). */
+  reopenings: z.array(z.strictObject({ at: Timestamp,
+    reason: marketingData(500), supersededRef: marketingData(200)
+      .optional() })).max(20).optional(),
   startedAt: Timestamp,
 });
 export type MarketingIntakeChatState =
@@ -121,7 +144,7 @@ export type MarketingIntakeChatState =
  * hash. */
 export const MarketingSignedIntake = z.strictObject({
   artifact: z.literal("client-brief"),
-  service: MarketingSignupService,
+  service: MarketingIntakeService,
   scenario: MarketingIntakeScenario,
   client: MarketingClientId,
   order: marketingData(100),
@@ -129,10 +152,22 @@ export const MarketingSignedIntake = z.strictObject({
   signedBy: z.literal("client-onboarding"),
   signedAt: Timestamp,
   clientConfirmedAt: Timestamp,
-  floor: z.record(marketingData(20), At),
+  floor: z.record(marketingData(40), At),
+  benchmarks: z.array(MarketingBenchmark).max(5),
+  directionPicked: marketingData(40).optional(),
+  assetsMissing: MarketingAssetsMissing,
+  deliverables: MarketingDeliverables.extend({
+    confirmedSha256: MarketingDeliverables.shape.sha256,
+    confirmedAt: Timestamp }),
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
-  brandSource: MarketingBrandSource,
+  brandSource: MarketingBrandSource.optional(),
+  /** The client's business sector, asked first (LEDGER 4ph, 4pi): the
+   * client's words, the sector id they resolve to, and whether the flow
+   * adds it for this order (references and guidelines gathered first). */
+  sectorWords: marketingData(300),
+  sector: MarketingSector,
+  sectorNew: z.boolean().optional(),
   noLogoConfirmedAt: Timestamp.optional(),
   websiteStudy: MarketingWebsiteStudy.nullable(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),

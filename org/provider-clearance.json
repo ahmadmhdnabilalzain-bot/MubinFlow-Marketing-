@@ -6,11 +6,6 @@
     "name the entry in `by`."
   ],
   "providers": {
-    "higgsfield": {
-      "cleared": true,
-      "by": "4ck",
-      "why": "paid API; terms allow commercial use of outputs"
-    },
     "elevenlabs": {
       "cleared": false,
       "by": "4cj",
@@ -21,30 +16,15 @@
       "by": "4jw, 4kr, 4li",
       "why": "site imagery (4jw); prepay (4kr); site pictures (4li)"
     },
-    "openai": {
-      "cleared": false,
-      "by": "none",
-      "why": "no ledger entry clears it for client work yet"
-    },
-    "fal": {
-      "cleared": false,
-      "by": "none",
-      "why": "no ledger entry clears it for client work yet"
-    },
     "runpod": {
       "cleared": false,
       "by": "none",
       "why": "no ledger entry clears it for client work yet"
     },
-    "byteplus": {
-      "cleared": false,
-      "by": "none",
-      "why": "no ledger entry clears it for client work yet"
-    },
-    "sync": {
-      "cleared": false,
-      "by": "none",
-      "why": "no ledger entry clears it for client work yet"
+    "fal": {
+      "cleared": true,
+      "by": "4pa, 4pc",
+      "why": "the only API of the three allowed models (4pa, 4pc)"
     }
   }
 }

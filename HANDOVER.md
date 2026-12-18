@@ -1,5 +1,21 @@
 # Handover
 
+## Latest state (18 December 2026, 06:30 UTC)
+
+- keen-hawking at fd469a8b2 holds every unit of 18 Dec: motion-notes,
+  ref-sector (sector-only references, owner films part), ui-motion
+  (deterministic renders, 4pk), gen-models (Muse Video 2, Happy Wan,
+  Nano Banana 3 all on fal, 201 typed fields, host note check),
+  intake-stages (4pj), arabic-fix (one Gemini door, Arabic STT on fal
+  scribe-v2), judge-allow (4pn, `allow` empty). Tools 3124/0; contract,
+  marketing, runner, media-gen, host-prod, engine, motion-html pass;
+  typecheck clean. Draft PR 59 open.
+- Waiting on the owner's "proceed" for the mubinflow.ae order (4pl,
+  4pm): lead answers the intake as the client, one worker session
+  drives the flow, judge on Opus once the order is in `allow`.
+- Owner items: package prices later (4po). Later units: skills text
+  about removed models, runner frame paths (4ox), empty sectors.
+
 ## Latest state (17 December 2026, 22:30 UTC)
 
 - PR 56 (keen-hawking to main) holds the 17 Dec wave. Merged into

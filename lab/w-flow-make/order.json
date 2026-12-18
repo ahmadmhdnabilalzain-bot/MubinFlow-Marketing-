@@ -1,0 +1,162 @@
+{
+  "brand": {
+    "kind": "existing",
+    "logo": {
+      "file": "logo.svg",
+      "from": "current-site"
+    },
+    "colours": [
+      {
+        "hex": "C9A227",
+        "from": "current-site"
+      }
+    ],
+    "fonts": [],
+    "tone": [],
+    "confirmedByClient": true
+  },
+  "guidelinesOrdered": false,
+  "sector": "food-drink",
+  "sectorWords": "A family tea room and pastry kitchen in Sharjah that also caters trays.",
+  "client": "nakhla-tea-rooms",
+  "signed": [
+    "client-brief",
+    "assessment-website"
+  ],
+  "orderId": "nakhla-site",
+  "payments": [],
+  "job": "client",
+  "scenario": "upgrade",
+  "ownSite": false,
+  "orderVersion": 1,
+  "pictures": 0,
+  "intake": {
+    "kind": "chat",
+    "file": "lab/w-flow-make/intake.json"
+  },
+  "benchmarks": [
+    {
+      "id": "b1",
+      "url": "https://example.com/",
+      "like": "a calm single page",
+      "dir": "clients/nakhla-tea-rooms/nakhla-site/b1"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": false,
+    "logo": false
+  },
+  "records": [
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-flow-make/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T12:01:29.301+04:00",
+      "finished": "2026-12-18T12:04:26.284+04:00",
+      "costUsd": 0.643373,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-flow-make/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T12:04:26.379+04:00",
+      "finished": "2026-12-18T12:04:43.215+04:00",
+      "costUsd": 0.117874,
+      "orderFileVersion": 1,
+      "verdict": "approved"
+    },
+    {
+      "artifact": "client-brief",
+      "role": "client",
+      "kind": "sign-off",
+      "verdict": "approved",
+      "typed": "تم التأكيد",
+      "round": 1,
+      "done": true,
+      "at": "2026-12-18T12:04:45.396+04:00",
+      "files": [
+        "lab/w-flow-make/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "costUsd": 0,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "web-developer",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-flow-make/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T12:04:47.552+04:00",
+      "finished": "2026-12-18T12:06:00.952+04:00",
+      "costUsd": 0.327316,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "assessment-website",
+      "role": "operations-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-flow-make/docs/assessment-website.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T12:06:01.055+04:00",
+      "finished": "2026-12-18T12:06:17.176+04:00",
+      "costUsd": 0.088392,
+      "orderFileVersion": 1,
+      "verdict": "approved"
+    }
+  ],
+  "sent": [],
+  "names": {
+    "en": "Nakhla Tea Rooms",
+    "ar": "مقهى نخلة للشاي"
+  },
+  "businessRead": {
+    "file": "lab/w-flow-make/docs/business-read.md",
+    "version": 1,
+    "writtenBy": "marketing-strategist",
+    "signedBy": "account-manager",
+    "costUsd": 0.10841699999999999
+  },
+  "awaiting": []
+}

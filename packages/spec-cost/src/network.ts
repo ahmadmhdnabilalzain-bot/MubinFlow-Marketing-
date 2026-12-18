@@ -8,10 +8,6 @@ export interface Output {
   profile: string; width: number; height: number; fourK: boolean;
 }
 
-/** fal Seedance 2.5, 4K, USD a second (model page read 2026-12-11,
- * note on prices-fal.ts). No Higgsfield row states a 4K rate. */
-export const FOUR_K_MICROS_PER_S = 1_840_000;
-
 /** A story is always made at the story size, whatever network the
  * month is set to (LEDGER 4nm). */
 export const STORY_NETWORK = "instagram.story-image";

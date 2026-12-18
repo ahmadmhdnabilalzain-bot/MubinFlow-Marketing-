@@ -49,26 +49,37 @@ export const MP4 = new Uint8Array([0, 0, 0, 32, 102, 116, 121, 112, 9, 9]);
 export const MP3 = new Uint8Array([73, 68, 51, 3, 0, 0, 0, 0, 5, 5]);
 export const b64 = (b: Uint8Array) => Buffer.from(b).toString("base64");
 
-/** The Google answer for a picture, with usage as Google reports it. */
-export const imageAnswer = (usage: object | null = { total_input_tokens: 20,
-  total_output_tokens: 1130, total_thought_tokens: 30,
-  output_tokens_by_modality: [{ modality: "image", tokens: 1120 },
-    { modality: "text", tokens: 10 }] }) => json(200, {
-  id: "v1_img", status: "completed", model: "gemini-nano-banana-2.1",
-  steps: [{ type: "model_output", content: [{ type: "image",
-    mime_type: "image/png", data: b64(PNG) }] }],
-  ...(usage ? { usage } : {}) });
+const FAL = "https://queue.fal.run";
+const FILE = "https://v3b.fal.media/files/out";
+/** fal's queue, scripted: submit, one status read, result, file. */
+export function falQueue(kind: "image" | "video" = "image",
+  bytes: Uint8Array | ((i: number) => Uint8Array) = kind === "image"
+    ? PNG : MP4, extra = 0) {
+  const made = kind === "image"
+    ? { images: Array.from({ length: 1 + extra }, (_, i) =>
+      ({ url: `${FILE}/${i}.png` })) } : { video: { url: `${FILE}/0.mp4` } };
+  return scripted(
+    (q) => q.method === "POST" && q.url.startsWith(`${FAL}/`)
+      ? json(200, { status: "IN_QUEUE", request_id: "r-1",
+        status_url: `${FAL}/requests/r-1/status`,
+        response_url: `${FAL}/requests/r-1`,
+        cancel_url: `${FAL}/requests/r-1/cancel` }) : undefined,
+    (q) => q.url.endsWith("/status") ? json(200,
+      { status: "COMPLETED" }) : undefined,
+    (q) => q.url === `${FAL}/requests/r-1` ? json(200, made) : undefined,
+    (q) => q.url.startsWith(FILE) ? { status: 200, headers: {},
+      body: typeof bytes === "function" ? bytes(Number(
+        /\/(\d+)\.\w+$/.exec(q.url)?.[1] ?? 0)) : bytes } : undefined);
+}
 
 /** A whole in-memory rig with both provider keys sealed. */
-type P = "google" | "elevenlabs" | "openai" | "fal" | "higgsfield"
-  | "runpod";
+type P = "google" | "elevenlabs" | "fal" | "runpod";
 export async function rig(more: Partial<GeneratingMediaOptions> = {},
   keys: Partial<Record<P, boolean>> = { google: true, elevenlabs: true,
-    openai: true, fal: true, higgsfield: true, runpod: true }) {
+    fal: true, runpod: true }) {
   const host = marketingMemoryHost();
   const key = { google: randomUUID(), elevenlabs: randomUUID(),
-    openai: randomUUID(), fal: randomUUID(),
-    higgsfield: `${randomUUID()}:${randomUUID()}`,
+    fal: `${randomUUID()}:${randomUUID()}`,
     runpod: randomUUID() };
   const seal = async (p: P) => {
     const r: any = await host.ports.secrets.seal("operator",
@@ -78,8 +89,8 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
   const slot = async (p: P) => ({
     name: `media-${p}-key`, ...(keys[p] ? { ref: await seal(p) } : {}) });
   const minted: any = marketingMintCapabilities({},
-    ["media-google", "media-elevenlabs", "media-openai", "media-fal",
-      "media-higgsfield", "media-runpod"]);
+    ["media-google", "media-elevenlabs", "media-fal",
+      "media-runpod"]);
   const calls: string[] = [];
   const inner: MarketingMedia = {
     analyse: async () => { calls.push("analyse"); return nope(); },
@@ -91,13 +102,13 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
   };
   const s = scripted();
   const opts: GeneratingMediaOptions = { firstShot: openGate(), inner,
+    noteCheck: async () => ({ notes: [], sections: [] }),
     files: host.ports.files,
     clock: host.ports.clock, http: s.http, sleep: async () => {},
     keys: { secrets: host.ports.secrets, cap: minted.capabilities.adapter,
       holder: "operator", slots: { google: await slot("google"),
-        elevenlabs: await slot("elevenlabs"), openai: await slot("openai"),
+        elevenlabs: await slot("elevenlabs"),
         fal: await slot("fal"),
-        higgsfield: await slot("higgsfield"),
         runpod: await slot("runpod") } }, ...more };
   const media = createGeneratingMedia(opts);
   return { host, key, calls, inner, media, opts, files: host.ports.files };
@@ -119,9 +130,9 @@ type Kind = MarketingMediaRequest["kind"];
 export function request(kind: Kind, over: Partial<MarketingMediaRequest>
   & { requestSheet: string }): MarketingMediaRequest {
   const base = {
-    image: { provider: "google", model: "gemini-nano-banana-2.1",
+    image: { provider: "fal", model: "nano_banana_3",
       asked: { width: 1024, height: 1024, format: "png" } },
-    video: { provider: "google", model: "gemini-omni-1.2-flash",
+    video: { provider: "fal", model: "happy_wan",
       asked: { width: 720, height: 1280, lengthSeconds: 5, format: "mp4" } },
     voice: { provider: "elevenlabs", model: "eleven_v4",
       asked: { format: "mp3" } },

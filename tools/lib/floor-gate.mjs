@@ -37,7 +37,8 @@ const SHOWN = 'shown to the client or the owner';
 
 /** The verdicts beside the whole reference list (LEDGER 4nt). */
 const wholeList = (order, want, at, evidence = evidenceNow()) =>
-  visualShownProblems(order?.visualFloor, want, evidence, at);
+  visualShownProblems(order?.visualFloor, order?.sector
+    ? { ...want, sector: order.sector } : want, evidence, at);
 
 /** Why the concept pictures may not be signed off for showing: each
  * has the sector's floor verdict (4mg) and one beside the whole list

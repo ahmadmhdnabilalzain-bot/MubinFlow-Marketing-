@@ -2,8 +2,8 @@
 // models, pictures, video, voice, hosting or other. Read from the
 // provider and the model the gateway recorded; a call that fits no
 // rule is "other", shown as such, never dropped.
-const VIDEO = /video|veo|omni|seedance|kling|wan-|lipsync|happy-wan/i;
-const PICTURE = /image|banana|seedream|imagen|background|upscale|soul/i;
+const VIDEO = /video|muse|happy-wan/i;
+const PICTURE = /image|banana|background|upscale/i;
 
 /** The kind of cost of one usage line. */
 export function kindOf(line) {

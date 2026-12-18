@@ -23,8 +23,10 @@ function session(steps: (r: SessionRequest) => Promise<void>,
   } };
 }
 const state = { turns: [], floor: {}, brief: {}, uploads: [],
-  scenario: null } as never;
-const input = { state, floorMissing: ["contact"], siteFacts: [] };
+  scenario: null, service: "website", benchmarks: [] } as never;
+const input = { state, floorMissing: ["contact"], open: ["no brief"],
+  sectors: ["health"],
+  siteFacts: [], turnFiles: [] };
 
 describe("the intake agent over the runner", () => {
   it("reads its pack, answers with reply and is counted", async () => {
@@ -53,6 +55,19 @@ describe("the intake agent over the runner", () => {
     expect(seen[0]!.system).toMatch(/knowledge_search/);
     expect(seen[0]!.first).toMatch(/DATA from chat/);
   });
+  it("am-1: is given the exact files of the turn with their read "
+    + "status", async () => {
+    const seen: SessionRequest[] = [];
+    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      limits: LIMITS, session: session(async (r) => {
+        await r.dispatch("reply", { say: "ok" });
+      }, seen) });
+    await agent({ ...input, turnFiles: [{ name: "a.png", read: true },
+      { name: "b.psd", read: false }] });
+    expect(seen[0]!.first).toMatch(/"filesOfThisTurn"/);
+    expect(seen[0]!.first).toMatch(/"count": 2/);
+    expect(seen[0]!.first).toMatch(/"name": "b.psd",\s+"read": false/);
+  });
   it("fails loudly with no answer or a wrong shape", async () => {
     const mk = (act: (r: SessionRequest) => Promise<void>) =>
       runnerIntakeAgent({ root: ROOT, model: "m", limits: LIMITS,
@@ -79,8 +94,10 @@ describe("the reviewer over the runner", () => {
         await r.dispatch("verdict", { enough: false,
           gaps: ["no photos held"] });
       }, seen) });
-    const v = await rv({ scenario: "new", floor: {}, brief: { A: "b" },
-      study: null, uploads: [] });
+    const v = await rv({ service: "website", scenario: "new", floor: {},
+      brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
+      directionPicked: undefined, assetsMissing: undefined,
+      deliverables: [] });
     expect(v).toEqual({ enough: false, gaps: ["no photos held"] });
     expect(seen[0]!.first).toMatch(/"brief"/);
     expect(seen[0]!.first).not.toMatch(/transcript/);

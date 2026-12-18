@@ -1,0 +1,5 @@
+PLANT 4pk threshold never reached: 4 failing -> ['4pk: a lightly edited copy of a note timeline is refused', '4pk: the refusal names the note and the matching passage']
+PLANT 4pk everything exempt: 4 failing -> ['4pk: a lightly edited copy of a note timeline is refused', '4pk: the refusal names the note and the matching passage']
+PLANT 4pk 1-word grams: 5 failing -> ['4pk: a spec written from scratch passes against every note', '4pk: even a long original spec on motion words passes']
+PLANT 4pk twin differs: 1 failing -> ['4pk: the contract twin gives the same shares and refusals']
+RESTORED: [('pass', '8'), ('fail', '0')]

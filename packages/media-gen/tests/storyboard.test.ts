@@ -58,7 +58,7 @@ const ALL = locked([["noor", "character"], ["sami", "character"],
 
 function guard(over: Partial<FilmGuard> = {}): FilmGuard {
   return { registry: ALL,
-    request: (s) => ({ model: "wan_3_0", mode: "default",
+    request: (s) => ({ model: "happy_wan", mode: "t2v",
       fields: { duration: s.seconds, ratio: "16:9" } }),
     need: (s) => ({ shot: s.id, needs: ["text-to-video"],
       seconds: s.seconds, ratio: "16:9" }),
@@ -155,17 +155,17 @@ describe("the planned film", () => {
     expect(r.ok).toBe(false);
   });
   it("joins pieces that would fall below the minimum", () => {
-    const b = board({ maxTake: 2, model: "wan_3_0", mode: "default" });
+    const b = board({ maxTake: 2, model: "happy_wan", mode: "t2v" });
     expect(b.film.find((s) => s.id.startsWith("s1-2"))?.id).toBe("s1-2");
     expect(b.film.every((s) => s.seconds >= 2)).toBe(true);
     expect(planStoryboard(b, guard({ request: (s) => ({
-      model: "wan_3_0", mode: "default",
+      model: "happy_wan", mode: "t2v",
       fields: { duration: s.seconds } }) })).ok).toBe(true);
   });
   it("refuses a take below the model the guard picks", () => {
-    const b = board({ model: "wan_3_0", mode: "default" });
-    const g = guard({ request: (s) => ({ model: "seedance_2_0",
-      mode: "default", fields: { duration: s.seconds } }) });
+    const b = board({ model: "happy_wan", mode: "t2v" });
+    const g = guard({ request: (s) => ({ model: "muse_video_2_0",
+      mode: "generate", fields: { duration: s.seconds } }) });
     const r = planStoryboard(b, g);
     expect(!r.ok && r.message).toMatch(/duration/);
   });
@@ -229,8 +229,8 @@ describe("the batch plan", () => {
     if (!r.ok) expect(r.message).toContain("refused before spend");
   });
   it("returns no jobs when a shot breaks a rule", () => {
-    const g = guard({ request: () => ({ model: "seedance_2_5",
-      mode: "t2v", fields: { duration: 99 } }) });
+    const g = guard({ request: () => ({ model: "muse_video_2_0",
+      mode: "generate", fields: { duration: 99 } }) });
     const r = batchPlan(board(), g);
     expect(!r.ok && r.message).toMatch(/shot "s1-1".*duration/);
   });
@@ -242,8 +242,8 @@ describe("the checks on the storyboard path", () => {
     expect(!r.ok && r.message).toContain("refused before spend");
   });
   it("cuts every take at or above the model minimum", () => {
-    for (const [model, mode, min] of [["seedance_2_5", "t2v", 4],
-      ["kling3_0", "default", 3], ["wan_3_0", "default", 2]] as const) {
+    for (const [model, mode, min] of [["muse_video_2_0", "generate", 4],
+      ["happy_wan", "t2v", 2]] as const) {
       const b = board({ model, mode });
       expect(b.film.every((s) => s.seconds >= min)).toBe(true);
       const g = guard({ request: (s) => ({ model, mode,
@@ -274,7 +274,7 @@ describe("the checks on the storyboard path", () => {
   it("does not reach the checks while pictures are due", () => {
     let called = 0;
     const g = guard({ request: (s) => { called++; return {
-      model: "seedance_2_5", mode: "t2v",
+      model: "muse_video_2_0", mode: "generate",
       fields: { duration: s.seconds } }; } });
     const b = board({ supply: { Noor: supply.Noor! } });
     expect(planStoryboard(b, g).ok).toBe(false);

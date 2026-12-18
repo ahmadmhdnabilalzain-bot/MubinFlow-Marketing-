@@ -1,0 +1,131 @@
+{
+  "artifact": "client-brief",
+  "service": "website",
+  "scenario": "upgrade",
+  "client": "nakhla-tea-rooms",
+  "order": "nakhla-site",
+  "version": 2,
+  "signedBy": "client-onboarding",
+  "signedAt": "2026-12-16T09:00:00.000Z",
+  "clientConfirmedAt": "2026-12-16T09:00:00.000Z",
+  "floor": {
+    "contact": {
+      "value": "Mariam, the owner, reached on WhatsApp",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "site": {
+      "value": "https://example.com/",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "offer": {
+      "value": "Tea service, date and pistachio pastries, boxed Eid gift trays and catering trays for offices and weddings",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "action": {
+      "value": "Send a catering enquiry on WhatsApp",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "whyUs": {
+      "value": "Family recipes, baked each morning in Sharjah, with a tray ready the same day",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "feel": {
+      "value": "warm, hospitable and exact",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "pages": {
+      "value": "One landing page with the menu, catering trays and contact",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "tools": {
+      "value": "WhatsApp, Instagram",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "language": {
+      "value": "English and Arabic",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "domain": {
+      "value": "nakhla-tea.example",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "launch": {
+      "value": "Before Ramadan 2027",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "enquiries": {
+      "value": "WhatsApp, Mariam answers",
+      "at": "2026-12-18T09:00:00.000Z"
+    },
+    "licence": {
+      "value": "Show the Sharjah trade licence number in the footer, as given",
+      "at": "2026-12-18T09:00:00.000Z"
+    }
+  },
+  "benchmarks": [
+    {
+      "url": "https://example.com/",
+      "like": "a calm single page"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": false,
+    "logo": false
+  },
+  "deliverables": {
+    "list": [
+      "1 landing page",
+      "English and Arabic",
+      "WhatsApp link"
+    ],
+    "sha256": "94f7360b771e9129b9b8ad6f066fe8e8b4c26389237681d93b1b760a4c4c513e",
+    "confirmedSha256": "94f7360b771e9129b9b8ad6f066fe8e8b4c26389237681d93b1b760a4c4c513e",
+    "confirmedAt": "2026-12-16T09:00:00.000Z"
+  },
+  "brief": {
+    "The business": "Nakhla Tea Rooms is a fictional family-run tea room and pastry kitchen in Sharjah, open since 2016, with one shop and a catering kitchen.",
+    "Who buys": "Families on weekends, office managers ordering trays for meetings, and wedding planners ordering for events in Sharjah and Dubai.",
+    "What is sold": "Karak and loose-leaf tea service, date and pistachio pastries, boxed Eid gift trays, and catering trays for offices and weddings.",
+    "The goal": "Move catering enquiries from phone calls to the website: 40 tray enquiries a month by June 2027, from about 15 now.",
+    "The budget": "No paid media for now. The website is the only spend.",
+    "The brand": "Warm, hospitable and exact, in English and Arabic. The existing logo and the gold and cream colours stay.",
+    "What sets it apart": "Family recipes baked each morning, and a catering tray ready the same day."
+  },
+  "uploads": [],
+  "brandSource": {
+    "kind": "existing",
+    "logo": {
+      "file": "logo.svg",
+      "from": "current-site"
+    },
+    "colours": [
+      {
+        "hex": "C9A227",
+        "from": "current-site"
+      }
+    ],
+    "fonts": [],
+    "tone": [],
+    "confirmedByClient": true
+  },
+  "sector": "food-drink",
+  "sectorWords": "A family tea room and pastry kitchen in Sharjah that also caters trays.",
+  "websiteStudy": {
+    "url": "https://example.com/",
+    "logoFound": "yes",
+    "note": "The current site is a one-page placeholder."
+  },
+  "review": {
+    "enough": true,
+    "gaps": [],
+    "by": "account-manager",
+    "briefVersion": 1,
+    "scenario": "upgrade",
+    "at": "2026-12-18T09:00:00.000Z"
+  },
+  "transcript": {
+    "turns": 9,
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

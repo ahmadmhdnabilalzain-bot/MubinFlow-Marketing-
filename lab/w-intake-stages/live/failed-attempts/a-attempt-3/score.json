@@ -1,0 +1,44 @@
+{
+  "profile": "a-dental-new-site",
+  "service": "website",
+  "confirmed": false,
+  "stopped": "agent-refused",
+  "cost": {
+    "totalUsd": 0.506623,
+    "modelCalls": 16,
+    "agentCalls": 10,
+    "failedCalls": 0,
+    "maxCallUsd": 0.060687,
+    "verdicts": [],
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/staged-questions.md"
+    ],
+    "turnShapes": [
+      {
+        "sentences": 6,
+        "questions": 3
+      },
+      {
+        "sentences": 8,
+        "questions": 3
+      },
+      {
+        "sentences": 8,
+        "questions": 3
+      },
+      {
+        "sentences": 10,
+        "questions": 3
+      },
+      {
+        "sentences": 8,
+        "questions": 3
+      },
+      {
+        "sentences": 11,
+        "questions": 3
+      }
+    ]
+  }
+}

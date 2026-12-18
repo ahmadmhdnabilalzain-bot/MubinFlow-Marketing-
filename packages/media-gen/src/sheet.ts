@@ -8,7 +8,7 @@ import {
   marketingOk, marketingRefuse, type MarketingFiles,
 } from "@payroll/marketing/marketing";
 
-/** One reference picture the sheet lists, by file reference. */
+/** One reference file the sheet lists, by file reference. */
 const Reference = z.strictObject({
   file: MarketingFileRef,
   /** "mask" is the edit mask of an OpenAI picture edit: a png with an
@@ -33,7 +33,8 @@ export const Sheet = z.strictObject({
   purpose: z.enum(["draft", "finished"]).optional(),
   /** The prompt; for a voice, the words to be spoken. */
   prompt: z.string().min(1).max(30_000),
-  references: z.array(Reference).max(14).optional(),
+  /** Pictures, sounds and films (by file type), up to 70. */
+  references: z.array(Reference).max(70).optional(),
   voice: Voice.optional(),
   instrumental: z.boolean().optional(),
   /** A sound effect that loops smoothly, where the model offers it. */
@@ -46,6 +47,8 @@ export const Sheet = z.strictObject({
     "film-from-still", "film-from-words", "speaking-to-camera"])
     .optional(),
   seed: z.number().int().min(0).max(4_294_967_295).optional(),
+  /** Pictures made in one call (Nano Banana 3 takes 1 to 4). */
+  images: z.number().int().min(1).max(4).optional(),
 });
 export type Sheet = z.infer<typeof Sheet>;
 

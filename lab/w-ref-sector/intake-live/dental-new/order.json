@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "kind": "none"
+  },
+  "guidelinesOrdered": false,
+  "logoOrder": {
+    "id": "logo-order-linked",
+    "status": "waiting"
+  },
+  "sector": "health",
+  "sectorWords": "family dental clinic in Dubai Marina: general family dentistry, braces, whitening; patients speak English or Arabic",
+  "client": "dental-new",
+  "signed": [],
+  "orderId": "dental-new-site",
+  "payments": [],
+  "job": "client",
+  "scenario": "new",
+  "ownSite": false,
+  "orderVersion": 1,
+  "pictures": 0,
+  "intake": {
+    "kind": "chat",
+    "file": "lab/w-ref-sector/intake-live/dental-new/signed-intake.json"
+  },
+  "records": [],
+  "sent": []
+}

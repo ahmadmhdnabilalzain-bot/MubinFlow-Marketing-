@@ -36,7 +36,7 @@ and no row has been run on a paid generation.
 
 ## Summary of state
 
-Built: 6 rows. Partly built: 12. Not built: 1. Rows: 19.
+Built: 6 rows. Partly built: 11. Not built: 2. Rows: 19.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: media-gen (635
 passed, 7 skipped; the skipped ones need a live key), viewer-av (53
@@ -67,9 +67,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   skills/generation-specialist/frameworks/model-facts.md,
   packages/media-gen/src/route-table.ts,
   packages/media-gen/tests/route-table.test.ts
-- Gap: the table routes by rule (route-table tests pass); `hf-bench`
-  makes blind sheets under hidden names; no judged result and no
-  producer's choice exist. A model judge needs the key (4eg).
+- Gap: the table routes by rule (route-table tests pass); no judged
+  result and no producer's choice exist.
 
 ### G02. Prompt build and dialect
 
@@ -247,7 +246,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   the model's clip limit, with the voice and mouth in step.
 - Proof task: plan a 40 second Arabic script into shots and generate
   one; compare the mouth to the voice.
-- Measured by: the lip-sync planner test and a viewer check.
+- Measured by: a viewer check.
 - Pass line: no shot over the model's limit; no sentence cut across
   shots; a viewer finds 0 visible drifts over 3 frames. Reference:
   broadcast sync tolerances published by standards bodies.
@@ -256,13 +255,11 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   frameworks/makers-finish-voice-sync.md, sound-method-arabic-voice.md
 - Backed by: skills/generation-specialist/playbooks/speech-to-camera.md,
   skills/generation-specialist/playbooks/talking-head-lip-sync.md,
-  packages/media-gen/src/lipsync-plan.ts,
-  packages/media-gen/tests/lipsync.test.ts,
   packages/viewer-frames/src/viewer.ts
-- Gap: the plan is built, and `lipsync-check.ts` diffs the clip's
-  transcript with the script, takes a mouth rating from the viewer and
-  holds an Arabic usage record (tests pass on recorded answers); mouth
-  sync on a real clip is not measured and the viewer needs the key.
+- Gap: lip-sync code was removed (4pa: only Muse Video 2 and Happy Wan
+  make or change film); mouth sync on a real clip is not measured
+  and the viewer needs the key. Happy Wan edit-video with an audio
+  reference is the way, when it is wanted.
 
 ### G11. Batches, variants and localisation
 
@@ -316,9 +313,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
 - State: not built
 - Taught in: playbooks/confirm-before-paid.md, queues-and-limits.md, tools.md,
   frameworks/higgsfield-cookbook.md
-- Backed by: packages/media-gen/tests/higgsfield-live.test.ts,
-  packages/media-gen/tests/live.test.ts,
-  packages/media-gen/src/higgsfield.ts
+- Backed by: packages/media-gen/tests/fal.test.ts,
+  lab/w-gen-models/quote-run.mts,
+  packages/media-gen/src/adapter-fal.ts
 - Gap: the live tests are skipped without a key; no run has been done.
 
 ## Rows added in round 49
@@ -356,15 +353,14 @@ references turned into ideas and a script turned into a plan.
 - Pass line: files under hidden names; the key file apart; the bench
   stops before a call that passes the ceiling; the judge ranks every
   sheet. Reference: public model arenas, read for method only.
-- State: partly built
+- State: not built
 - Taught in: frameworks/model-facts.md, model-families.md,
   playbooks/choose-the-model.md, arabic-text-model-test.md
 - Backed by: skills/generation-specialist/frameworks/model-facts.md,
-  packages/media-gen/src/hf-bench.ts,
-  packages/media-gen/src/hf-bench-page.ts,
-  packages/media-gen/tests/higgsfield-bench.test.ts
-- Gap: the bench mechanics pass; no judge ranks a sheet and no live run
-  was made. Needs the key (4eg).
+  packages/media-gen/tests/video-routing.test.ts
+- Gap: the blind bench left with the models it compared (4pa, 4pc);
+  with two video models and one picture model the routing rule is the
+  choice, and no judge ranks a sheet.
 
 ### G16. Arabic words in pictures and films
 
@@ -401,7 +397,7 @@ references turned into ideas and a script turned into a plan.
   frameworks/automation-and-release-gate.md, ai-production-chain.md
 - Backed by: packages/media-gen/src/provenance.ts,
   skills/generation-specialist/playbooks/write-the-generation-plan.md,
-  packages/media-gen/tests/higgsfield.test.ts
+  packages/media-gen/tests/fal.test.ts
 - Gap: the record is written; nothing checks that a delivered file
   carries it, and no credential is signed.
 

@@ -1,0 +1,38 @@
+(node:3517) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+videos/solace-agent-mesh.mp4: written, 737 words, 2 ask(s) (fc60e6d7ee98)
+  ask 1 refused: typography: needs baked or overlay; music: needs measured or estimated
+videos/oracle-ai-database.mp4: written, 1324 words, 2 ask(s) (95391d09ceae)
+  ask 1 refused: typography: needs baked or overlay
+videos/gpt-astra-intro.mp4: written, 3330 words, 7 ask(s) (19ff9b9b9533)
+  ask 1 refused: artDirection: needs hex colours; typography: needs baked or overlay; music: needs measured or estimated
+  ask 2 refused: artDirection: needs hex colours; typography: needs baked or overlay
+  ask 3 refused: typography: needs baked or overlay; music: needs measured or estimated; music: needs measured or estimated
+  ask 4 refused: sheet part realism empty
+brandcrowd.com/home.mp4: written, 485 words, 2 ask(s) (7a48eb0a20c6)
+  ask 1 refused: typography: needs baked or overlay
+hihello.com/case.mp4: written, 614 words, 2 ask(s) (871a4a9aa9df)
+  ask 1 refused: typography: needs baked or overlay
+marrow.red/home.mp4: written, 698 words, 2 ask(s) (fb05188964fd)
+  ask 1 refused: typography: needs baked or overlay
+feedbird/home.mp4: written, 590 words, 2 ask(s) (f4d90f906551)
+  ask 1 refused: typography: needs baked or overlay
+99dollarsocial/home.mp4: written, 572 words, 2 ask(s) (05770703ae4b)
+  ask 1 refused: typography: needs baked or overlay
+ogilvy/home.mp4: written, 612 words, 2 ask(s) (ef68a0a5bb06)
+  ask 1 refused: typography: needs baked or overlay
+whalar/home.mp4: written, 714 words, 2 ask(s) (ab1d01698ab1)
+  ask 1 refused: typography: needs baked or overlay
+linear.app/home.mp4: written, 660 words, 2 ask(s) (522b9e65fb36)
+  ask 1 refused: typography: needs baked or overlay
+clay.com/service.mp4: written, 439 words, 4 ask(s) (b1bf014bf061)
+  ask 1 refused: typography: needs baked or overlay
+  ask 2 refused: artDirection: needs hex colours
+  ask 3 refused: typography: needs baked or overlay
+baseten.co/home.mp4: written, 660 words, 2 ask(s) (a67083cedd36)
+  ask 1 refused: typography: needs baked or overlay
+loops/navbar.mp4: written, 665 words, 2 ask(s) (1e04786b61e5)
+  ask 1 refused: typography: needs baked or overlay
+loops/hero-centred.mp4: written, 761 words, 2 ask(s) (699403694e4f)
+  ask 1 refused: artDirection: needs hex colours; typography: needs baked or overlay
+exit 0

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { MarketingGenerationAsset } from "@payroll/contract";
+import {
+  MarketingGenerationAsset as AssetSchema, type MarketingGenerationAsset,
+} from "@payroll/contract";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 import {
   marketingGenerationAllows, marketingGenerationView,
@@ -54,20 +56,19 @@ describe("a paid request belongs to a signed generation plan", () => {
       stepId: "steam-plate", model: "another-model" } })))
       .toBe("model-differs");
   });
-  it("accepts the asset's fallbackModel as the model, checked alike",
-    () => {
-      const withFb = { ...plan, assets: plan.assets.map((a) => ({ ...a,
-        fallbackModel: "fallback-model-1" })) };
-      const ask = (model: string, estimate?: number) => facts("steam-plate",
-        { plan: withFb, request: { piece: PIECE, stepId: "steam-plate",
-          model }, ...(estimate === undefined ? {} : { estimate }) });
-      expect(code(ask("fallback-model-1"))).toBe("ok");
-      expect(code(ask("fallback-model-1", 50001))).toBe("over-estimate");
-      expect(code(ask("another-model"))).toBe("model-differs");
-      expect(code(facts("steam-plate", { request: { piece: PIECE,
-        stepId: "steam-plate", model: "fallback-model-1" } })))
-        .toBe("model-differs");
-    });
+  it("has no fallback model: a named one is never accepted", () => {
+    const withFb = { ...plan, assets: plan.assets.map((a) => ({ ...a,
+      fallbackModel: "fallback-model-1" })) } as typeof plan;
+    expect(code(facts("steam-plate", { plan: withFb, request: {
+      piece: PIECE, stepId: "steam-plate", model: "fallback-model-1" } })))
+      .toBe("model-differs");
+  });
+  it("a plan asset with a fallbackModel field does not parse", () => {
+    const a = doc.body.assets[0]!;
+    expect(AssetSchema.safeParse(a).success).toBe(true);
+    expect(AssetSchema.safeParse({ ...a, fallbackModel: "x" }).success)
+      .toBe(false);
+  });
   it("refuses a call dearer than one attempt's share of the estimate", () => {
     expect(code(facts("steam-plate", { estimate: 50001 })))
       .toBe("over-estimate");

@@ -1,0 +1,66 @@
+{
+  "profile": "c-studio-social",
+  "service": "organic-social",
+  "confirmed": true,
+  "stopped": "",
+  "cost": {
+    "totalUsd": 0.482483,
+    "thisPassUsd": 0.482483,
+    "earlierPassUsd": 0,
+    "modelCalls": 18,
+    "agentCalls": 10,
+    "failedCalls": 0,
+    "maxCallUsd": 0.054618,
+    "verdicts": [
+      {
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "The brief contradicts itself on licences. \"Still to ask\" lists licence or permit numbers, but \"Licence\" says none are needed. Settle this one way and name who confirms it.",
+          "Noor still has to send the account handles. The brief says she checks them before access is set up, but it gives no date.",
+          "Confirm the 1 February launch year, since today is 18 December 2026.",
+          "Say whether the phone photos and videos are enough in quantity and quality for four posts a week.",
+          "The two competitor gym chains are not named. Naming them would help with positioning."
+        ]
+      }
+    ],
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/staged-questions.md"
+    ],
+    "turnShapes": [
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 4,
+        "questions": 3
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 10,
+        "questions": 3
+      },
+      {
+        "sentences": 8,
+        "questions": 2
+      },
+      {
+        "sentences": 10,
+        "questions": 3
+      },
+      {
+        "sentences": 5,
+        "questions": 1
+      },
+      {
+        "sentences": 21,
+        "questions": 0
+      }
+    ]
+  }
+}

@@ -85,14 +85,12 @@ export const HostConfigSchema = z.strictObject({
       .default("start"), name: z.string().default("claude-fable-5-2") })
       .default({ on: false, tier: "start", name: "claude-fable-5-2" }),
     media: z.strictObject({ google: Vendor.optional(),
-      openai: Vendor.optional(), fal: Vendor.optional(),
-      higgsfield: Vendor.optional(), elevenlabs: Vendor.optional(),
-      /** Our own RunPod studio worker: pictures and Blender shots. The
-       * endpoint id is the operator's, not the repository's. */
+      fal: Vendor.optional(), elevenlabs: Vendor.optional(),
+      /** Our own RunPod studio worker: site films and Blender shots.
+       * The endpoint id is the operator's, not the repository's. */
       runpod: Vendor.extend({
         endpointId: z.string().regex(/^[A-Za-z0-9_-]{4,64}$/).optional(),
-        /** Measured GPU seconds a picture and a Blender frame take. */
-        secondsPerImage: z.number().positive().max(3600).optional(),
+        /** Measured GPU seconds a Blender frame takes. */
         secondsPerFrame: z.number().positive().max(3600).optional(),
         /** The samples that frame time was measured at. */
         samplesMeasured: z.number().int().positive().max(4096).optional(),

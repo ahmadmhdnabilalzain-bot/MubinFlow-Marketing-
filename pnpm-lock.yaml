@@ -1149,6 +1149,9 @@ importers:
       pdfjs-dist:
         specifier: 5.4.149
         version: 5.4.149
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@22.20.7)
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -1356,6 +1359,15 @@ importers:
 
   packages/motion-html:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing-cursor-library':
+        specifier: workspace:*
+        version: link:../cursor-library
+      '@payroll/marketing-mockup-studio':
+        specifier: workspace:*
+        version: link:../mockup-studio
       hyperframes:
         specifier: 0.10.34
         version: 0.10.34(@types/node@22.20.7)

@@ -11,13 +11,14 @@ import {
   marketingSignIntake,
 } from "../../../src/marketing";
 import {
-  BRAND_NONE, BRAND_OWN, BRIEF, CLIENT, NEW_FLOOR, SITE, YES, chatRig,
+  BRAND_NONE, BRAND_OWN, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, SITE,
+  UPGRADE_FLOOR, YES, chatRig,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
 const ask = (say: string) => () => ({ say });
-const fin = { say: "Shall I send this?", floor: NEW_FLOOR, brief: BRIEF,
-  brandSource: BRAND_NONE, ready: true };
+const fin = { say: `Shall I send this? ${READBACK}`, floor: NEW_FLOOR,
+  brief: BRIEF, brandSource: BRAND_NONE, ...GUARD, ready: true };
 
 async function ready(rig: Awaited<ReturnType<typeof chatRig>>) {
   await rig.chat.start(OPEN);
@@ -30,15 +31,16 @@ describe("the floor", () => {
   it("refuses ready while a floor fact is missing, and does not ask "
     + "the reviewer", async () => {
     const rig = await chatRig([ask("Hello, what do you do?"),
-      () => ({ say: "Done?", ready: true, brief: BRIEF,
-        floor: [NEW_FLOOR[0]!, NEW_FLOOR[2]!] }), ask("And the language?")]);
+      () => ({ say: `Done? ${READBACK}`, ready: true, brief: BRIEF,
+        ...GUARD, floor: [NEW_FLOOR[0]!, NEW_FLOOR[2]!] }),
+      ask("And the language?")]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "cakes");
     expect(r.ok && r.state.ready).toBe(false);
     expect(rig.seen[2]!.notice).toMatch(
-      /floor facts not given: language/);
+      /required answers not given: .*language/);
     expect(rig.reviews).toHaveLength(0);
-    expect((await rig.chat.confirm(CLIENT)).ok).toBe(false);
+    expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(false);
   });
   it("records nothing before the client speaks", async () => {
     const rig = await chatRig([
@@ -53,7 +55,7 @@ describe("the floor", () => {
         floor: [{ field: "colour", value: "gold" }] }), ask("z")]);
       await rig.chat.start(OPEN);
       await rig.chat.reply(CLIENT, "hello");
-      expect(rig.seen[2]!.notice).toMatch(/not a floor fact/);
+      expect(rig.seen[2]!.notice).toMatch(/not a field of the questions/);
     });
   it("lets the agent ask whatever it likes: no question count, no "
     + "values", async () => {
@@ -75,7 +77,7 @@ describe("a new site (no site, no survey)", () => {
       expect(rig.reviews[0]).toMatchObject({ scenario: "new",
         brief: { "The business": expect.any(String) } });
       expect(Object.keys(rig.reviews[0]!)).not.toContain("turns");
-      expect((await rig.chat.confirm(CLIENT)).ok).toBe(true);
+      expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(true);
       const h = await rig.chat.handOver(CLIENT);
       if (!h.ok) throw new Error(h.message);
       expect(MarketingSignedIntake.parse(h.signed)).toBeTruthy();
@@ -85,20 +87,20 @@ describe("a new site (no site, no survey)", () => {
 });
 
 describe("an upgrade (the site is surveyed)", () => {
-  const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site", value: SITE }];
+  const give = UPGRADE_FLOOR;
   it("runs the survey when the site is given and shows the agent its "
     + "facts; the study is in the signed intake", async () => {
     const rig = await chatRig([ask("Do you have a site?"),
       () => ({ say: "Looking.", floor: give, brief: BRIEF }),
-      () => ({ say: "Confirm?", ready: true, brief: BRIEF,
-        brandSource: BRAND_OWN })]);
+      () => ({ say: `Confirm? ${READBACK}`, ready: true, brief: BRIEF,
+        brandSource: BRAND_OWN, ...GUARD })]);
     const st = await ready(rig);
     expect(st.scenario).toBe("upgrade");
     expect(st.study?.read).toBe(true);
     expect((await rig.r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
       .toBe(true);
     expect(rig.seen[2]!.siteFacts.map((f) => f.id)).toContain("text-plan");
-    await rig.chat.confirm(CLIENT);
+    await rig.chat.confirm(CLIENT, "Confirmed");
     const h = await rig.chat.handOver(CLIENT);
     expect(h.ok && h.signed.websiteStudy).toMatchObject({ read: true,
       pages: 30 });
@@ -129,15 +131,15 @@ describe("the reviewer's gate", () => {
     async () => {
       const rig = await chatRig([ask("Business?"), () => fin,
         () => ({ say: "One more thing: do you have photos?" }),
-        () => ({ ...fin, say: "Now?" })],
+        () => ({ ...fin, say: `Now? ${READBACK}` })],
       [{ enough: false, gaps: ["no photos or words held"] }, YES]);
       await rig.chat.start(OPEN);
       const a = await rig.chat.reply(CLIENT, "all of it");
       expect(a.ok && a.say).toBe("One more thing: do you have photos?");
       expect(a.ok && a.state.ready).toBe(false);
       expect(rig.seen[2]!.notice).toMatch(/no photos or words held/);
-      expect((await rig.chat.confirm(CLIENT))).toMatchObject({ ok: false,
-        code: "not-ready" });
+      expect((await rig.chat.confirm(CLIENT, "Confirmed")))
+        .toMatchObject({ ok: false, code: "not-ready" });
       const b = await rig.chat.reply(CLIENT, "yes, I have photos");
       expect(b.ok && b.state.ready).toBe(true);
     });
@@ -150,7 +152,7 @@ describe("the reviewer's gate", () => {
     await ready(rig);
     const c = await rig.chat.reply(CLIENT, "add a blog");
     expect(c.ok && c.state.ready).toBe(false);
-    expect((await rig.chat.confirm(CLIENT)).ok).toBe(false);
+    expect((await rig.chat.confirm(CLIENT, "Confirmed")).ok).toBe(false);
     expect((await rig.chat.handOver(CLIENT)).ok).toBe(false);
     expect(rig.reviews).toHaveLength(1);
   });
@@ -165,7 +167,7 @@ describe("the reviewer's gate", () => {
   it("closes the chat after the client confirms", async () => {
     const rig = await chatRig([ask("x"), () => fin]);
     await ready(rig);
-    await rig.chat.confirm(CLIENT);
+    await rig.chat.confirm(CLIENT, "Confirmed");
     expect(await rig.chat.reply(CLIENT, "wait")).toMatchObject({
       ok: false, code: "closed" });
   });
@@ -202,7 +204,9 @@ describe("the signing refuses what the gates did not pass", () => {
     const st = await ready(rig);
     const at = "2026-12-16T10:00:00.000Z";
     return { rig, st, at,
-      confirmed: { ...st, status: "confirmed" as const, confirmedAt: at } };
+      confirmed: { ...st, status: "confirmed" as const, confirmedAt: at,
+        deliverables: { ...st.deliverables!, confirmedAt: at,
+          confirmedSha256: st.deliverables!.sha256 } } };
   };
   it("signs a confirmed chat that has the yes for this brief",
     async () => {
@@ -233,8 +237,7 @@ describe("the signing refuses what the gates did not pass", () => {
   it("drops the survey when the client says there is no site after "
     + "all", async () => {
     const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
-      floor: [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
-        value: SITE }] }), ask("I see your pages."),
+      floor: UPGRADE_FLOOR }), ask("I see your pages."),
     () => ({ say: "Ah, none?", floor: [{
       field: "site", value: "none" }] })]);
     await rig.chat.start(OPEN);
@@ -267,12 +270,12 @@ describe("the brand source (LEDGER 4lu)", () => {
   });
   it("is never none on an upgrade unless the survey found no logo",
     async () => {
-      const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
-        value: SITE }];
+      const give = UPGRADE_FLOOR;
       const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
         floor: give, brief: BRIEF }), ask("I see your site."),
-      () => ({ say: "Do you have a logo?", brandSource: BRAND_NONE,
-        ready: true }), ask("Is that your logo on the site?")]);
+      () => ({ say: `Do you have a logo? ${READBACK}`,
+        brandSource: BRAND_NONE, ...GUARD, ready: true }),
+      ask("Is that your logo on the site?")]);
       await rig.chat.start(OPEN);
       await rig.chat.reply(CLIENT, SITE);
       const r = await rig.chat.reply(CLIENT, "no logo, I think");
@@ -286,7 +289,7 @@ describe("the brand source (LEDGER 4lu)", () => {
       const rig = await chatRig([ask("x"), () => ({ ...fin,
         brandSource: b })]);
       await ready(rig);
-      await rig.chat.confirm(CLIENT);
+      await rig.chat.confirm(CLIENT, "Confirmed");
       const h = await rig.chat.handOver(CLIENT);
       expect(h.ok && h.signed.brandSource).toMatchObject(b);
     }
@@ -342,8 +345,7 @@ describe("the site comes first (LEDGER 4lz)", () => {
       ["The business", "Pages wanted"]);
   });
   it("refuses an upgrade brand whose logo has no origin", async () => {
-    const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
-      value: SITE }];
+    const give = UPGRADE_FLOOR;
     const noOrigin = { ...BRAND_OWN, logo: { file: "logo.svg" } };
     const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
       floor: give }), ask("I see the site."), () => ({ ...fin, floor: [],
@@ -378,8 +380,7 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
       hint: "header-image" }]))).toEqual({ logoFound: "yes",
       logoUrl: "https://a/logo.svg" });
   });
-  const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
-    value: SITE }];
+  const give = UPGRADE_FLOOR;
   it("is in the study with its address, and a finding for the agent",
     async () => {
       const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
@@ -424,8 +425,8 @@ describe("two scenarios, two sets of questions (LEDGER 4ls)", () => {
       const asUpgrade = { ...st, scenario: "upgrade" as const,
         floor: { ...st.floor, site: { value: SITE,
           at: st.floor["site"]!.at } } };
-      expect(marketingChatProblems(st)).toEqual([]);
-      expect(marketingChatProblems(asUpgrade).join())
+      expect(marketingChatProblems(st, true)).toEqual([]);
+      expect(marketingChatProblems(asUpgrade, true).join())
         .toMatch(/an upgrade needs the survey/);
       expect(rig.reviews[0]).toMatchObject({ scenario: "new" });
     });
@@ -451,8 +452,7 @@ describe("an upgrade asks for the original logo file (4lz-a)", () => {
     });
   it("the signed brand says whether the logo is the client's file or "
     + "the copy from the site", async () => {
-    const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
-      value: SITE }];
+    const give = UPGRADE_FLOOR;
     const own = (from: "client-upload" | "current-site") => ({
       ...BRAND_OWN, logo: { file: "logo.svg", from } });
     for (const from of ["client-upload", "current-site"] as const) {

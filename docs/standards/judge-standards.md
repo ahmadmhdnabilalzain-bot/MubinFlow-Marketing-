@@ -5,11 +5,11 @@ skills/judge-standards. Do not edit: run `npm run gen`.
 
 ## Floor guidelines
 
-Each guideline is met or not met, and the judge marks every one. The general
+Each guideline is met or not met, and the judge marks every one. The craft
 guidelines apply to every piece; a sector's own apply to a business in that
 sector.
 
-## General
+## Craft, every piece
 
 - type-body-size: Body text is at least 14 px on desktop and 16 px on the
   phone; no readable text on any page is set below 12 px.
@@ -595,10 +595,44 @@ sector.
 
 ## Reference notes
 
-The references the judge scores a piece beside, by site, with what is filed of
-each (org/visual-evidence.json). Open the reference sites themselves to study
-them; an aspect with no picture filed is studied from the live site or written
-as not seen. A reference not seen is never described from memory.
+The references the judge scores a piece beside, by sector, with what is filed
+of each (org/visual-evidence.json). Open the reference sites themselves to
+study them; an aspect with no picture filed is studied from the live site or
+written as not seen. A reference not seen is never described from memory. Read
+your job's sector and, for video, the owner films.
+
+## consultancy
+
+- seosherpa (seo): https://seosherpa.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, speed, phone; absent: arabic (No Arabic version offered; page
+  language is en-US.).
+- ayrank (seo): https://ayrank.com; pictures filed for copy, imagery, type,
+  colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, arabic, speed, phone.
+- digitalgravity (seo): https://digitalgravity.ae; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
+  page language is en.).
+- seotechexperts (seo): https://seotechexperts.ae; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, speed, phone; absent: forms (No form on the home page; see the
+  contact page picture.); arabic (No Arabic version offered; page language is
+  en.).
+- mutant (seo): https://mutant.ae; pictures filed for copy, imagery, type,
+  colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, arabic, speed, phone.
+- skyne.com (brand): https://skyne.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, speed,
+  phone; absent: interaction (No plain button on the first screen to test a
+  hover.); forms (No form on the home page; see the contact page picture.);
+  arabic (No Arabic version offered; page language is en.).
+- marrow.red (brand): https://www.marrow.red; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
+  page language is en-US.).
+- vowels.ae (brand): https://vowels.ae; not seen: no picture is filed, so it
+  is never described or scored as beaten.
 
 ## consumer
 
@@ -637,6 +671,14 @@ as not seen. A reference not seen is never described from memory.
   type, colour, layout, motion, icons, texture, templates, menus, forms,
   speed, phone; absent: interaction (No plain button on the first screen to
   test a hover.); arabic (No Arabic version offered; page language is en.).
+- jellyfish (social): https://jellyfish.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, interaction,
+  speed, phone; absent: forms (No form on the home page; see the contact page
+  picture.); arabic (No Arabic version offered; page language is en.).
+- ignitesocialmedia (social): https://ignitesocialmedia.com; pictures filed
+  for copy, imagery, type, colour, layout, motion, icons, texture, templates,
+  menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
+  offered; page language is en-US.).
 
 ## events
 
@@ -656,6 +698,14 @@ as not seen. A reference not seen is never described from memory.
   menus, forms, speed, phone; absent: interaction (No plain button on the
   first screen to test a hover.); arabic (No Arabic version offered; page
   language is en.).
+
+## finance
+
+- viralnation (social): https://viralnation.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, speed, phone; absent: forms (No form on the home page; see the
+  contact page picture.); arabic (No Arabic version offered; page language is
+  en.).
 
 ## food-drink
 
@@ -677,169 +727,15 @@ as not seen. A reference not seen is never described from memory.
   for copy, imagery, type, colour, layout, motion, icons, texture, templates,
   menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
   offered; page language is en.).
-
-## general
-
-- horizonx (website): https://horizonx.so; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, speed, phone; absent: arabic (No Arabic version offered; page
-  language is en.).
-- seosherpa (seo): https://seosherpa.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, speed, phone; absent: arabic (No Arabic version offered; page
-  language is en-US.).
-- ayrank (seo): https://ayrank.com; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, arabic, speed, phone.
-- digitalgravity (seo): https://digitalgravity.ae; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
-  page language is en.).
-- seotechexperts (seo): https://seotechexperts.ae; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, speed, phone; absent: forms (No form on the home page; see the
-  contact page picture.); arabic (No Arabic version offered; page language is
-  en.).
-- mutant (seo): https://mutant.ae; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, arabic, speed, phone.
-- looka.com (brand): https://looka.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, templates, menus, interaction, forms,
-  speed, phone; absent: texture (Flat colour and clean photography; no grain
-  or pattern.); arabic (English only; no language switcher or Arabic page
-  seen.).
-- brandmark.io (brand): https://brandmark.io; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, speed, phone; absent: forms (No form on the pages captured;
-  contact is by link.); arabic (No Arabic version offered; page language is
-  unset.).
-- brandcrowd.com (brand): https://www.brandcrowd.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
-  page language is en.).
-- blinq.me (brand): https://blinq.me; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, speed, phone; absent: arabic (No Arabic version offered; page
-  language is en.).
-- hihello.com (brand): https://www.hihello.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, speed, phone; absent: forms (No form on the home page; see the
-  contact page picture.); arabic (No Arabic version offered; page language is
-  en.).
-- skyne.com (brand): https://skyne.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, speed,
-  phone; absent: interaction (No plain button on the first screen to test a
-  hover.); forms (No form on the home page; see the contact page picture.);
-  arabic (No Arabic version offered; page language is en.).
-- marrow.red (brand): https://www.marrow.red; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
-  page language is en-US.).
-- vowels.ae (brand): https://vowels.ae; not seen: no picture is filed, so it
-  is never described or scored as beaten.
-- aimstyle.com (brand): https://www.aimstyle.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
-  page language is en.).
-- feedbird (social): https://feedbird.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, speed, phone; absent: arabic (No Arabic version offered; page
-  language is en.).
-- mixbloom (social): https://mixbloom.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the home page; see the contact page
-  picture.); arabic (No Arabic version offered; page language is en.).
-- lyfemarketing (social): https://lyfemarketing.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, menus, interaction,
-  forms, speed, phone; absent: templates (Managed service, so no template
-  library or kit was seen.); arabic (English only; no language switcher or
-  Arabic page seen.).
-- 99dollarsocial (social): https://99dollarsocial.com; pictures filed for
-  copy, imagery, type, colour, layout, motion, icons, texture, templates,
-  menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
-  offered; page language is en.).
-- superside (social): https://superside.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the pages captured; contact is by
-  link.); arabic (No Arabic version offered; page language is en.).
 - vaynermedia (social): https://vaynermedia.com; pictures filed for copy,
   imagery, type, colour, layout, motion, icons, texture, templates, menus,
   forms, speed, phone; absent: interaction (No plain button on the first
   screen to test a hover.); arabic (No Arabic version offered; page language
   is en-US.).
-- wearesocial (social): https://wearesocial.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  forms, arabic, speed, phone; absent: interaction (No plain button on the
-  first screen to test a hover.).
-- jellyfish (social): https://jellyfish.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the home page; see the contact page
-  picture.); arabic (No Arabic version offered; page language is en.).
-- monks (social): https://monks.com; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, forms, speed,
-  phone; absent: interaction (No plain button on the first screen to test a
-  hover.); arabic (No Arabic version offered; page language is en.).
-- whalar (social): https://whalar.com; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the home page; see the contact page
-  picture.); arabic (No Arabic version offered; page language is en.).
-- viralnation (social): https://viralnation.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, speed, phone; absent: forms (No form on the home page; see the
-  contact page picture.); arabic (No Arabic version offered; page language is
-  en.).
-- ignitesocialmedia (social): https://ignitesocialmedia.com; pictures filed
-  for copy, imagery, type, colour, layout, motion, icons, texture, templates,
-  menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
-  offered; page language is en-US.).
-- ogilvy (social): https://ogilvy.com; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, forms, speed,
-  phone; absent: interaction (No plain button on the first screen to test a
-  hover.); arabic (No Arabic version offered; page language is en.).
 - edelman (social): https://edelman.com; pictures filed for copy, imagery,
   type, colour, layout, motion, icons, texture, templates, menus, interaction,
   forms, speed, phone; absent: arabic (No Arabic version offered; page
   language is en.).
-- ui.shadcn.com (ui-library): https://ui.shadcn.com; pictures filed for
-  layout, icons, menus, forms; absent: type (the capture cut no section
-  picture for type on this site); motion (judged from a recording, not for
-  this kind); templates (components, not page templates); interaction (judged
-  from a probe, not for this kind); arabic (no Arabic version of this library
-  was offered); speed (not judged for this kind); phone (the phone pictures
-  are part of the pages above).
-- radix-ui.com (ui-library): https://www.radix-ui.com/themes; pictures filed
-  for type, colour, texture, forms; absent: motion (judged from a recording,
-  not for this kind); templates (components, not page templates); interaction
-  (judged from a probe, not for this kind); arabic (no Arabic version of this
-  library was offered); speed (not judged for this kind); phone (the phone
-  pictures are part of the pages above).
-- ui.aceternity.com (ui-library): https://ui.aceternity.com; pictures filed
-  for type, colour, layout, icons, texture, menus, forms; absent: motion
-  (judged from a recording, not for this kind); templates (components, not
-  page templates); interaction (judged from a probe, not for this kind);
-  arabic (no Arabic version of this library was offered); speed (not judged
-  for this kind); phone (the phone pictures are part of the pages above).
-- magicui.design (ui-library): https://magicui.design; pictures filed for
-  icons, menus; absent: type (the capture cut no section picture for type on
-  this site); motion (judged from a recording, not for this kind); templates
-  (components, not page templates); interaction (judged from a probe, not for
-  this kind); arabic (no Arabic version of this library was offered); speed
-  (not judged for this kind); phone (the phone pictures are part of the pages
-  above).
-- tailwindcss.com (ui-library): https://tailwindcss.com/plus/ui-blocks;
-  pictures filed for no aspect.
-- untitledui.com (ui-library): https://www.untitledui.com/react; pictures
-  filed for type, colour, layout, icons, texture, menus, forms; absent: motion
-  (judged from a recording, not for this kind); templates (components, not
-  page templates); interaction (judged from a probe, not for this kind);
-  arabic (no Arabic version of this library was offered); speed (not judged
-  for this kind); phone (the phone pictures are part of the pages above).
-- heroui.com (ui-library): https://www.heroui.com; pictures filed for type,
-  colour, texture, forms; absent: motion (judged from a recording, not for
-  this kind); templates (components, not page templates); interaction (judged
-  from a probe, not for this kind); arabic (no Arabic version of this library
-  was offered); speed (not judged for this kind); phone (the phone pictures
-  are part of the pages above).
 
 ## hardware
 
@@ -881,6 +777,14 @@ as not seen. A reference not seen is never described from memory.
   colour, layout, motion, icons, texture, templates, menus, interaction,
   forms, speed, phone; absent: arabic (No Arabic version offered; page
   language is en-US.).
+- feedbird (social): https://feedbird.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, speed, phone; absent: arabic (No Arabic version offered; page
+  language is en.).
+- wearesocial (social): https://wearesocial.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  forms, arabic, speed, phone; absent: interaction (No plain button on the
+  first screen to test a hover.).
 
 ## law
 
@@ -986,6 +890,84 @@ as not seen. A reference not seen is never described from memory.
   colour, layout, motion, icons, texture, templates, menus, interaction,
   forms, speed, phone; absent: arabic (No Arabic version offered; page
   language is en.).
+- horizonx (website): https://horizonx.so; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, speed, phone; absent: arabic (No Arabic version offered; page
+  language is en.).
+- looka.com (brand): https://looka.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, templates, menus, interaction, forms,
+  speed, phone; absent: texture (Flat colour and clean photography; no grain
+  or pattern.); arabic (English only; no language switcher or Arabic page
+  seen.).
+- brandmark.io (brand): https://brandmark.io; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, speed, phone; absent: forms (No form on the pages captured;
+  contact is by link.); arabic (No Arabic version offered; page language is
+  unset.).
+- brandcrowd.com (brand): https://www.brandcrowd.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
+  page language is en.).
+- blinq.me (brand): https://blinq.me; pictures filed for copy, imagery, type,
+  colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, speed, phone; absent: arabic (No Arabic version offered; page
+  language is en.).
+- hihello.com (brand): https://www.hihello.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, speed, phone; absent: forms (No form on the home page; see the
+  contact page picture.); arabic (No Arabic version offered; page language is
+  en.).
+- aimstyle.com (brand): https://www.aimstyle.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, forms, speed, phone; absent: arabic (No Arabic version offered;
+  page language is en.).
+- ui.shadcn.com (ui-library): https://ui.shadcn.com; pictures filed for
+  layout, icons, menus, forms; absent: type (the capture cut no section
+  picture for type on this site); motion (judged from a recording, not for
+  this kind); templates (components, not page templates); interaction (judged
+  from a probe, not for this kind); arabic (no Arabic version of this library
+  was offered); speed (not judged for this kind); phone (the phone pictures
+  are part of the pages above).
+- radix-ui.com (ui-library): https://www.radix-ui.com/themes; pictures filed
+  for type, colour, texture, forms; absent: motion (judged from a recording,
+  not for this kind); templates (components, not page templates); interaction
+  (judged from a probe, not for this kind); arabic (no Arabic version of this
+  library was offered); speed (not judged for this kind); phone (the phone
+  pictures are part of the pages above).
+- ui.aceternity.com (ui-library): https://ui.aceternity.com; pictures filed
+  for type, colour, layout, icons, texture, menus, forms; absent: motion
+  (judged from a recording, not for this kind); templates (components, not
+  page templates); interaction (judged from a probe, not for this kind);
+  arabic (no Arabic version of this library was offered); speed (not judged
+  for this kind); phone (the phone pictures are part of the pages above).
+- magicui.design (ui-library): https://magicui.design; pictures filed for
+  icons, menus; absent: type (the capture cut no section picture for type on
+  this site); motion (judged from a recording, not for this kind); templates
+  (components, not page templates); interaction (judged from a probe, not for
+  this kind); arabic (no Arabic version of this library was offered); speed
+  (not judged for this kind); phone (the phone pictures are part of the pages
+  above).
+- tailwindcss.com (ui-library): https://tailwindcss.com/plus/ui-blocks;
+  pictures filed for no aspect.
+- untitledui.com (ui-library): https://www.untitledui.com/react; pictures
+  filed for type, colour, layout, icons, texture, menus, forms; absent: motion
+  (judged from a recording, not for this kind); templates (components, not
+  page templates); interaction (judged from a probe, not for this kind);
+  arabic (no Arabic version of this library was offered); speed (not judged
+  for this kind); phone (the phone pictures are part of the pages above).
+- heroui.com (ui-library): https://www.heroui.com; pictures filed for type,
+  colour, texture, forms; absent: motion (judged from a recording, not for
+  this kind); templates (components, not page templates); interaction (judged
+  from a probe, not for this kind); arabic (no Arabic version of this library
+  was offered); speed (not judged for this kind); phone (the phone pictures
+  are part of the pages above).
+
+## Owner films: video floor for every order
+
+- gpt-astra-intro (video): private:lab/owner-tests/videos; an owner film,
+  studied through its motion note, never described from memory.
+- solace-agent-mesh (video): private:lab/owner-tests/videos; an owner film,
+  studied through its motion note, never described from memory.
 
 ## Standards for a ad
 
@@ -1092,7 +1074,8 @@ Picture fit: Every picture shows the business and the subject its own copy
   piece whatever its other scores.
 References it is judged beside: feedbird, mixbloom, lyfemarketing,
   99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman.
+  whalar, viralnation, ignitesocialmedia, ogilvy, edelman, gpt-astra-intro,
+  solace-agent-mesh.
 ```
 
 ## The creative director's rubric
@@ -1129,23 +1112,10 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a ad. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- feedbird
-- mixbloom
-- lyfemarketing
-- 99dollarsocial
-- superside
-- vaynermedia
-- wearesocial
-- jellyfish
-- monks
-- whalar
-- viralnation
-- ignitesocialmedia
-- ogilvy
-- edelman
+9 references are judged beside a ad, in 4 sectors (consumer, finance,
+food-drink, health). Read only your job's sector in the [reference
+notes](reference-notes.md), and for video the owner films; every reference
+there is studied, never a favourite few.
 
 ## Standards for a card-page
 
@@ -1287,16 +1257,10 @@ copy, art direction).
 
 ## Reference sites
 
-7 references are judged beside a card-page. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- brandcrowd.com
-- blinq.me
-- hihello.com
-- skyne.com
-- marrow.red
-- vowels.ae
-- aimstyle.com
+7 references are judged beside a card-page, in 2 sectors (consultancy,
+software). Read only your job's sector in the [reference
+notes](reference-notes.md), and for video the owner films; every reference
+there is studied, never a favourite few.
 
 ## Standards for a concept
 
@@ -1415,57 +1379,10 @@ References it is judged beside: granola.ai, baseten.co, voiceflow.com,
 
 ## Reference sites
 
-48 references are judged beside a concept. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- granola.ai
-- baseten.co
-- voiceflow.com
-- harvey.ai
-- glean.com
-- clay.com
-- linear.app
-- decagon.ai
-- sierra.ai
-- lindy.ai
-- relevanceai.com
-- dust.tt
-- langchain.com
-- raycast.com
-- gorgias.com
-- attio.com
-- cal.com
-- nothing.tech
-- daylightcomputer.com
-- shift5.io
-- seasats.com
-- ouraring.com
-- eng.polene-paris.com
-- arcteryx.com
-- unimaticwatches.com
-- aardvarkbookclub.com
-- meritbeauty.com
-- daydream.ing
-- und-ny.com
-- deltacafes.com
-- casamalka.com
-- thunderbuns.nl
-- finedinemenu.com/en
-- alhlaw.com
-- podhurst.com
-- bicklawllp.com
-- onemedical.com
-- asktia.com
-- parsleyhealth.com
-- mavenclinic.com
-- nm.org
-- compass.com
-- agentfrank.ae
-- c2montreal.com
-- awwwards.com/sites/bbf
-- awwwards.com/sites/offfforum
-- awwwards.com/sites/susie-jay-a-journey-of-love
-- horizonx
+48 references are judged beside a concept, in 8 sectors (consumer, events,
+food-drink, hardware, health, law, property, software). Read only your job's
+sector in the [reference notes](reference-notes.md), and for video the owner
+films; every reference there is studied, never a favourite few.
 
 ## Standards for a deck
 
@@ -1573,14 +1490,10 @@ References it is judged beside: brandcrowd.com, skyne.com, marrow.red,
 
 ## Reference sites
 
-5 references are judged beside a deck. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- brandcrowd.com
-- skyne.com
-- marrow.red
-- vowels.ae
-- aimstyle.com
+5 references are judged beside a deck, in 2 sectors (consultancy, software).
+Read only your job's sector in the [reference notes](reference-notes.md), and
+for video the owner films; every reference there is studied, never a favourite
+few.
 
 ## Standards for a email
 
@@ -1698,57 +1611,10 @@ References it is judged beside: granola.ai, baseten.co, voiceflow.com,
 
 ## Reference sites
 
-48 references are judged beside a email. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- granola.ai
-- baseten.co
-- voiceflow.com
-- harvey.ai
-- glean.com
-- clay.com
-- linear.app
-- decagon.ai
-- sierra.ai
-- lindy.ai
-- relevanceai.com
-- dust.tt
-- langchain.com
-- raycast.com
-- gorgias.com
-- attio.com
-- cal.com
-- nothing.tech
-- daylightcomputer.com
-- shift5.io
-- seasats.com
-- ouraring.com
-- eng.polene-paris.com
-- arcteryx.com
-- unimaticwatches.com
-- aardvarkbookclub.com
-- meritbeauty.com
-- daydream.ing
-- und-ny.com
-- deltacafes.com
-- casamalka.com
-- thunderbuns.nl
-- finedinemenu.com/en
-- alhlaw.com
-- podhurst.com
-- bicklawllp.com
-- onemedical.com
-- asktia.com
-- parsleyhealth.com
-- mavenclinic.com
-- nm.org
-- compass.com
-- agentfrank.ae
-- c2montreal.com
-- awwwards.com/sites/bbf
-- awwwards.com/sites/offfforum
-- awwwards.com/sites/susie-jay-a-journey-of-love
-- horizonx
+48 references are judged beside a email, in 8 sectors (consumer, events,
+food-drink, hardware, health, law, property, software). Read only your job's
+sector in the [reference notes](reference-notes.md), and for video the owner
+films; every reference there is studied, never a favourite few.
 
 ## Standards for a guide
 
@@ -1856,14 +1722,9 @@ References it is judged beside: seosherpa, ayrank, digitalgravity,
 
 ## Reference sites
 
-5 references are judged beside a guide. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- seosherpa
-- ayrank
-- digitalgravity
-- seotechexperts
-- mutant
+5 references are judged beside a guide, in 1 sectors (consultancy). Read only
+your job's sector in the [reference notes](reference-notes.md), and for video
+the owner films; every reference there is studied, never a favourite few.
 
 ## Standards for a kit
 
@@ -1970,18 +1831,10 @@ References it is judged beside: looka.com, brandmark.io, brandcrowd.com,
 
 ## Reference sites
 
-9 references are judged beside a kit. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- looka.com
-- brandmark.io
-- brandcrowd.com
-- blinq.me
-- hihello.com
-- skyne.com
-- marrow.red
-- vowels.ae
-- aimstyle.com
+9 references are judged beside a kit, in 2 sectors (consultancy, software).
+Read only your job's sector in the [reference notes](reference-notes.md), and
+for video the owner films; every reference there is studied, never a favourite
+few.
 
 ## Standards for a logo
 
@@ -2085,16 +1938,10 @@ References it is judged beside: looka.com, brandmark.io, brandcrowd.com,
 
 ## Reference sites
 
-7 references are judged beside a logo. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- looka.com
-- brandmark.io
-- brandcrowd.com
-- skyne.com
-- marrow.red
-- vowels.ae
-- aimstyle.com
+7 references are judged beside a logo, in 2 sectors (consultancy, software).
+Read only your job's sector in the [reference notes](reference-notes.md), and
+for video the owner films; every reference there is studied, never a favourite
+few.
 
 ## Standards for a page
 
@@ -2251,57 +2098,10 @@ copy, art direction).
 
 ## Reference sites
 
-48 references are judged beside a page. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- granola.ai
-- baseten.co
-- voiceflow.com
-- harvey.ai
-- glean.com
-- clay.com
-- linear.app
-- decagon.ai
-- sierra.ai
-- lindy.ai
-- relevanceai.com
-- dust.tt
-- langchain.com
-- raycast.com
-- gorgias.com
-- attio.com
-- cal.com
-- nothing.tech
-- daylightcomputer.com
-- shift5.io
-- seasats.com
-- ouraring.com
-- eng.polene-paris.com
-- arcteryx.com
-- unimaticwatches.com
-- aardvarkbookclub.com
-- meritbeauty.com
-- daydream.ing
-- und-ny.com
-- deltacafes.com
-- casamalka.com
-- thunderbuns.nl
-- finedinemenu.com/en
-- alhlaw.com
-- podhurst.com
-- bicklawllp.com
-- onemedical.com
-- asktia.com
-- parsleyhealth.com
-- mavenclinic.com
-- nm.org
-- compass.com
-- agentfrank.ae
-- c2montreal.com
-- awwwards.com/sites/bbf
-- awwwards.com/sites/offfforum
-- awwwards.com/sites/susie-jay-a-journey-of-love
-- horizonx
+48 references are judged beside a page, in 8 sectors (consumer, events,
+food-drink, hardware, health, law, property, software). Read only your job's
+sector in the [reference notes](reference-notes.md), and for video the owner
+films; every reference there is studied, never a favourite few.
 
 ## Standards for a post
 
@@ -2444,23 +2244,10 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a post. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- feedbird
-- mixbloom
-- lyfemarketing
-- 99dollarsocial
-- superside
-- vaynermedia
-- wearesocial
-- jellyfish
-- monks
-- whalar
-- viralnation
-- ignitesocialmedia
-- ogilvy
-- edelman
+7 references are judged beside a post, in 4 sectors (consumer, finance,
+food-drink, health). Read only your job's sector in the [reference
+notes](reference-notes.md), and for video the owner films; every reference
+there is studied, never a favourite few.
 
 ## Standards for a report
 
@@ -2568,14 +2355,9 @@ References it is judged beside: seosherpa, ayrank, digitalgravity,
 
 ## Reference sites
 
-5 references are judged beside a report. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- seosherpa
-- ayrank
-- digitalgravity
-- seotechexperts
-- mutant
+5 references are judged beside a report, in 1 sectors (consultancy). Read only
+your job's sector in the [reference notes](reference-notes.md), and for video
+the owner films; every reference there is studied, never a favourite few.
 
 ## Standards for a story
 
@@ -2682,7 +2464,8 @@ Picture fit: Every picture shows the business and the subject its own copy
   piece whatever its other scores.
 References it is judged beside: feedbird, mixbloom, lyfemarketing,
   99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman.
+  whalar, viralnation, ignitesocialmedia, ogilvy, edelman, gpt-astra-intro,
+  solace-agent-mesh.
 ```
 
 ## The creative director's rubric
@@ -2719,23 +2502,10 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a story. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- feedbird
-- mixbloom
-- lyfemarketing
-- 99dollarsocial
-- superside
-- vaynermedia
-- wearesocial
-- jellyfish
-- monks
-- whalar
-- viralnation
-- ignitesocialmedia
-- ogilvy
-- edelman
+9 references are judged beside a story, in 4 sectors (consumer, finance,
+food-drink, health). Read only your job's sector in the [reference
+notes](reference-notes.md), and for video the owner films; every reference
+there is studied, never a favourite few.
 
 ## Standards for a ui-component
 
@@ -2840,14 +2610,8 @@ References it is judged beside: ui.shadcn.com, radix-ui.com,
 
 ## Reference sites
 
-7 references are judged beside a ui-component. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- ui.shadcn.com
-- radix-ui.com
-- ui.aceternity.com
-- magicui.design
-- tailwindcss.com
-- untitledui.com
-- heroui.com
+7 references are judged beside a ui-component, in 1 sectors (software). Read
+only your job's sector in the [reference notes](reference-notes.md), and for
+video the owner films; every reference there is studied, never a favourite
+few.
 

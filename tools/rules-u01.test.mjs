@@ -241,7 +241,7 @@ test('4aw: no platform scraper tool, library or live use', () => {
 const VENDOR_OF = { hf: 'higgsfield', higgsfield: 'higgsfield',
   eleven: 'elevenlabs', google: 'google', openai: 'openai', fal: 'fal',
   runpod: 'runpod', byteplus: 'byteplus', sync: 'sync' };
-const PACK_OF = { higgsfield: 'higgsfield', elevenlabs: 'elevenlabs',
+const PACK_OF = { fal: 'media-generation', elevenlabs: 'elevenlabs',
   google: 'gemini' };
 export function adapterProblems(files, clearance, held) {
   const seen = new Set(files.map((f) => VENDOR_OF[f.replace(

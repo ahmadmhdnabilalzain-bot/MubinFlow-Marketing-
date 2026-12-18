@@ -1,0 +1,169 @@
+{
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "service": "website",
+  "status": "handed-over",
+  "scenario": "new",
+  "turns": [
+    {
+      "from": "agent",
+      "text": "Welcome, and thank you for your order. I'm glad to help you shape your website. To start, could you tell me in your own words what your business does and who it serves?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "We're a family dental clinic in Dubai Marina. We do general family dentistry, braces, and whitening. We serve families and patients who speak English or Arabic.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, that's a clear picture of the clinic. Do you already have a website, and if so, what is its address?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "No, we don't have a website yet. Patients book by phone and WhatsApp right now. We'd like an online booking request form, not online payment.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, that's clear: a booking request form, with no online payment. Since this is a new site, I'd also like to know who I should speak to. Could you give me your name and the best way to reach you? And should the site be in English, Arabic, or both, with someone on your side writing the Arabic?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "I'm Dr Huda, the clinic owner. The best way to reach me is WhatsApp, and I'll send you my number there. The site should be in both English and Arabic. My staff can write the Arabic, but please show the clinic licence number on the site.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Huda. I've noted English and Arabic, with your staff writing the Arabic, and WhatsApp as the way to reach you. Please send your number there when you can. I'll show the licence number on the site. Could you tell me which authority issued the clinic's licence (DHA, for example) and send the licence number or a copy of the licence? Do you have a logo, or brand colours you already use?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "It's DHA, the Dubai Health Authority. I'll send the licence number and a copy of the licence on WhatsApp today. We don't have a logo or brand colours yet, so please pick something clean and simple.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Huda. I've noted DHA as the issuing authority, and I'll wait for the licence number and copy on WhatsApp. Without a logo, our logo service comes first. We build the website from the logo once it's delivered, and the colours and fonts will follow from it, kept clean and simple as you asked. Do you have photos of the clinic, the team or the dentists that we can use? If not, we'll plan for stock or newly taken pictures.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "We have some clinic photos on our phones, and I can send them with the licence on WhatsApp today. We don't have professional photos of the dentists yet, so stock or newly taken pictures would be fine.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Huda. Photos from your phones are fine, and we'll plan stock or newly taken pictures for the dentists. Next, which pages and features do you want? For example: home, services, the team, contact and the booking request form. Also, do you already own a domain name (the web address), or should we help you choose one?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "Home, services, team, contact and the booking request form all sound right. Please add a page for braces and whitening too, since patients ask about those most. We don't own a domain name yet, so please help us choose one, and I'll check with my staff before confirming.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Huda. I've noted the pages: home, services, team, contact, the booking request form, and a page for braces and whitening. A domain is your web address, for example yourclinic.ae. We'll give you the steps to buy it and connect it, and the account stays in your clinic's name. Do you have a name in mind, or would you like me to suggest a few for you and your staff to check? And who will approve the pages for the clinic, you or someone else?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "Please suggest a few names for us to check, ideally with the clinic name in them. I'll approve the pages myself, and my staff can review the Arabic.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Huda. I've noted that you will approve the pages and your staff will review the Arabic. To suggest web addresses with the clinic name in them, I need the exact clinic name in English, and in Arabic if you use it. Is there a date you'd like the site to be live by? Are there any websites, from clinics or other businesses, whose look you like?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "The clinic name is Marina Family Dental Clinic. I'll check with my staff about the Arabic name and a go-live date, and send you a few sites we like on WhatsApp. We'd like it live in the new year if possible.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Huda. I've noted Marina Family Dental Clinic, and that you'll check the Arabic name, the go-live date and the sites you like with your staff. The new year is our aim. The exact date will depend on when the logo is delivered, so we'll fix it together. One last point is the legal pages (privacy, terms and cookies). We can supply our standard text as a starting point for you to review, or you can send your own if you have a lawyer. Which do you prefer?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "Please use your standard legal text as a starting point. We don't have a lawyer on retainer, so I'll have my staff review it before I approve it. Please send the draft with the other items on WhatsApp.",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Huda. Here is the summary before I pass it for review. Marina Family Dental Clinic, Dubai Marina, gets a new English and Arabic site. It will have home, services, team, contact, a booking request form (no online payment) and a braces and whitening page. We start with the logo, then build the site from it, with clean and simple colours. We use our standard legal text for your staff to review, and the domain will be in the clinic's name. You will send the licence number and copy, the photos, your WhatsApp number, the Arabic name, a go-live date and sites you like. Is anything wrong or missing?",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    {
+      "from": "client",
+      "text": "I confirm.",
+      "at": "2026-12-18T04:14:05.759Z"
+    }
+  ],
+  "floor": {
+    "site": {
+      "value": "none",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    "contact": {
+      "value": "Dr Huda, clinic owner; WhatsApp (number to follow)",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    "language": {
+      "value": "English and Arabic; clinic staff write the Arabic",
+      "at": "2026-12-18T04:14:05.759Z"
+    }
+  },
+  "brief": {
+    "Business": "Marina Family Dental Clinic, a family dental clinic in Dubai Marina. Services: general family dentistry, braces, whitening. Serves families and patients who speak English or Arabic.",
+    "Site goal": "New site (no current website). Patients now book by phone and WhatsApp. Wants an online booking request form, no online payment.",
+    "Languages": "English and Arabic. Clinic staff write the Arabic and review it; we build both languages.",
+    "Contact and approval": "Dr Huda, clinic owner, approves the pages herself. Reached by WhatsApp; she will send her number in the chat. Staff review the Arabic.",
+    "Licence display": "Client wants the clinic licence number shown on the site. Issuing authority: DHA (stated by client). Dr Huda to send the licence number and a copy on WhatsApp today (client checks, by end of today). No compliance claim made; health advertising rules to be checked per compliance/healthcare-advertising.md, including the medical director's approval of content naming the clinic.",
+    "Open items": "Exact clinic name (English and Arabic), launch date, example sites the client likes, WhatsApp number, licence number and copy, photos, legal pages confirmation.",
+    "Brand": "No logo, colours or fonts. Client asked for a clean, simple look. The logo service comes first; the site is built from the delivered logo. Brand source: none.",
+    "Photos": "Clinic photos on phones, to be sent by Dr Huda on WhatsApp today. No professional photos of dentists: plan stock or newly taken pictures (client agreed). Real-people imagery must be real photos, not generated.",
+    "Pages and features": "Home, services, team, contact, booking request form, plus a dedicated braces and whitening page (patients ask about these most).",
+    "Domain and hosting": "No domain owned. We suggest a few names containing Marina Family Dental Clinic; Dr Huda checks them with staff before confirming (date to be agreed). Domain registered in the clinic's name, client as owner; no passwords taken, use platform sharing screens. Hosting still to settle.",
+    "Legal pages": "Agency standard privacy, terms and cookies text as a starting point. Client has no lawyer; staff review it, then Dr Huda approves. Draft to be shared with the client via the account manager (client checks; date to be agreed).",
+    "Timing": "Client would like it live in the new year (2027) if possible. Exact date to be set once the logo delivery date is known. Dr Huda to confirm a go-live date with staff (date to be agreed).",
+    "Client checks (open, not gaps)": "Dr Huda with staff: Arabic clinic name, go-live date, example sites she likes (by WhatsApp), WhatsApp number, licence number and copy and photos (today).",
+    "Read-back": "Read-back given to client; awaiting any correction."
+  },
+  "briefVersion": 8,
+  "uploads": [],
+  "brandSource": {
+    "kind": "none"
+  },
+  "sectorWords": "family dental clinic in Dubai Marina: general family dentistry, braces, whitening; patients speak English or Arabic",
+  "sector": "health",
+  "sectorNew": false,
+  "noLogoConfirmedAt": "2026-12-18T04:14:05.759Z",
+  "study": null,
+  "review": {
+    "enough": true,
+    "gaps": [],
+    "later": [
+      "Arabic clinic name has an owner (Dr Huda with staff) but no date; set one before the Arabic copy and logo work.",
+      "Domain choice, legal pages review and go-live date are marked 'date to be agreed'; fix actual dates.",
+      "Hosting is still to settle and has no owner or date.",
+      "WhatsApp number, licence number and copy, and photos are due today from Dr Huda; chase if they don't arrive.",
+      "Example sites the client likes have no date.",
+      "Read-back is awaiting client correction; record the outcome.",
+      "Healthcare advertising check and the medical director's approval are still to be done per compliance/healthcare-advertising.md. No compliance claim is made."
+    ],
+    "by": "account-manager",
+    "briefVersion": 8,
+    "scenario": "new",
+    "at": "2026-12-18T04:14:05.759Z"
+  },
+  "ready": true,
+  "confirmedAt": "2026-12-18T04:14:05.759Z",
+  "startedAt": "2026-12-18T04:14:05.759Z"
+}

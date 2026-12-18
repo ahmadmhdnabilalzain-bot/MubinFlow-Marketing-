@@ -1,0 +1,32 @@
+== PLANT: reply check switched off (am-1)
+× am-1: the agent is given the exact files of the turn, and a reply that miscounts is asked again once with the facts 63ms
+× am-1: a reply that says a read file did not read is refused 21ms
+× am-1: a reply that says an unread file read is refused 12ms
+× am-1: a second wrong reply is a coded refusal, never kept 16ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+Tests  4 failed | 5 passed (9)
+== PLANT: second failure not refused (am-1)
+× am-1: a second wrong reply is a coded refusal, never kept 20ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 8 passed (9)
+== PLANT: read-file-said-unread not caught (am-1)
+× am-1: a reply that says a read file did not read is refused 30ms
+× am-1: mixed files are checked one by one 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed | 7 passed (9)
+== PLANT: count not checked (am-1)
+× am-1: the agent is given the exact files of the turn, and a reply that miscounts is asked again once with the facts 94ms
+× am-1: a second wrong reply is a coded refusal, never kept 15ms
+× am-1: mixed files are checked one by one 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+Tests  3 failed | 6 passed (9)
+== PLANT: placeholders allowed (am-2)
+× am-2: a list that promises placeholders is refused 18ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 8 passed (9)
+== PLANT: client's own request ignored (am-2)
+× am-2: the client's own request for placeholders allows them 16ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 8 passed (9)
+== CLEAN (all faults removed)
+Tests  9 passed (9)

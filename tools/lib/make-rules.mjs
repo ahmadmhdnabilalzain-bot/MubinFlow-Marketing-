@@ -1,0 +1,154 @@
+// The rules of `visual-flow.mjs make` and `signoff` (LEDGER 4lc, 4jz,
+// 4lm): which artifact a file order can have made by its agents, what
+// must hold before the agent runs, and what the client's sign-off is.
+// Pure: each rule returns coded reasons for a refusal, [] when it
+// stands. Nothing here runs a model and nothing here writes.
+import { businessReadProblems } from './business-read.mjs';
+import { startProblems } from './step-loop.mjs';
+import { sectorReadyProblems } from './reference-index.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+
+/** The business read is not an artifact of the lifecycle (it is the
+ * rule of 4jz): its writer is the strategist, whose statements the
+ * council reads, and the account manager, who holds the read for every
+ * agent, signs it. */
+export const READ = 'business-read';
+export const READ_WRITER = 'marketing-strategist';
+export const READ_SIGNER = 'account-manager';
+
+/** The artifacts this command makes, in the order a job needs them. */
+export const MAKEABLE = [READ, 'client-brief', 'assessment-website'];
+
+/** The statements of a read the council works from (at least five). */
+export const READ_STATEMENTS = 5;
+
+/** Why the artifact cannot be made by this command; [] when it can.
+ * `row`: its lifecycle row, or undefined when the lifecycle has none. */
+export function artifactProblems(artifact, row) {
+  if (artifact === READ) return [];
+  if (!row) {
+    return [`make-unknown: ${artifact} is not an artifact of the `
+      + 'lifecycle; nothing is made'];
+  }
+  if (!MAKEABLE.includes(artifact)) {
+    return [`make-unsupported: ${artifact} is not made by this command `
+      + `(it makes ${MAKEABLE.join(', ')}); it is not made at all `
+      + 'outside the coded flow'];
+  }
+  return [];
+}
+
+/** Why a business read cannot be made again: one per order (4jz). */
+export function readExistsProblems(order) {
+  return order.businessRead?.file
+    ? ['make-read-exists: the order already has a business read '
+      + `(${order.businessRead.file}); it is made once and is only `
+      + 'allowed when the order has none'] : [];
+}
+
+/** Why an artifact already made for the order is not made again. */
+export function existsProblems(order, artifact) {
+  const have = list(order.records).some((r) => r.artifact === artifact);
+  return have || list(order.awaiting).some((a) => a.artifact === artifact)
+    ? [`make-exists: ${artifact} is already made for this order`] : [];
+}
+
+/** The names of the client's profile (en and ar): the order's own, or
+ * the ones given; Arabic script is required for the Arabic one. */
+export function nameProblems(order, opts) {
+  const ar = opts['name-ar'] ?? order.names?.ar;
+  const en = opts['name-en'] ?? order.names?.en ?? order.client;
+  return typeof ar === 'string' && /[\u0600-\u06FF]/.test(ar)
+    && en ? [] : ['make-no-name: the client\'s profile needs its Arabic '
+      + 'trade name (--name-ar <name in Arabic script>); it is not '
+      + 'guessed'];
+}
+
+/** Why a model named for a trial is refused: Claude only (LEDGER 4na). */
+export const modelProblems = (model) => model === undefined
+  || /^claude-[a-z0-9.-]+$/.test(String(model)) ? []
+  : [`make-model: "${model}" is not a Claude model; only Claude runs `
+    + 'the agents (LEDGER 4na)'];
+
+/** Every refusal of a `make` that the order alone decides, read before
+ * any paid call. `ctx`: { row, needs, jobNumber, jobFolder }. */
+export function makeProblems(order, artifact, ctx) {
+  const out = artifactProblems(artifact, ctx.row);
+  if (out.length > 0) return out;
+  if (!order.intake) {
+    return ['make-no-intake: the order has no intake; the agents read '
+      + 'the signed intake or the recorded stand-in brief'];
+  }
+  if (!ctx.jobNumber) {
+    out.push('make-no-job: a model call is metered under the order\'s '
+      + 'job number (LEDGER 4la): give --job-number');
+  } else if (!ctx.jobFolder) {
+    out.push(`make-no-job-folder: job ${ctx.jobNumber} has no folder `
+      + 'under MF_JOBS_ROOT; its usage cannot be metered');
+  }
+  out.push(...nameProblems(order, ctx.opts ?? {}),
+    ...modelProblems(ctx.opts?.model));
+  if (artifact === READ) return [...out, ...readExistsProblems(order)];
+  const read = businessReadProblems(artifact, order.businessRead,
+    order.businessRead?.version).map((p) => `make-no-read: ${p}`);
+  const sector = sectorReadyProblems(order);
+  return [...out, ...existsProblems(order, artifact), ...read,
+    ...sector.map((p) => `make-sector: ${p}`),
+    ...startProblems(artifact, order.signed ?? [], ctx.needs)
+      .map((p) => `make-needs: ${p}`)];
+}
+
+/** Why a read an agent wrote is not a business read the council can
+ * work from: five statements, each its own `S<n>` paragraph. */
+export function readShapeProblems(text, statements) {
+  const out = [];
+  if (typeof text !== 'string' || text.trim().length < 200) {
+    out.push('make-read-shape: the business read is empty or too short');
+  }
+  if (statements.length < READ_STATEMENTS) {
+    out.push(`make-read-shape: ${statements.length} statements; the `
+      + `council needs ${READ_STATEMENTS} (paragraphs starting S1, S2...)`);
+  }
+  return out;
+}
+
+/** The verdict of a reviewer's reply: its first line says it. */
+export function verdictOf(text) {
+  const m = /^\s*VERDICT:\s*(approved|changes-asked)\b/i.exec(text ?? '');
+  return m ? m[1].toLowerCase() : null;
+}
+
+/** Roles a client's sign-off is never typed as: an agent or the lead. */
+const NOT_CLIENT = ['lead', 'operator', 'agent'];
+
+/** Why the client's sign-off is refused: the artifact waits for it,
+ * and only the typed confirming word signs (the rule of the intake's
+ * confirm, org/intake `confirmWords`). `ctx`: { isWord, agents,
+ * ownSite }. */
+export function signoffProblems(order, artifact, typed, by, ctx) {
+  const out = [];
+  const waits = list(order.awaiting).some((a) => a.artifact === artifact);
+  if (list(order.signed).includes(artifact)) {
+    return [`signoff-signed: ${artifact} is already signed off`];
+  }
+  if (!waits) {
+    out.push(`signoff-not-awaiting: ${artifact} is not waiting for the `
+      + 'client\'s sign-off');
+  }
+  if (typeof typed !== 'string' || typed.trim() === '') {
+    out.push('signoff-no-word: the client signs by typing the confirming '
+      + 'word (--typed <word>); nothing else signs');
+  } else if (!ctx.isWord(typed)) {
+    out.push(`signoff-wrong-word: "${typed}" is not the confirming word `
+      + 'of the intake');
+  }
+  const who = String(by ?? 'client').toLowerCase();
+  const own = who === 'owner' && ctx.ownSite;
+  if (ctx.agents.includes(who) || NOT_CLIENT.includes(who)
+    || (who === 'owner' && !own)) {
+    out.push(`signoff-self-signed: "${by}" is not the client; an agent, `
+      + 'the lead or the operator never signs for the client');
+  }
+  return out;
+}

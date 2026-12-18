@@ -7404,3 +7404,45 @@ The owner's words are in
   a video spec, script or prompt that repeats a reference note's
   wording beyond a small overlap. Units w-motion-notes (the check),
   w-ui-motion and w-gen-models (wired where specs are accepted).
+- **4pl** (2026-12-18) Owner: for the mubinflow.ae upgrade the lead
+  answers the order chat as the client, from the owner's known
+  decisions (eight products: Marketing and Insurance Brokers live,
+  six coming soon; logo and palette fixed). It is not a normal
+  upgrade: the current site does not cover all the products, so the
+  survey and brief treat it as a rework of scope, not a refresh.
+  Nothing on this order starts until the owner says "proceed".
+- **4pm** (2026-12-18) Owner: the mubinflow.ae upgrade has no
+  spend cap; the lead reports the real spend at every gate. The
+  site has no walkthrough films; screenshots of the products' apps
+  are allowed. Its motion and pictures come from the design itself,
+  real app screenshots and Nano Banana 3.
+- **4pn** (2026-12-18) Owner: judging opens for the mubinflow.ae
+  order only. While the hold stands, a judge run passes only when
+  its job's order is in `allow` of `org/judging-hold.json`, entered
+  for the owner; every other order and a run naming none is
+  refused. Shipped with `allow` empty; the lead adds the order
+  when the owner lifts it.
+- **4po** (2026-12-18) Owner: package prices are reviewed later.
+  The cost basis moved to the fal models (about five times lower
+  for footage); no client price changes until the owner decides.
+- **4pq** (2026-12-18) Owner: proceed with the mubinflow.ae upgrade
+  order. Judging is lifted for that order only: `allow` in
+  `org/judging-hold.json` names `mubinflow-ae-site`. The hold stands
+  for every other order.
+- **4pr** (2026-12-18) mubinflow.ae order: owner typed "Confirmed" on
+  the intake list, keeps the ultra-luxury minimal feel, and adds
+  horizonx.so as a named liked site beside lusion.co and obys.agency.
+- **4ps** (2026-12-18) mubinflow.ae: until the Marketing app's new
+  look passes (4ei) and the app is live, the Marketing card's
+  "Start" opens Contact with Marketing preselected; no Marketing
+  app screenshots on the site meanwhile. Insurance Brokers screens
+  come from its live demo (fictional data).
+- **4pt** (2026-12-18) Owner: "make sure any mistake the agent makes
+  get fixed in code". Every agent mistake seen goes into
+  org/mistakes-of-agents.json with its code fix and a test that fails
+  on the old behaviour; tools/mistakes-of-agents.test.mjs enforces it.
+- **4pu** (2026-12-18) Owner: "logos shouldnt be translated i
+  believe. i have never seen "nike" written in arabic". A brand name
+  is not translated: in Arabic copy, a brand written in Latin letters
+  (MubinFlow) stays in Latin letters, never transliterated. For
+  mubinflow.ae the Arabic name is "MubinFlow".

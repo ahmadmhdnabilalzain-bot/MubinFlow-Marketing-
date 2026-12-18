@@ -3,7 +3,10 @@
 // happens; code measures the figures; both are stored in
 // org/motion-notes/<sha256 of the video>.json for a judge to read.
 //   node tools/motion-notes.mjs <video> [video ...] [--cap usd]
-//     [--jobs-root dir] [--redo] [--measure-only]
+//     [--jobs-root dir] [--redo] [--measure-only] [--voice]
+//   --voice adds the speech-to-text part to a film's existing note.
+//   node tools/motion-notes.mjs --sector <id> [--cap usd]   (4pf: the
+//     sector's reference videos that have no note, once each)
 // Run with NODE_USE_ENV_PROXY=1 (the relay's key comes by the proxy).
 // A video that has a valid note is skipped (--redo asks again). One
 // that falls short after the asks is reported and exits 3; never used.
@@ -11,16 +14,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  describeVideo, MOTION_JOB, MOTION_ROLE,
+  addVoice, describeVideo, MOTION_JOB, MOTION_ROLE,
 } from './lib/motion-gemini.mjs';
 import { measureVideo } from './lib/motion-measure.mjs';
 import { hashOf, noteProblems, readNote } from './lib/motion-notes.mjs';
 import { jobDir, nowUae, readCap, writeCap } from './lib/usage.mjs';
+import { ensureSectorNotes, refusal } from './lib/sector-notes.mjs';
 
-const VALUE = new Set(['--cap', '--jobs-root']);
+const VALUE = new Set(['--cap', '--jobs-root', '--sector']);
 
 export function parseArgs(argv) {
-  const a = { files: [], redo: false, measureOnly: false };
+  const a = { files: [], redo: false, measureOnly: false, voice: false };
   for (let i = 0; i < argv.length; i++) {
     const t = argv[i];
     if (VALUE.has(t)) {
@@ -28,10 +32,13 @@ export function parseArgs(argv) {
       a[t.slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = argv[++i];
     } else if (t === '--redo') a.redo = true;
     else if (t === '--measure-only') a.measureOnly = true;
+    else if (t === '--voice') a.voice = true;
     else if (t.startsWith('--')) throw new Error(`unknown option ${t}`);
     else a.files.push(t);
   }
-  if (a.files.length === 0) throw new Error('give at least one video');
+  if (a.files.length === 0 && !a.sector) {
+    throw new Error('give at least one video, or --sector');
+  }
   return a;
 }
 
@@ -68,7 +75,23 @@ export async function main(argv, env = process.env) {
     }
     return 0;
   }
+  const why = refusal(a.files, a.sector);
+  if (why) throw new Error(`refused (LEDGER 4pf): ${why}`);
   const usage = prepare(a, env);
+  if (a.voice) {
+    for (const f of a.files) {
+      const n = await addVoice(f, { usage });
+      console.log(`${path.basename(f)}: ${n ? `voice ${n.voiceLanguage}`
+        + (n.arabicVoice ? `, ${n.arabicVoice.length} Arabic words` : '')
+        : 'no sound or no note'}`);
+    }
+    return 0;
+  }
+  if (a.sector) {
+    const r = await ensureSectorNotes(a.sector, { usage, date: nowUae() });
+    console.log(`sector ${a.sector}: described ${r.described.length} `
+      + `(${r.described.join(', ')}), already noted ${r.kept.length}`);
+  }
   let short = 0;
   for (const f of a.files) {
     const r = await one(f, a, usage);

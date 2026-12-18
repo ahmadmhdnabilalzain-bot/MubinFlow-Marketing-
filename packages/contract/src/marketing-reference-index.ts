@@ -1,17 +1,36 @@
 // Look references up by kind, business sector and aspect (LEDGER 4oq).
 // The twin of tools/lib/reference-index.mjs: a test holds the two to the
 // same answers. Each entry of org/visual-evidence.json carries
-// `sectors`, ids of the sector guideline study or `general`. An unknown
+// `sectors`, ids of the sector list (never `general`). An unknown
 // kind, sector or aspect throws; there is no fallback to everything.
+import { z } from "zod";
 import floor from "../../../org/reference-floor.json";
 import guide from "../../../org/floor-guidelines.json";
+import added from "../../../org/sector-additions.json";
 
-export const MARKETING_GENERAL_SECTOR = "general";
+/** There is no `general` sector (LEDGER 4pg): a label of it fails. */
+export const MARKETING_NOT_A_SECTOR = "general";
 /** The 22 sector ids of the sector guideline study. */
-export const MARKETING_SECTORS: readonly string[] = (guide.sectors as
+export const MARKETING_STUDY_SECTORS: readonly string[] = (guide.sectors as
   { sector: string }[]).map((s) => s.sector);
+/** The sector list: the study's and those the flow added (LEDGER 4pi). */
+export const MARKETING_SECTORS: readonly string[] = [
+  ...MARKETING_STUDY_SECTORS, ...(added.sectors as { sector: string }[])
+    .map((s) => s.sector)];
 
-type Row = { id?: string; sectors?: string[]; pictures?: unknown;
+/** A client's business sector on an order or intake: a kebab-case id
+ * that is not `general`. Whether it is on the list, or new, is the
+ * order's own check (`marketingSectorIsNew`). */
+export const MarketingSector = z.string().regex(/^[a-z][a-z0-9-]{1,40}$/)
+  .refine((s) => s !== MARKETING_NOT_A_SECTOR, "general is not a sector");
+
+/** Whether a sector id is outside the list: the flow adds it (4pi). */
+export const marketingSectorIsNew = (id: string,
+  known: readonly string[] = MARKETING_SECTORS): boolean =>
+  !known.includes(id);
+
+type Row = { id?: string; sectors?: string[]; retired?: string;
+  pictures?: unknown;
   aspects?: Record<string, { pictures?: unknown; absent?: unknown }>;
   notSeen?: unknown };
 type Raw = { entries?: Row[]; references?: Row[] } | null | undefined;
@@ -31,12 +50,13 @@ export const marketingIdsOfKind = (kind: string): string[] =>
 /** Why the sectors on the entries are not right. */
 export function marketingSectorProblems(raw: Raw,
   known: readonly string[] = MARKETING_SECTORS): string[] {
-  const ok = new Set([...known, MARKETING_GENERAL_SECTOR]);
-  return entriesOf(raw).flatMap((e) => {
+  const ok = new Set(known);
+  return entriesOf(raw).filter((e) => !e.retired).flatMap((e) => {
     const s = e.sectors;
     if (!Array.isArray(s) || s.length === 0) return [`${e.id}: no sectors`];
     const out = s.filter((x) => !ok.has(x)).map((x) =>
-      `${e.id}: unknown sector ${x}`);
+      `${e.id}: ${x === MARKETING_NOT_A_SECTOR ? "general is not a sector"
+        : `unknown sector ${x}`}`);
     if (new Set(s).size !== s.length) out.push(`${e.id}: a sector twice`);
     return out;
   });
@@ -46,24 +66,31 @@ function serves(e: Row, sector: string): boolean {
   if (!Array.isArray(e.sectors) || e.sectors.length === 0) {
     throw new Error(`${e.id}: no sectors`);
   }
-  return e.sectors.includes(sector)
-    || e.sectors.includes(MARKETING_GENERAL_SECTOR);
+  return e.sectors.includes(sector);
 }
 
-/** The ids of a kind for a sector and `general`; the whole list of the
+/** The ids of a kind for one sector, only its own; the whole list of the
  * kind when no sector is given. An unknown sector throws. */
 export function marketingIdsFor(kind: string, sector: string | undefined,
   raw: Raw): string[] {
-  const ids = marketingIdsOfKind(kind);
+  const by = new Map(entriesOf(raw).map((e) => [e.id, e]));
+  // an entry retired for want of a sector is skipped (LEDGER 4pg)
+  const ids = marketingIdsOfKind(kind).filter((id) => !by.get(id)?.retired);
   if (sector === undefined) return ids;
-  if (sector !== MARKETING_GENERAL_SECTOR
-    && !MARKETING_SECTORS.includes(sector)) {
+  if (sector === MARKETING_NOT_A_SECTOR) {
+    throw new Error("general is not a sector");
+  }
+  if (!MARKETING_SECTORS.includes(sector)) {
     throw new Error(`unknown sector ${sector}`);
   }
-  const by = new Map(entriesOf(raw).map((e) => [e.id, e]));
+  // a film reference (LEDGER 4ov) serves every sector: it is a quality
+  // reference for video, not a site of one sector
+  const films = new Set(floor.groups.flatMap((g) => (g.references as
+    { id: string; note?: string }[]).filter((r) => r.note)
+    .map((r) => r.id)));
   return ids.filter((id) => {
     const e = by.get(id);
-    return e !== undefined && serves(e, sector);
+    return films.has(id) || (e !== undefined && serves(e, sector));
   });
 }
 
@@ -71,8 +98,7 @@ export function marketingIdsFor(kind: string, sector: string | undefined,
 export const marketingSectorNote = (sector: string | undefined,
   count: number): string => sector === undefined
   ? "sector unknown: judged beside every reference of the kind"
-  : `sector ${sector}: judged beside ${count} references of the sector `
-    + "and general";
+  : `sector ${sector}: judged beside ${count} references of the sector`;
 
 export type MarketingReferencesFor = {
   kind: string; sector: string | null; sectorKnown: boolean;

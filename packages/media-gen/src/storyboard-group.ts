@@ -7,7 +7,7 @@ import type { PlannedShot } from "./film-plan";
 export type GroupLimits = { seconds: number; pictures: number;
   promptChars: number };
 
-/** Seedance-style defaults: 15 s, 9 pictures, 5000 characters. */
+/** Defaults: 15 s, 9 pictures, 5000 characters. */
 export const GROUP_DEFAULTS: GroupLimits = { seconds: 15, pictures: 9,
   promptChars: 5000 };
 

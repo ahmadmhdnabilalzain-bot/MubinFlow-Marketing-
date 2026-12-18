@@ -16,9 +16,15 @@ type In = {
   fields: readonly Field[]; purpose: string;
 };
 
+/** What a picture says when it was seen and holds no writing. */
+const NO_WRITING = "[A picture with no writing on it]";
+
 function pageText(p: PagePlan, i: In): string | null {
   if (!p.see) return p.text;
   const lines = i.seen.get(p.n);
+  if (lines && lines.length === 0 && i.purpose !== "licence") {
+    return NO_WRITING;
+  }
   return lines ? lines.join("\n") : null;
 }
 

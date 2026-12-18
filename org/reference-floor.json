@@ -197,6 +197,17 @@
   ]
  },
  {
+  "id": "video",
+  "kinds": ["story", "ad"],
+  "source": "lab/owner-tests/videos.sha256, notes in org/motion-notes",
+  "references": [
+   {"id": "gpt-astra-intro", "url": "private:lab/owner-tests/videos",
+    "note": "19ff9b9b9533285490f4a8430cf435a907b68323f3b96aa5ff47131ce73dec94"},
+   {"id": "solace-agent-mesh", "url": "private:lab/owner-tests/videos",
+    "note": "fc60e6d7ee98ff9d0a75914b8ff773609c0b3f78c2b1aec6e4b83b72fefb5126"}
+  ]
+ },
+ {
   "id": "ui-library",
   "kinds": ["ui-component"],
   "source": "lab/w-ui-floor/pages.json",

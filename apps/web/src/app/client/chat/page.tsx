@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Notice } from "../../../components/client/notice";
-import { Area } from "../../../components/client/form";
+import { Area, Input } from "../../../components/client/form";
 import { Button } from "../../../components/ui/button";
 import { Bot, MessagesSquare, Paperclip } from "lucide-react";
 import { Empty } from "../../../components/states/empty";
@@ -69,7 +69,11 @@ export default async function Chat({ searchParams }: {
             <Button type="submit">{t("upload")}</Button>
           </form>
         </details></Card> : null}
-      {view.status === "open" && view.ready ? <form action={confirmChat}>
+      {view.status === "open" && view.ready ? <form action={confirmChat}
+        className="grid gap-2">
+        <Input name="text" dir="auto" maxLength={40} required
+          autoComplete="off" aria-label={t("confirmWord")}
+          placeholder={t("confirmWord")} />
         <Button type="submit" data-testid="confirm">{t("confirm")}
         </Button></form> : null}
       {view.status === "confirmed" ? <form action={handOverChat}>

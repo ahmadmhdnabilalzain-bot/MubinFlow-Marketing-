@@ -43,9 +43,11 @@ export async function uploadChat(f: FormData) {
     text: text(f, "text"), files }));
 }
 
-export async function confirmChat() {
+/** The client types the confirming word on the deliverable list. */
+export async function confirmChat(f: FormData) {
   const seat = await requireClientPerson();
-  back(await runChat({ kind: "confirm", client: seat.client }));
+  back(await runChat({ kind: "confirm", client: seat.client,
+    text: text(f, "text") }));
 }
 
 export async function handOverChat() {

@@ -2,6 +2,7 @@
 // The generated skill is current, every agent of a judged piece holds
 // it, no instruction sends a maker to a file it cannot open, and every
 // visual brief links the standards.
+import { filmIds } from './lib/reference-index.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,7 +40,10 @@ test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
     const f = files[`standards-${kind}.md`];
     assert.ok(f, kind);
     for (const a of c.marketingAspectsOf(kind)) assert.match(f, new RegExp(a));
-    for (const r of c.marketingReferencesOf(kind)) assert.ok(f.includes(r.id));
+    const n = c.marketingReferencesOf(kind, undefined, JSON.parse(
+      read('org/visual-evidence.json'))).length;
+    assert.match(f, new RegExp(`${n} references are judged beside`));
+    assert.doesNotMatch(f, /^- granola\.ai$/m, 'no bulk list of ids');
     assert.ok(f.includes(c.MARKETING_PICTURE_FIT_RULE.slice(0, 40)));
   }
   assert.match(files['standards-post.md'], /creative director's rubric/);
@@ -47,9 +51,15 @@ test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
   const twin = JSON.parse(read('org/floor-guidelines.json'));
   for (const x of [...twin.general, ...twin.sectors.flatMap(
     (s) => s.guidelines)]) assert.ok(files['guidelines.md'].includes(x.id));
-  for (const r of c.MARKETING_REFERENCES) {
+  const live = JSON.parse(read('org/visual-evidence.json')).entries
+    .filter((e) => !e.retired).map((e) => e.id);
+  for (const r of c.MARKETING_REFERENCES.filter((x) =>
+    live.includes(x.id) || filmIds.has(x.id))) {
     assert.ok(files['reference-notes.md'].includes(r.id), r.id);
   }
+  assert.match(files['reference-notes.md'],
+    /^## Owner films: video floor for every order$/m);
+  assert.doesNotMatch(files['reference-notes.md'], /^## General$/mi);
 });
 
 test('4ok: every maker, reviewer and signer of a judged piece holds it',
@@ -96,7 +106,7 @@ test('4ol: the judge and the makers read the brief one way', () => {
   assert.deepEqual(readBrief(file), c.marketingBriefFacts(body));
 });
 
-test('4ok: reference notes are grouped by sector when the field exists',
+test('4pg: reference notes are grouped by sector, no General group',
   async () => {
     const { buildJudgeStandards: build } = await import(
       './lib/judge-standards.mjs');
@@ -110,7 +120,7 @@ test('4ok: reference notes are grouped by sector when the field exists',
     const ev = JSON.parse(read('org/visual-evidence.json'));
     ev.entries[0].sectors = ['food-drink'];
     ev.entries[1].sectors = ['law'];
-    delete ev.entries[2].sectors;
+    ev.entries.forEach((e, i) => { if (i > 1) e.sectors = ['law']; });
     fs.writeFileSync(path.join(root, 'org/visual-evidence.json'),
       JSON.stringify(ev));
     // the study files the guidelines' hash is read from
@@ -118,12 +128,17 @@ test('4ok: reference notes are grouped by sector when the field exists',
       path.join(root, 'skills/web-developer/library/floor'),
       { recursive: true });
     const notes = build(root)['reference-notes.md'];
-    assert.match(notes, /^## General$/m);
+    assert.doesNotMatch(notes, /^## General$/mi);
     assert.match(notes, /^## food-drink$/m);
     assert.match(notes, /^## law$/m);
     const food = notes.split('## food-drink')[1].split('\n## ')[0];
     assert.ok(food.includes(ev.entries[0].id));
     assert.ok(!food.includes(ev.entries[1].id));
-    const general = notes.split('## General')[1].split('\n## ')[0];
-    assert.ok(general.includes(ev.entries[2].id));
+    const law = notes.split('## law')[1].split('\n## ')[0];
+    assert.ok(law.includes(ev.entries[2].id));
+    // fault: an entry with no sector is refused, not filed as general
+    delete ev.entries[2].sectors;
+    fs.writeFileSync(path.join(root, 'org/visual-evidence.json'),
+      JSON.stringify(ev));
+    assert.throws(() => build(root), /no sectors on/);
   });

@@ -4,11 +4,16 @@
 import {
   marketingOk, marketingRefuse, type MarketingFiles,
 } from "@payroll/marketing/marketing";
+import { UPLOAD_CAPS } from "./fal-upload";
 import type { Sheet } from "./sheet";
 
 const MIME: Record<string, string> = { jpg: "image/jpeg",
-  jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
-const MAX_BYTES = 14 * 1024 * 1024;
+  jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
+  wav: "audio/wav", mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg",
+  mp4: "video/mp4", mov: "video/quicktime", webm: "video/webm" };
+const MAX_BYTES = UPLOAD_CAPS.total;
+const KIND = (mime: string) => mime.split("/")[0] as "image" | "audio"
+  | "video";
 
 /** Reads the sheet's reference pictures. */
 export async function readReferences(files: MarketingFiles, client: string,
@@ -21,7 +26,8 @@ export async function readReferences(files: MarketingFiles, client: string,
   for (const ref of sheet.references ?? []) {
     const mime = MIME[ref.file.split(".").pop() ?? ""];
     if (!mime) return marketingRefuse("invalid-input" as const,
-      "a reference picture is jpg, png or webp");
+      "a reference file is jpg, png, webp, wav, mp3, m4a, ogg, mp4, mov "
+      + "or webm");
     if (ref.role === "mask" && mime !== "image/png") return marketingRefuse(
       "invalid-input" as const, "a mask is a png: it needs an alpha "
       + "channel, which a jpeg does not have");
@@ -29,10 +35,14 @@ export async function readReferences(files: MarketingFiles, client: string,
     if (!got.ok) return marketingRefuse(got.code === "client-mismatch"
       ? "client-mismatch" as const : "not-found" as const, got.message);
     total += got.bytes.length;
+    if (got.bytes.length > UPLOAD_CAPS[KIND(mime)]) return marketingRefuse(
+      "invalid-input" as const, `a reference ${KIND(mime)} is at most ${
+        UPLOAD_CAPS[KIND(mime)] / 1e6} MB`);
     if (total > MAX_BYTES) return marketingRefuse("invalid-input" as const,
-      "the reference pictures together pass 14 MB, google's inline limit");
+      `the reference files together pass ${MAX_BYTES / 1e6} MB`);
     out.push({ mime, data: Buffer.from(got.bytes).toString("base64"),
-      ...(ref.role === "mask" ? { role: "mask" } : {}) });
+      ...(ref.role === "mask" || ref.role === "first-frame"
+        || ref.role === "last-frame" ? { role: ref.role } : {}) });
   }
   return marketingOk({ references: out });
 }
