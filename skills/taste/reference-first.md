@@ -18,7 +18,7 @@ is good, and does not hand off until the draft stands beside it.
    the category's own accounts see
    [websites](library/websites/index.md).
 3. Read each reference's line in `judge-standards/reference-notes.md`
-   and walk every aspect, never a favourite few: copy, imagery,
+   and walk every one of its `aspects`, never a favourite few: copy, imagery,
    type, colour, layout, motion, icons, texture, templates, menus,
    interaction, forms, arabic, speed, phone. An aspect marked absent
    keeps its reason. Read the floor guidelines in
