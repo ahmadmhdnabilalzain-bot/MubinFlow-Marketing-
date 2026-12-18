@@ -1,7 +1,7 @@
 import { createElement, useId, type ReactNode } from "react";
 import { MarketingIcon } from "./icons";
 import { useMarketing } from "./context";
-import type { HeadingLevel, MarketingAction } from "./types";
+import type { HeadingLevel, IconName, MarketingAction } from "./types";
 
 /** A heading of the level the page needs. */
 export function MarketingHeading(p: { level?: HeadingLevel; id?: string;
@@ -61,6 +61,7 @@ export type MarketingFieldProps = {
   label: string; name: string; type?: string; required?: boolean;
   hint?: string; error?: string; textarea?: boolean; rows?: number;
   autoComplete?: string; options?: string[]; defaultValue?: string;
+  icon?: IconName;
 };
 
 const LTR_TYPES = new Set(["email", "tel", "url", "number"]);
@@ -83,11 +84,16 @@ export function MarketingField(p: MarketingFieldProps) {
         {p.required ? <span className="mf-req"> <span aria-hidden="true">*
           </span><span className="mf-sr">({t.required})</span></span> : null}
       </label>
-      {p.textarea ? <textarea {...common} rows={p.rows ?? 4} />
-        : p.options ? (
-          <select {...common}>{p.options.map((o) => <option key={o}>
-            {o}</option>)}</select>)
-        : <input {...common} type={p.type ?? "text"} dir={dir} />}
+      <div className={p.icon && !p.textarea && !p.options
+        ? "mf-input-wrap" : "mf-control"}>
+        {p.icon && !p.textarea && !p.options ? <MarketingIcon
+          name={p.icon} size={18} /> : null}
+        {p.textarea ? <textarea {...common} rows={p.rows ?? 4} />
+          : p.options ? (
+            <select {...common}>{p.options.map((o) => <option key={o}>
+              {o}</option>)}</select>)
+          : <input {...common} type={p.type ?? "text"} dir={dir} />}
+      </div>
       {note ? <p id={note} className={p.error ? "mf-error" : "mf-hint"}>
         {p.error ?? p.hint}</p> : null}
     </div>

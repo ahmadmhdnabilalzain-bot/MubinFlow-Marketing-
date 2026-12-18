@@ -10,7 +10,7 @@
   "dark"
  ],
  "media": "lab/w-component-library",
- "count": 48,
+ "count": 51,
  "components": [
   {
    "id": "hero-centred",
@@ -954,6 +954,69 @@
    "cover": "covers/location-cards-1440.webp",
    "phone": "covers/location-cards-390.webp",
    "loop": "loops/location-cards.mp4"
+  },
+  {
+   "id": "dropdown-menu",
+   "name": "MarketingDropdownMenu",
+   "family": "nav",
+   "docs": "docs/components/dropdown-menu.md",
+   "props": [
+    "label",
+    "items",
+    "defaultOpen"
+   ],
+   "parts": [
+    "Button",
+    "List",
+    "Link"
+   ],
+   "cover": "covers/dropdown-menu-1440.webp",
+   "phone": "covers/dropdown-menu-390.webp",
+   "loop": "loops/dropdown-menu.mp4"
+  },
+  {
+   "id": "search-field",
+   "name": "MarketingSearchField",
+   "family": "nav",
+   "docs": "docs/components/search-field.md",
+   "props": [
+    "label",
+    "placeholder",
+    "submitLabel",
+    "action",
+    "suggestionsLabel",
+    "suggestions"
+   ],
+   "parts": [
+    "Form",
+    "Field",
+    "Button",
+    "Quick links"
+   ],
+   "cover": "covers/search-field-1440.webp",
+   "phone": "covers/search-field-390.webp",
+   "loop": "loops/search-field.mp4"
+  },
+  {
+   "id": "command-palette",
+   "name": "MarketingCommandPalette",
+   "family": "nav",
+   "docs": "docs/components/command-palette.md",
+   "props": [
+    "label",
+    "placeholder",
+    "groups",
+    "empty"
+   ],
+   "parts": [
+    "Panel",
+    "Field",
+    "Status",
+    "Group"
+   ],
+   "cover": "covers/command-palette-1440.webp",
+   "phone": "covers/command-palette-390.webp",
+   "loop": "loops/command-palette.mp4"
   }
  ]
 }

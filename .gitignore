@@ -88,3 +88,9 @@ lab/w-gap-logos/pairs-packs/*/rival-*.png
 lab/*/pairs*/*/rival*.png
 lab/*/pairs*/*/rival*.webp
 lab/*/pairs*/*/rival*.jpg
+# w-ui-floor: rival component-library pictures (LEDGER 4mg); the
+# sha256 list is lab/w-ui-floor/rivals.sha256.
+lab/w-ui-floor/rivals/
+# w-ui-floor: our own work-in-progress rounds are kept out; the judged
+# round is filed as webp in lab/w-ui-floor/judged/.
+lab/w-ui-floor/ours/

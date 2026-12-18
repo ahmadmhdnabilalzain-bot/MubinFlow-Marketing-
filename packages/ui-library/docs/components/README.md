@@ -1,6 +1,6 @@
 # Components
 
-48 components, each in English and Arabic, light and dark.
+51 components, each in English and Arabic, light and dark.
 
 ## hero
 
@@ -16,6 +16,9 @@
 - [MarketingAnnouncementBar](announcement-bar.md)
 - [MarketingLanguageSwitch](language-switch.md)
 - [MarketingPagination](pagination.md)
+- [MarketingDropdownMenu](dropdown-menu.md)
+- [MarketingSearchField](search-field.md)
+- [MarketingCommandPalette](command-palette.md)
 
 ## pricing
 

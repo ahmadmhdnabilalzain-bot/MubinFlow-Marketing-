@@ -71,7 +71,7 @@ export function MarketingHeroLead(p: MarketingHeroLeadProps) {
       <form className="mf-card mf-lead" aria-label={p.formLabel}
         action={p.action ?? "#"} method="post" onSubmit={submit}>
         <MarketingField label={p.fieldLabel} name="email" type="email"
-          required autoComplete="email" />
+          required autoComplete="email" icon="mail" />
         <button className="mf-btn mf-btn-primary" type="submit">
           {p.submitLabel}</button>
         <p role="status" className="mf-hint">{sent ? t.sent : ""}</p>
