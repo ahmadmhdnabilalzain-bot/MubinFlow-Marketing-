@@ -7366,3 +7366,9 @@ The owner's words are in
   client order arrives and only for the references of that order's
   exact sector, once each (notes are kept by sha256). A run over the
   whole references clone is refused by the tool. Unit w-motion-notes.
+- **4pg** (2026-12-18) Owner: there is no "general" sector. Every
+  reference carries one or more of the 22 named sectors, and the
+  36 references labelled general are relabelled by what each site
+  is. A check fails on a "general" or missing sector label, and no
+  judge or maker reads a "General" reference group. Unit
+  w-ref-sector.

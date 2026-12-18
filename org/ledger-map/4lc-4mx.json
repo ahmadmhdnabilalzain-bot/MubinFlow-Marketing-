@@ -936,5 +936,12 @@
     "grade": "missing",
     "evidence": [],
     "why": "owner: reference films described per order sector, not in bulk"
+  },
+  {
+    "id": "4pg",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: no general sector; every reference in a named sector"
   }
 ]
