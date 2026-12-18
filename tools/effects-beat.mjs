@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
 import { countingVerdicts } from './lib/verdict-void.mjs';
+import { misfits, pictureFit } from './lib/picture-fit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -29,6 +30,17 @@ export function readVerdicts() {
   return fs.existsSync(VERDICTS)
     ? JSON.parse(fs.readFileSync(VERDICTS, 'utf8'))
     : { ledger: ['4ng', '4nh'], verdicts: [] };
+}
+
+/** Picture fit (LEDGER 4og) of a pair's own pictures, asked before any
+ * score: { fit, lines }; `lines` are the misfits, and any fails the
+ * pair. The business and copy are the pair's, else the file's `fit`.
+ * `ask(task, name)` returns the seat's answer text. */
+export async function effectFit({ pair, cfg, names, ask }) {
+  const f = { ...cfg.fit, ...pair };
+  const fit = await pictureFit({ business: f.business, copy: f.copy,
+    files: names, ask });
+  return { fit, lines: misfits(fit) };
 }
 
 /** The pairs whose latest verdict that counts (LEDGER 4op) is a win;
@@ -108,10 +120,20 @@ export async function main(argv) {
         + `${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     }, seat) };
+    const ours = bytesOf(dir, mine);
+    const { lines } = await effectFit({ pair: p, cfg, names: mine,
+      ask: async (task, n) => (await d.judge({ task, files:
+        ours.filter((x) => x.name === n) })).text });
+    if (lines.length > 0) {
+      console.log(`${p.effect} vs ${rival.id}/${piece.key} r${a.round}: `
+        + `FAIL picture fit, not scored: ${lines.join('; ')}`);
+      process.exitCode = 3;
+      continue;
+    }
     const v = await m.marketingEffectPairJudge(d, { effect: p.effect,
       round: a.round, rival: { id: rival.id, name: rival.name,
         piece: piece.key, url: piece.url },
-      ours: bytesOf(dir, mine), theirs: bytesOf(dir, theirs) });
+      ours, theirs: bytesOf(dir, theirs) });
     fs.writeFileSync(VERDICTS, `${JSON.stringify(fileVerdict(
       readVerdicts(), v), null, 1)}\n`);
     console.log(`${p.effect} vs ${rival.id}/${piece.key} r${a.round}: `
