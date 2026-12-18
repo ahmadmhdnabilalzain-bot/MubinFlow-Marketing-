@@ -20965,7 +20965,11 @@
     "lab/w-ui-floor/rivals/untitledui.com/modals-light-d1.webp",
     "lab/w-ui-floor/rivals/untitledui.com/modals-dark-d1.webp",
     "lab/w-ui-floor/rivals/untitledui.com/modals-light-p1.webp",
-    "lab/w-ui-floor/rivals/untitledui.com/modals-dark-p1.webp"
+    "lab/w-ui-floor/rivals/untitledui.com/modals-dark-p1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/inputs-light-d1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/inputs-dark-d1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/inputs-light-p1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/inputs-dark-p1.webp"
    ],
    "mapKinds": {},
    "missingKinds": {
@@ -20996,6 +21000,17 @@
       "lab/w-ui-floor/rivals/untitledui.com/modals-light-p1.webp",
       "lab/w-ui-floor/rivals/untitledui.com/modals-dark-p1.webp"
      ]
+    },
+    {
+     "label": "inputs",
+     "kind": "inputs",
+     "url": "https://www.untitledui.com/react/components/inputs",
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/inputs-light-d1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/inputs-dark-d1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/inputs-light-p1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/inputs-dark-p1.webp"
+     ]
     }
    ],
    "aspects": {
@@ -21025,11 +21040,11 @@
     },
     "layout": {
      "pictures": [
-      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d-band1.webp"
+      "lab/w-ui-floor/rivals/untitledui.com/inputs-light-d-band1.webp"
      ],
      "notes": [
       "buttons: desktop 10581px tall, phone 18547px.",
-      "buttons: desktop 10581px tall in 20 sections."
+      "inputs: desktop 23816px tall in 26 sections."
      ]
     },
     "icons": {
@@ -21059,16 +21074,16 @@
      ],
      "notes": [
       "buttons: 1 navigation regions, 179 links, 213 buttons.",
-      "buttons: 179 links, 213 buttons."
+      "inputs: 207 links, 524 buttons."
      ]
     },
     "forms": {
      "pictures": [
-      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d-band0.webp"
+      "lab/w-ui-floor/rivals/untitledui.com/inputs-light-d-band0.webp"
      ],
      "notes": [
       "buttons: 0 form controls in the structure.",
-      "buttons: 0 form controls, 213 buttons."
+      "inputs: 21 form controls, 524 buttons."
      ]
     },
     "copy": {

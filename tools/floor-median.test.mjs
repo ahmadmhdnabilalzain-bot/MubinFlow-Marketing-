@@ -21,8 +21,16 @@ const withType = (v, type, id) => {
 test('median of an odd and an even count, nulls left out', () => {
   assert.equal(median([6, 2, 9]), 6);
   assert.equal(median([2, 4]), 3);
-  assert.equal(median([null, 5, null]), 5);
   assert.equal(median([null, null]), null);
+  assert.equal(median([null, 5, 7]), 6);
+});
+
+test('a score most runs left null stays null', () => {
+  assert.equal(median([null, 5, null]), null);
+  assert.equal(median([2, null]), null);
+  const runs = [withType(sample, null), withType(sample, 2),
+    withType(sample, null)];
+  assert.equal(medianVerdict(runs, c).ours.type, null);
 });
 
 test('ours takes the middle of three runs, not the mean or the max', () => {

@@ -5,10 +5,12 @@
 // from those medians, so the verdict follows from its scores.
 const nums = (xs) => xs.filter((x) => typeof x === 'number');
 
-/** The middle of the numbers given; null when there are none. */
+/** The middle of the numbers given; null when there are none, or when
+ * as many runs left it null as scored it (a menu or a form that most
+ * runs did not see is not shown, whatever one run said of it). */
 export function median(xs) {
   const s = nums(xs).sort((a, b) => a - b);
-  if (s.length === 0) return null;
+  if (s.length === 0 || xs.length - s.length >= s.length) return null;
   const m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }

@@ -1,0 +1,2 @@
+overlays        type 7/8  colour 7/7  layout 6/9  imagery 6/8  clarity 6/9  nav -/9  icons 5/7  texture 7/7  orig 6/7  USD 3.48
+data-display    type 7/8  colour 7/7  layout 7/8  imagery 5/8  clarity 6/8  nav -/8  icons 6/8  texture 6/6  orig 5/7  USD 4.36

@@ -35,8 +35,8 @@ border-radius:calc(var(--mf-r3)*1.5);}
 inset:0;z-index:-1;pointer-events:none;
 background-image:radial-gradient(color-mix(in oklab,var(--mf-ink) 16%,
 transparent) 1px,transparent 1.5px);background-size:22px 22px;
--webkit-mask-image:radial-gradient(70% 90% at 50% 0%,#000,transparent);
-mask-image:radial-gradient(70% 90% at 50% 0%,#000,transparent);}
+-webkit-mask-image:radial-gradient(70% 90% at 50% 0%,oklch(0 0 0),transparent);
+mask-image:radial-gradient(70% 90% at 50% 0%,oklch(0 0 0),transparent);}
 .mf-cta-band{padding:calc(var(--mf-block)*.9) var(--mf-gutter);
 background:var(--mf-accent);color:var(--mf-on-accent);text-align:center;
 box-shadow:var(--mf-shadow-2),inset 0 1px 0 oklch(1 0 0 / .4);}

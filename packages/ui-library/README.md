@@ -77,3 +77,18 @@ light and Arabic dark. `catalogue.json` lists everything.
 
 Nothing here claims compliance with any law or standard; the checks are
 measured by script, not a certificate.
+
+## The look and how it is judged
+
+The look is made from a few tokens on `.mf-root` (hairline, card fill,
+three shadows, a glow from the mark colour) and a dark scope that makes
+its own tokens inside a light page (`MARKETING_INK_SCOPES`). Colours are
+the fixed palette and tints of it; a test fails on any other colour.
+`MarketingArt` draws lit spheres on ink from a seed. Fields take an
+optional `icon`; stats take an optional `icon`.
+
+`src/families.ts` groups the 48 components into the eight gallery pages the
+floor judge sees (`?family=pricing` on the gallery). The judging
+tools and the record of each round are in `lab/w-ui-floor/`
+(`live-run.md`, `final-scores-r7.md`, `plan.md`).
+

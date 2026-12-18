@@ -18,6 +18,7 @@
     {"ref":"tailwindcss.com","page":"modals","url":"https://tailwindcss.com/plus/ui-blocks/application-ui/overlays/modal-dialogs"},
     {"ref":"untitledui.com","page":"buttons","url":"https://www.untitledui.com/react/components/buttons"},
     {"ref":"untitledui.com","page":"modals","url":"https://www.untitledui.com/react/components/modals"},
+    {"ref":"untitledui.com","page":"inputs","url":"https://www.untitledui.com/react/components/inputs"},
     {"ref":"heroui.com","page":"button","url":"https://www.heroui.com/docs/components/button"},
     {"ref":"heroui.com","page":"card","url":"https://www.heroui.com/docs/components/card"},
     {"ref":"heroui.com","page":"modal","url":"https://www.heroui.com/docs/components/modal"}

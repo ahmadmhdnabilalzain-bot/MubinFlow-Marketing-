@@ -40,9 +40,10 @@ background-color var(--mf-fast) var(--mf-ease);}
 .mf-logos li:hover{color:var(--mf-fg);background:var(--mf-surface);}
 .mf-marquee{display:flex;align-items:center;gap:var(--mf-space);}
 .mf-marquee-view{overflow:hidden;flex:1;min-inline-size:0;
--webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,
-transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,
-transparent);}
+-webkit-mask-image:linear-gradient(90deg,transparent,oklch(0 0 0) 10%,
+oklch(0 0 0) 90%,transparent);
+mask-image:linear-gradient(90deg,transparent,oklch(0 0 0) 10%,
+oklch(0 0 0) 90%,transparent);}
 .mf-marquee-track{display:flex;gap:12px;flex-wrap:nowrap;
 inline-size:max-content;}
 .mf-marquee-track li{padding:14px 28px;border:1px solid var(--mf-hair);

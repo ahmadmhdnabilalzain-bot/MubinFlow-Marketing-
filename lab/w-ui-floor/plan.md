@@ -57,3 +57,11 @@ yellow, and tints made from them; no new hue). The look is made from:
 
 Behaviour and its tests did not change. The pricing component stays
 period-based, with no monthly or yearly switch.
+
+## Where it stands
+
+Judged beside the six libraries that could be seen, five rounds, medians of
+three runs from round 6: see `live-run.md` and `final-scores-r7.md`. No
+family is yet at or above the best reference on every aspect; the next
+change for each is in the report to the lead.
+

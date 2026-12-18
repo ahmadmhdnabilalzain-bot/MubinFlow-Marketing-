@@ -48,7 +48,8 @@ const PAGE_CSS = plexArabic() + "body{margin:0}"
   + ".gal-showcase .mf-dialog:not([open]){display:none}"
   + ".gal-showcase div.mf-dialog{display:block;margin:8px auto 40px}"
   + ".gal-spec[data-spec=accordion] .gal-frame{padding:clamp(24px,5vw,64px)}"
-  + ".gal-frame{border:1px solid var(--mf-hair);border-radius:18px;"
+  + ".gal-frame{--mf-block:clamp(2.25rem,4vw,3.75rem);"
+  + "border:1px solid var(--mf-hair);border-radius:18px;"
   + "overflow:hidden;background:var(--mf-bg);box-shadow:var(--mf-shadow-2)}";
 
 /** Writes `<outDir>/index.html` and returns its path. */

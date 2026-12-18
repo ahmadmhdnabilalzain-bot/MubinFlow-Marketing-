@@ -7,8 +7,9 @@ pointer-events:none;
 background-image:radial-gradient(color-mix(in oklab,var(--mf-fg) 16%,
 transparent) 1px,transparent 1.5px),radial-gradient(40rem 22rem at 50% 0%,
 var(--mf-glow),transparent 70%);background-size:24px 24px,auto;
--webkit-mask-image:radial-gradient(80% 90% at 50% 20%,#000 30%,transparent);
-mask-image:radial-gradient(80% 90% at 50% 20%,#000 30%,transparent);}
+-webkit-mask-image:radial-gradient(80% 90% at 50% 20%,
+oklch(0 0 0) 30%,transparent);
+mask-image:radial-gradient(80% 90% at 50% 20%,oklch(0 0 0) 30%,transparent);}
 .mf-hero-centred{text-align:center;justify-items:center;}
 .mf-hero-centred .mf-hero-copy{display:grid;justify-items:center;
 max-inline-size:54rem;}
