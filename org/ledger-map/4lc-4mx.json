@@ -986,5 +986,19 @@
     "grade": "missing",
     "evidence": [],
     "why": "owner: open sector question; new sector added, never refused"
+  },
+  {
+    "id": "4pj",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: staged intake questions per service; scope lock"
+  },
+  {
+    "id": "4pk",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: video notes guide thinking; specs never copy them"
   }
 ]
