@@ -6,14 +6,6 @@ const mask = (id: string, cut: string): string =>
   `<defs><mask id="${id}"><rect width="100" height="100" fill="#fff"/>`
   + `${cut}</mask></defs>`;
 
-const quadTan: MarketingMark = { id: "quad-tan", name: "Quad tiles",
-  family: "tile", motion: "pop", rows: ["tan-quad"],
-  about: "Four rounded tiles sit in a square, neutral and tidy.",
-  roles: ["tile", "tile2"], colours: ["#d9b99b", "#b98f66"],
-  size: [100, 100], draw: (c) => [[10, 10, 0], [52, 10, 1], [10, 52, 1],
-    [52, 52, 0]].map(([x, y, k], i) => part(i, rect(x!, y!, 38, 38, 11,
-    c[k!]!))).join("") };
-
 const quarterSplit: MarketingMark = { id: "quarter-split",
   name: "Quarter split", family: "tile", motion: "pop",
   rows: ["copper-quarters"], about: "A circle split in four rounded "
@@ -52,26 +44,6 @@ const pixelPlus: MarketingMark = { id: "pixel-plus", name: "Pixel plus",
     return cells.map(([x, y, k], i) => part(i % 7, rect(6 + x * 13, 6 + y
       * 13, 11, 11, 2.5, c[k]!))).join("");
   } };
-
-const sproutRibs: MarketingMark = { id: "sprout-ribs", name: "Sprout ribs",
-  family: "tile", motion: "rise", rows: ["sprout-tile"],
-  about: "A green tile unfolds like a leaf, with fine vertical ribs.",
-  roles: ["tile"], colours: ["#22a559"], size: [100, 100], draw: (c) => {
-    const ribs = Array.from({ length: 9 }, (_, i) => `<rect x="${17 + i
-      * 8.4}" y="0" width="2.2" height="100" fill="#000"/>`).join("");
-    return mask("sp", ribs) + `<g mask="url(#sp)">` + path("M10 56C10 28 "
-      + "30 10 56 10C82 10 90 22 90 44C90 72 68 90 44 90C22 90 10 78 10 56Z",
-    c[0]!) + "</g>";
-  } };
-
-const foldTiles: MarketingMark = { id: "fold-tiles", name: "Fold tiles",
-  family: "tile", motion: "rise", rows: ["folded-layers"],
-  about: "Four tiles in four colours fold over one another.",
-  roles: ["a", "b", "c", "d"], colours: ["#3b82f6", "#22c55e", "#8b5cf6",
-    "#ec4899"], size: [100, 100], draw: (c) => c.map((col, i) => part(i,
-    `<g transform="translate(${8 + i * 12} ${8 + i * 12}) rotate(${i * 8} `
-    + `24 24)">${rect(0, 0, 48, 48, 12, col, 'fill-opacity=".92"')}</g>`))
-    .join("") };
 
 const stripeTile: MarketingMark = { id: "stripe-tile", name: "Stripe tile",
   family: "tile", motion: "slide", rows: ["red-tile"],
@@ -134,6 +106,6 @@ const latticeWeave: MarketingMark = { id: "lattice-weave",
     return out.join("");
   } };
 
-export const TILE_A: MarketingMark[] = [quadTan, quarterSplit, diamondGrid,
-  pixelPlus, sproutRibs, foldTiles, stripeTile, foldCorner, notchBlock,
+export const TILE_A: MarketingMark[] = [quarterSplit, diamondGrid,
+  pixelPlus, stripeTile, foldCorner, notchBlock,
   slashGlitch, eightTile, latticeWeave];

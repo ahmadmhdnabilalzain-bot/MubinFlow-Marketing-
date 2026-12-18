@@ -137,7 +137,202 @@
     ]
    },
    "at": "2026-12-18T01:14:32.517Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "orbit-swept",
+   "row": "blue-orbit",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-orbit"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1868044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Clean geometric bold sans with even spacing and good weight against",
+     "the mark. The two-blue palette with deep navy type works together. The",
+     "planet-and-orbit mark is tidy, but its thin swooshes and the dot will",
+     "break up at small sizes, and planet logos are very common."
+    ],
+    "rival": [
+     "The heavy grotesque wordmark is solid, but its spacing is tight and",
+     "the name overpowers the mark. The pale blue ring with its slash feels",
+     "weak beside the black type. The circle-slash icon is generic, and the",
+     "pale tint loses contrast and detail at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and name are balanced in weight, its",
+     "palette holds together, and the lockup is more finished, though",
+     "neither one goes far beyond common placeholder tropes."
+    ]
+   },
+   "at": "2026-12-18T01:33:10.891Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "orbit-swept",
+   "row": "blue-orbit",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-orbit"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1554268,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The name is set in a clean, bold geometric sans in dark navy that",
+     "balances well with the blue planet, and the lockup has plenty of space",
+     "around it. The planet-and-orbit idea is a common one, though, and the",
+     "thin ring and its small dot would likely disappear at small sizes."
+    ],
+    "rival": [
+     "The heavy, tightly spaced wordmark has presence, but it overpowers the",
+     "mark, which looks too small and sits almost against the 'L'. The",
+     "circle with a slash through it in two blues is a stock shape that is",
+     "well made but not distinctive."
+    ],
+    "verdict": [
+     "A is better because its mark and name are better balanced, its spacing",
+     "is more comfortable and its palette is more unified, even though both",
+     "logos rely on familiar ideas."
+    ]
+   },
+   "at": "2026-12-18T01:37:39.206Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "orbit-swept",
+   "row": "blue-orbit",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-orbit"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.17424699999999999,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean geometric bold sans in near-black with balanced spacing and",
+     "sound mark-to-name proportion. The blue planet with an orbiting comet",
+     "is tidy, but its thin swooshes will break up at small sizes, and the",
+     "space-and-orbit idea is very common."
+    ],
+    "rival": [
+     "The heavy grotesque name is legible, but the 'Lo' changes tone partway",
+     "through the word and the letters are set tight and crowd the mark. The",
+     "pale cyan ring with a slash is a generic stock-placeholder mark that",
+     "looks weak beside the black type."
+    ],
+    "verdict": [
+     "A is better: its palette is more coherent, the lockup is more balanced",
+     "and the mark is more finished, while B is closer to a stock",
+     "placeholder and its weights and colours are less consistent."
+    ]
+   },
+   "at": "2026-12-18T01:39:54.697Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

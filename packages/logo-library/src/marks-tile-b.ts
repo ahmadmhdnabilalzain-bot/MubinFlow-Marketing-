@@ -7,14 +7,6 @@ const mask = (id: string, cut: string): string =>
   `<defs><mask id="${id}"><rect width="200" height="100" fill="#fff"/>`
   + `${cut}</mask></defs>`;
 
-const hubSquare: MarketingMark = { id: "hub-square", name: "Hub square",
-  family: "tile", motion: "turn", rows: ["lime-hub"],
-  about: "A lime square held inside a broken green ring.",
-  roles: ["square", "ring"], colours: ["#a3e635", "#16a34a"],
-  size: [100, 100], draw: (c) => part(0, ring(50, 50, 40, 7, c[1]!,
-    'stroke-dasharray="50 14" stroke-linecap="round"'))
-    + part(1, rect(33, 33, 34, 34, 8, c[0]!)) };
-
 const ribbonTile: MarketingMark = { id: "ribbon-tile", name: "Ribbon tile",
   family: "tile", motion: "slide", rows: ["red-ribbon-tile"],
   about: "A red tile with two white ribbons, loud and editorial.",
@@ -76,20 +68,5 @@ const knotX: MarketingMark = { id: "knot-x", name: "Knot X",
     + "C24 28 30 42 38 52C42 56 48 54 50 50Z", i % 2 ? c[1]! : c[0]!)}</g>`))
     .join("") };
 
-const bowFrame: MarketingMark = { id: "bow-frame", name: "Bow frame",
-  family: "tile", motion: "pop", rows: ["red-bow"],
-  about: "A rounded red frame pinched in the middle, like a bow.",
-  roles: ["frame"], colours: ["#dc2626"], size: [100, 100],
-  draw: (c) => stroke("M50 46L30 28Q12 28 12 46V56Q12 74 30 74L50 56L70 74"
-    + "Q88 74 88 56V46Q88 28 70 28Z", c[0]!, 11) };
-
-const archTwin: MarketingMark = { id: "arch-twin", name: "Twin arches",
-  family: "tile", motion: "rise", rows: ["twin-arches"],
-  about: "Two tall loops joined at the base, warm and steady.",
-  roles: ["arch"], colours: ["#f97316"], size: [100, 100],
-  draw: (c) => stroke("M12 90V42A19 19 0 0 1 50 42V90", c[0]!, 12)
-    + stroke("M50 90V42A19 19 0 0 1 88 42V90", c[0]!, 12)
-    + stroke(`M${n(6)} 90H94`, c[0]!, 12) };
-
-export const TILE_B: MarketingMark[] = [hubSquare, ribbonTile, slabCut,
-  gemNotch, arrowDown, strideH, chevronK, knotX, bowFrame, archTwin];
+export const TILE_B: MarketingMark[] = [ribbonTile, slabCut,
+  gemNotch, arrowDown, strideH, chevronK, knotX];

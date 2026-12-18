@@ -155,6 +155,223 @@
     ]
    },
    "at": "2026-12-18T01:14:17.757Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "slash-glitch",
+   "row": "red-glitch",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-glitch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1880444,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy grotesque wordmark is evenly tracked, and its weight",
+     "balances a mark of about the same height. The coral-to-red gradient",
+     "square with diagonal white bars looks generic, though: the gradient",
+     "and the thin slanted cuts will blur at small sizes, and the dark brown",
+     "name sits a little apart from the warm red."
+    ],
+    "rival": [
+     "The wide, very bold extended sans is confident, but the tight letter",
+     "spacing makes the name dense and long. The mark is too small next to",
+     "such a long name. The red hatched mark is fussy, with fragmented",
+     "slashes that will fall apart small, and the faded grey 'LOGO' half",
+     "next to the black 'IPSUM' looks like an unresolved split."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is better proportioned, with clear",
+     "space and a mark that holds together, while B's thin, fragmented mark,",
+     "long cramped name and odd grey-black split make it weaker, even though",
+     "neither goes far beyond the usual template look."
+    ]
+   },
+   "at": "2026-12-18T01:32:59.458Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "slash-glitch",
+   "row": "red-glitch",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-glitch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1864524,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, well-balanced lockup: the condensed caps are evenly tracked",
+     "and the mark matches the cap height. The red gradient square with",
+     "diagonal stripes is clean but generic, and the thin white bands are",
+     "likely to fill in at small sizes."
+    ],
+    "rival": [
+     "The heavy extended sans is confident, but the mark sits very close to",
+     "the wordmark and is small next to it, so the lockup feels crowded. The",
+     "red mark's interlocking angular shapes are busy and lose clarity, and",
+     "the mark sits in a separate red while the name is black, with no link",
+     "between them."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is more balanced and its mark is",
+     "simpler and easier to read, though neither goes much beyond the",
+     "common."
+    ]
+   },
+   "at": "2026-12-18T01:37:18.763Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "slash-glitch",
+   "row": "red-glitch",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-glitch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1931924,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The condensed caps are evenly tracked and sit cleanly beside a mark of",
+     "matching height, with good breathing room. The red gradient against",
+     "near-black is warm but stock, and the striped rounded square is crisp",
+     "and readable small yet very familiar."
+    ],
+    "rival": [
+     "The heavy extended sans is confident and well spaced, but switching",
+     "from grey to black between LOGO and IPSUM breaks the word, and the",
+     "red-grey mark adds a third tone that muddies the palette. The angular",
+     "slashed mark has fussy internal cuts that will close up at small",
+     "sizes, and the overall look is generic."
+    ],
+    "verdict": [
+     "B is the better lockup: its type, two-colour palette and mark-to-name",
+     "proportion are cleaner and more coherent, though neither is original."
+    ]
+   },
+   "at": "2026-12-18T01:39:45.306Z"
   }
  ],
  "latest": "lose"

@@ -170,7 +170,215 @@
     ]
    },
    "at": "2026-12-18T01:15:39.282Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ring-core",
+   "row": "orange-core",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-core"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1865004,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is set with even spacing and sits clearly",
+     "beside the mark, but it is plain. The concentric target rings are",
+     "clean, though the thin outer rings will fill in at small sizes and the",
+     "motif is very common."
+    ],
+    "rival": [
+     "The light rounded sans is friendly and evenly spaced, but its weight",
+     "is thin against a heavy mark. The overlapping orange squircles have a",
+     "layered, translucent finish that turns muddy and soft-edged, and the",
+     "mark is oversized next to the name."
+    ],
+    "verdict": [
+     "A is slightly better: it is a cleaner, better-balanced lockup with",
+     "stronger type weight, while B's heavy, blurred mark crowds its light",
+     "wordmark, although neither mark is distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:34:11.825Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ring-core",
+   "row": "orange-core",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-core"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19177239999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The wide-tracked capitals sit calmly beside the mark, with balanced",
+     "weight and good space around them. The warm orange-to-yellow palette",
+     "is pleasant. The offset concentric rings are neatly drawn, but the",
+     "thin strokes and tints will blur at small sizes, and the spiral or",
+     "target idea is very common."
+    ],
+    "rival": [
+     "The lowercase geometric sans is clean but generic and slightly heavy",
+     "next to the mark, and the name dominates the lockup. The overlapping",
+     "rounded-square forms use a translucent gradient that turns muddy where",
+     "they overlap, and the result reads as a stock placeholder mark."
+    ],
+    "verdict": [
+     "A is the better logo: its tracking, palette and spacing are more",
+     "refined and its mark is cleaner, although neither design goes far",
+     "beyond familiar forms."
+    ]
+   },
+   "at": "2026-12-18T01:38:43.007Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ring-core",
+   "row": "orange-core",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-core"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1868924,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Tracked capitals in dark brown sit calmly beside the mark with good",
+     "balance and generous space. The warm orange-to-yellow gradient is",
+     "pleasant, but the off-centre concentric rings are thin and",
+     "overlapping, so they will fill in at small sizes, and spiral marks of",
+     "this kind are common."
+    ],
+    "rival": [
+     "The rounded geometric wordmark is clean and well weighted, though its",
+     "brown-grey sits a little flat next to the orange. The mark of nested",
+     "rounded squares has a heavy translucent overlay that muddies its edges",
+     "and would blur at small sizes, and it is oversized against the name."
+    ],
+    "verdict": [
+     "B is better: its lockup is better proportioned, its palette is more",
+     "harmonious and its type is more assured, while A's mark looks muddy",
+     "and overpowers the name."
+    ]
+   },
+   "at": "2026-12-18T01:40:56.629Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

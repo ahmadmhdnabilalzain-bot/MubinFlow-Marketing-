@@ -170,6 +170,245 @@
     ]
    },
    "at": "2026-12-18T01:14:05.401Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "eight-tile",
+   "row": "maroon-eight",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/maroon-eight"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18699580000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The aubergine serif wordmark is well spaced and matches the berry",
+     "tile, and the mark and name sit in good proportion with clear space",
+     "around them. The '8' glyph is clean and legible, but it is a stock",
+     "numeral in a rounded square, so the mark offers little craft or",
+     "ownership."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is set with confidence, but it runs",
+     "into a mark that is far too heavy. The red square with blurred black",
+     "strokes has soft, muddy edges and would break up at small sizes. The",
+     "rendering looks like a low-quality raster."
+    ],
+    "verdict": [
+     "B is the better logo because its palette is coherent, its lockup is",
+     "balanced and its mark is cleanly rendered, while A's heavy mark with",
+     "blurred edges undercuts a decent wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:32:49.657Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "eight-tile",
+   "row": "maroon-eight",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/maroon-eight"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19349239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The serif wordmark is well spaced and calm, and the mark and name are",
+     "balanced with generous space around them. The plum tones work",
+     "together, but the black '8' on a dark maroon gradient has weak",
+     "contrast, and a numeral in a rounded square is a very common idea."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is confident, but it sits too close",
+     "to the mark, and the 'L' nearly touches the badge, so the lockup feels",
+     "cramped. The red-and-black palette is strong. The badge's clipped",
+     "corners and mirrored ribbon shapes look muddy and would blur at small",
+     "sizes."
+    ],
+    "verdict": [
+     "B is the better logo because its lockup is better balanced and spaced,",
+     "although A's mark is slightly more distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:37:12.217Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "eight-tile",
+   "row": "maroon-eight",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/maroon-eight"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.181139,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The aubergine serif wordmark is tidy and the lockup is balanced with",
+     "good space around it. The mark is a plain numeral '8' in a gradient",
+     "square, and the black on maroon has weak contrast, so it reads poorly",
+     "small and looks generic."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is confident and well spaced. The red",
+     "pillow-square with its black looped mark is bold and holds together,",
+     "but the mark sits very close to the 'L' and the gap feels cramped. The",
+     "looped form also gets busy at small sizes."
+    ],
+    "verdict": [
+     "A is better: its mark is more ownable and reads more clearly, and its",
+     "wordmark has more presence, while B's black numeral on maroon is",
+     "generic and low in contrast."
+    ]
+   },
+   "at": "2026-12-18T01:39:34.819Z"
   }
  ],
  "latest": "lose"

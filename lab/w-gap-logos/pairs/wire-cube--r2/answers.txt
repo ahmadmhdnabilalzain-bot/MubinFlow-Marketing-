@@ -1,6 +1,0 @@
---- claude-opus-5-5, USD 0.19306779999999998
-```json
-{"A": {"type": 6, "colour": 6, "layout": 7, "imagery": 6, "originality": 3, "reason": "The bold grotesque wordmark is well spaced and well weighted, and it sits comfortably beside a clean wireframe cube. The two-blue palette is tidy but safe, and an isometric cube is one of the most common tech marks, so it is not memorable."},
- "B": {"type": 6, "colour": 6, "layout": 6, "imagery": 5, "originality": 4, "reason": "The rounded ribbon cube has more character than a plain wireframe, but its overlapping forms read muddy and would blur at small sizes. The heavy wordmark and the oversized mark sit slightly out of balance, and the cyan gradient feels like a template."},
- "verdict": "A is slightly better because its lockup is cleaner, better balanced and reads more clearly small, though neither logo goes much beyond common startup patterns."}
-```

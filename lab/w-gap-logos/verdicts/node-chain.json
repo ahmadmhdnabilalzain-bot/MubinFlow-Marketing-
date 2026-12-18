@@ -131,6 +131,215 @@
     ]
    },
    "at": "2026-12-18T01:14:49.202Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chain-nodes",
+   "row": "node-chain",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/node-chain"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19385239999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The geometric bold wordmark is well spaced and matches the weight of",
+     "the two-tone purple chain-link mark, and the lockup is balanced.",
+     "However, linked chains are a stock 'connection' symbol, and a small",
+     "stray notch where the links cross shows the mark isn't fully finished."
+    ],
+    "rival": [
+     "The heavy black geometric wordmark is solid but generic. The lilac",
+     "mark with its violet tabs is a slightly less expected shape, but it",
+     "looks soft and lumpy, feels heavy beside the name and will blur at",
+     "small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and wordmark are more cleanly made and",
+     "better balanced, even though B's shape is a little less common."
+    ]
+   },
+   "at": "2026-12-18T01:33:33.459Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chain-nodes",
+   "row": "node-chain",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/node-chain"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1875038,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The widely tracked caps sit calmly beside the mark, with balanced",
+     "spacing and a good mark-to-name proportion. The interlocking link",
+     "cross is crisply made with a coherent violet gradient, though the",
+     "overlap detail at the centre may muddy at small sizes and the",
+     "chain-link idea is familiar."
+    ],
+    "rival": [
+     "The wordmark is a solid, well-weighted geometric sans that holds",
+     "together, but the lockup is crowded and the 'L' fades into grey, which",
+     "looks like a rendering fault. The mark is a stock blob-cross shape",
+     "with soft edges, and its two-tone violet palette clashes with the",
+     "black and grey name."
+    ],
+    "verdict": [
+     "B is better: its lockup is balanced, its palette is coherent and its",
+     "mark is cleaner, while A suffers from a crowded composition, a",
+     "broken-looking grey 'L' and a generic mark."
+    ]
+   },
+   "at": "2026-12-18T01:37:50.918Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chain-nodes",
+   "row": "node-chain",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/node-chain"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1870924,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The widely tracked geometric caps sit calmly beside the mark and",
+     "balance its height well, and the two-tone violet interlock is",
+     "coherent. The chain-link mark is cleanly built but busy at the",
+     "overlap, will clog at small sizes, and follows a familiar 'connection'",
+     "trope."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is solid but tightly set, and the grey",
+     "'L' is an awkward gimmick that splits the name. The pale lilac blob",
+     "with dark purple caps feels arbitrary beside the black type. The mark",
+     "is a generic plus-shape placeholder whose soft lilac body will vanish",
+     "on light grounds."
+    ],
+    "verdict": [
+     "A is better: its type, mark and palette work as one considered system,",
+     "while B's mark is generic, its colours clash and its wordmark has a",
+     "distracting grey initial."
+    ]
+   },
+   "at": "2026-12-18T01:40:13.556Z"
   }
  ],
  "latest": "win"

@@ -163,6 +163,249 @@
     ]
    },
    "at": "2026-12-18T01:15:21.662Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "slab-cut",
+   "row": "blue-slab",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-slab"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1966524,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The keyhole-like mark on a blue gradient square is clean and still",
+     "reads at small sizes. The outlined extended wordmark looks hollow and",
+     "weak next to the solid mark, and the overall idea is a familiar",
+     "tech-startup formula."
+    ],
+    "rival": [
+     "The square mark sits well against the stacked two-line extended",
+     "wordmark: the block and the text are the same height, so the lockup",
+     "has a confident, architectural balance. The thin white outline strokes",
+     "on the electric blue will break up or vanish at small sizes, and the",
+     "pure blue with black is stark but generic."
+    ],
+    "verdict": [
+     "B is slightly better because its lockup is more balanced and",
+     "distinctive, but A's mark holds up better at small sizes and neither",
+     "rises above competent placeholder work."
+    ]
+   },
+   "at": "2026-12-18T01:34:02.347Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "slab-cut",
+   "row": "blue-slab",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-slab"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1870924,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 3,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded blue tile with its keyhole cutout is clean and well",
+     "finished, holds up at small sizes, and sits in good proportion and",
+     "spacing with the name. The outlined extended-bold lettering is weaker",
+     "than the mark and will thin out and lose clarity when small. The key",
+     "idea is familiar."
+    ],
+    "rival": [
+     "The wide geometric caps of the name are set with confident, even",
+     "weight. The flat bright-blue block behind the mark clashes with the",
+     "black type and swallows the mark's thin outline. The block looks",
+     "pasted on rather than part of the lockup, and the outlined shape would",
+     "blur when small."
+    ],
+    "verdict": [
+     "B is the better logo: its mark is crafted cleanly, its blue sits well",
+     "with the dark type and the lockup is balanced, while A's mark is lost",
+     "in a flat block of colour that does not fit with its name."
+    ]
+   },
+   "at": "2026-12-18T01:38:20.556Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "slab-cut",
+   "row": "blue-slab",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-slab"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1535788,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 3,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is tidy and well balanced: the mark is close to cap height",
+     "and the spacing is sensible. The keyhole-in-a-rounded-square mark",
+     "reads clearly at small sizes. But the outlined heavy extended type",
+     "loses weight and legibility when small, and the blue-gradient app-tile",
+     "mark is very familiar."
+    ],
+    "rival": [
+     "The extended geometric wordmark is confident and evenly spaced. The",
+     "mark is a flat electric-blue box with a washed-out translucent outline",
+     "over it. It looks unfinished, the blue and grey wash looks muddy, and",
+     "the hard-edged box crowds the name and has no clear relationship to",
+     "it."
+    ],
+    "verdict": [
+     "B is better: it is a finished, coherent lockup with a mark that reads",
+     "at small sizes, while A's mark looks unresolved and pulls down an",
+     "otherwise decent wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:40:43.178Z"
   }
  ],
  "latest": "lose"

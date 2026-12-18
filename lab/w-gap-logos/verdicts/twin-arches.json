@@ -157,7 +157,210 @@
     ]
    },
    "at": "2026-12-18T01:14:21.222Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arch-twin",
+   "row": "twin-arches",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/twin-arches"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1583228,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The orange gradient and the dark brown wordmark work together warmly.",
+     "The bold rounded sans is sturdy, though it follows a familiar Poppins",
+     "style. The double-arch mark has a regional idea behind it, but the",
+     "thin inner arches and the cramped spot where the two outlines touch",
+     "will clog when small, and arch motifs are common in Gulf branding."
+    ],
+    "rival": [
+     "A heavy, tightly spaced geometric sans with a single orange accent. It",
+     "is clean and legible, and the mark sits at about cap height so the",
+     "lockup is balanced. But the interlocking-loop mark is a stock idea,",
+     "and the semi-transparent overlap and soft edges make it look generic",
+     "and slightly blurred."
+    ],
+    "verdict": [
+     "B is slightly better because its arch mark and warmer palette carry a",
+     "specific idea while A's loops are generic, though B's mark needs",
+     "cleaner line weights and spacing to read well at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:33:11.672Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arch-twin",
+   "row": "twin-arches",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/twin-arches"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1914324,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, heavy geometric sans in warm dark brown sits well against an",
+     "evenly weighted arch mark, and the two oranges work together. The",
+     "overlapping arches tangle where they meet, and the thin pale inner",
+     "arches will fade at small sizes. The arch motif is common in Gulf",
+     "branding."
+    ],
+    "rival": [
+     "The bold black grotesque is confident but generic, and it overpowers",
+     "the small looped mark. The peach overlap has too little contrast to",
+     "read cleanly. Interlocking loops are a stock template device."
+    ],
+    "verdict": [
+     "A is better: its mark and name are balanced, its palette is warmer and",
+     "more deliberate, and its mark at least ties to a cultural reference,",
+     "while B looks like a generic template."
+    ]
+   },
+   "at": "2026-12-18T01:37:29.321Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arch-twin",
+   "row": "twin-arches",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/twin-arches"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1867958,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Clean geometric bold sans with reasonable spacing and a well-balanced",
+     "mark-to-name ratio. The arch motif is generic, the two arches crowd",
+     "and collide at the overlap, and the thin pale inner arches will fill",
+     "in or vanish at small sizes."
+    ],
+    "rival": [
+     "Heavy grotesque wordmark is confident but tightly set, and the mark",
+     "sits very close to the 'L', cramping the lockup. The interlocking-loop",
+     "symbol is a stock placeholder form whose translucent overlap muddies",
+     "the colour and reads poorly small."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is better spaced and its mark, though",
+     "generic, has a clearer idea and cleaner build than B's crowded, stock",
+     "loop mark."
+    ]
+   },
+   "at": "2026-12-18T01:39:48.298Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

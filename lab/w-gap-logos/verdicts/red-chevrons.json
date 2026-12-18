@@ -128,6 +128,203 @@
     ]
    },
    "at": "2026-12-18T01:14:59.799Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chevron-k",
+   "row": "red-chevrons",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chevrons"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1863518,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Heavy, tightly tracked caps balance well against the mark. The stepped",
+     "red-to-pink chevron K suggests motion and reads clearly small, but the",
+     "dark plum wordmark with red tints is a safe, familiar palette."
+    ],
+    "rival": [
+     "A clean geometric sans with a grey-to-black split in the name that",
+     "feels arbitrary. The salmon-to-red gradient K mark is legible but",
+     "generic, and the mark crowds the name, which looks oversized next to",
+     "it."
+    ],
+    "verdict": [
+     "B is better: its mark and name are balanced and its chevron K has more",
+     "purpose, while A's arbitrary two-tone wordmark and generic gradient K",
+     "feel unresolved."
+    ]
+   },
+   "at": "2026-12-18T01:33:38.509Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chevron-k",
+   "row": "red-chevrons",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chevrons"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.15722219999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The heavy, letterspaced capitals match the weight of the bar and",
+     "chevrons, and the lockup sits in balance with good spacing between",
+     "mark and name. The red-to-pink gradient works with the near-black",
+     "name, but a K built from stacked chevrons is a familiar idea, and the",
+     "thinnest pale stroke could fade at small sizes."
+    ],
+    "rival": [
+     "The light, wide wordmark is much thinner than the heavier red-orange",
+     "K, so mark and name look like two separate pieces. The grey 'LO'",
+     "fading into black looks like a rendering error rather than a design",
+     "choice, and the mark's soft gradient edges weaken how it reads at",
+     "small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and name are matched in weight, spaced",
+     "well and coloured in a controlled way, while B's light wordmark, heavy",
+     "mark and uneven colour split don't hold together as one lockup."
+    ]
+   },
+   "at": "2026-12-18T01:38:03.978Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chevron-k",
+   "row": "red-chevrons",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chevrons"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1947524,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The heavy extended wordmark matches the mark's weight, and the warm",
+     "near-black works well with the red tints that fade across the mark.",
+     "The bar-and-chevron K is tidy, with rounded ends, but the palest",
+     "chevron will drop out at small sizes and the chevron idea is familiar."
+    ],
+    "rival": [
+     "The geometric sans is clean, but the name switches from grey 'LO' to",
+     "black for no visible reason, which breaks it up, and the mark crowds",
+     "the first letter. The coral K's gradient strokes are soft and faint,",
+     "so it would lose definition small, and it reads as a stock",
+     "placeholder."
+    ],
+    "verdict": [
+     "B is the stronger logo: the mark, the name and the colours work as one",
+     "system with balanced weight and spacing, while A's split-colour name",
+     "and faint mark look unresolved."
+    ]
+   },
+   "at": "2026-12-18T01:40:25.047Z"
   }
  ],
  "latest": "win"

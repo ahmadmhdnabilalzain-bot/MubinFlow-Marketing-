@@ -144,7 +144,205 @@
     ]
    },
    "at": "2026-12-18T01:14:28.957Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "view-circle",
+   "row": "violet-frame",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-frame"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18675239999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark matches the mark's weight, and the spacing",
+     "and proportion between them are well balanced. The violet tints and",
+     "deep ink harmonise, though the viewfinder-and-target mark is busy for",
+     "small sizes and a familiar camera or focus trope."
+    ],
+    "rival": [
+     "A clean grotesque wordmark sits well alongside the mark, but the",
+     "weight is light against the large mark and the lockup feels slightly",
+     "crowded. The bracket mark is a hollow, heavy square with notched",
+     "corners, and its gradient purple reads coarse and generic next to the",
+     "black type."
+    ],
+    "verdict": [
+     "B is better: its lockup is more balanced, its weights match and its",
+     "palette is coherent, while A's light type and heavy, generic bracket",
+     "mark sit less comfortably together."
+    ]
+   },
+   "at": "2026-12-18T01:33:07.348Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "view-circle",
+   "row": "violet-frame",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-frame"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.174455,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A bold, well-spaced sans in near-black is balanced well against a",
+     "viewfinder mark of about the same height, with a tidy",
+     "lavender-to-violet palette. The mark is cleanly drawn, but its tick",
+     "marks and inner ring are thin enough to break up when small, and a",
+     "focus/scan viewfinder is a common idea."
+    ],
+    "rival": [
+     "A thin grotesk wordmark set so large it outweighs a small, heavier",
+     "purple corner-bracket mark. The bracket's gradient finish is muddy and",
+     "its bitten notches look rough, and thin strokes like these will fade",
+     "at small sizes."
+    ],
+    "verdict": [
+     "B is clearly better: its weight, proportion and palette sit together",
+     "as one lockup, while A pairs a faint oversized wordmark with a crude,",
+     "muddier mark."
+    ]
+   },
+   "at": "2026-12-18T01:37:29.885Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "view-circle",
+   "row": "violet-frame",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-frame"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.17488700000000001,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A bold, tightly spaced dark wordmark balances the mark well, and the",
+     "two-tone violet with a lavender ring and a deep dot is controlled and",
+     "pleasant. The viewfinder-and-target mark is crisp and reads clearly,",
+     "though its thin inner ticks may blur at small sizes and the",
+     "camera-focus idea is common."
+    ],
+    "rival": [
+     "A light, thin grotesk wordmark that sits too large against the mark,",
+     "and the mark is a plain purple bracket frame with uneven gradient",
+     "corners and soft edges. The purple and grey go together but do little,",
+     "and the lockup's spacing feels loose and generic."
+    ],
+    "verdict": [
+     "B is clearly stronger: its weight, spacing, considered palette and",
+     "cleaner, more developed mark form a balanced, confident lockup, while",
+     "A's thin type and simple bracket mark feel placeholder-level."
+    ]
+   },
+   "at": "2026-12-18T01:39:53.230Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

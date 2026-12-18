@@ -159,6 +159,231 @@
     ]
    },
    "at": "2026-12-18T01:14:31.410Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ripple-twin",
+   "row": "aqua-ripple",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/aqua-ripple"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1924724,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, tightly set sans in near-black green sits well against the",
+     "mark and reads clearly. The teal-and-blue rings are clean and well",
+     "proportioned and work small. The concentric-ring symbol is very",
+     "generic, though, and has almost nothing ownable about it."
+    ],
+    "rival": [
+     "The light geometric wordmark has decent spacing, but the grey gradient",
+     "across the letters fades the end of the name and weakens legibility.",
+     "The four-arc cyan mark has some movement, but its soft, slightly",
+     "blurred finish and thin gaps would break up at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo because its lettering, palette and lockup are",
+     "cleaner and more legible; A's mark is slightly more distinctive but is",
+     "let down by soft rendering and a gradient wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:33:13.029Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ripple-twin",
+   "row": "aqua-ripple",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/aqua-ripple"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18736440000000001,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is clear and the dark green holds the mark's",
+     "teal-to-blue rings together, but the wordmark is a little heavy and",
+     "tight next to the mark. Two concentric rings are a stock shape, and",
+     "the thick inner ring crowds the outer one, which will blur at small",
+     "sizes."
+    ],
+    "rival": [
+     "The light, wide sans with a long 'Logoipsum' reads clean, but its",
+     "weight is too thin for the chunky mark and the grey text fades on the",
+     "grey panel. The segmented ring with a soft fade has more movement than",
+     "A, but the gradient and gaps will smudge small, and the single pale",
+     "cyan lacks contrast."
+    ],
+    "verdict": [
+     "A is slightly better: its weights and colours hold together and it",
+     "stays legible, while B's thin grey wordmark and faded cyan mark lose",
+     "contrast, even though B's mark is a little less generic."
+    ]
+   },
+   "at": "2026-12-18T01:37:31.362Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ripple-twin",
+   "row": "aqua-ripple",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/aqua-ripple"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18043900000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans is evenly spaced and its weight suits the",
+     "heavy rings, and the teal, blue and dark-green palette holds together.",
+     "But concentric rings are one of the most common marks there are, so it",
+     "is competent and not distinctive."
+    ],
+    "rival": [
+     "The segmented ring has a little more character than plain circles, but",
+     "its soft cyan gradients blur the edges and will lose detail at small",
+     "sizes. The thin grey wordmark is low in contrast and looks weak beside",
+     "the mark."
+    ],
+    "verdict": [
+     "A is the better logo: its type is firmer, its colours are clearer and",
+     "it will still read when small, while B's slightly more interesting",
+     "mark is let down by soft rendering and a faint wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:39:57.159Z"
   }
  ],
  "latest": "lose"

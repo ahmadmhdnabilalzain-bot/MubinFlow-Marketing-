@@ -60,6 +60,11 @@ export function gapReason(v, kind) {
     + `Next: ${NEXT[first] ?? 'draw it again'} for ${what}.`);
 }
 
+/** A win stands when each of the last two rounds is a win: one lucky
+ * judgement is not enough (the judge's scores move by a point). */
+export const held2 = (rec) => rec.rounds.length >= 2
+  && rec.rounds.slice(-2).every((r) => r.outcome === 'win');
+
 export function readVerdict(root, kind, slug) {
   const f = path.join(root, VERDICT_DIRS[kind], `${slug}.json`);
   if (!fs.existsSync(f)) return null;
@@ -79,7 +84,7 @@ export function applyRow(root, kind, row) {
   const files = kind === 'logo' ? [markFile(root, v.rec.logo), ...SHARED.logo]
     : SHARED.pack;
   const next = { ...row, ours: [...held, ...files.filter(Boolean)] };
-  if (v.latest.outcome === 'win') {
+  if (held2(v.rec)) {
     next.ours.push(v.file);
     delete next.gap;
   } else {
@@ -112,8 +117,9 @@ export function applyAll(root) {
 }
 
 /** Why a row of ours cannot stand: a row with files of the library
- * and no gap must name a verdict file that exists, is a win in its
- * latest round and is for this row. [] when it stands or is a gap. */
+ * and no gap must name a verdict file that exists, is a win in each of
+ * its last two rounds and is for this row. [] when it stands or is a
+ * gap. */
 export function standingProblems(root, row) {
   const mine = (row.ours ?? []).some((x) => x.startsWith(`${LIB}/src/`));
   if (!mine || row.gap) return [];
@@ -126,11 +132,10 @@ export function standingProblems(root, row) {
   const f = path.join(root, named[0]);
   if (!fs.existsSync(f)) return [`${slug}: no verdict file ${named[0]}`];
   const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
-  const last = rec.rounds?.[rec.rounds.length - 1];
   const bad = [];
   if (rec.row !== slug) bad.push(`${slug}: the verdict is for ${rec.row}`);
-  if (last?.outcome !== 'win') {
-    bad.push(`${slug}: the latest verdict is not a win`);
+  if (!held2(rec)) {
+    bad.push(`${slug}: the latest two verdicts are not both wins`);
   }
   return bad;
 }

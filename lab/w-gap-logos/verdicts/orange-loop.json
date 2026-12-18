@@ -142,7 +142,209 @@
     ]
    },
    "at": "2026-12-18T01:14:52.577Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "orange-loop",
+   "row": "orange-loop",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-loop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1908044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A confident bold geometric sans in warm dark brown pairs well with the",
+     "orange, and the spacing and mark-to-name proportion are balanced. The",
+     "brush-loop mark has energy, but its rough edges and thin tail may",
+     "break up at small sizes, and loose brush marks are a common device."
+    ],
+    "rival": [
+     "The light grey-to-black gradient on the name is thin and weak, and the",
+     "mark sits so close to the 'L' that they nearly crowd each other. The",
+     "fading orange outline mark has an unusual shape, but the gradient",
+     "finish will muddy at small sizes and the lockup feels unresolved."
+    ],
+    "verdict": [
+     "B is the better logo: it reads cleanly, its weight and colour are",
+     "balanced and the lockup is resolved, while A's faded gradients and",
+     "crowded spacing weaken both the name and the mark."
+    ]
+   },
+   "at": "2026-12-18T01:33:34.917Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "orange-loop",
+   "row": "orange-loop",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-loop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18663580000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A confident, high-contrast serif in warm near-black pairs well with a",
+     "gradient orange brush loop, and mark and name are well balanced with",
+     "good spacing. The loose brush ends and gradient add character but will",
+     "lose some definition at very small sizes."
+    ],
+    "rival": [
+     "A clean but generic grotesque wordmark sits too close to an oversized",
+     "orange outline mark. The mark's hollow tooth-like shape has soft,",
+     "uneven stroke weights, reads weakly at small sizes and looks like a",
+     "stock placeholder."
+    ],
+    "verdict": [
+     "B is clearly stronger: its type has more craft, the warm palette holds",
+     "together and the lockup is balanced, while A's mark is oversized,",
+     "generic and crowds a plain wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:37:56.296Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "orange-loop",
+   "row": "orange-loop",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-loop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19396039999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold serif in warm dark brown is well spaced and pairs well with",
+     "the hand-drawn orange loop, and the mark and name are in sound",
+     "proportion with good breathing room. The thin brush tails and gradient",
+     "in the stroke will soften or break up at small sizes, which holds the",
+     "mark's craft back."
+    ],
+    "rival": [
+     "The neutral grotesk wordmark is clean but generic. It sits too close",
+     "to an oversized mark that rides high above the cap line. The outlined",
+     "orange mark fades to pale peach at one end, so it loses weight and",
+     "edge definition and will read weakly at small sizes."
+    ],
+    "verdict": [
+     "B is better: its serif and warm palette form a balanced, characterful",
+     "lockup, while A's generic type, oversized mark placed too high and",
+     "fading gradient read as an unresolved template."
+    ]
+   },
+   "at": "2026-12-18T01:40:19.829Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

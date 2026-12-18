@@ -131,6 +131,205 @@
     ]
    },
    "at": "2026-12-18T01:14:06.793Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "diamond-grid",
+   "row": "olive-diamonds",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-diamonds"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.15343020000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A heavy geometric sans in near-black matches the solid weight of the",
+     "mark, and the lockup is well proportioned with good space around it.",
+     "The olive gradients on the three tiles are subtle but muddy, and the",
+     "dotted 'missing tile' will break up at small sizes. Puzzle and",
+     "missing-piece marks are a familiar idea."
+    ],
+    "rival": [
+     "The thin, oversized wordmark overpowers a small, pale mark. The 'L' is",
+     "a lighter grey than the rest of the name and looks like an error. The",
+     "light sage tints have weak contrast on grey, and the dotted rounded",
+     "tile almost disappears, so the mark reads as generic clip-art."
+    ],
+    "verdict": [
+     "A is better: its mark and name carry matching weight, its colour holds",
+     "up, and the lockup is more confident. B's light lettering and pale",
+     "tints leave the mark weak and the lockup unbalanced, though both use",
+     "the same common missing-piece idea."
+    ]
+   },
+   "at": "2026-12-18T01:32:52.261Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "diamond-grid",
+   "row": "olive-diamonds",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-diamonds"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1871724,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, heavy grotesque sits well against the mark: good weight match",
+     "and comfortable spacing, though the lettering is generic. The olive",
+     "tile diamond with a dotted missing quarter is a neat idea and reads",
+     "clearly, but the subtle gradients and thin dots will soften or vanish",
+     "at small sizes."
+    ],
+    "rival": [
+     "A very light, wide-set sans is far thinner than the solid rounded",
+     "mark, so the lockup feels unbalanced, and the name dwarfs the mark.",
+     "The rounded-diamond cluster with a dotted gap is a common stock shape,",
+     "and the pale greens look washed out with weak contrast."
+    ],
+    "verdict": [
+     "A is better: its mark and name match in weight and proportion, and its",
+     "tile idea is cleaner and more legible than B's thin, oversized",
+     "wordmark beside a stock cluster mark."
+    ]
+   },
+   "at": "2026-12-18T01:37:10.637Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "diamond-grid",
+   "row": "olive-diamonds",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-diamonds"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.181003,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A solid, well-spaced grotesk whose weight matches the dense mark, and",
+     "the lockup is balanced with good breathing room. The 'missing tile'",
+     "diamond is a decent idea. But the gradient tiles and the faint dotted",
+     "outline will blur at small sizes, and tile-grid marks are common."
+    ],
+    "rival": [
+     "The hairline wordmark is oversized and too light for the chunky",
+     "rounded tiles, so it swamps a mark that sits cramped against the 'L'.",
+     "The washed-out pale greens lack contrast, and the dotted slot loses",
+     "definition. The idea is the same missing-tile trope, done more",
+     "generically."
+    ],
+    "verdict": [
+     "A is better: its mark and type share a consistent weight and its",
+     "proportions are balanced, while in B a thin, oversized wordmark",
+     "overpowers a pale, crowded mark."
+    ]
+   },
+   "at": "2026-12-18T01:39:36.585Z"
   }
  ],
  "latest": "win"

@@ -152,7 +152,214 @@
     ]
    },
    "at": "2026-12-18T01:14:09.025Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "bow-frame",
+   "row": "red-bow",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-bow"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1867724,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy rounded sans and the near-black brown sit well with the red",
+     "mark, and the mark and name are well proportioned with good spacing.",
+     "The ribbon bow is friendly and clean, but its thin tails and pink knot",
+     "will break up when small, and the idea is common."
+    ],
+    "rival": [
+     "The bold geometric sans is cleanly spaced but generic, and it sits a",
+     "little far from the mark. The red-to-pink bowtie shape is crude, with",
+     "uneven lobes and a soft gradient that blurs at small sizes. It looks",
+     "like a common stock mark."
+    ],
+    "verdict": [
+     "B is better: its lockup is better balanced, its palette is more",
+     "harmonious and its mark is cleaner, while A's mark looks crude and A",
+     "as a whole feels generic, though neither is distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:32:55.126Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "bow-frame",
+   "row": "red-bow",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-bow"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1912044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A confident high-contrast serif in deep burgundy, well spaced, with a",
+     "bow that sits at a comfortable size beside it; the warm",
+     "red-to-burgundy palette holds together. The bow is cleanly drawn, but",
+     "its thin ribbon tails and small pink knot may fill in at small sizes,",
+     "and a bow is an expected gift motif."
+    ],
+    "rival": [
+     "A clean geometric sans that is competent but generic. The mark is",
+     "heavy next to the name, and its translucent pink overlap on red looks",
+     "muddy and will blur when small. It reads as a stock placeholder symbol",
+     "with nothing ownable."
+    ],
+    "verdict": [
+     "A is better: the type, palette and mark tie together into one idea,",
+     "while B's generic shape and its translucent overlap make it weaker in",
+     "craft and much less distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:37:21.232Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "bow-frame",
+   "row": "red-bow",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-bow"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.181227,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A well-weighted serif wordmark sits calmly beside an even-stroke bow,",
+     "and the warm red, pink and deep brown palette hangs together. The",
+     "bow's thin outline tails will blur at small sizes, and a bow for a",
+     "gift-style brand is a familiar choice."
+    ],
+    "rival": [
+     "The bold overlapping mark reads strongly at a distance, but the",
+     "generic geometric sans is set tight, and the mark is oversized and",
+     "sits high against the name. The transparent red and pink overlap is a",
+     "stock template device that will muddy when printed small."
+    ],
+    "verdict": [
+     "A is the better logo: its type, colour and proportion are more",
+     "considered and cohesive, while B relies on a stock template mark with",
+     "a looser lockup."
+    ]
+   },
+   "at": "2026-12-18T01:39:40.189Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

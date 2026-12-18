@@ -148,6 +148,242 @@
     ]
    },
    "at": "2026-12-18T01:13:44.077Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-tiles",
+   "row": "folded-layers",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/folded-layers"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1930924,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric wordmark in dark navy is well weighted against the",
+     "mark, with even spacing and a comfortable gap. The stacked, fanned",
+     "translucent squares are tidy and the gradients work together, but",
+     "stacked cards are a very common motif and the four layers will blur at",
+     "small sizes."
+    ],
+    "rival": [
+     "The rounded geometric wordmark is solid, though the mark is large and",
+     "sits close to the name. The mark layers a grey outline frame, flat",
+     "blue and green blocks and a purple play triangle. The muddy grey",
+     "stroke and the many overlapping pieces make it read as busy, with weak",
+     "edges when small, even though the idea is a bit less expected."
+    ],
+    "verdict": [
+     "A is the better logo because its mark is simpler and cleaner, its",
+     "palette is more harmonious and its lockup is better balanced, while",
+     "B's layered mark is busier and reads poorly small."
+    ]
+   },
+   "at": "2026-12-18T01:32:34.719Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-tiles",
+   "row": "folded-layers",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/folded-layers"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1876638,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric caps are crisp and evenly tracked, and they sit",
+     "level with the mark at a sensible scale. The stacked, rotated tiles",
+     "use a pleasant pastel gradient sequence, but the overlapping",
+     "transparencies muddy at small sizes and the idea of fanned cards is",
+     "very common."
+    ],
+    "rival": [
+     "The rounded geometric wordmark is clean and readable, but the mark is",
+     "visually busier and lighter than the name, so the lockup feels",
+     "unbalanced. The outlined frame layered over translucent blue, green",
+     "and purple shapes produces muddy overlaps and weak edges, and it would",
+     "break down at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and name are better balanced and its",
+     "colour sequence is more controlled, while B's layered mark is muddier",
+     "and less coherent with its wordmark, though neither goes far beyond",
+     "generic placeholder territory."
+    ]
+   },
+   "at": "2026-12-18T01:36:51.615Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-tiles",
+   "row": "folded-layers",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/folded-layers"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1876724,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy, wide-tracked uppercase wordmark that is solid but generic,",
+     "set in a tidy lockup with balanced space. The mark is a fanned stack",
+     "of rounded squares in a pastel gradient: neatly made and readable",
+     "small, but it is a very common app-icon trope and its softness clashes",
+     "with the hard type."
+    ],
+    "rival": [
+     "A clean geometric lowercase wordmark with good weight and spacing. But",
+     "the mark is a busy overlap of a dark outline, blue, green and lilac",
+     "shapes with a translucent play triangle, so it reads muddy and will",
+     "lose detail at small sizes; it also sits heavy on the left and the gap",
+     "to the name is uneven."
+    ],
+    "verdict": [
+     "The two score almost the same. A is slightly ahead because its",
+     "wordmark is stronger and its mark tries something more distinctive,",
+     "but its cluttered mark costs it craft and legibility, while B is",
+     "cleaner and more generic."
+    ]
+   },
+   "at": "2026-12-18T01:39:12.735Z"
   }
  ],
  "latest": "lose"

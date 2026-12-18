@@ -142,6 +142,223 @@
     ]
    },
    "at": "2026-12-18T01:14:17.813Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "plane-stack",
+   "row": "stacked-planes",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/stacked-planes"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1873924,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The clean bold sans sits in good weight balance with the stacked mark,",
+     "and the lockup has generous, even space. The light-to-deep blue",
+     "gradient layers are cohesive and read clearly small, but the",
+     "stacked-isometric-planes icon is a very common SaaS/data cliché."
+    ],
+    "rival": [
+     "The heavy geometric sans wordmark is solid and sized well against the",
+     "mark, but the light grey 'L' with navy 'ogoipsum' looks like an error",
+     "rather than a choice. The interlocking three-sided mark is a well-worn",
+     "stock shape, and its thin outlined inner strokes would blur at small",
+     "sizes."
+    ],
+    "verdict": [
+     "B is better: it is a cleaner, more coherent lockup with a controlled",
+     "palette and a mark that holds up small, while A is weakened by its",
+     "mismatched first letter and a busier stock mark, though neither shows",
+     "real originality."
+    ]
+   },
+   "at": "2026-12-18T01:33:03.197Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "plane-stack",
+   "row": "stacked-planes",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/stacked-planes"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19177239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Widely tracked capitals give a calm, balanced lockup with good space",
+     "around the mark, and the blue palette runs neatly from light to navy.",
+     "The stacked-layers diamond has clean edges and reads well small, but",
+     "it is one of the most common icons in tech and SaaS logos."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is solid and matches the mark in weight,",
+     "but the mark sits very close to the name and is large next to it,",
+     "which makes the lockup feel crowded. The interlocking-chevron triangle",
+     "is made with care, but the gradient and outline treatment may soften",
+     "at small sizes, and the mark is a familiar stock-logo form."
+    ],
+    "verdict": [
+     "B is the better logo because its proportions, spacing and colour are",
+     "more disciplined and it should read better small, though both marks",
+     "are generic and neither scores well on originality."
+    ]
+   },
+   "at": "2026-12-18T01:37:27.398Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "plane-stack",
+   "row": "stacked-planes",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/stacked-planes"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19375979999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The widely spaced capitals and the even three-step blue gradient give",
+     "a calm, balanced lockup with clean edges that should hold up when",
+     "small. The stacked isometric layers are a very common motif for tech",
+     "and data brands, though, so it stands out little."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is solid and sits close to the mark,",
+     "though its spacing is a little tight. The interlocking-triangle mark",
+     "fades towards transparent, so its lower edges wash out and it would",
+     "read poorly at small sizes, and the impossible-triangle idea is very",
+     "familiar."
+    ],
+    "verdict": [
+     "B is better: it is the cleaner piece of work, with a controlled colour",
+     "gradient and crisp shapes that read well small, while A's fading mark",
+     "loses its edges and neither mark is distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:39:48.689Z"
   }
  ],
  "latest": "lose"

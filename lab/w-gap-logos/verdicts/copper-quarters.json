@@ -158,6 +158,270 @@
     ]
    },
    "at": "2026-12-18T01:13:43.778Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quarter-split",
+   "row": "copper-quarters",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/copper-quarters"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1866724,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy extended sans is solid but generic, and the mark is set",
+     "noticeably larger than the name. The quartered rounded square has a",
+     "muddy gradient and uneven, slightly wobbly edges and corners that",
+     "would blur at small sizes, and the form is very common."
+    ],
+    "rival": [
+     "A clean grotesk set in a tight, heavy two-line stack sits well against",
+     "the mark, though the letters are close to default. The quartered mark",
+     "mixes rounded and square corners with a flat ochre, which reads simply",
+     "and holds up small, but it is a familiar placeholder form."
+    ],
+    "verdict": [
+     "A is better: its mark is cleaner and its asymmetric corners make it",
+     "more distinctive, while B's gradient and uneven edges weaken both its",
+     "craft and how well it reads small."
+    ]
+   },
+   "at": "2026-12-18T01:32:31.058Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quarter-split",
+   "row": "copper-quarters",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/copper-quarters"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1951238,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, wide sans in dark brown is solid and well matched in weight",
+     "to the mark. The mark itself is a generic four-pane window, its",
+     "corners look uneven and slightly wobbly, and the patchy terracotta",
+     "gradient looks muddy and will lose clarity at small sizes."
+    ],
+    "rival": [
+     "A clean, tightly set bold grotesk on two lines sits in good balance",
+     "with an ochre mark, and the mark's uneven rounding (round on one side,",
+     "square on the other) gives it some character. The ochre and black",
+     "pairing is tasteful but safe, and the lockup reads as a competent",
+     "template rather than a distinct identity."
+    ],
+    "verdict": [
+     "A is the better logo: both lockups are standard templates, but A's",
+     "mark is cleaner and its shape is more distinctive, while B's window",
+     "icon is generic and roughly finished."
+    ]
+   },
+   "at": "2026-12-18T01:36:56.262Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quarter-split",
+   "row": "copper-quarters",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/copper-quarters"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19341239999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy grotesque name is well spaced and matches the mark's height,",
+     "which makes a solid lockup. The window-cross mark is a stock idea,",
+     "though: its corners round unevenly and look wobbly, and the muddy",
+     "terracotta gradient will smear at small sizes."
+    ],
+    "rival": [
+     "The tight neo-grotesque name is crisp and confident, and the mark",
+     "plays square corners against round ones across four quadrants, which",
+     "gives it more character. The single ochre is warm but plain, and the",
+     "mark is a little large against the name."
+    ],
+    "verdict": [
+     "B is better: its mark has a real idea and its lettering is cleaner,",
+     "while A relies on a generic cross-in-a-square with uneven edges and a",
+     "muddy gradient."
+    ]
+   },
+   "at": "2026-12-18T01:39:16.089Z"
   }
  ],
  "latest": "lose"

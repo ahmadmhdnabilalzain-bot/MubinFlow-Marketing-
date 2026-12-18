@@ -1,6 +1,0 @@
---- claude-opus-5-5, USD 0.19583240000000002
-```json
-{"A": {"type": 6, "colour": 6, "layout": 5, "imagery": 6, "originality": 4, "reason": "The bold geometric sans in navy is clean and evenly spaced. The two-blue crossed-blade star is neatly made, but the gap between name and mark is too wide, so the lockup reads as two parts. The thin blade tips and the white centre dot will fade at small sizes, and the star-and-wordmark pattern is very common."},
- "B": {"type": 6, "colour": 7, "layout": 6, "imagery": 6, "originality": 5, "reason": "The heavy, tightly tracked grotesk gives a confident wordmark, and black with one vivid blue is simple and punchy. The angular bolt adds movement and sits closer to the name, but it rises above the cap height unevenly. Its hairline spikes will break up when small."},
- "verdict": "B is slightly better: its two-colour palette is sharper and its mark has more energy and sits more tightly with the name, though both are generic placeholder-level logos with fine points that won't hold up small."}
-```

@@ -177,6 +177,244 @@
     ]
    },
    "at": "2026-12-18T01:15:47.574Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "facet-fox",
+   "row": "rust-fox",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/rust-fox"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1949324,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, balanced lockup: the bold dark-brown grotesque sits at a good",
+     "height and distance from the mark, and the warm orange-rust-cream",
+     "palette holds together. But the faceted low-poly fox head is one of",
+     "the most common marks around, and its inner facets will blur at small",
+     "sizes."
+    ],
+    "rival": [
+     "The flat single-colour mark will hold up better at small sizes, and",
+     "the heavy extended two-line wordmark has presence. The mark is",
+     "oversized against the name, though, and its jagged base and detached",
+     "ear tip look unresolved rather than intended, which makes the lockup",
+     "feel lopsided."
+    ],
+    "verdict": [
+     "A is the better logo overall because it is more resolved and balanced,",
+     "though B takes more of a risk with a less generic animal mark that",
+     "would reward refining."
+    ]
+   },
+   "at": "2026-12-18T01:34:27.365Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "facet-fox",
+   "row": "rust-fox",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/rust-fox"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19684379999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is tidy and well proportioned: a compact mark sits beside a",
+     "heavy, slightly tight wordmark, and the warm orange, rust and cream",
+     "tones work together. The faceted low-poly fox is a very common stock",
+     "motif, though, and its many tonal planes and small inner shapes will",
+     "muddy at favicon size."
+    ],
+    "rival": [
+     "The extended heavy sans is set in two lines with sound spacing. Its",
+     "weight matches the flat mark, but the mark is much taller than the",
+     "text block and hangs below the baseline, which makes the lockup feel",
+     "top-heavy. The single flat vermilion against a dark brown is bold and",
+     "reproduces well, though the jagged lower notches on the profile head",
+     "look arbitrary and weaken the silhouette."
+    ],
+    "verdict": [
+     "A is the stronger logo: its flat, single-colour profile head is more",
+     "distinctive and reproduces better than B's generic faceted fox, even",
+     "though B's lockup is more neatly balanced."
+    ]
+   },
+   "at": "2026-12-18T01:38:53.073Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "facet-fox",
+   "row": "rust-fox",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/rust-fox"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1865444,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, well-proportioned lockup with good space, and the heavy sans",
+     "holds the line. But the low-poly geometric fox face is a very common",
+     "stock trope, and its multi-tone facets and small inner shapes will",
+     "muddy at small sizes."
+    ],
+    "rival": [
+     "A bold angular fox head with a cut-out eye gives a strong, ownable",
+     "silhouette, and the heavy wide grotesque in near-black sits well with",
+     "the burnt orange. But the mark is oversized against the two-line name",
+     "and its jagged lower edge reads a little unresolved at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its single-colour fox silhouette is more",
+     "distinctive and holds up better when small, while B is neater but",
+     "generic and over-detailed."
+    ]
+   },
+   "at": "2026-12-18T01:41:03.553Z"
   }
  ],
  "latest": "lose"

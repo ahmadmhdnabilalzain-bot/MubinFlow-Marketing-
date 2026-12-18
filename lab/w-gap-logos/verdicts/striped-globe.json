@@ -148,6 +148,238 @@
     ]
    },
    "at": "2026-12-18T01:15:49.585Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stripe-globe",
+   "row": "striped-globe",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/striped-globe"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19323239999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, evenly tracked capitals in navy balance the mark well, and",
+     "the lockup is tidy with comfortable spacing. But the striped 'retro",
+     "sun' sphere with a blue gradient is one of the most common stock",
+     "marks, and its thin bands would fill in at small sizes."
+    ],
+    "rival": [
+     "The wavy bands in two blues give the mark a little more movement than",
+     "a straight-striped sphere. The lowercase geometric wordmark is clean",
+     "but generic. The mark is slightly oversized for the name and sits",
+     "close to it, and the uneven gaps between bands make it read less well",
+     "when small."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is more disciplined and its type is",
+     "stronger. Neither is distinctive, since both use the same",
+     "striped-circle cliché, and B's slight edge in originality doesn't make",
+     "up for its looser proportions."
+    ]
+   },
+   "at": "2026-12-18T01:34:31.755Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stripe-globe",
+   "row": "striped-globe",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/striped-globe"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19579580000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Condensed, widely tracked caps in navy sit cleanly beside the striped",
+     "globe, and the lockup is well balanced with generous space. The mark",
+     "is crisp and will hold up small, but a blue sphere sliced by",
+     "horizontal bars is one of the most common stock tech symbols."
+    ],
+    "rival": [
+     "The bold lowercase geometric sans is friendly and solid. The wavy,",
+     "offset bands give the mark a little movement, and the blue shift",
+     "between bands adds depth. The mark is oversized against the wordmark,",
+     "though, and the gap to the name is tight, so the lockup feels",
+     "top-heavy. The thin wave slivers may also fill in at small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: both marks are generic stock-style spheres, but",
+     "A's proportions, spacing and small-size legibility are more",
+     "controlled, and B's livelier waves don't make up for its crowded",
+     "lockup."
+    ]
+   },
+   "at": "2026-12-18T01:38:56.216Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stripe-globe",
+   "row": "striped-globe",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/striped-globe"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19449239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The navy name and blue gradient pair well, and the lockup is calm and",
+     "well spaced with good condensed tracking. The striped globe, though,",
+     "is one of the most common marks there is, and its thin white gaps will",
+     "fill in at small sizes."
+    ],
+    "rival": [
+     "The wavy cuts in the striped sphere give it motion and a little",
+     "character. The heavy geometric wordmark matches the weight of the",
+     "mark, but the greyed 'L' looks inconsistent and the name sits a bit",
+     "tight to an oversized mark."
+    ],
+    "verdict": [
+     "B is the neater, more balanced lockup and A is the more distinctive",
+     "mark, so neither wins clearly. A edges ahead on originality, while B",
+     "is the safer and more generic of the two."
+    ]
+   },
+   "at": "2026-12-18T01:41:13.203Z"
   }
  ],
  "latest": "lose"

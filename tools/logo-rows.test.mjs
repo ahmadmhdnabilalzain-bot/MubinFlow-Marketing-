@@ -12,12 +12,17 @@ import { applyRow, gapReason, lines, markFile, slugOf, standingProblems,
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
-const verdict = (outcome, over = {}) => ({ row: 'amber-bird', logo: 'finch',
-  rounds: [{ kind: 'logo', round: 1, outcome, oursOriginality: 4,
-    rivalOriginality: 5, logo: 'finch', ours: { type: 6, colour: 6,
+const verdict = (outcome, over = {}) => {
+  const r = rounds(outcome, over);
+  return { row: 'amber-bird', logo: 'finch', rounds: [{ ...r, round: 1 },
+    { ...r, round: 2 }] };
+};
+const rounds = (outcome, over) => ({ kind: 'logo', round: 1, outcome,
+  oursOriginality: 4, rivalOriginality: 5, logo: 'finch', ours: { type: 6,
+  colour: 6,
       layout: 6, imagery: 6 }, rivalScores: { type: 6, colour: 6, layout: 6,
       imagery: 6 }, falls: outcome === 'win' ? [] : [{ criterion:
-        'originality', ours: 4, floor: 6 }], ...over }] });
+        'originality', ours: 4, floor: 6 }], ...over });
 const row = () => ({ url: ['https://horizonx.so/logos/', 'amber-bird'],
   ours: ['packages/vector-kit/src/svg.ts'], gap: { reason: ['x'], unit:
     'placeholder-logo-library' } });
@@ -71,7 +76,7 @@ test('planted fault: ours with no gap and a losing verdict fails', () => {
     const r = applyRow(dir, 'logo', row());
     delete r.gap;
     r.ours.push(`${VERDICT_DIRS.logo}/amber-bird.json`);
-    assert.match(standingProblems(dir, r).join(), /not a win/);
+    assert.match(standingProblems(dir, r).join(), /not both wins/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -106,7 +111,7 @@ test('4oa: every mark of the library is drawn in one marks file', () => {
 test('4oa: lines are wrapped short and the slug is the last part', () => {
   for (const l of lines('word '.repeat(60))) assert.ok(l.length <= 70);
   assert.equal(slugOf({ url: 'https://horizonx.so/logos/x' }), 'x');
-  assert.match(gapReason(verdict('lose').rounds[0], 'logo').join(''),
+  assert.match(gapReason(verdict('lose').rounds[1], 'logo').join(''),
     /short on originality/);
 });
 

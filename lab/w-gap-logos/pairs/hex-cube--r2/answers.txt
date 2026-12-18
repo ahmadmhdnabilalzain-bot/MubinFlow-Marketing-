@@ -1,4 +1,0 @@
---- claude-opus-5-5, USD 0.1542108
-```json
-{"A": {"type": 7, "colour": 6, "layout": 7, "imagery": 6, "originality": 3, "reason": "The heavy uppercase geometric wordmark is evenly spaced and well matched to the mark's weight, and the lockup is balanced with good clear space. The cube inside a hexagon is a very common tech motif, though, and the gradient faces will blur at small sizes."}, "B": {"type": 6, "colour": 5, "layout": 6, "imagery": 6, "originality": 3, "reason": "The flat white three-way cut-out in a rounded hexagon is clean and will read well small. However, the light sky blue looks weak beside the near-black wordmark, the large lowercase name overpowers the mark, and the idea is stock placeholder work."}, "verdict": "A is better: its mark and wordmark share one weight and palette, so the lockup feels more finished, although neither logo goes beyond common tech-logo conventions."}
-```

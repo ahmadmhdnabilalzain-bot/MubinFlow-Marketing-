@@ -145,6 +145,224 @@
     ]
    },
    "at": "2026-12-18T01:13:54.363Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "sparkle-ring",
+   "row": "gold-sparkle",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-sparkle"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1573942,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The wide-tracked geometric capitals are evenly weighted and sit well",
+     "under the mark, and the gold gradient goes well with the dark brown.",
+     "The four-point sparkle inside a ring is cleanly drawn and reads at",
+     "small sizes, but it is one of the most common marks in use today."
+    ],
+    "rival": [
+     "The light, widely set capitals look refined but too thin, and they",
+     "crowd the bottom of the oval, so the mark and name nearly touch and",
+     "the name outweighs the mark. The thin yellow lines have little",
+     "contrast on the light grey and will break up at small sizes. The",
+     "hand-drawn asterisk in an oval has some character but is not",
+     "distinctive."
+    ],
+    "verdict": [
+     "A is the better logo: it has a clean, balanced lockup, a cohesive",
+     "palette and holds up at small sizes, though its sparkle mark is",
+     "generic, while B's thin low-contrast lines and cramped mark-to-name",
+     "spacing outweigh its slightly more personal mark."
+    ]
+   },
+   "at": "2026-12-18T01:32:44.431Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "sparkle-ring",
+   "row": "gold-sparkle",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-sparkle"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1557422,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold serif wordmark is confident and well balanced against the",
+     "mark. The warm gold of the mark goes well with the dark brown text,",
+     "and the stacked lockup has clean proportions and good spacing. The",
+     "mark is cleanly made, but the gradient will be hard to reproduce in",
+     "one colour, and a four-point sparkle in a circle is one of the most",
+     "common marks around."
+    ],
+    "rival": [
+     "The light, classical capitals are elegant and evenly spaced, but they",
+     "look lighter than the heavier yellow oval, and the gap between mark",
+     "and name is tight. The pale yellow has low contrast on light grey, and",
+     "the hairline eight-spoke asterisk will break up at small sizes."
+    ],
+    "verdict": [
+     "B is better because its type, contrast and lockup are more resolved",
+     "and it reads more clearly at small sizes, even though A's asterisk is",
+     "slightly less generic."
+    ]
+   },
+   "at": "2026-12-18T01:37:05.995Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "sparkle-ring",
+   "row": "gold-sparkle",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-sparkle"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1915324,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A confident serif in warm near-black sits well under a",
+     "well-proportioned, cleanly finished gold ring. The gradient four-point",
+     "sparkle in a circle is a very common stock motif, though, and the",
+     "gradient may not survive one-colour use."
+    ],
+    "rival": [
+     "The spaced, flared capitals have some classical poise, but the",
+     "wordmark feels heavy against a thin mark. The pale yellow outline and",
+     "hairline asterisk lose contrast on the grey and would break up at",
+     "small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its lockup, type and finish are more resolved",
+     "and it reads better small, though neither mark is distinctive and B's",
+     "sparkle is the more generic of the two."
+    ]
+   },
+   "at": "2026-12-18T01:39:22.455Z"
   }
  ],
  "latest": "lose"

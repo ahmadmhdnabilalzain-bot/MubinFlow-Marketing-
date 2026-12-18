@@ -156,6 +156,245 @@
     ]
    },
    "at": "2026-12-18T01:13:58.137Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "pixel-tree",
+   "row": "green-sapling",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-sapling"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1875558,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy horizontal lockup: the bold geometric 'Name Sake' balances the",
+     "mark's weight, and the two-tone greens with a brown trunk work well",
+     "together. The pixel-grid tree is clean and reads small, but it is a",
+     "very common idea, and the thin trunk looks a little underbuilt next to",
+     "the dense crown."
+    ],
+    "rival": [
+     "The angular, faceted leaves make a lively, fairly distinctive tree,",
+     "but the tiny scattered fragments will break up at small sizes. The",
+     "heavy stacked 'Logo ipsum' sits tight under the stem with almost no",
+     "breathing room, so the lockup feels top-heavy and crowded."
+    ],
+    "verdict": [
+     "B is better: its lockup is balanced and well spaced and its palette is",
+     "coherent, while A has a slightly more original mark but crowded",
+     "spacing and fragments that won't hold at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:32:40.644Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "pixel-tree",
+   "row": "green-sapling",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-sapling"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1866078,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, tightly stacked grotesque is confident and balances well",
+     "against the mark. The pixel-grid tree is clean but generic, the brown",
+     "trunk sits apart from the crown, and the small two-pixel twigs will",
+     "clog at small sizes."
+    ],
+    "rival": [
+     "The leaf-and-shard tree has more movement and a finer craft, with the",
+     "stem running down into the lettering. But the tiny scattered fragments",
+     "will break up when small, the mark crowds the tight two-line name, and",
+     "the single flat green is plain."
+    ],
+    "verdict": [
+     "A is slightly better because its lockup is more balanced and holds",
+     "together more surely, though B's mark is the more interesting drawing;",
+     "neither goes much beyond the common tree-as-growth idea."
+    ]
+   },
+   "at": "2026-12-18T01:37:01.830Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "pixel-tree",
+   "row": "green-sapling",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-sapling"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19518039999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy all-caps grotesque is confident and sits well beside the",
+     "mark in a balanced horizontal lockup. The pixel-grid canopy looks like",
+     "clip art, the rounded brown trunk doesn't match the square leaves, and",
+     "three greens plus brown is a looser palette."
+    ],
+    "rival": [
+     "The angular leaf fragments are crisp and have some movement, and the",
+     "single green against near-black is restrained. The stacked geometric",
+     "sans is tidy but generic, and the gap between the stem and the",
+     "wordmark makes the vertical lockup feel tall and a little loose."
+    ],
+    "verdict": [
+     "A is slightly better: its mark is more consistent in craft and its",
+     "palette more disciplined, but neither goes far beyond a familiar tree",
+     "mark."
+    ]
+   },
+   "at": "2026-12-18T01:39:24.672Z"
   }
  ],
  "latest": "lose"

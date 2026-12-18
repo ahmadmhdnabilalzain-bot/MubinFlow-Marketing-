@@ -33,24 +33,6 @@ const knotRing: MarketingMark = { id: "knot-ring", name: "Knot ring",
     + ` rx="8" fill="${c[0]!}" fill-opacity=".72"/></g>`)
     + circle(50, 22, 3.2, c[1]!)) };
 
-const dandelion: MarketingMark = { id: "dandelion", name: "Dandelion",
-  family: "radial", motion: "pop", rows: ["pink-burst"],
-  about: "Rays of dots spread from a centre like a seed head.",
-  roles: ["dots", "core"], colours: ["#ff5fa2", "#ffd0e2"],
-  size: [100, 100], draw: (c) => {
-    const rays = spin(14, 50, 50, () => [[17, 4.2], [26, 3.4], [34, 2.6],
-      [41, 1.8]].map(([r, s]) => circle(50, 50 - r!, s!, c[0]!)).join(""));
-    return rays + circle(50, 50, 8, c[1]!);
-  } };
-
-const ringCore: MarketingMark = { id: "ring-core", name: "Ring core",
-  family: "radial", motion: "pop", rows: ["orange-core"],
-  about: "Concentric rings close around a bright core.",
-  roles: ["rings", "core"], colours: ["#ff8a1f", "#ffd24a"],
-  size: [100, 100], draw: (c) => [45, 35, 25].map((r, i) => part(i,
-    ring(50, 50, r, 5.4, c[0]!, `stroke-opacity="${[0.45, 0.7, 1][i]}"`)))
-    .join("") + part(3, circle(50, 50, 11, c[1]!)) };
-
 const molecule: MarketingMark = { id: "molecule", name: "Molecule",
   family: "radial", motion: "pop", rows: ["lime-molecule"],
   about: "Six arms end in dots round a centre, bright and scientific.",
@@ -76,16 +58,6 @@ const irisSix: MarketingMark = { id: "iris-six", name: "Iris six",
     path("M-2-45Q30-44 41-20L10-6Q8-26-2-45Z", k % 2 ? c[1]! : c[0]!))) };
 
 const BURST = [44, 30, 46, 28, 40, 32, 47, 29, 42, 31, 45];
-const starburst: MarketingMark = { id: "starburst", name: "Starburst",
-  family: "radial", motion: "pop", rows: ["lime-starburst"],
-  about: "A splashy star with uneven points, punchy and loud.",
-  roles: ["star"], colours: ["#b6f01f"], size: [100, 100], draw: (c) => {
-    const pts: P[] = BURST.flatMap((r, i) => [
-      polar(50, 50, r, -90 + i * (360 / 11)),
-      polar(50, 50, r * 0.52, -90 + (i + 0.5) * (360 / 11))]);
-    return part(0, poly(pts, c[0]!));
-  } };
-
 const northStar: MarketingMark = { id: "north-star", name: "North star",
   family: "radial", motion: "turn", rows: ["teal-star"],
   about: "A four-point star with sharp tips and a small glint.",
@@ -134,22 +106,6 @@ const viewBrackets: MarketingMark = { id: "view-brackets",
   roles: ["bracket"], colours: ["#a3e635"], size: [100, 100],
   draw: (c) => spin(4, 50, 50, () => T(14, 14, corner(c[0]!, 11, 26))) };
 
-const viewCircle: MarketingMark = { id: "view-circle", name: "View circle",
-  family: "radial", motion: "turn", rows: ["violet-frame"],
-  about: "Four thin corners frame an empty circle.",
-  roles: ["corner", "circle"], colours: ["#7c3aed", "#c4b5fd"],
-  size: [100, 100], draw: (c) => spin(4, 50, 50, () => T(12, 12,
-    corner(c[0]!, 6, 20))) + ring(50, 50, 17, 5, c[1]!) };
-
-const ringedPlanet: MarketingMark = { id: "ringed-planet",
-  name: "Ringed planet", family: "radial", motion: "turn",
-  rows: ["ringed-planet"], about: "A red planet circled by a pink ring.",
-  roles: ["planet", "ring"], colours: ["#e11d48", "#fb9ec2"],
-  size: [100, 100], draw: (c) => `<g transform="rotate(-20 50 50)">`
-    + stroke("M6 50A44 13 0 0 1 94 50", c[1]!, 5) + circle(50, 50, 25, c[0]!)
-    + stroke("M6 50A44 13 0 0 0 94 50", c[1]!, 5) + "</g>" };
-
 export const RADIAL: MarketingMark[] = [petalQuad, leafTurn, knotRing,
-  dandelion, ringCore, molecule, frostSix, irisSix, starburst, northStar,
-  compassStar, asteriskHand, flashCross, viewBrackets, viewCircle,
-  ringedPlanet];
+  molecule, frostSix, irisSix, northStar,
+  compassStar, asteriskHand, flashCross, viewBrackets];

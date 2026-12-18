@@ -169,6 +169,229 @@
     ]
    },
    "at": "2026-12-18T01:13:43.402Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "finch",
+   "row": "amber-bird",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/amber-bird"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19341239999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The high-contrast didone wordmark is set with tidy spacing, and its",
+     "weight matches the warm, friendly bird. The overlapping translucent",
+     "wings are pleasant, but the cute round-headed bird is a very familiar",
+     "placeholder look, and the soft overlaps will blur at small sizes."
+    ],
+    "rival": [
+     "The bird is built from stacked rounded bars in yellow tints, a",
+     "geometric construction that is more ownable than a drawn bird. The",
+     "pale lower bars lose contrast on grey and may drop out at small sizes.",
+     "The soft heavy serif suits the mark, though the mark sits a little",
+     "high against the name."
+    ],
+    "verdict": [
+     "B is slightly stronger: its constructed, modular bird goes further",
+     "beyond the stock look than A's cute mascot bird, even though A's",
+     "lockup is a little cleaner and better balanced."
+    ]
+   },
+   "at": "2026-12-18T01:32:33.698Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "finch",
+   "row": "amber-bird",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/amber-bird"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1877078,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-weighted serif wordmark sits comfortably beside a",
+     "friendly bird built from overlapping translucent shapes, with good",
+     "spacing and a warm, harmonious orange-yellow palette. The",
+     "overlapping-shape bird is competent and reads at small sizes, but it",
+     "is a familiar stock-logo trope and the beak and eye detail look",
+     "generic."
+    ],
+    "rival": [
+     "The heavy serif wordmark has presence, but the 'L' drops to a",
+     "washed-out grey that breaks the name, and the yellows in the mark",
+     "don't hold together cleanly. The geometric stacked-bird mark is more",
+     "unusual, but its pale lower forms weaken the silhouette and it would",
+     "blur at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: the lockup is more balanced, the colour is more",
+     "coherent and the mark reads more cleanly, though B's mark is the more",
+     "distinctive idea."
+    ]
+   },
+   "at": "2026-12-18T01:36:51.697Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "finch",
+   "row": "amber-bird",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/amber-bird"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1934964,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A well-weighted dark serif with even spacing sits in balance with a",
+     "friendly bird mark, and the warm orange-to-yellow palette holds",
+     "together. The mark is clean, but a rounded bird with overlapping",
+     "see-through wings is a familiar idea, and the overlaps may blur at",
+     "small sizes."
+    ],
+    "rival": [
+     "Building the bird from stacked yellow bars is a more distinctive idea,",
+     "but the pale, see-through tints look washed out and the edges read",
+     "less crisply. The heavy, tightly set serif crowds the mark, which sits",
+     "large and slightly high against the name."
+    ],
+    "verdict": [
+     "A is the better logo because its type, colour and lockup are more",
+     "resolved and more polished; B has the more original mark but is less",
+     "finished."
+    ]
+   },
+   "at": "2026-12-18T01:39:15.821Z"
   }
  ],
  "latest": "lose"

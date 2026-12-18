@@ -136,6 +136,222 @@
     ]
    },
    "at": "2026-12-18T01:15:01.033Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "sprout-ribs",
+   "row": "sprout-tile",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/sprout-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1866758,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A bold, tightly spaced wordmark in deep green pairs well with the",
+     "leaf, and the mark-to-name proportion and spacing are well balanced.",
+     "The gradient leaf is cleanly drawn, but its fine veins will fill in at",
+     "small sizes and the leaf motif is very common."
+    ],
+    "rival": [
+     "The geometric sans wordmark is clean and well weighted, but the",
+     "light-grey 'L' breaks the name and it sits loosely beside the mark.",
+     "The flat green tile with thin white lines is legible but stiff and",
+     "lacks finish, and it would muddy at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its lettering, palette and lockup are more",
+     "coherent and better crafted, though neither mark is especially",
+     "original."
+    ]
+   },
+   "at": "2026-12-18T01:33:43.017Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "sprout-ribs",
+   "row": "sprout-tile",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/sprout-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1543388,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, high-contrast serif in deep green is well spaced and sits in",
+     "good balance with the leaf, which is cleanly drawn with a pleasant",
+     "two-tone split. But a tilted leaf with vein strokes is one of the most",
+     "common marks there is, and the thin white veins will fill in at small",
+     "sizes."
+    ],
+    "rival": [
+     "The geometric sans is clean and evenly spaced but generic. The square",
+     "mark with white branching lines is a bit more unusual than a plain",
+     "leaf, but its notched silhouette and uneven inner strokes look rough,",
+     "and the flat green next to black text feels heavy. The mark is also",
+     "slightly too large for the word."
+    ],
+    "verdict": [
+     "A is the better logo because its type pairing, colour and drawing are",
+     "more polished and balanced, even though B's mark is a little less",
+     "expected."
+    ]
+   },
+   "at": "2026-12-18T01:38:10.208Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "sprout-ribs",
+   "row": "sprout-tile",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/sprout-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1436614,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy, well-spaced serif in deep green sits comfortably beside the",
+     "leaf, and the two-tone green palette holds together. The leaf with",
+     "fanned veins is cleanly drawn, but it's a stock nature symbol, and the",
+     "thin white veins will fill in at small sizes."
+    ],
+    "rival": [
+     "The geometric sans wordmark is clean, but it's set large and loose, so",
+     "it outweighs the mark. The squared mark with its white branching",
+     "cut-outs is a little less expected than a leaf, but the thin lines,",
+     "the uneven cut-outs and the clash between the square shape and the",
+     "line drawing make it read as rough, and it would break down small."
+    ],
+    "verdict": [
+     "A is better: its lockup is more balanced, its serif type has more",
+     "character and its mark is more cleanly crafted, though B's mark is",
+     "slightly less clichéd."
+    ]
+   },
+   "at": "2026-12-18T01:40:33.307Z"
   }
  ],
  "latest": "lose"

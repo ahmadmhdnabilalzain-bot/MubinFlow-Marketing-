@@ -149,6 +149,236 @@
     ]
    },
    "at": "2026-12-18T01:15:51.247Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arrow-down",
+   "row": "violet-arrowhead",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-arrowhead"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19223239999999997,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-weighted sans with even spacing sits in good balance",
+     "with the mark. The violet gradient and dark navy pair calmly. The",
+     "rounded triangle is cleanly made and holds up small, but it is a very",
+     "common shape and gives the brand nothing it could own."
+    ],
+    "rival": [
+     "The bowed, hollow triangle has more character than a stock shape, but",
+     "its thin lower point will break up at small sizes. The wordmark's 'Lo'",
+     "fades to grey while the rest is black, which reads like a rendering",
+     "fault rather than a deliberate choice, and the heavy name crowds the",
+     "mark."
+    ],
+    "verdict": [
+     "B is the better logo because it is consistent, balanced and legible,",
+     "while A's patchy wordmark colour and fragile mark outweigh its",
+     "slightly more original shape; neither has a distinctive idea."
+    ]
+   },
+   "at": "2026-12-18T01:34:34.064Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arrow-down",
+   "row": "violet-arrowhead",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-arrowhead"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.180447,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is clean and well balanced: the navy semibold name is",
+     "evenly spaced, the mark is the right size for the name and there is",
+     "good space around both. The mark is a stock rounded triangle with a",
+     "gradient, though, and could belong to any tech brand."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is tightly set and matches the mark's",
+     "weight. The hollow triangle has an inner counter, a gradient tail and",
+     "soft, slightly blurred edges, so it is livelier than a stock shape but",
+     "less crisp, and the gradient will get muddy at small sizes."
+    ],
+    "verdict": [
+     "B is the tidier, more professional lockup, but A is the stronger logo",
+     "overall because its mark has a character of its own, while B is",
+     "competent and generic."
+    ]
+   },
+   "at": "2026-12-18T01:38:57.747Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arrow-down",
+   "row": "violet-arrowhead",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-arrowhead"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.179479,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is clean and well balanced: a bold sans in dark navy with",
+     "even spacing and a sensible ratio of mark to name. The rounded",
+     "triangle is crisp and reads well small, but it is a stock shape with a",
+     "stock violet gradient and nothing you could own."
+    ],
+    "rival": [
+     "The mark is a soft, curved triangle with a gradient that fades toward",
+     "the bottom, which gives it more character than a plain shape, but that",
+     "fade will go muddy at small sizes. The grey-to-black gradient on 'Lo'",
+     "fights the purple, and the mark sits cramped against the large,",
+     "tightly set wordmark."
+    ],
+    "verdict": [
+     "B is the better lockup because it is cleaner, more legible and better",
+     "proportioned, though A's mark has more personality; neither is more",
+     "than template-grade work."
+    ]
+   },
+   "at": "2026-12-18T01:41:13.548Z"
   }
  ],
  "latest": "lose"

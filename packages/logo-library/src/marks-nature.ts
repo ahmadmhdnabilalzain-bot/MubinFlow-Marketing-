@@ -98,16 +98,6 @@ const arrowPair: MarketingMark = { id: "arrow-pair", name: "Arrow pair",
     + part(1, poly([[92, 58], [44, 58], [44, 44], [8, 68], [44, 92],
       [44, 78], [92, 78]] as P[], c[1]!, 'stroke-linejoin="round"')) };
 
-const linkLoop: MarketingMark = { id: "link-loop", name: "Link loop",
-  family: "stroke", motion: "draw", rows: ["green-link"],
-  about: "Two looping links hold each other, refined and connected.",
-  roles: ["link", "link2"], colours: ["#15803d", "#4ade80"],
-  size: [100, 100], draw: (c) => `<g transform="rotate(-38 50 50)">`
-    + `<rect x="6" y="34" width="56" height="30" rx="15" fill="none" `
-    + `stroke="${c[0]!}" stroke-width="9"/>`
-    + `<rect x="36" y="34" width="56" height="30" rx="15" fill="none" `
-    + `stroke="${c[1]!}" stroke-width="9" stroke-opacity=".95"/></g>` };
-
 const scriptLetter: MarketingMark = { id: "script-letter",
   name: "Script letter", family: "type", motion: "pop",
   rows: ["script-accent"], about: "A script initial in a rounded outline.",
@@ -121,28 +111,5 @@ const scriptLetter: MarketingMark = { id: "script-letter",
       + `<path transform="translate(${x} 70)" d="${r.d}" fill="${c[1]!}"/>`;
   } };
 
-const swash: MarketingMark = { id: "swash", name: "Swash",
-  family: "type", motion: "draw", rows: ["copper-script"],
-  about: "A flowing swash under a script name, warm and personal.",
-  roles: ["swash"], colours: ["#b4683a"], size: [100, 34],
-  draw: (c) => stroke("M4 24C26 4 40 30 58 14C70 4 84 12 96 8", c[0]!, 3.4)
-    + stroke("M20 28C44 22 70 24 92 20", c[0]!, 1.6) };
-
-const ornament: MarketingMark = { id: "ornament", name: "Ornament",
-  family: "type", motion: "pop", rows: ["red-blackletter"],
-  about: "A small four-diamond ornament for a traditional name.",
-  roles: ["diamond"], colours: ["#b91c1c"], size: [100, 100],
-  draw: (c) => [[50, 24], [76, 50], [50, 76], [24, 50]].map(([x, y], i) =>
-    part(i, poly([[x!, y! - 17], [x! + 12, y!], [x!, y! + 17],
-      [x! - 12, y!]], c[0]!))).join("") + ring(50, 50, 6, 3, c[0]!) };
-
-const flourish: MarketingMark = { id: "flourish", name: "Flourish",
-  family: "type", motion: "draw", rows: ["olive-flourish"],
-  about: "A calligraphic swirl, classic and crafted.",
-  roles: ["swirl"], colours: ["#6b7a1f"], size: [100, 100],
-  draw: (c) => stroke("M24 90C6 52 34 10 64 20C84 28 80 52 62 54C48 56 42 "
-    + "42 54 36", c[0]!, 7) + stroke("M30 86C52 80 74 84 92 74", c[0]!, 3) };
-
 export const NATURE: MarketingMark[] = [finch, pixelTree, facetFox,
-  tulipDisc, chalice, quill, columnBrackets, arrowPair, linkLoop,
-  scriptLetter, swash, ornament, flourish];
+  tulipDisc, chalice, quill, columnBrackets, arrowPair, scriptLetter];

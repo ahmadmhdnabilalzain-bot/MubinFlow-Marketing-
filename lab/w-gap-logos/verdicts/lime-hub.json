@@ -138,7 +138,211 @@
     ]
    },
    "at": "2026-12-18T01:15:26.998Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "hub-square",
+   "row": "lime-hub",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-hub"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.15471079999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The clean bold wordmark in dark green sits well beside the mark, with",
+     "good spacing and balanced proportions. The gradient diamond inside",
+     "broken orbit arcs has crisp edges, but the thin arcs and dot terminals",
+     "will weaken at small sizes, and the 'target/orbit' idea is common."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is solid, but the grey 'Lo' against black",
+     "'goipsum' looks arbitrary and splits the name. The lime notched square",
+     "has soft, slightly blurred edges and sits tight against the name, so",
+     "it looks rough and generic."
+    ],
+    "verdict": [
+     "B is better: its colours are consistent, its edges are clean and its",
+     "lockup is balanced, while A has a confusing two-tone wordmark and a",
+     "soft, crowded mark. Neither goes far past stock-logo territory."
+    ]
+   },
+   "at": "2026-12-18T01:34:13.852Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "hub-square",
+   "row": "lime-hub",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-hub"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19227239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded bold sans in deep green is clean and evenly spaced, and",
+     "the lockup is well balanced with generous space between the mark and",
+     "the name. The diamond-in-orbit mark is crisp and coherent, but the",
+     "gradient plus broken-ring-with-dots is a stock tech motif, and the",
+     "thin arcs may fade at small sizes."
+    ],
+    "rival": [
+     "The heavy geometric sans is set tight and confident, but the",
+     "grey-to-black split between 'Lo' and 'goipsum' looks arbitrary and",
+     "weakens the word. The lime mark is chunky, looks soft or blurred at",
+     "the edges, and sits slightly too large and close to the name, so it",
+     "will clog when small."
+    ],
+    "verdict": [
+     "B is better: it is the cleaner, better-proportioned and more",
+     "consistently crafted lockup, though neither mark gets far past common",
+     "startup conventions."
+    ]
+   },
+   "at": "2026-12-18T01:38:33.712Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "hub-square",
+   "row": "lime-hub",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-hub"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1871158,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Bold geometric sans in a deep green-black sits well beside the mark,",
+     "with balanced weight and a comfortable gap; the green-to-lime palette",
+     "is coherent. The arc-and-dot orbit around a soft diamond is cleanly",
+     "drawn but thin, so it may break up at small sizes, and it is a common",
+     "'connected nodes' trope."
+    ],
+    "rival": [
+     "Heavy, tightly set black wordmark with solid presence, though the mark",
+     "looks oversized next to it and the gap is cramped. The pale lime",
+     "square with clipped corner tabs is low in contrast, looks rough in",
+     "finish and reads as generic placeholder geometry."
+    ],
+    "verdict": [
+     "A is better: its type, palette and mark work together as one",
+     "considered system, while B's faint, generic mark and tight lockup feel",
+     "unfinished."
+    ]
+   },
+   "at": "2026-12-18T01:40:51.088Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

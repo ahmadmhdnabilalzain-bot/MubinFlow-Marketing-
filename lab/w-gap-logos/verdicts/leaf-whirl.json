@@ -151,6 +151,245 @@
     ]
    },
    "at": "2026-12-18T01:14:40.805Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "leaf-turn",
+   "row": "leaf-whirl",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/leaf-whirl"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19306440000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold rounded sans in dark green sits solidly under a",
+     "well-proportioned four-leaf mark, with good spacing and a calm",
+     "two-green palette. The leaves are a stock motif, and their hairline",
+     "veins will vanish when the logo is small."
+    ],
+    "rival": [
+     "The pinwheel of curled blades is well drawn and has movement, though",
+     "its soft gradient feels slightly dated and the thin gaps between",
+     "blades will close up at small sizes. The light geometric wordmark is",
+     "cleanly spaced, but it runs wider than the mark and is close in weight",
+     "to many stock sans faces, so the lockup is competent rather than",
+     "distinctive."
+    ],
+    "verdict": [
+     "A is slightly better: its mark has more movement and its shapes are",
+     "better crafted, though both are generic leaf logos that rarely go",
+     "beyond the familiar."
+    ]
+   },
+   "at": "2026-12-18T01:33:24.574Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "leaf-turn",
+   "row": "leaf-whirl",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/leaf-whirl"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18699580000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold rounded geometric wordmark matches the leaf mark's weight",
+     "well, and the lockup is balanced with generous space. The four-leaf",
+     "mark has clean shapes, but its thin midrib lines will fill in at small",
+     "sizes, and the leaf-cross idea is generic."
+    ],
+    "rival": [
+     "The swirl of leaf blades is cleanly drawn and holds up at small sizes,",
+     "but it is a familiar pinwheel mark. The light-weight geometric",
+     "wordmark looks thin and wide next to the heavy mark, and a single",
+     "mid-green with near-black type is safe."
+    ],
+    "verdict": [
+     "B is slightly better because its heavier wordmark and the space around",
+     "the lockup give a more balanced, confident pairing, though neither",
+     "mark goes far beyond stock leaf imagery."
+    ]
+   },
+   "at": "2026-12-18T01:37:47.627Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "leaf-turn",
+   "row": "leaf-whirl",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/leaf-whirl"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1942124,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy geometric sans in deep green sits evenly under a four-leaf",
+     "mark, and the mark and name are well proportioned with plenty of",
+     "space. The leaves are a stock motif, though, and the thin vein lines",
+     "are uneven and will drop out at small sizes."
+    ],
+    "rival": [
+     "The six-blade leaf swirl is drawn cleanly with consistent curves and",
+     "holds up small, but it is a familiar placeholder form. Its heavy mark",
+     "overpowers the light, wide wordmark and sits too close above it."
+    ],
+    "verdict": [
+     "A is narrowly better because its lockup is more balanced and the name",
+     "carries the right weight, even though B's mark is the more polished",
+     "drawing."
+    ]
+   },
+   "at": "2026-12-18T01:40:08.281Z"
   }
  ],
  "latest": "lose"

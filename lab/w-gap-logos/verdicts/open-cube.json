@@ -136,7 +136,212 @@
     ]
    },
    "at": "2026-12-18T01:14:07.502Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "open-cube",
+   "row": "open-cube",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/open-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1944758,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark in navy holds its own beside the mark,",
+     "with good spacing and a well-judged ratio of mark to name. The",
+     "two-blue palette is coherent. The dashed cube with arrows is cleanly",
+     "drawn, but its many small pieces will clog when small, and it is a",
+     "very common template idea."
+    ],
+    "rival": [
+     "The light geometric wordmark is clean, but it is too heavy for the",
+     "mark beside it, and the grey 'Lo' fading into black looks like a",
+     "rendering fault rather than a deliberate choice. The mark is part",
+     "hidden, but what shows is a thin, broken hexagon that sits weakly",
+     "beside the large name and would break up at small sizes."
+    ],
+    "verdict": [
+     "B is better because its lockup is balanced, its palette is controlled",
+     "and its type has a clear weight. Neither logo is original, and A's",
+     "split-colour lettering and faint mark make it look unfinished."
+    ]
+   },
+   "at": "2026-12-18T01:32:56.339Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "open-cube",
+   "row": "open-cube",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/open-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19162440000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Widely spaced navy capitals sit evenly against a cube built from",
+     "arrows, and the two blues work well together. The mark is clean but",
+     "busy: its many arrowheads and small triangles will clog at favicon",
+     "size, and arrow-cube marks are common."
+    ],
+    "rival": [
+     "A large, generic geometric sans with an unexplained grey 'Lo'",
+     "dominates a small, broken hexagon mark. The mark's pale, scattered",
+     "pieces will break up at small sizes and lose weight next to the heavy",
+     "black name."
+    ],
+    "verdict": [
+     "B is clearly better: its mark and name are balanced, its palette works",
+     "together and its lettering is considered, whereas A is a stock",
+     "placeholder lockup with an unbalanced split between mark and name."
+    ]
+   },
+   "at": "2026-12-18T01:37:14.490Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "open-cube",
+   "row": "open-cube",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/open-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.181587,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The widely tracked capitals in deep navy sit evenly beside the mark,",
+     "and the two-blue palette with a navy name hangs together well. The",
+     "dashed cube of arrows is neatly built but busy, so its small gaps and",
+     "outer triangles may break up at small sizes; the cube-of-arrows idea",
+     "is a familiar one."
+    ],
+    "rival": [
+     "The lowercase geometric sans is clean, but the grey 'Lo' against black",
+     "'goipsum' looks like a fading error rather than a choice. The thin",
+     "blue hexagon-chevron mark is small next to the heavy wordmark, its",
+     "pale segments wash out, and the blue fits poorly with the grey and",
+     "black."
+    ],
+    "verdict": [
+     "B is the stronger logo because its palette, weights and mark-to-name",
+     "proportion feel deliberate and balanced, while A's two-tone wordmark",
+     "and pale, undersized mark look unresolved."
+    ]
+   },
+   "at": "2026-12-18T01:39:36.425Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

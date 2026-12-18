@@ -1,6 +1,0 @@
---- claude-opus-5-5, USD 0.19463239999999998
-```json
-{"A": {"type": 6, "colour": 6, "layout": 6, "imagery": 5, "originality": 3, "reason": "The heavy, widely spaced capitals are clean and sit evenly under a centred mark, and the pink-to-crimson palette is consistent. But an infinity sign in a ring is one of the most common marks there is, and the thin gradient ring will fade at small sizes."},
- "B": {"type": 7, "colour": 6, "layout": 6, "imagery": 5, "originality": 5, "reason": "The serif wordmark has elegant contrast and good spacing, and the script-L mark echoes the name. The red monoline strokes are thin and crowd the first letter, so the mark will break up when shown small."},
- "verdict": "B is slightly better: its custom script-L mark and refined serif type give it more character than A's generic infinity-in-a-circle, though both marks are fragile at small sizes."}
-```

@@ -141,7 +141,212 @@
     ]
    },
    "at": "2026-12-18T01:15:31.070Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "frost-six",
+   "row": "mint-snowflake",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/mint-snowflake"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18712440000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A wide-tracked, bold geometric sans in near-black sits in a calm,",
+     "centred stack, and the mint snowflake is tidy and symmetrical. But the",
+     "thin strokes and tiny dots at the tips will break up at small sizes, a",
+     "snowflake is a stock motif, and the pale mint against the heavy",
+     "wordmark feels a little weak."
+    ],
+    "rival": [
+     "The heavy grotesk wordmark has a strong presence but is set untracked",
+     "and generic, and the soft green asterisk-flower is a very common",
+     "placeholder shape. It is large and blurry-edged next to the wordmark,",
+     "so the mark and name don't sit comfortably together."
+    ],
+    "verdict": [
+     "A is better: its tracked wordmark and centred, well-balanced lockup",
+     "look more deliberately crafted, although neither mark goes much beyond",
+     "stock shapes."
+    ]
+   },
+   "at": "2026-12-18T01:34:10.956Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "frost-six",
+   "row": "mint-snowflake",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/mint-snowflake"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1873404,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The widely tracked caps sit calmly under a centred snowflake, giving a",
+     "balanced stacked lockup with good space, and the dark green name pairs",
+     "well with the mint mark. The fine branches and dot terminals will fill",
+     "in or vanish at small sizes, and a snowflake is a common motif."
+    ],
+    "rival": [
+     "The heavy, tightly kerned grotesque wordmark is solid, but the pale",
+     "green asterisk-like mark feels faint beside it and loses presence at",
+     "small sizes. The side-by-side lockup is conventional, and the",
+     "soft-petal mark is a stock placeholder shape."
+    ],
+    "verdict": [
+     "B is the stronger logo: its stacked lockup is better balanced and its",
+     "palette more coherent, though both marks are generic placeholders, and",
+     "B's fine detail is weak at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:38:35.426Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "frost-six",
+   "row": "mint-snowflake",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/mint-snowflake"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1547988,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 2,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The name is cleanly spaced and well tracked in a bold sans, and the",
+     "stacked lockup is calm with good space around it. But the thin-line",
+     "snowflake looks weak next to the heavy lettering, its fine branches",
+     "and dots would break up at small sizes, and the mint is low in",
+     "contrast on the grey."
+    ],
+    "rival": [
+     "The bold geometric wordmark is tightly set and solid, and the",
+     "horizontal lockup is balanced, with the mark at a sensible size",
+     "against the name. The soft green asterisk reads clearly at small sizes",
+     "but looks faint beside the near-black name, and both the mark and the",
+     "type are stock placeholder choices."
+    ],
+    "verdict": [
+     "A is slightly better: its stacked lockup and palette feel more",
+     "considered and a little more specific to the brand, though both are",
+     "competent but generic, and A's thin mark would need heavier strokes to",
+     "hold up at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:40:55.341Z"
   }
  ],
- "latest": "win"
+ "latest": "lose"
 }

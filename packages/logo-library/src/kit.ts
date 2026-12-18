@@ -59,3 +59,39 @@ export function grad(id: string, a: string, b: string, x2 = 1, y2 = 1):
 export const leafD = (len: number, w: number): string =>
   `M0 0C${n(w)} ${n(-len * 0.25)} ${n(w)} ${n(-len * 0.75)} 0 ${n(-len)}`
   + `C${n(-w)} ${n(-len * 0.75)} ${n(-w)} ${n(-len * 0.25)} 0 0Z`;
+
+/** A point of a Catmull-Rom spline through `pts` (t in 0..1). */
+function spline(pts: P[], t: number): P {
+  const n = pts.length - 1, f = Math.min(n - 1e-9, t * n);
+  const i = Math.floor(f), u = f - i;
+  const p = (k: number) => pts[Math.max(0, Math.min(n, k))]!;
+  const [p0, p1, p2, p3] = [p(i - 1), p(i), p(i + 1), p(i + 2)];
+  const c = (a: number, b: number, c2: number, d: number) => 0.5 * (2 * b
+    + (-a + c2) * u + (2 * a - 5 * b + 4 * c2 - d) * u * u + (-a + 3 * b
+    - 3 * c2 + d) * u * u * u);
+  return [c(p0[0], p1[0], p2[0], p3[0]), c(p0[1], p1[1], p2[1], p3[1])];
+}
+
+/** A brush stroke: a smooth line through `pts` as a filled shape whose
+ * width follows `w(t)` (0..1 along the line): thin ends, a full belly. */
+export function brush(pts: P[], w: (t: number) => number, fill: string,
+  extra = "", steps = 60): string {
+  const mid: P[] = [];
+  for (let i = 0; i <= steps; i++) mid.push(spline(pts, i / steps));
+  const left: P[] = [], right: P[] = [];
+  mid.forEach((p, i) => {
+    const a = mid[Math.max(0, i - 1)]!, b = mid[Math.min(steps, i + 1)]!;
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
+    const h = w(i / steps) / 2;
+    left.push([p[0] + nx * h, p[1] + ny * h]);
+    right.push([p[0] - nx * h, p[1] - ny * h]);
+  });
+  return path(`M${[...left, ...right.reverse()].map(pt).join("L")}Z`, fill,
+    extra);
+}
+
+/** A width profile: thin at both ends, fullest at `at`, `max` wide. */
+export const belly = (max: number, at = 0.5, min = 0.6) => (t: number):
+  number => min + (max - min) * Math.sin(Math.PI * (t < at ? t / at / 2
+  : 0.5 + (t - at) / (1 - at) / 2)) ** 1.4;

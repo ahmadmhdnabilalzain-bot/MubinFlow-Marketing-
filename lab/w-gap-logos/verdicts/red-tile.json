@@ -153,6 +153,252 @@
     ]
    },
    "at": "2026-12-18T01:14:58.180Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stripe-tile",
+   "row": "red-tile",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18749580000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, heavy geometric sans in near-black sits well beside the mark:",
+     "weights match and the spacing is even, though the lettering is",
+     "generic. The red rounded tile with diagonal stripes is tidy and holds",
+     "up small, but the gradient adds little, and striped app-icon tiles are",
+     "very common."
+    ],
+    "rival": [
+     "The monospaced lowercase name stacked under a large flat red square",
+     "has some character, but the wordmark looks narrow and light next to",
+     "the big mark, and the two-line stack sits loose. The folded-ribbon",
+     "cutout is crisp, flat and holds up small, and it is less stock than a",
+     "striped tile, though it is still a familiar angular red square."
+    ],
+    "verdict": [
+     "The two come out about level. A has the tighter, more balanced lockup,",
+     "while B takes more risk with its mark and type, so B edges ahead on",
+     "originality but loses on proportion and polish."
+    ]
+   },
+   "at": "2026-12-18T01:33:41.544Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stripe-tile",
+   "row": "red-tile",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19491239999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The horizontal lockup is tidy and well proportioned, and the heavy",
+     "capitals read clearly. The red gradient feels dated and goes soft at",
+     "small sizes, and diagonal stripes in a rounded square are a stock",
+     "app-icon idea with uneven stripe ends."
+    ],
+    "rival": [
+     "The stacked monospace name has some character and its black weight",
+     "holds up next to the flat red square, but the fixed-width spacing",
+     "leaves gaps and 'Logo' sits shorter than 'ipsum'. The white folded",
+     "form inside the mark looks unresolved, with an awkward notch and",
+     "uneven gaps, so it gets muddy at small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: its flat colour and stacked monospace name give",
+     "it more of its own identity, while B is more polished in composition",
+     "but generic in both mark and colour."
+    ]
+   },
+   "at": "2026-12-18T01:38:04.096Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stripe-tile",
+   "row": "red-tile",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18262699999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The horizontal lockup is well balanced, and the heavy caps sit at a",
+     "good height against the mark. The mark itself is a generic rounded",
+     "tile with diagonal stripes, and its soft gradient blurs the edges and",
+     "will look muddy at small sizes."
+    ],
+    "rival": [
+     "The red square carries a crisp, flat folded-ribbon shape that reads",
+     "well small. The stacked lowercase monospace name gives it character,",
+     "but the fixed-width spacing leaves uneven gaps, and the pure red with",
+     "black is strong but plain."
+    ],
+    "verdict": [
+     "A is the better logo because its mark has a recognisable shape of its",
+     "own and clean flat craft, while B is tidy but generic, with stripes",
+     "and a gradient seen on countless app icons."
+    ]
+   },
+   "at": "2026-12-18T01:40:25.579Z"
   }
  ],
  "latest": "lose"

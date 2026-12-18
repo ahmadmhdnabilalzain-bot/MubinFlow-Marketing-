@@ -154,6 +154,215 @@
     ]
    },
    "at": "2026-12-18T01:14:00.298Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "notch-block",
+   "row": "lime-notch",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-notch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19147580000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans in dark olive is well spaced, and it balances",
+     "the mark's height and weight with clean, even clear space. The",
+     "lime-gradient square with an arrow notch is crisp and reads well",
+     "small, but it is a very common startup form and typeface."
+    ],
+    "rival": [
+     "The bold geometric wordmark is solid, but the mark crowds into the",
+     "'Lo', so the letters go grey and the lockup has no clear space between",
+     "mark and name. The two overlapping translucent lime shapes are an",
+     "interesting idea, but the soft, washed-out finish would read weakly at",
+     "small sizes."
+    ],
+    "verdict": [
+     "B is better: its lockup is clean, balanced and legible, while A's mark",
+     "collides with its wordmark and its translucent finish weakens it, even",
+     "though A's idea goes slightly further."
+    ]
+   },
+   "at": "2026-12-18T01:32:44.885Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "notch-block",
+   "row": "lime-notch",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-notch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1907524,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The condensed caps in a deep olive are well tracked and match the",
+     "mark's height, so the lockup feels calm and balanced. The lime",
+     "gradient square with its notch is clean and reads small, though the",
+     "notched-tile idea is common and the gradient adds little."
+    ],
+    "rival": [
+     "The heavy geometric sans is confident and evenly spaced, but it",
+     "overpowers the mark. The translucent lime overlaps look muddy against",
+     "pure black, and the stacked-pill mark loses its edges and would blur",
+     "at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its mark and name share one height, one tone",
+     "family and clean edges, while A's heavy wordmark crowds a muddy",
+     "translucent mark."
+    ]
+   },
+   "at": "2026-12-18T01:37:06.120Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "notch-block",
+   "row": "lime-notch",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-notch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.180875,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The condensed, tracked uppercase in dark olive pairs well with the",
+     "lime gradient square. The single notch turns the square into a simple",
+     "flag or bookmark form that stays crisp at small sizes. The lockup is",
+     "balanced, with generous space between mark and name, though both mark",
+     "and type are familiar choices."
+    ],
+    "rival": [
+     "The rounded bold geometric sans is clean, solid and evenly spaced, but",
+     "it is very generic. The lime mark is made of two overlapping",
+     "translucent slabs: it reads as a 'K', but the soft overlap and pale",
+     "tint look unfinished and would muddy at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its mark is crisper and more resolved, its",
+     "colour pairing is more deliberate and its lockup is better balanced,",
+     "while A's translucent mark looks unfinished."
+    ]
+   },
+   "at": "2026-12-18T01:39:27.714Z"
   }
  ],
  "latest": "lose"

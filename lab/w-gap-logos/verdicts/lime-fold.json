@@ -158,6 +158,251 @@
     ]
    },
    "at": "2026-12-18T01:13:58.461Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-corner",
+   "row": "lime-fold",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-fold"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1921758,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded bold sans is competent but stock (it looks like Poppins),",
+     "and the gap between mark and name is a little wide. The gradient",
+     "square with a quarter-circle bite is clean but generic, and the",
+     "gradient will lose definition at small sizes."
+    ],
+    "rival": [
+     "A heavy, tightly set geometric wordmark that matches the mark's weight",
+     "well. The layered lime square with a star cut-out is cleanly made and",
+     "reads at small sizes, but it is a familiar placeholder style."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and wordmark share a weight and sit",
+     "closer together, while B's gradient tile and stock lettering go no",
+     "further than the most common app-icon look."
+    ]
+   },
+   "at": "2026-12-18T01:32:46.630Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-corner",
+   "row": "lime-fold",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-fold"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2008324,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, friendly rounded sans in a dark olive-black that sits well",
+     "beside the lime gradient. The rounded square with a quarter-circle",
+     "bite has crisp edges and reads well small, though it is a very",
+     "familiar shape and the gap between mark and name is slightly generous."
+    ],
+    "rival": [
+     "A heavy, tightly set geometric sans that matches the weight of the",
+     "mark. The lime faceted block with a sparkle cut out has more character",
+     "than B's mark, but the lighter inner face and the star cut-out muddy",
+     "at small sizes. The mark's angled edge also sits a little awkwardly",
+     "against the upright wordmark."
+    ],
+    "verdict": [
+     "B is slightly the better logo: it is cleaner, more coherent and more",
+     "legible at small sizes, while A's more distinctive mark loses clarity",
+     "when shrunk and sits less comfortably with its wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:37:10.625Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-corner",
+   "row": "lime-fold",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-fold"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1878204,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is set cleanly with even spacing, but it is",
+     "very close to Poppins as it comes, and the dark olive tone ties",
+     "loosely to the mark. The lime gradient square with one quarter-circle",
+     "cut out is clean and reads at small sizes, but it is a common app-icon",
+     "shape with a generic gradient, and the mark and the name sit as two",
+     "separate blocks."
+    ],
+    "rival": [
+     "The wordmark is bold with tight, confident spacing and it balances",
+     "well against the mark. The two-tone green cube with a four-point star",
+     "cut into it is more built than A's mark, but its paler overlapping",
+     "face looks muddy, and the cube-with-a-star idea is a stock template."
+    ],
+    "verdict": [
+     "A is slightly better because its mark is simpler and its colour more",
+     "coherent, so it reads more cleanly; both are generic placeholder",
+     "lockups that neither surprises nor owns."
+    ]
+   },
+   "at": "2026-12-18T01:39:24.760Z"
   }
  ],
  "latest": "lose"

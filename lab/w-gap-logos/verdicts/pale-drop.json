@@ -151,7 +151,221 @@
     ]
    },
    "at": "2026-12-18T01:15:38.431Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "drop-arcs",
+   "row": "pale-drop",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pale-drop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1930604,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The wide-tracked bold caps are well spaced, and the stacked, centred",
+     "lockup has clean proportion and air. The hairline drop in pale blue",
+     "has low contrast on grey and will thin out when small, and a water",
+     "drop is one of the most common marks there is."
+    ],
+    "rival": [
+     "The extended geometric wordmark is confident and sits level with the",
+     "mark, but the gradient ring is a stock swoosh-circle with thin, fading",
+     "ends that will blur when small. The mark is also a little heavy",
+     "against the grey name."
+    ],
+    "verdict": [
+     "B is slightly the better logo on type and composition, but neither is",
+     "distinctive: A's mark is a little more its own, and B's drop is the",
+     "more generic and the weaker of the two at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:34:22.242Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "drop-arcs",
+   "row": "pale-drop",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pale-drop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18712440000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, wide-tracked geometric wordmark in dark navy sits well under",
+     "a light-blue outline drop with a gradient; the lockup is balanced, but",
+     "the drop-and-base mark is thin, low in contrast against the grey, and",
+     "a familiar water cliché."
+    ],
+    "rival": [
+     "The wide grotesk 'Logoipsum' has a grey-to-charcoal gradient and the",
+     "'L' is set slightly apart. The ring mark is made of tapering blue arcs",
+     "with soft, uneven ends that will blur at small sizes. It's a stock",
+     "placeholder look, and the mark-to-name ratio feels undersized and",
+     "loose."
+    ],
+    "verdict": [
+     "A is better: its type is more disciplined, its stacked lockup more",
+     "deliberate, and its mark cleaner and more legible, though neither",
+     "design goes far beyond the common."
+    ]
+   },
+   "at": "2026-12-18T01:38:39.912Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "drop-arcs",
+   "row": "pale-drop",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pale-drop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.181007,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 5.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The widely tracked navy capitals give a calm stacked lockup with good",
+     "space, and the navy pairs cleanly with the light blue. The droplet",
+     "with its base bar is neat, but the hairline gradient stroke will",
+     "disappear when small, and a droplet is a stock idea."
+    ],
+    "rival": [
+     "The wide geometric wordmark is set competently. The two-tone grey on",
+     "'L' and 'ogoipsum' looks accidental, and the soft gradient ring is",
+     "nearly as tall as the cap height times two, so it overpowers the name.",
+     "The ring's faded arcs blur at small sizes and it is a very common",
+     "placeholder shape."
+    ],
+    "verdict": [
+     "B is the better logo: its name is clearer, its colours combine better",
+     "and its stacked layout is balanced, while A's mark overpowers the name",
+     "and both marks are generic and have strokes too thin to read at small",
+     "sizes."
+    ]
+   },
+   "at": "2026-12-18T01:41:01.764Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

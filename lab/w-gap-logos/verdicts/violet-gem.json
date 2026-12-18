@@ -161,6 +161,236 @@
     ]
    },
    "at": "2026-12-18T01:15:51.549Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "gem-notch",
+   "row": "violet-gem",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-gem"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1588388,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The geometric sans name is set cleanly in a dark navy and balances",
+     "well against the mark. But the purple-gradient hexagon with a small",
+     "white triangle is a stock tech-startup mark, and the triangle is too",
+     "small to hold much presence at small sizes."
+    ],
+    "rival": [
+     "The bold grotesk name is tightly spaced and confident, and the flat",
+     "violet sits crisply against black. The two-part mark cuts a four-point",
+     "star out of negative space, which gives it a small idea and keeps it",
+     "clear when small, though the type and palette are still familiar."
+    ],
+    "verdict": [
+     "B edges ahead because its mark carries a negative-space idea and stays",
+     "clear at small sizes, while A is a competent but generic gradient",
+     "badge; neither goes much beyond common startup patterns."
+    ]
+   },
+   "at": "2026-12-18T01:34:37.644Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "gem-notch",
+   "row": "violet-gem",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-gem"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1923324,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Clean geometric bold wordmark with even spacing and a tidy",
+     "dark-navy/violet pairing, but the gap to the mark is slightly loose.",
+     "The gradient hexagon with a triangle reads well small, but it is one",
+     "of the most common startup marks."
+    ],
+    "rival": [
+     "Tight, heavy grotesk wordmark that sits solidly beside the mark, and",
+     "the saturated purple contrasts sharply with the black. The notched",
+     "four-lobe mark with its negative-space diamond has a bit more",
+     "character, but its soft, uneven corners weaken its craft."
+    ],
+    "verdict": [
+     "B is marginally better: its mark has slightly more character, though",
+     "both are competent but generic placeholders that would not stand out",
+     "in a crowded category."
+    ]
+   },
+   "at": "2026-12-18T01:38:58.928Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "gem-notch",
+   "row": "violet-gem",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-gem"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.174655,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is clean and evenly spaced, and it sits well",
+     "against the mark. The purple gradient hexagon with a white triangle is",
+     "neat and reads well small, but it is a stock app-icon idea with",
+     "nothing of its own."
+    ],
+    "rival": [
+     "The bold, tightly set wordmark is strong, though the mark is",
+     "noticeably smaller than the heavy name, so the lockup tips to the",
+     "right. The two mirrored purple shapes leave a four-point star in the",
+     "negative space, which is a little more inventive than a plain hexagon,",
+     "but the corners and finish look less resolved and it would blur at",
+     "small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: its lockup is more balanced and its mark is",
+     "cleaner and holds up small. B's negative-space star is the more",
+     "original idea, but its proportions and finish are weaker."
+    ]
+   },
+   "at": "2026-12-18T01:41:16.452Z"
   }
  ],
  "latest": "lose"

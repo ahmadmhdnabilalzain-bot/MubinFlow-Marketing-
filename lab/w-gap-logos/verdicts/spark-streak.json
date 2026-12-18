@@ -165,7 +165,214 @@
     ]
    },
    "at": "2026-12-18T01:14:20.307Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "flash-cross",
+   "row": "spark-streak",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/spark-streak"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18958440000000001,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean geometric sans set at a good weight, with a two-tone blue",
+     "cross mark that suits it. The gap between name and mark is a little",
+     "wide, and the thin tapered blades and small centre dot would get lost",
+     "at small sizes; the crossed-star shape is common."
+    ],
+    "rival": [
+     "Heavy grotesk lettering with tight, confident spacing, paired with a",
+     "single bright blue that has energy but no secondary tone. The jagged",
+     "star mark sits high and floats away from the baseline, which weakens",
+     "the lockup, and its hairline points would break up at small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: it is a calmer, better-balanced lockup with a",
+     "more considered palette. B's mark has more energy but sits awkwardly",
+     "against the name."
+    ]
+   },
+   "at": "2026-12-18T01:33:02.144Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "flash-cross",
+   "row": "spark-streak",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/spark-streak"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18690440000000003,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Wide-tracked geometric caps in dark navy sit calmly beside the mark",
+     "and the two-blue palette is restrained. The crossed",
+     "propeller/compass-blade X is clean but thin, and its hairline tips and",
+     "small white dot will fade at small sizes; the form is a familiar",
+     "spark/X motif."
+    ],
+    "rival": [
+     "Heavy, tightly set grotesque is legible but generic, and the electric",
+     "blue bolt clashes in weight and style with the black wordmark. The",
+     "mark floats high and off-axis with an awkward gap, and its sharp",
+     "swoosh is a stock shape that blurs when small."
+    ],
+    "verdict": [
+     "A is better: its type, colour and mark belong to one calm, balanced",
+     "system, while B's heavy wordmark and stray-looking blue bolt never",
+     "form a single lockup."
+    ]
+   },
+   "at": "2026-12-18T01:37:22.757Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "flash-cross",
+   "row": "spark-streak",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/spark-streak"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1874358,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Wide-tracked geometric caps in deep navy are calm and well balanced",
+     "against the mark. The two-blue crossed-blade X with a white centre dot",
+     "is clean, has a sensible gap from the name and reads small, though the",
+     "dot may fill in at tiny sizes and crossed-blade X marks are common."
+    ],
+    "rival": [
+     "The heavy, tightly set grotesque is bold and legible but generic, and",
+     "the stock placeholder wordmark has no character of its own. The single",
+     "electric-blue swoosh-star is thin, its tapers would break up small,",
+     "and it sits loosely off the baseline, so the lockup feels unresolved."
+    ],
+    "verdict": [
+     "A is better: its mark is more refined and better integrated, the",
+     "palette is more considered and the lockup is more balanced, while B",
+     "looks like a stock pairing of a heavy wordmark with a generic swoosh."
+    ]
+   },
+   "at": "2026-12-18T01:39:44.752Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

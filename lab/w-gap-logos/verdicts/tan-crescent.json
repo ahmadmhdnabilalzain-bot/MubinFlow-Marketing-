@@ -165,6 +165,234 @@
     ]
    },
    "at": "2026-12-18T01:15:11.356Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "dune-rise",
+   "row": "tan-crescent",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-crescent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1865558,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is tidy: the mark and the bold geometric sans are well",
+     "proportioned and centred, with good spacing. The sun-over-dune mark is",
+     "a stock desert cliché, though, and its thin halo rings and gradients",
+     "will break up when small."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is elegant and well spaced, but the",
+     "loose gold swoosh is soft-edged and vague. It also sits low and",
+     "detached from the name, which unbalances the lockup and will blur at",
+     "small sizes."
+    ],
+    "verdict": [
+     "B is the more solid, better-balanced lockup, but neither is strong;",
+     "A's refined serif lettering has more character, while B's generic",
+     "sun-and-dune mark keeps it from standing out."
+    ]
+   },
+   "at": "2026-12-18T01:33:46.521Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "dune-rise",
+   "row": "tan-crescent",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-crescent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1865324,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The solid geometric sans is cleanly spaced, the mark and name are well",
+     "proportioned and the warm sand palette reads as one family, but the",
+     "sun-over-dune motif is a stock desert cliché, and its thin halo rings",
+     "and soft gradients will drop out at favicon size."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is elegant and well weighted, but the",
+     "'L' fades into grey as though the mark's gradient bleeds into the",
+     "type, and the loose gold crescent sits detached and oversized, with",
+     "soft blurred edges that will smear at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo because its lockup is tidier and more legible,",
+     "though A's lettering has more character; neither mark is ownable as it",
+     "stands."
+    ]
+   },
+   "at": "2026-12-18T01:38:10.600Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "dune-rise",
+   "row": "tan-crescent",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-crescent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.174587,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold grotesk name and the sun-over-dune mark are well balanced,",
+     "with clear space around them, and the warm sand-and-gold palette works",
+     "together. The thin halo rings will fill in when the logo is small, and",
+     "the desert sunrise is a very common motif in the region."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is elegant and well spaced, and it",
+     "carries the lockup. But the gold crescent-and-tail swoosh is soft, has",
+     "a blurry gradient finish and runs into the 'L', so the mark is not",
+     "cleanly separated from the name and will read poorly at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its mark and name are cleanly separated, it is",
+     "better proportioned and its palette is more coherent, while A's",
+     "refined serif is let down by a muddy, colliding mark."
+    ]
+   },
+   "at": "2026-12-18T01:40:25.923Z"
   }
  ],
  "latest": "lose"

@@ -143,7 +143,215 @@
     ]
    },
    "at": "2026-12-18T01:15:36.526Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "flourish",
+   "row": "olive-flourish",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-flourish"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1933924,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold serif wordmark has even spacing and a confident weight. The",
+     "mark is in good proportion, with clear space between it and the name.",
+     "The olive-to-dark palette is coherent and readable. The brush-stroke",
+     "spiral is a familiar leaf or swirl motif, and its tapered tail and",
+     "gradient finish make it a little rough at small sizes."
+    ],
+    "rival": [
+     "The dark-green serif wordmark is well set. The pale yellow-green",
+     "gradient flourish has weak contrast on grey and looks washed out. The",
+     "mark is oversized and crowds the name. Its loose, overlapping swash",
+     "strokes lack crisp definition and would blur at small sizes."
+    ],
+    "verdict": [
+     "B is better: its lockup is balanced and its colour contrast is",
+     "legible, while A's pale, oversized flourish weakens both readability",
+     "and composition, though neither mark is particularly distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:34:15.016Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "flourish",
+   "row": "olive-flourish",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-flourish"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.180207,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold serif wordmark and the olive brush spiral are well matched in",
+     "weight and size, and the two greens sit together quietly. The spiral",
+     "is clean but a familiar idea, and its thin tail would weaken at small",
+     "sizes."
+    ],
+    "rival": [
+     "The dark green serif wordmark is well set, but the swash mark is too",
+     "large for it and drawn in a pale chartreuse that almost disappears",
+     "into the grey. Its hairline flourishes would break up at small sizes."
+    ],
+    "verdict": [
+     "B is better: its lockup is balanced, it reads with good contrast and",
+     "it would hold at small sizes, while A's pale, oversized, hairline mark",
+     "works against an otherwise decent wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:38:39.732Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "flourish",
+   "row": "olive-flourish",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-flourish"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1920324,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A bold serif wordmark sits well beside the mark. The olive and",
+     "dark-olive pairing is harmonious, and the mark and name are well",
+     "balanced. The brushy spiral is competent but fairly generic, and its",
+     "thin tail and taper would weaken at small sizes."
+    ],
+    "rival": [
+     "The condensed serif wordmark is elegant and well spaced. The pale",
+     "yellow-green flourish has low contrast on the grey, clashes with the",
+     "dark green name and looks washed out. The ornamental mark has hairline",
+     "strokes and fussy terminals that will not hold up when small, and it",
+     "outweighs the name."
+    ],
+    "verdict": [
+     "A is better: its mark and name share one coherent palette and weight,",
+     "while B's pale, thin, decorative mark is weak in contrast, craft and",
+     "legibility at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:40:55.760Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

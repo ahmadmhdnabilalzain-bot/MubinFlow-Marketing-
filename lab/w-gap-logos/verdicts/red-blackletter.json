@@ -146,7 +146,222 @@
     ]
    },
    "at": "2026-12-18T01:15:37.686Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1875324,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A blackletter wordmark set against a soft four-petal mark is an",
+     "unusual pairing. The type is clean and well weighted, but its heavy",
+     "gothic voice sits a little apart from the gentle floral mark. The red",
+     "and pink with dark brown work well together, the lockup is well",
+     "balanced with good space, and the mark is crisp and would read at",
+     "small sizes."
+    ],
+    "rival": [
+     "B is a bold, tightly fitted blackletter wordmark with no separate",
+     "mark, so it has strong presence but poor legibility, especially at",
+     "small sizes. The single red is striking but flat, and a wordmark this",
+     "wide and dense has little structure and needs a lot of space around",
+     "it."
+    ],
+    "verdict": [
+     "A is the better logo because it pairs a crisp, scalable mark with a",
+     "balanced lockup and a fuller palette, while B is a striking",
+     "blackletter wordmark that becomes hard to read and has no mark to fall",
+     "back on."
+    ]
+   },
+   "at": "2026-12-18T01:34:20.720Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.175307,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A blackletter-style wordmark in deep oxblood sits evenly beside a",
+     "clean four-petal mark with a pink centre and dot accents. The spacing",
+     "and proportions are balanced. The petal shape is crisp and still reads",
+     "at small sizes, but the floral motif is familiar, and the heavy gothic",
+     "type sits a little apart from the soft, geometric mark."
+    ],
+    "rival": [
+     "The condensed blackletter wordmark is bold and has character, but its",
+     "letterforms are hard to read. The single flat red is loud and has no",
+     "support from a second colour. There is no separate mark, so the lockup",
+     "is just a long wordmark with no clear way to shrink to an icon, and",
+     "fine details like the stems will close up at small sizes."
+    ],
+    "verdict": [
+     "A is better: it is a complete, balanced lockup in a palette that works",
+     "together, with a mark that still reads small, while B is a single",
+     "hard-to-read wordmark with no symbol to stand alone."
+    ]
+   },
+   "at": "2026-12-18T01:38:43.112Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.175155,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, symmetrical four-petal mark with a soft pink centre sits well",
+     "beside a condensed blackletter wordmark, and the spacing and weights",
+     "balance. The pairing of an ornamental folk-style flower with gothic",
+     "type is a little unexpected, though each part on its own is fairly",
+     "familiar; the small dots may get lost at small sizes."
+    ],
+    "rival": [
+     "A wordmark-only lockup in heavy red blackletter with no separate mark.",
+     "The letters are tightly packed, readability suffers, and the flat",
+     "single red has no supporting palette. Partly faded letterforms make",
+     "the finish look uneven, and the long, unbroken word gives a weak",
+     "composition that will not hold up small."
+    ],
+    "verdict": [
+     "A is better: it has a well-crafted, scalable mark, a balanced lockup",
+     "and a considered two-red palette, while B is a hard-to-read",
+     "blackletter word with nothing to anchor it."
+    ]
+   },
+   "at": "2026-12-18T01:41:00.437Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

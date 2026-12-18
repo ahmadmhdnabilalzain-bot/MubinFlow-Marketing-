@@ -165,6 +165,260 @@
     ]
    },
    "at": "2026-12-18T01:14:52.541Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "seal-loop",
+   "row": "loop-seal",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/loop-seal"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1916564,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The widely tracked bold capitals are even and solid, and the stacked",
+     "lockup is centred with good space. The infinity symbol inside a thin",
+     "gradient ring is a stock idea, though, and the light pink ring will",
+     "fade at small sizes next to the much heavier wordmark."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark has character and sits at a sensible",
+     "weight beside the mark. The looped 'L' with a broken ring is a more",
+     "personal gesture, but its thin overlapping strokes crowd the wordmark",
+     "and will clog at small sizes."
+    ],
+    "verdict": [
+     "B is slightly better: it has more character and a less generic idea,",
+     "while A is cleaner and more balanced but leans on a commonplace",
+     "infinity-in-a-circle symbol."
+    ]
+   },
+   "at": "2026-12-18T01:33:33.083Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "seal-loop",
+   "row": "loop-seal",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/loop-seal"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1538542,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The widely spaced bold capitals are clean, but they feel heavier than",
+     "the thin mark, so the stacked lockup tips towards the name. The pale",
+     "pink gradient ring has low contrast and will vanish at small sizes,",
+     "and a plain infinity sign is one of the most common marks there is."
+    ],
+    "rival": [
+     "The serif wordmark is evenly spaced and its weight sits well beside",
+     "the one-line looped L mark, in a balanced horizontal lockup. The",
+     "broken red circle is neat but a little busy where the loop crosses the",
+     "ring, and the script-in-circle idea is familiar."
+    ],
+    "verdict": [
+     "A is better: its mark and wordmark are matched in weight and",
+     "character, and it looks more owned, while B uses a stock infinity",
+     "symbol inside a faint ring that will not hold up when small."
+    ]
+   },
+   "at": "2026-12-18T01:37:53.180Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "seal-loop",
+   "row": "loop-seal",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/loop-seal"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.181267,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, widely tracked geometric sans is clean and balanced in a",
+     "stacked lockup, and the pink-to-red with dark plum palette works well",
+     "together. The mark is a stock infinity sign in a thin gradient ring",
+     "that will fade at small sizes, so it is competent but generic."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark has real character and pairs well",
+     "with the monoline script loop, and the red against black is confident.",
+     "The broken ring crowds the first letter, and the hairline strokes in",
+     "the mark will break up at small sizes."
+    ],
+    "verdict": [
+     "B is slightly better because its serif lettering and script monogram",
+     "have more personality than A's generic infinity-in-a-circle, though",
+     "neither mark holds up well at small sizes or goes far beyond common",
+     "forms."
+    ]
+   },
+   "at": "2026-12-18T01:40:13.064Z"
   }
  ],
  "latest": "lose"

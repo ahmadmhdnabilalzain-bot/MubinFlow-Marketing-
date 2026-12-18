@@ -147,7 +147,212 @@
     ]
    },
    "at": "2026-12-18T01:14:57.420Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "dandelion",
+   "row": "pink-burst",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pink-burst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1943044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold rounded sans in deep plum sits well with the mark. Weight and",
+     "spacing are balanced and the pink-to-plum palette holds together. The",
+     "dotted sunburst is neatly made, but it is a stock motif and its",
+     "smallest dots will drop out at favicon size."
+    ],
+    "rival": [
+     "The light geometric sans is clean and evenly spaced. The pink molecule",
+     "mark sits too close to the 'L', so the lockup feels cramped. Pink",
+     "against plain black is a thin palette, and the ball-and-spoke mark is",
+     "common, though it still reads at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its weight, palette and spacing are more",
+     "resolved and the lockup is calmer. A has a slightly more distinctive",
+     "mark but a cramped lockup and a weaker palette, and neither mark goes",
+     "much beyond common motifs."
+    ]
+   },
+   "at": "2026-12-18T01:33:40.465Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "dandelion",
+   "row": "pink-burst",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pink-burst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1948158,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A crisp, well-weighted serif wordmark in deep plum sits in good",
+     "proportion and spacing with the mark, and the pink-to-plum pairing",
+     "works. The radial dot burst is neatly made, but its small outer dots",
+     "will drop out at favicon sizes, and dot bursts are very common."
+    ],
+    "rival": [
+     "The geometric sans is clean but generic. The mark crowds or touches",
+     "the L, leaving no clear space, and the L reads in a different tone",
+     "from the rest of the name. The pin-and-node mark is fussy, uneven in",
+     "finish and weak at small sizes, and its pink sits apart from the black",
+     "type."
+    ],
+    "verdict": [
+     "A is the stronger logo because its lockup is balanced and its type is",
+     "more refined, while B's mark collides with the name and is less finely",
+     "made; neither is original."
+    ]
+   },
+   "at": "2026-12-18T01:38:03.062Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "dandelion",
+   "row": "pink-burst",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pink-burst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18755239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The confident serif in deep aubergine is well spaced, matches the",
+     "weight of the mark and pairs nicely with the pink gradient of dots,",
+     "and the lockup has calm, balanced spacing. The dotted sunburst is",
+     "neatly built but common, and its small outer dots will drop out at",
+     "small sizes."
+    ],
+    "rival": [
+     "The geometric sans wordmark is clean, but the grey 'L' fading into",
+     "black reads as a mismatch, and the mark sits so close to the name that",
+     "it crowds it. The pink 'molecule' burst uses two clashing pinks, has",
+     "fussy nodes that will blur at small sizes, and is a very common",
+     "placeholder shape."
+    ],
+    "verdict": [
+     "B is better: its palette, the type paired with the mark and a balanced",
+     "lockup make a coherent, crafted whole, while A has an awkward grey",
+     "letter, a crowded lockup and a fussier mark that reads poorly small."
+    ]
+   },
+   "at": "2026-12-18T01:40:16.879Z"
   }
  ],
- "latest": "lose"
+ "latest": "win"
 }

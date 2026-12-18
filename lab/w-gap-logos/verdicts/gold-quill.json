@@ -164,6 +164,249 @@
     ]
    },
    "at": "2026-12-18T01:14:44.343Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quill",
+   "row": "gold-quill",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-quill"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19196039999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy serif wordmark is well spaced and its dark brown sits warmly",
+     "beside the ochre feather. But the gap between mark and name is too",
+     "wide, the mark floats high, and the thin vein strokes and soft edges",
+     "will break up at small sizes."
+    ],
+    "rival": [
+     "The feather is crisper and more stylised, with clean negative cuts,",
+     "and it sits tight to the confident serif wordmark as one unit. The",
+     "bright yellow is low-contrast on light grey and feels slightly generic",
+     "beside the black type."
+    ],
+    "verdict": [
+     "B is the stronger logo because its mark is more crafted and its lockup",
+     "holds together better, though both rely on the very common",
+     "quill-feather idea."
+    ]
+   },
+   "at": "2026-12-18T01:33:22.055Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quill",
+   "row": "gold-quill",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-quill"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1863124,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A refined dark serif with well-judged spacing, a warm ochre and brown",
+     "palette that harmonises with the near-black type, and a balanced",
+     "lockup with generous space; the leaf-quill is clean and holds up at",
+     "small sizes, though the motif is familiar."
+    ],
+    "rival": [
+     "A confident high-contrast serif wordmark, but the bright yellow",
+     "feather is crisp yet generic, it reads poorly against the black, and",
+     "it sits awkwardly high and crowded against the final 'm'."
+    ],
+    "verdict": [
+     "B is better: its palette, proportions and spacing are more harmonious",
+     "and resolved, while A's mark is crowded against the name and its",
+     "colour clashes, even though both lean on a common quill motif."
+    ]
+   },
+   "at": "2026-12-18T01:37:39.469Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quill",
+   "row": "gold-quill",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-quill"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.15530280000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold serif in dark brown pairs warmly with the mustard feather,",
+     "but the gap between mark and name is too wide, so the lockup feels",
+     "like two separate pieces. The thin spine and barb lines will fill in",
+     "or disappear when small, and the feather is just as common a motif as",
+     "A's."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is tightly spaced and confident, and",
+     "the flat orange quill has crisp edges and a cut line that should still",
+     "read at small sizes. The quill is a familiar writing motif, and it",
+     "sits a little high and heavy beside the name."
+    ],
+    "verdict": [
+     "A is slightly better: its flatter, sturdier mark and tighter lockup",
+     "hold together and scale better, while B's warmer palette doesn't make",
+     "up for its loose spacing and fine detail that fails at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:40:05.099Z"
   }
  ],
  "latest": "lose"

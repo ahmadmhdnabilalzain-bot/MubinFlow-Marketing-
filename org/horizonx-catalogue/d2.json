@@ -930,7 +930,7 @@
   "gap": {
    "reason": [
     "Ours ripple-twin (packages/logo-library) is judged beside the ",
-    "page, round 2: type 6/6, colour 7/6, layout 7/6, imagery 6/6, ",
+    "page, round 5: type 6/5, colour 6/5, layout 6/6, imagery 6/5, ",
     "originality 3/4 (ours/theirs); short on aesthetics, originality. ",
     "Next: draw the idea with a fresher construction for the logo."
    ],
@@ -987,18 +987,10 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-stroke.ts",
-   "packages/logo-library/src/catalogue.ts"
-  ],
-  "gap": {
-   "reason": [
-    "Ours orbit-swept (packages/logo-library) is judged beside the ",
-    "page, round 2: type 7/6, colour 7/5, layout 6/6, imagery 6/5, ",
-    "originality 3/4 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "packages/logo-library/src/marks-brush.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/blue-orbit.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/blue-spiral",
@@ -1050,10 +1042,18 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-stroke.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/blue-spiral.json"
-  ]
+   "packages/logo-library/src/marks-brush.ts",
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Ours spiral-wind (packages/logo-library) is judged beside the ",
+    "page, round 5: type 7/5, colour 6/5, layout 7/4, imagery 6/4, ",
+    "originality 4/3 (ours/theirs); short on . Next: draw it again for ",
+    "the logo."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/blue-waves",
@@ -1111,8 +1111,8 @@
   "gap": {
    "reason": [
     "Ours wave-bands (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/6, colour 6/5, layout 7/5, imagery 6/5, ",
-    "originality 3/5 (ours/theirs); short on originality. Next: draw ",
+    "round 5: type 7/6, colour 7/6, layout 7/5, imagery 6/5, ",
+    "originality 3/6 (ours/theirs); short on originality. Next: draw ",
     "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
@@ -1174,9 +1174,9 @@
   "gap": {
    "reason": [
     "Ours wing-pair (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/6, colour 6/5, layout 6/5, imagery 6/5, ",
-    "originality 4/5 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
+    "round 5: type 7/6, colour 7/4, layout 7/5, imagery 7/3, ",
+    "originality 4/4 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1237,10 +1237,10 @@
   "gap": {
    "reason": [
     "Ours quill (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/6, colour 7/6, layout 6/5, imagery 5/6, ",
-    "originality 4/4 (ours/theirs); short on imagery, aesthetics, ",
-    "originality. Next: draw the idea with a fresher construction for ",
-    "the logo."
+    "round 5: type 7/7, colour 7/7, layout 5/6, imagery 6/7, ",
+    "originality 4/4 (ours/theirs); short on layout, imagery, ",
+    "aesthetics, originality. Next: draw the idea with a fresher ",
+    "construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1296,15 +1296,16 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/marks-v2.ts",
    "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
     "Ours link-loop (packages/logo-library) is judged beside the page, ",
-    "round 2: type 7/6, colour 6/5, layout 6/6, imagery 6/5, ",
-    "originality 4/4 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
+    "round 5: type 6/7, colour 7/6, layout 5/6, imagery 6/5, ",
+    "originality 3/3 (ours/theirs); short on type, layout, aesthetics, ",
+    "originality. Next: draw the idea with a fresher construction for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1366,7 +1367,7 @@
   "gap": {
    "reason": [
     "Ours leaf-turn (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/6, colour 6/6, layout 7/6, imagery 6/7, ",
+    "round 5: type 6/5, colour 6/6, layout 7/5, imagery 5/6, ",
     "originality 3/4 (ours/theirs); short on imagery, aesthetics, ",
     "originality. Next: draw the idea with a fresher construction for ",
     "the logo."
@@ -1431,10 +1432,9 @@
   "gap": {
    "reason": [
     "Ours view-brackets (packages/logo-library) is judged beside the ",
-    "page, round 2: type 6/7, colour 6/6, layout 6/6, imagery 6/6, ",
-    "originality 3/5 (ours/theirs); short on type, aesthetics, ",
-    "originality. Next: draw the idea with a fresher construction for ",
-    "the logo."
+    "page, round 5: type 7/7, colour 7/5, layout 7/6, imagery 6/6, ",
+    "originality 3/5 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1496,7 +1496,7 @@
   "gap": {
    "reason": [
     "Ours molecule (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/5, colour 6/6, layout 6/6, imagery 4/6, ",
+    "round 5: type 6/6, colour 6/6, layout 7/6, imagery 4/6, ",
     "originality 3/5 (ours/theirs); short on imagery, aesthetics, ",
     "originality. Next: draw the idea with a fresher construction for ",
     "the logo."
@@ -1561,8 +1561,8 @@
   "gap": {
    "reason": [
     "Ours seal-loop (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/7, colour 6/6, layout 6/6, imagery 5/5, ",
-    "originality 3/5 (ours/theirs); short on type, aesthetics, ",
+    "round 5: type 6/7, colour 6/6, layout 6/6, imagery 5/5, ",
+    "originality 3/4 (ours/theirs); short on type, aesthetics, ",
     "originality. Next: draw the idea with a fresher construction for ",
     "the logo."
    ],
@@ -1682,9 +1682,9 @@
   "gap": {
    "reason": [
     "Ours lattice-weave (packages/logo-library) is judged beside the ",
-    "page, round 2: type 7/6, colour 6/5, layout 7/6, imagery 6/6, ",
-    "originality 5/4 (ours/theirs); short on aesthetics. Next: finish ",
-    "the craft: shape, shading and balance for the logo."
+    "page, round 5: type 7/5, colour 6/4, layout 7/5, imagery 6/5, ",
+    "originality 4/5 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1740,18 +1740,10 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-stroke.ts",
-   "packages/logo-library/src/catalogue.ts"
-  ],
-  "gap": {
-   "reason": [
-    "Ours orange-loop (packages/logo-library) is judged beside the ",
-    "page, round 2: type 7/6, colour 7/6, layout 7/6, imagery 6/5, ",
-    "originality 4/4 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "packages/logo-library/src/marks-brush.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/orange-loop.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/pink-burst",
@@ -1804,18 +1796,10 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-radial.ts",
-   "packages/logo-library/src/catalogue.ts"
-  ],
-  "gap": {
-   "reason": [
-    "Ours dandelion (packages/logo-library) is judged beside the page, ",
-    "round 2: type 7/6, colour 7/6, layout 7/6, imagery 6/6, ",
-    "originality 4/4 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "packages/logo-library/src/marks-v2.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/pink-burst.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/red-bloom",
@@ -1874,9 +1858,9 @@
   "gap": {
    "reason": [
     "Ours tulip-disc (packages/logo-library) is judged beside the page, ",
-    "round 2: type 7/6, colour 7/6, layout 7/6, imagery 6/6, ",
-    "originality 4/5 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
+    "round 5: type 7/5, colour 6/6, layout 7/5, imagery 6/6, ",
+    "originality 4/5 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1993,8 +1977,8 @@
   "gap": {
    "reason": [
     "Ours stripe-tile (packages/logo-library) is judged beside the ",
-    "page, round 2: type 6/6, colour 6/6, layout 7/6, imagery 5/6, ",
-    "originality 3/5 (ours/theirs); short on imagery, aesthetics, ",
+    "page, round 5: type 6/6, colour 6/6, layout 7/6, imagery 5/7, ",
+    "originality 3/6 (ours/theirs); short on imagery, aesthetics, ",
     "originality. Next: draw the idea with a fresher construction for ",
     "the logo."
    ],
@@ -2058,8 +2042,8 @@
   "gap": {
    "reason": [
     "Ours script-letter (packages/logo-library) is judged beside the ",
-    "page, round 2: type 6/4, colour 6/4, layout 7/3, imagery 5/4, ",
-    "originality 3/4 (ours/theirs); short on originality. Next: draw ",
+    "page, round 5: type 6/4, colour 6/4, layout 6/4, imagery 4/4, ",
+    "originality 4/5 (ours/theirs); short on originality. Next: draw ",
     "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
@@ -2116,13 +2100,13 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-tile-a.ts",
+   "packages/logo-library/src/marks-v3.ts",
    "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
     "Ours sprout-ribs (packages/logo-library) is judged beside the ",
-    "page, round 2: type 7/6, colour 7/4, layout 7/5, imagery 6/4, ",
+    "page, round 5: type 7/6, colour 7/6, layout 7/6, imagery 6/5, ",
     "originality 4/5 (ours/theirs); short on originality. Next: draw ",
     "the idea with a fresher construction for the logo."
    ],
@@ -2179,15 +2163,15 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/marks-v2.ts",
    "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
     "Ours dune-rise (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/6, colour 6/5, layout 6/5, imagery 5/4, ",
-    "originality 3/3 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
+    "round 5: type 6/7, colour 7/5, layout 7/5, imagery 6/4, ",
+    "originality 4/4 (ours/theirs); short on type, originality. Next: ",
+    "draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2243,18 +2227,10 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-stroke.ts",
-   "packages/logo-library/src/catalogue.ts"
-  ],
-  "gap": {
-   "reason": [
-    "Ours tilt-ring (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/6, colour 6/6, layout 7/6, imagery 6/5, ",
-    "originality 3/4 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "packages/logo-library/src/marks-v3.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/tilted-ring.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/violet-dragon",
@@ -2306,15 +2282,16 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/marks-brush.ts",
    "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
     "Ours ink-dragon (packages/logo-library) is judged beside the page, ",
-    "round 2: type 7/6, colour 6/5, layout 7/5, imagery 6/4, ",
-    "originality 5/5 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "round 5: type 6/6, colour 6/6, layout 5/6, imagery 4/5, ",
+    "originality 5/5 (ours/theirs); short on layout, imagery, ",
+    "aesthetics, originality. Next: draw the idea with a fresher ",
+    "construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2426,15 +2403,15 @@
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
-   "packages/logo-library/src/marks-solid.ts",
+   "packages/logo-library/src/marks-v3.ts",
    "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
     "Ours wire-cube (packages/logo-library) is judged beside the page, ",
-    "round 2: type 6/6, colour 6/6, layout 7/6, imagery 6/5, ",
-    "originality 3/4 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
+    "round 5: type 7/6, colour 6/5, layout 7/6, imagery 6/5, ",
+    "originality 4/3 (ours/theirs); short on . Next: draw it again for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
