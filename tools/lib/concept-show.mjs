@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
+import { uaeToday } from './uae-today.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -69,7 +70,7 @@ export function showCommand(file, deps) {
 }
 
 /** The go as the document holds it, or why it cannot be given. */
-function goOf(order, got, opts, file) {
+function goOf(order, got, opts, file, now) {
   const sheet = path.join(path.dirname(path.resolve(file)), 'docs', SHEET);
   const body = got.doc.body;
   const fp = conceptFingerprint(list(body.landingConcepts));
@@ -96,7 +97,7 @@ function goOf(order, got, opts, file) {
     set: list(body.landingConcepts).filter((c) => c.status === 'approved')
       .map((c) => c.id), fingerprint: fp,
     by: { name: opts.by.trim(), role: 'owner' },
-    date: new Date().toISOString().slice(0, 10) } };
+    date: uaeToday(now) } };
 }
 
 /** `go <order> --by <name> --said <words>`: records the owner's go on
@@ -105,7 +106,7 @@ export function goCommand(file, opts, deps) {
   const order = deps.read(file);
   const got = recorded(order);
   if (got.why) return refuse([`go: ${got.why}`]);
-  const { go, bad } = goOf(order, got, opts, file);
+  const { go, bad } = goOf(order, got, opts, file, deps.now);
   if (bad) return refuse(bad);
   const body = { ...got.doc.body, conceptReview: {
     ...got.doc.body.conceptReview, ownerGo: go } };

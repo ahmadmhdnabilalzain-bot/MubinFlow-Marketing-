@@ -14,6 +14,7 @@ import { readText } from './read-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { keptProblems } from './make-concept-kept.mjs';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
+import { designProblems } from './make-concept-design.mjs';
 import {
   earlierBlock, REVIEW_FIRST, REVIEW_LATER,
 } from './make-concept-reviews.mjs';
@@ -107,7 +108,7 @@ export function docProblems(body, order, suite) {
       brand: brandKept(order), suite }),
     ...citeProblems(body, order.signed),
     ...conceptReviewProblems(body, order.job, true),
-    ...signedProblems(body, order, suite),
+    ...signedProblems(body, order, suite), ...designProblems(approved),
     ...benchProblems(body?.conceptReview?.bench, readText)];
 }
 
@@ -117,6 +118,21 @@ export const NAMES_NOTE = 'The suite record (printed first in the order '
   + 'copy each name from it character for character. The client\'s own '
   + 'words and the amendment text are history; never copy a name from '
   + 'them.';
+
+/** am-23: what the creative director's reviews found wrong in earlier
+ * concepts, as rules for every client. Code measures the colour pairs
+ * written `#text on #ground` and the Arabic line height and tracking
+ * the type scale states (make-concept-design.mjs). */
+export const DESIGN_NOTE = 'Design rules, for every client: '
+  + '`pagePicture.prompt` describes every layout row down to the footer, '
+  + 'gives the footer lines word for word, and places each named screen '
+  + 'file as supplied; it never asks the image model to draw an '
+  + 'interface. A Live mark always names its product ("Live · '
+  + '<product>"). Name every text colour with the ground it sits on, '
+  + 'written `#RRGGBB on #RRGGBB`, and meet WCAG AA contrast (4.5:1). '
+  + 'Arabic display type has line height at least 1.2 and no negative '
+  + 'tracking. Name the type families, Latin and Arabic, in '
+  + '`type.families`.';
 
 const KEEP_NOTE = 'Website concept task. The council chose the five '
   + 'landing concepts of our own site; below are the council\'s concepts, '
@@ -141,7 +157,7 @@ const KEEP_NOTE = 'Website concept task. The council chose the five '
   + 'idea. List every correction on the concept in `corrections`, each '
   + '{field, was, now, rule}; code returns the document if a changed '
   + 'field is not listed or an idea is not the council\'s. '
-  + NAMES_NOTE + ' ' + SIGNED_NOTE;
+  + NAMES_NOTE + ' ' + SIGNED_NOTE + ' ' + DESIGN_NOTE;
 
 /** What the task's few words (at most 2000 characters) point to. */
 export const CONCEPT_TODO = ' Write the website concept of our own site '

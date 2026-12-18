@@ -110,7 +110,8 @@ export function openedOrder(opts) {
     standIn: opts['stand-in'] ? { file: opts['stand-in'],
       by: opts['stand-in-by'] } : undefined, orderVersion: Number(
       opts['order-version'] ?? 1), businessRead: opts.read ? {
-      file: opts.read, version: 1, writtenBy: opts['read-by'],
+      file: opts.read, version: 1,
+      briefVersion: signed?.version, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
     intake: intakeRecord(intake), ...intakeFields(signed),
     records: [], sent: [] } };
