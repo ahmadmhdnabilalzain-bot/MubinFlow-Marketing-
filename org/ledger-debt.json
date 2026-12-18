@@ -814,14 +814,8 @@
  {
   "id": "4og",
   "grade": "partial",
-  "unit": "w-social-templates",
-  "plan": [
-   "Now: tools/lib/picture-fit.mjs asks the Claude seat whether each",
-   "picture shows the business in the copy; floor-social fails on a no;",
-   "a planted dental picture on a tea-house post fails. Then every",
-   "judge (floor-all, effects-beat, app screens) uses it and past",
-   "passes are judged again."
-  ],
+  "unit": "w-void-verdicts",
+  "plan": "picture-fit in effects-beat and the app-screen judge",
   "files": [
    "docs/briefs/w-social-templates.md"
   ],
@@ -840,6 +834,92 @@
   "files": [
    "packages/runner/src/runner.ts",
    "org/pack-services.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4op",
+  "grade": "missing",
+  "unit": "w-void-verdicts",
+  "plan": [
+   "org/verdict-void.json cut; verdictCounts and its twin",
+   "old rows back to gaps; gates refuse old verdicts"
+  ],
+  "files": [
+   "org/verdict-void.json",
+   "tools/lib/verdict-void.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oq",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": [
+   "sectors on every evidence entry",
+   "referencesFor(kind, sector, aspect) and its twin"
+  ],
+  "files": [
+   "org/visual-evidence.json",
+   "tools/lib/reference-index.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4or",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": [
+   "tools/motion-notes.mjs: Gemini Flash notes + measured figures",
+   "judges read the notes, not frames, for motion"
+  ],
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4os",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": [
+   "length floor, 2 s timeline gaps, sections filled",
+   "short notes are redone, never used"
+  ],
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ou",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": [
+   "every section filled or code-confirmed none",
+   "test fails on a missing section"
+  ],
+  "files": [
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ov",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "Astra film in the video reference floor; its note is evidence",
+  "files": [
+   "org/reference-floor.json",
+   "tools/lib/motion-notes.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"

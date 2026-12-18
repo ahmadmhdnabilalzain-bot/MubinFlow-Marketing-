@@ -37,11 +37,11 @@ export function MarketingContactForm(p: FormBase & {
       <form className="mf-card mf-form" action={p.action ?? "#"}
         method="post" onSubmit={submit}>
         <MarketingField label={p.labels.name} name="name" required
-          autoComplete="name" />
+          autoComplete="name" icon="user" />
         <MarketingField label={p.labels.email} name="email" type="email"
-          required autoComplete="email" />
+          required autoComplete="email" icon="mail" />
         <MarketingField label={p.labels.phone} name="phone" type="tel"
-          autoComplete="tel" />
+          autoComplete="tel" icon="phone" />
         <MarketingField label={p.labels.message} name="message" textarea
           required />
         <button className="mf-btn mf-btn-primary" type="submit">
@@ -62,7 +62,7 @@ export function MarketingNewsletterForm(p: FormBase & {
       <form className="mf-inline-form" action={p.action ?? "#"}
         method="post" onSubmit={submit}>
         <MarketingField label={p.fieldLabel} name="email" type="email"
-          required autoComplete="email" />
+          required autoComplete="email" icon="mail" />
         <button className="mf-btn mf-btn-primary" type="submit">
           {p.submitLabel}</button>
       </form>
@@ -96,7 +96,7 @@ export function MarketingQuoteForm(p: FormBase & {
           options={p.budgets} />
         <MarketingField label={p.labels.details} name="details" textarea />
         <MarketingField label={p.labels.email} name="email" type="email"
-          required autoComplete="email" />
+          required autoComplete="email" icon="mail" />
         <button className="mf-btn mf-btn-primary" type="submit">
           {p.submitLabel}</button>
         <p role="status" className="mf-hint">{sent ? t.sent : ""}</p>

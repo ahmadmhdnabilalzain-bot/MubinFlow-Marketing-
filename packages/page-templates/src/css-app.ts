@@ -17,6 +17,17 @@ tabular-nums;line-height:1.2}
 .mt-up{color:#0a7a3f}.mt-down{color:#b3261e}
 .mt-dark .mt-up{color:#5fd596}.mt-dark .mt-down{color:#ff9d94}
 .mt-panels{display:grid;grid-template-columns:2fr 1fr;gap:var(--g)}
+.mt-lc{width:100%;height:auto;display:block}
+.mt-grid-line{stroke:color-mix(in srgb,var(--ink) 14%,transparent);
+stroke-dasharray:3 4}
+.mt-tick-t{fill:color-mix(in srgb,var(--ink) 65%,var(--paper));
+font:12px sans-serif;text-anchor:middle}
+.mt-dot{fill:var(--accent-text)}
+.mt-head b{display:block;font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+.mt-meter{display:block;height:8px;border-radius:4px;background:
+color-mix(in srgb,var(--ink) 12%,transparent);min-width:48px}
+.mt-meter i{display:block;height:100%;width:var(--w);border-radius:4px;
+background:var(--accent)}
 .mt-spark{width:100%;height:96px;display:block}
 .mt-line{fill:none;stroke:var(--accent-text);stroke-width:2.5;
 vector-effect:non-scaling-stroke}
@@ -35,6 +46,7 @@ stroke-width:12}
 .mt-arc{fill:none;stroke:var(--accent-text);stroke-width:12;
 stroke-linecap:round}
 .mt-donut text{fill:var(--ink);font:700 18px sans-serif}
+.mt-card{min-width:0}
 .mt-tbl{width:100%;border-collapse:collapse;font-variant-numeric:
 tabular-nums}
 .mt-tbl th,.mt-tbl td{padding:10px 8px;text-align:start;border-bottom:

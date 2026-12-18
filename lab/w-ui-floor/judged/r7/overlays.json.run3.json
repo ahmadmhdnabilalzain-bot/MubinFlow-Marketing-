@@ -1,0 +1,237 @@
+{
+  "kind": "ui-component",
+  "subject": "overlays-r7",
+  "version": "sha256:5d616d0a1401252e",
+  "judge": "claude-opus-5-5",
+  "costUsd": 1.169265,
+  "references": [
+    {
+      "id": "ui.shadcn.com",
+      "scores": {
+        "type": 9,
+        "colour": 7,
+        "layout": 9,
+        "navigation": 9,
+        "imagery": 6,
+        "motion": null,
+        "interaction": null,
+        "clarity": 9,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 6
+    },
+    {
+      "id": "radix-ui.com",
+      "scores": {
+        "type": 8,
+        "colour": 7,
+        "layout": 8,
+        "navigation": 8,
+        "imagery": 4,
+        "motion": null,
+        "interaction": null,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 5
+    },
+    {
+      "id": "ui.aceternity.com",
+      "scores": {
+        "type": 7,
+        "colour": 7,
+        "layout": 8,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": null,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "magicui.design",
+      "scores": {
+        "type": 7,
+        "colour": 6,
+        "layout": 7,
+        "navigation": 7.5,
+        "imagery": 5,
+        "motion": null,
+        "interaction": null,
+        "clarity": 7,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 4.5
+    },
+    {
+      "id": "untitledui.com",
+      "scores": {
+        "type": 7.5,
+        "colour": 7,
+        "layout": 7.5,
+        "navigation": 7.5,
+        "imagery": 5.5,
+        "motion": null,
+        "interaction": null,
+        "clarity": 7.5,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 5
+    },
+    {
+      "id": "heroui.com",
+      "scores": {
+        "type": 7,
+        "colour": 6.5,
+        "layout": 6,
+        "navigation": 6.5,
+        "imagery": 6,
+        "motion": null,
+        "interaction": null,
+        "clarity": 6,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 5.5
+    }
+  ],
+  "notSeen": [
+    "tailwindcss.com"
+  ],
+  "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+  },
+  "oursOriginality": 5,
+  "aspects": {
+    "icons": {
+      "ours": 5,
+      "refs": {
+        "ui.shadcn.com": 8,
+        "radix-ui.com": 6,
+        "ui.aceternity.com": 6,
+        "magicui.design": 6.5,
+        "untitledui.com": 7,
+        "heroui.com": 6.5
+      }
+    },
+    "texture": {
+      "ours": 6,
+      "refs": {
+        "ui.shadcn.com": 5,
+        "radix-ui.com": 5,
+        "ui.aceternity.com": 7,
+        "magicui.design": 6,
+        "untitledui.com": 6.5,
+        "heroui.com": 7
+      }
+    }
+  },
+  "aspectFalls": [
+    {
+      "aspect": "icons",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "aspect": "texture",
+      "ours": 6,
+      "floor": 7
+    }
+  ],
+  "liveAbsent": {},
+  "liveGaps": [],
+  "liveExcused": [],
+  "best": {
+    "type": 9,
+    "colour": 7,
+    "layout": 9,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 9,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 5.25,
+      "usability": 6,
+      "originality": 5
+    },
+    "best": {
+      "aesthetics": 7.75,
+      "usability": 9,
+      "originality": 7
+    }
+  },
+  "oursOverall": 5.4,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "colour",
+      "ours": 6,
+      "floor": 7
+    },
+    {
+      "criterion": "layout",
+      "ours": 5,
+      "floor": 9
+    },
+    {
+      "criterion": "imagery",
+      "ours": 4,
+      "floor": 8
+    },
+    {
+      "criterion": "clarity",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 5.25,
+      "floor": 8.75
+    },
+    {
+      "criterion": "usability",
+      "ours": 6,
+      "floor": 10
+    },
+    {
+      "criterion": "originality",
+      "ours": 5,
+      "floor": 8
+    }
+  ],
+  "skipped": [
+    "navigation",
+    "motion",
+    "interaction",
+    "speed",
+    "phone"
+  ],
+  "notes": [],
+  "outcome": "fail",
+  "at": "2026-12-18T01:10:20.529Z"
+}

@@ -210,7 +210,8 @@ test('the real org/visual-evidence.json is read, notSeen is not seen', () => {
     c.marketingVisualEvidenceOf(raw)));
   for (const e of raw.entries) {
     assert.ok(referencesOf('post').concat(referencesOf('card-page'),
-      referencesOf('report'), referencesOf('page'), referencesOf('logo'))
+      referencesOf('report'), referencesOf('page'), referencesOf('logo'),
+      referencesOf('ui-component'))
       .includes(e.id), `${e.id} is in no kind of the floor`);
     if (e.notSeen) assert.equal(got[e.id], undefined, e.id);
     else assert.equal(got[e.id].length,

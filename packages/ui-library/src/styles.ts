@@ -12,8 +12,11 @@ import { CSS_FLOW } from "./css/flow";
 import { CSS_CTA } from "./css/cta";
 import { CSS_CARDS } from "./css/cards";
 import { CSS_OVERLAY } from "./css/overlay";
+import { CSS_LAYOUT } from "./css/layout";
+import { CSS_MENUS } from "./css/menus";
 
 /** Every style the components need, as one string. */
 export const MARKETING_CSS = [CSS_BASE, CSS_HERO, CSS_NAV, CSS_PRICING,
   CSS_PROOF, CSS_FEATURES, CSS_FORMS, CSS_FOOTER, CSS_GALLERY,
-  CSS_NUMBERS, CSS_FLOW, CSS_CTA, CSS_CARDS, CSS_OVERLAY].join("\n");
+  CSS_NUMBERS, CSS_FLOW, CSS_CTA, CSS_CARDS, CSS_OVERLAY,
+  CSS_LAYOUT, CSS_MENUS].join("\n");

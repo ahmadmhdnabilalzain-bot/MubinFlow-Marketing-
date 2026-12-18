@@ -8,7 +8,7 @@
  ],
  "ledger": ["4nt", "4mg", "4ns"],
  "kinds": ["page", "concept", "logo", "kit", "card-page", "post",
-  "story", "ad", "report", "deck", "guide", "email"],
+  "story", "ad", "report", "deck", "guide", "email", "ui-component"],
  "unreachable": [],
  "artifacts": {
   "website-concept-pictures": "concept",
@@ -50,7 +50,8 @@
   "guide": ["copy", "imagery", "type", "colour", "layout", "icons",
    "templates"],
   "deck": ["copy", "imagery", "type", "colour", "layout", "icons",
-   "templates"]
+   "templates"],
+  "ui-component": ["type", "colour", "layout", "icons", "texture"]
  },
  "groups": [
  {
@@ -193,6 +194,22 @@
    {"id": "ignitesocialmedia", "url": "https://ignitesocialmedia.com"},
    {"id": "ogilvy", "url": "https://ogilvy.com"},
    {"id": "edelman", "url": "https://edelman.com"}
+  ]
+ },
+ {
+  "id": "ui-library",
+  "kinds": ["ui-component"],
+  "source": "lab/w-ui-floor/pages.json",
+  "references": [
+   {"id": "ui.shadcn.com", "url": "https://ui.shadcn.com"},
+   {"id": "radix-ui.com", "url": "https://www.radix-ui.com/themes"},
+   {"id": "ui.aceternity.com", "url": "https://ui.aceternity.com"},
+   {"id": "magicui.design", "url": "https://magicui.design"},
+   {"id": "tailwindcss.com",
+    "url": "https://tailwindcss.com/plus/ui-blocks"},
+   {"id": "untitledui.com",
+    "url": "https://www.untitledui.com/react"},
+   {"id": "heroui.com", "url": "https://www.heroui.com"}
   ]
  }
  ]

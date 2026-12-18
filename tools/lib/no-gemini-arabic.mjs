@@ -162,6 +162,8 @@ export const GOOGLE_ROUTES = [
   'tools/effects-imagery.mjs',
   // the sample pictures of the client app screens: also Nano Banana 3
   'tools/app-art.mjs',
+  // the page-template pictures: also Nano Banana 3, a picture route
+  'tools/template-art.mjs',
 ];
 const CALL = new RegExp([
   'geminiReview\\(', 'geminiTranscribe\\(', 'marketingGeminiCouncilMember\\(',

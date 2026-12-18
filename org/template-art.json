@@ -1,0 +1,94 @@
+{
+ "note": [
+  "Our own pictures for packages/page-templates (LEDGER 4oa), made by",
+  "tools/template-art.mjs. Each is tagged with the sample business the",
+  "template shows. Not yet checked by the picture-fit judge."
+ ],
+ "tail": [
+  "Landscape 4:3 photograph, natural light, no text, no letters, no",
+  "logos, no people, no watermark."
+ ],
+ "pictures": [
+  {
+   "id": "clinic-calm",
+   "sample": "clinic",
+   "subject": [
+    "A calm modern dental clinic room in Dubai, white chair, soft teal",
+    "accents, large window with morning light, tidy tray of",
+    "instruments."
+   ]
+  },
+  {
+   "id": "clinic-families",
+   "sample": "clinic",
+   "subject": [
+    "A bright children's waiting corner in a Dubai dental clinic, low",
+    "wooden shelves, soft toys, warm light, mint walls."
+   ]
+  },
+  {
+   "id": "freight-line",
+   "sample": "trade",
+   "subject": [
+    "Container stacks and a gantry crane at Jebel Ali port at golden",
+    "hour, calm sea beyond."
+   ]
+  },
+  {
+   "id": "freight-quote",
+   "sample": "trade",
+   "subject": [
+    "Neatly wrapped pallets in a bonded warehouse in Abu Dhabi,",
+    "forklift aisle, cool daylight from high windows."
+   ]
+  },
+  {
+   "id": "saas-ops",
+   "sample": "trade",
+   "subject": [
+    "A logistics control room with wall screens of abstract route maps,",
+    "empty desks, dusk blue light, Abu Dhabi skyline through the glass."
+   ]
+  },
+  {
+   "id": "saas-pricing-led",
+   "sample": "ai",
+   "subject": [
+    "A minimal Dubai office desk at dusk, a laptop and a phone, indigo",
+    "light, skyline softly blurred behind."
+   ]
+  },
+  {
+   "id": "store-front",
+   "sample": "shop",
+   "subject": [
+    "Oud chips and a brass bakhoor burner with rising smoke on a dark",
+    "walnut tray, warm amber light, Sharjah majlis setting."
+   ]
+  },
+  {
+   "id": "store-gift",
+   "sample": "shop",
+   "subject": [
+    "A gift box of oud and bakhoor tied with a cream ribbon on a cream",
+    "cloth, a brass tray beside it, soft window light."
+   ]
+  },
+  {
+   "id": "ai-assistant",
+   "sample": "ai",
+   "subject": [
+    "A phone on a Dubai cafe table showing an abstract glowing chat",
+    "bubble shape, indigo evening light, no readable text."
+   ]
+  },
+  {
+   "id": "ai-agents",
+   "sample": "ai",
+   "subject": [
+    "Abstract glowing indigo nodes and lines floating over a dark desk",
+    "in a Dubai office, shallow depth of field."
+   ]
+  }
+ ]
+}

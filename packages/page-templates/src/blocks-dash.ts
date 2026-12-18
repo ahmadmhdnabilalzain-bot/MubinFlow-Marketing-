@@ -1,6 +1,7 @@
 // Dashboard blocks: four layouts over the same shell, drawn in code.
 import type { MarketingBlock, MarketingBlockCtx } from "./types";
-import { bars, donut, esc, icon, series, sparkline } from "./html";
+import { bars, donut, esc, icon, lineChart, series, sparkline }
+  from "./html";
 
 const SIDE = ["home", "chart", "box", "card", "user"];
 const GLYPH: Record<string, string> = { chart: "clock", box: "box" };
@@ -29,7 +30,9 @@ const kpis = (c: MarketingBlockCtx): string =>
 
 const table = (c: MarketingBlockCtx): string =>
   `<div class="mt-card"><table class="mt-tbl"><tbody>${c.t.rows.map(
-    (r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.value)}</td>`
+    (r, i) => `<tr><td>${esc(r.name)}</td><td><span class="mt-meter" `
+      + `style="--w:${88 - i * 14}%"><i></i></span></td>`
+      + `<td>${esc(r.value)}</td>`
       + `<td class="${r.delta.startsWith("-") ? "mt-down" : "mt-up"}">`
       + `${esc(r.delta)}</td></tr>`).join("")}</tbody></table></div>`;
 
@@ -61,9 +64,12 @@ const ops = (c: MarketingBlockCtx): string => shell(c,
   + `${lab(c, 0)}${sparkline(series(16, 3), 320, 96)}</div></div>`
   + `${kpis(c)}${table(c)}`);
 
-const finance = (c: MarketingBlockCtx): string => shell(c, kpis(c)
-  + `<div class="mt-card">${lab(c, 0)}${sparkline(series(30, 2), 720, 120)}`
-  + `</div><div class="mt-panels">${table(c)}<div class="mt-card">`
+const finance = (c: MarketingBlockCtx): string => shell(c,
+  `<div class="mt-card mt-head">${lab(c, 1)}<b>${esc(
+    c.t.stats[1]?.value ?? "")}</b><span class="mt-up">${esc(
+    c.t.rows[0]?.delta ?? "")}</span>${lineChart(series(12, 2),
+    c.t.nav.concat(c.t.footer[1]?.links ?? []).slice(0, 6))}</div>`
+  + `${kpis(c)}<div class="mt-panels">${table(c)}<div class="mt-card">`
   + `${lab(c, 2)}${bars(rowNums(4), labels(c).slice(0, 4))}</div></div>`);
 
 const B = (id: string, name: string,

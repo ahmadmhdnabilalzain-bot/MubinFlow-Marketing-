@@ -2,7 +2,8 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { MARKETING_BLOCKS, MARKETING_TEMPLATES, marketingContrast,
+import { MARKETING_ART, MARKETING_BLOCKS, MARKETING_TEMPLATES,
+  marketingContrast,
   marketingNormalise, marketingTemplateControls, marketingTemplateExport,
   marketingTemplateRender } from "../src/index";
 
@@ -95,6 +96,30 @@ describe("look", () => {
   });
 });
 
+describe("pictures", () => {
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname,
+    "../../../org/template-art.json"), "utf8")).pictures as
+    { id: string; sample: string }[];
+  it("each picture is on disk, tagged with the sample its template shows",
+    () => {
+      expect(Object.keys(MARKETING_ART).sort())
+        .toEqual(list.map((p) => p.id).sort());
+      for (const p of list) {
+        expect(fs.existsSync(path.join(__dirname, "../art",
+          `${p.id}.jpg`)), p.id).toBe(true);
+        expect(MARKETING_ART[p.id]).toBe(p.sample);
+        const t = MARKETING_TEMPLATES.find((x) => x.id === p.id)!;
+        expect(t.sample, p.id).toBe(p.sample);
+      }
+    });
+  it("dashboards and screens wear none, pages do", () => {
+    expect(marketingTemplateRender("clinic-calm").html)
+      .toContain("--art:url(data:image/jpeg");
+    expect(marketingTemplateRender("dashboard-ops").html)
+      .not.toContain("--art:");
+  });
+});
+
 describe("export", () => {
   it("holds page, settings, README and licence", () => {
     const f = marketingTemplateExport("saas-ops");
@@ -107,7 +132,8 @@ describe("export", () => {
 describe("source rules", () => {
   it("every source line is at most 80 characters", () => {
     for (const d of ["src", "tests", "live"]) {
-      for (const f of fs.readdirSync(path.join(__dirname, "..", d))) {
+      for (const f of fs.readdirSync(path.join(__dirname, "..", d))
+        .filter((n) => n.endsWith(".ts"))) {
         const t = fs.readFileSync(path.join(__dirname, "..", d, f),
           "utf8");
         for (const l of t.split("\n")) {

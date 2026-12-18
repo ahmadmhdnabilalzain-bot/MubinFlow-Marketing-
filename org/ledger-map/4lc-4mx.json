@@ -788,5 +788,21 @@
   { "id": "4on", "class": "rule", "grade": "missing", "evidence": [],
     "why": "owner: packs follow the job's services (4on)" },
   { "id": "4oo", "class": "fact", "grade": "n/a", "evidence": [],
-    "why": "owner: fix what was reported, then prove it (4oo)" }
+    "why": "owner: fix what was reported, then prove it (4oo)" },
+  { "id": "4op", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: every judging score so far is invalid (4op)" },
+  { "id": "4oq", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: references labelled by sector (4oq)" },
+  { "id": "4or", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: Gemini Flash describes videos for Opus (4or)" },
+  { "id": "4os", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: motion notes have a minimum length (4os)" },
+  { "id": "4ot", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: 4or covers every video in every service (4ot)" },
+  { "id": "4ou", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: a full breakdown of every video (4ou)" },
+  { "id": "4ov", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: the Astra film is a video quality reference (4ov)" },
+  { "id": "4ow", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: the Solace film is a second video reference (4ow)" }
 ]

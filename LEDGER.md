@@ -7241,3 +7241,45 @@ The owner's words are in
   then prove it". Fact: the fixes reported on 18 Dec (shared judge and
   maker knowledge, the judge loop, service-scoped packs, the rival
   picture check) each end in a test and a live run shown to the owner.
+- **4op** (2026-12-18) Owner: "all previous judging scores are invalid".
+  Rule: no verdict dated before the cut counts anywhere (rows, gates,
+  wins, floor passes); old scores stay as history only. Unit
+  w-void-verdicts.
+- **4oq** (2026-12-18) Owner: "fix the business sector label. it will
+  save tokens". Rule: every reference carries its sector, and agents
+  and judges look references up by kind, sector and aspect instead of
+  reading them all. Unit w-ref-sector.
+- **4or** (2026-12-18) Owner: Gemini Flash "should watch all the
+  videos and mention a detailed description of them so that opus can
+  read them", once for the reference library when it is complete, and
+  for every client video a project involves; "frames for me dont make
+  sense". Rule: motion is judged by Opus from Gemini Flash's written
+  description plus figures measured by code (frame rate, duration,
+  dropped frames); Gemini judges nothing. A narrow exception to 4na.
+  Unit w-motion-notes.
+- **4os** (2026-12-18) Owner: "you need to set a minimum length". Rule:
+  a description has at least 300 words, plus 150 for every 10 seconds
+  after the first 20; its timeline leaves no gap over 2 seconds; every
+  fixed section is filled. One that falls short is redone, not used.
+- **4ot** (2026-12-18) Owner: the 4or and 4os rule "applies to anything
+  we have in videos no matter what service it is". Fact: every video in
+  every service (social, ads, UGC, film, website and app recordings,
+  effects, shaders, cursors, motion), ours and references alike.
+- **4ou** (2026-12-18) Owner: the description is "literally a full
+  breakdown of the video ... length with caption, hooks, transition
+  details, effects, sfx, vfx, literally everything". Rule: every note
+  carries the full section list (unit w-motion-notes); "none" only
+  where code confirms it; Arabic words are read by Claude, not Gemini.
+- **4ov** (2026-12-18) Owner, on the second test video (a product
+  launch film, kept in the private repo as
+  lab/owner-tests/videos/gpt-astra-intro.mp4): "gpt astra video is a
+  very good reference for the quality". Rule: it joins the reference
+  floor for every video kind (story, ad, video-deliverable), with its
+  motion note (4or) as its evidence, so every video we make is judged
+  beside it. Unit w-motion-notes.
+- **4ow** (2026-12-18) Owner, on a third film (a 28 s product film,
+  kept in the private repo as
+  lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also
+  good for test with google and as a reference". Fact: it joins the
+  Gemini test set (4or) and the video reference floor under 4ov, with
+  the same note-as-evidence check; 4ov's test covers both films.

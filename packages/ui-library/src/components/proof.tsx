@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { MarketingArt } from "../art";
 import { MarketingIcon } from "../icons";
 import { useMarketing } from "../context";
 import { MarketingSection } from "../primitives";
@@ -7,11 +8,20 @@ import type { IconName } from "../types";
 
 export type MarketingQuote = { quote: string; name: string; role: string };
 
+const seedOf = (n: string) => [...n].reduce((a, c) => a + c.charCodeAt(0),
+  0);
+
+/** A round picture drawn from the name: no photograph is claimed. */
+function Avatar({ name }: { name: string }) {
+  return <span className="mf-avatar" aria-hidden="true">
+    <MarketingArt seed={seedOf(name)} ratio="square" /></span>;
+}
+
 function Quote({ q }: { q: MarketingQuote }) {
   return (
     <figure className="mf-card mf-quote">
       <blockquote><p>{q.quote}</p></blockquote>
-      <figcaption><strong>{q.name}</strong>
+      <figcaption><Avatar name={q.name} /><strong>{q.name}</strong>
         <span className="mf-muted">{q.role}</span></figcaption>
     </figure>
   );
@@ -36,7 +46,8 @@ export function MarketingTestimonialQuote(p: { quote: MarketingQuote;
     <section className="mf-section mf-bigquote" aria-label={p.label}>
       <figure>
         <blockquote><p>{p.quote.quote}</p></blockquote>
-        <figcaption><strong>{p.quote.name}</strong>
+        <figcaption><Avatar name={p.quote.name} />
+          <strong>{p.quote.name}</strong>
           <span className="mf-muted">{p.quote.role}</span></figcaption>
       </figure>
     </section>
