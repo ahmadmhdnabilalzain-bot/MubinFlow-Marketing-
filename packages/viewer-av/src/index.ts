@@ -3,7 +3,8 @@ export {
   VIEWER_MODEL, priceRecord, type AskAnswer, type AskRequest,
   type ClaudeAsk, type Part, type PriceRecord,
 } from "./claude";
-export { partsOf, FILM_FRAMES } from "./frames";
+export { partsOf } from "./frames";
+export { filmNoteParts, notesRoot } from "./notes";
 export type { FilmRecord } from "./describe";
 export { describeFilm, type Described } from "./describe-ask";
 export { depth, questionOf, type AskOptions } from "./schema-ask";

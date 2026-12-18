@@ -10,13 +10,18 @@ import path from 'node:path';
 
 export const NOTES_DIR = 'org/motion-notes';
 const ROOT = new URL('../../', import.meta.url).pathname;
-export const MIN_WORDS = 300;
-export const WORDS_PER_BLOCK = 150;
-export const BLOCK_SECONDS = 10;
-export const FREE_SECONDS = 20;
-export const MAX_GAP_SECONDS = 2;
-export const SECTIONS = ['smoothness', 'camera', 'transitions', 'text',
-  'loops', 'rhythm'];
+const RULES = JSON.parse(fs.readFileSync(path.join(ROOT,
+  'org/motion-note-rules.json'), 'utf8'));
+export const MIN_WORDS = RULES.minWords;
+export const WORDS_PER_BLOCK = RULES.wordsPerBlock;
+export const BLOCK_SECONDS = RULES.blockSeconds;
+export const FREE_SECONDS = RULES.freeSeconds;
+export const MAX_GAP_SECONDS = RULES.maxGapSeconds;
+/** The full breakdown (LEDGER 4ou), each a required section. */
+export const SECTIONS = RULES.sections;
+/** Sections that are "none" when the video has no sound track. */
+const SOUND = RULES.soundSections;
+const NONE = /^\W*(none|nothing|n\/a|not applicable|no)\W*$/i;
 const FIELDS = ['what', 'direction', 'speed', 'easing'];
 const ARABIC = new RegExp('[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF'
   + '\\uFB50-\\uFDFF\\uFE70-\\uFEFF]');
@@ -29,9 +34,10 @@ const countWords = (t) => String(t ?? '').trim().split(/\s+/)
   .filter(Boolean).length;
 
 /** The fewest words a note of a video this long may have (4os): 300,
- * and 150 more for every whole 10 seconds after the first 20. */
+ * and 150 more for every 10 seconds after the first 20, a started block
+ * counting whole (28.5 s is one block: 450). */
 export function wordFloor(durationS) {
-  const extra = Math.floor(Math.max(0, durationS - FREE_SECONDS)
+  const extra = Math.ceil(Math.max(0, durationS - FREE_SECONDS)
     / BLOCK_SECONDS);
   return MIN_WORDS + WORDS_PER_BLOCK * extra;
 }
@@ -57,6 +63,17 @@ export function longestGap(timeline, durationS) {
   return Math.max(gap, durationS - end);
 }
 
+/** A section that is only "none" is allowed when code confirms it: no
+ * sound track (sfx, music, voice-over), no cut (transitions). */
+export function noneProblems(note) {
+  const m = note.measured;
+  const ok = (k) => (SOUND.includes(k) && m.hasAudio === false)
+    || (k === 'transitions' && m.cutCount === 0);
+  return SECTIONS.filter((k) => NONE.test(String(note.sections?.[k] ?? ''))
+    && !ok(k)).map((k) => `section ${k} says none and code does not `
+    + 'confirm it');
+}
+
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 
 function entryProblems(e, i, durationS) {
@@ -73,6 +90,22 @@ function entryProblems(e, i, durationS) {
   return out;
 }
 
+/** Where the Arabic captions are (time and region, 0 to 1 of the
+ * picture); Gemini gives no Arabic words (4na), code cuts the crops. */
+export function arabicBoxProblems(note) {
+  const rows = note.arabicCaptions ?? [];
+  if (!Array.isArray(rows)) return ['arabicCaptions is not a list'];
+  const d = note.measured.durationS;
+  return rows.flatMap((c, i) => {
+    const b = c?.box;
+    const good = num(c?.at) && c.at >= 0 && c.at <= d && b
+      && [b.x, b.y, b.w, b.h].every(num) && b.x >= 0 && b.y >= 0
+      && b.w >= 0.02 && b.h >= 0.01 && b.x + b.w <= 1.001
+      && b.y + b.h <= 1.001;
+    return good ? [] : [`arabicCaptions[${i}]: no time and region`];
+  });
+}
+
 /** What is wrong with a note (an empty list: it may be used). The
  * figures it holds are those of `measured`, never the model's. */
 export function noteProblems(note) {
@@ -86,6 +119,7 @@ export function noteProblems(note) {
       out.push(`section ${k} is empty`);
     }
   }
+  out.push(...noneProblems(note), ...arabicBoxProblems(note));
   if (out.length > 0) return out;
   const gap = longestGap(rows, d);
   if (gap > MAX_GAP_SECONDS) {
@@ -172,20 +206,27 @@ export function writeNote(note, root = ROOT) {
 
 const f1 = (n) => n.toFixed(1);
 
+const NAMES = { sfx: 'SFX', cta: 'call to action', endingLoop:
+  'ending and loop', voiceover: 'voice-over' };
+
 /** The text a judge reads in the place of the video: the figures
  * measured by code, then what Gemini saw, in time order. */
 export function judgeText(name, note) {
   const m = note.measured;
+  const sound = m.hasAudio ? `sound ${m.sampleRateHz} Hz, loudness `
+    + `${m.loudnessLufs} LUFS` : 'no sound track';
   const head = `[${name}: a video, given as notes and figures]\n`
     + `Measured by code (true): ${f1(m.durationS)} s, ${m.width}x`
-    + `${m.height}, frame rate ${m.fpsStated} stated and ${m.fpsAverage} `
-    + `average, ${m.frames} frames, ${m.duplicateFrames} repeating the `
-    + `one before, ${m.droppedFrames} dropped.\n`
+    + `${m.height} (${m.aspectRatio}), frame rate ${m.fpsStated} stated `
+    + `and ${m.fpsAverage} average, ${m.frames} frames, `
+    + `${m.duplicateFrames} repeating the one before, ${m.droppedFrames} `
+    + `dropped, ${m.cutCount} cuts at [${m.cutTimes.join(', ')}] s, `
+    + `${sound}.\n`
     + 'Written by a reader that watched it and judged nothing:\n';
   const rows = [...note.timeline].sort((a, b) => a.start - b.start)
     .map((e) => `${f1(e.start)}-${f1(e.end)} s: ${e.what} Direction: `
       + `${e.direction}. Speed: ${e.speed}. Easing: ${e.easing}. `
       + `${e.smooth ? 'Smooth' : 'Not smooth'}.`);
-  const parts = SECTIONS.map((k) => `${k}: ${note.sections[k]}`);
+  const parts = SECTIONS.map((k) => `${NAMES[k] ?? k}: ${note.sections[k]}`);
   return `${head}${rows.join('\n')}\n${parts.join('\n')}`;
 }

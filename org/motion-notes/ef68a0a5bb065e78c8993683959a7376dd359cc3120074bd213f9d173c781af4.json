@@ -6,44 +6,84 @@
     "fpsAverage": 25,
     "width": 1440,
     "height": 900,
+    "aspectRatio": "8:5",
     "frames": 343,
     "duplicateFrames": 211,
-    "droppedFrames": 0
+    "droppedFrames": 0,
+    "cutCount": 34,
+    "cutTimes": [
+      0.36,
+      5.28,
+      5.52,
+      5.72,
+      5.92,
+      6.12,
+      6.32,
+      6.56,
+      6.76,
+      6.96,
+      7.16,
+      7.4,
+      7.6,
+      7.8,
+      8,
+      8.2,
+      8.4,
+      8.6,
+      8.84,
+      9.04,
+      9.24,
+      9.44,
+      9.64,
+      9.84,
+      10.08,
+      10.28,
+      10.48,
+      10.68,
+      10.88,
+      11.08,
+      11.28,
+      11.48,
+      11.68,
+      11.92
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
   },
   "timeline": [
     {
       "start": 0,
-      "end": 0.4,
+      "end": 0.36,
       "what": [
-        "Initial white screen fades out rapidly revealing a full-bleed",
-        "bright red web page grid."
+        "Static blank white screen before layout loads."
       ],
       "direction": [
         "none"
+      ],
+      "speed": [
+        "stationary"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 0.36,
+      "end": 1.3,
+      "what": [
+        "Red background layout appears with scattered portfolio thumbnail",
+        "images filling the grid."
+      ],
+      "direction": [
+        "inward fade"
       ],
       "speed": [
         "fast"
       ],
       "easing": [
-        "linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 0.4,
-      "end": 1.3,
-      "what": [
-        "Video tiles populate across a 5x4 grid over the solid red",
-        "background."
-      ],
-      "direction": [
-        "none"
-      ],
-      "speed": [
-        "moderate"
-      ],
-      "easing": [
-        "abrupt"
+        "ease-out"
       ],
       "smooth": true
     },
@@ -51,12 +91,11 @@
       "start": 1.3,
       "end": 1.7,
       "what": [
-        "The white 'Ogilvy' serif logo appears prominently centered over",
-        "the grid as a cookie consent banner slides in from the bottom",
-        "edge."
+        "Large white Ogilvy wordmark scales up and centers across the red",
+        "screen."
       ],
       "direction": [
-        "upwards for banner, static for logo"
+        "scale up forward"
       ],
       "speed": [
         "moderate"
@@ -70,68 +109,50 @@
       "start": 1.7,
       "end": 3,
       "what": [
-        "Cookie banner sits anchored at the screen bottom while center",
-        "logo remains fixed; background video thumbnails play loops."
+        "Cookie banner fades in at bottom and flickers as thumbnail",
+        "frames subtly animate in background."
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "static"
+        "stationary"
       ],
       "easing": [
-        "none"
+        "linear"
       ],
       "smooth": true
     },
     {
       "start": 3,
-      "end": 3.4,
-      "what": [
-        "Cookie banner is dismissed and disappears downwards off-screen;",
-        "logo briefly clears."
-      ],
-      "direction": [
-        "downwards"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "ease-in"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 3.4,
       "end": 3.8,
       "what": [
-        "'Ogilvy' logo re-centers cleanly over the red media grid."
+        "Logo disappears momentarily then reappears superimposed over",
+        "grid cells."
       ],
       "direction": [
-        "none"
+        "cut / pop"
       ],
       "speed": [
-        "static"
+        "instant"
       ],
       "easing": [
-        "none"
+        "step"
       ],
-      "smooth": true
+      "smooth": false
     },
     {
       "start": 3.8,
       "end": 4.5,
       "what": [
-        "Page begins scrolling downwards; logo shrinks and migrates",
-        "towards top-center header, grid thumbnails scroll up and fade",
-        "into red, and body copy text rises from the bottom."
+        "Thumbnails fade out upward as red page scrolls downward into",
+        "typography section."
       ],
       "direction": [
-        "upwards"
+        "upward"
       ],
       "speed": [
-        "moderate"
+        "fast"
       ],
       "easing": [
         "ease-in-out"
@@ -140,54 +161,34 @@
     },
     {
       "start": 4.5,
-      "end": 5.1,
+      "end": 5.28,
       "what": [
-        "Red screen is centered on large black body copy: 'People expect",
-        "more of brands than ever before...'"
+        "Manifesto statement text stays centered as background shifts",
+        "toward pink-white gradient."
       ],
       "direction": [
-        "static"
+        "upward drift"
       ],
       "speed": [
-        "paused"
+        "slow"
       ],
       "easing": [
-        "none"
+        "ease-in"
       ],
       "smooth": true
     },
     {
-      "start": 5.1,
-      "end": 5.7,
+      "start": 5.28,
+      "end": 7,
       "what": [
-        "Page scrolls down further; background color transitions from",
-        "bright red to pure white via gradient fade, text moves up",
-        "off-screen, and a 3-column portfolio grid scrolls up from below."
+        "Website scrolls vertically through project work gallery",
+        "displaying tiled dynamic multimedia cards."
       ],
       "direction": [
-        "upwards"
+        "upward"
       ],
       "speed": [
-        "moderate to fast"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 5.7,
-      "end": 12,
-      "what": [
-        "Page continuously scrolls down through a dense 3-column grid of",
-        "rich video/image project thumbnails on a white background with a",
-        "sticky top navigation bar and red 'Ogilvy' logo."
-      ],
-      "direction": [
-        "upwards"
-      ],
-      "speed": [
-        "moderate"
+        "fast"
       ],
       "easing": [
         "linear"
@@ -195,15 +196,50 @@
       "smooth": true
     },
     {
-      "start": 12,
-      "end": 13.72,
+      "start": 7,
+      "end": 9,
       "what": [
-        "Scrolling decelerates to a stop, showcasing a 3x3 layout of",
-        "client work cases including Vaseline, Hellmann's, and",
-        "interactive campaigns."
+        "Rapid scrolling continues across diverse client campaigns,",
+        "commercials, and graphic thumbnails."
       ],
       "direction": [
-        "upwards to stop"
+        "upward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9,
+      "end": 11.92,
+      "what": [
+        "Continuous page scroll reveals branding projects including",
+        "Coca-Cola, Fanta, and digital work."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 11.92,
+      "end": 13.72,
+      "what": [
+        "Scroll settles on bottom portfolio grid featuring Vaseline and",
+        "Hellmann's campaign tiles."
+      ],
+      "direction": [
+        "upward to stop"
       ],
       "speed": [
         "decelerating"
@@ -215,38 +251,71 @@
     }
   ],
   "sections": {
-    "smoothness": [
-      "Screen recording displays continuous browser-native smooth",
-      "scrolling, with minor frame stepping during fast scroll phases."
+    "hook": [
+      "[0.0-13.7 s] Opens with an energetic flash of Ogilvy's vivid red",
+      "brand identity and montage tiles, immediately arresting",
+      "attention with bold serif typography."
     ],
-    "camera": [
-      "Fixed viewport simulating desktop browser display; all motion is",
-      "driven by vertical page scroll rather than physical camera",
-      "movement."
+    "shots": [
+      "[0.0-13.7 s] Screen-recorded desktop browser UI: static white",
+      "canvas (0:00), animated red grid landing view with central",
+      "branding (0:00-0:04), mission statement copy block on gradient",
+      "(0:04-0:05), and vertical website scroll displaying grid work",
+      "(0:05-0:13)."
+    ],
+    "captions": [
+      "[0.0-13.7 s] Navigation links 'Work, About, Team, Ideas,",
+      "Careers, Contact' top border; agency manifesto paragraph at 0:04",
+      "reading 'People expect more of brands than ever before...';",
+      "on-screen project labels inside video thumbnails."
     ],
     "transitions": [
-      "Opening fade from white to red; transition from red intro hero",
-      "to white portfolio feed via vertical scroll wipe and color fade."
+      "[0.0-13.7 s] Instant jump cuts and digital web layout scrolling",
+      "transitions; quick logo fades and grid element reveals."
     ],
-    "text": [
-      "Header links ('Work', 'About', 'Team', 'Ideas', 'Careers',",
-      "'Contact') remain pinned at top. Hero 'Ogilvy' brand logotype",
-      "transitions from center display to reduced top header position.",
-      "Middle manifesto copy scrolls vertically into frame then",
-      "disappears upward."
+    "effects": [
+      "[0.0-13.7 s] Dynamic web UI motion, smooth layout scrolling,",
+      "animated thumbnail video previews, and soft gradient masking."
     ],
-    "loops": [
-      "The video ends at a paused scroll position and does not form a",
-      "loop."
+    "sfx": [
+      "[0.0-13.7 s] None present in the media stream."
     ],
-    "rhythm": [
-      "Fast introduction of grid tiles, followed by a brief 1.5-second",
-      "pause on the hero brand mark and cookie bar, quick downward",
-      "scroll into manifesto paragraph, and a prolonged continuous",
-      "scroll down the work portfolio."
+    "music": [
+      "[0.0-13.7 s] None present in the media stream."
+    ],
+    "voiceover": [
+      "[0.0-13.7 s] None present in the media stream."
+    ],
+    "colour": [
+      "[0.0-13.7 s] Dominant signature crimson red (#EB1424 range)",
+      "contrasting with crisp white text, followed by soft red-to-white",
+      "gradient and full-spectrum client video assets."
+    ],
+    "typography": [
+      "[0.0-13.7 s] High-contrast editorial serif for the central",
+      "Ogilvy logo and manifesto headlines; clean neutral sans-serif",
+      "for UI menus and metadata."
+    ],
+    "pacing": [
+      "[0.0-13.7 s] Initial rapid identity bursts transition into a",
+      "steady, rapid vertical scroll through agency case studies."
+    ],
+    "branding": [
+      "[0.0-13.7 s] Continuous presence of the prominent Ogilvy",
+      "wordmark at center and top navigation header alongside renowned",
+      "client work."
+    ],
+    "cta": [
+      "[0.0-13.7 s] Passive navigational cues offering links to 'Work',",
+      "'Contact', and interactive campaign showcases."
+    ],
+    "endingLoop": [
+      "[0.0-13.7 s] Ends statically resting on a three-column portfolio",
+      "grid; does not seamlessly loop back to the initial blank canvas."
     ]
   },
+  "arabicCaptions": [],
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T06:48:21.910+04:00",
-  "words": 387
+  "date": "2026-12-18T07:26:08.109+04:00",
+  "words": 428
 }

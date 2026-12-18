@@ -6,7 +6,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
-  marketingVisualEvidenceOf, type MarketingVisualEvidence,
+  MARKETING_REFERENCES, marketingAspectsOf, marketingNoteProblems,
+  marketingVideoEvidence, marketingVisualEvidenceOf,
+  type MarketingMotionNote, type MarketingNoteRules,
+  type MarketingVisualEvidence,
 } from "@payroll/contract";
 import {
   marketingEnsureReferences, type MarketingPorts,
@@ -23,6 +26,29 @@ export function evidenceFile(env: Record<string, string | undefined> =
   return null;
 }
 
+/** The film references (LEDGER 4ov): each with a valid motion note is
+ * seen and judged on motion; one without is left out, so it is not seen
+ * and blocks a pass as a missing picture does. `org` is the folder that
+ * holds org/visual-evidence.json. */
+export function videoEvidence(org: string): MarketingVisualEvidence {
+  const rf = path.join(org, "motion-note-rules.json");
+  const out: Record<string, MarketingVisualEvidence[string]> = {};
+  if (!existsSync(rf)) return out;
+  const rules = JSON.parse(readFileSync(rf, "utf8")) as MarketingNoteRules;
+  for (const r of MARKETING_REFERENCES) {
+    const f = r.note ? path.join(org, "motion-notes", `${r.note}.json`)
+      : null;
+    if (!r.note || !f || !existsSync(f)) continue;
+    const n = JSON.parse(readFileSync(f, "utf8")) as MarketingMotionNote;
+    if (n.sha256 !== r.note || marketingNoteProblems(n, rules).length > 0) {
+      continue;
+    }
+    out[r.id] = marketingVideoEvidence(r.note, r.kinds.flatMap(
+      (k) => marketingAspectsOf(k)));
+  }
+  return out;
+}
+
 export function readEvidence(file = evidenceFile()):
   MarketingVisualEvidence {
   if (file === null) {
@@ -31,7 +57,8 @@ export function readEvidence(file = evidenceFile()):
   }
   marketingEnsureReferences({ evidence: true },
     { env: { ...process.env, MF_VISUAL_EVIDENCE: file } });
-  return marketingVisualEvidenceOf(JSON.parse(readFileSync(file, "utf8")));
+  return { ...videoEvidence(path.dirname(file)),
+    ...marketingVisualEvidenceOf(JSON.parse(readFileSync(file, "utf8"))) };
 }
 
 /** Gives a host's ports the evidence, read when each gate asks. */

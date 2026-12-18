@@ -32,14 +32,19 @@ export type MarketingFloorPieceKind =
 export const MarketingFloorPieceKind = z.enum(MARKETING_FLOOR_PIECE_KINDS);
 
 export type MarketingReference = { id: string; url: string; group: string;
-  kinds: readonly MarketingFloorPieceKind[] };
+  kinds: readonly MarketingFloorPieceKind[];
+  /** A film reference: the hash of the film, its note is the evidence
+   * (LEDGER 4ov). */
+  note?: string };
 
-type RefRow = { id: string; url: string; kinds?: string[] };
+type RefRow = { id: string; url: string; kinds?: string[];
+  note?: string };
 /** Every reference, with the kinds of work it judges. */
 export const MARKETING_REFERENCES: readonly MarketingReference[] =
   floor.groups.flatMap((g) => (g.references as RefRow[]).map((r) => ({
     id: r.id, url: r.url, group: g.id,
-    kinds: (r.kinds ?? g.kinds) as MarketingFloorPieceKind[] })));
+    kinds: (r.kinds ?? g.kinds) as MarketingFloorPieceKind[],
+    ...(r.note ? { note: r.note } : {}) })));
 
 /** The references a kind of piece is judged beside. */
 export const marketingReferencesOf = (kind: MarketingFloorPieceKind) =>
