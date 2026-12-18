@@ -46,7 +46,8 @@ export function settle(row, { rep, verdict, files, next }) {
   }
   delete r.ours; delete r.verdict;
   const state = verdict
-    ? `Not judged (4oj) from here on. Built in ${PKG}; judged against HorizonX ${rep}, round `
+    ? `Not judged (4oj) further. Built in ${PKG}; judged vs HorizonX ${rep}, `
+      + `round `
       + `${verdict.round}: lost, ${score(verdict)}; falls: `
       + `${verdict.falls.map((f) => `${f.criterion} ${f.ours}<${f.floor}`)
         .join(', ') || 'none'}. Next: ${next}`
