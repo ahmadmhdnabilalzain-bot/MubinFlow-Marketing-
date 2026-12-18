@@ -3,6 +3,7 @@
 // another is unreadable, never guessed at.
 import { sheetPlan, slidesPlan, wordPlan } from "./office";
 import { pdfPlan } from "./pdf";
+import { svgPlan } from "./svg";
 import type { FileKind, Plan, ReaderLimits } from "./types";
 
 const starts = (b: Uint8Array, s: string, at = 0) =>
@@ -16,7 +17,8 @@ export function pictureType(b: Uint8Array): string | null {
   return null;
 }
 
-const TEXT = new Set(["txt", "md", "csv"]);
+const TEXT = new Set(["txt", "md", "csv", "json", "js", "ts",
+  "css"]);
 const PIC = new Set(["png", "jpg", "jpeg", "webp"]);
 const OFFICE: Record<string, FileKind> = { docx: "word", pptx: "slides",
   xlsx: "sheet" };
@@ -26,6 +28,7 @@ export function kindOf(ext: string): FileKind {
   if (TEXT.has(ext)) return "text";
   if (PIC.has(ext)) return "picture";
   if (ext === "pdf") return "pdf";
+  if (ext === "svg") return "picture";
   return OFFICE[ext] ?? "unknown";
 }
 
@@ -49,6 +52,7 @@ export async function planOf(
     case "slides": return slidesPlan(b);
     case "sheet": return sheetPlan(b, lim);
     case "picture": {
+      if (ext === "svg") return svgPlan(b);
       const mediaType = pictureType(b);
       return mediaType ? { kind: "picture", leftOut: [], pages: [{
         n: 1, text: "", see: { mediaType, data: b } }] } : null;

@@ -1,0 +1,10 @@
+RECORD {"ext":"svg","kind":"picture","outcome":"read","pages":[{"page":1,"how":"taken"},{"page":2,"how":"seen"}],"leftOut":[],"model":"claude-sonnet-5-5","costMicros":2343}
+brand/mubinflow-wordmark-ink.svg read=true textLen=2861 head="[Page 1, taken]\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 5739.0 795.0\" role=\"i"
+RECORD {"ext":"svg","kind":"picture","outcome":"read","pages":[{"page":1,"how":"taken"},{"page":2,"how":"seen"}],"leftOut":[],"model":"claude-sonnet-5-5","costMicros":2521}
+brand/mubinflow-wordmark-paper.svg read=true textLen=2861 head="[Page 1, taken]\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 5739.0 795.0\" role=\"i"
+RECORD {"ext":"svg","kind":"picture","outcome":"read","pages":[{"page":1,"how":"taken"},{"page":2,"how":"seen"}],"leftOut":[],"model":"claude-sonnet-5-5","costMicros":2167}
+brand/favicon.svg read=true textLen=587 head="[Page 1, taken]\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" role=\"img\" ari"
+RECORD {"ext":"png","kind":"picture","outcome":"read","pages":[{"page":1,"how":"seen"}],"leftOut":[],"model":"claude-sonnet-5-5","costMicros":1915}
+brand/app-icon-180.png read=true textLen=33 head="[A picture with no writing on it]"
+RECORD {"ext":"js","kind":"text","outcome":"read","pages":[{"page":1,"how":"taken"}],"leftOut":["2 fields dropped: not found in the page's own words"],"model":"claude-sonnet-5-5","costMicros":15300}
+source.js read=true textLen=4627 head="// Copied from the mubinflow.ae source (site-mubinflow-ae:\n// src/i18n/en.ts, ar.ts, data/"
