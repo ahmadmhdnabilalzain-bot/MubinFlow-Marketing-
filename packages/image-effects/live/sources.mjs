@@ -103,7 +103,7 @@ export async function main(argv) {
     const url = await make(subject, ratio, gatedFetch, withUsage);
     if (!url) throw new Error(`${name}: no picture came back`);
     const raw = path.join(OUT, `${name}.raw`);
-    fs.writeFileSync(raw, Buffer.from(await (await fetch(url))
+    fs.writeFileSync(raw, Buffer.from(await (await gatedFetch(url, {}))
       .arrayBuffer()));
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-vf',
       'scale=582:-2', '-q:v', '3', file], { stdio: 'inherit' });

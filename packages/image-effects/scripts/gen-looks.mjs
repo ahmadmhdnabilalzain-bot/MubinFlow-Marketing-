@@ -17,7 +17,7 @@ export function build() {
   for (const f of ['d', 'd2', 'd3']) {
     const rows = JSON.parse(fs.readFileSync(`${dir}/${f}.json`, 'utf8'));
     for (const r of rows) {
-      if (r.gap?.unit !== UNIT) continue;
+      if (r.gap?.unit !== UNIT && r.verdict === undefined) continue;
       const slug = r.url.split('/').pop();
       const prev = pages.get(slug);
       if (!prev || r.controls.count > prev.count) {
