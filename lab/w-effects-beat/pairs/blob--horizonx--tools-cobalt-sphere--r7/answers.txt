@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.2141382
+```json
+{"A": {"colour": 6, "layout": 6, "imagery": 6, "motion": 6, "originality": 5, "reason": "The cobalt-on-charcoal palette with a white capsule gives a clear accent, and the cluster of blob, rings and bubble has depth and asymmetry. The render is a little muddy and compressed, though, and the white capsule cuts into the blob awkwardly. The blob morphs and turns with some life across the stills."},
+ "B": {"colour": 6, "layout": 5, "imagery": 7, "motion": 6, "originality": 3, "reason": "This is a clean, soft-shaded single blob in one blue on near-black, with smooth gradients and no banding. But it sits dead centre in a card that has a stray heart icon, and the morph is gentle without much purpose. It is the stock 3D blob look seen everywhere."},
+ "verdict": "A is the better piece: its multi-object composition, material contrast and depth are more ambitious and more distinctive than B's polished but generic lone blob, even though B's render is cleaner."}
+```

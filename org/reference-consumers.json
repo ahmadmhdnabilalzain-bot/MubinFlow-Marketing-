@@ -28,7 +28,7 @@
    ]
   },
   {
-   "path": "tools/floor-all.mjs",
+   "path": "tools/floor-social.mjs",
    "export": "main",
    "needs": [
     "pack",
@@ -42,7 +42,7 @@
    ]
   },
   {
-   "path": "tools/floor-social.mjs",
+   "path": "tools/floor-all.mjs",
    "export": "main",
    "needs": [
     "pack",
@@ -277,6 +277,17 @@
   },
   {
    "path": "tools/effects-imagery-judge.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/templates-beat.mjs",
    "export": "main",
    "needs": [
     "pack"
