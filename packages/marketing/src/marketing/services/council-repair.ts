@@ -35,9 +35,11 @@ export function questionAt(prompt: string): number {
 export function repairNote(problem: string): string {
   const read = /^did not read|^read no file/.test(problem)
     ? " Read those files whole with `read` first." : "";
+  const keys = /not the asked shape/.test(problem) ? " Keep every key of "
+    + "every concept: none may be left out." : "";
   return "REPAIR (the council's own note to you, an instruction): your "
-    + `last answer was refused: ${problem.slice(0, 400)}.${read} Fix `
-    + "exactly that and answer again with the whole JSON object.";
+    + `last answer was refused: ${problem.slice(0, 400)}.${read}${keys} `
+    + "Fix exactly that and answer again with the whole JSON object.";
 }
 
 /** The prompt again, with the repair note before the question. */
