@@ -26,6 +26,10 @@
 //     recorded as the council-record, and no concept starts without it)
 //   node tools/visual-flow.mjs logo <order.json> <logo.json>
 //     (the logo job delivered and approved by the client)
+//   node tools/visual-flow.mjs make <order.json> <artifact>
+//     --job-number <n>  (the agents make business-read, client-brief or
+//     assessment-website; run under tsx, LEDGER 4lc) and
+//     signoff <order.json> <artifact> --typed <word> [--by name]
 //   node tools/visual-flow.mjs next <order.json>
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
@@ -80,6 +84,7 @@ import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
 import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
+import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { sectorReadyProblems } from './lib/reference-index.mjs';
 import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
 import { floorCommand } from './lib/floor-cli.mjs';
@@ -251,7 +256,8 @@ async function send(file, picture, opts) {
 
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
-  if (!['init', 'paid', 'next'].includes(cmd)) {
+  // make and signoff make and judge no picture: text products only
+  if (!['init', 'paid', 'next', 'make', 'signoff'].includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
@@ -269,6 +275,10 @@ export async function main(argv) {
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
+  else if (cmd === 'make' || cmd === 'signoff') {
+    await makeDispatch(cmd, file, rec, opts,
+      { read, write, needsOf, agents, root });
+  }
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'council') {
     await councilCommand(file, opts, { read, write, needsOf, refusals });
