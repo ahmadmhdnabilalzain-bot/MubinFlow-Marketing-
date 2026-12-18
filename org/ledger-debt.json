@@ -866,7 +866,7 @@
   "id": "4px",
   "grade": "missing",
   "unit": "shared-order-context",
-  "plan": "one order-context builder (signed brief + deliverables, website study, business read) passed to every agent call on an order; a test fails when any call leaves it out",
+  "plan": "one order context for every agent call on an order",
   "files": [
    "tools/lib/order-context.mjs",
    "tools/lib/make-concept-run.mjs",
