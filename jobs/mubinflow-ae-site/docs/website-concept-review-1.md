@@ -1,245 +1,131 @@
 VERDICT: changes-asked
 
-The five approved concepts are council-1 to council-5. Each one is a whole
-page, and each keeps its council idea after the corrections:
+The five approved concepts (council-1 to council-5) are whole pages, header
+to footer. Each has its own statement, headline and supplied screen. All
+product names and statuses match the suite record. Live is on MubinFlow for
+Insurance Brokers only, Not live yet is on MubinFlow Marketing, and the six
+named products carry Coming soon with no action. The footer lines are word
+for word, no prices appear, no Marketing screenshot is used, and every
+picture is a made picture. Each concept keeps its council idea.
 
-- council-1: Arabic first.
-- council-2: a signed inventory.
-- council-3: a ledger.
-- council-4: subtraction.
-- council-5: a dock.
+The faults below are all ones the maker can correct. None needs the council
+re-sat. Each names its concept, field and rule.
 
-What already matches the signed facts and the suite record:
+## Across all five approved concepts
 
-- In every `suite` field, the eight names and their statuses match the
-  record.
-- The Live mark sits on MubinFlow for Insurance Brokers only.
-- Start Marketing and Book a demo both go to Contact with the product
-  preselected.
-- The footer layout lines are right.
-- No "AI" wording appears.
-- No pure white is used.
-- Each concept uses its own real screen, and every screen is in the
-  uploaded set.
+1. **heroTreatment and pagePicture.prompt** (S2, business read 7). In every
+   first screen, the yellow Start Marketing sits beside a screen tagged
+   "Live · MubinFlow for Insurance Brokers". In council-5 the dock defaults
+   to MubinFlow Marketing under that screen. A visitor can read Marketing
+   as the live product shown.
+   - Fix: wherever Start Marketing appears before its own row, add a short
+     line in both scripts beside it, such as "Not live yet · opens a
+     request to our team".
+   - The Arabic editor approves the Arabic.
+   - The header button may stay bare.
+2. **lookAndFeel and pagePicture.prompt** (WCAG 1.4.3, 1.4.11, 2.4.7). The
+   outlined "Book a demo, MubinFlow for Insurance Brokers" names no text or
+   border colour on its ground. Name both, with the border at least 3:1.
+   - Dark concepts: #F4F6F8 on the ground, and so on.
+   - Council-2: #232B36 on #F4F6F8.
+   - Council-1, 3, 4 and 5 also name no focus ring. Name one, at 3:1 or
+     more on each ground they use. Council-2 already names one.
 
-The faults below are all ones the maker can correct. None of them needs the
-council to sit again.
+## council-1 (S5, Arabic first)
 
-## Faults in all five concepts
+3. **pagePicture.prompt** (S5). The Arabic page still sets some marks and
+   actions in English only: the pinned "Live · ..." mark, "Book a demo,
+   MubinFlow for Insurance Brokers" (twice) and "Not live yet". This breaks
+   suite.how's "status in both scripts".
+   - Fix: set them in Arabic, with the Latin names as recorded. The Arabic
+     editor approves.
+4. **message** (S4, S7; business read, "client's team updates text after
+   launch").
+   - The line "Every MubinFlow page we write is first composed in Modern
+     Standard Arabic" is a process claim. No one can keep it true once the
+     client's team edits text, and the two product descriptions come from
+     the client.
+   - Fix: restate it as what the visitor gets, for example that MubinFlow
+     speaks Modern Standard Arabic and English as equals. The idea is kept.
+5. **headline** (S5). The Arabic half, "بالعربية أولاً", carries only
+   "Arabic first". It drops "English its equal", which was the point of the
+   correction. Give the Arabic line the full sense, approved by the Arabic
+   editor.
+6. **layout** (S7). Item 4 says "Maker and DET licence line ... in both
+   scripts". The prompt says "as in the footer". Use the lines as given. An
+   Arabic version needs client approval, so state that or drop "in both
+   scripts".
+7. **productAndWork** (S2, honest picture). "A scroll scrub reads its rows
+   right to left" applies RTL to a supplied screen whose own direction is
+   not recorded. The scrub must follow the screenshot's own reading
+   direction.
 
-1. Field `pagePicture.prompt`, in council-1 to council-5.
-   - The target is "full landing page", but every prompt stops early.
-     - council-3, council-4 and council-5 draw only the first screen.
-     - council-1 and council-2 leave out the control line, the closing and
-       the footer.
-   - Every prompt also asks the image model to draw "a real ... screen".
-     That would produce an invented interface with invented data.
-   - Rules broken: a concept is a whole page (4lj); the real screens are
-     supplied, not made up; no invented figures; S7 footer lines exactly
-     as given.
-   - Change: describe every layout row from header to footer.
-     - Set the footer lines word for word, including "© 2026 QuotesDone
-       Technologies".
-     - Composite the named `screenIds` file. Do not generate a screen.
+## council-2 (S2, Live means live)
 
-2. Field `heroTreatment` and the prompt, in council-1, council-2, council-4
-   and council-5.
-   - A bare "Live" tag on the hero screen sits next to Start Marketing as
-     the main action. A reader can take this to mean Marketing is live.
-   - Rules broken: S2; the business read, item 7, which bars a Marketing
-     "live" claim.
-   - Change: the tag reads "Live · MubinFlow for Insurance Brokers".
+8. **type.scale** (names exactly as the suite record). "Latin labels 12px
+   caps" turns "MubinFlow for Insurance Brokers" in the tags into capitals.
+   Set labels that carry product names in sentence case. Raise them to 13px
+   to match the Arabic labels.
 
-3. Fields `lookAndFeel` and `pagePicture.prompt`, in all five.
-   - "Small slate text" and "links in slate" never name a hex. Some of the
-     kept colours fail contrast for small text:
-     - #5B6471 and #434C59 on #10151C fail.
-     - #AEB7C4 on #F4F6F8 fails.
-   - Rule broken: colour accessibility; WCAG 1.4.3 needs 4.5:1 for small
-     text.
-   - Change: name the colour for each ground.
-     - On ink grounds (council-1, 3, 4, 5), use #AEB7C4.
-     - On paper (council-2), use #5B6471 or #434C59.
+## council-3 (S4, the ledger)
 
-4. Field `type.scale`, in council-2, council-3, council-4 and council-5.
-   - The Arabic size is "matched" to a Latin line height of 0.98 to 1.05.
-     council-2 also applies -0.04em tracking. At those settings Arabic
-     dots and marks will clip.
-   - Rule broken: S5 (Arabic is first-class); Arabic type rules.
-   - Change: give Arabic display its own line height, at least 1.2, with
-     zero tracking.
-
-## council-1 (S5)
-
-5. Field `message`.
-   - "Every MubinFlow page is first composed in Modern Standard Arabic"
-     is false for Privacy and Terms. Those are carried over unchanged.
-   - Rule broken: S7; the brief's line on Privacy and Terms.
-   - Change: limit the claim to the pages we write.
-
-6. Field `headline`.
-   - On the English page, "Arabic comes first" tells English readers they
-     come second. That contradicts the concept's own "equal" message.
-   - It also does not say what MubinFlow is.
-   - Rules broken: S1, S5.
-   - Change: use an English line that keeps Arabic first without demoting
-     English, and a subline that names what MubinFlow is.
-
-7. Fields `heroTreatment` and `productAndWork`.
-   - "Using an Arabic capture if the client supplies one" depends on an
-     asset that is not in the brief or the screen inventory.
-   - Rule broken: brief Assets (only the supplied screenshots).
-   - Change: use the supplied broker-insurance screen as it is.
-
-8. Field `suite.how`.
-   - It sets the product names in Arabic, but the suite record holds only
-     the Latin names.
-   - Rule broken: names exactly as the suite record.
-   - Change: keep the Latin names as recorded. Show Arabic forms only
-     after the Arabic editor and the client have approved them.
-
-## council-2 (S2)
-
-9. Fields `lookAndFeel` and `pagePicture.prompt`.
-   - They call #F4F6F8 a "warm off-white", but it is a cool tint. The
-     generator will drift away from the kept colour.
-   - Rule broken: kept brand colours.
-   - Change: describe it as a cool off-white, #F4F6F8.
-
-10. Field `pagePicture.prompt`.
-    - The made Marketing picture "of a marketing approval sheet" can read
-      as an app screenshot.
-    - Rules broken: no Marketing screenshots; S2.
-    - Change: say it is not an interface, and that it carries the
-      illustration caption.
-
-11. Field `message`.
-    - It uses "Insurance Brokers" and "Marketing" as short names.
-    - Rule broken: names exactly as the suite record.
-    - Change: use "MubinFlow for Insurance Brokers" and "MubinFlow
-      Marketing".
-
-12. Field `heroTreatment`.
-    - The Arabic page composition is not stated: no mirror, and no Arabic
-      display treatment.
-    - Rule broken: S5.
-    - Change: state both.
-
-## council-3 (S4)
-
-13. Fields `heroTreatment`, `layout` and `pagePicture.prompt`.
-    - The approval ledger is drawn across the real, live Insurance Brokers
-      screen. That implies a feature the live product may not have.
-    - Rules broken: S2 (nothing implies more than exists); S4 (no invented
-      proof).
-    - Change: put the Example ledger on its own band, apart from the real
+9. **heroTreatment and pagePicture.prompt** (S1). The first screen is
+   "Approved." plus the control line. Nothing there says what MubinFlow is,
+   who it is for, or that it works in Arabic and English. The message has
+   it, but the hero does not. Add the subline, as council-1 and council-2
+   now do.
+10. **productAndWork, layout and pagePicture.prompt** (S2, S4; no interface
+    drawn).
+    - The ledger is drawn as mono rows with Approved marks, directly under
+      the MubinFlow for Insurance Brokers screen. That reads as a feature
+      of the live app, and nothing on record shows the app has it. It also
+      reads as a mock product interface.
+    - Fix: set the ledger as typeset statements of the promise, in plain
+      words with no UI marks. Keep it on its own band, captioned as how
+      MubinFlow works with the owner. Do not place it adjoining a supplied
       screen.
+    - The idea of "a page that signs itself line by line" is kept.
 
-14. Fields `headline` and `leadBelief`.
-    - "Then billed" and "before it happens" state a billing model and a
-      timing that the brief does not contain. The brief says only that
-      the client approves every piece of work and sees what it cost.
-    - The earlier refused comment covered price, not billing.
-    - Rules broken: S4; no prices.
-    - Change: use a headline that says approve and see the cost.
+## council-4 (S6, restraint)
 
-15. Field `heroTreatment` and the prompt.
-    - The real client-home screen is not tagged "Example data".
-    - Rule broken: brief Assets (demo, fictional data).
-    - Change: add the tag.
+11. **centralIdea** (agrees with layout). It still says "the last section
+    shows only the fleet screen and one button". The corrected layout and
+    prompt close on two actions with no screen. Align the centralIdea to
+    the closing as now drawn.
+12. **heroTreatment and pagePicture.prompt** (S1). "One line" under "Quiet
+    by design." is unnamed. Name it: MubinFlow business systems for UAE
+    companies, in Arabic and English.
+13. **heroTreatment** (S5). Council-4 is the only approved concept that
+    says nothing about its Arabic edition. State it: mirrored, light from
+    the right, the Arabic headline composed rather than translated, and the
+    Arabic editor approves.
 
-16. Field `motion`.
-    - Lenis smooth scroll is not switched off under reduced motion.
-    - Rule broken: motion guides and never decorates; reduced motion.
-    - Change: turn Lenis off under reduced motion.
+## council-5 (S3, the dock)
 
-17. Field `type.families`.
-    - No families are named.
-    - Rule broken: fonts are chosen by us, so the concept must name them.
-    - Change: name the Arabic and Latin families.
+14. **heroTreatment, layout and pagePicture.prompt** (five differ in first
+    screen; conceptComments, council-3 point).
+    - The comment marked done says "council-5 a tall crop above the dock".
+      The concept still sets the headline left and the screen right, which
+      is the same first screen as council-2 (and council-1's English
+      mirror).
+    - Fix: make the change the comment records.
+15. **heroTreatment and pagePicture.prompt** (S1). "Start where you stand"
+    and "a short line" do not say what MubinFlow is. Name the subline as in
+    item 12.
+16. **centralIdea and motion** (WCAG 3.2.2; the buyer is in control).
+    "Each section changes the preselected product" lets scroll overwrite a
+    choice the visitor made in the selector.
+    - Fix: state that scroll sets the selector only until the visitor
+      chooses, and their choice then holds.
+    - Label changes are not announced on every scroll.
 
-## council-4 (S6)
+## Record
 
-18. Fields `lookAndFeel` and `pagePicture.prompt`.
-    - `lookAndFeel` says "matt slate room", but the prompt says ink
-      #10151C. On ink, council-4 is too close to council-3: centred serif,
-      off-white type, light from the top left.
-    - Rule broken: the five must differ.
-    - Change: set the room on slate #232B36 as written.
+17. **sourcesRead** (cite the signed version). It cites "client-brief v4".
+    The business read cites "client-brief v2". Name the version actually
+    signed and confirmed on 2026-12-18 in both places.
 
-19. Field `layout`.
-    - It has no control line saying the client approves each piece and
-      sees its cost.
-    - Rule broken: S4.
-    - Change: add the line.
-
-20. Field `layout`.
-    - "One line of type naming the six" does not give each coming product
-      its own entry.
-    - Rule broken: brief deliverable 1 (six cards, each with its name and
-      Coming soon).
-    - Change: give each of the six its own entry.
-
-21. Fields `heroTreatment` and `pagePicture.prompt`.
-    - The prompt shows Book a demo in the hero, but `heroTreatment` does
-      not.
-    - The small plate also shrinks the uncropped screen until it cannot
-      be read.
-    - Rule broken: S1 (clear in seconds).
-    - Change: make the two fields agree, and size or crop the screen so it
-      can be read.
-
-22. Field `message`.
-    - It uses short product names.
-    - Rule broken: names exactly as the suite record.
-    - Change: use the suite record names.
-
-23. Field `type.families`.
-    - No families are named.
-    - Change: name the families.
-
-## council-5 (S3)
-
-24. Fields `centralIdea` and `layout`.
-    - The dock's product selector does not say which products it holds.
-      If it offers the six coming products, it creates an action for
-      them.
-    - Rules broken: S2; coming soon carries no action.
-    - Change: offer only MubinFlow Marketing and MubinFlow for Insurance
-      Brokers. State that the selector sets the Contact preselection and
-      sends nothing.
-
-25. Field `message`.
-    - "Send one short request from anywhere on the page" implies a second
-      form.
-    - "Pick your trade" also misreads Marketing, which is not a trade.
-    - Rule broken: brief (contact form only, on Contact).
-    - Change: rewrite the message to match the corrected dock.
-
-26. Field `suite.how` against `layout`.
-    - `suite.how` describes a "rail of eight", but the layout has no rail.
-    - Change: make the two agree.
-
-27. Field `type.families`.
-    - There is no Arabic text face, and no families are named.
-    - Rule broken: S5.
-    - Change: add an Arabic text face and name all families.
-
-28. Fields `pagePicture.prompt` and `lookAndFeel`.
-    - "Warm off-white #F4F6F8" has the same fault as point 9.
-    - Change: describe it as a cool off-white, #F4F6F8.
-
-29. Field `motion`.
-    - The fixed dock "on every size" may cover focused elements.
-    - Rule broken: WCAG 2.4.11 (focus not obscured).
-    - Change: state the scroll padding the dock needs.
-
-## Document
-
-30. Field `sourcesRead`.
-    - It cites client-brief v4, but the business read was made on v2.
-    - Change: confirm that v4 is the signed brief, and refresh the
-      business read if v4 changed anything.
+After these changes, I re-check only these seventeen points.
 
 ---
 
@@ -247,5 +133,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 103370 in, 15431 out, 0 thinking
-Cost: USD 0.7983
+Tokens: 60148 in, 13768 out, 0 thinking
+Cost: USD 0.7565
