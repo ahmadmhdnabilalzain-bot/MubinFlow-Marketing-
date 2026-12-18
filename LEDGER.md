@@ -7205,3 +7205,9 @@ The owner's words are in
   held for the operator. Every maker, reviewer and anyone else on the
   piece works from the same standards the judge uses (aspects,
   rubric, deductions, picture fit, the references) from the start.
+- **4oj** (2026-12-18) Owner: "i think we need to hold on judging
+  for a while". All paid judge calls (floor, scroll-set, pair,
+  effects, logo, picture-fit) are held until the owner lifts the
+  hold. Building and fixture tests go on; work that needs a judged
+  round stops at "ready to judge". A standing instruction until
+  lifted.

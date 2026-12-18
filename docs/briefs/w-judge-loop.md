@@ -86,6 +86,11 @@ quotes reviewer notes into the next task: reuse it), `council-*`,
    with the tests as evidence and remove its row from
    `org/ledger-debt.json`.
 
+## Judging hold
+LEDGER 4oj: paid judging is held. Build and prove the loop with a
+stub judge in tests. Do step 5's live run only when the lead says the
+hold is lifted; until then stop at "ready to judge" and report.
+
 ## Out of scope
 The aspects and rubric themselves (w-cd-judge, in parallel: do not
 edit `marketing-floor-aspects.ts` or `tools/floor-*.mjs`), designs,
