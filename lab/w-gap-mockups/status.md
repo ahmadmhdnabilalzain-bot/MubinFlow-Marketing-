@@ -10,7 +10,7 @@ added with `packages/mockup-studio/tests/judge.test.ts`).
   editor capture shows a loading spinner). A separate unit recaptures.
 - 15 pages whose capture rendered: 8 judged this round (one per family
   that has a render: phone, laptop, tablet, monitor, card, box, bag,
-  garment), 7 not yet judged (near twins of a judged one).
+  garment), 7 "not judged (4oj)" (judging stopped by the owner).
 - 4 editor pages and 6 claims: held by the package (controls, exports,
   timeline) but no rendered rival to judge.
 
