@@ -38,7 +38,11 @@ const WORDS = {
     + 'does not say. Then at least five statements for the creative '
     + 'council, each its own paragraph starting S1, S2, S3, S4, S5 in '
     + 'plain letters (no bold, no list mark, no heading before it): what '
-    + 'the work must make true for this business. Submit no document.',
+    + 'the work must make true for this business. Where the signed '
+    + 'intake says two things, the latest statement of the client wins '
+    + '(the corrected list, and the signed client brief if one is filed, '
+    + 'even awaiting, is the reference for what is live); never state '
+    + 'the earlier, contradicted line as fact. Submit no document.',
   'read-review': 'Review the business read under review in the shared '
     + 'material against the signed intake. Your final message starts '
     + 'with `VERDICT: approved` or `VERDICT: changes-asked`, then your '

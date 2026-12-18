@@ -163,8 +163,10 @@ test('a read the account manager returns, or one that is too short, '
   const short = await run('make', file, 'business-read', o,
     inOrder(writesRead(readText(2)), writesRead(readText(2))));
   assert.match(short.out, /make-read-shape: 2 statements/);
+  const no = () => [writesRead(readText()),
+    says('VERDICT: changes-asked\nGuessed.')];
   const back = await run('make', file, 'business-read', o, inOrder(
-    writesRead(readText()), says('VERDICT: changes-asked\nGuessed.')));
+    ...no(), ...no(), ...no()));
   assert.match(back.out, /make-read-returned: account-manager/);
   assert.equal(read(file).businessRead, undefined);
 });

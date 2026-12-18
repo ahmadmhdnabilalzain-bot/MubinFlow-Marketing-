@@ -149,6 +149,25 @@
     "file": "tools/visual-flow-make-am6.test.mjs",
     "name": "am-7: bold statement labels are revised once, then accepted"
    }
+  },
+  {
+   "id": "am-8",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "marketing-strategist",
+   "what": [
+    "Stated as live a product the client had corrected to not live; ",
+    "the reviewer asked for changes and the read was refused, not ",
+    "revised."
+   ],
+   "fix": [
+    "tools/lib/make-read.mjs",
+    "tools/lib/make-text.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-am8.test.mjs",
+    "name": "am-8: a read the reviewer returns is revised and signed"
+   }
   }
  ]
 }
