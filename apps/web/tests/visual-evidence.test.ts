@@ -26,7 +26,9 @@ describe("visual evidence at the edge", () => {
         pictures: ["x.png"] } } }));
       const p = withEvidence({} as never) as { visualEvidence: object };
       process.env.MF_VISUAL_EVIDENCE = f;
-      expect(p.visualEvidence).toEqual({ a: ["x.png"] });
+      const ev = p.visualEvidence as Record<string, string[]>;
+      expect([...ev.a]).toEqual(["x.png"]);
+      expect(Object.keys(ev)).toEqual(["a"]);
       writeFileSync(f, JSON.stringify({ references: {} }));
       expect(p.visualEvidence).toEqual({});
     } finally {
