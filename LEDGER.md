@@ -7429,3 +7429,6 @@ The owner's words are in
   order. Judging is lifted for that order only: `allow` in
   `org/judging-hold.json` names `mubinflow-ae-site`. The hold stands
   for every other order.
+- **4pr** (2026-12-18) mubinflow.ae order: owner typed "Confirmed" on
+  the intake list, keeps the ultra-luxury minimal feel, and adds
+  horizonx.so as a named liked site beside lusion.co and obys.agency.
