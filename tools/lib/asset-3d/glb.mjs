@@ -83,11 +83,21 @@ export function addTextures(glb, texMap) {
       const b = addImage(json, a.bin, t.normal);
       bin = b.bin;
       made[kind] = { mr: a.index, normal: b.index };
+      if (t.colour) {
+        const c = addImage(json, bin, t.colour);
+        bin = c.bin;
+        made[kind].colour = c.index;
+      }
     }
     mat.pbrMetallicRoughness.metallicRoughnessTexture = {
       index: made[kind].mr,
     };
     mat.normalTexture = { index: made[kind].normal, scale: 0.15 };
+    if (made[kind].colour !== undefined) {
+      mat.pbrMetallicRoughness.baseColorTexture = {
+        index: made[kind].colour,
+      };
+    }
   }
   json.buffers[0].byteLength = pad(bin, 0).length;
   return pack(json, bin);
