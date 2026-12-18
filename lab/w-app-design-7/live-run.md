@@ -33,3 +33,16 @@ below 7.0 anyway).
 Side-by-side sheet (ours beside Stripe, Mercury, Notion): private
 references repo lab/w-app-design-7/side-by-side/home.jpg, hash in
 side-by-side.sha256.
+
+## Gaps (owner: skip judging, LEDGER 4om, 4oj)
+Attempts 3 and 4, plan 390 and figures 1440: not judged (4oj). Picture
+fit by tools/lib/picture-fit.mjs: not judged (4oj); looked at by eye.
+
+## Final checks (merged keen-hawking, 18 Dec)
+pnpm -r typecheck ok; check-lines ok; tools tests 2822 pass, 1 fail
+(4ei, expected). apps/web vitest: 438 pass, 61 fail: the e2e files
+(page.goto network errors, the test server is not reachable in this
+container), arabic-records and visual-evidence (both failed the same
+in round 6 before this change). tests/home-design.test.tsx 9 pass;
+planted faults (same layout, same picture, wrong business tag, short
+band, band order, no piece card, no path) each failed it, removed, pass.
