@@ -7451,3 +7451,7 @@ The owner's words are in
   remade mubinflow.ae client brief is confirmed in advance, once the
   count and tool-talk fixes (am-4, am-5) pass and the remake passes
   them; the lead signs it off with the owner's word "Confirmed".
+- **4pw** (2026-12-18) Owner: "proceed directly to strategies". After
+  the 4pv sign-off the mubinflow.ae order runs on without a stop:
+  assessment-website, the council, then the concepts (strategies); the
+  next stop is the owner's pick of a concept.

@@ -1119,5 +1119,12 @@
     "grade": "n/a",
     "evidence": [],
     "why": "an owner answer for one order: the brief is confirmed"
+  },
+  {
+    "id": "4pw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "an owner go-ahead for one order, up to the concept pick"
   }
 ]
