@@ -1,0 +1,122 @@
+{
+ "url": "https://horizonx.so/tools/ember-sun",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Ember Sun",
+ "metaTitle": "Ember Sun: Interactive Orbs for WebGL | HorizonX",
+ "metaDesc": "Ember Sun: A burning sun rendered in real time with one WebGL shader and no library. Try it free in your browser.",
+ "blurb": "A burning sun drawn live in WebGL: flame tongues ring a ball of cracked, glowing crust, and the plates under the pointer break loose and float over a cold core.",
+ "groups": [
+  "Sun",
+  "Colours",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Sun size",
+   "min": "0.16",
+   "max": "0.36",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Flame height",
+   "min": "0.4",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Embers",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Ripples",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#07080a"
+  },
+  {
+   "kind": "color",
+   "label": "Core under the plates",
+   "value": "#0d66ff"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "React to pointer:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "React to pointer:off",
+   "value": "off",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy install command: npx shadcn@latest "
+ ],
+ "canvases": 2,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 173,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0766,
+  "hover": 0.0818,
+  "click": 0.0846,
+  "drag": 0.0932,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

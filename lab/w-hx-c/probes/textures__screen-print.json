@@ -1,0 +1,237 @@
+{
+ "url": "https://horizonx.so/textures/screen-print",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Screen Print",
+ "metaTitle": "Screen Print: Risograph Halftone Effect | HorizonX",
+ "metaDesc": "Screen Print: online risograph halftone effect. Try it free in your browser.",
+ "blurb": "A two-colour screen print in vermilion red and olive green on cream, with coarse halftone dots and a slight misregistration. Add your own image and edit the dots and inks.",
+ "groups": [
+  "Assets",
+  "Blocks",
+  "Inks",
+  "More inks controls 1",
+  "Tone",
+  "Fewer tone controls",
+  "Motion",
+  "Surface 7",
+  "Fade blur",
+  "Echo"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · screen print source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · screen print source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · screen print source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Blocks",
+   "value": "Blocks",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Round dots",
+   "value": "Round dots",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Continuous",
+   "value": "Continuous",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Photo",
+   "value": "Photo",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Block size",
+   "min": "1",
+   "max": "24",
+   "step": "0.5",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Block gap",
+   "min": "0",
+   "max": "0.9",
+   "step": "0.05",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Additive glow",
+   "value": "Additive glow",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Opaque inks",
+   "value": "Opaque inks",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Overprint",
+   "value": "Overprint",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Knockout",
+   "value": "Knockout",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Ink strength",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1.4"
+  },
+  {
+   "kind": "color",
+   "label": "Ink A",
+   "value": "#ff6155"
+  },
+  {
+   "kind": "color",
+   "label": "Ink B",
+   "value": "#486131"
+  },
+  {
+   "kind": "color",
+   "label": "Ground",
+   "value": "#e4c8a8"
+  },
+  {
+   "kind": "range",
+   "label": "Plate offset",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Plate balance",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Auto level",
+   "min": "-0.01",
+   "max": "1",
+   "step": "0.01",
+   "value": "-0.01"
+  },
+  {
+   "kind": "range",
+   "label": "Gamma",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate plates:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animate plates:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Blur reach",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Echo strength",
+   "min": "0",
+   "max": "200",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 56,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0009,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

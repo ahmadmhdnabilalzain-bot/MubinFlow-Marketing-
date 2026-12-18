@@ -1,0 +1,73 @@
+Live run, 17 December 2026, part c (LEDGER 4kg). Real tools on the real
+site, no stand-ins. Paid model calls: none. Cost: capture compute only.
+
+1. Site map
+   node tools/web.mjs map https://horizonx.so --limit 100000
+   -> 7140 URLs (the default limit of 5000 cuts it short): 6313 under
+   /explore, 827 elsewhere. The public /llms-catalog.txt (listed in
+   /.well-known/api-catalog, allowed by robots.txt) adds 320 URLs the map
+   misses: 251 /shaders/<slug> editors, 41 /cursors/<slug> editors, 16
+   /tools pages, /logos/editor and the machine files. Snapshot:
+   org/horizonx-catalogue/sitemap.json (7460 URLs).
+
+2. Pictures and recordings (node --import tsx tools/capture.mjs <url>
+   --out <dir> --video; desktop and phone), last result per URL:
+   345 captured by tools/capture.mjs (3 slow ones retried at low load)
+    15 refused as too heavy (home, /tools, /shaders, 4 collections, 8
+       language homes): first screen taken by the probe instead
+     4 sign-in or payment pages: not opened
+   Editor pages (tools, shaders, textures, mockups, cursors, 801 in all)
+   were taken with lab/w-hx-c/probe.mjs instead (one visit: first
+   screen, phone screen, a short recording of load, hover, click and
+   drag, the controls with min, max and step, the export panel).
+   capture.mjs takes about a minute a page on this machine and 800
+   editor pages did not fit the time limit. Two thirds of tools and
+   three quarters of shaders were taken in lite mode (first screen and
+   controls only, no recording, no phone picture).
+
+3. Editor probe, sample (the same editor the study started with):
+   node lab/w-hx-c/probe.mjs https://horizonx.so/tools/amber-sphere
+   -> Amber Sphere | groups ['Particles', 'Light', 'Motion', 'Stage'] | export ['HTML', 'Svelte', 'React']
+   14 controls, first: Sphere scale 0.4..1.25 step 0.01
+   share of preview changed: {'onLoadMotion': 0.0112, 'hover': 0.0151, 'click': 0.0127, 'drag': 0.0046}
+
+4. Catalogue and test
+   node lab/w-hx-c/build-rows.mjs -> rows 1147, claims 132 (c.json)
+   node lab/w-hx-c/verify-claims.mjs -> all quotes verbatim
+   node --test tools/horizonx-catalogue.test.mjs:
+     ok 1 - the catalogue holds: every URL, every row, every capture
+     ok 2 - the snapshot counts match its lines
+     ok 3 - a row with neither ours nor gap fails
+     ok 4 - a gap without a unit fails
+     ok 5 - a held file that does not exist fails
+     ok 6 - a row for a family outside the list fails
+     ok 7 - a capture missing from the hash list fails
+     ok 8 - a capture with neither pictures nor a reason fails
+     ok 9 - a claim without quoted words fails
+     ok 10 - a URL in the site map with no row fails
+     ok 11 - an explore URL with no row fails once its parts are merged
+     ok 12 - a merged part still marked pending fails
+     ok 13 - a missing part that is not pending fails
+     # tests 13
+     # pass 13
+     # fail 0
+   Planted faults: lab/w-hx-c/planted-faults.txt (8 faults in the real
+   data, each fails with its message, passes once removed).
+
+5. Private repository (LEDGER 4nx)
+   node tools/references.mjs push lab/w-hx-c/shots.sha256
+   -> pushed 4449 files as 0d609aa56799a89611992378bc762b79f8557fd6
+   (first push ccdcbfbf; a second after three retried captures)
+   Verified from a fresh sparse clone, with the local pictures moved away:
+   MF_REFERENCES_DIR=/home/user/refs-verify node tools/references.mjs pull \
+     lab/w-hx-c/shots.sha256
+   -> pulled 4448, missing 0, refused 0; sha256sum -c: all match.
+
+6. Checks
+   node tools/check-lines.mjs -> line length ok (max 80)
+   npm run -s check:a -> org ok, external skills ok, visual evidence ok
+   npm run -s gen:check -> all up to date
+   node --test tools/*.test.mjs -> tests 2687, pass 2687, fail 0
+   pnpm -r typecheck -> 106 packages Done, no error
+   node --test tools/reference-consumers.test.mjs -> pass 8, fail 0
+   npx vitest run: no package changed (only tools/, org/ and lab/).

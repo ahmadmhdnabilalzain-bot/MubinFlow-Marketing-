@@ -1,0 +1,280 @@
+{
+ "url": "https://horizonx.so/3d-models",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "3D Models",
+ "metaTitle": "3D Models: Trees, Plants, Rocks and Props in glTF | HorizonX",
+ "metaDesc": "3D models in glTF with PBR textures: trees, flowers, grass, rocks, plants and other nature models, plus furniture and props for Blender or three.js.",
+ "blurb": "",
+ "groups": [
+  "Furniture",
+  "Lighting",
+  "Decor",
+  "Plants & nature",
+  "Electronics",
+  "Kitchen & dining",
+  "Containers",
+  "Props",
+  "",
+  "All",
+  "More +10",
+  "Featured",
+  "Filter",
+  "Furniture  9",
+  "Lighting  2",
+  "Decor  6",
+  "Plants & nature  13",
+  "Electronics  4",
+  "Kitchen & dining  4",
+  "Containers  3",
+  "Props  7"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "Seating",
+   "value": "Seating"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tables",
+   "value": "Tables"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Storage & shelves",
+   "value": "Storage & shelves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Lamps & bulbs",
+   "value": "Lamps & bulbs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Candles & lanterns",
+   "value": "Candles & lanterns"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wall art & mirrors",
+   "value": "Wall art & mirrors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sculptures",
+   "value": "Sculptures"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vases & accents",
+   "value": "Vases & accents"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Houseplants",
+   "value": "Houseplants"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Trees & shrubs",
+   "value": "Trees & shrubs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Rocks & stones",
+   "value": "Rocks & stones"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cameras & screens",
+   "value": "Cameras & screens"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Appliances & utilities",
+   "value": "Appliances & utilities"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Serving",
+   "value": "Serving"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Food & drink",
+   "value": "Food & drink"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Barrels",
+   "value": "Barrels"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Boxes & crates",
+   "value": "Boxes & crates"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Toys, games & music",
+   "value": "Toys, games & music"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vehicles",
+   "value": "Vehicles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Street & outdoor",
+   "value": "Street & outdoor"
+  },
+  {
+   "kind": "search",
+   "label": "Search 3D Models",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Most viewed",
+    "Best of the week",
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search 3D Models",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "Seating 5",
+   "value": "Seating"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tables 3",
+   "value": "Tables"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Storage & shelves 1",
+   "value": "Storage & shelves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Lamps & bulbs 1",
+   "value": "Lamps & bulbs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Candles & lanterns 1",
+   "value": "Candles & lanterns"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wall art & mirrors 2",
+   "value": "Wall art & mirrors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sculptures 3",
+   "value": "Sculptures"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vases & accents 1",
+   "value": "Vases & accents"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Houseplants 3",
+   "value": "Houseplants"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Trees & shrubs 5",
+   "value": "Trees & shrubs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Rocks & stones 5",
+   "value": "Rocks & stones"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cameras & screens 3",
+   "value": "Cameras & screens"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Appliances & utilities 1",
+   "value": "Appliances & utilities"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Serving 1",
+   "value": "Serving"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Food & drink 3",
+   "value": "Food & drink"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Barrels 1",
+   "value": "Barrels"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Boxes & crates 2",
+   "value": "Boxes & crates"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Toys, games & music 1",
+   "value": "Toys, games & music"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vehicles 2",
+   "value": "Vehicles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Street & outdoor 4",
+   "value": "Street & outdoor"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 71,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

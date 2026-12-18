@@ -1,0 +1,192 @@
+{
+ "url": "https://horizonx.so/textures/drift-lines-default-look",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Ink Current",
+ "metaTitle": "Ink Current: Line Halftone Effect | HorizonX",
+ "metaDesc": "Ink Current: online line halftone effect. Redraw your media as drifting strands of ink that swell where the light is. Edit Ink Current live.",
+ "blurb": "Redraw your media as drifting strands of ink that swell where the light is. Edit Ink Current live.",
+ "groups": [
+  "Assets",
+  "Line",
+  "More line controls 2",
+  "Ink",
+  "Fewer ink controls",
+  "Color",
+  "Tone",
+  "More tone controls 2",
+  "Motion",
+  "Surface"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Line spacing",
+   "min": "6",
+   "max": "160",
+   "step": "1",
+   "value": "42"
+  },
+  {
+   "kind": "range",
+   "label": "Dot size",
+   "min": "0.6",
+   "max": "8",
+   "step": "0.1",
+   "value": "1.4"
+  },
+  {
+   "kind": "range",
+   "label": "Zigzag",
+   "min": "0",
+   "max": "40",
+   "step": "0.1",
+   "value": "3.1"
+  },
+  {
+   "kind": "range",
+   "label": "Catch",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "85"
+  },
+  {
+   "kind": "range",
+   "label": "Concentration",
+   "min": "0",
+   "max": "200",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Tone range",
+   "min": "0.05",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.25"
+  },
+  {
+   "kind": "range",
+   "label": "Black floor",
+   "min": "0",
+   "max": "0.9",
+   "step": "0.01",
+   "value": "0.42"
+  },
+  {
+   "kind": "color",
+   "label": "Foreground",
+   "value": "#f7f4ed"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Color tint",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate drift:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animate drift:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Drift speed",
+   "min": "0",
+   "max": "200",
+   "step": "1",
+   "value": "65"
+  },
+  {
+   "kind": "radio",
+   "label": "Flip drift:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Flip drift:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Background removal",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 56,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.013,
+  "hover": 0.0662,
+  "click": 0.0598,
+  "drag": 0.0651,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

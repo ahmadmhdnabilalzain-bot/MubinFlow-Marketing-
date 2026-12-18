@@ -1,0 +1,756 @@
+{
+ "url": "https://horizonx.so/shaders",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Shaders",
+ "metaTitle": "WebGL Shaders: Animated Background Editors | HorizonX",
+ "metaDesc": "Customize WebGL shader backgrounds: flowing gradients, glass, noise, dots and waves. Tune them live and try it free in your browser.",
+ "blurb": "",
+ "groups": [
+  "Particles",
+  "Gradients",
+  "Lines",
+  "Ripples",
+  "Waves",
+  "Light",
+  "Dither & Print",
+  "Glass & Metal",
+  "",
+  "All",
+  "More +13",
+  "Featured",
+  "Filter",
+  "Particles  5",
+  "Gradients  89",
+  "Lines  19",
+  "Ripples  1",
+  "Waves  21",
+  "Light  29",
+  "Dither & Print  60",
+  "Glass & Metal  27"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "All Particles",
+   "value": "Particles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dust Vortex",
+   "value": "Dust Vortex"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Beams",
+   "value": "Pixel Beams"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Melting Grains",
+   "value": "Melting Grains"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halftone Orbit",
+   "value": "Halftone Orbit"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Radial Spectrum",
+   "value": "Radial Spectrum"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Gradients",
+   "value": "Gradients"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Fluid Mesh & 35mm Grain",
+   "value": "Fluid Mesh & 35mm Grain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Galactic & Radiant Void",
+   "value": "Galactic & Radiant Void"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Radial Horizon & Atmospheric Limb",
+   "value": "Radial Horizon & Atmospheric Limb"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Holo 8 & Spectral Chroma",
+   "value": "Holo 8 & Spectral Chroma"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Mesh Gradient & Silk Fold",
+   "value": "Mesh Gradient & Silk Fold"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Glacial Cascade & Perlin Veil",
+   "value": "Glacial Cascade & Perlin Veil"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Prism Light-Leaks & 3D Studio Shells",
+   "value": "Prism Light-Leaks & 3D Studio Shells"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halo Drift",
+   "value": "Halo Drift"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Iridescent Flow",
+   "value": "Iridescent Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Iridescent Petal",
+   "value": "Iridescent Petal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Floating Glass",
+   "value": "Floating Glass"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Color Eclipse",
+   "value": "Color Eclipse"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Phosphor Flow",
+   "value": "Phosphor Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Stripe Gradient",
+   "value": "Stripe Gradient"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shader R",
+   "value": "Shader R"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gradient Dots",
+   "value": "Gradient Dots"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Smoke Ring & Eclipse Corona",
+   "value": "Smoke Ring & Eclipse Corona"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gem Smoke & Symmetry Flame",
+   "value": "Gem Smoke & Symmetry Flame"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Metaballs & Grain Cloud",
+   "value": "Metaballs & Grain Cloud"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Planetary Corona Arch & Stipple",
+   "value": "Planetary Corona Arch & Stipple"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Lines",
+   "value": "Lines"
+  },
+  {
+   "kind": "checkbox",
+   "label": "3D Pleats, Stepped Contours & Prism Blades",
+   "value": "3D Pleats, Stepped Contours & Prism Blad"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Silver Stream",
+   "value": "Silver Stream"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Topographic Flow",
+   "value": "Topographic Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Silk Current",
+   "value": "Silk Current"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Astral Abyss",
+   "value": "Astral Abyss"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Comet Streaks",
+   "value": "Comet Streaks"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Filament Flow",
+   "value": "Filament Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Light Warp",
+   "value": "Light Warp"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Prismatic Bloom",
+   "value": "Prismatic Bloom"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shader Lines",
+   "value": "Shader Lines"
+  },
+  {
+   "kind": "checkbox",
+   "label": "A Shader",
+   "value": "A Shader"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Particle Veil",
+   "value": "Particle Veil"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Ripples",
+   "value": "Ripples"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shader Animation",
+   "value": "Shader Animation"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Waves",
+   "value": "Waves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Physics, Cymatics & Wave Field",
+   "value": "Physics, Cymatics & Wave Field"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Waves & Fluted Accordion",
+   "value": "Waves & Fluted Accordion"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Water Caustics & Neuro Streak",
+   "value": "Water Caustics & Neuro Streak"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Siri Wave",
+   "value": "Siri Wave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wave",
+   "value": "Wave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Waves",
+   "value": "Waves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Old Television",
+   "value": "Old Television"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Flowing Waves",
+   "value": "Flowing Waves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Neural Noise Cursor",
+   "value": "Neural Noise Cursor"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Liquid Surface",
+   "value": "Liquid Surface"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Voronoi & Multi-Crest Caustic Knot",
+   "value": "Voronoi & Multi-Crest Caustic Knot"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Light",
+   "value": "Light"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Volumetric Godrays",
+   "value": "Volumetric Godrays"
+  },
+  {
+   "kind": "checkbox",
+   "label": "God Rays & Aurora Curtain",
+   "value": "God Rays & Aurora Curtain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Anamorphic Solar Beam & Shaft",
+   "value": "Anamorphic Solar Beam & Shaft"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Starburst, Pinwheel & Fluted Louver",
+   "value": "Starburst, Pinwheel & Fluted Louver"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Dither & Print",
+   "value": "Dither & Print"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bayer & FM Dither",
+   "value": "Bayer & FM Dither"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halftone Dots & CMYK Matrix Fold",
+   "value": "Halftone Dots & CMYK Matrix Fold"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Print, Halftone & Tactile Press",
+   "value": "Print, Halftone & Tactile Press"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halftone Domes, Curtains & Eclipse",
+   "value": "Halftone Domes, Curtains & Eclipse"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Glass & Metal",
+   "value": "Glass & Metal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Kinetic Optical",
+   "value": "Kinetic Optical"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Chrome & Anisotropic Metals",
+   "value": "Chrome & Anisotropic Metals"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Glass & Optical Refraction",
+   "value": "Glass & Optical Refraction"
+  },
+  {
+   "kind": "search",
+   "label": "Search Shaders",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search Shaders",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Particles 5",
+   "value": "Particles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dust Vortex 1",
+   "value": "Dust Vortex"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Beams 1",
+   "value": "Pixel Beams"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Melting Grains 1",
+   "value": "Melting Grains"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halftone Orbit 1",
+   "value": "Halftone Orbit"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Radial Spectrum 1",
+   "value": "Radial Spectrum"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Gradients 89",
+   "value": "Gradients"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Fluid Mesh & 35mm Grain 33",
+   "value": "Fluid Mesh & 35mm Grain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Galactic & Radiant Void 16",
+   "value": "Galactic & Radiant Void"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Radial Horizon & Atmospheric Limb 10",
+   "value": "Radial Horizon & Atmospheric Limb"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Holo 8 & Spectral Chroma 7",
+   "value": "Holo 8 & Spectral Chroma"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Mesh Gradient & Silk Fold 4",
+   "value": "Mesh Gradient & Silk Fold"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Glacial Cascade & Perlin Veil 3",
+   "value": "Glacial Cascade & Perlin Veil"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Prism Light-Leaks & 3D Studio Shells 3",
+   "value": "Prism Light-Leaks & 3D Studio Shells"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halo Drift 1",
+   "value": "Halo Drift"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Iridescent Flow 1",
+   "value": "Iridescent Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Iridescent Petal 1",
+   "value": "Iridescent Petal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Floating Glass 1",
+   "value": "Floating Glass"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Color Eclipse 1",
+   "value": "Color Eclipse"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Phosphor Flow 1",
+   "value": "Phosphor Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Stripe Gradient 1",
+   "value": "Stripe Gradient"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shader R 1",
+   "value": "Shader R"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gradient Dots 1",
+   "value": "Gradient Dots"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Smoke Ring & Eclipse Corona 1",
+   "value": "Smoke Ring & Eclipse Corona"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gem Smoke & Symmetry Flame 1",
+   "value": "Gem Smoke & Symmetry Flame"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Metaballs & Grain Cloud 1",
+   "value": "Metaballs & Grain Cloud"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Planetary Corona Arch & Stipple 1",
+   "value": "Planetary Corona Arch & Stipple"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Lines 19",
+   "value": "Lines"
+  },
+  {
+   "kind": "checkbox",
+   "label": "3D Pleats, Stepped Contours & Prism Blades 8",
+   "value": "3D Pleats, Stepped Contours & Prism Blad"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Silver Stream 1",
+   "value": "Silver Stream"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Topographic Flow 1",
+   "value": "Topographic Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Silk Current 1",
+   "value": "Silk Current"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Astral Abyss 1",
+   "value": "Astral Abyss"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Comet Streaks 1",
+   "value": "Comet Streaks"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Filament Flow 1",
+   "value": "Filament Flow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Light Warp 1",
+   "value": "Light Warp"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Prismatic Bloom 1",
+   "value": "Prismatic Bloom"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shader Lines 1",
+   "value": "Shader Lines"
+  },
+  {
+   "kind": "checkbox",
+   "label": "A Shader 1",
+   "value": "A Shader"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Particle Veil 1",
+   "value": "Particle Veil"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Ripples 1",
+   "value": "Ripples"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shader Animation 1",
+   "value": "Shader Animation"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Waves 21",
+   "value": "Waves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Physics, Cymatics & Wave Field 8",
+   "value": "Physics, Cymatics & Wave Field"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Waves & Fluted Accordion 3",
+   "value": "Waves & Fluted Accordion"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Water Caustics & Neuro Streak 2",
+   "value": "Water Caustics & Neuro Streak"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Siri Wave 1",
+   "value": "Siri Wave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wave 1",
+   "value": "Wave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Waves 1",
+   "value": "Waves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Old Television 1",
+   "value": "Old Television"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Flowing Waves 1",
+   "value": "Flowing Waves"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Neural Noise Cursor 1",
+   "value": "Neural Noise Cursor"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Liquid Surface 1",
+   "value": "Liquid Surface"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Voronoi & Multi-Crest Caustic Knot 1",
+   "value": "Voronoi & Multi-Crest Caustic Knot"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Light 29",
+   "value": "Light"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Volumetric Godrays 12",
+   "value": "Volumetric Godrays"
+  },
+  {
+   "kind": "checkbox",
+   "label": "God Rays & Aurora Curtain 8",
+   "value": "God Rays & Aurora Curtain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Anamorphic Solar Beam & Shaft 6",
+   "value": "Anamorphic Solar Beam & Shaft"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Starburst, Pinwheel & Fluted Louver 3",
+   "value": "Starburst, Pinwheel & Fluted Louver"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Dither & Print 60",
+   "value": "Dither & Print"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bayer & FM Dither 42",
+   "value": "Bayer & FM Dither"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halftone Dots & CMYK Matrix Fold 11",
+   "value": "Halftone Dots & CMYK Matrix Fold"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Print, Halftone & Tactile Press 6",
+   "value": "Print, Halftone & Tactile Press"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Halftone Domes, Curtains & Eclipse 1",
+   "value": "Halftone Domes, Curtains & Eclipse"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Glass & Metal 27",
+   "value": "Glass & Metal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Kinetic Optical 16",
+   "value": "Kinetic Optical"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Chrome & Anisotropic Metals 6",
+   "value": "Chrome & Anisotropic Metals"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Glass & Optical Refraction 5",
+   "value": "Glass & Optical Refraction"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 16,
+ "iframes": 0,
+ "videos": 33,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.1498,
+  "hover": 0.1609,
+  "click": 0.0938,
+  "drag": 0.5251,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

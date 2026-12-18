@@ -1,0 +1,206 @@
+{
+ "url": "https://horizonx.so/tools/pulse-orbit",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Pulse Orbit",
+ "metaTitle": "Pulse Orbit: Interactive Carousel | HorizonX",
+ "metaDesc": "Pulse Orbit: Original HorizonX circular gallery with sixteen unique editorial artworks. Try it free in your browser.",
+ "blurb": "An editorial artwork orbit that pauses, advances one card and settles with a soft bounce.",
+ "groups": [
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "Information",
+  "Motion",
+  "Fewer motion controls",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Artwork. They fill the sample slots fi",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "radio",
+   "label": "Corner texts:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Corner texts:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Text color",
+   "value": "#171717"
+  },
+  {
+   "kind": "text",
+   "label": "Top left",
+   "value": "Visual Archive"
+  },
+  {
+   "kind": "text",
+   "label": "Top right",
+   "value": "16 works · Edition 01"
+  },
+  {
+   "kind": "text",
+   "label": "Bottom left",
+   "value": "Drag to explore"
+  },
+  {
+   "kind": "text",
+   "label": "Bottom right",
+   "value": "Tap to pause / resume"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:1",
+   "value": "1",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:-1",
+   "value": "-1",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag and scroll:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag and scroll:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Step duration",
+   "min": "0.5",
+   "max": "5",
+   "step": "0.05",
+   "value": "1.25"
+  },
+  {
+   "kind": "range",
+   "label": "Hold fraction",
+   "min": "0",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.34"
+  },
+  {
+   "kind": "range",
+   "label": "Settling bounce",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1.2"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Orbit size",
+   "min": "50",
+   "max": "140",
+   "step": "1",
+   "value": "100"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0258,
+  "hover": 0.0278,
+  "click": 0.0273,
+  "drag": 0.0291,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

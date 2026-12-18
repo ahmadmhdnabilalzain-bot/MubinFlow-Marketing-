@@ -1,0 +1,173 @@
+{
+ "url": "https://horizonx.so/tools/plasma-orb",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Plasma Orb",
+ "metaTitle": "Plasma Orb: WebGL Glass Plasma Ball Animation | HorizonX",
+ "metaDesc": "A glass orb of living plasma, ray traced in WebGL 2. It charges on hover and pulses on click. Export HTML, React or Svelte. Try it free in your browser.",
+ "blurb": "A glass sphere full of living plasma, ray traced in WebGL 2: electric filaments swirl around a bright core and the whole orb brightens when the pointer comes near.",
+ "groups": [
+  "Energy",
+  "Colours",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Energy",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Swirl",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.55"
+  },
+  {
+   "kind": "color",
+   "label": "Center",
+   "value": "#1a4fe6"
+  },
+  {
+   "kind": "color",
+   "label": "Glass",
+   "value": "#4fa8ff"
+  },
+  {
+   "kind": "color",
+   "label": "Rim and glow",
+   "value": "#92dcff"
+  },
+  {
+   "kind": "color",
+   "label": "Plasma",
+   "value": "#6fd0ff"
+  },
+  {
+   "kind": "color",
+   "label": "Sparkle accent",
+   "value": "#ff8fc8"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Drag and react to pointer:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag and react to pointer:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Detail:high",
+   "value": "high",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Detail:balanced",
+   "value": "balanced",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1040",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Orb size",
+   "min": "0.3",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.55"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Play anyway",
+  "Editor tour",
+  "Fullscreen",
+  "Copy install command: npx shadcn@latest "
+ ],
+ "canvases": 2,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0039,
+  "hover": 0.0455,
+  "click": 0.037,
+  "drag": 0.0356,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

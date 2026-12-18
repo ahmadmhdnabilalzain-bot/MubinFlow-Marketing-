@@ -1,0 +1,285 @@
+{
+ "url": "https://horizonx.so/shaders/crimson-rose-vortex",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Crimson Rose Vortex",
+ "metaTitle": "Crimson Rose Vortex: WebGL Shader Background | HorizonX",
+ "metaDesc": "Crimson Rose Vortex: animated WebGL shader background. Try it free in your browser.",
+ "blurb": "Smooth 3D shader gradient blending crimson and rose tones with customizable speed, colors, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief",
+  "Transform 9",
+  "Grade 8",
+  "Camera 6",
+  "Warp 6",
+  "Effects",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#fffcf8"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#ffe0da"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#ff7476"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#ee2044"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#bc0c30"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Stage Canvas & Void Backdrop",
+   "value": "#fffcf8"
+  },
+  {
+   "kind": "range",
+   "label": "Ray, Spire & Vortex Frequency",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.05"
+  },
+  {
+   "kind": "range",
+   "label": "Field Swirl & Fold Amplitude",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Secondary Drift Modulation",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Silhouette, Rim & Streak Focus",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Atmospheric Cloud Advection",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.37"
+  },
+  {
+   "kind": "range",
+   "label": "Rotational & Anamorphic Warp",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Glow Envelope & Rim Spread",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fresnel & Satin Highlight Gain",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Atmospheric Corona & Crest",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Optical Spectral Separation",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Field Contour Wireframe:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Field Contour Wireframe:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence Spatial Frequency",
+   "min": "0.2",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fractal Harmonic Octaves",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Obsidian Valley Trench Depth",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Subsurface Core Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.36"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Prism RGB Aberration",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.22"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tactile Halftone Matrix",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Halftone Cell Pitch (px)",
+   "min": "2",
+   "max": "10",
+   "step": "0.25",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · CRT Phosphor Scanlines",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · 35mm Silver Film Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.14"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Optical Lens Vignette",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 5,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2039,
+  "hover": 0.2643,
+  "click": 0.1896,
+  "drag": 0.2765,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,413 @@
+{
+ "url": "https://horizonx.so/shaders/magnetar-prussian-silk",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Magnetar Prussian Silk",
+ "metaTitle": "Magnetar Prussian Silk: WebGL Gradient Shader | HorizonX",
+ "metaDesc": "Magnetar Prussian Silk: animated WebGL gradient shader background. Try it free in your browser.",
+ "blurb": "Flowing 3D silk wave shader gradient blending ice, midnight, and royal tones with customizable speed, colors, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape",
+  "Relief 4",
+  "Transform",
+  "Grade 8",
+  "Camera 6",
+  "Warp 6",
+  "Effects",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#060c2a"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#124ca8"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#2276cc"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#58a8e8"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#deeefc"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Deep Analog Film Base",
+   "value": "#060c2a"
+  },
+  {
+   "kind": "range",
+   "label": "Fluid Lobe Density",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Organic Swell Amplitude",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "35mm Analog Film Grain",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Silk Contour Focus",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulent Thermal Plume",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.85"
+  },
+  {
+   "kind": "range",
+   "label": "Rotational Fluid Twist",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Envelope Cushion Width",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Analog Film Halation",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.98"
+  },
+  {
+   "kind": "range",
+   "label": "Iridescent Crest Glow",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "RGB Emulsion Split",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Luminance Film Contours:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Luminance Film Contours:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Spatial Packing Density",
+   "min": "0.2",
+   "max": "4",
+   "step": "0.01",
+   "value": "1.6"
+  },
+  {
+   "kind": "range",
+   "label": "Longitudinal Frequency X",
+   "min": "0.2",
+   "max": "5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Transverse Frequency Y",
+   "min": "0.2",
+   "max": "5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "S-Curve Spine Arch",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Primary Perspective Skew",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Secondary Transverse Skew",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Envelope Span & Reach",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.01",
+   "value": "1.1"
+  },
+  {
+   "kind": "range",
+   "label": "Optical Softness & Diffusion",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Leading Envelope Taper",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Trailing Falloff Roll",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Backdrop Color Blend",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Frame / seed (Phase Seed)",
+   "min": "0",
+   "max": "3434",
+   "step": "1",
+   "value": "3434"
+  },
+  {
+   "kind": "range",
+   "label": "Overall Zoom Level",
+   "min": "0.25",
+   "max": "3",
+   "step": "0.02",
+   "value": "1.07"
+  },
+  {
+   "kind": "range",
+   "label": "Canvas Rotation °",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Flow Incidence Angle °",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "-27"
+  },
+  {
+   "kind": "range",
+   "label": "Horizontal Center Shift",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Vertical Center Shift",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Horizon / Focal Bias Y",
+   "min": "-0.8",
+   "max": "0.8",
+   "step": "0.02",
+   "value": "-0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Focal Center Bias X",
+   "min": "-0.8",
+   "max": "0.8",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Anamorphic Stretch X/Y",
+   "min": "0.4",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Prism RGB Aberration",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.22"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tactile Halftone Matrix",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Halftone Cell Pitch (px)",
+   "min": "2",
+   "max": "10",
+   "step": "0.25",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · CRT Phosphor Scanlines",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · 35mm Silver Film Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.14"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Optical Lens Vignette",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 10,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2903,
+  "hover": 0.2794,
+  "click": 0.0724,
+  "drag": 0.2845,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

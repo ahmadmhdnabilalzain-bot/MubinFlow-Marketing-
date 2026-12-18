@@ -1,0 +1,159 @@
+{
+ "url": "https://horizonx.so/tools/scroll-snap",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Scroll Snap",
+ "metaTitle": "Scroll Snap: Interactive 3D Scene for GSAP | HorizonX",
+ "metaDesc": "Scroll Snap: A sharper reading of the drift. The depth curve is tightened so cards hold their place until the last moment, then swing through.",
+ "blurb": "The same self-scrolling column with a harder hinge: each card flips past the centre and snaps back to face you.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Scene",
+  "Fewer scene controls",
+  "Motion",
+  "Timing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "120",
+   "max": "420",
+   "step": "1",
+   "value": "300"
+  },
+  {
+   "kind": "range",
+   "label": "Card ratio",
+   "min": "0.5",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "-220",
+   "max": "160",
+   "step": "1",
+   "value": "-112"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Viewport height",
+   "min": "280",
+   "max": "760",
+   "step": "1",
+   "value": "560"
+  },
+  {
+   "kind": "range",
+   "label": "Perspective",
+   "min": "300",
+   "max": "2000",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Sway",
+   "min": "0",
+   "max": "240",
+   "step": "1",
+   "value": "120"
+  },
+  {
+   "kind": "range",
+   "label": "Hinge",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "265"
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "900",
+   "step": "5",
+   "value": "300"
+  },
+  {
+   "kind": "range",
+   "label": "Drift speed",
+   "min": "10",
+   "max": "200",
+   "step": "1",
+   "value": "46"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 213,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1469,
+  "hover": 0.1428,
+  "click": 0.0666,
+  "drag": 0.0194,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

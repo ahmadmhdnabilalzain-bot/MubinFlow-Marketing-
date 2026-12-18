@@ -53,6 +53,11 @@ lab/claude-w-social-templates/shots/side-*.jpg
 lab/w-app-visual-2/rivals/
 lab/w-app-visual-2/shots/
 
+# HorizonX study pictures and clips stay out of git (4mg, 4nx); their
+# sha256 lists are lab/w-hx-*/shots.sha256.
+lab/w-hx-*/shots/
+lab/w-hx-*/capture-log.jsonl
+lab/w-hx-*/reads/
 # w-hx study: rival media stay private (4mg, 4nx); the lists are committed.
 lab/w-hx-*/shots/
 

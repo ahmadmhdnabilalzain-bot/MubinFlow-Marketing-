@@ -1,0 +1,179 @@
+{
+ "url": "https://horizonx.so/tools/pointer-particles",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Pointer Particles",
+ "metaTitle": "Pointer Particles: Interactive Pointer Effect | HorizonX",
+ "metaDesc": "Pointer Particles: Every pixel brighter than the cutoff becomes one instanced quad, coloured by the pixel it came from, so a subject lit against black…",
+ "blurb": "An image dissolved into a field of particles the cursor shoves out of the way.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "Field",
+  "Fewer field controls",
+  "Wake",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Sources. They fill the sample slots fi",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Density",
+   "min": "60",
+   "max": "320",
+   "step": "1",
+   "value": "190"
+  },
+  {
+   "kind": "range",
+   "label": "Cutoff",
+   "min": "0",
+   "max": "160",
+   "step": "1",
+   "value": "26"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0.5",
+   "max": "8",
+   "step": "0.1",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Particle size",
+   "min": "0.2",
+   "max": "4",
+   "step": "0.05",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Scatter",
+   "min": "0",
+   "max": "8",
+   "step": "0.1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "30",
+   "step": "0.5",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Reach",
+   "min": "0.02",
+   "max": "0.4",
+   "step": "0.005",
+   "value": "0.15"
+  },
+  {
+   "kind": "range",
+   "label": "Push",
+   "min": "0",
+   "max": "40",
+   "step": "0.5",
+   "value": "9"
+  },
+  {
+   "kind": "range",
+   "label": "Linger",
+   "min": "0.2",
+   "max": "6",
+   "step": "0.1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Drift",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Reveal",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1.2"
+  },
+  {
+   "kind": "range",
+   "label": "Auto cycle",
+   "min": "0",
+   "max": "14",
+   "step": "0.5",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Viewport height",
+   "min": "360",
+   "max": "860",
+   "step": "1",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Fill",
+   "min": "0.3",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.92"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.075,
+  "hover": 0.0421,
+  "click": 0.0436,
+  "drag": 0.0383,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

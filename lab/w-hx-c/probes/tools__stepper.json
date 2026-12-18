@@ -1,0 +1,189 @@
+{
+ "url": "https://horizonx.so/tools/stepper",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Stepper",
+ "metaTitle": "Stepper: Interactive Motion | HorizonX",
+ "metaDesc": "Stepper: A four-step walkthrough with directional slides, adaptive content height, progress connectors and previous, next and complete navigation.",
+ "blurb": "One step closer. A smooth, editable walkthrough for your next great idea.",
+ "groups": [
+  "Navigation",
+  "Content",
+  "More content controls 4",
+  "Layout",
+  "Colors",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Preview step",
+   "min": "1",
+   "max": "4",
+   "step": "1",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Disable indicators:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Disable indicators:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Back button",
+   "value": "Previous"
+  },
+  {
+   "kind": "text",
+   "label": "Next button",
+   "value": "Continue"
+  },
+  {
+   "kind": "text",
+   "label": "Complete button",
+   "value": "Complete"
+  },
+  {
+   "kind": "text",
+   "label": "Step 1 title",
+   "value": "Welcome to HorizonX"
+  },
+  {
+   "kind": "text",
+   "label": "Step 1 text",
+   "value": "Great ideas start with a first step. Mak"
+  },
+  {
+   "kind": "text",
+   "label": "Step 2 title",
+   "value": "Find your direction"
+  },
+  {
+   "kind": "text",
+   "label": "Step 2 text",
+   "value": "Start with what matters to you. Choose o"
+  },
+  {
+   "kind": "text",
+   "label": "Step 3 title",
+   "value": "Make it personal"
+  },
+  {
+   "kind": "text",
+   "label": "Step 3 text",
+   "value": "What should we call you?"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "280",
+   "max": "640",
+   "step": "8",
+   "value": "448"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Accent text",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Secondary text",
+   "value": "#a3a3a3"
+  },
+  {
+   "kind": "color",
+   "label": "Input border",
+   "value": "#363636"
+  },
+  {
+   "kind": "color",
+   "label": "Surface",
+   "value": "#171717"
+  },
+  {
+   "kind": "range",
+   "label": "Transition",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1440",
+   "step": "10",
+   "value": "1040"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "320",
+   "max": "1000",
+   "step": "10",
+   "value": "640"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 55,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0154,
+  "hover": 0.0161,
+  "click": 0.0153,
+  "drag": 0.0158,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

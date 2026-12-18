@@ -1,0 +1,310 @@
+{
+ "url": "https://horizonx.so/tools/prism-extrude",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Prism Extrude",
+ "metaTitle": "Prism Extrude: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Prism Extrude: An interactive 3D light study built in three.js. Try it free in your browser.",
+ "blurb": "A glowing word or logo whose lower edges pour into a fan of glass ribbons that split light into thin-film colour, with dust, glitter and a filmic finish.",
+ "groups": [
+  "Source",
+  "More source controls 3",
+  "Ribbons",
+  "More ribbons controls 6",
+  "Material",
+  "More material controls 6",
+  "Spectrum",
+  "Atmosphere",
+  "More atmosphere controls 3",
+  "Finish",
+  "More finish controls 7",
+  "Camera",
+  "More camera controls 3",
+  "Motion",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Choose an SVG logo",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Word (when no logo)",
+   "value": "logo"
+  },
+  {
+   "kind": "range",
+   "label": "Font weight",
+   "min": "300",
+   "max": "900",
+   "step": "50",
+   "value": "600"
+  },
+  {
+   "kind": "range",
+   "label": "Letter spacing",
+   "min": "-0.04",
+   "max": "0.4",
+   "step": "0.01",
+   "value": "0.06"
+  },
+  {
+   "kind": "radio",
+   "label": "Ribbons start from:bottom",
+   "value": "bottom",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Ribbons start from:edges",
+   "value": "edges",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "0.5",
+   "max": "2.6",
+   "step": "0.05",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Ribbon count",
+   "min": "8",
+   "max": "320",
+   "step": "1",
+   "value": "72"
+  },
+  {
+   "kind": "range",
+   "label": "Ribbon width",
+   "min": "0.2",
+   "max": "1.4",
+   "step": "0.02",
+   "value": "0.68"
+  },
+  {
+   "kind": "range",
+   "label": "Fan spread",
+   "min": "0",
+   "max": "12",
+   "step": "0.1",
+   "value": "6"
+  },
+  {
+   "kind": "color",
+   "label": "Core colour",
+   "value": "#ffe6b0"
+  },
+  {
+   "kind": "range",
+   "label": "Temperature",
+   "min": "-1",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Dispersion",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Spectral shift",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "color",
+   "label": "Colour 1",
+   "value": "#ffb347"
+  },
+  {
+   "kind": "color",
+   "label": "Colour 2",
+   "value": "#ff4fa3"
+  },
+  {
+   "kind": "color",
+   "label": "Colour 3",
+   "value": "#7a4bff"
+  },
+  {
+   "kind": "color",
+   "label": "Colour 4",
+   "value": "#27d3ff"
+  },
+  {
+   "kind": "color",
+   "label": "Colour 5",
+   "value": "#7dffb0"
+  },
+  {
+   "kind": "range",
+   "label": "Dust",
+   "min": "0",
+   "max": "6000",
+   "step": "50",
+   "value": "1800"
+  },
+  {
+   "kind": "range",
+   "label": "Glitter",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Particle size",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Particle colour",
+   "value": "#ffd9a0"
+  },
+  {
+   "kind": "color",
+   "label": "Glow colour",
+   "value": "#3a2410"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050302"
+  },
+  {
+   "kind": "color",
+   "label": "Accent colour",
+   "value": "#ff5a14"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom threshold",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom radius",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Auto drift",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer parallax",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Field of view",
+   "min": "20",
+   "max": "70",
+   "step": "1",
+   "value": "38"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Flow speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Particle drift",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Loop length",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Upload or drop an SVG logo, up to 4 MB"
+ ],
+ "canvases": 1,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 48,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Members only Export the code Get the HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0.067,
+  "hover": 0.0733,
+  "click": 0.0663,
+  "drag": 0.11,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

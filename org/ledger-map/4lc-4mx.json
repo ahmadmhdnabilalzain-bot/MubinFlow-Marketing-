@@ -697,6 +697,28 @@
   {
     "id": "4od",
     "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/refused.test.mjs"
+    ]
+  },
+  {
+    "id": "4oe",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a credit top-up, not a code rule (4oe)"
+  },
+  {
+    "id": "4of",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: restates 4nd for judging; enforced under 4nd (4of)"
+  },
+  {
+    "id": "4og",
+    "class": "rule",
     "grade": "partial",
     "evidence": [
       "tools/ledger-map.test.mjs"

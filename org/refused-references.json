@@ -1,0 +1,15 @@
+{
+  "note": "Refused at source (LEDGER 4od); other gaps stop (4ny).",
+  "refused": [
+    {
+      "path": "lab/w-visual-evidence/s/wearesocial/home-ar-d1.webp",
+      "date": "2026-12-17",
+      "reason": "Cloudflare block / 403"
+    },
+    {
+      "path": "lab/w-visual-evidence/s/wearesocial/home-ar-df.webp",
+      "date": "2026-12-17",
+      "reason": "Cloudflare block / 403"
+    }
+  ]
+}

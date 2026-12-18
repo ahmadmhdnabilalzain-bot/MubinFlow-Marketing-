@@ -1,0 +1,200 @@
+{
+ "url": "https://horizonx.so/tools/hover-column",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Hover Column",
+ "metaTitle": "Hover Column: Image Hover Reveal Effect | HorizonX",
+ "metaDesc": "Hover Column is an image hover reveal effect for GSAP. A tall panel drops in first and the image rises through it. Try it free in your browser.",
+ "blurb": "A tall panel drops in first and the image rises through it.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "Reveal",
+  "Fewer reveal controls",
+  "Type",
+  "Fewer type controls",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Thumbnails. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "120",
+   "max": "420",
+   "step": "2",
+   "value": "240"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "90",
+   "max": "320",
+   "step": "2",
+   "value": "170"
+  },
+  {
+   "kind": "range",
+   "label": "Offset X",
+   "min": "-160",
+   "max": "160",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "radio",
+   "label": "Panel:ink",
+   "value": "ink",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Panel:accent",
+   "value": "accent",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Panel:paper",
+   "value": "paper",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Offset Y",
+   "min": "-160",
+   "max": "160",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "18",
+   "max": "96",
+   "step": "1",
+   "value": "48"
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:400",
+   "value": "400",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:500",
+   "value": "500",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:600",
+   "value": "600",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:700",
+   "value": "700",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:800",
+   "value": "800",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tracking",
+   "min": "-0.08",
+   "max": "0.06",
+   "step": "0.005",
+   "value": "-0.05"
+  },
+  {
+   "kind": "range",
+   "label": "Line height",
+   "min": "0.9",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1.15"
+  },
+  {
+   "kind": "range",
+   "label": "Row gap",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Viewport height",
+   "min": "320",
+   "max": "820",
+   "step": "1",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "24"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0317,
+  "hover": 0.0245,
+  "click": 0.0232,
+  "drag": 0.0271,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "url": "https://horizonx.so/tools/glass-exit-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Glass Exit Carousel",
+ "metaTitle": "Glass Exit Carousel: Interactive Carousel | HorizonX",
+ "metaDesc": "Glass Exit Carousel: A diagonal card conveyor drawn in WebGL2 with three.js. Try it free in your browser.",
+ "blurb": "A diagonal card carousel in WebGL: cards step along a slanted conveyor and smear into a glass flare, with a spectral split and haze, as they leave the frame and enter it again.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "Kanji card",
+  "Yellow card",
+  "Colour card 1",
+  "Colour card 2 6",
+  "Colour card 3 6",
+  "Corner labels",
+  "Glass",
+  "Motion",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Card photo. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Characters",
+   "value": "光夜夢空風月星雨花"
+  },
+  {
+   "kind": "color",
+   "label": "Card colour",
+   "value": "#fdcd03"
+  },
+  {
+   "kind": "text",
+   "label": "Large mark",
+   "value": "眼鏡"
+  },
+  {
+   "kind": "text",
+   "label": "Japanese title",
+   "value": "サングラス"
+  },
+  {
+   "kind": "text",
+   "label": "Brand",
+   "value": "OOLA EYEWEAR"
+  },
+  {
+   "kind": "color",
+   "label": "Card colour",
+   "value": "#2348e8"
+  },
+  {
+   "kind": "color",
+   "label": "Text colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "text",
+   "label": "Caption",
+   "value": "LIGHT STUDIES"
+  },
+  {
+   "kind": "text",
+   "label": "Number",
+   "value": "03"
+  },
+  {
+   "kind": "text",
+   "label": "Japanese headline",
+   "value": "光の 速さで"
+  },
+  {
+   "kind": "radio",
+   "label": "Headline direction:horizontal",
+   "value": "horizontal",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Headline direction:vertical",
+   "value": "vertical",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Small line",
+   "value": "AT THE SPEED OF LIGHT"
+  },
+  {
+   "kind": "text",
+   "label": "Top right",
+   "value": "NEON ARCHIVE Nº06"
+  },
+  {
+   "kind": "text",
+   "label": "Bottom left",
+   "value": "東京 · TOKYO"
+  },
+  {
+   "kind": "text",
+   "label": "Bottom centre",
+   "value": "LIGHT STUDIES"
+  },
+  {
+   "kind": "text",
+   "label": "Bottom right",
+   "value": "SS 2026"
+  },
+  {
+   "kind": "radio",
+   "label": "Show labels:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Show labels:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Glass strength",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Flare length",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Colour haze",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "radio",
+   "label": "Floor shade:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Floor shade:false",
+   "value": "false",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Pause autoplay",
+  "Pause animation",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 43,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.149,
+  "hover": 0.1372,
+  "click": 0.155,
+  "drag": 0.1652,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

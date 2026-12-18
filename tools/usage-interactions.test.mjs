@@ -54,14 +54,18 @@ test("the model prefix models/ is stripped from the body", async () => {
   assert.equal(lines()[0].model, "gemini-nano-banana-3");
 });
 
-test("the alias reads the nano-banana-3 rows, as a picture", async () => {
-  assert.equal(rowModel("gemini-nano-banana-3"), "nano-banana-3");
+test("gemini-nano-banana-3 has its own rows, as a picture", async () => {
+  assert.equal(rowModel("gemini-nano-banana-3"), "gemini-nano-banana-3");
+  for (const k of ["in", "out-image", "out-text"]) {
+    assert.equal(priceRow(`google/gemini-nano-banana-3:${k}`).micros,
+      priceRow(`google/nano-banana-3:${k}`).micros);
+  }
   assert.equal(rowModel("gemini-4-neon"), "gemini-4-neon");
   globalThis.fetch = answer({ id: "i1" });
   await create();
   const l = lines()[0];
   assert.notEqual(l.basis, "no-row");
-  assert.ok(l.priceRows.includes("google/nano-banana-3:out-image"));
+  assert.ok(l.priceRows.includes("google/gemini-nano-banana-3:out-image"));
   // 1220 in (image part + 400 chars/4 + ...) + 500 text + 1120 image
   const want = (1220 * 1.5 + 500 * 7.5 + 1120 * 30) / 1e6;
   assert.equal(l.estimateUsd, want);
@@ -69,7 +73,8 @@ test("the alias reads the nano-banana-3 rows, as a picture", async () => {
   assert.equal(l.units.images, 1);
 });
 
-test("the alias works on :generateContent too", async () => {
+test("a google gemini-nano-banana-3 call is priced on generateContent",
+  async () => {
   globalThis.fetch = answer({ usageMetadata: { promptTokenCount: 100,
     candidatesTokenCount: 1120, candidatesTokensDetails: [{
       modality: "IMAGE", tokenCount: 1120 }] } });
@@ -77,7 +82,9 @@ test("the alias works on :generateContent too", async () => {
     + "generateContent", { method: "POST", body: JSON.stringify({
     contents: [{ parts: [{ text: "a still life" }] }] }) }));
   const l = lines()[0];
-  assert.ok(l.priceRows.includes("google/nano-banana-3:out-image"));
+  assert.ok(l.priceRows.includes(
+    "google/gemini-nano-banana-3:out-image"));
+  assert.notEqual(l.costUsd, "unknown");
   assert.equal(l.costUsd, (100 * 1.5 + 1120 * 30) / 1e6);
 });
 
@@ -89,7 +96,7 @@ test("the answer's usage sets the cost, as media-gen reads it", async () => {
       { modality: "text", tokens: 20 }] } });
   await create();
   const l = lines()[0];
-  const mic = (k) => priceRow(`google/nano-banana-3:${k}`).micros;
+  const mic = (k) => priceRow(`google/gemini-nano-banana-3:${k}`).micros;
   const want = 100 * mic("in") + 1120 * mic("out-image")
     + 20 * mic("out-text") + 50 * mic("out-text");
   assert.equal(l.costUsd, want / 1e6);

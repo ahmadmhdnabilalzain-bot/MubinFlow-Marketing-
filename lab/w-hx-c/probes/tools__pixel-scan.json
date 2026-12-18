@@ -1,0 +1,184 @@
+{
+ "url": "https://horizonx.so/tools/pixel-scan",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Pixel Scan",
+ "metaTitle": "Pixel Scan: Interactive Loader | HorizonX",
+ "metaDesc": "Pixel Scan: Built as a loading state, which is why it loops on a hold rather than playing once: the band crosses, the type settles, and it goes again…",
+ "blurb": "A band of pixel blocks sweeps across the words and scatters their colour channels on the way through, so the copy resolves in passes instead of fading up.",
+ "groups": [
+  "Scan",
+  "Type",
+  "Fewer type controls",
+  "Timing",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Direction:across",
+   "value": "across",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:down",
+   "value": "down",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:radial",
+   "value": "radial",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Band width",
+   "min": "0.05",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Grids",
+   "min": "1",
+   "max": "6",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "text",
+   "label": "Copy",
+   "value": "HorizonX"
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "40",
+   "max": "200",
+   "step": "1",
+   "value": "116"
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:300",
+   "value": "300",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:400",
+   "value": "400",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:500",
+   "value": "500",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:600",
+   "value": "600",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:700",
+   "value": "700",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:800",
+   "value": "800",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Weight:900",
+   "value": "900",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Tone:light",
+   "value": "light",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Tone:dark",
+   "value": "dark",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tracking",
+   "min": "-0.08",
+   "max": "0.08",
+   "step": "0.005",
+   "value": "-0.03"
+  },
+  {
+   "kind": "range",
+   "label": "Line height",
+   "min": "0.85",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1.05"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Hold",
+   "min": "0",
+   "max": "3",
+   "step": "0.1",
+   "value": "0.6"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 45,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0117,
+  "hover": 0.0149,
+  "click": 0.0216,
+  "drag": 0.0097,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "url": "https://horizonx.so/tools/water-symbol-default-look",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Water Symbol",
+ "metaTitle": "Water Symbol: Animated Water Logo Effect | HorizonX",
+ "metaDesc": "Water Symbol turns a logo into clear animated water with drops, ripples and caustics. Edit it live and export as HTML, Svelte or React.",
+ "blurb": "The four-leaf HorizonX symbol made of clear water, with falling drops, ripples and caustics. Edit it live.",
+ "groups": [
+  "Source",
+  "Colour",
+  "Motion",
+  "More motion controls 2",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Choose an SVG logo",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Water:clear",
+   "value": "clear",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Water:aqua",
+   "value": "aqua",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Water:blue",
+   "value": "blue",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Refraction",
+   "min": "1",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1.33"
+  },
+  {
+   "kind": "range",
+   "label": "Thickness",
+   "min": "0.5",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Caustics",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drops:steady",
+   "value": "steady",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drops:light",
+   "value": "light",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drops:none",
+   "value": "none",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1920",
+   "step": "10",
+   "value": "720"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1080",
+   "step": "10",
+   "value": "720"
+  },
+  {
+   "kind": "range",
+   "label": "Logo size",
+   "min": "0.3",
+   "max": "0.85",
+   "step": "0.01",
+   "value": "0.6"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Upload or drop an SVG logo, up to 4 MB"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 199,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0375,
+  "hover": 0.0367,
+  "click": 0.0393,
+  "drag": 0.0433,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

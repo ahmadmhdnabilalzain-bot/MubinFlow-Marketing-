@@ -252,6 +252,21 @@
    "unit": "output token",
    "readAt": "2026-12-16"
   },
+  "google/gemini-nano-banana-3:in": {
+   "micros": 1.5,
+   "unit": "input token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-nano-banana-3:out-image": {
+   "micros": 30,
+   "unit": "image token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-nano-banana-3:out-text": {
+   "micros": 7.5,
+   "unit": "text or thinking token",
+   "readAt": "2026-12-16"
+  },
   "google/nano-banana-2.1:in": {
    "micros": 1.5,
    "unit": "input token",

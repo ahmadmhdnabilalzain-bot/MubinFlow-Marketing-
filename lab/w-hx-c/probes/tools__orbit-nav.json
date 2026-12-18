@@ -1,0 +1,179 @@
+{
+ "url": "https://horizonx.so/tools/orbit-nav",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Orbit Nav",
+ "metaTitle": "Orbit Nav: Interactive Menu | HorizonX",
+ "metaDesc": "Orbit Nav: A full-page hamburger menu that reads as a small star chart. Try it free in your browser.",
+ "blurb": "A hamburger menu that opens a night sky out of the toggle, with a low sun in the corner and every link on its own drifting orbit.",
+ "groups": [
+  "Copy",
+  "Layout",
+  "Sky",
+  "Palette",
+  "Motion",
+  "Preview",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Wordmark",
+   "value": "Atlas Observatory"
+  },
+  {
+   "kind": "text",
+   "label": "Eyebrow",
+   "value": "Field notes · No. 07"
+  },
+  {
+   "kind": "text",
+   "label": "Heading",
+   "value": "Maps for the night sky"
+  },
+  {
+   "kind": "text",
+   "label": "Link 1",
+   "value": "Observatory"
+  },
+  {
+   "kind": "text",
+   "label": "Link 2",
+   "value": "Star charts"
+  },
+  {
+   "kind": "text",
+   "label": "Link 3",
+   "value": "Field notes"
+  },
+  {
+   "kind": "text",
+   "label": "Link 4",
+   "value": "Visit"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "30",
+   "max": "120",
+   "step": "1",
+   "value": "92"
+  },
+  {
+   "kind": "color",
+   "label": "Sun",
+   "value": "#f3c99a"
+  },
+  {
+   "kind": "color",
+   "label": "Glow",
+   "value": "#b25e52"
+  },
+  {
+   "kind": "color",
+   "label": "Night",
+   "value": "#111e29"
+  },
+  {
+   "kind": "color",
+   "label": "Sky text",
+   "value": "#f5efe6"
+  },
+  {
+   "kind": "range",
+   "label": "Sun size",
+   "min": "60",
+   "max": "140",
+   "step": "5",
+   "value": "110"
+  },
+  {
+   "kind": "color",
+   "label": "Page",
+   "value": "#f4f1ea"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Secondary text",
+   "value": "#5f5f5f"
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#c8693f"
+  },
+  {
+   "kind": "range",
+   "label": "Opening time",
+   "min": "500",
+   "max": "1400",
+   "step": "50",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Orbit period",
+   "min": "20",
+   "max": "160",
+   "step": "5",
+   "value": "60"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:loop",
+   "value": "loop",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 0,
+ "svgs": 54,
+ "iframes": 0,
+ "videos": 185,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0166,
+  "hover": 0.0167,
+  "click": 0.0174,
+  "drag": 0.0174,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

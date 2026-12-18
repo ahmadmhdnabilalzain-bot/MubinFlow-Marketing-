@@ -1,0 +1,461 @@
+{
+ "url": "https://horizonx.so/shaders/spectral-caustic-weave",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Spectral Caustic Weave",
+ "metaTitle": "Spectral Caustic Weave: WebGL Gradient Shader | HorizonX",
+ "metaDesc": "Spectral Caustic Weave: animated WebGL gradient shader background. Try it free in your browser.",
+ "blurb": "Iridescent 3D holographic foil and spectral chroma shader gradient blending royal sapphire, crimson, and aqua-mint light with customizable diffraction, speed, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape",
+  "Relief 4",
+  "Transform",
+  "Grade 8",
+  "Camera",
+  "Warp 6",
+  "Effects",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#080a18"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#2e56ee"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#f23a54"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#34e0b8"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#fff8e4"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Obsidian Foil Substrate",
+   "value": "#080a18"
+  },
+  {
+   "kind": "range",
+   "label": "Diffraction & Foil Facet Frequency",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.35"
+  },
+  {
+   "kind": "range",
+   "label": "Optical Path Difference Span",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Higher-Order Spectral Fringes",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Specular Diffraction Lobe Focus",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Thin-Film Phase Circulation",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.53"
+  },
+  {
+   "kind": "range",
+   "label": "Mylar & Nacre Angular Tilt",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Micro-Prism Stamp Bevel",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Pearlescent Specular Coat",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.98"
+  },
+  {
+   "kind": "range",
+   "label": "Rainbow Dispersion Gain",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Wavelength Phase Separation",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Phase Interference Contours:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Phase Interference Contours:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Spatial Packing Density",
+   "min": "0.2",
+   "max": "4",
+   "step": "0.01",
+   "value": "1.6"
+  },
+  {
+   "kind": "range",
+   "label": "Longitudinal Frequency X",
+   "min": "0.2",
+   "max": "5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Transverse Frequency Y",
+   "min": "0.2",
+   "max": "5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "S-Curve Spine Arch",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Primary Perspective Skew",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Secondary Transverse Skew",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Envelope Span & Reach",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.01",
+   "value": "1.1"
+  },
+  {
+   "kind": "range",
+   "label": "Optical Softness & Diffusion",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Leading Envelope Taper",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Trailing Falloff Roll",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Backdrop Color Blend",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Frame / seed (Phase Seed)",
+   "min": "0",
+   "max": "9945",
+   "step": "1",
+   "value": "9945"
+  },
+  {
+   "kind": "range",
+   "label": "Overall Zoom Level",
+   "min": "0.25",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.95"
+  },
+  {
+   "kind": "range",
+   "label": "Canvas Rotation °",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Flow Incidence Angle °",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "22"
+  },
+  {
+   "kind": "range",
+   "label": "Horizontal Center Shift",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Vertical Center Shift",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Horizon / Focal Bias Y",
+   "min": "-0.8",
+   "max": "0.8",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Focal Center Bias X",
+   "min": "-0.8",
+   "max": "0.8",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Anamorphic Stretch X/Y",
+   "min": "0.4",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Time Velocity Multiplier",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Phase Scrub Offset",
+   "min": "0",
+   "max": "60",
+   "step": "0.25",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Lens Zoom",
+   "min": "0.35",
+   "max": "3",
+   "step": "0.02",
+   "value": "1.01"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Canvas Rotation (°)",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Pan X",
+   "min": "-1",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Pan Y",
+   "min": "-1",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Prism RGB Aberration",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.22"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tactile Halftone Matrix",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Halftone Cell Pitch (px)",
+   "min": "2",
+   "max": "10",
+   "step": "0.25",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · CRT Phosphor Scanlines",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · 35mm Silver Film Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.14"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Optical Lens Vignette",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 15,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.3132,
+  "hover": 0.3405,
+  "click": 0.3218,
+  "drag": 0.3274,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

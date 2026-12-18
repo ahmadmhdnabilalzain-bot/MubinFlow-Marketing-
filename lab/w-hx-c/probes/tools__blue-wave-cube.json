@@ -1,0 +1,180 @@
+{
+ "url": "https://horizonx.so/tools/blue-wave-cube",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Blue Wave Cube",
+ "metaTitle": "Blue Wave Cube: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Blue Wave Cube: Shape a full three-dimensional lattice of rounded blue blocks with an eight-second wave. Try it free in your browser.",
+ "blurb": "A blue voxel sculpture with continuous scale waves, physical studio lighting and interactive orbit controls.",
+ "groups": [
+  "View",
+  "Blocks",
+  "Material",
+  "Lighting",
+  "Waves",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.5",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "28"
+  },
+  {
+   "kind": "range",
+   "label": "Elevation",
+   "min": "-75",
+   "max": "75",
+   "step": "1",
+   "value": "17"
+  },
+  {
+   "kind": "range",
+   "label": "Blocks per axis",
+   "min": "6",
+   "max": "14",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Rounded edges",
+   "min": "0.01",
+   "max": "0.15",
+   "step": "0.005",
+   "value": "0.035"
+  },
+  {
+   "kind": "color",
+   "label": "Colour",
+   "value": "#168ed2"
+  },
+  {
+   "kind": "range",
+   "label": "Roughness",
+   "min": "0.15",
+   "max": "0.85",
+   "step": "0.01",
+   "value": "0.46"
+  },
+  {
+   "kind": "range",
+   "label": "Metallic finish",
+   "min": "0",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Key light",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Studio reflections",
+   "min": "0.05",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.5",
+   "max": "1.7",
+   "step": "0.05",
+   "value": "1.05"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Minimum block size",
+   "min": "0.06",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.13"
+  },
+  {
+   "kind": "range",
+   "label": "Wave frequency",
+   "min": "2",
+   "max": "10",
+   "step": "0.1",
+   "value": "4.8"
+  },
+  {
+   "kind": "range",
+   "label": "Wave speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Background:black",
+   "value": "black",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Background:transparent",
+   "value": "transparent",
+   "checked": true
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 35,
+ "iframes": 0,
+ "videos": 48,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.0256,
+  "hover": 0.0366,
+  "click": 0.0191,
+  "drag": 0.0329,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "url": "https://horizonx.so/tools/plush-fur-default-look",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Plush Fur",
+ "metaTitle": "Plush Fur: Interactive 3D Fur Logo Effect | HorizonX",
+ "metaDesc": "Plush Fur grows soft interactive 3D fur over a logo that reacts to the pointer. Edit it live and export as HTML, Svelte or React.",
+ "blurb": "A photoreal plush mark that floats in WebGL and parts its fur under your hand, like stroking a soft toy.",
+ "groups": [
+  "Source",
+  "Fur",
+  "Hand",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Choose an SVG logo",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Colour:yellow",
+   "value": "yellow",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Colour:blue",
+   "value": "blue",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Parting depth",
+   "min": "0.03",
+   "max": "0.18",
+   "step": "0.005",
+   "value": "0.1"
+  },
+  {
+   "kind": "range",
+   "label": "Hand size",
+   "min": "0.24",
+   "max": "0.54",
+   "step": "0.01",
+   "value": "0.36"
+  },
+  {
+   "kind": "range",
+   "label": "Settle speed",
+   "min": "2",
+   "max": "12",
+   "step": "0.5",
+   "value": "5"
+  },
+  {
+   "kind": "radio",
+   "label": "Idle motion:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Idle motion:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Breeze",
+   "min": "0",
+   "max": "0.25",
+   "step": "0.005",
+   "value": "0.1"
+  },
+  {
+   "kind": "range",
+   "label": "Float",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Upload or drop an SVG logo, up to 4 MB"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 128,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Members only Export the code Get the HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0174,
+  "hover": 0.028,
+  "click": 0.0184,
+  "drag": 0.0266,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

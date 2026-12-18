@@ -1,0 +1,150 @@
+{
+ "url": "https://horizonx.so/tools/falling-text",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Falling Text",
+ "metaTitle": "Falling Text: Interactive Hover | HorizonX",
+ "metaDesc": "Falling Text: A paragraph becomes a playground: hover to drop individual words, drag them around, then replay. Try it free in your browser.",
+ "blurb": "Interactive typography that falls, bounces and responds to your pointer.",
+ "groups": [
+  "Text",
+  "Layout",
+  "Physics",
+  "Color"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Content",
+   "value": "HorizonX turns wild ideas into playful d"
+  },
+  {
+   "kind": "text",
+   "label": "Highlight words (comma-separated)",
+   "value": "HorizonX, ideas, Create, unexpected"
+  },
+  {
+   "kind": "range",
+   "label": "Font size",
+   "min": "14",
+   "max": "72",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "range",
+   "label": "Word spacing",
+   "min": "0",
+   "max": "16",
+   "step": "1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "240",
+   "max": "720",
+   "step": "10",
+   "value": "420"
+  },
+  {
+   "kind": "radio",
+   "label": "Trigger:hover",
+   "value": "hover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Trigger:click",
+   "value": "click",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Trigger:auto",
+   "value": "auto",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Trigger:scroll",
+   "value": "scroll",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Gravity",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "0.56"
+  },
+  {
+   "kind": "range",
+   "label": "Drag stiffness",
+   "min": "0.01",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.9"
+  },
+  {
+   "kind": "radio",
+   "label": "Wireframes:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wireframes:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#9d9d9d"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "text",
+   "label": "Background (hex or transparent)",
+   "value": "transparent"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Drop or replay falling text",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0047,
+  "hover": 0.0169,
+  "click": 0.0106,
+  "drag": 0.0089,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

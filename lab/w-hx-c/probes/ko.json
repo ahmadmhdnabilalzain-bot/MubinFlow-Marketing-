@@ -1,0 +1,53 @@
+{
+ "url": "https://horizonx.so/ko",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "더 빠르게 디자인하고 개발할 수 있는 UI 키트와 코드 더 빠르게 디자인하고 개발할 수 있는UI 키트와 코드",
+ "metaTitle": "HorizonX | 바이브 코더를 위한 UI 키트, 텍스처, 셰이더, 목업",
+ "metaDesc": "애니메이션 셰이더 배경, 텍스처, 목업, Figma UI 키트, 인터랙티브 React 컴포넌트. Claude Code, Cursor, Codex, Lovable에서 바로 사용하세요.",
+ "blurb": "",
+ "groups": [
+  "리소스",
+  "",
+  "라이브러리 둘러보기",
+  "멤버십 가입",
+  "다운로드하고 만들기",
+  "HorizonX 에셋을 상업용 프로젝트에 사용할 수 있나요?",
+  "제품을 하나씩 구매해야 하나요?",
+  "다운로드 한도는 어떻게 적용되나요?",
+  "AI 코딩 에이전트(MCP)에는 별도의 한도가 있나요?",
+  "웹사이트 밖에서도 HorizonX를 쓸 수 있나요?",
+  "목업을 몇 번 내보낼 수 있나요?",
+  "에셋은 어떤 형식으로 제공되나요?",
+  "다운로드한 제품의 업데이트를 받을 수 있나요?",
+  "구독을 언제든지 취소할 수 있나요?",
+  "HorizonX 제품은 누가 제작하나요?",
+  "한국어"
+ ],
+ "controls": [
+  {
+   "kind": "email",
+   "label": "Email address",
+   "value": ""
+  }
+ ],
+ "toolbar": [
+  "Pause animation",
+  "AI 코딩 에이전트(MCP)에는 별도의 한도가 있나요?"
+ ],
+ "canvases": 1,
+ "svgs": 233,
+ "iframes": 0,
+ "videos": 22,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0115,
+  "click": 0,
+  "drag": 0.2447,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -832,19 +832,20 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4od",
+  "id": "4og",
   "grade": "partial",
   "unit": "w-social-templates",
   "plan": [
-   "Now: org/refused-references.json lists each refused picture",
-   "with date and reason; tools/floor-social.mjs leaves out only those",
-   "and names them; tools/refused.test.mjs fails if a record lacks a",
-   "reason or an unlisted missing picture is let through."
+   "Now: tools/lib/picture-fit.mjs asks the Claude seat whether each",
+   "picture shows the business in the copy; floor-social fails on a no;",
+   "a planted dental picture on a tea-house post fails. Then every",
+   "judge (floor-all, effects-beat, app screens) uses it and past",
+   "passes are judged again."
   ],
   "files": [
    "docs/briefs/w-social-templates.md"
   ],
   "due": "2026-12-19",
-  "added": "2026-12-17"
+  "added": "2026-12-18"
  }
 ]

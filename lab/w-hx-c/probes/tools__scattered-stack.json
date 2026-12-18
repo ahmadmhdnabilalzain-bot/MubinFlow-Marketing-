@@ -1,0 +1,156 @@
+{
+ "url": "https://horizonx.so/tools/scattered-stack",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Scattered Stack",
+ "metaTitle": "Scattered Stack: Interactive Gallery | HorizonX",
+ "metaDesc": "Scattered Stack: A one-screen hero made of paper. Try it free in your browser.",
+ "blurb": "Twelve paper sheets float scattered and soft around a headline, gather into one tilted pile in front of it, ride a slow swell there and release again, in a loop.",
+ "groups": [
+  "Copy",
+  "Sheets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "Colors",
+  "Motion",
+  "More motion controls 6",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Headline",
+   "value": "Scattered, stacked."
+  },
+  {
+   "kind": "file",
+   "label": "Replace 04 · cobalto aa with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 04 · cobalto aa with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Photos. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Sheet size",
+   "min": "60",
+   "max": "140",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "4.5"
+  },
+  {
+   "kind": "color",
+   "label": "Dark background",
+   "value": "#0b0b0e"
+  },
+  {
+   "kind": "color",
+   "label": "Dark headline",
+   "value": "#f1efe9"
+  },
+  {
+   "kind": "color",
+   "label": "Light background",
+   "value": "#ecebe6"
+  },
+  {
+   "kind": "color",
+   "label": "Light headline",
+   "value": "#121215"
+  },
+  {
+   "kind": "radio",
+   "label": "Loop:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Loop:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Theme:dark",
+   "value": "dark",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Theme:light",
+   "value": "light",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Theme switch:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Theme switch:off",
+   "value": "off",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Pause motion",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 39,
+ "iframes": 0,
+ "videos": 98,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.2258,
+  "hover": 0.2791,
+  "click": 0.1357,
+  "drag": 0.1645,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

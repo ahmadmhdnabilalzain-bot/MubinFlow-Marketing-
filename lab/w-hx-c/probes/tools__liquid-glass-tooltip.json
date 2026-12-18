@@ -1,0 +1,181 @@
+{
+ "url": "https://horizonx.so/tools/liquid-glass-tooltip",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Liquid Glass Tooltip",
+ "metaTitle": "Liquid Glass Tooltip: Interactive Tooltips | HorizonX",
+ "metaDesc": "Liquid Glass Tooltip: An icon toolbar with Copy link, Download and Add to favorites buttons in a minimal dark style: matte charcoal circles a little…",
+ "blurb": "Three round icon buttons whose tooltips grow out of the button as a liquid drop and sink back into it when you move on.",
+ "groups": [
+  "Labels",
+  "Layout",
+  "Glass",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Link",
+   "value": "Copy link"
+  },
+  {
+   "kind": "text",
+   "label": "Download",
+   "value": "Download"
+  },
+  {
+   "kind": "text",
+   "label": "Favorite",
+   "value": "Add to favorites"
+  },
+  {
+   "kind": "text",
+   "label": "After copy",
+   "value": "Link copied"
+  },
+  {
+   "kind": "text",
+   "label": "After save",
+   "value": "Saved to favorites"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "20",
+   "max": "70",
+   "step": "1",
+   "value": "42"
+  },
+  {
+   "kind": "range",
+   "label": "Button size",
+   "min": "44",
+   "max": "96",
+   "step": "1",
+   "value": "64"
+  },
+  {
+   "kind": "range",
+   "label": "Button gap",
+   "min": "8",
+   "max": "32",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "20",
+   "max": "50",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "color",
+   "label": "Glass top",
+   "value": "#363638"
+  },
+  {
+   "kind": "color",
+   "label": "Glass bottom",
+   "value": "#262628"
+  },
+  {
+   "kind": "color",
+   "label": "Rim light",
+   "value": "#3a3a3d"
+  },
+  {
+   "kind": "range",
+   "label": "Rim strength",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.9"
+  },
+  {
+   "kind": "color",
+   "label": "Icon",
+   "value": "#8e8e93"
+  },
+  {
+   "kind": "color",
+   "label": "Active icon",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Liquid neck",
+   "min": "6",
+   "max": "14",
+   "step": "0.5",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:loop",
+   "value": "loop",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#0c0c0e"
+  },
+  {
+   "kind": "color",
+   "label": "Stage light",
+   "value": "#1f1f22"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Copy link",
+  "Download",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0228,
+  "hover": 0.0173,
+  "click": 0.0096,
+  "drag": 0.0222,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

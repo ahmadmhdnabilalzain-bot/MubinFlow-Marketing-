@@ -1,0 +1,170 @@
+{
+ "url": "https://horizonx.so/tools/flip-gallery",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Flip Gallery",
+ "metaTitle": "Flip Gallery: Interactive Gallery | HorizonX",
+ "metaDesc": "Flip Gallery: A scroll-driven picture gallery, with nothing around the animation. Try it free in your browser.",
+ "blurb": "Three stacked 16:9 pictures that fly one after another into a 2 by 2 grid as the page scrolls.",
+ "groups": [
+  "Pictures",
+  "1",
+  "2",
+  "3",
+  "4",
+  "Grid",
+  "Start",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 04 · 34 mascara plata with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 04 · 34 mascara plata with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Grid size",
+   "min": "60",
+   "max": "100",
+   "step": "1",
+   "value": "84"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.6"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "range",
+   "label": "Centre picture",
+   "min": "50",
+   "max": "100",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Side pictures",
+   "min": "50",
+   "max": "100",
+   "step": "1",
+   "value": "78"
+  },
+  {
+   "kind": "range",
+   "label": "Side tilt",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Side drop",
+   "min": "-30",
+   "max": "30",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Delay between pictures",
+   "min": "0",
+   "max": "0.25",
+   "step": "0.01",
+   "value": "0.08"
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:Smooth",
+   "value": "Smooth",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:Linear",
+   "value": "Linear",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:Strong",
+   "value": "Strong",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:Ease out",
+   "value": "Ease out",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Smoothing",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.8"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ffffff"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0945,
+  "hover": 0.1269,
+  "click": 0.0038,
+  "drag": 0.0096,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,645 @@
+{
+ "url": "https://horizonx.so/sounds",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Sounds",
+ "metaTitle": "Sound Effects: UI, Game, Whoosh and Impact Sounds | HorizonX",
+ "metaDesc": "Hear each sound effect before you download it: UI clicks, game sounds, whoosh, glitch, punch, footsteps, door opening and impact sounds in WAV and MP3.",
+ "blurb": "",
+ "groups": [
+  "Interface",
+  "Feedback",
+  "Navigation",
+  "Arcade",
+  "Sci-fi",
+  "Foley & impacts",
+  "Fantasy & RPG",
+  "Combat",
+  "Ambience",
+  "Casino",
+  "Voice",
+  "Jingles",
+  "Price",
+  "",
+  "All",
+  "More +9",
+  "Featured",
+  "Filter",
+  "Interface  596",
+  "Feedback  250",
+  "Navigation  71",
+  "Arcade  1097",
+  "Sci-fi  93",
+  "Foley & impacts  498",
+  "Fantasy & RPG  980",
+  "Combat  892",
+  "Ambience  100",
+  "Casino  54",
+  "Voice  1003",
+  "Jingles  88"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "Clicks & taps",
+   "value": "Clicks & taps"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Hover & select",
+   "value": "Hover & select"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Switches & toggles",
+   "value": "Switches & toggles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Success & confirm",
+   "value": "Success & confirm"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Errors & warnings",
+   "value": "Errors & warnings"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Alerts & notifications",
+   "value": "Alerts & notifications"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Open & close",
+   "value": "Open & close"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Maximize & minimize",
+   "value": "Maximize & minimize"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Scroll & swipe",
+   "value": "Scroll & swipe"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Drag & drop",
+   "value": "Drag & drop"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Lasers & zaps",
+   "value": "Lasers & zaps"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Power-ups & phasers",
+   "value": "Power-ups & phasers"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Crashes & impacts",
+   "value": "Crashes & impacts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Explosions",
+   "value": "Explosions"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Weapons",
+   "value": "Weapons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Coins & pickups",
+   "value": "Coins & pickups"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Jumps & movement",
+   "value": "Jumps & movement"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Death screams",
+   "value": "Death screams"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Force fields & tech",
+   "value": "Force fields & tech"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Engines & thrusters",
+   "value": "Engines & thrusters"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sci-fi doors",
+   "value": "Sci-fi doors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Footsteps",
+   "value": "Footsteps"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Punches & soft hits",
+   "value": "Punches & soft hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Metal & glass hits",
+   "value": "Metal & glass hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wood & plank hits",
+   "value": "Wood & plank hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cloth, leather & books",
+   "value": "Cloth, leather & books"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Blades & tools",
+   "value": "Blades & tools"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Doors & creaks",
+   "value": "Doors & creaks"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Magic & spells",
+   "value": "Magic & spells"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Monsters & creatures",
+   "value": "Monsters & creatures"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Inventory & items",
+   "value": "Inventory & items"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sword fights",
+   "value": "Sword fights"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Fantasy weapons",
+   "value": "Fantasy weapons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Punches & kicks",
+   "value": "Punches & kicks"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Blood & gore",
+   "value": "Blood & gore"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Whooshes",
+   "value": "Whooshes"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Nature & water",
+   "value": "Nature & water"
+  },
+  {
+   "kind": "checkbox",
+   "label": "City & crowds",
+   "value": "City & crowds"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Industrial & machines",
+   "value": "Industrial & machines"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dark & eerie",
+   "value": "Dark & eerie"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cards",
+   "value": "Cards"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Chips",
+   "value": "Chips"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dice",
+   "value": "Dice"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Announcer",
+   "value": "Announcer"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Fighting game",
+   "value": "Fighting game"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Numbers & countdown",
+   "value": "Numbers & countdown"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Military callouts",
+   "value": "Military callouts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Character voices",
+   "value": "Character voices"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cartoon voices",
+   "value": "Cartoon voices"
+  },
+  {
+   "kind": "checkbox",
+   "label": "8-bit jingles",
+   "value": "8-bit jingles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Orchestral hits",
+   "value": "Orchestral hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pizzicato jingles",
+   "value": "Pizzicato jingles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sax jingles",
+   "value": "Sax jingles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Steel drum jingles",
+   "value": "Steel drum jingles"
+  },
+  {
+   "kind": "number",
+   "label": "Min price $",
+   "min": "0",
+   "max": "50",
+   "step": "",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Max price $",
+   "min": "0",
+   "max": "50",
+   "step": "",
+   "value": "50"
+  },
+  {
+   "kind": "search",
+   "label": "Search Sounds",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Most viewed",
+    "Best of the week",
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search Sounds",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "Clicks & taps 479",
+   "value": "Clicks & taps"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Hover & select 95",
+   "value": "Hover & select"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Switches & toggles 76",
+   "value": "Switches & toggles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Success & confirm 83",
+   "value": "Success & confirm"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Errors & warnings 99",
+   "value": "Errors & warnings"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Alerts & notifications 131",
+   "value": "Alerts & notifications"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Open & close 31",
+   "value": "Open & close"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Maximize & minimize 18",
+   "value": "Maximize & minimize"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Scroll & swipe 19",
+   "value": "Scroll & swipe"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Drag & drop 3",
+   "value": "Drag & drop"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Lasers & zaps 69",
+   "value": "Lasers & zaps"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Power-ups & phasers 50",
+   "value": "Power-ups & phasers"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Crashes & impacts 33",
+   "value": "Crashes & impacts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Explosions 142",
+   "value": "Explosions"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Weapons 537",
+   "value": "Weapons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Coins & pickups 170",
+   "value": "Coins & pickups"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Jumps & movement 85",
+   "value": "Jumps & movement"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Death screams 32",
+   "value": "Death screams"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Force fields & tech 49",
+   "value": "Force fields & tech"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Engines & thrusters 38",
+   "value": "Engines & thrusters"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sci-fi doors 6",
+   "value": "Sci-fi doors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Footsteps 147",
+   "value": "Footsteps"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Punches & soft hits 26",
+   "value": "Punches & soft hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Metal & glass hits 65",
+   "value": "Metal & glass hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wood & plank hits 20",
+   "value": "Wood & plank hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cloth, leather & books 220",
+   "value": "Cloth, leather & books"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Blades & tools 10",
+   "value": "Blades & tools"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Doors & creaks 10",
+   "value": "Doors & creaks"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Magic & spells 426",
+   "value": "Magic & spells"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Monsters & creatures 132",
+   "value": "Monsters & creatures"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Inventory & items 422",
+   "value": "Inventory & items"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sword fights 209",
+   "value": "Sword fights"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Fantasy weapons 255",
+   "value": "Fantasy weapons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Punches & kicks 201",
+   "value": "Punches & kicks"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Blood & gore 158",
+   "value": "Blood & gore"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Whooshes 291",
+   "value": "Whooshes"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Nature & water 54",
+   "value": "Nature & water"
+  },
+  {
+   "kind": "checkbox",
+   "label": "City & crowds 34",
+   "value": "City & crowds"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Industrial & machines 17",
+   "value": "Industrial & machines"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dark & eerie 8",
+   "value": "Dark & eerie"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cards 23",
+   "value": "Cards"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Chips 19",
+   "value": "Chips"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dice 12",
+   "value": "Dice"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Announcer 70",
+   "value": "Announcer"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Fighting game 33",
+   "value": "Fighting game"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Numbers & countdown 36",
+   "value": "Numbers & countdown"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Military callouts 29",
+   "value": "Military callouts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Character voices 759",
+   "value": "Character voices"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cartoon voices 109",
+   "value": "Cartoon voices"
+  },
+  {
+   "kind": "checkbox",
+   "label": "8-bit jingles 20",
+   "value": "8-bit jingles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Orchestral hits 17",
+   "value": "Orchestral hits"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pizzicato jingles 17",
+   "value": "Pizzicato jingles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sax jingles 17",
+   "value": "Sax jingles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Steel drum jingles 17",
+   "value": "Steel drum jingles"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 160,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0.3399,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

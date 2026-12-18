@@ -1,0 +1,341 @@
+{
+ "url": "https://horizonx.so/tools/glass-arc-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Glass Arc Carousel",
+ "metaTitle": "Glass Arc Carousel: Interactive Carousel | HorizonX",
+ "metaDesc": "Glass Arc Carousel: A square photo showcase for ten pictures. Try it free in your browser.",
+ "blurb": "A square photo showcase whose words ride an arc of glass pills flush against one edge of the frame; the active word turns white and the photo changes with it.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Corner text",
+  "Slide 1",
+  "Slide 2",
+  "Slide 3",
+  "Slide 4 4",
+  "Slide 5",
+  "Slide 6 4",
+  "Slide 7",
+  "Slide 8 4",
+  "Slide 9",
+  "Slide 10 4",
+  "Arc",
+  "Glass",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Slide image. They fill the sample slot",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Brand",
+   "value": "Sérac"
+  },
+  {
+   "kind": "text",
+   "label": "Collection",
+   "value": "Collection 01"
+  },
+  {
+   "kind": "radio",
+   "label": "Corner text and arrows:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Corner text and arrows:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Presence"
+  },
+  {
+   "kind": "text",
+   "label": "Caption title",
+   "value": "Portrait"
+  },
+  {
+   "kind": "text",
+   "label": "Caption line",
+   "value": "Silver tones, natural curl"
+  },
+  {
+   "kind": "text",
+   "label": "Image description",
+   "value": "A black-and-white portrait of a woman wi"
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Contrast"
+  },
+  {
+   "kind": "text",
+   "label": "Caption title",
+   "value": "Aa / 04"
+  },
+  {
+   "kind": "text",
+   "label": "Caption line",
+   "value": "Uppercase, lowercase, one blue"
+  },
+  {
+   "kind": "text",
+   "label": "Image description",
+   "value": "A cobalt blue typographic poster with a "
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Restraint"
+  },
+  {
+   "kind": "text",
+   "label": "Caption title",
+   "value": "Arches"
+  },
+  {
+   "kind": "text",
+   "label": "Caption line",
+   "value": "Ivory stone, two quiet curves"
+  },
+  {
+   "kind": "text",
+   "label": "Image description",
+   "value": "Two interlocking ivory stone arches in w"
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Clarity"
+  },
+  {
+   "kind": "text",
+   "label": "Caption title",
+   "value": "Field 03"
+  },
+  {
+   "kind": "text",
+   "label": "Caption line",
+   "value": "Solid colour, field notes"
+  },
+  {
+   "kind": "text",
+   "label": "Image description",
+   "value": "An ivory card with a large black 03 and "
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Instinct"
+  },
+  {
+   "kind": "text",
+   "label": "Caption title",
+   "value": "Silhouette"
+  },
+  {
+   "kind": "text",
+   "label": "Caption line",
+   "value": "A profile against cobalt light"
+  },
+  {
+   "kind": "text",
+   "label": "Image description",
+   "value": "A woman in profile, in silhouette agains"
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Precision"
+  },
+  {
+   "kind": "text",
+   "label": "Caption title",
+   "value": "Orbital"
+  },
+  {
+   "kind": "text",
+   "label": "Caption line",
+   "value": "Brushed steel, held in balance"
+  },
+  {
+   "kind": "text",
+   "label": "Image description",
+   "value": "A brushed steel disc balanced between tw"
+  },
+  {
+   "kind": "radio",
+   "label": "Edge:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Edge:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Edge:top",
+   "value": "top",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Edge:bottom",
+   "value": "bottom",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Edge selector:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Edge selector:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Rim magnification",
+   "min": "1",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1.3"
+  },
+  {
+   "kind": "range",
+   "label": "Glass tint",
+   "min": "0.2",
+   "max": "0.85",
+   "step": "0.01",
+   "value": "0.52"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Time per slide",
+   "min": "1",
+   "max": "8",
+   "step": "0.1",
+   "value": "2.8"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#070708"
+  },
+  {
+   "kind": "radio",
+   "label": "Ambient glow:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Ambient glow:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1440"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "280",
+   "max": "1600",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Stage radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Photo radius",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "22"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Pause showcase",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 70,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0643,
+  "hover": 0.2949,
+  "click": 0.0164,
+  "drag": 0.3161,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

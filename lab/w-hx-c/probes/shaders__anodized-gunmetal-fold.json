@@ -1,0 +1,207 @@
+{
+ "url": "https://horizonx.so/shaders/anodized-gunmetal-fold",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Anodized Gunmetal Fold",
+ "metaTitle": "Anodized Gunmetal Fold: WebGL Shader Background | HorizonX",
+ "metaDesc": "Anodized Gunmetal Fold: animated WebGL shader background. Try it free in your browser.",
+ "blurb": "Sculpted 3D liquid chrome and brushed metal shader gradient with deep obsidian, emerald teal, and frosted seafoam reflections and customizable speed, scale, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief 4",
+  "Transform 9",
+  "Grade 8",
+  "Camera 6",
+  "Warp 6",
+  "Effects 6",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#081212"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#1c605c"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#2ebca4"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#9ce8d6"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#f2fffa"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Dark Foundry Backdrop",
+   "value": "#081212"
+  },
+  {
+   "kind": "range",
+   "label": "Crest / Brush / Forge Frequency",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.15"
+  },
+  {
+   "kind": "range",
+   "label": "Liquid Metal & Spike Relief",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Brushed Micro-Groove Harmonics",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Ward Mirror Highlight Tightness",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fluid Metal Surface Velocity",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.49"
+  },
+  {
+   "kind": "range",
+   "label": "Damascus & Foil Shear",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Metallic Ridge Bevel Width",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Clearcoat Mirror Intensity",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.96"
+  },
+  {
+   "kind": "range",
+   "label": "Anodized Fresnel Edge Glint",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Tempered Heat-Tint Split",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Machined Contour Wireframe:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Machined Contour Wireframe:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 5,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2359,
+  "hover": 0.3891,
+  "click": 0.3028,
+  "drag": 0.3979,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

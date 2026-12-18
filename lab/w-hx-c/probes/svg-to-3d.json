@@ -1,0 +1,310 @@
+{
+ "url": "https://horizonx.so/svg-to-3d",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "SVG to 3D",
+ "metaTitle": "SVG to 3D: Interactive 3D Scene for WebGL | HorizonX",
+ "metaDesc": "SVG to 3D: Drop or paste an SVG up to 4 MB, or start from the HorizonX mark or one of ten sample shapes. Try it free in your browser.",
+ "blurb": "",
+ "groups": [
+  "",
+  "",
+  "GLB",
+  "Shape",
+  "Material · Artwork",
+  "Material · Base",
+  "Material · Glass / Transmission",
+  "Material · Clearcoat",
+  "Material · Surface",
+  "Material · Light & environment",
+  "Lighting",
+  "View",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Choose SVG artwork",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Build mode:Auto detect",
+   "value": "Auto detect",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Build mode:Vector extrusion",
+   "value": "Vector extrusion",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Build mode:Hollow vessel",
+   "value": "Hollow vessel",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Build mode:Lamp assembly",
+   "value": "Lamp assembly",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Build mode:Mechanical assembly",
+   "value": "Mechanical assembly",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Build mode:Cycle assembly",
+   "value": "Cycle assembly",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "200",
+   "step": "5",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Rounded edges",
+   "min": "0",
+   "max": "20",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Appearance:Original SVG",
+   "value": "Original SVG",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Appearance:Studio material",
+   "value": "Studio material",
+   "checked": true
+  },
+  {
+   "kind": "color",
+   "label": "Color",
+   "value": "#42661c"
+  },
+  {
+   "kind": "range",
+   "label": "Roughness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.95"
+  },
+  {
+   "kind": "range",
+   "label": "Metalness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Transmission",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Clearcoat",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Surface pattern:Smooth",
+   "value": "Smooth",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface pattern:Grass",
+   "value": "Grass",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Fibre length",
+   "min": "0.01",
+   "max": "0.12",
+   "step": "0.005",
+   "value": "0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Fibre density",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.9"
+  },
+  {
+   "kind": "radio",
+   "label": "Environment:Studio room",
+   "value": "Studio room",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Environment:City",
+   "value": "City",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Environment:Photo studio",
+   "value": "Photo studio",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Environment:Light strips",
+   "value": "Light strips",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Studio:Three point",
+   "value": "Three point",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Studio:Rim + fill",
+   "value": "Rim + fill",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Studio:Single key",
+   "value": "Single key",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Studio:Soft dome",
+   "value": "Soft dome",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.75"
+  },
+  {
+   "kind": "color",
+   "label": "Light colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Projection:Orthographic",
+   "value": "Orthographic",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Projection:Perspective",
+   "value": "Perspective",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Elevation",
+   "min": "-75",
+   "max": "75",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1920",
+   "step": "10",
+   "value": "1100"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1080",
+   "step": "10",
+   "value": "800"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy Prompt",
+  "Export",
+  "Export target",
+  "Reset view",
+  "Editor tour",
+  "Fullscreen",
+  "Sample SVG. Choose your own file",
+  "Preserve SVG colours"
+ ],
+ "canvases": 2,
+ "svgs": 25,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportFormats": [
+  "GLB",
+  "HTML scene"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0017,
+  "click": 0.0013,
+  "drag": 0.2963,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

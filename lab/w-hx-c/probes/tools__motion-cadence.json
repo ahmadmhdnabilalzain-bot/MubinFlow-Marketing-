@@ -1,0 +1,149 @@
+{
+ "url": "https://horizonx.so/tools/motion-cadence",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Motion Cadence",
+ "metaTitle": "Motion Cadence: Interactive Carousel | HorizonX",
+ "metaDesc": "Motion Cadence: Configure card geometry, timing and easing in a live editor, then export production-ready HTML, Svelte or React code.",
+ "blurb": "A vertical card cadence that steps one frame at a time, holding each image at centre before the next takes its place.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "Scene",
+  "More scene controls 2",
+  "Timing",
+  "Easing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 04 · card 4 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 04 · card 4 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "140",
+   "max": "420",
+   "step": "1",
+   "value": "292"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "320",
+   "step": "1",
+   "value": "125"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Cycle",
+   "min": "0.8",
+   "max": "6",
+   "step": "0.1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Step duration",
+   "min": "0.3",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Slot stagger",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.005",
+   "value": "0.045"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 1",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0.33"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 2",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 3",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 4",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 53,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0797,
+  "hover": 0.0829,
+  "click": 0.0316,
+  "drag": 0.0208,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

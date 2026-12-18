@@ -1,0 +1,223 @@
+{
+ "url": "https://horizonx.so/tools/prism-wing-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Prism Wing Carousel",
+ "metaTitle": "Prism Wing Carousel: Interactive Carousel | HorizonX",
+ "metaDesc": "Prism Wing Carousel: An interactive zero-dependency WebGL 3D carousel where five square or landscape cards fan out in a symmetrical concave gallery over a…",
+ "blurb": "A 5-card concave 3D perspective carousel with razor-sharp center focus and an alpha-guided prismatic micro-reed optical blur across its flanking wings.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Optics",
+  "Fan",
+  "Fewer fan controls",
+  "Chrome",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Card images. They fill the sample slot",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Lateral optics:prismatic",
+   "value": "prismatic",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Lateral optics:anamorphic",
+   "value": "anamorphic",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Lateral optics:frost",
+   "value": "frost",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Wing blur",
+   "min": "0",
+   "max": "1.6",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Lens reach",
+   "min": "0.4",
+   "max": "1.8",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Backdrop aura",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "0.65",
+   "max": "1.25",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Card ratio",
+   "min": "0.8",
+   "max": "1.45",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Wing angle",
+   "min": "0.15",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "1.01"
+  },
+  {
+   "kind": "range",
+   "label": "Wing spread",
+   "min": "0.5",
+   "max": "1.05",
+   "step": "0.01",
+   "value": "0.76"
+  },
+  {
+   "kind": "range",
+   "label": "Card corners",
+   "min": "0",
+   "max": "0.24",
+   "step": "0.005",
+   "value": "0.055"
+  },
+  {
+   "kind": "radio",
+   "label": "Caption:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Caption:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Time per slide",
+   "min": "1.4",
+   "max": "6",
+   "step": "0.2",
+   "value": "2.4"
+  },
+  {
+   "kind": "radio",
+   "label": "Scroll wheel:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Scroll wheel:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#08091d"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "360",
+   "max": "1920",
+   "step": "10",
+   "value": "1440"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "280",
+   "max": "1600",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Stage radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 54,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.063,
+  "hover": 0.0212,
+  "click": 0.0159,
+  "drag": 0.0671,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

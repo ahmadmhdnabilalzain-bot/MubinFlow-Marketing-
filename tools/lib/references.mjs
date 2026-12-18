@@ -143,16 +143,51 @@ export function stage(root, refDir, list, only = null) {
 }
 
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a],
-  { encoding: 'utf8', maxBuffer: 1 << 26 });
+  { encoding: 'utf8', maxBuffer: 1 << 26,
+    stdio: ['ignore', 'pipe', 'pipe'] });
 
-/** Stage then commit and push to main. */
+const gitOk = (dir, ...a) => {
+  try { git(dir, ...a); return true; } catch { return false; }
+};
+
+const onRemote = (dir) => gitOk(dir, 'fetch', '-q', 'origin', 'main')
+  && gitOk(dir, 'merge-base', '--is-ancestor', 'HEAD', 'FETCH_HEAD');
+
+/** The cause of a failed git push, in plain words. */
+function pushCause(e) {
+  const err = `${e.stderr ?? ''}${e.message}`;
+  if (/non-fast-forward|fetch first|\[rejected\]|behind/i.test(err)) {
+    return 'rejected: the clone is behind the remote main '
+      + '(non-fast-forward); pull the clone, then push again';
+  }
+  return `failed: ${String(e.stderr || e.message).trim()}`;
+}
+
+/** Push HEAD to main (never forced) and confirm the remote holds it. */
+function pushMain(refDir) {
+  try {
+    git(refDir, '-c', 'push.negotiate=true', 'push', 'origin', 'HEAD:main');
+  } catch (e) {
+    throw new Error(`git push ${pushCause(e)}`);
+  }
+  if (!onRemote(refDir)) {
+    throw new Error('git push finished but the remote main does not '
+      + 'contain the pushed commit');
+  }
+}
+
+/** Stage then commit and push to main. Throws when the push fails or
+ * the remote main lacks the commit afterwards. */
 export function push(root, refDir, list, trailer, only = null) {
   const files = stage(root, refDir, list, only);
   git(refDir, 'add', '--', ...files);
-  if (!git(refDir, 'status', '--porcelain').trim()) return { files, sha: null };
+  if (!git(refDir, 'status', '--porcelain').trim()) {
+    if (!onRemote(refDir)) pushMain(refDir);
+    return { files, sha: null };
+  }
   git(refDir, 'commit', '-m', `Add ${files.length} files from ${list}`
     + (trailer ? `\n\n${trailer}` : ''));
-  git(refDir, '-c', 'push.negotiate=true', 'push', 'origin', 'HEAD:main');
+  pushMain(refDir);
   return { files, sha: git(refDir, 'rev-parse', 'HEAD').trim() };
 }
 

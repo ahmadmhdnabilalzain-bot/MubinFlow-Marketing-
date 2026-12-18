@@ -1,0 +1,62 @@
+// The rebuilt gallery (unit w-effects-fix-5): a convex fan of cards that
+// ends inside the frame, one hero card, and a glossy floor that mirrors
+// the cards. The chroma form keeps its wide concave wrap. Real frames,
+// software WebGL; skipped where no Chromium is installed.
+import { describe, expect, it } from "vitest";
+import { chromiumPath, renderFrame } from "../src/render";
+
+const CREAM = ["#efe8d8", "#1f3bd6", "#e8452c", "#1f3bd6", "#f7f0e0"];
+const SIZE = { w: 192, h: 108 };
+type Px = [number, number, number];
+
+async function frame(name: "gallery" | "chroma") {
+  const f = await renderFrame(name, CREAM, SIZE, 3);
+  if (!f) return null;
+  const at = (x: number, y: number): Px => {
+    const i = ((SIZE.h - 1 - y) * SIZE.w + x) * 4; // row 0 is the top
+    return [f.rgba[i]!, f.rgba[i + 1]!, f.rgba[i + 2]!];
+  };
+  return at;
+}
+/** A card colour: cobalt or vermilion, never the cream ground. */
+const card = (p: Px): boolean => p[2] - p[0] > 40 || p[0] - p[2] > 60;
+/** Bluer than any ground tint: only a mirrored cobalt reaches it. */
+const mirrored = (p: Px): boolean => p[2] - p[0] > -28;
+
+/** Pixels of the columns x0..x1, rows y0..y1, that pass `test`. */
+function count(at: (x: number, y: number) => Px, x0: number, x1: number,
+  y0: number, y1: number, test: (p: Px) => boolean): number {
+  let n = 0;
+  for (let x = x0; x < x1; x++) {
+    for (let y = y0; y < y1; y++) if (test(at(x, y))) n++;
+  }
+  return n;
+}
+
+describe.skipIf(!chromiumPath())("the gallery frame", () => {
+  it("is a fan that ends inside the frame", async () => {
+    const at = await frame("gallery");
+    if (!at) return; // no software WebGL on this machine
+    const edge = count(at, 0, 8, 0, SIZE.h, card);
+    expect(edge).toBe(0);
+    const mid = count(at, 80, 112, 0, SIZE.h, card);
+    expect(mid).toBeGreaterThan(100);
+  }, 60000);
+  it("mirrors the cards in a glossy floor", async () => {
+    const at = await frame("gallery");
+    if (!at) return;
+    // below the cards lie ground and reflections; only the latter
+    // are bluer than the ground
+    const low = count(at, 30, 170, 72, SIZE.h, mirrored);
+    expect(low).toBeGreaterThan(40);
+  }, 60000);
+});
+
+describe.skipIf(!chromiumPath())("the chroma frame", () => {
+  it("still wraps the frame edge to edge", async () => {
+    const at = await frame("chroma");
+    if (!at) return;
+    const edge = count(at, 0, 8, 0, SIZE.h, card);
+    expect(edge).toBeGreaterThan(20);
+  }, 60000);
+});

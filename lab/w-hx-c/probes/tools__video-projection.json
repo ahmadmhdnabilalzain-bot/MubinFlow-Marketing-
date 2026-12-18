@@ -1,0 +1,199 @@
+{
+ "url": "https://horizonx.so/tools/video-projection",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Video Projection",
+ "metaTitle": "Video Projection: Interactive 3D Scene for WebGL | HorizonX",
+ "metaDesc": "Video Projection: A mask image decides which cells of the grid become cubes at all (dark pixels build, light pixels stay empty), and every surviving cube…",
+ "blurb": "One video projected across a field of cubes. A mask image decides which cells build, and every cube carries its own slice of the footage.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "Field",
+  "Swap",
+  "Spin",
+  "Swell",
+  "More swell controls 2",
+  "Stage 4"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · mask rect with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · mask rect with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Masks. They fill the sample slots firs",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · loop with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · loop with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · loop with a local image",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Resolution",
+   "min": "8",
+   "max": "40",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "range",
+   "label": "Spacing",
+   "min": "0.3",
+   "max": "1.4",
+   "step": "0.01",
+   "value": "0.65"
+  },
+  {
+   "kind": "range",
+   "label": "Cube size",
+   "min": "0.1",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Mask cutoff",
+   "min": "0",
+   "max": "255",
+   "step": "1",
+   "value": "128"
+  },
+  {
+   "kind": "range",
+   "label": "Reveal",
+   "min": "0.2",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Stagger",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Exit depth",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Auto cycle",
+   "min": "0",
+   "max": "14",
+   "step": "0.5",
+   "value": "4.5"
+  },
+  {
+   "kind": "range",
+   "label": "Idle spin",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.06"
+  },
+  {
+   "kind": "range",
+   "label": "Drag power",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Damping",
+   "min": "0.5",
+   "max": "0.99",
+   "step": "0.005",
+   "value": "0.92"
+  },
+  {
+   "kind": "range",
+   "label": "Reach",
+   "min": "40",
+   "max": "500",
+   "step": "5",
+   "value": "220"
+  },
+  {
+   "kind": "range",
+   "label": "Growth",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Lift",
+   "min": "0",
+   "max": "6",
+   "step": "0.1",
+   "value": "1.6"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 54,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0362,
+  "hover": 0.0244,
+  "click": 0.0219,
+  "drag": 0.0181,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "url": "https://horizonx.so/shaders/dust-vortex",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Dust Vortex",
+ "metaTitle": "Dust Vortex: Animated Particle Shader Background | HorizonX",
+ "metaDesc": "Dust Vortex: animated WebGL particle shader background. Try it free in your browser.",
+ "blurb": "A curling wave of fine white dust spirals into a dark hollow, with a bright lit lip, streaked walls and a stippled floor.",
+ "groups": [
+  "Colors",
+  "Look",
+  "More look controls 10",
+  "Motion",
+  "Fewer motion controls"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Dust",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Shade",
+   "value": "#d9d9d9"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#080808"
+  },
+  {
+   "kind": "range",
+   "label": "Dust density",
+   "min": "160",
+   "max": "900",
+   "step": "4",
+   "value": "340"
+  },
+  {
+   "kind": "range",
+   "label": "Spiral twist",
+   "min": "-80",
+   "max": "80",
+   "step": "2",
+   "value": "-40"
+  },
+  {
+   "kind": "range",
+   "label": "Wave curl",
+   "min": "-1.5",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Inflow",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Spin",
+   "min": "-2",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Hollow size",
+   "min": "0.04",
+   "max": "0.45",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Grain size",
+   "min": "0.4",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Streaks",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Flow speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Timeline offset",
+   "min": "0",
+   "max": "20",
+   "step": "0.1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 33,
+ "iframes": 0,
+ "videos": 15,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0568,
+  "hover": 0.0539,
+  "click": 0.0509,
+  "drag": 0.0624,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

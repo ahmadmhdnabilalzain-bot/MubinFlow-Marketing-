@@ -1,0 +1,146 @@
+{
+ "url": "https://horizonx.so/tools/mask-glitch",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Mask Glitch",
+ "metaTitle": "Mask Glitch: Interactive Effect | HorizonX",
+ "metaDesc": "Mask Glitch: A hover effect for a single portrait. Try it free in your browser.",
+ "blurb": "A portrait card in a navy and lavender duotone that breaks into a stepped block glitch on hover: mirrored blocks, inverted squares, flat fills and sliced bands, then settles back to the clean picture.",
+ "groups": [
+  "Picture",
+  "Glitch",
+  "Fewer glitch controls",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · silver mask portrait with a local file",
+   "value": ""
+  },
+  {
+   "kind": "color",
+   "label": "Shadow tone",
+   "value": "#0d0e18"
+  },
+  {
+   "kind": "color",
+   "label": "Mid tone",
+   "value": "#5d6680"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight tone",
+   "value": "#c3c3d6"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "0.6",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1.15"
+  },
+  {
+   "kind": "radio",
+   "label": "Plays:hover",
+   "value": "hover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Plays:always",
+   "value": "always",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Follow mouse",
+   "min": "0",
+   "max": "25",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Block density",
+   "min": "0.2",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Grid columns",
+   "min": "6",
+   "max": "16",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "radio",
+   "label": "Mirror blocks:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Mirror blocks:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Steps per second",
+   "min": "4",
+   "max": "24",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Negative frames",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.145,
+  "hover": 0.1634,
+  "click": 0.1389,
+  "drag": 0.1447,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

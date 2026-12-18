@@ -7150,8 +7150,26 @@ The owner's words are in
   and about USD 0.50 to judge the effects helix, sculpt, glow and star
   and the rebuilt film against their rivals (4nh). A one-off spend
   approval, not a standing rule.
-- **4od** (2026-12-17) Owner: "Approve both". A reference picture the
+- **4od** (2026-12-17) Owner: "Approve both", then "skip them".
+  A reference picture the
   source refuses to serve (a bot check or 403) may be left out of a
   judging gate only when it is recorded in a dated list with its
   reason, and the gate names each one it leaves out. Any other missing
   reference still stops the run (4ny). We never get round the refusal.
+- **4oe** (2026-12-17) Owner: "10 usd recharged". The Google prepaid
+  credit for pictures (Nano Banana, via the relay) was topped up by
+  USD 10 after it ran out mid-round. A fact, not a rule.
+- **4of** (2026-12-17) Owner: "no cap for judging since you are using
+  claude models here". Restates 4nd for judging: Claude judging runs
+  with no money cap; it is metered and reported.
+- **4og** (2026-12-18) Owner, on tea-house posts that carried dental
+  pictures: "so all the previous judgement was wrong since they never
+  check if the post is actually logical" and "how would the agent
+  generate such picture at the first place?". Rule: every judged
+  piece must make sense: each picture shows the business and subject
+  named in its copy, and a judge fails any piece where it does not,
+  whatever its other scores. A verdict made without that check is not
+  a pass; past passes are judged again with it. Pictures are made
+  through the flow from the business's own brief and carry the
+  business they were made for; a template takes only pictures made
+  for its business.

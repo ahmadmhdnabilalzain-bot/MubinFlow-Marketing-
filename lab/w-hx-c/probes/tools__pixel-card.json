@@ -1,0 +1,180 @@
+{
+ "url": "https://horizonx.so/tools/pixel-card",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Pixel Card",
+ "metaTitle": "Pixel Card: Pixel Hover Reveal Card | HorizonX",
+ "metaDesc": "Pixel Card is a pixel hover card: pixels spread out from the centre on hover, shimmer and fade. Four variants; export as HTML, Svelte or React.",
+ "blurb": "A quiet card that comes alive with a shimmering field of pixels.",
+ "groups": [
+  "Pixels",
+  "Content",
+  "Card",
+  "Color",
+  "Interaction",
+  "Advanced"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Variant:default",
+   "value": "default",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Variant:blue",
+   "value": "blue",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Variant:yellow",
+   "value": "yellow",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Variant:pink",
+   "value": "pink",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Pixel gap (auto or 3–24 px)",
+   "value": "auto"
+  },
+  {
+   "kind": "text",
+   "label": "Speed (auto or 0–100)",
+   "value": "auto"
+  },
+  {
+   "kind": "text",
+   "label": "Custom pixel colors",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Show content:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Show content:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Eyebrow",
+   "value": "HORIZONX"
+  },
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Small pixels.Big ideas."
+  },
+  {
+   "kind": "text",
+   "label": "Description",
+   "value": "A little curiosity goes a long way."
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "180",
+   "max": "520",
+   "step": "1",
+   "value": "300"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "220",
+   "max": "680",
+   "step": "1",
+   "value": "400"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Border",
+   "value": "#2a2a2a"
+  },
+  {
+   "kind": "text",
+   "label": "Background (hex or transparent)",
+   "value": "transparent"
+  },
+  {
+   "kind": "radio",
+   "label": "Disable focus animation:auto",
+   "value": "auto",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Disable focus animation:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Disable focus animation:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "CSS class",
+   "value": ""
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0107,
+  "hover": 0.0276,
+  "click": 0.0119,
+  "drag": 0.0141,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

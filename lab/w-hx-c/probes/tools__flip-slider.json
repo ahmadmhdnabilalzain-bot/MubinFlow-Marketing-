@@ -1,0 +1,148 @@
+{
+ "url": "https://horizonx.so/tools/flip-slider",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Flip Slider",
+ "metaTitle": "Flip Slider: Interactive Carousel | HorizonX",
+ "metaDesc": "Flip Slider: A full screen picture story. It opens on the first picture full screen; scrolling folds it into a horizontal slider of cards, and from then…",
+ "blurb": "Full screen pictures that fold into a scrolling slider with parallax and fly back to full screen with GSAP Flip.",
+ "groups": [
+  "Pictures",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "Slider",
+  "Full screen",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · 04 silueta naranja with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · 04 silueta naranja with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Titles (comma separated)",
+   "value": "Cobalt Visor, Dot Orbit, Amber Shield, C"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "14",
+   "max": "30",
+   "step": "0.5",
+   "value": "22"
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "1",
+   "max": "1.6",
+   "step": "0.02",
+   "value": "1.42"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.6"
+  },
+  {
+   "kind": "range",
+   "label": "Parallax",
+   "min": "0",
+   "max": "11",
+   "step": "0.5",
+   "value": "11"
+  },
+  {
+   "kind": "range",
+   "label": "Dark layer",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Flip length",
+   "min": "0.6",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1.25"
+  },
+  {
+   "kind": "range",
+   "label": "Wipe length",
+   "min": "0.6",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1.4"
+  },
+  {
+   "kind": "range",
+   "label": "Wipe blur",
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Full screen"
+ ],
+ "canvases": 0,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 199,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0203,
+  "hover": 0.0155,
+  "click": 0.0134,
+  "drag": 0.0182,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

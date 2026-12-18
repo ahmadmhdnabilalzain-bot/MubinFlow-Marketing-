@@ -1,0 +1,363 @@
+{
+ "url": "https://horizonx.so/textures/graphite-plate",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Graphite Plate",
+ "metaTitle": "Graphite Plate: Image Dithering Effect | HorizonX",
+ "metaDesc": "Graphite Plate is an image dithering effect that runs in your browser. Turn any image into a four-grey ordered screen on black. Edit Graphite Plate live.",
+ "blurb": "Turn any image into a four-grey ordered screen on black. Edit Graphite Plate live.",
+ "groups": [
+  "Assets",
+  "Type",
+  "More type controls 1",
+  "Dither",
+  "Fewer dither controls",
+  "Ink",
+  "More ink controls 2",
+  "Tone",
+  "Fewer tone controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · graphite plate source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · graphite plate source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · graphite plate source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Text",
+   "value": "INKPAPERFORMANDLIGHT"
+  },
+  {
+   "kind": "radio",
+   "label": "Type treatment:Print",
+   "value": "Print",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Type treatment:Marquee",
+   "value": "Marquee",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Type treatment:Scaled",
+   "value": "Scaled",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cell size",
+   "min": "4",
+   "max": "100",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "radio",
+   "label": "Split mode:Text in shadows",
+   "value": "Text in shadows",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Split mode:Text in highlights",
+   "value": "Text in highlights",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Split mode:Dither only",
+   "value": "Dither only",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Bayer 2x2",
+   "value": "Bayer 2x2",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Bayer 4x4",
+   "value": "Bayer 4x4",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Bayer 8x8",
+   "value": "Bayer 8x8",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:1-bit threshold",
+   "value": "1-bit threshold",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Halftone circle",
+   "value": "Halftone circle",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Film grain",
+   "value": "Film grain",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Stardust",
+   "value": "Stardust",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Blue noise",
+   "value": "Blue noise",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dither style:Toner",
+   "value": "Toner",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Dither pixel size",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Screen levels",
+   "min": "2",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Star flares",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Film grain amount",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.55"
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Mono",
+   "value": "Mono",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Multi",
+   "value": "Multi",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Original",
+   "value": "Original",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Tinted",
+   "value": "Tinted",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Luminous",
+   "value": "Luminous",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Color mode:Toned",
+   "value": "Toned",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Foreground",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "color",
+   "label": "Midtone (Toned)",
+   "value": "#516a88"
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Auto level",
+   "min": "-0.01",
+   "max": "1",
+   "step": "0.01",
+   "value": "-0.01"
+  },
+  {
+   "kind": "range",
+   "label": "Black hold",
+   "min": "0",
+   "max": "0.9",
+   "step": "0.05",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "High-key auto level",
+   "min": "-0.01",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "High-key gamma",
+   "min": "0.25",
+   "max": "3.5",
+   "step": "0.05",
+   "value": "0.25"
+  },
+  {
+   "kind": "radio",
+   "label": "High-key from:Light frame",
+   "value": "Light frame",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "High-key from:White backdrop",
+   "value": "White backdrop",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Soft focus",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Gamma",
+   "min": "0.3",
+   "max": "3.5",
+   "step": "0.05",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Screen inset",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.09"
+  },
+  {
+   "kind": "range",
+   "label": "Highlight ceiling",
+   "min": "0.3",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow floor",
+   "min": "0",
+   "max": "0.3",
+   "step": "0.005",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Cutout ground",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.05",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Level from:Whole frame",
+   "value": "Whole frame",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Level from:Lit subject",
+   "value": "Lit subject",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 55,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

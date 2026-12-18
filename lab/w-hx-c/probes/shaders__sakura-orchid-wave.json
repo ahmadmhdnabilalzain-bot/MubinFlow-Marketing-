@@ -1,0 +1,207 @@
+{
+ "url": "https://horizonx.so/shaders/sakura-orchid-wave",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Sakura Orchid Wave",
+ "metaTitle": "Sakura Orchid Wave: WebGL Gradient Shader | HorizonX",
+ "metaDesc": "Sakura Orchid Wave: animated WebGL gradient shader background. Try it free in your browser.",
+ "blurb": "Sculpted 3D shader gradient with sakura and orchid tones, fine tactile grain, and smooth motion controls.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief 4",
+  "Transform 9",
+  "Grade 8",
+  "Camera 6",
+  "Warp 6",
+  "Effects 6",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#2a1230"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#da60bc"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#88c630"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#a8de76"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#ecfcee"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Deep Cosmos Singularity",
+   "value": "#2a1230"
+  },
+  {
+   "kind": "range",
+   "label": "Galactic Arm Multiplicity",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "1.85"
+  },
+  {
+   "kind": "range",
+   "label": "Accretion Wave Swell",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Cosmic Silver-Halide Grain",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Event Horizon Rim Sharpness",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Plasma Filament Swirl",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.85"
+  },
+  {
+   "kind": "range",
+   "label": "Relativistic Frame Drag",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Radiant Ring Thickness",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Core Singularity Flare",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.84"
+  },
+  {
+   "kind": "range",
+   "label": "Relativistic Halo Glow",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Chromatic Red/Blue Shift",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Orbital Iso-Contour Rings:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Orbital Iso-Contour Rings:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 9,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.3292,
+  "hover": 0.4422,
+  "click": 0.2432,
+  "drag": 0.422,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

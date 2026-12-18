@@ -1,0 +1,81 @@
+{
+ "url": "https://horizonx.so/tools/halo-drift-button-sparks",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Sparks Halo Drift Button",
+ "metaTitle": "Sparks Halo Drift Button: Interactive Buttons | HorizonX",
+ "metaDesc": "Sparks Halo Drift Button: A black pill button lit by a light that travels its border. Try it free in your browser.",
+ "blurb": "A glowing pill button whose travelling border light sheds sparks that fall with gravity on hover.",
+ "groups": [
+  "Button",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "Get Started"
+  },
+  {
+   "kind": "range",
+   "label": "Button width",
+   "min": "200",
+   "max": "480",
+   "step": "4",
+   "value": "324"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1600",
+   "step": "10",
+   "value": "800"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 3,
+ "svgs": 43,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0308,
+  "hover": 0.0122,
+  "click": 0.0205,
+  "drag": 0.0219,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

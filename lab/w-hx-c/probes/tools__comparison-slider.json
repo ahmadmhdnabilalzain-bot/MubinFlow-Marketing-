@@ -1,0 +1,204 @@
+{
+ "url": "https://horizonx.so/tools/comparison-slider",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Comparison Slider",
+ "metaTitle": "Comparison Slider: Image Comparison Slider | HorizonX",
+ "metaDesc": "Comparison Slider is an image comparison slider. Preview two images side by side, tune the interaction and export as HTML, Svelte or React.",
+ "blurb": "A draggable before and after comparison slider with inertia and autoplay.",
+ "groups": [
+  "Assets",
+  "Divider",
+  "Interaction",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · before with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 02 · after with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Line width",
+   "min": "1",
+   "max": "10",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "color",
+   "label": "Line color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Handle:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Handle:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Handle size",
+   "min": "44",
+   "max": "88",
+   "step": "2",
+   "value": "48"
+  },
+  {
+   "kind": "color",
+   "label": "Handle color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Labels:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Labels:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Percentage:true",
+   "value": "true",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Percentage:false",
+   "value": "false",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Inertia:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Inertia:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag on hover:true",
+   "value": "true",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag on hover:false",
+   "value": "false",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Auto animate:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Auto animate:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Orientation:horizontal",
+   "value": "horizontal",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Orientation:vertical",
+   "value": "vertical",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "480",
+   "max": "1440",
+   "step": "20",
+   "value": "1040"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "320",
+   "max": "900",
+   "step": "20",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "64",
+   "step": "2",
+   "value": "24"
+  },
+  {
+   "kind": "range",
+   "label": "Initial position",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "50"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0452,
+  "hover": 0.0273,
+  "click": 0.0213,
+  "drag": 0.0917,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

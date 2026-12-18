@@ -14,3 +14,10 @@ lab/w-hx-a/shots.sha256 back: 8559 files, 0 missing, 0 refused.
 probe on /explore/8-bit-jingle-01: click or Space plays, hover and
 drag do nothing. probe2 on /explore/funnel-chart: loop plays on
 load, pauses when scrolled out; no iframe; no live demo.
+
+Final scope (lead): all 4853 sounds plus the 746 non-sound items of
+the first half. capture-all.sh: full capture (desktop, phone, video) of
+the 746, 4 at once, about 3.5 h, 744 done, 2 refused by the tool.
+private push: shots.sha256 and captures-1..10 (36636 files, last
+commit 5b6ed29 in MubinFlow-References); pull of all lists back:
+36636 files, 0 missing, 0 refused.
