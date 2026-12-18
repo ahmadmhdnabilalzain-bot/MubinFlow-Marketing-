@@ -7,7 +7,13 @@
 const R = "below the social floor in the median of three judge runs";
 const SINGLE = "below the social floor in a single judge run; not yet "
   + "judged as a median of three";
+// LEDGER 4op: the owner ruled every earlier judging score invalid, so a
+// pass made before the cut (org/verdict-void.json) no longer offers a
+// family. These four held their pass; they wait to be judged again.
+const VOID = "not judged (4op): the earlier social-floor pass is void "
+  + "(the owner's ruling); held until judged again";
 export const HELD: Record<string, string> = {
+  atelier: VOID, monolith: VOID, arch: VOID, leaf: VOID,
   hearth: `${R} (imagery, originality)`,
   crumb: `${R} (English: imagery, originality)`,
   menu: `${R} (originality)`,

@@ -8,7 +8,10 @@
   "footer, hover and a recorded scroll. Pictures stay out of",
   "git (LEDGER 4mg): listed with sha256 in lab/w-visual-evidence/",
   "shots.sha256; tools/visual-recapture.mjs makes them again.",
-  "Each entry is studied on 15 aspects (LEDGER 4nu)."
+  "Each entry is studied on 15 aspects (LEDGER 4nu).",
+  "Each entry carries `sectors` (LEDGER 4oq, 4pg): one or more",
+  "sector ids of org/floor-guidelines.json, never empty and never",
+  "`general`. Look up with tools/lib/reference-index.mjs."
  ],
  "entries": [
   {
@@ -16,6 +19,9 @@
    "source": "brand",
    "pictureSource": "owner",
    "category": "brand",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://looka.com",
    "pictures": [
@@ -250,6 +256,9 @@
    "id": "brandmark.io",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://brandmark.io/",
    "pictures": [
@@ -514,6 +523,9 @@
    "id": "brandcrowd.com",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.brandcrowd.com/",
    "pictures": [
@@ -786,6 +798,9 @@
    "id": "blinq.me",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://blinq.me/",
    "pictures": [
@@ -1113,6 +1128,9 @@
    "id": "hihello.com",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.hihello.com/",
    "pictures": [
@@ -1456,6 +1474,9 @@
    "id": "skyne.com",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://skyne.com/",
    "pictures": [
@@ -1711,6 +1732,9 @@
    "id": "marrow.red",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.marrow.red/",
    "pictures": [
@@ -2013,6 +2037,9 @@
    "id": "vowels.ae",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "consultancy"
+   ],
    "url": "",
    "notSeen": {
     "reason": [
@@ -2027,6 +2054,9 @@
    "id": "aimstyle.com",
    "source": "brand",
    "category": "brand",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.aimstyle.com/",
    "pictures": [
@@ -2338,6 +2368,9 @@
    "id": "feedbird",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://feedbird.com/",
    "pictures": [
@@ -2647,6 +2680,9 @@
    "id": "mixbloom",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.mixbloom.com/",
    "pictures": [
@@ -2966,6 +3002,9 @@
    "source": "social",
    "pictureSource": "owner",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.lyfemarketing.com",
    "pictures": [
@@ -3229,6 +3268,9 @@
    "id": "99dollarsocial",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.99dollarsocial.com/",
    "pictures": [
@@ -3542,6 +3584,9 @@
    "id": "superside",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.superside.com/",
    "pictures": [
@@ -3856,6 +3901,9 @@
    "id": "vaynermedia",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://vaynermedia.com/",
    "pictures": [
@@ -4141,6 +4189,9 @@
    "id": "wearesocial",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://wearesocial.com/us/",
    "pictures": [
@@ -4460,6 +4511,9 @@
    "id": "jellyfish",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.jellyfish.com/en-gb/",
    "pictures": [
@@ -4787,6 +4841,9 @@
    "id": "monks",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.monks.com/",
    "pictures": [
@@ -5096,6 +5153,9 @@
    "id": "whalar",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.whalar.com/",
    "pictures": [
@@ -5413,6 +5473,9 @@
    "id": "viralnation",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.viralnation.com/",
    "pictures": [
@@ -5752,6 +5815,9 @@
    "id": "ignitesocialmedia",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.ignitesocialmedia.com/",
    "pictures": [
@@ -6061,6 +6127,9 @@
    "id": "ogilvy",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.ogilvy.com/",
    "pictures": [
@@ -6372,6 +6441,9 @@
    "id": "edelman",
    "source": "social",
    "category": "social",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.edelman.com/",
    "pictures": [
@@ -6699,6 +6771,9 @@
    "id": "seosherpa",
    "source": "seo",
    "category": "seo",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://seosherpa.com/",
    "pictures": [
@@ -6966,6 +7041,9 @@
    "id": "ayrank",
    "source": "seo",
    "category": "seo",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.ayrank.com/",
    "pictures": [
@@ -7297,6 +7375,9 @@
    "id": "digitalgravity",
    "source": "seo",
    "category": "seo",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.digitalgravity.ae/",
    "pictures": [
@@ -7621,6 +7702,9 @@
    "id": "seotechexperts",
    "source": "seo",
    "category": "seo",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.seotechexperts.ae/",
    "pictures": [
@@ -7913,6 +7997,9 @@
    "id": "mutant",
    "source": "seo",
    "category": "seo",
+   "sectors": [
+    "consultancy"
+   ],
    "date": "2026-12-17",
    "url": "https://www.mutant.ae/",
    "pictures": [
@@ -8259,6 +8346,9 @@
    "id": "granola.ai",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.granola.ai/",
    "pictures": [
@@ -8567,6 +8657,9 @@
    "id": "baseten.co",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.baseten.co/",
    "pictures": [
@@ -8837,6 +8930,9 @@
    "id": "voiceflow.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.voiceflow.com/",
    "pictures": [
@@ -9144,6 +9240,9 @@
    "id": "harvey.ai",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.harvey.ai/",
    "pictures": [
@@ -9398,6 +9497,9 @@
    "id": "glean.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.glean.com/",
    "pictures": [
@@ -9665,6 +9767,9 @@
    "id": "clay.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.clay.com/",
    "pictures": [
@@ -9976,6 +10081,9 @@
    "id": "linear.app",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://linear.app/",
    "pictures": [
@@ -10239,6 +10347,9 @@
    "id": "decagon.ai",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://decagon.ai/",
    "pictures": [
@@ -10496,6 +10607,9 @@
    "id": "sierra.ai",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://sierra.ai/",
    "pictures": [
@@ -10759,6 +10873,9 @@
    "id": "lindy.ai",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.lindy.ai/",
    "pictures": [
@@ -11056,6 +11173,9 @@
    "id": "relevanceai.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://relevanceai.com/",
    "pictures": [
@@ -11345,6 +11465,9 @@
    "id": "dust.tt",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://dust.tt/",
    "pictures": [
@@ -11553,6 +11676,9 @@
    "id": "langchain.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.langchain.com/",
    "pictures": [
@@ -11818,6 +11944,9 @@
    "id": "raycast.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.raycast.com/",
    "pictures": [
@@ -12086,6 +12215,9 @@
    "id": "gorgias.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://www.gorgias.com/",
    "pictures": [
@@ -12355,6 +12487,9 @@
    "id": "attio.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://attio.com/",
    "pictures": [
@@ -12653,6 +12788,9 @@
    "id": "cal.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://cal.com/",
    "pictures": [
@@ -12953,6 +13091,9 @@
    "id": "nothing.tech",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "hardware"
+   ],
    "date": "2026-12-17",
    "url": "https://nothing.tech/",
    "pictures": [
@@ -13205,6 +13346,9 @@
    "id": "daylightcomputer.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "hardware"
+   ],
    "date": "2026-12-17",
    "url": "https://daylightcomputer.com/",
    "pictures": [
@@ -13428,6 +13572,9 @@
    "id": "shift5.io",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "hardware"
+   ],
    "date": "2026-12-17",
    "url": "https://shift5.io/",
    "pictures": [
@@ -13701,6 +13848,9 @@
    "id": "seasats.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "hardware"
+   ],
    "date": "2026-12-17",
    "url": "https://www.seasats.com/",
    "pictures": [
@@ -13908,6 +14058,9 @@
    "id": "ouraring.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://ouraring.com/",
    "pictures": [
@@ -14177,6 +14330,9 @@
    "id": "eng.polene-paris.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://eng.polene-paris.com/",
    "pictures": [
@@ -14410,6 +14566,9 @@
    "id": "arcteryx.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://arcteryx.com/us/en",
    "pictures": [
@@ -14638,6 +14797,9 @@
    "id": "unimaticwatches.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://www.unimaticwatches.com/",
    "pictures": [
@@ -14866,6 +15028,9 @@
    "id": "aardvarkbookclub.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://www.aardvarkbookclub.com/",
    "pictures": [
@@ -15071,6 +15236,9 @@
    "id": "meritbeauty.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://www.meritbeauty.com/",
    "pictures": [
@@ -15300,6 +15468,9 @@
    "id": "daydream.ing",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://daydream.ing/",
    "pictures": [
@@ -15525,6 +15696,9 @@
    "id": "und-ny.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "consumer"
+   ],
    "date": "2026-12-17",
    "url": "https://und-ny.com/",
    "pictures": [
@@ -15815,6 +15989,9 @@
    "id": "deltacafes.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "food-drink"
+   ],
    "date": "2026-12-17",
    "url": "https://deltacafes.com/",
    "pictures": [
@@ -16035,6 +16212,9 @@
    "id": "casamalka.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "food-drink"
+   ],
    "date": "2026-12-17",
    "url": "https://casamalka.com/",
    "pictures": [
@@ -16255,6 +16435,9 @@
    "id": "thunderbuns.nl",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "food-drink"
+   ],
    "date": "2026-12-17",
    "url": "https://thunderbuns.nl/",
    "pictures": [
@@ -16459,6 +16642,9 @@
    "id": "finedinemenu.com/en",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "food-drink"
+   ],
    "date": "2026-12-17",
    "url": "https://www.finedinemenu.com/en/",
    "pictures": [
@@ -16732,6 +16918,9 @@
    "id": "alhlaw.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "law"
+   ],
    "date": "2026-12-17",
    "url": "https://www.alhlaw.com/",
    "pictures": [
@@ -17009,6 +17198,9 @@
    "id": "podhurst.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "law"
+   ],
    "date": "2026-12-17",
    "url": "https://www.podhurst.com/",
    "pictures": [
@@ -17255,6 +17447,9 @@
    "id": "bicklawllp.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "law"
+   ],
    "date": "2026-12-17",
    "url": "https://www.bicklawllp.com/",
    "pictures": [
@@ -17468,6 +17663,9 @@
    "id": "onemedical.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "health"
+   ],
    "url": "",
    "notSeen": {
     "reason": [
@@ -17481,6 +17679,9 @@
    "id": "asktia.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "health"
+   ],
    "date": "2026-12-17",
    "url": "https://asktia.com/",
    "pictures": [
@@ -17761,6 +17962,9 @@
    "id": "parsleyhealth.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "health"
+   ],
    "date": "2026-12-17",
    "url": "https://www.parsleyhealth.com/",
    "pictures": [
@@ -18040,6 +18244,9 @@
    "id": "mavenclinic.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "health"
+   ],
    "date": "2026-12-17",
    "url": "https://www.mavenclinic.com/",
    "pictures": [
@@ -18337,6 +18544,9 @@
    "id": "nm.org",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "health"
+   ],
    "date": "2026-12-17",
    "url": "https://www.nm.org/",
    "pictures": [
@@ -18588,6 +18798,9 @@
    "id": "compass.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "property"
+   ],
    "date": "2026-12-17",
    "url": "https://www.compass.com/",
    "pictures": [
@@ -18828,6 +19041,9 @@
    "id": "agentfrank.ae",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "property"
+   ],
    "date": "2026-12-17",
    "url": "https://www.agentfrank.ae/",
    "pictures": [
@@ -19119,6 +19335,9 @@
    "id": "c2montreal.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "events"
+   ],
    "date": "2026-12-17",
    "url": "https://c2montreal.com/",
    "pictures": [
@@ -19298,6 +19517,9 @@
    "id": "awwwards.com/sites/bbf",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "property"
+   ],
    "date": "2026-12-17",
    "url": "https://www.awwwards.com/sites/bbf",
    "pictures": [
@@ -19516,6 +19738,9 @@
    "id": "awwwards.com/sites/offfforum",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "events"
+   ],
    "date": "2026-12-17",
    "url": "https://www.awwwards.com/sites/offfforum",
    "pictures": [
@@ -19716,6 +19941,9 @@
    "id": "awwwards.com/sites/susie-jay-a-journey-of-love",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "events"
+   ],
    "date": "2026-12-17",
    "url": "https://www.awwwards.com/sites/susie-jay-a-journey-of-love",
    "pictures": [
@@ -19916,6 +20144,9 @@
    "id": "horizonx",
    "source": "blueprint",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-17",
    "url": "https://horizonx.so/collections",
    "pictures": [
@@ -20324,6 +20555,9 @@
    "id": "ui.shadcn.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-18",
    "url": "https://ui.shadcn.com/docs/components",
    "pictures": [
@@ -20473,6 +20707,9 @@
    "id": "radix-ui.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-18",
    "url": "https://www.radix-ui.com/themes/docs/components",
    "pictures": [
@@ -20628,6 +20865,9 @@
    "id": "ui.aceternity.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-18",
    "url": "https://ui.aceternity.com",
    "pictures": [
@@ -20796,6 +21036,9 @@
    "id": "magicui.design",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-18",
    "url": "https://magicui.design/docs/components",
    "pictures": [
@@ -20942,6 +21185,9 @@
    "id": "tailwindcss.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-18",
    "url": "https://tailwindcss.com/plus/ui-blocks",
    "pictures": [
@@ -21096,6 +21342,9 @@
    "id": "untitledui.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-18",
    "url": "https://www.untitledui.com/react/components",
    "pictures": [
@@ -21263,6 +21512,9 @@
    "id": "heroui.com",
    "source": "floor",
    "category": "website",
+   "sectors": [
+    "software"
+   ],
    "date": "2026-12-18",
    "url": "https://www.heroui.com/docs/components",
    "pictures": [

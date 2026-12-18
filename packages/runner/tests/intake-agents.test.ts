@@ -24,7 +24,8 @@ function session(steps: (r: SessionRequest) => Promise<void>,
 }
 const state = { turns: [], floor: {}, brief: {}, uploads: [],
   scenario: null } as never;
-const input = { state, floorMissing: ["contact"], siteFacts: [] };
+const input = { state, floorMissing: ["contact"], sectors: ["health"],
+  siteFacts: [] };
 
 describe("the intake agent over the runner", () => {
   it("reads its pack, answers with reply and is counted", async () => {

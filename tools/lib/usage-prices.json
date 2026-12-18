@@ -67,6 +67,11 @@
    "unit": "minute",
    "readAt": "2026-12-06"
   },
+  "elevenlabs/scribe_v3": {
+   "micros": 55.55555555555556,
+   "unit": "second of audio",
+   "readAt": "2026-12-10"
+  },
   "elevenlabs/voice_changer": {
    "micros": 120000,
    "unit": "minute",

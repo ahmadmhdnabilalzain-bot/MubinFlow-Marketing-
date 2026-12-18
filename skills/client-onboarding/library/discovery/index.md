@@ -10,8 +10,21 @@ last answer and decide the next question yourself. Ask what a person
 who has to design, write and build the site would need, and leave
 out what they would not.
 
+## First question: what the business does
+
+Before anything else, ask one open question: what does the business
+do, and which industry is it in. Never show the client a list of
+sectors. Record `sector` with the client's own words and the sector
+you judge they match from `sectorsWeHold` (the list is yours, never
+the client's). When none fits, make a new kebab-case id (for example
+`falconry-supplies`); the order is never refused for being outside
+our list, and its guidelines and references are gathered before the
+makers start. `general` is not a sector.
+
 ## What the code holds, and nothing else
 
+- The sector comes first (above); the code takes nothing else
+  before it.
 - The floor: a contact (a name and a way to reach them), the language
   of the site, and the site fact (the current address, or `none`).
   Record these as soon as the client gives them.

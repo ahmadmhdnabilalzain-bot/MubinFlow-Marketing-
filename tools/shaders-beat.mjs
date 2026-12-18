@@ -87,11 +87,14 @@ export async function judgeLook(a, row, d) {
   const cap = captureOf(url);
   bring(`${cap}/motion.webm`);
   const theirs = theirStills(J(cap, 'motion.webm'), dir);
+  // the stills are a code-only pixel check that the stage is laid out;
+  // the judge is given the film's note, never frames (LEDGER 4ox)
   if (!theirs) return { skipped: 'no laid-out seconds in the recording' };
   const ours = await stillsOfOurs(row, dir);
   const v = await d.judgePair({ effect: row.id, round: a.round,
     rival: { id: 'horizonx', name: 'HorizonX', piece: path.basename(url),
-      url }, ours: ours.map(bytes), theirs: theirs.map(bytes), dir });
+      url }, ours: ours.map(bytes), dir, theirs: [{ name: 'rival-motion.webm',
+      bytes: new Uint8Array(fs.readFileSync(J(cap, 'motion.webm'))) }] });
   const file = path.join(LAB, 'verdicts', verdictName(row.id, a.round));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify({ ...v, url, look: row.id },

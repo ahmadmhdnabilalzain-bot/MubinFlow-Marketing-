@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from './lib/references.mjs';
+import { verdictCounts } from './lib/verdict-void.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -28,7 +29,8 @@ export function sheetHtml(pair, rec) {
   const row = (d, key, label) => `<h2>${label}</h2><div class="r">${
     [1, 2, 3].map((n) => `<img src="${data(path.join(d,
       `${key}-${n}.png`))}">`).join('')}</div>`;
-  const wins = rec.runs.filter((v) => v.outcome === 'win').length;
+  const wins = rec.runs.filter((v) => v.outcome === 'win'
+    && verdictCounts(v)).length;
   return `<style>body{margin:0;padding:24px;width:${W}px;
 background:#16171c;color:#eee;font:15px/1.4 system-ui}
 h1{font-size:22px;margin:0 0 6px}h2{font-size:14px;letter-spacing:.1em;

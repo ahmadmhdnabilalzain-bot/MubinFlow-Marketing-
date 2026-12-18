@@ -7,6 +7,7 @@
 // verdict is filed only after the contract's own schema and round rules
 // accept it. Nothing here judges: tools/floor-gate.mjs asks the judge.
 import { shortlistOf } from './order-wiring.mjs';
+import { verdictCounts } from './verdict-void.mjs';
 import {
   evidenceNow, pictureVersion, visualShownProblems,
 } from './visual-floor.mjs';
@@ -18,7 +19,8 @@ const list = (v) => (Array.isArray(v) ? v : []);
  * `marketingFloorShownProblems` (a test holds the two together). */
 export function floorShownProblems(order, kind, subjects, at) {
   return subjects.filter((s) => !list(order?.floor).some((v) =>
-    v.kind === kind && v.subject === s && v.outcome === 'pass'))
+    v.kind === kind && v.subject === s && v.outcome === 'pass'
+    && verdictCounts(v)))
     .map((s) => `floor gate: ${s} has no passing floor verdict; `
       + `it is not ${at}`);
 }
@@ -35,7 +37,8 @@ const SHOWN = 'shown to the client or the owner';
 
 /** The verdicts beside the whole reference list (LEDGER 4nt). */
 const wholeList = (order, want, at, evidence = evidenceNow()) =>
-  visualShownProblems(order?.visualFloor, want, evidence, at);
+  visualShownProblems(order?.visualFloor, order?.sector
+    ? { ...want, sector: order.sector } : want, evidence, at);
 
 /** Why the concept pictures may not be signed off for showing: each
  * has the sector's floor verdict (4mg) and one beside the whole list

@@ -68,3 +68,20 @@ test('4on: every agent pack has an entry, the shared ones are all', () => {
   for (const id of ['taste', 'design-foundations', 'compliance',
     'uae-market', 'arabic-editor']) assert.equal(map[id], 'all', id);
 });
+
+test('4on: every file row names a real file and known services', () => {
+  const rows = json('org/pack-file-services.json').packs;
+  const known = new Set(services);
+  for (const [pack, list] of Object.entries(rows)) {
+    assert.ok(packIds().includes(pack), `no pack ${pack}`);
+    for (const r of list) {
+      assert.ok(r.services.length > 0, `${pack}: a row has no services`);
+      for (const s of r.services) assert.ok(known.has(s), `${pack}: ${s}`);
+      for (const f of r.files) {
+        const at = pack === 'external' ? null
+          : path.join(ROOT, 'skills', pack, f);
+        assert.ok(at && fs.existsSync(at), `${pack}/${f} is not a file`);
+      }
+    }
+  }
+});

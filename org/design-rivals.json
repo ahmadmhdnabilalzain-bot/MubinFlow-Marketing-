@@ -9,9 +9,15 @@
   "these (org/effects-verdicts.json) and must score above it. Studied",
   "2026-12-17 with tools/capture.mjs and tools/lib/effects-shoot.mjs;",
   "the pictures are filed in lab/w-effects-beat/rivals/ for study only",
-  "and no code, shader or picture of theirs is used (LEDGER 4mt)."
+  "and no code, shader or picture of theirs is used (LEDGER 4mt).",
+  "fit: the business and copy each effect piece is asked about",
+  "before it is scored (LEDGER 4og); a pair may carry its own."
  ],
  "studied": "2026-12-17",
+ "fit": {
+  "business": "Majlis Tea House, a tea room in Dubai",
+  "copy": "Afternoon tea, the slow way"
+ },
  "rivals": [
   {
    "id": "horizonx",

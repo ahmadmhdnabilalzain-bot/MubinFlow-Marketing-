@@ -7,8 +7,8 @@ import {
   marketingArabicChatFaults,
 } from "@payroll/marketing-arabic-gate/chat";
 import {
-  MARKETING_INTAKE_FLOOR, MarketingBrandSource,
-  type MarketingIntakeChatState,
+  MARKETING_INTAKE_FLOOR, MarketingBrandSource, MarketingSector,
+  marketingSectorIsNew, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
@@ -23,6 +23,10 @@ export type MarketingIntakeAgentTurn = {
   floor?: { field: string; value: string }[] | undefined;
   /** The draft brief: a heading and the agent's text under it. */
   brief?: { heading: string; text: string }[] | undefined;
+  /** The business sector (LEDGER 4ph, 4pi), asked first: the client's
+   * own words and the sector id the agent resolved them to. A sector
+   * not on our list is a new one, added for this order. */
+  sector?: { words: string; id: string } | undefined;
   /** Whether the client has a brand (LEDGER 4lu). */
   brandSource?: unknown;
   /** The client said it has no logo (needed for brand none on an
@@ -82,7 +86,36 @@ function briefOf(st: MarketingIntakeChatState,
   return { brief, changed, problems };
 }
 
-/** LEDGER 4lz: whether the client has a website is settled first. Until
+/** LEDGER 4ph, 4pi: the business sector is asked first, in an open
+ * question, and the client's words are kept. Until it is recorded no
+ * floor fact, brief item, brand or ready is taken. */
+function sectorOf(st: MarketingIntakeChatState,
+  t: MarketingIntakeAgentTurn) {
+  const none = { sectorWords: st.sectorWords, sector: st.sector,
+    sectorNew: st.sectorNew, problems: [] as string[] };
+  if (t.sector === undefined) {
+    const early = (t.floor?.length ?? 0) > 0 || (t.brief?.length ?? 0) > 0
+      || t.brandSource !== undefined || t.ready === true;
+    return st.sector === undefined && early ? { ...none, problems: [
+      "ask first, in an open question, what the business does, and "
+      + "record `sector` with the client's own words; nothing else is "
+      + "taken before it"] } : none;
+  }
+  const words = marketingChatClean(t.sector.words, 300);
+  const id = MarketingSector.safeParse(t.sector.id);
+  const problems: string[] = [];
+  if (!spoke(st)) problems.push("nothing is recorded before the client "
+    + "speaks");
+  if (words === "") problems.push("sector: the client's own words are "
+    + "kept with it");
+  if (!id.success) problems.push("sector: a kebab-case id that is not "
+    + "`general`; a business outside our list gets a new id");
+  if (problems.length > 0 || !id.success) return { ...none, problems };
+  return { sectorWords: words, sector: id.data,
+    sectorNew: marketingSectorIsNew(id.data), problems };
+}
+
+/** LEDGER 4lz: whether the client has a website is settled next. Until
  * `site` is recorded no brief item, brand or ready is taken. */
 function siteFirst(floor: MarketingIntakeChatState["floor"],
   t: MarketingIntakeAgentTurn) {
@@ -120,14 +153,18 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
   const early = siteFirst(f.floor, t);
+  const sec = sectorOf(st, t);
   const problems = [...(marketingChatClean(t.say, 4000) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say), ...f.problems,
-  ...b.problems, ...bs.problems, ...early];
+  ...b.problems, ...bs.problems, ...sec.problems, ...early];
   if (problems.length > 0) return { ok: false, problems };
   const scenario = marketingChatScenario({ floor: f.floor });
   const none = scenario === "new";
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     brief: b.brief, scenario, ready: false,
+    ...(sec.sector === undefined ? {} : { sector: sec.sector,
+      sectorWords: sec.sectorWords ?? "",
+      sectorNew: sec.sectorNew === true }),
     ...(bs.value ? { brandSource: bs.value } : {}),
     ...(t.noLogo === true && spoke(st) ? { noLogoConfirmedAt: at }
       : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }

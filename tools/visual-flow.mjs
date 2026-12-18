@@ -80,6 +80,7 @@ import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
 import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
+import { sectorReadyProblems } from './lib/reference-index.mjs';
 import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
 import { floorCommand } from './lib/floor-cli.mjs';
 import { visualFloorCommand } from './lib/visual-floor-cli.mjs';
@@ -125,6 +126,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
     businessVersion: order.businessRead?.version }),
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
+  ...sectorReadyProblems(order),
   ...startProblems(rec.artifact, order.signed, needs),
     ...(rec.artifact === 'council-record' ? []
       : chainProblems(rec.artifact, order.signed, order.scenario)),

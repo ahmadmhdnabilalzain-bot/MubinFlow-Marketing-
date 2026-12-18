@@ -1,0 +1,23 @@
+F1 the helper ignores the cut: planted -> FAILS; restored -> passes
+F2 the contract twin ignores the cut: planted -> FAILS; restored -> passes
+F3 the visual gate takes an old pass: planted -> FAILS; restored -> passes
+F4 the contract visual gate takes an old pass: planted -> FAILS; restored -> passes
+F5 the floor gate takes an old pass: planted -> FAILS; restored -> passes
+F6 the contract floor gate takes an old pass: planted -> FAILS; restored -> passes
+F7 an old pass blocks a new round: planted -> FAILS; restored -> passes
+F8 the social pass ignores the date: planted -> FAILS; restored -> passes
+F9 effects-beat counts old wins: planted -> FAILS; restored -> passes
+F10 an effects win holds on old runs: planted -> FAILS; restored -> passes
+F11 the catalogue stops checking the void: planted -> FAILS; restored -> passes
+F12 the rubric starts before the cut: planted -> FAILS; restored -> passes
+F13 an old social pass offers a family again: planted -> FAILS; restored -> passes
+F14 the effects test counts old verdicts: planted -> FAILS; restored -> passes
+F15 the cursor mover takes an old verdict: planted -> FAILS; restored -> passes
+F16 the logo mover takes an old round: planted -> FAILS; restored -> passes
+F17 the interface mover takes an old win: planted -> FAILS; restored -> passes
+F18 the shader mover reads old verdicts: planted -> FAILS; restored -> passes
+F19 the props mover takes an old verdict: planted -> FAILS; restored -> passes
+F20 the image-effects mover takes an old round: planted -> FAILS; restored -> passes
+G1 effectFit ignores a misfit: planted -> FAILS; restored -> passes
+G2 effects-beat scores a misfit anyway: planted -> FAILS; restored -> passes
+G3 app-screen is excused from fit again: planted -> FAILS; restored -> passes

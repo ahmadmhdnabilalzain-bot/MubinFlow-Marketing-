@@ -1,6 +1,10 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
-import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
+import {
+  marketingVisualKindOf,
+  type MarketingAgentId,
+  type MarketingTask,
+} from "@payroll/contract";
 import {
   marketingCatalogueEntry, marketingLifecycleRow, type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -73,6 +77,16 @@ function returned(s: MarketingStep, v: MarketingView):
   return { status: d.envelope.status, by, notes, blocking };
 }
 
+/** The floor sector of the order, for a step on a judged piece (LEDGER
+ * 4pi): the sector the intake recorded on the client brief, never one
+ * guessed from the facts; null for any other piece. */
+function sectorOf(s: MarketingStep, v: MarketingView): string | null {
+  if (marketingVisualKindOf(s.artifact) === null) return null;
+  const doc = v.docs.find((d) => d.envelope.artifact === "client-brief");
+  const sector = (doc?.body as { sector?: unknown } | undefined)?.sector;
+  return typeof sector === "string" ? sector : null;
+}
+
 /** Makes the step's task if it is not there, in one transaction, and
  * says whether to run it. A task that ran and left its step open is
  * stopped, once. */
@@ -96,9 +110,11 @@ export async function marketingEnsureTask(store: MarketingStore,
         Math.max(0, runs.records.length - given), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
+    const sector = sectorOf(s, v);
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
+      ...(sector === null ? {} : { sector }),
       todo: figures ?? marketingTodoOf(s, openItems(s, v),
         returned(s, v), (lessons?.() ?? "") + marketingBriefLine(s, v)),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,

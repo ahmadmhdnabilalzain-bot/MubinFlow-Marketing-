@@ -1,0 +1,303 @@
+{
+  "sha256": "a060a971ed86f25411f6e187968420b25032794080dfb68ddb8fa02057c9a07b",
+  "measured": {
+    "durationS": 24.48,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "8:5",
+    "frames": 612,
+    "duplicateFrames": 173,
+    "droppedFrames": 0,
+    "cutCount": 3,
+    "cutTimes": [
+      0.44,
+      0.6,
+      2.2
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.44,
+      "what": [
+        "Static blank white screen before layout loads"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "static"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.44,
+      "end": 0.6,
+      "what": [
+        "Initial load of Podhurst Orseck website homepage hero section"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "instant"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.6,
+      "end": 2.2,
+      "what": [
+        "Slight layout refresh adjusting hero imagery and text blocks"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "instant"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 2.2,
+      "end": 4.5,
+      "what": [
+        "Smooth downward scroll past hero header revealing practice areas",
+        "cards"
+      ],
+      "direction": [
+        "down"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.5,
+      "end": 7.5,
+      "what": [
+        "Continued downward scroll displaying landmark cases section with",
+        "interactive case cards"
+      ],
+      "direction": [
+        "down"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.5,
+      "end": 10.5,
+      "what": [
+        "Scroll moves past '50+ Years of Litigation Excellence' and",
+        "'Strategic Advocacy' narrative sections"
+      ],
+      "direction": [
+        "down"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 10.5,
+      "end": 13.5,
+      "what": [
+        "Page scrolls down showing 'A Boutique Law Practice' and core",
+        "service cards grid"
+      ],
+      "direction": [
+        "down"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 13.5,
+      "end": 17,
+      "what": [
+        "Scroll continues past firm differentiators into 'Our Articles &",
+        "Insights' section"
+      ],
+      "direction": [
+        "down"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 17,
+      "end": 20.5,
+      "what": [
+        "Downward scrolling into office location section with map and",
+        "address details"
+      ],
+      "direction": [
+        "down"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 20.5,
+      "end": 24.48,
+      "what": [
+        "Page scrolls into customer testimonials feed displaying Google",
+        "reviews cards"
+      ],
+      "direction": [
+        "down"
+      ],
+      "speed": [
+        "slow"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "hook": [
+      "[0.0-24.5 s] The video opens with a clean, authoritative",
+      "corporate law firm website layout featuring executive imagery",
+      "and a distinct navy, crimson, and white palette."
+    ],
+    "shots": [
+      "[0.0-24.5 s] Shot 1 (0.00-0.44s): Blank white canvas. Shot 2",
+      "(0.44-0.60s): Desktop browser capture displaying Podhurst Orseck",
+      "homepage hero banner. Shot 3 (0.60-2.20s): Re-rendered hero",
+      "banner. Shot 4 (2.20-24.48s): Continuous downward vertical",
+      "scroll through practice areas, landmark cases, firm history,",
+      "legal services grid, articles, location map, and client reviews."
+    ],
+    "captions": [
+      "[0.0-24.5 s] Website text rendered on page: 'PODHURST / ORSECK',",
+      "'WHERE STRATEGY MEETS PRECEDENT-SETTING SUCCESS', 'OUR PRACTICE",
+      "AREAS', 'LANDMARK CASES – SHAPING THE LAW', 'PODHURST ORSECK:",
+      "50+ YEARS OF LITIGATION EXCELLENCE', 'STRATEGIC ADVOCACY,",
+      "GROUNDED IN INTEGRITY', 'WHAT WE DO', 'CORE LITIGATION",
+      "SERVICES', 'TESTIMONIALS'."
+    ],
+    "transitions": [
+      "[0.0-24.5 s] Hard layout load cuts at 0.44s, 0.60s, and 2.20s;",
+      "followed by unbroken vertical linear scrolling motion."
+    ],
+    "effects": [
+      "[0.0-24.5 s] Sticky navigation top bar adhering smoothly to the",
+      "viewport top during page scroll."
+    ],
+    "sfx": [
+      "[0.0-24.5 s] None present in the video track."
+    ],
+    "music": [
+      "[0.0-24.5 s] None present in the video track."
+    ],
+    "voiceover": [
+      "[0.0-24.5 s] None present in the video track."
+    ],
+    "colour": [
+      "[0.0-24.5 s] Dominant deep navy blue (#1F273E), dark crimson",
+      "banner (#7A2327), crisp white background (#FFFFFF), and charcoal",
+      "body text (#333333)."
+    ],
+    "typography": [
+      "[0.0-24.5 s] Editorial serif typography for main headlines",
+      "paired with clean geometric sans-serif for navigation, labels,",
+      "and paragraph body copy; baked into website interface."
+    ],
+    "pacing": [
+      "[0.0-24.5 s] Deliberate and steady linear scroll pace allowing",
+      "standard readability of headline sections and content cards."
+    ],
+    "branding": [
+      "[0.0-24.5 s] Prominent 'PODHURST / ORSECK' logo locked in the",
+      "header navbar and featured throughout section titles and copy."
+    ],
+    "cta": [
+      "[0.0-24.5 s] Multiple interface call-to-action buttons including",
+      "'+1 (305) 358-2800', 'Contact Us', 'Explore All Practice Areas',",
+      "and 'Read Case Details'."
+    ],
+    "endingLoop": [
+      "[0.0-24.5 s] Ends statically resting on client testimonials",
+      "reviews; does not form a loop with the opening frame."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 24.48
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-24.5 s] Starts with empty canvas transitioning into top",
+      "desktop viewport; ends resting on customer Google review quotes",
+      "card stack."
+    ],
+    "canvas": [
+      "[0.0-24.5 s] 8:5 desktop display aspect ratio; core text and",
+      "layout structured within central 75% grid width."
+    ],
+    "artDirection": [
+      "[0.0-24.5 s] Minimalist corporate legal aesthetic; primary navy",
+      "#1F273E, accent maroon #7A2327, surface white #FFFFFF."
+    ],
+    "choreography": [
+      "[0.0-24.5 s] 0.0-2.2s page load and header settle; 2.2-24.48s",
+      "smooth continuous downward translation through webpage sections."
+    ],
+    "camera": [
+      "[0.0-24.5 s] Locked 2D screen recording rig simulating browser",
+      "viewport window."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T08:03:49.515+04:00",
+  "words": 505
+}

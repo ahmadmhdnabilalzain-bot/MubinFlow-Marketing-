@@ -12,9 +12,17 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
 const LOOKS = looksJson as MarketingLookRow[];
 const VDIR = "lab/w-gap-shaders/verdicts";
+/** LEDGER 4op: a verdict counts only if dated on or after the cut in
+ * org/verdict-void.json; the same rule as tools/lib/verdict-void.mjs. */
+const CUT = Date.parse((JSON.parse(readFileSync(path.join(root,
+  "org/verdict-void.json"), "utf8")) as { before: string }).before);
+export const verdictCounts = (v: { at?: unknown }): boolean => {
+  const t = typeof v.at === "string" ? Date.parse(v.at) : NaN;
+  return Number.isFinite(t) && t >= CUT;
+};
 const LOOKS_FILE = "packages/shader-library/src/looks/looks.json";
 
-type Verdict = { look: string; url: string; round: number;
+type Verdict = { look: string; url: string; round: number; at?: string;
   outcome: "win" | "lose"; oursOverall: number; falls: { criterion: string;
   ours: number; floor: number }[]; ours: Record<string, number | null>;
   rivalScores: Record<string, number | null>; file: string };
@@ -26,6 +34,7 @@ export function latestVerdicts(): Verdict[] {
     const v = JSON.parse(readFileSync(path.join(root, VDIR, f), "utf8")) as
       Verdict;
     v.file = `${VDIR}/${f}`;
+    if (!verdictCounts(v)) continue;
     const old = by.get(v.look);
     if (!old || old.round <= v.round) by.set(v.look, v);
   }
@@ -70,6 +79,12 @@ export function updateRows(rows: Record<string, unknown>[],
     if (r["family"] !== "shader") continue;
     const look = LOOKS.find((l) => l.answers.includes(String(r["url"])));
     const vs = look ? techs.get(look.tech) : undefined;
+    const gap = r["gap"] as { reason?: string[]; history?: string[] }
+      | undefined;
+    // LEDGER 4op: a row put back for a void verdict stays so until a
+    // verdict that counts is filed.
+    if (!vs && String(gap?.reason?.[0] ?? "").toLowerCase()
+      .startsWith("not judged (4op):")) continue;
     if (look && !vs && r["gap"]) {
       r["ours"] = [...new Set([...(r["ours"] as string[] ?? []), LOOKS_FILE,
         sourceOf(look.tech)])];
@@ -93,7 +108,8 @@ export function updateRows(rows: Record<string, unknown>[],
       + `${look.tech}); judged blind against the held capture, lost: `
       + `${best.falls.map((f) => `${f.criterion} ${f.ours} under `
         + `${f.floor}`).join(", ")}. Next: ${nextChange(best)}.`),
-    unit: "shader-editor" };
+    unit: "shader-editor", ...(gap?.history ? { history: gap.history }
+      : {}) };
     n++;
   }
   return n;

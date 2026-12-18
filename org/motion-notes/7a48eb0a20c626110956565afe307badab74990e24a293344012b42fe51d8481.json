@@ -1,0 +1,219 @@
+{
+  "sha256": "7a48eb0a20c626110956565afe307badab74990e24a293344012b42fe51d8481",
+  "measured": {
+    "durationS": 10,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "8:5",
+    "frames": 250,
+    "duplicateFrames": 217,
+    "droppedFrames": 0,
+    "cutCount": 19,
+    "cutTimes": [
+      0.6,
+      4.64,
+      4.84,
+      5.04,
+      5.24,
+      5.44,
+      5.68,
+      5.88,
+      6.12,
+      6.32,
+      6.52,
+      6.72,
+      6.92,
+      7.12,
+      7.36,
+      7.96,
+      8.2,
+      8.36,
+      8.6
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.6,
+      "what": [
+        "Blank white browser display state prior to site loading"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.6,
+      "end": 4.64,
+      "what": [
+        "BrandCrowd homepage header showcasing Logo Design input and",
+        "templates"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.64,
+      "end": 8.6,
+      "what": [
+        "Stepwise scrolling downwards through homepage features including",
+        "Business Card Maker, Facebook Cover Maker, and Post Maker"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "rapid stepped jumps"
+      ],
+      "easing": [
+        "abrupt stepped increments"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 8.6,
+      "end": 10,
+      "what": [
+        "Comprehensive dark footer grid listing logo templates, design",
+        "categories, and links"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "hook": [
+      "[0.0-10.0 s] The video opens with a clean, high-contrast UI of",
+      "BrandCrowd's logo generation landing page, presenting immediate",
+      "utility for digital branding."
+    ],
+    "shots": [
+      "[0.0-10.0 s] Shot 1 (0.00-0.60s): Blank white canvas. Shot 2",
+      "(0.60-4.64s): BrandCrowd desktop homepage hero section featuring",
+      "input bar and sample badges. Shots 3-19 (4.64-8.60s): Rapid",
+      "sequential screen-capture scrolling cuts displaying various",
+      "creative tools (Business Cards, Social Media templates, Email",
+      "Signatures, Letterheads). Shot 20 (8.60-10.00s): Static wide",
+      "capture of the extensive site footer menu."
+    ],
+    "captions": [
+      "[0.0-10.0 s] No separate overlay captions exist; all text is",
+      "baked directly into the webpage UI graphics."
+    ],
+    "transitions": [
+      "[0.0-10.0 s] Hard cuts between discrete webpage scroll positions",
+      "and load states without dissolves or wipes."
+    ],
+    "effects": [
+      "[0.0-10.0 s] Standard digital screen recording without motion",
+      "graphic enhancements or artificial post-processing."
+    ],
+    "sfx": [
+      "[0.0-10.0 s] None. The video file is entirely devoid of audio",
+      "tracks or UI foley sounds."
+    ],
+    "music": [
+      "[0.0-10.0 s] None present throughout the entire recording."
+    ],
+    "voiceover": [
+      "[0.0-10.0 s] None present; no narrator audio track."
+    ],
+    "colour": [
+      "[0.0-10.0 s] Dominant deep black (#0B0B0C) and bright white",
+      "(#FFFFFF) background blocks accented by vibrant coral red",
+      "(#FF4156) CTA buttons and warm yellow template previews."
+    ],
+    "typography": [
+      "[0.0-10.0 s] All typography is baked into the UI interface,",
+      "using modern sans-serif fonts in bold headline weights ('Logo",
+      "Design', 'Make a design...', 'Business Card Maker') and regular",
+      "body weights."
+    ],
+    "pacing": [
+      "[0.0-10.0 s] Static for the first 4.6 seconds, followed by",
+      "hyper-fast mechanical scroll jumps every 0.2 seconds before",
+      "settling into a static footer lockup."
+    ],
+    "branding": [
+      "[0.0-10.0 s] BrandCrowd logo mark and logotype persist in the",
+      "top-left navigation bar and throughout template asset mockups."
+    ],
+    "cta": [
+      "[0.0-10.0 s] Prominent baked CTA buttons including 'CREATE",
+      "LOGOS', 'MAKE A BUSINESS CARD', and 'MAKE A FACEBOOK COVER'",
+      "visible across sections."
+    ],
+    "endingLoop": [
+      "[0.0-10.0 s] Ends statically on the comprehensive black footer",
+      "directory; does not form a seamless visual loop back to the",
+      "initial white canvas."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 10
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-10.0 s] Opening frame is a solid white pre-load screen.",
+      "Settle frame is a dense four-column footer directory on dark",
+      "charcoal. Style is crisp vector website screen capture with flat",
+      "surfaces and sharp UI elements."
+    ],
+    "canvas": [
+      "[0.0-10.0 s] Screen recording in 8:5 aspect ratio. Key",
+      "interactions and visual cards are centred in the middle 75%",
+      "horizontal span. Navigation stays locked at top edge."
+    ],
+    "artDirection": [
+      "[0.0-10.0 s] Black (#0b0b0b) dark theme contrasting with clean",
+      "white (#ffffff) section blocks. Coral-red (#ff3f53) primary",
+      "button accents. Flat digital rendering without 3D depth or",
+      "ambient shading."
+    ],
+    "choreography": [
+      "[0.0-10.0 s] 0.0-0.6s initial blank hold, 0.6-4.64s hero page UI",
+      "lock, 4.64-8.6s rapid discrete scroll increments down the page",
+      "body, 8.6-10.0s static hold on footer link layout."
+    ],
+    "camera": [
+      "[0.0-10.0 s] Fixed virtual screen capture perspective without",
+      "pan, tilt, or zoom."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T08:05:33.873+04:00",
+  "words": 485
+}

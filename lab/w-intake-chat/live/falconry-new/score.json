@@ -1,0 +1,232 @@
+{
+  "profile": "falconry-new",
+  "scenario": "new",
+  "score": {
+    "of": "signed intake",
+    "found": [
+      "products",
+      "shipping",
+      "language",
+      "orders"
+    ],
+    "missed": []
+  },
+  "cost": {
+    "agentAndReviewerUsd": 0.424997,
+    "sideModelsUsd": 0.00985,
+    "totalUsd": 0.434847,
+    "agentCalls": 14,
+    "failedCalls": 0,
+    "maxCallUsd": 0.046522,
+    "sideCalls": 14,
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md"
+    ],
+    "knowledgeHits": [],
+    "verdicts": [
+      {
+        "enough": false,
+        "gaps": [
+          "Audience is not stated outright. The brief says customers are mostly Arabic-speaking and that it ships across the GCC. It never says who the site is for, such as falconers, hobbyists or professional keepers, where they are, or what they want from the site. Concepts and tone depend on this."
+        ],
+        "later": [
+          "The 'Open' list names 'Pages' and 'who approves work' as open, but the brief already gives a proposed page list (agency confirms in concepts) and says Saif approves everything. Tidy these up so they don't contradict each other.",
+          "WhatsApp number to follow, with no date. Saif to send.",
+          "Courier choice is open, with no date.",
+          "Domain name ideas are open, with no date.",
+          "Product photos and price list are due by end of the week of 18 Dec 2026.",
+          "English is only 'if it's easy'. Confirm whether English is in scope for the build.",
+          "Legal pages: agency standard text for Saif to review, with no compliance claim."
+        ]
+      },
+      {
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "Pages are a proposed list (home, categories and products, how to order and shipping, about, contact, legal) marked open. Record that the creative director confirms them in concepts, and give a date.",
+          "Saif's WhatsApp number is still to come. It has an owner and a date (end of the week of 18 Dec 2026).",
+          "Product photos and the rough price list are due from Saif by the end of this week. Photos taken on a phone may need a quality check.",
+          "Domain name ideas and the courier choice have an owner (Saif) but no date. Give each a date.",
+          "English is only 'if it's easy'. Decide whether English is in scope for the build.",
+          "Say who polishes the Arabic page text and who supplies the product names, so the content has a clear owner.",
+          "Add the logo service delivery date, because the build depends on the delivered logo."
+        ]
+      }
+    ],
+    "turnShapes": [
+      {
+        "sentences": 3,
+        "questions": 1
+      },
+      {
+        "sentences": 3,
+        "questions": 1
+      },
+      {
+        "sentences": 3,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 8,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 4,
+        "questions": 1
+      },
+      {
+        "sentences": 11,
+        "questions": 1
+      }
+    ],
+    "perCall": [
+      {
+        "agent": "client-onboarding",
+        "costMicros": 12988,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 210,
+        "cachedTokens": 14690,
+        "usd": 0.012988
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 18306,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 431,
+        "cachedTokens": 14600,
+        "usd": 0.018306
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 21906,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 609,
+        "cachedTokens": 15048,
+        "usd": 0.021906
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 28321,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1021,
+        "cachedTokens": 15667,
+        "usd": 0.028321
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 29735,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1015,
+        "cachedTokens": 16444,
+        "usd": 0.029735
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 33364,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1211,
+        "cachedTokens": 16936,
+        "usd": 0.033364
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 31674,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 970,
+        "cachedTokens": 17524,
+        "usd": 0.031674
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 34286,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1028,
+        "cachedTokens": 18119,
+        "usd": 0.034286
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 46131,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1913,
+        "cachedTokens": 18629,
+        "usd": 0.046131
+      },
+      {
+        "agent": "account-manager",
+        "costMicros": 24442,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1448,
+        "cachedTokens": 7671,
+        "usd": 0.024442
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 30717,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1205,
+        "cachedTokens": 10495,
+        "usd": 0.030717
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 44570,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1610,
+        "cachedTokens": 19572,
+        "usd": 0.04457
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 46522,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1661,
+        "cachedTokens": 20132,
+        "usd": 0.046522
+      },
+      {
+        "agent": "account-manager",
+        "costMicros": 22035,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1259,
+        "cachedTokens": 7823,
+        "usd": 0.022035
+      }
+    ]
+  },
+  "stopped": ""
+}

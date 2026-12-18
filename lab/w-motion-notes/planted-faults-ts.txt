@@ -1,0 +1,4 @@
+PLANT 4ox a film is read as a picture (frames): 2 failing -> ['a film is never read as a picture', 'the source cuts no frame of a film for a model']
+PLANT 4ox stills sent beside a film: 2 failing -> ['sends each film as its note, no frames, labelled, no names', 'a piece with a film sends none of its stills']
+PLANT 4ox no-note film still called: 2 failing -> ['is a gap when there is no note, never frames', 'no model call is made for a film with no note']
+RESTORED: ['Tests  36 passed (36)']

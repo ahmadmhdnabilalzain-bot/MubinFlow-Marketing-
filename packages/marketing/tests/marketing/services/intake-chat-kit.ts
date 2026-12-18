@@ -16,15 +16,29 @@ export const SITE = `${ORIGIN}/`;
 export type Script = (i: MarketingIntakeAgentInput) =>
   MarketingIntakeAgentTurn;
 
+/** What the agent records first (LEDGER 4ph, 4pi): the client's words
+ * and the sector it resolved them to. The scripts add it to the first
+ * turn that does not carry one, as the real agent does. */
+export const SECTOR = { words: "A home bakery selling custom cakes.",
+  id: "food-drink" };
+
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {
+  return scriptedWith(true, ...steps);
+}
+
+/** As `scripted`; with `first` false the scripts are given as they are. */
+export function scriptedWith(first: boolean, ...steps: Script[]) {
   const seen: MarketingIntakeAgentInput[] = [];
   let n = 0;
   const agent: MarketingIntakeAgent = async (i) => {
     seen.push(i);
     const s = steps[Math.min(n++, steps.length - 1)];
     if (!s) throw new Error("no script");
-    return s(i);
+    const t = s(i);
+    const spoke = i.state.turns.some((x) => x.from === "client");
+    return first && spoke && i.state.sector === undefined
+      && t.sector === undefined ? { ...t, sector: SECTOR } : t;
   };
   return { agent, seen };
 }

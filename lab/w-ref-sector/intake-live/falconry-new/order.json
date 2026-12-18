@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "kind": "none"
+  },
+  "guidelinesOrdered": false,
+  "logoOrder": {
+    "id": "logo-order-linked",
+    "status": "waiting"
+  },
+  "sector": "falconry-supplies",
+  "sectorWords": "small falconry supply shop in Al Ain selling hoods, jesses, perches and travel cases for falcons, shipping across the GCC by courier",
+  "sectorNew": true,
+  "client": "falconry-new",
+  "signed": [],
+  "orderId": "falconry-new-site",
+  "payments": [],
+  "job": "client",
+  "scenario": "new",
+  "ownSite": false,
+  "orderVersion": 1,
+  "pictures": 0,
+  "intake": {
+    "kind": "chat",
+    "file": "lab/w-ref-sector/intake-live/falconry-new/signed-intake.json"
+  },
+  "records": [],
+  "sent": []
+}

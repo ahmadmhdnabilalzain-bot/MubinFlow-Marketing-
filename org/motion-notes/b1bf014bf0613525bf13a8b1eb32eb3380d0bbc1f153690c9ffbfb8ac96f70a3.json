@@ -1,0 +1,196 @@
+{
+  "sha256": "b1bf014bf0613525bf13a8b1eb32eb3380d0bbc1f153690c9ffbfb8ac96f70a3",
+  "measured": {
+    "durationS": 13.44,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "8:5",
+    "frames": 336,
+    "duplicateFrames": 241,
+    "droppedFrames": 0,
+    "cutCount": 0,
+    "cutTimes": [],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 4.3,
+      "what": [
+        "Blank white screen with no elements visible"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "static"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.3,
+      "end": 4.5,
+      "what": [
+        "Clay.com webpage with grid cards and navigation suddenly snaps",
+        "into view"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "instant jump"
+      ],
+      "easing": [
+        "abrupt start and stop"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 4.5,
+      "end": 12,
+      "what": [
+        "Page content scrolls upward steadily revealing rows of",
+        "informational use-case cards"
+      ],
+      "direction": [
+        "up"
+      ],
+      "speed": [
+        "medium continuous scroll"
+      ],
+      "easing": [
+        "linear constant"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12,
+      "end": 13.44,
+      "what": [
+        "Page scrolling ceases, remaining static on the final visible",
+        "rows of cards"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "static"
+      ],
+      "easing": [
+        "abrupt stop"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "hook": [
+      "[0.0-13.4 s] Begins with pure blank white canvas until 4.4",
+      "seconds where a grid of B2B prospecting playbooks appears,",
+      "offering minimal immediate visual hook."
+    ],
+    "shots": [
+      "[0.0-13.4 s] Single continuous screen capture shot from 0.0 to",
+      "13.44 seconds; blank white until 4.4 seconds, followed by locked",
+      "desktop browser view scrolling downward through the directory",
+      "page."
+    ],
+    "captions": [
+      "[0.0-13.4 s] No distinct superimposed lower-third or motion",
+      "captions appear; all textual elements are baked directly into",
+      "the webpage UI layout."
+    ],
+    "transitions": [
+      "[0.0-13.4 s] Instant hard cut/pop at 04.400 from pure blank",
+      "white into the loaded website screen."
+    ],
+    "effects": [
+      "[0.0-13.4 s] Clean digital screen recording with no added VFX,",
+      "blurs, or synthetic lighting effects."
+    ],
+    "sfx": [
+      "[0.0-13.4 s] None present in the media file."
+    ],
+    "music": [
+      "[0.0-13.4 s] None present in the media file."
+    ],
+    "voiceover": [
+      "[0.0-13.4 s] None present in the media file."
+    ],
+    "colour": [
+      "[0.0-13.4 s] Dominantly crisp white (#FFFFFF) background with",
+      "charcoal black typography (#1A1A1A), subtle grey card borders",
+      "(#E5E7EB), and a small black pill button in the top right."
+    ],
+    "typography": [
+      "[0.0-13.4 s] Modern clean sans-serif typeface baked into the",
+      "webpage HTML interface across titles like 'How to find company",
+      "market share', 'How to find companies with Nav', body",
+      "descriptions in regular weight, and navigation headers."
+    ],
+    "pacing": [
+      "[0.0-13.4 s] Delayed start with 4.4 seconds of static white,",
+      "switching to continuous linear vertical scrolling before pausing",
+      "at 12.0 seconds."
+    ],
+    "branding": [
+      "[0.0-13.4 s] 'clay' corporate logo in black lower-case",
+      "sans-serif locked in the top-left navigation bar from 04.400",
+      "onwards."
+    ],
+    "cta": [
+      "[0.0-13.4 s] Black rounded button reading 'Start free trial' in",
+      "white sans-serif text in the top-right header, alongside 'Try",
+      "Sculptor today' calls to action baked into every card",
+      "description."
+    ],
+    "endingLoop": [
+      "[0.0-13.4 s] Ends statically on lower rows of cards with cookie",
+      "banner overlay; does not seamlessly loop back to the opening",
+      "blank screen."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 13.44
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-13.4 s] Starts on completely blank white screen; resolves",
+      "on dense 4-column directory layout of Clay SEO playbooks with a",
+      "bottom cookie popup."
+    ],
+    "canvas": [
+      "[0.0-13.4 s] 8:5 desktop browser canvas format; critical grid",
+      "content centered horizontally within standard website container",
+      "width; navigation fixed at top."
+    ],
+    "artDirection": [
+      "[0.0-13.4 s] Minimalist modern SaaS interface aesthetic; #FFFFFF",
+      "primary background, subtle border strokes, flat lighting physics",
+      "with no drop shadows."
+    ],
+    "choreography": [
+      "[0.0-13.4 s] 0.0-4.3s static blank hold; 4.4s sudden reveal;",
+      "4.5-12.0s uniform upward scroll translation; 12.0-13.44s static",
+      "hold."
+    ],
+    "camera": [
+      "[0.0-13.4 s] Fixed virtual screen capture viewpoint without",
+      "camera panning, rotation, or focal depth alterations."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T08:11:17.017+04:00",
+  "words": 439
+}

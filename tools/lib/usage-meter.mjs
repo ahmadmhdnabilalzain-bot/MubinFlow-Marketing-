@@ -93,6 +93,7 @@ export function modelOf(r) {
     return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
   }
   if (r.provider === "elevenlabs") {
+    if (/speech-to-text/.test(r.path)) return "scribe_v3";
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
       ?? "unknown";
   }
@@ -163,7 +164,21 @@ function googleEstimate(r, name) {
 
 const minutes = (ms) => Math.max(ms / 60000, 1);
 
+/** Scribe speech-to-text (LEDGER 4ou): priced by the second of audio.
+ * The file's length is not in the request, so it is held at the worst
+ * case (a 32 kbps file); the answer's own `audio_duration_secs` gives
+ * the price paid. */
+function scribeEstimate(r) {
+  const row = "elevenlabs/scribe_v3";
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const secs = r.bytes / 16000;
+  return { micros: p.micros * secs, worstMicros: p.micros * r.bytes / 4000,
+    units: { seconds: secs }, rows: [row], basis: "estimate" };
+}
+
 function elevenEstimate(r, model) {
+  if (/speech-to-text/.test(r.path)) return scribeEstimate(r);
   const j = r.json ?? {};
   if (typeof j.text === "string") {
     const row = `elevenlabs/${model}`;
@@ -302,6 +317,13 @@ export function readAnswer(r, e, status, headers, body) {
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {
+    const secs = j?.audio_duration_secs;
+    const scribe = priceRow("elevenlabs/scribe_v3");
+    if (/speech-to-text/.test(r.path) && typeof secs === "number"
+      && scribe) {
+      return { micros: scribe.micros * secs, units: { seconds: secs },
+        requestId };
+    }
     const c = Number(headers["character-cost"]);
     const rate = priceRow(`elevenlabs/${e.model}`)?.micros;
     if (Number.isFinite(c) && c > 0 && rate !== undefined) {

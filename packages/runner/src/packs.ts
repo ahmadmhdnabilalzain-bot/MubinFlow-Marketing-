@@ -34,10 +34,14 @@ export function globToRegExp(glob: string): RegExp {
 export class PackAccess {
   readonly read_: Set<string> = new Set();
   private readonly roots = new Map<string, string>();
+  private readonly hide = new Map<string, (rel: string) => boolean>();
 
   /** `role` is the agent's own file, readable as `my-role/role.md`. */
   constructor(packs: AgentPack[], private readonly role?: string) {
-    for (const p of packs) this.roots.set(p.id, realpathSync(p.dir));
+    for (const p of packs) {
+      this.roots.set(p.id, realpathSync(p.dir));
+      if (p.hide) this.hide.set(p.id, p.hide);
+    }
   }
 
   /** Every pack file read so far, as `<pack>/<file>`. */
@@ -68,7 +72,11 @@ export class PackAccess {
     if (real !== root && !real.startsWith(`${root}${path.sep}`)) {
       throw new PackRefusal("that path leaves its pack");
     }
-    return { pack, abs: real, rel: path.relative(root, real) };
+    const rel = path.relative(root, real).split(path.sep).join("/");
+    if (this.hide.get(pack)?.(rel)) {
+      throw new PackRefusal("no such file in the pack");
+    }
+    return { pack, abs: real, rel };
   }
 
   /** Reads one file of a pack, with optional 1-based line window. */
@@ -101,7 +109,8 @@ export class PackAccess {
     return readdirSync(root, { recursive: true, withFileTypes: true })
       .filter((e) => e.isFile() && !e.isSymbolicLink())
       .map((e) => path.relative(root, path.join(e.parentPath, e.name))
-        .split(path.sep).join("/")).sort();
+        .split(path.sep).join("/"))
+      .filter((rel) => !this.hide.get(pack)?.(rel)).sort();
   }
 
   /** Files whose `<pack>/<file>` path matches the glob. */

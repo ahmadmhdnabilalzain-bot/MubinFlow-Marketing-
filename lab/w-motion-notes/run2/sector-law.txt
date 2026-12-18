@@ -1,0 +1,5 @@
+sector law: described 3 (alhlaw.com, podhurst.com, bicklawllp.com), already noted 0
+sector law: described 0 (), already noted 3
+refused (LEDGER 4pf): /home/user/mubinflow-references/lab/w-visual-evidence/v/feedbird/home.mp4 is a reference outside the order's sector (none given)
+refused (LEDGER 4pf): /home/user/mubinflow-references/lab/w-visual-evidence/v/feedbird/home.mp4 is a reference outside the order's sector law
+refused (LEDGER 4pf): /home/user/mubinflow-references/lab is a folder: the references are not described in bulk

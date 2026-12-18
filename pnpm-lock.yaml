@@ -1356,6 +1356,12 @@ importers:
 
   packages/motion-html:
     dependencies:
+      '@payroll/marketing-cursor-library':
+        specifier: workspace:*
+        version: link:../cursor-library
+      '@payroll/marketing-mockup-studio':
+        specifier: workspace:*
+        version: link:../mockup-studio
       hyperframes:
         specifier: 0.10.34
         version: 0.10.34(@types/node@22.20.7)

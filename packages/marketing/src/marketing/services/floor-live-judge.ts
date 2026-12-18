@@ -1,7 +1,7 @@
 // The judge of motion, interaction, speed and the phone (LEDGER 4nt,
 // 4nu, 4ny). Facts first (floor-live.ts): they cap what a model may
 // give. Motion and the phone are then shown to the Claude seat: ours,
-// blind and in a random order, beside the recordings' contact sheets or
+// blind and in a random order, beside the recordings' motion notes or
 // the phone pictures of up to three references a call; ours keeps its
 // lowest score. Interaction and speed are measured, never asked. A
 // reference that cannot be judged on an aspect (no recording held, no
@@ -45,9 +45,10 @@ export type MarketingLiveResult = { ours: Scores;
 const LABELS = ["A", "B", "C", "D"] as const;
 const BATCH = LABELS.length - 1;
 const ASK: Record<string, string> = {
-  motion: "motion: the contact sheet is 36 frames of one recording, "
-    + "left to right and down. Judge easing (movement that starts and "
-    + "ends softly), timing, purpose (movement that guides the eye) and "
+  motion: "motion: each recording is given as written notes of what "
+    + "happens, timed, and figures measured by code. Judge easing "
+    + "(movement that starts and ends softly), timing, purpose "
+    + "(movement that guides the eye) and "
     + "smoothness. Measured facts follow; they are true.",
   phone: "phone: the first screen of the phone view. Judge whether the "
     + "main message and the main action are in the first screen, the "

@@ -34,7 +34,9 @@ const describe = marketingChromiumReady() ? d : d.skip;
 describe("social templates in stills", () => {
   it("lays a carousel by a family, at the feed size", async () => {
     const net = "instagram.carousel-item";
-    const r = await make(CAROUSEL, net, 1080, 1350);
+    // LEDGER 4op: no family has a floor pass that counts, so a studio
+    // proof names one (proof: true) instead of the pick by sector.
+    const r = await make(CAROUSEL, net, 1080, 1350, { family: "atelier" });
     if (!r.ok) throw new Error(`${r.stage}: ${r.reason} ${r.fixes}`);
     const d = getProfile(net)!.pixels!.deliver!;
     expect(r.files).toHaveLength(3);

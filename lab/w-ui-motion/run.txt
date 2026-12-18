@@ -1,0 +1,28 @@
+live run 2026-12-18T03:53:27.050Z; work folder /tmp/claude-0/s/666561611896/scratchpad/live-work
+captured mubinflow.ae and /ar/ (2026-12-18T03:53:52.254Z, 2026-12-18T03:54:17.224Z)
+contact section en {"x":0,"y":10226,"w":390,"h":1097}
+contact section ar {"x":0,"y":9941,"w":390,"h":1108}
+
+== phone-en-9x16: 7 cues
+  tap at 1.2s: cursor 540.0,887.7 in world px
+  tap at 4.4s: cursor 540.0,700.9 in world px
+  tap at 6.2s: cursor 540.0,884.2 in world px
+  tap at 11s: cursor 354.1,1543.4 in world px
+  1080x1920, 360 frames, 12.00 s, audio aac 12.00 s
+  sha256 97f3ed7c22bba0e4bcc5a333ea8fdd53f9f76f14348a73ae89c46e4c4d6908da
+
+== phone-ar-9x16: 7 cues
+  tap at 1.2s: cursor 540.0,789.0 in world px
+  tap at 4.4s: cursor 540.0,692.1 in world px
+  tap at 6.2s: cursor 540.0,886.0 in world px
+  tap at 11s: cursor 733.0,1546.0 in world px
+  1080x1920, 360 frames, 12.00 s, audio aac 12.00 s
+  sha256 4de1a16a8e5fafdfca49497d74502000631b23d63ecc84882533e0aaaa295e97
+
+== laptop-en-16x9: 4 cues
+  point at 1s: cursor 990.9,529.9 in world px
+  tap at 3.5s: cursor 497.6,394.3 in world px
+  tap at 7.5s: cursor 1191.2,625.5 in world px
+  tap at 11s: cursor 1299.4,755.9 in world px
+  1920x1080, 360 frames, 12.00 s, audio aac 12.00 s
+  sha256 de04fa5692237a55b2d51d6aa9ef9f8415debbb569f8bf1ecfa7f9616d699f90

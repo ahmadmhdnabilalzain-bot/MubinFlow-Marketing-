@@ -2,7 +2,7 @@
 // whole reference list (LEDGER 4nt: "nothing visual is shown to the
 // owner without a passing verdict; this holds for the lead too").
 //   node --import tsx tools/owner-show.mjs <file> --verdict <path>
-//     [--out <dir>]
+//     [--out <dir>] [--sector <id> | --order <order.json>]
 // The verdict (tools/floor-all.mjs writes it) must be valid, of this
 // very file (its version is the file's bytes), passing, and cover every
 // reference of its kind that has pictures now. Then the file is copied
@@ -19,9 +19,17 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 
+/** What the owner is shown: the verdict's piece, this file's version and
+ * the job's sector (LEDGER 4oq), so the floor judges by it. */
+export const ownerWant = (v, file, sector) => ({ kind: v.kind,
+  subject: v.subject, version: pictureVersion(file), sector });
+
+/** The sector of a show: --sector, else the order's. */
+export const ownerSector = (sector, order) => sector ?? order?.sector;
+
 /** Why this file may not be staged for the owner with this verdict. */
 export async function ownerShowProblems(file, verdictFile,
-  evidence = evidenceNow()) {
+  evidence = evidenceNow(), sector = undefined) {
   if (!file || !fs.existsSync(file)) return [`no such picture: ${file}`];
   if (!verdictFile || !fs.existsSync(verdictFile)) {
     return ['floor of the whole list: no verdict given (--verdict); '
@@ -34,15 +42,19 @@ export async function ownerShowProblems(file, verdictFile,
     return ok.error.issues.map((i) => `floor of the whole list: `
       + `${i.message}`);
   }
-  return visualShownProblems([v], { kind: v.kind, subject: v.subject,
-    version: pictureVersion(file) }, evidence, 'shown to the owner');
+  return visualShownProblems([v], ownerWant(v, file, sector), evidence,
+    'shown to the owner');
 }
 
 export async function ownerShow(argv) {
   const [file, ...rest] = argv;
   await ensureReferences({ evidence: true });
-  const opt = (k) => rest[rest.indexOf(k) + 1];
-  const bad = await ownerShowProblems(file, opt('--verdict'));
+  const opt = (k) => (rest.includes(k) ? rest[rest.indexOf(k) + 1]
+    : undefined);
+  const order = opt('--order')
+    ? JSON.parse(fs.readFileSync(opt('--order'), 'utf8')) : undefined;
+  const bad = await ownerShowProblems(file, opt('--verdict'),
+    undefined, ownerSector(opt('--sector'), order));
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;

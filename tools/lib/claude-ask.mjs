@@ -3,13 +3,15 @@
 // is the Claude command line with stream-json input, so a picture goes
 // as an image block; it passes the usage gateway (`gatedCommand`): a
 // job and a step, refused past the job's cap, one usage line with the
-// model and the cost the command reports. A film is never sent: it is
-// read as a few stills, sampled by ffmpeg.
-import { execFileSync } from "node:child_process";
-import fs from "node:fs";
-import os from "node:os";
+// model and the cost the command reports. A film is never sent, and
+// never read as stills (LEDGER 4or): the judge is given its motion note
+// and measured figures (tools/lib/motion-notes.mjs); a film with no
+// valid note is a gap and the call is not made. The one picture a film
+// may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { arabicCrops, isFilmName } from "./motion-crops.mjs";
+import { judgeText, noteFor } from "./motion-notes.mjs";
 import { gatedCommand } from "./usage.mjs";
 
 /** What one call is held at against the cap, by model (the first runs:
@@ -17,32 +19,12 @@ import { gatedCommand } from "./usage.mjs";
 export const ESTIMATE_USD = { opus: 0.3, sonnet: 0.12, haiku: 0.04 };
 export const aliasOf = (m) => /opus/.test(m) ? "opus"
   : /haiku/.test(m) ? "haiku" : "sonnet";
-export const FILM_FRAMES = 6;
 const KINDS = { ".png": "image/png", ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif" };
 
-/** `n` stills spread over a film (mp4 or webm), as {name, bytes}. */
-export function filmFrames(name, bytes, n = FILM_FRAMES) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "claude-film-"));
-  try {
-    const src = path.join(dir, `film${path.extname(name) || ".mp4"}`);
-    fs.writeFileSync(src, bytes);
-    const secs = Number(execFileSync("ffprobe", ["-v", "error",
-      "-show_entries", "format=duration", "-of", "csv=p=0", src],
-    { encoding: "utf8" }).trim()) || 1;
-    return Array.from({ length: n }, (_, i) => {
-      const out = path.join(dir, `f${i}.jpg`);
-      execFileSync("ffmpeg", ["-y", "-v", "error", "-ss",
-        String((secs * (i + 0.5)) / n), "-i", src, "-frames:v", "1",
-        "-vf", "scale=960:-2", out]);
-      return { name: `${name} frame ${i + 1} of ${n}`,
-        bytes: new Uint8Array(fs.readFileSync(out)), type: "image/jpeg" };
-    });
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
-}
-
-/** The content blocks of one message: each file named, then shown. */
-export function contentOf(task, files = []) {
+/** The content blocks of one message: each file named, then shown. A
+ * film is given as its note and figures; no note throws a gap. */
+export function contentOf(task, files = [], notesRoot) {
   const blocks = [];
   const show = (f, type) => {
     blocks.push({ type: "text", text: `[${f.name}]` }, { type: "image",
@@ -52,8 +34,10 @@ export function contentOf(task, files = []) {
   for (const f of files) {
     const type = f.type ?? KINDS[path.extname(f.name).toLowerCase()];
     if (type) show(f, type);
-    else if (/\.(mp4|webm|mov)$/i.test(f.name)) {
-      for (const s of filmFrames(f.name, f.bytes)) show(s, s.type);
+    else if (isFilmName(f.name)) {
+      const note = noteFor(f.bytes, f.name, notesRoot);
+      blocks.push({ type: "text", text: judgeText(f.name, note) });
+      for (const c of arabicCrops(f.bytes, f.name, note)) show(c, c.type);
     } else throw new Error(`${f.name}: not a picture or a film`);
   }
   return [...blocks, { type: "text", text: task }];

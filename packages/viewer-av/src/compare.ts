@@ -1,9 +1,10 @@
 // Two pieces side by side, blind, on one named quality: the live
-// route of a judge (LEDGER 4na, 4nb). The stills and the frames of the
-// films of each piece go to the model's structured route. Off unless
+// route of a judge (LEDGER 4na, 4nb). The stills of each piece and the
+// notes of its films go to the model's structured route. Off unless
 // the caller passes the seam.
 import { VIEWER_MODEL, type Part, type PriceRecord } from "./claude";
 import { isFilmFile, isStillFile, partsOf } from "./frames";
+import { filmNoteParts } from "./notes";
 import { structured, type Seams } from "./schema-call";
 import type { Schema } from "./schema-check";
 
@@ -19,28 +20,33 @@ export const COMPARE_SCHEMA: Schema = { type: "object",
     reason: { type: "string", maxLength: 400 } } };
 
 export const COMPARE_SYSTEM = "You judge two pieces of social media "
-  + "content, A and B, on one quality only. You see stills and frames "
-  + "of films, not sound. You do not know whose either is. Judge what "
-  + "you see, not what you assume. Answer 'tie' when you cannot tell "
+  + "content, A and B, on one quality only. You see stills, and for "
+  + "each film written notes of it with figures measured by code. You "
+  + "do not know whose either is. Judge what you see and read, not "
+  + "what you assume. Answer 'tie' when you cannot tell "
   + "them apart on that quality.";
 
 const promptOf = (focus: string) => `Compare A and B on this quality `
   + `only: ${focus}\nA is shown first, then B. Say which is better on `
   + "it, or tie, with a short reason.";
 
-/** The parts of a side: its stills, then the frames of its films. */
+/** The parts of a side: the notes of its films, and its stills only
+ * when it has no film (a piece with a film has stills cut from that
+ * film, and a model is given no frame of a film: LEDGER 4ox). */
 async function sideParts(label: string, side: Side):
 Promise<Part[] | string> {
   const parts: Part[] = [];
+  const films = side.files.filter(isFilmFile);
   for (const f of side.stills) {
     if (!isStillFile(f)) return `a still is not an image: ${f}`;
+    if (films.length > 0) continue;
     const p = await partsOf(`${label} still`, f);
     if (!p) return `a still could not be read: ${f}`;
     parts.push(...p);
   }
-  for (const f of side.files.filter(isFilmFile)) {
-    const p = await partsOf(`${label} film`, f, 6);
-    if (!p) return `a film could not be read: ${f}`;
+  for (const f of films) {
+    const p = await filmNoteParts(`${label} film`, f);
+    if (typeof p === "string") return p;
     parts.push(...p);
   }
   return parts;

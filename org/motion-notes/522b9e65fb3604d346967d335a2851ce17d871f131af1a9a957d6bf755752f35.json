@@ -1,0 +1,356 @@
+{
+  "sha256": "522b9e65fb3604d346967d335a2851ce17d871f131af1a9a957d6bf755752f35",
+  "measured": {
+    "durationS": 12.12,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "8:5",
+    "frames": 303,
+    "duplicateFrames": 229,
+    "droppedFrames": 0,
+    "cutCount": 11,
+    "cutTimes": [
+      0.72,
+      6.6,
+      6.8,
+      7,
+      7.24,
+      7.4,
+      9.16,
+      9.36,
+      9.56,
+      9.84,
+      10
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.72,
+      "what": [
+        "Blank white browser frame holding before initial dark interface",
+        "loads"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.72,
+      "end": 1.4,
+      "what": [
+        "Header navigation bar fades in with top promotional banner and",
+        "Linear branding"
+      ],
+      "direction": [
+        "fade in in-place"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 1,
+      "end": 2.2,
+      "what": [
+        "Main headline typography 'Where your teams plan, build, and",
+        "review software' fades and drifts upward gently"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "slow"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 1.4,
+      "end": 2.2,
+      "what": [
+        "Primary CTA buttons 'Get started' and 'Request a demo' resolve",
+        "smoothly below the headline"
+      ],
+      "direction": [
+        "upward drift"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 2,
+      "end": 3.2,
+      "what": [
+        "Linear desktop app window interface slides upward into view",
+        "beneath header"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "cubic ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 3.2,
+      "end": 4.2,
+      "what": [
+        "Workbench command palette and modal prompt 'Trip summary: build",
+        "this' pops into focus over the main issue interface"
+      ],
+      "direction": [
+        "scale and upward drift"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "snappy ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.2,
+      "end": 4.8,
+      "what": [
+        "Page initiates continuous downward scroll traversing client",
+        "corporate logos (OpenAI, Vercel, ElevenLabs, Figma)"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.8,
+      "end": 6.6,
+      "what": [
+        "Features grid 'Build on a shared foundation' and AI building",
+        "tools module scroll rapidly across screen"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 6.6,
+      "end": 7.8,
+      "what": [
+        "Testimonial cards and 'Review more than just code' review agent",
+        "interface scroll into view with rapid incremental cuts"
+      ],
+      "direction": [
+        "upward scroll with staccato cuts"
+      ],
+      "speed": [
+        "rapid"
+      ],
+      "easing": [
+        "step cuts"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 7.8,
+      "end": 9.16,
+      "what": [
+        "'Self-driving product operations' cards detailing Autopilot and",
+        "Automations advance upwards"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9.16,
+      "end": 10,
+      "what": [
+        "Developer platform highlights and colorful dual-tone testimonial",
+        "cards (white and lime yellow) flash past"
+      ],
+      "direction": [
+        "upward scroll with rhythmic cuts"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "step cuts"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 10,
+      "end": 12.12,
+      "what": [
+        "Final footer hero section 'Built for the future. Available",
+        "today.' settles into place with navigation link columns"
+      ],
+      "direction": [
+        "upward deceleration to static hold"
+      ],
+      "speed": [
+        "slow"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "hook": [
+      "[0.0-12.1 s] The video opens on a pristine, minimalist dark-mode",
+      "software interface that rapidly expands into an interactive",
+      "product workspace demo, engaging productivity-focused audiences",
+      "instantly."
+    ],
+    "shots": [
+      "[0.0-12.1 s] Single digital screen recording showing a website",
+      "walkthrough with progressive fast-scrolling down the landing",
+      "page, punctuated by cut-skips between key feature zones."
+    ],
+    "captions": [
+      "[0.0-12.1 s] UI text headlines including 'Where your teams plan,",
+      "build, and review software', 'Build on a shared foundation',",
+      "'The best place to build with AI', and 'Available today'",
+      "displayed throughout."
+    ],
+    "transitions": [
+      "[0.0-12.1 s] Hard jump-cuts and smooth rapid vertical scrolling",
+      "motions between section anchors across the website layout."
+    ],
+    "effects": [
+      "[0.0-12.1 s] Smooth element fades, subtle glow drops, crisp",
+      "interface UI component animations, and smooth browser scroll",
+      "simulation."
+    ],
+    "sfx": [
+      "[0.0-12.1 s] None. The video has no audio track."
+    ],
+    "music": [
+      "[0.0-12.1 s] None present throughout the clip."
+    ],
+    "voiceover": [
+      "[0.0-12.1 s] None present in the clip."
+    ],
+    "colour": [
+      "[0.0-12.1 s] Deep charcoal and true black background (#080808)",
+      "punctuated by clean crisp white typography (#ffffff), subtle",
+      "neutral grey borders (#222222), and punchy neon lime yellow",
+      "(#d2ff00) testimonial accent blocks."
+    ],
+    "typography": [
+      "[0.0-12.1 s] Modern clean geometric sans-serif (Inter / Linear",
+      "system font); hero titles set in bold display weights, subheads",
+      "in regular weight, baked into the web UI interface."
+    ],
+    "pacing": [
+      "[0.0-12.1 s] Deliberate and elegant in the first 3 seconds,",
+      "accelerating into rapid staccato cuts during the feature",
+      "overview, settling to a gentle rest on the closing CTA."
+    ],
+    "branding": [
+      "[0.0-12.1 s] Linear company logo clearly visible in the top",
+      "navigation bar at upper left from 00:00.72 through 00:12.12,",
+      "along with consistent signature Linear UI styling."
+    ],
+    "cta": [
+      "[0.0-12.1 s] Dual interactive buttons displaying 'Get started'",
+      "and 'Request a demo' in the hero, finishing with 'Get started'",
+      "and 'Talk to sales' at the footer."
+    ],
+    "endingLoop": [
+      "[0.0-12.1 s] Ends statically resting on the lower page footer",
+      "call-to-action against pure black, without looping cleanly to",
+      "the white intro frame."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 12.12
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-12.1 s] Opens on blank white canvas shifting to dark",
+      "monochrome navigation header; concludes on bottom landing page",
+      "footer featuring prominent typography and navigation links in",
+      "dark mode."
+    ],
+    "canvas": [
+      "[0.0-12.1 s] 8:5 widescreen format. Critical UI content and",
+      "typography remain centered within the middle 70% zone, framed by",
+      "top persistent navigation bar."
+    ],
+    "artDirection": [
+      "[0.0-12.1 s] Minimalist high-contrast tech aesthetic. Deep black",
+      "void (#000000, #080808), off-white typography (#EDEDED), muted",
+      "slate panels, and sudden vibrant lime yellow accent (#D4FF00)."
+    ],
+    "choreography": [
+      "[0.0-12.1 s] 0-2s: Gentle upward drift and fade-in of header and",
+      "typography. 2-4s: Smooth upward expansion of inner software",
+      "console. 4-10s: Rapid vertical scroll with stepped jump cuts.",
+      "10-12s: Soft ease-out into locked footer."
+    ],
+    "camera": [
+      "[0.0-12.1 s] Fixed virtual screen capture perspective; no camera",
+      "pan or tilt, motion purely driven by vertical webpage scroll."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T08:10:39.414+04:00",
+  "words": 660
+}
