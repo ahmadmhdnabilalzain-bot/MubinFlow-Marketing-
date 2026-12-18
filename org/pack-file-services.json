@@ -1,0 +1,130 @@
+{
+ "ledger": [
+  "4on"
+ ],
+ "note": [
+  "Files inside a pack that serve only some services. A run whose",
+  "job holds none of a row's services cannot read or search those",
+  "files; a file with no row serves all (LEDGER 4on). Paths are",
+  "relative to the pack; service ids are org/services.json."
+ ],
+ "packs": {
+  "graphic-designer": [
+   {
+    "services": [
+     "organic-social"
+    ],
+    "files": [
+     "playbooks/social-carousel.md",
+     "examples/rimal-carousel.md",
+     "frameworks/studied-social.md"
+    ]
+   },
+   {
+    "services": [
+     "paid"
+    ],
+    "files": [
+     "playbooks/paid-ads.md"
+    ]
+   },
+   {
+    "services": [
+     "email-and-messaging"
+    ],
+    "files": [
+     "library/f1/email-design.md",
+     "library/f1/rimal-share-sticker-email.md"
+    ]
+   }
+  ],
+  "copywriter": [
+   {
+    "services": [
+     "organic-social"
+    ],
+    "files": [
+     "examples/rimal-instagram-captions.md",
+     "playbooks/social-captions.md",
+     "frameworks/social-search-words.md",
+     "playbooks/creator-scripts.md",
+     "library/d22/creator-scripts-choosing.md"
+    ]
+   },
+   {
+    "services": [
+     "paid"
+    ],
+    "files": [
+     "playbooks/paid-ad-copy.md",
+     "examples/daleel-search-ads.md",
+     "library/g2/g2-paid-social-rimal.md",
+     "library/g2/paid-social-copy.md",
+     "library/l8/billboard-and-speech.md"
+    ]
+   },
+   {
+    "services": [
+     "email-and-messaging"
+    ],
+    "files": [
+     "playbooks/email-and-whatsapp.md",
+     "examples/rimal-ramadan-whatsapp.md",
+     "examples/rimal-ramadan-emails.md",
+     "library/l8/email-craft.md",
+     "checklists/sms-send-test.md"
+    ]
+   },
+   {
+    "services": [
+     "search-optimisation",
+     "website"
+    ],
+    "files": [
+     "playbooks/seo-article.md"
+    ]
+   }
+  ],
+  "creative-director": [
+   {
+    "services": [
+     "paid"
+    ],
+    "files": [
+     "library/j9/ooh-cinema-direction.md"
+    ]
+   },
+   {
+    "services": [
+     "organic-social"
+    ],
+    "files": [
+     "playbooks/brief-a-creator.md"
+    ]
+   }
+  ],
+  "gulf-reader": [
+   {
+    "services": [
+     "organic-social"
+    ],
+    "files": [
+     "examples/daleel-reel-read.md",
+     "examples/rimal-caption-read.md"
+    ]
+   }
+  ],
+  "quality-reviewer": [
+   {
+    "services": [
+     "organic-social"
+    ],
+    "files": [
+     "checklists/social-post-sheet.md",
+     "checklists/creator-piece.md",
+     "examples/nakhla-reel-beats-field.md"
+    ]
+   }
+  ]
+ }
+}

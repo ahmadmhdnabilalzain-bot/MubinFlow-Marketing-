@@ -24,7 +24,10 @@ const Front = z.object({
 });
 
 /** A pack the agent lists: its id and where it lies. */
-export type AgentPack = { id: string; dir: string };
+export type AgentPack = { id: string; dir: string;
+  /** Files of the pack closed to this run (LEDGER 4on), by path
+   * inside the pack. */
+  hide?: (rel: string) => boolean };
 
 /** An agent's file, read. */
 export type AgentFile = {
