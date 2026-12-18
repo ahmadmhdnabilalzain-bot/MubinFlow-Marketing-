@@ -5,7 +5,8 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { gatedFetch, readUsage } from "../../../tools/lib/usage.mjs";
 import { createRunner } from "../src";
-import { ROOT, TASK, clock, fakeHost, scripted } from "./kit";
+import { ALL_SERVICES, ROOT, TASK, clock, fakeHost, scripted }
+  from "./kit";
 
 const URL = "https://api.elevenlabs.io/v1/text-to-speech/v1?output_format="
   + "mp3_22050_32";
@@ -19,6 +20,7 @@ const run = (task = { ...TASK, jobNumber: JOB }, root: string | undefined =
   jobs) => {
   const session = scripted(async () => { await call(); });
   const runner = createRunner({ root: ROOT, session, clock,
+    services: ALL_SERVICES,
     limits: { maxTurns: 10, maxSeconds: 30, maxCostMicros: 5_000_000 },
     sink: { event: () => undefined }, ids: () => TASK.id,
     ...(root ? { jobsRoot: root } : {}) });

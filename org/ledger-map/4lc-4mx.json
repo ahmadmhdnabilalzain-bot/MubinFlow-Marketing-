@@ -774,7 +774,11 @@
     "evidence": [],
     "why": "owner: units skip judging, finish, merge (4om)"
   },
-  { "id": "4on", "class": "rule", "grade": "missing", "evidence": [],
+  { "id": "4on", "class": "rule", "grade": "enforced",
+    "evidence": [
+      "packages/runner/tests/pack-scope.test.ts",
+      "tools/pack-services.test.mjs"
+    ],
     "why": "owner: packs follow the job's services (4on)" },
   { "id": "4oo", "class": "fact", "grade": "n/a", "evidence": [],
     "why": "owner: fix what was reported, then prove it (4oo)" }

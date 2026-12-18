@@ -6,6 +6,7 @@ import {
   type MarketingToolHost,
 } from "@payroll/marketing/marketing";
 import { createRunner } from "../src";
+import { serviceIds } from "../src/pack-scope";
 import type {
   ModelSession, RunEvent, SessionEnd, SessionRequest,
 } from "../src/types";
@@ -52,11 +53,15 @@ export function scripted(script: (r: SessionRequest) => Promise<
   } };
 }
 
+/** An all-in-one order: every service of org/services.json. */
+export const ALL_SERVICES = serviceIds(ROOT);
+
 export function make(session: ModelSession, limits = { maxTurns: 10,
-  maxSeconds: 30, maxCostMicros: 5_000_000 }) {
+  maxSeconds: 30, maxCostMicros: 5_000_000 },
+services: readonly string[] = ALL_SERVICES) {
   const events: RunEvent[] = [];
   let n = 0;
-  const runner = createRunner({ root: ROOT, session, limits, clock,
+  const runner = createRunner({ root: ROOT, session, limits, clock, services,
     sink: { event: (e) => { events.push(e); } },
     ids: () => `00000000-0000-4000-8000-${(n += 1).toString(16)
       .padStart(12, "0")}` });
