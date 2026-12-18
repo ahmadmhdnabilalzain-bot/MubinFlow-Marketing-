@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { familyOf, MARKETING_PROP_SPECS } from
   './lib/asset-3d/props/index.mjs';
+import { isVoidMarked, verdictCounts } from './lib/verdict-void.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -79,6 +80,7 @@ function setRow(r, add, verdicts, extra) {
     r.holds = 'ours';
     return;
   }
+  if (verdicts.length === 0 && isVoidMarked(r.gap?.reason)) return;
   const v = verdicts[0];
   const note = v ? `${summary(v.v, v.id)}; next: ${nextChange(v.v)}.`
     : 'not judged (4oj).';
@@ -86,12 +88,13 @@ function setRow(r, add, verdicts, extra) {
 }
 
 /** The latest round's verdict of an id, or null. */
-const verdictOf = (dir, id) => {
+export const verdictOf = (dir, id, base = ROOT) => {
   for (const round of [3, 2, 1]) {
     const f = `${LAB}/${dir}/${id}--r${round}.json`;
-    if (have(f)) {
-      return { id, f, v: JSON.parse(fs.readFileSync(path.join(ROOT, f),
-        'utf8')) };
+    if (fs.existsSync(path.join(base, f))) {
+      const v = JSON.parse(fs.readFileSync(path.join(base, f), 'utf8'));
+      // LEDGER 4op: a verdict made before the cut is no verdict.
+      return verdictCounts(v) ? { id, f, v } : null;
     }
   }
   return null;

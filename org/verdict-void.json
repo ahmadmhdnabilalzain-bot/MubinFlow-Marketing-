@@ -1,0 +1,12 @@
+{
+ "ledger": [
+  "4op"
+ ],
+ "note": [
+  "The owner ruled on 18 Dec 2026 that every judging score so far is",
+  "invalid (LEDGER 4op). A verdict counts only if it carries a date",
+  "(at) on or after before. An undated verdict does not count. Old",
+  "scores stay in the files as history only."
+ ],
+ "before": "2026-12-18T03:00:00Z"
+}

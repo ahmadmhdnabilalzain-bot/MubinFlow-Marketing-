@@ -148,3 +148,20 @@ test('conversion keeps every measured field', () => {
     });
   }
 });
+
+test('4op: a row that is ours on a verdict before the cut fails', () => {
+  const row = { family: 'shader', url: 'https://horizonx.so/shaders/x',
+    capture: { notSeen: { reason: 'r' } },
+    ours: ['packages/shader-library/src/looks/looks.json'],
+    verdict: 'lab/w-gap-shaders/verdicts/cobalt-abyss-016-r2.json' };
+  const out = rowProblems(ROOT, 'd', row, lists).join('\n');
+  assert.match(out, /ours on a verdict made before the cut/);
+  assert.match(out, /verdict key names a void verdict/);
+  const bare = { ...row };
+  delete bare.verdict;
+  assert.match(rowProblems(ROOT, 'd', bare, lists).join('\n'),
+    /ours with no verdict that counts/);
+  const gap = { reason: ['judged lose: ours 3'], unit: 'shader-editor' };
+  assert.match(rowProblems(ROOT, 'd', { ...bare, gap }, lists).join('\n'),
+    /does not say "not judged \(4op\):"/);
+});

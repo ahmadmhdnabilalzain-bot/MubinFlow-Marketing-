@@ -1,0 +1,54 @@
+today 2026-12-18T03:05:37Z
+counts before: {"rows":7779,"verdictKey":341,"oursNoGap":211,"oursOnCountingVerdict":0,"oursOnVoidVerdict":211,"gapNamesVerdict":127,"gapSaysNotJudged4op":0}
+== cursor rows
+   run: node tools/cursors-rows.mjs
+   | rows already settled
+   catalogue hash 414b94a8a3a1 -> 414b94a8a3a1 (unchanged)
+== interface rows (MCP)
+   run: node tools/interface-rows.mjs
+   | manifest: rival
+   | api-catalog: ours
+   | signin: rival
+   | endpoint: ours
+   | tools: rival
+   | export: rival
+   | copy-prompt: ours
+   | llms: rival
+   | llms-full: ours
+   | llms-catalog: ours
+   | robots: rival
+   | sitemap: ours
+   catalogue hash 414b94a8a3a1 -> 414b94a8a3a1 (unchanged)
+== logo rows
+   run: node tools/logo-rows.mjs
+   catalogue hash 414b94a8a3a1 -> 414b94a8a3a1 (unchanged)
+== props rows
+   run: node tools/props-rows.mjs
+   | rows written
+   catalogue hash 414b94a8a3a1 -> 414b94a8a3a1 (unchanged)
+== image-effect rows
+   run: node packages/image-effects/live/rows.mjs
+   | moved 0, kept as gap 116
+   catalogue hash 414b94a8a3a1 -> 414b94a8a3a1 (unchanged)
+== shader rows
+   run: node --import tsx packages/shader-library/live/update-catalogue.ts
+   | d: 136 rows updated
+   | d2: 84 rows updated
+   | d3: 84 rows updated
+   catalogue hash 414b94a8a3a1 -> 414b94a8a3a1 (unchanged)
+== void migration
+   run: node tools/verdict-void-rows.mjs
+   | node:internal/modules/cjs/loader:1433
+   |   throw err;
+   |   ^
+   | 
+   | Error: Cannot find module '/tmp/claude-0/s/824333813204/scratchpad/before-tree/tools/verdict-void-rows.mjs'
+   |     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+   |     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+   |     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+   |     at Function._load (node:internal/modules/cjs/loader:1216:25)
+   |     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+   |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+   |     at node:internal/main/run_main_module:36:49 {
+   catalogue hash 414b94a8a3a1 -> 414b94a8a3a1 (unchanged)
+counts after: {"rows":7779,"verdictKey":341,"oursNoGap":211,"oursOnCountingVerdict":0,"oursOnVoidVerdict":211,"gapNamesVerdict":127,"gapSaysNotJudged4op":0}

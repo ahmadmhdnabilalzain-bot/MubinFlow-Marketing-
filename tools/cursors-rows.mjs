@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { latest, settle, slugOf, UNIT } from './lib/cursor-rows.mjs';
+import { latest, latestAny, settle, slugOf, UNIT } from
+  './lib/cursor-rows.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -37,8 +38,8 @@ export function main(argv) {
       const slug = slugOf(row), rep = pairs.families[slug];
       if (!rep) return row;
       const v = latest(verdicts, rep);
-      return settle(row, { rep, verdict: v, files: filesOf(slug),
-        next: (next[rep] ?? next['*']).join('') });
+      return settle(row, { rep, verdict: v, voided: latestAny(verdicts,
+        rep), files: filesOf(slug), next: (next[rep] ?? next['*']).join('') });
     });
     const text = `${JSON.stringify(out, null, 1)}\n`;
     if (text !== fs.readFileSync(J(rel), 'utf8')) {
