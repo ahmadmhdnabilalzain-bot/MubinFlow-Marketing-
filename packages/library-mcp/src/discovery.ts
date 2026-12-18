@@ -71,13 +71,16 @@ export const marketingAuthMetadata = (s: MarketingSite) => ({
 const AGENT_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User",
   "ClaudeBot", "Claude-Web", "PerplexityBot", "Google-Extended"];
 
-/** Open to everyone; the AI crawlers are named so the choice is clear.
- * The MCP endpoint is for tools, not crawlers, and stays out. */
-export const marketingRobots = (s: MarketingSite) =>
-  `User-agent: *\nAllow: /\nDisallow: /mcp$\n\n# AI answer engines and `
-  + `agents: allowed to read and cite.\n${AGENT_BOTS.map(
-    (b) => `User-agent: ${b}`).join("\n")}\nAllow: /\n`
-  + `Disallow: /mcp$\n\nSitemap: ${at(s, "/sitemap.xml")}\n`;
+/** Open to everyone, the AI crawlers named so the choice is clear. */
+export const marketingRobots = (s: MarketingSite) => [
+  "# Everything public here may be read, indexed and cited: there is",
+  "# no sign-in, checkout or admin area to keep out. A GET of /mcp",
+  "# shows the setup page; the tool endpoint itself is a POST.",
+  "User-agent: *", "Allow: /", "",
+  "# AI answer engines and agents: allowed to read and cite.",
+  ...AGENT_BOTS.map((b) => `User-agent: ${b}`), "Allow: /", "",
+  "# One sitemap: every guide, discovery file and registry item.",
+  `Sitemap: ${at(s, "/sitemap.xml")}`, ""].join("\n");
 
 export function marketingSitemap(s: MarketingSite, c: MarketingCatalogue) {
   const urls = [...MARKETING_PAGES.filter((p) => p !== "/mcp"
@@ -139,4 +142,41 @@ export function marketingLlmsFull(s: MarketingSite,
   "## Setup by client", ...setups.map(setupBlock), "## Catalogue",
   ...c.items.map((i) => `- ${i.id}: ${i.title}. ${i.summary}`), ""]
     .join("\n");
+}
+
+const WALKTHROUGHS = [
+  ["Add an effect to a page", "Find a calm hero background and add it "
+    + "in our brand colours.", ["marketing_search { mood: [\"calm\"], "
+    + "kinds: [\"effect\"] }", "marketing_inspect { id }",
+  "marketing_export_effect { id, colours, format }"]],
+  ["Compare before you choose", "Show me three dark hero effects before "
+    + "you pick one.", ["marketing_search { mood: [\"dark\"], limit: "
+    + "3 }", "marketing_inspect on each, if asked"]],
+  ["Hand the setup to another tool", "Write that orb setup as a prompt "
+    + "I can paste into ChatGPT.", ["marketing_copy_prompt { id, "
+    + "colours }"]],
+  ["Write a brand file", "Write a DESIGN.md for this identity.",
+    ["marketing_design_md { identity }"]]] as const;
+
+/** The page for /mcp: connect in steps, every tool, worked requests. */
+export function marketingHubMarkdown(s: MarketingSite): string {
+  const cc = marketingClientSetup("claude-code", { url: at(s, "/mcp"),
+    token: s.auth === "bearer" });
+  return ["# Marketing library MCP", "", "## Connect in under a minute",
+    "", "1. Pick your AI tool: " + MARKETING_CLIENTS.map((c) =>
+      `[${marketingClientSetup(c).title}](${at(s, `/mcp/${c}`)})`)
+      .join(", ") + ".", "2. Add the server. In Claude Code:", "",
+    ...fenced(cc.snippet), "", "3. " + (s.auth === "bearer"
+      ? "Send the bearer token; there is no browser sign-in."
+      : "Nothing to sign in to; the endpoint is open."),
+    "4. Ask in your own words: say what it should do and where it goes.",
+    "", "## Everything your agent can do", "",
+    `${MARKETING_TOOL_DOCS.length} tools. All are read-only and free; `
+    + "none counts against a limit.", "",
+    "| Tool | What it does | Inputs |", "| --- | --- | --- |",
+    ...MARKETING_TOOL_DOCS.map((t) => `| \`${t.name}\` | ${
+      t.description} | ${t.inputs.join(", ") || "none"} |`), "",
+    "## See it in action", "", ...WALKTHROUGHS.flatMap(([h, ask, calls],
+      i) => [`${i + 1}. ### ${h}`, `   You ask: ${ask}`,
+      `   Your agent calls: ${calls.join("; ")}`, ""])].join("\n");
 }

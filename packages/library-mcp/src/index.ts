@@ -20,7 +20,8 @@ export { marketingHttpHandler, marketingListen, marketingPage,
   type MarketingHttpOptions } from "./http";
 export { marketingMcpManifest, marketingApiCatalog, marketingAuthMetadata,
   marketingRobots, marketingSitemap, marketingLlmsTxt, marketingLlmsFull,
-  marketingLlmsCatalog, marketingSetupMarkdown, MARKETING_PAGES,
+  marketingLlmsCatalog, marketingSetupMarkdown, marketingHubMarkdown,
+  MARKETING_PAGES,
   type MarketingSite } from "./discovery";
 export { marketingRegistryIndex, marketingRegistryItem,
   marketingRegistryFind, marketingRegistryName,

@@ -1,0 +1,141 @@
+// The interface beat (LEDGER 4oa, 4nh, 4kg): each pair in
+// org/interface-pairs.json is the rival's agent-facing piece beside
+// ours, made now by the real server over HTTP, judged in two rounds
+// (one in each order) by the seat of the web developer's pack. The
+// verdict goes to lab/w-gap-mcp/verdicts/<pair>.json.
+//   node --import tsx tools/interface-beat.mjs [--pair id] [--seed n]
+// MF_JOBS_ROOT defaults to lab/w-gap-mcp/jobs (job INT-interface-beat).
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ensureReferences } from './lib/ensure-references.mjs';
+import { flat } from './lib/horizonx-catalogue.mjs';
+import { clip, judgePrompt, normalisePair, overall, parseJudgement,
+  rivalFiles, rivalText, unmask, verdictPath } from './lib/interface-beat.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..');
+const J = (...p) => path.join(root, ...p);
+const JOB = 'INT-interface-beat';
+const ROLE = 'web-developer';
+
+export function parseArgs(argv) {
+  const a = {};
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    if (k === '--pair' || k === '--seed') a[k.slice(2)] = argv[++i];
+    else throw new Error(`unknown argument ${k}`);
+  }
+  return a;
+}
+
+const freePort = () => new Promise((ok, no) => {
+  const s = net.createServer();
+  s.once('error', no);
+  s.listen(0, '127.0.0.1', () => {
+    const { port } = s.address();
+    s.close(() => ok(port));
+  });
+});
+
+/** The text of ours: files fetched from, or tools called on, the real
+ * server. */
+async function oursText(spec, base) {
+  if (spec.http) {
+    const out = [];
+    for (const p of spec.http) {
+      const r = await fetch(base + p);
+      out.push(`=== GET ${p} (${r.status}) ===\n${await r.text()}`);
+    }
+    return clip(out.join('\n\n'));
+  }
+  const { Client } = await import(
+    '@modelcontextprotocol/sdk/client/index.js');
+  const { StreamableHTTPClientTransport } = await import(
+    '@modelcontextprotocol/sdk/client/streamableHttp.js');
+  const c = new Client({ name: 'interface-beat', version: '0' });
+  await c.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
+  const out = [];
+  if (spec.mcp.list) {
+    out.push(`=== tools/list ===\n${JSON.stringify((await c.listTools())
+      .tools, null, 1)}`);
+  }
+  for (const call of spec.mcp.calls ?? []) {
+    const r = await c.callTool(call);
+    out.push(`=== tool ${call.name} ${JSON.stringify(call.arguments)} `
+      + `===\n${clip(r.content[0].text, 5000)}`);
+  }
+  await c.close();
+  return clip(out.join('\n\n'));
+}
+
+async function round(d, p, rival, ours, n) {
+  const oursIsA = d.shuffle([true, false])[0] === (n === 1);
+  const [a, b] = oursIsA ? [ours, rival] : [rival, ours];
+  const r = await d.judge({ task: judgePrompt({ what: p.what, a, b }) });
+  const j = unmask(parseJudgement(r.text), oursIsA);
+  return { round: n, oursIsA, ...j, costUsd: r.costUsd, model: r.model,
+    answer: r.text };
+}
+
+async function judgePair(d, p, claims, base) {
+  const rival = rivalText(root, p.rival, claims);
+  const ours = await oursText(p.ours, base);
+  const rounds = [await round(d, p, rival, ours, 1),
+    await round(d, p, rival, ours, 2)];
+  const v = { pair: p.id, rows: p.rows, date: d.now(), rounds,
+    outcome: overall(rounds), model: rounds[0].model,
+    costUsd: rounds.reduce((s, r) => s + r.costUsd, 0) };
+  fs.mkdirSync(J('lab/w-gap-mcp/verdicts'), { recursive: true });
+  fs.writeFileSync(J(verdictPath(p.id)), `${JSON.stringify(v, null, 1)}\n`);
+  return v;
+}
+
+export async function main(argv) {
+  const a = parseArgs(argv);
+  const cfg = JSON.parse(fs.readFileSync(J('org/interface-pairs.json'),
+    'utf8'));
+  const pairs = cfg.pairs.map(normalisePair)
+    .filter((p) => !a.pair || p.id === a.pair);
+  if (!pairs.length) throw new Error('no pair matches');
+  await ensureReferences({ pack: [ROLE], pictures: rivalFiles(pairs) });
+  process.env.MF_JOBS_ROOT ??= J('lab/w-gap-mcp/jobs');
+  const { withUsage } = await import('./lib/usage.mjs');
+  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { buildSystem } = await import('./media-review.mjs');
+  const { checkedSeat, shuffler } = await import('./lib/floor-run.mjs');
+  const { marketingListen } = await import(
+    '../packages/library-mcp/src/index.ts');
+  const seat = JSON.parse(fs.readFileSync(J('org/runtime.json'),
+    'utf8')).models[ROLE];
+  const { text: system } = buildSystem(ROLE);
+  const d = { shuffle: shuffler(a.seed === undefined ? undefined
+    : Number(a.seed)), now: () => new Date().toISOString(),
+  judge: checkedSeat(async ({ task }) => {
+    const r = await withUsage({ job: JOB, step: 'interface-beat',
+      role: ROLE }, () => claudeAsk({ model: seat, system, task }));
+    return { text: r.text, costUsd: r.costUsd, model: r.model };
+  }, seat) };
+  const claims = new Map(['c'].flatMap((k) => JSON.parse(fs.readFileSync(
+    J(`org/horizonx-catalogue/${k}.json`), 'utf8')))
+    .filter((r) => r.id).map((r) => [r.id, r]));
+  const port = await freePort();
+  const base = `http://127.0.0.1:${port}`;
+  const server = await marketingListen({ baseUrl: base }, port);
+  try {
+    for (const p of pairs) {
+      const v = await judgePair(d, p, claims, base);
+      console.log(`${p.id}: ${v.outcome}; ours ${v.rounds.map((r) => r.ours)
+        .join('/')} vs ${v.rounds.map((r) => r.rival).join('/')}; USD `
+        + `${v.costUsd.toFixed(3)}`);
+    }
+  } finally { server.close(); }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2)).catch((e) => {
+    console.error(flat(e.message));
+    process.exitCode = 1;
+  });
+}

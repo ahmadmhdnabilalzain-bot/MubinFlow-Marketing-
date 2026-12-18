@@ -11,7 +11,8 @@ import { marketingBuildCatalogue, type MarketingCatalogue }
 import { MARKETING_CLIENTS, marketingClientSetup, type MarketingClient }
   from "./clients";
 import { marketingApiCatalog, marketingAuthMetadata, marketingLlmsCatalog,
-  marketingLlmsFull, marketingLlmsTxt, marketingMcpManifest,
+  marketingHubMarkdown, marketingLlmsFull, marketingLlmsTxt,
+  marketingMcpManifest,
   marketingRobots, marketingSetupMarkdown, marketingSitemap,
   type MarketingSite } from "./discovery";
 import { marketingOpenSource } from "./open-source";
@@ -98,6 +99,10 @@ async function mcp(req: IncomingMessage, res: ServerResponse,
   await transport.handleRequest(req, res, await readBody(req));
 }
 
+/** A browser or crawler reading /mcp, not a client opening a stream. */
+const isPage = (req: IncomingMessage) => req.method === "GET"
+  && !(req.headers.accept ?? "").includes("text/event-stream");
+
 /** The request handler; errors become a 500 with a message, logged. */
 export function marketingHttpHandler(o: MarketingHttpOptions) {
   const cat = o.catalogue ?? marketingBuildCatalogue();
@@ -106,6 +111,8 @@ export function marketingHttpHandler(o: MarketingHttpOptions) {
   return async (req: IncomingMessage, res: ServerResponse) => {
     const path = new URL(req.url ?? "/", site.baseUrl).pathname;
     try {
+      if (path === "/mcp" && isPage(req)) return send(res, text(
+        marketingHubMarkdown(site), "text/markdown; charset=utf-8"));
       if (path === "/mcp") {
         if (allowed(req, o.token)) return await mcp(req, res, cat);
         res.setHeader("www-authenticate", `Bearer resource_metadata="${

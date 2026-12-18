@@ -55,6 +55,15 @@ describe("HTTP face", () => {
       expect((await r.text()).length, p).toBeGreaterThan(20);
     }
   });
+  it("shows a page at /mcp to a browser, not to a client", async () => {
+    const r = await get(O, "/mcp");
+    expect(r.status).toBe(200);
+    const t = await r.text();
+    expect(t).toContain("## Connect in under a minute");
+    for (const n of MARKETING_TOOL_NAMES) expect(t).toContain(n);
+    const sse = await get(O, "/mcp", { accept: "text/event-stream" });
+    expect(sse.headers.get("content-type")).not.toMatch(/markdown/);
+  });
   it("says plainly that it is not an OAuth server", async () => {
     const r = await get(O, "/.well-known/oauth-authorization-server");
     expect(r.status).toBe(404);

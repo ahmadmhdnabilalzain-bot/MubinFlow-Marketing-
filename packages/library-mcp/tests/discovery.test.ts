@@ -58,7 +58,7 @@ describe("discovery files", () => {
     const r = marketingRobots(open);
     expect(r).toContain("Sitemap: https://a.test/sitemap.xml");
     expect(r).toContain("User-agent: ClaudeBot");
-    expect(r).toContain("Disallow: /mcp$");
+    expect(r).not.toContain("Disallow");
     const x = marketingSitemap(open, cat);
     expect((x.match(/<loc>/g) ?? []).length).toBeGreaterThan(
       cat.items.length + 8);
