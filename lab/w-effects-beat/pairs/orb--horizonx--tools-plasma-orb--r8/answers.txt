@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.17934060000000002
+```json
+{"A": {"colour": 7, "layout": 7, "imagery": 6, "motion": 7, "originality": 6, "reason": "The gold-on-black palette holds together, and the composition is layered: a glass orb, crossing orbit rings, a tick-mark dial, a timecode and corner brackets. The marbled texture inside the orb looks smeared and streaky, which lowers the finish. Across the stills the rings turn, the orb's surface changes and the dial ticks light up, so the motion is rich and purposeful. The sci-fi readout look is familiar, but the layering lifts it above the usual."},
+ "B": {"colour": 6, "layout": 5, "imagery": 7, "motion": 5, "originality": 4, "reason": "A clean cyan plasma ball with a good rim light and no visible banding, though the core glow loses detail. It sits alone in a large black field with only the card's heart button for company, and the swirl changes only slightly between stills. It is a very common stock-effect idea."},
+ "verdict": "A is better: its gold system has a real composition and several layers in coordinated motion, while B is a cleaner render of a generic plasma orb with little movement and nothing around it."}
+```

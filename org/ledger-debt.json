@@ -810,5 +810,54 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4og",
+  "grade": "partial",
+  "unit": "w-social-templates",
+  "plan": [
+   "Now: tools/lib/picture-fit.mjs asks the Claude seat whether each",
+   "picture shows the business in the copy; floor-social fails on a no;",
+   "a planted dental picture on a tea-house post fails. Then every",
+   "judge (floor-all, effects-beat, app screens) uses it and past",
+   "passes are judged again."
+  ],
+  "files": [
+   "docs/briefs/w-social-templates.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oh",
+  "grade": "partial",
+  "unit": "w-cd-judge",
+  "plan": [
+   "Creative-director aspects, weights and deductions in the contract",
+   "Countable faults counted by code in English and Arabic",
+   "Critique, score math and three notes in every verdict; re-judge past passes"
+  ],
+  "files": [
+   "packages/contract/src/marketing-floor-aspects.ts",
+   "tools/floor-all.mjs",
+   "tools/floor-social.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oi",
+  "grade": "missing",
+  "unit": "w-judge-loop",
+  "plan": [
+   "Live flow: a sent-back piece returns to its maker with the",
+   "verdict's reasons and notes, is judged again, held at the round",
+   "limit. Makers and reviewers get the judge's standards up front."
+  ],
+  "files": [
+   "docs/briefs/w-judge-loop.md"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
  }
 ]

@@ -1309,6 +1309,18 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/page-templates:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/pay-stripe:
     dependencies:
       '@payroll/marketing':

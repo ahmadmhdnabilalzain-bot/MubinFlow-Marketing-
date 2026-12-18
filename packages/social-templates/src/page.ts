@@ -8,6 +8,7 @@ import { checkCopy, digitsFor, esc, fitPx } from "./fit";
 import { facesOf, stackOf } from "./fonts";
 import { ICONS } from "./icons";
 import { familyOf } from "./families";
+import { assertPictureTag } from "./tag";
 import { MARKETING_SHAPES, type FamilyDef, type FontKey, type SlideInput }
   from "./types";
 
@@ -15,8 +16,9 @@ const two = (n: number) => String(n).padStart(2, "0");
 
 /** The picture as a data URI, or the brand's own art when there is none. */
 function backgroundOf(photo: string | null | undefined,
-  t: ReturnType<typeof tokensOf>): string {
+  t: ReturnType<typeof tokensOf>, business?: string): string {
   if (photo) {
+    if (business) assertPictureTag(photo, business);
     const ext = photo.toLowerCase().endsWith(".png") ? "png" : "jpeg";
     const b = fs.readFileSync(photo).toString("base64");
     return `background-image:url(data:image/${ext};base64,${b})`;
@@ -66,7 +68,7 @@ function valuesOf(inp: SlideInput, t: Tokens): Record<string, string> {
     pair: `<bdi dir="ltr">${d(n)} / ${d(total)}</bdi>`, brand: mark,
     handle: inp.brand.handle
       ? `<bdi dir="ltr">${esc(inp.brand.handle)}</bdi>` : "",
-    bg: backgroundOf(inp.photo, t) };
+    bg: backgroundOf(inp.photo, t, inp.business) };
 }
 
 /** The custom properties and font stacks of the page's :root. */
