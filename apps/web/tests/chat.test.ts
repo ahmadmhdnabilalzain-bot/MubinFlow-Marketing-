@@ -13,12 +13,13 @@ import {
 } from "../src/server/chat-run";
 
 const C = "demo-bakery";
-const FLOOR = ["contact", "site", "offer", "sector", "action", "whyUs",
+const FLOOR = ["contact", "site", "offer", "action", "whyUs",
   "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
   "licence"].map((field) => ({ field,
   value: field === "site" ? "none" : `answer for ${field}` }));
 const LIST = ["1 landing page", "WhatsApp link"];
-const GUARD = { benchmarks: [{ url: "https://example.com/", like: "calm" }],
+const GUARD = { sector: { words: "A home bakery", id: "food-drink" },
+  benchmarks: [{ url: "https://example.com/", like: "calm" }],
   assets: { copy: true, photos: false, logo: false }, deliverables: LIST };
 const READ = `We deliver: ${LIST.join(", ")}.`;
 const BRAND = { kind: "none" };
@@ -46,7 +47,8 @@ describe("the chat page's hand-over gate", () => {
           floor: FLOOR, brief: BRIEF, brandSource: BRAND, ...GUARD },
         { say: "Do you have photos?" }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
-      await act(ports, who, { kind: "reply", client: C, text: "all" });
+      await act(ports, who, { kind: "reply", client: C,
+        text: "all, I like example.com" });
       const v = await chatView(ports, C);
       expect(v).toMatchObject({ status: "open", ready: false });
       expect(await act(ports, who, { kind: "confirm", client: C,
@@ -63,7 +65,8 @@ describe("the chat page's hand-over gate", () => {
           ready: true, floor: FLOOR, brief: BRIEF, brandSource: BRAND,
           ...GUARD }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
-      await act(ports, who, { kind: "reply", client: C, text: "all" });
+      await act(ports, who, { kind: "reply", client: C,
+        text: "all, I like example.com" });
       expect((await chatView(ports, C))?.ready).toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
         .toBe(false);
@@ -88,7 +91,7 @@ describe("the chat page's hand-over gate", () => {
       reviewer: noChatReviewer };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       const r = await act(ports, who, { kind: "reply", client: C,
-        text: "all" });
+        text: "all, I like example.com" });
       expect(r.message).toMatch(/reviewer failed.*not connected/);
     });
 });

@@ -5,7 +5,6 @@ export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
   const f = (value) => ({ value, at });
   return { contact: f('Mariam, 0501234567'), site: f('none'),
     offer: f('Custom cakes for families in Dubai'),
-    sector: f('home bakery, food and drink'),
     action: f('Order a cake on WhatsApp'),
     whyUs: f('Fresh, made to order, delivered the same day'),
     feel: f('warm, trustworthy and approachable'),
@@ -35,7 +34,8 @@ export function signedIntake(change = {}) {
     assetsMissing: { copy: true, photos: false, logo: false },
     deliverables: confirmedList(at),
     brief: { 'The business': 'A home bakery.' }, uploads: [],
-    brandSource: { kind: 'none' },
+    brandSource: { kind: 'none' }, sector: 'food-drink',
+    sectorWords: 'A home bakery selling custom cakes.',
     websiteStudy: null, review: { enough: true, gaps: [],
       by: 'account-manager', briefVersion: 1, scenario: 'new', at },
     transcript: { turns: 6, sha256: 'a'.repeat(64) }, ...change };

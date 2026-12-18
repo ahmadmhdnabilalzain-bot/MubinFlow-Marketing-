@@ -6,78 +6,76 @@
   "order": "o-live-1",
   "version": 2,
   "signedBy": "client-onboarding",
-  "signedAt": "2026-12-18T04:43:56.595Z",
-  "clientConfirmedAt": "2026-12-18T04:43:56.595Z",
+  "signedAt": "2026-12-18T05:23:49.571Z",
+  "clientConfirmedAt": "2026-12-18T05:23:49.571Z",
   "floor": {
-    "contact": {
-      "value": "Noor, 056 000 0000",
-      "at": "2026-12-18T04:43:56.595Z"
-    },
     "offer": {
-      "value": "Small-group reformer pilates classes and memberships for women aged 25 to 45 living and working in Dubai Marina and JLT",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "Small-group reformer pilates classes and memberships; ideal buyer is women aged 25 to 45 living and working in Dubai Marina and JLT.",
+      "at": "2026-12-18T05:17:43.988Z"
     },
-    "sector": {
-      "value": "Small-group reformer pilates classes and memberships (boutique fitness studio)",
-      "at": "2026-12-18T04:43:56.595Z"
+    "contact": {
+      "value": "Noor, manager, 056 000 0000",
+      "at": "2026-12-18T05:17:43.988Z"
     },
     "goal": {
       "value": "Trial-class bookings first",
-      "at": "2026-12-18T04:43:56.595Z"
-    },
-    "audience": {
-      "value": "Women 25 to 45 in Dubai Marina and JLT, Dubai; active on Instagram and TikTok (Facebook page exists but is unused)",
-      "at": "2026-12-18T04:43:56.595Z"
+      "at": "2026-12-18T05:17:43.988Z"
     },
     "whyUs": {
-      "value": "Classes capped at six people, coaches learn members' names, calm space. Competitors: the two big gym chains (not named)",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "Classes max six people, coaches learn your name, calm space; positioned against big gym chains (no named competitors)",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "audience": {
+      "value": "Women aged 25 to 45 in Dubai only, mainly Dubai Marina and JLT; active on Instagram and TikTok. Facebook page exists but is not monitored.",
+      "at": "2026-12-18T05:17:43.988Z"
     },
     "feel": {
-      "value": "Warm, helpful and community-minded",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "warm, helpful and community-minded",
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "channels": {
-      "value": "Instagram and TikTok (Facebook page unused); handles to follow from client",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "Instagram and TikTok; Noor sends handles by 15 January 2027.",
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "cadence": {
-      "value": "4 posts a week (reels and carousels) plus daily stories",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "Four posts a week, mixing reels and carousels, plus daily stories",
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "language": {
       "value": "English only",
-      "at": "2026-12-18T04:43:56.595Z"
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "community": {
       "value": "Client's reception team answers comments and DMs, 8 am to 8 pm",
-      "at": "2026-12-18T04:43:56.595Z"
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "access": {
-      "value": "Noor holds admin logins for each account and can add us as a partner; no passwords shared",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "Noor holds admin logins for Instagram and TikTok; she sends the handles and adds us as partner on both accounts by 15 January 2027. No passwords shared.",
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "approvals": {
-      "value": "Noor approves posts herself, usually within a day",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "Noor approves posts herself, usually within a day.",
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "launch": {
-      "value": "1 February (first posts live)",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "1 February 2027, confirmed by the client.",
+      "at": "2026-12-18T05:23:49.571Z"
     },
     "licence": {
-      "value": "None needed; no licence number shown on posts",
-      "at": "2026-12-18T04:43:56.595Z"
+      "value": "No licence number needed on posts.",
+      "at": "2026-12-18T05:23:49.571Z"
     }
   },
   "benchmarks": [
     {
-      "url": "https://example.studio.one/",
+      "handle": "@example.studio.one",
+      "platform": "instagram",
       "like": "Calm, premium feel; feels real"
     },
     {
-      "url": "https://example.studio.two/",
-      "like": "Warm, shows real members; feels real"
+      "handle": "@example.studio.two",
+      "platform": "instagram",
+      "like": "Warm, real members; feels real"
     }
   ],
   "assetsMissing": {
@@ -87,60 +85,58 @@
   },
   "deliverables": {
     "list": [
-      "Organic social management for Instagram and TikTok (Facebook page not included).",
-      "Four posts a week (reels and carousels) plus daily stories, in English only.",
-      "Written captions for every post, built from your logo, brand colours and class photos and videos.",
-      "Your approval of every post before it goes live (you approve, usually within a day).",
-      "Partner access set up by you as admin. We never take or store passwords.",
-      "Comments and DMs answered by your reception team, 8 am to 8 pm (not by us).",
-      "No licence or permit number shown on posts, as none is needed.",
-      "First posts live on 1 February, once terms are accepted and the plan is approved."
+      "Four posts a week on Instagram and TikTok, mixing reels and carousels",
+      "Daily stories on Instagram",
+      "All written captions, in English only",
+      "Branded with your logo and colours, using your own phone photos and videos",
+      "Every post sent to you for approval before it goes live",
+      "First posts live on 1 February 2027",
+      "Handles and partner access: you send the handles and add us as a partner on both accounts by 15 January 2027. We never take passwords.",
+      "Your reception team answers comments and DMs, 8 am to 8 pm",
+      "No licence number shown on posts"
     ],
-    "sha256": "819901091b70d13478126d5fd2902ea3b5ca0627855b50ba264683546f3b7871",
-    "confirmedSha256": "819901091b70d13478126d5fd2902ea3b5ca0627855b50ba264683546f3b7871",
-    "confirmedAt": "2026-12-18T04:43:56.595Z"
+    "sha256": "f3aa674306e32c5ea5aa9f8ad3b1972d440796050a832f6a66205a4b95a81c05",
+    "confirmedSha256": "f3aa674306e32c5ea5aa9f8ad3b1972d440796050a832f6a66205a4b95a81c05",
+    "confirmedAt": "2026-12-18T05:23:49.571Z"
   },
   "brief": {
-    "Service": "Organic social. Discovery complete, awaiting client's confirming word.",
-    "Client": "Noor, 056 000 0000.",
-    "Business": "Small-group reformer pilates classes and memberships (boutique studio) for women 25 to 45 in Dubai Marina and JLT, Dubai.",
+    "Business": "Pulse Studio, boutique pilates studio in Dubai Marina. Contact: Noor (manager), 056 000 0000.",
+    "Offer and buyer": "Small-group reformer pilates classes and memberships for women aged 25 to 45 living and working in the Marina and JLT.",
     "Goal": "Trial-class bookings first.",
-    "Audience and platforms": "Instagram and TikTok. Facebook page exists but is unused. Handles to be sent by Noor.",
-    "Why us": "Classes capped at six, coaches learn names, calm space. Competitors: two big gym chains (not named).",
-    "References": "@example.studio.one (calm, premium, real); @example.studio.two (warm, real members).",
-    "Assets": "Client has logo, brand colours, phone photos and videos. Lacks captions; we write them.",
-    "Still to ask": "Licence or permit numbers for posts. Handles: Noor to send (Noor checks, before access is set up).",
-    "Feel": "Warm, helpful and community-minded.",
-    "Cadence": "4 posts a week (reels and carousels) plus daily stories.",
+    "Why us": "Classes of six at most, coaches learn your name, calm space; versus big gym chains. No named competitors.",
+    "Audience": "Dubai only, mainly Marina and JLT. Instagram and TikTok. Facebook page is unmonitored and out of scope.",
+    "Taste": "References: @example.studio.one (Instagram; calm, premium, real), @example.studio.two (Instagram; warm, real members). Feel: warm, helpful and community-minded.",
+    "Assets": "Client has logo, brand colours, phone photos and videos of classes. No written captions: we write them.",
+    "Channels": "Instagram and TikTok. Noor sends handles by 15 January 2027.",
+    "Cadence": "Four posts a week, reels and carousels, plus daily stories.",
     "Language": "English only.",
-    "Community": "Client's reception team, 8 am to 8 pm.",
-    "Access": "Noor holds admin logins and will add us as partner. No passwords taken or stored.",
-    "Approvals": "Noor approves each post, usually within a day.",
-    "Launch": "First posts live 1 February, only after terms accepted and plan approved.",
-    "Platforms": "Instagram and TikTok. Facebook page unused, not included. Handles: Noor to send and check before access is set up.",
-    "Cadence and language": "4 posts a week (reels, carousels) plus daily stories; English only.",
-    "Access and approvals": "Noor holds admin and adds us as partner; no passwords. Noor approves each post, usually within a day.",
-    "Licence": "None needed; no number shown on posts."
+    "Community": "Client's reception team answers comments and DMs, 8 am to 8 pm.",
+    "Access": "Noor holds admin logins and adds us as a partner on both accounts by 15 January 2027 (checked by us on that date). No passwords taken.",
+    "Approvals": "Noor approves posts herself, usually within a day.",
+    "Launch": "First posts live 1 February 2027, confirmed by the client.",
+    "Licence": "No licence number shown on posts."
   },
   "uploads": [],
+  "sectorWords": "boutique pilates studio in Dubai Marina selling small-group reformer pilates classes and memberships",
+  "sector": "fitness-wellness",
   "websiteStudy": null,
   "review": {
     "enough": true,
     "gaps": [],
     "later": [
-      "The brief contradicts itself on licences. \"Still to ask\" lists licence or permit numbers, but \"Licence\" says none are needed. Settle this one way and name who confirms it.",
-      "Noor still has to send the account handles. The brief says she checks them before access is set up, but it gives no date.",
-      "Confirm the 1 February launch year, since today is 18 December 2026.",
-      "Say whether the phone photos and videos are enough in quantity and quality for four posts a week.",
-      "The two competitor gym chains are not named. Naming them would help with positioning."
+      "Handles are not yet known. Noor sends them by 15 January 2027, and the brief says we check on that date.",
+      "No named brand colours or hex values. Ask for the logo and colour files at onboarding.",
+      "Volume and quality of the client's phone photos and videos are unconfirmed. Review them once received.",
+      "Facebook is out of scope. This is stated and not a blocker.",
+      "TikTok handle and partner-access steps may differ from Instagram. Confirm the steps in the access instructions."
     ],
     "by": "account-manager",
-    "briefVersion": 8,
+    "briefVersion": 10,
     "scenario": "new",
-    "at": "2026-12-18T04:43:56.595Z"
+    "at": "2026-12-18T05:23:49.571Z"
   },
   "transcript": {
-    "turns": 16,
-    "sha256": "9bc59a45010762106ec7864e3c74617de4402e43e3df53ae8bc3980608120baf"
+    "turns": 20,
+    "sha256": "b918b3f579b55c674cc5f189ab76f3cd94ecf1856d2f3eb33d484fd306e56d5f"
   }
 }

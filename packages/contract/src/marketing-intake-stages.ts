@@ -31,7 +31,7 @@ export const MARKETING_INTAKE_RECORDS = ["benchmarks", "assets",
 export const MARKETING_INTAKE_ASSET_KINDS = ["copy", "photos", "logo"] as const;
 
 /** Per service: the answers the order cannot move without (`required`,
- * `sector` among them: LEDGER 4ph, 4pi), and the ones that are asked
+ * the sector is a separate record, LEDGER 4ph, 4pi), and the ones asked
  * but may stay empty. `site`: the answer sets the scenario and runs the
  * survey. `brandSource`: the logo, colours and fonts are recorded. */
 export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
@@ -40,65 +40,65 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
 }> = {
   "conversion": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "pages", "numbers", "language", "tools",
               "editor", "launch", "licence"],
     optional: ["traffic"] },
   "email-and-messaging": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "list", "flows", "language",
               "platform", "domain", "launch", "licence"],
     optional: [] },
   "logo-identity": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "names", "usages", "language", "approver",
               "files", "launch", "licence"],
     optional: ["avoid"] },
   "organic-social": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "audience",
+    required: ["contact", "offer", "goal", "audience",
               "whyUs", "feel", "channels", "cadence", "language",
               "community", "access", "approvals", "launch",
               "licence"],
     optional: [] },
   "paid-search": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "services", "campaigns", "budget", "areas",
               "landing", "tracking", "launch", "licence"],
     optional: [] },
   "paid-social": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "budget", "audience",
               "language", "destination", "access", "launch",
               "licence"],
     optional: [] },
   "paid": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "channels", "budget", "audience",
               "language", "tracking", "access", "launch",
               "licence"],
     optional: [] },
   "search-keywords": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "services", "areas", "language", "site",
               "launch", "spellings"],
     optional: ["tools"] },
   "search-optimisation": {
     site: false, brandSource: false,
-    required: ["contact", "offer", "sector", "goal", "whyUs",
+    required: ["contact", "offer", "goal", "whyUs",
               "feel", "site", "priorities", "locations",
               "language", "access", "developer", "launch",
               "licence"],
     optional: [] },
   "website": {
     site: true, brandSource: true,
-    required: ["contact", "site", "offer", "sector", "action",
+    required: ["contact", "site", "offer", "action",
               "whyUs", "feel", "pages", "tools", "language",
               "domain", "launch", "enquiries", "licence"],
     optional: ["traffic", "maintainer"] },
@@ -144,9 +144,20 @@ export const MarketingIntakeSet = z.strictObject({
 });
 export type MarketingIntakeSet = z.infer<typeof MarketingIntakeSet>;
 
-/** A reference site the client named, and what they like about it. */
-export const MarketingBenchmark = z.strictObject({
-  url: marketingData(400), like: marketingData(300) });
+/** The platforms a client may give an account handle on. */
+export const MARKETING_HANDLE_PLATFORMS = ["instagram", "tiktok",
+  "facebook", "x", "youtube", "linkedin", "snapchat", "pinterest",
+  "threads"] as const;
+
+/** A reference the client named, and what they like about it: a web
+ * address the client typed, or an account handle on a platform. A
+ * handle stays a handle and is never turned into a web address. */
+export const MarketingBenchmark = z.union([
+  z.strictObject({ url: marketingData(400), like: marketingData(300) }),
+  z.strictObject({ handle: z.string().regex(/^@[\w.]{1,60}$/),
+    platform: z.enum(MARKETING_HANDLE_PLATFORMS),
+    like: marketingData(300) }),
+]);
 export type MarketingBenchmark = z.infer<typeof MarketingBenchmark>;
 
 /** Which assets the client does not have (LEDGER 4pj): the build then

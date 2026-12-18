@@ -87,16 +87,16 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   beforeConfirm = false): string[] {
   const out: string[] = [];
   const missing = marketingChatMissing(st);
-  if (missing.includes("sector")) out.push("the client's sector is not "
-    + "recorded: ask the open question, never a list, and write what "
-    + "they say (sector)");
-  const others = missing.filter((f) => f !== "sector");
-  if (others.length > 0) out.push(`required answers not given: ${
-    others.join(", ")}`);
+  if (missing.length > 0) out.push(`required answers not given: ${
+    missing.join(", ")}`);
   const need = MARKETING_INTAKE_FIELDS[st.service];
   if (need.site && marketingChatScenario(st) === "upgrade"
     && st.study === null) {
     out.push("an upgrade needs the survey of the client's site");
+  }
+  if (st.sector === undefined || st.sectorWords === undefined) {
+    out.push("the client's business sector is not recorded (asked "
+      + "first, in the client's own words)");
   }
   const g = guardrailProblems(st);
   out.push(...(beforeConfirm && st.deliverables !== undefined

@@ -818,6 +818,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
+      "tools/order-sector.test.mjs",
       "tools/reference-index.test.mjs",
       "tools/visual-floor.test.mjs"
     ],
@@ -857,15 +858,24 @@
   {
     "id": "4ou",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "partial",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4ou a missing section is refused, whichever it is",
+      "test: 4ou none needs code to confirm it"
+    ],
     "why": "owner: a full breakdown of every video (4ou)"
   },
   {
     "id": "4ov",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/video-floor.test.mjs",
+      "test: 4ov, 4ow with no note a film is not seen and blocks a pass",
+      "test: 4ov, 4ow a note below the floor is not evidence",
+      "apps/web/tests/visual-evidence.test.ts"
+    ],
     "why": "owner: the Astra film is a video quality reference (4ov)"
   },
   {
@@ -878,22 +888,36 @@
   {
     "id": "4ox",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "partial",
+    "evidence": [
+      "tools/video-paths.test.mjs",
+      "tools/motion-notes.test.mjs",
+      "packages/viewer-av/tests/notes.test.ts"
+    ],
     "why": "owner: no video frames sent to Claude (4ox)"
   },
   {
     "id": "4oy",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4oy sheet A needs each of its parts, hex colours included",
+      "test: 4oy the music bed must say measured or estimated",
+      "test: 4oy the template is one file, read by the prompt and judge text"
+    ],
     "why": "owner: motion notes and video briefs use the 7-part sheet"
   },
   {
     "id": "4oz",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4oz a note names its archetype, and each stretch is covered",
+      "test: 4oz sheet B needs each of its parts, and none seen is ok",
+      "test: 4oz a mixed film gets both sheets, split by time range"
+    ],
     "why": "owner: a live-action sheet beside the motion one (4oz)"
   },
   {
@@ -934,29 +958,45 @@
   {
     "id": "4pf",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/sector-notes.test.mjs",
+      "test: 4pf the sector's films with no note are described once each",
+      "test: 4pf a run over the whole clone, or a folder, is refused",
+      "test: 4pf a reference outside the order's sector is refused"
+    ],
     "why": "owner: reference films described per order sector, not in bulk"
   },
   {
     "id": "4pg",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/reference-index.test.mjs",
+      "tools/judge-standards.test.mjs",
+      "tools/order-sector.test.mjs"
+    ],
     "why": "owner: no general sector; every reference in a named sector"
   },
   {
     "id": "4ph",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/order-sector.test.mjs",
+      "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts",
+      "packages/contract/tests/marketing-art-client-brief.test.ts"
+    ],
     "why": "owner: intake asks the sector first; order requires it"
   },
   {
     "id": "4pi",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/order-sector.test.mjs",
+      "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts"
+    ],
     "why": "owner: open sector question; new sector added, never refused"
   },
   {
@@ -969,5 +1009,30 @@
       "test: intake-fields-parity: set and contract agree (marketing)",
       "packages/runner/tests/intake-stages.test.ts"
     ]
+  },
+  {
+    "id": "4pk",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/note-overlap.test.mjs",
+      "test: 4pk a spec written from scratch passes against every note",
+      "test: 4pk a lightly edited copy of a note timeline is refused"
+    ],
+    "why": "owner: video notes guide thinking; specs never copy them"
+  },
+  {
+    "id": "4pl",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: lead answers mubinflow.ae intake as the client"
+  },
+  {
+    "id": "4pm",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: mubinflow.ae run uncapped; no walkthrough films"
   }
 ]

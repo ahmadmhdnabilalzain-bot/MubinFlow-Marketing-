@@ -42,7 +42,7 @@ test('every service has a question set of five stages', () => {
     assert.ok(set, `no question set for ${id}`);
     assert.equal(set.stages.length, 5, id);
     assert.equal(set.guardrails.directions.length, 3, id);
-    assert.ok(requiredFields(set).includes('sector'), `${id}: sector`);
+    assert.ok(!requiredFields(set).includes('sector'), `${id}: sector`);
   }
   assert.equal(intakeSet('no-such-service'), null);
 });
@@ -54,9 +54,17 @@ test('a signed intake of each service stands, and one sample '
     for (const f of requiredFields(intakeSet(id))) {
       const s = signedFor(id);
       delete s.floor[f];
-      assert.match(problems(s), f === 'sector' ? /sector is not set/
-        : new RegExp(`answer not given: ${f}`), `${id} ${f}`);
+      assert.match(problems(s), new RegExp(`answer not given: ${f}`),
+        `${id} ${f}`);
     }
+  }
+});
+
+test('the sector comes from the intake\'s own record, not the set', () => {
+  for (const id of services) {
+    const s = signedFor(id);
+    delete s.sector;
+    assert.match(problems(s), /sector/, id);
   }
 });
 
@@ -114,6 +122,30 @@ test('the client\'s benchmarks are kept with the order', () => {
   assert.deepEqual(f.assetsMissing, { copy: true, photos: false,
     logo: false });
   assert.deepEqual(intakeFields(undefined).benchmarks, []);
+});
+
+test('a handle stays a handle: no page, no made-up address', () => {
+  const s = signedFor('organic-social', { benchmarks: [
+    { handle: '@pulse.studio', platform: 'instagram', like: 'real' },
+    { url: 'https://a.example/', like: 'calm' }] });
+  assert.deepEqual(signedIntakeProblems(s), []);
+  const recs = benchmarkRecords(s);
+  assert.equal(recs[0].url, undefined);
+  assert.equal(recs[0].handle, '@pulse.studio');
+  assert.equal(recs[0].dir, null);
+  const clone = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'), 'refs-'));
+  const seen = [];
+  const r = captureBenchmarks(recs, { refDir: clone,
+    run: (a) => { seen.push(a); return 0; } });
+  assert.equal(seen.length, 1);
+  assert.equal(r.results[0].kept, 'handle');
+  assert.equal(r.ok, true);
+  const bad = (b) => problems(signedFor('website', { benchmarks: [b] }));
+  assert.match(bad({ handle: '@x', like: 'y' }), /a reference is a web/);
+  assert.match(bad({ handle: '@x', url: 'https://x.example/',
+    platform: 'instagram', like: 'y' }), /a reference is a web/);
+  assert.match(bad({ handle: 'x', platform: 'instagram', like: 'y' }),
+    /a reference is a web/);
 });
 
 test('captures go into the private references clone, never here', () => {

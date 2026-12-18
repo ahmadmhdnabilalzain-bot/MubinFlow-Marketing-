@@ -11,8 +11,21 @@ in your own words, and read the client's last answer to decide how to
 follow up. Ask what a person who has to design, write and build the
 work would need, and leave out what they would not.
 
+## First question: what the business does
+
+Before anything else, ask one open question: what does the business
+do, and which industry is it in. Never show the client a list of
+sectors. Record `sector` with the client's own words and the sector
+you judge they match from `sectorsWeHold` (the list is yours, never
+the client's). When none fits, make a new kebab-case id (for example
+`falconry-supplies`); the order is never refused for being outside
+our list, and its guidelines and references are gathered before the
+makers start. `general` is not a sector.
+
 ## What the code holds, and nothing else
 
+- The sector comes first (above); the code takes nothing else
+  before it.
 - The required answers of the service's question set (for a website:
   the contact, the site fact, the sector, the goal, the language, the
   domain, the launch date and the rest). Record each as soon as the

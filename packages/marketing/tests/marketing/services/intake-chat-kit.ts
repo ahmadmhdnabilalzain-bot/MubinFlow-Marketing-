@@ -16,15 +16,29 @@ export const SITE = `${ORIGIN}/`;
 export type Script = (i: MarketingIntakeAgentInput) =>
   MarketingIntakeAgentTurn;
 
+/** What the agent records first (LEDGER 4ph, 4pi): the client's words
+ * and the sector it resolved them to. The scripts add it to the first
+ * turn that does not carry one, as the real agent does. */
+export const SECTOR = { words: "A home bakery selling custom cakes.",
+  id: "food-drink" };
+
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {
+  return scriptedWith(true, ...steps);
+}
+
+/** As `scripted`; with `first` false the scripts are given as they are. */
+export function scriptedWith(first: boolean, ...steps: Script[]) {
   const seen: MarketingIntakeAgentInput[] = [];
   let n = 0;
   const agent: MarketingIntakeAgent = async (i) => {
     seen.push(i);
     const s = steps[Math.min(n++, steps.length - 1)];
     if (!s) throw new Error("no script");
-    return s(i);
+    const t = s(i);
+    const spoke = i.state.turns.some((x) => x.from === "client");
+    return first && spoke && i.state.sector === undefined
+      && t.sector === undefined ? { ...t, sector: SECTOR } : t;
   };
   return { agent, seen };
 }
@@ -51,12 +65,18 @@ export async function chatRig(steps: Script[],
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
-  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
     reviewer: rv.reviewer,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
+  /** The client always names its favourite page, so the references the
+   * scripts record are ones the client typed (LEDGER 4pj). */
+  const chat = { ...base,
+    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
   return { r, chat, seen: s.seen, reviews: rv.seen };
 }
+
+export const LIKES = "I like example.com/cakes.";
 
 /** The answers of a client with no site: the three first, then the
  * rest of the website set's required questions (LEDGER 4pj). */
@@ -64,7 +84,6 @@ export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "language", value: "English and Arabic" },
   { field: "site", value: "none" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
-  { field: "sector", value: "a home bakery, food and drink" },
   { field: "action", value: "Order a cake on WhatsApp" },
   { field: "whyUs", value: "Fresh, made to order, same-day delivery" },
   { field: "feel", value: "warm, trustworthy and approachable" },

@@ -10,7 +10,7 @@ const said = (winner: string) => answer(JSON.stringify(
   { winner, reason: "cleaner light" }));
 
 describe("asking which of two pieces is better", () => {
-  it("sends both sides as frames, labelled, with no names", async () => {
+  it("sends each film as its note, no frames, labelled, no names", async () => {
     const ask = scripted(said("B"));
     const r = await askCompare(side("a"), side("b"), "the look", { ask });
     expect(r).toMatchObject({ ok: true, winner: "B",
@@ -19,11 +19,12 @@ describe("asking which of two pieces is better", () => {
     const q = ask.seen[0]!;
     const texts = q.parts.filter((p) => p.type === "text")
       .map((p) => (p as { text: string }).text);
-    expect(texts.some((t) => /^A still: frame 1 of 1$/.test(t))).toBe(true);
-    expect(texts.some((t) => /^B film: frame 2 of \d+ at /.test(t)))
+    expect(texts.some((t) => /^A film: a film, given as notes/.test(t)))
       .toBe(true);
-    expect(q.parts.every((p) => p.type === "text"
-      || p.mime_type === "image/jpeg")).toBe(true);
+    expect(texts.some((t) => /^B film: a film, given as notes/.test(t)))
+      .toBe(true);
+    // 4ox: a side with a film has no still (they were cut from it)
+    expect(q.parts.some((p) => p.type === "image")).toBe(false);
     expect(q.prompt).toContain("the look");
     expect(q.prompt).toContain("JSON Schema");
     expect(JSON.stringify(q)).not.toContain("client");

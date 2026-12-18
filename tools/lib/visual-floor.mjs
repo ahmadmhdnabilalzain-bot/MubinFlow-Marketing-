@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { idsFor } from './reference-index.mjs';
 import { verdictCounts } from './verdict-void.mjs';
+import { videoEvidence } from './video-floor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -101,8 +102,9 @@ function ownerAspects(evidence,
 export function evidenceNow(env = process.env) {
   const f = env.MF_VISUAL_EVIDENCE
     ?? path.join(root, 'org/visual-evidence.json');
-  return fs.existsSync(f) ? ownerAspects(evidenceOf(JSON.parse(
-    fs.readFileSync(f, 'utf8')))) : {};
+  if (!fs.existsSync(f)) return {};
+  return { ...videoEvidence(floor, aspectsOf, root), ...ownerAspects(
+    evidenceOf(JSON.parse(fs.readFileSync(f, 'utf8')))) };
 }
 
 /** A picture's version: what its bytes are, so a swapped file has no

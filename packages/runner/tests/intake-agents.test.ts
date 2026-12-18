@@ -25,6 +25,7 @@ function session(steps: (r: SessionRequest) => Promise<void>,
 const state = { turns: [], floor: {}, brief: {}, uploads: [],
   scenario: null, service: "website", benchmarks: [] } as never;
 const input = { state, floorMissing: ["contact"], open: ["no brief"],
+  sectors: ["health"],
   siteFacts: [] };
 
 describe("the intake agent over the runner", () => {

@@ -168,9 +168,10 @@ if (confirmed) {
 } else out.push(`not confirmed: ${stopped || "turn limit"}`);
 if (signed) {
   const want = profile.expect;
-  out.push(`sector: ${signed.floor.sector?.value}`,
+  out.push(`sector: ${signed.sector} (${signed.sectorWords})`,
     `reference sites kept: ${signed.benchmarks.length} `
-    + `(${signed.benchmarks.map((b: any) => b.url).join(", ")})`,
+    + `(${signed.benchmarks.map((b: any) => b.url ?? `${b.handle} on ${
+      b.platform}`).join(", ")})`,
     `style direction picked: ${signed.directionPicked ?? "none"}`,
     `assetsMissing: ${JSON.stringify(signed.assetsMissing)}`,
     `deliverables confirmed: ${JSON.stringify(signed.deliverables.list)}`,

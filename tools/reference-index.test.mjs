@@ -12,8 +12,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import {
-  GENERAL, SECTORS, blankListNow, blankProblems, idsOfKind,
+  NOT_A_SECTOR, SECTORS, blankListNow, blankProblems, idsOfKind,
   referencesFor, sectorNote, sectorProblems,
+  filmIds,
 } from './lib/reference-index.mjs';
 import { referencesOf, visualShownProblems } from './lib/visual-floor.mjs';
 import { parseArgs } from './floor-all.mjs';
@@ -32,12 +33,17 @@ const copy = () => structuredClone(raw);
 test('every evidence entry has known sectors', () => {
   assert.equal(SECTORS.length, 22);
   assert.deepEqual(sectorProblems(raw), []);
-  for (const e of raw.entries) assert.ok(e.sectors.length > 0, e.id);
+  for (const e of raw.entries) {
+    assert.ok(e.sectors.length > 0, e.id);
+    assert.ok(!e.sectors.includes('general'), e.id);
+  }
 });
 
 test('every reference of the floor list has an entry to carry one', () => {
   for (const k of KINDS) {
-    for (const id of idsOfKind(k)) assert.ok(byId.has(id), `${k} ${id}`);
+    for (const id of idsOfKind(k).filter((x) => !filmIds.has(x))) {
+      assert.ok(byId.has(id), `${k} ${id}`);
+    }
   }
 });
 
@@ -57,17 +63,26 @@ test('fault: an unknown sector fails', () => {
   assert.match(sectorProblems(r)[0], /a sector twice/);
 });
 
-test('by sector: only that sector and general, in list order', () => {
+test('fault: a general label fails', () => {
+  const r = copy();
+  r.entries[2].sectors = ['general'];
+  assert.match(sectorProblems(r)[0], /general is not a sector/);
+  assert.deepEqual(c.marketingSectorProblems(r), sectorProblems(r));
+  assert.throws(() => referencesFor({ kind: 'page', sector: 'general' },
+    raw), /general is not a sector/);
+  assert.equal(NOT_A_SECTOR, 'general');
+});
+
+test('by sector: only that sector, in list order', () => {
   for (const kind of KINDS) {
     const all = referencesFor({ kind }, raw);
-    for (const sector of [...SECTORS, GENERAL]) {
+    for (const sector of SECTORS) {
       const r = referencesFor({ kind, sector }, raw);
       for (const e of r.entries) {
-        assert.ok(e.sectors.includes(sector) || e.sectors.includes(GENERAL),
-          `${kind} ${sector} ${e.id}`);
+        assert.ok(e.sectors.includes(sector), `${kind} ${sector} ${e.id}`);
       }
       const want = all.ids.filter((id) => byId.get(id).sectors
-        .some((s) => s === sector || s === GENERAL));
+        .includes(sector));
       assert.deepEqual(r.ids, want, `${kind} ${sector}`);
       assert.equal(r.sectorKnown, true);
     }
@@ -78,8 +93,7 @@ test('fault: a lookup that ignores the sector is caught', () => {
   const r = referencesFor({ kind: 'page', sector: 'health' }, raw);
   assert.ok(r.ids.length > 0);
   assert.ok(r.ids.length < referencesFor({ kind: 'page' }, raw).ids.length);
-  assert.ok(r.ids.every((id) => byId.get(id).sectors.some((s) =>
-    s === 'health' || s === GENERAL)));
+  assert.ok(r.ids.every((id) => byId.get(id).sectors.includes('health')));
   assert.ok(!r.ids.includes('stripe.com'));
 });
 
@@ -121,11 +135,11 @@ test('an aspect returns the pictures of that aspect only', () => {
 test('a sector with no entry of the kind is empty, not everything', () => {
   const r = referencesFor({ kind: 'page', sector: 'automotive' }, raw);
   assert.equal(r.sectorKnown, true);
-  assert.ok(r.ids.every((id) => byId.get(id).sectors.includes(GENERAL)));
+  assert.deepEqual(r.ids, []);
 });
 
 const combos = () => KINDS.flatMap((kind) => [undefined, 'health',
-  'food-drink', GENERAL].flatMap((sector) => [undefined,
+  'food-drink'].flatMap((sector) => [undefined,
   ...(floor.aspects[kind] ?? [])].map((aspect) => ({ kind, sector,
   aspect }))));
 const strip = (q) => Object.fromEntries(Object.entries(q).filter(
@@ -153,7 +167,7 @@ test('twins agree on every kind, sector and aspect', () => {
 
 test('referencesOf and its twin agree, with and without a sector', () => {
   for (const kind of KINDS) {
-    for (const sector of [undefined, 'health', 'events', GENERAL]) {
+    for (const sector of [undefined, 'health', 'events']) {
       assert.deepEqual(referencesOf(kind, sector, raw),
         c.marketingReferencesOf(kind, sector, raw).map((r) => r.id),
         `${kind} ${sector}`);
@@ -192,7 +206,23 @@ test('the shown rule follows the sector, and fails closed', () => {
 });
 
 test('no evidence aspect points at a picture marked blank', () => {
-  assert.deepEqual(blankProblems(raw, blankListNow()), []);
+  const blank = blankListNow();
+  assert.ok(blank.length > 200, 'the merged list is read');
+  assert.ok(blank.includes('lab/w-hx-d/shots/shaders/azure-lilac-vortex/'
+    + 'phone.png'));
+  assert.deepEqual(blankProblems(raw, blank), []);
+});
+
+test('fault: a blank-list line of the merged format is read', () => {
+  const f = path.join(dir, 'still.md');
+  fs.writeFileSync(f, '- d2 cursors/aero-arrow desktop blank: x\n');
+  assert.deepEqual(blankListNow({ MF_BLANK_LIST: f }),
+    ['lab/w-hx-d2/shots/cursors/aero-arrow/desktop.png']);
+  const r = copy();
+  r.entries[0].pictures.push('lab/w-hx-d2/shots/cursors/aero-arrow/'
+    + 'desktop.png');
+  assert.equal(blankProblems(r, blankListNow({ MF_BLANK_LIST: f })).length,
+    1);
 });
 
 test('fault: an aspect that points at a blank picture fails', () => {

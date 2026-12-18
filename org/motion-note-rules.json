@@ -1,0 +1,15 @@
+{
+ "note": [
+  "The rules of a motion note (LEDGER 4os, 4ou), read by",
+  "tools/lib/motion-notes.mjs and by packages/viewer-av/src/notes.ts."
+ ],
+ "minWords": 300,
+ "wordsPerBlock": 150,
+ "blockSeconds": 10,
+ "freeSeconds": 20,
+ "maxGapSeconds": 2,
+ "sections": ["hook", "shots", "captions", "transitions", "effects",
+  "sfx", "music", "voiceover", "colour", "typography", "pacing",
+  "branding", "cta", "endingLoop"],
+ "soundSections": ["sfx", "music", "voiceover"]
+}

@@ -61,9 +61,11 @@ const Turn = z.object({
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
     .optional(),
+  sector: z.object({ words: z.string(), id: z.string() }).optional(),
   brandSource: z.unknown().optional(), noLogo: z.boolean().optional(),
-  benchmarks: z.array(z.object({ url: z.string(), like: z.string() }))
-    .optional(),
+  benchmarks: z.array(z.object({ url: z.string().optional(),
+    handle: z.string().optional(), platform: z.string().optional(),
+    like: z.string() })).optional(),
   directionPick: z.string().optional(),
   assets: z.object({ copy: z.boolean(), photos: z.boolean(),
     logo: z.boolean() }).optional(),
@@ -81,6 +83,11 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
     say: str, ...stagedReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
+    sector: { type: "object", required: ["words", "id"], description:
+      "Set from the client's first answer about what the business does: "
+      + "`words` is the client's own words, `id` the sector they match "
+      + "from `sectorsWeHold`, or a new kebab-case id when none fits "
+      + "(never \"general\").", properties: { words: str, id: str } },
     brandSource: { description: "Once known: {kind:\"existing\", "
       + "logo:{file,from}, colours:[{hex,from}], fonts:[{name,from}], "
       + "tone:[{note,from}], confirmedByClient:true} (`from` is "
@@ -187,6 +194,9 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
       scenario: s.scenario, questionSet: stagedSetData(s),
+      sectorsWeHold: i.sectors,
+      sectorRecorded: s.sector === undefined ? null : { words:
+        s.sectorWords, id: s.sector, isNew: s.sectorNew === true },
       answersGiven: Object.fromEntries(Object.entries(
         s.floor).map(([k, v]) => [k, v.value])),
       benchmarks: s.benchmarks, directionPicked: s.directionPicked,

@@ -36,7 +36,8 @@ describe("the agent of a service", () => {
         limits: LIMITS, session: spy(seen, "reply", { say: "Hi" }) },
       newStats());
       await agent({ state: st("organic-social", { contact: { value: "x",
-        at } }), floorMissing: ["offer"], open: ["x"], siteFacts: [] });
+        at } }), floorMissing: ["offer"], open: ["x"], sectors: [],
+        siteFacts: [] });
       const r = seen[0]!;
       const reply = r.tools.find((t) => t.name === "reply")!;
       const props = reply.inputSchema["properties"] as Record<string,
@@ -51,6 +52,20 @@ describe("the agent of a service", () => {
       expect(r.first).toMatch(/"answered": true/);
       expect(r.system).toMatch(/stage order/);
       expect(r.system).not.toMatch(/ordered a website/);
+    });
+});
+
+describe("a handle in the reply", () => {
+  it("is taken as a handle with its platform, not as an address",
+    async () => {
+      const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+        limits: LIMITS, session: spy([], "reply", { say: "Noted",
+          benchmarks: [{ handle: "@a.b", platform: "instagram",
+            like: "calm" }] }) }, newStats());
+      const t = await agent({ state: st("organic-social"),
+        floorMissing: [], open: [], siteFacts: [], sectors: [] });
+      expect(t.benchmarks).toEqual([{ handle: "@a.b",
+        platform: "instagram", like: "calm" }]);
     });
 });
 

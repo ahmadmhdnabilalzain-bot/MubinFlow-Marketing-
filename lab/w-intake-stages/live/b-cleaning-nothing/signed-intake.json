@@ -6,131 +6,131 @@
   "order": "o-live-1",
   "version": 2,
   "signedBy": "client-onboarding",
-  "signedAt": "2026-12-18T04:43:56.567Z",
-  "clientConfirmedAt": "2026-12-18T04:43:56.567Z",
+  "signedAt": "2026-12-18T05:17:43.987Z",
+  "clientConfirmedAt": "2026-12-18T05:17:43.987Z",
   "floor": {
+    "offer": {
+      "value": "Weekly and one-off home cleaning for busy families and landlords with flats to turn over (Clear Home Cleaning, Sharjah and Dubai).",
+      "at": "2026-12-18T05:17:43.987Z"
+    },
     "contact": {
       "value": "Omar, 055 000 0000",
-      "at": "2026-12-18T04:43:56.567Z"
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "site": {
       "value": "none",
-      "at": "2026-12-18T04:43:56.567Z"
-    },
-    "offer": {
-      "value": "Weekly and one-off home cleaning for busy families and landlords with flats to turn over",
-      "at": "2026-12-18T04:43:56.567Z"
-    },
-    "sector": {
-      "value": "Home cleaning, weekly and one-off, for busy families and landlords turning over flats",
-      "at": "2026-12-18T04:43:56.567Z"
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "action": {
       "value": "Request a quote on WhatsApp",
-      "at": "2026-12-18T04:43:56.567Z"
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "whyUs": {
-      "value": "Fixed prices, the same two cleaners each week, replies in minutes (unlike the big cleaning apps)",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "Fixed prices, the same two cleaners every week, and replies within minutes, unlike the big cleaning apps",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "feel": {
-      "value": "warm, trustworthy and approachable",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "warm, trustworthy and approachable; clean",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "pages": {
-      "value": "One landing page",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "Single landing page",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "tools": {
       "value": "WhatsApp only",
-      "at": "2026-12-18T04:43:56.567Z"
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "language": {
       "value": "English and Arabic (Modern Standard Arabic)",
-      "at": "2026-12-18T04:43:56.567Z"
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "domain": {
-      "value": "No domain yet; client unsure how domains work, explained; to be registered in the client's own name, no passwords shared",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "No domain yet; client new to domains and was given a plain explanation. To be registered in the client's own name; client holds the login; no passwords shared with us.",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "launch": {
-      "value": "About three weeks from 18 December 2026 (around 8 January 2027)",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "About three weeks from 18 December 2026 (around 8 January 2027), to be confirmed against the signed plan.",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "enquiries": {
-      "value": "Client's WhatsApp 055 000 0000; Omar answers himself",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "WhatsApp 055 000 0000; Omar answers himself.",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "licence": {
-      "value": "Trade licence; client will send the number; no other permits. Footer shows only what is given.",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "UAE trade licence to show in footer; client will send the number; no TRN. Only what the client gives is shown.",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "traffic": {
-      "value": "Mostly Instagram ads (client's belief)",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "Instagram ads (client's own ad budget, not in fees)",
+      "at": "2026-12-18T05:17:43.987Z"
     },
     "maintainer": {
-      "value": "Client (Omar) updates text himself after launch",
-      "at": "2026-12-18T04:43:56.567Z"
+      "value": "Omar updates text himself after launch",
+      "at": "2026-12-18T05:17:43.987Z"
     }
   },
   "benchmarks": [],
   "directionPicked": "warm-minimalist",
   "assetsMissing": {
-    "copy": false,
+    "copy": true,
     "photos": true,
     "logo": true
   },
   "deliverables": {
     "list": [
-      "One landing page in the Warm minimalist direction, in English and Modern Standard Arabic",
-      "A logo and colour palette created from scratch",
-      "Placeholder pictures, marked as placeholders, until you have your own photos",
-      "A Request a quote button opening WhatsApp on 055 000 0000, answered by Omar",
-      "A footer showing your trade licence number, once you send it, and no other permit",
-      "Guidance to register your domain in your own name, with no passwords shared",
-      "Launch around 8 January 2027"
+      "One landing page in English and Arabic (Modern Standard Arabic), in the warm minimalist style",
+      "A simple visual identity (logo and colours) created from scratch for you to review",
+      "Placeholder text and pictures, marked as placeholders for your review",
+      "A WhatsApp quote button linked to 055 000 0000",
+      "A footer showing your trade licence number once you send it to us (no TRN)",
+      "Guidance on registering your domain in your own name. You keep the login, and we never take passwords.",
+      "Go-live around 8 January 2027, once the signed scope and approved plan are in place"
     ],
-    "sha256": "fdc06c342b337173437928fd5136c8ec6f04bdf909b43d62e62dd5567bbf5e6e",
-    "confirmedSha256": "fdc06c342b337173437928fd5136c8ec6f04bdf909b43d62e62dd5567bbf5e6e",
-    "confirmedAt": "2026-12-18T04:43:56.567Z"
+    "sha256": "ef56f12224308edaa08a94a2bcd7741b315eb0d7f2057dfb24f0883b425a50e2",
+    "confirmedSha256": "ef56f12224308edaa08a94a2bcd7741b315eb0d7f2057dfb24f0883b425a50e2",
+    "confirmedAt": "2026-12-18T05:17:43.987Z"
   },
   "brief": {
-    "Client": "Omar, 055 000 0000. No existing website (site: none), new build.",
-    "Business": "Weekly and one-off home cleaning for busy families and landlords with flats to turn over.",
+    "Business": "Clear Home Cleaning, new business in Sharjah and Dubai. Weekly and one-off home cleaning for busy families and landlords with flats to turn over.",
+    "Contact": "Omar, 055 000 0000.",
+    "Current website": "None. This is a new site.",
     "Main action": "Request a quote on WhatsApp.",
-    "Why us": "Fixed prices, the same two cleaners each week, replies in minutes; competes against big cleaning apps.",
-    "Taste": "No reference sites named. Feel: warm, trustworthy, approachable. Direction: Warm minimalist.",
-    "Brand and assets": "No logo, colours or photos; identity created from scratch. Placeholder pictures marked as placeholders for the client.",
-    "Still to settle": "Licence/TRN/permit for footer, optional traffic and maintainer, then read-back and confirming word.",
-    "Scope": "One landing page; WhatsApp only; English and Modern Standard Arabic.",
-    "Technical and launch": "No domain yet; client registers in own name with guidance, no passwords shared. Launch around 8 Jan 2027. Enquiries to WhatsApp 055 000 0000, answered by Omar. Traffic mostly Instagram ads. Omar updates text himself.",
-    "Local details": "Footer shows trade licence number once Omar sends it (Omar to send before build of footer); no other permits.",
-    "Awaiting": "Client's typed confirming word on the read-back."
+    "Why customers choose us": "Fixed prices, the same two cleaners every week, replies within minutes, unlike the big cleaning apps.",
+    "Look and feel": "Warm, friendly, clean. No reference sites; client picked the warm minimalist direction.",
+    "Brand and assets": "No logo, colours, copy or photos. Identity created from scratch; placeholder copy and pictures marked as placeholders for the client to review.",
+    "Scope": "Single landing page, English and Arabic (Modern Standard Arabic), connected to WhatsApp only.",
+    "Domain": "None yet. Registered in the client's own name; client holds the login; we never take passwords.",
+    "Launch": "Around 8 January 2027, subject to signed scope and approved plan.",
+    "Enquiries": "Quote requests to WhatsApp 055 000 0000, answered by Omar.",
+    "Footer": "Trade licence number to be sent by Omar before the build starts (Omar to send); no TRN. Only given numbers shown; no compliance claim.",
+    "Traffic and upkeep": "Traffic expected from Instagram ads (client's own ad budget, not in fees). Omar updates text himself after launch."
   },
   "uploads": [],
   "brandSource": {
     "kind": "none"
   },
-  "noLogoConfirmedAt": "2026-12-18T04:43:56.567Z",
+  "sectorWords": "Home cleaning in Sharjah and Dubai: weekly and one-off cleaning for busy families and for landlords with flats to turn over.",
+  "sector": "home-services",
+  "noLogoConfirmedAt": "2026-12-18T05:17:43.987Z",
   "websiteStudy": null,
   "review": {
     "enough": true,
     "gaps": [],
     "later": [
-      "Trade licence number is still open. The brief says Omar sends it before the footer is built, but it gives no date.",
-      "No reference sites were named, so the taste is carried only by the Warm minimalist direction and the feel words.",
-      "Traffic source (mostly Instagram ads) is only the client's belief. It is unverified and has no benchmarks.",
-      "The client's typed confirming word on the read-back is still awaited. Confirm it before the build starts.",
-      "The brief doesn't say who writes the Arabic copy or checks it. Copy is marked as not missing."
+      "Trade licence number is still open, but the brief names Omar as the sender and the deadline as before the build starts. Give a calendar date.",
+      "Add a few tone words or sample Arabic phrasing to guide the placeholder copy.",
+      "Say which two or three services to list on the landing page, such as weekly, one-off and flat turnover.",
+      "Record the service areas in Sharjah and Dubai, and the hours when Omar answers on WhatsApp.",
+      "Say who approves the placeholder copy and pictures, and by when, so the 8 January 2027 go-live holds."
     ],
     "by": "account-manager",
-    "briefVersion": 7,
+    "briefVersion": 8,
     "scenario": "new",
-    "at": "2026-12-18T04:43:56.567Z"
+    "at": "2026-12-18T05:17:43.987Z"
   },
   "transcript": {
-    "turns": 16,
-    "sha256": "08277474e1e8243947c50f47b76ee29eeb02008af9f5ccdfb456703f64a025de"
+    "turns": 18,
+    "sha256": "1ca937bdd911a647af196bd067b8a3900096e11e9dce31aa8f113f353acb5bd8"
   }
 }

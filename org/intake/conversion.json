@@ -23,7 +23,6 @@
       "ar": ["ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"] },
     { "id": "offer",
       "field": "offer", "required": true,
-      "alsoFills": ["sector"],
       "source": "cro-specialist/playbooks/cro-audit.md",
       "en": ["In one plain sentence, what do you sell and who is your",
             "ideal buyer?"],

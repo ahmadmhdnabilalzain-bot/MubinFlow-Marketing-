@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { sourceShapeProblems } from './brand-source.mjs';
+import { intakeSectorProblems } from './reference-index.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -42,6 +43,14 @@ function guardrailProblems(s, set) {
   const dirs = set.guardrails.directions.map((d) => d.id);
   if (!(s.benchmarks?.length > 0) && !dirs.includes(s.directionPicked)) {
     out.push('no reference sites and no style direction picked');
+  }
+  for (const b of s.benchmarks ?? []) {
+    const site = typeof b.url === 'string' && !b.handle;
+    const acct = /^@[\w.]{1,60}$/.test(b.handle ?? '') && b.platform
+      && !b.url;
+    if (!(site || acct) || !b.like) out.push('a reference is a web '
+      + 'address or a handle with its platform, and what the client '
+      + 'likes');
   }
   const a = s.assetsMissing;
   const kinds = ['copy', 'photos', 'logo'];
@@ -98,6 +107,7 @@ export function signedIntakeProblems(s) {
         + 'business sector is not recorded' : `answer not given: ${f}`);
     }
   }
+  out.push(...intakeSectorProblems(s));
   if (set) out.push(...guardrailProblems(s, set));
   if (Object.keys(s.brief ?? {}).length === 0) out.push('the brief is empty');
   if (s.scenario === 'upgrade' && !s.websiteStudy) {

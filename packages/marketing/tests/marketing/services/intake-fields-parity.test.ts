@@ -52,7 +52,7 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
     expect(mine.optional).toEqual([...c.optional]);
     expect(set.needs).toEqual({ site: c.site, brandSource: c.brandSource });
     expect(c.required).toContain("contact");
-    expect(c.required).toContain("sector");
+    expect(c.required).not.toContain("sector");
   });
   it("records the sites, the assets and the list, once each", () => {
     const rec = set.stages.flatMap((s) => s.questions)

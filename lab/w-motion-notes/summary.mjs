@@ -9,7 +9,7 @@ import {
 import { jobDir, readUsage } from '../../tools/lib/usage.mjs';
 
 const files = process.argv.slice(2);
-console.log('| video | s | fps | frames | repeat | dropped | words | floor |');
+console.log('| video | s | fps | cuts | sound | LUFS | words | floor |');
 console.log('|---|---|---|---|---|---|---|---|');
 for (const f of files) {
   const bytes = new Uint8Array(fs.readFileSync(f));
@@ -17,8 +17,8 @@ for (const f of files) {
   const m = n.measured;
   const label = f.split('/').slice(-2).join('/');
   console.log(`| ${label} | ${m.durationS} | ${m.fpsStated}/${m.fpsAverage}`
-    + ` | ${m.frames} | ${m.duplicateFrames} | ${m.droppedFrames} `
-    + `| ${n.words} | ${wordFloor(m.durationS)} |`);
+    + ` | ${m.cutCount} | ${m.hasAudio ? m.sampleRateHz : 'none'} `
+    + `| ${m.loudnessLufs} | ${n.words} | ${wordFloor(m.durationS)} |`);
 }
 const dir = jobDir('lab/w-motion-notes/jobs', 'INT-motion-notes');
 const lines = readUsage(dir).filter((l) => l.outcome === 'ok');

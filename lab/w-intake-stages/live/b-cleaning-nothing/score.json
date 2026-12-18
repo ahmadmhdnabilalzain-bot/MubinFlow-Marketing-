@@ -4,23 +4,23 @@
   "confirmed": true,
   "stopped": "",
   "cost": {
-    "totalUsd": 0.448578,
-    "thisPassUsd": 0.448578,
+    "totalUsd": 0.541394,
+    "thisPassUsd": 0.541394,
     "earlierPassUsd": 0,
-    "modelCalls": 18,
-    "agentCalls": 10,
+    "modelCalls": 20,
+    "agentCalls": 11,
     "failedCalls": 0,
-    "maxCallUsd": 0.057368,
+    "maxCallUsd": 0.059418,
     "verdicts": [
       {
         "enough": true,
         "gaps": [],
         "later": [
-          "Trade licence number is still open. The brief says Omar sends it before the footer is built, but it gives no date.",
-          "No reference sites were named, so the taste is carried only by the Warm minimalist direction and the feel words.",
-          "Traffic source (mostly Instagram ads) is only the client's belief. It is unverified and has no benchmarks.",
-          "The client's typed confirming word on the read-back is still awaited. Confirm it before the build starts.",
-          "The brief doesn't say who writes the Arabic copy or checks it. Copy is marked as not missing."
+          "Trade licence number is still open, but the brief names Omar as the sender and the deadline as before the build starts. Give a calendar date.",
+          "Add a few tone words or sample Arabic phrasing to guide the placeholder copy.",
+          "Say which two or three services to list on the landing page, such as weekly, one-off and flat turnover.",
+          "Record the service areas in Sharjah and Dubai, and the hours when Omar answers on WhatsApp.",
+          "Say who approves the placeholder copy and pictures, and by when, so the 8 January 2027 go-live holds."
         ]
       }
     ],
@@ -30,19 +30,23 @@
     ],
     "turnShapes": [
       {
-        "sentences": 6,
+        "sentences": 2,
+        "questions": 0
+      },
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 8,
         "questions": 3
       },
       {
-        "sentences": 5,
-        "questions": 3
-      },
-      {
-        "sentences": 5,
-        "questions": 3
-      },
-      {
-        "sentences": 11,
+        "sentences": 7,
         "questions": 1
       },
       {
@@ -58,7 +62,7 @@
         "questions": 2
       },
       {
-        "sentences": 10,
+        "sentences": 13,
         "questions": 0
       }
     ]

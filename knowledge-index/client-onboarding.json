@@ -860,18 +860,19 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"7a5bed387d",
+   "hash":"731737a5e5",
    "tags":[
-   "client","site","brief","logo","questions","read","upgrade","check"
+   "client","site","brief","questions","logo","never","list","read"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
-   [14,2,"What the code holds, and nothing else"],
-   [30,2,"How long a turn is"],
-   [37,2,"Open items"],
-   [45,2,"First, the site"],
-   [52,2,"Coverage you must reach"],
-   [89,2,"Uploads"],
-   [97,2,"Site types"]
+   [14,2,"First question: what the business does"],
+   [25,2,"What the code holds, and nothing else"],
+   [43,2,"How long a turn is"],
+   [50,2,"Open items"],
+   [58,2,"First, the site"],
+   [65,2,"Coverage you must reach"],
+   [102,2,"Uploads"],
+   [110,2,"Site types"]
   ]},
   {"file":
    "new-site.md",

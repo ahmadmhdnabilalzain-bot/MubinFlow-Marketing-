@@ -30,7 +30,6 @@
             "لم يكن فاكتب لا يوجد."] },
     { "id": "offer",
       "field": "offer", "required": true,
-      "alsoFills": ["sector"],
       "source": "client-onboarding/library/discovery/new-site.md",
       "en": ["In one plain sentence, what do you sell and who is your",
             "ideal buyer?"],

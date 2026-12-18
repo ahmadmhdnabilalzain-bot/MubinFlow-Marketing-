@@ -1,0 +1,15 @@
+(node:14444) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+brandcrowd.com/home.mp4: written, 392 words, 1 ask(s) (7a48eb0a20c6)
+hihello.com/case.mp4: written, 395 words, 1 ask(s) (871a4a9aa9df)
+marrow.red/home.mp4: written, 610 words, 1 ask(s) (fb05188964fd)
+feedbird/home.mp4: written, 401 words, 1 ask(s) (f4d90f906551)
+99dollarsocial/home.mp4: written, 443 words, 1 ask(s) (05770703ae4b)
+ogilvy/home.mp4: written, 428 words, 1 ask(s) (ef68a0a5bb06)
+whalar/home.mp4: written, 529 words, 1 ask(s) (ab1d01698ab1)
+linear.app/home.mp4: written, 435 words, 1 ask(s) (522b9e65fb36)
+clay.com/service.mp4: written, 624 words, 1 ask(s) (b1bf014bf061)
+baseten.co/home.mp4: written, 418 words, 1 ask(s) (a67083cedd36)
+loops/navbar.mp4: written, 404 words, 1 ask(s) (1e04786b61e5)
+loops/hero-centred.mp4: written, 521 words, 1 ask(s) (699403694e4f)
+exit 0

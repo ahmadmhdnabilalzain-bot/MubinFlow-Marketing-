@@ -31,11 +31,12 @@ const turn = (s: MarketingIntakeService, over: object = {}) => () => ({
   ...(MARKETING_INTAKE_FIELDS[s].brandSource ? { brandSource: BRAND_NONE }
     : {}), ...GUARD, ready: true, ...over });
 
-async function whole(s: MarketingIntakeService, over: object = {}) {
+async function whole(s: MarketingIntakeService, over: object = {},
+  said = "everything, in one go") {
   const rig = await chatRig([ask("Tell me about the business."),
     turn(s, over)]);
   await rig.chat.start(OPEN(s));
-  const r = await rig.chat.reply(CLIENT, "everything, in one go");
+  const r = await rig.chat.reply(CLIENT, said);
   if (!r.ok) throw new Error(r.message);
   return { rig, st: r.state };
 }
@@ -65,25 +66,21 @@ describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
 });
 
 describe("the sector (LEDGER 4ph, 4pi)", () => {
-  it("is required: ready is refused with no sector and the notice says "
-    + "to ask openly", async () => {
-    const fields = answers("website").filter((f) => f.field !== "sector");
-    const rig = await chatRig([ask("Hi"), turn("website", { floor: fields }),
-      ask("What sector?")]);
+  it("is asked by the first question and recorded in its own field, "
+    + "not as an answer of the set", async () => {
+    const q = marketingIntakeSet("website").stages[0]!.questions
+      .find((x) => x.id === "offer")!;
+    expect(q.required).toBe(true);
+    const rig = await chatRig([ask("Hi"), turn("website", { floor: [
+      ...answers("website"), { field: "sector", value: "bakery" }] }),
+    ask("ok")]);
     await rig.chat.start(OPEN("website"));
-    const r = await rig.chat.reply(CLIENT, "all of it");
-    expect(r.ok && r.state.ready).toBe(false);
-    expect(rig.seen.at(-1)!.notice).toMatch(/sector is not recorded: ask the/);
-    expect(rig.reviews).toHaveLength(0);
+    await rig.chat.reply(CLIENT, "go");
+    expect(rig.seen.at(-1)!.notice).toMatch(/"sector" is not a field/);
+    const { st } = await whole("website");
+    expect(st.sector).toBe("food-drink");
+    expect(st.floor["sector"]).toBeUndefined();
   });
-  it("is filled by the first question and stays the client's own words",
-    async () => {
-      const q = marketingIntakeSet("website").stages[0]!.questions
-        .find((x) => x.id === "offer")!;
-      expect(q.alsoFills).toEqual(["sector"]);
-      const { st } = await whole("website");
-      expect(st.floor["sector"]!.value).toBe("answer for sector");
-    });
 });
 
 describe("no reference sites: three style directions", () => {
@@ -208,15 +205,33 @@ describe("the scope lock", () => {
     });
 });
 
-describe("the client's reference sites (decision 4)", () => {
-  it("are kept as addresses with what the client likes", async () => {
+describe("the client's references (decision 4)", () => {
+  const say = "I love example.com/a and https://www.example.org/b, and "
+    + "@pulse.studio on Instagram.";
+  it("are kept as the client typed them, with what it likes", async () => {
     const { st } = await whole("website", { benchmarks: [
       { url: "example.com/a", like: "big photos" },
       { url: "https://example.org/b", like: "clear prices" },
-      { url: "example.com/a", like: "duplicate" }] });
+      { url: "example.com/a", like: "duplicate" },
+      { handle: "@pulse.studio", platform: "instagram", like: "real" }] },
+    say);
     expect(st.benchmarks).toEqual([
       { url: "https://example.com/a", like: "big photos" },
-      { url: "https://example.org/b", like: "clear prices" }]);
+      { url: "https://example.org/b", like: "clear prices" },
+      { handle: "@pulse.studio", platform: "instagram", like: "real" }]);
+  });
+  it("never take a web address the client did not type: a handle "
+    + "stays a handle", async () => {
+    const rig = await chatRig([ask("Hi"), turn("website", { benchmarks: [
+      { url: "https://pulse.studio/", like: "real" }] }), turn("website", {
+      benchmarks: [{ url: "example.com/other", like: "x" }] }),
+    turn("website", { benchmarks: [{ handle: "@never.said",
+      platform: "instagram", like: "x" }] }), ask("ok")]);
+    await rig.chat.start(OPEN("website"));
+    await rig.chat.reply(CLIENT, "I follow @pulse.studio and example.com/a");
+    expect(rig.seen[2]!.notice).toMatch(/not an address the client typed/);
+    expect(rig.seen[3]!.notice).toMatch(/not an address the client typed/);
+    expect(rig.seen[4]!.notice).toMatch(/not a handle the client typed/);
   });
   it("refuse a word that is not an address, and a site with no "
     + "liking", async () => {
@@ -224,9 +239,9 @@ describe("the client's reference sites (decision 4)", () => {
       { url: "my favourite shop", like: "x" }] }), turn("website", {
       benchmarks: [{ url: "example.com", like: "" }] }), ask("ok")]);
     await rig.chat.start(OPEN("website"));
-    await rig.chat.reply(CLIENT, "go");
+    await rig.chat.reply(CLIENT, "go example.com");
     expect(rig.seen[2]!.notice).toMatch(/is not a web address/);
-    expect(rig.seen[3]!.notice).toMatch(/say what the client likes/);
+    expect(rig.seen[3]!.notice).toMatch(/what the client likes/);
   });
 });
 

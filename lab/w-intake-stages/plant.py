@@ -20,8 +20,6 @@ F = [  # (rule, file, old, new, test)
  ("a missing required answer blocks the order (chat)", MK +
   "intake-chat-fields.ts", "required.filter((f) =>\n    st.floor[f] === "
   "undefined);", "required.filter(() => false);", "mk"),
- ("an unset sector blocks the order (chat)", MK + "intake-chat-fields.ts",
-  'if (missing.includes("sector")) out.push(', 'if (false) out.push(', "mk"),
  ("no reference sites and no direction blocks", MK +
   "intake-chat-fields.ts", "if (st.benchmarks.length === 0 && "
   "st.directionPicked === undefined) {", "if (false) {", "mk"),
@@ -44,6 +42,18 @@ F = [  # (rule, file, old, new, test)
   "intake-chat-scope.ts", "ids.includes(pick) ? []", "true ? []", "mk"),
  ("a reference site must be a web address", MK + "intake-chat-scope.ts",
   "if (!url) problems.push(", "if (false) problems.push(", "mk"),
+ ("a web address the client did not type is refused", MK +
+  "intake-chat-scope.ts", "!typedAsAddress(typed, bare(url))", "false",
+  "mk"),
+ ("a handle is never matched as an address", MK + "intake-chat-scope.ts",
+  "(^|[^\\\\w@.-])", "(^|[^\\\\w.-])", "mk"),
+ ("a handle must be one the client typed", MK + "intake-chat-scope.ts",
+  "|| !said.includes(h)", "", "mk"),
+ ("the gate takes a handle only with its platform (tools)",
+  "tools/lib/intake-gate.mjs", "&& b.platform\n      && !b.url;",
+  "\n      && !b.url;", "tools"),
+ ("no page is captured for a handle", "tools/lib/client-benchmarks.mjs",
+  "if (rec.handle) return", "if (false) return", "tools"),
  ("the exact list is read back before ready", MK +
   "intake-chat-apply.ts", "...(t.ready === true && !marketingScopeReadBack(",
   "...(false && !marketingScopeReadBack(", "mk"),
@@ -53,9 +63,6 @@ F = [  # (rule, file, old, new, test)
  ("the contract mirrors the set (site flag)",
   "packages/contract/src/marketing-intake-stages.ts",
   '"website": {\n    site: true,', '"website": {\n    site: false,', "mk"),
- ("the set fills the sector from the first question",
-  "org/intake/website.json", '"alsoFills": ["sector"],',
-  '"alsoFills": [],', "mk"),
  ("a field of a set matches the contract", "org/intake/organic-social.json",
   '"field": "cadence"', '"field": "cadenceX"', "mk"),
  ("the gate requires every required answer (tools)",
@@ -63,7 +70,7 @@ F = [  # (rule, file, old, new, test)
   "for (const f of set ? requiredFields(set) : []) {",
   "for (const f of []) {", "tools"),
  ("the gate requires the sector (tools)", "tools/lib/intake-gate.mjs",
-  "[q.field, ...(q.alsoFills ?? [])]);", "[q.field]);", "tools"),
+  "out.push(...intakeSectorProblems(s));", "", "tools"),
  ("the gate holds the three guardrails (tools)",
   "tools/lib/intake-gate.mjs",
   "if (set) out.push(...guardrailProblems(s, set));", "", "tools"),

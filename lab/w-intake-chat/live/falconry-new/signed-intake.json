@@ -1,0 +1,69 @@
+{
+  "artifact": "client-brief",
+  "service": "website",
+  "scenario": "new",
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "version": 2,
+  "signedBy": "client-onboarding",
+  "signedAt": "2026-12-18T04:16:50.754Z",
+  "clientConfirmedAt": "2026-12-18T04:16:50.754Z",
+  "floor": {
+    "language": {
+      "value": "Arabic first, English as well",
+      "at": "2026-12-18T04:16:50.754Z"
+    },
+    "site": {
+      "value": "none",
+      "at": "2026-12-18T04:16:50.754Z"
+    },
+    "contact": {
+      "value": "Saif; WhatsApp (number to follow)",
+      "at": "2026-12-18T04:16:50.754Z"
+    }
+  },
+  "brief": {
+    "Business": "Small falconry supply shop in Al Ain: hoods, jesses, perches, travel cases for falcons. Ships across the GCC by courier. Orders currently taken by WhatsApp.",
+    "Site": "New site, no existing website. Product catalogue; each product sends the order to WhatsApp. No online payment for now (client decision). Sizes listed on each product page (e.g. hood sizes). Stock NOT shown; customers check availability on WhatsApp because stock changes often (client decision). Proposed pages (agency to confirm in concepts): home, product categories and product pages, how to order and shipping, about, contact, legal pages.",
+    "Language": "Arabic first (right-to-left), English alongside 'if it's easy' (client). Client and staff write the Arabic product names; our team polishes the Arabic page text.",
+    "Contact": "Saif, by WhatsApp. Number to follow (open, Saif to send).",
+    "Brand": "No logo. Logo service comes first; website built from the delivered logo.",
+    "Open": "Pages; legal pages (agency standard text for client review unless client has its own); who approves work.",
+    "Client will send (open)": "Saif to send product photos (from phone) and a rough price list by WhatsApp by end of this week (week of 18 Dec 2026). Saif checks the read-back in this chat.",
+    "Domain and hosting": "No domain owned. Agency helps choose one. Saif to check name ideas with staff (open; date to confirm). No passwords taken; the platform's sharing screen is used if a login is needed.",
+    "Shipping": "Ships to all GCC countries by courier. Courier not chosen (open: Saif to check with staff; date to confirm). Shipping costs not shown on site; confirmed per customer on WhatsApp.",
+    "Contact and approval": "Saif, by WhatsApp. Number to follow (open: Saif to send by end of this week, week of 18 Dec 2026). Saif approves everything himself; no other approver.",
+    "Legal pages": "Client has none; agency supplies standard privacy, terms and cookies text as a starting point. Saif reviews it with his staff. No legal advice, no compliance claim.",
+    "Audience": "Falconers (hobbyists and professional keepers), mostly in the UAE and Saudi Arabia, mostly Arabic-speaking. They want to see the range quickly, check their size is available, then order on WhatsApp."
+  },
+  "uploads": [],
+  "brandSource": {
+    "kind": "none"
+  },
+  "sectorWords": "small falconry supply shop in Al Ain selling hoods, jesses, perches and travel cases for falcons, shipping across the GCC by courier",
+  "sector": "falconry-supplies",
+  "sectorNew": true,
+  "noLogoConfirmedAt": "2026-12-18T04:16:50.754Z",
+  "websiteStudy": null,
+  "review": {
+    "enough": true,
+    "gaps": [],
+    "later": [
+      "Pages are a proposed list (home, categories and products, how to order and shipping, about, contact, legal) marked open. Record that the creative director confirms them in concepts, and give a date.",
+      "Saif's WhatsApp number is still to come. It has an owner and a date (end of the week of 18 Dec 2026).",
+      "Product photos and the rough price list are due from Saif by the end of this week. Photos taken on a phone may need a quality check.",
+      "Domain name ideas and the courier choice have an owner (Saif) but no date. Give each a date.",
+      "English is only 'if it's easy'. Decide whether English is in scope for the build.",
+      "Say who polishes the Arabic page text and who supplies the product names, so the content has a clear owner.",
+      "Add the logo service delivery date, because the build depends on the delivered logo."
+    ],
+    "by": "account-manager",
+    "briefVersion": 10,
+    "scenario": "new",
+    "at": "2026-12-18T04:16:50.754Z"
+  },
+  "transcript": {
+    "turns": 22,
+    "sha256": "dfc7beb529366ca7e3d9382466ca9a0247d49152d0458c6ead33892e98435a03"
+  }
+}

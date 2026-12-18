@@ -5,7 +5,8 @@ import {
   DETAIL_PROMPT, DETAIL_SCHEMA, DETAIL_SYSTEM, parseDetail, type PieceDetail,
 } from "./detail";
 import { VIEWER_MODEL, type PriceRecord } from "./claude";
-import { partsOf } from "./frames";
+import { isFilmFile, partsOf } from "./frames";
+import { filmNoteParts } from "./notes";
 import { structured, type Seams } from "./schema-call";
 
 export type DetailAnswer = { ok: true; detail: PieceDetail;
@@ -16,9 +17,11 @@ export interface DetailOptions { model?: string; maxOut?: number }
 /** Asks for the detail of one local film. Every failure is data. */
 export async function askDetail(file: string, s: Seams,
   o: DetailOptions = {}): Promise<DetailAnswer> {
-  const parts = await partsOf("film", file);
+  const parts = isFilmFile(file) ? await filmNoteParts("film", file)
+    : await partsOf("film", file);
   if (!parts) return { ok: false, why: "the file is not a film or a "
-    + "picture that frames can be cut from" };
+    + "picture" };
+  if (typeof parts === "string") return { ok: false, why: parts };
   const r = await structured({ model: o.model ?? VIEWER_MODEL, parts,
     prompt: DETAIL_PROMPT, system: DETAIL_SYSTEM, schema: DETAIL_SCHEMA,
     maxOut: o.maxOut ?? 8192 }, s);

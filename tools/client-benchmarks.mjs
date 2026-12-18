@@ -24,7 +24,8 @@ export function main(argv, env = process.env) {
   }
   const records = benchmarkRecords(read(file));
   if (cmd === 'list') {
-    for (const r of records) console.log(`${r.id} ${r.url} (${r.like})`);
+    for (const r of records) console.log(`${r.id} ${r.url ?? `${r.handle} on ${
+      r.platform}`} (${r.like})`);
     return 0;
   }
   const refDir = refsDir(env);
@@ -32,15 +33,16 @@ export function main(argv, env = process.env) {
   const run = (args) => spawnSync(process.execPath, args,
     { stdio: 'inherit' }).status ?? 1;
   const r = captureBenchmarks(records, { refDir, run });
-  const first = r.results[0];
+  const first = r.results.find((x) => x.out);
   if (first) {
     const manifest = path.join(path.dirname(first.out), 'benchmarks.json');
     fs.writeFileSync(manifest, JSON.stringify(r.results.map(
-      ({ id, url, like, dir, captured }) => ({ id, url, like, dir,
-        captured })), null, 2) + '\n');
+      ({ id, url, handle, platform, like, dir, captured }) => ({ id,
+        url, handle, platform, like, dir, captured })), null, 2) + '\n');
   }
   for (const x of r.results) {
-    console.log(`${x.id} ${x.captured ? 'captured' : `FAILED ${x.error}`}`);
+    console.log(`${x.id} ${x.kept ? 'kept as a handle' : x.captured
+      ? 'captured' : `FAILED ${x.error}`}`);
   }
   return r.ok ? 0 : 1;
 }

@@ -1,9 +1,9 @@
 // Judges our page beside HorizonX's capture of the same page (LEDGER
 // 4oa, brief w-gap): the pair judge of packages/marketing (the floor
 // judge's own scale, blind, random order, the creative director's seat,
-// metered) sees two stills of ours and two of theirs, cut from the
-// recorded stage. Their stills stay in the temp folder (4mg); ours and
-// the verdict go to lab/w-gap-image-fx/.
+// metered) sees two stills of ours and, of theirs, the note of the
+// recorded stage and its measured figures (4or, 4ox; no frames). Ours
+// and the verdict go to lab/w-gap-image-fx/.
 //   node --import tsx packages/image-effects/live/beat.mjs <slug ...>
 //     [--round n] [--seed n] [--source portrait|dunes|bottle]
 import fs from 'node:fs';
@@ -22,21 +22,10 @@ const LAB = J('lab/w-gap-image-fx');
 const JOB = 'INT-image-fx-beat';
 const SOURCES = { portrait: 'portrait', dunes: 'dunes', bottle: 'bottle' };
 
-/** Two stills of the recorded stage, cut from the rival's webm. */
-export function theirStills(slug, out) {
-  const dir = J('lab/w-hx-d/shots/textures', slug);
-  const film = path.join(dir, 'motion.webm');
-  const dur = Number(execFileSync('ffprobe', ['-v', 'error',
-    '-show_entries', 'format=duration', '-of', 'csv=p=0', film])
-    .toString());
-  const files = [];
-  for (const [i, k] of [0.6, 0.68].entries()) {
-    const f = path.join(out, `theirs-${i + 1}.png`);
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(dur * k),
-      '-i', film, '-frames:v', '1', '-vf', 'crop=436:520:277:10', f]);
-    files.push(f);
-  }
-  return files;
+/** The rival's recorded stage itself: the judge is given its motion
+ * note, never frames cut from it (LEDGER 4ox). */
+export function theirFilm(slug) {
+  return [J('lab/w-hx-d/shots/textures', slug, 'motion.webm')];
 }
 
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f))
@@ -64,7 +53,7 @@ export async function judge(slug, o) {
   fs.mkdirSync(dir, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `fx-${slug}-`));
   const mine = await ours(slug, o.source, dir);
-  const theirs = theirStills(slug, tmp);
+  const theirs = theirFilm(slug);
   const { ensureReferences } = await import(
     '../../../tools/lib/ensure-references.mjs');
   await ensureReferences({ pack: ['creative-director'] });

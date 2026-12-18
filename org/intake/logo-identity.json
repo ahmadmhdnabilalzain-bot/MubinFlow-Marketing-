@@ -24,7 +24,6 @@
             "للتواصل معه؟"] },
     { "id": "offer",
       "field": "offer", "required": true,
-      "alsoFills": ["sector"],
       "source": "logo-designer/playbooks/read-the-field.md",
       "en": ["In one plain sentence, what do you sell and who is your",
             "ideal buyer?"],

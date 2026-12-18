@@ -33,12 +33,17 @@ test('our own site skips the chat only with a recorded stand-in brief', () => {
     '--stand-in-brief', path.join(dir, 'missing.md'));
   assert.match(gone.stdout, /is not a file with content/);
   const empty = flow('init', path.join(dir, 'c.json'), '--job',
-    'agency-only', '--stand-in-brief', put('empty.md', ''));
+    'agency-only', '--stand-in-brief', put('empty.md', ''),
+    '--sector', 'consultancy');
   assert.equal(empty.status, 1);
   const brief = put('brief.md', '# Lead\'s written brief for our own site');
   const ok = flow('init', path.join(dir, 'd.json'), '--job', 'agency-only',
-    '--stand-in-brief', brief);
+    '--stand-in-brief', brief, '--sector', 'consultancy');
   assert.equal(ok.status, 0, ok.stdout);
+  const bare = flow('init', path.join(dir, 'f.json'), '--job',
+    'agency-only', '--stand-in-brief', brief);
+  assert.equal(bare.status, 1);
+  assert.match(bare.stdout, /REFUSED order: no sector/);
   const order = JSON.parse(fs.readFileSync(path.join(dir, 'd.json'), 'utf8'));
   assert.deepEqual(order.intake, { kind: 'stand-in', file: brief });
 });

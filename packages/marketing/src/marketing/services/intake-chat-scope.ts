@@ -3,8 +3,9 @@
 // the style direction it picked instead), which assets it lacks, and
 // the exact list of what will be delivered. Each returns the new value
 // and why the turn is refused, if it is.
-import type {
-  MarketingBenchmark, MarketingDeliverables, MarketingIntakeChatState,
+import {
+  MARKETING_HANDLE_PLATFORMS, type MarketingBenchmark,
+  type MarketingDeliverables, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean,
@@ -16,27 +17,62 @@ import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 
 type Result<T> = { value: T; changed: boolean; problems: string[] };
 
-/** The reference sites the client named; the turn's list replaces the
- * last one. A site is a web address and what the client likes. */
+const flat = (s: string) => s.normalize("NFKC").toLowerCase();
+/** A web address as the client would have typed it: no scheme, no
+ * leading www, no closing slash. */
+const bare = (u: string) => flat(u).replace(/^[a-z]+:\/\//, "")
+  .replace(/^www\./, "").replace(/\/+$/, "");
+
+/** Whether the client typed this address: the words are there and not
+ * as part of a handle ("@name.studio" is not "name.studio"). */
+function typedAsAddress(typed: string, addr: string): boolean {
+  const esc = addr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^\\w@.-])${esc}`).test(typed);
+}
+
+/** The reference sites and accounts the client named; the turn's list
+ * replaces the last one. A site is a web address that the client itself
+ * typed in the chat, never one the agent made up; an account is a
+ * handle with its platform and stays a handle. */
 export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, spoke: boolean): Result<MarketingBenchmark[]> {
   if (t.benchmarks === undefined) {
     return { value: st.benchmarks, changed: false, problems: [] };
   }
+  const said = flat(st.turns.filter((x) => x.from === "client")
+    .map((x) => x.text).join("\n"));
+  const typed = said.replace(/https?:\/\/(www\.)?/g, "");
   const problems: string[] = [];
   const seen = new Set<string>();
   const value: MarketingBenchmark[] = [];
-  if (!spoke) problems.push("no reference site is recorded before the "
+  if (!spoke) problems.push("no reference is recorded before the "
     + "client speaks");
   for (const b of t.benchmarks) {
-    const url = marketingChatAddress(b.url);
     const like = marketingChatClean(b.like, 300);
-    if (!url) problems.push(`"${b.url.slice(0, 60)}" is not a web address`);
-    else if (like === "") problems.push(`${url}: say what the client `
-      + "likes about it");
-    else if (!seen.has(url)) { seen.add(url); value.push({ url, like }); }
+    if (like === "") problems.push("say what the client likes about "
+      + "each reference");
+    else if (b.handle !== undefined) {
+      const h = marketingChatClean(b.handle, 80).toLowerCase();
+      const plat = MARKETING_HANDLE_PLATFORMS.find((p) => p === b.platform);
+      if (!/^@[\w.]{1,60}$/.test(h) || !said.includes(h)) problems.push(
+        `"${h.slice(0, 60)}" is not a handle the client typed`);
+      else if (!plat) problems.push(`${h}: the platform is one of ${
+        MARKETING_HANDLE_PLATFORMS.join(", ")}`);
+      else if (!seen.has(h)) {
+        seen.add(h); value.push({ handle: h, platform: plat, like });
+      }
+    } else {
+      const url = marketingChatAddress(b.url ?? "");
+      if (!url) problems.push(`"${String(b.url).slice(0, 60)}" is not a `
+        + "web address; an account handle goes in `handle` with its "
+        + "platform and is never made into a web address");
+      else if (!typedAsAddress(typed, bare(url))) problems.push(`${url} is not `
+        + "an address the client typed: never make up an address; keep "
+        + "an account as a handle");
+      else if (!seen.has(url)) { seen.add(url); value.push({ url, like }); }
+    }
   }
-  if (value.length > 5) problems.push("at most 5 reference sites");
+  if (value.length > 5) problems.push("at most 5 references");
   const same = JSON.stringify(value) === JSON.stringify(st.benchmarks);
   return { value, changed: !same, problems };
 }

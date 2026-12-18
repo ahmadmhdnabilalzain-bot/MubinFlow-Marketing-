@@ -32,9 +32,11 @@ export function benchmarkRecords(signed) {
     }
     return [];
   }
-  return (signed.benchmarks ?? []).map((b, i) => ({ id: `b${i + 1}`,
-    url: b.url, like: b.like,
-    dir: `clients/${client}/${order}/b${i + 1}` }));
+  return (signed.benchmarks ?? []).map((b, i) => (b.handle
+    ? { id: `b${i + 1}`, handle: b.handle, platform: b.platform,
+      like: b.like, dir: null }
+    : { id: `b${i + 1}`, url: b.url, like: b.like,
+      dir: `clients/${client}/${order}/b${i + 1}` }));
 }
 
 /** Where a record's capture goes: inside the references clone, and
@@ -59,12 +61,15 @@ export const captureArgs = (rec, out, root = ROOT) => ['--import', 'tsx',
  * that fails is reported with its reason and the run is not ok. */
 export function captureBenchmarks(records, { refDir, run, root = ROOT }) {
   const results = records.map((rec) => {
+    // A handle stays a handle: no page is captured for it.
+    if (rec.handle) return { ...rec, out: null, captured: false,
+      kept: 'handle' };
     const out = benchmarkOut(refDir, rec, root);
     const status = run(captureArgs(rec, out, root));
     return { ...rec, out, captured: status === 0,
       ...(status === 0 ? {} : { error: `capture exited ${status}` }) };
   });
-  return { ok: results.every((r) => r.captured), results };
+  return { ok: results.every((r) => r.captured || r.kept), results };
 }
 
 /** What a maker or the judge reads for an order: the floor references

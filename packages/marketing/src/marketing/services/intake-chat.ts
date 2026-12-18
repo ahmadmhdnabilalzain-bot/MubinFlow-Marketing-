@@ -6,7 +6,7 @@
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
 import {
-  MarketingIntakeChatState, type MarketingIntakeReview,
+  MARKETING_SECTORS, MarketingIntakeChatState, type MarketingIntakeReview,
   type MarketingIntakeUpload, type MarketingSignedIntake,
   type MarketingIntakeService, type MarketingSiteFinding,
 } from "@payroll/contract";
@@ -36,6 +36,9 @@ export type MarketingIntakeAgentInput = {
   floorMissing: string[];
   /** Everything that still stops the hand-over, in words. */
   open: string[];
+  /** The sectors we hold, for the agent to resolve the client's words
+   * to one. Never shown to the client (LEDGER 4pi). */
+  sectors: readonly string[];
   /** Facts of the client's site from the survey (upgrade only). */
   siteFacts: MarketingSiteFinding[];
   /** Why the agent's last try was refused, or the reviewer's gaps. */
@@ -80,7 +83,7 @@ const stamp = async (p: Ports) => {
 const inputOf = (st: MarketingIntakeChatState, notice?: string):
 MarketingIntakeAgentInput => ({ state: st,
   floorMissing: marketingChatMissing(st),
-  open: marketingChatProblems(st, true),
+  open: marketingChatProblems(st, true), sectors: MARKETING_SECTORS,
   siteFacts: st.study?.findings ?? [], ...(notice ? { notice } : {}) });
 
 function reviewInput(st: MarketingIntakeChatState):

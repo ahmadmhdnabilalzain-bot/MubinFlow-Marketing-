@@ -7,8 +7,9 @@ import {
   marketingArabicChatFaults,
 } from "@payroll/marketing-arabic-gate/chat";
 import {
-  MARKETING_INTAKE_FIELDS, MarketingBrandSource,
-  type MarketingAssetsMissing, type MarketingIntakeChatState,
+  MARKETING_INTAKE_FIELDS, MarketingBrandSource, MarketingSector,
+  marketingSectorIsNew, type MarketingAssetsMissing,
+  type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
@@ -29,7 +30,8 @@ export type MarketingIntakeAgentTurn = {
   floor?: { field: string; value: string }[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
-  benchmarks?: { url: string; like: string }[] | undefined;
+  benchmarks?: { url?: string | undefined; handle?: string | undefined;
+    platform?: string | undefined; like: string }[] | undefined;
   /** The style direction the client picked when it named no sites. */
   directionPick?: string | undefined;
   /** Which of copy, photos and logo the client does not have. */
@@ -38,6 +40,10 @@ export type MarketingIntakeAgentTurn = {
   deliverables?: string[] | undefined;
   /** The draft brief: a heading and the agent's text under it. */
   brief?: { heading: string; text: string }[] | undefined;
+  /** The business sector (LEDGER 4ph, 4pi), asked first: the client's
+   * own words and the sector id the agent resolved them to. A sector
+   * not on our list is a new one, added for this order. */
+  sector?: { words: string; id: string } | undefined;
   /** Whether the client has a brand (LEDGER 4lu). */
   brandSource?: unknown;
   /** The client said it has no logo (needed for brand none on an
@@ -99,7 +105,36 @@ function briefOf(st: MarketingIntakeChatState,
   return { brief, changed, problems };
 }
 
-/** LEDGER 4lz: whether the client has a website is settled first. Until
+/** LEDGER 4ph, 4pi: the business sector is asked first, in an open
+ * question, and the client's words are kept. Until it is recorded no
+ * floor fact, brief item, brand or ready is taken. */
+function sectorOf(st: MarketingIntakeChatState,
+  t: MarketingIntakeAgentTurn) {
+  const none = { sectorWords: st.sectorWords, sector: st.sector,
+    sectorNew: st.sectorNew, problems: [] as string[] };
+  if (t.sector === undefined) {
+    const early = (t.floor?.length ?? 0) > 0 || (t.brief?.length ?? 0) > 0
+      || t.brandSource !== undefined || t.ready === true;
+    return st.sector === undefined && early ? { ...none, problems: [
+      "ask first, in an open question, what the business does, and "
+      + "record `sector` with the client's own words; nothing else is "
+      + "taken before it"] } : none;
+  }
+  const words = marketingChatClean(t.sector.words, 300);
+  const id = MarketingSector.safeParse(t.sector.id);
+  const problems: string[] = [];
+  if (!spoke(st)) problems.push("nothing is recorded before the client "
+    + "speaks");
+  if (words === "") problems.push("sector: the client's own words are "
+    + "kept with it");
+  if (!id.success) problems.push("sector: a kebab-case id that is not "
+    + "`general`; a business outside our list gets a new id");
+  if (problems.length > 0 || !id.success) return { ...none, problems };
+  return { sectorWords: words, sector: id.data,
+    sectorNew: marketingSectorIsNew(id.data), problems };
+}
+
+/** LEDGER 4lz: whether the client has a website is settled next. Until
  * `site` is recorded no brief item, brand or ready is taken. */
 function siteFirst(st: MarketingIntakeChatState,
   floor: MarketingIntakeChatState["floor"], t: MarketingIntakeAgentTurn) {
@@ -138,10 +173,12 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
   const early = siteFirst(st, f.floor, t);
+  const sec = sectorOf(st, t);
   const s = scopeOf(st, t, spoke(st));
   const problems = [...(marketingChatClean(t.say, 4000) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say), ...f.problems,
-  ...b.problems, ...bs.problems, ...early, ...s.problems,
+  ...b.problems, ...bs.problems, ...sec.problems, ...early,
+  ...s.problems,
   ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)
     ? [`ready: set \`deliverables\` and read the exact list back to the `
       + "client in `say`, line by line, in the same words (not shown: "
@@ -153,6 +190,9 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const none = scenario === "new";
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     brief: b.brief, scenario, ready: false,
+    ...(sec.sector === undefined ? {} : { sector: sec.sector,
+      sectorWords: sec.sectorWords ?? "",
+      sectorNew: sec.sectorNew === true }),
     benchmarks: s.benchmarks,
     ...(s.direction ? { directionPicked: s.direction } : {}),
     ...(s.assets ? { assetsMissing: s.assets } : {}),
