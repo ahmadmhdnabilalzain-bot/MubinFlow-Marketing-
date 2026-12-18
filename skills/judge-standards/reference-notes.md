@@ -325,4 +325,44 @@ as not seen. A reference not seen is never described from memory.
   type, colour, layout, motion, icons, texture, templates, menus, interaction,
   forms, speed, phone; absent: arabic (No Arabic version offered; page
   language is en.).
+- ui.shadcn.com (ui-library): https://ui.shadcn.com; pictures filed for
+  layout, icons, menus, forms; absent: type (the capture cut no section
+  picture for type on this site); motion (judged from a recording, not for
+  this kind); templates (components, not page templates); interaction (judged
+  from a probe, not for this kind); arabic (no Arabic version of this library
+  was offered); speed (not judged for this kind); phone (the phone pictures
+  are part of the pages above).
+- radix-ui.com (ui-library): https://www.radix-ui.com/themes; pictures filed
+  for type, colour, texture, forms; absent: motion (judged from a recording,
+  not for this kind); templates (components, not page templates); interaction
+  (judged from a probe, not for this kind); arabic (no Arabic version of this
+  library was offered); speed (not judged for this kind); phone (the phone
+  pictures are part of the pages above).
+- ui.aceternity.com (ui-library): https://ui.aceternity.com; pictures filed
+  for type, colour, layout, icons, texture, menus, forms; absent: motion
+  (judged from a recording, not for this kind); templates (components, not
+  page templates); interaction (judged from a probe, not for this kind);
+  arabic (no Arabic version of this library was offered); speed (not judged
+  for this kind); phone (the phone pictures are part of the pages above).
+- magicui.design (ui-library): https://magicui.design; pictures filed for
+  icons, menus; absent: type (the capture cut no section picture for type on
+  this site); motion (judged from a recording, not for this kind); templates
+  (components, not page templates); interaction (judged from a probe, not for
+  this kind); arabic (no Arabic version of this library was offered); speed
+  (not judged for this kind); phone (the phone pictures are part of the pages
+  above).
+- tailwindcss.com (ui-library): https://tailwindcss.com/plus/ui-blocks;
+  pictures filed for no aspect.
+- untitledui.com (ui-library): https://www.untitledui.com/react; pictures
+  filed for type, colour, layout, icons, texture, menus, forms; absent: motion
+  (judged from a recording, not for this kind); templates (components, not
+  page templates); interaction (judged from a probe, not for this kind);
+  arabic (no Arabic version of this library was offered); speed (not judged
+  for this kind); phone (the phone pictures are part of the pages above).
+- heroui.com (ui-library): https://www.heroui.com; pictures filed for type,
+  colour, texture, forms; absent: motion (judged from a recording, not for
+  this kind); templates (components, not page templates); interaction (judged
+  from a probe, not for this kind); arabic (no Arabic version of this library
+  was offered); speed (not judged for this kind); phone (the phone pictures
+  are part of the pages above).
 

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"41348cab61",
+   "hash":"47a0a717a5",
    "tags":[
    "aspects","references","rubric","judge","same","guidelines","email",
    "every"
@@ -43,7 +43,7 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"a1e41965a4",
+   "hash":"3301e7041b",
    "tags":[
    "arabic","page","forms","filed","https","colour","copy","icons"
   ],"sections":[
@@ -161,6 +161,15 @@
    [1,1,"Standards for a story"],
    [109,2,"The creative director's rubric"],
    [141,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-ui-component.md",
+   "hash":"1cfb838a9e",
+   "tags":[
+   "every","first","button","page","phone","picture","text","show"
+  ],"sections":[
+   [1,1,"Standards for a ui-component"],
+   [102,2,"Reference sites"]
   ]}
  ]}
 ]}
