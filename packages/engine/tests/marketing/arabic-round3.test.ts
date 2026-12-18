@@ -194,12 +194,20 @@ describe("time", () => {
         neverDiffer: never });
     };
     guard(run(500), run(2000), 9.7);
-    // both texts are over the largest size, so this times the refusal
+    // Both texts are over the largest word count (2000) but under the
+    // largest size in characters (200 000), so the refusal is reached
+    // after the words are split: work that grows with the text, which a
+    // timing can show. Past the size in characters the schema refuses
+    // without reading the text, a constant that no ratio can guard.
     const refuse = (n: number) => {
       const big = "1,000 ".repeat(n);
+      expect(result(cmp(big, big))).toBe("too-long");
       return () => cmp(big, big);
     };
-    guard(refuse(40_000), refuse(100_000), 1);
+    guard(refuse(2_500), refuse(30_000), 12);
+    const huge = "1,000 ".repeat(40_000);
+    expect(cmp(huge, huge)).toMatchObject({ ok: false,
+      code: "invalid-input" });
   });
   it("answers on the largest gate and licence input", () => {
     const gate = (n: number) => {
