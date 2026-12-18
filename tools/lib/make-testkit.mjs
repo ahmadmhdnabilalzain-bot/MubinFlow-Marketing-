@@ -44,7 +44,7 @@ export function openOrder(dir, change = {}, opts = {}) {
   const intake = path.join(dir, 'intake.json');
   const base = signedIntake();
   write(intake, signedIntake({ brandSource: EXISTING_BRAND,
-    sector: 'food-drink',
+    order: 'demo-bakery-site', sector: 'food-drink',
     floor: { ...base.floor, contact: { ...base.floor.contact,
       value: 'Mariam, on WhatsApp' } },
     brief: { 'The business': 'A home bakery in Dubai that sells cakes.',

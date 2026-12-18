@@ -1,0 +1,630 @@
+{
+  "envelope": {
+    "artifact": "client-brief",
+    "client": "nakhla-tea-rooms",
+    "version": 1,
+    "date": "2026-12-18",
+    "author": "client-onboarding",
+    "status": "signed-off",
+    "builtFrom": [],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-18"
+    },
+    "clientApproval": {
+      "name": "nakhla-tea-rooms",
+      "role": "client",
+      "date": "2026-12-18",
+      "proof": "typed \"تم التأكيد\" at 2026-12-18T12:04:45.388+04:00 through the signoff command"
+    },
+    "openItems": [
+      {
+        "item": "Get the trade licence number, authority and zone from Mariam; the footer shows it as given.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "licence"
+      },
+      {
+        "item": "Get the English and Arabic copy written and approved by Mariam.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "copy"
+      },
+      {
+        "item": "Client confirms the lead definition on the intake screen.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "lead-def"
+      },
+      {
+        "item": "Compare papers with the site once the licence papers arrive.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "paper-site"
+      },
+      {
+        "item": "Fix the exact launch date with Mariam and build the plan back from it.",
+        "owner": "project-manager",
+        "due": "2026-12-23",
+        "point": "launch-date"
+      },
+      {
+        "item": "Rival scan of three Sharjah and Dubai tray caterers, with dates.",
+        "owner": "marketing-strategist",
+        "due": "2027-01-08",
+        "point": "rivals"
+      },
+      {
+        "item": "Tell the client plainly that the 40-a-month target rests on the site and own channels and is untested.",
+        "owner": "marketing-strategist",
+        "due": "2027-01-08",
+        "point": "verdict"
+      },
+      {
+        "item": "Take the baseline snapshot after access, in the next brief version.",
+        "owner": "marketing-analyst",
+        "due": "2027-01-08",
+        "point": "baseline"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "all",
+        "next": "Read the brief; each role starts at its own lines: strategist sections 3 to 8 and 12; analyst sections 4, 10 and 11; project manager sections 2 and 12 and the open items.",
+        "by": "2026-12-21"
+      }
+    ]
+  },
+  "body": {
+    "baseline": {
+      "numbers": [
+        {
+          "number": "Tray enquiries per month",
+          "sourceAndWindow": "Stated by Mariam at intake, 2026-12-18; about 15 now, window not given",
+          "trackingClass": "partial",
+          "value": {
+            "unit": "count",
+            "value": 15
+          }
+        },
+        {
+          "number": "Website visits and WhatsApp clicks",
+          "sourceAndWindow": "Taken after access, next brief version",
+          "trackingClass": "broken",
+          "value": {
+            "askedOf": "Mariam, through the account manager",
+            "notKnown": "Taken after access; the live site is a placeholder with no tracking seen."
+          }
+        }
+      ],
+      "takenOn": "2026-12-18"
+    },
+    "brandAndAssets": {
+      "approvalRoute": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Who approves content and in what order."
+      },
+      "forbiddenClaims": [],
+      "inventoryResultPerAsset": [
+        {
+          "asset": "Logo",
+          "finding": "logo.svg from the current site; client confirmed it stays.",
+          "result": "present"
+        },
+        {
+          "asset": "Colours",
+          "finding": "Gold C9A227 from the current site; cream stated, hex not given.",
+          "result": "present"
+        },
+        {
+          "asset": "Photos",
+          "finding": "Intake marks photos as not missing; none uploaded yet, so count and quality are not seen.",
+          "result": "present"
+        },
+        {
+          "asset": "Website copy",
+          "finding": "No copy in English or Arabic.",
+          "result": "missing"
+        },
+        {
+          "asset": "Fonts",
+          "finding": "None given.",
+          "result": "missing"
+        }
+      ],
+      "toneOfVoiceObserved": "Stated feel: warm, hospitable and exact. Not observed on posts yet."
+    },
+    "budget": {
+      "agencyFee": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Fee is fixed by the price sheet; not in the intake."
+      },
+      "coverage": {
+        "assumption": "0 bought / 25 needed = 0%. The 25 extra enquiries must come from the site and the client's own channels, not paid media; untested.",
+        "value": {
+          "unit": "percent",
+          "value": 0
+        }
+      },
+      "extraResultsNeeded": {
+        "arithmetic": "40 target less 15 baseline = 25 enquiries a month",
+        "results": {
+          "unit": "count",
+          "value": 25
+        }
+      },
+      "mediaMonthly": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Client said no paid media for now; no monthly media figure is held."
+      },
+      "platformPayer": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Who would pay platforms if paid media is ever added; none now."
+      },
+      "resultsBoughtAtCeiling": {
+        "arithmetic": "no media and no ceiling set = 0; client stated no paid media",
+        "results": {
+          "unit": "count",
+          "value": 0
+        }
+      },
+      "vatBasis": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "VAT basis of the client's figures."
+      },
+      "verdict": "unrealistic"
+    },
+    "businessGoal": {
+      "quote": "Move catering enquiries from phone calls to the website: 40 tray enquiries a month by June 2027, from about 15 now.",
+      "successAtDay90": "Not stated by the client beyond the goal; the launch before Ramadan 2027 is the fixed milestone, and the target date is June 2027."
+    },
+    "channelsAndHistory": {
+      "accounts": [
+        {
+          "account": "WhatsApp enquiry number (Mariam)",
+          "owner": "Mariam, owner"
+        },
+        {
+          "account": "Instagram account (handle not given)",
+          "owner": "Mariam, owner"
+        }
+      ],
+      "claimedResults": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Results the client claims from earlier marketing."
+      },
+      "conversionEvents": "none",
+      "neverTried": [
+        "Paid media (none planned)"
+      ],
+      "ranBefore": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "What marketing ran before."
+      }
+    },
+    "competitors": [
+      {
+        "evidence": "assumed",
+        "kind": "indirect",
+        "name": "Other tray and catering kitchens in Sharjah and Dubai",
+        "siteAddress": {
+          "notApplicable": "A category, not a named firm; no rivals named by the client."
+        },
+        "whyListed": "Where office managers and planners would otherwise order; rival scan still to be done."
+      }
+    ],
+    "constraintsAndPermits": {
+      "blackoutDates": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Dates the kitchen cannot take orders."
+      },
+      "capacityLimits": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Kitchen capacity for trays per day."
+      },
+      "claimsRestrictions": [
+        "Do not state a price, lead time, delivery promise or 'same day' guarantee that Mariam has not confirmed.",
+        "Show the trade licence number exactly as given."
+      ],
+      "permits": [
+        {
+          "number": {
+            "askedOf": "Mariam, through the account manager",
+            "notKnown": "Licence number."
+          },
+          "permit": "Sharjah trade licence (shown in footer as given)",
+          "status": {
+            "askedOf": "Mariam, through the account manager",
+            "notKnown": "Whether held and current."
+          }
+        }
+      ],
+      "seasonality": "Eid gift trays and Ramadan 2027 are peaks; launch before Ramadan 2027. Exact dates to be confirmed."
+    },
+    "customers": {
+      "buyerVersusUser": "different-people",
+      "idealCustomerLanguage": [
+        "en",
+        "ar"
+      ],
+      "idealCustomerObjection": "Whether the kitchen can supply a fresh tray in time; to be tested with Mariam.",
+      "idealCustomerTrigger": "A meeting, wedding or event, or Eid gifting, that needs food ready fast.",
+      "idealCustomerWhere": "Sharjah and Dubai",
+      "idealCustomerWho": "Office managers and wedding planners ordering trays; families on weekends",
+      "secondSegment": "Families buying boxed Eid gift trays and visiting the tea room at weekends.",
+      "sourceOfClaims": "stated",
+      "statedBy": [
+        {
+          "name": "Mariam",
+          "role": "Owner"
+        }
+      ]
+    },
+    "goalTargetCeilingLeadDefinition": {
+      "baselineSource": "Stated by the client at intake, 2026-12-18; about 15 now, counted mainly as phone calls; window and counting method not known",
+      "baselineValue": 15,
+      "capacityCeiling": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Most trays the kitchen can supply in a month and on one day."
+      },
+      "closeRates": [
+        {
+          "rate": {
+            "askedOf": "Mariam, through the account manager",
+            "notKnown": "Share of enquiries that become orders."
+          },
+          "step": "Enquiry to confirmed tray order"
+        }
+      ],
+      "costCeiling": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Most the client would pay per enquiry; no paid media is planned."
+      },
+      "leadDefinition": {
+        "counts": "A WhatsApp message to the business asking about catering trays for an office, wedding or event. Proposed; client confirms on the intake screen.",
+        "doesNotCount": "Calls, messages about the shop or tea service only, repeat messages in one conversation, and spam. Proposed; client confirms."
+      },
+      "metric": "Catering tray enquiries per month, sent on WhatsApp from the site",
+      "resultDefinition": "One catering tray enquiry on WhatsApp",
+      "targetDate": {
+        "assumed": "2027-06-30",
+        "basis": "Client said 'by June 2027'; end of month assumed",
+        "date": "2026-12-18",
+        "source": "Client intake, 2026-12-18"
+      },
+      "targetValue": 40,
+      "valueFirstVisit": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Typical value of one tray order in AED."
+      },
+      "valueTwelveMonth": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Value of one customer over twelve months."
+      }
+    },
+    "offerAndSalesProcess": {
+      "categoryConventions": "To be found by the rival scan.",
+      "competitivePosition": "Stated: family recipes baked each morning in Sharjah, with a tray ready the same day. Not tested against rivals.",
+      "enquiryChannels": [
+        "whatsapp",
+        "phone"
+      ],
+      "enquiryToSale": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "How an enquiry becomes an order: quote, deposit, lead time for large trays, delivery."
+      },
+      "heroStock": {
+        "notApplicable": "Trays are made to order and sold by enquiry; the site has no checkout or stock."
+      },
+      "marginPercent": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Margin on trays."
+      },
+      "offerTerms": {
+        "commercialTerms": "Deposit and payment terms: see the enquiry-to-sale question.",
+        "eligibility": "Minimum order and who can order: see the enquiry-to-sale question.",
+        "limits": "Lead time for large trays and delivery: see the enquiry-to-sale question."
+      },
+      "openingHours": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Shop and enquiry hours."
+      },
+      "pricePoints": [
+        {
+          "amount": {
+            "askedOf": "Mariam, through the account manager",
+            "notKnown": "Prices; none seen on the site and none given."
+          },
+          "item": "Catering trays, gift trays, tea service"
+        }
+      ],
+      "responseTime": {
+        "range": "To be given by Mariam with the typical time.",
+        "typical": {
+          "askedOf": "Mariam, through the account manager",
+          "notKnown": "Typical time to reply to an enquiry."
+        }
+      },
+      "whoAnswers": "Mariam answers WhatsApp (stated)."
+    },
+    "people": {
+      "approver": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Who approves content, and the turnaround in working days; assumed Mariam, unconfirmed."
+      },
+      "brandVoiceOwner": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Who owns the brand voice, especially in Arabic."
+      },
+      "dayToDayContact": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Languages and hours reachable; contact is Mariam on WhatsApp (stated)."
+      },
+      "decisionMaker": {
+        "language": "en",
+        "name": "Mariam",
+        "role": "Owner"
+      },
+      "veto": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Who can veto, and on what."
+      }
+    },
+    "questionsForClient": {
+      "questions": [
+        {
+          "ask": "Which authority issued your trade licence?",
+          "field": "snapshot.licenceAuthority",
+          "group": "business",
+          "why": "To record the licence correctly."
+        },
+        {
+          "ask": "What is your trade licence number, exactly as it should appear in the footer?",
+          "field": "snapshot.licenceNumber",
+          "group": "business",
+          "why": "To show it exactly as given."
+        },
+        {
+          "ask": "Is the business on the mainland or in a free zone?",
+          "field": "snapshot.zone",
+          "group": "business",
+          "why": "To record permits and rules correctly."
+        },
+        {
+          "ask": "What shop address do you publish?",
+          "field": "snapshot.address",
+          "group": "business",
+          "why": "For the contact block and footer."
+        },
+        {
+          "ask": "What phone number do you publish?",
+          "field": "snapshot.phone",
+          "group": "business",
+          "why": "For the contact block."
+        },
+        {
+          "ask": "About what share of your customers use Arabic and what share English?",
+          "field": "snapshot.customerLanguageShare",
+          "group": "customers",
+          "why": "To balance the two language pages."
+        },
+        {
+          "ask": "On what date should the work start?",
+          "field": "snapshot.contractStart",
+          "group": "business",
+          "why": "To fix the schedule before Ramadan 2027."
+        },
+        {
+          "ask": "Who approves our copy and pictures, and how many working days do they need?",
+          "field": "people.approver",
+          "group": "people",
+          "why": "To plan the schedule."
+        },
+        {
+          "ask": "In which languages and at what hours can we reach you on WhatsApp?",
+          "field": "people.dayToDayContact",
+          "group": "people",
+          "why": "To plan check-ins."
+        },
+        {
+          "ask": "Who decides how the brand sounds in Arabic and in English?",
+          "field": "people.brandVoiceOwner",
+          "group": "people",
+          "why": "So the writing suits your voice."
+        },
+        {
+          "ask": "Does anyone else need to say yes, or can stop something?",
+          "field": "people.veto",
+          "group": "people",
+          "why": "To avoid late changes."
+        },
+        {
+          "ask": "What is the most you would pay to win one tray enquiry?",
+          "field": "goalTargetCeilingLeadDefinition.costCeiling",
+          "group": "money",
+          "why": "To judge what is worth spending."
+        },
+        {
+          "ask": "What is a typical tray order worth in AED?",
+          "field": "goalTargetCeilingLeadDefinition.valueFirstVisit",
+          "group": "money",
+          "why": "To judge what the target is worth."
+        },
+        {
+          "ask": "What does a repeat customer spend with you over a year?",
+          "field": "goalTargetCeilingLeadDefinition.valueTwelveMonth",
+          "group": "money",
+          "why": "To value repeat orders."
+        },
+        {
+          "ask": "Out of ten tray enquiries, how many become confirmed orders?",
+          "field": "goalTargetCeilingLeadDefinition.closeRates.0.rate",
+          "group": "money",
+          "why": "To turn enquiries into orders."
+        },
+        {
+          "ask": "How many trays can the kitchen supply in a month, and in one day?",
+          "field": "goalTargetCeilingLeadDefinition.capacityCeiling",
+          "group": "business",
+          "why": "So the site never invites more than you can serve."
+        },
+        {
+          "ask": "Do you want to set any monthly amount for ads, or none?",
+          "field": "budget.mediaMonthly",
+          "group": "money",
+          "why": "To confirm that no paid media is planned."
+        },
+        {
+          "ask": "Are the amounts you quote with or without VAT?",
+          "field": "budget.vatBasis",
+          "group": "money",
+          "why": "To keep figures consistent."
+        },
+        {
+          "ask": "Please confirm the website package you want from our price sheet.",
+          "field": "budget.agencyFee",
+          "group": "money",
+          "why": "The fee is fixed by the sheet."
+        },
+        {
+          "ask": "If paid ads are added later, who would pay the ad platforms?",
+          "field": "budget.platformPayer",
+          "group": "money",
+          "why": "To plan access and billing."
+        },
+        {
+          "ask": "Can you share your tray menu with sizes, contents and prices, if you want prices shown?",
+          "field": "offerAndSalesProcess.pricePoints.0.amount",
+          "group": "money",
+          "why": "The page must not claim a price you have not confirmed."
+        },
+        {
+          "ask": "Roughly what share of a tray's price is profit?",
+          "field": "offerAndSalesProcess.marginPercent",
+          "group": "money",
+          "why": "To judge what the target is worth."
+        },
+        {
+          "ask": "What hours do you answer WhatsApp?",
+          "field": "offerAndSalesProcess.openingHours",
+          "group": "business",
+          "why": "To set expectations on the page."
+        },
+        {
+          "ask": "How fast do you usually reply to an enquiry?",
+          "field": "offerAndSalesProcess.responseTime.typical",
+          "group": "business",
+          "why": "To say it truthfully on the page."
+        },
+        {
+          "ask": "After an enquiry, what happens: quote, deposit, lead time for large trays, delivery?",
+          "field": "offerAndSalesProcess.enquiryToSale",
+          "group": "business",
+          "why": "To word the enquiry steps exactly."
+        },
+        {
+          "ask": "Who sees our work before it goes live, and in what order?",
+          "field": "brandAndAssets.approvalRoute",
+          "group": "people",
+          "why": "To plan sign-off."
+        },
+        {
+          "ask": "Have you advertised or run any campaigns before?",
+          "field": "channelsAndHistory.ranBefore",
+          "group": "business",
+          "why": "To avoid repeating what did not work."
+        },
+        {
+          "ask": "What results did earlier marketing bring, in your view?",
+          "field": "channelsAndHistory.claimedResults",
+          "group": "business",
+          "why": "To compare with what we measure."
+        },
+        {
+          "ask": "Can you give us access to the site and WhatsApp business analytics, if any exist?",
+          "field": "baseline.numbers.1.value",
+          "group": "access",
+          "why": "To take the baseline after access."
+        },
+        {
+          "ask": "Is your trade licence current?",
+          "field": "constraintsAndPermits.permits.0.status",
+          "group": "business",
+          "why": "To record permits before any claim is made."
+        },
+        {
+          "ask": "Please confirm the licence number to record against the permit.",
+          "field": "constraintsAndPermits.permits.0.number",
+          "group": "business",
+          "why": "To match the footer."
+        },
+        {
+          "ask": "Is there a limit on trays per day or per week?",
+          "field": "constraintsAndPermits.capacityLimits",
+          "group": "business",
+          "why": "To avoid overpromising."
+        },
+        {
+          "ask": "On which dates can you not take trays, and when do you want the site live before Ramadan?",
+          "field": "constraintsAndPermits.blackoutDates",
+          "group": "business",
+          "why": "To fix the launch date."
+        }
+      ]
+    },
+    "sector": "food-drink",
+    "sectorWords": "A family tea room and pastry kitchen in Sharjah that also caters trays.",
+    "snapshot": {
+      "address": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Published shop address."
+      },
+      "business": "Family-run tea room and pastry kitchen in Sharjah, open since 2016, with one shop and a catering kitchen (stated). Sells karak and loose-leaf tea service, date and pistachio pastries, boxed Eid gift trays and catering trays for offices and weddings (stated). Buyers are families, office managers and wedding planners. Enquiries come by phone and WhatsApp; Mariam answers. Site read: no products, prices, offers, social links or colours seen on the live page; brand colour C9A227 and the logo file are stated from the current site by the client.",
+      "businessModel": "Shop sales plus catering trays sold by enquiry and confirmed by conversation (stated).",
+      "contractStart": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Contract start date."
+      },
+      "customerLanguageShare": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Share of English and Arabic speaking customers."
+      },
+      "customerLanguages": [
+        "en",
+        "ar"
+      ],
+      "legalName": "Nakhla Tea Rooms (trade name; legal name on the licence not yet seen)",
+      "licenceAuthority": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Issuing authority of the Sharjah trade licence."
+      },
+      "licenceNumber": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Licence number; the client wants it shown in the footer exactly as given."
+      },
+      "markets": [
+        "Sharjah",
+        "Dubai"
+      ],
+      "phone": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Published phone number (catering enquiries now come by phone calls)."
+      },
+      "revenueDrivers": [
+        "Catering trays for offices and weddings",
+        "Boxed Eid gift trays",
+        "Weekend family visits"
+      ],
+      "serviceLines": [
+        "Website upgrade: one landing page, English and Arabic, WhatsApp link"
+      ],
+      "tradeName": "Nakhla Tea Rooms",
+      "website": "https://example.com/ (read 2026-12-18: the page shows only a generic placeholder; nothing of the business seen. Stated by the client: one-page placeholder.) Domain to use: nakhla-tea.example (stated).",
+      "zone": {
+        "askedOf": "Mariam, through the account manager",
+        "notKnown": "Mainland or free zone."
+      }
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "envelope": {
+    "artifact": "assessment-website",
+    "client": "nakhla-tea-rooms",
+    "version": 1,
+    "date": "2026-12-18",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-18"
+    },
+    "openItems": [
+      {
+        "item": "Client to give access (hosting, domain, analytics) so field speed, tags, forms and backups can be judged.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "access"
+      },
+      {
+        "item": "Mariam to confirm the live site address and the domain nakhla-tea.example: example.com is a generic placeholder, not the client's own page.",
+        "owner": "account-manager",
+        "due": "2026-12-23",
+        "point": "address"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Take the assessment into the recommendation; ask Mariam for access and confirm the live address.",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "Read it into the win plan: the site has no content, so the 15 to 40 target starts from zero on-site evidence.",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "creative-director",
+        "next": "Read it before the concepts: nothing on the current site is worth keeping except the stated logo and gold C9A227.",
+        "by": "2026-12-23"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Home page, phone view",
+        "where": "https://example.com/",
+        "how": "seen",
+        "when": "2026-12-18 (look 1, mobile)"
+      },
+      {
+        "what": "Home page, desktop view",
+        "where": "https://example.com/",
+        "how": "seen",
+        "when": "2026-12-18 (look 2, desktop)"
+      },
+      {
+        "what": "Client's stated site description and goal",
+        "where": "intake",
+        "how": "given",
+        "when": "2026-12-18"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F1",
+        "finding": "The live page shows nothing of Nakhla: no name, logo, menu, trays, photos, Arabic or contact.",
+        "evidence": "Both looks: title 'Example Domain', 132 words, 0 pictures, 0 headings, 0 buttons, 0 forms. The brief also records a generic placeholder.",
+        "restsOn": "Home page, phone view",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "F2",
+        "finding": "There is no way to enquire: no WhatsApp link, button or form on the page.",
+        "evidence": "Buttons: none; forms: none measured on both looks. Page links were not measured (tool fault), so a plain text link is not ruled out.",
+        "restsOn": "Home page, phone view",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "F3",
+        "finding": "The page is English only, left to right, with no hreflang, so no Arabic reader is served.",
+        "evidence": "language 'en', direction 'ltr', hreflang list empty.",
+        "restsOn": "Home page, desktop view",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "F4",
+        "finding": "The page has no description, canonical mark, robots file, sitemap or structured data, and logs two 404 console errors.",
+        "evidence": "description empty; canonical null; robots file and sitemap both 404; structured data 0 blocks; 2 failed-resource 404s.",
+        "restsOn": "Home page, phone view",
+        "grade": "observed",
+        "weight": "medium"
+      },
+      {
+        "id": "F5",
+        "finding": "The page is light and quick in one lab look, so speed is not the problem to solve; a build with photos will need a budget set.",
+        "evidence": "One lab look, mobile: 2,102 bytes, 4 requests, first paint 160 ms, load 197 ms. This says nothing of real visitors.",
+        "restsOn": "Home page, phone view",
+        "grade": "observed",
+        "weight": "low"
+      },
+      {
+        "id": "F6",
+        "finding": "No tracking was seen, so the 15-a-month baseline rests on Mariam's word and phone calls, and WhatsApp clicks cannot be counted until the new page has an event.",
+        "evidence": "No forms, buttons or scripts of note seen; brief baseline marks website visits and WhatsApp clicks as broken. Real tag behaviour is not visible from outside.",
+        "restsOn": "rule: a goal counted in enquiries needs one counted event on the page",
+        "grade": "inferred",
+        "weight": "medium"
+      },
+      {
+        "id": "F7",
+        "finding": "The address example.com may not be the client's own page, so the logo and gold the client says sit on the current site could not be seen here.",
+        "evidence": "The brief gives site https://example.com/ and domain nakhla-tea.example; the page seen carried no logo (0 pictures) and no colour was measured.",
+        "restsOn": "assumed: client says the logo and colour come from the current site",
+        "grade": "assumed",
+        "weight": "medium"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "O1",
+        "action": "Build one calm landing page in English and Arabic (Arabic written for its reader, right to left) with menu, catering trays and contact, using the client's logo, photos and gold and cream.",
+        "because": [
+          "F1",
+          "F3"
+        ],
+        "effect": "A visitor can see who Nakhla is and what trays exist in one screen; the first real content the site has had.",
+        "effort": "large",
+        "needs": "Approved English and Arabic copy, photos, trade licence number as given, tray sizes and contents.",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "O2",
+        "action": "Put a WhatsApp enquiry button in view on a phone, opening a message that names the tray need, and mark it as one counted event.",
+        "because": [
+          "F2",
+          "F6"
+        ],
+        "effect": "The next step is obvious and clicks become countable, so the move from calls to the site can be seen.",
+        "effort": "small",
+        "needs": "Mariam's WhatsApp number and consent to the wording of the prefilled message; analytics access to count it.",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "O3",
+        "action": "Set the page basics at build: lang and dir per language, hreflang pairs, title and description, canonical, sitemap, robots file, and a small business markup block.",
+        "because": [
+          "F3",
+          "F4"
+        ],
+        "effect": "Search and Arabic readers can reach the right language version; the page can be found by name.",
+        "effort": "small",
+        "needs": "Final domain and confirmed business details (address, phone, hours).",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "O4",
+        "action": "Keep a speed budget for the new page (compressed photos, system or two web fonts) and check it again on the preview.",
+        "because": [
+          "F5"
+        ],
+        "effect": "The page stays quick on a phone once photos are added.",
+        "effort": "small",
+        "needs": "The photos and the chosen fonts.",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "O5",
+        "action": "Confirm the live address and the owner's access to the domain and host before any change.",
+        "because": [
+          "F7"
+        ],
+        "effect": "We work on the client's own site and not a stand-in, and logo and colours are checked against it.",
+        "effort": "small",
+        "needs": "Mariam confirms the address and gives view access, through the account manager.",
+        "canStart": "needs-client"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Page coverage: no site survey is held; only the home page was seen, in two views",
+        "why": "The host has no read of the site's pages, so how many pages exist is not known (the sitemap file is absent).",
+        "wouldLetItBe": "A site survey read once the live address is confirmed."
+      },
+      {
+        "what": "Field speed (real visitor figures)",
+        "why": "Needs field data or analytics; one lab look is a single sample and not the site's speed.",
+        "wouldLetItBe": "Analytics or field-data access after launch, or a client export."
+      },
+      {
+        "what": "Real tag behaviour (whether analytics or ad tags fire, once, correctly)",
+        "why": "Not visible outside-in; the page showed no tracking to test.",
+        "wouldLetItBe": "Tag manager or analytics access after build."
+      },
+      {
+        "what": "Form and enquiry delivery",
+        "why": "No form exists; nothing was filled or sent.",
+        "wouldLetItBe": "A built WhatsApp link tested on the preview with Mariam's number."
+      },
+      {
+        "what": "Backups and hosting",
+        "why": "Not visible from outside.",
+        "wouldLetItBe": "Host access or a client screenshot of the backup settings."
+      },
+      {
+        "what": "Domain ownership and registrar",
+        "why": "Not visible from outside; changing it is a client decision.",
+        "wouldLetItBe": "A client screenshot of the registrar record."
+      },
+      {
+        "what": "Anything behind a login",
+        "why": "No login was tried.",
+        "wouldLetItBe": "Access given by Mariam through the account manager."
+      },
+      {
+        "what": "Brand colours and the logo file on the live page",
+        "why": "The colour check failed in the tool and no picture was found on the page.",
+        "wouldLetItBe": "The logo file and cream hex from Mariam."
+      },
+      {
+        "what": "Links on the page",
+        "why": "The link measure failed in the tool.",
+        "wouldLetItBe": "A second look when the tool allows."
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Do not keep or restyle the placeholder text.",
+        "why": "It carries nothing of the business; a rebuild is cleaner."
+      },
+      {
+        "what": "Do not show a price, lead time, delivery promise or 'same day' guarantee until Mariam confirms it.",
+        "why": "The brief bars unconfirmed claims; they cannot be backed."
+      },
+      {
+        "what": "Do not promise the 40-a-month result.",
+        "why": "The target rests on the site and own channels and is untested."
+      },
+      {
+        "what": "Do not add an Arabic page by plain translation.",
+        "why": "Arabic needs its own writing and right-to-left layout; the Arabic editor owns that."
+      }
+    ],
+    "topThree": [
+      "O1",
+      "O2",
+      "O5"
+    ]
+  }
+}
