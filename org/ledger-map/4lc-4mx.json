@@ -1019,9 +1019,13 @@
   {
     "id": "4pj",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner: staged intake questions per service; scope lock"
+    "grade": "enforced",
+    "evidence": [
+      "tools/intake-stages.test.mjs",
+      "packages/marketing/tests/marketing/services/intake-stages.test.ts",
+      "test: intake-fields-parity: set and contract agree (marketing)",
+      "packages/runner/tests/intake-stages.test.ts"
+    ]
   },
   {
     "id": "4pk",

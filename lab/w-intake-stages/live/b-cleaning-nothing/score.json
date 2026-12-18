@@ -1,0 +1,70 @@
+{
+  "profile": "b-cleaning-nothing",
+  "service": "website",
+  "confirmed": true,
+  "stopped": "",
+  "cost": {
+    "totalUsd": 0.541394,
+    "thisPassUsd": 0.541394,
+    "earlierPassUsd": 0,
+    "modelCalls": 20,
+    "agentCalls": 11,
+    "failedCalls": 0,
+    "maxCallUsd": 0.059418,
+    "verdicts": [
+      {
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "Trade licence number is still open, but the brief names Omar as the sender and the deadline as before the build starts. Give a calendar date.",
+          "Add a few tone words or sample Arabic phrasing to guide the placeholder copy.",
+          "Say which two or three services to list on the landing page, such as weekly, one-off and flat turnover.",
+          "Record the service areas in Sharjah and Dubai, and the hours when Omar answers on WhatsApp.",
+          "Say who approves the placeholder copy and pictures, and by when, so the 8 January 2027 go-live holds."
+        ]
+      }
+    ],
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/staged-questions.md"
+    ],
+    "turnShapes": [
+      {
+        "sentences": 2,
+        "questions": 0
+      },
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 8,
+        "questions": 3
+      },
+      {
+        "sentences": 7,
+        "questions": 1
+      },
+      {
+        "sentences": 7,
+        "questions": 3
+      },
+      {
+        "sentences": 6,
+        "questions": 3
+      },
+      {
+        "sentences": 10,
+        "questions": 2
+      },
+      {
+        "sentences": 13,
+        "questions": 0
+      }
+    ]
+  }
+}

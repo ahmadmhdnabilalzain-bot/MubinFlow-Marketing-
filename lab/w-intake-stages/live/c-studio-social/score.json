@@ -1,0 +1,84 @@
+{
+  "profile": "c-studio-social",
+  "service": "organic-social",
+  "confirmed": true,
+  "stopped": "",
+  "cost": {
+    "totalUsd": 0.679783,
+    "thisPassUsd": 0.458556,
+    "earlierPassUsd": 0.221227,
+    "modelCalls": 16,
+    "agentCalls": 10,
+    "failedCalls": 0,
+    "maxCallUsd": 0.056542,
+    "verdicts": [
+      {
+        "enough": false,
+        "gaps": [
+          "Handles and partner access: Noor is named as the person, but the brief gives no date for when she sends the handles, checks them and adds us as a partner. The specialist can't start or schedule without them, and an open item needs an owner and a date.",
+          "Launch date: the brief says '1 February 2027 (year to confirm)'. It doesn't say who confirms the year or by when. The structured data says the client confirmed it, so the brief contradicts itself. State the date as confirmed, or name who checks it and the deadline."
+        ],
+        "later": [
+          "Add a date for when Noor sends the logo, colours and phone photos and videos, and a rough volume. The brief says the client holds them but doesn't say when they arrive.",
+          "Say how fast approvals must be turned around before the 1 February launch. Noor's 'usually within a day' is a habit, not a commitment.",
+          "Say what happens to the stories and TikTok posts if approval is late.",
+          "Add a sentence on what 'trial-class bookings' success looks like and how it will be tracked. Don't promise a result."
+        ]
+      },
+      {
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "Handles are not yet known. Noor sends them by 15 January 2027, and the brief says we check on that date.",
+          "No named brand colours or hex values. Ask for the logo and colour files at onboarding.",
+          "Volume and quality of the client's phone photos and videos are unconfirmed. Review them once received.",
+          "Facebook is out of scope. This is stated and not a blocker.",
+          "TikTok handle and partner-access steps may differ from Instagram. Confirm the steps in the access instructions."
+        ]
+      }
+    ],
+    "packFilesRead": [],
+    "turnShapes": [
+      {
+        "sentences": 3,
+        "questions": 1
+      },
+      {
+        "sentences": 6,
+        "questions": 3
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 9,
+        "questions": 3
+      },
+      {
+        "sentences": 5,
+        "questions": 3
+      },
+      {
+        "sentences": 7,
+        "questions": 1
+      },
+      {
+        "sentences": 5,
+        "questions": 1
+      },
+      {
+        "sentences": 14,
+        "questions": 0
+      }
+    ]
+  }
+}

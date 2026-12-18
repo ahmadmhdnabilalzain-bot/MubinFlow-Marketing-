@@ -23,8 +23,9 @@ function session(steps: (r: SessionRequest) => Promise<void>,
   } };
 }
 const state = { turns: [], floor: {}, brief: {}, uploads: [],
-  scenario: null } as never;
-const input = { state, floorMissing: ["contact"], sectors: ["health"],
+  scenario: null, service: "website", benchmarks: [] } as never;
+const input = { state, floorMissing: ["contact"], open: ["no brief"],
+  sectors: ["health"],
   siteFacts: [] };
 
 describe("the intake agent over the runner", () => {
@@ -80,8 +81,10 @@ describe("the reviewer over the runner", () => {
         await r.dispatch("verdict", { enough: false,
           gaps: ["no photos held"] });
       }, seen) });
-    const v = await rv({ scenario: "new", floor: {}, brief: { A: "b" },
-      study: null, uploads: [] });
+    const v = await rv({ service: "website", scenario: "new", floor: {},
+      brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
+      directionPicked: undefined, assetsMissing: undefined,
+      deliverables: [] });
     expect(v).toEqual({ enough: false, gaps: ["no photos held"] });
     expect(seen[0]!.first).toMatch(/"brief"/);
     expect(seen[0]!.first).not.toMatch(/transcript/);

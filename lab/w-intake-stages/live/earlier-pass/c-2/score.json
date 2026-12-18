@@ -1,0 +1,38 @@
+{
+  "profile": "c-studio-social",
+  "service": "organic-social",
+  "confirmed": false,
+  "stopped": "agent-refused",
+  "cost": {
+    "totalUsd": 0.221227,
+    "thisPassUsd": 0.221227,
+    "earlierPassUsd": 0,
+    "modelCalls": 9,
+    "agentCalls": 5,
+    "failedCalls": 1,
+    "maxCallUsd": 0.05192,
+    "verdicts": [],
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/staged-questions.md"
+    ],
+    "turnShapes": [
+      {
+        "sentences": 3,
+        "questions": 1
+      },
+      {
+        "sentences": 6,
+        "questions": 3
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      }
+    ]
+  }
+}

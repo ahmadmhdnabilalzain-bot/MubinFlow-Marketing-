@@ -1,0 +1,88 @@
+{
+  "client": "live-client",
+  "order": "o-live-1",
+  "service": "organic-social",
+  "status": "open",
+  "scenario": "new",
+  "turns": [
+    {
+      "from": "agent",
+      "text": "Welcome, and thank you for choosing us for your organic social media. I'll ask a few short questions to build your brief. First, in your own words, what does your business do, and what industry are you in?",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    {
+      "from": "client",
+      "text": "Hi! I'm Noor, manager of Pulse Studio, a boutique pilates studio in Dubai Marina. We sell small-group reformer pilates classes and memberships to women aged 25 to 45 living and working in the Marina and JLT.",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Noor, that's a clear picture of Pulse Studio. Three quick questions. What's the best number or email to reach you on? What should your social media do for the studio first: enquiries, bookings, sales, awareness or trust? Why do your best members choose you over your top two competitors? Name them if you can.",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    {
+      "from": "client",
+      "text": "My number is 056 000 0000. Trial-class bookings first, please. Members choose us over the big gym chains because classes max out at six people, coaches learn your name, and the space is calm.",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Noor. Trial-class bookings first is clear, and so is your edge: classes of six at most, coaches who know names, and a calm space. One last question for this stage. You mentioned women aged 25 to 45 in the Marina and JLT. Is Dubai the only emirate you want to reach? Which platforms do they spend time on, such as Instagram or TikTok?",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    {
+      "from": "client",
+      "text": "Yes, just Dubai, mainly the Marina and JLT. They're on Instagram and TikTok. We also have a Facebook page, but nobody looks at it.",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Noor, that's clear: Dubai only, mainly the Marina and JLT, on Instagram and TikTok. Now a little about taste. Could you share two or three social accounts you love, even outside fitness, and say in a few words what you like about each? If none come to mind, just tell me and I'll show you three style options to pick from. Also, if your feed were a person, would it come across as polished and premium, playful and trend-aware, or warm, helpful and community-minded?",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    {
+      "from": "client",
+      "text": "I love @example.studio.one for its calm, premium feel, and @example.studio.two for its warm, real members. They both feel really real. For our own feed, warm, helpful and community-minded.",
+      "at": "2026-12-18T05:17:43.988Z"
+    }
+  ],
+  "floor": {
+    "offer": {
+      "value": "Small-group reformer pilates classes and memberships; ideal buyer is women aged 25 to 45 living and working in Dubai Marina and JLT.",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "contact": {
+      "value": "Noor, manager, 056 000 0000",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "goal": {
+      "value": "Trial-class bookings first",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "whyUs": {
+      "value": "Classes max six people, coaches learn your name, calm space; positioned against big gym chains (no named competitors)",
+      "at": "2026-12-18T05:17:43.988Z"
+    },
+    "audience": {
+      "value": "Women aged 25 to 45 in Dubai only, mainly Dubai Marina and JLT; active on Instagram and TikTok. Facebook page exists but is not monitored.",
+      "at": "2026-12-18T05:17:43.988Z"
+    }
+  },
+  "benchmarks": [],
+  "brief": {
+    "Business": "Pulse Studio, boutique pilates studio in Dubai Marina. Contact: Noor (manager), 056 000 0000.",
+    "Offer and buyer": "Small-group reformer pilates classes and memberships for women aged 25 to 45 living and working in the Marina and JLT.",
+    "Goal": "Trial-class bookings first.",
+    "Why us": "Classes max six, coaches learn your name, calm space; versus big gym chains. No named competitors yet.",
+    "Audience": "Dubai only, mainly Marina and JLT. Platforms: Instagram and TikTok. Facebook page exists but nobody looks at it."
+  },
+  "briefVersion": 3,
+  "uploads": [],
+  "sectorWords": "boutique pilates studio in Dubai Marina selling small-group reformer pilates classes and memberships",
+  "sector": "fitness-wellness",
+  "sectorNew": false,
+  "study": null,
+  "ready": false,
+  "notice": "the agent failed: not the asked shape: benchmarks.0.url Invalid input: expected string, received undefined; benchmarks.1.url Invalid input: expected string, received undefined",
+  "startedAt": "2026-12-18T05:17:43.988Z"
+}

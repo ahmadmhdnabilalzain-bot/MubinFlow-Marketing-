@@ -7,20 +7,37 @@ import {
   marketingArabicChatFaults,
 } from "@payroll/marketing-arabic-gate/chat";
 import {
-  MARKETING_INTAKE_FLOOR, MarketingBrandSource, MarketingSector,
-  marketingSectorIsNew, type MarketingIntakeChatState,
+  MARKETING_INTAKE_FIELDS, MarketingBrandSource, MarketingSector,
+  marketingSectorIsNew, type MarketingAssetsMissing,
+  type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
   marketingChatScenario,
 } from "./intake-chat-fields";
+import { marketingIntakeKnown } from "./intake-chat-sets";
+import {
+  marketingScopeAssets, marketingScopeBenchmarks, marketingScopeDirection,
+  marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
+} from "./intake-chat-scope";
 
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
   say: string;
-  /** Floor facts the client gave: contact, language, site. */
+  /** Answers the client gave, each against its field in the service's
+   * question set (contact, sector, site ...). */
   floor?: { field: string; value: string }[] | undefined;
+  /** The reference sites the client named so far, with what they like
+   * about each (the whole list; it replaces the last). */
+  benchmarks?: { url?: string | undefined; handle?: string | undefined;
+    platform?: string | undefined; like: string }[] | undefined;
+  /** The style direction the client picked when it named no sites. */
+  directionPick?: string | undefined;
+  /** Which of copy, photos and logo the client does not have. */
+  assets?: MarketingAssetsMissing | undefined;
+  /** The exact deliverable list, one line each; read back in `say`. */
+  deliverables?: string[] | undefined;
   /** The draft brief: a heading and the agent's text under it. */
   brief?: { heading: string; text: string }[] | undefined;
   /** The business sector (LEDGER 4ph, 4pi), asked first: the client's
@@ -49,19 +66,21 @@ function floorOf(st: MarketingIntakeChatState,
   const floor = { ...st.floor };
   const problems: string[] = [];
   let site: string | null = null;
+  const siteKept = MARKETING_INTAKE_FIELDS[st.service].site;
   for (const f of t.floor ?? []) {
-    const known = (MARKETING_INTAKE_FLOOR as readonly string[])
-      .includes(f.field);
+    const known = marketingIntakeKnown(st.service).includes(f.field);
     const v = marketingChatClean(f.value, 600);
     if (!spoke(st)) problems.push("nothing is recorded before the client "
       + "speaks");
-    else if (!known) problems.push(`"${f.field}" is not a floor fact; `
-      + "write it in the brief");
+    else if (!known) problems.push(`"${f.field}" is not a field of the `
+      + "questions; write it in the brief");
     else if (v === "") problems.push(`"${f.field}" has no value`);
-    else if (f.field === "site") {
+    else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);
-      if (!a) problems.push("site is an address or none");
+      if (!a) problems.push(`site is a web address, or exactly the word `
+        + `none when the client has no website (you wrote "${v.slice(0,
+          60)}")`);
       else {
         if (a !== "none" && a !== st.floor["site"]?.value) site = a;
         floor["site"] = { value: a, at };
@@ -117,9 +136,10 @@ function sectorOf(st: MarketingIntakeChatState,
 
 /** LEDGER 4lz: whether the client has a website is settled next. Until
  * `site` is recorded no brief item, brand or ready is taken. */
-function siteFirst(floor: MarketingIntakeChatState["floor"],
-  t: MarketingIntakeAgentTurn) {
-  if (floor["site"] !== undefined) return [] as string[];
+function siteFirst(st: MarketingIntakeChatState,
+  floor: MarketingIntakeChatState["floor"], t: MarketingIntakeAgentTurn) {
+  if (!MARKETING_INTAKE_FIELDS[st.service].site
+    || floor["site"] !== undefined) return [] as string[];
   const early = (t.brief?.length ?? 0) > 0 || t.brandSource !== undefined
     || t.ready === true;
   return early ? ["ask first whether the client has a website (and its "
@@ -152,25 +172,51 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const f = floorOf(st, t, at);
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
-  const early = siteFirst(f.floor, t);
+  const early = siteFirst(st, f.floor, t);
   const sec = sectorOf(st, t);
+  const s = scopeOf(st, t, spoke(st));
   const problems = [...(marketingChatClean(t.say, 4000) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say), ...f.problems,
-  ...b.problems, ...bs.problems, ...sec.problems, ...early];
+  ...b.problems, ...bs.problems, ...sec.problems, ...early,
+  ...s.problems,
+  ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)
+    ? [`ready: set \`deliverables\` and read the exact list back to the `
+      + "client in `say`, line by line, in the same words (not shown: "
+      + `${marketingScopeMissing(t.say, s.deliverables).slice(0, 3)
+        .join(" | ").slice(0, 200)})`] : [])];
   if (problems.length > 0) return { ok: false, problems };
-  const scenario = marketingChatScenario({ floor: f.floor });
+  const scenario = marketingChatScenario({ floor: f.floor,
+    service: st.service });
   const none = scenario === "new";
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",
       sectorNew: sec.sectorNew === true }),
+    benchmarks: s.benchmarks,
+    ...(s.direction ? { directionPicked: s.direction } : {}),
+    ...(s.assets ? { assetsMissing: s.assets } : {}),
+    ...(s.deliverables ? { deliverables: s.deliverables } : {}),
     ...(bs.value ? { brandSource: bs.value } : {}),
     ...(t.noLogo === true && spoke(st) ? { noLogoConfirmedAt: at }
       : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }
         : {}),
-    briefVersion: st.briefVersion + (b.changed ? 1 : 0),
+    briefVersion: st.briefVersion + (b.changed || s.changed ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   return { ok: true, state: next, site: f.site,
     wantsReview: t.ready === true };
+}
+
+/** The three guardrails of a turn, taken together. */
+function scopeOf(st: MarketingIntakeChatState,
+  t: MarketingIntakeAgentTurn, said: boolean) {
+  const bm = marketingScopeBenchmarks(st, t, said);
+  const dr = marketingScopeDirection(st, t, said);
+  const as = marketingScopeAssets(st, t, said);
+  const dl = marketingScopeList(st, t, said);
+  return { benchmarks: bm.value, direction: dr.value, assets: as.value,
+    deliverables: dl.value,
+    changed: bm.changed || dr.changed || as.changed || dl.changed,
+    problems: [...bm.problems, ...dr.problems, ...as.problems,
+      ...dl.problems] };
 }

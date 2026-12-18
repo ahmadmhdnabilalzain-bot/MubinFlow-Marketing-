@@ -13,8 +13,15 @@ import {
 } from "../src/server/chat-run";
 
 const C = "demo-bakery";
-const FLOOR = [{ field: "contact", value: "Mariam 0501234567" },
-  { field: "language", value: "en" }, { field: "site", value: "none" }];
+const FLOOR = ["contact", "site", "offer", "action", "whyUs",
+  "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
+  "licence"].map((field) => ({ field,
+  value: field === "site" ? "none" : `answer for ${field}` }));
+const LIST = ["1 landing page", "WhatsApp link"];
+const GUARD = { sector: { words: "A home bakery", id: "food-drink" },
+  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  assets: { copy: true, photos: false, logo: false }, deliverables: LIST };
+const READ = `We deliver: ${LIST.join(", ")}.`;
 const BRAND = { kind: "none" };
 const BRIEF = [{ heading: "Business", text: "A home bakery in Dubai." }];
 
@@ -36,15 +43,17 @@ describe("the chat page's hand-over gate", () => {
     async () => {
       const ports = world();
       const who = { reviewer: says(false), agent: agentOf(
-        { say: "Tell me about it." }, { say: "Done?", ready: true,
-          floor: FLOOR, brief: BRIEF, brandSource: BRAND },
+        { say: "Tell me about it." }, { say: `Done? ${READ}`, ready: true,
+          floor: FLOOR, brief: BRIEF, brandSource: BRAND, ...GUARD },
         { say: "Do you have photos?" }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
-      await act(ports, who, { kind: "reply", client: C, text: "all" });
+      await act(ports, who, { kind: "reply", client: C,
+        text: "all, I like example.com" });
       const v = await chatView(ports, C);
       expect(v).toMatchObject({ status: "open", ready: false });
-      expect(await act(ports, who, { kind: "confirm", client: C }))
-        .toMatchObject({ ok: false, code: "not-ready" });
+      expect(await act(ports, who, { kind: "confirm", client: C,
+        text: "Confirmed" })).toMatchObject({ ok: false,
+        code: "not-ready" });
       expect(await act(ports, who, { kind: "hand-over", client: C }))
         .toMatchObject({ ok: false, code: "not-ready" });
     });
@@ -52,14 +61,17 @@ describe("the chat page's hand-over gate", () => {
     async () => {
       const ports = world();
       const who = { reviewer: says(true), agent: agentOf(
-        { say: "Tell me about it." }, { say: "Send this?", ready: true,
-          floor: FLOOR, brief: BRIEF, brandSource: BRAND }) };
+        { say: "Tell me about it." }, { say: `Send this? ${READ}`,
+          ready: true, floor: FLOOR, brief: BRIEF, brandSource: BRAND,
+          ...GUARD }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
-      await act(ports, who, { kind: "reply", client: C, text: "all" });
+      await act(ports, who, { kind: "reply", client: C,
+        text: "all, I like example.com" });
       expect((await chatView(ports, C))?.ready).toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
         .toBe(false);
-      expect((await act(ports, who, { kind: "confirm", client: C })).ok)
+      expect((await act(ports, who, { kind: "confirm", client: C,
+        text: "Confirmed" })).ok)
         .toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
         .toBe(true);
@@ -73,12 +85,13 @@ describe("the chat page's hand-over gate", () => {
       expect(a).toMatchObject({ ok: false, code: "agent-refused" });
       expect(a.message).toMatch(/not connected/);
       const ports = world();
-      const who = { agent: agentOf({ say: "Hi" }, { say: "Ready",
-        ready: true, floor: FLOOR, brief: BRIEF, brandSource: BRAND }),
+      const who = { agent: agentOf({ say: "Hi" }, { say: `Ready ${READ}`,
+        ready: true, floor: FLOOR, brief: BRIEF, brandSource: BRAND,
+        ...GUARD }),
       reviewer: noChatReviewer };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       const r = await act(ports, who, { kind: "reply", client: C,
-        text: "all" });
+        text: "all, I like example.com" });
       expect(r.message).toMatch(/reviewer failed.*not connected/);
     });
 });

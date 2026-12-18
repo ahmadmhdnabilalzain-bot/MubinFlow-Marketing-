@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
+import { intakeFields } from './client-benchmarks.mjs';
 import { intakeProblems, intakeRecord } from './intake-gate.mjs';
 import {
   addSector, sectorProblem,
@@ -87,6 +88,7 @@ export function init(file, opts) {
       opts['order-version'] ?? 1), businessRead: opts.read ? {
       file: opts.read, version: 1, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
-    intake: intakeRecord(intake), records: [], sent: [] });
+    intake: intakeRecord(intake), ...intakeFields(signed),
+    records: [], sent: [] });
   console.log(`order opened: ${file}`);
 }

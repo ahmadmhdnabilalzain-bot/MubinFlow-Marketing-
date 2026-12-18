@@ -14,7 +14,7 @@ export type ChatAct =
   | { kind: "reply"; client: string; text: string }
   | { kind: "upload"; client: string; text: string;
     files: { name: string; bytes: Uint8Array }[] }
-  | { kind: "confirm"; client: string }
+  | { kind: "confirm"; client: string; text: string }
   | { kind: "hand-over"; client: string };
 export type ChatSaid = { ok: boolean; code?: string; message?: string };
 
@@ -39,7 +39,7 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
       service: "website" });
     case "reply": return chat.reply(a.client, a.text);
     case "upload": return chat.upload(a.client, a.files, a.text);
-    case "confirm": return chat.confirm(a.client);
+    case "confirm": return chat.confirm(a.client, a.text);
     default: return chat.handOver(a.client);
   }
 }

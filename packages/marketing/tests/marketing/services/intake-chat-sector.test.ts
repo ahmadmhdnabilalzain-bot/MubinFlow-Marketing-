@@ -5,8 +5,8 @@
 // the order is never refused for it. `general` is not a sector.
 import { describe, expect, it } from "vitest";
 import {
-  BRAND_NONE, BRIEF, CLIENT, NEW_FLOOR, SECTOR, YES, chatRig,
-  scriptedWith,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, SECTOR, YES,
+  chatRig, scriptedWith,
 } from "./intake-chat-kit";
 import {
   marketingChatProblems, marketingIntakeChat, marketingSignIntake,
@@ -14,8 +14,8 @@ import {
 import { t9Rig } from "./t9-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
-const FIN = { say: "Shall I send this?", floor: NEW_FLOOR, brief: BRIEF,
-  brandSource: BRAND_NONE, ready: true };
+const FIN = { say: `Shall I send this? ${READBACK}`, floor: NEW_FLOOR,
+  brief: BRIEF, brandSource: BRAND_NONE, ...GUARD, ready: true };
 
 async function rigRaw(...steps: Parameters<typeof scriptedWith>[1][]) {
   const r = await t9Rig({});

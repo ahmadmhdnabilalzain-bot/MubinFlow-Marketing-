@@ -1,0 +1,34 @@
+Planted faults for LEDGER 4pj (lab/w-intake-stages/plant.py), 2026-12-18
+
+ 1. a missing required answer blocks the order (chat): planted in packages/marketing/src/marketing/services/intake-chat-fields.ts: tests FAILED; removed: tests passed
+ 2. no reference sites and no direction blocks: planted in packages/marketing/src/marketing/services/intake-chat-fields.ts: tests FAILED; removed: tests passed
+ 3. an unrecorded assets flag blocks: planted in packages/marketing/src/marketing/services/intake-chat-fields.ts: tests FAILED; removed: tests passed
+ 4. an unconfirmed deliverable list blocks: planted in packages/marketing/src/marketing/services/intake-chat-fields.ts: tests FAILED; removed: tests passed
+ 5. a list changed after the confirmation blocks: planted in packages/marketing/src/marketing/services/intake-chat-fields.ts: tests FAILED; removed: tests passed
+ 6. only the confirming word confirms: planted in packages/marketing/src/marketing/services/intake-chat-sets.ts: tests FAILED; removed: tests passed
+ 7. the confirmation is bound to the list's hash: planted in packages/marketing/src/marketing/services/intake-chat.ts: tests FAILED; removed: tests passed
+ 8. only one of the three directions is taken: planted in packages/marketing/src/marketing/services/intake-chat-scope.ts: tests FAILED; removed: tests passed
+ 9. a reference site must be a web address: planted in packages/marketing/src/marketing/services/intake-chat-scope.ts: tests FAILED; removed: tests passed
+10. a web address the client did not type is refused: planted in packages/marketing/src/marketing/services/intake-chat-scope.ts: tests FAILED; removed: tests passed
+11. a handle is never matched as an address: planted in packages/marketing/src/marketing/services/intake-chat-scope.ts: tests FAILED; removed: tests passed
+12. a handle must be one the client typed: planted in packages/marketing/src/marketing/services/intake-chat-scope.ts: tests FAILED; removed: tests passed
+13. the gate takes a handle only with its platform (tools): planted in tools/lib/intake-gate.mjs: tests FAILED; removed: tests passed
+14. no page is captured for a handle: planted in tools/lib/client-benchmarks.mjs: tests FAILED; removed: tests passed
+15. the exact list is read back before ready: planted in packages/marketing/src/marketing/services/intake-chat-apply.ts: tests FAILED; removed: tests passed
+16. a service takes only its own fields: planted in packages/marketing/src/marketing/services/intake-chat-apply.ts: tests FAILED; removed: tests passed
+17. the contract mirrors the set (site flag): planted in packages/contract/src/marketing-intake-stages.ts: tests FAILED; removed: tests passed
+18. a field of a set matches the contract: planted in org/intake/organic-social.json: tests FAILED; removed: tests passed
+19. the gate requires every required answer (tools): planted in tools/lib/intake-gate.mjs: tests FAILED; removed: tests passed
+20. the gate requires the sector (tools): planted in tools/lib/intake-gate.mjs: tests FAILED; removed: tests passed
+21. the gate holds the three guardrails (tools): planted in tools/lib/intake-gate.mjs: tests FAILED; removed: tests passed
+22. the gate binds the confirmation to the list (tools): planted in tools/lib/intake-gate.mjs: tests FAILED; removed: tests passed
+23. the gate checks the list's hash (tools): planted in tools/lib/intake-gate.mjs: tests FAILED; removed: tests passed
+24. the visual flow takes a website intake only: planted in tools/lib/intake-gate.mjs: tests FAILED; removed: tests passed
+25. the order keeps the client's sites and assets flag: planted in tools/lib/visual-flow-init.mjs: tests FAILED; removed: tests passed
+26. captures stay out of this repository: planted in tools/lib/client-benchmarks.mjs: tests FAILED; removed: tests passed
+27. the floor never reads client benchmarks: planted in tools/lib/floor-gate.mjs: tests FAILED; removed: tests passed
+28. missing photos use Nano Banana 3 only: planted in tools/lib/assets-plan.mjs: tests FAILED; removed: tests passed
+29. a made placeholder is marked: planted in tools/lib/assets-plan.mjs: tests FAILED; removed: tests passed
+30. the reply tool takes only this service's fields: planted in packages/runner/src/intake-stages.ts: tests FAILED; removed: tests passed
+
+30 of 30 faults seen to fail and the fix seen to pass.

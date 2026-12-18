@@ -65,21 +65,48 @@ export async function chatRig(steps: Script[],
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
-  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
     reviewer: rv.reviewer,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
+  /** The client always names its favourite page, so the references the
+   * scripts record are ones the client typed (LEDGER 4pj). */
+  const chat = { ...base,
+    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
   return { r, chat, seen: s.seen, reviews: rv.seen };
 }
 
-/** The floor of a client with no site, and a brief in the agent's own
- * headings. */
+export const LIKES = "I like example.com/cakes.";
+
+/** The answers of a client with no site: the three first, then the
+ * rest of the website set's required questions (LEDGER 4pj). */
 export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
   { field: "language", value: "English and Arabic" },
-  { field: "site", value: "none" }];
+  { field: "site", value: "none" },
+  { field: "offer", value: "Custom cakes for families in Dubai" },
+  { field: "action", value: "Order a cake on WhatsApp" },
+  { field: "whyUs", value: "Fresh, made to order, same-day delivery" },
+  { field: "feel", value: "warm, trustworthy and approachable" },
+  { field: "pages", value: "One landing page" },
+  { field: "tools", value: "WhatsApp" },
+  { field: "domain", value: "Not yet" },
+  { field: "launch", value: "1 February" },
+  { field: "enquiries", value: "WhatsApp, answered by Mariam" },
+  { field: "licence", value: "Trade licence number shown as given" }];
+/** The same, for a client that has the site SITE. */
+export const UPGRADE_FLOOR = NEW_FLOOR.map((f) => f.field === "site"
+  ? { field: "site", value: SITE } : f);
 export const BRIEF = [{ heading: "The business",
   text: "A home bakery selling custom cakes in Dubai." },
 { heading: "Pages wanted", text: "Home, shop, about, contact." }];
+
+/** The guardrails of the set: reference sites, assets, the list. */
+export const LIST = ["1 landing page", "English and Arabic",
+  "WhatsApp link"];
+export const READBACK = `We deliver: ${LIST.join(", ")}.`;
+export const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
+  like: "calm layout" }], assets: { copy: true, photos: false, logo: false },
+deliverables: LIST };
 
 export const BRAND_NONE = { kind: "none" };
 export const BRAND_OWN = { kind: "existing",

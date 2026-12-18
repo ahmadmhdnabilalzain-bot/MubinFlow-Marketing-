@@ -1,0 +1,178 @@
+{
+  "artifact": "client-brief",
+  "service": "website",
+  "scenario": "new",
+  "client": "live-client",
+  "order": "o-live-1",
+  "version": 2,
+  "signedBy": "client-onboarding",
+  "signedAt": "2026-12-18T04:42:09.689Z",
+  "clientConfirmedAt": "2026-12-18T04:42:09.689Z",
+  "floor": {
+    "contact": {
+      "value": "Dr Layla, 050 000 0000",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "site": {
+      "value": "none",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "offer": {
+      "value": "General dentistry, whitening and implants for families and expat professionals in Jumeirah and Umm Suqeim",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "sector": {
+      "value": "Dental clinic: general dentistry, whitening and implants, Jumeirah and Umm Suqeim",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "action": {
+      "value": "Book a first consultation by WhatsApp or the booking form",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "whyUs": {
+      "value": "Same dentist every visit, open until 9 pm, English and Arabic spoken; chosen over the two big chains",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "feel": {
+      "value": "warm, trustworthy and approachable",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "pages": {
+      "value": "Four pages: home, services, about the team, contact",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "tools": {
+      "value": "WhatsApp and online booking system; no payments",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "language": {
+      "value": "English and Arabic (Modern Standard Arabic)",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "domain": {
+      "value": "Owns pearlsmile.example; practice manager holds the login (no password shared)",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "launch": {
+      "value": "Live by 1 March",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "enquiries": {
+      "value": "Reception on WhatsApp and an email inbox read by the practice manager",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    "licence": {
+      "value": "DHA facility licence and trade licence numbers; client will send them shortly; footer shows only what is given",
+      "at": "2026-12-18T04:42:09.689Z"
+    },
+    "maintainer": {
+      "value": "Practice manager updates text and prices after launch",
+      "at": "2026-12-18T04:42:09.689Z"
+    }
+  },
+  "benchmarks": [
+    {
+      "url": "https://apple.com/",
+      "like": "clean and calm"
+    },
+    {
+      "url": "https://aesop.com/",
+      "like": "warm, premium feel"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": false,
+    "logo": false
+  },
+  "deliverables": {
+    "list": [
+      "A four-page website (home, services, about the team, contact) in English and Arabic (Modern Standard Arabic)",
+      "A warm, trustworthy, approachable design in the spirit of apple.com and aesop.com, using your pearl logo and navy #0B2A5B",
+      "Your clinic and team photos placed in the design",
+      "Placeholder copy in both languages, marked as placeholders for you to review",
+      "WhatsApp and your online booking system connected, with enquiries going to reception on WhatsApp and to the practice manager's inbox",
+      "A footer showing your DHA facility licence and trade licence numbers, exactly as you send them",
+      "Launch on pearlsmile.example by 1 March; your practice manager keeps the domain login and no passwords are shared"
+    ],
+    "sha256": "72ad731bda96f87db764ac59a0629989ac73e69e80b032bb7262fb6d31550fad",
+    "confirmedSha256": "72ad731bda96f87db764ac59a0629989ac73e69e80b032bb7262fb6d31550fad",
+    "confirmedAt": "2026-12-18T04:42:09.689Z"
+  },
+  "brief": {
+    "Client": "Dr Layla, 050 000 0000. No website today (Instagram only). Build from scratch.",
+    "Business": "Dental clinic: general dentistry, whitening and implants for families and expat professionals in Jumeirah and Umm Suqeim.",
+    "Conversion goal": "Book a first consultation by WhatsApp or booking form.",
+    "Why us": "Same dentist every visit; open until 9 pm; English and Arabic spoken; preferred over two big chains.",
+    "Open": "Client's confirming word only.",
+    "Taste": "apple.com (clean, calm), aesop.com (warm, premium). Feel: warm, trustworthy, approachable.",
+    "Brand": "Pearl mark logo (pearl-logo.svg, client upload; unreadable in chat, design team to open it directly), navy #0B2A5B. Client has clinic and team photos. No copy: placeholder copy to be written, marked for client review.",
+    "Scope": "Four pages: home, services, about the team, contact. WhatsApp and online booking; no payments. English and Arabic (MSA).",
+    "Technical": "Domain pearlsmile.example owned; practice manager holds login. Live by 1 March. Enquiries to reception WhatsApp and practice manager inbox. Practice manager updates content after launch.",
+    "Local details": "Footer: DHA facility licence and trade licence numbers, to be sent by the client; only supplied numbers shown, no compliance claim. Client to send them; account manager to chase before build of the footer."
+  },
+  "uploads": [
+    {
+      "name": "pearl-logo.svg",
+      "ref": "live-client/other/c55240b1c20fe15c9029b653.svg",
+      "read": false,
+      "summary": "",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    {
+      "name": "pearl-logo.svg",
+      "ref": "live-client/other/c55240b1c20fe15c9029b653.svg",
+      "read": false,
+      "summary": "",
+      "at": "2026-12-18T04:36:56.607Z"
+    },
+    {
+      "name": "pearl-logo.svg",
+      "ref": "live-client/other/c55240b1c20fe15c9029b653.svg",
+      "read": false,
+      "summary": "",
+      "at": "2026-12-18T04:36:56.607Z"
+    }
+  ],
+  "brandSource": {
+    "kind": "existing",
+    "logo": {
+      "file": "pearl-logo.svg",
+      "from": "client-upload"
+    },
+    "colours": [
+      {
+        "hex": "0B2A5B",
+        "from": "client-upload"
+      }
+    ],
+    "fonts": [],
+    "tone": [
+      {
+        "note": "warm, trustworthy, approachable",
+        "from": "client-upload"
+      }
+    ],
+    "confirmedByClient": true
+  },
+  "websiteStudy": null,
+  "review": {
+    "enough": true,
+    "gaps": [],
+    "later": [
+      "Give the licence numbers a firm chase date. The brief only says the account manager chases them before the footer is built.",
+      "The logo upload has an empty summary and appears three times. Keep one copy and confirm the design team has opened it.",
+      "Say who writes and checks the placeholder Arabic and English copy, and by when the client reviews it.",
+      "Record which booking system the client uses and who gives access. No password is shared.",
+      "Add the year to the 1 March launch date."
+    ],
+    "by": "account-manager",
+    "briefVersion": 6,
+    "scenario": "new",
+    "at": "2026-12-18T04:42:09.689Z"
+  },
+  "transcript": {
+    "turns": 14,
+    "sha256": "b255d60c574c3ca908f4e91d5d9fdce4c6e1754cf042adb7309f0ffec8c28627"
+  }
+}

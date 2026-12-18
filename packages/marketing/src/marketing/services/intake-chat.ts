@@ -8,7 +8,7 @@
 import {
   MARKETING_SECTORS, MarketingIntakeChatState, type MarketingIntakeReview,
   type MarketingIntakeUpload, type MarketingSignedIntake,
-  type MarketingSignupService, type MarketingSiteFinding,
+  type MarketingIntakeService, type MarketingSiteFinding,
 } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingPorts,
@@ -20,6 +20,9 @@ import {
   marketingChatClean, marketingChatMissing, marketingChatProblems,
   marketingChatReviewed, marketingChatScenario,
 } from "./intake-chat-fields";
+import {
+  marketingDeliverablesHash, marketingIntakeSet, marketingIsConfirmWord,
+} from "./intake-chat-sets";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingStudyOf } from "./intake-chat-study";
 import type { MarketingIntakeReader } from "./intake-types";
@@ -29,8 +32,10 @@ import type { SurveyOptions } from "./survey";
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
   state: MarketingIntakeChatState;
-  /** Floor facts still to be given. */
+  /** Required answers still to be given. */
   floorMissing: string[];
+  /** Everything that still stops the hand-over, in words. */
+  open: string[];
   /** The sectors we hold, for the agent to resolve the client's words
    * to one. Never shown to the client (LEDGER 4pi). */
   sectors: readonly string[];
@@ -46,9 +51,14 @@ export type MarketingIntakeAgent =
 
 /** What the reviewer reads: the draft brief and nothing of the talk. */
 export type MarketingIntakeReviewerInput = {
+  service: MarketingIntakeService;
   scenario: "upgrade" | "new"; floor: Record<string, string>;
   brief: Record<string, string>; study: MarketingIntakeChatState["study"];
   uploads: { name: string; summary: string }[];
+  benchmarks: MarketingIntakeChatState["benchmarks"];
+  directionPicked: string | undefined;
+  assetsMissing: MarketingIntakeChatState["assetsMissing"];
+  deliverables: string[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
@@ -72,12 +82,17 @@ const stamp = async (p: Ports) => {
 
 const inputOf = (st: MarketingIntakeChatState, notice?: string):
 MarketingIntakeAgentInput => ({ state: st,
-  floorMissing: marketingChatMissing(st), sectors: MARKETING_SECTORS,
+  floorMissing: marketingChatMissing(st),
+  open: marketingChatProblems(st, true), sectors: MARKETING_SECTORS,
   siteFacts: st.study?.findings ?? [], ...(notice ? { notice } : {}) });
 
 function reviewInput(st: MarketingIntakeChatState):
 MarketingIntakeReviewerInput {
-  return { scenario: marketingChatScenario(st) ?? "new",
+  return { service: st.service,
+    scenario: marketingChatScenario(st) ?? "new",
+    benchmarks: st.benchmarks, directionPicked: st.directionPicked,
+    assetsMissing: st.assetsMissing,
+    deliverables: st.deliverables?.list ?? [],
     floor: Object.fromEntries(Object.entries(st.floor).map(([k, v]) =>
       [k, v.value])), brief: st.brief, study: st.study,
     uploads: st.uploads.map((u) => ({ name: u.name,
@@ -134,7 +149,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         continue;
       }
       if (a.wantsReview) {
-        const g = marketingChatProblems(cur);
+        const g = marketingChatProblems(cur, true);
         if (g.length > 0) { notice = `not ready: ${g.join("; ")}`; continue; }
         const r = await review(cur, at);
         if ("error" in r) { notice = `the reviewer failed: ${r.error}`;
@@ -166,7 +181,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   return {
     /** Opens the chat of an order; the agent speaks first. */
     async start(i: { client: string; order: string;
-      service: MarketingSignupService }) {
+      service: MarketingIntakeService }) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       if ((await load(i.client)).ok) {
@@ -218,21 +233,31 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       return advance(held.record);
     },
     state: (client: string) => load(client),
-    /** The client confirms; the reviewer's yes must stand for this brief. */
-    async confirm(client: string) {
+    /** The client confirms by typing the confirming word of the set
+     * ("Confirmed"); the reviewer's yes must stand for this brief and
+     * the word is taken on the deliverable list as it now is. */
+    async confirm(client: string, typed: string) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const st = held.record;
-      const problems = marketingChatProblems(st);
+      const set = marketingIntakeSet(st.service);
+      const problems = marketingChatProblems(st, true);
       if (!marketingChatReviewed(st)) problems.push("no recorded yes of "
         + "the reviewer for this brief");
-      if (st.status !== "open" || !st.ready || problems.length > 0) {
+      if (!marketingIsConfirmWord(set, typed)) problems.push("the client "
+        + `has not typed ${set.guardrails.confirmWords.join(" or ")}`);
+      if (st.status !== "open" || !st.ready || problems.length > 0
+        || st.deliverables === undefined) {
         return marketingRefuse("not-ready", ["the intake is not ready",
           ...problems].join("; "));
       }
+      const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
-        turns: [...st.turns, { from: "client", text: "I confirm.", at }] });
+        deliverables: { ...list, confirmedAt: at,
+          confirmedSha256: marketingDeliverablesHash(list.list) },
+        turns: [...st.turns, { from: "client",
+          text: marketingChatClean(typed, 200), at }] });
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(client: string) {
