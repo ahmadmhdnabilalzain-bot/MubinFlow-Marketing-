@@ -1,0 +1,107 @@
+{
+ "row": "talvo-urban-mobility-brand-identity",
+ "logo": "tareeq-mobility",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "tareeq-mobility",
+   "row": "talvo-urban-mobility-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/talvo-urban-mobility-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.3164118,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.2,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B lays out a clear logo suite (primary, reversed, stacked, mark, one",
+     "colour) with a plain strapline. The swoosh-leaf mark and teal palette",
+     "are generic, the olive accent and yellow one-colour tile clash with",
+     "the rest, and the flat vector mockups (a phone, a card, an awning",
+     "shop, a coffee cup) are unconvincing and have little to do with",
+     "mobility."
+    ],
+    "rival": [
+     "The pack is built around a confident vermilion-and-navy T monogram.",
+     "Its photographic applications are convincing (bike, helmet, card, app,",
+     "signage) and look like a real brand in use. The pages show little of",
+     "the logo suite, palette or type system beyond glimpses, and the",
+     "T-plus-bold-sans approach is familiar in mobility branding."
+    ],
+    "verdict": [
+     "A is the stronger identity: a more distinctive mark, a disciplined",
+     "palette and realistic, on-category applications. B explains its logo",
+     "variants more clearly but looks like a template, with weak,",
+     "off-category mockups."
+    ]
+   },
+   "at": "2026-12-18T01:26:24.907Z"
+  }
+ ],
+ "latest": "lose"
+}

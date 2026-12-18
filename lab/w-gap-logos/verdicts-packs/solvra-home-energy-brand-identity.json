@@ -1,0 +1,117 @@
+{
+ "row": "solvra-home-energy-brand-identity",
+ "logo": "voltara-energy",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "voltara-energy",
+   "row": "solvra-home-energy-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/solvra-home-energy-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.32256840000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 4.4,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 8
+    },
+    {
+     "criterion": "clarity",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 8.25
+    },
+    {
+     "criterion": "usability",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy caps wordmark is legible, but the concentric target mark is",
+     "generic. The palette is inconsistent: a muddy brown circle overlaps",
+     "the mark, the navy wordmark on mid-blue in the stacked version has",
+     "poor contrast, and an off-brand mint appears in the one-colour",
+     "version. The flat clip-art applications on a grey slab do not look",
+     "real, though the logo suite slide is at least laid out clearly."
+    ],
+    "rival": [
+     "The bold lowercase 'solvra' wordmark and the half-sun striped mark are",
+     "confident and well crafted. The teal, yellow, cream and navy palette",
+     "is used the same way across convincing photoreal applications (wall",
+     "battery, app, van, notebook). Clarity loses points because only part",
+     "of the system is visible, with no type specimen or full logo suite in",
+     "view."
+    ],
+    "verdict": [
+     "A is clearly stronger: a more ownable mark, a palette that stays",
+     "consistent, and realistic applications, where B is generic, uneven in",
+     "colour and weak in its applications."
+    ]
+   },
+   "at": "2026-12-18T01:26:19.648Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -1,0 +1,394 @@
+{
+ "row": "violet-dragon",
+ "logo": "ink-dragon",
+ "rounds": [
+  {
+   "logo": "ink-dragon",
+   "row": "violet-dragon",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-dragon"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1940044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is clean and well spaced, but the thin",
+     "monoline S-arrow is lighter than the wordmark and sits too far from",
+     "it. A curly S with an arrow tip is a stock idea, though it stays",
+     "readable at small sizes."
+    ],
+    "rival": [
+     "The tight, bold wordmark matches the mark's weight, and the lockup",
+     "holds together better than A's. The purple-gradient animal mark is",
+     "more distinctive, but its broken overlaps and gradient will blur at",
+     "small sizes, and gradient purple is a common choice."
+    ],
+    "verdict": [
+     "B is slightly better because its mark and name balance as one unit and",
+     "the mark is more its own, though A's mark is cleaner and holds up",
+     "better when small."
+    ]
+   },
+   "at": "2026-12-18T01:10:26.562Z"
+  },
+  {
+   "logo": "ink-dragon",
+   "row": "violet-dragon",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-dragon"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1868078,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Clean geometric sans wordmark in near-black sits well beside a violet",
+     "gradient S-arrow; the spacing and balance are sound. The mark is a",
+     "fairly familiar arrow-letter idea, and its thin stroke and small",
+     "arrowhead will soften at small sizes."
+    ],
+    "rival": [
+     "The bold grotesque wordmark is decent but a little heavy and tight.",
+     "The purple-magenta mark is a tangle of overlapping strokes that reads",
+     "unclearly, its edges look rough, and it crowds the name; it is too",
+     "large for the lockup and will blur when small."
+    ],
+    "verdict": [
+     "A is the better logo, because its mark is cleaner and more legible and",
+     "its lockup is better balanced, while B's mark is muddled and",
+     "overpowers the name."
+    ]
+   },
+   "at": "2026-12-18T01:15:06.447Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ink-dragon",
+   "row": "violet-dragon",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-dragon"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1873758,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The Poppins-style bold wordmark is clean, evenly spaced and has enough",
+     "weight to balance the mark. The violet gradient paired with near-black",
+     "type is pleasant but common. The cat-and-tail line drawing is ownable",
+     "and charming, but its thin trailing tail and tiny ears and eye will",
+     "break up at small sizes."
+    ],
+    "rival": [
+     "The geometric grotesque is solid but generic, and the mark crowds the",
+     "'L' so the lockup feels cramped. The purple-to-magenta gradient is a",
+     "stock trend. The interlocking chevron mark is busy and hard to read as",
+     "anything specific, and it looks like a template placeholder."
+    ],
+    "verdict": [
+     "A is better: its mark has a real idea and a character of its own, and",
+     "its lockup is better balanced, while B reads as a generic template",
+     "with a busy mark set too tight to the name."
+    ]
+   },
+   "at": "2026-12-18T01:33:50.097Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ink-dragon",
+   "row": "violet-dragon",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-dragon"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1945444,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 6.75
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded bold wordmark in deep navy is clean and pairs well with",
+     "the violet. The line-drawn creature has some character, but its stroke",
+     "weight is uneven and the tail thins to a hairline that will disappear",
+     "at small sizes. The mark also sits low and loose against the name, so",
+     "the lockup feels off-balance."
+    ],
+    "rival": [
+     "The heavy geometric sans is tight and confident. The folded purple",
+     "mark matches the wordmark's height, so the lockup holds together. The",
+     "mark's overlapping folds and gradient get busy and will blur at small",
+     "sizes, and the template-style abstract ribbon is a common look."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and name balance as one lockup and the",
+     "mark is more solidly built. B's mark has more personality but is let",
+     "down by uneven line weight and a hairline tail that won't survive at",
+     "small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:38:16.930Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ink-dragon",
+   "row": "violet-dragon",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-dragon"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.17490699999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded bold sans in near-black is clean and well spaced, and the",
+     "single violet sits well with it. The mark, a cat-headed loop with a",
+     "thin trailing tail, is uneven in stroke weight. Its hairline tail will",
+     "vanish at small sizes, and the tail makes the lockup lopsided on the",
+     "left."
+    ],
+    "rival": [
+     "The wordmark is a solid bold geometric sans with tight, even spacing.",
+     "The violet-to-magenta gradient mark is fairly crisp, but its angular",
+     "ribbon form reads as an abstract animal only loosely, and its fine",
+     "notched details may blur at small sizes. The mark sits a little heavy",
+     "and high against the name."
+    ],
+    "verdict": [
+     "A is slightly better because its mark is more controlled and better",
+     "built, while B's thin, uneven stroke weakens both how it reads at",
+     "small sizes and the balance of the lockup."
+    ]
+   },
+   "at": "2026-12-18T01:40:31.498Z"
+  }
+ ],
+ "latest": "lose"
+}

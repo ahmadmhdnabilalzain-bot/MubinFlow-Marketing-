@@ -1,0 +1,366 @@
+{
+ "row": "tilted-ring",
+ "logo": "tilt-ring",
+ "rounds": [
+  {
+   "logo": "tilt-ring",
+   "row": "tilted-ring",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tilted-ring"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.771676,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The geometric bold wordmark is clean and evenly spaced, and its navy",
+     "sits well with the bright blue. The tilted ring has a pleasant",
+     "thick-thin stroke and will read small, but it's a very common mark and",
+     "slightly heavy next to the name."
+    ],
+    "rival": [
+     "The wide, open grotesk has more character and is well spaced, and",
+     "black with cyan is crisp. Much of the mark is covered, but the visible",
+     "blue arc and its pale, layered parts look like they rely on soft tints",
+     "that will fade at small sizes, so this score is uncertain."
+    ],
+    "verdict": [
+     "B is slightly better on its more distinctive wordmark, but A's mark is",
+     "the more reliable one, and neither goes beyond common placeholder",
+     "work."
+    ]
+   },
+   "at": "2026-12-18T01:10:25.045Z"
+  },
+  {
+   "logo": "tilt-ring",
+   "row": "tilted-ring",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tilted-ring"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1526822,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-balanced lockup. The bold geometric sans in deep",
+     "navy pairs neatly with a tilted blue gradient ring, and the spacing",
+     "and scale are tidy. The gradient ellipse mark is well made and reads",
+     "clearly when small, but it's one of the most common SaaS logo forms."
+    ],
+    "rival": [
+     "The wide, extended sans wordmark has some character and sits at a",
+     "confident weight. The ring mark mixes a saturated blue arc with a",
+     "pale, washed-out tint, which looks soft-edged and would probably lose",
+     "definition at small sizes. The mark-to-name proportion is reasonable",
+     "but a little loose."
+    ],
+    "verdict": [
+     "B is slightly better: its lockup is cleaner and more legible, and its",
+     "mark holds up better at small sizes, though A's wider wordmark has a",
+     "little more personality."
+    ]
+   },
+   "at": "2026-12-18T01:15:07.947Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "tilt-ring",
+   "row": "tilted-ring",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tilted-ring"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1869878,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The geometric bold sans is cleanly set and weighted well against the",
+     "mark, and the lockup is balanced with comfortable spacing. But the",
+     "orbit-and-dot mark and the safe blue gradient are generic tech-startup",
+     "tropes, and the thin overlapping rings will blur when small."
+    ],
+    "rival": [
+     "The wide grotesk wordmark is confident and well spaced. The faint cyan",
+     "crescent mark is barely legible, though: it has low contrast, weak",
+     "edges and too little presence next to the large name, so the lockup",
+     "reads as a word with a fragment beside it."
+    ],
+    "verdict": [
+     "A is better: its mark and name are balanced, coherent in colour and",
+     "readable, while B's washed-out mark leaves the lockup lopsided. Both",
+     "stay well inside common placeholder territory."
+    ]
+   },
+   "at": "2026-12-18T01:33:49.022Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "tilt-ring",
+   "row": "tilted-ring",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tilted-ring"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19422440000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The wide-tracked geometric capitals are evenly spaced, with a weight",
+     "that matches the mark, and the lockup sits in balance with plenty of",
+     "space around it. But the overlapping orbits with a centre dot are a",
+     "common 'atom/eye' cliché, and the soft blue tints and thin strokes may",
+     "blur at small sizes."
+    ],
+    "rival": [
+     "The extended lowercase grotesque is confident and well set, but it",
+     "overpowers a mark that is smaller and weaker. The cyan ring and",
+     "gradient read as generic, and what can be seen of the mark (partly",
+     "hidden) has little definition or finish."
+    ],
+    "verdict": [
+     "A is better because its mark and name form one balanced, consistent",
+     "lockup with a clear palette, though neither goes far beyond common",
+     "tech-logo conventions."
+    ]
+   },
+   "at": "2026-12-18T01:38:15.051Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "tilt-ring",
+   "row": "tilted-ring",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tilted-ring"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18691239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Widely tracked caps in a dark navy sit well against a mark sized to",
+     "the cap height, giving a balanced lockup with good space around it.",
+     "The two overlapping blue orbits with a dot are crisp and work in a",
+     "tight blue palette, but the atom/eye mark is a familiar tech trope and",
+     "the thin rings may soften at small sizes."
+    ],
+    "rival": [
+     "A clean, wide geometric sans wordmark sits next to a plain teal-blue",
+     "circle or ring mark. What can be seen of the mark is generic, and the",
+     "mark is undersized and visually weak next to the heavy wordmark, so",
+     "the lockup feels unbalanced."
+    ],
+    "verdict": [
+     "B is the better logo: its mark and name are better proportioned, and",
+     "its mark is cleaner and more legible, even though both rely on common",
+     "forms."
+    ]
+   },
+   "at": "2026-12-18T01:40:28.261Z"
+  }
+ ],
+ "latest": "win"
+}

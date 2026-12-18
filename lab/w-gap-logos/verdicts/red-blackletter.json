@@ -1,0 +1,367 @@
+{
+ "row": "red-blackletter",
+ "logo": "ornament",
+ "rounds": [
+  {
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1552742,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 7,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The blackletter 'Namesake' is easy to read and well spaced. The red",
+     "mark and near-black lettering go well together, and the lockup is",
+     "balanced with generous space around it. The four diamonds around a",
+     "ring are cleanly drawn and hold up when small, but the device is close",
+     "to a playing-card or heraldic cliché."
+    ],
+    "rival": [
+     "The condensed blackletter in red has real character and a strong",
+     "rhythm. The extreme forms make LOGOIPSUM hard to read, though, and the",
+     "thin spurs and tight counters will close up at small sizes. There is",
+     "no separate mark to balance it: the wordmark carries the whole thing",
+     "alone, which weakens it as a lockup."
+    ],
+    "verdict": [
+     "B is the better logo: it's a complete, balanced lockup with a mark",
+     "that holds up when small and a name that's easy to read, while A is",
+     "bolder and more distinctive but harder to read and lacks a supporting",
+     "mark."
+    ]
+   },
+   "at": "2026-12-18T01:11:06.983Z"
+  },
+  {
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1876684,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A four-diamond mark around a small ring, set beside a near-black",
+     "blackletter 'Namesake', with sound proportions, balanced spacing and a",
+     "clear lockup. The mark is clean and symmetric and holds up small, but",
+     "it is a stock diamond motif, and the type pairs well with it without",
+     "doing anything new."
+    ],
+    "rival": [
+     "A blackletter wordmark in red with jagged spikes, set heavy and",
+     "tightly tracked to read as one unit, but no separate mark is visible",
+     "and the dense letterforms ('LOGOIPSUM') are hard to read and will fill",
+     "in at small sizes. The single flat red is bold but basic, and the very",
+     "wide horizontal block gives no structure to the lockup."
+    ],
+    "verdict": [
+     "B is better: it is a complete mark-plus-name lockup with balanced",
+     "proportions and a legible name, while A is a single hard-to-read",
+     "wordmark that will not hold up at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:15:37.686Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1875324,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A blackletter wordmark set against a soft four-petal mark is an",
+     "unusual pairing. The type is clean and well weighted, but its heavy",
+     "gothic voice sits a little apart from the gentle floral mark. The red",
+     "and pink with dark brown work well together, the lockup is well",
+     "balanced with good space, and the mark is crisp and would read at",
+     "small sizes."
+    ],
+    "rival": [
+     "B is a bold, tightly fitted blackletter wordmark with no separate",
+     "mark, so it has strong presence but poor legibility, especially at",
+     "small sizes. The single red is striking but flat, and a wordmark this",
+     "wide and dense has little structure and needs a lot of space around",
+     "it."
+    ],
+    "verdict": [
+     "A is the better logo because it pairs a crisp, scalable mark with a",
+     "balanced lockup and a fuller palette, while B is a striking",
+     "blackletter wordmark that becomes hard to read and has no mark to fall",
+     "back on."
+    ]
+   },
+   "at": "2026-12-18T01:34:20.720Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.175307,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A blackletter-style wordmark in deep oxblood sits evenly beside a",
+     "clean four-petal mark with a pink centre and dot accents. The spacing",
+     "and proportions are balanced. The petal shape is crisp and still reads",
+     "at small sizes, but the floral motif is familiar, and the heavy gothic",
+     "type sits a little apart from the soft, geometric mark."
+    ],
+    "rival": [
+     "The condensed blackletter wordmark is bold and has character, but its",
+     "letterforms are hard to read. The single flat red is loud and has no",
+     "support from a second colour. There is no separate mark, so the lockup",
+     "is just a long wordmark with no clear way to shrink to an icon, and",
+     "fine details like the stems will close up at small sizes."
+    ],
+    "verdict": [
+     "A is better: it is a complete, balanced lockup in a palette that works",
+     "together, with a mark that still reads small, while B is a single",
+     "hard-to-read wordmark with no symbol to stand alone."
+    ]
+   },
+   "at": "2026-12-18T01:38:43.112Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.175155,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, symmetrical four-petal mark with a soft pink centre sits well",
+     "beside a condensed blackletter wordmark, and the spacing and weights",
+     "balance. The pairing of an ornamental folk-style flower with gothic",
+     "type is a little unexpected, though each part on its own is fairly",
+     "familiar; the small dots may get lost at small sizes."
+    ],
+    "rival": [
+     "A wordmark-only lockup in heavy red blackletter with no separate mark.",
+     "The letters are tightly packed, readability suffers, and the flat",
+     "single red has no supporting palette. Partly faded letterforms make",
+     "the finish look uneven, and the long, unbroken word gives a weak",
+     "composition that will not hold up small."
+    ],
+    "verdict": [
+     "A is better: it has a well-crafted, scalable mark, a balanced lockup",
+     "and a considered two-red palette, while B is a hard-to-read",
+     "blackletter word with nothing to anchor it."
+    ]
+   },
+   "at": "2026-12-18T01:41:00.437Z"
+  }
+ ],
+ "latest": "win"
+}

@@ -1,0 +1,416 @@
+{
+ "row": "green-link",
+ "logo": "link-loop",
+ "rounds": [
+  {
+   "logo": "link-loop",
+   "row": "green-link",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-link"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1932044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, high-contrast serif in deep green is well spaced and sits",
+     "firmly beside the mark. The two-green chain link has clean geometry",
+     "and a neat overlap, but the mark floats a little apart from the name,",
+     "and a chain link is a stock symbol for 'connection'."
+    ],
+    "rival": [
+     "The elegant serif wordmark is well crafted, though it is very large",
+     "next to a small green ribbon mark that reads as an add-on rather than",
+     "part of the lockup. The ribbon is smooth and holds up small, but black",
+     "with a single green is a safe pairing."
+    ],
+    "verdict": [
+     "A is slightly better: its tonal greens and better-balanced lockup make",
+     "it feel more like one system, even though its chain-link mark is less",
+     "original than B's ribbon."
+    ]
+   },
+   "at": "2026-12-18T01:09:52.669Z"
+  },
+  {
+   "logo": "link-loop",
+   "row": "green-link",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-link"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18725239999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The high-contrast serif in deep green is confident and tightly spaced,",
+     "and its colour links neatly to the two-tone green chain mark. The",
+     "chain-link icon is cleanly built and reads small, but it is a stock",
+     "metaphor, and the large gap between name and mark weakens the lockup."
+    ],
+    "rival": [
+     "A clean, well-weighted transitional serif with even spacing sits on",
+     "one baseline with a green ribbon-like swirl. The mark is small next to",
+     "the long wordmark and its overlapping loops get muddy at small sizes,",
+     "so the pairing feels generic."
+    ],
+    "verdict": [
+     "B is slightly better: its two-tone green ties the wordmark to a",
+     "crisper, more legible mark, while A's swirl is weaker in shape and at",
+     "small sizes, though both use familiar ideas."
+    ]
+   },
+   "at": "2026-12-18T01:14:40.563Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "link-loop",
+   "row": "green-link",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-link"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1913644,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A confident bold serif in deep green, with a tonal green palette that",
+     "works as a set. The chain-link mark is cleanly drawn but a literal",
+     "cliché, sits too far from the name, and is too large for it, so the",
+     "lockup splits in two."
+    ],
+    "rival": [
+     "A well-set, high-contrast serif with even spacing; the green ribbon",
+     "sits close to the name at a matching height, so the lockup holds",
+     "together. The swirl is clean but generic, and black with one green is",
+     "safe rather than distinctive."
+    ],
+    "verdict": [
+     "A is better because its lockup is tighter and its mark less clichéd,",
+     "while B's stronger palette can't save a literal chain link that floats",
+     "away from the name."
+    ]
+   },
+   "at": "2026-12-18T01:33:22.699Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "link-loop",
+   "row": "green-link",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-link"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1530508,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy dark-green serif is solid, and the two-tone greens are",
+     "pleasant. But the chain-link mark is larger than the name and sits too",
+     "far from it, so the lockup feels like two separate parts. The link",
+     "overlap is a flat stack rather than a true interlock, and a chain link",
+     "is one of the most common marks."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is well spaced and confident, and the",
+     "green ribbon mark sits close to cap height, so the lockup is tight and",
+     "balanced. The mark is a plain flat twist that reads cleanly at small",
+     "sizes, but the near-black and single green are a safe, common pairing."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is tighter and its mark is more",
+     "distinctive, while B pairs a disconnected layout with a cliché",
+     "chain-link symbol."
+    ]
+   },
+   "at": "2026-12-18T01:37:42.224Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "link-loop",
+   "row": "green-link",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-link"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1924924,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The dark-green serif is well cut and the tonal greens work together.",
+     "The gap to the mark is too wide and the tilted chain floats high. The",
+     "chain link is about the most common 'connection' icon there is, even",
+     "though its interlock is cleanly drawn."
+    ],
+    "rival": [
+     "The serif wordmark is tightly spaced and confident, and the mark sits",
+     "at x-height for a compact lockup. The green swirl is a little small",
+     "and loose next to the heavy name, its thin turns may blur at small",
+     "sizes, and black with one green is safe but plain."
+    ],
+    "verdict": [
+     "B is slightly better because it has the stronger wordmark and a",
+     "tighter lockup. A is better on colour, but both rely on generic marks",
+     "with little originality."
+    ]
+   },
+   "at": "2026-12-18T01:40:05.538Z"
+  }
+ ],
+ "latest": "lose"
+}

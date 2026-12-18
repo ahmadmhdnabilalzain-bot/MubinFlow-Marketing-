@@ -306,6 +306,28 @@
    "before": [
     "claudeAsk"
    ]
+  },
+  {
+   "path": "tools/logo-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/pack-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
   }
  ],
  "exempt": [

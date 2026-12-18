@@ -1,0 +1,366 @@
+{
+ "row": "ember-swoosh",
+ "logo": "wing-pair",
+ "rounds": [
+  {
+   "logo": "wing-pair",
+   "row": "ember-swoosh",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/ember-swoosh"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 2.335684,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A heavy, wide grotesque wordmark sits squarely beside two stacked",
+     "orange leaf shapes, and the weights balance well. The two-tone orange",
+     "works well against the near-black. The mark is clean but generic; the",
+     "two shapes are almost identical, and the thin tapering points will",
+     "thin out at small sizes."
+    ],
+    "rival": [
+     "A competent bold sans wordmark, though the spacing is a little loose.",
+     "The swoosh mark is a single pale, washed-out orange that lacks",
+     "contrast and reads as a template flourish. Its fussy hooked tips and",
+     "thin spurs will clog when small. The mark feels oversized and loosely",
+     "tied to the name."
+    ],
+    "verdict": [
+     "A is better: its mark and name are balanced and its palette has",
+     "contrast, while B's pale, spiky swoosh is weaker in craft, colour and",
+     "small-size legibility."
+    ]
+   },
+   "at": "2026-12-18T01:09:48.388Z"
+  },
+  {
+   "logo": "wing-pair",
+   "row": "ember-swoosh",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/ember-swoosh"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1542508,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-spaced bold caps wordmark in warm dark brown, paired",
+     "with a tidy two-blade orange mark that holds together and should read",
+     "well at small sizes. It is competent but the swoosh-blade mark is very",
+     "familiar."
+    ],
+    "rival": [
+     "The lowercase geometric wordmark is confident, and the twisted",
+     "flame-like mark is less expected than A's. But the mark crowds the",
+     "name with almost no gap, its fine tips and soft peach-to-orange blend",
+     "will break down at small sizes, and the pure black sits a little",
+     "coldly against the pastel orange."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is better balanced, its palette is",
+     "more coherent and it will hold up small, while B's slightly more",
+     "original mark is let down by tight spacing and fragile detail."
+    ]
+   },
+   "at": "2026-12-18T01:14:41.450Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "wing-pair",
+   "row": "ember-swoosh",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/ember-swoosh"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1869924,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy, wide grotesque in dark brown with even tracking sits cleanly",
+     "beside a mark sized well to the cap height, giving a balanced,",
+     "readable lockup. The two leaf/flame strokes in two oranges are neat",
+     "and hold up small, but the stacked swoosh is a very familiar device."
+    ],
+    "rival": [
+     "The lowercase geometric sans is crisp but generic, and the mark is",
+     "oversized and crowds the wordmark with almost no gap. The sharp swirl",
+     "has thin points and uneven, washed-out orange fills that would break",
+     "down at small sizes."
+    ],
+    "verdict": [
+     "A is better: its lockup is balanced, its mark is cleaner and reads at",
+     "small sizes, and its palette is warmer and more deliberate. B's mark",
+     "is cramped against the name and loses detail when shrunk."
+    ]
+   },
+   "at": "2026-12-18T01:33:17.679Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "wing-pair",
+   "row": "ember-swoosh",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/ember-swoosh"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19394440000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The widely tracked capitals in warm dark brown sit calmly beside the",
+     "mark. The two-tone orange palette is harmonious, and the stacked",
+     "blades are clean and in proportion with the name. The leaf/blade form",
+     "is very familiar, though, and the lower blade's fine point may soften",
+     "when small."
+    ],
+    "rival": [
+     "The heavy geometric sans is solid, but it overpowers the pale",
+     "single-orange swoosh. The mark's thin, sharp tips and weak tonal",
+     "contrast would break up at small sizes, and the swirl-blade form is a",
+     "common stock shape."
+    ],
+    "verdict": [
+     "B is better: its lockup is more balanced, its two-tone palette works",
+     "with the warm dark type, and its mark is cleaner, though neither mark",
+     "is distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:37:41.963Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "wing-pair",
+   "row": "ember-swoosh",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/ember-swoosh"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.175435,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The widely tracked capitals in a dark warm brown are calm and assured,",
+     "and they balance well against the mark. The two orange leaf shapes",
+     "step from light to dark, have clean edges and stay readable small. The",
+     "lockup is well proportioned and leaves good space. The mark itself is",
+     "a very common stacked-swoosh motif, so it does little to stand out."
+    ],
+    "rival": [
+     "The heavy black geometric sans holds up well, but the light orange",
+     "mark sits beside it with a weak link between them. The mark itself has",
+     "rough, jagged edges and a pale, faded finish, and its two hooked",
+     "strokes go mushy and would break up at small sizes. The mark is also",
+     "too small and light for the bold wordmark, so the lockup tips to one",
+     "side."
+    ],
+    "verdict": [
+     "B is clearly better: its mark is cleanly made, its warm palette hangs",
+     "together and its lockup is balanced, while A's mark is crude and",
+     "blurry and too weak for its heavy wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:40:02.092Z"
+  }
+ ],
+ "latest": "lose"
+}

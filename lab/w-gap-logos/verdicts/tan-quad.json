@@ -1,0 +1,364 @@
+{
+ "row": "tan-quad",
+ "logo": "quad-tan",
+ "rounds": [
+  {
+   "logo": "quad-tan",
+   "row": "tan-quad",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-quad"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1983668,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A solid bold sans wordmark sits well with a compact mark of four",
+     "rounded squares, and the two tan tones in a checkerboard work",
+     "together. The four-square grid is a very common placeholder form,",
+     "though. It reads clearly at small sizes but has nothing to make it",
+     "memorable."
+    ],
+    "rival": [
+     "The four petal shapes make a softer, slightly more distinctive mark",
+     "with useful negative space. The pale gold is weak against the grey and",
+     "may fade at small sizes. The light, oversized wordmark outweighs the",
+     "mark and leaves the lockup leaning to the right."
+    ],
+    "verdict": [
+     "A is slightly better because its tighter proportions and firmer",
+     "contrast make a more balanced, legible lockup, even though B's mark is",
+     "a little more original."
+    ]
+   },
+   "at": "2026-12-18T01:09:30.588Z"
+  },
+  {
+   "logo": "quad-tan",
+   "row": "tan-quad",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-quad"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1927244,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, balanced lockup: the bold dark sans matches the mark's height",
+     "and leaves even space, and the warm brown tones sit well together. The",
+     "rounded four-square grid is crisp and reads small, but it looks like a",
+     "generic app-grid icon with little to own."
+    ],
+    "rival": [
+     "The thin geometric sans is clean and well spaced, but its light weight",
+     "and large size overpower the pale, low-contrast petal mark. The",
+     "translucent tan quatrefoil looks soft and would fade at small sizes,",
+     "and the four-petal diamond is a familiar form."
+    ],
+    "verdict": [
+     "B is slightly better because its lockup is more balanced and the mark",
+     "reads more clearly at small sizes, although A's petal mark is a little",
+     "less generic."
+    ]
+   },
+   "at": "2026-12-18T01:14:20.420Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quad-tan",
+   "row": "tan-quad",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-quad"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.15487879999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans sits well against the mark. Its weight matches",
+     "the four shapes, and the spacing and baseline alignment are tidy. The",
+     "tan gradient palette is warm and consistent but a little muted, and a",
+     "grid of basic shapes is a common pattern even though the shapes are",
+     "cleanly made."
+    ],
+    "rival": [
+     "The light, wide-set sans is generic and much larger than the mark, so",
+     "the name overpowers the lockup. The soft gold petals forming a",
+     "four-point star look washed out next to the black type, and their",
+     "translucent overlaps will blur at small sizes. A petal ring like this",
+     "is common placeholder stock."
+    ],
+    "verdict": [
+     "A is the better logo because its mark and lettering match in weight",
+     "and proportion and its palette holds together, while B's thin type",
+     "dwarfs a faint, generic petal mark."
+    ]
+   },
+   "at": "2026-12-18T01:33:08.164Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quad-tan",
+   "row": "tan-quad",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-quad"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.14207740000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans in near-black sits firmly beside a mark of",
+     "matching weight, and the warm tan family works well together. The",
+     "four-shape grid is clean, but it is a common pattern. Its soft",
+     "gradients and the small gaps around the tilted diamond will blur at",
+     "small sizes."
+    ],
+    "rival": [
+     "The regular-weight grotesk is tidy but plain. It is set so large that",
+     "it outweighs the pale mark. The four gold and beige petals are too low",
+     "in contrast, so the mark looks faint and will break up at small sizes.",
+     "The petal-rosette shape is a stock idea."
+    ],
+    "verdict": [
+     "A is better: its mark and name match in weight and colour and hold",
+     "together as one lockup, while B's faint mark is overpowered by its",
+     "oversized name."
+    ]
+   },
+   "at": "2026-12-18T01:37:28.501Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "quad-tan",
+   "row": "tan-quad",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-quad"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1878278,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A bold, well-spaced wordmark sits in good proportion and alignment",
+     "with a compact four-tile mark. The warm tan-to-sand gradient palette",
+     "is cohesive and holds up against the dark type. The geometric tiles",
+     "(square, circle, rounded square, diamond) are crisp and read well",
+     "small, but the modular-shapes idea is familiar."
+    ],
+    "rival": [
+     "A clean, light grotesque wordmark in neutral charcoal, paired with a",
+     "four-petal mark in pale gold. The mark is soft and faint, and its gold",
+     "is so washed out that it barely registers against the grey. The mark",
+     "also sits large and loose beside the name, so the lockup lacks",
+     "tension, and the petal-rosette is a common stock shape."
+    ],
+    "verdict": [
+     "B is the stronger logo: its weight, warm palette and tight lockup give",
+     "it presence and legibility, while A's pale mark and loose composition",
+     "feel faint and generic."
+    ]
+   },
+   "at": "2026-12-18T01:39:46.050Z"
+  }
+ ],
+ "latest": "win"
+}

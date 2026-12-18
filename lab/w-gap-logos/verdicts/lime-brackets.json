@@ -1,0 +1,389 @@
+{
+ "row": "lime-brackets",
+ "logo": "view-brackets",
+ "rounds": [
+  {
+   "logo": "view-brackets",
+   "row": "lime-brackets",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-brackets"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19369640000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded geometric bold (Poppins-like) is clean and pairs well with",
+     "the lime-on-dark-green palette. The corner-bracket mark is crisp and",
+     "reads small, but it is the stock 'scan/focus frame' icon and adds",
+     "little that is ownable."
+    ],
+    "rival": [
+     "The tight, neutral grotesk wordmark is confident and sits level with",
+     "the four curved lime petals. The mark is reasonably crafted and fairly",
+     "distinctive, though a concave-petal starburst is a familiar pattern",
+     "and the pale gradient may weaken at small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: both are competent but generic in their",
+     "lettering and layout, and A's petal mark is more distinctive than B's",
+     "stock corner-bracket icon."
+    ]
+   },
+   "at": "2026-12-18T01:09:55.801Z"
+  },
+  {
+   "logo": "view-brackets",
+   "row": "lime-brackets",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-brackets"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1928124,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is legible and suits the bold rounded",
+     "brackets. Lime with deep green is a decent pairing. The mark is a",
+     "stock viewfinder or scan-frame motif: cleanly drawn and readable",
+     "small, but generic."
+    ],
+    "rival": [
+     "The tightly spaced grotesk is confident and sits well beside the mark.",
+     "The four arcs make a more distinctive burst shape, with a two-tone",
+     "lime split that adds depth. The pale tint will lose definition at",
+     "small sizes, and the mark feels slightly light next to the black name."
+    ],
+    "verdict": [
+     "B is the stronger logo. Its arc mark and crisper wordmark go further",
+     "than A's familiar corner-bracket frame, although neither rises much",
+     "above competent template work."
+    ]
+   },
+   "at": "2026-12-18T01:14:45.348Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "view-brackets",
+   "row": "lime-brackets",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-brackets"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19223239999999997,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is tidy and well balanced: a bold geometric sans in dark",
+     "olive pairs well with the lime mark, and the spacing is good. The",
+     "mark, four corner brackets like a camera focus frame, is crisp and",
+     "reads well small, but it is one of the most common stock icons."
+    ],
+    "rival": [
+     "A clean, medium-weight grotesk sits well beside a mark of four curved",
+     "segments. The lower segments fade to a pale tint that weakens the",
+     "shape and will blur at small sizes, and the large mark slightly crowds",
+     "the name."
+    ],
+    "verdict": [
+     "B is the more polished and consistent lockup, but A has the more",
+     "distinctive mark; neither rises above a competent template, and B's",
+     "generic icon offsets its tidier execution."
+    ]
+   },
+   "at": "2026-12-18T01:33:28.295Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "view-brackets",
+   "row": "lime-brackets",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-brackets"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19363580000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy, geometric wordmark in dark green whose stroke weight matches",
+     "the rounded corner brackets, so the lockup feels even and holds up at",
+     "small sizes. The lime mark is low-contrast on pale grey, and a",
+     "viewfinder made of corner brackets is a very common motif."
+    ],
+    "rival": [
+     "A crisp black grotesk wordmark that sits confidently beside a more",
+     "unusual four-arc burst. The lower arcs fade into pale translucent",
+     "tints, which weakens the palette, makes the mark look unfinished and",
+     "will blur at small sizes. The wordmark also dominates the lockup."
+    ],
+    "verdict": [
+     "A is slightly better: its mark and name are more consistent and it",
+     "reads more reliably small, though B's mark is a little more",
+     "distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:37:51.177Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "view-brackets",
+   "row": "lime-brackets",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-brackets"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19245239999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy geometric sans in deep green sits well beside a lime mark with",
+     "even spacing and a balanced height. The rounded viewfinder-corner",
+     "brackets are clean and read well small, but they are a very common",
+     "motif."
+    ],
+    "rival": [
+     "The tightly set black wordmark is confident, and the four curved",
+     "petals forming an X are more distinctive than A's mark. The paler lime",
+     "pieces wash out against the grey and will blur at small sizes, and the",
+     "mark feels loosely joined to the name."
+    ],
+    "verdict": [
+     "A is the better logo because its lockup is cleaner and holds up at",
+     "small sizes, though B has the more ownable mark."
+    ]
+   },
+   "at": "2026-12-18T01:40:08.090Z"
+  }
+ ],
+ "latest": "lose"
+}

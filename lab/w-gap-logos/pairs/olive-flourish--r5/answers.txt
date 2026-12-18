@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.1920324
+```json
+{"A": {"type": 7, "colour": 7, "layout": 7, "imagery": 6, "originality": 5, "reason": "A bold serif wordmark sits well beside the mark. The olive and dark-olive pairing is harmonious, and the mark and name are well balanced. The brushy spiral is competent but fairly generic, and its thin tail and taper would weaken at small sizes."}, "B": {"type": 7, "colour": 4, "layout": 5, "imagery": 4, "originality": 4, "reason": "The condensed serif wordmark is elegant and well spaced. The pale yellow-green flourish has low contrast on the grey, clashes with the dark green name and looks washed out. The ornamental mark has hairline strokes and fussy terminals that will not hold up when small, and it outweighs the name."}, "verdict": "A is better: its mark and name share one coherent palette and weight, while B's pale, thin, decorative mark is weak in contrast, craft and legibility at small sizes."}
+```

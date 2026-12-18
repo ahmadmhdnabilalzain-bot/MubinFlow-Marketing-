@@ -5230,12 +5230,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours noorla-skincare ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/mireva-skincare-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -9479,12 +9482,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours crumb-hearth ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/mr-grahams-bakery-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -10643,12 +10649,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours verdant-daily ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/natur-vitamins-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -16558,12 +16567,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours sonaris-audio ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/orynth-spatial-audio-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -36706,12 +36718,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours voltara-energy ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/solvra-home-energy-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -39685,12 +39700,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours paylume-fintech ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/stryx-brand-system.json."
    ],
    "unit": "brand-pack"
   }
@@ -40309,12 +40327,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours dune-glow ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/sunset-skincare-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -40992,12 +41013,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours tareeq-mobility ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/talvo-urban-mobility-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -42075,12 +42099,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours wadi-trail ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/tervik-trail-running-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
@@ -46325,12 +46352,15 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Not judged (4oj): the judge is on hold. Ours folio-atelier ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts-packs/vangarde-art-books-brand-identity.json."
    ],
    "unit": "brand-pack"
   }
