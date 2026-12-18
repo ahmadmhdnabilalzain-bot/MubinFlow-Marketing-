@@ -1,0 +1,152 @@
+{
+  "job": "INT-social-templates",
+  "subject": "arch-ar",
+  "judge": "claude-opus-5-5",
+  "fit": [
+    {
+      "file": "picture-ar/arch-hosp-picture-ar/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A brass teapot pours steaming tea into a glass on a wooden table, which suits a tea house, though no fresh mint is visible to match the copy."
+    },
+    {
+      "file": "carousel-ar/arch-hosp-carousel-ar/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A hand lifts a glass of fresh mint tea beside a brass teapot on an engraved tray in a traditional carved-wood and tile majlis setting, matching a tea house serving leisurely afternoon tea."
+    },
+    {
+      "file": "story-ar/arch-hosp-story-ar/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A steaming glass of amber tea with cardamom pods and cinnamon on a wooden table, the afternoon cardamom tea a tea house customer would expect."
+    }
+  ],
+  "costUsd": 0.20146700000000003,
+  "runs": 3,
+  "ours": {
+    "type": 7,
+    "colour": 8,
+    "layout": 8,
+    "imagery": 8,
+    "clarity": 8,
+    "originality": 6
+  },
+  "best": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "imagery": 7,
+    "clarity": 5,
+    "originality": 6
+  },
+  "falls": [],
+  "outcome": "pass",
+  "each": [
+    {
+      "ours": {
+        "type": 7,
+        "colour": 8,
+        "layout": 8,
+        "imagery": 8,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 7,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
+          "type": 5,
+          "colour": 5,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 3
+        },
+        {
+          "type": 5,
+          "colour": 5,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 3,
+          "originality": 5
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 7,
+        "colour": 8,
+        "layout": 8,
+        "imagery": 8,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 2
+        },
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "imagery": 8,
+        "clarity": 8,
+        "originality": 7
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 2
+        },
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    }
+  ]
+}

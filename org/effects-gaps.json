@@ -29,13 +29,15 @@
    "rival": "horizonx",
    "piece": "tools-spiral-flux",
    "reason": [
-    "Round 11 (rebuilt gallery: convex fan, hero card, glossy",
-    "floor, sun disc) judged short on: aesthetics 7 against 7.25,",
-    "originality 5 against 7 (best round 9: 7.25 against 7, originality",
-    "6 against 8). Judge: a curved card shelf is a familiar pattern;",
-    "the rival's S-ribbon with editorial type is the bolder idea. Next:",
-    "a ribbon that twists in depth (S-curve, not a fan) with large",
-    "type cards among the pictures, without copying the helix effect."
+    "Rounds 13 to 17 (tile form rebuilt as an S-curve ribbon of",
+    "pictures and flat type plates, edge cards bending with the curve)",
+    "judged short on originality alone in the best rounds: 6 against 6",
+    "(round 13, 7 overall), 6 against 7 (rounds 15, 16), 6 against 8",
+    "(round 17); noisy rounds 14 to 17 scored 5.75 to 7.25 overall.",
+    "Judge: a card sliding along a curve is still a familiar carousel",
+    "move; the rival has bolder real content (portraits, kanji,",
+    "numerals). Next: real editorial plates with large drawn letterforms",
+    "and a front layer of plates moving faster than the pictures."
    ],
    "unit": "w-effects-fix-5"
   },
@@ -120,39 +122,42 @@
    "rival": "horizonx",
    "piece": "tools-plasma-orb",
    "reason": [
-    "Round 6 judged short on: colour 5 against 7, layout 5 against 6,",
-    "imagery 4 against 7, motion 5 against 6, aesthetics 4.75 against 7.5;",
-    "originality 6 against 4 is ahead. Next: a richer, deeper picture in",
-    "the ring and a clearer light source."
+    "Round 12 (unit w-effects-fix-4) judged short on aesthetics only: ours",
+    "colour 7, layout 7, imagery 6, motion 5 (6.25) against 6, 5, 6, 5",
+    "(5.5), 0.75 short of the 1.0 margin; originality 7 against 4 is ahead.",
+    "Round 8 of a near build won this pair once; the judge swings by a point",
+    "a run. Next: sharper glass (the caustic blobs read smeared), and a",
+    "move the stills can show: the nested star flight is too slow to read."
    ],
-   "unit": "w-effects-lift-2"
+   "unit": "w-effects-fix-4"
   },
   {
    "effect": "star",
    "rival": "unicorn-studio",
    "piece": "scene-star",
    "reason": [
-    "Round 6 judged short on: colour 5 against 7, layout 5 against 7,",
-    "imagery 5 against 6, aesthetics 5 against 7.25, originality 4 against",
-    "7. Judge: the stripes read muddy and like a test pattern. Next: a",
-    "richer picture in the ring (depth, copper-rose-violet light), a",
-    "tighter frame and a caption area."
+    "Round 12 (unit w-effects-fix-4) judged short on layout 6 against 7,",
+    "aesthetics 5.75 against 6.25 and originality 5 against 6: the rival's",
+    "serif headline carries its layout, and gold glass on black reads as a",
+    "familiar luxury mark. Next: set real type beside the mark in the demo",
+    "page, give the glass a colour the rival does not own, and thin the",
+    "muddy chromatic edge streaks."
    ],
-   "unit": "w-effects-lift-2"
+   "unit": "w-effects-fix-4"
   },
   {
    "effect": "tunnel",
    "rival": "horizonx",
    "piece": "tools-tunnel-fold",
    "reason": [
-    "Round 5 judged short on: colour 5 against 8, layout 4 against 7,",
-    "imagery 6 against 7, motion 6 against 7, aesthetics 5.25 against 8.25.",
-    "Judge: B is the better piece: its controlled palette, clean",
-    "composition and polished, smooth rotation outweigh A's more ambitious",
-    "tunnel concept, which is let down by cropped type, washed-out overlays",
-    "and visual clutter."
+    "Round 11 (unit w-effects-fix-4) judged short on imagery 6 against 7",
+    "and aesthetics 7 against 8.25; colour 8, layout 7, motion 7 level with",
+    "the rival, originality 7 against 6 ahead. The same build won round 8",
+    "(7.5 against 6.25): the judge is level with it, not clear of it. Next:",
+    "ease the fisheye wrap and keep the far end of the tunnel crisp; a",
+    "second row of cards would give more to look at than the big near ones."
    ],
-   "unit": "w-effects-imagery"
+   "unit": "w-effects-fix-4"
   }
  ]
 }

@@ -163,7 +163,8 @@ describe("the guards catch real faults", () => {
   it("stops a set whose slide spills, naming the slide", async () => {
     const copy = { headline: "Antidisestablishmentarianism".repeat(2) };
     await expect(renderSet({ kind: "post", shape: "4:5", lang: "en",
-      brand: BRAND, family: "monolith", slides: [{ copy }] }, tmp("spill"),
+      brand: BRAND, family: "monolith", proof: true,
+      slides: [{ copy }] }, tmp("spill"),
     { browser: b })).rejects.toThrow(/slide 1 \(post, monolith\)/);
   });
 });

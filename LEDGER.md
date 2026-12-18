@@ -7191,3 +7191,23 @@ The owner's words are in
   aspect is not applicable. Aspects that a piece cannot have (copy in
   a background effect) are not applicable for it, never scored
   zero. Past passes are judged again with the rubric.
+- **4oi** (2026-12-18) Owner: "when the judge is scoring something,
+  is he informing the agent who generated what was the mistake? are
+  you sure they are in a loop communication and wiring?" and "the
+  standards that the judge is following need to be applied to the
+  agent generating and who ever is involved cause that would reduce
+  the amount of errors". Found: the judges write verdicts with
+  reasons, and the live flow only blocks on them; no code hands the
+  reasons back to the maker. Rule: in the live flow, a piece the
+  judge sends back goes back to the agent that made it, with the
+  judge's reasons, per-aspect shortfalls and creative-director notes
+  in its next input, and is judged again, up to the round limit, then
+  held for the operator. Every maker, reviewer and anyone else on the
+  piece works from the same standards the judge uses (aspects,
+  rubric, deductions, picture fit, the references) from the start.
+- **4oj** (2026-12-18) Owner: "i think we need to hold on judging
+  for a while". All paid judge calls (floor, scroll-set, pair,
+  effects, logo, picture-fit) are held until the owner lifts the
+  hold. Building and fixture tests go on; work that needs a judged
+  round stops at "ready to judge". A standing instruction until
+  lifted.

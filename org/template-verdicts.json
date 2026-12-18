@@ -1,0 +1,1632 @@
+{
+ "ledger": [
+  "4oa",
+  "4nt"
+ ],
+ "verdicts": [
+  {
+   "template": "ai-agents",
+   "round": 2,
+   "rival": {
+    "slug": "ntx",
+    "name": "NTX",
+    "url": "https://horizonx.so/explore/ntx"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2300622,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 6,
+    "colour": 5,
+    "finish": 4,
+    "phone": 6,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 6
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "rival": 6
+    },
+    {
+     "criterion": "finish",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 6
+    }
+   ],
+   "oursOverall": 4.8,
+   "rivalOverall": 6.7,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Stock indigo SaaS hero with a tidy stat row. The desktop subhead sits",
+     "off-centre under a centred headline, which is a visible defect. A",
+     "product that sells Arabic shows no Arabic at all, and the phone stats",
+     "wrap into ragged two-line labels."
+    ],
+    "rival": [
+     "A clean, well-spaced library page with a clear title card and a",
+     "striking dark cyber preview carousel. The phone version rebuilds the",
+     "page properly with carousel controls. Points come off for the crowded",
+     "chrome (promo bar plus two nav pills) and the 'New to HorizonX' pop-up",
+     "that covers the hero preview."
+    ],
+    "verdict": [
+     "A is better: it is more polished and more distinctive, and its phone",
+     "layout is properly redesigned, while B is a generic template with an",
+     "alignment defect and no visual idea of its own."
+    ]
+   },
+   "at": "2026-12-18T01:21:53.316Z"
+  },
+  {
+   "template": "ai-agents",
+   "round": 3,
+   "rival": {
+    "slug": "ntx",
+    "name": "NTX",
+    "url": "https://horizonx.so/explore/ntx"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1926366,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 6,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 7,
+    "originality": 6
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 6
+    }
+   ],
+   "oursOverall": 5.7,
+   "rivalOverall": 6.5,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a competent, readable SaaS hero with clear headline hierarchy,",
+     "a tidy stats row and a consistent indigo accent. But it is the most",
+     "common template there is: the underlined plain-text wordmark is weak,",
+     "there is a large dead gap above the cards, and the phone view is",
+     "mostly the desktop page stacked into one column."
+    ],
+    "rival": [
+     "The product card is clean and well ordered, and the black cyber",
+     "preview carousel gives the first screen a strong focal image. However,",
+     "the promo bar and the floating video pop-up crowd the page and cover",
+     "part of the carousel. The phone view is rebuilt properly, with a",
+     "compact header, a full-width call to action and real carousel",
+     "controls."
+    ],
+    "verdict": [
+     "A is better because it has a real visual focus and a more deliberately",
+     "designed phone layout, while B is clean but generic and forgettable,",
+     "even though A loses points for its intrusive overlays."
+    ]
+   },
+   "at": "2026-12-18T01:25:31.041Z"
+  },
+  {
+   "template": "app-booking",
+   "round": 2,
+   "rival": {
+    "slug": "medication-tracker-app",
+    "name": "Medication Tracker App",
+    "url": "https://horizonx.so/explore/medication-tracker-app"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2286788,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 4,
+    "type": 6,
+    "colour": 6,
+    "finish": 3,
+    "phone": 4,
+    "originality": 2
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 7,
+    "originality": 4
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 3,
+     "rival": 6
+    },
+    {
+     "criterion": "phone",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 2,
+     "rival": 4
+    }
+   ],
+   "oursOverall": 4.2,
+   "rivalOverall": 6.2,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The desktop still is just a phone mockup with an empty white band",
+     "below the canvas, and the phone still puts a phone frame inside a",
+     "phone with the same dead space. The green palette and plain type are",
+     "coherent, but the 'Team' tab sits over booking-step content and the",
+     "design is generic."
+    ],
+    "rival": [
+     "A clean marketplace product page with a clear breadcrumb, title and",
+     "call to action, and a good glassy device showcase. It is held back by",
+     "clutter (a promo bar and a video pop-up covering the hero), side",
+     "slides cut off at the edges, and a familiar SaaS look; the phone",
+     "version adapts its navigation and carousel well."
+    ],
+    "verdict": [
+     "A is better: it is a finished, responsive page with real hierarchy and",
+     "polish, while B is a sparse mockup with layout defects and no desktop",
+     "design."
+    ]
+   },
+   "at": "2026-12-18T01:22:20.971Z"
+  },
+  {
+   "template": "app-booking",
+   "round": 3,
+   "rival": {
+    "slug": "medication-tracker-app",
+    "name": "Medication Tracker App",
+    "url": "https://horizonx.so/explore/medication-tracker-app"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2334348,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 5,
+    "colour": 7,
+    "finish": 6,
+    "phone": 5,
+    "originality": 4
+   },
+   "rivalScores": {
+    "layout": 6,
+    "type": 6,
+    "colour": 6,
+    "finish": 7,
+    "phone": 6,
+    "originality": 3
+   },
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "rival": 6
+    },
+    {
+     "criterion": "finish",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 5,
+     "rival": 6
+    }
+   ],
+   "oursOverall": 5.5,
+   "rivalOverall": 5.7,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The calm green palette works and the headline makes one clear promise,",
+     "but the bold serif looks like a default Times and the desktop leaves a",
+     "large empty band. The 'Team' tab and cube icon don't match the booking",
+     "steps they sit above, and the phone still is mostly blank space under",
+     "four short items."
+    ],
+    "rival": [
+     "The components and the neutral sans are well finished, and the phone",
+     "layout adapts properly with a carousel and pagination. The first",
+     "screen is crowded by the promo bar, the floating video pop-up covering",
+     "the showcase and cropped side slides, and the look is a stock SaaS",
+     "template."
+    ],
+    "verdict": [
+     "B edges ahead on finish and a phone layout that actually adapts,",
+     "though it is generic and cluttered, while A's focused message and",
+     "palette are let down by default-looking type, a mismatched tab and an",
+     "empty phone screen."
+    ]
+   },
+   "at": "2026-12-18T01:26:04.687Z"
+  },
+  {
+   "template": "dashboard-finance",
+   "round": 2,
+   "rival": {
+    "slug": "medlio",
+    "name": "Medlio",
+    "url": "https://horizonx.so/explore/medlio"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2240582,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 5,
+    "colour": 6,
+    "finish": 4,
+    "phone": 4,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 7,
+    "originality": 4
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 4,
+     "rival": 6
+    },
+    {
+     "criterion": "phone",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 4
+    }
+   ],
+   "oursOverall": 4.5,
+   "rivalOverall": 6.2,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A coherent dark-teal palette and tidy cards, but this is a generic",
+     "dashboard template forced onto a dental clinic: the chart has no axis",
+     "or label, '+3%' sits beside 'surprise bills 0', and the serif city",
+     "title clashes with the sans body. The page also stops short, leaving a",
+     "blank band under the content, and the phone nav overflows and wraps",
+     "the brand name."
+    ],
+    "rival": [
+     "A clean, well-spaced product page with a clear hierarchy from",
+     "breadcrumb to title to call to action, and a strong mint showcase",
+     "panel. It is still a familiar SaaS library template, and the",
+     "cookie-cutter promo bar and video popup crowding the hero hurt the",
+     "finish. The phone version is properly recomposed, with a full-width",
+     "CTA and a carousel."
+    ],
+    "verdict": [
+     "A is better: it is a finished, purposeful page that rebuilds itself",
+     "for the phone, while B uses a dashboard layout that doesn't suit its",
+     "content and has visible defects on both screens."
+    ]
+   },
+   "at": "2026-12-18T01:22:05.662Z"
+  },
+  {
+   "template": "dashboard-finance",
+   "round": 3,
+   "rival": {
+    "slug": "medlio",
+    "name": "Medlio",
+    "url": "https://horizonx.so/explore/medlio"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2327702,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 5,
+    "colour": 6,
+    "finish": 3,
+    "phone": 3,
+    "originality": 4
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 4
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 3,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 3,
+     "rival": 7
+    }
+   ],
+   "oursOverall": 4.3,
+   "rivalOverall": 6.3,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The grid is clean and the deep green palette holds together, but it is",
+     "a generic analytics dashboard dressed as a clinic site. The labels",
+     "make no sense ('surprise bills 0 +3%', a bar chart titled 'to your",
+     "first slot', 'Check - ups' spaced oddly), and half the desktop screen",
+     "is empty. On the phone the sidebar becomes a top bar cut off at 'Pr',",
+     "and the stat cards are just squeezed into two columns."
+    ],
+    "rival": [
+     "A polished marketplace product page: the hierarchy is clear, the",
+     "neutral type is well scaled, the black CTA is strong and the mint",
+     "preview panel gives some lift. The phone version is properly rebuilt,",
+     "with a full-width CTA, a pricing pill and a carousel with controls.",
+     "Points come off for a familiar SaaS template look and for the video",
+     "pop-up and promo bar covering the first screen."
+    ],
+    "verdict": [
+     "B is better: it is coherent and polished and was properly redesigned",
+     "for the phone, while A's dashboard concept carries nonsense data and",
+     "its phone navigation is cut off."
+    ]
+   },
+   "at": "2026-12-18T01:25:47.588Z"
+  },
+  {
+   "template": "saas-ops",
+   "round": 2,
+   "rival": {
+    "slug": "mosk",
+    "name": "Mosk",
+    "url": "https://horizonx.so/explore/mosk"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2295102,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 6,
+    "colour": 6,
+    "finish": 3,
+    "phone": 5,
+    "originality": 4
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 7,
+    "originality": 4
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 3,
+     "rival": 6
+    },
+    {
+     "criterion": "phone",
+     "ours": 5,
+     "rival": 7
+    }
+   ],
+   "oursOverall": 4.8,
+   "rivalOverall": 6.2,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The hero is strong and readable, with a sensible navy and rust",
+     "palette. But there are clear defects: the headline and the shipments",
+     "stat each appear twice, and the nav links are recycled as a logo",
+     "strip. The geometric pattern panel is generic, and on the phone the",
+     "navigation is gone except for one button."
+    ],
+    "rival": [
+     "A clean, well-spaced product-detail page with clear hierarchy and a",
+     "phone layout that adapts properly (a pill nav, a full-width button,",
+     "carousel controls). The black, glitch-banded preview reads like a",
+     "broken render, and the docs pop-up covers the first screen, which",
+     "pulls the finish down. Overall it is the familiar neutral SaaS-library",
+     "look."
+    ],
+    "verdict": [
+     "A is better: it is consistently built and polished across both",
+     "screens, while B has a decent hero but visible duplication and",
+     "structural errors that make it look unfinished."
+    ]
+   },
+   "at": "2026-12-18T01:21:38.314Z"
+  },
+  {
+   "template": "saas-ops",
+   "round": 3,
+   "rival": {
+    "slug": "mosk",
+    "name": "Mosk",
+    "url": "https://horizonx.so/explore/mosk"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18999660000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 7,
+    "colour": 6,
+    "finish": 5,
+    "phone": 6,
+    "originality": 4
+   },
+   "rivalScores": {
+    "layout": 5,
+    "type": 6,
+    "colour": 5,
+    "finish": 4,
+    "phone": 6,
+    "originality": 3
+   },
+   "falls": [],
+   "oursOverall": 5.7,
+   "rivalOverall": 4.8,
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clear split hero with a confident navy headline and a warm rust",
+     "accent on off-white. The '4,800 shipments' line appears twice, the",
+     "caption is jammed under the buttons, and a generic star-lattice",
+     "pattern stands in for any picture of freight."
+    ],
+    "rival": [
+     "The product card is tidy and the monochrome type is neat, but a promo",
+     "bar, a floating video card covering the content and a preview of",
+     "mostly black, half-rendered panels make the first screen cluttered and",
+     "unfinished. The phone version stacks sensibly, with a solid full-width",
+     "call to action."
+    ],
+    "verdict": [
+     "A is better: it has a clear hierarchy and a palette of its own with",
+     "only small defects, while B's first screen is buried under overlays",
+     "and its preview looks broken."
+    ]
+   },
+   "at": "2026-12-18T01:25:15.050Z"
+  },
+  {
+   "template": "section-contact",
+   "round": 2,
+   "rival": {
+    "slug": "nova-forma-contact-us",
+    "name": "NOVA FORMA Contact Us",
+    "url": "https://horizonx.so/explore/nova-forma-contact-us"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.22837020000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 6,
+    "colour": 6,
+    "finish": 6,
+    "phone": 7,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 6,
+    "type": 6,
+    "colour": 5,
+    "finish": 5,
+    "phone": 6,
+    "originality": 4
+   },
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 4
+    }
+   ],
+   "oursOverall": 5.7,
+   "rivalOverall": 5.3,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, legible quote form with a calm warm-grey, navy and",
+     "burnt-orange palette, but the left column is empty below the intro, a",
+     "white void runs under the section, and the structure is a stock",
+     "two-column form. The phone version stacks properly and keeps",
+     "comfortable tap targets."
+    ],
+    "rival": [
+     "The product card and the map preview have a tidy hierarchy, and the",
+     "mono-dark palette is polished but generic. The first screen is crowded",
+     "by the promo bar, a video pop-up covering the preview, clipped side",
+     "cards and unreadably small footer text. On the phone the carousel",
+     "works, but the CTA and previews compete for space."
+    ],
+    "verdict": [
+     "A is slightly better: it does one job clearly and without defects,",
+     "while B's busier first screen is weakened by overlapping pop-ups and",
+     "cramped detail, though neither goes much beyond common patterns."
+    ]
+   },
+   "at": "2026-12-18T01:23:32.923Z"
+  },
+  {
+   "template": "section-contact",
+   "round": 3,
+   "rival": {
+    "slug": "nova-forma-contact-us",
+    "name": "NOVA FORMA Contact Us",
+    "url": "https://horizonx.so/explore/nova-forma-contact-us"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1912932,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 6,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 7,
+    "originality": 5
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 5
+    }
+   ],
+   "oursOverall": 5.8,
+   "rivalOverall": 6.3,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy two-column quote form with sound type and a warm rust accent,",
+     "and it stacks cleanly on the phone with no defects. It is a stock",
+     "pattern, though, and leaves large empty bands above and below the form",
+     "on desktop."
+    ],
+    "rival": [
+     "A well-ordered marketplace page with a clear breadcrumb, title card",
+     "and preview strip, and the phone version rebuilds it well with a",
+     "compact header and a preview carousel. On desktop, the promo pop-up",
+     "covers the preview and the preview is cut off at the bottom of the",
+     "first screen; type and greys are standard SaaS."
+    ],
+    "verdict": [
+     "A is the better piece: its hierarchy is richer and its phone layout is",
+     "more deliberate, which outweighs the pop-up clutter, while B is clean",
+     "but generic and thin."
+    ]
+   },
+   "at": "2026-12-18T01:27:18.421Z"
+  },
+  {
+   "template": "section-footer",
+   "round": 2,
+   "rival": {
+    "slug": "orbita-wordmark-footer",
+    "name": "Orbita Wordmark Footer",
+    "url": "https://horizonx.so/explore/orbita-wordmark-footer"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.22509020000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 4,
+    "type": 5,
+    "colour": 5,
+    "finish": 3,
+    "phone": 5,
+    "originality": 2
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 7,
+    "finish": 6,
+    "phone": 7,
+    "originality": 6
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 3,
+     "rival": 6
+    },
+    {
+     "criterion": "phone",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 2,
+     "rival": 6
+    }
+   ],
+   "oursOverall": 4,
+   "rivalOverall": 6.7,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B is a generic navy footer with four columns and correct but plain",
+     "type. On the desktop still it ends abruptly over a large empty white",
+     "area, and the bottom line only repeats the company name and city. The",
+     "phone version stacks neatly into two columns but adds nothing of its",
+     "own."
+    ],
+    "rival": [
+     "A clean, well-spaced product page with a clear hierarchy and a good",
+     "dark ember preview of the footer. A promo bar and an onboarding pop-up",
+     "crowd the first screen and cover part of the preview. The phone still",
+     "is well rebuilt, with a compact header, a full-width button and a",
+     "carousel, though it repeats the desktop's card layout."
+    ],
+    "verdict": [
+     "A is clearly better: it has a real visual idea, a stronger hierarchy",
+     "and a considered phone layout, while B is a template-level footer that",
+     "leaves most of the screen empty."
+    ]
+   },
+   "at": "2026-12-18T01:22:48.921Z"
+  },
+  {
+   "template": "section-footer",
+   "round": 3,
+   "rival": {
+    "slug": "orbita-wordmark-footer",
+    "name": "Orbita Wordmark Footer",
+    "url": "https://horizonx.so/explore/orbita-wordmark-footer"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.22781420000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 6,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 7,
+    "originality": 5
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 5
+    }
+   ],
+   "oursOverall": 5.8,
+   "rivalOverall": 6.3,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, correct navy-on-cream footer: clear column headings and no",
+     "defects. It is also generic, the wide empty brand column feels",
+     "unbalanced, and the phone version is a tidy but ordinary two-column",
+     "reflow."
+    ],
+    "rival": [
+     "A polished product page with a strong title card, a clear CTA and a",
+     "lively dark ember preview. The finish loses points because the promo",
+     "video pop-up covers the showcase, and the phone title breaks awkwardly",
+     "after 'Wordmark'."
+    ],
+    "verdict": [
+     "B is the stronger piece: it has richer hierarchy, more confident type",
+     "and a more distinctive preview, even with its overlay clutter, while A",
+     "is competent but plain."
+    ]
+   },
+   "at": "2026-12-18T01:26:34.838Z"
+  },
+  {
+   "template": "section-hero-stats",
+   "round": 2,
+   "rival": {
+    "slug": "nolith-freight-intelligence-hero",
+    "name": "NOLITH Freight Intelligence Hero",
+    "url": "https://horizonx.so/explore/nolith-freight-intelligence-hero"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2296222,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 6,
+    "colour": 6,
+    "finish": 3,
+    "phone": 6,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 7,
+    "finish": 7,
+    "phone": 7,
+    "originality": 7
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 3,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 7
+    }
+   ],
+   "oursOverall": 4.8,
+   "rivalOverall": 7,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The headline is bold and readable, and the navy-and-rust pairing on",
+     "cream is sensible. On desktop the subhead sits off-centre with a",
+     "broken wrap. The '4,800 shipments' figure appears twice, and a large",
+     "blank white band ends the screen, so it reads as an unfinished,",
+     "generic template. The phone version centres properly and is tidier,",
+     "but it is still plain."
+    ],
+    "rival": [
+     "A clean, well-spaced product card sits above a cinematic dark hero",
+     "preview with a strong vanishing-point tunnel. The type hierarchy is",
+     "confident and the neutral palette lets the teal-and-amber preview",
+     "stand out. Finish drops because the promo pop-up covers the showcased",
+     "work on both desktop and phone. The phone version is properly",
+     "restacked, not just shrunk."
+    ],
+    "verdict": [
+     "A is better: it has a stronger visual idea and a more polished,",
+     "consistent finish, while B is a stock freight hero with visible",
+     "alignment and repetition defects."
+    ]
+   },
+   "at": "2026-12-18T01:22:35.796Z"
+  },
+  {
+   "template": "section-hero-stats",
+   "round": 3,
+   "rival": {
+    "slug": "nolith-freight-intelligence-hero",
+    "name": "NOLITH Freight Intelligence Hero",
+    "url": "https://horizonx.so/explore/nolith-freight-intelligence-hero"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2291588,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 7,
+    "colour": 7,
+    "finish": 7,
+    "phone": 7,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 6,
+    "type": 7,
+    "colour": 6,
+    "finish": 5,
+    "phone": 6,
+    "originality": 6
+   },
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 6
+    }
+   ],
+   "oursOverall": 6.2,
+   "rivalOverall": 6,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, centred hero with a clear headline, a restrained navy and",
+     "burnt-orange palette and a phone version that reflows well into a 2x2",
+     "stats grid. It is also a stock template with no image, no Arabic and a",
+     "large dead band below the stats, so nothing about it is memorable."
+    ],
+    "rival": [
+     "A tidy marketplace product page whose cinematic freight-tunnel preview",
+     "gives it real visual pull. The page around it is stock library chrome,",
+     "though, and on both screens the promo bar, the cut-off side carousel",
+     "and the floating 'Read the docs' pop-up cover content and crowd the",
+     "hierarchy."
+    ],
+    "verdict": [
+     "B is better finished and works better as a design on both screens",
+     "because nothing covers it, but it is generic. A shows more ambition",
+     "only through the hero it is selling, and its own page is cluttered by",
+     "overlays, so neither reaches above a 7."
+    ]
+   },
+   "at": "2026-12-18T01:26:20.229Z"
+  },
+  {
+   "template": "section-pricing",
+   "round": 2,
+   "rival": {
+    "slug": "neon-pricing",
+    "name": "Neon Pricing",
+    "url": "https://horizonx.so/explore/neon-pricing"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2299102,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 6,
+    "colour": 6,
+    "finish": 4,
+    "phone": 6,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 6,
+    "type": 7,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 4
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 6
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 4
+    }
+   ],
+   "oursOverall": 5,
+   "rivalOverall": 6.2,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The warm cream and bronze palette with a serif heading suits oud and",
+     "bakhoor, but this is a stock three-card pricing grid. Each button just",
+     "repeats the product name instead of saying what it does, and the",
+     "section stops halfway down the desktop screen, leaving a bare white",
+     "strip below."
+    ],
+    "rival": [
+     "This is a well-built, consistent SaaS library page with crisp type and",
+     "a phone layout that properly adapts, with a pill nav and carousel",
+     "controls. On desktop, though, the first screen is crowded by a promo",
+     "bar, nav, breadcrumb, details card and a video pop-up that covers the",
+     "preview, and the look is a common template style."
+    ],
+    "verdict": [
+     "B is better: it is more polished and works better as a designed phone",
+     "layout, while A has the more fitting palette but is a plain,",
+     "unfinished card grid with no real call to action."
+    ]
+   },
+   "at": "2026-12-18T01:23:03.908Z"
+  },
+  {
+   "template": "section-pricing",
+   "round": 3,
+   "rival": {
+    "slug": "neon-pricing",
+    "name": "Neon Pricing",
+    "url": "https://horizonx.so/explore/neon-pricing"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2269502,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 6,
+    "colour": 6,
+    "finish": 6,
+    "phone": 6,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 5
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 5
+    }
+   ],
+   "oursOverall": 5.3,
+   "rivalOverall": 6.5,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, warm cream-and-brown pricing grid with a clearly highlighted",
+     "middle option. It is a stock three-card pattern with a lot of dead",
+     "space above it on desktop, a heading serif that looks like the browser",
+     "default, and the same button label repeated on all three cards."
+    ],
+    "rival": [
+     "A clean, well-spaced product page with clear hierarchy and a phone",
+     "layout built for the small screen (pill nav, full-width button,",
+     "carousel controls). On desktop, though, the onboarding popup covers",
+     "part of the preview and the side carousel cards are cut off, so the",
+     "first screen feels crowded."
+    ],
+    "verdict": [
+     "A is better: its composition is more considered, its type is more",
+     "polished and its phone layout is properly adapted, while B is a",
+     "competent but generic pricing block with weaker spacing and type."
+    ]
+   },
+   "at": "2026-12-18T01:26:49.005Z"
+  },
+  {
+   "template": "section-quotes-wall",
+   "round": 2,
+   "rival": {
+    "slug": "testimonials-component",
+    "name": "Testimonials Component",
+    "url": "https://horizonx.so/explore/testimonials-component"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.22812680000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 3,
+    "type": 5,
+    "colour": 5,
+    "finish": 3,
+    "phone": 4,
+    "originality": 2
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 5
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 3,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "rival": 6
+    },
+    {
+     "criterion": "finish",
+     "ours": 3,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 2,
+     "rival": 5
+    }
+   ],
+   "oursOverall": 3.7,
+   "rivalOverall": 6.5,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "It is a bare card grid with no heading and no hierarchy. The same",
+     "three quotes show twice in plain sight, and the section stops halfway",
+     "down the desktop screen, leaving the rest blank white. The type is",
+     "readable and the pale green is calm, but the phone version only stacks",
+     "the cards, so the repeats are even more obvious."
+    ],
+    "rival": [
+     "The hierarchy is clear: breadcrumb, title card with one strong CTA,",
+     "then a framed preview carousel. The neutral palette and Inter-style",
+     "type are tidy but generic, and the promo bar plus the video pop-up",
+     "crowd the first screen. The phone version rebuilds the page properly,",
+     "with a pill nav, a full-width CTA and carousel controls."
+    ],
+    "verdict": [
+     "A is clearly better: it has a real hierarchy, a considered phone",
+     "layout and a polished finish, while B is an unfinished, repetitive",
+     "card grid with no heading and broken use of space."
+    ]
+   },
+   "at": "2026-12-18T01:23:18.370Z"
+  },
+  {
+   "template": "section-quotes-wall",
+   "round": 3,
+   "rival": {
+    "slug": "testimonials-component",
+    "name": "Testimonials Component",
+    "url": "https://horizonx.so/explore/testimonials-component"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2260988,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 4,
+    "type": 4,
+    "colour": 5,
+    "finish": 3,
+    "phone": 4,
+    "originality": 2
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 7,
+    "phone": 7,
+    "originality": 5
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "rival": 6
+    },
+    {
+     "criterion": "finish",
+     "ours": 3,
+     "rival": 7
+    },
+    {
+     "criterion": "phone",
+     "ours": 4,
+     "rival": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 2,
+     "rival": 5
+    }
+   ],
+   "oursOverall": 3.7,
+   "rivalOverall": 6.5,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Three plain testimonial cards float in a large empty field. The serif",
+     "heading looks like a default Times fallback that clashes with the sans",
+     "body. On the phone the cards stack with no gap between them and their",
+     "borders touch, which reads as a defect."
+    ],
+    "rival": [
+     "A clean, well-ordered product page with clear hierarchy and a strong",
+     "preview. The page is crowded by a promo bar, a nav with two pill",
+     "groups and a video popup that covers the showcase. Monochrome type and",
+     "colour are competent but generic SaaS, and the phone version reflows",
+     "properly with a working carousel."
+    ],
+    "verdict": [
+     "A is clearly better: its hierarchy, polish and phone treatment are",
+     "professional, while B is a bare, generic block with a fallback heading",
+     "font and a spacing fault on the phone."
+    ]
+   },
+   "at": "2026-12-18T01:27:02.924Z"
+  },
+  {
+   "template": "store-front",
+   "round": 1,
+   "rival": {
+    "slug": "noctuary",
+    "name": "Noctuary",
+    "url": "https://horizonx.so/explore/noctuary"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.22389019999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 5,
+    "type": 5,
+    "colour": 3,
+    "finish": 5,
+    "phone": 6,
+    "originality": 2
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 7,
+    "finish": 6,
+    "phone": 6,
+    "originality": 7
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 5,
+     "rival": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 3,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 5,
+     "rival": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 2,
+     "rival": 7
+    }
+   ],
+   "oursOverall": 4.3,
+   "rivalOverall": 6.7,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean but stock SaaS template: heavy Inter headline,",
+     "electric-blue buttons, a gradient blob where a product photo should",
+     "be, and a three-icon feature row. None of it says oud, Sharjah or",
+     "luxury. The phone stack is tidy, but the hero is a placeholder",
+     "gradient and the heading repeats the eyebrow line."
+    ],
+    "rival": [
+     "The hero that can be read is an editorial fragrance concept: thin",
+     "oversized 'Noctuary' set on warm stone and amber tones, a restrained",
+     "page that goes beyond the usual. It is shown inside a busy library",
+     "wrapper with a pixel-dither sky, a promo bar and a video popup over",
+     "the art, and on the phone the word is cropped and the preview is tiny,",
+     "so it loses finish and impact."
+    ],
+    "verdict": [
+     "A is better: it has a real art direction suited to fine fragrance,",
+     "while B is a generic tech template whose blue gradient placeholder",
+     "works against an oud house."
+    ]
+   },
+   "at": "2026-12-18T01:20:32.516Z"
+  },
+  {
+   "template": "store-front",
+   "round": 2,
+   "rival": {
+    "slug": "noctuary",
+    "name": "Noctuary",
+    "url": "https://horizonx.so/explore/noctuary"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2276702,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 6,
+    "colour": 7,
+    "finish": 6,
+    "phone": 6,
+    "originality": 4
+   },
+   "rivalScores": {
+    "layout": 4,
+    "type": 6,
+    "colour": 5,
+    "finish": 4,
+    "phone": 4,
+    "originality": 3
+   },
+   "falls": [],
+   "oursOverall": 5.8,
+   "rivalOverall": 4.3,
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The layout is clean and calm, with a warm oud palette and a confident",
+     "serif headline. It feels generic, though: the patterned block reads as",
+     "a placeholder rather than a product or a scene, the eyebrow 'Fragrance",
+     "house, Sharjah' comes back as a section heading, the icons are stock,",
+     "and on the phone the header button crowds the bar while the image",
+     "drops below the fold."
+    ],
+    "rival": [
+     "This is a standard SaaS library page. The type is tidy, but the first",
+     "screen is cluttered by a promo bar, a pill nav and a pop-up that",
+     "covers the showcase, and the pixelated sky behind the preview looks",
+     "like a rendering fault. On the phone a toast sits over the content and",
+     "the carousel is cut off."
+    ],
+    "verdict": [
+     "A is the better piece: it is a coherent, uncluttered brand page with a",
+     "real palette and a clear hierarchy, while B buries an ordinary layout",
+     "under overlays, banners and visual noise."
+    ]
+   },
+   "at": "2026-12-18T01:21:19.653Z"
+  },
+  {
+   "template": "store-front",
+   "round": 3,
+   "rival": {
+    "slug": "noctuary",
+    "name": "Noctuary",
+    "url": "https://horizonx.so/explore/noctuary"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.22910219999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "layout": 6,
+    "type": 6,
+    "colour": 6,
+    "finish": 5,
+    "phone": 6,
+    "originality": 3
+   },
+   "rivalScores": {
+    "layout": 7,
+    "type": 7,
+    "colour": 6,
+    "finish": 6,
+    "phone": 6,
+    "originality": 5
+   },
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "type",
+     "ours": 6,
+     "rival": 7
+    },
+    {
+     "criterion": "finish",
+     "ours": 5,
+     "rival": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "rival": 5
+    }
+   ],
+   "oursOverall": 5.3,
+   "rivalOverall": 6.2,
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The warm oud palette and bold serif headline fit the brand, but the",
+     "hero is a generic pattern tile where a product photograph should be,",
+     "and the icon cards are template stock. The headline promises same-day",
+     "delivery while the subline says by tomorrow evening, and the phone",
+     "header crowds the button against the logo."
+    ],
+    "rival": [
+     "A clean, well-spaced product page with a confident title card and a",
+     "refined serif preview. The popup and promo bar cover content on both",
+     "stills, and the phone crops the preview mid-word, which costs it on",
+     "finish."
+    ],
+    "verdict": [
+     "A is better: it is more polished and more distinctive, while B is a",
+     "competent but generic template with a placeholder hero and copy that",
+     "contradicts itself."
+    ]
+   },
+   "at": "2026-12-18T01:24:59.840Z"
+  }
+ ]
+}

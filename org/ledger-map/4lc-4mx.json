@@ -736,5 +736,19 @@
       "tools/visual-floor.test.mjs",
       "tools/reference-consumers.test.mjs"
     ]
+  },
+  {
+    "id": "4oi",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: judge reasons go back to the maker in a loop (4oi)"
+  },
+  {
+    "id": "4oj",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: hold all paid judging until lifted (4oj)"
   }
 ]
