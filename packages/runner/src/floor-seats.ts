@@ -24,12 +24,16 @@ export type MarketingFloorSeatsConfig = { root: string;
  * and a line with the cost the seat reports is added to the job's
  * usage.jsonl, so one cap covers the writer and the checker. */
 export function marketingMeteredSeat(inner: MarketingCouncilMember,
-  c: { job: string; step: string; role: string; estimateUsd: number }):
+  c: { job: string; step: string; role: string; estimateUsd: number;
+    /** What an ask may cost at most, when it is not one figure. */
+    estimateOf?: (a: Parameters<MarketingCouncilMember["ask"]>[0]) =>
+      number }):
   MarketingCouncilMember {
   return { ...inner, async ask(a) {
     const r = await withUsage({ job: c.job, step: c.step, role: c.role },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,
-        estimateUsd: a.maxCostUsd ?? c.estimateUsd }, async () => {
+        estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
+          ?? c.estimateUsd }, async () => {
         const answer = await inner.ask(a);
         return { costUsd: answer.costUsd, units: {},
           requestId: randomUUID(), answer };

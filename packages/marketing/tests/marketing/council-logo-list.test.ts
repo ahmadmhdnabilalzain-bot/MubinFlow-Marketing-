@@ -5,11 +5,11 @@ import { describe, expect, it } from "vitest";
 import {
   marketingCouncilRehearsalMembers, marketingRunCouncil,
 } from "../../src/marketing";
-import { input, member, resetJudge, three } from "./council-kit";
+import { BRAND, input, member, resetJudge, three } from "./council-kit";
 
 const JOINED = "ink.svg, paper.svg, favicon.svg, icon.png";
 const withLogo = (file: string | string[]) => ({ ...input,
-  brandSource: { ...input.brandSource, kind: "existing" as const,
+  brandSource: { ...BRAND,
     logo: { file, from: "client-upload" as const } } });
 const run = (i: typeof input, m = three()) => marketingRunCouncil(i, m,
   { rng: (() => { let n = 0; return () => ((n += 1) * 0.37) % 1; })() });

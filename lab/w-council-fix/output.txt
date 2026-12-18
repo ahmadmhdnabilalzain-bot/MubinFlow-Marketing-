@@ -1,0 +1,22 @@
+$ (cwd = copy of the real order; nothing written to jobs/ of the repo)
+$ MF_JOBS_ROOT=$COPY/jobs/mubinflow-ae-site MF_USAGE_JOB=INT-mubinflow-ae-site MF_USAGE_STEP=council MF_USAGE_ROLE=creative-director node lab/w-council-fix/live-seat.mjs $COPY/runlive
+seat claude-sonnet (claude-sonnet-5-5) answered in 9975 ms, cost USD 0.081713, answer 833 chars
+
+$ tail -2 $COPY/jobs/mubinflow-ae-site/internal/INT-mubinflow-ae-site/usage.jsonl (steps before the proof: none was "council")
+lines with step council: 2
+{"at": "2026-12-18T16:13:23.002+04:00", "job": "INT-mubinflow-ae-site", "order": "mubinflow-ae-site", "step": "council", "role": "marketing-strategist", "provider": "anthropic", "model": "claude-sonnet-5-5", "units": {}, "costUsd": "unknown", "outcome": "pending", "basis": "pending"}
+{"at": "2026-12-18T16:13:32.975+04:00", "job": "INT-mubinflow-ae-site", "order": "mubinflow-ae-site", "step": "council", "role": "marketing-strategist", "provider": "anthropic", "model": "claude-sonnet-5-5", "units": {}, "costUsd": 0.081713, "outcome": "ok", "basis": "reported"}
+
+$ node lab/w-council-fix/resume-proof.mjs $COPY/r3run   (the 5 answers of run3; free)
+answers filed in the run dir: 5
+answers read from the run dir: 5
+asks that would be paid for: 1
+  would pay: claude-opus-creative-director draft
+run status refused: after round 2 only 2 members are left, at least 3 are needed
+
+$ python3 lab/w-council-fix/plant.py
+metering wrapper removed: FAILS (good)
+Opus draft back to 150 s / 20 turns: FAILS (good)
+hang guard of a plain ask removed: FAILS (good)
+turn stop reported as seconds: FAILS (good)
+restored: passes

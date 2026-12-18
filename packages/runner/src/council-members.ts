@@ -13,6 +13,7 @@ import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import { marketingTestClock } from "@payroll/marketing/marketing";
 import { marketingCheckCouncilSeats } from "./council-seats";
 import { marketingClaudeCouncilMember } from "./council-member";
+import { marketingMeteredSeat } from "./floor-seats";
 
 export type MarketingCouncilSeatsConfig = { root: string; dir?: string };
 
@@ -51,23 +52,33 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
     } };
 }
 
+/** The seat, every ask of it through the usage gateway. */
+function metered(job: string, agent: string, m: MarketingCouncilMember):
+  MarketingCouncilMember {
+  return marketingMeteredSeat(m, { job, step: "council", role: agent,
+    estimateUsd: 0.35, estimateOf: (a) => m.worstAskUsd?.(a.phase as never, 0)
+      ?? 0.35 });
+}
+
 /** The three seats of a council for a job. Throws if one is cheap. */
-export function marketingCouncilMembers(_job: string,
+export function marketingCouncilMembers(job: string,
   c: MarketingCouncilSeatsConfig): MarketingCouncilMember[] {
   const dir = c.dir;
   if (dir !== undefined) {
     fs.mkdirSync(path.join(dir, "agent-events"), { recursive: true });
   }
+  // every call of a seat, the refill rounds too, is metered (LEDGER 4la)
+  // under the job, the step `council` and the seat's agent as its role
   const claude = (id: string, agent: string, model = "claude-sonnet-5-5") =>
-    marketingClaudeCouncilMember({
+    metered(job, agent, marketingClaudeCouncilMember({
     id, agent: agent as never, model, root: c.root,
     client: "mubinflow-council", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 20, maxCostUsd: 0.35,
-    maxSeconds: 150,
+    maxSeconds: 150, perPhaseLimits: true,
     ...(dir === undefined ? {} : { onEvent: (m, e) => fs.appendFileSync(
       path.join(dir, "agent-events", `${m}.jsonl`), `${JSON.stringify(
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
-          + "the agent file]" } : e)}\n`) }) });
+          + "the agent file]" } : e)}\n`) }) }));
   const seats = [
     claude("claude-opus-creative-director", "creative-director",
       directorModel(c.root)),
