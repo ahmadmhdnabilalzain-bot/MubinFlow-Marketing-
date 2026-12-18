@@ -958,5 +958,12 @@
     "grade": "missing",
     "evidence": [],
     "why": "owner: open sector question; new sector added, never refused"
+  },
+  {
+    "id": "4pj",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: staged intake questions per service; scope lock"
   }
 ]
