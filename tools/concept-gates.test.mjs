@@ -94,3 +94,25 @@ test('a stored submission that breaks a gate is faulted, a good one '
   assert.equal(read(w.file).records.filter((x) =>
     x.artifact === 'website-concept').length, 0, 'nothing is filed');
 });
+
+test('--council-run reaches councilOf when the order records none',
+  async () => {
+    const w = await prepare('flag');
+    const kept = await keptOf();
+    const again = versioned(good(w, kept));
+    const { ask } = scriptedAsk();
+    await make(w, {}, inOrder(makerSession(again),
+      makerSession(again)), ask);
+    const order = read(w.file);
+    delete order.councilRun;
+    const bare = path.join(w.dir, 'order-bare.json');
+    write(bare, order);
+    const log = path.join(w.dir, 'runs',
+      'website-concept-creative-director-submit.jsonl');
+    fs.mkdirSync(path.dirname(log), { recursive: true });
+    fs.writeFileSync(log, `${JSON.stringify({ kind: 'tool', id: 1,
+      name: 'artifact_submit', input: good(w, kept)(), accepted: true })}\n`);
+    assert.match((await conceptFaults(bare)).join(), /no council run/);
+    assert.deepEqual(await conceptFaults(bare,
+      { 'council-run': w.run1 }), []);
+  });
