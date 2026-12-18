@@ -7,6 +7,7 @@ import {
 } from './make-rules.mjs';
 import { makeTodo, sharedOf } from './make-text.mjs';
 import { producedFaults } from './make-facts.mjs';
+import { signedBriefVersion } from './read-brief.mjs';
 import {
   MAX_RUNS, dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
 } from './make-util.mjs';
@@ -122,6 +123,7 @@ export async function makeRead(w, fileName, order, base, deps) {
   await supersedeRead(w, fileName, order);
   fs.renameSync(got.draft, target);
   order.businessRead = { file: rel(target), version: 1,
+    briefVersion: signedBriefVersion(order),
     writtenBy: READ_WRITER, signedBy: READ_SIGNER, costUsd };
   await logEvent(w, { kind: 'agent', id: READ_SIGNER }, 'sign-off',
     'business-read', 'business-read-v1', `${READ_SIGNER} signed the `

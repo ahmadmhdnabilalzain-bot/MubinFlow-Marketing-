@@ -402,6 +402,88 @@
     "file": "tools/make-concept-review.test.mjs",
     "name": "am-19:"
    }
+  },
+  {
+   "id": "am-20",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "account-manager",
+   "what": [
+    "The client's sign-off was dated by the UTC day while documents are ",
+    "filed by the UAE day, so from 20:00 UTC (midnight in the UAE) the ",
+    "sign-off was refused as before an earlier step and the website ",
+    "concept found its brief unsigned."
+   ],
+   "fix": [
+    "tools/lib/make-host.mjs",
+    "tools/lib/concept-show.mjs"
+   ],
+   "test": {
+    "file": "tools/midnight-uae.test.mjs",
+    "name": "am-20:"
+   }
+  },
+  {
+   "id": "am-21",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "A cost limit of USD 6 in code refused the concept run (spent ",
+    "6118490, next turn 255281) after the owner had ruled that nothing is ",
+    "capped until the order is finished; the rule had been filed as ",
+    "nothing to gate."
+   ],
+   "fix": [
+    "tools/lib/spend-rule.mjs",
+    "tools/lib/make-host.mjs",
+    "tools/lib/visual-flow-make.mjs",
+    "tools/visual-flow.mjs"
+   ],
+   "test": {
+    "file": "tools/spend-rule.test.mjs",
+    "name": "am-21:"
+   }
+  },
+  {
+   "id": "am-22",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The agents worked from a business read made on client brief v2 ",
+    "while the signed brief was v4."
+   ],
+   "fix": [
+    "tools/lib/read-brief.mjs",
+    "tools/lib/make-rules.mjs",
+    "tools/lib/make-read.mjs"
+   ],
+   "test": {
+    "file": "tools/spend-rule.test.mjs",
+    "name": "am-22:"
+   }
+  },
+  {
+   "id": "am-23",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The same faults came back in the review of each concept: a page ",
+    "picture prompt that left rows or the footer out or asked for a drawn ",
+    "interface, a Live mark with no product, text colours with no named ",
+    "ground or below AA contrast, Arabic type with a tight line height or ",
+    "negative tracking, unnamed type families."
+   ],
+   "fix": [
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-design.mjs"
+   ],
+   "test": {
+    "file": "tools/spend-rule.test.mjs",
+    "name": "am-23:"
+   }
   }
  ]
 }

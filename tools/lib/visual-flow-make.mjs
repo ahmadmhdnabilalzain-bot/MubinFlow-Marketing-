@@ -14,6 +14,7 @@ import {
 } from './make-rules.mjs';
 import { makeTodo, returnedOf, sharedOf } from './make-text.mjs';
 import { makeRead } from './make-read.mjs';
+import { limitsOf } from './spend-rule.mjs';
 import { signoffCommand } from './make-signoff.mjs';
 import {
   MAX_RUNS, dirOf, docOf, json, logEvent, openMakeHost, outOfStep,
@@ -241,7 +242,7 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     ? await councilOf(order, opts) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
-    jobFolder: folder, opts, signed: council?.signed,
+    jobFolder: folder, opts, file: fileName, signed: council?.signed,
     extra: council?.problems });
   if (bad.length > 0) return refuse(bad);
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
@@ -250,7 +251,8 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   else delete order.names.arKept;
   deps.write(fileName, order);
   if (order.orderId) writeOrderId(folder, order.orderId);
-  const d = { ...deps, file: fileName, jobsRoot, model: opts.model };
+  const d = { ...deps, file: fileName, jobsRoot, model: opts.model,
+    limits: deps.limits ?? limitsOf(order) };
   const w = await openMakeHost(fileName, order);
   w.usageJob = opts['job-number'];
   try {

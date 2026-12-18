@@ -11,13 +11,14 @@ import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { intakeRecordOf } from './make-text.mjs';
+import { uaeToday } from './uae-today.mjs';
+import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
-const LIMITS = { maxTurns: 60, maxSeconds: 1200,
-  maxCostMicros: 6_000_000 };
+const LIMITS = DEFAULT_LIMITS;
 /** A website order's services: the packs an agent opens (LEDGER 4on). */
 const SERVICES = ['always', 'website'];
 
@@ -135,7 +136,7 @@ function metered(inner, spec, deps) {
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      estimateUsd: limits.maxCostMicros / 1e6 }, async () => {
+      estimateUsd: estimateUsdOf(limits) }, async () => {
       const end = await inner.run({ ...r, model });
       return { costUsd: end.costMicros / 1e6, units: {},
         requestId: randomUUID(), answer: end };
@@ -185,13 +186,16 @@ export async function runStep(w, spec, deps = {}) {
       why: `the run ${run.state}: ${run.errorData ?? 'no reason given'}` };
 }
 
+export { uaeToday };
+
 /** Applies the client's approval to a signed-off document in the
  * store (the engine's own move) and keeps it. Returns the answer. */
-export async function approveDoc(w, artifact, version, who) {
+export async function approveDoc(w, artifact, version, who,
+  now = Date.now()) {
   const found = await docOf(w, artifact, version);
   if (!found) return { ok: false, message: `no ${artifact} v${version} `
     + 'in the product store' };
-  const today = new Date().toISOString().slice(0, 10);
+  const today = uaeToday(now);
   const moved = w.e.marketingApplyMove(found.record.envelope,
     { kind: 'client-approve', name: who.name, role: who.role, date: today,
       proof: who.proof }, { today, major: false, newerSignedOff: false });
