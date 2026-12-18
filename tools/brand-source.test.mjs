@@ -16,7 +16,8 @@ import { refusals } from './visual-flow.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
 import {
   brandConditions, brandKept, brandStartProblems, conceptBrandProblems,
-  designBrandProblems, logoJobProblems, nextStep, sourceShapeProblems,
+  designBrandProblems, logoFiles, logoJobProblems, nextStep,
+  sourceShapeProblems,
 } from './lib/brand-source.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -117,7 +118,8 @@ test('the logo job is recorded only when delivered and approved', () => {
 
 test('the brand to keep is the recorded one, or the approved logo', () => {
   assert.deepEqual(brandKept(orderOf(EXISTING)),
-    { logo: 'client/logo.svg', colours: ['0B3D91', 'F2A900'] });
+    { logo: 'client/logo.svg', files: ['client/logo.svg'],
+      colours: ['0B3D91', 'F2A900'] });
   assert.equal(brandKept(orderOf(NONE)), null);
   assert.deepEqual(brandKept(orderOf(NONE, { logoJob: { approved: true,
     ...LOGO } })), { logo: 'logo-job/final.svg',
@@ -287,4 +289,33 @@ test('4lu: later verbs leave an existing brand as it was', () => {
   // a concept that would change the brand is refused, not recorded
   assert.match(conceptBrandProblems({ id: 'z', logo: 'new.svg',
     palette: ['0B3D91', 'F2A900'] }, kept)[0], /replaces the logo/);
+});
+
+const JOINED = 'ink.svg, paper.svg, favicon.svg, icon.png';
+const joinedOrder = () => orderOf({ ...EXISTING, logo: { file: JOINED,
+  from: 'client-upload' } });
+
+test('am-9: the kept logo reads as a list from a string, a list, a '
+  + 'joined string', () => {
+  assert.deepEqual(logoFiles('x.svg'), ['x.svg']);
+  assert.deepEqual(logoFiles(['x.svg', 'y.svg']), ['x.svg', 'y.svg']);
+  assert.deepEqual(logoFiles(JOINED), ['ink.svg', 'paper.svg',
+    'favicon.svg', 'icon.png']);
+  assert.deepEqual(logoFiles(' x.svg ;y.svg,, x.svg'), ['x.svg', 'y.svg']);
+  assert.deepEqual(logoFiles(undefined), []);
+});
+
+test('am-9: a draft keeps the brand with any kept logo file', () => {
+  const kept = brandKept(joinedOrder());
+  assert.equal(kept.logo, 'ink.svg');
+  const c = (logo) => conceptBrandProblems({ id: 'c1', logo,
+    palette: ['0B3D91', 'F2A900'] }, kept);
+  assert.deepEqual(c('ink.svg'), []);
+  assert.deepEqual(c('favicon.svg'), []);
+  assert.match(c('other.svg').join(), /replaces the logo/);
+  assert.deepEqual(designBrandProblems({ brand: { logo: 'icon.png',
+    colours: ['0B3D91', 'F2A900'] } }, kept), []);
+  assert.match(designBrandProblems({ brand: { logo: 'x.svg',
+    colours: ['0B3D91', 'F2A900'] } }, kept).join(), /replaces/);
+  assert.deepEqual(sourceShapeProblems(joinedOrder().brand), []);
 });

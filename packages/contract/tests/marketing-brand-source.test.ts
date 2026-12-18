@@ -116,3 +116,42 @@ describe("the concept loop refuses a concept that drops the brand", () => {
     expect(issues.join()).toMatch(/an existing brand is kept/);
   });
 });
+
+// am-9: a kept logo may be one file or a list; a joined string is read
+// (legacy) but refused at signing.
+import {
+  marketingLogoFiles, marketingLogoKept, marketingLogoSignProblems,
+} from "../src/marketing-brand-source";
+
+const JOINED = "a-ink.svg, a-paper.svg, favicon.svg, app-icon.png";
+describe("am-9: the kept logo files", () => {
+  it("reads one file, a list, a joined string and spaces", () => {
+    expect(marketingLogoFiles("x.svg")).toEqual(["x.svg"]);
+    expect(marketingLogoFiles(["x.svg", "y.svg"])).toEqual(["x.svg",
+      "y.svg"]);
+    expect(marketingLogoFiles(JOINED)).toEqual(["a-ink.svg",
+      "a-paper.svg", "favicon.svg", "app-icon.png"]);
+    expect(marketingLogoFiles(" x.svg ;y.svg,, x.svg")).toEqual(["x.svg",
+      "y.svg"]);
+  });
+  it("keeps the primary first and accepts any kept file", () => {
+    const src = { ...existing, logo: { file: JOINED, from:
+      "client-upload" } };
+    expect(MarketingBrandSource.safeParse(src).success).toBe(true);
+    const k = marketingBrandKept(src as never)!;
+    expect(k.logo).toBe("a-ink.svg");
+    expect(marketingLogoKept("favicon.svg", k)).toBe(true);
+    expect(marketingLogoKept("a-ink.svg", k)).toBe(true);
+    expect(marketingLogoKept("other.svg", k)).toBe(false);
+    expect(marketingConceptBrandProblems({ id: "c", palette:
+      ["0B3D91", "F2A900"], logo: "other.svg" }, k).join())
+      .toMatch(/replaces the logo/);
+  });
+  it("refuses a joined string at signing, not a list or one name", () => {
+    const f = (file: unknown) => marketingLogoSignProblems({
+      ...existing, logo: { file, from: "client-upload" } });
+    expect(f(JOINED).join()).toMatch(/logo-file-joined/);
+    expect(f(["a.svg", "b.svg"])).toEqual([]);
+    expect(f("one.svg")).toEqual([]);
+  });
+});

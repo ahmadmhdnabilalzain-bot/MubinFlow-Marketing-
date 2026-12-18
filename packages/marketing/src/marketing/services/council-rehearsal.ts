@@ -41,7 +41,7 @@ function concept(id: string, n: number, p: string, statement: string,
     centralIdea: `Idea ${tag}a ${tag}b`,
     layout: ["hero", `story ${tag}`, "work", "contact"],
     palette: [...colours, hex(7), hex(13)].slice(0, 8),
-    logo: grab(p, /logo file: (\S+)/) ?? "", lookAndFeel: `Look ${tag}`,
+    logo: grab(p, /logo file: ([^\n]+)/) ?? "", lookAndFeel: `Look ${tag}`,
     type: { families: "Plain", scale: "Large" },
     heroTreatment: `Hero ${tag}`, suite: { live: live.length >= 2 ? live
       : ["Marketing", "Insurance Brokers"], coming: [], how: "As a row" },
