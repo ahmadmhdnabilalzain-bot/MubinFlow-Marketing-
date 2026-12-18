@@ -1,8 +1,9 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
 import {
-  marketingFloorSectorOf, marketingVisualKindOf,
-  type MarketingAgentId, type MarketingTask,
+  marketingBriefFacts, marketingBriefSector, marketingVisualKindOf,
+  type MarketingAgentId, type MarketingClientBriefBody,
+  type MarketingTask,
 } from "@payroll/contract";
 import {
   marketingCatalogueEntry, marketingLifecycleRow, type MarketingStep,
@@ -76,15 +77,13 @@ function returned(s: MarketingStep, v: MarketingView):
   return { status: d.envelope.status, by, notes, blocking };
 }
 
-type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
-
-/** The floor sector of the client's business, for a step on a judged
- * piece; null for any other, or where no floor sector is its own. */
-async function sectorOf(tx: Tx, client: string, s: MarketingStep):
-  Promise<string | null> {
+/** The floor sector of the brief's business (its facts), for a step on
+ * a judged piece; null for any other, or where no floor sector is its own. */
+function sectorOf(s: MarketingStep, v: MarketingView): string | null {
   if (marketingVisualKindOf(s.artifact) === null) return null;
-  const p = await tx.get(client, "profile", client);
-  return p.ok ? marketingFloorSectorOf(p.record.sector) : null;
+  const doc = v.docs.find((d) => d.envelope.artifact === "client-brief");
+  return doc === undefined ? null : marketingBriefSector(
+    marketingBriefFacts(doc.body as Partial<MarketingClientBriefBody>));
 }
 
 /** Makes the step's task if it is not there, in one transaction, and
@@ -110,7 +109,7 @@ export async function marketingEnsureTask(store: MarketingStore,
         Math.max(0, runs.records.length - given), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
-    const sector = await sectorOf(tx, client, s);
+    const sector = sectorOf(s, v);
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
