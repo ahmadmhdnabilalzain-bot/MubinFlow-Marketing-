@@ -3,7 +3,8 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { MARKETING_CLIENTS, MARKETING_TOOL_DOCS, marketingApiCatalog,
   marketingAuthMetadata, marketingBuildCatalogue, marketingCreateServer,
-  marketingLlmsCatalog, marketingLlmsFull, marketingLlmsTxt,
+  marketingHubMarkdown, marketingLlmsCatalog, marketingLlmsFull,
+  marketingLlmsTxt,
   marketingMcpManifest, marketingOpenSource, marketingRobots,
   marketingToolInputs, marketingToolSignature,
   marketingSitemap, type MarketingSite } from "../src";
@@ -74,7 +75,7 @@ describe("discovery files", () => {
     expect(x).toContain("<loc>https://a.test/mcp/claude-code</loc>");
   });
   it("llms files name every tool and every catalogue item", () => {
-    const t = marketingLlmsTxt(tok);
+    const t = marketingLlmsTxt(tok, cat);
     for (const d of MARKETING_TOOL_DOCS) expect(t).toContain(d.name);
     expect(t).toContain("bearer token");
     const full = marketingLlmsFull(open, cat);
@@ -83,6 +84,30 @@ describe("discovery files", () => {
     }
     const ids = marketingLlmsCatalog(open, cat);
     for (const i of cat.items) expect(ids).toContain(`- ${i.id} (`);
+  });
+  it("llms.txt counts what is held and names real ids", () => {
+    const t = marketingLlmsTxt(open, cat);
+    expect(t).toMatch(/- \d+ effect items/);
+    expect(t).toContain("effect/");
+    expect(t).toContain("Quota: none");
+  });
+  it("the catalogue is in sections, with every item installable", () => {
+    const t = marketingLlmsCatalog(open, cat);
+    for (const k of ["effect", "library", "sound", "design"]) {
+      expect(t).toContain(`## ${k}:`);
+    }
+    expect(t).toContain("Weight tells what an item costs");
+    expect(t).toContain("npx shadcn@latest add https://a.test/r/"
+      + "effect-orb.json");
+  });
+  it("the hub shows every client's text and real results", () => {
+    const h = marketingHubMarkdown(open, cat);
+    for (const c of MARKETING_CLIENTS) {
+      expect(h).toContain(`/mcp/${c})`);
+    }
+    expect(h).toContain("claude mcp add --transport http");
+    expect(h).toMatch(/Result: \d+ matches, best effect\//);
+    expect(h).toContain("## If something fails");
   });
   it("open-source page has the install command and the checklist", () => {
     const o = marketingOpenSource(open);

@@ -40,7 +40,7 @@ describe("HTTP face", () => {
       ["/llms-full.txt", /text/], ["/llms-catalog.txt", /text/],
       ["/robots.txt", /text/], ["/sitemap.xml", /xml/],
       ["/r/registry.json", /json/], ["/r/effect-orb.json", /json/],
-      ["/open-source", /markdown/],
+      ["/open-source", /markdown/], ["/r", /markdown/],
       ...MARKETING_CLIENTS.map((c): [string, RegExp] =>
         [`/mcp/${c}`, /markdown/])];
     for (const [p, type] of paths) {

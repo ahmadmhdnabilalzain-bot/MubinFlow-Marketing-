@@ -27,6 +27,7 @@ describe("tools", () => {
     const b = marketingBrowse(cat, { kind: "effect", limit: 5 });
     if (!("nextOffset" in b)) throw new Error("no nextOffset");
     expect(b.nextOffset).toBe(5);
+    if (!("total" in b)) throw new Error("no total");
     const last = marketingBrowse(cat, { kind: "effect", offset: b.total
       - 2, limit: 5 });
     if (!("nextOffset" in last)) throw new Error("no nextOffset");

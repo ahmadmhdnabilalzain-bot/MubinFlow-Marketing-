@@ -16,7 +16,8 @@ import { marketingApiCatalog, marketingAuthMetadata, marketingLlmsCatalog,
   marketingRobots, marketingSetupMarkdown, marketingSitemap,
   type MarketingSite } from "./discovery";
 import { marketingOpenSource } from "./open-source";
-import { marketingRegistryFind, marketingRegistryIndex } from "./registry";
+import { marketingRegistryFind, marketingRegistryIndex,
+  marketingRegistryPage } from "./registry";
 import { marketingCreateServer } from "./server";
 
 export type MarketingHttpOptions = { catalogue?: MarketingCatalogue;
@@ -42,7 +43,7 @@ export function marketingPage(path: string, cat: MarketingCatalogue,
       + "browser sign-in. See /.well-known/oauth-protected-resource: "
       + (s.auth === "bearer" ? "send a bearer token." : "none needed.") },
     JSON_T, 404),
-    "/llms.txt": () => text(marketingLlmsTxt(s)),
+    "/llms.txt": () => text(marketingLlmsTxt(s, cat)),
     "/llms-full.txt": () => text(marketingLlmsFull(s, cat)),
     "/llms-catalog.txt": () => text(marketingLlmsCatalog(s, cat)),
     "/robots.txt": () => text(marketingRobots(s)),
@@ -50,9 +51,11 @@ export function marketingPage(path: string, cat: MarketingCatalogue,
       "application/xml"),
     "/r/registry.json": () => json(marketingRegistryIndex(cat,
       s.baseUrl)),
+    "/r": () => text(marketingRegistryPage(cat, s.baseUrl),
+      "text/markdown; charset=utf-8"),
     "/open-source": () => text(marketingOpenSource(s),
       "text/markdown; charset=utf-8"),
-    "/": () => text(marketingLlmsTxt(s)) };
+    "/": () => text(marketingLlmsTxt(s, cat)) };
   const f = files[path];
   if (f) return f();
   const guide = /^\/mcp\/([a-z-]+)$/.exec(path)?.[1] as MarketingClient;
@@ -112,7 +115,7 @@ export function marketingHttpHandler(o: MarketingHttpOptions) {
     const path = new URL(req.url ?? "/", site.baseUrl).pathname;
     try {
       if (path === "/mcp" && isPage(req)) return send(res, text(
-        marketingHubMarkdown(site), "text/markdown; charset=utf-8"));
+        marketingHubMarkdown(site, cat), "text/markdown; charset=utf-8"));
       if (path === "/mcp") {
         if (allowed(req, o.token)) return await mcp(req, res, cat);
         res.setHeader("www-authenticate", `Bearer resource_metadata="${

@@ -26,7 +26,7 @@ export { marketingMcpManifest, marketingApiCatalog, marketingAuthMetadata,
   MARKETING_PAGES,
   type MarketingSite } from "./discovery";
 export { marketingRegistryIndex, marketingRegistryItem,
-  marketingRegistryFind, marketingRegistryName,
+  marketingRegistryFind, marketingRegistryName, marketingRegistryPage,
   MARKETING_REGISTRY_NAME } from "./registry";
 export { marketingOpenSource, marketingChecklist } from "./open-source";
 export { marketingConnect } from "./client";

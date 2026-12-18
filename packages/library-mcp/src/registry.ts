@@ -17,7 +17,17 @@ export type MarketingRegistryFile = { path: string; type: string;
   target?: string; content?: string };
 export type MarketingRegistryItem = { $schema: string; name: string;
   type: string; title: string; description: string;
-  categories: string[]; files: MarketingRegistryFile[] };
+  categories: string[]; dependencies: string[]; docs: string;
+  meta: { kind: string; weight: string; needsPictures: boolean };
+  files: MarketingRegistryFile[] };
+
+const USAGE: Record<string, string> = {
+  effect: "Put the html where the effect should fill: it takes the "
+    + "size of its parent, so give the parent a width and a height. "
+    + "Colours are baked in; export again from marketing_export_effect "
+    + "to change them. It draws nothing heavy when motion is reduced.",
+  note: "A markdown note to keep beside the code and give to an "
+    + "agent as context. It is text only." };
 
 /** The registry name of an item: its id with the slash made a dash. */
 export const marketingRegistryName = (id: string) => id.replace(/\//g, "-");
@@ -54,7 +64,12 @@ export function marketingRegistryItem(c: MarketingCatalogue, it:
     name: marketingRegistryName(it.id),
     type: it.kind === "effect" ? "registry:component" : "registry:file",
     title: it.title, description: it.summary,
-    categories: [it.kind, ...it.tags],
+    categories: [it.kind, ...it.tags], dependencies: [],
+    docs: USAGE[it.kind === "effect" ? "effect" : "note"]!
+      + (it.needsPictures ? " It shows pictures: pass a picture atlas "
+        + "when you export, or it draws plates." : ""),
+    meta: { kind: it.kind, weight: it.weight,
+      needsPictures: it.needsPictures ?? false },
     files: it.kind === "effect" ? effectFiles(it, colours, content)
       : noteFile(c, it, content) };
 }
@@ -72,4 +87,27 @@ export function marketingRegistryFind(c: MarketingCatalogue,
   name: string): MarketingRegistryItem | null {
   const it = c.items.find((x) => marketingRegistryName(x.id) === name);
   return it ? marketingRegistryItem(c, it) : null;
+}
+
+const cmd = (base: string, it: MarketingItem) => `npx shadcn@latest add ${
+  base}/r/${marketingRegistryName(it.id)}.json`;
+
+/** The registry page (for /r): what it is, and every item's command. */
+export function marketingRegistryPage(c: MarketingCatalogue,
+  base: string): string {
+  const fx = c.items.filter((i) => i.kind === "effect");
+  const notes = c.items.length - fx.length;
+  return ["# Component registry", "", `${fx.length} live effects and `
+    + `${notes} text notes, served as a shadcn-compatible registry. `
+    + `Index: ${base}/r/registry.json. No account, no key.`, "",
+  "## Install", "```", cmd(base, fx[0]!), "```", "An effect installs as "
+    + "an html file in public/marketing and, when the shader package "
+    + "offers it, a react component in components/marketing. A note "
+    + "installs as markdown in docs/marketing. Items have no "
+    + "dependencies.", "", "## Effects", "",
+  ...fx.map((i) => `### ${i.title}\n${i.summary} Weight: ${i.weight}.`
+    + `\n\`\`\`\n${cmd(base, i)}\n\`\`\``),
+  "", "## Notes", `${notes} notes: see ${base}/llms-catalog.txt for `
+    + "the list; each installs with the same command and its own name.",
+  ""].join("\n");
 }

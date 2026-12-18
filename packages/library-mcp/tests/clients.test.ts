@@ -48,6 +48,24 @@ describe("client setup guides", () => {
       .toThrow(/cannot start a local program/);
     expect(marketingAllSetups({ stdio: true })).toHaveLength(8);
   });
+  it("says how to check, what can be done and what to do on failure",
+    () => {
+      for (const g of marketingAllSetups({ url: URL_ })) {
+        expect(g.verify.length, g.client).toBeGreaterThan(30);
+        expect(g.canDo.join()).toContain("marketing_export_effect");
+        expect(g.troubleshooting.join()).toContain("restart the client");
+        expect(g.tokenHelp).toContain("MARKETING_MCP_TOKEN");
+      }
+      const stdio = marketingClientSetup("codex", { stdio: true });
+      expect(stdio.troubleshooting.join()).toContain("pnpm install");
+    });
+  it("hands the token over as each client expects", () => {
+    const at = (c: Parameters<typeof marketingClientSetup>[0]) =>
+      marketingClientSetup(c, { url: URL_, token: true }).snippet.text;
+    expect(at("cursor")).toContain("Bearer ${env:MARKETING_MCP_TOKEN}");
+    expect(at("gemini-cli")).toContain("Bearer $MARKETING_MCP_TOKEN");
+    expect(at("codex")).toContain("bearer_token_env_var");
+  });
   it("tells chat apps the address must be reachable", () => {
     const g = marketingClientSetup("claude");
     expect(g.steps[0]).toMatch(/internet at an https address/);

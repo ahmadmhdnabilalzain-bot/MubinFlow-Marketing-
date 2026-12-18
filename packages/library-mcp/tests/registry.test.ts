@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingBuildCatalogue, marketingRegistryFind,
-  marketingRegistryIndex, marketingRegistryName } from "../src";
+  marketingRegistryIndex, marketingRegistryName, marketingRegistryPage }
+  from "../src";
 
 const cat = marketingBuildCatalogue();
 
@@ -27,6 +28,23 @@ describe("shadcn-compatible registry", () => {
     expect(f.files[0]!.target).toBe(
       "docs/marketing/design-design-md-guide.md");
     expect(f.files[0]!.content!.length).toBeGreaterThan(200);
+  });
+  it("tells how to use each item and what it depends on", () => {
+    const orb = marketingRegistryFind(cat, "effect-orb")!;
+    expect(orb.dependencies).toEqual([]);
+    expect(orb.docs).toContain("width and a height");
+    expect(orb.meta).toMatchObject({ kind: "effect", weight: "rich",
+      needsPictures: false });
+    const g = marketingRegistryFind(cat, "effect-gallery")!;
+    expect(g.docs).toContain("picture atlas");
+  });
+  it("has a page with every effect and its install command", () => {
+    const page = marketingRegistryPage(cat, "https://x.test");
+    for (const i of cat.items.filter((x) => x.kind === "effect")) {
+      expect(page).toContain(`npx shadcn@latest add https://x.test/r/${
+        marketingRegistryName(i.id)}.json`);
+    }
+    expect(page).toContain("public/marketing");
   });
   it("returns null for a name that is not an item", () => {
     expect(marketingRegistryFind(cat, "effect-nope")).toBeNull();

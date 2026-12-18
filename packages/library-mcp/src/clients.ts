@@ -29,6 +29,14 @@ export type MarketingSetup = {
     text: string };
   /** Plain-words requests that make the server's tools do work. */
   examples: string[];
+  /** What the agent can do once connected, one line each. */
+  canDo: string[];
+  /** How to see that the client loaded the server and its tools. */
+  verify: string;
+  /** Where a bearer token comes from and how to hand it over. */
+  tokenHelp: string;
+  /** What to try when it does not work. */
+  troubleshooting: string[];
 };
 
 export const MARKETING_SERVER_NAME = "marketing-library";
@@ -39,17 +47,22 @@ const BEARER = "Authorization: Bearer <your token>";
 const pretty = (o: unknown) => JSON.stringify(o, null, 2);
 const N = MARKETING_SERVER_NAME;
 
-type Shape = { key: string; field: string; kind?: string };
+type Shape = { key: string; field: string; kind?: string;
+  env: string };
 const JSON_CLIENTS: Partial<Record<MarketingClient, Shape>> = {
-  cursor: { key: "mcpServers", field: "url" },
-  "vs-code": { key: "servers", field: "url", kind: "http" },
-  windsurf: { key: "mcpServers", field: "serverUrl" },
-  "gemini-cli": { key: "mcpServers", field: "httpUrl" } };
+  cursor: { key: "mcpServers", field: "url", env: "${env:TOKEN}" },
+  "vs-code": { key: "servers", field: "url", kind: "http",
+    env: "${env:TOKEN}" },
+  windsurf: { key: "mcpServers", field: "serverUrl",
+    env: "${env:TOKEN}" },
+  "gemini-cli": { key: "mcpServers", field: "httpUrl", env: "$TOKEN" } };
+const TOKEN_VAR = "MARKETING_MCP_TOKEN";
 
 function jsonHttp(s: Shape, url: string, token: boolean): string {
   const entry: Record<string, unknown> = { ...(s.kind ? { type: s.kind }
     : {}), [s.field]: url, ...(token ? { headers: {
-    Authorization: "Bearer ${MARKETING_MCP_TOKEN}" } } : {}) };
+    Authorization: `Bearer ${s.env.replace("TOKEN", TOKEN_VAR)}` } }
+    : {}) };
   return pretty({ [s.key]: { [N]: entry } });
 }
 
@@ -117,6 +130,53 @@ function stepsFor(c: MarketingClient, o: Chosen): string[] {
     + "the setting.", check];
 }
 
+const VERIFY: Record<MarketingClient, string> = {
+  chatgpt: "The connector shows its tools after saving; ask for "
+    + "marketing_library_status and read the counts.",
+  claude: "The connector lists nine tools after saving; ask for "
+    + "marketing_library_status and read the counts.",
+  "claude-code": "Run claude mcp list: marketing-library shows as "
+    + "connected. Inside Claude Code, /mcp lists its nine tools.",
+  codex: "Run codex mcp list: marketing-library is in the list. In "
+    + "the session, ask for marketing_library_status.",
+  cursor: "Open Settings, then MCP: marketing-library shows a green "
+    + "dot and nine tools.",
+  "gemini-cli": "Inside Gemini CLI, /mcp lists marketing-library and "
+    + "its nine tools.",
+  "vs-code": "Run MCP: List Servers from the Command Palette: "
+    + "marketing-library is running; the chat tools menu lists nine.",
+  windsurf: "Open the MCP panel in Cascade: marketing-library is on "
+    + "and lists nine tools." };
+
+const CAN_DO = ["Find a live effect by mood, stack and weight "
+  + "(marketing_search, marketing_browse).", "Read an effect's "
+  + "controls with their ranges (marketing_inspect).", "Export it in "
+  + "brand colours as html, plus react or svelte when offered "
+  + "(marketing_export_effect).", "Read web technique notes, sound "
+  + "notes and design guides (marketing_read_entry).", "Write a "
+  + "DESIGN.md from a signed brand identity (marketing_design_md).",
+"Hand a setup to another AI tool as a ready prompt "
+  + "(marketing_copy_prompt)."];
+
+const TOKEN_HELP = `The owner of the server sets ${TOKEN_VAR} (16 or `
+  + "more characters) when starting it and gives the same value to "
+  + `each person; there is no sign-up page. Set ${TOKEN_VAR} in the `
+  + "shell that starts the client. An open server needs none.";
+
+const trouble = (o: Chosen): string[] => [
+  ...(o.stdio ? ["The client could not start the server: run pnpm "
+    + "install in the checkout, then start the client from any folder."]
+    : ["Connection refused: the server is not running, or listens on "
+      + "another port (MARKETING_MCP_PORT, 3917 by default). Open "
+      + "/.well-known/mcp.json in a browser to prove it is up.",
+    "401, or \"a bearer token is needed\": the server is locked; use "
+      + "the bearer form above. If the client does not expand "
+      + "environment variables in headers, paste the token in place."]),
+  "Tools do not appear: restart the client so it re-reads the "
+    + "setting, then check the name marketing-library is spelt once.",
+  "format_unavailable on export: react or svelte is not offered yet; "
+    + "marketing_library_status lists exportFormats."];
+
 const EXAMPLES = ["What calm hero backgrounds does the library have? "
   + "Show me three before you pick one.", "Export the orb effect as "
   + "React in our brand colours #101820, #2d6bff and #ffee2d.",
@@ -134,7 +194,9 @@ export function marketingClientSetup(c: MarketingClient,
     snippet: snippetFor(c, o.url, o), steps: stepsFor(c, o),
     ...(o.stdio ? {} : { withToken: snippetFor(c, o.url,
       { ...o, token: true }) }),
-    examples: EXAMPLES.map((x) => `Try this in ${TITLE[c]}: ${x}`) };
+    examples: EXAMPLES.map((x) => `Try this in ${TITLE[c]}: ${x}`),
+    canDo: CAN_DO, verify: VERIFY[c], tokenHelp: TOKEN_HELP,
+    troubleshooting: trouble(o) };
 }
 
 /** The guide for every client, in a fixed order. */
