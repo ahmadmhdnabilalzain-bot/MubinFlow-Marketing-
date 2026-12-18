@@ -1,0 +1,96 @@
+{
+ "effect": "saffron-silk-current-198",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "silk-current",
+  "url": "https://horizonx.so/shaders/silk-current"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22137479999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 8,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 7,
+ "oursOverall": 5.75,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.75,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "B is a full-frame flow field of blue streamlines on a flat copper",
+   "gradient. The lines are crisp and the field visibly advects between",
+   "stills, but there is no focal point or hierarchy, the palette is two",
+   "flat values, and this is a common curl-noise streamline look."
+  ],
+  "rival": [
+   "A warm copper-to-black radial field meets a saturated blue ribbon",
+   "against a cool grey ground, a strong complementary pairing with real",
+   "depth, and the S-curve silhouette leaves deliberate negative space.",
+   "The fibre texture is rich but the soft blurred band across it looks",
+   "muddy, and across the stills the piece barely moves: only slight drift",
+   "in the strands."
+  ],
+  "verdict": [
+   "A is stronger because its composition, depth and colour contrast make",
+   "a deliberate image, while B is a competent but generic flow-field",
+   "texture whose clearer motion does not make up for the missing",
+   "structure."
+  ]
+ },
+ "at": "2026-12-18T01:33:30.154Z",
+ "url": "https://horizonx.so/shaders/silk-current",
+ "look": "saffron-silk-current-198"
+}

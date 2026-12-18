@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.2250182
+```json
+{"A": {"colour": 7, "layout": 6, "imagery": 6, "motion": 7, "originality": 6, "reason": "The near-black field with warm amber and lilac light leaks reads cinematic and restrained. Over the stills the light grows organically into a large swelling bloom that changes shape, which feels like real optics. The capture is soft, with some compression grain, and the composition is mostly empty dark space."}, "B": {"colour": 6, "layout": 5, "imagery": 5, "motion": 4, "originality": 3, "reason": "This is a pleasant sunset palette of navy into peach, but it is a single radial-gradient orb with faint concentric banding. The only motion is the orb sliding downward, a generic glow that many sites use."}, "verdict": "A is better: its light evolves and changes shape with an optical, filmic quality, while B is a stock gradient orb that only slides down the frame."}
+```

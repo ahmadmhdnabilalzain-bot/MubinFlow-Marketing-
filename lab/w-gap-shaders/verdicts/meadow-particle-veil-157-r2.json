@@ -1,0 +1,99 @@
+{
+ "effect": "meadow-particle-veil-157",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "particle-veil",
+  "url": "https://horizonx.so/shaders/particle-veil"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1887012,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 7,
+ "oursOverall": 4.75,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.75,
+   "floor": 7.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "This is a full-bleed diagonal line-and-dot grid in navy and pale blue,",
+   "lightly warped by a wave. It is cleanly rendered but has no focal",
+   "point or hierarchy, and the depth is shallow. The motion is a gentle",
+   "undulation, and the effect is a common generic tech backdrop."
+  ],
+  "rival": [
+   "The white particle ribbon sits on near-black inside a thin, many-lined",
+   "doorway frame. The form breaks out of the frame, which gives the piece",
+   "a clear focal point and depth through point density and soft falloff.",
+   "The palette is safe monochrome, and across the stills the morph is",
+   "smooth but only slight."
+  ],
+  "verdict": [
+   "A is better: it has a composed subject, real depth and a distinctive",
+   "frame-and-form idea, while B is a competent but anonymous animated",
+   "texture."
+  ]
+ },
+ "at": "2026-12-18T01:31:10.773Z",
+ "url": "https://horizonx.so/shaders/particle-veil",
+ "look": "meadow-particle-veil-157"
+}

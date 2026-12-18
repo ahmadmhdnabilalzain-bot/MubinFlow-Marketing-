@@ -1,0 +1,88 @@
+{
+ "effect": "copper-comets-048",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "comet-streaks",
+  "url": "https://horizonx.so/shaders/comet-streaks"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2243908,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 4,
+ "oursOverall": 5.5,
+ "falls": [
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.5,
+   "floor": 6.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The navy-to-ice-blue gradient on near-black is pleasant, and the",
+   "stills show the streaks clearly moving. But the hard white blocks with",
+   "square ends look flat and slightly aliased, and the evenly spread",
+   "streaks crowd the frame without a focal point."
+  ],
+  "rival": [
+   "The monochrome streaks have rounded heads, a soft glow and blurred",
+   "lines in the background, which give real depth, and the clustering",
+   "leaves good negative space. All three stills look identical, though,",
+   "so no motion can be seen."
+  ],
+  "verdict": [
+   "A is the better-finished frame and B is the only one that visibly",
+   "moves; on craft A wins narrowly, but neither goes past the common",
+   "light-streak effect."
+  ]
+ },
+ "at": "2026-12-18T01:26:12.842Z",
+ "url": "https://horizonx.so/shaders/comet-streaks",
+ "look": "copper-comets-048"
+}

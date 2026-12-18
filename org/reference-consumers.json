@@ -373,6 +373,17 @@
    "before": [
     "claudeAsk"
    ]
+  },
+  {
+   "path": "tools/shaders-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
   }
  ],
  "exempt": [

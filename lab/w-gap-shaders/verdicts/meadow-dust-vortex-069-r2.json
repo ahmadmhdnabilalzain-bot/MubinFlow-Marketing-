@@ -1,0 +1,98 @@
+{
+ "effect": "meadow-dust-vortex-069",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "dust-vortex",
+  "url": "https://horizonx.so/shaders/dust-vortex"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2206348,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 8,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 7,
+ "oursOverall": 3.75,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.75,
+   "floor": 7.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A dim, flat field of warm specks around a soft black void. It is",
+   "centred and static, with grainy, low-contrast noise, so the depth is",
+   "weak and the image reads muddy. Across the three stills only the noise",
+   "shifts; there is no visible flow, so the motion has no clear purpose."
+  ],
+  "rival": [
+   "A monochrome particle vortex with a strong diagonal sweep and an",
+   "off-centre void. The bright band falls off into darkness with real",
+   "depth and fine particle detail. The swirl lands as a single gesture,",
+   "though it barely moves across the three stills."
+  ],
+  "verdict": [
+   "B is clearly better: its asymmetric composition, lit particle stream",
+   "and sense of 3D space feel deliberate and premium, while A reads as",
+   "flat noise around a centred hole."
+  ]
+ },
+ "at": "2026-12-18T01:26:47.964Z",
+ "url": "https://horizonx.so/shaders/dust-vortex",
+ "look": "meadow-dust-vortex-069"
+}

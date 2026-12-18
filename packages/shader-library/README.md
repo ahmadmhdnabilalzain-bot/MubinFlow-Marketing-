@@ -60,3 +60,33 @@ Software WebGL is far slower than a GPU, so frame times measured in the
 live run say little about a phone or laptop. The frame budget is a guard,
 not a promise. Colour overrides should keep the order dark to light; the
 ramp runs through the five stops in order.
+
+## Looks and the editor (shader editor unit)
+
+251 looks, one for every HorizonX shader row of the catalogue unit
+`shader-editor` (53 URLs sit in two parts of the catalogue, so 304 rows
+and 251 looks). A look is a technique (GLSL plus the words of its
+sliders, ours) with a palette (ours) and the numbers of each slider
+taken from its row: the same ranges, steps and defaults, so the same
+kind of controls. 47 techniques: 14 gradient techniques that share ten
+sliders, and 33 single pieces with their own.
+
+- `src/looks/looks.json`: the looks (generated: `pnpm looks`; the test
+  `pnpm looks:check` fails when it is stale).
+- `src/looks/techniques.ts`: the techniques (`engine-a` to `engine-f`).
+- `marketingLookSchema`, `marketingLookNormalise`: controls in the
+  editor's shape (colour, range, choice), grouped Colours / Look /
+  Motion; ranges clamp, unknown keys and wrong types throw.
+- `marketingLookExport(row, settings, "html" | "react" | "svelte")`: a
+  self-contained component with the shader and the baked numbers; still
+  first, reduced motion and low power show one frame, hidden tab pauses.
+- `marketingLookPrompt`: the look and its settings in words.
+- `pnpm editor out.html`: the editor page (list, picture, controls,
+  Copy prompt, HTML / React / Svelte export).
+- `pnpm video <lookId> out.mp4 --size 720 --fps 30 --seconds 5`: the
+  MP4 export, every frame from the real renderer, encoded by ffmpeg.
+  Sizes 480 / 720 / 1080 / 1440 / 2160, 12 to 60 fps, 5 / 10 / 15 s.
+- A loop is 8 s at speed 1 and closes with no seam (a test checks it).
+
+The beat check against the held captures is `tools/shaders-beat.mjs`;
+what it found is in `lab/w-gap-shaders/`.

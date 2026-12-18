@@ -1,0 +1,95 @@
+{
+ "effect": "glacier-melting-grains-128",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "melting-grains",
+  "url": "https://horizonx.so/shaders/melting-grains"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2217348,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 6,
+ "oursOverall": 4,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "motion",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 6.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A blown-out white core on near-black with cream pixel squares reads as",
+   "a generic glow-plus-dither; the hard square pixels against a soft",
+   "radial bloom clash, and the centre clips to flat white with no depth.",
+   "Motion is just the blob stretching into an oval as the squares",
+   "shuffle, so it says little."
+  ],
+  "rival": [
+   "Warm amber droplets on charcoal make a more considered palette, and",
+   "the bead texture has real lit relief and fine detail, though the dark",
+   "field is muddy and the soft-blurred mask edges look smeared. The spot",
+   "grows into an S-shaped band, which suggests a cursor trail, but the",
+   "last two stills are almost the same, so the motion is hard to judge."
+  ],
+  "verdict": [
+   "B is better: its tactile bead texture and warm-on-charcoal palette",
+   "have more craft and character than A's clipped white bloom and generic",
+   "pixel scatter, though neither reaches the 7 a good piece earns."
+  ]
+ },
+ "at": "2026-12-18T01:30:14.568Z",
+ "url": "https://horizonx.so/shaders/melting-grains",
+ "look": "glacier-melting-grains-128"
+}
