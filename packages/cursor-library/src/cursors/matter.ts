@@ -1,7 +1,7 @@
 // Cursors with weight: the rope, the spring chain, the chrome drop and
 // the cloth. The physics lives in ../sim and is tested without a
 // browser.
-import { dot, glow, line, type G } from "../draw";
+import { dot, glow, line, smooth, type G } from "../draw";
 import { marketingChain, marketingChainStep, type MarketingChain }
   from "../sim/chain";
 import { clothRestore, marketingCloth, marketingClothStep, type
@@ -51,13 +51,20 @@ export const ROPE: MarketingCursorDef = { id: "rope", name: "Rope",
       },
       draw(g) {
         const w = num(m.s, "thick") * num(m.s, "size");
-        curve(g, c, w + 2, rgba("#10151c", 0.5));
+        g.save(); g.shadowColor = rgba(String(m.s["colour1"]), 0.55);
+        g.shadowBlur = 9 * g.getTransform().a;
+        curve(g, c, w + 1.5, rgba("#10151c", 0.7));
+        g.restore();
         curve(g, c, w, String(m.s["colour0"]));
         curve(g, c, Math.max(1, w * 0.35), String(m.s["colour1"]));
-        if (m.s["weight"]) { const i = n - 1;
-          dot(g, c.x[i]!, c.y[i]!, w * 2.2, String(m.s["colour0"]));
-          dot(g, c.x[i]! - w * 0.6, c.y[i]! - w * 0.6, w * 0.7,
-            rgba("#ffffff", 0.7)); }
+        if (m.s["weight"]) { const i = n - 1, r = w * 2.4;
+          const k = g.createRadialGradient(c.x[i]! - r * 0.35,
+            c.y[i]! - r * 0.35, r * 0.1, c.x[i]!, c.y[i]!, r);
+          k.addColorStop(0, "#ffffff");
+          k.addColorStop(0.5, String(m.s["colour1"]));
+          k.addColorStop(1, "#3a2f6b");
+          g.fillStyle = k; g.beginPath(); g.arc(c.x[i]!, c.y[i]!, r, 0,
+            TAU); g.fill(); }
       },
     };
   } };
@@ -158,19 +165,49 @@ export const SQUISH: MarketingCursorDef = { id: "squish",
     };
   } };
 
-function drawCloth(g: G, c: MarketingCloth, col: string, hot: string,
-  dots: boolean): void {
-  g.lineWidth = 1; g.beginPath();
-  for (let q = 0; q < c.x.length; q++) {
-    if (c.link[q * 2] && q % c.cols < c.cols - 1) {
-      g.moveTo(c.x[q]!, c.y[q]!); g.lineTo(c.x[q + 1]!, c.y[q + 1]!); }
-    if (c.link[q * 2 + 1] && q + c.cols < c.x.length) {
-      g.moveTo(c.x[q]!, c.y[q]!); g.lineTo(c.x[q + c.cols]!,
-        c.y[q + c.cols]!); }
+/** One row or column as a smooth curve, split where a link is torn;
+ * each short stretch takes the strain of the link under it. */
+function sheet(g: G, c: MarketingCloth, idx: number[], next: number,
+  rest: number, calm: string, hot: string): void {
+  let run: number[] = [];
+  const flush = () => {
+    if (run.length > 1) {
+      const pts = smooth(run.map((q) => ({ x: c.x[q]!, y: c.y[q]! })), 4);
+      for (let k = 1; k < pts.length; k++) {
+        const q = run[Math.min(run.length - 2, Math.floor((k - 1) / 4))]!;
+        const q2 = run[Math.min(run.length - 1, Math.floor((k - 1) / 4)
+          + 1)]!;
+        const d = Math.hypot(c.x[q]! - c.x[q2]!, c.y[q]! - c.y[q2]!) / rest;
+        const s = clamp((d - 1) * 2.2, 0, 1);
+        g.strokeStyle = mix(calm, hot, s);
+        g.globalAlpha = 0.45 + s * 0.5;
+        g.beginPath(); g.moveTo(pts[k - 1]!.x, pts[k - 1]!.y);
+        g.lineTo(pts[k]!.x, pts[k]!.y); g.stroke();
+      }
+    }
+    run = [];
+  };
+  for (let n = 0; n < idx.length; n++) {
+    const q = idx[n]!;
+    if (!run.length) run.push(q);
+    if (n === idx.length - 1) { flush(); break; }
+    if (c.link[q * 2 + next]) run.push(idx[n + 1]!); else flush();
   }
-  g.strokeStyle = col; g.stroke();
+}
+
+function drawCloth(g: G, c: MarketingCloth, calm: string, hot: string,
+  dots: boolean): void {
+  g.lineWidth = 1.2; g.lineCap = "round";
+  const rowGap = c.hy[c.cols]! - c.hy[0]!, rows = c.x.length / c.cols;
+  for (let j = 0; j < rows; j++)
+    sheet(g, c, Array.from({ length: c.cols }, (_, i) => j * c.cols + i), 0,
+      c.gap, calm, hot);
+  for (let i = 0; i < c.cols; i++)
+    sheet(g, c, Array.from({ length: rows }, (_, j) => j * c.cols + i), 1,
+      rowGap, calm, hot);
+  g.globalAlpha = 1;
   if (dots) for (let q = c.cols; q < c.x.length; q += 1)
-    dot(g, c.x[q]!, c.y[q]!, 1.4, rgba(hot, 0.7));
+    dot(g, c.x[q]!, c.y[q]!, 1.2, rgba(hot, 0.5));
 }
 
 export const CLOTH: MarketingCursorDef = { id: "cloth", name: "Cloth",
@@ -183,7 +220,7 @@ export const CLOTH: MarketingCursorDef = { id: "cloth", name: "Cloth",
     { key: "radius", label: "Push radius", min: 20, max: 160, step: 5,
       default: 70 },
     { key: "push", label: "Push", min: 0.2, max: 3, step: 0.1,
-      default: 1.2 }],
+      default: 0.7 }],
   switches: [{ key: "tear", label: "Tear", default: false }],
   create: (m) => {
     const cols = Math.round(num(m.s, "density"));
@@ -202,8 +239,8 @@ export const CLOTH: MarketingCursorDef = { id: "cloth", name: "Cloth",
           push: num(m.s, "push"), tear: m.s["tear"] === true, dt: f.dt });
       },
       draw(g) {
-        drawCloth(g, c, rgba(String(m.s["colour0"]), 0.55),
-          String(m.s["colour1"]), true);
+        drawCloth(g, c, String(m.s["colour0"]), String(m.s["colour1"]),
+          true);
       },
     };
   } };

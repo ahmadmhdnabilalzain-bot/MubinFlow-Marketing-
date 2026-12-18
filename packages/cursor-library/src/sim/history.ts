@@ -20,14 +20,15 @@ export class MarketingHistory {
  * front and the oldest drops off the end. A head that stands still
  * fills the trail with its own spot, so the tail folds into it. */
 export function trailPush(pts: { x: number; y: number }[],
-  c: { acc: number; hx: number; hy: number }, dt: number): void {
+  c: { acc: number; hx: number; hy: number }, dt: number,
+  step = 1 / 60): void {
   c.acc += dt;
-  for (let n = 0; c.acc >= 1 / 60 && n < 8; n++) {
-    c.acc -= 1 / 60;
+  for (let n = 0; c.acc >= step && n < 8; n++) {
+    c.acc -= step;
     for (let i = pts.length - 1; i > 0; i--) {
       pts[i]!.x = pts[i - 1]!.x; pts[i]!.y = pts[i - 1]!.y;
     }
     pts[0]!.x = c.hx; pts[0]!.y = c.hy;
   }
-  if (c.acc > 1 / 60) c.acc = 0;
+  if (c.acc > step) c.acc = 0;
 }

@@ -134,3 +134,14 @@ describe("React", () => {
     expect(html).toContain("position:relative");
   });
 });
+
+describe("catalogue.json", () => {
+  it("is the file the generator writes (run `catalogue` after a change)",
+    async () => {
+      const { readFileSync } = await import("node:fs");
+      const file = JSON.parse(readFileSync(new URL("../catalogue.json",
+        import.meta.url), "utf8"));
+      expect(file.items).toEqual(marketingCursorCatalogue());
+      expect(file.count).toBe(MARKETING_CURSORS.length);
+    });
+});

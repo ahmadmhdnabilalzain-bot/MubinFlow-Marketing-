@@ -1,0 +1,287 @@
+{
+ "ledger": [
+  "4oa",
+  "4na",
+  "4nd"
+ ],
+ "note": [
+  "The cursor beat check (tools/cursors-beat.mjs): one of our cursors",
+  "against the HorizonX cursor of the same name, both driven by the same",
+  "pointer route in a real browser (tools/lib/cursor-shoot.mjs). At",
+  "least one pair per family of the library. `content` is the page",
+  "furniture our stage needs; `settings` are our own settings for the",
+  "picture. No code, art or text of theirs is used; their pictures stay",
+  "out of git and are held by hash (lab/w-gap-cursors/rivals.sha256)."
+ ],
+ "pairs": [
+  {
+   "cursor": "aero-arrow",
+   "family": "pointer art",
+   "settings": {
+    "size": 5.5
+   },
+   "route": [
+    [
+     0.5,
+     0.52
+    ],
+    [
+     0.53,
+     0.5
+    ],
+    [
+     0.5,
+     0.48
+    ],
+    [
+     0.52,
+     0.52
+    ]
+   ]
+  },
+  {
+   "cursor": "y2k-arrow",
+   "family": "pointer art",
+   "settings": {
+    "size": 5.5
+   },
+   "route": [
+    [
+     0.5,
+     0.52
+    ],
+    [
+     0.53,
+     0.5
+    ],
+    [
+     0.5,
+     0.48
+    ],
+    [
+     0.52,
+     0.52
+    ]
+   ]
+  },
+  {
+   "cursor": "silky",
+   "family": "ribbon trail"
+  },
+  {
+   "cursor": "swirl",
+   "family": "ribbon trail"
+  },
+  {
+   "cursor": "ghost",
+   "family": "ghost trail"
+  },
+  {
+   "cursor": "stardust",
+   "family": "particle trail"
+  },
+  {
+   "cursor": "pixel-trail",
+   "family": "grid trail"
+  },
+  {
+   "cursor": "dot-trail",
+   "family": "measured trail"
+  },
+  {
+   "cursor": "text-flag",
+   "family": "text tape"
+  },
+  {
+   "cursor": "click-burst",
+   "family": "click burst"
+  },
+  {
+   "cursor": "shockwave",
+   "family": "click effect"
+  },
+  {
+   "cursor": "flashlight",
+   "family": "lens",
+   "content": [
+    "<div style=\"position:absolute;left:40px;right:40px;top:200px;fon",
+    "t:700 44px/1.1 system-ui;color:#f4f6f8\">There is more in the dar",
+    "k.</div><div style=\"position:absolute;left:40px;right:40px;top:3",
+    "80px;font:500 16px/1.5 system-ui;color:#9aa3b2\">Move the light a",
+    "cross the page to find the plan, the budget and the next three p",
+    "osts.</div>"
+   ]
+  },
+  {
+   "cursor": "particle-web",
+   "family": "particle web"
+  },
+  {
+   "cursor": "rope",
+   "family": "chain physics"
+  },
+  {
+   "cursor": "spring-chain",
+   "family": "chain physics"
+  },
+  {
+   "cursor": "squish",
+   "family": "drop physics"
+  },
+  {
+   "cursor": "cloth",
+   "family": "cloth"
+  },
+  {
+   "cursor": "fluid-smoke",
+   "family": "fluid"
+  },
+  {
+   "cursor": "ink-fluid",
+   "family": "fluid"
+  },
+  {
+   "cursor": "ascii-field",
+   "family": "character field"
+  },
+  {
+   "cursor": "magnet-lines",
+   "family": "needle field"
+  },
+  {
+   "cursor": "dot-grid-warp",
+   "family": "dot grid lens"
+  },
+  {
+   "cursor": "crosshair",
+   "family": "measure"
+  },
+  {
+   "cursor": "dot-ring",
+   "family": "measure",
+   "content": [
+    "<button data-cursor style=\"position:absolute;left:190px;top:340p",
+    "x;padding:14px 28px;border:1px solid rgba(255,255,255,.28);borde",
+    "r-radius:10px;background:rgba(255,255,255,.04);color:#f4f6f8;fon",
+    "t:600 15px system-ui\">Hover me</button>"
+   ]
+  },
+  {
+   "cursor": "figma",
+   "family": "presence"
+  },
+  {
+   "cursor": "magnetic",
+   "family": "page elements",
+   "content": [
+    "<button data-magnetic style=\"position:absolute;left:70px;top:250",
+    "px;padding:14px 26px;border:0;border-radius:12px;background:#f7c",
+    "948;color:#10151c;font:700 15px system-ui\">Start</button><button",
+    " data-magnetic style=\"position:absolute;left:300px;top:330px;pad",
+    "ding:14px 26px;border:0;border-radius:12px;background:#ff6b4a;co",
+    "lor:#10151c;font:700 15px system-ui\">Learn more</button><button ",
+    "data-magnetic style=\"position:absolute;left:130px;top:470px;padd",
+    "ing:14px 26px;border:0;border-radius:12px;background:#7d8cff;col",
+    "or:#10151c;font:700 15px system-ui\">Book a call</button>"
+   ]
+  },
+  {
+   "cursor": "liquid-glass",
+   "family": "glass lens",
+   "content": [
+    "<div style=\"position:absolute;inset:60px 30px;display:grid;grid-",
+    "template-columns:1fr 1fr;gap:16px\"><div style=\"border-radius:14p",
+    "x;padding:18px;background:#f7c948;font:700 22px system-ui;color:",
+    "#10151c\">Launch plan</div><div style=\"border-radius:14px;padding",
+    ":18px;background:#7d8cff;font:700 22px system-ui;color:#10151c\">",
+    "Ad budget</div><div style=\"border-radius:14px;padding:18px;backg",
+    "round:#ff6b4a;font:700 22px system-ui;color:#10151c\">Reels</div>",
+    "<div style=\"border-radius:14px;padding:18px;background:#4fd1a5;f",
+    "ont:700 22px system-ui;color:#10151c\">Reports</div><div style=\"b",
+    "order-radius:14px;padding:18px;background:#b9a6ff;font:700 22px ",
+    "system-ui;color:#10151c\">Brand kit</div><div style=\"border-radiu",
+    "s:14px;padding:18px;background:#f4f6f8;font:700 22px system-ui;c",
+    "olor:#10151c\">Calendar</div></div>"
+   ]
+  },
+  {
+   "cursor": "liquid-glass-trail",
+   "family": "glass lens",
+   "content": [
+    "<div style=\"position:absolute;inset:60px 30px;display:grid;grid-",
+    "template-columns:1fr 1fr;gap:16px\"><div style=\"border-radius:14p",
+    "x;padding:18px;background:#f7c948;font:700 22px system-ui;color:",
+    "#10151c\">Launch plan</div><div style=\"border-radius:14px;padding",
+    ":18px;background:#7d8cff;font:700 22px system-ui;color:#10151c\">",
+    "Ad budget</div><div style=\"border-radius:14px;padding:18px;backg",
+    "round:#ff6b4a;font:700 22px system-ui;color:#10151c\">Reels</div>",
+    "<div style=\"border-radius:14px;padding:18px;background:#4fd1a5;f",
+    "ont:700 22px system-ui;color:#10151c\">Reports</div><div style=\"b",
+    "order-radius:14px;padding:18px;background:#b9a6ff;font:700 22px ",
+    "system-ui;color:#10151c\">Brand kit</div><div style=\"border-radiu",
+    "s:14px;padding:18px;background:#f4f6f8;font:700 22px system-ui;c",
+    "olor:#10151c\">Calendar</div></div>"
+   ]
+  },
+  {
+   "cursor": "variable-type",
+   "family": "page elements",
+   "content": [
+    "<h1 data-cursor-type style=\"position:absolute;left:36px;top:250p",
+    "x;margin:0;font:400 64px/1.05 system-ui;color:#f4f6f8\">Soft wave",
+    "s of weight</h1>"
+   ]
+  },
+  {
+   "cursor": "butterfly",
+   "family": "creature"
+  },
+  {
+   "cursor": "eyes",
+   "family": "creature"
+  }
+ ],
+ "families": {
+  "aero-arrow": "aero-arrow",
+  "ascii-field": "ascii-field",
+  "bit-arrow": "aero-arrow",
+  "bit-heart": "aero-arrow",
+  "bit-pencil": "aero-arrow",
+  "butterfly": "butterfly",
+  "click-burst": "click-burst",
+  "cloth": "cloth",
+  "crosshair": "crosshair",
+  "custom-pointer": "aero-arrow",
+  "dot-grid-warp": "dot-grid-warp",
+  "dot-ring": "dot-ring",
+  "dot-trail": "dot-trail",
+  "eyes": "eyes",
+  "figma": "figma",
+  "flashlight": "flashlight",
+  "fluid-smoke": "fluid-smoke",
+  "ghost": "ghost",
+  "ink-fluid": "ink-fluid",
+  "kitty": "aero-arrow",
+  "liquid-glass": "liquid-glass",
+  "liquid-glass-trail": "liquid-glass-trail",
+  "magnet-lines": "magnet-lines",
+  "magnetic": "magnetic",
+  "particle-web": "particle-web",
+  "peepers": "aero-arrow",
+  "pixel-trail": "pixel-trail",
+  "rope": "rope",
+  "shockwave": "shockwave",
+  "silky": "silky",
+  "spring-chain": "spring-chain",
+  "squish": "squish",
+  "stardust": "stardust",
+  "swirl": "swirl",
+  "text-flag": "text-flag",
+  "variable-type": "variable-type",
+  "y2k-arrow": "y2k-arrow",
+  "y2k-bunny": "aero-arrow",
+  "y2k-cherry": "aero-arrow",
+  "y2k-heart-arrow": "aero-arrow",
+  "y2k-star": "aero-arrow"
+ }
+}

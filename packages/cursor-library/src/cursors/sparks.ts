@@ -1,19 +1,19 @@
 // Particle trails: stardust, the pixel trail and the dotted measure.
 import { dot, glow, line, star4, tag } from "../draw";
 import { marketingRandom, num, rgba, mix, TAU } from "../math";
-import { COOL, GREEN, ON_DARK } from "../colours";
+import { CORAL, GREEN, LILAC, ON_DARK, PAPER } from "../colours";
 import type { MarketingCursorDef } from "../types";
 
 type Spark = { x: number; y: number; vx: number; vy: number; age: number;
   life: number; rot: number; r: number; star: boolean; hue: number };
 
 export const STARDUST: MarketingCursorDef = { id: "stardust",
-  name: "Stardust", kind: "trail", colours: COOL,
+  name: "Stardust", kind: "trail", colours: [PAPER, CORAL, LILAC],
   about: "Four-point sparkles scattered behind every movement in two "
     + "colours with cream dust; press to make a burst.",
   extras: [
-    { key: "amount", label: "Amount", min: 1, max: 8, step: 1, default: 3 },
-    { key: "grain", label: "Size", min: 3, max: 24, step: 1, default: 12 },
+    { key: "amount", label: "Amount", min: 1, max: 8, step: 1, default: 4 },
+    { key: "grain", label: "Size", min: 3, max: 24, step: 1, default: 11 },
     { key: "gravity", label: "Gravity", min: -0.2, max: 0.4, step: 0.01,
       default: 0.06 },
     { key: "life", label: "Life", min: 0.3, max: 2.5, step: 0.1,
@@ -33,7 +33,7 @@ export const STARDUST: MarketingCursorDef = { id: "stardust",
       step(f) {
         if (f.inside) {
           if (started) owed += Math.hypot(f.x - lx, f.y - ly)
-            * num(m.s, "amount") / 40;
+            * num(m.s, "amount") / 14;
           lx = f.x; ly = f.y; started = true;
           for (; owed >= 1; owed -= 1)
             emit(f.x + (rand() - 0.5) * 8, f.y + (rand() - 0.5) * 8,
@@ -59,9 +59,10 @@ export const STARDUST: MarketingCursorDef = { id: "stardust",
             rgba("#fff3d6", 0.8 * k)); continue; }
           const c = p.hue < 0.5 ? String(m.s["colour1"])
             : String(m.s["colour2"]);
-          glow(g, p.x, p.y, p.r * 1.6 * k, c, 0.3 * k);
-          star4(g, p.x, p.y, p.r * (0.4 + 0.6 * k), p.rot);
-          g.fillStyle = rgba(c, 0.95 * k); g.fill();
+          star4(g, p.x, p.y, p.r * (0.5 + 0.7 * k), p.rot, 0.3);
+          g.fillStyle = rgba(c, Math.min(1, 1.3 * k)); g.fill();
+          g.lineWidth = 0.8; g.strokeStyle = rgba("#ffffff", 0.5 * k);
+          g.stroke();
         }
       },
     };

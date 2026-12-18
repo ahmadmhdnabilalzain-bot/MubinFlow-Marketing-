@@ -1,0 +1,55 @@
+// The catalogue rows of the cursor-library unit (LEDGER 4oa): a row
+// moves from gap to ours only with a winning verdict of its family's
+// pair, named in the row; otherwise it stays a gap that says where it
+// stands. Pure functions; tools/cursors-rows.mjs writes the files.
+import { flat } from './horizonx-catalogue.mjs';
+
+export const UNIT = 'cursor-library';
+export const VERDICT_FILE = 'org/cursor-verdicts.json';
+const PKG = 'packages/cursor-library';
+
+/** The cursor a row is about: the last piece of its address. */
+export const slugOf = (row) => flat(row.url).split('/').pop();
+
+/** The latest verdict of a pair's cursor (highest round), or null. */
+export function latest(verdicts, cursor) {
+  const mine = verdicts.verdicts.filter((v) => v.effect === cursor);
+  return mine.sort((a, b) => b.round - a.round)[0] ?? null;
+}
+
+/** Words wrapped into lines of at most `n` characters. */
+export function wrap(s, n = 70) {
+  const out = [];
+  let line = '';
+  for (const w of s.split(' ')) {
+    if (line && line.length + 1 + w.length > n) { out.push(line); line = w; }
+    else line = line ? `${line} ${w}` : w;
+  }
+  return line ? [...out, line] : out;
+}
+
+const score = (v) => `ours ${v.oursOverall} (originality `
+  + `${v.oursOriginality}) against ${v.rivalOriginality} originality`;
+
+/** The row after the verdict: ours with its verdict named, or a gap
+ * that records the scores and the next change. `files` are the cursor's
+ * own files. Returns a new row. */
+export function settle(row, { rep, verdict, files, next }) {
+  const r = structuredClone(row);
+  if (verdict?.outcome === 'win') {
+    delete r.gap;
+    r.ours = files;
+    r.verdict = { file: VERDICT_FILE, effect: rep, round: verdict.round };
+    return r;
+  }
+  delete r.ours; delete r.verdict;
+  const state = verdict
+    ? `Built in ${PKG}; judged against HorizonX ${rep}, round `
+      + `${verdict.round}: lost, ${score(verdict)}; falls: `
+      + `${verdict.falls.map((f) => `${f.criterion} ${f.ours}<${f.floor}`)
+        .join(', ') || 'none'}. Next: ${next}`
+    : `Built in ${PKG}; not yet judged against HorizonX ${rep}. `
+      + `Next: ${next}`;
+  r.gap = { reason: wrap(state), unit: UNIT };
+  return r;
+}

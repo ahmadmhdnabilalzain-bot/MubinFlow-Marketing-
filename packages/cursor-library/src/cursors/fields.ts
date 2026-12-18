@@ -3,11 +3,11 @@
 import { MarketingFluid } from "../sim/fluid";
 import { dot, line, tag } from "../draw";
 import { clamp, damp, mix, num, rgb, rgba, TAU } from "../math";
-import { COOL, GREEN, ON_DARK, SMOKE, WARM } from "../colours";
+import { ASCII, COOL, ON_DARK, SMOKE, WARM } from "../colours";
 import type { MarketingCursorDef, MarketingCursorMake,
   MarketingFrame } from "../types";
 
-const N = 64;
+const N = 80;
 
 /** Pushes the pointer's motion into the fluid as force and dye. */
 function stir(fl: MarketingFluid, f: MarketingFrame, px: { x: number;
@@ -41,6 +41,7 @@ function paint(g: CanvasRenderingContext2D, fl: MarketingFluid,
 
 function fluidCursor(def: Omit<MarketingCursorDef, "create">,
   o: { lift: (s: MarketingCursorMake["s"]) => number;
+    curl: (s: MarketingCursorMake["s"]) => number;
     fade: (s: MarketingCursorMake["s"]) => number; visc: number;
     gain: number; dye: number; hue: (t: number) => number;
     colour: (s: MarketingCursorMake["s"]) => (d: number,
@@ -55,7 +56,8 @@ function fluidCursor(def: Omit<MarketingCursorDef, "create">,
       step(f) {
         stir(fl, f, px, o.r(m.s), o.dye * num(m.s, "density") / 6, o.hue(f.t),
           o.gain);
-        fl.step(f.dt, { lift: o.lift(m.s), fade: o.fade(m.s),
+        fl.step(f.dt, { lift: o.lift(m.s), curl: o.curl(m.s),
+          fade: o.fade(m.s),
           damp: 0.35, visc: o.visc });
       },
       draw(g, f) { paint(g, fl, img, cv, f.w, f.h, col); },
@@ -73,18 +75,21 @@ export const FLUID_SMOKE = fluidCursor({ id: "fluid-smoke", name: "Smoke",
       default: 6 },
     { key: "plume", label: "Plume size", min: 6, max: 60, step: 1,
       default: 22 },
-    { key: "rise", label: "Rise", min: 0, max: 1, step: 0.05, default: 0.2 },
+    { key: "rise", label: "Rise", min: 0, max: 1, step: 0.05, default: 0.12 },
     { key: "curl", label: "Curl", min: 0, max: 1, step: 0.05, default: 0.6 },
     { key: "linger", label: "Linger", min: 0.5, max: 8, step: 0.1,
       default: 4 }] }, {
-  lift: (s) => num(s, "rise") * 90, visc: 0.0004 * 0 + 0.00002, gain: 1.2,
-  fade: (s) => Math.pow(0.02, 1 / num(s, "linger")), dye: 2.4,
+  lift: (s) => num(s, "rise") * 90, curl: (s) => num(s, "curl") * 14,
+  visc: 0.00002, gain: 2.2,
+  fade: (s) => Math.pow(0.02, 1 / num(s, "linger")), dye: 3,
   r: (s) => num(s, "plume") / 640, hue: (t) => 0.5 + Math.sin(t) * 0.5,
   colour: (s) => { const a = rgb(String(s["colour0"]));
-    const b = rgb(String(s["colour2"]));
-    return (d, h) => { const k = clamp(d, 0, 1);
-      return [a[0] + (b[0] - a[0]) * h, a[1] + (b[1] - a[1]) * h,
-        a[2] + (b[2] - a[2]) * h, 215 * k * k * (3 - 2 * k)]; }; } });
+    const b = rgb(String(s["colour2"])), w = rgb(String(s["colour1"]));
+    return (d, h) => { const k = clamp(d, 0, 1), t = clamp(d * 1.3, 0, 1);
+      const u = 0.38 * h * k, al = 232 * clamp((d - 0.015) / 0.5, 0, 1);
+      return [0, 1, 2].map((i) => (b[i]! + (a[i]! - b[i]!) * t)
+        * (1 - u) + w[i]! * u).concat(al) as [number, number, number,
+        number]; }; } });
 
 export const INK_FLUID = fluidCursor({ id: "ink-fluid", name: "Ink fluid",
   kind: "physics", colours: COOL,
@@ -98,7 +103,8 @@ export const INK_FLUID = fluidCursor({ id: "ink-fluid", name: "Ink fluid",
       default: 8 },
     { key: "swirl", label: "Swirl", min: 0.2, max: 3, step: 0.1,
       default: 1.4 }] }, {
-  lift: () => 0, visc: 0.00001, gain: 2.6, dye: 2.0,
+  lift: () => 0, curl: (s) => num(s, "swirl") * 8, visc: 0.00001,
+  gain: 2.6, dye: 2.0,
   fade: (s) => Math.pow(0.05, 1 / num(s, "fade")),
   r: (s) => num(s, "radius") / 640, hue: (t) => (t * 0.12) % 1,
   colour: (s) => { const c = [rgb(String(s["colour0"])),
@@ -108,20 +114,20 @@ export const INK_FLUID = fluidCursor({ id: "ink-fluid", name: "Ink fluid",
       return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u,
         a[2] + (b[2] - a[2]) * u, 235 * Math.sqrt(k)]; }; } });
 
-const RAMP = " .:-=+*#%@";
+const RAMP = " .,:;ilt1fCG08@";
 
 export const ASCII_FIELD: MarketingCursorDef = { id: "ascii-field",
-  name: "ASCII field", kind: "field", colours: GREEN,
+  name: "ASCII field", kind: "field", colours: ASCII,
   about: "Your pointer writes heat into a monospaced character grid, "
     + "with a live coordinate readout; the cells under the pointer burn "
     + "in the signal colour, warm cells show denser characters and cool "
     + "back to blank.",
   extras: [
     { key: "cell", label: "Cell", min: 8, max: 28, step: 1, default: 14 },
-    { key: "radius", label: "Heat radius", min: 1, max: 8, step: 0.5,
-      default: 3.5 },
+    { key: "radius", label: "Heat radius", min: 1, max: 12, step: 0.5,
+      default: 6 },
     { key: "cool", label: "Cool down", min: 0.3, max: 4, step: 0.1,
-      default: 1.6 }],
+      default: 2.4 }],
   create: (m) => {
     const c = num(m.s, "cell");
     const cols = Math.ceil(m.w / c), rows = Math.ceil(m.h / c);
@@ -144,17 +150,23 @@ export const ASCII_FIELD: MarketingCursorDef = { id: "ascii-field",
           }
       },
       draw(g, f) {
-        g.font = `${c - 1}px ui-monospace,Menlo,monospace`;
+        g.font = `700 ${c - 1}px ui-monospace,Menlo,monospace`;
         g.textAlign = "center"; g.textBaseline = "middle";
         const c0 = String(m.s["colour0"]), c1 = String(m.s["colour1"]);
+        const c2 = String(m.s["colour2"]);
         for (let j = 0; j < rows; j++)
           for (let i = 0; i < cols; i++) {
             const h = heat[j * cols + i]!;
             if (h < 0.04) continue;
             const ch = RAMP[Math.min(RAMP.length - 1,
               Math.floor(h * RAMP.length))]!;
-            g.fillStyle = h > 0.7 ? c1 : rgba(mix(c0, c1, h), 0.4 + h);
-            g.fillText(ch, i * c + c / 2, j * c + c / 2);
+            const x = i * c + c / 2, y = j * c + c / 2;
+            if (h > 0.72) { g.shadowColor = c1;
+              g.shadowBlur = 8 * g.getTransform().a; }
+            g.fillStyle = h > 0.72 ? c1 : h > 0.3
+              ? rgba(c2, 0.55 + h * 0.45) : rgba(c0, 0.3 + h * 1.4);
+            g.fillText(ch, x, y);
+            g.shadowBlur = 0;
           }
         g.textAlign = "left";
         if (f.inside) tag(g, `x ${Math.round(f.x)}  y ${Math.round(f.y)}`,

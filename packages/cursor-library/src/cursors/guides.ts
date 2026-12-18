@@ -1,43 +1,76 @@
 // Guide cursors: the measuring crosshair, the viewfinder ring that
 // snaps to elements, the shared-file teammate and the text tape.
-import { dot, line, tag } from "../draw";
-import { clamp, damp, lerp, num, rgba } from "../math";
+import { dot, glow, line, MONO, tag } from "../draw";
+import { clamp, damp, lerp, num, rgba, TAU } from "../math";
 import { MarketingHistory } from "../sim/history";
 import { COOL, GREEN, ON_DARK, WARM } from "../colours";
 import type { MarketingCursorDef } from "../types";
 
+const pad4 = (n: number): string => String(Math.round(n))
+  .padStart(4, "0");
+
 export const CROSSHAIR: MarketingCursorDef = { id: "crosshair",
-  name: "Crosshair", kind: "field", colours: GREEN,
+  name: "Crosshair", kind: "field", colours: WARM,
   about: "Hairlines across the whole area with a ruler marked every 8 "
-    + "px around the pointer, a signal dot on the exact spot and a live "
-    + "x and y readout.",
+    + "px around the pointer that fades out at its ends, a signal dot on "
+    + "the exact spot and a boxed x and y readout that flips sides at "
+    + "the edge.",
   extras: [
     { key: "tick", label: "Tick spacing", min: 4, max: 24, step: 1,
       default: 8 },
     { key: "reach", label: "Ruler reach", min: 40, max: 400, step: 10,
       default: 160 },
     { key: "hair", label: "Hairline", min: 0, max: 1, step: 0.05,
-      default: 0.35 }],
-  create: (m) => ({ replaces: true, draw(g, f) {
-    if (!f.inside) return;
-    const c0 = String(m.s["colour0"]), c1 = String(m.s["colour1"]);
-    const t = num(m.s, "tick"), reach = num(m.s, "reach");
-    const x = Math.round(f.x) + 0.5, y = Math.round(f.y) + 0.5;
-    g.lineWidth = 1;
-    line(g, 0, y, f.w, y, rgba(c0, num(m.s, "hair")));
-    line(g, x, 0, x, f.h, rgba(c0, num(m.s, "hair")));
-    g.beginPath();
-    for (let d = -reach; d <= reach; d += t) {
-      const px = Math.round(f.x + d), py = Math.round(f.y + d);
-      const idx = Math.round(d / t), L = idx % 5 === 0 ? 8 : 4;
-      g.moveTo(px + 0.5, y - L); g.lineTo(px + 0.5, y + L);
-      g.moveTo(x - L, py + 0.5); g.lineTo(x + L, py + 0.5);
-    }
-    g.strokeStyle = rgba(c0, 0.7); g.stroke();
-    dot(g, f.x, f.y, 3 * num(m.s, "size"), c1);
-    tag(g, `x ${Math.round(f.x)}  y ${Math.round(f.y)}`, f.x + 14,
-      f.y + 14, "rgba(16,21,28,.88)", c1);
-  } }) };
+      default: 0.28 },
+    { key: "ease", label: "Ease", min: 4, max: 60, step: 1, default: 26 }],
+  create: (m) => {
+    let x = -1, y = -1;
+    return { replaces: true,
+      step(f) {
+        if (x < 0) { x = f.x; y = f.y; }
+        x = damp(x, f.x, num(m.s, "ease"), f.dt);
+        y = damp(y, f.y, num(m.s, "ease"), f.dt);
+      },
+      draw(g, f) {
+        if (!f.inside) return;
+        const c0 = String(m.s["colour0"]), c1 = String(m.s["colour1"]);
+        const t = num(m.s, "tick"), reach = num(m.s, "reach");
+        const px = Math.round(x) + 0.5, py = Math.round(y) + 0.5;
+        g.lineWidth = 1;
+        line(g, 0, py, f.w, py, rgba(c0, num(m.s, "hair")));
+        line(g, px, 0, px, f.h, rgba(c0, num(m.s, "hair")));
+        for (let d = -reach; d <= reach; d += t) {
+          const k = 1 - Math.abs(d) / reach, idx = Math.round(d / t);
+          const L = idx % 5 === 0 ? 8 : 4;
+          const wave = 0.7 + 0.3 * Math.sin(Math.abs(d) * 0.07 - f.t * 6);
+          const col = rgba(idx === 0 ? c1 : c0, (0.15 + 0.7 * k) * wave);
+          line(g, Math.round(x + d) + 0.5, py - L, Math.round(x + d) + 0.5,
+            py + L, col);
+          line(g, px - L, Math.round(y + d) + 0.5, px + L,
+            Math.round(y + d) + 0.5, col);
+        }
+        const ring = (f.down ? 4 : 6 + Math.sin(f.t * 4) * 1.2)
+          * num(m.s, "size");
+        g.strokeStyle = c1; g.lineWidth = 1.4; g.beginPath();
+        g.arc(x, y, ring, 0, TAU); g.stroke();
+        if (f.down) { g.fillStyle = rgba(c1, 0.25); g.fill();
+          g.strokeStyle = rgba(c1, 0.5); g.beginPath();
+          g.arc(x, y, ring + 9 + (f.held * 40) % 18, 0, TAU); g.stroke(); }
+        glow(g, x, y, 12, c1, 0.5);
+        dot(g, x, y, 2.4 * num(m.s, "size"), c1);
+        const label = `x ${pad4(f.x)}  y ${pad4(f.y)}`;
+        const flipX = x > f.w - 150, flipY = y > f.h - 40;
+        g.font = MONO;
+        const w = g.measureText(label).width + 16;
+        const bx = flipX ? x - 16 - w : x + 16, by = flipY ? y - 38 : y + 16;
+        g.fillStyle = "rgba(16,21,28,.9)"; g.beginPath();
+        g.roundRect(bx, by, w, 22, 3); g.fill();
+        g.strokeStyle = rgba(c1, 0.8); g.lineWidth = 1; g.stroke();
+        g.fillStyle = c0; g.textBaseline = "middle";
+        g.fillText(label, bx + 8, by + 11.5);
+      },
+    };
+  } };
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
 
@@ -78,6 +111,9 @@ export const DOT_RING: MarketingCursorDef = { id: "dot-ring",
           g.moveTo(x + sx * a, y); g.lineTo(x, y); g.lineTo(x, y + sy * a);
         }
         g.stroke();
+        if (pad > 0.05) { g.fillStyle = rgba(c1, 0.08 * pad);
+          g.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); }
+        glow(g, f.x, f.y, 14, c1, 0.4);
         dot(g, f.x, f.y, 3, c1);
         if (f.hover && pad > 0.2) tag(g, `${Math.round(f.hover.w)} × `
           + `${Math.round(f.hover.h)}`, b.x0, b.y1 + 6, "rgba(16,21,28,.88)",
@@ -136,10 +172,10 @@ export const TEXT_FLAG: MarketingCursorDef = { id: "text-flag",
     + "newest one lit in the signal colour; the tape stays upright and "
     + "reads left to right in either direction.",
   extras: [
-    { key: "space", label: "Letter spacing", min: 8, max: 40, step: 1,
-      default: 16 },
-    { key: "fontPx", label: "Font size", min: 8, max: 32, step: 1,
-      default: 15 },
+    { key: "space", label: "Letter spacing", min: 8, max: 60, step: 1,
+      default: 26 },
+    { key: "fontPx", label: "Font size", min: 8, max: 40, step: 1,
+      default: 20 },
     { key: "life", label: "Life", min: 0.5, max: 5, step: 0.1,
       default: 2.2 }],
   texts: [{ key: "words", label: "Words", default: "MUBINFLOW  ", max: 40 }],
@@ -174,14 +210,24 @@ export const TEXT_FLAG: MarketingCursorDef = { id: "text-flag",
         const c0 = String(m.s["colour0"]), c1 = String(m.s["colour1"]);
         for (let i = 1; i < mk.length; i++)
           line(g, mk[i - 1]!.x, mk[i - 1]!.y, mk[i]!.x, mk[i]!.y, rgba(c0,
-            0.28 * (1 - (f.t - mk[i]!.t) / life)), 1);
-        g.font = `${num(m.s, "fontPx") * num(m.s, "size")}px `
+            0.5 * (1 - (f.t - mk[i]!.t) / life)), 1.4);
+        g.font = `700 ${num(m.s, "fontPx") * num(m.s, "size")}px `
           + "ui-monospace,Menlo,monospace";
         g.textAlign = "center"; g.textBaseline = "middle";
         letters.forEach((l, i) => {
           const k = clamp(1 - (f.t - l.t) / life, 0, 1);
-          g.fillStyle = i === letters.length - 1 ? c1 : rgba(c0, k);
-          g.fillText(l.ch, l.x, l.y - 12);
+          const last = i === letters.length - 1;
+          const fs = num(m.s, "fontPx") * num(m.s, "size");
+          g.fillStyle = rgba("#10151c", 0.82 * k); g.beginPath();
+          g.roundRect(l.x - fs * 0.45, l.y - 14 - fs * 0.62, fs * 0.9,
+            fs * 1.24, 4); g.fill();
+          g.strokeStyle = rgba(last ? c1 : c0, 0.35 * k); g.lineWidth = 1;
+          g.stroke();
+          g.shadowColor = last ? c1 : "transparent";
+          g.shadowBlur = last ? 12 * g.getTransform().a : 0;
+          g.fillStyle = last ? c1 : rgba(c0, k);
+          g.fillText(l.ch, l.x, l.y - 14);
+          g.shadowBlur = 0;
         });
         g.textAlign = "left";
         void lerp;

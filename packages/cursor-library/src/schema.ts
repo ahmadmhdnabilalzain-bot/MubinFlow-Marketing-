@@ -13,7 +13,8 @@ export function marketingCursorSchemaFor(
   const controls: MarketingCursorControl[] = [
     ...d.colours.map((h, i): MarketingCursorControl => ({
       kind: "colour", key: `colour${i}`, default: h, exported: true })),
-    { kind: "range", key: "size", min: 0.5, max: 2, step: 0.05,
+    { kind: "range", key: "size", min: 0.5,
+      max: d.kind === "pointer" ? 6 : 2, step: 0.05,
       default: 1, exported: true },
     { kind: "range", key: "speed", min: 0.25, max: 2, step: 0.05,
       default: 1, exported: true },

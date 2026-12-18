@@ -67,15 +67,27 @@ export function marketingClothStep(c: MarketingCloth, o: ClothInput): void {
       c.y[q] = c.y[q]! + o.vy * s * w * o.push;
     }
     // Hung curtain: ease back to the rest column so it keeps its drape.
-    c.x[q] = c.x[q]! + (c.hx[q]! - c.x[q]!) * 0.012;
+    c.x[q] = c.x[q]! + (c.hx[q]! - c.x[q]!) * 0.03;
+    c.y[q] = c.y[q]! + (c.hy[q]! - c.y[q]!) * 0.004;
   }
   if (c.grab >= 0) { c.x[c.grab] = o.x; c.y[c.grab] = o.y; }
-  for (let it = 0; it < 4; it++) relaxLinks(c, o.tear);
+  for (let it = 0; it < 6; it++) relaxLinks(c, o.tear);
+}
+
+/** Bending links (every second point): they keep folds round. */
+function bend(c: MarketingCloth, q: number, rowGap: number): void {
+  const i = q % c.cols;
+  if (i < c.cols - 2 && c.link[q * 2] && c.link[(q + 1) * 2])
+    pull(c, q, q + 2, c.gap * 2, 0.3);
+  if (q + 2 * c.cols < c.x.length && c.link[q * 2 + 1]
+    && c.link[(q + c.cols) * 2 + 1]) pull(c, q, q + 2 * c.cols,
+    rowGap * 2, 0.3);
 }
 
 function relaxLinks(c: MarketingCloth, tear: boolean): void {
   const rowGap = c.hy[c.cols]! - c.hy[0]!;
   for (let q = 0; q < c.x.length; q++) {
+    bend(c, q, rowGap);
     const i = q % c.cols;
     if (i < c.cols - 1 && c.link[q * 2]) {
       const r = pull(c, q, q + 1, c.gap, 1);

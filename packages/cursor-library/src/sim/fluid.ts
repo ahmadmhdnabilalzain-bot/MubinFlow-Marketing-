@@ -99,12 +99,36 @@ export class MarketingFluid {
     this.bounds(b, d);
   }
 
-  /** `lift` adds an upward push in proportion to dye (smoke);
-   * `fade` and `damp` are the share kept each second. */
+  /** Vorticity confinement: pushes the flow to keep its small curls
+   * (eddies and wisps) instead of smoothing them away. */
+  private curl(eps: number, dt: number): void {
+    const n = this.n, w = this.p; // p is free here: reused for the curl
+    const { u, v } = this;
+    for (let j = 1; j <= n; j++)
+      for (let i = 1; i <= n; i++) {
+        const q = this.at(i, j);
+        w[q] = (v[q + 1]! - v[q - 1]! - (u[q + n + 2]! - u[q - n - 2]!))
+          * 0.5;
+      }
+    for (let j = 2; j < n; j++)
+      for (let i = 2; i < n; i++) {
+        const q = this.at(i, j);
+        const gx = (Math.abs(w[q + 1]!) - Math.abs(w[q - 1]!)) * 0.5;
+        const gy = (Math.abs(w[q + n + 2]!) - Math.abs(w[q - n - 2]!)) * 0.5;
+        const l = Math.hypot(gx, gy) + 1e-5;
+        u[q] = u[q]! + (gy / l) * w[q]! * eps * dt;
+        v[q] = v[q]! - (gx / l) * w[q]! * eps * dt;
+      }
+  }
+
+  /** `lift` adds an upward push in proportion to dye (smoke); `curl`
+   * keeps eddies alive; `fade` and `damp` are the share kept each
+   * second. */
   step(dt: number, o: { lift: number; fade: number; damp: number;
-    visc: number }): void {
+    visc: number; curl?: number }): void {
     const n = this.n, s = Math.min(dt, 1 / 30);
     const m = this.u.length;
+    if (o.curl) this.curl(o.curl, s);
     for (let q = 0; q < m; q++) this.v[q] = this.v[q]! - o.lift * s
       * this.d[q]!;
     this.u0.set(this.u); this.v0.set(this.v);

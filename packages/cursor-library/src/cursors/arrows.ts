@@ -4,36 +4,40 @@
 import { marketingPointer, rimOf, type Art } from "../pointer";
 import type { G } from "../draw";
 import { heartPath, rimmed } from "../draw";
-import { COOL, GREEN, ON_DARK, WARM } from "../colours";
+import { COOL, CREAM, GREEN, ON_DARK, WARM } from "../colours";
 import { TAU, rgba } from "../math";
 
 import { arrowPath, lazy } from "./shapes";
 
-/** The sun on a horizon behind an arrow; `rise` runs 0 to 1. */
+/** A rising sun at the arrow's upper right: a half disc over a
+ * horizon, a notch of ground, short rays. `rise` runs 0 to 1. */
 function sun(g: G, a: Art, rise: number): void {
-  g.save(); g.beginPath(); g.rect(-4, 4, 26, 21); g.clip();
-  const cy = 25 - rise * 9;
-  g.fillStyle = a.c[1]; g.beginPath(); g.arc(12, cy, 7.5, 0, TAU);
-  g.fill();
-  g.strokeStyle = rgba(a.c[2], 0.9); g.lineWidth = 1.4;
-  for (let i = 0; i < 7; i++) {
-    const t = Math.PI + (i / 6) * Math.PI;
+  const x = 17.5, base = 10.5, lift = (1 - rise) * 4.5;
+  g.save(); g.beginPath(); g.rect(x - 12, -10, 27, base + 10); g.clip();
+  g.fillStyle = a.c[1]; g.beginPath();
+  g.arc(x, base + lift, 7.4, Math.PI, 0); g.closePath(); g.fill();
+  g.strokeStyle = rimOf(a.c[1]); g.lineWidth = 1.6; g.stroke();
+  g.lineCap = "round"; g.strokeStyle = a.c[1]; g.lineWidth = 2;
+  for (let i = 0; i < 5; i++) {
+    const t = Math.PI + 0.35 + (i / 4) * (Math.PI - 0.7);
     g.beginPath();
-    g.moveTo(12 + Math.cos(t) * 10, cy + Math.sin(t) * 10);
-    g.lineTo(12 + Math.cos(t) * 13, cy + Math.sin(t) * 13); g.stroke();
+    g.moveTo(x + Math.cos(t) * 10, base + lift + Math.sin(t) * 10);
+    g.lineTo(x + Math.cos(t) * 13.4, base + lift + Math.sin(t) * 13.4);
+    g.stroke();
   }
   g.restore();
-  g.fillStyle = a.c[2]; g.fillRect(-3, 25, 25, 1.6);
 }
 
 function arrow(g: G, a: Art): void {
-  rimmed(g, arrowPath(), a.c[0], rimOf(a.c[0]), 1.8);
+  g.lineJoin = "round"; g.lineWidth = 2.4;
+  g.strokeStyle = rimOf(a.c[0]); g.stroke(arrowPath());
+  g.fillStyle = a.c[0]; g.fill(arrowPath());
 }
 
 export const AERO_ARROW = marketingPointer({ id: "aero-arrow",
   name: "Aero arrow", hotspot: [0, 0], colours: WARM,
   about: "A cream arrow with a small sun rising on a horizon behind it.",
-  art: (g, a) => { sun(g, a, 0.45); arrow(g, a); } });
+  art: (g, a) => { sun(g, a, 0.8); arrow(g, a); } });
 
 export const CUSTOM_POINTER = marketingPointer({ id: "custom-pointer",
   name: "Custom pointer", hotspot: [0, 0], colours: WARM, bank: 1,
@@ -56,8 +60,7 @@ export const Y2K_ARROW = marketingPointer({ id: "y2k-arrow",
   about: "A pointing hand in lilac with a rim, the link cursor.",
   art: (g, a) => {
     g.translate(0, a.press * 1.5);
-    rimmed(g, HAND(), a.c[2], rimOf(a.c[2]), 1.8);
-    g.fillStyle = a.c[1]; g.fillRect(-0.6, 17.5, 11.6, 1.8);
+    rimmed(g, HAND(), a.c[2], CREAM, 3.6);
   } });
 
 export const Y2K_HEART_ARROW = marketingPointer({ id: "y2k-heart-arrow",

@@ -1,0 +1,1232 @@
+{
+ "package": "@payroll/marketing-cursor-library",
+ "count": 41,
+ "items": [
+  {
+   "id": "aero-arrow",
+   "name": "Aero arrow",
+   "kind": "pointer",
+   "about": [
+    "A cream arrow with a small sun rising on a horizon behind",
+    "it."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "custom-pointer",
+   "name": "Custom pointer",
+   "kind": "pointer",
+   "about": [
+    "The arrow with a sun: it rises over clickable things, dips",
+    "when you press and the arrow banks into turns."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "y2k-arrow",
+   "name": "Y2K pointing hand",
+   "kind": "pointer",
+   "about": [
+    "A pointing hand in lilac with a rim, the link cursor."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "y2k-heart-arrow",
+   "name": "Y2K heart arrow",
+   "kind": "pointer",
+   "about": [
+    "A cream arrow resting on an orange heart."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "bit-arrow",
+   "name": "Bit text cursor",
+   "kind": "pointer",
+   "about": [
+    "The text cursor as a pixel I-beam on whole pixels, with a",
+    "rim and a hard shadow."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "bit-pencil",
+   "name": "Bit pencil",
+   "kind": "pointer",
+   "about": [
+    "A pencil with a lilac body, cream wood, a band and an",
+    "eraser; the hotspot is the lead."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "bit-heart",
+   "name": "Bit heart",
+   "kind": "pointer",
+   "about": [
+    "A heart in orange with a cream glint; it turns to pixels for",
+    "an instant now and then while the cursor itself stays",
+    "smooth."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "flash",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "y2k-star",
+   "name": "Y2K star",
+   "kind": "pointer",
+   "about": [
+    "A four-point sparkle in lilac with a small spark beside it."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "y2k-bunny",
+   "name": "Y2K moon bunny",
+   "kind": "pointer",
+   "about": [
+    "A crescent moon with two bunny ears and a round eye; the",
+    "hotspot is the tip of the right ear."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "y2k-cherry",
+   "name": "Y2K planet",
+   "kind": "pointer",
+   "about": [
+    "A cream planet inside an orange orbit with a lilac moon: the",
+    "loading cursor."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "spin",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "kitty",
+   "name": "Cat pointer",
+   "kind": "pointer",
+   "about": [
+    "A round cream cat with orange cheeks and a raised arm that",
+    "points; the hotspot is the paw."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "peepers",
+   "name": "Grab hand",
+   "kind": "pointer",
+   "about": [
+    "A grab hand in cream with a pair of eyes on its back, for",
+    "things you can drag; it closes when you press."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "shadow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost arrows",
+   "kind": "trail",
+   "about": [
+    "A crisp silver arrow leaves a multiple exposure of itself:",
+    "earlier frames trail behind it, softer, dimmer and warmer,",
+    "joined by a faint streak of light."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "frames",
+    "life",
+    "streak",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "silky",
+   "name": "Silk ribbon",
+   "kind": "trail",
+   "about": [
+    "A streak of light that follows the pointer like a long",
+    "exposure of a moving lamp: white-hot core, soft glow,",
+    "cooling to amber along the tail; it folds back into the",
+    "pointer when you stop."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "samples",
+    "width",
+    "smoothing",
+    "glow",
+    "intensity",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "swirl",
+   "name": "Mercury swirl",
+   "kind": "trail",
+   "about": [
+    "A ribbon of liquid mercury follows the pointer and tapers to",
+    "a fine tail; a glint runs down its length and it draws",
+    "itself back into the pointer when you stop."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "samples",
+    "width",
+    "smoothing",
+    "glint",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "stardust",
+   "name": "Stardust",
+   "kind": "trail",
+   "about": [
+    "Four-point sparkles scattered behind every movement in two",
+    "colours with cream dust; press to make a burst."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "amount",
+    "grain",
+    "gravity",
+    "life",
+    "burst",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "pixel-trail",
+   "name": "Pixel trail",
+   "kind": "trail",
+   "about": [
+    "Every cell of a small grid the pointer crosses lights up,",
+    "then cools down through the signal colour and goes out; a",
+    "faint patch of the grid and the active cell show where you",
+    "are."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "cell",
+    "cool",
+    "patch",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "dot-trail",
+   "name": "Dot trail",
+   "kind": "trail",
+   "about": [
+    "A signal dot replaces the arrow and leaves a dotted path",
+    "behind it, measured as you go: ticks mark every 100 px and",
+    "the tip reads the distance travelled."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "gap",
+    "life",
+    "dotSize",
+    "readout",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "text-flag",
+   "name": "Text flag",
+   "kind": "text",
+   "about": [
+    "Your words print along the path like a ticker tape:",
+    "monospaced letters run on a fine rule behind the pointer,",
+    "the newest one lit in the signal colour; the tape stays",
+    "upright and reads left to right in either direction."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "space",
+    "fontPx",
+    "life",
+    "words",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "click-burst",
+   "name": "Click burst",
+   "kind": "trail",
+   "about": [
+    "Every click fires a radial burst of measurement ticks in the",
+    "signal colour, with a thin range ring and the click",
+    "coordinates."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "ticks",
+    "radius",
+    "life",
+    "label",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "shockwave",
+   "name": "Shockwave",
+   "kind": "trail",
+   "about": [
+    "Clicks send rings of light across the page like a drop in",
+    "still water and moving leaves small ripples; waves overlap",
+    "and add up, and holding the press longer makes a bigger",
+    "swell."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "speed2",
+    "rings",
+    "life",
+    "ripples",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "flashlight",
+   "name": "Flashlight",
+   "kind": "lens",
+   "about": [
+    "Explore in the dark with a warm beam that follows your",
+    "pointer; the light falls off like a real lamp and fine dust",
+    "drifts through the beam when you move it."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "radius",
+    "dark",
+    "dust",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "particle-web",
+   "name": "Particle web",
+   "kind": "field",
+   "about": [
+    "A drifting constellation that connects, gathers or parts",
+    "around your pointer; click for a burst."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "count",
+    "mode",
+    "radius",
+    "force",
+    "link",
+    "grain",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "rope",
+   "name": "Rope",
+   "kind": "physics",
+   "about": [
+    "A soft cord with real weight. It swings from your pointer,",
+    "keeps its length and settles on the floor."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "segments",
+    "length",
+    "gravity",
+    "damping",
+    "thick",
+    "weight",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "spring-chain",
+   "name": "Spring chain",
+   "kind": "physics",
+   "about": [
+    "A chain of brushed steel beads hangs from your pointer. It",
+    "has weight: it swings when you move, stretches on a fling",
+    "and settles under gravity."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "beads",
+    "gap",
+    "gravity",
+    "stiff",
+    "bead",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "squish",
+   "name": "Velocity squish",
+   "kind": "physics",
+   "about": [
+    "A drop of liquid chrome rides on the pointer. Move fast and",
+    "it pulls into a teardrop along its path with the room",
+    "reflected in its skin; stop and it rounds back into a bead."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "radius",
+    "stretch",
+    "wobble",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "cloth",
+   "name": "Cloth",
+   "kind": "physics",
+   "about": [
+    "Push through a fine curtain, or press to grab a fold. Switch",
+    "Tear on to pull it apart; double click to restore it."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "density",
+    "radius",
+    "push",
+    "tear",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "fluid-smoke",
+   "name": "Smoke",
+   "kind": "physics",
+   "about": [
+    "Pale smoke pours from the pointer as it moves, rises in soft",
+    "plumes, curls and thins out into wisps before it fades;",
+    "faster moves release more smoke."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "density",
+    "plume",
+    "rise",
+    "curl",
+    "linger",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "ink-fluid",
+   "name": "Ink fluid",
+   "kind": "physics",
+   "about": [
+    "The pointer stirs a pool of ink: moving pushes the fluid and",
+    "leaves coloured dye that swirls, curls into eddies and",
+    "slowly fades; fast flicks roll up into vortices."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "density",
+    "radius",
+    "fade",
+    "swirl",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "ascii-field",
+   "name": "ASCII field",
+   "kind": "field",
+   "about": [
+    "Your pointer writes heat into a monospaced character grid,",
+    "with a live coordinate readout; the cells under the pointer",
+    "burn in the signal colour, warm cells show denser characters",
+    "and cool back to blank."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "cell",
+    "radius",
+    "cool",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "magnet-lines",
+   "name": "Magnet lines",
+   "kind": "field",
+   "about": [
+    "A grid of thin compass needles that all swing to face your",
+    "pointer; the needles closest to it light up in the signal",
+    "colour while the rest stay quiet."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "gap",
+    "len",
+    "near",
+    "ease",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "dot-grid-warp",
+   "name": "Dot grid warp",
+   "kind": "lens",
+   "about": [
+    "A lens slides over the dot grid and spreads the dots under",
+    "your pointer. Inside it, a ruled horizon line banks with the",
+    "direction and speed of your movement and reads out its",
+    "angle."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "gap",
+    "lens",
+    "spread",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "crosshair",
+   "name": "Crosshair",
+   "kind": "field",
+   "about": [
+    "Hairlines across the whole area with a ruler marked every 8",
+    "px around the pointer that fades out at its ends, a signal",
+    "dot on the exact spot and a boxed x and y readout that flips",
+    "sides at the edge."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "tick",
+    "reach",
+    "hair",
+    "ease",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "dot-ring",
+   "name": "Dot and viewfinder",
+   "kind": "field",
+   "about": [
+    "A signal dot sits on the pointer inside four viewfinder",
+    "corners. Over a link or button the corners snap to its edges",
+    "and read out its size in pixels."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "ring",
+    "arm",
+    "snap",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "figma",
+   "name": "Presence",
+   "kind": "pointer",
+   "about": [
+    "A teammate in a shared file: a sharp dart in their signal",
+    "colour and a cut-corner presence tag on a leader line, with",
+    "a live readout of where they are or how fast they move."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "lead",
+    "lag",
+    "speedReadout",
+    "name",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "magnetic",
+   "name": "Magnetic buttons",
+   "kind": "field",
+   "about": [
+    "Buttons lean toward your pointer. A thin tension line joins",
+    "the button centre to the pointer, a dashed outline marks",
+    "where the button rests and a small readout shows the pull",
+    "from 0 to 1."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "reach",
+    "pull",
+    "ease",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "liquid-glass",
+   "name": "Liquid glass",
+   "kind": "lens",
+   "about": [
+    "A clear glass lens rides on the pointer: the centre stays",
+    "sharp so you always see what you click and only the rim",
+    "bends the light, with a thin bright edge and a soft",
+    "highlight."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "diameter",
+    "bend",
+    "follow",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "liquid-glass-trail",
+   "name": "Liquid glass trail",
+   "kind": "lens",
+   "about": [
+    "A sheet of liquid glass follows the pointer and bends",
+    "whatever it passes over: the middle stays calm, the edges",
+    "pull the page inward, with a soft glow and a bright rim; the",
+    "sheet thins out and melts away when you stop."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "diameter",
+    "pieces",
+    "bend",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "variable-type",
+   "name": "Variable type wave",
+   "kind": "text",
+   "about": [
+    "A soft wave of weight follows your pointer across the",
+    "headline: letters near it grow heavy and ease back to light",
+    "as it leaves. Mark the headline with data-cursor-type (the",
+    "first h1 or h2 otherwise)."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "min",
+    "max",
+    "reach",
+    "ease",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "butterfly",
+   "name": "Paper plane",
+   "kind": "pointer",
+   "about": [
+    "A lilac paper plane glides after your pointer. It points",
+    "along its flight path and rolls over like a real plane when",
+    "it turns around."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "glide",
+    "span",
+    "roll",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  },
+  {
+   "id": "eyes",
+   "name": "Peeking button",
+   "kind": "pointer",
+   "about": [
+    "An orange pill button trails your pointer while a round",
+    "mascot peeks over its top edge. Its eyes glance where you",
+    "are heading and blink now and then."
+   ],
+   "stack": "React + TypeScript + Canvas 2D",
+   "licence": "CC0-1.0",
+   "exports": [
+    "html",
+    "react",
+    "svelte"
+   ],
+   "settings": [
+    "colour0",
+    "colour1",
+    "colour2",
+    "size",
+    "speed",
+    "follow",
+    "width",
+    "label",
+    "maxDpr",
+    "budget",
+    "paused"
+   ]
+  }
+ ]
+}

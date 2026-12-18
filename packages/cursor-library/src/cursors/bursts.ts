@@ -92,18 +92,33 @@ export const SHOCKWAVE: MarketingCursorDef = { id: "shockwave",
         const life = num(m.s, "life"), v = num(m.s, "speed2");
         const n = num(m.s, "rings");
         g.globalCompositeOperation = "lighter";
+        const dpr = g.getTransform().a;
         for (const w of waves) {
           const k = 1 - w.age / life;
           for (let i = 0; i < n; i++) {
             const r = (w.age - i * 0.09) * v * Math.sqrt(w.power);
-            if (r <= 0) continue;
-            g.strokeStyle = rgba(i % 2 ? String(m.s["colour2"])
-              : String(m.s["colour1"]), 0.5 * k * w.power / (1 + i * 0.5));
-            g.lineWidth = (3.2 - i * 0.5) * Math.min(1.6, w.power + 0.3);
-            g.beginPath(); g.arc(w.x, w.y, r, 0, TAU); g.stroke();
+            if (r <= 2) continue;
+            const c = i % 2 ? String(m.s["colour2"])
+              : String(m.s["colour1"]);
+            const e = k * w.power / (1 + i * 0.45), p = Math.min(1.7,
+              w.power + 0.4);
+            g.shadowColor = c; g.shadowBlur = 26 * dpr;
+            g.strokeStyle = rgba(c, Math.min(1, 0.3 * e));
+            g.lineWidth = (15 - i * 2) * p; g.beginPath();
+            g.arc(w.x, w.y, r, 0, TAU); g.stroke();
+            g.shadowBlur = 10 * dpr;
+            g.strokeStyle = rgba(c, Math.min(1, 0.95 * e));
+            g.lineWidth = (4.6 - i * 0.7) * p; g.beginPath();
+            g.arc(w.x, w.y, r, 0, TAU); g.stroke();
+            g.shadowBlur = 0;
+            g.strokeStyle = rgba("#ffffff", 0.9 * e); g.lineWidth = 1.4;
+            g.lineCap = "round";
+            for (const a0 of [-1.25, 2.0]) {
+              g.beginPath(); g.arc(w.x, w.y, r, a0, a0 + 0.55); g.stroke();
+            }
           }
-          glow(g, w.x, w.y, 26 * w.power * k, String(m.s["colour0"]),
-            0.5 * k);
+          glow(g, w.x, w.y, 40 * w.power * k, String(m.s["colour0"]),
+            0.7 * k);
         }
         g.globalCompositeOperation = "source-over";
       },
