@@ -7270,3 +7270,10 @@ The owner's words are in
   details, effects, sfx, vfx, literally everything". Rule: every note
   carries the full section list (unit w-motion-notes); "none" only
   where code confirms it; Arabic words are read by Claude, not Gemini.
+- **4ov** (2026-12-18) Owner, on the second test video (a product
+  launch film, kept in the private repo as
+  lab/owner-tests/videos/gpt-astra-intro.mp4): "gpt astra video is a
+  very good reference for the quality". Rule: it joins the reference
+  floor for every video kind (story, ad, video-deliverable), with its
+  motion note (4or) as its evidence, so every video we make is judged
+  beside it. Unit w-motion-notes.

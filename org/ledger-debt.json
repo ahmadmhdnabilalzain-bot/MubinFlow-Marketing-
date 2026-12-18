@@ -940,5 +940,17 @@
   ],
   "due": "2026-12-20",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4ov",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "Astra film in the video reference floor; its note is evidence",
+  "files": [
+   "org/reference-floor.json",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]
