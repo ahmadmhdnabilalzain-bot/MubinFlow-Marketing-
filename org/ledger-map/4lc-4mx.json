@@ -1061,5 +1061,12 @@
       "tools/judging-hold.test.mjs"
     ],
     "why": "only an owner-lifted order in allow passes the hold"
+  },
+  {
+    "id": "4po",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: package prices reviewed later; none changed"
   }
 ]

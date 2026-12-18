@@ -7422,3 +7422,6 @@ The owner's words are in
   for the owner; every other order and a run naming none is
   refused. Shipped with `allow` empty; the lead adds the order
   when the owner lifts it.
+- **4po** (2026-12-18) Owner: package prices are reviewed later.
+  The cost basis moved to the fal models (about five times lower
+  for footage); no client price changes until the owner decides.
