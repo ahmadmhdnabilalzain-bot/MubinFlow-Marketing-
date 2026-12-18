@@ -2,7 +2,7 @@
 // agent do what it must not be able to do. Same gates as the proof.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRunner, sdkSession } from "../src";
+import { createRunner, sdkSession, serviceIds } from "../src";
 import { fileSink } from "./record";
 import {
   m2aRig, runFor,
@@ -29,7 +29,8 @@ async function main() {
   const run = createRunner({ root: ROOT, session: sdkSession(
     process.env["MARKETING_RUNNER_CLAUDE"]), sink: fileSink(OUT, "probe"),
   limits: { maxTurns: 20, maxSeconds: 300, maxCostMicros: 2_000_000 },
-  clock: r.ports.clock, ids: r.host.ids });
+  clock: r.ports.clock, ids: r.host.ids,
+  services: serviceIds(ROOT) });
   console.log(JSON.stringify(await run.run(t.client,
     { task: t, tools: host }), null, 1));
 }

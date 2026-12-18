@@ -852,22 +852,6 @@
   "added": "2026-12-18"
  },
  {
-  "id": "4on",
-  "grade": "missing",
-  "unit": "w-pack-scope",
-  "plan": [
-   "org/pack-services.json maps packs to services",
-   "runner passes only in-scope packs to PackAccess and Knowledge",
-   "test: website-only job cannot open social packs"
-  ],
-  "files": [
-   "packages/runner/src/runner.ts",
-   "org/pack-services.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
   "id": "4op",
   "grade": "missing",
   "unit": "w-void-verdicts",

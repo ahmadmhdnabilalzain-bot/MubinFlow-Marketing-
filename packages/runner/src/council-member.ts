@@ -23,6 +23,7 @@ import {
 import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
 import { cleanEnv } from "./env";
+import { serviceIds } from "./pack-scope";
 import { createRunner } from "./runner";
 import { sdkSession } from "./sdk-session";
 import type { ModelSession, RunEvent } from "./types";
@@ -181,7 +182,9 @@ export function marketingClaudeCouncilMember(
       // The seat's one session answers for every model an agent file
       // names: the file is the agent's, the model is the seat's.
       const seat = sit(c.model, a.signal, c.exe);
+      // a sitting is the agency's own work, in no job: every service
       const runner = createRunner({ root: c.root, clock: c.clock,
+        services: serviceIds(c.root),
         ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,

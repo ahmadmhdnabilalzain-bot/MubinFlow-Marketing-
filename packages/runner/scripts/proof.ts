@@ -5,7 +5,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marketingOrchestrator } from "@payroll/marketing/marketing";
-import { createRunner, sdkSession } from "../src";
+import { createRunner, sdkSession, storedServices } from "../src";
 import { fileSink } from "./record";
 import { m2aRig } from "../../marketing/tests/marketing/services/m2a-kit";
 
@@ -30,7 +30,8 @@ async function main() {
     run: (c: string, i: Parameters<typeof r.ports.runner.run>[1]) =>
       createRunner({ root: ROOT, session: sdkSession(
         process.env["MARKETING_RUNNER_CLAUDE"]), sink: sinkFor(),
-      limits: LIMITS, clock: r.ports.clock, ids: r.host.ids }).run(c, i),
+      limits: LIMITS, clock: r.ports.clock, ids: r.host.ids,
+        services: storedServices(r.ports.store) }).run(c, i),
   };
   const orch = marketingOrchestrator({ ...r.ports, runner },
     { run: r.host.capabilities.run, tools: r.tools, meter: r.meter },

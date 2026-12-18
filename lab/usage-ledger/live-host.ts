@@ -4,7 +4,7 @@
 //   NODE_USE_ENV_PROXY=1 node --import tsx lab/usage-ledger/live-host.ts
 import { marketingOk } from "../../packages/marketing/src/marketing";
 import { withJobCap } from "../../packages/host-prod/src/job-usage";
-import { createRunner } from "../../packages/runner/src";
+import { createRunner, serviceIds } from "../../packages/runner/src";
 import { gatedFetch, readUsage } from "../../tools/lib/usage.mjs";
 
 const ROOT = "lab/usage-ledger/jobs-host";
@@ -35,7 +35,9 @@ const task = { id: "00000000-0000-4000-8000-0000000000f1",
   builtFrom: [], period: "2026-12", version: 1, state: "running",
   createdAt: "2026-12-16T09:00:00.000Z" } as never;
 
-const runner = createRunner({ root: process.cwd(), session, clock,
+const runner = createRunner({ root: process.cwd(),
+    services: serviceIds(process.cwd()),
+    session, clock,
   limits: { maxTurns: 5, maxSeconds: 60, maxCostMicros: 1_000_000 },
   sink: { event: () => undefined }, ids: () => task.id, jobsRoot: ROOT });
 const r = await withJobCap(runner, store, ROOT).run("lab-client",

@@ -7,7 +7,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marketingOk } from "../../packages/marketing/src/marketing/index";
-import { createRunner, sdkSession } from "../../packages/runner/src";
+import {
+  createRunner, sdkSession, serviceIds,
+} from "../../packages/runner/src";
 import type { RunEvent } from "../../packages/runner/src/types";
 import { QUESTIONS } from "./knowledge-questions";
 
@@ -35,7 +37,9 @@ for (const q of QUESTIONS) {
     continue;
   }
   const events: RunEvent[] = [];
-  const runner = createRunner({ root: ROOT, session: sdkSession(
+  const runner = createRunner({ root: ROOT,
+    services: serviceIds(ROOT),
+    session: sdkSession(
     process.env["MARKETING_RUNNER_CLAUDE"]), limits: LIMITS, clock,
   sink: { event: (e) => { events.push(e); } },
   ids: () => `00000000-0000-4000-8000-${(n += 1).toString(16)
