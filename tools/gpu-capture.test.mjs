@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { decodePng } from './lib/texture/png.mjs';
 import { stageStats, verdict } from './lib/stage-blank.mjs';
@@ -41,6 +41,19 @@ const CANVAS = { x0: 10, y0: 260, x1: 380, y1: 580 };
 
 const run = promisify(execFile);
 
+// CI's quick job has no browser: skip there, run where one exists.
+// Same lookup as tools/capture.mjs (findChromium in site-look).
+const hasChromium = (() => {
+  try {
+    const code = 'import{findChromium as f}from'
+      + '"./packages/site-look/src/chromium.ts";'
+      + 'process.stdout.write(f()??"")';
+    return execFileSync('node', ['--import', 'tsx', '--input-type=module',
+      '-e', code], { encoding: 'utf8' }).trim() !== '';
+  } catch { return false; }
+})();
+const it = hasChromium ? test : test.skip;
+
 async function take(extra) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'gpu-cap-'));
   await run('node', ['--import', 'tsx', 'tools/capture.mjs', url,
@@ -53,13 +66,13 @@ async function take(extra) {
   return { verdict: verdict(stageStats(picture, CANVAS)), manifest };
 }
 
-test('without --gpu the late canvas is photographed blank', async () => {
+it('without --gpu the late canvas is photographed blank', async () => {
   const r = await take([]);
   assert.equal(r.verdict, 'blank');
   assert.equal(r.manifest.views[0].canvas, undefined);
 });
 
-test('with --gpu the capture waits and the canvas is drawn', async () => {
+it('with --gpu the capture waits and the canvas is drawn', async () => {
   const r = await take(['--gpu']);
   assert.equal(r.verdict, 'drawn');
   const c = r.manifest.views[0].canvas;
