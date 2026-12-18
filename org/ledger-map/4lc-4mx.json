@@ -740,9 +740,15 @@
   {
     "id": "4oi",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner: judge reasons go back to the maker in a loop (4oi)"
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/judge-loop.test.ts",
+      "packages/marketing/tests/marketing/services/judge-flow.test.ts",
+      "packages/marketing/tests/marketing/standards.test.ts",
+      "packages/runner/tests/standards.test.ts",
+      "packages/piece-make/tests/judge-fixes.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4oj",
@@ -756,16 +762,21 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/judging-hold.test.mjs"
+      "tools/judging-hold.test.mjs",
+      "tools/judge-standards.test.mjs"
     ],
     "why": "owner: no judging until the wiring and briefing are done (4ok)"
   },
   {
     "id": "4ol",
     "class": "rule",
-    "grade": "partial",
-    "evidence": [],
-    "why": "owner: judge and makers share one knowledge (4ol)"
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-knowledge.test.ts",
+      "packages/marketing/tests/marketing/services/brief-line.test.ts",
+      "tools/judge-standards.test.mjs"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4om",

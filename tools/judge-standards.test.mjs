@@ -1,0 +1,97 @@
+// LEDGER 4ok, 4ol: the makers are briefed from the judge's standards.
+// The generated skill is current, every agent of a judged piece holds
+// it, no instruction sends a maker to a file it cannot open, and every
+// visual brief links the standards.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { register } from 'tsx/esm/api';
+import {
+  buildDoc, buildJudgeStandards, DOC, SKILL_DIR,
+} from './lib/judge-standards.mjs';
+import { judgedRoles, JUDGED_PACKS } from './build-agents.mjs';
+import { readBrief } from './lib/cd-judge.mjs';
+
+register();
+const c = await import('../packages/contract/src/index.ts');
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const LINE = 'Standards: docs/standards/judge-standards.md';
+const VISUAL_BRIEFS = [/^w-app-design-7$/, /^w-ui-floor$/, /^w-gap/,
+  /^w-effects-fix/, /^w-social-templates$/, /^w-cd-judge$/,
+  /^w-judge-loop$/];
+
+test('4ok: the generated skill and the doc are current', () => {
+  const files = buildJudgeStandards(ROOT);
+  for (const [name, text] of Object.entries(files)) {
+    assert.equal(read(path.join(SKILL_DIR, name)), text, name);
+  }
+  assert.equal(read(DOC), buildDoc(files));
+  const onDisk = fs.readdirSync(path.join(ROOT, SKILL_DIR)).sort();
+  assert.deepEqual(onDisk, Object.keys(files).sort());
+});
+
+test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
+  const files = buildJudgeStandards(ROOT);
+  for (const kind of c.MARKETING_FLOOR_PIECE_KINDS) {
+    const f = files[`standards-${kind}.md`];
+    assert.ok(f, kind);
+    for (const a of c.marketingAspectsOf(kind)) assert.match(f, new RegExp(a));
+    for (const r of c.marketingReferencesOf(kind)) assert.ok(f.includes(r.id));
+    assert.ok(f.includes(c.MARKETING_PICTURE_FIT_RULE.slice(0, 40)));
+  }
+  assert.match(files['standards-post.md'], /creative director's rubric/);
+  assert.match(files['standards-post.md'], /hook \(/);
+  const twin = JSON.parse(read('org/floor-guidelines.json'));
+  for (const x of [...twin.general, ...twin.sectors.flatMap(
+    (s) => s.guidelines)]) assert.ok(files['guidelines.md'].includes(x.id));
+  for (const r of c.MARKETING_REFERENCES) {
+    assert.ok(files['reference-notes.md'].includes(r.id), r.id);
+  }
+});
+
+test('4ok: every maker, reviewer and signer of a judged piece holds it',
+  () => {
+    const roles = judgedRoles(ROOT);
+    assert.ok(roles.includes('graphic-designer'));
+    assert.ok(roles.includes('web-developer'));
+    assert.ok(roles.includes('creative-director'));
+    for (const id of roles) {
+      const a = read(`agents/${id}/agent.md`);
+      for (const p of JUDGED_PACKS) {
+        assert.ok(a.includes(`"../../skills/${p}"`), `${id} lacks ${p}`);
+      }
+    }
+  });
+
+test('4ok: no instruction sends a maker to a file it cannot open', () => {
+  const t = read('skills/taste/reference-first.md');
+  assert.doesNotMatch(t, /org\/[a-z-]+\.json/);
+  assert.match(t, /judge-standards\/reference-notes\.md/);
+});
+
+test('4ok: every visual brief links the standards, and they exist', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, DOC)));
+  for (const f of fs.readdirSync(path.join(ROOT, 'docs/briefs'))
+    .filter((n) => n.endsWith('.md'))) {
+    const id = f.replace(/\.md$/, '');
+    const text = read(`docs/briefs/${f}`);
+    const must = VISUAL_BRIEFS.some((r) => r.test(id));
+    const has = text.split('\n').includes(LINE);
+    if (must) assert.ok(has, `${f} lacks "${LINE}"`);
+    if (has) assert.ok(fs.existsSync(path.join(ROOT, DOC)), f);
+  }
+});
+
+test('4ol: the judge and the makers read the brief one way', () => {
+  const body = { snapshot: { tradeName: 'Leaf & Ember',
+    business: 'A tea house in Al Quoz.', serviceLines: ['Tea'],
+    markets: ['Dubai'] }, channelsAndHistory: {
+    claimedResults: 'Rated 4.8 by 300 guests' } };
+  const file = path.join(fs.mkdtempSync(path.join(
+    process.env.TMPDIR ?? '/tmp', 'brief-')), 'brief.json');
+  fs.writeFileSync(file, JSON.stringify(body));
+  assert.deepEqual(readBrief(file), c.marketingBriefFacts(body));
+});

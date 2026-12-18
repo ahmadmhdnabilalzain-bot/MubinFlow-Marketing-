@@ -27,7 +27,8 @@ async function shotFiles(c: Ctx, secs: number[]): Promise<string[]> {
   for (const s of shots) {
     out.push(await makeShot({ maker: c.seams.takes, ledger: c.ledger,
       log: c.log, dir: c.dir, width: c.canvas.width,
-      height: c.canvas.height, fps: c.canvas.fps, rate: c.refs.rate }, s));
+      height: c.canvas.height, fps: c.canvas.fps, rate: c.refs.rate,
+      fixes: c.fixes }, s));
   }
   c.log.add("plan", `${shots.length} shots of ${secs.join(", ")} s`);
   return out;

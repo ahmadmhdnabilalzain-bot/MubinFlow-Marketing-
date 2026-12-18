@@ -1,0 +1,166 @@
+{"pack":"judge-standards","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"41348cab61",
+   "tags":[
+   "aspects","references","rubric","judge","same","guidelines","email",
+   "every"
+  ],"sections":[
+   [12,1,"Judge standards (generated)"],
+   [19,2,"Files"]
+  ]},
+  {"file":
+   "guidelines.md",
+   "hash":"454569eb0e",
+   "tags":[
+   "page","first","show","phone","screen","button","products","every"
+  ],"sections":[
+   [1,1,"Floor guidelines"],
+   [7,2,"General"],
+   [87,2,"automotive"],
+   [113,2,"beauty-salons"],
+   [133,2,"construction"],
+   [157,2,"consultancy"],
+   [178,2,"consumer"],
+   [202,2,"education"],
+   [223,2,"events"],
+   [252,2,"fashion-jewellery"],
+   [276,2,"finance"],
+   [297,2,"fitness-wellness"],
+   [315,2,"food-drink"],
+   [338,2,"hardware"],
+   [367,2,"health"],
+   [398,2,"home-services"],
+   [416,2,"hotels-hospitality"],
+   [438,2,"industrial"],
+   [458,2,"interiors-architecture"],
+   [478,2,"law"],
+   [507,2,"logistics"],
+   [532,2,"property"],
+   [553,2,"software"],
+   [582,2,"travel-tourism"]
+  ]},
+  {"file":
+   "reference-notes.md",
+   "hash":"a1e41965a4",
+   "tags":[
+   "arabic","page","forms","filed","https","colour","copy","icons"
+  ],"sections":[
+   [1,1,"Reference notes"]
+  ]},
+  {"file":
+   "standards-ad.md",
+   "hash":"3546a0903d",
+   "tags":[
+   "every","first","picture","text","button","page","phone","action"
+  ],"sections":[
+   [1,1,"Standards for a ad"],
+   [109,2,"The creative director's rubric"],
+   [141,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-card-page.md",
+   "hash":"256a0fb26b",
+   "tags":[
+   "every","first","phone","picture","action","button","page","text"
+  ],"sections":[
+   [1,1,"Standards for a card-page"],
+   [107,2,"The creative director's rubric"],
+   [139,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-concept.md",
+   "hash":"ee449344aa",
+   "tags":[
+   "every","first","phone","picture","button","page","text","show"
+  ],"sections":[
+   [1,1,"Standards for a concept"],
+   [116,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-deck.md",
+   "hash":"e9e191b1de",
+   "tags":[
+   "every","first","picture","button","page","phone","text","show"
+  ],"sections":[
+   [1,1,"Standards for a deck"],
+   [105,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-email.md",
+   "hash":"d8297bd0d3",
+   "tags":[
+   "every","first","picture","button","page","phone","text","show"
+  ],"sections":[
+   [1,1,"Standards for a email"],
+   [115,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-guide.md",
+   "hash":"477b46073a",
+   "tags":[
+   "every","first","picture","button","page","phone","text","show"
+  ],"sections":[
+   [1,1,"Standards for a guide"],
+   [105,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-kit.md",
+   "hash":"12baa366fd",
+   "tags":[
+   "every","first","button","page","phone","picture","text","show"
+  ],"sections":[
+   [1,1,"Standards for a kit"],
+   [104,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-logo.md",
+   "hash":"ec9705031b",
+   "tags":[
+   "every","first","button","page","phone","picture","text","show"
+  ],"sections":[
+   [1,1,"Standards for a logo"],
+   [101,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-page.md",
+   "hash":"ab9a68895c",
+   "tags":[
+   "every","page","phone","buttons","first","picture","text","action"
+  ],"sections":[
+   [1,1,"Standards for a page"],
+   [122,2,"The creative director's rubric"],
+   [154,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-post.md",
+   "hash":"2ef17c02d5",
+   "tags":[
+   "every","first","picture","text","button","page","phone","action"
+  ],"sections":[
+   [1,1,"Standards for a post"],
+   [108,2,"The creative director's rubric"],
+   [140,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-report.md",
+   "hash":"8cffc98043",
+   "tags":[
+   "every","first","picture","button","page","phone","text","show"
+  ],"sections":[
+   [1,1,"Standards for a report"],
+   [105,2,"Reference sites"]
+  ]},
+  {"file":
+   "standards-story.md",
+   "hash":"15cdd49cd2",
+   "tags":[
+   "every","first","picture","text","button","page","phone","action"
+  ],"sections":[
+   [1,1,"Standards for a story"],
+   [109,2,"The creative director's rubric"],
+   [141,2,"Reference sites"]
+  ]}
+ ]}
+]}

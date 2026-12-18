@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Standards: docs/standards/judge-standards.md
+
 Report to the lead: session_013JoX2eddMELLGbc2YcgGe7 (send_message).
 Branch from `claude/keen-hawking-l3f8cw`; push only to the branch in
 your start message. No pull request. No sub-sessions.

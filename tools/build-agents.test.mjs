@@ -76,6 +76,7 @@ function fixture() {
   put(root, 'org/artifacts.json', ARTS);
   put(root, 'org/packs.json', PACKS);
   put(root, 'org/runtime.json', MODELS);
+  put(root, 'org/reference-floor.json', { artifacts: {} });
   put(root, 'org/lifecycle/one.json', LIFE);
   put(root, 'org/release-policy/all.json', ALL);
   put(root, 'org/release-policy/boss.json', OWN('boss'));
@@ -569,9 +570,11 @@ function realFile(id) {
   return { text, body: lines.slice(end + 1) };
 }
 
-test('real files: the role is in the first 100 lines of the body', () => {
+// 105: the judge-standards pack (LEDGER 4ok) wraps the creative
+// director's router list by one more line.
+test('real files: the role is in the first 105 lines of the body', () => {
   for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
-    const head = realFile(id).body.slice(0, 100).join('\n');
+    const head = realFile(id).body.slice(0, 105).join('\n');
     assert.match(head, /## Your role/, id);
     assert.match(head, /You report to:|a person is above you/, id);
     assert.match(head, /- You make: /, id);
