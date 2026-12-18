@@ -141,16 +141,8 @@ copy, art direction).
 
 ## Reference sites
 
-9 references are judged beside a story. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- feedbird
-- vaynermedia
-- wearesocial
-- jellyfish
-- viralnation
-- ignitesocialmedia
-- edelman
-- gpt-astra-intro
-- solace-agent-mesh
+9 references are judged beside a story, in 4 sectors (consumer, finance,
+food-drink, health). Read only your job's sector in the [reference
+notes](reference-notes.md), and for video the owner films; every reference
+there is studied, never a favourite few.
 
