@@ -7,6 +7,7 @@ import {
   dismissConsent, hideCanvases, holdFixed, readBotCheck, readSections,
   releaseFixed,
 } from "./inpage-layout";
+import { waitCanvasDrawn } from "./gpu";
 import { mainColours } from "./palette";
 import { waitReady } from "./ready";
 import { imagesLanded, readHeight, slowScroll, toTop, walkInner }
@@ -84,7 +85,7 @@ export async function fullPicture(whole: () => Promise<Buffer>,
 
 /** Takes every picture of a size; `out` is the capture's folder. */
 export async function captureView(l: Locked, sc: Scene, size: SizeName,
-  out: string): Promise<ViewResult> {
+  out: string, gpu = false): Promise<ViewResult> {
   const s = sizeOf(size), page = sc.page;
   const { consent, state, retried } = await bringIn(sc, s.h);
   if (!state.ready) {
@@ -93,6 +94,7 @@ export async function captureView(l: Locked, sc: Scene, size: SizeName,
     }"): write "not seen: bot check" for this page; do not look for a `
       + "way round it");
   }
+  const canvas = gpu ? await waitCanvasDrawn(page) : undefined;
   const shot = shooter(page);
   const first = await shot.take({ type: "png" });
   writeFileSync(join(out, `${size}-first.png`), first);
@@ -138,5 +140,5 @@ export async function captureView(l: Locked, sc: Scene, size: SizeName,
     fixedElementsHeld: held,
     ready: state.ready, loaderOnly: state.loaderOnly,
     sectionsSkipped: skipped,
-    firstScreenColours: colours };
+    firstScreenColours: colours, ...(canvas ? { canvas } : {}) };
 }
