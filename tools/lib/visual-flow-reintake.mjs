@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  intakeIdentityProblems, openedOrder, refuse,
+  intakeIdentityProblems, openedOrder, orderBegan, refuse,
 } from './visual-flow-init.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -20,10 +20,7 @@ export function reintakeProblems(order, signed) {
   if (order.intake?.kind !== 'chat') {
     out.push('only an order opened on a signed intake takes a new one');
   }
-  const began = (order.records ?? []).length > 0
-    || (order.pictures ?? 0) > 0
-    || (order.sent ?? []).length > 0 || (order.payments ?? []).length > 0;
-  if (began) {
+  if (orderBegan(order)) {
     out.push('a step is already recorded beyond init: the intake can '
       + 'no longer be replaced');
   }
