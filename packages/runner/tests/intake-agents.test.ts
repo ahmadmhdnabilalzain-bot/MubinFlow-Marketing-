@@ -26,7 +26,7 @@ const state = { turns: [], floor: {}, brief: {}, uploads: [],
   scenario: null, service: "website", benchmarks: [] } as never;
 const input = { state, floorMissing: ["contact"], open: ["no brief"],
   sectors: ["health"],
-  siteFacts: [] };
+  siteFacts: [], turnFiles: [] };
 
 describe("the intake agent over the runner", () => {
   it("reads its pack, answers with reply and is counted", async () => {
@@ -54,6 +54,19 @@ describe("the intake agent over the runner", () => {
     expect(INTAKE_CHAT_TOOLSET).toBe("intake-chat");
     expect(seen[0]!.system).toMatch(/knowledge_search/);
     expect(seen[0]!.first).toMatch(/DATA from chat/);
+  });
+  it("am-1: is given the exact files of the turn with their read "
+    + "status", async () => {
+    const seen: SessionRequest[] = [];
+    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      limits: LIMITS, session: session(async (r) => {
+        await r.dispatch("reply", { say: "ok" });
+      }, seen) });
+    await agent({ ...input, turnFiles: [{ name: "a.png", read: true },
+      { name: "b.psd", read: false }] });
+    expect(seen[0]!.first).toMatch(/"filesOfThisTurn"/);
+    expect(seen[0]!.first).toMatch(/"count": 2/);
+    expect(seen[0]!.first).toMatch(/"name": "b.psd",\s+"read": false/);
   });
   it("fails loudly with no answer or a wrong shape", async () => {
     const mk = (act: (r: SessionRequest) => Promise<void>) =>

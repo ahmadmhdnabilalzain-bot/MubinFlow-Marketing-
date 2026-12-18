@@ -204,7 +204,9 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       requiredStillMissing: i.floorMissing, open: i.open,
       draftBrief: s.brief,
       uploads: s.uploads.map((u) => ({ name: u.name, read: u.read,
-        summary: u.summary })), factsOfTheClientsSite: i.siteFacts,
+        summary: u.summary })), filesOfThisTurn: { count:
+        i.turnFiles.length, files: i.turnFiles },
+      factsOfTheClientsSite: i.siteFacts,
       ...(i.notice ? { refusedBecause: i.notice } : {}),
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),
     s.turns.length === 0 ? "The chat is just opening: greet the client "
