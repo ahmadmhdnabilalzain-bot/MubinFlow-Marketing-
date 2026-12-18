@@ -953,17 +953,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
- },
- {
-  "id": "4on",
-  "grade": "partial",
-  "unit": "w-pack-scope",
-  "plan": "scope files inside an agent's own pack by service",
-  "files": [
-   "org/pack-services.json",
-   "packages/runner/src/pack-scope.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
  }
 ]
