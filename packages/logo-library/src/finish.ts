@@ -13,7 +13,7 @@ export function marketingSoften(logoId: string, markup: string,
     (all, attr: string, hex: string) => {
       const key = hex.toLowerCase();
       if (SKIP.has(key)) return all;
-      if (!ids.has(key)) ids.set(key, `${logoId}-s${ids.size}`);
+      if (!ids.has(key)) ids.set(key, `${logoId}-s${key.slice(1)}`);
       return `${attr}="url(#${ids.get(key)})"`;
     });
   if (ids.size === 0) return markup;

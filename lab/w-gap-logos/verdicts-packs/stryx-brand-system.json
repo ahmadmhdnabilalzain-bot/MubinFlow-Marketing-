@@ -1,0 +1,104 @@
+{
+ "row": "stryx-brand-system",
+ "logo": "paylume-fintech",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "paylume-fintech",
+   "row": "stryx-brand-system",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/stryx-brand-system"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.3195684,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 7,
+   "oursOverall": 5.2,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The pack covers the whole system: logo suite, palette with values,",
+     "type, rules and applications. The craft is weak, though. The",
+     "ringed-planet mark is generic, the applications are flat clip-art, the",
+     "green on the cover doesn't match the stated accent, and text overflows",
+     "its boxes (the cut-off 'Considered' and the minimum-size caption)."
+    ],
+    "rival": [
+     "A pixel-built S, a wide-tracked wordmark and a confident",
+     "cyan-and-black palette give the identity real character. The card, the",
+     "3D signage and the app mockups are photoreal and convincing. Only a",
+     "hero slide and one mockup board are visible, though, so the logo",
+     "suite, colour values and type rules are never shown."
+    ],
+    "verdict": [
+     "B is the better identity: it is more distinctive and far better",
+     "crafted, while A only wins on how completely it documents the system."
+    ]
+   },
+   "at": "2026-12-18T01:26:54.564Z"
+  }
+ ],
+ "latest": "lose"
+}

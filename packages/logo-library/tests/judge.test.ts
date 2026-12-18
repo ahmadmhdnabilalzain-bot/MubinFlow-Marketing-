@@ -83,3 +83,36 @@ describe("the judgement", () => {
     for (const l of v.reasons.ours) expect(l.length).toBeLessThanOrEqual(76);
   });
 });
+
+describe("the pack judgement", () => {
+  const pk = (n: number, c = n) => ({ type: n, colour: n, layout: n,
+    imagery: n, clarity: c, originality: n, reason: "r" });
+  it("scores five points, clarity too, and compares all five", async () => {
+    const text = JSON.stringify({ A: pk(8), B: pk(5), verdict: "A" });
+    const v = await pair.logoPairJudge(deps(text), { ...input, kind: "pack",
+      row: "mireva-skincare-brand-identity", logo: "noorla-skincare" });
+    expect(v.kind).toBe("pack");
+    expect(v.ours.clarity).toBe(8);
+    expect(v.outcome).toBe("win");
+  });
+  it("planted fault: a clarity one short of the rival's loses", async () => {
+    const text = JSON.stringify({ A: { ...pk(8), clarity: 4 }, B: pk(5),
+      verdict: "A" });
+    const v = await pair.logoPairJudge(deps(text), { ...input, kind: "pack" });
+    expect(v.outcome).toBe("lose");
+    expect(v.falls.map((f: { criterion: string }) => f.criterion))
+      .toContain("clarity");
+  });
+  it("planted fault: an answer without clarity is refused for a pack",
+    async () => {
+      await expect(pair.logoPairJudge(deps(answer(8, 5)), { ...input,
+        kind: "pack" })).rejects.toThrow(/clarity is missing/);
+    });
+  it("words the pack task about identity, not a logo on a panel", () => {
+    const t = pair.logoPairTask({ A: ["a.png"], B: ["b.png"] }, "pack");
+    expect(t).toContain("brand identity packs");
+    expect(t).toContain("clarity");
+    expect(pair.logoPairTask({ A: ["a.png"], B: ["b.png"] }))
+      .not.toContain("clarity");
+  });
+});

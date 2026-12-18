@@ -12,6 +12,18 @@ export function marketingLogoFile(id: string, kind: "svg" | "mark-svg" |
     : "lockup", animate: kind === "svg" ? o.animate !== false : false });
 }
 
+/** Any svg as a png `width` pixels wide (height follows). */
+export async function marketingSvgToPng(svg: string, width: number):
+  Promise<Buffer> {
+  const img = await loadImage(Buffer.from(svg));
+  const k = width / img.width;
+  const cv = createCanvas(width, Math.max(1, Math.round(img.height * k)));
+  const g = cv.getContext("2d");
+  g.scale(k, k);
+  g.drawImage(img, 0, 0);
+  return cv.toBuffer("image/png");
+}
+
 /** A png of the still logo, `width` pixels wide (default 1024), on a
  * transparent ground unless one is given. */
 export async function marketingLogoPng(id: string,

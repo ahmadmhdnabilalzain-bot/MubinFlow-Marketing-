@@ -923,12 +923,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours ripple-twin (packages/logo-library) is judged beside the ",
+    "page, round 2: type 6/6, colour 7/6, layout 7/6, imagery 6/6, ",
+    "originality 3/4 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -982,12 +986,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours orbit-swept (packages/logo-library) is judged beside the ",
+    "page, round 2: type 7/6, colour 7/5, layout 6/6, imagery 6/5, ",
+    "originality 3/4 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1041,15 +1049,11 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
-  ],
-  "gap": {
-   "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/blue-spiral.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/blue-waves",
@@ -1100,12 +1104,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours wave-bands (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/6, colour 6/5, layout 7/5, imagery 6/5, ",
+    "originality 3/5 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1159,12 +1167,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours wing-pair (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/6, colour 6/5, layout 6/5, imagery 6/5, ",
+    "originality 4/5 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1218,12 +1230,17 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours quill (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/6, colour 7/6, layout 6/5, imagery 5/6, ",
+    "originality 4/4 (ours/theirs); short on imagery, aesthetics, ",
+    "originality. Next: draw the idea with a fresher construction for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1278,12 +1295,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours link-loop (packages/logo-library) is judged beside the page, ",
+    "round 2: type 7/6, colour 6/5, layout 6/6, imagery 6/5, ",
+    "originality 4/4 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1338,12 +1359,17 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-radial.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours leaf-turn (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/6, colour 6/6, layout 7/6, imagery 6/7, ",
+    "originality 3/4 (ours/theirs); short on imagery, aesthetics, ",
+    "originality. Next: draw the idea with a fresher construction for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1398,12 +1424,17 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-radial.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours view-brackets (packages/logo-library) is judged beside the ",
+    "page, round 2: type 6/7, colour 6/6, layout 6/6, imagery 6/6, ",
+    "originality 3/5 (ours/theirs); short on type, aesthetics, ",
+    "originality. Next: draw the idea with a fresher construction for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1458,12 +1489,17 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-radial.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours molecule (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/5, colour 6/6, layout 6/6, imagery 4/6, ",
+    "originality 3/5 (ours/theirs); short on imagery, aesthetics, ",
+    "originality. Next: draw the idea with a fresher construction for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1518,12 +1554,17 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours seal-loop (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/7, colour 6/6, layout 6/6, imagery 5/5, ",
+    "originality 3/5 (ours/theirs); short on type, aesthetics, ",
+    "originality. Next: draw the idea with a fresher construction for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1578,15 +1619,11 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
-  ],
-  "gap": {
-   "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/node-chain.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/olive-lattice",
@@ -1638,12 +1675,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-a.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours lattice-weave (packages/logo-library) is judged beside the ",
+    "page, round 2: type 7/6, colour 6/5, layout 7/6, imagery 6/6, ",
+    "originality 5/4 (ours/theirs); short on aesthetics. Next: finish ",
+    "the craft: shape, shading and balance for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1698,12 +1739,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours orange-loop (packages/logo-library) is judged beside the ",
+    "page, round 2: type 7/6, colour 7/6, layout 7/6, imagery 6/5, ",
+    "originality 4/4 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1758,12 +1803,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-radial.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours dandelion (packages/logo-library) is judged beside the page, ",
+    "round 2: type 7/6, colour 7/6, layout 7/6, imagery 6/6, ",
+    "originality 4/4 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1818,12 +1867,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours tulip-disc (packages/logo-library) is judged beside the page, ",
+    "round 2: type 7/6, colour 7/6, layout 7/6, imagery 6/6, ",
+    "originality 4/5 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1877,15 +1930,11 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
-  ],
-  "gap": {
-   "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-b.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/red-chevrons.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/red-tile",
@@ -1937,12 +1986,17 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-a.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours stripe-tile (packages/logo-library) is judged beside the ",
+    "page, round 2: type 6/6, colour 6/6, layout 7/6, imagery 5/6, ",
+    "originality 3/5 (ours/theirs); short on imagery, aesthetics, ",
+    "originality. Next: draw the idea with a fresher construction for ",
+    "the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1997,12 +2051,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours script-letter (packages/logo-library) is judged beside the ",
+    "page, round 2: type 6/4, colour 6/4, layout 7/3, imagery 5/4, ",
+    "originality 3/4 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2057,12 +2115,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-a.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours sprout-ribs (packages/logo-library) is judged beside the ",
+    "page, round 2: type 7/6, colour 7/4, layout 7/5, imagery 6/4, ",
+    "originality 4/5 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2116,12 +2178,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours dune-rise (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/6, colour 6/5, layout 6/5, imagery 5/4, ",
+    "originality 3/3 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2176,12 +2242,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours tilt-ring (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/6, colour 6/6, layout 7/6, imagery 6/5, ",
+    "originality 3/4 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2235,12 +2305,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours ink-dragon (packages/logo-library) is judged beside the page, ",
+    "round 2: type 7/6, colour 6/5, layout 7/5, imagery 6/4, ",
+    "originality 5/5 (ours/theirs); short on originality. Next: draw ",
+    "the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2295,15 +2369,11 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
-  ],
-  "gap": {
-   "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
-   ],
-   "unit": "placeholder-logo-library"
-  }
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-b.ts",
+   "packages/logo-library/src/catalogue.ts",
+   "lab/w-gap-logos/verdicts/violet-knot-x.json"
+  ]
  },
  {
   "url": "https://horizonx.so/logos/wire-cube",
@@ -2355,12 +2425,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-solid.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "Ours wire-cube (packages/logo-library) is judged beside the page, ",
+    "round 2: type 6/6, colour 6/6, layout 7/6, imagery 6/5, ",
+    "originality 3/4 (ours/theirs); short on aesthetics, originality. ",
+    "Next: draw the idea with a fresher construction for the logo."
    ],
    "unit": "placeholder-logo-library"
   }

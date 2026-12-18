@@ -1,0 +1,115 @@
+{
+ "row": "vangarde-art-books-brand-identity",
+ "logo": "folio-atelier",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "folio-atelier",
+   "row": "vangarde-art-books-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/vangarde-art-books-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.3240404,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 4,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 4.6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "clarity",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 8
+    },
+    {
+     "criterion": "usability",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The didone wordmark is clean, but the six unrelated marks (bracketed",
+     "I, quill, swirl, goblet, tulip, fork) never commit to one identity,",
+     "and the grey and red circles on the cover look arbitrary. The",
+     "applications are flat, generic vector mockups, and the pack shows no",
+     "colour or type specification."
+    ],
+    "rival": [
+     "The pack is coherent: one arched V mark with a construction and",
+     "clear-space drawing, a disciplined burgundy, navy, orange and cream",
+     "palette, and wide-tracked serif caps carried into a believable",
+     "editorial spread and book covers. The arch-and-sun motif follows a",
+     "familiar art-book trend, and only part of the pack is visible."
+    ],
+    "verdict": [
+     "B is better: it commits to one mark and one palette and shows them in",
+     "convincing, finished applications, while A spreads itself across six",
+     "marks and shows them in thin, flat mockups."
+    ]
+   },
+   "at": "2026-12-18T01:26:54.801Z"
+  }
+ ],
+ "latest": "lose"
+}

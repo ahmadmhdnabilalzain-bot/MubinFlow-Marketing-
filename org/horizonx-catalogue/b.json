@@ -4947,12 +4947,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours noorla-skincare (packages/logo-library) is judged beside the ",
+    "page, round 1: type 6/7, colour 6/8, layout 6/7, imagery 4/8, ",
+    "clarity 7/6, originality 4/5 (ours/theirs); short on type, colour, ",
+    "layout, imagery, aesthetics, originality. Next: draw the idea with ",
+    "a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -8898,12 +8903,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours crumb-hearth (packages/logo-library) is judged beside the ",
+    "page, round 1: type 6/7, colour 6/8, layout 6/7, imagery 4/8, ",
+    "clarity 5/6, originality 4/6 (ours/theirs); short on type, colour, ",
+    "layout, imagery, clarity, aesthetics, usability, originality. ",
+    "Next: draw the idea with a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -9961,12 +9971,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours verdant-daily (packages/logo-library) is judged beside the ",
+    "page, round 1: type 5/7, colour 5/7, layout 5/7, imagery 3/8, ",
+    "clarity 5/6, originality 3/6 (ours/theirs); short on type, colour, ",
+    "layout, imagery, clarity, aesthetics, usability, originality. ",
+    "Next: draw the idea with a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -15569,12 +15584,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours sonaris-audio (packages/logo-library) is judged beside the ",
+    "page, round 1: type 5/6, colour 6/7, layout 6/7, imagery 4/8, ",
+    "clarity 7/5, originality 3/6 (ours/theirs); short on type, colour, ",
+    "layout, imagery, aesthetics, originality. Next: draw the idea with ",
+    "a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -34445,12 +34465,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours voltara-energy (packages/logo-library) is judged beside the ",
+    "page, round 1: type 5/7, colour 4/7, layout 5/7, imagery 3/8, ",
+    "clarity 5/6, originality 3/6 (ours/theirs); short on type, colour, ",
+    "layout, imagery, clarity, aesthetics, usability, originality. ",
+    "Next: draw the idea with a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -37215,12 +37240,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours paylume-fintech (packages/logo-library) is judged beside the ",
+    "page, round 1: type 5/7, colour 5/7, layout 5/7, imagery 4/8, ",
+    "clarity 7/5, originality 3/7 (ours/theirs); short on type, colour, ",
+    "layout, imagery, aesthetics, originality. Next: draw the idea with ",
+    "a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -37811,12 +37841,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours dune-glow (packages/logo-library) is judged beside the page, ",
+    "round 1: type 6/7, colour 6/8, layout 6/8, imagery 4/9, clarity ",
+    "5/7, originality 3/6 (ours/theirs); short on type, colour, layout, ",
+    "imagery, clarity, aesthetics, usability, originality. Next: draw ",
+    "the idea with a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -38474,12 +38509,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours tareeq-mobility (packages/logo-library) is judged beside the ",
+    "page, round 1: type 5/7, colour 5/7, layout 6/7, imagery 3/8, ",
+    "clarity 7/6, originality 3/6 (ours/theirs); short on type, colour, ",
+    "layout, imagery, aesthetics, originality. Next: draw the idea with ",
+    "a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -39513,12 +39553,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours wadi-trail (packages/logo-library) is judged beside the page, ",
+    "round 1: type 5/6, colour 5/7, layout 5/6, imagery 4/7, clarity ",
+    "4/5, originality 3/4 (ours/theirs); short on type, colour, layout, ",
+    "imagery, clarity, aesthetics, usability, originality. Next: draw ",
+    "the idea with a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }
@@ -43548,12 +43593,17 @@
   "ours": [
    "skills/logo-designer/SKILL.md",
    "packages/vector-kit/README.md",
-   "packages/brand-kit/package.json"
+   "packages/brand-kit/package.json",
+   "packages/logo-library/src/pack.ts",
+   "packages/logo-library/src/pack-brands.ts"
   ],
   "gap": {
    "reason": [
-    "Logos and identities are made per client; no brand asset pack ",
-    "with mockups per brand."
+    "Ours folio-atelier (packages/logo-library) is judged beside the ",
+    "page, round 1: type 5/7, colour 5/7, layout 5/7, imagery 4/7, ",
+    "clarity 4/6, originality 3/5 (ours/theirs); short on type, colour, ",
+    "layout, imagery, clarity, aesthetics, usability, originality. ",
+    "Next: draw the idea with a fresher construction for the pack."
    ],
    "unit": "brand-pack"
   }

@@ -55,3 +55,14 @@ export function marketingLockup(l: MarketingLogo, markSvg: string,
   return { w: PAD * 2 + mw + gap + tw, h: PAD * 2 + mh, cx: mx + mw / 2, cy,
     mark: place(markSvg, mx, PAD), name };
 }
+
+/** The name alone, in the logo's face and layout-free. */
+export function marketingNameOnly(l: MarketingLogo, nameIn: string,
+  ink: string): Lockup {
+  const t = l.type, text = cased(l, nameIn);
+  const cap = l.size[1] * (t.scale ?? 0.3) * 1.6;
+  const r = marketingRun(t.font, text, PAD, PAD + cap * 1.25, cap,
+    t.track ?? 0, t.stretch ?? 1);
+  return { w: r.width + PAD * 2, h: cap * 1.9 + PAD * 2, cx: 0, cy: 0,
+    mark: "", name: `<g class="t">${paint(r, ink, t.outline)}</g>` };
+}

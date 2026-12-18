@@ -4,7 +4,7 @@
 import { deepShade } from "./colour";
 import { marketingSoften } from "./finish";
 import { part } from "./kit";
-import { marketingLockup } from "./lockup";
+import { marketingLockup, marketingNameOnly } from "./lockup";
 import type { MarketingLogo, MarketingLogoMotion,
   MarketingLogoOptions } from "./types";
 
@@ -94,9 +94,11 @@ export function marketingLogoSvgOf(logo: MarketingLogo,
   const mark = o.finish === "flat" ? shaped : marketingSoften(logo.id,
     shaped, logo.size[0], logo.size[1]);
   const only = o.part === "mark";
+  const ink = c[c.length - 1]!;
   const lk = only ? { w: logo.size[0], h: logo.size[1], cx: logo.size[0] / 2,
     cy: logo.size[1] / 2, mark, name: "" }
-    : marketingLockup(set, mark, name, c[c.length - 1]!);
+    : o.part === "name" ? marketingNameOnly(set, name, ink)
+      : marketingLockup(set, mark, name, ink);
   const w = Math.round(lk.w * 100) / 100, h = Math.round(lk.h * 100) / 100;
   const px = o.width === undefined ? "" : ` width="${o.width}" height="${
     Math.round(o.width * h / w)}"`;
@@ -104,7 +106,8 @@ export function marketingLogoSvgOf(logo: MarketingLogo,
     logo.motion, logo.id)}</style>`;
   const ground = o.ground === undefined ? ""
     : `<rect width="${w}" height="${h}" fill="${o.ground}"/>`;
-  const aria = only ? logo.name : `${logo.name}, ${name}`;
+  const aria = only ? logo.name : o.part === "name" ? name
+    : `${logo.name}, ${name}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"`
     + `${px} role="img" aria-label="${aria}" class="mf-${logo.id}" `
     + `style="--cx:${Math.round(lk.cx * 100) / 100}px;--cy:${Math.round(

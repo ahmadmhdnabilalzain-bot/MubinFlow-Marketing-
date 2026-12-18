@@ -71,7 +71,7 @@ export type MarketingLogoOptions = {
   /** `soft` (default): each colour shades gently; `flat`: as drawn. */
   finish?: "soft" | "flat";
   /** What to draw: the whole lockup (default) or the mark alone. */
-  part?: "lockup" | "mark";
+  part?: "lockup" | "mark" | "name";
   /** Moving (default) or the still end state. */
   animate?: boolean;
   /** A ground behind the mark. */
