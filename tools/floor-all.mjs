@@ -37,6 +37,7 @@ import {
 } from './lib/visual-floor.mjs';
 import { judgeCd, pieceFromCapture, readBrief, readPiece }
   from './lib/cd-judge.mjs';
+import { sectorNote } from './lib/reference-index.mjs';
 import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
 
@@ -46,7 +47,7 @@ const FIT_KINDS = CD_KINDS.filter((k) => !['effect', 'app-screen']
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business'];
+  '--lang', '--business', '--sector'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -82,8 +83,9 @@ export function parseArgs(argv) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   if (a.ours.length === 0) throw new Error('--ours names the pictures');
+  if (a.sector !== undefined) referencesOf(a.kind, a.sector);
   checkRubricArgs(a);
-  if (referencesOf(a.kind).length === 0) {
+  if (referencesOf(a.kind, a.sector).length === 0) {
     throw new Error(`no reference judges a ${a.kind}`);
   }
   return a;
@@ -95,10 +97,10 @@ const file = (p) => ({ name: path.basename(p),
 /** The pictures of each reference that has some on disk: a path that
  * does not exist is no picture, so that reference is not seen. */
 export function picturesOf(kind, evidence, base = root,
-  refused = readRefused().map((r) => r.path)) {
+  refused = readRefused().map((r) => r.path), sector = undefined) {
   const out = {};
   const seen = {};
-  for (const id of referencesOf(kind)) {
+  for (const id of referencesOf(kind, sector)) {
     const left = (evidence[id] ?? []).filter((p) => !refused.includes(p));
     if ((evidence[id] ?? []).length > 0 && left.length === 0) continue;
     const ok = [...left, ...(evidence[id]?.aspectPictures
@@ -136,7 +138,7 @@ export async function main(argv) {
   const ev = evidenceNow();
   await ensureReferences({ pack: ['creative-director'],
     guidelines: true, evidence: true, pictures: splitRefused(
-      evidencePictures(ev, referencesOf(a.kind), root)).reach });
+      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
@@ -146,10 +148,11 @@ export async function main(argv) {
   const { gatherLive } = await import('./lib/live-gather.mjs');
   const { refsDir } = await import('./lib/references.mjs');
   const seat = seatModel();
-  const { pictures, evidence } = picturesOf(a.kind, ev);
+  const { pictures, evidence } = picturesOf(a.kind, ev,
+    root, undefined, a.sector);
   // A reference whose every picture the source refuses (4od) is left
   // out and named; it does not block the pass.
-  const refusedIds = referencesOf(a.kind).filter((id) =>
+  const refusedIds = referencesOf(a.kind, a.sector).filter((id) =>
     (ev[id] ?? []).length > 0 && !pictures[id]);
   for (const id of refusedIds) console.log(`refused at source: ${id}`);
   const judge = checkedSeat(async ({ task, files }) => {
@@ -184,6 +187,8 @@ export async function main(argv) {
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       ...(cd ? { cd } : {}) } });
+  v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
+    .slice(0, 12);
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
