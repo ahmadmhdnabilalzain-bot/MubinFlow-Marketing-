@@ -15,6 +15,9 @@
 //     [--brand existing|none --brand-file source.json --guidelines yes
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
+//   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
+//     (LEDGER 4pr: the client changed the list after confirming; only
+//     before any step is recorded; the old intake is kept superseded)
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--rehearse | --preflight]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
@@ -76,6 +79,7 @@ import {
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
+import { reintake } from './lib/visual-flow-reintake.mjs';
 import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
@@ -251,12 +255,12 @@ async function send(file, picture, opts) {
 
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
-  if (!['init', 'paid', 'next'].includes(cmd)) {
+  if (!['init', 'paid', 'next', 'reintake'].includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
-  const args = ['init', 'paid', 'next', 'council', ...NO_FILE]
+  const args = ['init', 'paid', 'next', 'reintake', 'council', ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -268,6 +272,7 @@ export async function main(argv) {
   }
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init') init(file, opts);
+  else if (cmd === 'reintake') reintake(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'council') {

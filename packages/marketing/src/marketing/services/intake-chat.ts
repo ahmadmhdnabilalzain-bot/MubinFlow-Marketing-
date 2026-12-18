@@ -259,6 +259,32 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         turns: [...st.turns, { from: "client",
           text: marketingChatClean(typed, 200), at }] });
     },
+    /** The client changes the list after confirming: the chat opens
+     * again, the confirmation and the review are cleared, a signed
+     * intake file is marked superseded (kept) and the reopening is
+     * recorded. The agent reads the list back; the client must type
+     * the confirming word again before a new intake is signed. */
+    async reopen(client: string, reason: string) {
+      const held = await load(client);
+      const at = await stamp(d.ports);
+      if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+      const st = held.record;
+      if (st.status === "open" || st.confirmedAt === undefined) {
+        return marketingRefuse("not-confirmed", "the intake was never "
+          + "confirmed: there is nothing to reopen");
+      }
+      const why = marketingChatClean(reason, 500);
+      if (why === "" || !at) return marketingRefuse("empty", "say why");
+      const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
+      const list = st.deliverables;
+      return advance({ ...rest, status: "open", ready: false,
+        ...(list ? { deliverables: { list: list.list,
+          sha256: list.sha256 } } : {}),
+        reopenings: [...(st.reopenings ?? []), { at, reason: why,
+          ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
+        turns: [...st.turns, { from: "client" as const, at,
+          text: `[the client reopened the confirmed intake: ${why}]` }] });
+    },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(client: string) {
       const held = await load(client);
@@ -270,7 +296,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         extension: "json", bytes: new TextEncoder().encode(
           JSON.stringify(s.signed, null, 2)) });
       if (!f.ok) return marketingRefuse("store-failed", f.message);
-      const w = await save({ ...held.record, status: "handed-over" });
+      const w = await save({ ...held.record, status: "handed-over",
+        signedRef: f.ref });
       return w.ok ? marketingOk({ signed: s.signed as MarketingSignedIntake,
         ref: f.ref }) : marketingRefuse("store-failed", w.message);
     },
