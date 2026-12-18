@@ -19,7 +19,8 @@ import {
 
 // The gates of LEDGER 4kh, 4jz, 4kc hold in these orders and records, so
 // each test shows the rule it is about (the gates have their own tests).
-const GATED = { orderVersion: 1, businessRead: { file: 'b.md', version: 1,
+const GATED = { sector: 'food-drink', orderVersion: 1,
+  businessRead: { file: 'b.md', version: 1,
   writtenBy: 'strategist', signedBy: 'creative-director' } };
 const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
   { orderFileVersion: 1, reviewFile: 'lab/w-claude-only/fixtures/review.md',
@@ -255,7 +256,8 @@ const CITED_ALL = ['client-brief', 'assessment-website',
   'product-screen-inventory'].map((source) => ({ source }));
 
 test('the flow tool refuses a step out of sequence', () => {
-  const order = { signed: [...CHAIN, 'brand-guidelines'] };
+  const order = { sector: 'food-drink',
+    signed: [...CHAIN, 'brand-guidelines'] };
   const set = { artifact: 'website-visuals', role: 'generation-specialist',
     kind: 'make' };
   assert.deepEqual(refusals(order, set, undefined,
@@ -284,7 +286,7 @@ test('a sign-off by the producer of the same artifact is refused', () => {
     assert.deepEqual(selfSignProblems({ artifact: id, kind: 'sign-off',
       role: 'creative-director' }, maker), []);
   }
-  const order = { signed: FULL };
+  const order = { sector: 'food-drink', signed: FULL };
   const rec = { ...DONE, artifact: 'website-concept-pictures',
     role: 'generation-specialist' };
   const doc = { body: { concepts: concepts(5), ...body() } };

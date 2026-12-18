@@ -1,10 +1,10 @@
 # Floor guidelines
 
-Each guideline is met or not met, and the judge marks every one. The general
+Each guideline is met or not met, and the judge marks every one. The craft
 guidelines apply to every piece; a sector's own apply to a business in that
 sector.
 
-## General
+## Craft, every piece
 
 - type-body-size: Body text is at least 14 px on desktop and 16 px on the
   phone; no readable text on any page is set below 12 px.

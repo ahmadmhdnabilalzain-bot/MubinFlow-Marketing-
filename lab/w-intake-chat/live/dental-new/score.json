@@ -1,0 +1,194 @@
+{
+  "profile": "dental-new",
+  "scenario": "new",
+  "score": {
+    "of": "signed intake",
+    "found": [
+      "services",
+      "booking",
+      "licence"
+    ],
+    "missed": [
+      "languages"
+    ]
+  },
+  "cost": {
+    "agentAndReviewerUsd": 0.361202,
+    "sideModelsUsd": 0.008195,
+    "totalUsd": 0.369397,
+    "agentCalls": 11,
+    "failedCalls": 0,
+    "maxCallUsd": 0.054815,
+    "sideCalls": 10,
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "compliance/healthcare-advertising.md"
+    ],
+    "knowledgeHits": [
+      "client-onboarding/examples/regulated-launch-worked.md",
+      "client-onboarding/frameworks/setup-domain-email.md",
+      "client-onboarding/library/discovery/new-site.md",
+      "client-onboarding/library/discovery/upgrade.md",
+      "compliance/healthcare-advertising.md"
+    ],
+    "verdicts": [
+      {
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "Arabic clinic name has an owner (Dr Huda with staff) but no date; set one before the Arabic copy and logo work.",
+          "Domain choice, legal pages review and go-live date are marked 'date to be agreed'; fix actual dates.",
+          "Hosting is still to settle and has no owner or date.",
+          "WhatsApp number, licence number and copy, and photos are due today from Dr Huda; chase if they don't arrive.",
+          "Example sites the client likes have no date.",
+          "Read-back is awaiting client correction; record the outcome.",
+          "Healthcare advertising check and the medical director's approval are still to be done per compliance/healthcare-advertising.md. No compliance claim is made."
+        ]
+      }
+    ],
+    "turnShapes": [
+      {
+        "sentences": 3,
+        "questions": 1
+      },
+      {
+        "sentences": 2,
+        "questions": 1
+      },
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 1
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 7,
+        "questions": 1
+      },
+      {
+        "sentences": 8,
+        "questions": 1
+      }
+    ],
+    "perCall": [
+      {
+        "agent": "client-onboarding",
+        "costMicros": 28911,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 219,
+        "cachedTokens": 10631,
+        "usd": 0.028911
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 16302,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 287,
+        "cachedTokens": 14566,
+        "usd": 0.016302
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 20460,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 532,
+        "cachedTokens": 14905,
+        "usd": 0.02046
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 34113,
+        "turns": 4,
+        "inputTokens": 6,
+        "outputTokens": 1156,
+        "cachedTokens": 16720,
+        "usd": 0.034113
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 54815,
+        "turns": 4,
+        "inputTokens": 6,
+        "outputTokens": 1451,
+        "cachedTokens": 21291,
+        "usd": 0.054815
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 24011,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1004,
+        "cachedTokens": 9565,
+        "usd": 0.024011
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 43156,
+        "turns": 4,
+        "inputTokens": 6,
+        "outputTokens": 1520,
+        "cachedTokens": 18831,
+        "usd": 0.043156
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 32453,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1381,
+        "cachedTokens": 10319,
+        "usd": 0.032453
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 44830,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1625,
+        "cachedTokens": 19407,
+        "usd": 0.04483
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 27603,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 858,
+        "cachedTokens": 10985,
+        "usd": 0.027603
+      },
+      {
+        "agent": "account-manager",
+        "costMicros": 34548,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1154,
+        "cachedTokens": 4779,
+        "usd": 0.034548
+      }
+    ]
+  },
+  "stopped": ""
+}

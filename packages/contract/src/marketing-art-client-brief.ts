@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MarketingSector } from "./marketing-reference-index";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
   MarketingCount,
@@ -231,6 +232,12 @@ const Questions = marketingOptionalSection({
 
 /** The body of the client brief: one key per section of the template. */
 export const MarketingClientBriefBody = z.strictObject({
+  /** The business sector, asked first and read by every later step
+   * (LEDGER 4ph, 4pi): the client's own words, the sector they resolve
+   * to, and whether the flow adds it for this order. */
+  sectorWords: text(1, 300),
+  sector: MarketingSector,
+  sectorNew: z.boolean().optional(),
   snapshot: Snapshot,
   people: People,
   businessGoal: BusinessGoal,

@@ -875,43 +875,6 @@
   "added": "2026-12-18"
  },
  {
-  "id": "4pg",
-  "grade": "missing",
-  "unit": "w-ref-sector",
-  "plan": "relabel 36 general references; a check refuses general",
-  "files": [
-   "org/visual-evidence.json",
-   "tools/lib/reference-index.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4ph",
-  "grade": "missing",
-  "unit": "w-ref-sector",
-  "plan": "intake asks sector first; order sector required; flow reads it",
-  "files": [
-   "packages/contract/src",
-   "skills"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4pi",
-  "grade": "missing",
-  "unit": "w-ref-sector",
-  "plan": "open sector question; unknown sector added to the list",
-  "files": [
-   "packages/contract/src",
-   "skills",
-   "org/floor-guidelines.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
   "id": "4pj",
   "grade": "missing",
   "unit": "w-intake-stages",

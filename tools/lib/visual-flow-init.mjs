@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeProblems, intakeRecord } from './intake-gate.mjs';
+import {
+  addSector, sectorProblem,
+} from './reference-index.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -55,10 +58,25 @@ export function init(file, opts) {
   const bad = intakeProblems(intake);
   if (bad.length > 0) return refuse(bad);
   const signed = opts.intake ? read(opts.intake) : undefined;
+  // The order's sector is the signed intake's, asked first and never
+  // guessed (LEDGER 4ph, 4pi); our own site names it (--sector). A new
+  // sector is added to the list for this order, which waits for its
+  // guidelines and references before makers start.
+  const sector = signed?.sector ?? opts.sector;
+  const sectorNew = signed?.sectorNew === true;
+  const sbad = sectorNew ? [] : sectorProblem(sector);
+  if (sbad.length > 0) return refuse(sbad.map((b) => `order: ${b}`));
+  if (sectorNew) {
+    addSector({ sector, words: signed.sectorWords,
+      order: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site` });
+  }
   const cross = signed ? brandCrossProblems(signed.brandSource,
     optionBrand(opts)) : [];
   if (cross.length > 0) return refuse(cross);
-  write(file, { ...brandOf(opts, signed), client: opts.client ?? 'fictional',
+  write(file, { ...brandOf(opts, signed), sector,
+    sectorWords: signed?.sectorWords ?? opts['sector-words'],
+    sectorNew: sectorNew || undefined,
+    client: opts.client ?? 'fictional',
     signed: (opts.signed ?? '').split(',').filter(Boolean),
     orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
     payments: [], job: opts.job ?? 'client',

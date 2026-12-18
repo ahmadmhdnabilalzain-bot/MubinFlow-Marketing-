@@ -8,6 +8,7 @@ import { z } from "zod";
 import { MarketingBrandSource } from "./marketing-brand-source";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { MarketingSector } from "./marketing-reference-index";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website"] as const;
@@ -100,6 +101,12 @@ export const MarketingIntakeChatState = z.strictObject({
   uploads: z.array(MarketingIntakeUpload).max(40),
   /** Whether the client has a brand; absent until the agent records it. */
   brandSource: MarketingBrandSource.optional(),
+  /** The business sector, asked first (LEDGER 4ph, 4pi): the client's
+   * own words, the sector the agent resolved them to, and whether it is
+   * a sector the flow adds for this order. */
+  sectorWords: marketingData(300).optional(),
+  sector: MarketingSector.optional(),
+  sectorNew: z.boolean().optional(),
   /** On an upgrade, the client said in the chat it has no logo; needed
    * for brand `none`, beside the survey finding none (LEDGER 4lx). */
   noLogoConfirmedAt: Timestamp.optional(),
@@ -133,6 +140,12 @@ export const MarketingSignedIntake = z.strictObject({
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
   brandSource: MarketingBrandSource,
+  /** The client's business sector, asked first (LEDGER 4ph, 4pi): the
+   * client's words, the sector id they resolve to, and whether the flow
+   * adds it for this order (references and guidelines gathered first). */
+  sectorWords: marketingData(300),
+  sector: MarketingSector,
+  sectorNew: z.boolean().optional(),
   noLogoConfirmedAt: Timestamp.optional(),
   websiteStudy: MarketingWebsiteStudy.nullable(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),

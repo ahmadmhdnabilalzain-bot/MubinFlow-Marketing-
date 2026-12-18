@@ -18,10 +18,13 @@
     {"heading": "12. Constraints and permits", "key": "constraintsAndPermits"},
     {"heading": "13. Questions for the client", "key": "questionsForClient"}
   ],
-  "headerKeys": [],
+  "headerKeys": ["sectorWords", "sector", "sectorNew"],
   "body": {
     "type": "object",
     "properties": {
+      "sectorWords": {"type": "string", "minLength": 1, "maxLength": 300},
+      "sector": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$"},
+      "sectorNew": {"type": "boolean"},
       "snapshot": {
         "type": "object",
         "properties": {
@@ -879,6 +882,8 @@
       }
     },
     "required": [
+      "sectorWords",
+      "sector",
       "snapshot",
       "people",
       "businessGoal",

@@ -46,7 +46,7 @@ test('our own site opens a job; launch lists every open record', () => {
   const brief = path.join(tmp, 'brief.md');
   fs.writeFileSync(brief, '# the lead\'s written brief');
   run(['init', order, '--job', 'agency-only', '--stand-in', brief,
-    '--client', 'ownsite', '--signed', SIGNED]);
+    '--sector', 'consultancy', '--client', 'ownsite', '--signed', SIGNED]);
   const rec = put('rec.json', { role: 'web-developer', kind: 'make' });
   assert.match(run(['build', order, rec, '--doc', buildDoc()]),
     /FILED the build as .*website-build.*v2/);

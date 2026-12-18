@@ -8,6 +8,26 @@ export type Profile = {
 };
 
 export const PROFILES: Profile[] = [
+  { id: "dental-new", scenario: "new", type: "clinic",
+    persona: "Dr Huda, who runs a family dental clinic in Dubai Marina. "
+      + "You have no website; patients book by phone and WhatsApp. You "
+      + "say what you do in plain words when asked.",
+    files: [],
+    hidden: [
+      { id: "services", fact: "Family dentistry, braces and whitening" },
+      { id: "booking", fact: "Wants online booking requests, not payment" },
+      { id: "languages", fact: "Patients speak English and Arabic" },
+      { id: "licence", fact: "The clinic licence number must be shown" }] },
+  { id: "falconry-new", scenario: "new", type: "shop",
+    persona: "Saif, who sells falconry supplies from a shop in Al Ain: "
+      + "hoods, jesses, perches and travel cases for falcons. You have "
+      + "no website. You say what you do in plain words when asked.",
+    files: [],
+    hidden: [
+      { id: "products", fact: "Hoods, jesses, perches and travel cases" },
+      { id: "shipping", fact: "Ships across the GCC by courier" },
+      { id: "language", fact: "Customers are mostly Arabic speakers" },
+      { id: "orders", fact: "Orders come by WhatsApp today" }] },
   { id: "ecommerce-new", scenario: "new", type: "e-commerce",
     persona: "Mariam, owner of Dune Sweets, a home bakery in Dubai that "
       + "sells cakes and Arabic sweets today only through Instagram "
