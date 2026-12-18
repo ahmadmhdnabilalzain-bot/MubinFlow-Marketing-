@@ -29,13 +29,16 @@ export const falseColourEngine: MarketingEngine = (src, p) => {
     const i = y * src.width + x;
     if (split && x < src.width / 2) return c;
     const t = tone(c, p.contrast() * 0.6, 0);
+    const sm = p.num('toneSmoothing', 0);
     if (thermal) return ramp(p, clamp((lum[i] ?? 0) * 1.15 * (1
       + p.contrast() * 0.5)));
     const green = clamp((t[1] - Math.max(t[0], t[2])) * 4);
     const pink: Rgb = [clamp(t[1] * 1.15 + 0.2), t[0] * 0.55,
       clamp(t[1] * 0.75 + 0.1)];
     const sky: Rgb = [t[0] * 0.8, t[1] * 0.95, clamp(t[2] * 1.1)];
-    const base = mixRgb([luma(t), luma(t), luma(t)], sky, 0.55);
+    const lm = mixRgb([luma(t), luma(t), luma(t)], [lum[i] ?? 0, lum[i] ?? 0,
+      lum[i] ?? 0], sm);
+    const base = mixRgb(lm, sky, 0.55);
     return mixRgb(base, pink, smooth(0, 0.6, green));
   });
   return { raster: grain(out, p.num('grain', 3) / 16, 7) };
@@ -77,8 +80,8 @@ export const embossEngine: MarketingEngine = (src, p) => {
     const i = y * w + x;
     const nx = -(gx[i] ?? 0) * depth * sign, ny = -(gy[i] ?? 0) * depth * sign;
     const l = (nx * Math.cos(ang) + ny * Math.sin(ang)) * Math.cos(el)
-      + Math.sin(el) * 0.5;
-    const k = clamp(0.5 + l * 0.9);
+      + Math.sin(el) * 0.5 + ((lum[i] ?? 0) - 0.5) * p.num('toneToEdges', 0);
+    const k = clamp(0.5 + l * 0.9 * (1 - p.num('lightSoftness', 0) / 24));
     const c = k > 0.5 ? mixRgb(paper, [1, 1, 1], (k - 0.5) * 1.6)
       : mixRgb(paper, shade, (0.5 - k) * 2 * (0.6 + crease * 0.6));
     const f = (noise2(x / 1.2, y / 1.2, 3) - 0.5) * fibre * 0.08;
@@ -155,15 +158,18 @@ export const letterpressEngine: MarketingEngine = (src, p) => {
     const at = (dx: number): number => lum[Math.min(src.height - 1, y)
       * src.width + clamp(Math.round(x + dx), 0, src.width - 1)] ?? 0;
     const l = at(0);
-    let a = l < lvl * (pop ? 0.9 : 1) ? 1 : 0;
+    const lc = clamp((l - 0.5) * (1 + p.contrast()) + 0.5);
+    let a = lc < lvl * (pop ? 0.9 : 1) ? 1 : 0;
     if (pop) {
       const cell = 7;
       const d = Math.hypot((x % cell) - cell / 2, (y % cell) - cell / 2);
-      a = d < (1 - l) * cell * 0.6 ? 1 : 0;
+      a = d < (1 - lc) * cell * 0.6 * (0.5 + lvl) ? 1 : 0;
     }
     const b = two && at(miss * 3) < sh * 0.6 ? 1 : 0;
     const dot = hash2(x, y, 5) > 1 - speck * 0.12 ? 0.35 : 0;
-    let c = mixRgb(paper, shadow, b * 0.9);
+    const pg = (hash2(x, y, 8) - 0.5) * p.num('paperGrain', 0) * 0.12;
+    let c = mixRgb([paper[0] + pg, paper[1] + pg, paper[2] + pg], shadow,
+      b * 0.9);
     c = mixRgb(c, ink, clamp(a - dot));
     const deb = p.num('debossDepth', 0.4) * 0.1 * (a ? 1 : 0)
       * (noise2(x / 1.5, y / 1.5, 2) - 0.5);

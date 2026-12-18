@@ -1,6 +1,6 @@
 // The lens editor: anaglyph stereo, chroma shift and light leaks, one
 // control sheet with three modes (the preset sets which).
-import { glow, grain, mapPixels, mixRgb, saturate } from '../fx';
+import { glow, grain, mapPixels, mixRgb, saturate, scanlines } from '../fx';
 import {
   blurPlane, clamp, hash2, lumaMap, type MarketingRaster, noise2, type Rgb,
   sample,
@@ -71,8 +71,8 @@ const leak = (src: MarketingRaster, p: MarketingParams): MarketingRaster => {
     const add = (band * 0.6 + core * 0.7 + streak) * str * 0.5;
     const out: [number, number, number] = [c[0] + hot[0] * add,
       c[1] + hot[1] * add, c[2] + hot[2] * add * 0.6];
-    return [Math.max(faded * 0.12, clamp(out[0])), Math.max(faded * 0.1,
-      clamp(out[1])), Math.max(faded * 0.14, clamp(out[2]))];
+    return [Math.max(faded * 0.3, clamp(out[0])), Math.max(faded * 0.26,
+      clamp(out[1])), Math.max(faded * 0.32, clamp(out[2]))];
   });
 };
 
@@ -86,6 +86,7 @@ export const lensEngine: MarketingEngine = (src, p, t) => {
     out = mapPixels(out, (_x, _y, c) => saturate(c, p.num('saturation', 1)));
   }
   const g = p.num('grain', 0);
+  if (mode === 'Chroma Shift') out = scanlines(out, p.num('scanlines', 0));
   out = glow(grain(out, g, p.num('seed', 3)), 4, mode === 'Light Leak'
     ? 0.18 : 0);
   void hash2;

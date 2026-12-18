@@ -26,8 +26,13 @@ export const meltEngine: MarketingEngine = (src, p, t) => {
     const inside = 1 - smooth(1 - p.num('softEdge', 0.6), 1, dz);
     const fold = Math.sin((y - zy) / zh * waves + t0) * 0.5
       + (noise2(y / 30, t0, 3) - 0.5) * p.num('unevenFolds', 0.5) * 2;
-    const dx = (pull * (1 + fold) + p.num('tongueLength', 5) * 8
-      * noise2(y / 25, 4, 1)) * inside;
+    const subj = smooth(p.num('subjectThreshold', 0.1), 0.5,
+      luma(sample(src, x, y)));
+    const sway = Math.sin(y / 20 + t0 * 2) * p.num('tongueSway', 0) * 10;
+    const tips = Math.abs(fold) ** (1 - p.num('sharpTips', 0) * 0.6);
+    const dx = (pull * (1 + tips * Math.sign(fold))
+      + p.num('tongueLength', 5) * 8 * noise2(y / 25, 4, 1) + sway)
+      * inside * (0.4 + 0.6 * subj);
     const r = sample(src, x - dx - split * inside, y)[0];
     const g = sample(src, x - dx, y)[1];
     const b = sample(src, x - dx + split * inside, y)[2];
@@ -52,8 +57,15 @@ export const scalesEngine: MarketingEngine = (src, p, t) => {
     const r = Math.hypot(u, v * (1 + (1 - rnd))) ;
     const z = Math.sqrt(Math.max(0, 1 - Math.min(1, r) ** 2)) * dome;
     const nx = u * dome * 0.6, ny = v * dome * 0.6;
-    const c = tone(sample(src, x + nx * 8, y + ny * 8), p.contrast(),
-      p.brightness());
+    const wv = p.num('waveWarp', 0) * 14, ws = p.num('waveSize', 1);
+    const wx = Math.sin(y / (30 * ws) + t * 0.3) * wv;
+    const wy = Math.cos(x / (30 * ws) + t * 0.3) * wv;
+    const rf = p.num('lensRefraction', 0) * 14;
+    const ps = p.num('prismSplit', 0);
+    const c0 = sample(src, x + nx * rf + wx, y + ny * rf + wy);
+    const c = tone([sample(src, x + nx * rf + wx + ps, y + wy)[0], c0[1],
+      sample(src, x + nx * rf + wx - ps, y + wy)[2]], p.contrast(),
+    p.brightness());
     const l = luma(c);
     const lightK = Math.max(0, nx * Math.cos(ang) + ny * Math.sin(ang))
       + z * 0.3;
@@ -69,10 +81,16 @@ export const scalesEngine: MarketingEngine = (src, p, t) => {
 };
 
 export const poolEngine: MarketingEngine = (src, p, t) => {
+  const r = poolCore(src, p, t);
+  return { raster: glow(r.raster, 4, p.num('glow', 0) * 0.5) };
+};
+
+const poolCore: MarketingEngine = (src, p, t) => {
   const n = p.num('cellsAcross', 8), rip = p.num('ripple', 0.55);
   const refr = p.num('refraction', 0.25) * 18, lw = p.num('lineWidth', 0.014);
   const inten = p.num('intensity', 1.2), fringe = p.num('colourFringe', 0.25);
-  const t0 = p.on('animate') ? t : 0;
+  const loop = p.num('loopDuration', 10), drift = p.num('drift', 0.3);
+  const t0 = p.on('animate') ? (t % loop) / loop * Math.PI * 2 : 0;
   const tint = p.col('waterColour'), lightC = p.col('lightColour');
   const field = (x: number, y: number): number => {
     const u = x / src.width * n, v = y / src.width * n;
@@ -80,7 +98,8 @@ export const poolEngine: MarketingEngine = (src, p, t) => {
     for (let j = -1; j <= 1; j++) {
       for (let i = -1; i <= 1; i++) {
         const cx = Math.floor(u) + i, cy = Math.floor(v) + j;
-        const px = cx + 0.5 + Math.sin(t0 + hash2(cx, cy, 1) * 6) * 0.4 * rip;
+        const px = cx + 0.5 + Math.sin(t0 + hash2(cx, cy, 1) * 6) * 0.4 * rip
+          + t0 * drift * 0.1;
         const py = cy + 0.5 + Math.cos(t0 + hash2(cx, cy, 2) * 6) * 0.4 * rip;
         const d = Math.hypot(u - px, v - py);
         if (d < best) { second = best; best = d; }
@@ -93,13 +112,26 @@ export const poolEngine: MarketingEngine = (src, p, t) => {
     const e = field(x, y);
     const dx = (field(x + 2, y) - field(x - 2, y)) * refr;
     const dy = (field(x, y + 2) - field(x, y - 2)) * refr;
-    const base = sample(src, x + dx * 6, y + dy * 6);
-    const c = mixRgb(base, tint, p.num('waterTint', 0.35) * 0.6);
-    const line = (1 - smooth(0, lw * 6, e)) * inten;
+    const lens = 1 + p.num('cellLens', 0) * (1 - smooth(0, 0.5, e)) * 0.3;
+    const base0 = sample(src, (x - src.width / 2) / lens + src.width / 2
+      + dx * 6, y + dy * 6);
+    const base = tone(base0, p.contrast(), p.brightness());
+    const shade = 1 - p.num('depthShade', 0) * (y / src.height) * 0.6;
+    const specks = hash2(x, y, 6) < p.num('floorSpecks', 0) * 0.03 ? 0.4 : 0;
+    const c0 = mixRgb(base, tint, p.num('waterTint', 0.35) * 0.6);
+    const c: Rgb = [c0[0] * shade + specks, c0[1] * shade + specks,
+      c0[2] * shade + specks];
+    const echo = (1 - smooth(0, lw * 12, Math.abs(e - 0.18)))
+      * p.num('rippleEcho', 0) * 0.4;
+    const line = (1 - smooth(0, lw * 6, e)) * inten + echo;
     const f: Rgb = [line * (1 + fringe), line, line * (1 - fringe * 0.5)];
-    return [clamp(c[0] + lightC[0] * f[0] * 0.55), clamp(c[1] + lightC[1]
-      * f[1] * 0.55), clamp(c[2] + lightC[2] * f[2] * 0.55)];
-  }) };
+    const sp = hash2(Math.floor(x / (p.num('sparkleSize', 2) + 1)),
+      Math.floor(y / (p.num('sparkleSize', 2) + 1)), 8)
+      < p.num('sparkleAmount', 0) * 0.02 * p.num('sparkle', 0) * 2 ? 0.9 : 0;
+    return [clamp(c[0] + lightC[0] * (f[0] * 0.55 + sp)),
+      clamp(c[1] + lightC[1] * (f[1] * 0.55 + sp)),
+      clamp(c[2] + lightC[2] * (f[2] * 0.55 + sp))];
+  }), };
 };
 
 export const rainEngine: MarketingEngine = (src, p, t) => {
@@ -147,7 +179,8 @@ export const splitEngine: MarketingEngine = (src, p, t) => {
     const hh = (hb + luma(mix) * p.num('hueByTone', 0.5) + hash2(bx, row, 5)
       * p.num('huePerBlock', 0.9)) % 1;
     const col = mixRgb(mix, hue(hh, 0.85, clamp(luma(mix) * expo)), spec);
-    const s = sa * Math.max(0, 1 - Math.abs(x - cut) / streak) * 0.5;
+    const s = sa * Math.max(0, 1 - Math.abs(x - cut) / streak) * 0.5
+      + p.num('cutGlow', 0) * Math.max(0, 1 - Math.abs(x - cut) / 12) * 0.5;
     const line = y % Math.round(lsp * 2) < lsp ? 1 : 1 - ldp * 0.5;
     const rr = sample(src, x + slip, y)[0];
     return [clamp((col[0] * 0.8 + rr * 0.2 + s) * line),
@@ -166,11 +199,12 @@ export const traceEngine: MarketingEngine = (src, p, t) => {
   const fill = p.num('fill', 138) / 200;
   return { raster: mapPixels(src, (x, y, c) => {
     let acc: Rgb = [c[0] * 0.25, c[1] * 0.25, c[2] * 0.25];
-    for (let k = 1; k <= 4; k++) {
+    const copies = 2 + Math.round(p.num('persistenceMs', 1100) / 1500);
+    for (let k = 1; k <= copies; k++) {
       const i = Math.floor(y) * w + clamp(Math.floor(x + k * size * wt * 1.4
         + Math.sin(t + k) * 2), 0, w - 1);
       const e = clamp((mag[i] ?? 0) * (0.4 + sens * 1.6)) * (1 - k / 5)
-        * amount * 2.2;
+        * amount * 2.2 * (1 - k / (copies + 1)) / (1 - k / 5 || 1);
       const col = hue((k * 0.12 + age * 0.5 + y / h * 0.2) % 1, 0.8, 1);
       acc = [acc[0] + col[0] * e * fill, acc[1] + col[1] * e * fill,
         acc[2] + col[2] * e * fill];

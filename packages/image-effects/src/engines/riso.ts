@@ -3,8 +3,8 @@
 // echo copies and a fading streak blur. Serves the riso pages.
 import { grain, glow, mapPixels, mixRgb } from '../fx';
 import {
-  areaMean, blurPlane, clamp, luma, type MarketingRaster, marketingClone,
-  type Rgb, sample, smooth,
+  areaMean, blurPlane, clamp, hash2, luma, type MarketingRaster, marketingClone,
+  type Rgb, sample, smooth, tone,
 } from '../raster';
 import type { MarketingParams } from '../params';
 import type { MarketingEngine } from './types';
@@ -22,7 +22,8 @@ function plateValue(c: Rgb, balance: number, which: 0 | 1): number {
 function cover(shape: string, v: number, u: number, w: number,
   gap: number): number {
   if (shape === 'Round dots') {
-    return Math.hypot(u - 0.5, w - 0.5) < Math.sqrt(v) * 0.7 ? 1 : 0;
+    return Math.hypot(u - 0.5, w - 0.5) < Math.sqrt(v) * 0.7 * (1 - gap)
+      ? 1 : 0;
   }
   if (shape === 'Continuous') return v;
   const g = gap / 2;
@@ -30,7 +31,7 @@ function cover(shape: string, v: number, u: number, w: number,
 }
 
 export const risoEngine: MarketingEngine = (src, p, t) => {
-  const base = echo(fade(src, p), p, t);
+  const base = echo(fade(toned(src, p), p), p, t);
   const shape = p.str('screenShape');
   const size = Math.max(shape === 'Continuous' ? 1 : 3,
     Math.round(p.num('blockSize', 4) * (shape === 'Round dots' ? 2 : 1)));
@@ -42,6 +43,8 @@ export const risoEngine: MarketingEngine = (src, p, t) => {
   const bal = p.num('plateBalance', 0);
   const c = p.contrast(), b = p.brightness();
   const inv = p.on('invert');
+  const pulse = p.on('animate')
+    ? 1 + p.num('amount', 0) * 0.4 * Math.sin(t * p.num('speed', 1) * 2) : 1;
   const out = mapPixels(base, (x, y) => {
     const cx = Math.floor(x / size), cy = Math.floor(y / size);
     const u = (x - cx * size) / size, w = (y - cy * size) / size;
@@ -50,7 +53,7 @@ export const risoEngine: MarketingEngine = (src, p, t) => {
       const l = clamp((luma(m) - 0.5) * (1 + c) + 0.5 + b);
       const adj: Rgb = [l, l, l];
       const v = plateValue(which ? m : adj, bal, which);
-      return clamp((inv ? 1 - v : v) * strength);
+      return clamp((inv ? 1 - v : v) * strength * pulse);
     };
     const ka = cover(shape, val(cx * size, 0), u, w,
       p.num('blockGap', 0)) ;
@@ -69,6 +72,10 @@ export const risoEngine: MarketingEngine = (src, p, t) => {
 
 const mul = (a: Rgb, b: Rgb): Rgb => [a[0] * b[0] * 1.1, a[1] * b[1] * 1.1,
   a[2] * b[2] * 1.1];
+
+const toned = (r: MarketingRaster, p: MarketingParams): MarketingRaster =>
+  mapPixels(r, (_x, _y, c) => tone(c, p.contrast() * 0.5,
+    p.brightness() * 0.5));
 
 function echo(r: MarketingRaster, p: MarketingParams, t: number):
   MarketingRaster {
@@ -100,7 +107,8 @@ function fade(r: MarketingRaster, p: MarketingParams): MarketingRaster {
     return blurPlane(pl, r.width, r.height, reach * 0.4);
   });
   for (let y = 0; y < r.height; y++) {
-    const f = smooth(start, 1, y / r.height);
+    const f = smooth(start, 1, y / r.height)
+      * (1 - p.num('streakVariation', 0) / 100 * 0.5 * hash2(y, 7, 3));
     for (let x = 0; x < r.width; x++) {
       const i = y * r.width + x;
       for (let k = 0; k < 3; k++) {

@@ -145,7 +145,8 @@ export const contourEngine: MarketingEngine = (src, p) => {
   const glowK = p.num('glow', 0.5);
   const out = mapPixels(src, (x, y) => {
     const i = y * w + x, l = lum[i] ?? 0;
-    if (type) return typeCell(x, y, cell, gx, gy, mag, w, thr, fg, bg);
+    if (type) return typeCell(x, y, cell, gx, gy, mag, w, thr, fg, bg,
+      p.num('lineGlyphs', 0));
     const v = l * bands * 3, f = v - Math.floor(v), band = Math.floor(v);
     const d = Math.min(f, 1 - f);
     const major = band % 3 === 0 ? 1 : 0.45;
@@ -164,7 +165,7 @@ export const contourEngine: MarketingEngine = (src, p) => {
 
 function typeCell(x: number, y: number, cell: number, gx: Float32Array,
   gy: Float32Array, mag: Float32Array, w: number, thr: number, fg: Rgb,
-  bg: Rgb): Rgb {
+  bg: Rgb, variety: number): Rgb {
   const ch = cell * 1.75;
   const cx = Math.floor(x / cell), cy = Math.floor(y / ch);
   const i = Math.floor((cy + 0.5) * ch) * w + Math.floor((cx + 0.5) * cell);
@@ -172,7 +173,9 @@ function typeCell(x: number, y: number, cell: number, gx: Float32Array,
   const a = Math.atan2(gy[i] ?? 0, gx[i] ?? 0) + Math.PI / 2;
   const q = ((Math.round(a / (Math.PI / 4)) % 4) + 4) % 4;
   const chr = ['-', '\\', '|', '/'][q] ?? '|';
-  return mixRgb(bg, fg, marketingGlyphAt(chr, (x % cell) / cell,
+  const letter = String.fromCharCode(97 + Math.floor(hash2(cx, cy, 6) * 26));
+  const chr2 = hash2(cx, cy, 5) < variety ? letter : chr;
+  return mixRgb(bg, fg, marketingGlyphAt(chr2, (x % cell) / cell,
     (y % ch) / ch));
 }
 
@@ -196,7 +199,9 @@ export const driftEngine: MarketingEngine = (src, p, t) => {
     const wt = (1 - l) ** (1 / Math.max(0.2, catchK)) * conc * space * 0.5
       * Math.min(2, dot * 0.7);
     const k = 1 - smooth(wt - 0.8, wt + 0.8, d);
-    return mixRgb(bg, mixRgb(fg, c, tint * 0.6), clamp(k));
+    const keep = 1 - p.num('backgroundRemoval', 0) / 100
+      * (1 - smooth(0.15, 0.5, luma(c)));
+    return mixRgb(bg, mixRgb(fg, c, tint * 0.6), clamp(k * keep));
   }) };
 };
 

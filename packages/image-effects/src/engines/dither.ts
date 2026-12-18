@@ -166,7 +166,10 @@ function typeLayer(out: MarketingRaster, src: MarketingRaster,
     const v = (((y % Math.round(cell * 1.6)) / (cell * 1.6)) - (1 - size)
       / 2) / size;
     if (u < 0 || u > 1 || v < 0 || v > 1 || cols === 0) return c;
-    return mixRgb(c, luma(c) > 0.5 ? bg : fg, marketingGlyphAt(ch, u, v));
+    const lighter = luma(fg) > luma(bg) ? fg : bg;
+    const darker = lighter === fg ? bg : fg;
+    return mixRgb(c, luma(c) > 0.5 ? darker : lighter,
+      marketingGlyphAt(ch, u, v));
   });
 }
 

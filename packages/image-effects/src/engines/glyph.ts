@@ -6,8 +6,8 @@ import {
   marketingGlyphAt, marketingGlyphInk, MARKETING_GLYPH_H, MARKETING_GLYPH_W,
 } from '../font';
 import {
-  areaMean, blurPlane, clamp, type MarketingRaster, luma, marketingRaster,
-  type Rgb,
+  areaMean, blurPlane, clamp, hash2, luma, type MarketingRaster,
+  marketingRaster, type Rgb,
 } from '../raster';
 import type { MarketingEngine } from './types';
 
@@ -68,8 +68,11 @@ export const glyphEngine: MarketingEngine = (src, p, t) => {
     ? subjectMask(cols, rows, cells) : null;
   const c = p.contrast(), b = p.brightness();
   const darkInk = luma(p.col('fieldColour')) > luma(p.col('ink'));
+  const body = p.num('tonalBody', 0), detail = p.num('contourDetail', 0);
   const list: Cell[] = cells.map((col, i) => {
     let l = clamp((luma(col) - 0.5) * (1 + c) + 0.5 + b);
+    l = l ** (1 - body * 0.5);
+    if (detail > 0) l = clamp(l + detail * edgeOf(cells, i, cols) * 3);
     if (subject) l *= subject[i] ?? 0;
     if (p.on('invert') !== darkInk) l = 1 - l;
     const idx = Math.min(ramp.length - 1, Math.floor(l * ramp.length));
@@ -79,6 +82,14 @@ export const glyphEngine: MarketingEngine = (src, p, t) => {
   return { raster: finish(out, p), txt: textOf(list, cols, rows),
     svg: svgOf(list, cols, rows, src.width, src.height, p) };
 };
+
+/** How far a cell's tone is from its right and lower neighbours. */
+function edgeOf(cells: Rgb[], i: number, cols: number): number {
+  const a = luma(cells[i] ?? [0, 0, 0]);
+  const r = luma(cells[i + 1] ?? cells[i] ?? [0, 0, 0]);
+  const d = luma(cells[i + cols] ?? cells[i] ?? [0, 0, 0]);
+  return Math.abs(a - r) + Math.abs(a - d);
+}
 
 interface Grid { cols: number; rows: number; cw: number; ch: number;
   t: number }
@@ -97,6 +108,7 @@ function paint(src: MarketingRaster, p: Parameters<MarketingEngine>[1],
   const tiles = p.num('cellTiles'), lattice = p.num('darkLattice');
   const shape = p.str('cellShape');
   const jitter = p.num('sizeJitter'), cloth = p.num('clothGrid');
+  const onTiles = p.num('glyphsOnTiles', 1);
   const band = p.str('scanMode') === 'monochrome'
     ? ((g.t * 0.25) % 1) * g.rows : -99;
   return mapPixels(out, (x, y) => {
@@ -114,7 +126,8 @@ function paint(src: MarketingRaster, p: Parameters<MarketingEngine>[1],
     if (cloth > 0 && (u < 0.08 || v < 0.08)) {
       col = mixRgb(col, [0, 0, 0], cloth * 0.5);
     }
-    const k = cover(shape, cell, u, v, jitter, cx, cy);
+    let k = cover(shape, cell, u, v, jitter, cx, cy);
+    if (tiles > 0) k *= 1 - tiles * 0.8 * (1 - onTiles);
     const lift = 1 + Math.max(0, 1 - Math.abs(cy - band) / 2) * 0.8;
     return mixRgb(col, colourOf(p, cell), clamp(k * lift));
   });
@@ -141,12 +154,13 @@ function cover(shape: string, cell: Cell, u: number, v: number,
     return l > level * 0.9 && Math.hypot((u - cu) * 2, (v - cv) * 4) < 0.62
       ? 1 : 0;
   }
-  return marketingGlyphAt(cell.ch, u, v);
+  const sc = 1 - jitter * hash2(cx, cy, 4) * 0.6;
+  return marketingGlyphAt(cell.ch, (u - 0.5) / sc + 0.5, (v - 0.5) / sc + 0.5);
 }
 
 function finish(r: MarketingRaster, p: Parameters<MarketingEngine>[1]):
   MarketingRaster {
-  let out = glow(r, p.num('glow'), p.num('bloom') * 0.9
+  let out = glow(r, Math.max(2, p.num('glow')), p.num('bloom') * 0.9
     + (p.num('glow') > 0 ? 0.35 : 0));
   out = scanlines(out, p.num('scanlines'));
   return grain(out, p.num('paperGrain'), 3);

@@ -62,8 +62,8 @@ Object.assign(MARKETING_PRESETS, {
   'cyanotype-grain': d({ choices: { colorMode: 'Tinted',
     ditherStyle: 'Atkinson' }, colours: { foreground: '#e8f1ff',
     background: '#0b2a5b' } }),
-  'film-grain-effect': d({ choices: { colorMode: 'Original',
-    ditherStyle: 'Random' }, nums: { screenLevels: 6,
+  'film-grain-effect': d({ texts: { text: '35' }, choices: {
+    colorMode: 'Original', ditherStyle: 'Random' }, nums: { screenLevels: 6,
     ditherPixelSize: 1 } }),
   'flare-stipple': d({ choices: { ditherStyle: 'Random' },
     nums: { starFlares: 0.8, ditherPixelSize: 2, screenLevels: 2 } }),

@@ -4,7 +4,7 @@
 import { glow, hue, mixRgb, saturate } from '../fx';
 import { marketingGlyphAt } from '../font';
 import {
-  clamp, hash2, luma, marketingRaster, noise2, put,
+  clamp, hash2, luma, marketingRaster, mix, noise2, put,
   type Rgb, sample, smooth,
 } from '../raster';
 import type { MarketingParams } from '../params';
@@ -14,6 +14,8 @@ interface Glint {
   density: number; falloff: number; intensity: number; size: number;
   pitch: number; angle: number; sheen: number; scatter: number;
   hue: number; spread: number; sat: number; glow: number;
+  grain: number; rate: number; glyph: number; liquid: number;
+  blend: number;
 }
 
 const read = (p: MarketingParams): Glint => ({
@@ -38,6 +40,10 @@ const read = (p: MarketingParams): Glint => ({
   spread: p.pick(['spectrumSpread'], 25) / 360,
   sat: p.pick(['saturation', 'tintStrength'], 70) / 100,
   glow: p.pick(['glow'], 30) / 100,
+  grain: p.pick(['grain'], 0), rate: p.pick(['sparkleRate'], 0),
+  glyph: p.pick(['glyphSize'], 32),
+  liquid: p.pick(['liquidDistortion'], 0) / 100,
+  blend: p.pick(['surfaceBlend'], -100) / 100,
 });
 
 type Field = (x: number, y: number, g: Glint, t: number, w: number) =>
@@ -103,14 +109,18 @@ const FIELDS: Record<string, Field> = {
     const col = Math.floor((y + w) / s);
     const run = hash2(col, 3, 5) * 400 + t * 40 * hash2(col, 4, 5);
     const on = noise2((x + run) / (30 + 120 * hash2(col, 5, 5)), col, 4);
-    const l = smooth(1 - g.density, 1, on) ** g.falloff;
+    const shard = Math.max(1, g.size);
+    const cut = noise2(x / (4 * shard), y / (2 * shard), 7);
+    const l = smooth(1 - g.density, 1, on) ** g.falloff
+      * (0.5 + 0.5 * cut);
     return [l, (col * 0.013 + x / 900) % 1];
   },
   opaline: (x, y, g) => {
     const s = 2 + g.pitch;
     const w = (noise2(x / 60, y / 60, 4) - 0.5) * 30 * g.scatter;
     const f = Math.abs(((x + w) / s) % 1 - 0.5) * 2;
-    const dust = hash2(Math.floor(x / 2), Math.floor(y / 2), 3) < g.density
+    const ds = Math.max(1, Math.round(g.size));
+    const dust = hash2(Math.floor(x / ds), Math.floor(y / ds), 3) < g.density
       * 0.08 ? 1 : 0;
     const l = (1 - f) ** 3 * 0.5 + g.sheen * 0.4 * noise2(x / 50, y / 50, 1)
       + dust * 0.6;
@@ -132,19 +142,24 @@ const FIELDS: Record<string, Field> = {
     const bend = noise2(x / 200, y / 200, 1) * g.scatter * 60;
     const a = Math.sin((u + bend) / s * Math.PI);
     const b = Math.sin((v + u * 0.04) / (s * 1.07) * Math.PI);
-    const m = 0.5 + 0.5 * a * b;
+    const crescent = 0.6 + 0.4 * Math.sin(u / (g.size * 12 + 8)
+      + v / (g.size * 9 + 8));
+    const m = (0.5 + 0.5 * a * b) * crescent;
     return [m ** (g.falloff * 1.6), 0.6];
   },
 };
 
-function typography(x: number, y: number, g: Glint, t: number):
+function typography(x0: number, y0: number, g: Glint, t: number):
   [number, number] {
-  const s = 10 + g.size * 3;
+  const flow = noise2(x0 / 70, y0 / 70, 31) - 0.5;
+  const x = x0 + flow * g.scatter * 60, y = y0 + flow * g.sheen * 40;
+  const s = Math.max(8, g.glyph * 0.5 + g.size * 1.5);
   const cx = Math.floor(x / s), cy = Math.floor(y / (s * 1.75));
   const on = hash2(cx, cy, 2) < g.density;
   const ch = String.fromCharCode(33 + Math.floor(hash2(cx, cy, 3) * 90));
   const u = (x / s) % 1, v = (y / (s * 1.75)) % 1;
-  const l = on ? marketingGlyphAt(ch, u, v) : 0;
+  const l = (on ? marketingGlyphAt(ch, u, v) : 0)
+    * (0.4 + 0.6 * g.sheen) ** (1 / Math.max(0.3, g.falloff));
   return [l, (hash2(cx, cy, 1) + t * 0.05) % 1];
 }
 
@@ -158,10 +173,13 @@ export const glintEngine: MarketingEngine = (src, p, t) => {
     for (let x = 0; x < src.width; x++) {
       const base = sample(src, x, y);
       const lum = clamp((luma(base) - 0.5) * (1 + c) + 0.5 + b);
-      const [l0, ph] = field(x, y, g, t, src.width);
+      const [wx, wy] = warp(x, y, g);
+      const [f0, ph] = field(wx, wy, g, t, src.width);
+      const l0 = f0 * modulate(x, y, g, t);
       const l = l0 * (0.25 + 0.75 * lum) * g.intensity * 1.6;
       const spec = saturate(hue((g.hue + ph * g.spread) % 1, 1, 1), g.sat);
-      let col = mixRgb(ground, base, 0.28 + g.sheen * 0.2);
+      let col = mixRgb(ground, base, g.blend >= 0 ? 0.08 + g.blend * 0.3
+        : 0.28 + g.sheen * 0.2);
       col = [col[0] + spec[0] * l, col[1] + spec[1] * l,
         col[2] + spec[2] * l] as Rgb;
       put(out, x, y, [clamp(col[0]), clamp(col[1]), clamp(col[2])]);
@@ -169,3 +187,24 @@ export const glintEngine: MarketingEngine = (src, p, t) => {
   }
   return { raster: glow(out, 4, g.glow * 0.6) };
 };
+
+/** Scatter bends the field; angle and pitch tilt and rescale it. */
+function warp(x: number, y: number, g: Glint): [number, number] {
+  const k = (g.scatter + g.liquid) * 18;
+  const wx = x + (noise2(x / 55, y / 55, 21) - 0.5) * k;
+  const wy = y + (noise2(x / 55, y / 55, 22) - 0.5) * k;
+  const a = (g.angle - Math.PI / 2) * 0.35, sc = 0.8 + g.pitch / 60;
+  return [(wx * Math.cos(a) + wy * Math.sin(a)) * sc,
+    (-wx * Math.sin(a) + wy * Math.cos(a)) * sc];
+}
+
+/** Density thins the light, grain roughens it, the rate twinkles it. */
+function modulate(x: number, y: number, g: Glint, t: number): number {
+  const keep = smooth(0.15 - g.density, 0.45 - g.density * 0.6 + 0.2,
+    noise2(x / 38, y / 38, 11) + 0.3);
+  const rough = g.grain > 0 ? 1 + (hash2(Math.floor(x / g.grain),
+    Math.floor(y / g.grain), 13) - 0.5) * 0.5 : 1;
+  const tw = g.rate > 0 ? 0.7 + 0.3 * Math.sin(t * g.rate
+    + hash2(Math.floor(x / 9), Math.floor(y / 9), 14) * 20) : 1;
+  return mix(1, keep * 1.6, 0.45) * rough * tw;
+}

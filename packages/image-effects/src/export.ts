@@ -1,7 +1,9 @@
 // Exports a render: PNG (own encoder over node:zlib), baseline JPEG,
 // and the SVG and TXT an effect may also hold.
 import { deflateSync } from 'node:zlib';
-import { type MarketingRaster, marketingToRgba8 } from './raster';
+import {
+  type MarketingRaster, marketingToRgba8, resize as marketingResize,
+} from './raster';
 import { marketingJpeg } from './jpeg';
 
 const CRC = (() => {
@@ -52,3 +54,12 @@ export function marketingPng(r: MarketingRaster): Uint8Array {
 }
 
 export { marketingJpeg };
+
+/** The picture's long edge set to `edge` pixels, proportions kept (the
+ * 480, 720, 1080, 1440, 4K and MAX choices of the export dialog). */
+export function marketingExportAt(r: MarketingRaster, edge: number):
+  MarketingRaster {
+  const k = edge / Math.max(r.width, r.height);
+  return marketingResize(r, Math.max(1, Math.round(r.width * k)),
+    Math.max(1, Math.round(r.height * k)));
+}

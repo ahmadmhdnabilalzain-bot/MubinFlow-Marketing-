@@ -7,7 +7,8 @@ import {
 } from '../raster';
 import type { MarketingEngine } from './types';
 
-export const oilEngine: MarketingEngine = (src, p) => {
+export const oilEngine: MarketingEngine = (src0, p) => {
+  const src = crop(src0, p.num('cropPosition', 0.3));
   const w = src.width, h = src.height;
   const base = Math.max(2.5, p.num('brushSize', 0.034) * w * 0.4);
   const passes = Math.round(p.num('passes', 3));
@@ -18,6 +19,7 @@ export const oilEngine: MarketingEngine = (src, p) => {
   const detail = p.num('detail', 0.6);
   const lum = blurPlane(lumaMap(src), w, h, 4);
   const { gx, gy, mag } = sobel(lum, w, h);
+  const bristle = p.num('bristleMarks', 0.6);
   const soft = marketingRaster(w, h, new Float32Array(src.data));
   let canvas = mapPixels(soft, (x, y) => areaMean(src, x - base * 2,
     y - base * 2, x + base * 2, y + base * 2));
@@ -33,7 +35,7 @@ export const oilEngine: MarketingEngine = (src, p) => {
       const a = hand + (flow - hand) * follow * (0.35 + 0.65 * strong)
         + (hash2(i, 3, seed + pass) - 0.5) * loose * 1.4;
       stroke(canvas, src, cx, cy, a,
-        len * (0.7 + hash2(i, 4, seed)), wid);
+        len * (0.7 + hash2(i, 4, seed)), wid, bristle);
     }
   }
   return { raster: finishOil(canvas, p) };
@@ -41,7 +43,7 @@ export const oilEngine: MarketingEngine = (src, p) => {
 
 function stroke(out: ReturnType<typeof marketingRaster>,
   src: ReturnType<typeof marketingRaster>, cx: number, cy: number,
-  a: number, len: number, wid: number): void {
+  a: number, len: number, wid: number, bristleK: number): void {
   const jit = 0.9 + 0.2 * hash2(Math.floor(cx), Math.floor(cy), 77);
   const s0 = sample(src, cx, cy);
   const col: Rgb = [s0[0] * jit, s0[1] * jit * (2 - jit), s0[2] * jit];
@@ -51,7 +53,7 @@ function stroke(out: ReturnType<typeof marketingRaster>,
       const x = Math.round(cx + dx * t - dy * q);
       const y = Math.round(cy + dy * t + dx * q);
       const edge = 1 - Math.abs(q) / (wid / 2);
-      const bristle = 0.9 + 0.2 * noise2(q * 1.3, t * 0.2, 5);
+      const bristle = 1 + (noise2(q * 1.3, t * 0.2, 5) - 0.5) * bristleK;
       if (edge > 0.15) {
         const c: Rgb = [clamp(col[0] * bristle), clamp(col[1] * bristle),
           clamp(col[2] * bristle)];
@@ -107,13 +109,25 @@ export const stainedEngine: MarketingEngine = (src, p) => {
       z[2] ** 0.75 * 1.2];
     const c = saturate(lift(tone(areaMean(src, cx - cell / 2, cy - cell / 2,
       cx + cell / 2, cy + cell / 2), 0.2, 0)), sat);
-    const fall = 1 - smooth(0, cell, d1) * 0.35;
+    const fall = 1 - smooth(0, cell, d1) * (0.1 + p.num('paneLightFalloff',
+      0.5) * 0.7);
+    const vein = p.num('detailDensity', 0) * p.num('paneDetail', 0)
+      * (noise2(x / 6, y / 6, seed) - 0.5) * 0.5;
     const n = (noise2(x / 3, y / 3, 4) - 0.5) * tex * 2;
-    const g: Rgb = [clamp(c[0] * fall + n + back * 0.2),
-      clamp(c[1] * fall + n + back * 0.2), clamp(c[2] * fall + n + back * 0.2)];
+    const g: Rgb = [clamp(c[0] * fall + n + vein + back * 0.2),
+      clamp(c[1] * fall + n + vein + back * 0.2),
+      clamp(c[2] * fall + n + vein + back * 0.2)];
     const edge = d2 - d1;
     return mixRgb(g, leadCol, 1 - smooth(lead * 0.6, lead * 1.1, edge));
   });
   void luma;
   return { raster: glow(out, 4, glowK * 0.25) };
 };
+
+/** A 86% window of the picture; the position slides it sideways. */
+function crop(r: ReturnType<typeof marketingRaster>, pos: number):
+  ReturnType<typeof marketingRaster> {
+  const k = 0.86, off = pos * (1 - k) * r.width;
+  return mapPixels(r, (x, y) => sample(r, off + x * k, y * k
+    + (1 - k) * r.height / 2));
+}
