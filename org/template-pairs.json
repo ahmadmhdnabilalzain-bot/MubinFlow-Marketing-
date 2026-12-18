@@ -1,0 +1,98 @@
+{
+ "note": [
+  "Our template and the HorizonX capture it is judged beside",
+  "(lab/w-hx-b/shots/<slug>/desktop-first.png, phone-first.png)."
+ ],
+ "pairs": [
+  {
+   "template": "store-front",
+   "rival": {
+    "slug": "noctuary",
+    "name": "Noctuary",
+    "url": "https://horizonx.so/explore/noctuary"
+   },
+   "family": "landing"
+  },
+  {
+   "template": "saas-ops",
+   "rival": {
+    "slug": "mosk",
+    "name": "Mosk",
+    "url": "https://horizonx.so/explore/mosk"
+   },
+   "family": "saas"
+  },
+  {
+   "template": "ai-agents",
+   "rival": {
+    "slug": "ntx",
+    "name": "NTX",
+    "url": "https://horizonx.so/explore/ntx"
+   },
+   "family": "ai"
+  },
+  {
+   "template": "dashboard-finance",
+   "rival": {
+    "slug": "medlio",
+    "name": "Medlio",
+    "url": "https://horizonx.so/explore/medlio"
+   },
+   "family": "dashboard"
+  },
+  {
+   "template": "app-booking",
+   "rival": {
+    "slug": "medication-tracker-app",
+    "name": "Medication Tracker App",
+    "url": "https://horizonx.so/explore/medication-tracker-app"
+   },
+   "family": "screen"
+  },
+  {
+   "template": "section-hero-stats",
+   "rival": {
+    "slug": "nolith-freight-intelligence-hero",
+    "name": "NOLITH Freight Intelligence Hero",
+    "url": "https://horizonx.so/explore/nolith-freight-intelligence-hero"
+   },
+   "family": "hero"
+  },
+  {
+   "template": "section-footer",
+   "rival": {
+    "slug": "orbita-wordmark-footer",
+    "name": "Orbita Wordmark Footer",
+    "url": "https://horizonx.so/explore/orbita-wordmark-footer"
+   },
+   "family": "footer"
+  },
+  {
+   "template": "section-pricing",
+   "rival": {
+    "slug": "neon-pricing",
+    "name": "Neon Pricing",
+    "url": "https://horizonx.so/explore/neon-pricing"
+   },
+   "family": "pricing"
+  },
+  {
+   "template": "section-quotes-wall",
+   "rival": {
+    "slug": "testimonials-component",
+    "name": "Testimonials Component",
+    "url": "https://horizonx.so/explore/testimonials-component"
+   },
+   "family": "testimonials"
+  },
+  {
+   "template": "section-contact",
+   "rival": {
+    "slug": "nova-forma-contact-us",
+    "name": "NOVA FORMA Contact Us",
+    "url": "https://horizonx.so/explore/nova-forma-contact-us"
+   },
+   "family": "contact"
+  }
+ ]
+}

@@ -208,12 +208,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -365,12 +371,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -447,12 +459,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -512,12 +529,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -590,12 +612,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -656,12 +683,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -951,12 +983,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -1017,12 +1054,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -1356,12 +1398,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -1422,12 +1469,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -2047,12 +2099,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -2129,12 +2186,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -2490,12 +2552,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -2994,12 +3061,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "page-templates r3 lose: ours",
+    "5.5 vs 5.7; falls type, finish, phone.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "template-library"
   }
@@ -3141,12 +3213,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "page-templates r3 lose: ours",
+    "4.3 vs 6.3; falls layout, type, finish, phone.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "dashboard-library"
   }
@@ -3287,12 +3364,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -3520,12 +3602,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -3591,12 +3678,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -4792,12 +4884,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -8040,12 +8137,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -8178,12 +8280,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "page-templates r3 win: ours",
+    "5.7 vs 4.8; falls none.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "section-library"
   }
@@ -8390,12 +8498,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -8455,12 +8568,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -8821,12 +8939,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -9134,12 +9258,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -10041,12 +10170,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -10263,12 +10397,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "page-templates r3 lose: ours",
+    "5.3 vs 6.5; falls layout, type, finish, phone, originality.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "section-library"
   }
@@ -10329,12 +10469,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -10400,12 +10546,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -10543,12 +10694,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -10611,12 +10768,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -10674,12 +10836,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -10739,12 +10906,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -10879,12 +11051,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -11097,12 +11274,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -11242,12 +11425,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -11324,12 +11513,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "page-templates r3 lose: ours",
+    "5.3 vs 6.2; falls layout, type, finish, originality.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "template-library"
   }
@@ -11461,12 +11655,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -11676,12 +11875,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "page-templates r3 lose: ours",
+    "6.2 vs 6; falls originality.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "section-library"
   }
@@ -11897,12 +12102,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -11983,12 +12193,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -12070,12 +12285,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -12141,12 +12361,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -12209,12 +12434,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -12275,12 +12505,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "page-templates r3 lose: ours",
+    "5.8 vs 6.3; falls layout, type, originality.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "section-library"
   }
@@ -12343,12 +12579,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -12413,12 +12654,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "page-templates r3 lose: ours",
+    "5.7 vs 6.5; falls layout, phone, originality.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "section-library"
   }
@@ -12479,12 +12726,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -12547,12 +12799,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -12754,12 +13012,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -13950,12 +14213,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -14102,12 +14370,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "page-templates r3 lose: ours",
+    "5.8 vs 6.3; falls layout, type, originality.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "section-library"
   }
@@ -14646,12 +14920,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -14717,12 +14996,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -15314,12 +15598,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -15401,12 +15690,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -15495,12 +15789,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -15659,12 +15958,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -15952,12 +16256,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -17591,12 +17900,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -17662,12 +17976,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -17733,12 +18052,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -18038,12 +18362,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -18109,12 +18438,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -18257,12 +18591,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -18716,12 +19055,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -18791,12 +19135,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -18865,12 +19215,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -18931,12 +19286,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -19960,12 +20320,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -22441,12 +22806,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -23257,12 +23628,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -23473,12 +23849,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -24000,12 +24381,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -24136,12 +24522,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -24683,12 +25074,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -24749,12 +25146,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -24824,12 +25227,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -24965,12 +25373,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -25030,12 +25443,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -25103,12 +25521,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -25331,12 +25754,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -26624,12 +27052,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -27303,12 +27737,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -28000,12 +28440,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -28208,12 +28654,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -28349,12 +28800,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -30205,12 +30662,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -30283,12 +30745,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -30579,12 +31046,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -32648,12 +33120,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -32714,12 +33191,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -33077,12 +33560,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -33148,12 +33637,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -33388,12 +33882,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -33459,12 +33958,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -34528,12 +35033,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -34601,12 +35111,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -34687,12 +35202,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -34753,12 +35273,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -34826,12 +35351,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -34970,12 +35500,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -35417,12 +35952,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -35802,12 +36342,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -36336,12 +36881,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -36634,12 +37184,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -36846,12 +37401,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -37163,12 +37723,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -37444,12 +38009,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -38133,12 +38703,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -38204,12 +38780,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -38725,12 +39306,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -38793,12 +39379,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -38869,12 +39460,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -39078,12 +39674,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -39606,12 +40207,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -39672,12 +40279,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "page-templates r3 lose: ours",
+    "3.7 vs 6.5; falls layout, type, colour, finish, phone, originality.",
+    "see org/template-verdicts.json; next: own art, then polish"
    ],
    "unit": "section-library"
   }
@@ -39828,12 +40441,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -39992,12 +40611,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -40358,12 +40982,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -40582,12 +41211,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -40732,12 +41366,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -40955,12 +41594,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -41023,12 +41667,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -41246,12 +41895,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -41316,12 +41971,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -41385,12 +42045,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -41979,12 +42644,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -42891,12 +43561,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -42959,12 +43634,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -43029,12 +43709,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -43422,12 +44107,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -43488,12 +44178,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -43643,12 +44339,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -43786,12 +44487,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -43851,12 +44557,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -43922,12 +44633,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -44003,12 +44719,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -44076,12 +44797,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -44155,12 +44881,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -44247,12 +44978,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -44338,12 +45074,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -44409,12 +45150,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -44631,12 +45378,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -44697,12 +45449,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -44766,12 +45524,17 @@
   "holds": "partial",
   "ours": [
    "packages/site-workspace/src/service.ts",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "Dashboards can be built through the coded flow; no Figma source, ",
-    "no catalogue of dashboard concepts."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "dashboard-library"
   }
@@ -45297,12 +46060,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -45365,12 +46133,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -45432,12 +46206,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -45506,12 +46285,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -45582,12 +46366,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -45654,12 +46443,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -47612,12 +48406,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -47678,12 +48478,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -47744,12 +48549,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -47810,12 +48620,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -47876,12 +48691,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -48164,12 +48985,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -48231,12 +49057,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -48376,12 +49207,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -48520,12 +49357,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -49109,12 +49952,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -49175,12 +50024,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -52774,12 +53629,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
@@ -52903,12 +53764,17 @@
   "ours": [
    "skills/website-guide/SKILL.md",
    "packages/site-workspace/src/service.ts",
-   "packages/social-templates/package.json"
+   "packages/social-templates/package.json",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "A whole site is made through the coded flow from a brief; no ",
-    "catalogue of ready templates and no Figma app-screen source."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "template-library"
   }
@@ -53126,12 +53992,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "packages/site-runtime/src/hero3d.ts",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "Sections are built per brief in code; no Figma source and no ",
-    "catalogue of finished sections to browse."
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "section-library"
   }
