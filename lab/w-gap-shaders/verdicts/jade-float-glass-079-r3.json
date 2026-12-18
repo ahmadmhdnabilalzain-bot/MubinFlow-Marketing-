@@ -1,0 +1,74 @@
+{
+ "effect": "jade-float-glass-079",
+ "round": 3,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "floating-glass",
+  "url": "https://horizonx.so/shaders/floating-glass"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22103479999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 1,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 6,
+ "oursOverall": 6.5,
+ "falls": [
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The cool slate-to-black gradient with silver crescents is clean and",
+   "the glow looks polished, but the palette is safe. The crescents are",
+   "smooth, cleanly edged and have no banding. They drift and rotate",
+   "across the three stills, a clear but simple motion, and the pair",
+   "crowds toward the right edge in the last frame. Glowing interlocked",
+   "crescents are a familiar motif."
+  ],
+  "rival": [
+   "The monochrome grain and sculptural soft-shadow forms are moody and",
+   "less common. The form is still hard to read, the left blob crowds the",
+   "frame, and the grain muddies the gradients. The three stills are",
+   "almost identical, so there is no visible motion over two seconds."
+  ],
+  "verdict": [
+   "A is better: it has cleaner rendering, a readable composition and real",
+   "motion, while B is more unusual in texture but static and murky."
+  ]
+ },
+ "at": "2026-12-18T01:41:41.445Z",
+ "url": "https://horizonx.so/shaders/floating-glass",
+ "look": "jade-float-glass-079"
+}

@@ -64,5 +64,8 @@
  },
  "at": "2026-12-18T01:30:47.660Z",
  "url": "https://horizonx.so/shaders/old-television",
- "look": "ember-old-television-146"
+ "look": "ember-old-television-146",
+ "covers": [
+  "https://horizonx.so/shaders/old-television"
+ ]
 }

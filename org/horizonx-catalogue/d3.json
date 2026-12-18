@@ -3544,14 +3544,24 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-c.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look jade-flute-glass-001 (technique flute-glass); judged",
+    "blind against the held capture, lost: colour 5 under 6, layout 4",
+    "under 6, imagery 4 under 7, motion 2 under 3, aesthetics 3.75",
+    "under 6.5, originality 4 under 6. Next: raise colour (5 to 6),",
+    "layout (4 to 6), imagery (4 to 7), motion (2 to 3), aesthetics",
+    "(3.75 to 6.5), originality (4 to 6)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "jade-flute-glass-001",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-flute-glass-001-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/alabaster-cyan-lagoon",
@@ -3636,14 +3646,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "slate-fluid-004",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/ambergris-sunset-dusk",
@@ -3730,15 +3739,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look orchid-folds-007 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "orchid-folds-007",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/anodized-gunmetal-fold",
@@ -3811,15 +3826,24 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look rose-crest-010 (technique crest); judged blind",
+    "against the held capture, lost: colour 5 under 7, layout 5 under",
+    "7, imagery 5 under 6, motion 4 under 5, aesthetics 4.75 under",
+    "7.25, originality 3 under 7. Next: raise colour (5 to 7), layout",
+    "(5 to 7), imagery (5 to 6), motion (4 to 5), aesthetics (4.75 to",
+    "7.25), originality (3 to 7)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "rose-crest-010",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/arctic-cerulean-aurora",
@@ -3893,15 +3917,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "saffron-arms-013",
+  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/astral-abyss",
@@ -3960,14 +3982,24 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-d.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look cobalt-abyss-016 (technique abyss); judged blind",
+    "against the held capture, lost: colour 4 under 7, layout 4 under",
+    "8, imagery 3 under 8, motion 2 under 5, aesthetics 3.25 under 8,",
+    "originality 2 under 9. Next: raise colour (4 to 7), layout (4 to",
+    "8), imagery (3 to 8), motion (2 to 5), aesthetics (3.25 to 8),",
+    "originality (2 to 9)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "cobalt-abyss-016",
+  "verdict": "lab/w-gap-shaders/verdicts/cobalt-abyss-016-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/azure-peach-rise",
@@ -4052,14 +4084,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "meadow-shafts-019",
+  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/boreal-cobalt-horizon",
@@ -4133,15 +4164,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look jade-folds-022 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "jade-folds-022",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/botanical-moss-folds",
@@ -4227,15 +4264,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "lagoon-rays-025",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/cassini-sky-aquamarine",
@@ -4320,14 +4355,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "orchid-fluid-028",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/cerulean-midnight-abyss",
@@ -4412,14 +4446,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look meadow-beam-031 (technique beam); judged blind",
+    "against the held capture, lost: aesthetics 5.5 under 5.75. Next:",
+    "raise aesthetics (5.5 to 5.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "meadow-beam-031",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/chladni-resonance-plate",
@@ -4504,14 +4545,23 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look jade-chladni-034 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "jade-chladni-034",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/citrine-gold-plume",
@@ -4596,14 +4646,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "jade-fluid-037",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/cobalt-bowtie-wave",
@@ -4690,15 +4739,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "slate-rays-040",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/cobalt-magenta-prism",
@@ -4785,15 +4832,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "glacier-horizon-043",
+  "verdict": "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/cobalt-solar-silk",
@@ -4880,15 +4925,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "orchid-fluid-046",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/concentric-fresnel-lens",
@@ -4960,14 +5003,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "jade-flutes-049",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-flutes-049-r3.json"
  },
  {
   "url": "https://horizonx.so/shaders/coral-terracotta-ivory",
@@ -5052,14 +5094,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look jade-folds-052 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "jade-folds-052",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/crimson-laser-louvers",
@@ -5131,14 +5180,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "rose-pleat-055",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/crimson-velvet-vortex",
@@ -5224,15 +5272,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look glacier-folds-058 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "glacier-folds-058",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/cryo-tunnel-wave",
@@ -5319,15 +5373,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "copper-rays-061",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/deep-cyan-lagoon",
@@ -5412,14 +5464,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "saffron-arms-064",
+  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/deep-trench-dawn",
@@ -5491,14 +5542,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "rose-horizon-067",
+  "verdict": "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/electric-cyan-aurora",
@@ -5585,15 +5635,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "copper-rays-070",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/electric-sapphire-wave",
@@ -5679,15 +5727,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look ember-folds-073 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "ember-folds-073",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/embossed-letterpress-card",
@@ -5772,14 +5826,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "lagoon-halftone-076",
+  "verdict": "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/floating-glass",
@@ -5838,15 +5891,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-sphere.ts"
+   "packages/site-shaders/src/fx-sphere.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-d.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look jade-float-glass-079 (technique float-glass); judged",
+    "blind against the held capture, lost: originality 5 under 7. Next:",
+    "raise originality (5 to 7)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "jade-float-glass-079",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-float-glass-079-r3.json"
  },
  {
   "url": "https://horizonx.so/shaders/frost-horizontal-glaze",
@@ -5920,15 +5979,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "glacier-rays-082",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/glacial-mist-cascade",
@@ -5997,14 +6054,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look rose-beam-085 (technique beam); judged blind against",
+    "the held capture, lost: aesthetics 5.5 under 5.75. Next: raise",
+    "aesthetics (5.5 to 5.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "rose-beam-085",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/glacier-iris-cloud",
@@ -6089,14 +6153,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "jade-rays-088",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/halcyon-fjord-silk",
@@ -6183,15 +6246,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "cobalt-shafts-091",
+  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/helios-flare-marigold",
@@ -6277,15 +6338,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look glacier-folds-094 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "glacier-folds-094",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/horizon-sunset-arc",
@@ -6370,15 +6437,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "orchid-horizon-097",
+  "verdict": "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/hyperion-scarlet-silk",
@@ -6465,15 +6530,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "meadow-fluid-100",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/indigo-floor-horizon",
@@ -6560,15 +6623,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "meadow-horizon-103",
+  "verdict": "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/iridescent-flow",
@@ -6643,15 +6704,23 @@
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/flow-field.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-d.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look lagoon-iridescent-flow-106 (technique",
+    "iridescent-flow); judged blind against the held capture, lost:",
+    "layout 5 under 6, motion 5 under 6, aesthetics 5.75 under 6.75,",
+    "originality 4 under 6. Next: raise layout (5 to 6), motion (5 to",
+    "6), aesthetics (5.75 to 6.75), originality (4 to 6)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "lagoon-iridescent-flow-106",
+  "verdict": "lab/w-gap-shaders/verdicts/lagoon-iridescent-flow-106-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/kelvin-helmholtz-fluid-shear",
@@ -6736,14 +6805,23 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look slate-chladni-109 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "slate-chladni-109",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/krypton-teal-silk",
@@ -6830,15 +6908,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look rose-folds-112 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "rose-folds-112",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/lensed-einstein-lens",
@@ -6910,14 +6994,23 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look ember-chladni-115 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "ember-chladni-115",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/liquid-meniscus-lens",
@@ -6990,15 +7083,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "saffron-flutes-118",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-flutes-049-r3.json"
  },
  {
   "url": "https://horizonx.so/shaders/luminous-azure-flare",
@@ -7084,15 +7175,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look lagoon-folds-121 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "lagoon-folds-121",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/magma-grid-river",
@@ -7177,14 +7274,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "meadow-pleat-124",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/magnetic-dipole-flux",
@@ -7269,14 +7365,23 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look rose-chladni-127 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "rose-chladni-127",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/mezzotint-copperplate-relief",
@@ -7348,14 +7453,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "dusk-halftone-130",
+  "verdict": "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/mirror-platinum-torus",
@@ -7440,14 +7544,24 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look dusk-crest-133 (technique crest); judged blind",
+    "against the held capture, lost: colour 5 under 7, layout 5 under",
+    "7, imagery 5 under 6, motion 4 under 5, aesthetics 4.75 under",
+    "7.25, originality 3 under 7. Next: raise colour (5 to 7), layout",
+    "(5 to 7), imagery (5 to 6), motion (4 to 5), aesthetics (4.75 to",
+    "7.25), originality (3 to 7)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "dusk-crest-133",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/molten-bronze-swell",
@@ -7532,14 +7646,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look slate-folds-136 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "slate-folds-136",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/molten-rose-wave",
@@ -7625,15 +7746,24 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look orchid-crest-139 (technique crest); judged blind",
+    "against the held capture, lost: colour 5 under 7, layout 5 under",
+    "7, imagery 5 under 6, motion 4 under 5, aesthetics 4.75 under",
+    "7.25, originality 3 under 7. Next: raise colour (5 to 7), layout",
+    "(5 to 7), imagery (5 to 6), motion (4 to 5), aesthetics (4.75 to",
+    "7.25), originality (3 to 7)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "orchid-crest-139",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/neural-noise-cursor",
@@ -7704,15 +7834,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-e.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look orchid-neural-noise-142 (technique neural-noise);",
+    "judged blind against the held capture, lost: originality 5 under",
+    "7. Next: raise originality (5 to 7)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "orchid-neural-noise-142",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-neural-noise-142-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/nordic-slate-wave",
@@ -7798,15 +7934,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "meadow-horizon-145",
+  "verdict": "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/opaline-violet-swell",
@@ -7893,15 +8027,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "rose-fluid-148",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/orchid-cobalt-grid",
@@ -7986,14 +8118,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "cobalt-pleat-151",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/orion-citrine-silk",
@@ -8080,15 +8211,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "cobalt-fluid-154",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/particle-veil",
@@ -8162,15 +8291,24 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/gpu/sim.ts",
-   "packages/site-runtime/src/scenes/particles.ts"
+   "packages/site-runtime/src/scenes/particles.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-e.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look meadow-particle-veil-157 (technique particle-veil);",
+    "judged blind against the held capture, lost: colour 5 under 6,",
+    "layout 4 under 7, imagery 5 under 7, motion 5 under 6, aesthetics",
+    "4.75 under 7.5, originality 3 under 8. Next: raise colour (5 to",
+    "6), layout (4 to 7), imagery (5 to 7), motion (5 to 6), aesthetics",
+    "(4.75 to 7.5), originality (3 to 8)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "meadow-particle-veil-157",
+  "verdict": "lab/w-gap-shaders/verdicts/meadow-particle-veil-157-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/peridot-lagoon-citrine",
@@ -8256,15 +8394,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/film.ts"
+   "packages/site-runtime/src/shaders/film.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look meadow-folds-160 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "meadow-folds-160",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/periwinkle-sapphire-mist",
@@ -8350,15 +8494,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look meadow-folds-163 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "meadow-folds-163",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/phosphor-cobalt-ribbon",
@@ -8444,15 +8594,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/film.ts"
+   "packages/site-runtime/src/shaders/film.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "cobalt-fluid-166",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/pixel-beams",
@@ -8525,15 +8673,19 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-e.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look lagoon-pixel-beams-169 (technique pixel-beams); not",
+    "judged (4oj): judging is off, so no verdict file and the row stays",
+    "a gap."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "lagoon-pixel-beams-169"
  },
  {
   "url": "https://horizonx.so/shaders/prism-cobalt-shafts",
@@ -8620,15 +8772,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "orchid-shafts-172",
+  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/prism-pearl-canopy",
@@ -8716,15 +8866,13 @@
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "meadow-fluid-175",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/prismatic-violet-silk",
@@ -8813,15 +8961,13 @@
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "copper-shafts-178",
+  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/radial-spectrum",
@@ -8893,15 +9039,23 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-f.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look jade-radial-spectrum-181 (technique",
+    "radial-spectrum); judged blind against the held capture, lost:",
+    "motion 4 under 5, aesthetics 5.75 under 6, originality 4 under 8.",
+    "Next: raise motion (4 to 5), aesthetics (5.75 to 6), originality",
+    "(4 to 8)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "jade-radial-spectrum-181",
+  "verdict": "lab/w-gap-shaders/verdicts/jade-radial-spectrum-181-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/risograph-soy-overprint",
@@ -8974,15 +9128,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/film.ts"
+   "packages/site-runtime/src/shaders/film.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "jade-halftone-184",
+  "verdict": "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/saffron-mirage-nectar",
@@ -9067,14 +9219,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look orchid-folds-187 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "orchid-folds-187",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/scallop-cyan-veil",
@@ -9159,14 +9318,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "glacier-shafts-190",
+  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/selene-cinnabar-silk",
@@ -9253,15 +9411,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look meadow-folds-193 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "meadow-folds-193",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/shader-r",
@@ -9331,14 +9495,23 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-f.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look slate-grain-texture-196 (technique grain-texture);",
+    "judged blind against the held capture, lost: colour 6 under 7,",
+    "layout 5 under 6, imagery 5 under 6, motion 5 under 6, aesthetics",
+    "5.25 under 7.25. Next: raise colour (6 to 7), layout (5 to 6),",
+    "imagery (5 to 6), motion (5 to 6), aesthetics (5.25 to 7.25)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "slate-grain-texture-196",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-grain-texture-196-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/silk-fold-velvet",
@@ -9426,15 +9599,13 @@
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/fx-tunnel.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "rose-pleat-199",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/silver-stream",
@@ -9507,14 +9678,24 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-f.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look slate-silver-stream-202 (technique silver-stream);",
+    "judged blind against the held capture, lost: colour 4 under 6,",
+    "layout 4 under 7, imagery 3 under 6, motion 4 under 5, aesthetics",
+    "3.75 under 7, originality 2 under 8. Next: raise colour (4 to 6),",
+    "layout (4 to 7), imagery (3 to 6), motion (4 to 5), aesthetics",
+    "(3.75 to 7), originality (2 to 8)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "slate-silver-stream-202",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-silver-stream-202-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/solar-amber-beam",
@@ -9600,15 +9781,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look orchid-beam-205 (technique beam); judged blind",
+    "against the held capture, lost: aesthetics 5.5 under 5.75. Next:",
+    "raise aesthetics (5.5 to 5.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "orchid-beam-205",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/solar-honey-drift",
@@ -9693,14 +9880,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "saffron-rays-208",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/solstice-cerulean-silk",
@@ -9787,15 +9973,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look dusk-folds-211 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "dusk-folds-211",
+  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/spectral-caustic-weave",
@@ -9881,15 +10073,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "copper-foil-214",
+  "verdict": "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/sunburst-apricot-wave",
@@ -9962,15 +10152,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "lagoon-rays-217",
+  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/tangerine-cobalt-arch",
@@ -10055,14 +10243,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "slate-pleat-220",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/terracotta-flame-silk",
@@ -10149,15 +10336,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "saffron-fluid-223",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/tourmaline-teal-aurora",
@@ -10244,15 +10429,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "ember-fluid-226",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/twin-flame-orbs",
@@ -10337,15 +10520,13 @@
   "status": "seen",
   "ours": [
    "packages/site-shaders/src/fx-orb.ts",
-   "packages/site-shaders/src/fx-sphere.ts"
+   "packages/site-shaders/src/fx-sphere.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "orchid-drip-229",
+  "verdict": "lab/w-gap-shaders/verdicts/lagoon-drip-044-r3.json"
  },
  {
   "url": "https://horizonx.so/shaders/velvet-billowing-plume",
@@ -10428,14 +10609,13 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "copper-drip-232",
+  "verdict": "lab/w-gap-shaders/verdicts/lagoon-drip-044-r3.json"
  },
  {
   "url": "https://horizonx.so/shaders/veridian-strait-opal",
@@ -10522,15 +10702,13 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "saffron-shafts-235",
+  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/vermilion-periwinkle-blades",
@@ -10616,15 +10794,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "ember-pleat-238",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/violet-rosewater-arch",
@@ -10710,15 +10886,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "lagoon-pleat-241",
+  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/vortex-chartreuse-mist",
@@ -10804,15 +10978,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "jade-fluid-244",
+  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/waves",
@@ -10887,15 +11059,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-c.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look dusk-wave-bands-247 (technique wave-bands); judged",
+    "blind against the held capture, lost: originality 4 under 5. Next:",
+    "raise originality (4 to 5)."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "dusk-wave-bands-247",
+  "verdict": "lab/w-gap-shaders/verdicts/dusk-wave-bands-247-r2.json"
  },
  {
   "url": "https://horizonx.so/shaders/zephyr-cyan-vortex",
@@ -10981,15 +11159,13 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
-  "gap": {
-   "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
-   ],
-   "unit": "shader-editor"
-  }
+  "look": "glacier-arms-250",
+  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
  },
  {
   "url": "https://horizonx.so/textures/amber-oil",

@@ -65,5 +65,28 @@
  },
  "at": "2026-12-18T01:21:29.757Z",
  "url": "https://horizonx.so/shaders/aether-sapphire-sky",
- "look": "dusk-shafts-003"
+ "look": "dusk-shafts-003",
+ "covers": [
+  "https://horizonx.so/shaders/aether-sapphire-sky",
+  "https://horizonx.so/shaders/azure-peach-rise",
+  "https://horizonx.so/shaders/coral-flame-rise",
+  "https://horizonx.so/shaders/crimson-velvet-aurora",
+  "https://horizonx.so/shaders/crimson-volumetric-aurora",
+  "https://horizonx.so/shaders/crimsoncorona-solar-silk",
+  "https://horizonx.so/shaders/cyan-barcode-curtain",
+  "https://horizonx.so/shaders/deep-sapphire-glow",
+  "https://horizonx.so/shaders/golden-deep-horizon",
+  "https://horizonx.so/shaders/halcyon-fjord-silk",
+  "https://horizonx.so/shaders/lagoon-nebula-tide",
+  "https://horizonx.so/shaders/molten-gold-plume",
+  "https://horizonx.so/shaders/nocturne-tanzanite-plume",
+  "https://horizonx.so/shaders/pelagic-cyan-silk",
+  "https://horizonx.so/shaders/prism-cobalt-shafts",
+  "https://horizonx.so/shaders/prismatic-violet-silk",
+  "https://horizonx.so/shaders/scallop-cyan-veil",
+  "https://horizonx.so/shaders/solar-diagonal-beam",
+  "https://horizonx.so/shaders/solaris-violet-silk",
+  "https://horizonx.so/shaders/veridian-strait-opal",
+  "https://horizonx.so/shaders/volcanic-magma-silk"
+ ]
 }

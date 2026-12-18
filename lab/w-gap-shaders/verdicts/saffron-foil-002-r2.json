@@ -63,5 +63,14 @@
  },
  "at": "2026-12-18T01:21:06.177Z",
  "url": "https://horizonx.so/shaders/abalone-nacre-shell",
- "look": "saffron-foil-002"
+ "look": "saffron-foil-002",
+ "covers": [
+  "https://horizonx.so/shaders/abalone-nacre-shell",
+  "https://horizonx.so/shaders/chroma-phase-ribbons",
+  "https://horizonx.so/shaders/holographic-aurora-sheet",
+  "https://horizonx.so/shaders/prism-laser-foil",
+  "https://horizonx.so/shaders/rainbow-diffraction-grooves",
+  "https://horizonx.so/shaders/soap-film-interference",
+  "https://horizonx.so/shaders/spectral-caustic-weave"
+ ]
 }

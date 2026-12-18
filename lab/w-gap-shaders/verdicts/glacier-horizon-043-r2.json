@@ -61,5 +61,19 @@
  },
  "at": "2026-12-18T01:25:13.218Z",
  "url": "https://horizonx.so/shaders/cobalt-magenta-prism",
- "look": "glacier-horizon-043"
+ "look": "glacier-horizon-043",
+ "covers": [
+  "https://horizonx.so/shaders/cobalt-magenta-prism",
+  "https://horizonx.so/shaders/deep-trench-dawn",
+  "https://horizonx.so/shaders/horizon-arc-cobalt",
+  "https://horizonx.so/shaders/horizon-sunset-arc",
+  "https://horizonx.so/shaders/indigo-floor-horizon",
+  "https://horizonx.so/shaders/magma-ridge-wave",
+  "https://horizonx.so/shaders/metallic-cobalt-swell",
+  "https://horizonx.so/shaders/nordic-slate-wave",
+  "https://horizonx.so/shaders/orchid-limb-glow",
+  "https://horizonx.so/shaders/scarlet-satin-wave",
+  "https://horizonx.so/shaders/sunset-thermal-crown",
+  "https://horizonx.so/shaders/violet-orchid-arch"
+ ]
 }

@@ -64,5 +64,23 @@
  },
  "at": "2026-12-18T01:23:14.864Z",
  "url": "https://horizonx.so/shaders/arctic-cerulean-aurora",
- "look": "saffron-arms-013"
+ "look": "saffron-arms-013",
+ "covers": [
+  "https://horizonx.so/shaders/arctic-cerulean-aurora",
+  "https://horizonx.so/shaders/cobalt-electric-ribbon",
+  "https://horizonx.so/shaders/crimson-amaranth-vortex",
+  "https://horizonx.so/shaders/deep-cyan-lagoon",
+  "https://horizonx.so/shaders/magenta-rose-jet",
+  "https://horizonx.so/shaders/midnight-indigo-flare",
+  "https://horizonx.so/shaders/molten-gold-horizon",
+  "https://horizonx.so/shaders/porcelain-azure-swell",
+  "https://horizonx.so/shaders/prism-plum-champagne",
+  "https://horizonx.so/shaders/sakura-orchid-wave",
+  "https://horizonx.so/shaders/solstice-copper-dawn",
+  "https://horizonx.so/shaders/sunset-coral-swirl",
+  "https://horizonx.so/shaders/verdigris-mint-lagoon",
+  "https://horizonx.so/shaders/warm-amber-silk",
+  "https://horizonx.so/shaders/wisteria-mist-sunburst",
+  "https://horizonx.so/shaders/zephyr-cyan-vortex"
+ ]
 }

@@ -1,0 +1,70 @@
+{
+ "effect": "lagoon-drip-044",
+ "round": 3,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "cobalt-mint-veil",
+  "url": "https://horizonx.so/shaders/cobalt-mint-veil"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2203348,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 2,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 1,
+  "motion": 0,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 1,
+ "oursOverall": 6,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A clean cyan-to-midnight palette with soft light shafts and a fine",
+   "grain that hides banding. Across the stills the rays drift only",
+   "slightly, and the light-curtain look is common."
+  ],
+  "rival": [
+   "Every still shows a black canvas with a loading spinner beside the",
+   "control panel, so the effect never renders. The only colour on screen",
+   "is the palette swatches, and nothing moves."
+  ],
+  "verdict": [
+   "A is better: it is a finished, competent gradient with a little",
+   "motion, while B never loads and shows nothing to judge."
+  ]
+ },
+ "at": "2026-12-18T01:39:28.397Z",
+ "url": "https://horizonx.so/shaders/cobalt-mint-veil",
+ "look": "lagoon-drip-044",
+ "covers": [
+  "https://horizonx.so/shaders/cobalt-mint-veil",
+  "https://horizonx.so/shaders/glacial-vertical-cascade",
+  "https://horizonx.so/shaders/twin-flame-orbs",
+  "https://horizonx.so/shaders/velvet-billowing-plume"
+ ]
+}

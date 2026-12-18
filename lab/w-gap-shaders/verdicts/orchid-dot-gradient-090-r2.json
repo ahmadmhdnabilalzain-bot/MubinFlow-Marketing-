@@ -62,5 +62,8 @@
  },
  "at": "2026-12-18T01:27:59.063Z",
  "url": "https://horizonx.so/shaders/gradient-dots",
- "look": "orchid-dot-gradient-090"
+ "look": "orchid-dot-gradient-090",
+ "covers": [
+  "https://horizonx.so/shaders/gradient-dots"
+ ]
 }

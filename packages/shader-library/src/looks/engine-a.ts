@@ -37,13 +37,15 @@ vec2 q=rot(S(5)*.4*p.y)*p*S(0)*.5;vec2 d=vec2(.4,.3)*S(4)*2.;
 vec2 w=vec2(fl(q,d),fl(q+4.1,-d));
 float f=nz(fl(q+(w-.5)*1.8*S(1),d));
 float K=5.;float b=f*K;
-vec2 g=floor(gl_FragCoord.xy/(1.+S(2)*2.));
+vec2 g=floor(gl_FragCoord.xy/(1.+S(2)*1.2));
 float th=hs(g+stp(2.))-.5;
 float x=fract(b)+th*S(6)*.8;
 float t=(floor(b)+smoothstep(.5-.5/S(3)*.5,.5+.5/S(3)*.5,x))/K;
 t=clamp(t*1.1,0.,1.);
 vec3 c=spl(t,S(9)*.05);
+c*=.8+.55*(fl(q*1.3+3.,d)-.5)+.25*S(8)*f;
 c+=u_c[4]*smoothstep(.0,.5,S(8)*.5-abs(fract(b)-.5))*S(7)*.08;
+c+=u_c[4]*pow(max(f-.62,0.),2.)*S(7)*.9;
 return mix(u_b,c,smoothstep(0.,.2,t+.05));}` });
 
 export const PLEAT = mk({ id: "pleat", name: "Pleated ribbons",

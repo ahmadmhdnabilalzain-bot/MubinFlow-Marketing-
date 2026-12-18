@@ -70,6 +70,16 @@ export function updateRows(rows: Record<string, unknown>[],
     if (r["family"] !== "shader") continue;
     const look = LOOKS.find((l) => l.answers.includes(String(r["url"])));
     const vs = look ? techs.get(look.tech) : undefined;
+    if (look && !vs && r["gap"]) {
+      r["ours"] = [...new Set([...(r["ours"] as string[] ?? []), LOOKS_FILE,
+        sourceOf(look.tech)])];
+      r["look"] = look.id;
+      r["gap"] = { reason: wrap(`Built as look ${look.id} (technique `
+        + `${look.tech}); not judged (4oj): judging is off, so no verdict `
+        + "file and the row stays a gap."), unit: "shader-editor" };
+      n++;
+      continue;
+    }
     if (!look || !vs) continue;
     const won = vs.every((v) => v.outcome === "win");
     const best = vs.find((v) => v.outcome === (won ? "win" : "lose"))!;
@@ -91,6 +101,16 @@ export function updateRows(rows: Record<string, unknown>[],
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const techs = byTechnique(latestVerdicts());
+  // A win by one look of a technique covers every row of its family.
+  for (const [tech, vs] of techs) {
+    if (!vs.every((v) => v.outcome === "win")) continue;
+    const f = path.join(root, vs[0]!.file);
+    const j = JSON.parse(readFileSync(f, "utf8")) as Record<string,
+      unknown>;
+    j["covers"] = LOOKS.filter((l) => l.tech === tech)
+      .flatMap((l) => l.answers);
+    writeFileSync(f, `${JSON.stringify(j, null, 1)}\n`);
+  }
   for (const p of ["d", "d2", "d3"]) {
     const f = path.join(root, `org/horizonx-catalogue/${p}.json`);
     const rows = JSON.parse(readFileSync(f, "utf8")) as

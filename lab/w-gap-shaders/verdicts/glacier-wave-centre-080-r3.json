@@ -1,0 +1,73 @@
+{
+ "effect": "glacier-wave-centre-080",
+ "round": 3,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "flowing-waves",
+  "url": "https://horizonx.so/shaders/flowing-waves"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1821122,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 6,
+ "oursOverall": 6.25,
+ "falls": [
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A clean, cool grey-on-ink gradient-noise flow with smooth tones and no",
+   "visible banding. The space is balanced, but this is the stock 'liquid",
+   "wave' shader that ships with countless templates, and the stills show",
+   "slow, even drift with little shift in shape."
+  ],
+  "rival": [
+   "Stark black with white marbled, fluid-sim edges and a dark void at the",
+   "centre. The look is bolder and less common than A, but the render has",
+   "smeared, jagged, compression-like artefacts and broken blobs, and the",
+   "motion reads as jittery warping rather than a purposeful flow."
+  ],
+  "verdict": [
+   "A is the better piece because it is the better finished and smoother",
+   "render, even though B has the more distinctive idea, which its rough,",
+   "artefact-heavy execution undercuts."
+  ]
+ },
+ "at": "2026-12-18T01:41:58.301Z",
+ "url": "https://horizonx.so/shaders/flowing-waves",
+ "look": "glacier-wave-centre-080"
+}

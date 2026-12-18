@@ -62,5 +62,8 @@
  },
  "at": "2026-12-18T01:34:38.678Z",
  "url": "https://horizonx.so/shaders/topographic-flow",
- "look": "saffron-topographic-flow-224"
+ "look": "saffron-topographic-flow-224",
+ "covers": [
+  "https://horizonx.so/shaders/topographic-flow"
+ ]
 }
