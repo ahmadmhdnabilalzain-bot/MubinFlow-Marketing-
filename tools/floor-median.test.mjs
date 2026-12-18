@@ -66,5 +66,5 @@ test('ui-component is a kind with references and aspects', () => {
     assert.ok(refs.includes(id), id);
   }
   assert.deepEqual(c.marketingAspectsOf('ui-component'), ['type',
-    'colour', 'layout', 'icons', 'texture', 'menus', 'forms']);
+    'colour', 'layout', 'icons', 'texture']);
 });

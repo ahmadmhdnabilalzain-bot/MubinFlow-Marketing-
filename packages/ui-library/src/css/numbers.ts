@@ -14,6 +14,12 @@ border-end-end-radius:3px;}
 line-height:1.05;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;}
 .mf-root[lang="ar"] .mf-stat dd{letter-spacing:0;}
 .mf-stat dt{font-size:.9375rem;color:var(--mf-fg-2);}
+.mf-stat dd{display:flex;align-items:center;gap:14px;}
+.mf-stat-ic{display:inline-grid;place-items:center;inline-size:40px;
+block-size:40px;border-radius:var(--mf-r2);flex:none;
+background:color-mix(in oklab,var(--mf-accent) 26%,var(--mf-card-bg));
+border:1px solid color-mix(in oklab,var(--mf-accent) 55%,transparent);
+color:var(--mf-fg);}
 .mf-meters{display:grid;gap:calc(var(--mf-space)*3);max-inline-size:42rem;
 padding:calc(var(--mf-space)*3.5);background:var(--mf-card-bg);
 border:1px solid var(--mf-hair);border-radius:var(--mf-r3);

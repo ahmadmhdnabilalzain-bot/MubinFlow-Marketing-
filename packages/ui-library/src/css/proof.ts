@@ -9,12 +9,9 @@ text-shadow:0 0 18px var(--mf-glow);}
 .mf-quote figcaption,.mf-bigquote figcaption{display:grid;gap:2px;
 position:relative;padding-inline-start:52px;align-content:center;
 min-block-size:44px;}
-.mf-quote figcaption::before,.mf-bigquote figcaption::before{content:"";
-position:absolute;inset-inline-start:0;inset-block-start:50%;
-inline-size:40px;block-size:40px;border-radius:50%;
+.mf-avatar{position:absolute;inset-inline-start:0;inset-block-start:50%;
+inline-size:40px;block-size:40px;border-radius:50%;overflow:hidden;
 transform:translateY(-50%);
-background:radial-gradient(circle at 30% 25%,var(--mf-accent),
-color-mix(in oklab,var(--mf-accent) 40%,var(--mf-ink)));
 box-shadow:0 0 0 3px var(--mf-card-bg),0 0 0 4px var(--mf-hair);}
 .mf-quote .mf-muted{font-size:.875rem;}
 .mf-bigquote figure{text-align:center;display:grid;gap:calc(var(--mf-space)*3);

@@ -1,14 +1,55 @@
 // Bundles the gallery page with esbuild into one HTML file.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const PAGE_CSS = "body{margin:0}"
+const PLEX_DIR = resolve(here, "../../../node_modules/.pnpm/@fontsource+ibm-"
+  + "plex-sans-arabic@5.3.1/node_modules/@fontsource/ibm-plex-sans-arabic/"
+  + "files");
+
+/** The brand's Arabic face, from the installed package, for the gallery
+ * only (the library ships no font); nothing is added when it is not
+ * installed, and the system face shows. */
+function plexArabic(): string {
+  if (!existsSync(PLEX_DIR)) return "";
+  return [400, 500, 600, 700].map((w) => {
+    const b = readFileSync(join(PLEX_DIR,
+      `ibm-plex-sans-arabic-arabic-${w}-normal.woff2`)).toString("base64");
+    return `@font-face{font-family:"IBM Plex Sans Arabic";font-weight:${w};`
+      + `src:url(data:font/woff2;base64,${b}) format("woff2")}`;
+  }).join("");
+}
+const PAGE_CSS = plexArabic() + "body{margin:0}"
   + ".gal-item:not(:only-child){border-block-end:1px solid #8883}"
   + ".gal-label{font:600 12px/1 ui-monospace,monospace;padding:6px 10px;"
-  + "background:#8882;margin:0}";
+  + "background:#8882;margin:0}"
+  + ".gal-showcase{background:var(--mf-surface);padding:clamp(24px,4vw,56px)"
+  + ";min-block-size:100vh}.gal-showcase .gal-item{border:0}"
+  + ".gal-head{position:relative;isolation:isolate;overflow:hidden;"
+  + "border-radius:24px;min-block-size:17rem;display:flex;"
+  + "align-items:flex-end;padding:clamp(24px,4vw,48px);color:#f3f5f8;"
+  + "margin-block-end:40px;box-shadow:var(--mf-shadow-3)}"
+  + ".gal-cover{position:absolute;inset:0;z-index:-2}"
+  + ".gal-head::after{content:'';position:absolute;inset:0;z-index:-1;"
+  + "background:linear-gradient(90deg,oklch(0.194 0.016 256.8 / .88),"
+  + "oklch(0.194 0.016 256.8 / .35) 70%,transparent)}"
+  + ".gal-head-text{max-inline-size:40rem}"
+  + ".gal-head h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;"
+  + "line-height:1.1;margin:10px 0;font-weight:760}"
+  + ".gal-head p{margin:0;color:#d4d9e0;font-size:1.0625rem}"
+  + ".gal-head .gal-kicker{font-size:.8125rem;font-weight:650;"
+  + "color:#f2c230;letter-spacing:.04em;text-transform:uppercase}"
+  + ".gal-spec{margin-block:44px}.gal-spec-head{display:flex;"
+  + "flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-block-end:14px}"
+  + ".gal-spec-head h2{margin:0;font-size:1.0625rem;font-weight:650}"
+  + ".gal-spec-head p{margin:0;color:var(--mf-fg-2);font-size:.9375rem}"
+  + ".gal-showcase .mf-dialog:not([open]){display:none}"
+  + ".gal-showcase div.mf-dialog{display:block;margin:8px auto 40px}"
+  + ".gal-spec[data-spec=accordion] .gal-frame{padding:clamp(24px,5vw,64px)}"
+  + ".gal-frame{border:1px solid var(--mf-hair);border-radius:18px;"
+  + "overflow:hidden;background:var(--mf-bg);box-shadow:var(--mf-shadow-2)}";
 
 /** Writes `<outDir>/index.html` and returns its path. */
 export async function buildGallery(outDir: string): Promise<string> {

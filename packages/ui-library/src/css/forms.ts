@@ -12,6 +12,11 @@ align-items:center;}
 inline-size:16px;block-size:16px;border-radius:50%;font-size:.6875rem;
 background:var(--mf-fg);color:var(--mf-bg);flex:none;}
 [role="status"]:empty{position:absolute;}
+.mf-input-wrap{position:relative;display:flex;align-items:center;}
+.mf-input-wrap>.mf-icon{position:absolute;inset-inline-start:14px;
+color:var(--mf-fg-2);pointer-events:none;}
+.mf-input-wrap>.mf-input{padding-inline-start:42px;}
+.mf-input-wrap:focus-within>.mf-icon{color:var(--mf-fg);}
 textarea.mf-input{resize:vertical;min-block-size:8rem;}
 select.mf-input{appearance:none;padding-inline-end:40px;
 background-image:${SVG_CHEVRON_DOWN};

@@ -20,6 +20,23 @@ const VIEWS = [
   { tag: "en-light-390", lang: "en", mode: "light", width: 390 },
 ] as const;
 
+/** Cut points: 0, then component boundaries so no screen is taller than
+ * `max` (a component taller than that is cut where it must be), then
+ * the page end; at most `limit` screens. */
+export function cutsAt(tops: number[], end: number, max: number,
+  limit: number): number[] {
+  const cuts = [0];
+  while (cuts.at(-1)! < end) {
+    const from = cuts.at(-1)!;
+    const fit = tops.filter((t) => t > from + 200 && t <= from + max);
+    const next = from + max >= end ? end : (fit.at(-1) ?? from + max);
+    cuts.push(next);
+    if (cuts.length - 1 >= limit && next < end) cuts[cuts.length - 1] = end;
+    if (cuts.length - 1 >= limit) break;
+  }
+  return cuts;
+}
+
 async function main() {
   const [round, ...only] = process.argv.slice(2);
   if (!round) throw new Error("usage: shoot-family.ts <round> [family]");
@@ -39,17 +56,22 @@ async function main() {
       await page.waitForTimeout(300);
       const h = await page.evaluate(() => document.documentElement
         .scrollHeight);
-      const slices = Math.min(Math.ceil(h / SLICE), v.width === 390 ? 3
-        : 4);
-      for (let i = 0; i < slices; i++) {
+      const tops = await page.evaluate(() => [...document.querySelectorAll(
+        ".gal-head,.gal-spec")].map((e) => Math.floor(e.getBoundingClientRect()
+        .top + scrollY)));
+      const cuts = cutsAt(tops, h, SLICE, v.width === 390 ? 4 : 6);
+      for (let i = 0; i < cuts.length - 1; i++) {
         await page.screenshot({ path: join(dir, `${v.tag}-${i + 1}.png`),
-          clip: { x: 0, y: i * SLICE, width: v.width,
-            height: Math.min(SLICE, h - i * SLICE) } , fullPage: true });
+          clip: { x: 0, y: cuts[i]!, width: v.width,
+            height: cuts[i + 1]! - cuts[i]! }, fullPage: true });
       }
+      const slices = cuts.length - 1;
       await page.close();
       console.log(`${fam} ${v.tag}: ${h}px, ${slices} screens`);
     }
   }
   await g.browser.close();
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

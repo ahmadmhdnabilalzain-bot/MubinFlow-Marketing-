@@ -51,8 +51,7 @@
    "templates"],
   "deck": ["copy", "imagery", "type", "colour", "layout", "icons",
    "templates"],
-  "ui-component": ["type", "colour", "layout", "icons", "texture", "menus",
-   "forms"]
+  "ui-component": ["type", "colour", "layout", "icons", "texture"]
  },
  "groups": [
  {

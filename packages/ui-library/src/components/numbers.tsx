@@ -2,10 +2,12 @@ import { useEffect, useId, useState } from "react";
 import { useMarketing } from "../context";
 import { marketingNumber } from "../format";
 import { useMarketingReducedMotion, useMarketingSeen } from "../motion";
+import { MarketingIcon } from "../icons";
 import { MarketingSection } from "../primitives";
+import type { IconName } from "../types";
 
 export type MarketingStat = { value: number; suffix?: string;
-  label: string };
+  label: string; icon?: IconName };
 
 function Count({ s }: { s: MarketingStat }) {
   const { lang } = useMarketing();
@@ -28,7 +30,9 @@ function Count({ s }: { s: MarketingStat }) {
   return (
     <div ref={ref} className="mf-stat">
       <dt className="mf-muted">{s.label}</dt>
-      <dd><span aria-hidden="true">{fmt(shown)}</span>
+      <dd>{s.icon ? <span className="mf-stat-ic"><MarketingIcon
+        name={s.icon} size={20} /></span> : null}
+        <span aria-hidden="true">{fmt(shown)}</span>
         <span className="mf-sr">{fmt(s.value)}</span></dd>
     </div>
   );

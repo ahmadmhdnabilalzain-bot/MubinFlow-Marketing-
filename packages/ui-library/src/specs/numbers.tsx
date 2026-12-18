@@ -7,7 +7,7 @@ export const NUMBER_SPECS: MarketingSpec[] = [
   { id: "stats-counter", name: "MarketingStatsCounter", family: "numbers",
     summary: "Big numbers that count up when first seen.",
     props: ["title*|string|Section heading.",
-      "items*|MarketingStat[]|value, suffix, label."],
+      "items*|MarketingStat[]|value, suffix, label, icon."],
     parts: ["List|dl|description list|<dl",
       "Label|dt|term|<dt", "Number|dd|value; the final number is "
       + "also in text for readers|<dd"],

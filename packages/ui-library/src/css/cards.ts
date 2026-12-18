@@ -52,8 +52,8 @@ box-shadow:0 0 0 1px var(--mf-hair),var(--mf-shadow-2);}
 .mf-person{display:grid;gap:6px;align-content:start;}
 .mf-role{font-weight:600;font-size:.875rem;color:var(--mf-fg);
 display:inline-flex;align-items:center;gap:8px;}
-.mf-role::before{content:"";inline-size:14px;block-size:2px;
-background:var(--mf-accent);border-radius:2px;}
+.mf-role::before{content:"";inline-size:7px;block-size:7px;
+background:var(--mf-accent);border-radius:2px;transform:rotate(45deg);}
 .mf-case{padding-block-start:calc(var(--mf-space)*3.5);}
 .mf-result{font-size:clamp(2.5rem,5vw,3.5rem);font-weight:800;
 line-height:1;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;
