@@ -4,7 +4,7 @@
   "https://horizonx.so/.well-known/oauth-authorization-server",
   "claim-130"
  ],
- "date": "2026-12-18T01:15:17.958Z",
+ "date": "2026-12-18T01:32:02.713Z",
  "rounds": [
   {
    "round": 1,
@@ -13,44 +13,48 @@
    "ours": 6,
    "rival": 8,
    "oursLacks": [
-    "No explicit machine-readable statement of which auth methods exist beyond an empty list, e.g. no mention of how to proceed with unauthenticated calls or any optional key",
-    "scopes_supported and a documentation pointer for the protected resource",
-    "A pointer from the protected-resource note to where/how a key could be obtained should auth be added later"
+    "Explicit statement of the MCP endpoint URL per client with setup steps (only a client URL list is given)",
+    "Explanation of what the client-specific URLs are for",
+    "Machine-readable confirmation that no auth is needed, e.g. an empty authorization_servers array is present but no RFC-standard guidance on how to proceed"
    ],
    "rivalLacks": [
-    "No protected-resource metadata (RFC 9728) shown, so the resource-to-authorization-server link and bearer_methods_supported are not given",
-    "Dynamic client registration and client-ID-metadata details are listed but without a step-by-step flow or example redirect URIs",
-    "Exact settings path for the personal API key is only given as a relative '/settings/mcp' with no host",
-    "No per-client setup commands for Claude Code, Codex, Cursor, etc."
+    "Where to obtain the personal API key beyond a relative path (/settings/mcp has no host)",
+    "The protected-resource metadata document (resource URL, scopes, bearer methods) for discovery",
+    "The MCP endpoint URL itself",
+    "Step-by-step setup instructions per client",
+    "Explanation of how to register a client (dynamic registration vs client ID metadata document) in prose"
    ],
-   "reason": "A correctly and clearly tells an agent that no sign-in is needed and the endpoint is open, which is accurate and immediately usable but minimal. B gives full OAuth discovery metadata (endpoints, PKCE S256, scopes, registration, revocation) plus the API-key bearer alternative, so an agent or setup person can actually perform sign-in, though some steps are left implicit.",
-   "costUsd": 0.0776231,
+   "reason": "A gives a clear, accurate statement that no sign-in is needed and lists per-client endpoints, which is complete for an open server but offers little beyond that. B provides full OAuth metadata (PKCE S256, registration, token, revocation endpoints, scopes) plus a claim naming both browser sign-in and API-key routes, giving an agent enough to actually authenticate, though it lacks the resource metadata and concrete setup steps.",
+   "costUsd": 0.09820190000000001,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"No explicit machine-readable statement of which auth methods exist beyond an empty list, e.g. no mention of how to proceed with unauthenticated calls or any optional key\",\"scopes_supported and a documentation pointer for the protected resource\",\"A pointer from the protected-resource note to where/how a key could be obtained should auth be added later\"],\"missingInB\":[\"No protected-resource metadata (RFC 9728) shown, so the resource-to-authorization-server link and bearer_methods_supported are not given\",\"Dynamic client registration and client-ID-metadata details are listed but without a step-by-step flow or example redirect URIs\",\"Exact settings path for the personal API key is only given as a relative '/settings/mcp' with no host\",\"No per-client setup commands for Claude Code, Codex, Cursor, etc.\"],\"reason\":\"A correctly and clearly tells an agent that no sign-in is needed and the endpoint is open, which is accurate and immediately usable but minimal. B gives full OAuth discovery metadata (endpoints, PKCE S256, scopes, registration, revocation) plus the API-key bearer alternative, so an agent or setup person can actually perform sign-in, though some steps are left implicit.\"}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Explicit statement of the MCP endpoint URL per client with setup steps (only a client URL list is given)\",\"Explanation of what the client-specific URLs are for\",\"Machine-readable confirmation that no auth is needed, e.g. an empty authorization_servers array is present but no RFC-standard guidance on how to proceed\"],\"missingInB\":[\"Where to obtain the personal API key beyond a relative path (/settings/mcp has no host)\",\"The protected-resource metadata document (resource URL, scopes, bearer methods) for discovery\",\"The MCP endpoint URL itself\",\"Step-by-step setup instructions per client\",\"Explanation of how to register a client (dynamic registration vs client ID metadata document) in prose\"],\"reason\":\"A gives a clear, accurate statement that no sign-in is needed and lists per-client endpoints, which is complete for an open server but offers little beyond that. B provides full OAuth metadata (PKCE S256, registration, token, revocation endpoints, scopes) plus a claim naming both browser sign-in and API-key routes, giving an agent enough to actually authenticate, though it lacks the resource metadata and concrete setup steps.\"}"
   },
   {
    "round": 2,
-   "oursIsA": true,
+   "oursIsA": false,
    "outcome": "rival",
    "ours": 6,
    "rival": 8,
    "oursLacks": [
-    "Explicit machine-readable 'auth none' signal beyond a free-text note (e.g. empty arrays are ambiguous; no scopes or auth-type field)",
-    "Statement of what to send (no header or token required) or a pointer to any rate limits or usage rules"
+    "no sign-in information, since none is needed, so nothing for an agent that expects OAuth",
+    "protected-resource fields (authorization_servers, scopes_supported, bearer_methods_supported) are empty",
+    "no detail on whether the open endpoint has rate limits or restrictions",
+    "no guidance on the client pages beyond listing their URLs"
    ],
    "rivalLacks": [
-    "No protected-resource metadata (RFC 9728) shown, so the MCP resource URL and its link to this authorization server are not given",
-    "How to register or what client_id to use is only implied (registration endpoint and client-ID metadata document support are listed but not explained)",
-    "Where to find the personal API key (/settings/mcp) is given only as a relative path, with no full URL",
-    "Redirect URI and scope guidance for headless or CLI clients is not given"
+    "no protected-resource metadata (RFC 9728) pointing agents to the authorization server",
+    "no per-client setup URLs or exact config steps for each named client",
+    "API key path is vague (relative /settings/mcp link, no full URL or creation steps)",
+    "no scope guidance (which scopes to request, whether mcp is required)",
+    "no explanation of how to register a client (dynamic registration vs client ID metadata document)"
    ],
-   "reason": "A correctly and clearly tells an agent that no sign-in is needed, so it is accurate and usable for its open service, but it offers little to act on. B gives the full OAuth discovery document (PKCE S256, public-client, dynamic registration, token, revoke, scopes) plus a claim naming the supported clients and an API-key fallback, which lets an agent or installer complete sign-in.",
-   "costUsd": 0.0967182,
+   "reason": "A gives a complete, standards-conformant OAuth server document (PKCE S256, public client, dynamic registration, revocation, scopes) plus an API-key alternative, so an agent can actually authenticate. B is clear and consistent that no sign-in is needed and lists per-client pages, but it offers far less to act on, and its note that the OAuth metadata 404s is accurate but leaves nothing to configure.",
+   "costUsd": 0.09816420000000001,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Explicit machine-readable 'auth none' signal beyond a free-text note (e.g. empty arrays are ambiguous; no scopes or auth-type field)\",\"Statement of what to send (no header or token required) or a pointer to any rate limits or usage rules\"],\"missingInB\":[\"No protected-resource metadata (RFC 9728) shown, so the MCP resource URL and its link to this authorization server are not given\",\"How to register or what client_id to use is only implied (registration endpoint and client-ID metadata document support are listed but not explained)\",\"Where to find the personal API key (/settings/mcp) is given only as a relative path, with no full URL\",\"Redirect URI and scope guidance for headless or CLI clients is not given\"],\"reason\":\"A correctly and clearly tells an agent that no sign-in is needed, so it is accurate and usable for its open service, but it offers little to act on. B gives the full OAuth discovery document (PKCE S256, public-client, dynamic registration, token, revoke, scopes) plus a claim naming the supported clients and an API-key fallback, which lets an agent or installer complete sign-in.\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"no protected-resource metadata (RFC 9728) pointing agents to the authorization server\",\"no per-client setup URLs or exact config steps for each named client\",\"API key path is vague (relative /settings/mcp link, no full URL or creation steps)\",\"no scope guidance (which scopes to request, whether mcp is required)\",\"no explanation of how to register a client (dynamic registration vs client ID metadata document)\"],\"missingInB\":[\"no sign-in information, since none is needed, so nothing for an agent that expects OAuth\",\"protected-resource fields (authorization_servers, scopes_supported, bearer_methods_supported) are empty\",\"no detail on whether the open endpoint has rate limits or restrictions\",\"no guidance on the client pages beyond listing their URLs\"],\"reason\":\"A gives a complete, standards-conformant OAuth server document (PKCE S256, public client, dynamic registration, revocation, scopes) plus an API-key alternative, so an agent can actually authenticate. B is clear and consistent that no sign-in is needed and lists per-client pages, but it offers far less to act on, and its note that the OAuth metadata 404s is accurate but leaves nothing to configure.\"}"
   }
  ],
  "outcome": "rival",
  "model": "claude-sonnet-5-5",
- "costUsd": 0.1743413
+ "costUsd": 0.19636610000000002
 }

@@ -3,61 +3,58 @@
  "rows": [
   "https://horizonx.so/mcp/windsurf"
  ],
- "date": "2026-12-18T01:26:32.642Z",
+ "date": "2026-12-18T01:39:46.099Z",
  "rounds": [
   {
    "round": 1,
    "oursIsA": true,
    "outcome": "ours",
-   "ours": 7,
-   "rival": 6,
+   "ours": 9,
+   "rival": 5,
    "oursLacks": [
-    "How to create or obtain the MARKETING_MCP_TOKEN, and how to set it as an environment variable",
-    "Windows config path",
-    "Whether Windsurf expands ${...} in headers, or what to do if it does not",
-    "Expected response from marketing_library_status, plus troubleshooting for connection failures",
-    "Prerequisites for running the pnpm command, such as the repo checkout and working directory",
-    "Link to the official Windsurf MCP docs"
+    "Path for Windows or other config locations",
+    "Explicit note that a Windsurf version/UI path (e.g. MCP panel location) may vary",
+    "Instructions for refreshing or rotating a token"
    ],
    "rivalLacks": [
-    "A path that matches Windsurf. ~/.config/devin/mcp_config.json is a Devin location, whereas Windsurf uses ~/.codeium/windsurf/mcp_config.json, so following the text could write the config to a file Windsurf never reads",
-    "A verification step, such as a tool call that confirms the connection works",
-    "The filled-in value for the exact server URL, which is a placeholder",
-    "Troubleshooting for 401 or invalid keys",
-    "The FAQ content, which is empty"
+    "Verified config path (uses ~/.config/devin/mcp_config.json rather than the Windsurf ~/.codeium/windsurf/mcp_config.json)",
+    "Troubleshooting steps for failures such as connection errors, 401, or missing tools",
+    "A way to check the connection works (e.g. a status tool or the MCP panel)",
+    "The exact tool names and the list of export formats available",
+    "The step-by-step key creation details beyond a link (where the key page lives is only a link)"
    ],
-   "reason": "A gives the correct Windsurf config path, the exact JSON, start-server steps, a verification tool call and a bearer-token variant, so an agent can follow it end to end. B is more polished and explains plans and capabilities, but its config path points to a Devin location rather than Windsurf's, and it has no verification step. That makes the setup less reliably usable.",
-   "costUsd": 0.1035622,
+   "reason": "A gives the Windsurf config path, exact JSON for open and token-locked servers, numbered steps, a verification step, tool names and a troubleshooting list, so an agent can complete setup and diagnose failures. B has a clear key-based flow and prompts, but uses a non-Windsurf config path, has no troubleshooting or verification, and names no tools or controls.",
+   "costUsd": 0.1046302,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":7,\"scoreB\":6,\"missingInA\":[\"How to create or obtain the MARKETING_MCP_TOKEN, and how to set it as an environment variable\",\"Windows config path\",\"Whether Windsurf expands ${...} in headers, or what to do if it does not\",\"Expected response from marketing_library_status, plus troubleshooting for connection failures\",\"Prerequisites for running the pnpm command, such as the repo checkout and working directory\",\"Link to the official Windsurf MCP docs\"],\"missingInB\":[\"A path that matches Windsurf. ~/.config/devin/mcp_config.json is a Devin location, whereas Windsurf uses ~/.codeium/windsurf/mcp_config.json, so following the text could write the config to a file Windsurf never reads\",\"A verification step, such as a tool call that confirms the connection works\",\"The filled-in value for the exact server URL, which is a placeholder\",\"Troubleshooting for 401 or invalid keys\",\"The FAQ content, which is empty\"],\"reason\":\"A gives the correct Windsurf config path, the exact JSON, start-server steps, a verification tool call and a bearer-token variant, so an agent can follow it end to end. B is more polished and explains plans and capabilities, but its config path points to a Devin location rather than Windsurf's, and it has no verification step. That makes the setup less reliably usable.\",\"reason_note\":\"A is more directly usable and accurate for Windsurf.\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":9,\"scoreB\":5,\"missingInA\":[\"Path for Windows or other config locations\",\"Explicit note that a Windsurf version/UI path (e.g. MCP panel location) may vary\",\"Instructions for refreshing or rotating a token\"],\"missingInB\":[\"Verified config path (uses ~/.config/devin/mcp_config.json rather than the Windsurf ~/.codeium/windsurf/mcp_config.json)\",\"Troubleshooting steps for failures such as connection errors, 401, or missing tools\",\"A way to check the connection works (e.g. a status tool or the MCP panel)\",\"The exact tool names and the list of export formats available\",\"The step-by-step key creation details beyond a link (where the key page lives is only a link)\"],\"reason\":\"A gives the Windsurf config path, exact JSON for open and token-locked servers, numbered steps, a verification step, tool names and a troubleshooting list, so an agent can complete setup and diagnose failures. B has a clear key-based flow and prompts, but uses a non-Windsurf config path, has no troubleshooting or verification, and names no tools or controls.\"}"
   },
   {
    "round": 2,
    "oursIsA": false,
    "outcome": "ours",
-   "ours": 8,
-   "rival": 5,
+   "ours": 9,
+   "rival": 6,
    "oursLacks": [
-    "How to obtain or create the bearer token for MARKETING_MCP_TOKEN",
-    "How to set the environment variable and whether Windsurf expands ${...}",
-    "Windows config path",
-    "Explanation of what the tools do beyond the example prompts",
-    "Troubleshooting if the status call fails"
+    "Where to create or obtain the bearer token if the server is locked (only says the owner gives it out)",
+    "Windows path for the config file",
+    "Link to official Windsurf MCP docs",
+    "Explicit statement of how many tools/names beyond the nine count"
    ],
    "rivalLacks": [
-    "Correct Windsurf config path (~/.codeium/windsurf/mcp_config.json); the ~/.config/devin path appears wrong or from a different product",
-    "A verification step to confirm the connection works",
-    "Exact server entry name that is a valid identifier (\"the service\" contains spaces)",
-    "Windows path correctness and the macOS/Linux distinction are muddled",
-    "Exact MCP tool names or settings available after connection"
+    "Verification step to confirm the server is connected (e.g., check MCP panel or tool list)",
+    "Troubleshooting for failures (auth errors, tools not appearing)",
+    "Correct, consistent config path (devin/ path is unusual for Windsurf; ~/.codeium/windsurf/mcp_config.json is standard)",
+    "List of the actual tool names the agent can call",
+    "FAQ content is empty; limits explanation not provided",
+    "Alternative auth approach such as environment variable expansion instead of pasting the key into the file"
    ],
-   "reason": "B gives the standard Windsurf config path, a minimal working entry, a no-browser token variant, and a concrete verification step (marketing_library_status), so an agent can set it up and confirm it. A has more narrative and API-key creation steps, but its config path looks wrong for Windsurf and it has no verification step.",
-   "costUsd": 0.2068741,
+   "reason": "B gives the standard Windsurf config path, a working entry, a start command, a concrete verification step via marketing_library_status, a token variant using env expansion, named tools and a troubleshooting list. A has a clear key-creation flow and Windows path but no verification or troubleshooting, an empty FAQ, and an odd devin config path.",
+   "costUsd": 0.10504790000000001,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":8,\"missingInA\":[\"Correct Windsurf config path (~/.codeium/windsurf/mcp_config.json); the ~/.config/devin path appears wrong or from a different product\",\"A verification step to confirm the connection works\",\"Exact server entry name that is a valid identifier (\\\"the service\\\" contains spaces)\",\"Windows path correctness and the macOS/Linux distinction are muddled\",\"Exact MCP tool names or settings available after connection\"],\"missingInB\":[\"How to obtain or create the bearer token for MARKETING_MCP_TOKEN\",\"How to set the environment variable and whether Windsurf expands ${...}\",\"Windows config path\",\"Explanation of what the tools do beyond the example prompts\",\"Troubleshooting if the status call fails\"],\"reason\":\"B gives the standard Windsurf config path, a minimal working entry, a no-browser token variant, and a concrete verification step (marketing_library_status), so an agent can set it up and confirm it. A has more narrative and API-key creation steps, but its config path looks wrong for Windsurf and it has no verification step.\",\"scoreA_note\":\"A's key-creation flow is useful, but the unconfirmed path and space-containing server name reduce reliability.\"}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Verification step to confirm the server is connected (e.g., check MCP panel or tool list)\",\"Troubleshooting for failures (auth errors, tools not appearing)\",\"Correct, consistent config path (devin/ path is unusual for Windsurf; ~/.codeium/windsurf/mcp_config.json is standard)\",\"List of the actual tool names the agent can call\",\"FAQ content is empty; limits explanation not provided\",\"Alternative auth approach such as environment variable expansion instead of pasting the key into the file\"],\"missingInB\":[\"Where to create or obtain the bearer token if the server is locked (only says the owner gives it out)\",\"Windows path for the config file\",\"Link to official Windsurf MCP docs\",\"Explicit statement of how many tools/names beyond the nine count\"],\"reason\":\"B gives the standard Windsurf config path, a working entry, a start command, a concrete verification step via marketing_library_status, a token variant using env expansion, named tools and a troubleshooting list. A has a clear key-creation flow and Windows path but no verification or troubleshooting, an empty FAQ, and an odd devin config path.\",\"note\":\"Model output only; not verified against live services.\"}"
   }
  ],
  "outcome": "ours",
  "model": "claude-sonnet-5-5",
- "costUsd": 0.3104363
+ "costUsd": 0.20967810000000003
 }

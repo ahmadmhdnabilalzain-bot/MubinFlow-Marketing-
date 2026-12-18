@@ -5,6 +5,7 @@
 // is made from the same shape the server checks.
 import { z } from "zod";
 import { MARKETING_CLIENTS } from "./clients";
+import { MARKETING_TUNING as T } from "./export";
 import { MARKETING_KINDS } from "./types";
 
 const kind = z.enum(MARKETING_KINDS as [string, ...string[]]);
@@ -24,7 +25,14 @@ const look = {
   atlas: z.string().optional().describe("URL of the picture atlas for "
     + "effects whose controls list atlas; drawn plates when absent."),
   poster: z.string().optional().describe("URL of a still shown while "
-    + "the effect loads or when motion is reduced.") };
+    + "the effect loads or when motion is reduced."),
+  scrollRate: z.number().min(T.scrollRate.min).max(T.scrollRate.max)
+    .optional().describe(`${T.scrollRate.detail} ${T.scrollRate.min} to `
+      + `${T.scrollRate.max}, step ${T.scrollRate.step}, default `
+      + `${T.scrollRate.default}.`),
+  maxDpr: z.number().min(T.maxDpr.min).max(T.maxDpr.max).optional()
+    .describe(`${T.maxDpr.detail} ${T.maxDpr.min} to ${T.maxDpr.max}, `
+      + `step ${T.maxDpr.step}, default ${T.maxDpr.default}.`) };
 const id = z.string().describe("Item id from marketing_search or "
   + "marketing_browse, for example effect/orb.");
 

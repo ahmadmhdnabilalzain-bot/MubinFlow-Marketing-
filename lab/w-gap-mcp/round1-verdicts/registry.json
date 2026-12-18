@@ -1,0 +1,63 @@
+{
+ "pair": "registry",
+ "rows": [
+  "https://horizonx.so/r",
+  "https://horizonx.so/r/registry.json",
+  "claim-121"
+ ],
+ "date": "2026-12-18T01:22:40.830Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 4,
+   "rival": 8,
+   "oursLacks": [
+    "Any install command (npx shadcn@latest add <url>/r/<name>.json) or per-item JSON URL pattern",
+    "A page/prose explaining how to install, what each item needs, or how to use it",
+    "Item-level dependency and license metadata (e.g. three, MIT/other)",
+    "Usage guidance such as sizing the parent container or props/state options",
+    "Distinction explaining what the 'registry:file' notes items are and how they differ from components",
+    "Valid shadcn registry item shape: registry:component items have target path and no dependencies, and the manifest is truncated so the full set cannot be seen"
+   ],
+   "rivalLacks": [
+    "Props/API documentation for the components (only the agent `state` values for Plasma Orb are listed)",
+    "Peer dependencies such as React or WebGL2 requirements and browser support",
+    "Installation steps for non-React projects or a path to the editor/export steps without visiting the external page",
+    "Registry item files lack target paths, and the index does not show what the per-item JSON contains"
+   ],
+   "reason": "B gives a complete, accurate shadcn registry with dependencies, licenses, per-item install commands, sizing guidance and a page that explains the one-command install, so an agent can act directly. A is a large manifest with no install instructions or page content, with items of mixed types and a truncated listing, leaving the agent to infer how to install anything.",
+   "costUsd": 0.1532539,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":8,\"missingInA\":[\"Any install command (npx shadcn@latest add <url>/r/<name>.json) or per-item JSON URL pattern\",\"A page/prose explaining how to install, what each item needs, or how to use it\",\"Item-level dependency and license metadata (e.g. three, MIT/other)\",\"Usage guidance such as sizing the parent container or props/state options\",\"Distinction explaining what the 'registry:file' notes items are and how they differ from components\",\"Valid shadcn registry item shape: registry:component items have target path and no dependencies, and the manifest is truncated so the full set cannot be seen\"],\"missingInB\":[\"Props/API documentation for the components (only the agent `state` values for Plasma Orb are listed)\",\"Peer dependencies such as React or WebGL2 requirements and browser support\",\"Installation steps for non-React projects or a path to the editor/export steps without visiting the external page\",\"Registry item files lack target paths, and the index does not show what the per-item JSON contains\"],\"reason\":\"B gives a complete, accurate shadcn registry with dependencies, licenses, per-item install commands, sizing guidance and a page that explains the one-command install, so an agent can act directly. A is a large manifest with no install instructions or page content, with items of mixed types and a truncated listing, leaving the agent to infer how to install anything.\",\"winner_note\":\"B clearly more usable\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 4,
+   "rival": 8,
+   "oursLacks": [
+    "Install command (npx shadcn add URL) per item; none is shown",
+    "Usage or props for each effect, which are standalone HTML files rather than importable React components",
+    "Dependencies, license and file lists for the effects",
+    "A page describing the registry and how to install, since only the manifest is shown and truncated",
+    "Clear separation between effect items and documentation notes (type registry:file notes mixed into the component list)"
+   ],
+   "rivalLacks": [
+    "Props/usage example for each component (only Plasma Orb mentions its state prop)",
+    "Peer dependency notes such as react or WebGL2 requirements",
+    "Page-level Files, Dependencies and License lines apply only to Elastic Mesh and are confusing",
+    "Registry items lack a $schema line per item and registry:ui style details"
+   ],
+   "reason": "A gives a valid shadcn registry with real component files, dependencies, licenses and exact install commands per item, so an agent can install each immediately. B's manifest is a truncated list of HTML effect files and doc notes with no install commands, usage or dependency info, making it much less directly usable.",
+   "costUsd": 0.1524159,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":4,\"missingInA\":[\"Props/usage example for each component (only Plasma Orb mentions its state prop)\",\"Peer dependency notes such as react or WebGL2 requirements\",\"Page-level Files, Dependencies and License lines apply only to Elastic Mesh and are confusing\",\"Registry items lack a $schema line per item and registry:ui style details\"],\"missingInB\":[\"Install command (npx shadcn add URL) per item; none is shown\",\"Usage or props for each effect, which are standalone HTML files rather than importable React components\",\"Dependencies, license and file lists for the effects\",\"A page describing the registry and how to install, since only the manifest is shown and truncated\",\"Clear separation between effect items and documentation notes (type registry:file notes mixed into the component list)\"],\"reason\":\"A gives a valid shadcn registry with real component files, dependencies, licenses and exact install commands per item, so an agent can install each immediately. B's manifest is a truncated list of HTML effect files and doc notes with no install commands, usage or dependency info, making it much less directly usable.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.3056698
+}

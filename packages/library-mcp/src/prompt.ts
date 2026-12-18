@@ -24,7 +24,10 @@ function effectPrompt(c: MarketingCatalogue, a: MarketingPromptArgs):
     + (it.needsPictures ? "; it shows pictures, so give it a picture atlas"
       : "; it needs no pictures"), "Current setup:",
   `- Colours, in order: ${a.colours.join(", ")}`,
-  `- Format: ${e.format}`, ...(a.elementId ? [`- Element id: ${
+  `- Format: ${e.format}`, ...(a.scrollRate !== undefined ? [`- Scroll `
+    + `rate: ${a.scrollRate} cards per screen height`] : []),
+  ...(a.maxDpr !== undefined ? [`- Widest pixel ratio: ${a.maxDpr}`]
+    : []), ...(a.elementId ? [`- Element id: ${
     a.elementId}`] : []), ...(a.atlas ? [`- Picture atlas: ${a.atlas}`]
     : []), ...(a.poster ? [`- Poster: ${a.poster}`] : []), "",
   a.task ?? "Put it where it fits, keep the colours as given, and keep "

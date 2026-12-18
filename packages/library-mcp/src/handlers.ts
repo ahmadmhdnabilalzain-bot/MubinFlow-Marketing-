@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { designMd, parseIdentity } from "@payroll/marketing-brand-kit";
 import { marketingCounts, type MarketingCatalogue } from "./catalogue";
-import { marketingExportAs, marketingOfferedFormats,
+import { MARKETING_TUNING, marketingExportAs, marketingOfferedFormats,
   type MarketingFormat } from "./export";
 import { marketingScoreItems } from "./score";
 import { MARKETING_KINDS, marketingFault, type MarketingBrief,
@@ -107,7 +107,9 @@ function marketingControls(it: MarketingItem) {
   ...(it.needsPictures ? [{ name: "atlas", required: false, detail:
     "picture atlas for the card faces; drawn plates when absent" }] : []),
   { name: "poster", required: false, detail: "still shown while the "
-    + "effect loads or when motion is reduced" }];
+    + "effect loads or when motion is reduced" },
+  ...Object.entries(MARKETING_TUNING).map(([name, t]) => ({ name,
+    required: false, type: "number", ...t }))];
 }
 
 export function marketingInspect(c: MarketingCatalogue, id: string):
@@ -126,7 +128,7 @@ export function marketingInspect(c: MarketingCatalogue, id: string):
 
 export type MarketingExportArgs = { id: string; colours: string[];
   format?: MarketingFormat; elementId?: string; atlas?: string;
-  poster?: string };
+  poster?: string; scrollRate?: number; maxDpr?: number };
 
 export function marketingExport(c: MarketingCatalogue,
   a: MarketingExportArgs):
@@ -143,7 +145,9 @@ export function marketingExport(c: MarketingCatalogue,
   const format = a.format ?? "html";
   const opts = { ...(a.elementId ? { id: a.elementId } : {}),
     ...(a.atlas ? { atlas: a.atlas } : {}),
-    ...(a.poster ? { poster: a.poster } : {}) };
+    ...(a.poster ? { poster: a.poster } : {}),
+    ...(a.scrollRate !== undefined ? { scrollRate: a.scrollRate } : {}),
+    ...(a.maxDpr !== undefined ? { maxDpr: a.maxDpr } : {}) };
   const text = marketingExportAs(format,
     a.id.slice("effect/".length) as PresetName, a.colours, opts);
   const offered = marketingOfferedFormats();

@@ -4,59 +4,58 @@
   "https://horizonx.so/.well-known/mcp.json",
   "claim-129"
  ],
- "date": "2026-12-18T01:14:39.800Z",
+ "date": "2026-12-18T01:31:25.714Z",
  "rounds": [
   {
    "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 7,
+   "oursLacks": [
+    "No stated auth-free scoping beyond type none, which is fine; but no explicit protocol version or schema_version field",
+    "Pagination fields in results (next offset name) only described in prose, not shown by an example response",
+    "No link to human docs beyond llms.txt and registry"
+   ],
+   "rivalLacks": [
+    "Per-client setup text or a setup tool for connecting from each client; only a client list and a plugin link are given",
+    "Allowed values and types for inputs (types absent; kind, framework, category enumerations only in prose)",
+    "Result and error shape (no description of the response envelope or error codes)",
+    "No stdio or local-run option",
+    "No export colour or brand input, and no stated way to learn current download quota except calling get_quota; the OAuth token endpoint is not listed"
+   ],
+   "reason": "A gives typed inputs with allowed enums, the response and error envelope, per-client setup URLs, a setup tool, and a stdio fallback, so an agent can connect and call every tool correctly. B has a fuller sign-in description (OAuth and bearer with metadata URLs) and a useful quota tool, but lacks input types, result and error formats, and per-client connection text.",
+   "costUsd": 0.1015314,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":9,\"scoreB\":7,\"missingInA\":[\"No stated auth-free scoping beyond type none, which is fine; but no explicit protocol version or schema_version field\",\"Pagination fields in results (next offset name) only described in prose, not shown by an example response\",\"No link to human docs beyond llms.txt and registry\"],\"missingInB\":[\"Per-client setup text or a setup tool for connecting from each client; only a client list and a plugin link are given\",\"Allowed values and types for inputs (types absent; kind, framework, category enumerations only in prose)\",\"Result and error shape (no description of the response envelope or error codes)\",\"No stdio or local-run option\",\"No export colour or brand input, and no stated way to learn current download quota except calling get_quota; the OAuth token endpoint is not listed\"],\"reason\":\"A gives typed inputs with allowed enums, the response and error envelope, per-client setup URLs, a setup tool, and a stdio fallback, so an agent can connect and call every tool correctly. B has a fuller sign-in description (OAuth and bearer with metadata URLs) and a useful quota tool, but lacks input types, result and error formats, and per-client connection text.\"}"
+  },
+  {
+   "round": 2,
    "oursIsA": false,
    "outcome": "rival",
    "ours": 7,
    "rival": 8,
    "oursLacks": [
-    "Types, enums and valid values for inputs (e.g. kind values are only hinted; quality values only partly; colours format not defined)",
-    "Which inputs are required versus optional is only shown by a '?' suffix, with no detail on formats or limits",
-    "Capabilities declaration (resources/prompts) and a docs link",
-    "Pagination and limit ranges, and the result shape",
-    "Detail on the 'identity' object needed for marketing_design_md"
+    "Authentication is declared 'none' with no mention of sign-in or a token, though the setup tool has a token flag, so how to authenticate if the endpoint requires it is unclear",
+    "Premium or confirmation flow for downloads and any link to docs/plan limits",
+    "Actual setup text is behind per-client URLs not included, so an agent cannot configure the client from this file alone",
+    "No search by category, sort or stack filter on listing; ranking only by brief",
+    "The id format is only hinted by one example (effect/orb) with no list of valid ids"
    ],
    "rivalLacks": [
-    "Explicit per-client setup steps or config snippets (e.g. exact command or JSON for Claude Code, Cursor)",
-    "Output schema or example responses for tools",
-    "Rate limit and error behaviour details beyond quota tool",
-    "Stdio/local run option"
+    "Result/error envelope format and pagination details (total count, nextOffset shape)",
+    "Per-input types and enumerated allowed values in machine-readable form",
+    "Concrete per-client setup steps or config snippets (only a plugin link and docs URL)",
+    "Rate limits and plan quota numbers (only get_quota mentioned)",
+    "Resources/prompts absent, and no sample call or example slug"
    ],
-   "reason": "A gives every tool input a description, required flag, allowed values and ranges, plus full OAuth/bearer auth details and quota handling, so an agent can call tools correctly without guessing. B has a handy per-client setup guide and a stdio option, but its inputs are bare names with no types or formats, leaving the agent to guess how to call tools like marketing_export_effect or marketing_design_md.",
-   "costUsd": 1.2251079999999999,
+   "reason": "A gives a complete OAuth and bearer sign-in path, a clear tool set with documented inputs and sorting, quota checking, and docs and plugin links, so an agent can connect and use it directly. B is well specified on tool types, allowed values and result envelope, but its loopback endpoint, no-auth stance and setup instructions that live behind separate URLs leave a little less for an agent to act on from the file alone.</br>",
+   "costUsd": 0.1023554,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":7,\"missingInA\":[\"Explicit per-client setup steps or config snippets (e.g. exact command or JSON for Claude Code, Cursor)\",\"Output schema or example responses for tools\",\"Rate limit and error behaviour details beyond quota tool\",\"Stdio/local run option\"],\"missingInB\":[\"Types, enums and valid values for inputs (e.g. kind values are only hinted; quality values only partly; colours format not defined)\",\"Which inputs are required versus optional is only shown by a '?' suffix, with no detail on formats or limits\",\"Capabilities declaration (resources/prompts) and a docs link\",\"Pagination and limit ranges, and the result shape\",\"Detail on the 'identity' object needed for marketing_design_md\"],\"reason\":\"A gives every tool input a description, required flag, allowed values and ranges, plus full OAuth/bearer auth details and quota handling, so an agent can call tools correctly without guessing. B has a handy per-client setup guide and a stdio option, but its inputs are bare names with no types or formats, leaving the agent to guess how to call tools like marketing_export_effect or marketing_design_md.\"}"
-  },
-  {
-   "round": 2,
-   "oursIsA": true,
-   "outcome": "rival",
-   "ours": 6,
-   "rival": 9,
-   "oursLacks": [
-    "Input descriptions, types, allowed values and required/optional detail (inputs are bare names with '?' and no explanation of e.g. colours format, kinds values, quality enum, identity object shape)",
-    "Pagination semantics (offset/limit defaults and maximums, nextOffset)",
-    "Error and limit behaviour",
-    "Capabilities declaration (tools/resources/prompts)",
-    "Concrete setup text inline (only per-client URLs that must be fetched)",
-    "Stdio command details beyond a pnpm workspace filter, which is unusable outside the monorepo"
-   ],
-   "rivalLacks": [
-    "Per-client config snippets or exact setup text inline (only a client list and links)",
-    "Explicit stdio option",
-    "Output/error schema and rate-limit details",
-    "Valid values for some category and stack filters are only discoverable via browse_catalogue"
-   ],
-   "reason": "B documents every tool input with type hints, allowed values, defaults, ranges and required flags, plus detailed OAuth/bearer sign-in endpoints, so an agent can authenticate and call tools correctly without guessing. A offers a compact tool list with per-client setup URLs and a setup-guide tool, but its bare input names leave an agent guessing at formats and enums, and its stdio command only works inside its own monorepo.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_013JoX2dKUfxPSyxK1XhbZCE",
-   "costUsd": 0.1133922,
-   "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Input descriptions, types, allowed values and required/optional detail (inputs are bare names with '?' and no explanation of e.g. colours format, kinds values, quality enum, identity object shape)\",\"Pagination semantics (offset/limit defaults and maximums, nextOffset)\",\"Error and limit behaviour\",\"Capabilities declaration (tools/resources/prompts)\",\"Concrete setup text inline (only per-client URLs that must be fetched)\",\"Stdio command details beyond a pnpm workspace filter, which is unusable outside the monorepo\"],\"missingInB\":[\"Per-client config snippets or exact setup text inline (only a client list and links)\",\"Explicit stdio option\",\"Output/error schema and rate-limit details\",\"Valid values for some category and stack filters are only discoverable via browse_catalogue\"],\"reason\":\"B documents every tool input with type hints, allowed values, defaults, ranges and required flags, plus detailed OAuth/bearer sign-in endpoints, so an agent can authenticate and call tools correctly without guessing. A offers a compact tool list with per-client setup URLs and a setup-guide tool, but its bare input names leave an agent guessing at formats and enums, and its stdio command only works inside its own monorepo.\\n\\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\\nClaude-Session: https://claude.ai/code/session_013JoX2dKUfxPSyxK1XhbZCE\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":7,\"missingInA\":[\"Result/error envelope format and pagination details (total count, nextOffset shape)\",\"Per-input types and enumerated allowed values in machine-readable form\",\"Concrete per-client setup steps or config snippets (only a plugin link and docs URL)\",\"Rate limits and plan quota numbers (only get_quota mentioned)\",\"Resources/prompts absent, and no sample call or example slug\"],\"missingInB\":[\"Authentication is declared 'none' with no mention of sign-in or a token, though the setup tool has a token flag, so how to authenticate if the endpoint requires it is unclear\",\"Premium or confirmation flow for downloads and any link to docs/plan limits\",\"Actual setup text is behind per-client URLs not included, so an agent cannot configure the client from this file alone\",\"No search by category, sort or stack filter on listing; ranking only by brief\",\"The id format is only hinted by one example (effect/orb) with no list of valid ids\"],\"reason\":\"A gives a complete OAuth and bearer sign-in path, a clear tool set with documented inputs and sorting, quota checking, and docs and plugin links, so an agent can connect and use it directly. B is well specified on tool types, allowed values and result envelope, but its loopback endpoint, no-auth stance and setup instructions that live behind separate URLs leave a little less for an agent to act on from the file alone.</br>\"}"
   }
  ],
  "outcome": "rival",
  "model": "claude-sonnet-5-5",
- "costUsd": 1.3385002
+ "costUsd": 0.20388679999999998
 }

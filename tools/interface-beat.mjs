@@ -55,7 +55,9 @@ async function oursText(spec, base) {
   const { marketingConnect } = await import(
     '../packages/library-mcp/src/index.ts');
   const c = await marketingConnect(`${base}/mcp`);
-  const out = [];
+  const out = [`=== initialize ===\n${JSON.stringify({
+    server: c.getServerVersion(), capabilities: c.getServerCapabilities(),
+    instructions: c.getInstructions() }, null, 1)}`];
   if (spec.mcp.list) {
     out.push(`=== tools/list ===\n${JSON.stringify((await c.listTools())
       .tools, null, 1)}`);

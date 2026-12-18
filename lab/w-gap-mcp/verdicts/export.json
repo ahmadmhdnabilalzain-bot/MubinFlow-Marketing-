@@ -1,0 +1,59 @@
+{
+ "pair": "export",
+ "rows": [
+  "claim-097"
+ ],
+ "date": "2026-12-18T01:33:24.228Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 7,
+   "oursLacks": [
+    "The inspect output for effect/gallery lists only colours, format, elementId, atlas and poster. It gives no tunable settings with numeric ranges, such as speed, intensity or card count, so the agent cannot tune the piece beyond colours.",
+    "The export call has no field for overriding settings other than colours, elementId and the atlas and poster inputs, so there is no 'export with settings applied' step.",
+    "The tool descriptions do not say how the atlas and poster values are passed, for example as URLs or data URIs.",
+    "It does not say how the exported snippet is embedded in a page or how it handles missing WebGL.",
+    "The exported glow snippet is truncated here, so the full code cannot be checked."
+   ],
+   "rivalLacks": [
+    "Only the get_component tool is said to return the parameter ranges. This text never shows a sample of those ranges.",
+    "The export_component 'parameters' input says only 'Setting overrides, keyed as get_component lists them', with no example of the key format or value types.",
+    "Nothing says what happens with an out-of-range value; it only says unknown keys are ignored.",
+    "No sample export output is shown, so the result format cannot be checked.",
+    "Every tool needs an active membership, and no free tier is described."
+   ],
+   "reason": "B states the exact workflow: read every setting and its range with get_component, then call export_component with a parameters object, with html, svelte and react as outputs. A's inspect shows only colours and a few asset inputs and has no settings-override step, though its export produces working HTML.",
+   "costUsd": 0.21921770000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":7,\"missingInA\":[\"The inspect output for effect/gallery lists only colours, format, elementId, atlas and poster. It gives no tunable settings with numeric ranges, such as speed, intensity or card count, so the agent cannot tune the piece beyond colours.\",\"The export call has no field for overriding settings other than colours, elementId and the atlas and poster inputs, so there is no 'export with settings applied' step.\",\"The tool descriptions do not say how the atlas and poster values are passed, for example as URLs or data URIs.\",\"It does not say how the exported snippet is embedded in a page or how it handles missing WebGL.\",\"The exported glow snippet is truncated here, so the full code cannot be checked.\"],\"missingInB\":[\"Only the get_component tool is said to return the parameter ranges. This text never shows a sample of those ranges.\",\"The export_component 'parameters' input says only 'Setting overrides, keyed as get_component lists them', with no example of the key format or value types.\",\"Nothing says what happens with an out-of-range value; it only says unknown keys are ignored.\",\"No sample export output is shown, so the result format cannot be checked.\",\"Every tool needs an active membership, and no free tier is described.\"],\"reason\":\"B states the exact workflow: read every setting and its range with get_component, then call export_component with a parameters object, with html, svelte and react as outputs. A's inspect shows only colours and a few asset inputs and has no settings-override step, though its export produces working HTML.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "The step that reads every setting and range is thin: controls list only colours with min/max, and other effects' tunable motion settings (speed, density, intensity) aren't shown",
+    "No framework variety: export offered as html only, so no React or Svelte for a page",
+    "Export applies only brand colours, so a moving piece can't be tuned with the kind of settings the task asks for beyond colours and an element id",
+    "Reduced-motion and over-budget behaviour is hidden inside the exported blob rather than listed as a setting"
+   ],
+   "rivalLacks": [
+    "Sample output of get_component showing the actual parameter keys and ranges (only described in prose)",
+    "Concrete parameter value types and formats for the parameters object in export_component",
+    "Return shape of export_component (whether code comes back inline or as files)"
+   ],
+   "reason": "A documents an explicit get_component then export_component flow with framework choice (html, svelte, react) and a parameters override object keyed by the listed settings, matching 'read every setting and range, then export with settings applied'. B gives a clear inspect-then-export flow with concrete controls and a real export output, but its settings are mostly colours and ids, so tuning a moving piece is narrower and only html is offered.",
+   "costUsd": 0.2193297,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Sample output of get_component showing the actual parameter keys and ranges (only described in prose)\",\"Concrete parameter value types and formats for the parameters object in export_component\",\"Return shape of export_component (whether code comes back inline or as files)\"],\"missingInB\":[\"The step that reads every setting and range is thin: controls list only colours with min/max, and other effects' tunable motion settings (speed, density, intensity) aren't shown\",\"No framework variety: export offered as html only, so no React or Svelte for a page\",\"Export applies only brand colours, so a moving piece can't be tuned with the kind of settings the task asks for beyond colours and an element id\",\"Reduced-motion and over-budget behaviour is hidden inside the exported blob rather than listed as a setting\"],\"reason\":\"A documents an explicit get_component then export_component flow with framework choice (html, svelte, react) and a parameters override object keyed by the listed settings, matching 'read every setting and range, then export with settings applied'. B gives a clear inspect-then-export flow with concrete controls and a real export output, but its settings are mostly colours and ids, so tuning a moving piece is narrower and only html is offered.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.43854740000000003
+}

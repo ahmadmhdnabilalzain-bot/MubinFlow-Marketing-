@@ -6,62 +6,63 @@
   "claim-064",
   "claim-065"
  ],
- "date": "2026-12-18T01:20:08.019Z",
+ "date": "2026-12-18T01:32:43.958Z",
  "rounds": [
   {
    "round": 1,
    "oursIsA": false,
    "outcome": "rival",
-   "ours": 6,
+   "ours": 7,
    "rival": 8,
    "oursLacks": [
-    "Input descriptions: most parameters (brand, stack, mood, text, id, identity, atlas, poster, elementId) have no explanation in the schema",
-    "Range and format of ids (e.g. 'effect/orb') beyond the sample outputs, and a way to list valid stack/mood values",
-    "Format and required fields of the signed identity object for marketing_design_md",
-    "Authentication and endpoint/transport details",
-    "Meaning of 'atlas' and 'poster' inputs and when they apply",
-    "Whether react/svelte are available now (status says only html), and how the agent finds out per item"
+    "Search filters by category/sort order (newest/popular) and a facet listing; no way to filter the 320 library items by category beyond kinds",
+    "Download tool or file/links access for library items (only inspect/read), and a way to see library item details such as file lists",
+    "Clear distinction of what marketing_read_entry vs marketing_inspect returns for library or sound items",
+    "Authentication and endpoint details (only via setup guide tool)",
+    "Range/unit details for effect controls shown only in example (orb has no ranges beyond colours count); react/svelte currently unavailable"
    ],
    "rivalLacks": [
-    "Output format of search/get results (fields returned) is not shown, e.g. what get_component returns for parameter ranges",
-    "Quota numbers and plan limits, and what happens when exceeded",
-    "How the premium download confirmation flow is triggered/what the server asks",
-    "Valid values for category/stack lists beyond examples (only discoverable via browse_catalogue)",
-    "Example call with sample arguments"
+    "Output shape and error format for tool results (no return fields, pagination fields like total/nextOffset described only implicitly)",
+    "What export_component's parameters keys look like (only that get_component lists them); no sample call or recommended workflow order",
+    "Exact quota numbers/plans and how get_quota output looks; what confirm_premium flow returns",
+    "Parameter ranges for exported components not shown inline",
+    "Setup snippets per client (only a list of supported clients and auth methods)"
    ],
-   "reason": "A documents every tool's inputs with ranges, enums, defaults, sort options, paging, auth, quota and the download-confirmation flag, so an agent can use it directly. B gives real sample outputs and a clear quota statement, but its schemas have mostly undescribed inputs and no auth or endpoint information, and the design_md identity object is opaque.",
-   "costUsd": 0.12449990000000001,
+   "reason": "A gives a fuller tool surface with explicit inputs, ranges (limit 1-25), sort options, paging, quota and export controls plus auth details. B has a clean, ordered workflow, live example outputs and a setup guide, but offers fewer discovery filters and no download path, with effect controls showing few real ranges.",
+   "costUsd": 0.13319820000000002,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Output format of search/get results (fields returned) is not shown, e.g. what get_component returns for parameter ranges\",\"Quota numbers and plan limits, and what happens when exceeded\",\"How the premium download confirmation flow is triggered/what the server asks\",\"Valid values for category/stack lists beyond examples (only discoverable via browse_catalogue)\",\"Example call with sample arguments\"],\"missingInB\":[\"Input descriptions: most parameters (brand, stack, mood, text, id, identity, atlas, poster, elementId) have no explanation in the schema\",\"Range and format of ids (e.g. 'effect/orb') beyond the sample outputs, and a way to list valid stack/mood values\",\"Format and required fields of the signed identity object for marketing_design_md\",\"Authentication and endpoint/transport details\",\"Meaning of 'atlas' and 'poster' inputs and when they apply\",\"Whether react/svelte are available now (status says only html), and how the agent finds out per item\"],\"reason\":\"A documents every tool's inputs with ranges, enums, defaults, sort options, paging, auth, quota and the download-confirmation flag, so an agent can use it directly. B gives real sample outputs and a clear quota statement, but its schemas have mostly undescribed inputs and no auth or endpoint information, and the design_md identity object is opaque.\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":7,\"missingInA\":[\"Output shape and error format for tool results (no return fields, pagination fields like total/nextOffset described only implicitly)\",\"What export_component's parameters keys look like (only that get_component lists them); no sample call or recommended workflow order\",\"Exact quota numbers/plans and how get_quota output looks; what confirm_premium flow returns\",\"Parameter ranges for exported components not shown inline\",\"Setup snippets per client (only a list of supported clients and auth methods)\"],\"missingInB\":[\"Search filters by category/sort order (newest/popular) and a facet listing; no way to filter the 320 library items by category beyond kinds\",\"Download tool or file/links access for library items (only inspect/read), and a way to see library item details such as file lists\",\"Clear distinction of what marketing_read_entry vs marketing_inspect returns for library or sound items\",\"Authentication and endpoint details (only via setup guide tool)\",\"Range/unit details for effect controls shown only in example (orb has no ranges beyond colours count); react/svelte currently unavailable\"],\"reason\":\"A gives a fuller tool surface with explicit inputs, ranges (limit 1-25), sort options, paging, quota and export controls plus auth details. B has a clean, ordered workflow, live example outputs and a setup guide, but offers fewer discovery filters and no download path, with effect controls showing few real ranges.\",\"winner_note\":\"A is more complete as an agent-facing interface; B is more directly demonstrated.\"}"
   },
   {
    "round": 2,
-   "oursIsA": false,
+   "oursIsA": true,
    "outcome": "rival",
-   "ours": 6,
+   "ours": 7,
    "rival": 8,
    "oursLacks": [
-    "Meaning and format of search inputs: brand, stack, mood and text have no descriptions or example values",
-    "Valid values or enumerations for mood and stack",
-    "Description of what id values look like in browse and search beyond example output",
-    "Input description for marketing_design_md: identity object structure, space and radius units and what 'signed' means",
-    "Description of elementId, atlas and poster semantics for export and copy_prompt (atlas is undocumented)",
-    "Pagination guidance: no nextOffset or total semantics, default limit",
-    "Authentication and connection details (endpoint, transport) in the listing; only available through setup_guide"
+    "Per-effect parameter ranges: inspect shows only generic controls (colours, format, elementId, poster), no numeric min/max",
+    "Exported snippet shape and example output; no sample export call or result",
+    "Auth/connection steps in the text itself (only a separate setup tool is listed)",
+    "Sort options and filter by category",
+    "How to find design ids and what inputs the signed identity needs",
+    "Library items cannot be exported, only read as text"
    ],
    "rivalLacks": [
-    "Example responses or output shapes for search, get and export results",
-    "Explicit statement of how a quota is exhausted or reset (details only in claim text, not tool schema)",
-    "Concrete range/type listing for exported component parameters (only deferred to get_component)",
-    "Which categories, stacks and kinds are valid values (deferred to browse_catalogue)"
+    "Output shapes and the nextOffset/total fields are not shown",
+    "Error format and failure codes",
+    "Parameter names and ranges for each component, only referenced as listed by get_component",
+    "Search scoring and ordering rules",
+    "Vocabulary for stacks and moods; only examples are given",
+    "Example calls or sample results",
+    "Setup steps for each client"
    ],
-   "reason": "A gives every tool described inputs with ranges, defaults, sort options, pagination via nextOffset, a quota tool and a premium confirmation flow, so an agent can use it directly. B has useful sample outputs and a status tool, but many inputs (brand, stack, mood, atlas, identity) are undocumented, so an agent has to guess at them.",
-   "costUsd": 0.0926076,
+   "reason": "B covers more of an agent's workflow: it has auth and OAuth endpoints, search sorting and categories, the full download path with quota limits and Premium confirmation, and tools for reading files. A is precise on search scoring, errors, moods and stacks, and shows real outputs, but it has no download or quota tool, so it covers less ground.",
+   "costUsd": 0.13223390000000002,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Example responses or output shapes for search, get and export results\",\"Explicit statement of how a quota is exhausted or reset (details only in claim text, not tool schema)\",\"Concrete range/type listing for exported component parameters (only deferred to get_component)\",\"Which categories, stacks and kinds are valid values (deferred to browse_catalogue)\"],\"missingInB\":[\"Meaning and format of search inputs: brand, stack, mood and text have no descriptions or example values\",\"Valid values or enumerations for mood and stack\",\"Description of what id values look like in browse and search beyond example output\",\"Input description for marketing_design_md: identity object structure, space and radius units and what 'signed' means\",\"Description of elementId, atlas and poster semantics for export and copy_prompt (atlas is undocumented)\",\"Pagination guidance: no nextOffset or total semantics, default limit\",\"Authentication and connection details (endpoint, transport) in the listing; only available through setup_guide\"],\"reason\":\"A gives every tool described inputs with ranges, defaults, sort options, pagination via nextOffset, a quota tool and a premium confirmation flow, so an agent can use it directly. B has useful sample outputs and a status tool, but many inputs (brand, stack, mood, atlas, identity) are undocumented, so an agent has to guess at them.\"}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Per-effect parameter ranges: inspect shows only generic controls (colours, format, elementId, poster), no numeric min/max\",\"Exported snippet shape and example output; no sample export call or result\",\"Auth/connection steps in the text itself (only a separate setup tool is listed)\",\"Sort options and filter by category\",\"How to find design ids and what inputs the signed identity needs\",\"Library items cannot be exported, only read as text\"],\"missingInB\":[\"Output shapes and the nextOffset/total fields are not shown\",\"Error format and failure codes\",\"Parameter names and ranges for each component, only referenced as listed by get_component\",\"Search scoring and ordering rules\",\"Vocabulary for stacks and moods; only examples are given\",\"Example calls or sample results\",\"Setup steps for each client\"],\"reason\":\"B covers more of an agent's workflow: it has auth and OAuth endpoints, search sorting and categories, the full download path with quota limits and Premium confirmation, and tools for reading files. A is precise on search scoring, errors, moods and stacks, and shows real outputs, but it has no download or quota tool, so it covers less ground.\",\"scoreA\":7}"
   }
  ],
  "outcome": "rival",
  "model": "claude-sonnet-5-5",
- "costUsd": 0.2171075
+ "costUsd": 0.26543210000000006
 }

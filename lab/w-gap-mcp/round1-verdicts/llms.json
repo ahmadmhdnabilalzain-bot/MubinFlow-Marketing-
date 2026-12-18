@@ -1,0 +1,63 @@
+{
+ "pair": "llms",
+ "rows": [
+  "https://horizonx.so/llms.txt"
+ ],
+ "date": "2026-12-18T01:21:00.773Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "No details on what the library actually contains (counts, categories, examples)",
+    "No tool parameters, argument names or example calls",
+    "No export format specifics, effect controls or example item ids",
+    "No licensing or usage terms",
+    "No inline connection config (exact text is only in the setup guide or tool)",
+    "No quota or limit detail beyond 'none'"
+   ],
+   "rivalLacks": [
+    "No concrete setup commands or JSON config snippets inline; relies on linked guides",
+    "No per-tool input parameters or schemas for the nine MCP tools",
+    "Authentication/OAuth steps not spelled out beyond discovery URLs",
+    "Several asset entries truncated, so some catalog items are not visible",
+    "No example call or workflow showing how to search then export"
+   ],
+   "reason": "A gives an agent a full map of the service: catalog sections with counts, plans and limits, licensing, the MCP endpoint with discovery and OAuth URLs, per-tool descriptions, and a shadcn install command. B is accurate and coherent, with a clear tool list and a registry install command, but it is a thin index that tells the agent little about the content or how to call each tool.",
+   "costUsd": 0.1356919,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"No concrete setup commands or JSON config snippets inline; relies on linked guides\",\"No per-tool input parameters or schemas for the nine MCP tools\",\"Authentication/OAuth steps not spelled out beyond discovery URLs\",\"Several asset entries truncated, so some catalog items are not visible\",\"No example call or workflow showing how to search then export\"],\"missingInB\":[\"No details on what the library actually contains (counts, categories, examples)\",\"No tool parameters, argument names or example calls\",\"No export format specifics, effect controls or example item ids\",\"No licensing or usage terms\",\"No inline connection config (exact text is only in the setup guide or tool)\",\"No quota or limit detail beyond 'none'\"],\"reason\":\"A gives an agent a full map of the service: catalog sections with counts, plans and limits, licensing, the MCP endpoint with discovery and OAuth URLs, per-tool descriptions, and a shadcn install command. B is accurate and coherent, with a clear tool list and a registry install command, but it is a thin index that tells the agent little about the content or how to call each tool.\",\"errors\":[\"A's MCP section links to https://service.example/mcp while giving the endpoint as /api/mcp, which could confuse an agent\",\"A says nine tools but names only some of them by exact tool name\"]}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "No input parameters or schemas for any tool (for example the brief fields for marketing_search, the colour inputs for marketing_export_effect, or the brand identity object for marketing_design_md)",
+    "No example MCP client config or call to copy",
+    "No item ids, kinds or sample entries, so an agent cannot tell what to inspect",
+    "No licence or usage terms for exported code",
+    "No detail on which export formats are offered (html, react or svelte) or the effect control ranges",
+    "The shadcn install command uses a <name> placeholder with no list of names"
+   ],
+   "rivalLacks": [
+    "No concrete per-tool input parameters or example call/config snippet for the MCP tools",
+    "No explicit auth/OAuth setup steps beyond links (API key vs OAuth for non-connector clients)",
+    "Asset list is truncated, and there are no ids or slugs mapped to MCP tool inputs",
+    "No rate limits or error behaviour for the MCP endpoint"
+   ],
+   "reason": "A gives an agent far more to work from: what each section holds, the limits, licences, the nine MCP tools, setup guides, discovery and OAuth endpoints, and sample assets with Markdown links. B is a clean, accurate tool list with connect guides, but it gives no inputs, examples, items or licensing, so an agent would still have to probe to use it.",
+   "costUsd": 0.11623910000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"No concrete per-tool input parameters or example call/config snippet for the MCP tools\",\"No explicit auth/OAuth setup steps beyond links (API key vs OAuth for non-connector clients)\",\"Asset list is truncated, and there are no ids or slugs mapped to MCP tool inputs\",\"No rate limits or error behaviour for the MCP endpoint\"],\"missingInB\":[\"No input parameters or schemas for any tool (for example the brief fields for marketing_search, the colour inputs for marketing_export_effect, or the brand identity object for marketing_design_md)\",\"No example MCP client config or call to copy\",\"No item ids, kinds or sample entries, so an agent cannot tell what to inspect\",\"No licence or usage terms for exported code\",\"No detail on which export formats are offered (html, react or svelte) or the effect control ranges\",\"The shadcn install command uses a <name> placeholder with no list of names\"],\"reason\":\"A gives an agent far more to work from: what each section holds, the limits, licences, the nine MCP tools, setup guides, discovery and OAuth endpoints, and sample assets with Markdown links. B is a clean, accurate tool list with connect guides, but it gives no inputs, examples, items or licensing, so an agent would still have to probe to use it.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.251931
+}

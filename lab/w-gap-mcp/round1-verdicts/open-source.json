@@ -1,0 +1,67 @@
+{
+ "pair": "open-source",
+ "rows": [
+  "https://horizonx.so/open-source",
+  "claim-036",
+  "claim-037",
+  "claim-050"
+ ],
+ "date": "2026-12-18T01:23:11.689Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 6,
+   "rival": 4,
+   "oursLacks": [
+    "Concrete plugin install/setup steps and server entry config or command (stdio/HTTP) for each client",
+    "Names or list of the 9 MCP tools",
+    "Auth/account requirements for the MCP server and skill",
+    "Registry component names/catalogue and an example install",
+    "The checklist is only partly linked from the overview (inline, acceptable)",
+    "Repo/license info for the registry and plugin"
+   ],
+   "rivalLacks": [
+    "Any install command (e.g. the shadcn add command and registry URL)",
+    "Registry index URL or list of available component names beyond five",
+    "Plugin install/setup steps, server entry config, transport (stdio/HTTP)",
+    "List of MCP tools",
+    "Actual checklist content (24 points not shown, only a link/summary)",
+    "Clear link targets for the repos (only org/repo names, no URLs)",
+    "Consistency on client support (Codex, Cursor, Gemini CLI vs also VS Code, Windsurf)"
+   ],
+   "reason": "A gives a runnable shadcn install command, the registry index URL, the tool count and transport, and the full twelve-point checklist inline, so an agent can act on it directly. B only describes the three resources and gives no install commands, config or checklist text, and it notes that the plugin needs a membership without explaining how to authenticate.",
+   "costUsd": 0.1010179,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":6,\"scoreB\":4,\"missingInA\":[\"Concrete plugin install/setup steps and server entry config or command (stdio/HTTP) for each client\",\"Names or list of the 9 MCP tools\",\"Auth/account requirements for the MCP server and skill\",\"Registry component names/catalogue and an example install\",\"The checklist is only partly linked from the overview (inline, acceptable)\",\"Repo/license info for the registry and plugin\"],\"missingInB\":[\"Any install command (e.g. the shadcn add command and registry URL)\",\"Registry index URL or list of available component names beyond five\",\"Plugin install/setup steps, server entry config, transport (stdio/HTTP)\",\"List of MCP tools\",\"Actual checklist content (24 points not shown, only a link/summary)\",\"Clear link targets for the repos (only org/repo names, no URLs)\",\"Consistency on client support (Codex, Cursor, Gemini CLI vs also VS Code, Windsurf)\"],\"reason\":\"A gives a runnable shadcn install command, the registry index URL, the tool count and transport, and the full twelve-point checklist inline, so an agent can act on it directly. B only describes the three resources and gives no install commands, config or checklist text, and it notes that the plugin needs a membership without explaining how to authenticate.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 7,
+   "rival": 4,
+   "oursLacks": [
+    "Names or a listing of the available components; only a placeholder <name> is given",
+    "Exact install steps and config snippet for the plugin and each client (it points to /mcp/<client> without including it)",
+    "The MCP tools' names and what they do, and any auth requirement",
+    "Anything about the project's licence or its GitHub repositories"
+   ],
+   "rivalLacks": [
+    "Actual install command for the shadcn drops (the registry URL or the CLI invocation) and the exact component names/slugs to pass",
+    "Plugin install steps and MCP server config (command, args, transport) for Claude Code, Codex, Cursor and Gemini CLI",
+    "Link or path to the checklist's actual 24 points; only categories are summarised, so an agent can't copy the items",
+    "The number of MCP tools and their names, plus any auth or membership setup needed to use them",
+    "Registry index location for discovering the available drops"
+   ],
+   "reason": "B gives a runnable shadcn install command, the registry index URL and the full 12-point checklist inline, so an agent can act on it right away. A is mostly marketing copy: it names repos and components but gives no install command, no plugin setup and no checklist text.",
+   "costUsd": 0.5286179,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":7,\"missingInA\":[\"Actual install command for the shadcn drops (the registry URL or the CLI invocation) and the exact component names/slugs to pass\",\"Plugin install steps and MCP server config (command, args, transport) for Claude Code, Codex, Cursor and Gemini CLI\",\"Link or path to the checklist's actual 24 points; only categories are summarised, so an agent can't copy the items\",\"The number of MCP tools and their names, plus any auth or membership setup needed to use them\",\"Registry index location for discovering the available drops\"],\"missingInB\":[\"Names or a listing of the available components; only a placeholder <name> is given\",\"Exact install steps and config snippet for the plugin and each client (it points to /mcp/<client> without including it)\",\"The MCP tools' names and what they do, and any auth requirement\",\"Anything about the project's licence or its GitHub repositories\"],\"reason\":\"B gives a runnable shadcn install command, the registry index URL and the full 12-point checklist inline, so an agent can act on it right away. A is mostly marketing copy: it names repos and components but gives no install command, no plugin setup and no checklist text.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.6296358
+}

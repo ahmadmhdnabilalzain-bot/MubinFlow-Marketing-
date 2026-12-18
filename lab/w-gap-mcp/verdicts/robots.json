@@ -3,59 +3,55 @@
  "rows": [
   "https://horizonx.so/robots.txt"
  ],
- "date": "2026-12-18T01:13:41.971Z",
+ "date": "2026-12-18T01:35:10.041Z",
  "rounds": [
   {
    "round": 1,
-   "oursIsA": false,
+   "oursIsA": true,
    "outcome": "rival",
-   "ours": 3,
+   "ours": 5,
    "rival": 8,
    "oursLacks": [
-    "No disallows for auth, checkout, admin or settings paths",
-    "Sitemap points to a localhost URL, so it is unusable by a crawler",
-    "No explanation of why paths are or are not blocked",
-    "Disallow /mcp$ is the only restriction, with no comment on why",
-    "No image sitemap"
+    "Disallow rules for sensitive/auth areas (none exist per its own claim, but no explicit exclusions)",
+    "Image sitemap",
+    "Per-bot rules duplicate nothing but give no extra signal beyond wildcard",
+    "Guidance on where the machine-readable/agent endpoints or discovery files live beyond a comment about /mcp"
    ],
    "rivalLacks": [
-    "No Crawl-delay or rate guidance",
-    "Bot-specific blocks may duplicate rules without explaining why each agent is named",
-    "Sitemap URL contains a space ('the service.so') so it is malformed",
-    "No pointer to an llms.txt or API/MCP endpoint for agents"
+    "Pointer to agent/MCP setup or discovery endpoints",
+    "Explanation of why /admin/ and other paths are disallowed",
+    "Note on the atlas-source-archive restriction's reasoning"
    ],
-   "reason": "A gives a complete, commented rule set with sensitive paths blocked, parallel rules for AI agents and two sitemaps, with only a malformed sitemap host that is a placeholder. B is minimal: it blocks only /mcp$ and points its sitemap at a local address, so an agent can act on little of it.",
-   "costUsd": 1.2113440000000002,
+   "reason": "B gives crawlers and agents concrete, consistently applied disallows for auth/checkout/admin areas, a rationale for leaving /login crawlable, and two sitemaps including images, making it more actionable. A is valid and notes the /mcp setup page, but it is just allow-all with a single sitemap and little control information.",
+   "costUsd": 0.0961159,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":3,\"missingInA\":[\"No Crawl-delay or rate guidance\",\"Bot-specific blocks may duplicate rules without explaining why each agent is named\",\"Sitemap URL contains a space ('the service.so') so it is malformed\",\"No pointer to an llms.txt or API/MCP endpoint for agents\"],\"missingInB\":[\"No disallows for auth, checkout, admin or settings paths\",\"Sitemap points to a localhost URL, so it is unusable by a crawler\",\"No explanation of why paths are or are not blocked\",\"Disallow /mcp$ is the only restriction, with no comment on why\",\"No image sitemap\"],\"reason\":\"A gives a complete, commented rule set with sensitive paths blocked, parallel rules for AI agents and two sitemaps, with only a malformed sitemap host that is a placeholder. B is minimal: it blocks only /mcp$ and points its sitemap at a local address, so an agent can act on little of it.\"}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":8,\"missingInA\":[\"Disallow rules for sensitive/auth areas (none exist per its own claim, but no explicit exclusions)\",\"Image sitemap\",\"Per-bot rules duplicate nothing but give no extra signal beyond wildcard\",\"Guidance on where the machine-readable/agent endpoints or discovery files live beyond a comment about /mcp\"],\"missingInB\":[\"Pointer to agent/MCP setup or discovery endpoints\",\"Explanation of why /admin/ and other paths are disallowed\",\"Note on the atlas-source-archive restriction's reasoning\"],\"reason\":\"B gives crawlers and agents concrete, consistently applied disallows for auth/checkout/admin areas, a rationale for leaving /login crawlable, and two sitemaps including images, making it more actionable. A is valid and notes the /mcp setup page, but it is just allow-all with a single sitemap and little control information.\"}"
   },
   {
    "round": 2,
    "oursIsA": false,
    "outcome": "rival",
-   "ours": 3,
-   "rival": 8,
+   "ours": 5,
+   "rival": 7,
    "oursLacks": [
-    "No disallow for auth and sensitive paths such as /admin, /checkout, /settings, /login or /register",
-    "No explanation of the crawl policy or the noindex rationale",
-    "Only a single Disallow (/mcp$), so almost no crawl control",
-    "Sitemap points to a loopback address with a port, which is unusable by a real crawler",
-    "No image sitemap",
-    "No guidance on which areas are meant for agents"
+    "No Disallow rules for any sensitive or non-public paths, if any exist",
+    "No sitemap-images or other sitemap detail beyond one generic file",
+    "No pointer to the MCP endpoint path or llms.txt, only a mention of /mcp in a comment",
+    "No Crawl-delay or rate guidance"
    ],
    "rivalLacks": [
     "No Crawl-delay or rate guidance",
-    "Sitemap host is a placeholder-style value ('the service.so') with a space, which is not a valid URL",
-    "No explicit mention of the /mcp or API endpoints for agents",
-    "Block repetition is manual and must be kept in sync"
+    "No pointer to llms.txt, API, or MCP discovery files",
+    "Comment explains /login choice but not what the sitemaps contain",
+    "Per-bot blocks duplicate the wildcard rules, so they need syncing manually"
    ],
-   "reason": "A gives a full, commented crawl policy. It disallows the sensitive auth, checkout and settings paths, repeats those rules for each named AI agent, and lists two sitemaps. B only blocks /mcp$ and its sitemap URL is a loopback address, so it gives an agent or operator far less to act on.",
-   "costUsd": 0.42665000000000003,
+   "reason": "A gives a complete, accurate crawl policy: it disallows auth, checkout and admin paths, repeats those rules in each AI-bot block so they don't fall back to a weaker group, and lists two sitemaps. B is simple and consistent with its claim that nothing is private, but it gives less control and only a short hint about /mcp for an agent.",
+   "costUsd": 0.07686309999999999,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":3,\"missingInA\":[\"No Crawl-delay or rate guidance\",\"Sitemap host is a placeholder-style value ('the service.so') with a space, which is not a valid URL\",\"No explicit mention of the /mcp or API endpoints for agents\",\"Block repetition is manual and must be kept in sync\"],\"missingInB\":[\"No disallow for auth and sensitive paths such as /admin, /checkout, /settings, /login or /register\",\"No explanation of the crawl policy or the noindex rationale\",\"Only a single Disallow (/mcp$), so almost no crawl control\",\"Sitemap points to a loopback address with a port, which is unusable by a real crawler\",\"No image sitemap\",\"No guidance on which areas are meant for agents\"],\"reason\":\"A gives a full, commented crawl policy. It disallows the sensitive auth, checkout and settings paths, repeats those rules for each named AI agent, and lists two sitemaps. B only blocks /mcp$ and its sitemap URL is a loopback address, so it gives an agent or operator far less to act on.\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":7,\"scoreB\":5,\"missingInA\":[\"No Crawl-delay or rate guidance\",\"No pointer to llms.txt, API, or MCP discovery files\",\"Comment explains /login choice but not what the sitemaps contain\",\"Per-bot blocks duplicate the wildcard rules, so they need syncing manually\"],\"missingInB\":[\"No Disallow rules for any sensitive or non-public paths, if any exist\",\"No sitemap-images or other sitemap detail beyond one generic file\",\"No pointer to the MCP endpoint path or llms.txt, only a mention of /mcp in a comment\",\"No Crawl-delay or rate guidance\"],\"reason\":\"A gives a complete, accurate crawl policy: it disallows auth, checkout and admin paths, repeats those rules in each AI-bot block so they don't fall back to a weaker group, and lists two sitemaps. B is simple and consistent with its claim that nothing is private, but it gives less control and only a short hint about /mcp for an agent.\"}"
   }
  ],
  "outcome": "rival",
  "model": "claude-sonnet-5-5",
- "costUsd": 1.6379940000000002
+ "costUsd": 0.172979
 }

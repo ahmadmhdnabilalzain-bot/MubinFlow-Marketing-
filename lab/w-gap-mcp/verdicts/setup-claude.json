@@ -3,61 +3,62 @@
  "rows": [
   "https://horizonx.so/mcp/claude"
  ],
- "date": "2026-12-18T01:24:09.924Z",
+ "date": "2026-12-18T01:37:15.457Z",
  "rounds": [
   {
    "round": 1,
-   "oursIsA": false,
+   "oursIsA": true,
    "outcome": "ours",
    "ours": 8,
-   "rival": 6,
+   "rival": 5,
    "oursLacks": [
-    "Steps for the OAuth/sign-in flow if the server requires it",
-    "Plan or availability caveats for custom connectors in Claude",
-    "What the tools do and what formats are available (capabilities overview)",
-    "Note on claude.ai Pro/Team/Enterprise admin requirements for custom connectors",
-    "Where to get/generate the bearer token"
+    "No instructions for the directory-listing route",
+    "Doesn't explain what a user sees on the OAuth sign-in/consent step",
+    "Lists nine tools only by implication and names just seven; the full set isn't given",
+    "No guidance on which plan or plans are needed",
+    "Token form doesn't say where to paste the token in the Claude connector UI"
    ],
    "rivalLacks": [
-    "Verification step to confirm the connector works (e.g. a status tool call)",
-    "Exact connector name/Authentication field values for the custom connector form",
-    "Where in Claude settings the custom connector lives (Settings, Connectors path)",
-    "Token-based option for headless machines",
-    "Actual listing URL (link shows placeholder 'the service')",
-    "Concrete steps for the custom-connector flow beyond a warning and a pre-filled link"
+    "No exact connector field names, such as Name, URL and authentication, for the custom form",
+    "No troubleshooting for failed connection, missing tools or auth errors",
+    "No tool names, so the agent can't verify the setup",
+    "No check step to confirm it works after connecting",
+    "No token or no-browser alternative",
+    "Directory listing link is a placeholder, so the main path can't be followed",
+    "Says nothing about export limits or what happens when they're hit, and the FAQ section is empty"
    ],
-   "reason": "B gives exact connector fields (name, URL, authentication), numbered steps, a bearer-token variant, and a verification call, so an agent or person can configure it directly. A is a marketing-style page with a directory listing and a one-click link plus a good capability and example overview, but it lacks verification, settings navigation, and explicit field values, and its listing link is a placeholder.",
-   "costUsd": 0.1024119,
+   "reason": "A gives an exact settings location, field values, ordered steps, a verification call, a token variant, tool names and a failure-mode list, so an agent or person can set it up and diagnose problems. B's main route is a directory listing with a placeholder link, and its custom-connector path is thin with no verification or troubleshooting, though it does give a one-click prefilled link and plan info.",
+   "costUsd": 0.10467019999999999,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Verification step to confirm the connector works (e.g. a status tool call)\",\"Exact connector name/Authentication field values for the custom connector form\",\"Where in Claude settings the custom connector lives (Settings, Connectors path)\",\"Token-based option for headless machines\",\"Actual listing URL (link shows placeholder 'the service')\",\"Concrete steps for the custom-connector flow beyond a warning and a pre-filled link\"],\"missingInB\":[\"Steps for the OAuth/sign-in flow if the server requires it\",\"Plan or availability caveats for custom connectors in Claude\",\"What the tools do and what formats are available (capabilities overview)\",\"Note on claude.ai Pro/Team/Enterprise admin requirements for custom connectors\",\"Where to get/generate the bearer token\"],\"reason\":\"B gives exact connector fields (name, URL, authentication), numbered steps, a bearer-token variant, and a verification call, so an agent or person can configure it directly. A is a marketing-style page with a directory listing and a one-click link plus a good capability and example overview, but it lacks verification, settings navigation, and explicit field values, and its listing link is a placeholder.\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":5,\"missingInA\":[\"No instructions for the directory-listing route\",\"Doesn't explain what a user sees on the OAuth sign-in/consent step\",\"Lists nine tools only by implication and names just seven; the full set isn't given\",\"No guidance on which plan or plans are needed\",\"Token form doesn't say where to paste the token in the Claude connector UI\"],\"missingInB\":[\"No exact connector field names, such as Name, URL and authentication, for the custom form\",\"No troubleshooting for failed connection, missing tools or auth errors\",\"No tool names, so the agent can't verify the setup\",\"No check step to confirm it works after connecting\",\"No token or no-browser alternative\",\"Directory listing link is a placeholder, so the main path can't be followed\",\"Says nothing about export limits or what happens when they're hit, and the FAQ section is empty\"],\"reason\":\"A gives an exact settings location, field values, ordered steps, a verification call, a token variant, tool names and a failure-mode list, so an agent or person can set it up and diagnose problems. B's main route is a directory listing with a placeholder link, and its custom-connector path is thin with no verification or troubleshooting, though it does give a one-click prefilled link and plan info.\"}"
   },
   {
    "round": 2,
-   "oursIsA": true,
-   "outcome": "rival",
-   "ours": 6,
-   "rival": 8,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 5,
    "oursLacks": [
-    "Where to find the connector UI beyond a menu path (no direct link or prefilled add-connector URL)",
-    "Explanation of the https/internet-reachability requirement or how to expose the server (tunnel/deploy)",
-    "How to obtain or generate the bearer token, and where the token goes in the connector form (field name)",
-    "Which Claude plans support custom connectors, or any warning that Claude will show on add",
-    "Expected result of the status check, and troubleshooting if the connection fails",
-    "What the tools can do (search, export formats, library)"
+    "Claude Desktop-specific steps or a one-click add link",
+    "Plan or limit information",
+    "Explicit mention of the plan/connector availability required by Claude",
+    "Config for authenticated bearer-token use beyond pasting a token, since chat-app connector UIs may not support custom headers"
    ],
    "rivalLacks": [
-    "Exact steps and a field-by-field walkthrough inside Claude's custom-connector dialog (fields, name, auth choice)",
-    "Bearer-token or API-key option for headless use with no browser",
-    "Troubleshooting, plus a verification step to confirm the connection works (like a status call)",
-    "The real listing URL: the directory link is a placeholder"
+    "Exact tool names the agent can call (search, inspect, export)",
+    "A verification step or tool call to confirm the connection works",
+    "Troubleshooting for failed connections, missing tools or auth errors",
+    "Actual connector name and settings path inside Claude (Settings, Connectors) beyond the prefilled link",
+    "Concrete export parameters or format options, and what to do if a format is unavailable",
+    "The real directory listing name; the link reads 'directory/the service', so the primary install path is unusable as written"
    ],
-   "reason": "B gives the agent a full setup: a directory install, a prefilled custom-connector link, the server address, the sign-in flow, plan and limit details, example prompts, and a capabilities overview. A is compact and has a verification step and a bearer-token variant, but it is thinner, it tells the user to set up an https address without any help, and it leaves out how to get a token.",
-   "costUsd": 0.19384030000000002,
+   "reason": "B gives the exact connector fields, numbered steps, a verification call, named tools, a bearer-token variant and a troubleshooting list, so an agent or person can set it up and diagnose failures. A relies on a directory listing with a placeholder link and a custom-connector address, and offers no check, tool names or troubleshooting.",
+   "costUsd": 0.10469220000000001,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Where to find the connector UI beyond a menu path (no direct link or prefilled add-connector URL)\",\"Explanation of the https/internet-reachability requirement or how to expose the server (tunnel/deploy)\",\"How to obtain or generate the bearer token, and where the token goes in the connector form (field name)\",\"Which Claude plans support custom connectors, or any warning that Claude will show on add\",\"Expected result of the status check, and troubleshooting if the connection fails\",\"What the tools can do (search, export formats, library)\"],\"missingInB\":[\"Exact steps and a field-by-field walkthrough inside Claude's custom-connector dialog (fields, name, auth choice)\",\"Bearer-token or API-key option for headless use with no browser\",\"Troubleshooting, plus a verification step to confirm the connection works (like a status call)\",\"The real listing URL: the directory link is a placeholder\"],\"reason\":\"B gives the agent a full setup: a directory install, a prefilled custom-connector link, the server address, the sign-in flow, plan and limit details, example prompts, and a capabilities overview. A is compact and has a verification step and a bearer-token variant, but it is thinner, it tells the user to set up an https address without any help, and it leaves out how to get a token.\",\"scoreA\":6,\"scoreB\":8}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":8,\"missingInA\":[\"Exact tool names the agent can call (search, inspect, export)\",\"A verification step or tool call to confirm the connection works\",\"Troubleshooting for failed connections, missing tools or auth errors\",\"Actual connector name and settings path inside Claude (Settings, Connectors) beyond the prefilled link\",\"Concrete export parameters or format options, and what to do if a format is unavailable\",\"The real directory listing name; the link reads 'directory/the service', so the primary install path is unusable as written\"],\"missingInB\":[\"Claude Desktop-specific steps or a one-click add link\",\"Plan or limit information\",\"Explicit mention of the plan/connector availability required by Claude\",\"Config for authenticated bearer-token use beyond pasting a token, since chat-app connector UIs may not support custom headers\"],\"reason\":\"B gives the exact connector fields, numbered steps, a verification call, named tools, a bearer-token variant and a troubleshooting list, so an agent or person can set it up and diagnose failures. A relies on a directory listing with a placeholder link and a custom-connector address, and offers no check, tool names or troubleshooting.\",\"scoreA_note\":\"A is readable and covers plans and examples, but it is mostly marketing copy with few actionable controls.\"}"
   }
  ],
- "outcome": "rival",
+ "outcome": "ours",
  "model": "claude-sonnet-5-5",
- "costUsd": 0.2962522
+ "costUsd": 0.2093624
 }

@@ -5,59 +5,61 @@
   "https://horizonx.so/r/registry.json",
   "claim-121"
  ],
- "date": "2026-12-18T01:22:40.830Z",
+ "date": "2026-12-18T01:36:18.829Z",
  "rounds": [
   {
    "round": 1,
    "oursIsA": true,
-   "outcome": "rival",
-   "ours": 4,
-   "rival": 8,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
    "oursLacks": [
-    "Any install command (npx shadcn@latest add <url>/r/<name>.json) or per-item JSON URL pattern",
-    "A page/prose explaining how to install, what each item needs, or how to use it",
-    "Item-level dependency and license metadata (e.g. three, MIT/other)",
-    "Usage guidance such as sizing the parent container or props/state options",
-    "Distinction explaining what the 'registry:file' notes items are and how they differ from components",
-    "Valid shadcn registry item shape: registry:component items have target path and no dependencies, and the manifest is truncated so the full set cannot be seen"
+    "No indication of how to pass a picture atlas or change colours without the separate marketing_export_effect tool (referenced but not documented in this text)",
+    "No usage snippet showing how to embed the installed html file (e.g. iframe) or the react component's props/import",
+    "Notes list is only linked, not shown; no license information",
+    "Shown registry.json is truncated in the middle, so per-item file lists for the react components are not visible"
    ],
    "rivalLacks": [
-    "Props/API documentation for the components (only the agent `state` values for Plasma Orb are listed)",
-    "Peer dependencies such as React or WebGL2 requirements and browser support",
-    "Installation steps for non-React projects or a path to the editor/export steps without visiting the external page",
-    "Registry item files lack target paths, and the index does not show what the per-item JSON contains"
+    "No list of the install target paths or where files land in the project",
+    "Component props and usage not documented beyond the 'state' prop mention (no import or example)",
+    "Page text is a stub: 'Files: 3', 'Dependencies: three' and a license line are attached only to the last item, which misleads",
+    "Peer dependencies like react and WebGL support not stated; install commands are prefixed with 'Install X:' inside the code block, which would break a copy-paste",
+    "No motion-reduced or fallback behaviour described",
+    "Only 5 components and they rely on an external editor URL for customisation"
    ],
-   "reason": "B gives a complete, accurate shadcn registry with dependencies, licenses, per-item install commands, sizing guidance and a page that explains the one-command install, so an agent can act directly. A is a large manifest with no install instructions or page content, with items of mixed types and a truncated listing, leaving the agent to infer how to install anything.",
-   "costUsd": 0.1532539,
+   "reason": "A gives a full index of 19 effects plus 346 notes, with clean copy-pasteable install commands, a target-path explanation, weight classes, picture requirements and per-item docs. B is a smaller, accurate registry but its page text puts 'Install X:' labels inside the code blocks and misattributes the file and dependency summary, so it is less directly usable.",
+   "costUsd": 0.1528439,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":8,\"missingInA\":[\"Any install command (npx shadcn@latest add <url>/r/<name>.json) or per-item JSON URL pattern\",\"A page/prose explaining how to install, what each item needs, or how to use it\",\"Item-level dependency and license metadata (e.g. three, MIT/other)\",\"Usage guidance such as sizing the parent container or props/state options\",\"Distinction explaining what the 'registry:file' notes items are and how they differ from components\",\"Valid shadcn registry item shape: registry:component items have target path and no dependencies, and the manifest is truncated so the full set cannot be seen\"],\"missingInB\":[\"Props/API documentation for the components (only the agent `state` values for Plasma Orb are listed)\",\"Peer dependencies such as React or WebGL2 requirements and browser support\",\"Installation steps for non-React projects or a path to the editor/export steps without visiting the external page\",\"Registry item files lack target paths, and the index does not show what the per-item JSON contains\"],\"reason\":\"B gives a complete, accurate shadcn registry with dependencies, licenses, per-item install commands, sizing guidance and a page that explains the one-command install, so an agent can act directly. A is a large manifest with no install instructions or page content, with items of mixed types and a truncated listing, leaving the agent to infer how to install anything.\",\"winner_note\":\"B clearly more usable\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"No indication of how to pass a picture atlas or change colours without the separate marketing_export_effect tool (referenced but not documented in this text)\",\"No usage snippet showing how to embed the installed html file (e.g. iframe) or the react component's props/import\",\"Notes list is only linked, not shown; no license information\",\"Shown registry.json is truncated in the middle, so per-item file lists for the react components are not visible\"],\"missingInB\":[\"No list of the install target paths or where files land in the project\",\"Component props and usage not documented beyond the 'state' prop mention (no import or example)\",\"Page text is a stub: 'Files: 3', 'Dependencies: three' and a license line are attached only to the last item, which misleads\",\"Peer dependencies like react and WebGL support not stated; install commands are prefixed with 'Install X:' inside the code block, which would break a copy-paste\",\"No motion-reduced or fallback behaviour described\",\"Only 5 components and they rely on an external editor URL for customisation\"],\"reason\":\"A gives a full index of 19 effects plus 346 notes, with clean copy-pasteable install commands, a target-path explanation, weight classes, picture requirements and per-item docs. B is a smaller, accurate registry but its page text puts 'Install X:' labels inside the code blocks and misattributes the file and dependency summary, so it is less directly usable.\"}"
   },
   {
    "round": 2,
    "oursIsA": false,
-   "outcome": "rival",
-   "ours": 4,
-   "rival": 8,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
    "oursLacks": [
-    "Install command (npx shadcn add URL) per item; none is shown",
-    "Usage or props for each effect, which are standalone HTML files rather than importable React components",
-    "Dependencies, license and file lists for the effects",
-    "A page describing the registry and how to install, since only the manifest is shown and truncated",
-    "Clear separation between effect items and documentation notes (type registry:file notes mixed into the component list)"
+    "No import or usage snippet showing how to embed the html or the react component",
+    "Note names are only available via a separate llms-catalog.txt, not listed in the page",
+    "No explicit props or controls listed for each effect (colors are baked in, requires re-export via a tool)",
+    "Install path for the optional react component is vague ('when the shader package offers it')",
+    "Registry JSON lists only the html file target, so the react component install is unclear"
    ],
    "rivalLacks": [
-    "Props/usage example for each component (only Plasma Orb mentions its state prop)",
-    "Peer dependency notes such as react or WebGL2 requirements",
-    "Page-level Files, Dependencies and License lines apply only to Elastic Mesh and are confusing",
-    "Registry items lack a $schema line per item and registry:ui style details"
+    "No usage or import example or props documentation for components (only plasma-orb's state values are named)",
+    "Install command is prefixed with 'Install Plasma Orb:' inside the code block so it is not a clean copyable command",
+    "Page footer lists 'Files: 3', 'Dependencies: three', 'License: MIT' as if global, which conflicts with per-item data and is confusing",
+    "No target install paths in registry files, nor an explanation of where files land",
+    "No statement that no account or key is needed",
+    "Registry items lack $schema per item and a dependencies field on non-three items; pages repeat the registry content without a distinct overview"
    ],
-   "reason": "A gives a valid shadcn registry with real component files, dependencies, licenses and exact install commands per item, so an agent can install each immediately. B's manifest is a truncated list of HTML effect files and doc notes with no install commands, usage or dependency info, making it much less directly usable.",
-   "costUsd": 0.1524159,
+   "reason": "B gives a clean copyable install command per item, explicit install targets, weight and picture requirements, a no-account/no-key statement, and docs on sizing, reduced motion and re-export for colour changes. A is accurate and lists license, files and dependencies per item, but its install lines are polluted with a label prefix, its footer summary is misleading, and it offers no usage guidance beyond sizing the parent.",
+   "costUsd": 0.15328390000000003,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":4,\"missingInA\":[\"Props/usage example for each component (only Plasma Orb mentions its state prop)\",\"Peer dependency notes such as react or WebGL2 requirements\",\"Page-level Files, Dependencies and License lines apply only to Elastic Mesh and are confusing\",\"Registry items lack a $schema line per item and registry:ui style details\"],\"missingInB\":[\"Install command (npx shadcn add URL) per item; none is shown\",\"Usage or props for each effect, which are standalone HTML files rather than importable React components\",\"Dependencies, license and file lists for the effects\",\"A page describing the registry and how to install, since only the manifest is shown and truncated\",\"Clear separation between effect items and documentation notes (type registry:file notes mixed into the component list)\"],\"reason\":\"A gives a valid shadcn registry with real component files, dependencies, licenses and exact install commands per item, so an agent can install each immediately. B's manifest is a truncated list of HTML effect files and doc notes with no install commands, usage or dependency info, making it much less directly usable.\"}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"No usage or import example or props documentation for components (only plasma-orb's state values are named)\",\"Install command is prefixed with 'Install Plasma Orb:' inside the code block so it is not a clean copyable command\",\"Page footer lists 'Files: 3', 'Dependencies: three', 'License: MIT' as if global, which conflicts with per-item data and is confusing\",\"No target install paths in registry files, nor an explanation of where files land\",\"No statement that no account or key is needed\",\"Registry items lack $schema per item and a dependencies field on non-three items; pages repeat the registry content without a distinct overview\"],\"missingInB\":[\"No import or usage snippet showing how to embed the html or the react component\",\"Note names are only available via a separate llms-catalog.txt, not listed in the page\",\"No explicit props or controls listed for each effect (colors are baked in, requires re-export via a tool)\",\"Install path for the optional react component is vague ('when the shader package offers it')\",\"Registry JSON lists only the html file target, so the react component install is unclear\"],\"reason\":\"B gives a clean copyable install command per item, explicit install targets, weight and picture requirements, a no-account/no-key statement, and docs on sizing, reduced motion and re-export for colour changes. A is accurate and lists license, files and dependencies per item, but its install lines are polluted with a label prefix, its footer summary is misleading, and it offers no usage guidance beyond sizing the parent.\"}"
   }
  ],
- "outcome": "rival",
+ "outcome": "ours",
  "model": "claude-sonnet-5-5",
- "costUsd": 0.3056698
+ "costUsd": 0.30612780000000006
 }

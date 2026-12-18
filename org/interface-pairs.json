@@ -437,6 +437,7 @@
    },
    "ours": {
     "http": [
+     "/r",
      "/r/registry.json",
      "/r/effect-orb.json"
     ]

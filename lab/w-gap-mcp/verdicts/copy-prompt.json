@@ -3,56 +3,56 @@
  "rows": [
   "claim-086"
  ],
- "date": "2026-12-18T01:20:37.663Z",
+ "date": "2026-12-18T01:33:49.869Z",
  "rounds": [
   {
    "round": 1,
-   "oursIsA": false,
+   "oursIsA": true,
    "outcome": "ours",
    "ours": 9,
-   "rival": 4,
+   "rival": 3,
    "oursLacks": [
-    "Explanation of how to copy the prompt into an external tool beyond returning it as a string",
-    "A list of valid inputs beyond id, colours and elementId (for example, whether other settings can be passed)",
-    "A shorter prompt; the embedded code is large and truncated in the excerpt"
+    "Explicit statement of how default setting values and the full list of controls appear in the prompt (only colours, format and element id shown)",
+    "Output is long, with the shader code truncated in the display, so it is hard to verify the full code is complete",
+    "No explicit note on how to use the export beyond a one-line placement instruction"
    ],
    "rivalLacks": [
-    "The exact format and a sample of the generated prompt text",
-    "Which controls or settings are included, with example values",
-    "The wording of the house rules in full, and how to paste the result into a tool",
-    "Where Copy Prompt is clicked and what the user sees after clicking (copy confirmation)",
-    "How the element id or target container is specified in the generated prompt"
+    "An actual example of a generated prompt with real content",
+    "The exact input parameters and how to call or trigger Copy Prompt",
+    "The generated prompt text with settings, framework choice and code",
+    "Which pieces support it beyond components and shaders, and how to reach the export formats",
+    "Steps for an agent to use the output once produced"
    ],
-   "reason": "B returns the actual prompt, with the piece name, description, colours, format, element id, house rules, and complete working code, so an agent can paste it into an outside tool as is. A only describes in general terms what the prompt contains and gives no concrete output or usage steps.",
-   "costUsd": 0.10975190000000001,
+   "reason": "A gives a real, callable tool with inputs and a full generated prompt including setup values, house rules and working embed code, so an agent can use it directly. B only describes in prose what the feature does, with no example output, inputs or actionable steps.",
+   "costUsd": 0.1104502,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":9,\"missingInA\":[\"The exact format and a sample of the generated prompt text\",\"Which controls or settings are included, with example values\",\"The wording of the house rules in full, and how to paste the result into a tool\",\"Where Copy Prompt is clicked and what the user sees after clicking (copy confirmation)\",\"How the element id or target container is specified in the generated prompt\"],\"missingInB\":[\"Explanation of how to copy the prompt into an external tool beyond returning it as a string\",\"A list of valid inputs beyond id, colours and elementId (for example, whether other settings can be passed)\",\"A shorter prompt; the embedded code is large and truncated in the excerpt\"],\"reason\":\"B returns the actual prompt, with the piece name, description, colours, format, element id, house rules, and complete working code, so an agent can paste it into an outside tool as is. A only describes in general terms what the prompt contains and gives no concrete output or usage steps.\",\"note\":\"A's page text also states the prompt has the 'house rules' (fill container, sharp on high-res, reduced motion, no placeholders) while B's prompt shows only 'keep the page readable with the effect switched off', a narrower rule set, though each is accurate to its own service.\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":9,\"scoreB\":3,\"missingInA\":[\"Explicit statement of how default setting values and the full list of controls appear in the prompt (only colours, format and element id shown)\",\"Output is long, with the shader code truncated in the display, so it is hard to verify the full code is complete\",\"No explicit note on how to use the export beyond a one-line placement instruction\"],\"missingInB\":[\"An actual example of a generated prompt with real content\",\"The exact input parameters and how to call or trigger Copy Prompt\",\"The generated prompt text with settings, framework choice and code\",\"Which pieces support it beyond components and shaders, and how to reach the export formats\",\"Steps for an agent to use the output once produced\"],\"reason\":\"A gives a real, callable tool with inputs and a full generated prompt including setup values, house rules and working embed code, so an agent can use it directly. B only describes in prose what the feature does, with no example output, inputs or actionable steps.\",\"scoreA_note\":\"A is concrete and executable; B is descriptive documentation only.\"}"
   },
   {
    "round": 2,
    "oursIsA": false,
    "outcome": "ours",
    "ours": 9,
-   "rival": 4,
+   "rival": 5,
    "oursLacks": [
-    "Explanation of the parameter set (which inputs are accepted, e.g. the optional ones beyond id, colours, elementId)",
-    "Statement of what the 'Weight' line and 'Format' options mean or how to switch format to React/Svelte",
-    "Guidance on pasting the prompt into an outside AI tool (the prompt itself is ready, but nothing says where to paste it)"
+    "Description of the tool's input schema (which parameters are required vs optional, e.g. format, other effect settings)",
+    "Explanation of the 'bytes' field and how long prompts are truncated",
+    "Note that the displayed shader code is cut mid-output in this excerpt"
    ],
    "rivalLacks": [
-    "Actual example of a generated prompt, or its exact format",
-    "Where the Copy Prompt button lives for a given piece and how to trigger it programmatically",
-    "The concrete list of settings/controls that get written in",
-    "Any input parameters for producing the prompt without the UI",
-    "The actual prompt text with the code or snippet to paste"
+    "Exact output format or example of the generated prompt",
+    "How to use or invoke it beyond clicking the button (no controls or inputs described)",
+    "Which settings the controls panel exposes and how they are named/grouped",
+    "The full text of the house rules (the bullet is cut off)",
+    "Any limits, such as prompt size or what happens when no framework is picked"
    ],
-   "reason": "B returns an actual ready-to-paste prompt with the name, description, current colours, format, element id, usage instructions and complete working code, so an agent can use it immediately. A only describes in general terms what the button carries and gives no concrete output, inputs or steps.",
-   "costUsd": 0.0916362,
+   "reason": "B shows a working call and the real output: a pasteable prompt with the setup values and the full runnable code, inside a documented tool order. A only describes in prose what the button does and what the prompt carries, so an agent cannot see the controls, inputs or actual output.",
+   "costUsd": 0.201415,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":9,\"missingInA\":[\"Actual example of a generated prompt, or its exact format\",\"Where the Copy Prompt button lives for a given piece and how to trigger it programmatically\",\"The concrete list of settings/controls that get written in\",\"Any input parameters for producing the prompt without the UI\",\"The actual prompt text with the code or snippet to paste\"],\"missingInB\":[\"Explanation of the parameter set (which inputs are accepted, e.g. the optional ones beyond id, colours, elementId)\",\"Statement of what the 'Weight' line and 'Format' options mean or how to switch format to React/Svelte\",\"Guidance on pasting the prompt into an outside AI tool (the prompt itself is ready, but nothing says where to paste it)\"],\"reason\":\"B returns an actual ready-to-paste prompt with the name, description, current colours, format, element id, usage instructions and complete working code, so an agent can use it immediately. A only describes in general terms what the button carries and gives no concrete output, inputs or steps.\",\"_note\":\"A's excerpt is a doc section about a UI button; B is a live tool call result. Each judged on what the text lets an agent do.\"}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":9,\"missingInA\":[\"Exact output format or example of the generated prompt\",\"How to use or invoke it beyond clicking the button (no controls or inputs described)\",\"Which settings the controls panel exposes and how they are named/grouped\",\"The full text of the house rules (the bullet is cut off)\",\"Any limits, such as prompt size or what happens when no framework is picked\"],\"missingInB\":[\"Description of the tool's input schema (which parameters are required vs optional, e.g. format, other effect settings)\",\"Explanation of the 'bytes' field and how long prompts are truncated\",\"Note that the displayed shader code is cut mid-output in this excerpt\"],\"reason\":\"B shows a working call and the real output: a pasteable prompt with the setup values and the full runnable code, inside a documented tool order. A only describes in prose what the button does and what the prompt carries, so an agent cannot see the controls, inputs or actual output.\",\"_note\":\"scoreA 5, scoreB 9\"}"
   }
  ],
  "outcome": "ours",
  "model": "claude-sonnet-5-5",
- "costUsd": 0.20138810000000001
+ "costUsd": 0.3118652
 }

@@ -3,59 +3,60 @@
  "rows": [
   "https://horizonx.so/llms-catalog.txt"
  ],
- "date": "2026-12-18T01:21:43.890Z",
+ "date": "2026-12-18T01:34:52.445Z",
  "rounds": [
   {
    "round": 1,
    "oursIsA": true,
    "outcome": "ours",
    "ours": 8,
-   "rival": 6,
+   "rival": 5,
    "oursLacks": [
-    "No explicit header or intro explaining the catalogue format or what the tier labels (light, standard, rich) mean",
-    "Several descriptions are truncated mid-sentence, and some contain raw markdown link fragments instead of clean text",
-    "No page URLs or Markdown companions, only install URLs",
-    "Inconsistent item IDs and kinds, with no category index or sections"
+    "Explicit note that the catalogue is truncated/paginated with no way to see the cut-off middle",
+    "Per-item preview or live-demo URLs and a link to the plans/licensing overview",
+    "Short, uniform summaries (some library/sound entries have long, cut-off, mid-sentence descriptions)",
+    "Item-type grouping for the many library technique notes beyond the raw id list"
    ],
    "rivalLacks": [
-    "No install or JSON manifest URLs, so an agent cannot install an item directly",
-    "Many entries have no Markdown companion link, so their detail is not fetchable in the same way",
-    "Descriptions are cut off with ellipses, and some are duplicated verbatim in the shader entries",
-    "No type, tier or id metadata per line, only title and page link",
-    "The link to llms-full.txt is the only pointer to plans, licences or how to use items, and its contents aren't given"
+    "A header explaining the line format and item identifiers",
+    "Install commands or any instruction on how to use or fetch each item",
+    "Weight/cost information for each item",
+    "Kind or type labels per item (products, tools, textures, shaders, cursors are only implied by URL or section)",
+    "Stable ids; items are identified only by title and URL, so an agent cannot refer to them reliably",
+    "Item categories to filter on and consistently structured entries (many descriptions are truncated with an ellipsis, and some have no Markdown link)"
    ],
-   "reason": "A gives each item an ID, a type, a weight tier and a direct install URL, so an agent can fetch and install it right away. B gives only browsable page and Markdown links, with no install path and with duplicated descriptions, so an agent has to take extra steps to use anything from it.",
-   "costUsd": 0.1532651,
+   "reason": "A gives a format explanation, stable ids, kind and weight labels and a ready-to-run install command for every item, so an agent can act on any line directly. B is a list of titles, URLs and sometimes truncated descriptions with no install steps, ids or weights, so an agent cannot reliably use the items from it.",
+   "costUsd": 0.17317190000000002,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"No explicit header or intro explaining the catalogue format or what the tier labels (light, standard, rich) mean\",\"Several descriptions are truncated mid-sentence, and some contain raw markdown link fragments instead of clean text\",\"No page URLs or Markdown companions, only install URLs\",\"Inconsistent item IDs and kinds, with no category index or sections\"],\"missingInB\":[\"No install or JSON manifest URLs, so an agent cannot install an item directly\",\"Many entries have no Markdown companion link, so their detail is not fetchable in the same way\",\"Descriptions are cut off with ellipses, and some are duplicated verbatim in the shader entries\",\"No type, tier or id metadata per line, only title and page link\",\"The link to llms-full.txt is the only pointer to plans, licences or how to use items, and its contents aren't given\"],\"reason\":\"A gives each item an ID, a type, a weight tier and a direct install URL, so an agent can fetch and install it right away. B gives only browsable page and Markdown links, with no install path and with duplicated descriptions, so an agent has to take extra steps to use anything from it.\"}"
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":5,\"missingInA\":[\"Explicit note that the catalogue is truncated/paginated with no way to see the cut-off middle\",\"Per-item preview or live-demo URLs and a link to the plans/licensing overview\",\"Short, uniform summaries (some library/sound entries have long, cut-off, mid-sentence descriptions)\",\"Item-type grouping for the many library technique notes beyond the raw id list\"],\"missingInB\":[\"A header explaining the line format and item identifiers\",\"Install commands or any instruction on how to use or fetch each item\",\"Weight/cost information for each item\",\"Kind or type labels per item (products, tools, textures, shaders, cursors are only implied by URL or section)\",\"Stable ids; items are identified only by title and URL, so an agent cannot refer to them reliably\",\"Item categories to filter on and consistently structured entries (many descriptions are truncated with an ellipsis, and some have no Markdown link)\"],\"reason\":\"A gives a format explanation, stable ids, kind and weight labels and a ready-to-run install command for every item, so an agent can act on any line directly. B is a list of titles, URLs and sometimes truncated descriptions with no install steps, ids or weights, so an agent cannot reliably use the items from it.\"}"
   },
   {
    "round": 2,
    "oursIsA": false,
-   "outcome": "rival",
-   "ours": 5,
+   "outcome": "ours",
+   "ours": 8,
    "rival": 6,
    "oursLacks": [
-    "No short human-readable title distinct from the id, and no catalogue of products, shaders or cursors",
-    "Descriptions are cut off mid-sentence and include internal cross-reference text and verification tags",
-    "No explanation of the tier labels (light, standard, rich)",
-    "No instruction for using the install JSON (CLI or command), only bare URLs",
-    "Entries are mixed with unrelated sound and library documentation, so it is hard to find the asset the agent needs"
+    "Public page or demo URL for each item",
+    "Clean truncation of descriptions, which are cut mid-sentence, and many entries repeat internal file references and verification notes",
+    "Per-kind totals, and licence or plan information",
+    "Access and authentication notes for the install URLs"
    ],
    "rivalLacks": [
-    "No install or fetch instructions per item (no registry JSON or code URL); the agent must open each page",
-    "No machine-readable category or type tags (product, shader, cursor are only section headings)",
-    "Descriptions are truncated with an ellipsis and some are duplicated verbatim",
-    "No legend for the 'Markdown' links, and not every item has one",
-    "Link to llms-full.txt gives no plan or licence detail inline"
+    "Item kind and category per line (products, tools, textures, shaders and cursors are only in headings or URL paths)",
+    "Weight or cost of each item on the page",
+    "Install command, or a stated way to fetch or use each item",
+    "Stable ids to use with a get or fetch tool",
+    "Legend explaining the line format",
+    "Markdown links for the tool, texture, shader and cursor items; only some items have them"
    ],
-   "reason": "A is a clean, browsable catalogue of titled, citable items with a page link and, for most, a Markdown link. B gives a direct install URL for each entry, which is more actionable, but many of its entries are internal guidance snippets with truncated, noisy descriptions and unexplained tier labels. A gives the agent more to navigate by; B gives it more to execute with, but only on the assets that are real components.",
-   "costUsd": 0.1734999,
+   "reason": "B opens with a legend (id format, weight tiers) and gives every item a kind, a weight and a ready-to-run install command, so an agent can pick a light or rich item and install it directly. A is a plain list of titles, links and summaries with no ids, install route or cost signal, and its Markdown links are inconsistent, so an agent still needs extra steps to use an item.",
+   "costUsd": 0.1535531,
    "model": "claude-sonnet-5-5",
-   "answer": "{\"winner\":\"A\",\"scoreA\":6,\"scoreB\":5,\"missingInA\":[\"No install or fetch instructions per item (no registry JSON or code URL); the agent must open each page\",\"No machine-readable category or type tags (product, shader, cursor are only section headings)\",\"Descriptions are truncated with an ellipsis and some are duplicated verbatim\",\"No legend for the 'Markdown' links, and not every item has one\",\"Link to llms-full.txt gives no plan or licence detail inline\"],\"missingInB\":[\"No short human-readable title distinct from the id, and no catalogue of products, shaders or cursors\",\"Descriptions are cut off mid-sentence and include internal cross-reference text and verification tags\",\"No explanation of the tier labels (light, standard, rich)\",\"No instruction for using the install JSON (CLI or command), only bare URLs\",\"Entries are mixed with unrelated sound and library documentation, so it is hard to find the asset the agent needs\"],\"reason\":\"A is a clean, browsable catalogue of titled, citable items with a page link and, for most, a Markdown link. B gives a direct install URL for each entry, which is more actionable, but many of its entries are internal guidance snippets with truncated, noisy descriptions and unexplained tier labels. A gives the agent more to navigate by; B gives it more to execute with, but only on the assets that are real components.\",\"scoreA_note\":\"The score gap is small.\"}"
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Item kind and category per line (products, tools, textures, shaders and cursors are only in headings or URL paths)\",\"Weight or cost of each item on the page\",\"Install command, or a stated way to fetch or use each item\",\"Stable ids to use with a get or fetch tool\",\"Legend explaining the line format\",\"Markdown links for the tool, texture, shader and cursor items; only some items have them\"],\"missingInB\":[\"Public page or demo URL for each item\",\"Clean truncation of descriptions, which are cut mid-sentence, and many entries repeat internal file references and verification notes\",\"Per-kind totals, and licence or plan information\",\"Access and authentication notes for the install URLs\"],\"reason\":\"B opens with a legend (id format, weight tiers) and gives every item a kind, a weight and a ready-to-run install command, so an agent can pick a light or rich item and install it directly. A is a plain list of titles, links and summaries with no ids, install route or cost signal, and its Markdown links are inconsistent, so an agent still needs extra steps to use an item.\",\"reason_note\":\"B's descriptions are noisy in places, but the usable structure outweighs that.\"}"
   }
  ],
- "outcome": "rival",
+ "outcome": "ours",
  "model": "claude-sonnet-5-5",
- "costUsd": 0.32676499999999997
+ "costUsd": 0.32672500000000004
 }
