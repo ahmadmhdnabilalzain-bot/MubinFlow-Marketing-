@@ -1,0 +1,89 @@
+{
+ "prop": "trashbag",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19947879999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The object is fully in frame, but it reads as a black dome with a cone",
+   "stuck on top rather than a tied trash bag. The mesh is low-poly and",
+   "visibly faceted, with smooth blob shading and no folds or plastic",
+   "texture."
+  ],
+  "rival": [
+   "The glossy black plastic is convincing, with crinkled folds, specular",
+   "highlights and a slight green-brown sheen. The bottom of the bag runs",
+   "off the frame, and a UI card overlaps the right edge of the picture."
+  ],
+  "verdict": [
+   "A is clearly better: it actually looks like a crumpled plastic bag",
+   "with realistic material and surface detail, while B is a crude faceted",
+   "primitive that doesn't read as the object, even though only B is shown",
+   "uncropped."
+  ]
+ },
+ "at": "2026-12-18T01:39:19.231Z"
+}

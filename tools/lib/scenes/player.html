@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>scene player</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;
+width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js",
+"three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+<script type="module">
+import { play } from '/tools/lib/scenes/engine.mjs';
+const id = new URLSearchParams(location.search).get('scene');
+const live = new URLSearchParams(location.search).has('live');
+window.mfScene = play(document.getElementById('c'), id, live);
+window.mfReady = true;
+</script>

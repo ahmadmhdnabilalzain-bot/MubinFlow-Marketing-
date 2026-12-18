@@ -1,0 +1,98 @@
+{
+ "effect": "orbital-vanguard",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/orbital-vanguard"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.26645019999999997,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 2,
+   "floor": 3
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.25,
+   "floor": 7.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The scene is built from primitive shapes: a black sphere, a grey bar,",
+   "capsule pods hanging on wires and a low-poly blue planet with visible",
+   "faceting and shading seams at its pole. The symmetrical layout is",
+   "balanced but static, and the only motion is the star flare drifting",
+   "slightly to the right, with no other change."
+  ],
+  "rival": [
+   "This is a convincing photoreal render: a detailed spherical station on",
+   "a lattice truss over cloud-streaked Earth, with a coastline and a",
+   "curving fleet of pods that gives a strong diagonal and depth. Across",
+   "the four stills almost nothing moves apart from a small red light",
+   "blinking on the hull, so the motion adds little."
+  ],
+  "verdict": [
+   "B is clearly better: its render is far more refined, deep and original",
+   "than A's untextured primitive blockout, though neither piece makes",
+   "real use of motion."
+  ]
+ },
+ "at": "2026-12-18T01:26:34.326Z"
+}

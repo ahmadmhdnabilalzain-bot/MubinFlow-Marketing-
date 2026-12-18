@@ -1,0 +1,89 @@
+{
+ "prop": "ukulele-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1926004,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 4,
+ "oursOverall": 2.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole model is in frame, but it barely reads as a ukulele: a flat",
+   "brown box for a neck, a lumpy two-lobed body with no soundhole,",
+   "strings, frets or tuners, and plain untextured materials. It sits",
+   "small and flat in an empty frame."
+  ],
+  "rival": [
+   "The worn, grained wood and the metal tuners with black buttons look",
+   "believable, and the neck heel and headstock are modelled with care.",
+   "The view crops the body at the bottom and the headstock at the top,",
+   "and a UI card overlaps the right edge of the frame."
+  ],
+  "verdict": [
+   "B is clearly the better model, with believable materials, real",
+   "hardware and the right proportions, though it is cropped; A is a crude",
+   "placeholder that hardly reads as a ukulele."
+  ]
+ },
+ "at": "2026-12-18T01:41:06.053Z"
+}

@@ -1,0 +1,86 @@
+{
+ "prop": "mid-century-lounge-chair",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1980942,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat procedural wood texture on primitive cylinders and slabs; the",
+   "oversized square seat and ladder back read as a generic dining or",
+   "table-chair hybrid, not a mid-century lounge chair, though it is",
+   "cleanly framed with a clear shadow."
+  ],
+  "rival": [
+   "Believable bent-plywood grain and tufted leather cushions read as a",
+   "real mid-century lounger, but the shot is cropped at the bottom,",
+   "off-centre and partly covered by an unrelated UI card, and the leather",
+   "looks a little muddy and low-detail."
+  ],
+  "verdict": [
+   "A is clearly better: it actually reads as a mid-century lounge chair",
+   "with credible wood and leather, while B is a primitive,",
+   "mis-proportioned blockout of the wrong chair type, even though A's",
+   "framing is poor."
+  ]
+ },
+ "at": "2026-12-18T01:27:44.390Z"
+}

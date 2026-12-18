@@ -1,0 +1,87 @@
+{
+ "prop": "seadogs-compass",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1901164,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 1,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 5,
+ "oursOverall": 1.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 4
+  },
+  {
+   "criterion": "imagery",
+   "ours": 1,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 1.67,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A plain brass-coloured cylinder with a blurry smeared texture, a white",
+   "disc and a red block on top; it doesn't read as a compass, the shading",
+   "is flat and the surface has no detail."
+  ],
+  "rival": [
+   "B has a believable worn bronze case, an open hinged lid with a dial",
+   "ring and good shading. But the frame cuts it off at the bottom and",
+   "left, and a UI popup covers the right side."
+  ],
+  "verdict": [
+   "B is the better model by a wide margin because it has realistic metal",
+   "and wear and reads as a compass, though its framing is badly cropped",
+   "and obstructed; A is a crude placeholder."
+  ]
+ },
+ "at": "2026-12-18T01:40:34.965Z"
+}

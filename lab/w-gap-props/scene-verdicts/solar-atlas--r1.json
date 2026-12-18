@@ -1,0 +1,99 @@
+{
+ "effect": "solar-atlas",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/solar-atlas"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2670188,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 8,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat beige sand mass fills about 80% of the frame, with no light or",
+   "shadow, under a saturated orange band and a small glinting sun, so the",
+   "palette is harsh and the composition has no depth or focal point. The",
+   "camera drifts slightly across the stills, which shows some purpose,",
+   "but the plain untextured terrain reads like a default engine test."
+  ],
+  "rival": [
+   "A restrained peach-to-terracotta palette with a soft hazy sun, layered",
+   "dunes, rim-lit golden crests and a wide sky give it real depth and",
+   "calm premium space for copy, though the sky gradient shows faint",
+   "banding rings. Very little changes across the stills (a slight shift",
+   "of the dunes), and soft-dune heroes are a familiar look."
+  ],
+  "verdict": [
+   "B is clearly better: its layered light, coherent warm palette and",
+   "balanced space are a usable premium hero, while A is a flat, unlit",
+   "terrain with a crude composition, even though A shows slightly more",
+   "camera movement."
+  ]
+ },
+ "at": "2026-12-18T01:29:09.108Z"
+}

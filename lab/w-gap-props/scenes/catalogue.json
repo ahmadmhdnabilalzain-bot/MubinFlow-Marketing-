@@ -1,0 +1,284 @@
+{
+ "items": [
+  {
+   "id": "lunar-basin",
+   "name": "Lunar basin",
+   "cover": "lunar-basin.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=lunar-basin",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "meadow-swell",
+   "name": "Meadow swell",
+   "cover": "meadow-swell.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=meadow-swell",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "morpho",
+   "name": "Morpho",
+   "cover": "morpho.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=morpho",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "night-arch",
+   "name": "Night arch",
+   "cover": "night-arch.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=night-arch",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "orbital-vanguard",
+   "name": "Orbital vanguard",
+   "cover": "orbital-vanguard.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=orbital-vanguard",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "origami-range",
+   "name": "Origami range",
+   "cover": "origami-range.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=origami-range",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "pearl-chamber",
+   "name": "Pearl chamber",
+   "cover": "pearl-chamber.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=pearl-chamber",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "prism-vault",
+   "name": "Prism vault",
+   "cover": "prism-vault.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=prism-vault",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "projection-hall",
+   "name": "Projection hall",
+   "cover": "projection-hall.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=projection-hall",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "public-transport-manager",
+   "name": "Public transport manager",
+   "cover": "public-transport-manager.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=public-transport-manager",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "ripple-garden",
+   "name": "Ripple garden",
+   "cover": "ripple-garden.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=ripple-garden",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "salt-mirror",
+   "name": "Salt mirror",
+   "cover": "salt-mirror.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=salt-mirror",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "satin-halo",
+   "name": "Satin halo",
+   "cover": "satin-halo.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=satin-halo",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "signal-hill",
+   "name": "Signal hill",
+   "cover": "signal-hill.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=signal-hill",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "silk-canyon",
+   "name": "Silk canyon",
+   "cover": "silk-canyon.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=silk-canyon",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "solar-atlas",
+   "name": "Solar atlas",
+   "cover": "solar-atlas.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=solar-atlas",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "still-meridian",
+   "name": "Still meridian",
+   "cover": "still-meridian.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=still-meridian",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "sublevel-seven",
+   "name": "Sublevel seven",
+   "cover": "sublevel-seven.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=sublevel-seven",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "valle-volcanico",
+   "name": "Valle volcanico",
+   "cover": "valle-volcanico.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=valle-volcanico",
+   "licence": "CC0 1.0 style, ours"
+  },
+  {
+   "id": "vantra-facility-os",
+   "name": "Vantra facility os",
+   "cover": "vantra-facility-os.jpg",
+   "source": [
+    "tools/lib/scenes/engine.mjs",
+    "tools/lib/scenes/layers.mjs",
+    "tools/lib/scenes/heroes.mjs",
+    "tools/lib/scenes/presets.mjs",
+    "tools/lib/scenes/player.html"
+   ],
+   "demo": "tools/lib/scenes/player.html?scene=vantra-facility-os",
+   "licence": "CC0 1.0 style, ours"
+  }
+ ]
+}

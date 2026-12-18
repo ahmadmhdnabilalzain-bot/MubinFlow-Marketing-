@@ -1,0 +1,84 @@
+{
+ "prop": "vintage-grandfather-clock-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19440040000000003,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 5,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole clock is in frame with a readable hood, trunk and base, but",
+   "it is built from bevelled boxes in a tiled wood texture. The flat",
+   "glass panel and the plain vector dial look like a basic placeholder,",
+   "and there is no moulding, finials or pendulum."
+  ],
+  "rival": [
+   "The walnut wood with raised panels, carved trim and moulding looks",
+   "believable and finely modelled. But the hood and base are cut off by",
+   "the frame edges, the clock face can't be seen, and a UI card covers",
+   "the right side, so the image doesn't read as a grandfather clock."
+  ],
+  "verdict": [
+   "A has the better material and modelling, but it is cropped and partly",
+   "covered, so B is the only one that shows the whole clock, even though",
+   "B is a simple, low-detail model."
+  ]
+ },
+ "at": "2026-12-18T01:41:22.766Z"
+}

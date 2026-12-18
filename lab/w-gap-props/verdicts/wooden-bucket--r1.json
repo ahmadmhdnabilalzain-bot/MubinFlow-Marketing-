@@ -1,0 +1,82 @@
+{
+ "prop": "wooden-bucket",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19351639999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 4.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole bucket is in frame and the tapered silhouette reads clearly,",
+   "but the wood is a smeared, stretched texture with no staves. The hoops",
+   "are flat black and the handle is visibly faceted and low-poly."
+  ],
+  "rival": [
+   "Separate staves, worn wood grain, a twisted rope handle and riveted",
+   "iron bands make a convincing material read. The buckets are cut off at",
+   "the bottom of the frame, and a UI panel covers the right edge."
+  ],
+  "verdict": [
+   "B is clearly the better model in material and surface detail, but it",
+   "is shown cropped and partly covered. A is complete in frame but looks",
+   "crude and flat."
+  ]
+ },
+ "at": "2026-12-18T01:41:41.098Z"
+}

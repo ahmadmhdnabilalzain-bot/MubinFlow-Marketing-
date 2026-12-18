@@ -1,0 +1,89 @@
+{
+ "prop": "wooden-spoon",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1909598,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole spoon is in frame, but the bowl is a flat, shallow disc and",
+   "the handle is a faceted octagonal stick, with stretched,",
+   "low-resolution wood texture. It reads as a crude low-poly placeholder."
+  ],
+  "rival": [
+   "Believable worn, weathered wood with fine surface texture and soft,",
+   "natural shadowing. But the handle runs off the bottom edge of the",
+   "frame and a UI card covers the right side, so the object is cropped",
+   "and partly blocked."
+  ],
+  "verdict": [
+   "A is clearly the better model, with convincing material, form and",
+   "surface detail, although its framing crops the spoon and a UI card",
+   "covers part of the image, while B is complete in frame but crude in",
+   "shape, faceting and texture."
+  ]
+ },
+ "at": "2026-12-18T01:41:51.527Z"
+}

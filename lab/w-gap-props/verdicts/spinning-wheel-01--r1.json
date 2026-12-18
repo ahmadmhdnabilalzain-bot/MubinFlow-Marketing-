@@ -1,0 +1,91 @@
+{
+ "prop": "spinning-wheel-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2036348,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 4.33,
+ "whole": {
+  "ours": false,
+  "rival": true
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 8.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A uniform procedural wood texture over simple primitives: a smooth",
+   "torus wheel pushed through a slab table on splayed sticks. It lacks a",
+   "flyer, a treadle and a drive band, so it reads more like a table with",
+   "a hoop than a spinning wheel, and the front leg is cut off at the",
+   "bottom edge."
+  ],
+  "rival": [
+   "A believable mix of worn stained wood and dark painted turned spokes,",
+   "with a flyer, a bobbin, a drive band and turned spindles. It reads",
+   "clearly as a period spinning wheel. The composition is small and set",
+   "off-centre, with a UI card intruding at the right edge, but the card",
+   "does not cover the object."
+  ],
+  "verdict": [
+   "B is clearly better: it is a detailed, realistically finished and",
+   "correctly built spinning wheel, while A is a crude primitive model",
+   "that barely reads as the object and is cropped."
+  ]
+ },
+ "at": "2026-12-18T01:38:16.477Z"
+}

@@ -1,0 +1,84 @@
+{
+ "prop": "painted-wooden-sofa",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20499879999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 4.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.67,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Clean, well-framed boxy sofa with a clear silhouette, but it reads as",
+   "beige fabric upholstery, not painted wood, and the surfaces are smooth",
+   "and generic with only a flat weave texture and simple slab cushions."
+  ],
+  "rival": [
+   "Believable distressed blue-grey paint with wear showing through, plus",
+   "a carved crest rail and turned finials. However, it is seen awkwardly",
+   "from behind, the bottom of the frame cuts off the legs, and a UI card",
+   "intrudes on the right edge."
+  ],
+  "verdict": [
+   "B is the better model of a painted wooden sofa: it has convincing worn",
+   "paint and carved detail, while A is a plain fabric sofa. B's cropped,",
+   "back-facing framing costs it heavily on layout and on wholeness,",
+   "though."
+  ]
+ },
+ "at": "2026-12-18T01:33:34.453Z"
+}

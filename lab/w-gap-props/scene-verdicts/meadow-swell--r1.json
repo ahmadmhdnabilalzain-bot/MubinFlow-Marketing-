@@ -1,0 +1,98 @@
+{
+ "effect": "meadow-swell",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/meadow-swell"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 2.478408,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.5,
+   "floor": 7.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The flat ground plane is a single solid green with sparse cartoon",
+   "blades. The horizon sits at a dead-centre split and the distant hills",
+   "are faint slabs. Across the stills the blades barely shift, so the",
+   "motion reads as a faint jitter, not wind. The sky texture is decent",
+   "but generic, and the whole thing reads as a default tutorial grass",
+   "shader."
+  ],
+  "rival": [
+   "The blades are dense, lit and naturally tinted, with depth haze and a",
+   "rolling hill that gives a strong low horizon line under an open sky,",
+   "close to the Bliss reference. The finish is clean, but motion across",
+   "the stills is subtle and the idea itself is a familiar homage."
+  ],
+  "verdict": [
+   "B is clearly better: dense, well-lit grass, real depth and a composed",
+   "rolling hill against A's flat, sparse, tutorial-grade field. Both are",
+   "conventional in concept."
+  ]
+ },
+ "at": "2026-12-18T01:25:46.327Z"
+}

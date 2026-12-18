@@ -1,0 +1,98 @@
+{
+ "effect": "salt-mirror",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/salt-mirror"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2663268,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.25,
+   "floor": 6.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The magenta sky fights the washed-out lavender floor, the horizon is a",
+   "hard, unblended line, and the spheres read as flat glass with blurry",
+   "environment maps; the motion is a near-static push-in, and the",
+   "glass-spheres-on-a-mirror-plane idea is a stock demo."
+  ],
+  "rival": [
+   "A coherent lilac-and-coral sunset palette and convincing chrome",
+   "reflections with a cracked-tile floor give it depth, but the left",
+   "sphere is cropped hard at the frame edge, the clouds look flat and",
+   "painted, and the only movement across the stills is a slight camera",
+   "drift."
+  ],
+  "verdict": [
+   "A is the stronger piece: its palette is more unified, its render has",
+   "more depth and detail, and the tiled ground adds a distinct motif,",
+   "though both are close to static and neither moves past a familiar",
+   "vaporwave-spheres look."
+  ]
+ },
+ "at": "2026-12-18T01:28:09.948Z"
+}

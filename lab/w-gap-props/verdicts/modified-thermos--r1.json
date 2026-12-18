@@ -1,0 +1,90 @@
+{
+ "prop": "modified-thermos",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2019182,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Plain matte blue cylinder with a small brass cap. The material has no",
+   "wear, sheen or variation to read as painted metal. The form is a basic",
+   "stepped tube with flat shading and almost no surface detail, so it",
+   "barely reads as a thermos."
+  ],
+  "rival": [
+   "Believable chipped green paint over metal, a brushed steel neck and a",
+   "hose-clamp strap that holds the handle. The materials and wear are",
+   "convincing, but the frame crops the cap and the base, and a UI card",
+   "overlaps the frame edge, so the object is not shown whole."
+  ],
+  "verdict": [
+   "B is clearly the stronger model, with convincing weathered materials",
+   "and the clamp-and-handle modification, though its framing is cropped.",
+   "A is a bare, untextured primitive that does little to show a modified",
+   "thermos."
+  ]
+ },
+ "at": "2026-12-18T01:39:53.175Z"
+}

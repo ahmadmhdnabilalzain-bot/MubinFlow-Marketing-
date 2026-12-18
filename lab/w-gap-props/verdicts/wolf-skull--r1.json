@@ -1,0 +1,88 @@
+{
+ "prop": "wolf-skull",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1873088,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 2.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A crude assembly of primitives (egg cranium, capsule snout, floating",
+   "cones for teeth) in flat untextured cream; it barely reads as a skull,",
+   "let alone a wolf's, and the teeth float detached from the jaw."
+  ],
+  "rival": [
+   "A believable aged-bone texture with staining and sculpted anatomy",
+   "(cranium, orbit, zygomatic arch, canines). It is cropped at the frame",
+   "edges and partly covered by a UI card, and the long canines read more",
+   "sabre-tooth than wolf."
+  ],
+  "verdict": [
+   "B is much better: it is a detailed, textured skull with realistic bone",
+   "material, while A is a primitive blockout that does not read as a wolf",
+   "skull, though B is cropped and partly covered by an overlay."
+  ]
+ },
+ "at": "2026-12-18T01:41:30.905Z"
+}

@@ -1,0 +1,89 @@
+{
+ "prop": "ship-pinnace",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19963419999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 1,
+  "navigation": null,
+  "imagery": 1,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 1.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 1,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 1,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 1.33,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Built from a few flat primitives: a bent brown strip, a thin plank,",
+   "two sticks and two flat grey planes for sails. It does not read as a",
+   "pinnace or as any boat, and it has no surface detail and only flat",
+   "shading."
+  ],
+  "rival": [
+   "Believable weathered wood, painted hull trim, rigging and furled",
+   "sails, all finely detailed. But the frame cuts off the hull at the",
+   "bottom edge and a UI popup covers the right side, so the ship is only",
+   "partly shown."
+  ],
+  "verdict": [
+   "A is far better: it is a detailed, realistic sailing ship model, while",
+   "B is a crude abstract arrangement that does not read as a boat, even",
+   "though A is cropped and partly covered."
+  ]
+ },
+ "at": "2026-12-18T01:37:55.771Z"
+}

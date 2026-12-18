@@ -1,0 +1,81 @@
+{
+ "prop": "mantel-clock-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2088908,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 3,
+ "oursOverall": 5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 4
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The whole clock is visible, centred, and reads as a mantel clock with",
+   "a face, ticks and hands, but the body looks more like a chest. The",
+   "wood texture is low-resolution and streaky, the bevels are soft and",
+   "blobby, and the plain dial and stick hands look like an early-stage",
+   "model."
+  ],
+  "rival": [
+   "The dark walnut grain and the soft studio shadow look believable. But",
+   "this is a cropped web-page screenshot with a UI card over the right",
+   "edge, and it shows only a curved wooden side with no dial, so it does",
+   "not read as a clock."
+  ],
+  "verdict": [
+   "A is the better picture of a mantel clock: B's material is more",
+   "convincing, but its framing hides the object, while A shows the whole",
+   "clock even though the model itself is crude."
+  ]
+ },
+ "at": "2026-12-18T01:26:01.315Z"
+}

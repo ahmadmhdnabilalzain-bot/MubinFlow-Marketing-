@@ -1,0 +1,84 @@
+{
+ "prop": "modular-airduct-rectangular-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1983302,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 5.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A complete, readable chain of rectangular duct sections with flange",
+   "seams and an elbow, but the cylinder end looks like a round stub stuck",
+   "on rather than a believable transition, and the uniform dark grey",
+   "grainy finish reads more as stone than as galvanised sheet metal."
+  ],
+  "rival": [
+   "A more ambitious modular network with elbows, branches, flanges and",
+   "bolts, and a worn dark-metal finish, but heavy smeared shadow",
+   "artefacts muddy the base, the form is hard to read at this small size,",
+   "and a UI card covers the right edge of the frame."
+  ],
+  "verdict": [
+   "B is the more detailed and ambitious duct system with more believable",
+   "metal parts, but A is the cleaner presentation because it is whole,",
+   "uncovered and easy to read; on the model alone B edges ahead."
+  ]
+ },
+ "at": "2026-12-18T01:39:52.159Z"
+}

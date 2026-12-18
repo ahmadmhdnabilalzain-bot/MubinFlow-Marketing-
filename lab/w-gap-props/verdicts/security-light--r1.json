@@ -1,0 +1,84 @@
+{
+ "prop": "security-light",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1997388,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The silhouette is clean and the whole lamp sits in the frame. The",
+   "model is low-poly with visible faceting, flat plastic-black shading",
+   "and no material detail, and it reads more as a generic bollard lamp",
+   "than a security light."
+  ],
+  "rival": [
+   "The weathered cast metal, ribbed galvanised shade and rust at the",
+   "bracket all look believable, and the surface detail is rich. The frame",
+   "cuts off the bottom of the lamp and a UI card covers the right side,",
+   "so the form can't be judged whole."
+  ],
+  "verdict": [
+   "A is better: its material realism and surface detail are far beyond",
+   "B's faceted low-poly render, even though A's framing is cropped and",
+   "partly covered."
+  ]
+ },
+ "at": "2026-12-18T01:37:35.053Z"
+}

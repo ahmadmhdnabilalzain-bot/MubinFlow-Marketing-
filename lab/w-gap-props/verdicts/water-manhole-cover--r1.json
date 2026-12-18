@@ -1,0 +1,89 @@
+{
+ "prop": "water-manhole-cover",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2038918,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 4.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Centred and fully in frame, but the very flat side-on angle hides the",
+   "pattern. The glossy, plastic-like dark finish with smeared rust and",
+   "simple blocky spokes reads more like a generic disc than a manhole",
+   "cover."
+  ],
+  "rival": [
+   "A convincing cast-iron cover: rust, chipped edges, worn top faces and",
+   "raised WATER lettering. The model sits low and off-centre in a",
+   "screenshot with a UI card intruding, and the front rim runs into the",
+   "bottom edge of the frame."
+  ],
+  "verdict": [
+   "A is clearly better: its material, wear and surface detail are far",
+   "more realistic and it reads at once as a water manhole cover, even",
+   "though its framing is weaker than B's."
+  ]
+ },
+ "at": "2026-12-18T01:40:57.342Z"
+}

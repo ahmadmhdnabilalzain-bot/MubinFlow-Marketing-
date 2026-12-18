@@ -1,0 +1,89 @@
+{
+ "prop": "oil-tin",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20115080000000002,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 2.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "It is a plain rounded cylinder with no handle, spout or cap, so it",
+   "reads as a generic can rather than an oil tin. The surface is a",
+   "blurred, smeared texture with soft fake ridges and no believable paint",
+   "or wear."
+  ],
+  "rival": [
+   "The worn black paint, the chipped bare metal and the dull steel lid",
+   "with its cap and wire handle look like a real old oil tin. The bottom",
+   "of the can is cut off by the frame's lower edge, and an interface card",
+   "intrudes at the right of the frame, so the composition is weakened."
+  ],
+  "verdict": [
+   "A is clearly better: it has convincing material, wear and detail and",
+   "reads at once as an oil tin, though it is cropped, while B is complete",
+   "in the frame but blurry and doesn't read as the object."
+  ]
+ },
+ "at": "2026-12-18T01:40:20.155Z"
+}

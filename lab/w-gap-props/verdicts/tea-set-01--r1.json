@@ -1,0 +1,88 @@
+{
+ "prop": "tea-set-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19958220000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 1,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 4,
+ "oursOverall": 2.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 1,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "This is a plain wooden slab with one small knob, not a tea set. The",
+   "wood texture is a stretched, streaky procedural that reads as fake,",
+   "and the soft shading gives the surfaces little detail."
+  ],
+  "rival": [
+   "The porcelain looks believable, with gilt rims, blue floral decals and",
+   "soft contact shadows. However, a UI card covers part of the teapot on",
+   "the right, the front saucer is cut off at the bottom edge, and the set",
+   "is scattered loosely across the frame."
+  ],
+  "verdict": [
+   "B is much better: it reads clearly as a well-rendered porcelain tea",
+   "set, while A does not depict a tea set at all, though B's framing is",
+   "spoiled by the overlay and the crop."
+  ]
+ },
+ "at": "2026-12-18T01:38:48.865Z"
+}

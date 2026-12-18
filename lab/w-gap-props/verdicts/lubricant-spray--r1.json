@@ -1,0 +1,88 @@
+{
+ "prop": "lubricant-spray",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1990862,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat, uniform charcoal with smeary blotched highlights and no label,",
+   "print or believable metal; the cylinder proportion reads more like a",
+   "battery or tank than a spray can, and the top is a token brass stub",
+   "with no actuator. The surface is lumpy and low-resolution, with bumpy",
+   "faceting and baked-looking artefacts, and nothing goes past a",
+   "placeholder."
+  ],
+  "rival": [
+   "B has believable printed tinplate with grime specks, worn edges, a",
+   "metal rim, a red plastic actuator and straw, and a translucent tape",
+   "patch, so it reads at once as a used lubricant can with a real story",
+   "of wear. The frame crops the can at the bottom, and a stray UI card",
+   "intrudes on the right, which costs it on composition."
+  ],
+  "verdict": [
+   "B is far stronger: its materials, wear detail and clear spray-can form",
+   "are believable, while A is a blotchy, label-less placeholder cylinder",
+   "that barely reads as the object."
+  ]
+ },
+ "at": "2026-12-18T01:25:25.379Z"
+}

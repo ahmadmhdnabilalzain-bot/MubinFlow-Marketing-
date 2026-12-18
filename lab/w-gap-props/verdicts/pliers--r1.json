@@ -1,0 +1,84 @@
+{
+ "prop": "pliers",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2008222,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole object is in frame, but it is small and off-centre. The jaws",
+   "are too long for the handles, so it only loosely reads as pliers. It",
+   "is a basic blockout with flat black and orange, no wear and plain",
+   "shading."
+  ],
+  "rival": [
+   "The materials look real: worn, scratched steel with rust near the",
+   "joint and a two-tone rubber grip with moulded dots. But the frame cuts",
+   "off the top and bottom, so you never see the full pliers, and a UI",
+   "card sits in the corner."
+  ],
+  "verdict": [
+   "A is the better model: its materials and surface detail are far more",
+   "realistic. Its framing fails, though, so it needs a full, uncropped",
+   "shot, while B is complete but crude."
+  ]
+ },
+ "at": "2026-12-18T01:35:00.136Z"
+}

@@ -1,0 +1,97 @@
+{
+ "effect": "public-transport-manager",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/public-transport-manager"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2661668,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 8,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 7,
+ "oursOverall": 4.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.5,
+   "floor": 8.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "It is a generic perspective grid with scattered cyan and yellow dots",
+   "and a ring. The dots are flat and unlit, with no depth cues or glow,",
+   "and the motion is a slight drift with no clear purpose. It reads as a",
+   "stock data-viz demo."
+  ],
+  "rival": [
+   "It is a polished dark dashboard over a muted satellite-terrain map.",
+   "The blue route accent and the restrained red alerts hold well against",
+   "the green-black base. The panels build in with a purposeful staged",
+   "reveal, but the map itself barely moves, and many labels are",
+   "placeholder gibberish, which drags on finish."
+  ],
+  "verdict": [
+   "A is clearly better: it is a layered, finished interface with real",
+   "depth, hierarchy and a purposeful reveal, while B is a sparse, common",
+   "grid-and-points scene with flat rendering and aimless motion."
+  ]
+ },
+ "at": "2026-12-18T01:34:33.481Z"
+}

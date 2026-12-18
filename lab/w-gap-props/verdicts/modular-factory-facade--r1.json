@@ -1,0 +1,73 @@
+{
+ "prop": "modular-factory-facade",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1988468,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 4
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "It reads clearly as a facade with a regular window grid and fills the",
+   "frame well. The material is a flat, blurry beige with no wear, the",
+   "panel has no depth, and the window textures look smeared and glitchy."
+  ],
+  "rival": [
+   "The brick and steel textures are believable, but the model is a",
+   "sparse, broken-up sliver that doesn't read as a facade. It sits small",
+   "and off-centre, and a UI popup covers part of the frame."
+  ],
+  "verdict": [
+   "B is better because it reads clearly as a facade, while A's",
+   "fragmented, cropped form fails as an object despite its better",
+   "material textures; neither is strong."
+  ]
+ },
+ "at": "2026-12-18T01:29:03.840Z"
+}

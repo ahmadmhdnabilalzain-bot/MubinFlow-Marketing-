@@ -1,0 +1,10 @@
+--- claude-opus-5-5, USD 0.1956604
+```json
+{"A": {"colour": 4, "layout": 4, "imagery": 3, "originality": 3, "whole": true, "reason": "Flat, saturated gold with no wear or varied reflection reads as plastic, not metal. The rims are lumpy and faceted, the temples are bare uneven rods, and the far temple shows through the lens at the wrong length, so the model looks low-poly and the construction is unconvincing."},
+ "B": {"colour": 7, "layout": 6, "imagery": 8, "originality": 4, "whole": true, "reason": "The brushed metal rims and black acetate temples with tapered tips look believable, and the soft contact shadows are clean. The side-on angle hides most of the front, and a UI card sits in the frame's right corner, though it does not cover the spectacles."},
+ "verdict": "B is clearly better: a smooth, realistic product render with believable materials, against A's faceted, flat-shaded and badly built frame."}
+```
+--- claude-opus-5-5, USD 0.1957798
+```json
+{"A": {"colour": 4, "layout": 5, "imagery": 3, "originality": 3, "whole": true, "reason": "The gold reads more like yellow plastic than metal, and the rims are lumpy and faceted. The temples are plain straight rods with no hinges or ear bends, so the frame reads as glasses but looks crude."}, "B": {"colour": 7, "layout": 6, "imagery": 7, "originality": 5, "whole": true, "reason": "Believable gunmetal rims, black acetate temples with curved tips and soft contact shadows make it a convincing product render. The low side-on angle hides the lens shape, and a website card overlay crowds the right edge of the frame without covering the glasses."}, "verdict": "B is clearly better: its materials, its proportions and the shape of its temples read as real spectacles, while A is a rough low-poly model with a plasticky gold finish."}
+```

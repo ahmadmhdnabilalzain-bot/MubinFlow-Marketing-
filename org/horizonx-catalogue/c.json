@@ -243,13 +243,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -354,12 +358,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -5953,13 +5962,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -6054,13 +6067,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -7005,12 +7022,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -8128,12 +8150,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -8765,12 +8792,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -9631,12 +9663,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -10617,12 +10654,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11389,12 +11431,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11804,12 +11851,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11992,12 +12044,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -12096,12 +12153,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -12458,13 +12520,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -20846,13 +20912,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -20886,12 +20956,17 @@
   "focus": "3D models",
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21143,13 +21218,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21165,12 +21244,17 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21344,12 +21428,18 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. we hold 310 props of the 520 it ",
+    "claims. models-index judged lose: ours 4 against 7.0; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21409,13 +21499,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. we hold 20 scenes of the 33 it claims. ",
+    "scenes-index judged lose: ours 4.67 against 7.7; next: ",
+    "truer proportion and silhouette detail for this object."
    ],
    "unit": "w-hx-3d-library"
   }

@@ -1,0 +1,87 @@
+{
+ "prop": "yellow-onion",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1943318,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A flat ochre egg with a blurry, smeared texture, visible faceting and",
+   "a seam across the middle; the spike tip reads as a cone, not a dried",
+   "onion neck, so the object hardly reads as an onion."
+  ],
+  "rival": [
+   "Believable papery copper skin with fine veins and a twisted, dried",
+   "neck, all well rendered; but the frame crops the bulb at the bottom",
+   "and a UI card crowds the right edge, which weakens the composition."
+  ],
+  "verdict": [
+   "B is clearly better: its material and surface detail read as a real",
+   "yellow onion, while A is a low-poly, blurred egg shape, though B needs",
+   "a full, uncropped frame for a fair final read."
+  ]
+ },
+ "at": "2026-12-18T01:41:46.154Z"
+}

@@ -1,0 +1,90 @@
+{
+ "prop": "sungka-board",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1948604,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Whole object is in frame, but it reads as a plain plank with a coarse,",
+   "smeared wood texture and flat black discs rather than cups. It has no",
+   "large end stores, so it does not read as a sungka board, and it sits",
+   "small and off-centre in the frame."
+  ],
+  "rival": [
+   "It reads clearly as a sungka or mancala board: carved cups, large end",
+   "stores, a boat-like silhouette and an unusual side handle, with",
+   "believable sculpted surface detail and grounded shadows. The dark grey",
+   "looks more like clay or stone than wood. The left end is cut off by",
+   "the frame, and a UI card covers the right side."
+  ],
+  "verdict": [
+   "B is better because it reads as a sungka board, with real cups, end",
+   "stores and surface detail; A is a flat plank with painted dots, though",
+   "B is cropped and partly covered."
+  ]
+ },
+ "at": "2026-12-18T01:40:59.996Z"
+}

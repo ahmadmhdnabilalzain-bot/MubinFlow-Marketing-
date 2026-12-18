@@ -1,0 +1,88 @@
+{
+ "prop": "rigged-human-skeleton",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2000342,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A crude figure built from primitive ovals and rods in flat cream, with",
+   "no bone structure. The arms float detached from the torso and the",
+   "stick limbs are faceted, so it does not read as a skeleton."
+  ],
+  "rival": [
+   "Anatomically detailed skeletons with believable ivory bone colour and",
+   "fine surface detail. The figures are cut off below the pelvis,",
+   "repeated three times in a standard T-pose, and a UI card covers the",
+   "right edge of the frame."
+  ],
+  "verdict": [
+   "A is far better: it reads as a real human skeleton with convincing",
+   "detail and material, while B is a primitive stick figure; A's only",
+   "real weaknesses are the cropping and the overlay."
+  ]
+ },
+ "at": "2026-12-18T01:36:02.167Z"
+}

@@ -1,0 +1,76 @@
+{
+ "prop": "modern-wooden-cabinet",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2042668,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 3,
+ "oursOverall": 5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 6.33
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The honey wood reads as a sideboard with a clear drawer grid, a",
+   "recessed plinth and brass pulls, but the grain is streaky and",
+   "stretched like a procedural texture. Flat, shadowless lighting and a",
+   "frame that is mostly empty space above the object make it look like a",
+   "CAD preview."
+  ],
+  "rival": [
+   "The dark walnut has believable grain, soft reflections and a grounded",
+   "contact shadow, so the material is the stronger of the two. The form",
+   "is a plain box with no visible doors or drawers, the bottom and right",
+   "edges are cropped, and a UI popup covers part of the frame."
+  ],
+  "verdict": [
+   "A is slightly better: it reads clearly and completely as a cabinet,",
+   "while B renders its material better but shows a featureless, cropped",
+   "box with a UI overlay on top."
+  ]
+ },
+ "at": "2026-12-18T01:28:05.836Z"
+}

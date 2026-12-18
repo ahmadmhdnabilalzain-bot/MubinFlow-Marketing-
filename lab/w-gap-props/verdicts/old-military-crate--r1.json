@@ -1,0 +1,86 @@
+{
+ "prop": "old-military-crate",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1605406,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat, tiled orange wood texture with no paint, stencil or wear, so",
+   "it does not read as a military crate at all. The form is a long, low",
+   "slab that looks more like a bed base or drawer unit, with flat",
+   "lighting, no shadow and plain bars of black geometry."
+  ],
+  "rival": [
+   "The olive paint is chipped to bare wood and has stencilled markings,",
+   "dark metal straps and a canvas liner, which makes it a believable",
+   "military crate. Showing it open next to closed works well, but the",
+   "frame is badly composed: both crates sit low and left, and a website",
+   "pop-up covers the right edge."
+  ],
+  "verdict": [
+   "B is clearly better: it reads at once as a worn military crate, with",
+   "convincing materials and real surface detail, while A is a flat,",
+   "generic wood box that does not look like a crate."
+  ]
+ },
+ "at": "2026-12-18T01:31:53.283Z"
+}

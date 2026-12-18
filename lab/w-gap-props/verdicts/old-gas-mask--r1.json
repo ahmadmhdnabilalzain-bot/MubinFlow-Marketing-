@@ -1,0 +1,85 @@
+{
+ "prop": "old-gas-mask",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1972022,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 1,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 1.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 1,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 1.67,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "B is built from primitives: a sphere, a flat green cylinder filter,",
+   "two translucent discs for lenses and a floating black cylinder. The",
+   "parts don't join, there is no hose, and the plain flat surfaces have",
+   "no material or wear."
+  ],
+  "rival": [
+   "A has believable aged rubber with mottled wear and a ribbed hose that",
+   "reads well. But the mask is seen only from behind or side, cropped at",
+   "the top, and a UI card overlaps the frame, so the object's face never",
+   "reads."
+  ],
+  "verdict": [
+   "A is clearly better: its textured, worn surface and believable hose",
+   "read as a real old gas mask, while B is a disconnected blockout of",
+   "basic shapes, even though A's framing hides the mask's face."
+  ]
+ },
+ "at": "2026-12-18T01:31:43.191Z"
+}

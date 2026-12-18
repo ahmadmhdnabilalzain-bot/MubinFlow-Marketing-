@@ -1,0 +1,90 @@
+{
+ "prop": "portable-welding-cart",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1915398,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A crude blockout: two flat dark panels, a green box and a green",
+   "cylinder with a stretched camouflage-like texture, a black slab and",
+   "one wheel. It does not read as a welding cart. There are no hoses,",
+   "regulators or handle, and the low-resolution textures and basic",
+   "primitives look unfinished."
+  ],
+  "rival": [
+   "A believable worn green cart with red and green cylinders, brass",
+   "regulators and tangled hoses. The scratched paint and materials are",
+   "convincing. The bottom of the cart and its wheels are cut off by the",
+   "frame, and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "B is clearly better: it reads at once as a real oxy-acetylene welding",
+   "cart with realistic materials and detail, while A is a rough primitive",
+   "blockout. B loses points because it is cropped and partly covered."
+  ]
+ },
+ "at": "2026-12-18T01:42:00.295Z"
+}

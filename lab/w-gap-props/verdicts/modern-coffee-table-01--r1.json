@@ -1,0 +1,85 @@
+{
+ "prop": "modern-coffee-table-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2012182,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 5.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.33,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole table sits cleanly in a balanced three-quarter view with",
+   "good proportions. The wood is a flat, repeated stripe texture, the",
+   "concrete looks like a simple print, and the hard shadow and basic",
+   "shading make it read as a generic CG table."
+  ],
+  "rival": [
+   "The textured concrete top with its wood chevron inlay and the warm",
+   "timber frame look convincing, and the soft shadow grounds the table",
+   "well. The camera is too low and too close: the legs are cut off at the",
+   "bottom edge and a UI card covers part of the right side."
+  ],
+  "verdict": [
+   "A is the better model for its materials, its finish and the more",
+   "original chevron inlay, but its framing is cropped and covered, while",
+   "B is the only one shown in full and reads as a simpler, less polished",
+   "design."
+  ]
+ },
+ "at": "2026-12-18T01:39:54.427Z"
+}

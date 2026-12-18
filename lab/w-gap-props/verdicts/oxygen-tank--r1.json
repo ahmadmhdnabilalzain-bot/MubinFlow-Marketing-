@@ -1,0 +1,84 @@
+{
+ "prop": "oxygen-tank",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1978628,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole cylinder sits centred in the frame, but the flat blue paint",
+   "has smeared, mirrored, low-resolution texture blotches and no",
+   "believable metal wear. The shading is flat, the shoulder and base are",
+   "faceted, and the valve has little detail."
+  ],
+  "rival": [
+   "The chipped white paint, the orange band and hazard stripes, and the",
+   "brushed-metal strap, valve and gauge all read as believable material.",
+   "The surface detail is good. But four repeated tanks are cut off at the",
+   "bottom, and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "B is clearly the better model, with convincing materials, wear and",
+   "hardware detail where A has a blurry, mirrored texture and flat",
+   "shading. Only A shows the whole object in the frame."
+  ]
+ },
+ "at": "2026-12-18T01:32:59.629Z"
+}
