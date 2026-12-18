@@ -235,6 +235,9 @@ describe("the run", () => {
         tools: fakeHost().host });
       expect(stopped).toBe(true);
       expect(r.ok && r.run.state).toBe("failed");
+      // TURNS, not the clock: the paid council run reported a turn
+      // stop at 70 s as "limit: 150 seconds"
+      expect(r.ok && r.run.errorData).toMatch(/limit: \d+ turns/);
     });
   it("records what the client started with", async () => {
     const s = scripted(async (r) => {

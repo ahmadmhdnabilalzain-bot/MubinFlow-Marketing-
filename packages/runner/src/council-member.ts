@@ -33,6 +33,9 @@ export type MarketingClaudeMemberConfig = {
   client: string; clock: MarketingClock; ids: () => string;
   maxTurns: number; maxCostUsd: number; maxSeconds: number;
   exe?: string;
+  /** Hold each ask to the limits of its phase and model in
+   * org/council-claude-limits.json, not to `maxTurns`/`maxSeconds`. */
+  perPhaseLimits?: boolean;
   /** Told every event of a run, to be filed with the council's. */
   onEvent?: (member: string, e: RunEvent) => void;
 };
@@ -54,6 +57,22 @@ const askLimitMicros = (c: { maxCostUsd: number; model?: string },
   ? Number.POSITIVE_INFINITY
   : Math.round(askCeilingUsd(c, phase, own) * 1e6);
 
+
+/** The wall-clock and turn limits of an ask: by phase and model from
+ * org/council-claude-limits.json (the one place of them), else the
+ * seat's own. An Opus seat has its own, longer, seconds. */
+type Timing = { sonnetSeconds: number; opusSeconds: number; turns: number };
+const timing: Record<string, Timing> = ceilings.timing.perPhase;
+export const askLimits = (c: { maxTurns: number; maxSeconds: number;
+  model?: string; perPhaseLimits?: boolean }, phase: string):
+  { maxTurns: number; maxSeconds: number } => {
+  const t = timing[phase];
+  if (!c.perPhaseLimits || t === undefined) {
+    return { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds };
+  }
+  return { maxTurns: t.turns, maxSeconds: /opus/i.test(c.model ?? "")
+    ? t.opusSeconds : t.sonnetSeconds };
+};
 
 /** A session that runs the member's model whatever the agent file
  * names: the file is the agent's, the model is the council's seat. */
@@ -120,6 +139,9 @@ async function plain(c: MarketingClaudeMemberConfig,
   const home = mkdtempSync(path.join(tmpdir(), "council-home-"));
   let text = "";
   let cost = 0;
+  const ctl = abortOn(a.signal);
+  const hang = setTimeout(() => ctl.abort(),
+    askLimits(c, a.phase).maxSeconds * 1000);
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
       ...(CLAUDE_UNCAPPED_DURING_BUILD ? {}
@@ -128,7 +150,7 @@ async function plain(c: MarketingClaudeMemberConfig,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
       settings: { disableBundledSkills: true },
-      abortController: abortOn(a.signal),
+      abortController: ctl,
       env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home }),
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}) } });
     for await (const m of q) {
@@ -139,6 +161,7 @@ async function plain(c: MarketingClaudeMemberConfig,
       }
     }
   } finally {
+    clearTimeout(hang);
     rmSync(home, { recursive: true, force: true });
   }
   if (text === "") throw new Error(`${c.id}: no answer`);
@@ -187,7 +210,7 @@ export function marketingClaudeCouncilMember(
         services: serviceIds(c.root),
         ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
-        limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
+        limits: { ...askLimits(c, a.phase),
           maxCostMicros: askLimitMicros(c, a.phase, a.maxCostUsd) } });
       const now = await c.clock.now();
       if (!now.ok) throw new Error(`${c.id}: no clock`);

@@ -162,10 +162,14 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     model: agent.model, limits: cfg.limits, skills: packs.ids(),
     tools: [...tools.map((x) => x.name), ...native] });
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
+  // the first limit to stop a run is the one it is reported as ended by
+  let stop: string | undefined;
+  const timer = setTimeout(() => {
+    stop ??= `limit: ${cfg.limits.maxSeconds} seconds`;
+    ctl.abort();
+  }, cfg.limits.maxSeconds * 1000);
   const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
     only, now: () => new Date().toISOString() });
-  let stop: string | undefined;
   // between turns: what the next turn would cost is checked before the
   // model is asked again
   const dispatch: typeof inner = async (name, input) => {
@@ -205,8 +209,10 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
             accepted: true, ms: 0, images: [] });
         } else if (e.kind === "turn") {
           budget.turn(e.usage);
-          if (e.turns > cfg.limits.maxTurns
-            || e.costMicros > cfg.limits.maxCostMicros) ctl.abort();
+          if (e.turns > cfg.limits.maxTurns) {
+            stop ??= `limit: ${cfg.limits.maxTurns} turns`;
+            ctl.abort();
+          } else if (e.costMicros > cfg.limits.maxCostMicros) ctl.abort();
         }
       } }));
   } catch (e) {
