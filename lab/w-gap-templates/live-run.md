@@ -80,3 +80,12 @@ Real tool: headless Chromium via playwright-core, every template from the public
 | section-footer | ar | 800 | 780 | ok |
 | section-footer-min | en | 800 | 780 | ok |
 | section-footer-min | ar | 800 | 780 | ok |
+
+## Judged beside HorizonX (tools/templates-beat.mjs)
+
+Ten pairs, three rounds (rounds 1 and 2 before the colour, heading,
+duplicate-content and phone fixes; round 3 after). Verdicts:
+`org/template-verdicts.json`; pictures and the judge's answers:
+`lab/w-gap-templates/pairs/`. Round 3: one win of ten (saas-ops vs
+mosk), nine falls, almost all on originality (ours 2-3, theirs 5-6).
+No row moves to ours. Spend about USD 6.6 (30 pair calls).
