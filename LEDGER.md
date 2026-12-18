@@ -7441,3 +7441,8 @@ The owner's words are in
   get fixed in code". Every agent mistake seen goes into
   org/mistakes-of-agents.json with its code fix and a test that fails
   on the old behaviour; tools/mistakes-of-agents.test.mjs enforces it.
+- **4pu** (2026-12-18) Owner: "logos shouldnt be translated i
+  believe. i have never seen "nike" written in arabic". A brand name
+  is not translated: in Arabic copy, a brand written in Latin letters
+  (MubinFlow) stays in Latin letters, never transliterated. For
+  mubinflow.ae the Arabic name is "MubinFlow".

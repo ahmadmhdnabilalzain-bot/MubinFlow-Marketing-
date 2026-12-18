@@ -1101,5 +1101,12 @@
       "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts"
     ],
     "why": "Each entry needs a fix and a test; checks tested."
+  },
+  {
+    "id": "4pu",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by an in-session worker (make names, Arabic copy check)"
   }
 ]

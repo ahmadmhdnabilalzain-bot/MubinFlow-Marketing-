@@ -849,5 +849,16 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4pu",
+  "grade": "missing",
+  "unit": "brand-name-latin",
+  "plan": "make takes the kept Latin name; copy check refuses a transliteration",
+  "files": [
+   "tools/lib/make-rules.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]
