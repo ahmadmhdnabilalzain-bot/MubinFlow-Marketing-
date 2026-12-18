@@ -124,16 +124,18 @@ test('a model call needs the order\'s job number and folder; the '
   assert.match(c.out, /make-no-name: /);
 });
 
-test('the business read is made once: allowed only when the order '
-  + 'has none', async () => {
+test('the business read is not made again once the council has run '
+  + 'on it (am-7: before that it can be)', async () => {
   const w = await withRead('readonce');
   const order = read(w.file);
   assert.equal(order.businessRead.writtenBy, 'marketing-strategist');
   assert.equal(order.businessRead.signedBy, 'account-manager');
   assert.match(fs.readFileSync(order.businessRead.file, 'utf8'), /^S1 /m);
+  write(w.file, { ...order, records: [{ artifact: 'council-record',
+    role: 'creative-director', kind: 'make' }] });
   const again = await run('make', w.file, 'business-read', w.o);
   assert.equal(again.code, 1);
-  assert.match(again.out, /REFUSED make-read-exists: /);
+  assert.match(again.out, /REFUSED make-read-exists: .*council has run/);
 });
 
 test('each agent call is metered under the order\'s job number and '
@@ -159,7 +161,7 @@ test('a read the account manager returns, or one that is too short, '
   const file = openOrder(w.dir);
   const o = { 'job-number': w.job, ...NAME };
   const short = await run('make', file, 'business-read', o,
-    inOrder(writesRead(readText(2))));
+    inOrder(writesRead(readText(2)), writesRead(readText(2))));
   assert.match(short.out, /make-read-shape: 2 statements/);
   const back = await run('make', file, 'business-read', o, inOrder(
     writesRead(readText()), says('VERDICT: changes-asked\nGuessed.')));

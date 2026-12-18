@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-make-facts/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T14:40:16.175+04:00",
+      "finished": "2026-12-18T14:43:42.267+04:00",
+      "costUsd": 0.695982,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "lab/w-make-facts/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T14:43:42.391+04:00",
+      "finished": "2026-12-18T14:44:03.448+04:00",
+      "costUsd": 0.135285,
+      "orderFileVersion": 1,
+      "verdict": "approved"
+    }
+  ],
+  "awaiting": {
+    "artifact": "client-brief",
+    "version": 1,
+    "since": "2026-12-18T14:44:03.453+04:00",
+    "doc": "lab/w-make-facts/docs/client-brief.json"
+  }
+}

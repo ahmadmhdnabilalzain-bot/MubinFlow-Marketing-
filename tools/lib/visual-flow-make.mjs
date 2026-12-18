@@ -217,8 +217,8 @@ async function file(w, fileName, order, artifact, made, life, deps) {
 }
 
 /** The context every step of a make shares: its job, its words. */
-function baseOf(order, opts, deps) {
-  const readText = order.businessRead?.file
+function baseOf(order, opts, deps, artifact) {
+  const readText = artifact !== READ && order.businessRead?.file
     && fs.existsSync(order.businessRead.file)
     ? fs.readFileSync(order.businessRead.file, 'utf8') : undefined;
   return { job: opts['job-number'], period: `${new Date().toISOString()
@@ -247,7 +247,7 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   const w = await openMakeHost(fileName, order);
   w.usageJob = opts['job-number'];
   try {
-    const base = baseOf(order, opts, d);
+    const base = baseOf(order, opts, d, artifact);
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
     const made = await makeDoc(w, artifact, life, base, d);
