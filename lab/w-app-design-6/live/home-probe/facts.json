@@ -1,8 +1,8 @@
 {
  "url": "http://127.0.0.1:3101/client",
- "readOn": "2026-12-17",
+ "readOn": "2026-12-18",
  "desktop": {
-  "svg": 15,
+  "svg": 18,
   "smallImages": 0,
   "iconFont": 0,
   "images": 5,
@@ -20,7 +20,7 @@
   "dir": "ltr",
   "hreflang": [],
   "repeatedBlock": 6,
-  "shadows": 9,
+  "shadows": 10,
   "blurs": 2,
   "gradients": 5,
   "grain": 0,
@@ -81,7 +81,7 @@
    "action": true
   },
   {
-   "width": 360,
+   "width": 382,
    "overflow": false,
    "targets": 11,
    "smallTargets": 0,

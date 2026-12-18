@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight, ListChecks, Tags, Receipt, BarChart3,
+} from "lucide-react";
 import Link from "next/link";
 import { Refusal } from "../../components/refusal";
 import { PanelArt } from "../../components/ui/hero";
@@ -46,60 +47,67 @@ export default async function ClientHome() {
     {Array.from({ length: 6 }, (_, i) => <span key={i}
       className={`h-2 w-10 rounded-full ${i < done
         ? "bg-ink" : "bg-ink/20"}`} />)}</span>;
-  const doors = [{ href: "/client/setup", title: t("setup"),
+  const doors = [{ href: "/client/setup", title: t("setup"), Icon: ListChecks,
     end: <span dir="ltr" className="display figure text-4xl">{n(done)}
       <span className="text-xl text-ink-3"> / {n(6)}</span></span>,
     below: pips },
-  { href: "/client/plan", title: t("plan") },
-  { href: "/client/orders", title: t("orders") }];
+  { href: "/client/plan", title: t("plan"), Icon: Tags },
+  { href: "/client/orders", title: t("orders"), Icon: Receipt }];
   return <div className="stagger grid gap-8 sm:gap-10">
-    <section className={"surface-deep flex min-h-[34rem] flex-col "
-      + "justify-end px-6 pb-9 pt-10 sm:min-h-[40rem] sm:px-14 sm:pb-16"}>
+    <section className={"surface-deep grid gap-6 px-6 pt-8 sm:px-14 "
+      + "sm:pt-14 md:grid-cols-[1.1fr_1fr] md:items-end"}>
       <PanelArt art="lantern" />
-      <p className="flex items-center gap-1.5 text-sm font-medium
-        text-deep-glow"><Sparkles size={15} aria-hidden />
-        {t("hello", { name: first })}</p>
-      <h1 className="display mt-3 text-[5.5rem] leading-[.9] sm:text-[9rem]">
-        {t("title")}</h1>
-      <Link href="/client/waiting" data-testid="tile-waiting"
-        className="mt-6 flex items-end gap-4">
-        <span className="display figure text-[9rem] leading-[.8]
-          text-deep-glow sm:text-[12rem]">{n(waiting)}</span>
-        <span className="pb-1 text-lg text-deep-mute">{t("waiting")}</span>
-      </Link>
-      {waiting > 0 ? <Link href="/client/waiting" className={
-        "press mt-8 flex min-h-14 items-center justify-center gap-2 "
-        + "rounded-2xl bg-deep-glow px-6 text-base font-semibold "
-        + "text-deep shadow-lg shadow-deep/40 sm:inline-flex sm:self-start"}>
-        {t("reviewNow")}
-        <ArrowRight size={18} aria-hidden className="rtl:rotate-180" />
-      </Link> : <p className="mt-6 max-w-md text-deep-mute">
-        {t("clear")}</p>}
-      <Link href="/client/questions" data-testid="tile-questions"
-        className={"mt-3 flex min-h-11 items-center gap-2 text-sm "
-          + "text-deep-mute underline decoration-deep-glow "
-          + "underline-offset-4"}>
-        <span data-testid="questions-count" className="figure
-          font-semibold text-deep-ink">{n(open)}</span>{t("questions")}
-      </Link>
-      <span aria-hidden className="ledge" />
+      <div className="pb-2 md:pb-14">
+        <p className={"flex items-center gap-1.5 text-sm font-medium "
+          + "text-deep-glow"}>
+          <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
+        <h1 className="display mt-3 text-[4.5rem] leading-[.95] sm:text-8xl">
+          {t("title")}</h1>
+        <Link href="/client/waiting" data-testid="tile-waiting"
+          className="mt-6 flex items-baseline gap-3">
+          <span className="display figure text-8xl text-deep-glow">
+            {n(waiting)}</span>
+          <span className="text-lg text-deep-mute">{t("waiting")}</span>
+        </Link>
+        {waiting > 0 ? <Link href="/client/waiting" className={
+          "press mt-6 flex min-h-14 items-center justify-center gap-2 "
+          + "rounded-2xl bg-deep-glow px-6 text-base font-semibold "
+          + "text-deep shadow-lg shadow-deep/40 sm:inline-flex"}>
+          {t("reviewNow")}
+          <ArrowRight size={18} aria-hidden className="rtl:rotate-180" />
+        </Link> : <p className="mt-6 max-w-md text-deep-mute">
+          {t("clear")}</p>}
+        <Link href="/client/questions" data-testid="tile-questions"
+          className={"mt-3 flex min-h-11 items-center gap-2 text-sm "
+            + "text-deep-mute underline decoration-deep-glow "
+            + "underline-offset-4"}>
+          <span data-testid="questions-count" className="figure font-semibold
+            text-deep-ink">{n(open)}</span>{t("questions")}</Link>
+      </div>
+      {/* The signature of the app: the client's next piece stands on a
+          ledge of Mark light. */}
+      <div className="relative mx-auto h-72 w-full max-w-sm sm:h-96">
+        <span aria-hidden className="ledge" />
+        {cover && next && next.type === "piece" ? <Link
+          href="/client/waiting" aria-label={t("nextUp")}
+          className={"group absolute inset-x-0 bottom-[3px] mx-auto "
+            + "block w-52 sm:w-64"}>
+          <figure className={
+            "-rotate-2 overflow-hidden rounded-3xl bg-card text-ink "
+            + "shadow-2xl shadow-deep transition duration-500 "
+            + "group-hover:-rotate-1 group-hover:-translate-y-1"}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={pieceUrl(seat.client, cover)} alt=""
+              className="aspect-[4/5] w-full object-cover" />
+            <figcaption className="px-4 py-3 text-xs font-semibold">
+              {t("nextUp")}</figcaption>
+          </figure></Link> : null}
+      </div>
     </section>
-    {cover && next && next.type === "piece" ? <section
-      className="grid gap-5 md:grid-cols-2 md:items-center">
-      <h2 className="display text-5xl sm:text-6xl">{t("nextUp")}</h2>
-      <Link href="/client/waiting" aria-label={t("nextUp")}
-        className="group block">
-        <figure className={"overflow-hidden rounded-[2rem] bg-card "
-          + "shadow-[var(--shadow-float)] transition duration-500 "
-          + "group-hover:-translate-y-1"}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={pieceUrl(seat.client, cover)} alt=""
-            className="aspect-[4/5] w-full object-cover" />
-        </figure></Link>
-    </section> : null}
     {rows.length > 0 ? <FigureLines rows={rows} title={t("figures")}
       href="/client/figures" /> : <Doors label={t("title")} doors={[{
-      href: "/client/figures", title: t("figures") }]} />}
+      href: "/client/figures", title: t("figures"),
+      Icon: BarChart3 }]} />}
     <Doors label={t("title")} doors={doors} />
   </div>;
 }

@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:3101/client",
   "finalUrl": "http://127.0.0.1:3101/client",
   "status": 200,
-  "capturedAt": "2026-12-17T23:54:14.306Z",
+  "capturedAt": "2026-12-18T00:26:41.778Z",
   "out": "lab/w-app-design-6/live/home-capture",
   "views": [
     {
@@ -12,7 +12,7 @@
         "w": 390,
         "h": 844
       },
-      "pageHeightPx": 2279,
+      "pageHeightPx": 1938,
       "truncated": false,
       "pictures": {
         "full": "phone-full.png",
@@ -89,12 +89,12 @@
           "box": {
             "x": 16,
             "y": 88,
-            "w": 358,
-            "h": 550
+            "w": 366,
+            "h": 777
           },
           "background": "#e4e7e9",
           "heading": "Your work",
-          "text": "Welcome, Noor Your work 3 What waits for me Review now 14 Questions for me",
+          "text": "Welcome, Noor Your work 3 What waits for me Review now 14 Questions for me Next for your approval",
           "links": [
             {
               "text": "3What waits for me",
@@ -107,6 +107,10 @@
             {
               "text": "14Questions for me",
               "href": "http://127.0.0.1:3101/client/questions"
+            },
+            {
+              "text": "Next for your approval",
+              "href": "http://127.0.0.1:3101/client/waiting"
             }
           ],
           "buttons": [],
@@ -117,8 +121,18 @@
               "box": {
                 "x": 16,
                 "y": 88,
-                "w": 358,
-                "h": 550
+                "w": 366,
+                "h": 777
+              }
+            },
+            {
+              "src": "http://127.0.0.1:3101/api/file/demo-bakery/demo-bakery/media/db7a17596b4ee4ccfb8dc8b8.jpg",
+              "alt": "",
+              "box": {
+                "x": 90,
+                "y": 558,
+                "w": 217,
+                "h": 267
               }
             }
           ],
@@ -129,42 +143,9 @@
           "role": "band",
           "box": {
             "x": 16,
-            "y": 670,
-            "w": 358,
-            "h": 564
-          },
-          "background": "#e4e7e9",
-          "heading": "Next for your approval",
-          "text": "Next for your approval",
-          "links": [
-            {
-              "text": "Next for your approval",
-              "href": "http://127.0.0.1:3101/client/waiting"
-            }
-          ],
-          "buttons": [],
-          "images": [
-            {
-              "src": "http://127.0.0.1:3101/api/file/demo-bakery/demo-bakery/media/db7a17596b4ee4ccfb8dc8b8.jpg",
-              "alt": "",
-              "box": {
-                "x": 16,
-                "y": 786,
-                "w": 358,
-                "h": 448
-              }
-            }
-          ],
-          "picture": "sections/phone-03-band.png"
-        },
-        {
-          "index": 4,
-          "role": "band",
-          "box": {
-            "x": 16,
-            "y": 1265,
-            "w": 358,
-            "h": 486
+            "y": 897,
+            "w": 366,
+            "h": 491
           },
           "background": "#e4e7e9",
           "heading": "My figures",
@@ -182,24 +163,24 @@
               "alt": "",
               "box": {
                 "x": 16,
-                "y": 1265,
-                "w": 358,
-                "h": 486
+                "y": 897,
+                "w": 366,
+                "h": 491
               }
             }
           ],
-          "picture": "sections/phone-04-band.png"
+          "picture": "sections/phone-03-band.png"
         },
         {
-          "index": 5,
+          "index": 4,
           "role": "footer",
           "box": {
             "x": 16,
-            "y": 1783,
-            "w": 358,
-            "h": 368
+            "y": 1420,
+            "w": 366,
+            "h": 390
           },
-          "background": "#e4e7e9",
+          "background": "#f4f6f8",
           "heading": "",
           "text": "Set-up steps done 2 / 6 My plan and prices Orders and invoices",
           "links": [
@@ -218,7 +199,7 @@
           ],
           "buttons": [],
           "images": [],
-          "picture": "sections/phone-05-footer.png"
+          "picture": "sections/phone-04-footer.png"
         }
       ],
       "consent": {
@@ -235,28 +216,28 @@
       "sectionsSkipped": 0,
       "firstScreenColours": [
         {
-          "hex": "#151c23",
-          "share": 0.465
+          "hex": "#19232b",
+          "share": 0.538
         },
         {
-          "hex": "#e4e7e8",
-          "share": 0.352
+          "hex": "#f4f6f8",
+          "share": 0.165
+        },
+        {
+          "hex": "#dadbd8",
+          "share": 0.072
         },
         {
           "hex": "#f7c948",
-          "share": 0.059
+          "share": 0.053
         },
         {
-          "hex": "#26323d",
-          "share": 0.041
+          "hex": "#343d45",
+          "share": 0.031
         },
         {
-          "hex": "#969a9d",
-          "share": 0.022
-        },
-        {
-          "hex": "#565c63",
-          "share": 0.018
+          "hex": "#857235",
+          "share": 0.028
         }
       ],
       "scroll": {
@@ -270,19 +251,19 @@
             "kind": "viewport",
             "file": "scroll/phone-01-viewport.png",
             "at": 0,
-            "label": "0px of 2279px"
+            "label": "0px of 1938px"
           },
           {
             "kind": "viewport",
             "file": "scroll/phone-02-viewport.png",
             "at": 844,
-            "label": "844px of 2279px"
+            "label": "844px of 1938px"
           },
           {
             "kind": "viewport",
             "file": "scroll/phone-03-viewport.png",
-            "at": 1435,
-            "label": "1435px of 2279px"
+            "at": 1094,
+            "label": "1094px of 1938px"
           },
           {
             "kind": "fold",
@@ -308,95 +289,95 @@
     "colour": {
       "page": "#e4e7e9",
       "background": "#f4f6f8",
-      "text": "#10151c",
+      "text": "#f4f6f8",
       "accent": "#f7c948",
       "themeColour": "#F4F6F8",
       "palette": [
         {
           "hex": "#f4f6f8",
-          "share": 0.718,
-          "asBackground": 0.881,
-          "asText": 0.393
+          "share": 0.753,
+          "asBackground": 0.879,
+          "asText": 0.5
         },
         {
           "hex": "#10151c",
-          "share": 0.173,
-          "asBackground": 0.024,
-          "asText": 0.471
+          "share": 0.144,
+          "asBackground": 0.043,
+          "asText": 0.347
         },
         {
           "hex": "#f7c948",
-          "share": 0.079,
-          "asBackground": 0.075,
-          "asText": 0.087
+          "share": 0.065,
+          "asBackground": 0.061,
+          "asText": 0.072
         },
         {
           "hex": "#aeb7c4",
-          "share": 0.011,
+          "share": 0.018,
           "asBackground": 0,
-          "asText": 0.032
+          "asText": 0.053
         },
         {
           "hex": "#5b6471",
-          "share": 0.005,
+          "share": 0.007,
           "asBackground": 0,
-          "asText": 0.014
+          "asText": 0.022
         },
         {
           "hex": "#0f141e",
-          "share": 0.004,
-          "asBackground": 0.005,
-          "asText": 0
-        },
-        {
-          "hex": "#f6e5bb",
-          "share": 0.003,
-          "asBackground": 0.005,
-          "asText": 0
-        },
-        {
-          "hex": "#cfd2d5",
-          "share": 0.003,
-          "asBackground": 0.005,
-          "asText": 0
-        },
-        {
-          "hex": "#e4e7e9",
           "share": 0.003,
           "asBackground": 0.004,
           "asText": 0
         },
         {
+          "hex": "#f6e5bb",
+          "share": 0.003,
+          "asBackground": 0.004,
+          "asText": 0
+        },
+        {
+          "hex": "#cfd2d5",
+          "share": 0.003,
+          "asBackground": 0.004,
+          "asText": 0
+        },
+        {
+          "hex": "#e4e7e9",
+          "share": 0.002,
+          "asBackground": 0.004,
+          "asText": 0
+        },
+        {
           "hex": "#675a37",
-          "share": 0.001,
+          "share": 0.002,
           "asBackground": 0,
-          "asText": 0.003
+          "asText": 0.005
         }
       ],
       "firstScreen": [
         {
-          "hex": "#151c23",
-          "share": 0.465
+          "hex": "#19232b",
+          "share": 0.538
         },
         {
-          "hex": "#e4e7e8",
-          "share": 0.352
+          "hex": "#f4f6f8",
+          "share": 0.165
+        },
+        {
+          "hex": "#dadbd8",
+          "share": 0.072
         },
         {
           "hex": "#f7c948",
-          "share": 0.059
+          "share": 0.053
         },
         {
-          "hex": "#26323d",
-          "share": 0.041
+          "hex": "#343d45",
+          "share": 0.031
         },
         {
-          "hex": "#969a9d",
-          "share": 0.022
-        },
-        {
-          "hex": "#565c63",
-          "share": 0.018
+          "hex": "#857235",
+          "share": 0.028
         }
       ]
     },
@@ -408,7 +389,7 @@
         ],
         "sizes": [
           48,
-          88
+          72
         ],
         "weights": [
           650
@@ -429,8 +410,9 @@
           18,
           20,
           24,
+          30,
           36,
-          144
+          96
         ],
         "weights": [
           400,
@@ -505,7 +487,7 @@
         "decoration": "underline",
         "weight": 400,
         "count": 1,
-        "area": 13640
+        "area": 13992
       },
       {
         "color": "#f4f6f8",
@@ -519,11 +501,11 @@
       "common": [
         {
           "px": 0,
-          "n": 60
+          "n": 63
         },
         {
           "px": 16,
-          "n": 8
+          "n": 11
         },
         {
           "px": 12,
@@ -534,7 +516,7 @@
           "n": 2
         },
         {
-          "px": 26,
+          "px": 20,
           "n": 1
         }
       ],
@@ -543,7 +525,6 @@
     "spacing": {
       "values": [
         2,
-        4,
         6,
         8,
         10,
@@ -553,7 +534,7 @@
         24,
         32,
         36,
-        40
+        72
       ],
       "base": 4
     },
@@ -612,8 +593,8 @@
       "src": "http://127.0.0.1:3101/_next/static/media/lantern.3z7kgpz45z6p9.jpg",
       "alt": "",
       "shown": {
-        "w": 358,
-        "h": 550
+        "w": 366,
+        "h": 777
       },
       "natural": {
         "w": 640,
@@ -627,8 +608,23 @@
       "src": "http://127.0.0.1:3101/api/file/demo-bakery/demo-bakery/media/db7a17596b4ee4ccfb8dc8b8.jpg",
       "alt": "",
       "shown": {
-        "w": 358,
-        "h": 448
+        "w": 217,
+        "h": 267
+      },
+      "natural": {
+        "w": 640,
+        "h": 640
+      },
+      "loaded": true,
+      "section": 2
+    },
+    {
+      "kind": "image",
+      "src": "http://127.0.0.1:3101/_next/static/media/horizon.3txl5xewk8uxp.jpg",
+      "alt": "",
+      "shown": {
+        "w": 366,
+        "h": 491
       },
       "natural": {
         "w": 640,
@@ -636,21 +632,6 @@
       },
       "loaded": true,
       "section": 3
-    },
-    {
-      "kind": "image",
-      "src": "http://127.0.0.1:3101/_next/static/media/horizon.3txl5xewk8uxp.jpg",
-      "alt": "",
-      "shown": {
-        "w": 358,
-        "h": 486
-      },
-      "natural": {
-        "w": 640,
-        "h": 640
-      },
-      "loaded": true,
-      "section": 4
     }
   ],
   "structure": {
@@ -687,12 +668,13 @@
     "sections/phone-02-hero.png",
     "sections/phone-03-band.png",
     "sections/phone-04-band.png",
+    "sections/phone-04-footer.png",
     "sections/phone-05-footer.png"
   ],
   "measures": {
-    "lcpMs": 4344,
-    "loadMs": 274,
-    "transferKb": 1928,
+    "lcpMs": 4596,
+    "loadMs": 412,
+    "transferKb": 1929,
     "cls": 0
   },
   "description": null,

@@ -14,10 +14,9 @@
     - /url: /client/waiting
   - link "14 Questions for me":
     - /url: /client/questions
-  - heading "Next for your approval" [level=2]
   - link "Next for your approval":
     - /url: /client/waiting
-    - figure
+    - figure "Next for your approval"
   - link "My figures":
     - /url: /client/figures
     - heading "My figures" [level=2]

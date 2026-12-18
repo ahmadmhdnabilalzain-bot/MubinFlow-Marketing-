@@ -1,28 +1,33 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { PanelArt } from "../ui/hero";
 import { Spark } from "./spark";
 
-export type Door = { href: string; title: string; end?: React.ReactNode;
+export type Door = { href: string; title: string;
+  Icon: LucideIcon; end?: React.ReactNode;
   below?: React.ReactNode };
 
 /** The doors of the app, set as large type on the page itself, a
  * hairline between each: no card, no icon chip. */
 export function Doors({ doors, label }: { doors: Door[]; label: string }) {
-  return <nav aria-label={label} className="px-1">
-    <ul className="divide-y divide-ink/15 border-y border-ink/15">
+  return <nav aria-label={label} className="surface p-3 sm:p-5">
+    <ul className="divide-y divide-ink/10">
       {doors.map((r) => <li key={r.href}>
         <Link href={r.href} data-testid={`tile-${r.href.split("/").pop()}`}
-          className="press group flex min-h-24 items-center gap-4 py-5">
-          <span className="display flex-1 text-4xl sm:text-5xl">
+          className={"press group flex min-h-24 items-center gap-4 "
+            + "px-2 py-5"}>
+          <span aria-hidden className={"grid size-12 shrink-0 "
+            + "place-items-center rounded-2xl bg-accent text-accent-ink"}>
+            <r.Icon size={22} strokeWidth={1.7} /></span>
+          <span className="display flex-1 text-3xl sm:text-4xl">
             {r.title}</span>
           {r.end}
           <ArrowRight aria-hidden size={26} className={"shrink-0 "
             + "text-ink-3 transition group-hover:translate-x-1 "
             + "rtl:rotate-180 rtl:group-hover:-translate-x-1"} />
         </Link>
-        {r.below ? <div className="pb-5">{r.below}</div> : null}
+        {r.below ? <div className="pb-5 ps-[4.5rem]">{r.below}</div> : null}
       </li>)}
     </ul>
   </nav>;
