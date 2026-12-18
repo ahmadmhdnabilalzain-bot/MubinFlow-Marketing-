@@ -2,7 +2,7 @@
   "brand": {
     "kind": "existing",
     "logo": {
-      "file": "mubinflow-wordmark-ink.svg",
+      "file": "mubinflow-wordmark-ink.svg, mubinflow-wordmark-paper.svg, favicon.svg, app-icon-180.png",
       "from": "client-upload"
     },
     "colours": [
@@ -38,7 +38,7 @@
     "fonts": [],
     "tone": [
       {
-        "note": "Ultra-luxury and minimal, calm and premium, never loud; never pure white",
+        "note": "Ultra-luxury and minimal, calm modern motion, never loud; offer clear in seconds. Never pure white.",
         "from": "client-upload"
       }
     ],
@@ -47,7 +47,7 @@
   "guidelinesOrdered": false,
   "sector": "software",
   "sectorWords": "We build business systems for UAE companies, one for each sector: a CRM and ERP platform with eight products, including a marketing agency service and a product for insurance brokers",
-  "client": "mubinflow",
+  "client": "mubinflow-ae-site",
   "signed": [],
   "orderId": "mubinflow-ae-site",
   "payments": [],
@@ -72,6 +72,12 @@
       "url": "https://obys.agency/",
       "like": "Confident type, generous space, motion that guides through the page.",
       "dir": "clients/mubinflow-ae-site/mubinflow-ae-site/b2"
+    },
+    {
+      "id": "b3",
+      "url": "https://horizonx.so/",
+      "like": "Premium product presentation and polished motion.",
+      "dir": "clients/mubinflow-ae-site/mubinflow-ae-site/b3"
     }
   ],
   "assetsMissing": {
@@ -80,5 +86,13 @@
     "logo": false
   },
   "records": [],
-  "sent": []
+  "sent": [],
+  "intakeHistory": [
+    {
+      "at": "2026-12-18T07:37:11.581Z",
+      "superseded": "lab/w-site-mubinflow/intake/signed-intake-v1.json",
+      "kept": "/home/user/MubinFlow-Marketing-/jobs/mubinflow-ae-site/superseded-intakes/2026-12-18T07-37-11-581Z-signed-intake-v1.json",
+      "replacedBy": "lab/w-site-mubinflow/intake/signed-intake.json"
+    }
+  ]
 }
