@@ -192,7 +192,7 @@ test('an order the record step would refuse is refused before any '
 });
 
 test('the suite record of the signed brief: one live, one not yet live, '
-  + 'a count of sectors coming and no invented names (am-11)', async () => {
+  + 'and the coming products by name (am-11, am-13)', async () => {
   const { suiteRecordOf } = await import('./lib/visual-flow-council.mjs');
   const file = path.join(dir, 'client-brief-suite.json');
   fs.writeFileSync(file, JSON.stringify({ body: {
@@ -200,10 +200,11 @@ test('the suite record of the signed brief: one live, one not yet live, '
       { product: 'MubinFlow for Insurance Brokers', inStock: true },
       { product: 'MubinFlow Marketing', inStock: false }] },
     snapshot: { serviceLines: ['Insurance Brokers system (live)',
-      'Six sector products (coming soon, cards only)'] } } }));
+      'Legal (coming soon)', 'Coming soon: F&B, Factories'] } } }));
   const r = suiteRecordOf({ records: [{ artifact: 'client-brief',
     files: [file] }] });
   assert.deepEqual(r, { live: ['MubinFlow for Insurance Brokers'],
-    next: ['MubinFlow Marketing'], coming: [], comingCount: 6 });
+    next: ['MubinFlow Marketing'], coming: ['Legal', 'F&B', 'Factories'],
+    comingCount: 3 });
   assert.equal(suiteRecordOf({ records: [] }), undefined);
 });

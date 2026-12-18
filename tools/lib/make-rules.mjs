@@ -18,7 +18,8 @@ export const READ_WRITER = 'marketing-strategist';
 export const READ_SIGNER = 'account-manager';
 
 /** The artifacts this command makes, in the order a job needs them. */
-export const MAKEABLE = [READ, 'client-brief', 'assessment-website'];
+export const MAKEABLE = [READ, 'client-brief', 'assessment-website',
+  'website-concept'];
 
 /** The statements of a read the council works from (at least five). */
 export const READ_STATEMENTS = 5;
@@ -126,8 +127,8 @@ export function makeProblems(order, artifact, ctx) {
   const sector = sectorReadyProblems(order);
   return [...out, ...existsProblems(order, artifact), ...read,
     ...sector.map((p) => `make-sector: ${p}`),
-    ...startProblems(artifact, order.signed ?? [], ctx.needs)
-      .map((p) => `make-needs: ${p}`)];
+    ...startProblems(artifact, ctx.signed ?? order.signed ?? [], ctx.needs)
+      .map((p) => `make-needs: ${p}`), ...(ctx.extra ?? [])];
 }
 
 /** Why a read an agent wrote is not a business read the council can

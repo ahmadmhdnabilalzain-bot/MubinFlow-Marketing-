@@ -1,0 +1,143 @@
+// A client amends an open order (LEDGER 4py): after steps have begun
+// the client adds, removes, renames or changes the status of products,
+// pages or services. The change is recorded on the order as an
+// amendment, with the client's words verbatim, and logged in the job's
+// history through the store, as `signoff` logs an approval. Everything
+// that reads the suite (`suiteRecordOf`) applies the amendments over
+// the signed brief. Refused input changes nothing.
+import fs from 'node:fs';
+import {
+  logEvent, openMakeHost, refuse, uae,
+} from './make-util.mjs';
+
+export const KINDS = ['product', 'page', 'service'];
+export const ACTIONS = ['keep', 'change', 'remove', 'add'];
+export const STATUSES = ['live', 'next', 'coming'];
+const KEYS = ['kind', 'action', 'name', 'was', 'status'];
+
+const word = (v) => typeof v === 'string' && v.trim().length > 0;
+
+/** Why one change is refused; [] when it stands. */
+function changeProblems(c, n) {
+  const at = `change ${n}`;
+  if (!c || typeof c !== 'object' || Array.isArray(c)) {
+    return [`${at} is not an object`];
+  }
+  const out = Object.keys(c).filter((k) => !KEYS.includes(k)).map((k) =>
+    `${at} has an unknown field "${k}"`);
+  if (!word(c.name)) out.push(`${at} names no item`);
+  if (!KINDS.includes(c.kind)) {
+    out.push(`${at}: kind must be one of ${KINDS.join(', ')}`);
+  }
+  if (!ACTIONS.includes(c.action)) {
+    out.push(`${at}: action must be one of ${ACTIONS.join(', ')}`);
+  }
+  if (c.was !== undefined && !word(c.was)) out.push(`${at}: "was" is empty`);
+  if (c.status !== undefined && !STATUSES.includes(c.status)) {
+    out.push(`${at}: status must be one of ${STATUSES.join(', ')}`);
+  }
+  return out;
+}
+
+/** Every reason an amendment is refused; [] when it stands. */
+export function amendProblems(said, by, changes) {
+  const out = [];
+  if (!word(said)) out.push('amend needs --said "<the client\'s words>"');
+  if (!word(by)) out.push('amend needs --by "<who said it>"');
+  if (!Array.isArray(changes) || changes.length === 0) {
+    out.push('amend needs --changes <file> holding a non-empty '
+      + '"changes" list');
+    return out;
+  }
+  changes.forEach((c, i) => out.push(...changeProblems(c, i + 1)));
+  return out;
+}
+
+/** The change as it is kept: only its known fields, trimmed. */
+const kept = (c) => Object.fromEntries(KEYS.filter((k) => c[k] !== undefined)
+  .map((k) => [k, k === 'kind' || k === 'action' || k === 'status'
+    ? c[k] : c[k].trim()]));
+
+function changesFrom(file) {
+  if (!word(file)) return { why: 'amend needs --changes <changes.json>' };
+  try {
+    const v = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return { list: v?.changes };
+  } catch (e) {
+    return { why: `the changes file cannot be read: ${
+      String(e.message).slice(0, 120)}` };
+  }
+}
+
+/** The order's amendments, newest last. */
+export const amendmentsOf = (order) => (Array.isArray(order?.amendments)
+  ? order.amendments : []);
+
+const describe = (c) => `${c.action} ${c.kind} "${c.name}"${c.was
+  ? ` (was "${c.was}")` : ''}${c.status ? ` [${c.status}]` : ''}`;
+
+/** The product changes the order's amendments carry, oldest first. */
+export const productChanges = (order) => amendmentsOf(order).flatMap((a) =>
+  a.changes).filter((c) => c.kind === 'product');
+
+/** The amendments applied over the suite the brief gave: a product
+ * added or changed with a status stands in live, next or coming by
+ * name (a rename replaces `was`); a removed product is taken out. */
+export function amendedSuite(suite, order) {
+  const s = { live: [...suite.live], next: [...suite.next],
+    coming: [...suite.coming] };
+  const out = (n) => {
+    for (const k of Object.keys(s)) s[k] = s[k].filter((x) => x !== n);
+  };
+  for (const c of productChanges(order)) {
+    const name = c.name.slice(0, 60);
+    if (c.action === 'remove') out(name);
+    if (c.action === 'add' || c.action === 'change') {
+      const was = c.was?.slice(0, 60);
+      if (was) for (const k of Object.keys(s)) {
+        s[k] = s[k].map((x) => (x === was ? name : x));
+      }
+      const home = c.status ?? Object.keys(s).find((k) =>
+        s[k].includes(name));
+      if (c.status) out(name);
+      if (home && !s[home].includes(name)) s[home].push(name);
+    }
+  }
+  return s;
+}
+
+/** Whether the amendments name any coming-soon product. */
+export const comingNamed = (order) => productChanges(order).some((c) =>
+  c.status === 'coming');
+
+/** A short plain text of every amendment, for the shared order context;
+ * empty when the order has none. */
+export function amendmentsText(order) {
+  return amendmentsOf(order).map((a, i) => [
+    `Amendment ${i + 1}, ${a.date}, by ${a.by}:`,
+    `  Client said: ${a.said}`,
+    ...a.changes.map((c) => `  - ${describe(c)}`)].join('\n')).join('\n');
+}
+
+/** `amend <order.json> --said "..." --by "..." --changes <file>`. */
+export async function amendCommand(file, opts, deps) {
+  const order = deps.read(file);
+  const got = changesFrom(opts.changes);
+  const bad = got.why ? [got.why] : [];
+  bad.push(...amendProblems(opts.said, opts.by, got.list));
+  if (bad.length > 0) return refuse(bad);
+  const entry = { date: uae(Date.now()).slice(0, 10),
+    by: opts.by.trim().slice(0, 80), said: opts.said,
+    changes: got.list.map(kept) };
+  const n = amendmentsOf(order).length + 1;
+  const w = await openMakeHost(file, order);
+  try {
+    await logEvent(w, { kind: 'client', id: entry.by }, 'order-file',
+      undefined, `amendment-${n}`, `${entry.by} amended the order: `
+      + `${entry.changes.length} change(s) recorded verbatim`);
+    deps.write(file, { ...order, amendments: [...amendmentsOf(order),
+      entry] });
+  } finally { await w.close(); }
+  console.log(`AMENDED ${file}: amendment ${n}, ${entry.changes.length} `
+    + 'change(s)');
+}

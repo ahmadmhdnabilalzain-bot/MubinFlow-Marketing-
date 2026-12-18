@@ -861,5 +861,43 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4px",
+  "grade": "missing",
+  "unit": "shared-order-context",
+  "plan": "one order context for every agent call on an order",
+  "files": [
+   "tools/lib/order-context.mjs",
+   "tools/lib/make-concept-run.mjs",
+   "tools/lib/visual-flow-council.mjs",
+   "tools/lib/visual-flow-make.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ol",
+  "grade": "partial",
+  "unit": "shared-order-context",
+  "plan": "closed by 4px: the per-order brief and study reach every call",
+  "files": [
+   "tools/lib/order-context.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4py",
+  "grade": "missing",
+  "unit": "upgrade-change-list",
+  "plan": "change list on upgrade briefs; transcript in order context",
+  "files": [
+   "packages/contract/src/marketing-art-client-brief.ts",
+   "tools/lib/intake-gate.mjs",
+   "tools/lib/order-context.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]

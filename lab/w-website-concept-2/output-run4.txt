@@ -1,0 +1,107 @@
+# live run 4, 18 Dec (fresh copy, tree b11e4a4a4: review whole, converging, two revisions)
+
+Same method as runs 2 and 3: copy of the real order and council-run4.json, amend (six names), next, make website-concept --council-run, no --model. Code run from the repository tree, copy held outside it (MF_JOBS_ROOT at the copy; packages, org symlinked). Nothing written to the repo jobs/.
+
+## amend
+amend jobs/mubinflow-ae-site/order.json --by "MubinFlow owner" --said "<14 Dec words, LEDGER 4is/4ir>" --changes changes.json (six products: kind product, action add, status coming)
+AMENDED jobs/mubinflow-ae-site/order.json: amendment 1, 6 change(s)
+
+## suiteRecordOf afterwards
+{"live":["MubinFlow for Insurance Brokers"],"next":["MubinFlow Marketing"],"coming":["MubinFlow - Projects Management","MubinFlow - Legal","MubinFlow - F&B","MubinFlow - Event Management","MubinFlow - Facilities Management","MubinFlow - Factories"],"comingCount":6}
+
+## next (before)
+{"step":"website-concept","command":"node tools/visual-flow.mjs make <order.json> website-concept --job-number <n>","why":"the council is recorded: the creative director's team drafts the five landing concepts"}
+
+## make website-concept --job-number INT-mubinflow-ae-site --council-run council-run4.json
+RECORDED website-concept make by creative-director (USD 13.4533)
+AWAITING the owner's go on the five: show <order>, then go <order> --by <name> (LEDGER 4ld)
+
+real	39m54.727s
+user	0m49.474s
+sys	0m7.407s
+
+## next (after)
+{"step":"owner-go","command":"node tools/visual-flow.mjs show <order.json>, then go <order.json> --by <name>","why":"the five concepts wait for the owner's go (LEDGER 4ld); no picture call before it"}
+
+## usage (USD; each pending row is a call start)
+22:53:45 concept-bench claude-opus-5-5 unknown
+22:53:57 concept-bench claude-opus-5-5 0.102997
+22:53:59 website-concept claude-opus-5-5 unknown
+22:59:19 website-concept claude-opus-5-5 1.777063
+22:59:19 website-concept claude-opus-5-5 unknown
+23:00:40 website-concept claude-opus-5-5 0.523952
+23:00:41 website-concept claude-opus-5-5 unknown
+23:12:50 website-concept claude-opus-5-5 3.805196
+23:12:51 website-concept claude-opus-5-5 unknown
+23:23:56 website-concept claude-opus-5-5 3.356331
+23:23:57 website-concept claude-opus-5-5 unknown
+23:24:42 website-concept claude-opus-5-5 0.484504
+23:24:43 website-concept claude-opus-5-5 unknown
+23:33:13 website-concept claude-opus-5-5 2.945818
+23:33:13 website-concept claude-opus-5-5 unknown
+23:33:38 website-concept claude-opus-5-5 0.457436
+total 13.4533
+
+Order of calls: bench 0.1030; maker 1.7771; review 1 (changes-asked, 15 points) 0.5240; revision 3.8052; second maker call 3.3563 (gate-fault or review revision, the log does not say which); review 2 (changes-asked, 1 new point) 0.4845; revision 2.9458; review 3 (approved) 0.4574. The maker ran four times. Reviews: review-run4-1.md, -2.md, -3.md.
+
+## show sheet
+The five landing concepts for our own site, approved by the creative director.
+
+1. Arabic comes first / بالعربية أولاً  [council-1]
+   Idea: Mubin means clear. The page is composed right to left as the master. A huge Arabic headline sweeps in from the right edge across a dark, lit stage, and the real broker-insurance screen enters from the left, where an Arabic reader's eye ends. English is the mirrored edition, never the source.
+   Says: Every MubinFlow page is first composed in Modern Standard Arabic for UAE owners and managers. The English page follows the same story as its equal.
+   Belief: An owner who reads Arabic first should never feel served second.
+   Look: Night ink ground (10151C), fine grain, one warm key light from where the page's script starts. Each page leads in its own script at full display size in F4F6F8, the other script smaller beside it. Hairline slate rules, no boxes. Flat yellow fills only the action, never gold decoration.
+   Page order: Header RTL: wordmark right; Insurance Brokers, About, Contact; language switch > Header action, left: Start, for MubinFlow Marketing > Hero: Arabic headline right; Start, for MubinFlow Marketing; screen enters left > Maker and DET licence line under the action, in both scripts > Pinned stage: screen scrubs in its own reading direction > Book a demo of MubinFlow for Insurance Brokers > MubinFlow Marketing: made picture, Not live yet; Start opens Contact > Six names as the suite record gives them, each Coming soon, not clickable > Control: you approve every piece of work and see what it cost > Closing band RTL: Start, for MubinFlow Marketing > Closing band: Book a demo of MubinFlow for Insurance Brokers > Footer: maker, licence as given, copyright, Privacy, Terms
+   Colours: 10151C, 232B36, 434C59, AEB7C4, F4F6F8, F7C948, 5B6471
+   Hero: Arabic page: 'بالعربية أولاً' fills the right two-thirds, lit from the upper right, English smaller beneath; then the flat yellow Start for MubinFlow Marketing, opening Contact preselected. The broker-insurance screen slides in frameless from the left, tagged Live and Example data. English page: mirrored, 'Arabic comes first' leads at full size, Arabic smaller beneath.
+   Products: One reading line in the page's direction, each name exactly as the suite record gives it (Arabic forms only once the client confirms them). MubinFlow for Insurance Brokers comes first, alone with the Live mark; MubinFlow Marketing follows, Not live yet; then the six coming products by full name, each Coming soon, no description, no link.
+   Moves: The lead headline appears word by word inside a mask, never letter by letter. The screen glides in on a spring from where the eye ends. The language switch is a View Transition that mirrors the layout with no reload. Built with Motion and CSS scroll-driven animation, no GSAP. Under reduced motion, the final text and a designed still show, and the switch is instant.
+
+2. Live means live  [council-2]
+   Idea: The page is a signed inventory on warm paper. What exists is shown whole; what does not yet exist is said plainly. The real Insurance Brokers claims screen fills the stage. Marketing is a made picture marked not live yet. The six coming products are six named rows, Coming soon, not clickable.
+   Says: MubinFlow for Insurance Brokers is live and shown on its real screens. MubinFlow Marketing starts with a contact request. Six more products are plainly coming soon.
+   Belief: A buyer trusts the maker who says plainly what is not ready yet.
+   Look: Light and editorial: warm off-white paper (F4F6F8), fine grain, one soft light from the top left. Slate ink type and hairline rules, like a printed register. No cards, no dark default. Flat yellow fills only the Start action for MubinFlow Marketing and never sets text; the focus ring is ink. Status words sit as small labels: Live, Not live yet, Coming soon.
+   Page order: Header: wordmark, Insurance Brokers, About, Contact, language switch > Header action: flat yellow Start, for MubinFlow Marketing > Hero: headline and Start for MubinFlow Marketing left; claims screen off right > Maker and DET licence line beside the action as the proof > Register: MubinFlow for Insurance Brokers, Live, zoom to one claim > Register: Book a demo of MubinFlow for Insurance Brokers, outlined > Register: MubinFlow Marketing, Not live yet, made picture, Start > Register: six named products, each Coming soon, not clickable > Control line: you approve each piece of work and see what it cost > Closing band: Start, for MubinFlow Marketing > Closing band: Book a demo of MubinFlow for Insurance Brokers > Footer: maker, DET licence as given, copyright, Privacy, Terms
+   Colours: F4F6F8, AEB7C4, 434C59, 232B36, F7C948, 10151C, 5B6471
+   Hero: Left: 'Live means live', one line of subtext, a flat yellow Start for MubinFlow Marketing that opens Contact with it preselected, and the maker and licence lines below. Right, bleeding off the edge: the real client-claims screen, full-bleed with no window frame, lit like a sheet under glass and tilting slightly to the pointer. Tags read Live and Example data.
+   Products: A typeset register instead of tiles. Row one: MubinFlow for Insurance Brokers, the only row with the Live mark, opens its screens and Book a demo. Row two: MubinFlow Marketing, marked Not live yet, with its made picture and Start. Then six rows of type, each a full product name marked Coming soon, with no description and no link.
+   Moves: One move per section. The hero sheet tilts to the pointer on a spring. Scroll pins the claims screen and slowly zooms to one claim row. Status tags set in once. Built with CSS scroll-driven animation and Motion, no GSAP. Under reduced motion, each section is a designed still with the screen flat and sharp.
+
+3. Approved.  [council-3]
+   Idea: The page is a ledger that signs itself line by line. Each scroll step shows one piece of MubinFlow Marketing work, an Approve mark, and its cost line. The ledger keeps its own stage, apart from the Insurance Brokers client screen. No promised result.
+   Says: MubinFlow shows you each piece of work, asks for your approval, and shows what it cost. Built for UAE companies, in Arabic and English.
+   Belief: An owner trusts software that shows the work and its cost, and lets them approve every piece before it happens.
+   Look: Ink ground with fine grain and one soft lamp from the top left. Ledger lines are set in a mono face on matt slate, with hairline rules and no rounded boxes. Flat yellow marks Start only. Calm, slow, never loud. Arabic is composed right to left from the start, so the ledger reads from the right.
+   Page order: Header: wordmark, Insurance Brokers, About, Contact, language switch > Header action: Book a demo of MubinFlow for Insurance Brokers > Hero: headline, ledger line 'MubinFlow Marketing, Example', client-home band > Hero action: Start, for MubinFlow Marketing > Ledger scroll: one MubinFlow Marketing Example line approved per step > MubinFlow for Insurance Brokers: Live, real screen, Book a demo > MubinFlow Marketing: made picture, Not live yet, the yellow Start > Six named products, each Coming soon: one quiet typographic list > About strip: Dubai maker, DET licence line as supplied > Closing band: Start, for MubinFlow Marketing > Closing band: Book a demo of MubinFlow for Insurance Brokers > Footer: maker, licence, copyright, Privacy, Terms, language switch
+   Colours: 10151C, 232B36, F7C948, F4F6F8, 434C59, 5B6471, AEB7C4
+   Hero: Headline across the top, left-aligned (right in Arabic), with one line of text. One ledger line (work, Approved, cost shown per piece), captioned 'MubinFlow Marketing, Example', types in and ends in the flat yellow Start for MubinFlow Marketing. A hairline and clear space set apart the real client-home screen below, full-bleed, cut by the fold, tagged Live and Example data.
+   Products: A quiet roster in the ledger. MubinFlow for Insurance Brokers is a lit line, the only one with the Live mark, with Book a demo. MubinFlow Marketing is a line marked Not live yet, with Start. Six dim lines follow, each a full product name marked Coming soon, with no description and no link.
+   Moves: One pinned scroll stage. Each step stamps one ledger line with a slow transform and opacity reveal, and the lamp drifts a little. Lenis runs on this page only. Reduced motion shows stills with every line already approved. Nothing loops, so no pause control is needed.
+
+4. Quiet by design.  [council-4]
+   Idea: The page is one dark room with one lit object. Each section removes something; the last shows only the fleet screen and its one button, Book a demo of MubinFlow for Insurance Brokers. Restraint is the demonstration. The Marketing picture is made, never a screenshot.
+   Says: One calm system for UAE companies, in Arabic and English. MubinFlow for Insurance Brokers is live. MubinFlow Marketing is next. Six more are coming soon.
+   Belief: Luxury is what is left when everything that does not help the buyer is taken away.
+   Look: A matt slate room with soft depth and a single directional light. Generous space with hierarchy. The space is shaped by scale, offset columns and one close crop per section. There are no card rows. A grain texture and a hairline border do the work. Flat yellow appears only on the action.
+   Page order: Header: wordmark, Insurance Brokers, About, Contact, language switch > Header action: flat yellow Start, for MubinFlow Marketing; scrolls away > Hero: one lit plate alone at centre, fleet screen on it, headline beneath > Removal scroll: each step takes one element away, leaving space > MubinFlow for Insurance Brokers: Live, fleet close-up, Book a demo > MubinFlow Marketing: made picture, Not live yet, Start > Coming soon: one line of type naming the six products, not clickable > Why UAE: Arabic first-class, one sentence with a hairline rule > Control: you approve every piece of work and see what was done and its cost > Last: fleet screen alone, Book a demo of MubinFlow for Insurance Brokers > Footer: maker, DET licence, copyright, Privacy, Terms
+   Colours: 10151C, AEB7C4, 5B6471, 434C59, F7C948, 232B36, F4F6F8
+   Hero: One lit matt slate plate floats alone at the centre of an almost empty dark room, half the page wide, holding the real company-fleet screen tagged Live and Example data. Beneath it, small and centred: the headline, one short line, a flat yellow Start for MubinFlow Marketing and an outlined Book a demo of MubinFlow for Insurance Brokers. The still is the plate straight on.
+   Products: Shown by subtraction. MubinFlow for Insurance Brokers is the lit plate and the only product with the Live mark. MubinFlow Marketing is a second plate in half light, marked Not live yet, with Start. The six others fade into a single line of type that names each one, marked Coming soon, with no description and no link.
+   Moves: A lit WebGL plate loads after the headline, poster first. Scroll moves the camera slowly; each section removes one element (transform and opacity). The header and its Start for MubinFlow Marketing scroll away for good, so the last section shows only the fleet screen and Book a demo of MubinFlow for Insurance Brokers. Reduced motion: poster stills. No loop, so no pause control.
+
+5. Start where you stand  [council-5]
+   Idea: A fixed action dock follows the visitor down the page. It holds a product selector and that product's own action. Each product section changes the preselected product, so the Contact form is already half-filled before it opens.
+   Says: Choose your product from anywhere on the page; the Contact form opens with it chosen, ready for one short request. The MubinFlow team answers every one.
+   Belief: A buyer decides faster when the next step is always one tap away and already knows which product they mean.
+   Look: Quiet and tactile. Layered slate planes with soft depth and grain. A thin slate hairline (AEB7C4) runs from the dock up the page; flat yellow #F7C948 sits on the dock's action only. Restrained, with clear hierarchy. No pure white.
+   Page order: Header: wordmark, Insurance Brokers, About, Contact, language switch > Hero: centred headline, large dock under it, client-cover plane below > Dock selector: MubinFlow for Insurance Brokers or MubinFlow Marketing only > Dock action: the chosen product's own action, on every size > Section 1: MubinFlow for Insurance Brokers, Live, one crop > Section 1 dock: Book a demo of MubinFlow for Insurance Brokers > Section 2: MubinFlow Marketing, made picture, Not live yet > Section 2 dock: Start, for MubinFlow Marketing > Section 3: you approve each piece of work and see its cost, in plain words > Section 4: rail of all eight; six named, each Coming soon, not clickable > Sections 3 and 4: the dock keeps the last real product > Contact page: the real form opens with the product already chosen > Closing band: Start, for MubinFlow Marketing > Closing band: Book a demo of MubinFlow for Insurance Brokers > Footer: maker, DET licence as given, copyright, Privacy, Terms
+   Colours: 232B36, 10151C, F4F6F8, 434C59, F7C948, AEB7C4, 5B6471
+   Hero: A centred headline over layered slate; under it a large dock: a labelled selector offering only MubinFlow for Insurance Brokers and MubinFlow Marketing, and that product's own flat yellow action, Book a demo for MubinFlow for Insurance Brokers or Start for MubinFlow Marketing. The client-cover screen lies behind as a tilted plane. On scroll it shrinks to the bottom edge.
+   Products: Each live product shows a Live mark; no other does. MubinFlow for Insurance Brokers shows it in Section 1, the dock selector and the Section 4 rail. Section 4 is a rail of all eight in fixed order: MubinFlow for Insurance Brokers (Live, Book a demo), MubinFlow Marketing (Not live yet, Start), then the six coming by full name, Coming soon only, not clickable, never in the dock.
+   Moves: The slate hairline draws down on scroll; the dock's action label slides when the product changes and holds on the last real product over Sections 3 and 4. Hover and focus change light and shape. The rail swipes on phone. Reduced motion: hairline and tilt become stills. Any loop has a pause control.
+
+Set: council-1, council-2, council-3, council-4, council-5
+Fingerprint: 157320664c923b
+

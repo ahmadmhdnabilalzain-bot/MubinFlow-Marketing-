@@ -7455,3 +7455,50 @@ The owner's words are in
   the 4pv sign-off the mubinflow.ae order runs on without a stop:
   assessment-website, the council, then the concepts (strategies); the
   next stop is the owner's pick of a concept.
+- **4px** (2026-12-18) Owner: "it should be in the code that the brief
+  for any client should be shared with everybody, and the study that
+  the agent makes in the onboarding stage is also shared with
+  everybody involved. Otherwise, the judgment will be different. We
+  said they share the same stuff, knowledge, access, brief, literally
+  everything. The difference is that the creative director is on
+  Opus." Rule (extends 4ol to each order): every agent call made on
+  an order (council seats, maker, reviewer, bench, judge and every
+  flow step) receives the same order context, built by one function:
+  the signed client brief with its deliverables, the onboarding
+  website study and the business read. No call on an order may leave
+  it out; a test fails if one does. Found: the concept review saw
+  only the suite record and brand, not the signed brief.
+- **4py** (2026-12-18) Owner: "in regular case scenario, the
+  conversation itself would carry on all that. Everything should be
+  registered ... there might be a client who want to upgrade and as
+  well adjust some stuff in his website, add products, remove previous
+  products, whatever ... your role is basically to make sure that this
+  is programmable and going in the right direction for any future
+  inquiries." Rule: (a) everything a client says about an order is
+  registered in that order (intake, transcript, reintake), never only
+  in the ledger or the lead's chat; (b) an upgrade order records a
+  change list against the current site, each product, page and
+  service marked keep, change, remove or add, with names; concepts
+  and builds are checked against it; (c) the onboarding transcript
+  is part of the shared order context (4px).
+- **4pz** (2026-12-18) Owner: "there's no need to run another client
+  now because we want to finish this one ... all the way up to I see
+  the new website ... it seems like we would find a lot of issues
+  along the way, so there's no point of running another thing."
+  Decision: no second-client test run now; the mubinflow.ae order
+  runs to the owner seeing the finished site first. Faults it finds
+  are fixed in the shared code for every client (4px, 4py) as it goes.
+- **4qa** (2026-12-18) Owner, asked how to name the live products:
+  "Mention live", then chose "Keep names, mark Live". Rule: the live
+  products keep the names in the signed brief ("MubinFlow for
+  Insurance Brokers", "MubinFlow Marketing"); the six coming-soon
+  products keep the "MubinFlow - X" names (4ir). Every product whose
+  status in the order is live shows a visible "Live" mark, as
+  coming-soon products show "Coming soon" (4is); a product not live
+  never shows it. Status follows the order's record (signed brief
+  plus amendments, 4py): the signed brief has Marketing not live yet.
+- **4qb** (2026-12-18) Owner: "No cap", then "For anything till we
+  finish". No spending cap on any run or step of the mubinflow.ae
+  order until it is finished (the owner sees the built site); spend
+  is still metered and reported, and a refused step still stops
+  without a retry.

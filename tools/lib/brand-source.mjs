@@ -149,15 +149,52 @@ export function designBrandProblems(body, kept) {
   return out;
 }
 
-/** What the website job does next while its brand is not settled: the
- * logo job (a linked order, recorded at intake) or the concepts. */
-export function nextStep(order, floorReady = true) {
+const made = (order, artifact) => list(order?.records)
+  .some((r) => r.artifact === artifact);
+const PICTURES = ['website-concept-pictures', 'website-visuals',
+  'website-design', 'website-motion'];
+
+/** The concept step once the council is recorded: waiting for the
+ * owner's go (our own site) or the director's approval (a client job),
+ * then the picture steps. `readDoc(file)`: a recorded document or null. */
+function afterCouncil(order, readDoc) {
+  const signed = list(order.signed);
+  if (!made(order, 'website-concept')) {
+    return { step: 'website-concept', command: 'node tools/visual-flow.mjs'
+      + ' make <order.json> website-concept --job-number <n>',
+    why: 'the council is recorded: the creative director\'s team drafts '
+      + 'the five landing concepts' };
+  }
+  if (!signed.includes('website-concept')) {
+    const rec = list(order.records).findLast((r) =>
+      r.artifact === 'website-concept');
+    const doc = rec?.files?.[0] ? readDoc?.(rec.files[0]) : null;
+    const wait = doc?.body?.conceptReview?.awaitingGo === true;
+    if (order.job === 'agency-only' && wait && !order.ownerGo) {
+      return { step: 'owner-go', command: 'node tools/visual-flow.mjs '
+        + 'show <order.json>, then go <order.json> --by <name>',
+      why: 'the five concepts wait for the owner\'s go (LEDGER 4ld); no '
+        + 'picture call before it' };
+    }
+    return { step: 'website-concept', why: 'the concept is recorded but '
+      + 'is not signed off: its loop is not finished' };
+  }
+  const step = PICTURES.find((s) => !signed.includes(s));
+  return { step: step ?? 'website-build', why: 'the concept stands' };
+}
+
+/** What the website job does next: the intake and the brand first (the
+ * logo job, a linked order, when there is no brand), then the floor
+ * guidelines and the council, then the concepts and the owner's go, then
+ * the picture steps. It reads what the order records. */
+export function nextStep(order, floorReady = true, readDoc) {
   const s = order?.brand;
   if (!s) return { step: 'intake', why: 'the brand source is not recorded' };
   if (s.kind === 'none' && !brandKept(order)) {
     return { step: 'logo-job', order: order.logoOrder?.id,
       why: 'no brand: the logo job is delivered and approved first' };
   }
+  if (made(order, 'council-record')) return afterCouncil(order, readDoc);
   if (!floorReady) {
     return { step: 'floor-guidelines', command: 'node '
       + 'tools/floor-guidelines.mjs', why: 'the makers work from the '

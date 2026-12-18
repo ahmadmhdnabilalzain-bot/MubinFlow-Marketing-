@@ -47,6 +47,10 @@
       "sound, web (4kc)"
     ],
     "reviewFile": "string: the media-review file of a judgement (4kc)",
+    "reviewFiles": [
+      "list of strings: every review file in order,",
+      "the last is reviewFile (am-17)"
+    ],
     "patches": "list: each patch round {round, what}, logged (4it)",
     "patchFlagged": "boolean: true once there are more than two patches (4it)",
     "ownerQuestions": "list of {text, kind} sent to the owner (4ik)",

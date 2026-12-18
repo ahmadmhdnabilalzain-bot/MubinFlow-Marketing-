@@ -123,6 +123,37 @@ export function marketingLogoKept(logo: string | undefined,
   return named.length > 0 && named.every((f) => have.includes(f));
 }
 
+/** Whether a ground colour is dark, by its luminance (0 to 1). */
+export function marketingGroundDark(hex: string): boolean {
+  const m = /^#?([0-9A-Fa-f]{6})$/.exec(hex.trim());
+  if (!m) return false;
+  const n = parseInt(m[1]!, 16);
+  const lin = (v: number) => (v /= 255) <= 0.03928 ? v / 12.92
+    : ((v + 0.055) / 1.055) ** 2.4;
+  const y = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255)
+    + 0.0722 * lin(n & 255);
+  return y < 0.18;
+}
+
+const FOR_DARK = /paper|light|white|revers/i;
+
+/** The kept logo file for a concept's ground: a dark ground takes a
+ * kept file meant for dark grounds (paper, light, white or reversed in
+ * its name), a light ground the others, the primary first. When the
+ * ground is not known, the model's file stays if it is kept, else the
+ * primary. */
+export function marketingLogoForGround(kept: MarketingBrandKept,
+  ground: string | undefined, model?: string): string {
+  const files = marketingLogoFiles(kept.files ?? kept.logo);
+  if (ground !== undefined && /^#?[0-9A-Fa-f]{6}$/.test(ground.trim())) {
+    const dark = marketingGroundDark(ground);
+    const fit = files.filter((f) => FOR_DARK.test(f) === dark);
+    if (fit.length > 0) return fit.includes(kept.logo) ? kept.logo : fit[0]!;
+    return kept.logo;
+  }
+  return marketingLogoKept(model, kept) ? model! : kept.logo;
+}
+
 /** Why a concept's palette does not keep the brand: each brand colour
  * is in it, and the logo is the recorded one. */
 export function marketingConceptBrandProblems(

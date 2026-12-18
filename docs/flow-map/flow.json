@@ -983,6 +983,8 @@
           "fn": "councilProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/make-concept-council.mjs",
+            "tools/lib/visual-flow-council.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -1107,6 +1109,7 @@
           "fn": "conceptProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -1120,6 +1123,7 @@
           "calledBy": [
             "tools/lib/concept-loop.mjs",
             "tools/lib/flow-graph-reqs.mjs",
+            "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -1131,6 +1135,7 @@
           "fn": "citeProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -1142,6 +1147,7 @@
           "fn": "conceptReviewProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -1153,6 +1159,8 @@
           "fn": "conceptFingerprint",
           "found": true,
           "calledBy": [
+            "tools/lib/concept-show.mjs",
+            "tools/lib/make-concept-run.mjs",
             "tools/lib/step-loop.mjs"
           ],
           "runners": [

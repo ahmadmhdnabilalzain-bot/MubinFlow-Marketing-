@@ -9,6 +9,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { countedGroupProblems } from './counted-group.mjs';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeSectorProblems } from './reference-index.mjs';
 import { fileURLToPath } from 'node:url';
@@ -110,6 +111,7 @@ export function signedIntakeProblems(s) {
   out.push(...intakeSectorProblems(s));
   if (set) out.push(...guardrailProblems(s, set));
   if (Object.keys(s.brief ?? {}).length === 0) out.push('the brief is empty');
+  out.push(...countedGroupProblems(s));
   if (s.scenario === 'upgrade' && !s.websiteStudy) {
     out.push('an upgrade needs the website study');
   }

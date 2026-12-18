@@ -1,1131 +1,1169 @@
 [
-  {
-    "id": "4lc",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "test: 4lc no brief makes a deliverable outside the coded flow",
-      "tools/ledger-map.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4ld",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/website-flow.test.mjs: 4ld the go is the owner's alone"
-    ]
-  },
-  {
-    "id": "4le",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "test: 4le no lifecycle or gate row scripts what an agent says",
-      "tools/flow-gates.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lf",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/runtime-models.test.mjs",
-      "test: 4lf agent files run Opus"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lh",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "packages/connect-meta/tests/phase.test.ts: spend waits for phase 4"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4li",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/usage.test.mjs",
-      "test: 4li a job capped at 3 USD refuses",
-      "tools/rules-u11.test.mjs",
-      "test: 4li no picture call without the owner go"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lj",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/concept-breadth.test.mjs: 4lj hero scene is not a design"
-    ]
-  },
-  {
-    "id": "4lk",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/concept-bench.test.mjs: 4lk benchmark holds owner five"
-    ]
-  },
-  {
-    "id": "4ll",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/website-flow.test.mjs: 4ll concept before direction"
-    ]
-  },
-  {
-    "id": "4lm",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/order-wiring.test.mjs",
-      "test: 4lm the whole order is walked"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4ln",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/flow-rows.test.mjs",
-      "test: 4ln pack-reach run is filed",
-      "lab/w-rules-u11/pack-reach.txt"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lp",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/website-guide-roles.test.mjs: 4lp council seats"
-    ]
-  },
-  {
-    "id": "4lq",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "test: 4lq the intake code holds no scripted question list",
-      "packages/runner/tests/intake-agents.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lr",
-    "class": "rule",
-    "grade": "text only",
-    "evidence": [],
-    "fix": "lead conduct: no owned file can log a branch delete"
-  },
-  {
-    "id": "4ls",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/intake-chat.test.ts",
-      "test: two scenarios, two sets of questions"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lu",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/brand-source.test.mjs",
-      "test: 4lu only the intake writes the brand",
-      "packages/engine/tests/marketing/gates-brand-source.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lv",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/flow-map.test.mjs",
-      "test: 4lv every probe names a file"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lw",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "test: 4lw no per-website budget field exists"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lx",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/flow-map.test.mjs",
-      "test: 4lx every split shows both branches"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4ly",
-    "class": "superseded",
-    "grade": "n/a",
-    "evidence": [
-      "tools/runtime-models.test.mjs: no role runs a Gemini model (4na, 4nb)"
-    ],
-    "fix": "None; 4nb supersedes the Gemini seat",
-    "why": "Replaced by 4nb: the director runs Opus",
-    "supersededBy": "4nb"
-  },
-  {
-    "id": "4lz",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/intake-chat.test.ts",
-      "test: the site comes first (LEDGER 4lz)"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4lz-a",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/intake-chat.test.ts",
-      "test: an upgrade asks for the original logo file"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4ma",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "packages/queue/tests/batch.test.ts: the batch path",
-      "packages/runner/tests/batchable.test.ts: a step may be batched",
-      "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mb",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/domain-connect/tests/site-rule.test.ts",
-      "test: the connection route for each registrar"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mc",
-    "class": "superseded",
-    "grade": "n/a",
-    "evidence": [],
-    "supersededBy": "4md",
-    "why": "One-off USD 2 raise; 4md lifted the caps"
-  },
-  {
-    "id": "4md",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/usage.test.mjs",
-      "test: 4md paid call on file before sent",
-      "tools/rules-u11.test.mjs",
-      "test: 4md no tool sends a paid call except through the gateway"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mf",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "test: 4mf invoices and checkout carry the one legal name"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mh",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/floor-added.test.mjs",
-      "test: 4mh three measured kept sites per missing sector"
-    ],
-    "fix": "the paid floor gate has not run on the added sites"
-  },
-  {
-    "id": "4mi",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/floor-added.test.mjs",
-      "test: 4mi studies, guidelines and the gate use all ten points"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mm",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/rules-u11.test.mjs",
-      "tools/usage-command.test.mjs: pending line before the command (4mm)",
-      "tools/usage-command.test.mjs: stopped run leaves pending line (4mm)"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mr",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/council-gate.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4ms",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/council-gate.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mt",
-    "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by w-no-reskin"
-  },
-  {
-    "id": "4mu",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
-      "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
-      "packages/runner/tests/council-seat-session.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4mv",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: a business budget the lead manages, not a code rule (4mv)"
-  },
-  {
-    "id": "4mw",
-    "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by the floor-gate unit"
-  },
-  {
-    "id": "4mx",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/ledger-map.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4my",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: what the company is; seller naming is rule 4mf"
-  },
-  {
-    "id": "4mz",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: a spending approval for Claude seats, not a code rule"
-  },
-  {
-    "id": "4na",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/claude-only.test.mjs",
-      "tools/lib/claude-only.mjs",
-      "tools/gemini-role.test.mjs",
-      "tools/lib/gemini-role.mjs",
-      "tools/no-gemini-arabic.test.mjs",
-      "tools/lib/no-gemini-arabic.mjs",
-      "tools/runtime-models.test.mjs",
-      "org/runtime.json",
-      "packages/runner/tests/council-members.test.ts",
-      "lab/w-claude-only/README.md"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nb",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/claude-only.test.mjs",
-      "tools/lib/claude-only.mjs",
-      "tools/gemini-role.test.mjs",
-      "tools/lib/gemini-role.mjs",
-      "tools/no-gemini-arabic.test.mjs",
-      "tools/lib/no-gemini-arabic.mjs",
-      "tools/runtime-models.test.mjs",
-      "org/runtime.json",
-      "packages/runner/tests/council-members.test.ts",
-      "lab/w-claude-only/README.md"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nc",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/claude-only.test.mjs",
-      "tools/lib/claude-only.mjs",
-      "org/runtime.json"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nd",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/claude-uncapped.test.mjs",
-      "packages/runner/tests/claude-uncapped.test.ts",
-      "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
-    ]
-  },
-  {
-    "id": "4ne",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/domain-connect/tests/guide-private.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nf",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/domain-connect/tests/guide-plain.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4ng",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/contract/tests/marketing-floor.test.ts",
-      "packages/site-shaders/tests/effects.test.ts",
-      "packages/site-shaders/tests/measures.test.ts",
-      "packages/marketing/tests/marketing/services/effects-beat.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nh",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/services/effects-beat.test.ts",
-      "packages/marketing/tests/marketing/services/floor-pair.test.ts",
-      "tools/effects-beat.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4ni",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/no-aceternity.test.mjs",
-      "packages/marketing/tests/marketing/services/effects-beat.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nj",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/seo-rivals.test.mjs: rivals, matrix, 30-day table",
-      "tools/lib/seo-rivals.mjs",
-      "org/seo-rivals.json",
-      "org/seo-matrix.json"
-    ],
-    "fix": "close the open gaps in org/seo-matrix.json"
-  },
-  {
-    "id": "4nk",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/brand-rivals.test.mjs",
-      "test: 4nk a row a rival holds with no holder of ours fails"
-    ],
-    "fix": "open gaps in org/brand-matrix.json: editor, mock-ups, wallet"
-  },
-  {
-    "id": "4nl",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/horizonx-matrix.test.mjs",
-      "tools/lib/horizonx-matrix.mjs",
-      "org/horizonx-matrix.json"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nm",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/social-rivals.test.mjs",
-      "test: 4nm: the live files hold",
-      "test: 4nm: a row a rival holds with no holder and no gap fails",
-      "test: 4nm: a measured table older than 30 days fails",
-      "packages/social-templates/tests/render.test.ts",
-      "test: 4nm: every family and role renders at its size in en and ar"
-    ],
-    "fix": "seven rows stay open in org/social-matrix.json: six for the owner"
-  },
-  {
-    "id": "4nn",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/master-plan-map.test.mjs",
-      "test: 4nn the real map covers the real plan"
-    ],
-    "fix": "the map is held; the build is the backlog in master-plan-gap.md"
-  },
-  {
-    "id": "4np",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/domain-connect/tests/assisted-login.test.ts",
-      "packages/domain-connect/tests/assisted-run.test.ts",
-      "packages/domain-connect/tests/assisted-path.test.ts",
-      "packages/domain-connect/tests/assisted-mock.test.ts",
-      "apps/web/tests/help-assisted.test.ts",
-      "lab/claude/w-assisted-connect/live-run.md"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nr",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/no-monthly.test.mjs",
-      "tools/period-model.test.mjs",
-      "packages/contract/tests/marketing-period-model.test.ts",
-      "packages/signup/tests/order-id.test.ts",
-      "packages/engine/tests/marketing/pay-order.test.ts",
-      "lab/w-pay-hold-monthly/part2-run.txt",
-      "lab/claude/w-period-model/live-run.md"
-    ],
-    "fix": "Pack text outside the sales and costing packs still says month"
-  },
-  {
-    "id": "4ns",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/visual-evidence.test.mjs",
-      "test: 4ns a notSeen rival can never be scored as beaten",
-      "test: 4ns a looks row cannot be held without a side-by-side",
-      "test: 4ns a rival without an entry fails",
-      "packages/web-capture/tests/fixes.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nt",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "org/reference-floor.json",
-      "packages/contract/src/marketing-floor-all.ts",
-      "packages/contract/tests/marketing-floor-all.test.ts",
-      "packages/marketing/src/marketing/services/floor-gate.ts",
-      "packages/marketing/src/marketing/services/floor-all-judge.ts",
-      "packages/marketing/tests/marketing/floor-all-gate.test.ts",
-      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
-      "tools/visual-floor.test.mjs",
-      "tools/owner-show.mjs",
-      "tools/floor-all.mjs",
-      "packages/social-templates/tests/pages.test.ts",
-      "packages/social-templates/tests/render.test.ts",
-      "packages/piece-make/tests/social.test.ts",
-      "tools/floor-social.test.mjs",
-      "test: 4nt: families do not look like recolours of each other",
-      "test: 4nt: ours passes the social floor only at or above the best rival"
-    ],
-    "fix": "Senior-bar packs (w-senior-bar) are built by that unit."
-  },
-  {
-    "id": "4nu",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "org/reference-floor.json",
-      "packages/contract/src/marketing-floor-aspects.ts",
-      "packages/contract/tests/marketing-floor-all.test.ts",
-      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
-      "tools/visual-floor.test.mjs",
-      "tools/visual-evidence.test.mjs",
-      "tools/category-certificate.test.mjs",
-      "test: 4nu a missing aspect fails, for each of the fifteen",
-      "test: 4nu a category with every aspect and proof is closed",
-      "packages/marketing/tests/marketing/floor-live.test.ts",
-      "tools/live-gather.test.mjs",
-      "test: 4nu a figure worse than the best reference holds speed below",
-      "test: 4nu a dead stop, an overflow or a gap fails motion and phone",
-      "test: 4nu a pass that skipped one of the four live aspects is refused"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nv",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/visual-evidence.test.mjs",
-      "test: 4nv a page kind in the map must be captured or excused",
-      "tools/visual-recapture.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4nw",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: a one-off approval to delete one branch; rule is 4mg"
-  },
-  {
-    "id": "4nx",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/references.test.mjs",
-      "tools/rival-pictures.test.mjs",
-      "tools/media-proofs.test.mjs"
-    ]
-  },
-  {
-    "id": "4ny",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/reference-consumers.test.mjs",
-      "tools/ensure-references.test.mjs",
-      "tools/references.test.mjs",
-      "packages/marketing/tests/marketing/references.test.ts"
-    ]
-  },
-  {
-    "id": "4nz",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/lessons-export.test.mjs",
-      "tools/option-keep.test.mjs",
-      "packages/marketing/tests/marketing/services/shown-options.test.ts"
-    ]
-  },
-  {
-    "id": "4oa",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/ledger-map.test.mjs"
-    ]
-  },
-  {
-    "id": "4ob",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: a one-off spend approval, not a code rule (4ob)"
-  },
-  {
-    "id": "4oc",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: a one-off spend approval, not a code rule (4oc)"
-  },
-  {
-    "id": "4od",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/refused.test.mjs"
-    ]
-  },
-  {
-    "id": "4oe",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: a credit top-up, not a code rule (4oe)"
-  },
-  {
-    "id": "4of",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: restates 4nd for judging; enforced under 4nd (4of)"
-  },
-  {
-    "id": "4og",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/picture-fit.test.mjs",
-      "tools/ledger-map.test.mjs"
-    ]
-  },
-  {
-    "id": "4oh",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/contract/tests/marketing-cd.test.ts",
-      "packages/contract/tests/marketing-floor-all.test.ts",
-      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
-      "tools/cd-judge.test.mjs",
-      "tools/visual-floor.test.mjs",
-      "tools/reference-consumers.test.mjs"
-    ]
-  },
-  {
-    "id": "4oi",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/marketing/tests/marketing/judge-loop.test.ts",
-      "packages/marketing/tests/marketing/services/judge-flow.test.ts",
-      "packages/marketing/tests/marketing/standards.test.ts",
-      "packages/runner/tests/standards.test.ts",
-      "packages/piece-make/tests/judge-fixes.test.ts"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4oj",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: hold all paid judging until lifted (4oj)"
-  },
-  {
-    "id": "4ok",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/judging-hold.test.mjs",
-      "tools/judge-standards.test.mjs"
-    ],
-    "why": "owner: no judging until the wiring and briefing are done (4ok)"
-  },
-  {
-    "id": "4ol",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/contract/tests/marketing-knowledge.test.ts",
-      "packages/marketing/tests/marketing/services/brief-line.test.ts",
-      "tools/judge-standards.test.mjs"
-    ],
-    "fix": "None needed"
-  },
-  {
-    "id": "4om",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: units skip judging, finish, merge (4om)"
-  },
-  {
-    "id": "4on",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "packages/runner/tests/pack-scope.test.ts",
-      "tools/pack-services.test.mjs"
-    ],
-    "why": "owner: packs follow the job's services (4on)"
-  },
-  {
-    "id": "4oo",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: fix what was reported, then prove it (4oo)"
-  },
-  {
-    "id": "4op",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/verdict-void.test.mjs",
-      "tools/horizonx-catalogue.test.mjs: 4op ours on an old verdict",
-      "packages/social-templates/tests/held.test.ts"
-    ]
-  },
-  {
-    "id": "4oq",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/order-sector.test.mjs",
-      "tools/reference-index.test.mjs",
-      "tools/visual-floor.test.mjs"
-    ],
-    "why": "owner: references labelled by sector (4oq)"
-  },
-  {
-    "id": "4or",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/motion-notes.test.mjs",
-      "test: 4or a judge input with a film carries notes, no frames",
-      "test: 4or a video with no note is a gap, not frames",
-      "test: 4or the stored figures are ffprobe's, never the model's"
-    ],
-    "why": "owner: Gemini Flash describes videos for Opus (4or)"
-  },
-  {
-    "id": "4os",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/motion-notes.test.mjs",
-      "test: 4os a note below the floor is refused",
-      "test: 4os a 2-second-plus gap in the timeline is refused",
-      "test: 4os an empty section is refused, whichever it is"
-    ],
-    "why": "owner: motion notes have a minimum length (4os)"
-  },
-  {
-    "id": "4ot",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: 4or covers every video in every service (4ot)"
-  },
-  {
-    "id": "4ou",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/motion-notes.test.mjs",
-      "test: 4ou a missing section is refused, whichever it is",
-      "test: 4ou none needs code to confirm it"
-    ],
-    "why": "owner: a full breakdown of every video (4ou)"
-  },
-  {
-    "id": "4ov",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/video-floor.test.mjs",
-      "test: 4ov, 4ow with no note a film is not seen and blocks a pass",
-      "test: 4ov, 4ow a note below the floor is not evidence",
-      "apps/web/tests/visual-evidence.test.ts"
-    ],
-    "why": "owner: the Astra film is a video quality reference (4ov)"
-  },
-  {
-    "id": "4ow",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: the Solace film is a second video reference (4ow)"
-  },
-  {
-    "id": "4ox",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/video-paths.test.mjs",
-      "tools/motion-notes.test.mjs",
-      "packages/viewer-av/tests/notes.test.ts"
-    ],
-    "why": "owner: no video frames sent to Claude (4ox)"
-  },
-  {
-    "id": "4oy",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/motion-notes.test.mjs",
-      "test: 4oy sheet A needs each of its parts, hex colours included",
-      "test: 4oy the music bed must say measured or estimated",
-      "test: 4oy the template is one file, read by the prompt and judge text"
-    ],
-    "why": "owner: motion notes and video briefs use the 7-part sheet"
-  },
-  {
-    "id": "4oz",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/motion-notes.test.mjs",
-      "test: 4oz a note names its archetype, and each stretch is covered",
-      "test: 4oz sheet B needs each of its parts, and none seen is ok",
-      "test: 4oz a mixed film gets both sheets, split by time range"
-    ],
-    "why": "owner: a live-action sheet beside the motion one (4oz)"
-  },
-  {
-    "id": "4pa",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "org/gen-models.json",
-      "tools/gen-models.test.mjs",
-      "packages/media-gen/tests/gen-models.test.ts",
-      "packages/media-gen/tests/video-routing.test.ts",
-      "packages/spec-cost/tests/spec-cost.test.ts"
-    ],
-    "fix": "Proved: allow-list at every picking site; routing rule 5"
-  },
-  {
-    "id": "4pb",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: code tools for UI motion; models for live action"
-  },
-  {
-    "id": "4pc",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "org/gen-models.json",
-      "tools/gen-models.test.mjs",
-      "packages/media-gen/tests/gen-models.test.ts",
-      "packages/media-gen/tests/first-shot.test.ts"
-    ],
-    "fix": "Proved: other models removed; the scan fails on a removed id"
-  },
-  {
-    "id": "4pd",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "org/gen-models.json",
-      "tools/gen-models.test.mjs",
-      "packages/media-gen/tests/fal.test.ts",
-      "packages/media-gen/tests/fal-types.test.ts",
-      "packages/media-gen/tests/fal-upload.test.ts"
-    ],
-    "fix": "Proved: fal chosen by schema; every field typed; uploads listed"
-  },
-  {
-    "id": "4pe",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: no test clip; paid generation waits for a job"
-  },
-  {
-    "id": "4pf",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/sector-notes.test.mjs",
-      "test: 4pf the sector's films with no note are described once each",
-      "test: 4pf a run over the whole clone, or a folder, is refused",
-      "test: 4pf a reference outside the order's sector is refused"
-    ],
-    "why": "owner: reference films described per order sector, not in bulk"
-  },
-  {
-    "id": "4pg",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/reference-index.test.mjs",
-      "tools/judge-standards.test.mjs",
-      "tools/order-sector.test.mjs"
-    ],
-    "why": "owner: no general sector; every reference in a named sector"
-  },
-  {
-    "id": "4ph",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/order-sector.test.mjs",
-      "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts",
-      "packages/contract/tests/marketing-art-client-brief.test.ts"
-    ],
-    "why": "owner: intake asks the sector first; order requires it"
-  },
-  {
-    "id": "4pi",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/order-sector.test.mjs",
-      "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts"
-    ],
-    "why": "owner: open sector question; new sector added, never refused"
-  },
-  {
-    "id": "4pj",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/intake-stages.test.mjs",
-      "packages/marketing/tests/marketing/services/intake-stages.test.ts",
-      "test: intake-fields-parity: set and contract agree (marketing)",
-      "packages/runner/tests/intake-stages.test.ts"
-    ]
-  },
-  {
-    "id": "4pk",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/note-overlap.test.mjs",
-      "test: 4pk a spec written from scratch passes against every note",
-      "test: 4pk a lightly edited copy of a note timeline is refused",
-      "packages/media-gen/tests/copy-guard.test.ts"
-    ],
-    "why": "owner: video notes guide thinking; specs never copy them"
-  },
-  {
-    "id": "4pl",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: lead answers mubinflow.ae intake as the client"
-  },
-  {
-    "id": "4pm",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: mubinflow.ae run uncapped; no walkthrough films"
-  },
-  {
-    "id": "4pn",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/judging-hold.test.mjs"
-    ],
-    "why": "only an owner-lifted order in allow passes the hold"
-  },
-  {
-    "id": "4po",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "owner: package prices reviewed later; none changed"
-  },
-  {
-    "id": "4pq",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/judging-hold.test.mjs"
-    ],
-    "why": "only mubinflow-ae-site is in allow; other orders refused"
-  },
-  {
-    "id": "4pr",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": "jobs/mubinflow-ae-site",
-    "why": "An order answer, carried by the order's own intake record."
-  },
-  {
-    "id": "4ps",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": "jobs/mubinflow-ae-site",
-    "why": "An order answer, carried by the order's own signed intake."
-  },
-  {
-    "id": "4pt",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/mistakes-of-agents.test.mjs",
-      "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts",
-      "tools/visual-flow-make-facts.test.mjs"
-    ],
-    "why": "Each entry needs a fix and a test; checks tested."
-  },
-  {
-    "id": "4pu",
-    "class": "rule",
-    "grade": "partial",
-    "evidence": [
-      "tools/visual-flow-make.test.mjs",
-      "packages/contract/tests/marketing-product-client.test.ts",
-      "packages/arabic-gate/tests/brand-kept.test.ts"
-    ],
-    "why": "make and the profile keep a Latin brand; live gate copy check owed"
-  },
-  {
-    "id": "4pv",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "an owner answer for one order: the brief is confirmed"
-  },
-  {
-    "id": "4pw",
-    "class": "fact",
-    "grade": "n/a",
-    "evidence": [],
-    "why": "an owner go-ahead for one order, up to the concept pick"
-  }
+ {
+  "id": "4lc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "test: 4lc no brief makes a deliverable outside the coded flow",
+   "tools/ledger-map.test.mjs"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ld",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-flow.test.mjs: 4ld the go is the owner's alone"
+  ]
+ },
+ {
+  "id": "4le",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "test: 4le no lifecycle or gate row scripts what an agent says",
+   "tools/flow-gates.test.mjs"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/runtime-models.test.mjs",
+   "test: 4lf agent files run Opus"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "packages/connect-meta/tests/phase.test.ts: spend waits for phase 4"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4li",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/usage.test.mjs",
+   "test: 4li a job capped at 3 USD refuses",
+   "tools/rules-u11.test.mjs",
+   "test: 4li no picture call without the owner go"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-breadth.test.mjs: 4lj hero scene is not a design"
+  ]
+ },
+ {
+  "id": "4lk",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-bench.test.mjs: 4lk benchmark holds owner five"
+  ]
+ },
+ {
+  "id": "4ll",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-flow.test.mjs: 4ll concept before direction"
+  ]
+ },
+ {
+  "id": "4lm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-wiring.test.mjs",
+   "test: 4lm the whole order is walked"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ln",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/flow-rows.test.mjs",
+   "test: 4ln pack-reach run is filed",
+   "lab/w-rules-u11/pack-reach.txt"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-guide-roles.test.mjs: 4lp council seats"
+  ]
+ },
+ {
+  "id": "4lq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "test: 4lq the intake code holds no scripted question list",
+   "packages/runner/tests/intake-agents.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lr",
+  "class": "rule",
+  "grade": "text only",
+  "evidence": [],
+  "fix": "lead conduct: no owned file can log a branch delete"
+ },
+ {
+  "id": "4ls",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/intake-chat.test.ts",
+   "test: two scenarios, two sets of questions"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/brand-source.test.mjs",
+   "test: 4lu only the intake writes the brand",
+   "packages/engine/tests/marketing/gates-brand-source.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/flow-map.test.mjs",
+   "test: 4lv every probe names a file"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lw",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "test: 4lw no per-website budget field exists"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/flow-map.test.mjs",
+   "test: 4lx every split shows both branches"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ly",
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [
+   "tools/runtime-models.test.mjs: no role runs a Gemini model (4na, 4nb)"
+  ],
+  "fix": "None; 4nb supersedes the Gemini seat",
+  "why": "Replaced by 4nb: the director runs Opus",
+  "supersededBy": "4nb"
+ },
+ {
+  "id": "4lz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/intake-chat.test.ts",
+   "test: the site comes first (LEDGER 4lz)"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4lz-a",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/intake-chat.test.ts",
+   "test: an upgrade asks for the original logo file"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ma",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "packages/queue/tests/batch.test.ts: the batch path",
+   "packages/runner/tests/batchable.test.ts: a step may be batched",
+   "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/domain-connect/tests/site-rule.test.ts",
+   "test: the connection route for each registrar"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mc",
+  "class": "superseded",
+  "grade": "n/a",
+  "evidence": [],
+  "supersededBy": "4md",
+  "why": "One-off USD 2 raise; 4md lifted the caps"
+ },
+ {
+  "id": "4md",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/usage.test.mjs",
+   "test: 4md paid call on file before sent",
+   "tools/rules-u11.test.mjs",
+   "test: 4md no tool sends a paid call except through the gateway"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "test: 4mf invoices and checkout carry the one legal name"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/floor-added.test.mjs",
+   "test: 4mh three measured kept sites per missing sector"
+  ],
+  "fix": "the paid floor gate has not run on the added sites"
+ },
+ {
+  "id": "4mi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/floor-added.test.mjs",
+   "test: 4mi studies, guidelines and the gate use all ten points"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mm",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u11.test.mjs",
+   "tools/usage-command.test.mjs: pending line before the command (4mm)",
+   "tools/usage-command.test.mjs: stopped run leaves pending line (4mm)"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mr",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/council-gate.test.mjs"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ms",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/council-gate.test.mjs"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "being built by w-no-reskin"
+ },
+ {
+  "id": "4mu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
+   "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
+   "packages/runner/tests/council-seat-session.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4mv",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: a business budget the lead manages, not a code rule (4mv)"
+ },
+ {
+  "id": "4mw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "being built by the floor-gate unit"
+ },
+ {
+  "id": "4mx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4my",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: what the company is; seller naming is rule 4mf"
+ },
+ {
+  "id": "4mz",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: a spending approval for Claude seats, not a code rule"
+ },
+ {
+  "id": "4na",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/claude-only.test.mjs",
+   "tools/lib/claude-only.mjs",
+   "tools/gemini-role.test.mjs",
+   "tools/lib/gemini-role.mjs",
+   "tools/no-gemini-arabic.test.mjs",
+   "tools/lib/no-gemini-arabic.mjs",
+   "tools/runtime-models.test.mjs",
+   "org/runtime.json",
+   "packages/runner/tests/council-members.test.ts",
+   "lab/w-claude-only/README.md"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/claude-only.test.mjs",
+   "tools/lib/claude-only.mjs",
+   "tools/gemini-role.test.mjs",
+   "tools/lib/gemini-role.mjs",
+   "tools/no-gemini-arabic.test.mjs",
+   "tools/lib/no-gemini-arabic.mjs",
+   "tools/runtime-models.test.mjs",
+   "org/runtime.json",
+   "packages/runner/tests/council-members.test.ts",
+   "lab/w-claude-only/README.md"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/claude-only.test.mjs",
+   "tools/lib/claude-only.mjs",
+   "org/runtime.json"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/claude-uncapped.test.mjs",
+   "packages/runner/tests/claude-uncapped.test.ts",
+   "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+  ]
+ },
+ {
+  "id": "4ne",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/domain-connect/tests/guide-private.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/domain-connect/tests/guide-plain.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ng",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/contract/tests/marketing-floor.test.ts",
+   "packages/site-shaders/tests/effects.test.ts",
+   "packages/site-shaders/tests/measures.test.ts",
+   "packages/marketing/tests/marketing/services/effects-beat.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/services/effects-beat.test.ts",
+   "packages/marketing/tests/marketing/services/floor-pair.test.ts",
+   "tools/effects-beat.test.mjs"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4ni",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/no-aceternity.test.mjs",
+   "packages/marketing/tests/marketing/services/effects-beat.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/seo-rivals.test.mjs: rivals, matrix, 30-day table",
+   "tools/lib/seo-rivals.mjs",
+   "org/seo-rivals.json",
+   "org/seo-matrix.json"
+  ],
+  "fix": "close the open gaps in org/seo-matrix.json"
+ },
+ {
+  "id": "4nk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/brand-rivals.test.mjs",
+   "test: 4nk a row a rival holds with no holder of ours fails"
+  ],
+  "fix": "open gaps in org/brand-matrix.json: editor, mock-ups, wallet"
+ },
+ {
+  "id": "4nl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/horizonx-matrix.test.mjs",
+   "tools/lib/horizonx-matrix.mjs",
+   "org/horizonx-matrix.json"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/social-rivals.test.mjs",
+   "test: 4nm: the live files hold",
+   "test: 4nm: a row a rival holds with no holder and no gap fails",
+   "test: 4nm: a measured table older than 30 days fails",
+   "packages/social-templates/tests/render.test.ts",
+   "test: 4nm: every family and role renders at its size in en and ar"
+  ],
+  "fix": "seven rows stay open in org/social-matrix.json: six for the owner"
+ },
+ {
+  "id": "4nn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/master-plan-map.test.mjs",
+   "test: 4nn the real map covers the real plan"
+  ],
+  "fix": "the map is held; the build is the backlog in master-plan-gap.md"
+ },
+ {
+  "id": "4np",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/domain-connect/tests/assisted-login.test.ts",
+   "packages/domain-connect/tests/assisted-run.test.ts",
+   "packages/domain-connect/tests/assisted-path.test.ts",
+   "packages/domain-connect/tests/assisted-mock.test.ts",
+   "apps/web/tests/help-assisted.test.ts",
+   "lab/claude/w-assisted-connect/live-run.md"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/no-monthly.test.mjs",
+   "tools/period-model.test.mjs",
+   "packages/contract/tests/marketing-period-model.test.ts",
+   "packages/signup/tests/order-id.test.ts",
+   "packages/engine/tests/marketing/pay-order.test.ts",
+   "lab/w-pay-hold-monthly/part2-run.txt",
+   "lab/claude/w-period-model/live-run.md"
+  ],
+  "fix": "Pack text outside the sales and costing packs still says month"
+ },
+ {
+  "id": "4ns",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/visual-evidence.test.mjs",
+   "test: 4ns a notSeen rival can never be scored as beaten",
+   "test: 4ns a looks row cannot be held without a side-by-side",
+   "test: 4ns a rival without an entry fails",
+   "packages/web-capture/tests/fixes.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/reference-floor.json",
+   "packages/contract/src/marketing-floor-all.ts",
+   "packages/contract/tests/marketing-floor-all.test.ts",
+   "packages/marketing/src/marketing/services/floor-gate.ts",
+   "packages/marketing/src/marketing/services/floor-all-judge.ts",
+   "packages/marketing/tests/marketing/floor-all-gate.test.ts",
+   "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+   "tools/visual-floor.test.mjs",
+   "tools/owner-show.mjs",
+   "tools/floor-all.mjs",
+   "packages/social-templates/tests/pages.test.ts",
+   "packages/social-templates/tests/render.test.ts",
+   "packages/piece-make/tests/social.test.ts",
+   "tools/floor-social.test.mjs",
+   "test: 4nt: families do not look like recolours of each other",
+   "test: 4nt: ours passes the social floor only at or above the best rival"
+  ],
+  "fix": "Senior-bar packs (w-senior-bar) are built by that unit."
+ },
+ {
+  "id": "4nu",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/reference-floor.json",
+   "packages/contract/src/marketing-floor-aspects.ts",
+   "packages/contract/tests/marketing-floor-all.test.ts",
+   "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+   "tools/visual-floor.test.mjs",
+   "tools/visual-evidence.test.mjs",
+   "tools/category-certificate.test.mjs",
+   "test: 4nu a missing aspect fails, for each of the fifteen",
+   "test: 4nu a category with every aspect and proof is closed",
+   "packages/marketing/tests/marketing/floor-live.test.ts",
+   "tools/live-gather.test.mjs",
+   "test: 4nu a figure worse than the best reference holds speed below",
+   "test: 4nu a dead stop, an overflow or a gap fails motion and phone",
+   "test: 4nu a pass that skipped one of the four live aspects is refused"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/visual-evidence.test.mjs",
+   "test: 4nv a page kind in the map must be captured or excused",
+   "tools/visual-recapture.test.mjs"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4nw",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: a one-off approval to delete one branch; rule is 4mg"
+ },
+ {
+  "id": "4nx",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/references.test.mjs",
+   "tools/rival-pictures.test.mjs",
+   "tools/media-proofs.test.mjs"
+  ]
+ },
+ {
+  "id": "4ny",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/reference-consumers.test.mjs",
+   "tools/ensure-references.test.mjs",
+   "tools/references.test.mjs",
+   "packages/marketing/tests/marketing/references.test.ts"
+  ]
+ },
+ {
+  "id": "4nz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lessons-export.test.mjs",
+   "tools/option-keep.test.mjs",
+   "packages/marketing/tests/marketing/services/shown-options.test.ts"
+  ]
+ },
+ {
+  "id": "4oa",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ]
+ },
+ {
+  "id": "4ob",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: a one-off spend approval, not a code rule (4ob)"
+ },
+ {
+  "id": "4oc",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: a one-off spend approval, not a code rule (4oc)"
+ },
+ {
+  "id": "4od",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/refused.test.mjs"
+  ]
+ },
+ {
+  "id": "4oe",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: a credit top-up, not a code rule (4oe)"
+ },
+ {
+  "id": "4of",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: restates 4nd for judging; enforced under 4nd (4of)"
+ },
+ {
+  "id": "4og",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/picture-fit.test.mjs",
+   "tools/ledger-map.test.mjs"
+  ]
+ },
+ {
+  "id": "4oh",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/contract/tests/marketing-cd.test.ts",
+   "packages/contract/tests/marketing-floor-all.test.ts",
+   "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+   "tools/cd-judge.test.mjs",
+   "tools/visual-floor.test.mjs",
+   "tools/reference-consumers.test.mjs"
+  ]
+ },
+ {
+  "id": "4oi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/judge-loop.test.ts",
+   "packages/marketing/tests/marketing/services/judge-flow.test.ts",
+   "packages/marketing/tests/marketing/standards.test.ts",
+   "packages/runner/tests/standards.test.ts",
+   "packages/piece-make/tests/judge-fixes.test.ts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4oj",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: hold all paid judging until lifted (4oj)"
+ },
+ {
+  "id": "4ok",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs",
+   "tools/judge-standards.test.mjs"
+  ],
+  "why": "owner: no judging until the wiring and briefing are done (4ok)"
+ },
+ {
+  "id": "4ol",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/contract/tests/marketing-knowledge.test.ts",
+   "packages/marketing/tests/marketing/services/brief-line.test.ts",
+   "tools/judge-standards.test.mjs"
+  ],
+  "fix": "None needed",
+  "why": "packs shared; per-order brief and study not yet (4px)"
+ },
+ {
+  "id": "4om",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: units skip judging, finish, merge (4om)"
+ },
+ {
+  "id": "4on",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/runner/tests/pack-scope.test.ts",
+   "tools/pack-services.test.mjs"
+  ],
+  "why": "owner: packs follow the job's services (4on)"
+ },
+ {
+  "id": "4oo",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: fix what was reported, then prove it (4oo)"
+ },
+ {
+  "id": "4op",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/verdict-void.test.mjs",
+   "tools/horizonx-catalogue.test.mjs: 4op ours on an old verdict",
+   "packages/social-templates/tests/held.test.ts"
+  ]
+ },
+ {
+  "id": "4oq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-sector.test.mjs",
+   "tools/reference-index.test.mjs",
+   "tools/visual-floor.test.mjs"
+  ],
+  "why": "owner: references labelled by sector (4oq)"
+ },
+ {
+  "id": "4or",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/motion-notes.test.mjs",
+   "test: 4or a judge input with a film carries notes, no frames",
+   "test: 4or a video with no note is a gap, not frames",
+   "test: 4or the stored figures are ffprobe's, never the model's"
+  ],
+  "why": "owner: Gemini Flash describes videos for Opus (4or)"
+ },
+ {
+  "id": "4os",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/motion-notes.test.mjs",
+   "test: 4os a note below the floor is refused",
+   "test: 4os a 2-second-plus gap in the timeline is refused",
+   "test: 4os an empty section is refused, whichever it is"
+  ],
+  "why": "owner: motion notes have a minimum length (4os)"
+ },
+ {
+  "id": "4ot",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: 4or covers every video in every service (4ot)"
+ },
+ {
+  "id": "4ou",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/motion-notes.test.mjs",
+   "test: 4ou a missing section is refused, whichever it is",
+   "test: 4ou none needs code to confirm it"
+  ],
+  "why": "owner: a full breakdown of every video (4ou)"
+ },
+ {
+  "id": "4ov",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/video-floor.test.mjs",
+   "test: 4ov, 4ow with no note a film is not seen and blocks a pass",
+   "test: 4ov, 4ow a note below the floor is not evidence",
+   "apps/web/tests/visual-evidence.test.ts"
+  ],
+  "why": "owner: the Astra film is a video quality reference (4ov)"
+ },
+ {
+  "id": "4ow",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: the Solace film is a second video reference (4ow)"
+ },
+ {
+  "id": "4ox",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/video-paths.test.mjs",
+   "tools/motion-notes.test.mjs",
+   "packages/viewer-av/tests/notes.test.ts"
+  ],
+  "why": "owner: no video frames sent to Claude (4ox)"
+ },
+ {
+  "id": "4oy",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/motion-notes.test.mjs",
+   "test: 4oy sheet A needs each of its parts, hex colours included",
+   "test: 4oy the music bed must say measured or estimated",
+   "test: 4oy the template is one file, read by the prompt and judge text"
+  ],
+  "why": "owner: motion notes and video briefs use the 7-part sheet"
+ },
+ {
+  "id": "4oz",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/motion-notes.test.mjs",
+   "test: 4oz a note names its archetype, and each stretch is covered",
+   "test: 4oz sheet B needs each of its parts, and none seen is ok",
+   "test: 4oz a mixed film gets both sheets, split by time range"
+  ],
+  "why": "owner: a live-action sheet beside the motion one (4oz)"
+ },
+ {
+  "id": "4pa",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/gen-models.json",
+   "tools/gen-models.test.mjs",
+   "packages/media-gen/tests/gen-models.test.ts",
+   "packages/media-gen/tests/video-routing.test.ts",
+   "packages/spec-cost/tests/spec-cost.test.ts"
+  ],
+  "fix": "Proved: allow-list at every picking site; routing rule 5"
+ },
+ {
+  "id": "4pb",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: code tools for UI motion; models for live action"
+ },
+ {
+  "id": "4pc",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/gen-models.json",
+   "tools/gen-models.test.mjs",
+   "packages/media-gen/tests/gen-models.test.ts",
+   "packages/media-gen/tests/first-shot.test.ts"
+  ],
+  "fix": "Proved: other models removed; the scan fails on a removed id"
+ },
+ {
+  "id": "4pd",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/gen-models.json",
+   "tools/gen-models.test.mjs",
+   "packages/media-gen/tests/fal.test.ts",
+   "packages/media-gen/tests/fal-types.test.ts",
+   "packages/media-gen/tests/fal-upload.test.ts"
+  ],
+  "fix": "Proved: fal chosen by schema; every field typed; uploads listed"
+ },
+ {
+  "id": "4pe",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: no test clip; paid generation waits for a job"
+ },
+ {
+  "id": "4pf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/sector-notes.test.mjs",
+   "test: 4pf the sector's films with no note are described once each",
+   "test: 4pf a run over the whole clone, or a folder, is refused",
+   "test: 4pf a reference outside the order's sector is refused"
+  ],
+  "why": "owner: reference films described per order sector, not in bulk"
+ },
+ {
+  "id": "4pg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/reference-index.test.mjs",
+   "tools/judge-standards.test.mjs",
+   "tools/order-sector.test.mjs"
+  ],
+  "why": "owner: no general sector; every reference in a named sector"
+ },
+ {
+  "id": "4ph",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-sector.test.mjs",
+   "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts",
+   "packages/contract/tests/marketing-art-client-brief.test.ts"
+  ],
+  "why": "owner: intake asks the sector first; order requires it"
+ },
+ {
+  "id": "4pi",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-sector.test.mjs",
+   "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts"
+  ],
+  "why": "owner: open sector question; new sector added, never refused"
+ },
+ {
+  "id": "4pj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/intake-stages.test.mjs",
+   "packages/marketing/tests/marketing/services/intake-stages.test.ts",
+   "test: intake-fields-parity: set and contract agree (marketing)",
+   "packages/runner/tests/intake-stages.test.ts"
+  ]
+ },
+ {
+  "id": "4pk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/note-overlap.test.mjs",
+   "test: 4pk a spec written from scratch passes against every note",
+   "test: 4pk a lightly edited copy of a note timeline is refused",
+   "packages/media-gen/tests/copy-guard.test.ts"
+  ],
+  "why": "owner: video notes guide thinking; specs never copy them"
+ },
+ {
+  "id": "4pl",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: lead answers mubinflow.ae intake as the client"
+ },
+ {
+  "id": "4pm",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: mubinflow.ae run uncapped; no walkthrough films"
+ },
+ {
+  "id": "4pn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs"
+  ],
+  "why": "only an owner-lifted order in allow passes the hold"
+ },
+ {
+  "id": "4po",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: package prices reviewed later; none changed"
+ },
+ {
+  "id": "4pq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs"
+  ],
+  "why": "only mubinflow-ae-site is in allow; other orders refused"
+ },
+ {
+  "id": "4pr",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": "jobs/mubinflow-ae-site",
+  "why": "An order answer, carried by the order's own intake record."
+ },
+ {
+  "id": "4ps",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": "jobs/mubinflow-ae-site",
+  "why": "An order answer, carried by the order's own signed intake."
+ },
+ {
+  "id": "4pt",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/mistakes-of-agents.test.mjs",
+   "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts",
+   "tools/visual-flow-make-facts.test.mjs"
+  ],
+  "why": "Each entry needs a fix and a test; checks tested."
+ },
+ {
+  "id": "4pu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/visual-flow-make.test.mjs",
+   "packages/contract/tests/marketing-product-client.test.ts",
+   "packages/arabic-gate/tests/brand-kept.test.ts"
+  ],
+  "why": "make and the profile keep a Latin brand; live gate copy check owed"
+ },
+ {
+  "id": "4pv",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "an owner answer for one order: the brief is confirmed"
+ },
+ {
+  "id": "4pw",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "an owner go-ahead for one order, up to the concept pick"
+ },
+ {
+  "id": "4px",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "not built yet (debt 4px)"
+ },
+ {
+  "id": "4py",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "not built yet (debt 4py)"
+ },
+ {
+  "id": "4pz",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "order of work, no check to enforce"
+ },
+ {
+  "id": "4qa",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/live-mark.test.mjs: 4qa: a live product without",
+   "tools/live-mark.test.mjs: 4qa: the family file"
+  ]
+ },
+ {
+  "id": "4qb",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "spending instruction for this order, nothing to gate"
+ }
 ]

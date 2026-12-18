@@ -1,15 +1,18 @@
 // The fixed facts of a concept are filled by code, not written by the
-// model (mistake am-11): the kept logo, the kept brand colours in the
-// palette and, when the order records the products, the suite's live, next
-// and coming names. A seat that gets one wrong or leaves it out is no
-// longer dropped for it; the gate stays as a backstop.
+// model (mistakes am-11, am-12): the kept logo by ground, the kept brand
+// colours as the whole palette and, when the order records the
+// products, the suite's live, next and coming names. A seat that gets
+// one wrong or leaves it out is no longer dropped for it; the gate
+// stays as a backstop.
 import {
-  marketingLogoKept, type MarketingBrandKept, type MarketingCouncilInput,
+  marketingLogoForGround, type MarketingBrandKept,
+  type MarketingCouncilInput,
 } from "@payroll/contract";
 import { listMax } from "./council-limits";
 
 const HEX = /^#?([0-9A-Fa-f]{6})$/;
 const PALETTE_MAX = listMax("palette");
+const PALETTE_MIN = 2;
 const LIVE_MAX = listMax("suite.live");
 const COMING_MAX = listMax("suite.coming");
 
@@ -32,21 +35,37 @@ export function suiteRecord(i: MarketingCouncilInput): SuiteRecord | null {
     && coming.length <= COMING_MAX ? { live, next: [], coming } : null;
 }
 
-/** The palette with every kept colour in it: the model's own colours
- * stay in its order; a missing kept colour is added; past the most
- * colours a palette holds, the kept ones win. */
-export function keepColours(palette: unknown, kept: readonly string[]):
-  string[] {
-  const mine = (Array.isArray(palette) ? palette : []).flatMap((c) => {
+const hexes = (palette: unknown): string[] =>
+  (Array.isArray(palette) ? palette : []).flatMap((c) => {
     const m = typeof c === "string" ? HEX.exec(c.trim()) : null;
     return m ? [m[1]!.toUpperCase()] : [];
   });
+
+/** The palette is exactly the kept colours (am-12): the model's own
+ * colours that are kept stay in its order, a missing kept colour is
+ * added after them, and any colour the model added is left out (but
+ * for a brand of one colour, see below). */
+export function keepColours(palette: unknown, kept: readonly string[]):
+  string[] {
   const must = [...new Set(kept.map((c) => c.toUpperCase()))];
-  const extra = [...new Set(mine)].filter((c) => !must.includes(c));
-  const room = Math.max(0, PALETTE_MAX - must.length);
-  const keep = new Set([...must, ...extra.slice(0, room)]);
-  const ordered = [...new Set(mine)].filter((c) => keep.has(c));
-  return [...ordered, ...must.filter((c) => !ordered.includes(c))];
+  const ordered = [...new Set(hexes(palette))].filter((c) =>
+    must.includes(c));
+  const out = [...ordered, ...must.filter((c) => !ordered.includes(c))];
+  // a palette holds at least PALETTE_MIN colours: only when the kept
+  // ones are fewer, the model's own colours fill up to the minimum
+  const fill = [...new Set(hexes(palette))].filter((c) => !out.includes(c));
+  return [...out, ...fill.slice(0, Math.max(0, PALETTE_MIN - out.length))]
+    .slice(0, PALETTE_MAX);
+}
+
+/** The concept's ground: a stated ground or background colour, else the
+ * first colour of the palette as the model gave it. */
+export function groundOf(c: Record<string, unknown>): string | undefined {
+  for (const k of ["ground", "background"]) {
+    const g = hexes([c[k]])[0];
+    if (g) return g;
+  }
+  return hexes(c["palette"])[0];
 }
 
 /** Sets the fixed facts on one concept as the model wrote it, before
@@ -56,7 +75,7 @@ export function fillFacts(concept: unknown, i: MarketingCouncilInput,
   if (typeof concept !== "object" || concept === null) return;
   const c = concept as Record<string, unknown>;
   const logo = typeof c["logo"] === "string" ? c["logo"] : undefined;
-  if (!marketingLogoKept(logo, kept)) c["logo"] = kept.logo;
+  c["logo"] = marketingLogoForGround(kept, groundOf(c), logo);
   c["palette"] = keepColours(c["palette"], kept.colours);
   // ids only: one that is not an item of the core is left out, and a
   // list too long loses its tail; no words are cut
