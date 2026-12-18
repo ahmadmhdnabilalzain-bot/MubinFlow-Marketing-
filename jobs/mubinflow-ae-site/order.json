@@ -85,7 +85,47 @@
     "photos": true,
     "logo": false
   },
-  "records": [],
+  "records": [
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T13:15:59.096+04:00",
+      "finished": "2026-12-18T13:17:55.284+04:00",
+      "costUsd": 0.606295,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-18T13:17:55.470+04:00",
+      "finished": "2026-12-18T13:18:11.370+04:00",
+      "costUsd": 0.223375,
+      "orderFileVersion": 1,
+      "verdict": "approved"
+    }
+  ],
   "sent": [],
   "intakeHistory": [
     {
@@ -93,6 +133,26 @@
       "superseded": "lab/w-site-mubinflow/intake/signed-intake-v1.json",
       "kept": "/home/user/MubinFlow-Marketing-/jobs/mubinflow-ae-site/superseded-intakes/2026-12-18T07-37-11-581Z-signed-intake-v1.json",
       "replacedBy": "lab/w-site-mubinflow/intake/signed-intake.json"
+    }
+  ],
+  "names": {
+    "en": "MubinFlow",
+    "ar": "MubinFlow",
+    "arKept": true
+  },
+  "businessRead": {
+    "file": "jobs/mubinflow-ae-site/docs/business-read.md",
+    "version": 1,
+    "writtenBy": "marketing-strategist",
+    "signedBy": "account-manager",
+    "costUsd": 0.42055699999999996
+  },
+  "awaiting": [
+    {
+      "artifact": "client-brief",
+      "version": 1,
+      "since": "2026-12-18T13:18:11.375+04:00",
+      "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
     }
   ]
 }
