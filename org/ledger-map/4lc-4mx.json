@@ -785,7 +785,7 @@
     "evidence": [],
     "why": "owner: units skip judging, finish, merge (4om)"
   },
-  { "id": "4on", "class": "rule", "grade": "enforced",
+  { "id": "4on", "class": "rule", "grade": "partial",
     "evidence": [
       "packages/runner/tests/pack-scope.test.ts",
       "tools/pack-services.test.mjs"
