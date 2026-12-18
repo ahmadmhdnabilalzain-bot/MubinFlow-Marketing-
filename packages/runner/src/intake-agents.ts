@@ -10,6 +10,7 @@ import type {
   MarketingIntakeAgent, MarketingIntakeAgentInput,
   MarketingIntakeReviewer, MarketingIntakeReviewerInput,
 } from "@payroll/marketing/marketing";
+import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -203,9 +204,9 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       assetsMissing: s.assetsMissing, deliverables: s.deliverables?.list,
       requiredStillMissing: i.floorMissing, open: i.open,
       draftBrief: s.brief,
-      uploads: s.uploads.map((u) => ({ name: u.name, read: u.read,
-        summary: u.summary })), filesOfThisTurn: { count:
-        i.turnFiles.length, files: i.turnFiles },
+      uploads: marketingDistinctFiles(s.uploads).map((u) => ({
+        name: u.name, read: u.read, summary: u.summary })),
+      filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },
       factsOfTheClientsSite: i.siteFacts,
       ...(i.notice ? { refusedBecause: i.notice } : {}),
       transcript: s.turns.map((t) => ({ from: t.from, text: t.text })) }),

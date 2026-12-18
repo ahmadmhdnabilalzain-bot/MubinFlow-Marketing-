@@ -45,3 +45,42 @@ no list mark. The third try passed.
 of every run (the first two business-read tries were overwritten by the
 third; their cost is in `usage.jsonl`). `usage.jsonl`: copied from the
 jobs folder, outside the repository.
+
+## Second run: a file sent again, and a read and a brief made again
+
+Run on 18 Dec 2026 (LEDGER 4kg, 4pt: am-6 and am-7), `run2.sh`.
+
+**The case.** The same fictional order, but its signed intake now holds
+`Favicon 32px PNG` **four times** (the first send unread, three later
+sends read): 12 sends, 8 distinct files, all read. This is the shape of
+the real order (a favicon sent four times, read=false on the first
+send). The order was opened again, so `order.json`, `order.json.store/`,
+`docs/` and `runs/` are now this run's (the first run's are in git
+history; its `output.txt` section and `usage.jsonl` stay).
+
+| Step | Result |
+|---|---|
+| `init`, `make business-read` | filed and signed, USD 0.1104 (plain `S1`..`S5` first time) |
+| `make client-brief` | made, signed by account-manager, awaiting the client, USD 0.8312 |
+| `make business-read` (again) | allowed, nothing downstream had used it: the old read kept in `superseded/`, logged in `order.remakes`, USD 0.1632 |
+| `make client-brief` (again) | made again, the old brief and its records kept in `superseded/`, USD 0.7510 |
+
+**What the run shows.** The shared material the client-onboarding agent
+was given (`runs/client-brief-client-onboarding-start.jsonl`) says
+`8 sent, 8 read, 0 could not be read`, lists `Favicon 32px PNG (read)`
+once, and says `Some files were sent more than once (12 sends in
+all); a file is read when any send of it was read, and a count of
+sends is not a count of files.` No line says `NOT read`. Neither brief
+calls the favicon unreadable or states a wrong count, so no revision was
+needed; the revision path is proved by
+`tools/visual-flow-make-am6.test.mjs`, where the fault is scripted.
+`order.json` holds two `remakes`: the business read and the brief.
+
+**Cost.** Eight metered Claude calls in `usage-2.jsonl` (the `unknown`
+lines are the pending marks written before each call; the call's line
+follows it): USD 1.8559 in all.
+
+**Store numbers.** The product store assigned `C-0001` to the client
+file; it is written `C-9999` in `order.json.store/store/` here and the
+line checksums were recomputed, so the store still reads (41 lines
+checked).

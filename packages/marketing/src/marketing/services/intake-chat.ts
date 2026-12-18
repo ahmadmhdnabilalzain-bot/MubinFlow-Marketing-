@@ -17,7 +17,8 @@ import {
   marketingChatApply, type MarketingIntakeAgentTurn,
 } from "./intake-chat-apply";
 import {
-  marketingFactsText, marketingTurnFiles, marketingUploadFaults,
+  marketingDistinctFiles, marketingFactsText, marketingTurnFiles,
+  marketingUploadFaults,
   type MarketingTurnFile,
 } from "./intake-chat-facts";
 import {
@@ -149,7 +150,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         notice = `the agent failed: ${t.message}`.slice(0, 400);
         break;
       }
-      const bad = marketingUploadFaults(t.say, files, cur.uploads.length);
+      const bad = marketingUploadFaults(t.say, files, cur.uploads.length,
+        undefined, marketingDistinctFiles(cur.uploads).length);
       if (bad.length > 0) {
         if (++wrongFacts > 1) return refuseFacts(cur, bad);
         notice = `${bad.join("; ")}. The facts: ${

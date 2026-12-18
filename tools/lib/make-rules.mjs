@@ -39,12 +39,24 @@ export function artifactProblems(artifact, row) {
   return [];
 }
 
-/** Why a business read cannot be made again: one per order (4jz). */
+/** Why a business read cannot be made again (am-7's remake): it may be
+ * while nothing downstream has used it, that is no council record on
+ * the order and the client brief not signed off by the client. The old
+ * read is then kept in the order's superseded folder. */
 export function readExistsProblems(order) {
-  return order.businessRead?.file
-    ? ['make-read-exists: the order already has a business read '
-      + `(${order.businessRead.file}); it is made once and is only `
-      + 'allowed when the order has none'] : [];
+  if (!order.businessRead?.file) return [];
+  const council = list(order.records).some((r) =>
+    r.artifact === 'council-record') || list(order.signed)
+    .includes('council-record');
+  const brief = list(order.signed).includes('client-brief');
+  if (!council && !brief) return [];
+  const why = [council ? 'the council has run on it' : '',
+    brief ? 'the client signed the brief built on it' : '']
+    .filter(Boolean).join(' and ');
+  return ['make-read-exists: the order already has a business read '
+    + `(${order.businessRead.file}) and ${why}; it is made again only `
+    + 'while nothing downstream has used it (no council record, the '
+    + 'client brief not signed off by the client)'];
 }
 
 /** The version an artifact was filed at on the order, or 0 when it

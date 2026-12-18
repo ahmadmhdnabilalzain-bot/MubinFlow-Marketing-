@@ -10,15 +10,32 @@ import type {
 /** One file of this turn, as the record holds it. */
 export type MarketingTurnFile = { name: string; read: boolean };
 
-/** The files the client handed over in its last turn, read status as
- * recorded. Empty when the last turn carried no upload. */
+/** The distinct files of a record of sends (am-6): the same file may be
+ * sent again, so a file is listed once, by name, and is read when ANY
+ * send of it was read. Order of first send. */
+export function marketingDistinctFiles<T extends { name: string;
+  read: boolean }>(sends: readonly T[]): T[] {
+  const seen = new Map<string, T>();
+  for (const u of sends) {
+    const was = seen.get(u.name);
+    if (!was || (!was.read && u.read)) seen.set(u.name, { ...u, read:
+      u.read || was?.read === true });
+  }
+  return [...seen.values()];
+}
+
+/** The files the client handed over in its last turn: each read when any
+ * send of it (this turn or before) was read (am-6). Empty when the last
+ * turn carried no upload. */
 export function marketingTurnFiles(st: MarketingIntakeChatState):
 MarketingTurnFile[] {
   const last = st.turns.at(-1);
   if (last?.from !== "client" || !last.text.includes("[the client "
     + "uploaded ")) return [];
-  return st.uploads.filter((u: MarketingIntakeUpload) =>
-    u.at === last.at).map((u) => ({ name: u.name, read: u.read }));
+  const here = st.uploads.filter((u: MarketingIntakeUpload) =>
+    u.at === last.at).map((u) => u.name);
+  return marketingDistinctFiles(st.uploads).filter((f) =>
+    here.includes(f.name)).map((f) => ({ name: f.name, read: f.read }));
 }
 
 /** The facts, in words, for the agent's notice. */
@@ -34,10 +51,13 @@ const WORDS: Record<string, number> = { one: 1, two: 2, three: 3,
   four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
   sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
-const NOUN = "(?:files?|screenshots?|screens?|images?|photos?|pictures?"
-  + "|uploads?|documents?|pdfs?|pngs?|jpe?gs?|attachments?)";
+const NOUN = "files?|screenshots?|screens?|images?|photos?|pictures?"
+  + "|uploads?|sends?|submissions?|documents?|pdfs?|pngs?|jpe?gs?"
+  + "|attachments?";
 const COUNT = new RegExp("\\b(all\\s+(?:the\\s+)?)?(\\d+|"
-  + `${Object.keys(WORDS).join("|")})\\s+(?:[a-z]+\\s+)?${NOUN}\\b`, "gi");
+  + `${Object.keys(WORDS).join("|")})\\s+(?:[a-z]+\\s+)?(${NOUN})\\b`,
+"gi");
+const SENDS = /^(?:uploads?|sends?|submissions?)$/i;
 const SAY_NO = new RegExp("(?:can(?:no|')?t|could(?:n't| not)|cannot"
   + "|doesn't|does not|didn't|did not|won't|unable to)\\s+(?:be\\s+)?"
   + "(?:read|open|opened|load|loaded|view|see|display)|unreadable"
@@ -77,23 +97,31 @@ function sentenceAt(say: string, at: number): string {
  * the record. Empty when the reply is in step with it. `cue`: a
  * document, not a reply: a count is judged only in a sentence that
  * says the files were sent (so "3 hero images" is not one), and a
- * record with no files still judges a stated count (LEDGER 4pt, am-4). */
+ * record with no files still judges a stated count (LEDGER 4pt, am-4).
+ * `total`: the sends in all (a file sent twice is two sends); with
+ * `distinct` (the count of distinct files), a count of files, screens or
+ * screenshots is judged against the distinct record and only a count of
+ * uploads or sends against `total` (am-6). */
 export function marketingUploadFaults(say: string,
-  files: MarketingTurnFile[], total: number, cue?: RegExp): string[] {
+  files: MarketingTurnFile[], total: number, cue?: RegExp,
+  distinct?: number): string[] {
   if (files.length === 0 && !cue) return [];
   const faults: string[] = [];
   const okN = files.filter((f) => f.read).length;
-  const allowed = new Set([files.length, total, okN,
-    files.length - okN]);
+  const kinds = [files.length, okN, files.length - okN];
+  const ofFiles = new Set(distinct === undefined ? [...kinds, total]
+    : [...kinds, distinct]);
+  const ofSends = new Set([...ofFiles, total]);
   for (const m of say.matchAll(COUNT)) {
     if (cue && !cue.test(sentenceAt(say, m.index ?? 0))) continue;
     const raw = (m[2] ?? "").toLowerCase();
     const n = WORDS[raw] ?? Number(raw);
+    const allowed = SENDS.test(m[3] ?? "") ? ofSends : ofFiles;
     const ok = m[1] ? n === files.length : allowed.has(n);
     if (!ok) faults.push(`you wrote "${m[0].trim()}" but the record `
       + `has ${files.length} file(s)${cue ? "" : " this turn"}`);
   }
-  for (const c of say.toLowerCase().split(/[.!?;\n,]|\bbut\b/)) {
+  for (const c of say.toLowerCase().split(/[!?;\n,]|\.(?=\s|$)|\bbut\b/)) {
     for (const f of files) {
       if (!names(c, f, files)) continue;
       if (f.read && SAY_NO.test(c)) faults.push(`you said ${f.name} did `

@@ -14,36 +14,65 @@ import {
 /** One run of the strategist on the read; with `fix`, the faults of
  * its last try and that try, as data, for its one revision. */
 function readRun(w, base, deps, fix, last) {
-  const again = fix ? ` Your last read said what the record does not, or `
-    + `spoke of your tools; write it again, right: ${fix.join(' | ')}\n`
+  const again = fix ? ` Your last read said what the record does not, `
+    + `spoke of your tools or was not in the shape asked; write it again, `
+    + `right: ${fix.join(' | ')}\n`
     + `Your last read (data):\n${last}` : '';
   return runStep(w, specOf(w, base, { agent: READ_WRITER, kind: 'start',
     artifact: 'client-brief', name: 'business-read', version: 1,
     extra: makeTodo(READ) + again }), deps);
 }
 
+/** What is wrong with a read, each with whether it is the shape (the
+ * council's S1..S5) or the content (the record, the agent's tools). */
+function readFaults(w, base, text) {
+  const t = text.trim();
+  return { content: producedFaults(w.m, base.order, t),
+    shape: readShapeProblems(t, w.m.marketingStatementsOfRead(t)) };
+}
+
 /** The strategist writes the business read as its answer (LEDGER 4jz);
  * the draft is kept beside the order. It is checked against the record
- * and for talk of tools (am-4, am-5): revised once, then refused.
- * Returns the text, or refuses. */
+ * and for talk of tools (am-4, am-5) and for its shape (am-7): revised
+ * once with the faults stated, then refused. Returns the text, or
+ * refuses. */
 async function writeRead(w, fileName, base, deps) {
   let r = await readRun(w, base, deps);
   if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
-  let bad = producedFaults(w.m, base.order, r.text);
-  if (bad.length > 0) {
+  let bad = readFaults(w, base, r.text);
+  if (bad.content.length + bad.shape.length > 0) {
     const first = r;
-    r = await readRun(w, base, deps, bad, r.text.trim().slice(0, 6000));
+    r = await readRun(w, base, deps, [...bad.content, ...bad.shape],
+      r.text.trim().slice(0, 6000));
     if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
     r.costUsd = (r.costUsd ?? 0) + (first.costUsd ?? 0);
-    bad = producedFaults(w.m, base.order, r.text);
-    if (bad.length > 0) return refuse([outOfStep(READ, bad, []).why]);
+    bad = readFaults(w, base, r.text);
+    if (bad.content.length > 0) {
+      return refuse([outOfStep(READ, bad.content, []).why]);
+    }
   }
   const text = r.text.trim();
-  bad = readShapeProblems(text, w.m.marketingStatementsOfRead(text));
   const draft = path.join(dirOf(fileName), 'docs', 'business-read.draft.md');
   fs.mkdirSync(path.dirname(draft), { recursive: true });
   fs.writeFileSync(draft, `${text}\n`);
-  return bad.length > 0 ? refuse(bad) : { run: r, text, draft };
+  return bad.shape.length > 0 ? refuse(bad.shape) : { run: r, text, draft };
+}
+
+/** A read made again (am-7): the old read is kept in the order's
+ * superseded folder and logged in `remakes`, as a brief's remake is. */
+async function supersedeRead(w, fileName, order) {
+  const old = order.businessRead;
+  if (!old?.file || !fs.existsSync(old.file)) return;
+  const at = new Date().toISOString();
+  const dir = path.join(dirOf(fileName), 'superseded');
+  const keep = path.join(dir, `${at.replace(/[:.]/g, '-')}-business-read.md`);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.copyFileSync(old.file, keep);
+  order.remakes = [...(order.remakes ?? []), { at, artifact: READ,
+    version: old.version ?? 1, doc: rel(keep) }];
+  await logEvent(w, { kind: 'agent', id: 'lead' }, 'version-saved', READ,
+    `${READ}-v${old.version ?? 1}`, 'the business read made again '
+    + `before anything used it; the earlier one is kept at ${rel(keep)}`);
 }
 
 /** The account manager reads the read against the intake and signs it
@@ -67,6 +96,7 @@ export async function makeRead(w, fileName, order, base, deps) {
   const review = await reviewRead(w, order, got, base, deps);
   if (!review) return;
   const target = path.join(dirOf(fileName), 'docs', 'business-read.md');
+  await supersedeRead(w, fileName, order);
   fs.renameSync(got.draft, target);
   const costUsd = sum([got.run, review]);
   order.businessRead = { file: rel(target), version: 1,

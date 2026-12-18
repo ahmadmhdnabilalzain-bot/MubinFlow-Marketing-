@@ -111,6 +111,44 @@
     "file": "tools/visual-flow-make-facts.test.mjs",
     "name": "am-5: the business read is checked the same way"
    }
+  },
+  {
+   "id": "am-6",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "what": [
+    "Called a file unreadable that a later send of it had read (a file ",
+    "sent again is one file, read when any send of it was read)."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "packages/marketing/src/marketing/services/intake-chat.ts",
+    "packages/runner/src/intake-agents.ts",
+    "tools/lib/make-facts.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-am6.test.mjs",
+    "name": "am-6: an unreadable claim on a re-sent file is caught"
+   }
+  },
+  {
+   "id": "am-7",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "marketing-strategist",
+   "what": [
+    "Bolded the statement labels of the business read, which the ",
+    "council needs as plain S1..S5."
+   ],
+   "fix": [
+    "tools/lib/make-read.mjs",
+    "tools/lib/make-rules.mjs"
+   ],
+   "test": {
+    "file": "tools/visual-flow-make-am6.test.mjs",
+    "name": "am-7: bold statement labels are revised once, then accepted"
+   }
   }
  ]
 }

@@ -1,4 +1,4 @@
-// LEDGER 4pt (am-4, am-5): what `make` knows of the client's uploads,
+// LEDGER 4pt (am-4, am-5, am-6): what `make` knows of the client's uploads,
 // told to every agent, and the checks on the document it produced. The
 // record is the signed intake; the agent's words are judged against it
 // by the intake chat's own rule (packages/marketing, intake-chat-facts),
@@ -22,24 +22,46 @@ export function uploadsOf(order) {
     read: u.read === true }));
 }
 
-/** The facts in words, for the agents' shared material. */
-export function uploadFactsText(files) {
-  if (files.length === 0) return 'The client uploaded no files (the '
+/** The distinct files of the sends (am-6): the client may send the same
+ * file again, so a file is listed once by name, and is read when ANY
+ * send of it was read. */
+export function distinctFiles(sends) {
+  const by = new Map();
+  for (const s of sends) {
+    by.set(s.name, { name: s.name, read: s.read
+      || by.get(s.name)?.read === true });
+  }
+  return [...by.values()];
+}
+
+/** The facts in words, for the agents' shared material. `files`: the
+ * sends as the record holds them; the agents get the distinct files. */
+export function uploadFactsText(sends) {
+  if (sends.length === 0) return 'The client uploaded no files (the '
     + 'record). Say no count of uploaded files, screens or images.';
+  const files = distinctFiles(sends);
   const ok = files.filter((f) => f.read).length;
-  return `Files the client uploaded (the signed intake's record): `
-    + `${files.length} sent, ${ok} read, ${files.length - ok} could not `
-    + `be read. Each: ${files.map((f) => `${f.name} (${f.read ? 'read'
-      : 'NOT read'})`).join('; ')}. State a count of uploads, screens or `
-    + 'files, or say that one was unread, only as this record has it.';
+  const again = sends.length > files.length ? ` Some files were sent more `
+    + `than once (${sends.length} sends in all); a file is read when any `
+    + 'send of it was read, and a count of sends is not a count of files.'
+    : '';
+  return `Files the client uploaded (the signed intake's record, one `
+    + `line a distinct file): ${files.length} sent, ${ok} read, `
+    + `${files.length - ok} could not be read. Each: ${files.map((f) =>
+      `${f.name} (${f.read ? 'read' : 'NOT read'})`).join('; ')}.${again} `
+    + 'State a count of uploads, screens or files, or say that one was '
+    + 'unread, only as this record has it.';
 }
 
 /** What a produced document (or text) gets wrong against the record of
  * the uploads, and says of the agent's own tools. `m`: the marketing
- * package (its upload rule); `v`: the document body or the text. */
+ * package (its upload rule); `v`: the document body or the text. The
+ * distinct files judge a count of files and any unread claim; the sends
+ * judge a count of uploads or sends. */
 export function producedFaults(m, order, v) {
   const text = textOf(v);
-  const files = uploadsOf(order);
-  return [...m.marketingUploadFaults(text, files, files.length, SENT),
-    ...metaFaults(text)];
+  const sends = uploadsOf(order);
+  const files = distinctFiles(sends);
+  return [...m.marketingUploadFaults(text, files, sends.length, SENT,
+    files.length), ...metaFaults(text)];
 }

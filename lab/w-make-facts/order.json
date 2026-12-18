@@ -59,9 +59,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-18T13:41:58.817+04:00",
-      "finished": "2026-12-18T13:44:45.965+04:00",
-      "costUsd": 0.593724,
+      "started": "2026-12-18T14:44:42.083+04:00",
+      "finished": "2026-12-18T14:47:37.904+04:00",
+      "costUsd": 0.640839,
       "orderFileVersion": 1
     },
     {
@@ -78,9 +78,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-18T13:44:46.095+04:00",
-      "finished": "2026-12-18T13:45:04.788+04:00",
-      "costUsd": 0.121993,
+      "started": "2026-12-18T14:47:38.008+04:00",
+      "finished": "2026-12-18T14:48:02.342+04:00",
+      "costUsd": 0.110113,
       "orderFileVersion": 1,
       "verdict": "approved"
     }
@@ -95,14 +95,29 @@
     "version": 1,
     "writtenBy": "marketing-strategist",
     "signedBy": "account-manager",
-    "costUsd": 0.09972
+    "costUsd": 0.163239
   },
   "awaiting": [
     {
       "artifact": "client-brief",
-      "version": 1,
-      "since": "2026-12-18T13:45:04.793+04:00",
+      "version": 2,
+      "since": "2026-12-18T14:48:02.348+04:00",
       "doc": "lab/w-make-facts/docs/client-brief.json"
+    }
+  ],
+  "remakes": [
+    {
+      "at": "2026-12-18T10:44:39.878Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "lab/w-make-facts/superseded/2026-12-18T10-44-39-878Z-business-read.md"
+    },
+    {
+      "at": "2026-12-18T10:48:02.346Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "lab/w-make-facts/superseded/2026-12-18T10-48-02-346Z-client-brief.doc.json",
+      "records": "lab/w-make-facts/superseded/2026-12-18T10-48-02-346Z-client-brief.records.json"
     }
   ]
 }
