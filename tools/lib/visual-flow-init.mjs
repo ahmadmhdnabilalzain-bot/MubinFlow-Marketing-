@@ -47,6 +47,21 @@ function brandOf(opts, signed) {
       ?? 'logo-order-linked', status: 'waiting' } : undefined };
 }
 
+/** Why a signed intake is not for this client or order; [] if it is.
+ * Shared by `init` and `reintake` so both hold the same comparison. */
+export function intakeIdentityProblems(signed, client, orderId) {
+  const bad = [];
+  if (signed?.client !== client) {
+    bad.push(`signed intake is for client ${signed?.client}, `
+      + `not ${client}`);
+  }
+  if (signed?.order !== undefined && signed.order !== orderId) {
+    bad.push(`signed intake is for order ${signed.order}, `
+      + `not ${orderId}`);
+  }
+  return bad;
+}
+
 export function refuse(problems) {
   for (const b of problems) console.log(`REFUSED ${b}`);
   process.exitCode = 1;
@@ -65,13 +80,19 @@ export function openedOrder(opts) {
   // guessed (LEDGER 4ph, 4pi); our own site names it (--sector). A new
   // sector is added to the list for this order, which waits for its
   // guidelines and references before makers start.
+  // without --client / --order-id the order is the intake's own
+  const client = opts.client ?? signed?.client ?? 'fictional';
+  const orderId = opts['order-id'] ?? signed?.order ?? `${client}-site`;
+  const who = signed ? intakeIdentityProblems(signed, client, orderId)
+    : [];
+  if (who.length > 0) return { problems: who };
   const sector = signed?.sector ?? opts.sector;
   const sectorNew = signed?.sectorNew === true;
   const sbad = sectorNew ? [] : sectorProblem(sector);
   if (sbad.length > 0) return { problems: sbad.map((b) => `order: ${b}`) };
   if (sectorNew) {
     addSector({ sector, words: signed.sectorWords,
-      order: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site` });
+      order: orderId });
   }
   const cross = signed ? brandCrossProblems(signed.brandSource,
     optionBrand(opts)) : [];
@@ -79,9 +100,9 @@ export function openedOrder(opts) {
   return { order: { ...brandOf(opts, signed), sector,
     sectorWords: signed?.sectorWords ?? opts['sector-words'],
     sectorNew: sectorNew || undefined,
-    client: opts.client ?? 'fictional',
+    client,
     signed: (opts.signed ?? '').split(',').filter(Boolean),
-    orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
+    orderId,
     payments: [], job: opts.job ?? 'client',
     scenario: signed?.scenario ?? opts.scenario ?? 'new',
     ownSite: opts.job === 'agency-only',

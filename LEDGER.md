@@ -7432,3 +7432,12 @@ The owner's words are in
 - **4pr** (2026-12-18) mubinflow.ae order: owner typed "Confirmed" on
   the intake list, keeps the ultra-luxury minimal feel, and adds
   horizonx.so as a named liked site beside lusion.co and obys.agency.
+- **4ps** (2026-12-18) mubinflow.ae: until the Marketing app's new
+  look passes (4ei) and the app is live, the Marketing card's
+  "Start" opens Contact with Marketing preselected; no Marketing
+  app screenshots on the site meanwhile. Insurance Brokers screens
+  come from its live demo (fictional data).
+- **4pt** (2026-12-18) Owner: "make sure any mistake the agent makes
+  get fixed in code". Every agent mistake seen goes into
+  org/agent-mistakes.json with its code fix and a test that fails on
+  the old behaviour; tools/agent-mistakes.test.mjs enforces it.

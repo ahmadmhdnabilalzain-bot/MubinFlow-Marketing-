@@ -5,7 +5,9 @@
 // as superseded in the job folder and logged in the order's history.
 import fs from 'node:fs';
 import path from 'node:path';
-import { openedOrder, refuse } from './visual-flow-init.mjs';
+import {
+  intakeIdentityProblems, openedOrder, refuse,
+} from './visual-flow-init.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const KEYS = ['brand', 'guidelinesOrdered', 'logoOrder', 'sector',
@@ -25,7 +27,8 @@ export function reintakeProblems(order, signed) {
     out.push('a step is already recorded beyond init: the intake can '
       + 'no longer be replaced');
   }
-  if (signed?.client !== order.client || signed?.order !== order.orderId) {
+  if (intakeIdentityProblems(signed, order.client, order.orderId)
+    .length > 0) {
     out.push('the new intake is for another client or order');
   }
   return out;
