@@ -1,0 +1,102 @@
+{
+ "slug": "astral-dust",
+ "rounds": [
+  {
+   "effect": "astral-dust",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "astral-dust",
+    "url": "https://horizonx.so/textures/astral-dust"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2091828,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A well-lit photographic portrait sits under an even grid of",
+     "multicoloured dots. The dots cover face and background alike, so they",
+     "read as dust or noise and leave the picture muddy and dim. Between the",
+     "two stills only a slight twinkle changes, and the overlay is not tied",
+     "to the subject."
+    ],
+    "rival": [
+     "A pink-to-blue particle portrait on deep navy reads clearly as a",
+     "profile, and the open left side leaves room for type. The particle",
+     "field is sparse and grainy, and the two stills show only faint drift.",
+     "Particle portraits are also a common web effect."
+    ],
+    "verdict": [
+     "A is the better piece: the particles build the face, so the effect has",
+     "a purpose and the palette is richer. B lays generic noise over a good",
+     "photo and makes it worse."
+    ]
+   },
+   "at": "2026-12-18T01:38:37.197Z",
+   "source": "portrait",
+   "oursSha": [
+    "ba85b3e02e138c10aac0f025c6eb04cd66e018fa5ed626a514c99c40b3848294",
+    "95e93bb882a64377cc5dc3a8d8872689cc135a4db27d7ee8f81d8819709433ef"
+   ],
+   "theirsSha": [
+    "185f2c1ca359a18c4c9cfb3777737619ae05466f970dba5b4aef068c7b969351",
+    "d1d0f4259b90748381e4d1b37ccb949ea7c5a62c13bcfe152301ce15e2467cbd"
+   ],
+   "family": null
+  }
+ ]
+}

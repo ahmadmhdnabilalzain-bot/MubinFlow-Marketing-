@@ -1,0 +1,101 @@
+{
+ "slug": "wave-lines",
+ "rounds": [
+  {
+   "effect": "wave-lines",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "wave-lines",
+    "url": "https://horizonx.so/textures/wave-lines"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2045388,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The navy and cream palette is calm and refined. The distorted bright",
+     "area reads as smeared and muddy, though, with blurred, broken edges",
+     "and patchy artifacts where the lines warp, and the two stills are",
+     "identical, so no motion shows."
+    ],
+    "rival": [
+     "The wavy-line portrait reads clearly and the crop is strong; line",
+     "thickness carries the tone the way an engraving does. Plain black on",
+     "white is stark, the fine lines alias and crawl in places, and the two",
+     "stills are identical, so no motion shows."
+    ],
+    "verdict": [
+     "B is the better piece: it turns the line field into a readable,",
+     "well-cropped portrait, while A's distortion looks smeared and",
+     "unresolved; neither shows any motion between its stills."
+    ]
+   },
+   "at": "2026-12-18T01:39:39.833Z",
+   "source": "portrait",
+   "oursSha": [
+    "8e9e88c6d9d0f4b591b5b1cfd6e31a17651e86edcdcebe12f449a6e4f3768f1d",
+    "8e9e88c6d9d0f4b591b5b1cfd6e31a17651e86edcdcebe12f449a6e4f3768f1d"
+   ],
+   "theirsSha": [
+    "1b15ce27a209e958dd2d7dfd4ea061f717e91751d142378b2d9bf9b3626554ab",
+    "3120235613488a6c925078f96e1a4b03b241d39f1317f63230cbb54e1dc9b39a"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "slug": "thermal",
+ "rounds": [
+  {
+   "effect": "thermal",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "thermal",
+    "url": "https://horizonx.so/textures/thermal"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2080942,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The saturated orange-to-indigo thermal map is bold and works as one",
+     "whole, and the over-the-shoulder pose sits well off-centre with room",
+     "around it. The deliberate blur and grain make it feel soft rather than",
+     "finished, and the two stills look the same, so no motion can be seen."
+    ],
+    "rival": [
+     "The natural photo is sharp and well lit, but the thermal half shows",
+     "some posterised banding. The hard vertical split through the face is",
+     "the standard before-and-after slider look, and it splits the",
+     "composition in two. The stills show almost no change, so there is no",
+     "visible motion."
+    ],
+    "verdict": [
+     "A is slightly better: its single treatment holds together as one image",
+     "with more mood, while B is a cleaner render on a familiar, divided",
+     "split-screen idea; neither shows any meaningful motion."
+    ]
+   },
+   "at": "2026-12-18T01:39:54.823Z",
+   "source": "softportrait",
+   "oursSha": [
+    "eead9fea023308bbc9fceb603d76aa3d73703f4e548b3081254156367ef9188c",
+    "eead9fea023308bbc9fceb603d76aa3d73703f4e548b3081254156367ef9188c"
+   ],
+   "theirsSha": [
+    "981065643bc30b73f4a9078889252c8825767f2bb04c0a91d2a4bfa5547271c9",
+    "7520bdcb3448b8b7c01258d1a908cc039b07300b2e82ff208de3932ebd8c2239"
+   ],
+   "family": null
+  }
+ ]
+}

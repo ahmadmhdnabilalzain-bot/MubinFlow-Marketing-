@@ -1,0 +1,107 @@
+{
+ "slug": "bit-plate",
+ "rounds": [
+  {
+   "effect": "bit-plate",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "bit-plate",
+    "url": "https://horizonx.so/textures/bit-plate"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2058388,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 3,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 3,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 3,
+     "floor": 4
+    },
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The 'BIT' text mosaic is a more unusual technique, but the subject is",
+     "hard to make out, the dark field of glyphs crowds the frame, and the",
+     "edges break into jagged noise. The stills are identical, so no motion",
+     "shows, and the near-black and off-white palette carries no depth."
+    ],
+    "rival": [
+     "A strong, readable composition: the heron's wing and neck cut",
+     "diagonally across misty layers of mountains and water, rendered in a",
+     "clean grey halftone dither, though the pattern causes some moiré in",
+     "the sky. The two stills are identical, so no motion shows, and the",
+     "single grey palette is controlled but narrow."
+    ],
+    "verdict": [
+     "A is better because its subject reads at once and its layered",
+     "composition and even dither feel finished, while B's text-glyph idea",
+     "never resolves into a clear image."
+    ]
+   },
+   "at": "2026-12-18T01:38:24.021Z",
+   "source": "eye",
+   "oursSha": [
+    "b5bd54dc601528605898ab982eda3b01a3d6eca303f0feb29ec1792752c68f92",
+    "b5bd54dc601528605898ab982eda3b01a3d6eca303f0feb29ec1792752c68f92"
+   ],
+   "theirsSha": [
+    "83b0e0cb1c4f1790e6b486e417f13c9d3d65fe870ade139388ab4eee3dab9890",
+    "fe05f1d84a1099acc0a90007e7a51f9412aee65ee27868748bc1bbd4876ed69d"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "slug": "letterpress",
+ "rounds": [
+  {
+   "effect": "letterpress",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "letterpress",
+    "url": "https://horizonx.so/textures/letterpress"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2040708,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "motion",
+     "ours": 2,
+     "floor": 3
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The navy and cream two-tone is restrained and works well. The halftone",
+     "dots are clean and read the bust's form clearly, but the crop is tight",
+     "on the left and bottom, and the two stills look the same, so I can't",
+     "see any motion."
+    ],
+    "rival": [
+     "The red, blue and cream riso palette is pleasant and the blue offset",
+     "gives the balloon some volume. The stipple is noisy, though, with",
+     "ragged edges and a muddy basket, and the only change between stills is",
+     "a slight grain shimmer."
+    ],
+    "verdict": [
+     "A is slightly better: its halftone is cleaner and more controlled with",
+     "a stronger two-tone palette, while B's grain looks rougher. Neither",
+     "shows motion I can see, and both use common print-imitation effects."
+    ]
+   },
+   "at": "2026-12-18T01:40:13.231Z",
+   "source": "bust",
+   "oursSha": [
+    "43336f898f9d4c520dfc8f18b8cd9d77f0c50697516683f5e4c4f31223416864",
+    "43336f898f9d4c520dfc8f18b8cd9d77f0c50697516683f5e4c4f31223416864"
+   ],
+   "theirsSha": [
+    "4c5c9dbeb2b04aa66911758fef3d0ca8baf74b513a278a12e636eff9f3d0a4fb",
+    "f43476ace7b5818b187263cc1da9a92296ea874c9db7d2623ecc76230997a8ee"
+   ],
+   "family": null
+  }
+ ]
+}

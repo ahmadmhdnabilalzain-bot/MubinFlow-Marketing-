@@ -1,0 +1,88 @@
+{
+ "slug": "echo-blur",
+ "rounds": [
+  {
+   "effect": "echo-blur",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "echo-blur",
+    "url": "https://horizonx.so/textures/echo-blur"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20515080000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The teal sky against the orange sunset clouds and ramp is attractive.",
+     "The low-angle diagonal of the ramp with the skater high in the frame",
+     "gives a strong, dynamic composition. The ghost-trail echo looks like a",
+     "flat cut-out with hard edges, and the two stills barely differ, so the",
+     "motion reads as a static double exposure."
+    ],
+    "rival": [
+     "The teal and warm-skin palette works well, and the centred,",
+     "arms-crossed figure gives a solid symmetrical frame. The render is",
+     "soft and low-resolution, with smeared horizontal streaks and visible",
+     "blocking, and the two stills are almost identical, so I can't see any",
+     "movement."
+    ],
+    "verdict": [
+     "B is better: it has a sharper render, a stronger composition and a",
+     "more purposeful colour contrast, while A is muddied by blur and",
+     "compression artefacts; neither shows real motion across its stills."
+    ]
+   },
+   "at": "2026-12-18T01:39:29.745Z",
+   "source": "skater",
+   "oursSha": [
+    "885b86cd1bb140a5a90ad3aa5d18bec343fa429c9ac549ff68a3dffc6af55f2d",
+    "cc6a47520d6ed3f9f29d8328d75147a8bb42a3ff6301642ebe2ad642f9c23717"
+   ],
+   "theirsSha": [
+    "ad7c6755360d9a9b28d14bbc45147fb578346ad0ada5cd354695bc486f02c93a",
+    "540d3aa389145ccec1600d64fee9fae09803798f658dfcb1d9f0f463b0b69337"
+   ],
+   "family": null
+  }
+ ]
+}

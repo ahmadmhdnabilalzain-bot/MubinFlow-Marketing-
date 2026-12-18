@@ -1,0 +1,87 @@
+{
+ "slug": "vhs-tracking",
+ "rounds": [
+  {
+   "effect": "vhs-tracking",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "vhs-tracking",
+    "url": "https://horizonx.so/textures/vhs-tracking"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2085228,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A well-lit portrait with teal and warm skin tones under a familiar",
+     "glitch treatment: RGB split, grain and scanline bands. The noise hides",
+     "the finish. Between stills the motion is only a slight shift of the",
+     "glitch bands, and the look is a stock VHS glitch."
+    ],
+    "rival": [
+     "A teal duotone portrait drawn in wavy lines. The idea is more",
+     "distinctive than A, but the lines are jagged and the face is hard to",
+     "read. In the second still a flat grey block covers about two-thirds of",
+     "the frame, which looks like a render or loading failure, not intended",
+     "motion."
+    ],
+    "verdict": [
+     "A is better: it is a common effect but renders cleanly and holds",
+     "together in motion, while B's more original line-warp idea breaks",
+     "visibly in the later still and its render is rough."
+    ]
+   },
+   "at": "2026-12-18T01:39:55.677Z",
+   "source": "portrait",
+   "oursSha": [
+    "61e0052b6194b1bd19a0787adfb3eb3d05770f3b5e7c10d6bb30cfdfefecbb13",
+    "ba3b3f2e81c14148a49adbbb6c0158416b14ac46a9a747b226472e8121161d15"
+   ],
+   "theirsSha": [
+    "9840236ce7cd9869195f20b87c712ce625be292f2aa62406ec794c41a40f182c",
+    "125907bfdcbee334397d15482edfcef4d5b95a1de11af7c908f3240d37916a5a"
+   ],
+   "family": null
+  }
+ ]
+}

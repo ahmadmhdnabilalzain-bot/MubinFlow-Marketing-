@@ -1,0 +1,102 @@
+{
+ "slug": "image-dithering",
+ "rounds": [
+  {
+   "effect": "image-dithering",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "image-dithering",
+    "url": "https://horizonx.so/textures/image-dithering"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2073508,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 3.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.75,
+     "floor": 5.75
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "It is a 1-bit black-and-white dither of a bust, and the sparse stipple",
+     "background adds some atmosphere. The face is muddy and hard to make",
+     "out, the edges are jagged, and both stills look the same, so no motion",
+     "shows."
+    ],
+    "rival": [
+     "It is a fine greyscale halftone screen over a detailed classical head",
+     "with good modelling of the light. The face reads clearly, but the crop",
+     "is tight and the frame feels cramped. The source looks like a stock or",
+     "generated statue with a common filter, and both stills look the same,",
+     "so no motion shows."
+    ],
+    "verdict": [
+     "B is better because its render is much clearer and more finished,",
+     "though neither piece shows any motion and both use a common",
+     "screen-filter treatment."
+    ]
+   },
+   "at": "2026-12-18T01:38:22.905Z",
+   "source": "bust",
+   "oursSha": [
+    "b7caa177e11e6392e601d75fc10f69df2efc65923200cb6f0a9c2505a7ef29fd",
+    "b7caa177e11e6392e601d75fc10f69df2efc65923200cb6f0a9c2505a7ef29fd"
+   ],
+   "theirsSha": [
+    "1031b1839cba3a5e827c8cb3d627b0873f6009e73a5f7113648a4814a5ba618b",
+    "506e07ebbb49914e84099bfd5c689d730c1a8dae692690d116b12a4cc9bd09d8"
+   ],
+   "family": null
+  }
+ ]
+}

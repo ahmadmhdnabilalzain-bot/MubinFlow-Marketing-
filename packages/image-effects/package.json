@@ -1,0 +1,12 @@
+{
+  "name": "@payroll/marketing-image-effects",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "looks": "node scripts/gen-looks.mjs"
+  }
+}

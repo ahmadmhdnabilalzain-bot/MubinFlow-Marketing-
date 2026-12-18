@@ -15953,10 +15953,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: colour 5<8",
+    "layout 6<7",
+    "imagery 3<8",
+    "aesthetics 4.25<7.5",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/amber-oil.json"
   }
  },
  {
@@ -16030,10 +16036,13 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: aesthetics 4.25<5",
+    "originality 4<5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/anaglyph-3d.json"
   }
  },
  {
@@ -16122,10 +16131,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.",
+    "Falls: colour 6<7",
+    "layout 5<7",
+    "imagery 3<7",
+    "aesthetics 4<6.75",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/arena-glyph.json"
   }
  },
  {
@@ -16212,14 +16227,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
  },
  {
   "url": "https://horizonx.so/textures/astral-dust",
@@ -16303,10 +16316,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.",
+    "Falls: colour 5<7",
+    "imagery 5<6",
+    "aesthetics 5<6.75",
+    "originality 3<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/astral-dust.json"
   }
  },
  {
@@ -16385,10 +16403,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<4",
+    "layout 4<7",
+    "imagery 3<6",
+    "aesthetics 3<5.75",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/bit-plate.json"
   }
  },
  {
@@ -16466,14 +16490,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/glint.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/black-ice.json"
  },
  {
   "url": "https://horizonx.so/textures/blueprint",
@@ -16543,10 +16565,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<4",
+    "layout 5<6",
+    "imagery 3<6",
+    "aesthetics 3<5.25",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/ink-crosshatch.json"
   }
  },
  {
@@ -16637,10 +16665,12 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: motion 1<3"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/braille-gradient.json"
   }
  },
  {
@@ -16717,10 +16747,12 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.75.",
+    "Falls: aesthetics 5.75<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/chroma-shift.json"
   }
  },
  {
@@ -16803,10 +16835,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<6",
+    "layout 4<7",
+    "imagery 4<7",
+    "aesthetics 3.75<6.5",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/chrome-scales-default-look.json"
   }
  },
  {
@@ -16892,14 +16930,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
  },
  {
   "url": "https://horizonx.so/textures/contour-map-default-look",
@@ -16973,15 +17009,12 @@
   "status": "seen",
   "ours": [
    "packages/studio/src/families/finish/glitch.ts",
-   "packages/studio/src/families/finish/grade.ts"
+   "packages/studio/src/families/finish/grade.ts",
+   "packages/image-effects/src/engines/matrix.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
   ],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "verdict": "lab/w-gap-image-fx/verdicts/contour-map-default-look.json"
  },
  {
   "url": "https://horizonx.so/textures/contour-type-default-look",
@@ -17056,10 +17089,13 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: aesthetics 4.5<5",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/contour-type-default-look.json"
   }
  },
  {
@@ -17149,10 +17185,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.25.",
+    "Falls: layout 4<6",
+    "imagery 3<6",
+    "motion 1<2",
+    "aesthetics 3.25<5.75",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/cross-stitch.json"
   }
  },
  {
@@ -17228,10 +17270,12 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: aesthetics 5.5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/crt-filter.json"
   }
  },
  {
@@ -17313,10 +17357,15 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<5",
+    "layout 5<6",
+    "imagery 4<6",
+    "aesthetics 3.75<5.75"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/image-dithering.json"
   }
  },
  {
@@ -17395,14 +17444,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/matrix.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/drift-lines-default-look.json"
  },
  {
   "url": "https://horizonx.so/textures/echo-blur",
@@ -17484,10 +17531,12 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 6.",
+    "Falls: originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/echo-blur.json"
   }
  },
  {
@@ -17562,10 +17611,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.25.",
+    "Falls: colour 3<4",
+    "layout 5<7",
+    "imagery 4<6",
+    "aesthetics 3.25<5.5",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/emboss.json"
   }
  },
  {
@@ -17641,10 +17696,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.75.",
+    "Falls: layout 6<7",
+    "imagery 6<7",
+    "aesthetics 4.75<6",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/engraving.json"
   }
  },
  {
@@ -17725,10 +17785,12 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 6.",
+    "Falls: originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/echo-blur.json"
   }
  },
  {
@@ -17811,10 +17873,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: layout 5<6",
+    "imagery 4<7",
+    "aesthetics 4.25<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
   }
  },
  {
@@ -17899,10 +17965,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: layout 5<6",
+    "imagery 4<7",
+    "aesthetics 4.25<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
   }
  },
  {
@@ -17996,10 +18066,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.75.",
+    "Falls: imagery 4<6",
+    "aesthetics 4.75<6",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/fluted-glass.json"
   }
  },
  {
@@ -18090,10 +18164,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.75.",
+    "Falls: imagery 4<6",
+    "aesthetics 4.75<6",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/fluted-glass.json"
   }
  },
  {
@@ -18187,10 +18265,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<7",
+    "layout 6<7",
+    "imagery 3<8",
+    "aesthetics 3.75<7",
+    "originality 6<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/frosted-glass.json"
   }
  },
  {
@@ -18272,10 +18356,14 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<6",
+    "aesthetics 4.5<5.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/gilded-weave.json"
   }
  },
  {
@@ -18368,10 +18456,12 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.25.",
+    "Falls: motion 2<4"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/glass-block-default-look.json"
   }
  },
  {
@@ -18461,10 +18551,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<7",
+    "layout 5<7",
+    "imagery 4<7",
+    "aesthetics 4.5<7",
+    "originality 3<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/glass-drift-default-look.json"
   }
  },
  {
@@ -18549,10 +18645,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: layout 5<6",
+    "imagery 4<7",
+    "aesthetics 4.25<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
   }
  },
  {
@@ -18632,10 +18732,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<5",
+    "layout 5<6",
+    "imagery 4<6",
+    "aesthetics 3.75<5.75"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/image-dithering.json"
   }
  },
  {
@@ -18722,15 +18827,12 @@
   "tier": "free to view; export needs membership",
   "status": "seen",
   "ours": [
-   "packages/studio/src/families/finish/glitch.ts"
+   "packages/studio/src/families/finish/glitch.ts",
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
   ],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "verdict": "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
  },
  {
   "url": "https://horizonx.so/textures/halftone-generator",
@@ -18822,10 +18924,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<7",
+    "layout 6<7",
+    "imagery 6<7",
+    "aesthetics 4.5<6.5",
+    "originality 5<8"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/halftone-generator.json"
   }
  },
  {
@@ -18907,14 +19015,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/glint.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/holo-default-look.json"
  },
  {
   "url": "https://horizonx.so/textures/image-dithering",
@@ -18993,10 +19099,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<5",
+    "layout 5<6",
+    "imagery 4<6",
+    "aesthetics 3.75<5.75"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/image-dithering.json"
   }
  },
  {
@@ -19072,10 +19183,13 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/thermal.json"
   }
  },
  {
@@ -19145,10 +19259,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<4",
+    "layout 5<6",
+    "imagery 3<6",
+    "aesthetics 3<5.25",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/ink-crosshatch.json"
   }
  },
  {
@@ -19232,14 +19352,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/liquid.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/ivory-melt.json"
  },
  {
   "url": "https://horizonx.so/textures/jumbotron",
@@ -19315,10 +19433,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: layout 4<6",
+    "imagery 3<5",
+    "aesthetics 3<5",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/retro-matrix-default-look.json"
   }
  },
  {
@@ -19387,10 +19510,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: colour 5<6",
+    "imagery 4<5",
+    "aesthetics 4.25<5",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/knit.json"
   }
  },
  {
@@ -19477,14 +19605,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
  },
  {
   "url": "https://horizonx.so/textures/letterpress",
@@ -19563,10 +19689,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: motion 2<3",
+    "aesthetics 5.5<6",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/letterpress.json"
   }
  },
  {
@@ -19643,10 +19773,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<7",
+    "imagery 4<7",
+    "motion 2<3",
+    "aesthetics 4.5<7",
+    "originality 4<5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/light-leak.json"
   }
  },
  {
@@ -19722,10 +19858,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.75.",
+    "Falls: layout 6<7",
+    "imagery 6<7",
+    "aesthetics 4.75<6",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/engraving.json"
   }
  },
  {
@@ -19815,10 +19956,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 5<6",
+    "layout 4<5",
+    "imagery 4<6",
+    "aesthetics 3.75<5.75",
+    "originality 3<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/liquid-code.json"
   }
  },
  {
@@ -19908,10 +20055,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<7",
+    "layout 6<7",
+    "imagery 3<8",
+    "aesthetics 3.75<7",
+    "originality 6<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/frosted-glass.json"
   }
  },
  {
@@ -19993,10 +20146,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<6",
+    "imagery 2<5",
+    "motion 3<4",
+    "aesthetics 3<5.5",
+    "originality 4<5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/luminous-surge.json"
   }
  },
  {
@@ -20072,14 +20231,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/dither.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/marquee.json"
  },
  {
   "url": "https://horizonx.so/textures/mezzotint",
@@ -20158,10 +20315,14 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: layout 5<6",
+    "imagery 4<7",
+    "aesthetics 4.25<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
   }
  },
  {
@@ -20248,14 +20409,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
  },
  {
   "url": "https://horizonx.so/textures/newsprint-type",
@@ -20336,10 +20495,15 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: imagery 4<5",
+    "motion 1<4",
+    "aesthetics 3.75<5.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/newsprint-type.json"
   }
  },
  {
@@ -20415,14 +20579,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/dither.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/marquee.json"
  },
  {
   "url": "https://horizonx.so/textures/opaline-echo",
@@ -20503,10 +20665,13 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<6",
+    "aesthetics 3<4.75"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/opaline-echo.json"
   }
  },
  {
@@ -20589,10 +20754,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: imagery 4<5",
+    "motion 1<4",
+    "aesthetics 4.5<5.75",
+    "originality 3<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/pixel-art-converter.json"
   }
  },
  {
@@ -20666,10 +20836,13 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.75.",
+    "Falls: motion 2<4",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/pixel-sort.json"
   }
  },
  {
@@ -20758,10 +20931,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: colour 6<7",
+    "layout 5<7",
+    "imagery 5<7",
+    "aesthetics 5.5<6.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/pool-light-default-look.json"
   }
  },
  {
@@ -20843,10 +21022,15 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: imagery 4<5",
+    "motion 1<4",
+    "aesthetics 3.75<5.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/newsprint-type.json"
   }
  },
  {
@@ -20928,10 +21112,14 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: colour 5<6",
+    "aesthetics 5.5<5.75",
+    "originality 4<5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/prism-strands.json"
   }
  },
  {
@@ -21016,10 +21204,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 4<7",
+    "layout 5<7",
+    "imagery 4<7",
+    "aesthetics 4.5<7",
+    "originality 4<8"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/prismatic-veil.json"
   }
  },
  {
@@ -21093,15 +21287,12 @@
   "tier": "free to view; export needs membership",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/reveal-masks.ts"
+   "packages/site-runtime/src/shaders/reveal-masks.ts",
+   "packages/image-effects/src/engines/liquid.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
   ],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "verdict": "lab/w-gap-image-fx/verdicts/rain-reveal-default-look.json"
  },
  {
   "url": "https://horizonx.so/textures/retro-matrix-default-look",
@@ -21178,10 +21369,15 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: layout 4<6",
+    "imagery 3<5",
+    "aesthetics 3<5",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/retro-matrix-default-look.json"
   }
  },
  {
@@ -21271,10 +21467,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<7",
+    "layout 6<7",
+    "imagery 4<6",
+    "aesthetics 4.5<6.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/riso-glow-default-look.json"
   }
  },
  {
@@ -21359,10 +21561,13 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6.5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/riso-offset.json"
   }
  },
  {
@@ -21443,10 +21648,13 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6.5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/riso-offset.json"
   }
  },
  {
@@ -21531,10 +21739,13 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6.5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/riso-offset.json"
   }
  },
  {
@@ -21618,10 +21829,15 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<5",
+    "layout 5<6",
+    "imagery 4<6",
+    "aesthetics 3.75<5.75"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/image-dithering.json"
   }
  },
  {
@@ -21699,10 +21915,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<4",
+    "layout 4<7",
+    "imagery 3<6",
+    "aesthetics 3<5.75",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/bit-plate.json"
   }
  },
  {
@@ -21783,10 +22005,12 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.",
+    "Falls: originality 3<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/silver-moire.json"
   }
  },
  {
@@ -21865,10 +22089,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<4",
+    "layout 4<7",
+    "imagery 3<6",
+    "aesthetics 3<5.75",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/bit-plate.json"
   }
  },
  {
@@ -21935,15 +22165,12 @@
   "tier": "free to view; export needs membership",
   "status": "seen",
   "ours": [
-   "packages/studio/src/families/finish/glitch.ts"
+   "packages/studio/src/families/finish/glitch.ts",
+   "packages/image-effects/src/engines/signal.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
   ],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "verdict": "lab/w-gap-image-fx/verdicts/slit-scan.json"
  },
  {
   "url": "https://horizonx.so/textures/solarize",
@@ -22012,10 +22239,12 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.75.",
+    "Falls: originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/solarize.json"
   }
  },
  {
@@ -22104,10 +22333,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<7",
+    "layout 5<7",
+    "imagery 5<7",
+    "aesthetics 4.5<7",
+    "originality 4<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/spectral-split-default-look.json"
   }
  },
  {
@@ -22185,10 +22420,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.75.",
+    "Falls: colour 6<7",
+    "imagery 5<7",
+    "aesthetics 4.75<6.5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/stained-glass.json"
   }
  },
  {
@@ -22268,10 +22507,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<4",
+    "layout 4<7",
+    "imagery 3<6",
+    "aesthetics 3<5.75",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/bit-plate.json"
   }
  },
  {
@@ -22347,10 +22592,13 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/thermal.json"
   }
  },
  {
@@ -22427,10 +22675,12 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/trace-motion-default-look.json"
   }
  },
  {
@@ -22516,14 +22766,12 @@
   "licence": [],
   "tier": "free to view; export needs membership",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "ours": [
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
+  "verdict": "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
  },
  {
   "url": "https://horizonx.so/textures/vhs-tracking",
@@ -22597,10 +22845,12 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.75.",
+    "Falls: originality 3<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/vhs-tracking.json"
   }
  },
  {
@@ -22685,10 +22935,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: colour 6<7",
+    "layout 5<7",
+    "imagery 5<6",
+    "aesthetics 5.5<7",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/vignette-bloom.json"
   }
  },
  {
@@ -22769,10 +23025,15 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: layout 5<7",
+    "imagery 4<7",
+    "aesthetics 4.25<6.25",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/wave-lines.json"
   }
  },
  {
@@ -22861,10 +23122,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.",
+    "Falls: colour 6<7",
+    "layout 5<7",
+    "imagery 3<7",
+    "aesthetics 4<6.75",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/arena-glyph.json"
   }
  },
  {
@@ -22947,10 +23214,14 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: layout 5<6",
+    "imagery 4<7",
+    "aesthetics 4.25<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
   }
  },
  {
@@ -23038,15 +23309,12 @@
   "status": "seen",
   "ours": [
    "packages/studio/src/families/finish/bloom.ts",
-   "packages/studio/src/families/finish/halation.ts"
+   "packages/studio/src/families/finish/halation.ts",
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
   ],
-  "gap": {
-   "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso",
-    "and the rest) with controls and PNG, JPEG, SVG, TXT export."
-   ],
-   "unit": "image-effect-editor"
-  }
+  "verdict": "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
  },
  {
   "url": "https://horizonx.so/tools/ai-chat-input",

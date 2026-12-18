@@ -1,0 +1,106 @@
+{
+ "slug": "ink-crosshatch",
+ "rounds": [
+  {
+   "effect": "ink-crosshatch",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "ink-crosshatch",
+    "url": "https://horizonx.so/textures/ink-crosshatch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2036628,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 3,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 3,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 3,
+     "floor": 4
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3,
+     "floor": 5.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "An embossed halftone filter whose dense dot pattern fills the",
+     "background and fights the subject. It causes moiré, flattens the torso",
+     "and blows out the forehead and cheek. The stills are identical, so no",
+     "motion is visible."
+    ],
+    "rival": [
+     "A crosshatch engraving filter over a portrait with good tonal range:",
+     "the hair texture reads well and the face keeps its modelling. The",
+     "palette is monochrome only, with some noisy speckle. The two stills",
+     "are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "A is better because its engraving treatment keeps tone, texture and a",
+     "clear figure against clean space, while B's grey halftone noise swamps",
+     "the portrait; neither shows any motion."
+    ]
+   },
+   "at": "2026-12-18T01:40:05.439Z",
+   "source": "portrait",
+   "oursSha": [
+    "2a4433880ff496c40ace16e5f19d8972388d85b34ed3fd8356011ac7c7e4180c",
+    "2a4433880ff496c40ace16e5f19d8972388d85b34ed3fd8356011ac7c7e4180c"
+   ],
+   "theirsSha": [
+    "a155e0f58fe1b6107830e21359b070f5ae27d8463cab335c1ed7a1af25d551f3",
+    "b1406e95cae3e75bbaa07e0f744010a4f3796be99c21c31d03929a7aaad7716d"
+   ],
+   "family": null
+  }
+ ]
+}

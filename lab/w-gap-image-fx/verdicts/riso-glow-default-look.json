@@ -1,0 +1,108 @@
+{
+ "slug": "riso-glow-default-look",
+ "rounds": [
+  {
+   "effect": "riso-glow-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "riso-glow-default-look",
+    "url": "https://horizonx.so/textures/riso-glow-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20815080000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A perfume bottle on silk in pink, teal and navy under a heavy",
+     "pixel-grid filter. The palette is loud and the grid hides the render:",
+     "the bottle's edges are jagged, the cap reads as a flat black block,",
+     "and almost nothing moves between the stills except a faint shift in",
+     "tint and haze."
+    ],
+    "rival": [
+     "A restrained cream and dark-brown halftone with the feel of a",
+     "risograph print. The bold crop of an abstract form leaves strong",
+     "negative space and the dot texture looks deliberate. Motion is barely",
+     "there, just a slight shift in tone, so it reads as a still print more",
+     "than a live effect."
+    ],
+    "verdict": [
+     "B is better: its two-tone halftone is controlled and its composition",
+     "is confident, while A's grid filter muddies a weak, jagged render in a",
+     "garish palette. Neither has meaningful motion."
+    ]
+   },
+   "at": "2026-12-18T01:39:33.737Z",
+   "source": "bottle",
+   "oursSha": [
+    "22f3f6210a8bb1bfacec548a1071262c2a390b4e0ceda0cfd4136eae00dcf33d",
+    "91783ca2a7b73358ab25e0783e839315588bd3d9ea916f254bf44e3a02946a2c"
+   ],
+   "theirsSha": [
+    "caeb704e1b020f44c06456180edbebd2856efffb8e13e274349592aa96afa526",
+    "5624a5589d317362d3b2da15b371dfbf9bdc0d69d375d6e85b53b26e7242bab5"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slug": "glass-drift-default-look",
+ "rounds": [
+  {
+   "effect": "glass-drift-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "glass-drift-default-look",
+    "url": "https://horizonx.so/textures/glass-drift-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2031388,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a standard RGB-split slice glitch on a portrait. The pink,",
+     "cyan and green fringes clash with the plum jumper, and the near-white",
+     "streaks wash the frame out and bury the face. The two stills show the",
+     "slices jumping around at random, so the motion reads as noise rather",
+     "than an intended move."
+    ],
+    "rival": [
+     "A clean monochrome studio portrait with chrome goggles. One amber bar",
+     "gives it a controlled accent, and the streaks gather on the left so",
+     "the face and goggles stay readable. The two stills look almost",
+     "identical, so there is little visible motion to judge, and the",
+     "pixel-stretch streak is a familiar treatment, though it is used with",
+     "restraint."
+    ],
+    "verdict": [
+     "B is better: its palette is controlled, its composition is balanced",
+     "and its render is clean, while A is a noisy, overused glitch preset; B",
+     "scores only 3 on motion because its stills show almost no movement."
+    ]
+   },
+   "at": "2026-12-18T01:39:17.524Z",
+   "source": "softportrait",
+   "oursSha": [
+    "e7ad163ad6dc01ae846f95d08186eb1b93cf695c0ebf706b032122ae2b37dc5c",
+    "b0be651782b4b908784f396ec1e2df40638b0eb26398a9bf9ba351251cf38836"
+   ],
+   "theirsSha": [
+    "c8896e90b954989e0028e399760fd80099c18d5a2ee46555c6e73ca4db03a7f0",
+    "a5b932497bc6bb7f5845fe37d53de971ecc3d691b4eec06e28c606a3918f4c3b"
+   ],
+   "family": null
+  }
+ ]
+}

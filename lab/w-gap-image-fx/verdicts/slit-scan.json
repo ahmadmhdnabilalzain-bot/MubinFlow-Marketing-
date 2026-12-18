@@ -1,0 +1,81 @@
+{
+ "slug": "slit-scan",
+ "rounds": [
+  {
+   "effect": "slit-scan",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "slit-scan",
+    "url": "https://horizonx.so/textures/slit-scan"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20731080000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The teal sky and orange cloud rim give a strong cinematic grade, and",
+     "the low-angle jump over the ramp curve is well balanced. The",
+     "horizontal smear on the right side reads as a deliberate speed streak,",
+     "but it breaks the hood and wheel into rough artefacts, and the two",
+     "stills are identical, so no motion is visible."
+    ],
+    "rival": [
+     "The blue ribbon against the pale shirt and grey wall is flat, and the",
+     "subject is centred with the ribbon cropped hard at the edges. The",
+     "ripple warp on the shirt looks like a liquify glitch rather than cloth",
+     "in motion, the finish is soft, and the two stills show no change."
+    ],
+    "verdict": [
+     "A is better: its grade, composition and speed-smear idea hold together",
+     "as an image, while B's warp reads as distortion with no clear purpose.",
+     "Neither showed any motion between its stills."
+    ]
+   },
+   "at": "2026-12-18T01:39:57.361Z",
+   "source": "skater",
+   "oursSha": [
+    "02c296338dbcbc8cba04a8beec7e14b0335b02ab85137eb06e4d670a502fc21f",
+    "02c296338dbcbc8cba04a8beec7e14b0335b02ab85137eb06e4d670a502fc21f"
+   ],
+   "theirsSha": [
+    "4276843a34babacbd9e08d2016b9161a38bc34dd7ec6e91fa159b8efc9748bb8",
+    "714c4612adbd53c01240f31c56f5df3baef51d31dc69acd41da40588b59107dd"
+   ],
+   "family": null
+  }
+ ]
+}

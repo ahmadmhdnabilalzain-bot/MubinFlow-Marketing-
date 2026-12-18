@@ -1,0 +1,80 @@
+{
+ "slug": "black-ice",
+ "rounds": [
+  {
+   "effect": "black-ice",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "black-ice",
+    "url": "https://horizonx.so/textures/black-ice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1704886,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 5.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The cobalt caustics against the murky green water make a moody palette",
+     "that holds together. The diagonal pool frames the floating figure",
+     "well, but the photo is soft and a little crunchy, and the two stills",
+     "look identical, so no motion shows."
+    ],
+    "rival": [
+     "The navy-and-ice palette is consistent but flat. The white mass sits",
+     "heavy in the bottom right against a busy field of shards. The ice blob",
+     "has jagged, haloed contour edges, the plexus line overlay is a stock",
+     "effect, and the two stills show no visible change."
+    ],
+    "verdict": [
+     "A is better: its colour, its photographic depth and the clear focal",
+     "figure beat B's aliased edges and generic plexus overlay, though",
+     "neither shows any visible motion."
+    ]
+   },
+   "at": "2026-12-18T01:38:53.284Z",
+   "source": "water",
+   "oursSha": [
+    "ee24cf8bd3791cf0556942a2b6fb1e577f93045aea65b1ab43572e321ce074b9",
+    "ee24cf8bd3791cf0556942a2b6fb1e577f93045aea65b1ab43572e321ce074b9"
+   ],
+   "theirsSha": [
+    "1813c1d15480346bd81506368fa8a4ad7d6a585164d058f8a95993f68643bc3e",
+    "9bc01a8c554580ea8d687016ae55132659a6e3072c3eb2e15c366bb659303a8c"
+   ],
+   "family": null
+  }
+ ]
+}

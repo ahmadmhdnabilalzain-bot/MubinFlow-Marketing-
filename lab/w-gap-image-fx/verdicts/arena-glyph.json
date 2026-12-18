@@ -1,0 +1,104 @@
+{
+ "slug": "arena-glyph",
+ "rounds": [
+  {
+   "effect": "arena-glyph",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "arena-glyph",
+    "url": "https://horizonx.so/textures/arena-glyph"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2070108,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 4,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A coarse, pixelated source with a heavy ASCII field that swamps the",
+     "ground and leaves the small, murky figure without enough weight. Both",
+     "stills are identical, so no motion shows."
+    ],
+    "rival": [
+     "A sharp, well-lit skate photo with a warm rim light against a teal",
+     "sky. The ASCII texture is masked to the figure, but it's patchy and",
+     "blotchy over the torso. Both stills are identical, so no motion shows."
+    ],
+    "verdict": [
+     "A is better: its photo, light and diagonal composition are far",
+     "stronger, and its glyph effect is more controlled. Neither shows any",
+     "movement across the two stills."
+    ]
+   },
+   "at": "2026-12-18T01:38:14.022Z",
+   "source": "skater",
+   "oursSha": [
+    "0ed7e9786c30e76b65c7cbdf9d1f25667683fe41b4c15bd8af59316bbf7dd2a0",
+    "0ed7e9786c30e76b65c7cbdf9d1f25667683fe41b4c15bd8af59316bbf7dd2a0"
+   ],
+   "theirsSha": [
+    "10c8b05818288ab76bb9fa44d0baa72c382a475b4736988bf10ad32407016d98",
+    "d08ebbf209aff9318faa7cdf075c06e09b4207785d987eb3ca109fa901cdfdb3"
+   ],
+   "family": null
+  }
+ ]
+}

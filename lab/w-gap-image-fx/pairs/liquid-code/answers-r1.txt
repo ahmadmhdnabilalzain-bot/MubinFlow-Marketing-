@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.2092542
+```json
+{"A": {"colour": 6, "layout": 5, "imagery": 6, "motion": 2, "originality": 6, "reason": "The classical bust is wrapped in iridescent contour stripes that read as a real material, with a good pull between black, lavender and pastel. But the sparse yellow glyph columns clash with the palette and clutter the face, and the right edge is a cropped stray glow. The two stills are identical, so no motion is visible."},
+ "B": {"colour": 5, "layout": 4, "imagery": 4, "motion": 2, "originality": 3, "reason": "A dense ASCII grid in a familiar purple, teal and magenta covers a dim portrait from edge to edge, leaving no space or hierarchy, and the face barely reads. The pixelated glyph edges look jagged, the look is a common matrix-text treatment, and the two stills show no change."},
+ "verdict": "A is better: its sculptural stripe distortion has more depth and a stronger idea than B's generic full-screen ASCII overlay, though neither shows any motion across the stills."}
+```

@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.20699420000000002
+```json
+{"A": {"colour": 5, "layout": 6, "imagery": 4, "motion": 2, "originality": 4, "reason": "A stereo anaglyph of the twin deco towers against a deep blue sky. The framing is solid and the black border with grain adds some atmosphere. The red/cyan fringing muddies the stone and the edges, and the two stills look the same, so no motion is visible."}, "B": {"colour": 4, "layout": 6, "imagery": 4, "motion": 2, "originality": 4, "reason": "A mirrored pair of spires shot from below gives a strong symmetry. The flat grey sky and the heavy red/cyan ghosting make it look washed out, the towers are cropped hard at the bottom, and the two stills look the same, so no motion is visible."}, "verdict": "A is slightly better: its blue sky gives the fringing some contrast, and its composition reads as a finished frame. Both are common anaglyph treatments with no motion that can be seen."}
+```
