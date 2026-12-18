@@ -11,7 +11,7 @@ const PLUGIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const base = (s: MarketingSite) => s.baseUrl.replace(/\/$/, "");
 
 export const marketingChecklist = () => readFileSync(
-  path.join(PLUGIN, "agent-brief-checklist.md"), "utf8");
+  path.join(PLUGIN, "brief-checklist.md"), "utf8");
 
 export function marketingOpenSource(s: MarketingSite): string {
   return ["# Open source", "", "Free code you can install, read or "

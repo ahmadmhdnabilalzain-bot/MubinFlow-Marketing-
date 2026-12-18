@@ -12,3 +12,11 @@ export async function marketingConnect(url: string, token?: string):
       authorization: `Bearer ${token}` } } } : {}));
   return c;
 }
+
+/** GET a public file of the server; the status and the text. */
+export async function marketingGet(url: string, token?: string):
+  Promise<{ status: number; text: string }> {
+  const r = await fetch(url, token ? { headers: {
+    authorization: `Bearer ${token}` } } : {});
+  return { status: r.status, text: await r.text() };
+}

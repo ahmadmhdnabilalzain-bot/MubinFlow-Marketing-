@@ -45,10 +45,12 @@ const freePort = () => new Promise((ok, no) => {
  * server. */
 async function oursText(spec, base) {
   if (spec.http) {
+    const { marketingGet } = await import(
+      '../packages/library-mcp/src/index.ts');
     const out = [];
     for (const p of spec.http) {
-      const r = await fetch(base + p);
-      out.push(`=== GET ${p} (${r.status}) ===\n${await r.text()}`);
+      const r = await marketingGet(base + p);
+      out.push(`=== GET ${p} (${r.status}) ===\n${r.text}`);
     }
     return clip(out.join('\n\n'));
   }

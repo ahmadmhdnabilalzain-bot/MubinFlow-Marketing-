@@ -16647,7 +16647,7 @@
    "packages/library-mcp/src/open-source.ts",
    "packages/library-mcp/plugin/.claude-plugin/plugin.json",
    "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
-   "packages/library-mcp/plugin/agent-brief-checklist.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
    "lab/w-gap-mcp/verdicts/open-source.json"
   ]
  },
@@ -19751,7 +19751,7 @@
    "packages/library-mcp/src/open-source.ts",
    "packages/library-mcp/plugin/.claude-plugin/plugin.json",
    "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
-   "packages/library-mcp/plugin/agent-brief-checklist.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
    "lab/w-gap-mcp/verdicts/open-source.json"
   ]
  },
@@ -19765,7 +19765,7 @@
    "packages/library-mcp/src/open-source.ts",
    "packages/library-mcp/plugin/.claude-plugin/plugin.json",
    "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
-   "packages/library-mcp/plugin/agent-brief-checklist.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
    "lab/w-gap-mcp/verdicts/open-source.json"
   ]
  },
@@ -19987,7 +19987,7 @@
    "packages/library-mcp/src/open-source.ts",
    "packages/library-mcp/plugin/.claude-plugin/plugin.json",
    "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
-   "packages/library-mcp/plugin/agent-brief-checklist.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
    "lab/w-gap-mcp/verdicts/open-source.json"
   ]
  },
