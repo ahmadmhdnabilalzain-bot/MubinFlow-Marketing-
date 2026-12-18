@@ -30,7 +30,8 @@ const CSS = `
 justify-content:center;gap:.28em;line-height:1.2;
 font-family:var(--display);font-weight:800;color:var(--ink)}
 .wm{display:inline-block;overflow:hidden;padding:.1em 0 .2em}
-.ww{display:inline-block}`;
+.ww{display:inline-block}
+.cur,.cur-s,.rip,.cr,.cl,.ca,.cw,.ww,.scr,.words{will-change:transform}`;
 
 /** The words sit centred in the room above the device, sized to fit. */
 function wordsBox(p: Plan): string {
@@ -78,7 +79,7 @@ export function walkthrough(t: BrandTokens, input: WalkthroughInput,
   sizes?: Map<string, Size>): WalkthroughPiece {
   const p = walkthroughPlan(t, input, sizes);
   const parts = [deviceFrame(p), screenFlow(p), calloutLayer(p),
-    cursorLayer(p)];
+    cursorLayer(p, t.colours.ink)];
   const w = words(p);
   const { art, canvas } = p.spec;
   const { w: cw, h: ch } = formats[canvas.format as Format];
