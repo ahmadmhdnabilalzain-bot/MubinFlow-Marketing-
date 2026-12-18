@@ -331,5 +331,12 @@
         }
       ]
     }
-  ]
+  ],
+  "spend": {
+    "cap": "none",
+    "until": "order-finished",
+    "by": "MubinFlow owner",
+    "said": "No cap. For anything till we finish.",
+    "date": "2026-12-19"
+  }
 }
