@@ -2,6 +2,8 @@
 export { renderSlide as marketingRenderSlide, launch as marketingLaunch,
   chromiumReady as marketingChromiumReady } from "./render";
 export { pageOf as marketingPageOf } from "./page";
+export { tagPicture as marketingTagPicture,
+  tagOfPicture as marketingTagOfPicture } from "./tag";
 export { familyOf as marketingFamilyOf,
   familiesOf as marketingFamiliesOf, FAMILIES as MARKETING_FAMILIES }
   from "./families";

@@ -60,6 +60,23 @@ export async function shoot(o) {
   } finally { await browser.close(); }
 }
 
+/** True when every frame is byte for byte the same picture. */
+export const allSame = (bufs) => bufs.length > 1
+  && bufs.every((b) => Buffer.compare(b, bufs[0]) === 0);
+
+/** Takes `take()` (an array of frame buffers) until the frames are not
+ * all the same: a busy machine can freeze a live piece, and a judge
+ * must never score a frozen capture as "no motion". Fails loudly after
+ * `tries`. */
+export async function untilMoving(take, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    const bufs = await take();
+    if (!allSame(bufs)) return bufs;
+  }
+  throw new Error(`capture: the frames did not change in ${tries} tries`
+    + ' (frozen or busy machine); not judged');
+}
+
 const PIECE_CSS = 'nav,.copy,.tag{display:none!important}'
   + 'body{overflow:hidden}.stage{position:fixed!important;inset:0!important;'
   + '-webkit-mask-image:none!important;mask-image:none!important}'
@@ -85,13 +102,21 @@ export async function shootPiece(o) {
     if (o.scrollY) await page.evaluate((y) => window.scrollTo(0, y),
       o.scrollY);
     await page.waitForTimeout(1500);
-    for (let i = 0; i < FRAMES; i++) {
+    const take = async () => {
+      const bufs = [];
+      for (let i = 0; i < FRAMES; i++) {
+        bufs.push(await page.screenshot({ timeout: 90000,
+          ...(o.ours ? {} : { clip: o.clip }) }));
+        if (i < FRAMES - 1) await page.waitForTimeout(700);
+      }
+      return bufs;
+    };
+    const bufs = o.ours ? await untilMoving(take) : await take();
+    bufs.forEach((b, i) => {
       const f = `${o.key}-${i + 1}.png`;
-      await page.screenshot({ path: path.join(o.out, f), timeout: 90000,
-        ...(o.ours ? {} : { clip: o.clip }) });
+      fs.writeFileSync(path.join(o.out, f), b);
       files.push(f);
-      if (i < FRAMES - 1) await page.waitForTimeout(700);
-    }
+    });
   } finally { await browser.close(); }
   return files;
 }

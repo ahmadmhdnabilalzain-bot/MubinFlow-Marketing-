@@ -3,7 +3,10 @@
 // director's seat (Claude, metered through the usage gateway).
 //   node --import tsx tools/floor-social.mjs --job INT-x --subject s
 //     --ours a.jpg b.jpg c.jpg --rivals r1.jpg r2.jpg r3.jpg
+//     --business "Bright Smile Dental" --copy "the post's words"
 //     --out verdict.json [--seed n] [--runs 3]
+// Before any score, the seat is asked whether each of our pictures shows
+// the business named (LEDGER 4og); one "no" fails the verdict outright.
 // With --runs n the judge is asked n times (a different blind order
 // each) and the verdict is the median of each point.
 // The rival pictures are crops of their real posts, held out of git.
@@ -18,29 +21,34 @@ import { checkedSeat, seatModel, shuffler, stillFiles }
   from './lib/floor-run.mjs';
 import { evidenceNow, referencesOf } from './lib/visual-floor.mjs';
 import { splitRefused } from './lib/refused.mjs';
+import { misfits, pictureFit } from './lib/picture-fit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 
 export function parseArgs(argv) {
-  const a = { ours: [], rivals: [] };
+  const a = { ours: [], rivals: [], copy: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k === '--ours' || k === '--rivals') {
-      const to = k === '--ours' ? a.ours : a.rivals;
+    if (k === '--ours' || k === '--rivals' || k === '--copy') {
+      const to = k === '--ours' ? a.ours : k === '--copy' ? a.copy
+        : a.rivals;
       while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) {
         to.push(argv[++i]);
       }
-    } else if (['--job', '--subject', '--out', '--seed', '--runs']
-      .includes(k)) {
+    } else if (['--job', '--subject', '--out', '--seed', '--runs',
+      '--business'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
   if (a.runs !== undefined && !(Number(a.runs) >= 1)) {
     throw new Error('--runs is a number from 1');
   }
-  for (const k of ['job', 'subject', 'out']) {
+  for (const k of ['job', 'subject', 'out', 'business']) {
     if (!a[k]) throw new Error(`--${k} is required`);
+  }
+  if (a.copy.length !== 1 && a.copy.length !== a.ours.length) {
+    throw new Error('--copy is once for all, or once per --ours picture');
   }
   if (!a.ours.length || a.rivals.length < 2) {
     throw new Error('--ours and at least two --rivals are required');
@@ -88,11 +96,30 @@ export async function main(argv) {
     guidelines: true, evidence: true, pictures: reach });
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const seat = seatModel();
+  const { withUsage } = await import('./lib/usage.mjs');
+  const { buildSystem } = await import('./media-review.mjs');
+  const fit = await pictureFit({ business: a.business, copy: a.copy,
+    files: a.ours, copies: a.copy,
+    ask: async (task, f) => (await withUsage({ job: a.job,
+      step: 'picture-fit', role: 'creative-director' }, () => claudeAsk({
+      model: seat, system: buildSystem('creative-director').text, task,
+      files: stillFiles([f]).files }))).text });
+  if (misfits(fit).length) {
+    fs.writeFileSync(a.out, JSON.stringify({ job: a.job,
+      subject: a.subject, judge: seat, outcome: 'fail',
+      reason: 'a picture does not show the business', fit }, null, 2)
+      + '\n');
+    console.log(`social floor ${a.subject}: FAIL, picture does not show `
+      + `${a.business}`);
+    for (const m of misfits(fit)) console.log(`  ${m}`);
+    process.exitCode = 3;
+    return;
+  }
   const runs = [];
   for (let i = 0; i < Number(a.runs ?? 1); i++) {
     runs.push(await once(a, i, seat, claudeAsk));
   }
-  const v = { job: a.job, subject: a.subject, judge: seat,
+  const v = { job: a.job, subject: a.subject, judge: seat, fit,
     costUsd: runs.reduce((t, r) => t + r.costUsd, 0), ...aggregate(runs),
     each: runs.map(({ ours, rivals }) => ({ ours, rivals })) };
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');

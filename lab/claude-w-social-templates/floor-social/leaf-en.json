@@ -1,0 +1,152 @@
+{
+  "job": "INT-social-templates",
+  "subject": "leaf-en",
+  "judge": "claude-opus-5-5",
+  "fit": [
+    {
+      "file": "picture-en/leaf-pro-picture-en/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A smiling woman's healthy white teeth reflected in a hand mirror, with a \"30 min\" check-up badge, fits a dental clinic promoting stress-free check-ups."
+    },
+    {
+      "file": "carousel-en/leaf-pro-carousel-en/social/slide-1.jpg",
+      "fits": true,
+      "reason": "It shows a bamboo toothbrush in a ceramic cup on marble with eucalyptus, a calm oral-care still life that fits a dental clinic's \"calmer visit\" message, though it shows no clinic or dentist."
+    },
+    {
+      "file": "story-en/leaf-pro-story-en/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A gloved dentist in a clinic holds a tablet showing a patient's smile with digital smile-design guides, a fair picture of a dental practice and its work."
+    }
+  ],
+  "costUsd": 0.041251399999999994,
+  "runs": 3,
+  "ours": {
+    "type": 8,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 7,
+    "clarity": 8,
+    "originality": 6
+  },
+  "best": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "imagery": 7,
+    "clarity": 5,
+    "originality": 6
+  },
+  "falls": [],
+  "outcome": "pass",
+  "each": [
+    {
+      "ours": {
+        "type": 8,
+        "colour": 7,
+        "layout": 7,
+        "imagery": 7,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 6,
+          "originality": 4
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 3
+        },
+        {
+          "type": 5,
+          "colour": 5,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 8,
+        "colour": 7,
+        "layout": 8,
+        "imagery": 7,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 3
+        },
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 8,
+        "colour": 7,
+        "layout": 7,
+        "imagery": 6,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 2
+        },
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    }
+  ]
+}
