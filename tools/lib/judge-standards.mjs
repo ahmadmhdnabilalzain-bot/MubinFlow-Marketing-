@@ -36,7 +36,7 @@ export function wrap(text) {
 function block(parts) {
   let fenced = false;
   return parts.map((p) => {
-    if (p.startsWith('```')) { fenced = !fenced; return p; }
+    if (p.startsWith('```') || p === '---') { fenced = !fenced; return p; }
     return fenced ? p : p.split('\n').map((l) => wrap(l)).join('\n');
   }).join('\n');
 }

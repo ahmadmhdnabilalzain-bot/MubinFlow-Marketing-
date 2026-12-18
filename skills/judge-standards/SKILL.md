@@ -1,12 +1,12 @@
 ---
 name: judge-standards
 description: >-
-What the judge scores a visual piece on, written out for every
-agent that makes or reviews one: the aspects and their definitions
-for each kind of piece, the creative director's rubric and
-deductions, the floor guidelines, the picture-fit rule and the
-reference sites with their notes. Generated; read it before you
-make or review a page, post, story, ad, logo, kit, email or report.
+  What the judge scores a visual piece on, written out for every
+  agent that makes or reviews one: the aspects and their definitions
+  for each kind of piece, the creative director's rubric and
+  deductions, the floor guidelines, the picture-fit rule and the
+  reference sites with their notes. Generated; read it before you
+  make or review a page, post, story, ad, logo, kit, email or report.
 ---
 
 # Judge standards (generated)
