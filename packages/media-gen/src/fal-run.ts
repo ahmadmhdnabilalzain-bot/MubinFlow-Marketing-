@@ -7,29 +7,65 @@
 // the seconds of any input film, which fal bills (fal-cost.ts).
 import { refuse } from "./answer";
 import { falSpec } from "./adapter-fal";
+import {
+  applyUploads, uploadRecords, type Upload, type UploadRecord,
+} from "./fal-upload";
+import { refuseCopied, promptsOf, type NoteCheck } from "./copy-guard";
 import { falCost, type CostFacts } from "./fal-cost";
 import { falEndpoint, falFunctions, validateFal } from "./fal-ops";
 import { genModelOf } from "./gen-models";
 import { runQueued } from "./queue-film";
+import { FAL_ENDPOINTS } from "./fal-ops";
+import type { FalMuseInputs } from "./fal-types-muse";
+import type { FalNb3Inputs } from "./fal-types-nb3";
+import type { FalWanInputs } from "./fal-types-wan";
 import type { CallContext, Failure } from "./types";
 
+/** Every endpoint of the allowed models with its typed input: each
+ * field of fal's schema (generated: fal-types-*.ts). */
+export type FalInputs = FalNb3Inputs & FalMuseInputs & FalWanInputs;
+
 export type FalOp = { endpoint: string; model: string; fn: string;
-  body: Record<string, unknown>; cost: number };
+  body: Record<string, unknown>; cost: number;
+  /** Every file uploaded in the body, for the job record. */
+  uploads: UploadRecord[] };
+
+/** What a plan needs besides the input: the reference-note check
+ * every prompt passes (LEDGER 4pk), the facts the price needs, and the
+ * files uploaded into the body. */
+export type PlanOptions = { check: NoteCheck; facts?: CostFacts;
+  uploads?: readonly Upload[] };
 
 /** Plans one operation of an allowed model, or says why not. */
 export function planFalOp(model: string, fn: string,
-  input: Record<string, unknown>, facts: CostFacts = {}): FalOp | Failure {
+  input: Record<string, unknown>, o: PlanOptions): FalOp | Failure {
+  const { facts = {}, uploads = [] } = o;
   const id = genModelOf("picture", model) ?? genModelOf("video", model);
   if (!id) return refuse(`"${model}" is not an allowed model: only `
     + "nano_banana_3, muse_video_2_0 and happy_wan (LEDGER 4pa, 4pc)");
   const endpoint = falEndpoint(id, fn);
   if (!endpoint) return refuse(`${id} has no function "${fn}": it has ${
     falFunctions(id).join(", ")}`);
-  const v = validateFal(endpoint, input);
+  const copied = refuseCopied(promptsOf(input), o.check);
+  if (copied) return copied;
+  const put = applyUploads(endpoint, input, uploads);
+  if ("ok" in put) return put as Failure;
+  const v = validateFal(endpoint, put);
   if (!v.ok) return refuse(v.message);
   const cost = falCost(endpoint, v.body, facts);
   return typeof cost === "number" ? { endpoint, model: id, fn,
-    body: v.body, cost } : refuse(cost);
+    body: v.body, cost, uploads: uploadRecords(uploads) } : refuse(cost);
+}
+
+/** The same as `planFalOp`, by endpoint, with the input typed field
+ * for field from the schema: a field the endpoint lacks is a type
+ * error as well as a refusal. */
+export function planFalEndpoint<E extends keyof FalInputs & string>(
+  endpoint: E, input: FalInputs[E], o: PlanOptions): FalOp | Failure {
+  const ep = FAL_ENDPOINTS[endpoint];
+  if (!ep) return refuse(`"${endpoint}" is not an endpoint of an allowed `
+    + "model (LEDGER 4pa, 4pc)");
+  return planFalOp(ep.model, ep.fn, input as Record<string, unknown>, o);
 }
 
 const noun = (model: string) => model === "nano_banana_3" ? "picture"
@@ -37,11 +73,12 @@ const noun = (model: string) => model === "nano_banana_3" ? "picture"
 
 /** Sends a planned operation; returns every file, in fal's order. */
 export async function runFalOp(c: CallContext, op: FalOp):
-Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number }
+Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
+  uploads: UploadRecord[] }
 | Failure> {
   const got = await runQueued(c, falSpec(op.endpoint, op.body,
     noun(op.model)), "fal");
   if (!got.ok) return got;
   return { ok: true, files: [got.got.bytes, ...(got.got.more ?? [])],
-    id: got.got.id, cost: op.cost };
+    id: got.got.id, cost: op.cost, uploads: op.uploads };
 }

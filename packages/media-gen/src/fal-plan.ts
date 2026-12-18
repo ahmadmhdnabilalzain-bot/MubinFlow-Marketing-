@@ -3,6 +3,7 @@
 // against the endpoint's schema. The functions a sheet cannot carry
 // (a source film, layers, segment, upsample, ...) are typed operations
 // in `fal-run.ts`. A model not on org/gen-models.json is refused.
+import { createHash } from "node:crypto";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
 import { refuseArabic } from "./arabic-guard";
@@ -12,11 +13,14 @@ import {
 } from "./fal-ops";
 import { genModelOf, whyNotAllowed } from "./gen-models";
 import { pickNb3Size } from "./fal-sizes";
+import { sniff, type UploadRecord } from "./fal-upload";
 import type { Sheet } from "./sheet";
 import type { CallContext, Failure } from "./types";
 
 export type FalPlan = { endpoint: string; fn: string; model: string;
-  body: Record<string, unknown>; cost: number };
+  body: Record<string, unknown>; cost: number;
+  /** The files sent in the body, for the job record (no names). */
+  uploads: UploadRecord[] };
 
 type Ref = CallContext["references"][number];
 const VIDEO_RATIOS: [string, number][] = [["21:9", 21 / 9],
@@ -25,6 +29,8 @@ const VIDEO_RATIOS: [string, number][] = [["21:9", 21 / 9],
 const failed = (b: object): b is Failure =>
   (b as Failure).ok === false;
 const uri = (x: Ref) => `data:${x.mime};base64,${x.data}`;
+const kindOf = (x: Ref) => x.mime.split("/")[0];
+const isPic = (x: Ref) => kindOf(x) === "image" && x.role !== "mask";
 
 function videoBody(model: string, fn: string, r: MarketingMediaRequest,
   sheet: Sheet, refs: Ref[], roles: (string | undefined)[]):
@@ -49,7 +55,13 @@ Record<string, unknown> | Failure {
       : "1080p";
     body.audio = sheet.sound === true;
   }
-  const pics = refs.map(uri);
+  const pics = refs.filter(isPic).map(uri);
+  const sounds = refs.filter((x) => kindOf(x) === "audio").map(uri);
+  const films = refs.filter((x) => kindOf(x) === "video").map(uri);
+  if (fn !== "reference-to-video" && (sounds.length || films.length)) {
+    return refuse("a sound or a film is a reference: it goes with "
+      + "reference-to-video, not with frames");
+  }
   if (fn === "image-to-video" && model === "muse_video_2_0") {
     if (roles.includes("last-frame")) return refuse("muse_video_2_0 takes "
       + "a first picture and no last frame: ask for happy_wan");
@@ -59,7 +71,15 @@ Record<string, unknown> | Failure {
       body[roles[i] === "last-frame" ? "end_image_url"
         : "start_image_url"] = uri(x);
     });
-  } else if (fn === "reference-to-video") body.reference_image_urls = pics;
+  } else if (fn === "reference-to-video") {
+    if (pics.length) body.reference_image_urls = pics;
+    if (sounds.length) body.reference_audio_urls = sounds;
+    if (films.length) {
+      if (model === "muse_video_2_0") return refuse("muse_video_2_0 takes "
+        + "no reference film in a sheet: ask for happy_wan");
+      body.reference_video_urls = films;
+    }
+  }
   return body;
 }
 
@@ -86,6 +106,21 @@ function pictureBody(fn: string, r: MarketingMediaRequest, sheet: Sheet,
   return body;
 }
 
+/** The job record's line for each reference, by label (no name). */
+const recordOf = (fn: string, model: string, kind: string) =>
+  (x: Ref, i: number): UploadRecord => {
+    const t = sniff(Buffer.from(x.data, "base64").subarray(0, 16));
+    const k = kindOf(x) as UploadRecord["kind"];
+    const field = x.role === "mask" ? "mask_url" : x.role === "first-frame"
+      ? (model === "muse_video_2_0" ? "image_url" : "start_image_url")
+      : x.role === "last-frame" ? "end_image_url"
+        : kind === "picture" ? "image_urls" : `reference_${k}_urls`;
+    return { field, label: `reference-${i + 1}`, kind: k,
+      mime: t?.mime ?? x.mime, bytes: Math.floor(x.data.length * 3 / 4),
+      sha256: createHash("sha256").update(Buffer.from(x.data, "base64"))
+        .digest("hex") };
+  };
+
 /** The plan of a request, or why it cannot be made. */
 export function planFal(r: MarketingMediaRequest, sheet: Sheet,
   refs: Ref[], roles: (string | undefined)[]): FalPlan | Failure {
@@ -96,11 +131,15 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
   if (off) return refuse(off);
   const model = genModelOf(kind, r.model)!;
   const named = FAL_ENDPOINTS[r.model]?.fn;
-  const pics = refs.filter((x) => x.role !== "mask");
+  const used = refs.filter((x) => x.role !== "mask");
   const fn = named ?? (kind === "picture" ? (refs.length ? "edit"
     : "generate") : roles.some((x) => x === "first-frame"
-    || x === "last-frame") ? "image-to-video" : pics.length
+    || x === "last-frame") ? "image-to-video" : used.length
     ? "reference-to-video" : "text-to-video");
+  if (kind === "picture" && refs.some((x) => kindOf(x) !== "image")) {
+    return refuse("a picture is edited from pictures: a sound or a film "
+      + "is not a reference of Nano Banana 3");
+  }
   const endpoint = falEndpoint(model, fn);
   if (!endpoint) return refuse(`${model} has no function ${fn}`);
   if (kind === "video" && roles.some((x) => x === "first-frame"
@@ -113,6 +152,7 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
   const v = validateFal(endpoint, body);
   if (!v.ok) return refuse(v.message);
   const cost = falCost(endpoint, v.body, { inputPictures: refs.length });
+  const uploads = refs.map(recordOf(fn, model, kind));
   return typeof cost === "number" ? { endpoint, fn, model, body: v.body,
-    cost } : refuse(cost);
+    cost, uploads } : refuse(cost);
 }

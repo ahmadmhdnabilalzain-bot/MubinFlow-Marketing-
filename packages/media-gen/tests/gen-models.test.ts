@@ -7,6 +7,7 @@ import {
   routeTable, whyNotAllowed,
 } from "../src";
 import { DIALECTS } from "../src/prompt-dialects";
+import { planFalOp, validateFal } from "../src";
 import { CLIENT, request, rig, sheet } from "./kit";
 
 describe("the allow-list", () => {
@@ -93,6 +94,47 @@ describe("every picking site refuses a model off the list", () => {
         const a: any = await r.media.estimate(CLIENT,
           request(kind, { requestSheet: ref }));
         expect(a.ok, `${provider} ${model}`).toBe(false);
+      }
+    });
+});
+
+describe("Muse Video 2 only (LEDGER 4pa)", () => {
+  const OTHER = ["muse_video_1", "muse_video_2", "muse_video_3_0",
+    "meta/muse-video-1", "meta/muse-video-1/text-to-video",
+    "meta/muse-video-3/text-to-video", "fal-ai/muse-pose",
+    "meta/muse-pose/video-to-video", "muse"];
+  it("is named Muse Video 2, with muse_video_2_0 and meta/muse-video-2/*",
+    () => {
+      const m = list.video.find((e) => e.id === "muse_video_2_0")!;
+      expect(m.name).toBe("Muse Video 2");
+      for (const n of m.names) {
+        expect(n === "muse_video_2_0"
+          || n.startsWith("meta/muse-video-2/"), n).toBe(true);
+      }
+    });
+  it("refuses any other Muse version or id at the list, the "
+    + "endpoint check and the operation planner", () => {
+    for (const n of OTHER) {
+      expect(genModelOf("video", n), n).toBeUndefined();
+      expect(whyNotAllowed("video", n), n).toContain("not an allowed");
+      const v = validateFal(n.includes("/") ? n : `meta/${n}`,
+        { prompt: "a loaf" });
+      expect(v.ok, n).toBe(false);
+      const p: any = planFalOp(n, "text-to-video", { prompt: "a loaf" },
+        { check: { notes: [], sections: [] } });
+      expect(p.ok, n).toBe(false);
+    }
+  });
+  it("the router refuses another Muse in estimate and generate",
+    async () => {
+      for (const model of OTHER) {
+        const r = await rig({ mayLeave: async () => true });
+        const ref = await sheet(r, { kind: "video", prompt: "a loaf" });
+        for (const f of [r.media.estimate, r.media.generate]) {
+          const a: any = await f(CLIENT, request("video", {
+            requestSheet: ref, provider: "fal", model } as never));
+          expect(a.ok, model).toBe(false);
+        }
       }
     });
 });

@@ -4,12 +4,12 @@
 import {
   marketingOk, marketingRefuse, type MarketingMediaRequest,
 } from "@payroll/marketing/marketing";
+import { refuseCopied } from "./copy-guard";
 import { priceAgeDays } from "./prices";
 import { readSheet } from "./sheet";
 import { elevenMusic } from "./eleven-music";
 import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
-import { syncLipsyncAdapter } from "./adapter-sync";
 import { falAdapter } from "./adapter-fal";
 import { chooseVideo } from "./video-routing";
 import { whyNotAllowed } from "./gen-models";
@@ -19,7 +19,7 @@ import type {
 
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
-  [falAdapter, syncLipsyncAdapter, elevenVoice, elevenMusic, elevenSound];
+  [falAdapter, elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -37,11 +37,11 @@ export type ChosenBy = "setting" | "request" | "route";
  * Nano Banana 3; "auto" for a film takes the routing rule
  * (video-routing.ts). Any other picture or film model is refused here,
  * whoever named it: a host setting, a sheet or a caller. Both models
- * and the picture model are made on fal. Lip-sync (provider sync)
- * edits supplied footage and is the one exemption. */
+ * and the picture model are made on fal. Lip-sync is removed: only
+ * Muse and Happy Wan make or change film. */
 async function route(r: MarketingMediaRequest,
   sheet: import("./sheet").Sheet) {
-  if (r.provider === "sync" || (r.kind !== "image" && r.kind !== "video"))
+  if ((r.kind !== "image" && r.kind !== "video"))
     return marketingOk({ request: r, routed: false });
   const kind = r.kind === "image" ? "picture" : "video";
   let model = r.model, routed = false;
@@ -68,6 +68,10 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
   if (r0.step === "render") return marketingOk({ render: true as const });
   const s = await readSheet(o.files, client, r0.requestSheet);
   if (!s.ok) return s;
+  if (r0.kind === "image" || r0.kind === "video") {
+    const bad = refuseCopied([s.sheet.prompt], await o.noteCheck(client));
+    if (bad) return refuse(bad.message);
+  }
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
   const r1 = set ? { ...r0, provider: set.provider, model: set.model }
@@ -122,8 +126,7 @@ async function sheetChecks(o: GeneratingMediaOptions, client: string,
     "reference pictures are not used for a voice or music");
   const bad = maskRefusal(s.sheet, adapter);
   if (bad) return refuse(bad);
-  // A lip-sync names the client's own video and audio by address.
-  const leaves = n > 0 || adapter.provider === "sync";
+  const leaves = n > 0;
   if (leaves && !(await (o.mayLeave?.(client, adapter.provider)
     ?? false))) return refuse("the sheet lists material that would "
     + `leave and this client's setting does not let it go to `

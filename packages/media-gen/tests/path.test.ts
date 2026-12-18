@@ -23,6 +23,7 @@ async function wired(http: any) {
   const key: any = await m.host.ports.secrets.seal("operator",
     { purpose: "media-fal", value: crypto.randomUUID() });
   const media = createGeneratingMedia({ firstShot: openGate(),
+    noteCheck: async () => ({ notes: [], sections: [] }),
     inner: m.host.ports.media, files: m.host.ports.files,
     clock: m.host.ports.clock, http, sleep: async () => {},
     keys: { secrets: m.host.ports.secrets, cap: minted.capabilities.adapter,

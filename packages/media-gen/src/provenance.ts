@@ -29,6 +29,9 @@ export type MadeRecord = {
   /** The model's output licence and the seed, where the adapter
    * knows them. */
   licence?: string; seed?: number;
+  /** Every file uploaded with the call (LEDGER 4pd): label, type,
+   * size and hash; no name, no address. */
+  uploads?: import("./fal-upload").UploadRecord[];
   /** The provider's own words on a mark it embeds, or that its pages
    * state none. */
   mark: string; at: string;
@@ -62,6 +65,7 @@ export function madeRecord(i: {
       : {}),
     ...(i.made.licence ? { licence: i.made.licence } : {}),
     ...(i.made.seed === undefined ? {} : { seed: i.made.seed }),
+    ...(i.made.uploads?.length ? { uploads: i.made.uploads } : {}),
     ...(i.made.providerRequestId
       ? { providerRequestId: i.made.providerRequestId } : {}),
     ...(i.retention ? { retention: i.retention } : {}) } };

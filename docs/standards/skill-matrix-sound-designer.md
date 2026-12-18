@@ -355,9 +355,7 @@ audio check with no person, the cost of sound, and cinema formats.
 - Taught in: uae.md, frameworks/sound-rights-and-consent.md,
   playbooks/music-for-the-piece.md
 - Backed by: skills/sound-designer/uae.md,
-  skills/sound-designer/frameworks/sound-rights-and-consent.md,
-  packages/media-gen/src/lipsync-check.ts,
-  packages/media-gen/tests/lipsync.test.ts
+  skills/sound-designer/frameworks/sound-rights-and-consent.md
 - Gap: only the dialect rule is code (`dialectAllowed`, tested); no
   step reads a music choice for these cases. No claim of compliance.
 
@@ -394,7 +392,6 @@ audio check with no person, the cost of sound, and cinema formats.
   playbooks/native-listener-test.md
 - Backed by: skills/sound-designer/playbooks/final-listen.md,
   packages/media-gen/src/stt-compare.ts,
-  packages/media-gen/src/lipsync-check.ts,
   packages/reader-panel/src/panel.ts,
   packages/delivery-profiles/src/audio-check.ts
 - Gap: the parts pass on recorded answers; nothing joins them into one

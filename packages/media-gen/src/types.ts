@@ -7,8 +7,7 @@ import type {
 } from "@payroll/marketing/marketing";
 
 /** The providers this package has an adapter for. */
-export type ProviderId = "google" | "elevenlabs" | "fal" | "runpod"
-  | "sync";
+export type ProviderId = "google" | "elevenlabs" | "fal" | "runpod";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
 export type Purpose = "draft" | "finished";
@@ -75,6 +74,11 @@ export type GeneratingMediaOptions = {
   /** The one gate before every paid call (LEDGER 4eb): a call with no
    * ticket from it is refused before a key is opened. */
   firstShot: import("./first-shot").FirstShotGate;
+  /** The reference notes a film or picture prompt is held against
+   * (LEDGER 4pk, copy-guard.ts): required, never defaulted. Resolving
+   * to undefined, or throwing, refuses the call. */
+  noteCheck: (client: string) =>
+    Promise<import("./copy-guard").NoteCheck | undefined>;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
   /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the
@@ -155,6 +159,8 @@ export type Made = {
   licence?: string;
   /** The seed the picture was made with, if one was used. */
   seed?: number;
+  /** Every file sent as a reference: label, type, size, hash. */
+  uploads?: import("./fal-upload").UploadRecord[];
 };
 
 /** An adapter's answer to a refusal or a failure. `charged` is set
