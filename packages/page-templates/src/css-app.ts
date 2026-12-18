@@ -1,6 +1,6 @@
 // Dashboards, phone screens and the design-system sheet.
 export const CSS_APP = `
-.mt-dash{display:grid;grid-template-columns:220px 1fr;min-height:640px;
+.mt-dash{display:grid;grid-template-columns:220px 1fr;min-height:100vh;
 background:var(--paper)}
 .mt-side{background:var(--ink);color:var(--paper);padding:20px;
 display:grid;align-content:start;gap:6px}
@@ -45,7 +45,14 @@ border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);
 background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
 .mt-tabs button[aria-pressed=true]{background:var(--ink);
 color:var(--paper)}
-.mt-phone{width:min(100%,360px);margin:32px auto;
+.mt-stage{min-height:100vh;display:grid;align-items:center;
+gap:calc(40px*var(--d));padding:32px 20px;grid-template-columns:1fr auto;
+max-width:1160px;margin-inline:auto}
+.mt-stage .mt-hero{padding:0}
+.mt-stagebg{background:linear-gradient(160deg,color-mix(in srgb,
+var(--accent) 14%,var(--paper)),var(--paper))}
+.mt-cap{display:block;font-size:.8rem;margin-bottom:8px}
+.mt-phone{width:min(100%,360px);margin:0 auto;
 border-radius:calc(var(--r)*2.4);border:10px solid var(--ink);
 background:var(--paper);overflow:hidden;min-height:640px;
 display:grid;grid-template-rows:auto 1fr auto}
@@ -65,7 +72,12 @@ margin-inline-start:auto}
 .mt-sw i{display:block;height:72px;border-radius:var(--r);
 border:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 @media (max-width:820px){
+.mt-stage{grid-template-columns:1fr;padding:0}
+.mt-stage .mt-copy{display:none}
+.mt-phone{border:0;border-radius:0;width:100%;min-height:100vh}
 .mt-dash{grid-template-columns:1fr}
+.mt-side b{white-space:nowrap;margin-inline-end:12px}
+.mt-side a{white-space:nowrap}
 .mt-side{display:flex;overflow-x:auto}
 .mt-kpis{grid-template-columns:1fr 1fr}
 .mt-panels{grid-template-columns:1fr}}

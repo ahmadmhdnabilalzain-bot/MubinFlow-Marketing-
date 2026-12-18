@@ -5,11 +5,15 @@ import { esc, icon } from "./html";
 const TABS = ["home", "box", "card", "user"];
 
 const frame = (c: MarketingBlockCtx, title: string, body: string,
-  on: number): string => `<div class="mt-phone"><div class="mt-top">`
+  on: number): string => `<div class="mt-stagebg"><div class="mt-stage">`
+  + `<div class="mt-copy mt-hero"><p class="mt-eyebrow">`
+  + `${esc(c.t.eyebrow)}</p><h1>${esc(c.t.title)}</h1><p class="mt-lead `
+  + `mt-muted">${esc(c.t.lead)}</p><p class="mt-proof mt-muted">`
+  + `${esc(c.t.proof)}</p></div><div class="mt-phone"><div class="mt-top">`
   + `<span>${esc(title)}</span>${icon("menu")}</div><div class="mt-scr">`
   + `${body}</div><div class="mt-tab">${c.t.nav.map((n, i) =>
     `<span${i === on ? " aria-current=page" : ""}>${icon(TABS[i]
-      ?? "star")}${esc(n)}</span>`).join("")}</div></div>`;
+      ?? "star")}${esc(n)}</span>`).join("")}</div></div></div></div>`;
 
 const card = (a: string, b: string): string =>
   `<div class="mt-card" style="padding:16px"><h3>${esc(a)}</h3>`

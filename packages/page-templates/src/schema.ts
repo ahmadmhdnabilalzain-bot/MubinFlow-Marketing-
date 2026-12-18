@@ -18,6 +18,8 @@ export const MARKETING_SHARED_CONTROLS: MarketingControl[] = [
   { kind: "range", key: "motion", label: "Motion", min: 0, max: 1,
     step: 0.25, default: 1 },
   { kind: "toggle", key: "dark", label: "Dark mode", default: false },
+  { kind: "choice", key: "display", label: "Headline type",
+    options: ["sans", "serif"], default: "sans" },
   { kind: "choice", key: "lang", label: "Language",
     options: ["en", "ar"], default: "en" },
 ];

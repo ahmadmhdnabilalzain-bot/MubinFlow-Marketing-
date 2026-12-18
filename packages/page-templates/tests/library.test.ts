@@ -82,12 +82,25 @@ describe("palette and words", () => {
   });
 });
 
+describe("look", () => {
+  it("each sample wears its own colours and every default reads", () => {
+    const acc = new Set(["clinic-calm", "freight-line", "store-front",
+      "ai-assistant"].map((i) => marketingTemplateRender(i)
+      .settings["accent"]));
+    expect(acc.size).toBe(4);
+    for (const t of ids) {
+      expect(() => marketingTemplateRender(t, { settings: {
+        dark: true } })).not.toThrow();
+    }
+  });
+});
+
 describe("export", () => {
   it("holds page, settings, README and licence", () => {
     const f = marketingTemplateExport("saas-ops");
     expect(f.map((x) => x.path)).toEqual(["index.html",
       "settings.json", "README.md", "LICENCE.txt"]);
-    expect(JSON.parse(f[1]!.text).accent).toBe("#2b3fff");
+    expect(JSON.parse(f[1]!.text).accent).toBe("#a14a08");
   });
 });
 

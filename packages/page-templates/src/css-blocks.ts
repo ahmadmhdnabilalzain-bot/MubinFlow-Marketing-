@@ -18,6 +18,10 @@ grid-auto-rows:minmax(150px,auto)}
 .mt-bento .mt-card:nth-child(4){grid-column:span 2}
 .mt-bento.six .mt-card:nth-child(4){grid-column:span 1}
 .mt-bento.six .mt-card:nth-child(5){grid-column:span 2}
+.mt-tick{list-style:none;margin:24px 0 0;padding:0;display:grid;
+gap:10px}
+.mt-tick li::before{content:"\\2713";color:var(--accent-text);
+font-weight:800;margin-inline-end:10px}
 .mt-q{font-size:1.15rem;line-height:1.55}
 .mt-who{margin-top:14px;font-size:.92rem}
 .mt-wall{columns:3;column-gap:var(--g)}

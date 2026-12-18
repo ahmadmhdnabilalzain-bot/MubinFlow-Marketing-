@@ -16,12 +16,12 @@ const feature = (f: { title: string; text: string }, i: number): string =>
 
 const features = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec" id="${esc(c.t.nav[0] ?? "a")}"><div `
-  + `class="mt-wrap"><h2>${esc(c.t.eyebrow)}</h2><div class="mt-grid" `
+  + `class="mt-wrap"><h2>${esc(c.h.features)}</h2><div class="mt-grid" `
   + `style="--cols:${cols(c)}">${c.t.features.map(feature).join("")}`
   + `</div></div></section>`;
 
 const bento = (six: boolean) => (c: MarketingBlockCtx): string =>
-  `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.t.title)}`
+  `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.bento)}`
   + `</h2><div class="mt-bento${six ? " six" : ""}">`
   + `${c.t.features.slice(0, six ? 6 : 4).map(feature).join("")}`
   + `</div></div></section>`;
@@ -33,8 +33,9 @@ const quote = (q: { text: string; name: string; role: string }): string =>
   + `<span class="mt-muted">${esc(q.role)}</span></figcaption></figure>`;
 
 const wall = (c: MarketingBlockCtx): string =>
-  `<section class="mt-sec"><div class="mt-wrap"><div class="mt-wall">`
-  + `${c.t.quotes.concat(c.t.quotes).map(quote).join("")}`
+  `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.quotes)}`
+  + `</h2><div class="mt-wall">`
+  + `${c.t.quotes.map(quote).join("")}`
   + `</div></div></section>`;
 
 const single = (c: MarketingBlockCtx): string =>
@@ -42,29 +43,32 @@ const single = (c: MarketingBlockCtx): string =>
   + `${quote(c.t.quotes[0] ?? { text: "", name: "", role: "" })}`
   + `</div></section>`;
 
-const price = (hot: number) => (p: MarketingBlockCtx["t"]["plans"][0],
+type Plan = MarketingBlockCtx["t"]["plans"][0];
+
+const price = (hot: number, cta: string) => (p: Plan,
   i: number): string => `<article class="mt-card mt-price mt-rise${
   i === hot ? " hot" : ""}"><h3>${esc(p.name)}</h3><strong>`
   + `${esc(p.price)}</strong><span class="mt-muted">${esc(p.note)}`
   + `</span><ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}`
   + `</ul><a class="mt-btn${i === hot ? " pri" : ""}" href="#contact">`
-  + `${esc(p.name)}</a></article>`;
+  + `${esc(cta)}</a></article>`;
 
 const pricing = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec" id="pricing"><div class="mt-wrap"><h2>`
-  + `${esc(c.t.cta2)}</h2><div class="mt-grid" style="--cols:${
+  + `${esc(c.h.pricing)}</h2><div class="mt-grid" style="--cols:${
     Math.min(3, c.t.plans.length)}">`
-  + `${c.t.plans.map(price(1)).join("")}</div></div></section>`;
+  + `${c.t.plans.map(price(1, c.t.cta)).join("")}</div></div></section>`;
 
 const steps = (c: MarketingBlockCtx): string =>
-  `<section class="mt-sec"><div class="mt-wrap"><div class="mt-steps">`
+  `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.steps)}`
+  + `</h2><div class="mt-steps">`
   + `${c.t.steps.map((s) => `<article class="mt-card mt-rise"><h3>`
     + `${esc(s.title)}</h3><p class="mt-muted">${esc(s.text)}</p>`
     + `</article>`).join("")}</div></div></section>`;
 
 const faq = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap mt-faq" `
-  + `style="max-width:760px">${c.t.faq.map((f, i) =>
+  + `style="max-width:760px"><h2>${esc(c.h.faq)}</h2>${c.t.faq.map((f, i) =>
     `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary>`
     + `<p class="mt-muted">${esc(f.a)}</p></details>`).join("")}`
   + `</div></section>`;
@@ -72,7 +76,9 @@ const faq = (c: MarketingBlockCtx): string =>
 const contact = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec" id="contact"><div class="mt-wrap mt-contact">`
   + `<div><h2>${esc(c.t.cta)}</h2><p class="mt-muted" style="margin-top:`
-  + `12px">${esc(c.t.lead)}</p></div><form class="mt-form" `
+  + `12px">${esc(c.t.lead)}</p><ul class="mt-tick">${c.t.features
+    .slice(0, 3).map((f) => `<li>${esc(f.title)}</li>`).join("")}</ul>`
+  + `</div><form class="mt-form" `
   + `onsubmit="return false"><label>${esc(c.t.form.name)}<input `
   + `name="name" autocomplete="name"></label><label>`
   + `${esc(c.t.form.email)}<input name="email" type="email" `
@@ -92,7 +98,7 @@ const footer = (c: MarketingBlockCtx): string =>
   + `${esc(c.t.city)}</p></div>${c.t.footer.map((f) =>
     `<div><b>${esc(f.head)}</b>${f.links.map((l) =>
       `<a href="#">${esc(l)}</a>`).join("")}</div>`).join("")}</div>`
-  + `<div class="mt-wrap"><small>${esc(c.t.brand)} · ${esc(c.t.city)}`
+  + `<div class="mt-wrap"><small>${esc(c.t.proof)}`
   + `</small></div></footer>`;
 
 const footerMin = (c: MarketingBlockCtx): string =>

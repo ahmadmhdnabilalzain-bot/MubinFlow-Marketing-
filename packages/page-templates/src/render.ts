@@ -6,6 +6,7 @@ import { CSS_BLOCKS } from "./css-blocks";
 import { CSS_APP } from "./css-app";
 import { marketingPalette } from "./colour";
 import { esc } from "./html";
+import { MARKETING_HEADS } from "./copy-heads";
 import { marketingBlockById, marketingTemplateById,
   marketingTemplateControls } from "./registry";
 import { marketingNormalise } from "./schema";
@@ -69,11 +70,15 @@ export function marketingTemplateRender(id: string,
     opts.settings ?? {});
   const lang = settings["lang"] as MarketingLang;
   const t = copyFor(def.sample, lang, opts.copy);
+  const heads = MARKETING_HEADS[def.sample]![lang];
   const inner = def.blocks.map((b) => marketingBlockById(b)
-    .render({ s: settings, t, lang })).join("\n");
+    .render({ s: settings, t, lang, h: heads })).join("\n");
   const dir = lang === "ar" ? "rtl" : "ltr";
   const dark = settings["dark"] === true ? " mt-dark" : "";
-  const body = `<div class="mt${dark}" dir="${dir}" lang="${lang}" `
+  const solo = def.blocks.length === 1 ? " mt-solo" : "";
+  const serif = settings["display"] === "serif" ? " mt-serif" : "";
+  const body = `<div class="mt${dark}${serif}${solo}" dir="${dir}" `
+    + `lang="${lang}" `
     + `style="${vars(settings)}">\n${inner}\n</div>`;
   const html = `<!doctype html>\n<html lang="${lang}" dir="${dir}">\n`
     + `<head><meta charset="utf-8"><meta name="viewport" `

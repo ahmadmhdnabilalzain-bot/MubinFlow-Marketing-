@@ -40,6 +40,7 @@ export interface MarketingCopy {
 }
 
 export interface MarketingBlockCtx {
+  h: import("./copy-heads").MarketingHeads;
   s: MarketingTemplateSettings;
   t: MarketingCopy;
   lang: MarketingLang;

@@ -44,7 +44,7 @@ export async function inspect(browser: Browser, html: string,
     const over = [...document.querySelectorAll(".mt *")].filter((e) => {
       const r = e.getBoundingClientRect();
       return r.width > 0 && r.right > innerWidth + 1
-        && !e.closest(".mt-side,.mt-bars,.mt-wall");
+        && !e.closest(".mt-side,.mt-bars,.mt-wall,.mt-art");
     }).length;
     return { scrollW: d.scrollWidth, clientW: d.clientWidth,
       height: d.scrollHeight, smallTargets: small, overflowing: over };

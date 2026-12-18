@@ -33,31 +33,38 @@ const table = (c: MarketingBlockCtx): string =>
       + `<td class="${r.delta.startsWith("-") ? "mt-down" : "mt-up"}">`
       + `${esc(r.delta)}</td></tr>`).join("")}</tbody></table></div>`;
 
+const cap = (t: string): string =>
+  `<span class="mt-cap mt-muted">${esc(t)}</span>`;
+
 const labels = (c: MarketingBlockCtx): string[] =>
   c.t.rows.map((r) => r.name);
 
 const rowNums = (n: number): number[] =>
   Array.from({ length: n }, (_, i) => 40 + ((i * 37) % 55));
 
+const lab = (c: MarketingBlockCtx, i: number): string =>
+  cap(c.t.stats[i]?.label ?? "");
+
 const analytics = (c: MarketingBlockCtx): string => shell(c, kpis(c)
-  + `<div class="mt-panels"><div class="mt-card">${sparkline(
-    series(24, 1), 480, 96)}</div><div class="mt-card">${donut(
-    82, c.t.stats[1]?.value ?? "82%")}</div></div>${table(c)}`);
-
-const sales = (c: MarketingBlockCtx): string => shell(c, kpis(c)
-  + `<div class="mt-panels"><div class="mt-card">${bars(rowNums(
-    c.t.rows.length), labels(c))}</div>${table(c)}</div>`);
-
-const ops = (c: MarketingBlockCtx): string => shell(c,
-  `<div class="mt-panels"><div class="mt-card">${donut(
-    98, c.t.stats[1]?.value ?? "98%")}</div><div class="mt-card">`
-  + `${sparkline(series(16, 3), 320, 96)}</div></div>${kpis(c)}`
+  + `<div class="mt-panels"><div class="mt-card">${lab(c, 0)}`
+  + `${sparkline(series(24, 1), 480, 96)}</div><div class="mt-card">`
+  + `${lab(c, 1)}${donut(82, c.t.stats[1]?.value ?? "82%")}</div></div>`
   + table(c));
 
+const sales = (c: MarketingBlockCtx): string => shell(c, kpis(c)
+  + `<div class="mt-panels"><div class="mt-card">${lab(c, 0)}`
+  + `${bars(rowNums(c.t.rows.length), labels(c))}</div>${table(c)}</div>`);
+
+const ops = (c: MarketingBlockCtx): string => shell(c,
+  `<div class="mt-panels"><div class="mt-card">${lab(c, 1)}`
+  + `${donut(98, c.t.stats[1]?.value ?? "98%")}</div><div class="mt-card">`
+  + `${lab(c, 0)}${sparkline(series(16, 3), 320, 96)}</div></div>`
+  + `${kpis(c)}${table(c)}`);
+
 const finance = (c: MarketingBlockCtx): string => shell(c, kpis(c)
-  + `<div class="mt-card">${sparkline(series(30, 2), 720, 120)}</div>`
-  + `<div class="mt-panels">${table(c)}<div class="mt-card">`
-  + `${bars(rowNums(4), labels(c).slice(0, 4))}</div></div>`);
+  + `<div class="mt-card">${lab(c, 0)}${sparkline(series(30, 2), 720, 120)}`
+  + `</div><div class="mt-panels">${table(c)}<div class="mt-card">`
+  + `${lab(c, 2)}${bars(rowNums(4), labels(c).slice(0, 4))}</div></div>`);
 
 const B = (id: string, name: string,
   render: MarketingBlock["render"]): MarketingBlock =>

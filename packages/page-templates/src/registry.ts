@@ -25,6 +25,19 @@ export function marketingTemplateById(id: string): MarketingTemplateDef {
   return t;
 }
 
+/** Default colours and type by industry, so no two samples look alike. */
+export const MARKETING_SAMPLE_LOOK: Record<string,
+  Record<string, string>> = {
+  clinic: { ink: "#10302c", paper: "#f3f7f4", accent: "#0b6b5d",
+    surface: "#ffffff", display: "serif" },
+  trade: { ink: "#0d1b2e", paper: "#f5f3ee", accent: "#a14a08",
+    surface: "#ffffff", display: "sans" },
+  shop: { ink: "#2b1a10", paper: "#f6efe4", accent: "#8a5a16",
+    surface: "#fffaf1", display: "serif" },
+  ai: { ink: "#12102b", paper: "#f4f3fb", accent: "#4a3fd6",
+    surface: "#ffffff", display: "sans" },
+};
+
 /** The controls of a template: shared, its blocks' own, its own. */
 export function marketingTemplateControls(
   id: string): MarketingControl[] {
@@ -34,5 +47,9 @@ export function marketingTemplateControls(
     for (const c of marketingBlockById(b).controls) own.set(c.key, c);
   }
   for (const c of t.controls) own.set(c.key, c);
-  return marketingControlsFor([...own.values()]);
+  const look = MARKETING_SAMPLE_LOOK[t.sample] ?? {};
+  return marketingControlsFor([...own.values()]).map((c) => {
+    const d = look[c.key];
+    return d === undefined ? c : { ...c, default: d } as MarketingControl;
+  });
 }
