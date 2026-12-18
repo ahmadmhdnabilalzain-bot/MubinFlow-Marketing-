@@ -10,7 +10,7 @@ import type { MarketingEngine } from './types';
 export const oilEngine: MarketingEngine = (src0, p) => {
   const src = crop(src0, p.num('cropPosition', 0.3));
   const w = src.width, h = src.height;
-  const base = Math.max(2.5, p.num('brushSize', 0.034) * w * 0.4);
+  const base = Math.max(3, p.num('brushSize', 0.034) * w * 0.55);
   const passes = Math.round(p.num('passes', 3));
   const longer = p.num('strokeLength', 4.5);
   const follow = p.num('followTheForm', 0.75);
@@ -44,20 +44,24 @@ export const oilEngine: MarketingEngine = (src0, p) => {
 function stroke(out: ReturnType<typeof marketingRaster>,
   src: ReturnType<typeof marketingRaster>, cx: number, cy: number,
   a: number, len: number, wid: number, bristleK: number): void {
-  const jit = 0.9 + 0.2 * hash2(Math.floor(cx), Math.floor(cy), 77);
-  const s0 = sample(src, cx, cy);
-  const col: Rgb = [s0[0] * jit, s0[1] * jit * (2 - jit), s0[2] * jit];
+  const jit = 0.94 + 0.12 * hash2(Math.floor(cx), Math.floor(cy), 77);
+  const s0 = areaMean(src, cx - wid / 2, cy - wid / 2, cx + wid / 2,
+    cy + wid / 2);
   const dx = Math.cos(a), dy = Math.sin(a);
   for (let t = -len / 2; t <= len / 2; t += 1) {
+    const along = 1 - Math.abs(t) / (len / 2);
     for (let q = -wid / 2; q <= wid / 2; q += 1) {
       const x = Math.round(cx + dx * t - dy * q);
       const y = Math.round(cy + dy * t + dx * q);
       const edge = 1 - Math.abs(q) / (wid / 2);
-      const bristle = 1 + (noise2(q * 1.3, t * 0.2, 5) - 0.5) * bristleK;
-      if (edge > 0.15) {
-        const c: Rgb = [clamp(col[0] * bristle), clamp(col[1] * bristle),
-          clamp(col[2] * bristle)];
-        put(out, x, y, c);
+      const alpha = smooth(0, 0.35, edge) * smooth(0, 0.25, along);
+      const rip = 1 + (noise2(q * 1.1, t * 0.12, 5) - 0.5) * bristleK * 0.35;
+      if (alpha <= 0 || x < 0 || y < 0 || x >= out.width
+        || y >= out.height) continue;
+      const i = (y * out.width + x) * 4;
+      for (let k = 0; k < 3; k++) {
+        const v = clamp((s0[k] ?? 0) * jit * rip);
+        out.data[i + k] = (out.data[i + k] ?? 0) * (1 - alpha) + v * alpha;
       }
     }
   }

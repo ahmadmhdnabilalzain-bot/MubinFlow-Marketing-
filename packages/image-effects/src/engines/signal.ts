@@ -56,10 +56,11 @@ function slitScan(src: MarketingRaster, p: MarketingParams):
     const k = clamp((a - clear) / (1 - clear));
     const slit = pos * len;
     const t = rows ? x : y;
-    const off = (t - slit) * k * disp * stretch * 2.2;
-    const wave = noise2((rows ? y : x) / 60, k * 4, 5) * k * disp * len * 0.4;
-    return rows ? sample(src, t - off - wave, y)
-      : sample(src, x, t - off - wave);
+    const f = 1 - k * stretch * 0.96;
+    const wave = (noise2((rows ? y : x) / 55, k * 2, 5) - 0.5) * k * disp
+      * len * 1.2;
+    const srcT = slit + (t - slit) * f + wave;
+    return rows ? sample(src, srcT, y) : sample(src, x, srcT);
   });
 }
 

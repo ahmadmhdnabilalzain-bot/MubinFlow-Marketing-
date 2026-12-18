@@ -69,10 +69,10 @@ export const scalesEngine: MarketingEngine = (src, p, t) => {
     const l = luma(c);
     const lightK = Math.max(0, nx * Math.cos(ang) + ny * Math.sin(ang))
       + z * 0.3;
-    const film = hue((p.num('filmHue', 0) + l * 0.6 + u * 0.1 + v * 0.1
-      + t * 0.02) % 1, 0.8, 1);
-    const metal = mixRgb([l * (1 - blk) * 0.6, l * (1 - blk) * 0.6,
-      l * (1 - blk) * 0.6], film, iri * (0.25 + l * 0.6));
+    const film = hue((p.num('filmHue', 0) + 0.55 + l * 0.35 + u * 0.05
+      + v * 0.05 + t * 0.02) % 1, 0.6, 0.9);
+    const dark = 0.12 + l * (1 - blk) * 0.8;
+    const metal = mixRgb([dark, dark, dark], film, iri * (0.1 + l * 0.35));
     const spec = Math.max(0, lightK) ** 3 * gl * 1.2;
     const seamK = smooth(1 - seam * 2, 1, r);
     return [clamp(metal[0] + spec - seamK * 0.7), clamp(metal[1] + spec
@@ -128,9 +128,9 @@ const poolCore: MarketingEngine = (src, p, t) => {
     const sp = hash2(Math.floor(x / (p.num('sparkleSize', 2) + 1)),
       Math.floor(y / (p.num('sparkleSize', 2) + 1)), 8)
       < p.num('sparkleAmount', 0) * 0.02 * p.num('sparkle', 0) * 2 ? 0.9 : 0;
-    return [clamp(c[0] + lightC[0] * (f[0] * 0.55 + sp)),
-      clamp(c[1] + lightC[1] * (f[1] * 0.55 + sp)),
-      clamp(c[2] + lightC[2] * (f[2] * 0.55 + sp))];
+    return [clamp(c[0] + lightC[0] * (f[0] * 0.36 + sp)),
+      clamp(c[1] + lightC[1] * (f[1] * 0.36 + sp)),
+      clamp(c[2] + lightC[2] * (f[2] * 0.36 + sp))];
   }), };
 };
 

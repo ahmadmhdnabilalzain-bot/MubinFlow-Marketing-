@@ -25,6 +25,36 @@ export const SOURCES = [
   ['bottle', '3:4', 'A glass perfume bottle with an amber liquid on a '
     + 'rippled silk cloth, rim light, soft reflections, dark studio '
     + 'background, premium product photograph.'],
+  ['redwall', '3:4', 'Fashion portrait of a woman in profile in a black '
+    + 'knit top against a saturated vermilion wall, hard side light, '
+    + 'warm rim light on her cheek, eyes closed.'],
+  ['skater', '3:4', 'A skateboarder in mid-air above a concrete ramp at '
+    + 'dusk, deep teal sky with orange clouds, dramatic low angle, '
+    + 'motion frozen, sharp.'],
+  ['bust', '3:4', 'A classical marble bust of a bearded philosopher on '
+    + 'a pure black background, strong dramatic side light, fine '
+    + 'carved curls and beard, museum photograph.'],
+  ['heron', '3:4', 'A grey heron standing in still misty water at dawn, '
+    + 'pale grey sky, reeds, minimal calm composition, high detail.'],
+  ['tiger', '3:4', 'Extreme close-up of a tiger face with amber eyes, '
+    + 'wet fur detail, whiskers, wildlife photograph, sharp.'],
+  ['forest', '3:4', 'A sunlit tropical forest path with lush green '
+    + 'foliage, ferns and palms, a bright blue sky through the canopy, '
+    + 'wide landscape photograph.'],
+  ['tower', '3:4', 'Twin art-deco skyscrapers seen from street level '
+    + 'against a clear blue sky, strong symmetry, crisp architectural '
+    + 'photograph.'],
+  ['tulips', '3:4', 'A bunch of red and pink tulips in a glass vase on '
+    + 'a dark table, soft window light, shallow depth of field, still '
+    + 'life photograph.'],
+  ['eye', '3:4', 'Extreme macro of a human eye with a vivid blue iris '
+    + 'and long lashes, studio lighting, razor-sharp detail.'],
+  ['softportrait', '3:4', 'A young woman in a black turtleneck looking '
+    + 'over her shoulder in soft overcast daylight, pale grey-blue '
+    + 'background, calm editorial portrait photograph.'],
+  ['water', '3:4', 'Top-down view of a turquoise swimming pool with '
+    + 'sunlit rippling water and a woman floating on a pale lilo, '
+    + 'summer light.'],
 ];
 
 const API = 'https://api.higgsfield.ai';
@@ -65,7 +95,9 @@ export async function main(argv) {
   const { writeCap, withUsage, gatedFetch } = await import(
     '../../../tools/lib/usage.mjs');
   writeCap(dir, 1);
+  const only = argv.filter((a) => !a.startsWith('--'));
   for (const [name, ratio, subject] of SOURCES) {
+    if (only.length && !only.includes(name)) continue;
     const file = path.join(OUT, `${name}.jpg`);
     if (fs.existsSync(file) && !argv.includes('--redo')) continue;
     const url = await make(subject, ratio, gatedFetch, withUsage);

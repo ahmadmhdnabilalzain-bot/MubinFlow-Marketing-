@@ -1,0 +1,105 @@
+{
+ "slug": "amber-oil",
+ "rounds": [
+  {
+   "effect": "amber-oil",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "amber-oil",
+    "url": "https://horizonx.so/textures/amber-oil"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20388219999999999,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 3.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "It is a generic oil-paint filter over a stock portrait, with noisy,",
+     "smeared brush marks, jagged halos around the sweater and muddy skin",
+     "tones. The two stills are identical, so no motion shows."
+    ],
+    "rival": [
+     "The saturated red field against black clothing and a warm rim light",
+     "makes a strong, controlled palette. The off-centre profile leaves good",
+     "negative space, and the brushwork stays clean with no banding. Both",
+     "stills are identical, so no motion shows."
+    ],
+    "verdict": [
+     "B is clearly better: it has a deliberate palette, clean painterly",
+     "rendering and a confident composition, while A reads as a crude",
+     "default filter with artifacts. Neither shows any visible motion."
+    ]
+   },
+   "at": "2026-12-18T01:27:52.005Z",
+   "source": "portrait",
+   "oursSha": [
+    "22e607341a8bdbae249b3f1e7a5a26aceb3d800eb0244b298f212bab215cd786",
+    "22e607341a8bdbae249b3f1e7a5a26aceb3d800eb0244b298f212bab215cd786"
+   ],
+   "theirsSha": [
+    "11380846f14e10bd65c2df5b722d0afb4892c82342953877295a37632fc93f5e",
+    "50a89841faf6dfa4d341f06059448717acdc1a5fdff106968f6aa73fa563570e"
+   ],
+   "family": null
+  }
+ ]
+}

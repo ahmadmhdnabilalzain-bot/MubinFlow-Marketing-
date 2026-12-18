@@ -13,7 +13,9 @@ import type { MarketingEngine } from './types';
 
 const DEFAULT_RAMP = ' .:-=+*#%@';
 
-interface Cell { ch: string; l: number; col: Rgb; on: boolean }
+interface Cell {
+  ch: string; l: number; col: Rgb; on: boolean; subj: number;
+}
 
 /** The characters ordered by how much ink they carry, light to dark. */
 export function glyphRamp(text: string): string {
@@ -24,22 +26,26 @@ export function glyphRamp(text: string): string {
     - marketingGlyphInk(b)).join('');
 }
 
-/** How far each cell is from the picture's border colour, 0..1. */
+/** How far each cell is from the nearest colour on the picture's
+ * border, 0..1: sky and wall drop out, the subject stays. */
 function subjectMask(cols: number, rows: number, cells: Rgb[]):
   Float32Array {
   const edge: Rgb[] = [];
-  for (let x = 0; x < cols; x++) {
+  for (let x = 0; x < cols; x += 2) {
     edge.push(cells[x] ?? [0, 0, 0], cells[(rows - 1) * cols + x] ?? [0, 0, 0]);
   }
-  for (let y = 0; y < rows; y++) {
+  for (let y = 0; y < rows; y += 2) {
     edge.push(cells[y * cols] ?? [0, 0, 0],
       cells[y * cols + cols - 1] ?? [0, 0, 0]);
   }
-  const m: Rgb = [0, 1, 2].map((k) => edge.reduce((s, c) => s
-    + (c[k as 0 | 1 | 2]), 0) / edge.length) as unknown as Rgb;
   const out = new Float32Array(cells.length);
   cells.forEach((c, i) => {
-    out[i] = clamp(Math.hypot(c[0] - m[0], c[1] - m[1], c[2] - m[2]) * 2.4);
+    let near = 9;
+    for (const e of edge) {
+      near = Math.min(near, Math.hypot(c[0] - e[0], c[1] - e[1],
+        c[2] - e[2]));
+    }
+    out[i] = clamp((near - 0.03) / 0.1);
   });
   return blurPlane(out, cols, rows, 1);
 }
@@ -73,10 +79,11 @@ export const glyphEngine: MarketingEngine = (src, p, t) => {
     let l = clamp((luma(col) - 0.5) * (1 + c) + 0.5 + b);
     l = l ** (1 - body * 0.5);
     if (detail > 0) l = clamp(l + detail * edgeOf(cells, i, cols) * 3);
-    if (subject) l *= subject[i] ?? 0;
+    const subj = subject ? subject[i] ?? 0 : 1;
+    l *= subj;
     if (p.on('invert') !== darkInk) l = 1 - l;
     const idx = Math.min(ramp.length - 1, Math.floor(l * ramp.length));
-    return { ch: ramp[idx] ?? ' ', l, col, on: l > 0.04 };
+    return { ch: ramp[idx] ?? ' ', l, col, on: l > 0.04, subj };
   });
   const out = paint(src, p, list, { cols, rows, cw, ch, t });
   return { raster: finish(out, p), txt: textOf(list, cols, rows),
@@ -117,7 +124,8 @@ function paint(src: MarketingRaster, p: Parameters<MarketingEngine>[1],
     const cell = list[cy * g.cols + cx];
     if (!cell) return field;
     const u = x / g.cw - cx, v = y / g.ch - cy;
-    let col: Rgb = field;
+    let col: Rgb = cell.subj < 1
+      ? mixRgb(field, cell.col, (1 - cell.subj) * 0.7) : field;
     if (tiles > 0 && cell.on) {
       col = mixRgb(field, cell.col, tiles * cell.l * 0.55);
     }
