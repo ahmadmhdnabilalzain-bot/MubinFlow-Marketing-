@@ -10,6 +10,7 @@ import {
   type MarketingCouncilRefill, type MarketingCouncilReview,
 } from "@payroll/contract";
 import { choose, slotProblems, type Ranked } from "./council-gates";
+import { fillFacts } from "./council-facts";
 import {
   COUNCIL_SYSTEM, draftPrompt, readRefill, readVerdicts, refillReviewPrompt,
 } from "./council-prompts";
@@ -88,7 +89,8 @@ async function refill(c: Refilling, all: Ranked[], banned: Set<string>,
     return draftPrompt(i, kept, w.notes, m.readsPacks === true,
       mine.map((n) => statements[n] as string),
       mine.map((n) => pools[n] ?? []), avoid);
-  }, (_m, a) => readRefill(a.text), [...slots.keys()]);
+  }, (_m, a) => readRefill(a.text, (c) => fillFacts(c, i, kept)),
+    [...slots.keys()]);
   const fresh: Ranked[] = [];
   for (const { member, value } of got) {
     const mine = slots.get(member.id) ?? [];

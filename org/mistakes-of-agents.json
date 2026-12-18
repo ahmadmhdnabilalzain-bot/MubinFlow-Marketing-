@@ -189,6 +189,53 @@
     "file": "tools/brand-source.test.mjs",
     "name": "am-9: a draft keeps the brand with any kept logo file"
    }
+  },
+  {
+   "id": "am-10",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "Left the logo field out of its drafted concepts, so the council ",
+    "dropped the draft and refused for want of members."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/council-prompts.ts",
+    "packages/marketing/src/marketing/services/council-repair.ts"
+   ],
+   "test": {
+    "file": "packages/marketing/tests/marketing/council-logo-revise.test.ts",
+    "name": "am-10: a draft that leaves the logo out"
+   }
+  },
+  {
+   "id": "am-11",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director, marketing-strategist, web-designer",
+   "what": [
+    "Wrote fixed facts or broke shape limits in drafted concepts: a ",
+    "suite name over 60 characters, a suite with fewer than 2 live ",
+    "products (the signed brief has one live and one not live yet, so the ",
+    "schema forced a not-live product to be shown as live), a brand colour ",
+    "left out, an id not in the core; and every length repair cost the run ",
+    "a slip, so three seats spent the run's budget of 2 and the council ",
+    "was held."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/council-facts.ts",
+    "packages/marketing/src/marketing/services/council-limits.ts",
+    "packages/marketing/src/marketing/services/council-prompts.ts",
+    "packages/marketing/src/marketing/services/council-round.ts",
+    "packages/marketing/src/marketing/services/council-worst.ts",
+    "packages/contract/src/marketing-council.ts",
+    "packages/contract/src/marketing-landing-concepts.ts",
+    "tools/lib/visual-flow-council.mjs"
+   ],
+   "test": {
+    "file": "packages/marketing/tests/marketing/council-facts.test.ts",
+    "name": "am-11:"
+   }
   }
  ]
 }

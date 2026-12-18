@@ -26,7 +26,7 @@ function approvedProblems(c, comments, job, kept) {
   // Our own site shows MubinFlow's suite as the site has it; another
   // business shows more than one of its own products (the schema).
   if (job === 'agency-only') out.push(...suiteProblems(c));
-  else if (list(c.suite?.live).length < 2) {
+  else if (list(c.suite?.live).length + list(c.suite?.next).length < 2) {
     out.push(`${at}: it covers a single product; the suite is shown`);
   }
   return out;

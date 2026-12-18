@@ -1,9 +1,11 @@
 // The most a council run can cost (LEDGER 4mq), so the job's cap can be
 // shown to cover it before a paid run starts. Every planned ask is held
 // at its seat's measured ceiling for its phase; on top of that the run
-// can absorb at most two slips (a 5xx retry, a repair turn or a failed
-// ask counts one, shared by all seats; the third holds the run), so at
-// most two extra asks at the largest ceiling. No ask is doubled.
+// can absorb at most two slips (a 5xx retry, a second repair turn or a
+// failed ask counts one, shared by all seats; the third holds the run),
+// so at most two extra asks at the largest ceiling. A seat's first
+// repair turn in a phase is free of the budget, so each seat's each phase
+// is also held at one more ask (its repair).
 import {
   MARKETING_COUNCIL_FAILURES_MAX, MARKETING_COUNCIL_REFILLS_MAX,
   type MarketingCouncilInput, type MarketingCouncilPhase,
@@ -27,7 +29,8 @@ export const PROMPT_EXTRA = { brainstorm: 0, draft: 16_000,
 export const PROMPT_ALONE = { distinct: 8_200, bench: 8_200 } as const;
 
 export type MarketingCouncilWorst = { usd: number;
-  /** What each seat can be asked, at its ceilings, and the cost. */
+  /** What each seat can be asked, at its ceilings (and a repair of each
+   * phase), and the cost. */
   seats: { id: string; asks: Record<string, number>; usd: number }[];
   /** The two extra asks the failure budget allows, at the largest. */
   slips: { asks: number; usd: number };
@@ -79,7 +82,7 @@ export function councilWorstCase(input: MarketingCouncilInput,
       const one = m.worstAskUsd?.(phase as MarketingCouncilPhase,
         promptChars(input, base, phase));
       if (one === undefined && !unknown.includes(m.id)) unknown.push(m.id);
-      usd += n * (one ?? 0);
+      usd += (n + 1) * (one ?? 0);
       if (phase === "draft" || phase === "review") {
         refills += MARKETING_COUNCIL_REFILLS_MAX * (one ?? 0);
       }

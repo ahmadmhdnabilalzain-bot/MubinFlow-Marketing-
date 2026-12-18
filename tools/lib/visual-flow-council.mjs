@@ -78,6 +78,32 @@ export function oldCopyLines(src) {
 const floorRootOf = (opts) => opts?.['floor-root']
   ?? process.env.MF_FLOOR_ROOT ?? root;
 
+const NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
+  seven: 7, eight: 8, nine: 9, ten: 10 };
+
+/** The suite as the order's signed client brief records it: the hero
+ * stock (in stock = live, not = live next) and the product lines that
+ * are coming soon (a count, such as "Six sector products (coming
+ * soon)", never names). Undefined when the brief records none. */
+export function suiteRecordOf(order) {
+  const rec = (order.records ?? []).find((r) => r.artifact === 'client-brief'
+    && r.files?.[0] && fs.existsSync(r.files[0]));
+  if (!rec) return undefined;
+  const body = json(rec.files[0]).body ?? {};
+  const stock = body.offerAndSalesProcess?.heroStock;
+  if (!Array.isArray(stock) || stock.length === 0) return undefined;
+  const name = (x) => String(x.product).trim().slice(0, 60);
+  const live = stock.filter((x) => x.inStock === true).map(name);
+  const next = stock.filter((x) => x.inStock === false).map(name);
+  const lines = body.snapshot?.serviceLines ?? body.serviceLines ?? [];
+  const coming = lines.map((l) => /^\s*(\d+|[a-z]+)\b.*\(coming soon/i
+    .exec(String(l))?.[1]).filter(Boolean).map((w) => Number(w)
+    || NUMBERS[w.toLowerCase()]).filter(Boolean);
+  const count = coming.reduce((a, b) => a + b, 0);
+  return live.length === 0 ? undefined : { live, next, coming: [],
+    ...(count > 0 ? { comingCount: count } : {}) };
+}
+
 /** The council's input from the order: its intake, brand and core. */
 export async function councilInput(order, opts) {
   const { marketingReadCouncilCore, marketingReadCouncilFloor } =
@@ -102,6 +128,7 @@ export async function councilInput(order, opts) {
     ...(signed?.websiteStudy && !scope.rework ? { websiteStudy: text(
       signed.websiteStudy).slice(0, 30_000) } : {}),
     statements: own5, ...scope,
+    ...(suiteRecordOf(order) ? { suiteRecord: suiteRecordOf(order) } : {}),
     core: marketingReadCouncilCore(root, { sector: sector.slice(0, 2000),
       stage: 'concept' }),
     floor: marketingReadCouncilFloor(floorRootOf(opts), sector),

@@ -118,6 +118,14 @@ export const MarketingCouncilInput = z.strictObject({
     file: marketingData(200).optional(),
     colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).max(8).optional(),
   }).optional(),
+  /** What the signed brief records of the products (its stock record
+   * and product lines): code sets the suite of every concept from it, so
+   * a not-yet-live product is never shown as live. Names are given only
+   * where the order has them; `comingCount` is a count, never names. */
+  suiteRecord: z.strictObject({ live: z.array(marketingData(60)).min(1)
+    .max(8), next: z.array(marketingData(60)).max(4),
+  coming: z.array(marketingData(60)).max(12),
+  comingCount: z.number().int().min(1).max(20).optional() }).optional(),
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
   /** Set when the brief lists more than one product (LEDGER 4ih). */
@@ -145,8 +153,17 @@ export const MarketingCouncilConceptBody = z.strictObject({
   lookAndFeel: marketingData(400),
   type: z.strictObject({ families: Line, scale: Line }),
   heroTreatment: marketingData(400),
-  suite: z.strictObject({ live: z.array(marketingData(60)).min(2).max(8),
-    coming: z.array(marketingData(60)).max(12), how: marketingData(400) }),
+  suite: z.strictObject({ live: z.array(marketingData(60)).min(1).max(8),
+    /** Products the brief records as not live yet (a Start that opens
+     * Contact): never shown as live. */
+    next: z.array(marketingData(60)).max(4).default([]),
+    coming: z.array(marketingData(60)).max(12),
+    /** How many sectors are coming soon, when the order gives a count
+     * and no names. */
+    comingCount: z.number().int().min(1).max(20).optional(),
+    how: marketingData(400) }).refine((s) => s.live.length + s.next.length
+    >= 2, { path: ["live"],
+      message: "the suite shows at least two products, live or next" }),
   productAndWork: marketingData(400), motion: marketingData(400),
   statement: z.string().regex(/^S\d{1,2}$/),
   shows: z.enum(["product", "output", "none"]),

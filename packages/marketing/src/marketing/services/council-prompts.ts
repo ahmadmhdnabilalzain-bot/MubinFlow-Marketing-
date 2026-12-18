@@ -12,6 +12,21 @@ import {
 import type { MarketingBrandKept } from "@payroll/contract";
 import { z } from "zod";
 import { coreItemsText, coreNeverText } from "./council-core";
+import { suiteRecord } from "./council-facts";
+import { conceptLimits } from "./council-limits";
+
+/** The fields code fills, so the seat does not write them. */
+const FILLED = (i: MarketingCouncilInput) => ["logo",
+  ...(suiteRecord(i) ? ["suite.live", "suite.next", "suite.coming",
+    "suite.comingCount"] : [])];
+const said = (r: NonNullable<ReturnType<typeof suiteRecord>>) =>
+  `live ${r.live.join(", ")}; not live yet ${r.next.join(", ") || "none"}`
+  + `; coming ${r.coming.length || r.comingCount || 0}, no names given`;
+const suiteAsk = (i: MarketingCouncilInput) => suiteRecord(i)
+  ? '{"how": how the suite is shown; the council sets the names ('
+    + said(suiteRecord(i)!) + ')}'
+  : '{"live": live product names, "next": products not live yet, '
+    + '"coming": coming names, "how": how the suite is shown}';
 
 export const COUNCIL_SYSTEM = [
   "You sit on a council of senior designers, each from a different",
@@ -158,33 +173,27 @@ export function draftPrompt(i: MarketingCouncilInput,
   `${avoid === undefined ? "Round 2" : "Refill round"}. Draft exactly ${
     avoid === undefined ? MARKETING_COUNCIL_DRAFTS_MAX : mine.length}`,
   "whole-page",
-  "concepts: each a complete",
-  "design of the landing page, differing from the others as whole",
-  "designs. Other members draft too and the council keeps five: so",
-  "write headlines and messages only you would write, and spread",
-  "your screens: no screen may be in more than two of the five. The",
-  "five must be totally different: each has its own statement, and no",
-  "two share an idea, a lead belief or a message.",
+  "concepts: each a complete landing-page design. The council keeps",
+  "five from all members: write what only you would write, and",
+  "spread your screens",
+  "(none in more than two of the five). The five must be totally",
+  "different: each its own statement, no shared idea, lead belief or",
+  "message.",
   'Answer {"concepts": [ ... ]}; each concept has exactly these keys:',
-  '"headline", "message" (its own, one line), "leadBelief", "centralIdea",',
-  '"layout" (the sections in order, 3 to 20 short names), "palette" (2 to',
-  '8 colours as six capital hex digits, no #), "lookAndFeel", "type"',
-  '({"families": one line of names, not a list, "scale": one line}),',
-  '"heroTreatment", "suite" ({"live": at least',
-  '2 live product names, "coming": coming names, "how": how the suite',
-  'is shown}), "productAndWork" (how the product and our work are shown),',
-  '"logo" (exactly the recorded logo file; every brand colour is in',
-  '"palette"), "motion", "pagePicturePrompt" (the whole page as one',
-  'picture prompt),',
-  '"cites" (1 to 12 item ids of the website knowledge core your concept',
-  'meets or avoids, such as L2 or G18; only items of the files and',
-  'sections the packet names, others are refused), "statement" (the',
-  'id alone, such as "S3", given it),',
-  '"shows" ("product", "output" or "none"), "screenIds" (the screens or',
-  'outputs it shows, from the list), "sampleLabelled" (true when any',
-  "sample data is marked as an example). Lines are at most 160",
-  "characters; lookAndFeel, heroTreatment, productAndWork, motion and",
-  "how 320; centralIdea 240; count them, longer is refused."]
+  '"headline", "message", "leadBelief", "centralIdea",',
+  '"layout", "palette" (six hex digits, no #; the',
+  'council adds the brand colours), "lookAndFeel",',
+  '"type" ({"families": one line of names, "scale": one line}),',
+  '"heroTreatment", "suite" (' + suiteAsk(i) + '), "productAndWork",',
+  '"motion",',
+  '"pagePicturePrompt" (one picture prompt of the page),',
+  '"cites" (ids of core items your concept meets or avoids, like L2',
+  'or G18; only items of the files and sections the packet names),',
+  '"statement" (the id given, such as "S3"),',
+  '"shows" ("product", "output" or "none"), "screenIds" (screens or',
+  'outputs, from the list), "sampleLabelled" (true when any sample',
+  'data is marked as an example). The council sets the logo.',
+  conceptLimits(FILLED(i))]
     .join("\n");
 }
 
@@ -275,10 +284,25 @@ function read<S extends z.ZodType>(s: S, text: string): z.infer<S> {
 }
 
 export const readNote = (text: string) => read(Notes, text);
-export const readConcepts = (text: string): Body[] =>
-  read(Concepts, text).concepts;
-export const readRefill = (text: string): Body[] =>
-  read(Refill, text).concepts;
+/** What code does to each concept as written, before the shape is
+ * read (the fixed facts it fills: council-facts). */
+export type Fill = (concept: unknown) => void;
+
+function filled(text: string, fill?: Fill): unknown {
+  const raw = jsonOf(text) as { concepts?: unknown };
+  if (fill && Array.isArray(raw?.concepts)) raw.concepts.forEach(fill);
+  return raw;
+}
+export const readConcepts = (text: string, fill?: Fill): Body[] => {
+  const r = Concepts.safeParse(filled(text, fill));
+  if (!r.success) throw fail(r.error);
+  return r.data.concepts;
+};
+export const readRefill = (text: string, fill?: Fill): Body[] => {
+  const r = Refill.safeParse(filled(text, fill));
+  if (!r.success) throw fail(r.error);
+  return r.data.concepts;
+};
 /** The verdicts on the refill drafts shown: one for each label. */
 export function readVerdicts(text: string, labels: readonly string[]) {
   const v = read(Verdicts, text).verdicts;

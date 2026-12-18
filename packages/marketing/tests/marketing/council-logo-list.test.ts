@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingCouncilRehearsalMembers, marketingRunCouncil,
 } from "../../src/marketing";
+import { draftProblems } from "../../src/marketing/services/council-gates";
 import { BRAND, input, member, resetJudge, three } from "./council-kit";
 
 const JOINED = "ink.svg, paper.svg, favicon.svg, icon.png";
@@ -36,7 +37,12 @@ describe("am-9: the kept logo as a list", () => {
     const m = three();
     m[0] = member("alpha", { logo: "other.svg" });
     const r = await run(withLogo(JOINED), m);
-    expect(r.dropped.map((d) => d.why).join()).toMatch(
-      /replaces the logo/);
+    // am-11: code sets the primary file; the gate still refuses it
+    expect(r.drafts.filter((d) => d.drafter === "alpha")
+      .map((d) => d.logo)).toEqual(["ink.svg", "ink.svg"]);
+    const kept = { logo: "ink.svg", files: ["ink.svg", "paper.svg"],
+      colours: ["0A0A0A"] };
+    expect(draftProblems({ ...r.drafts[0]!, logo: "other.svg" },
+      withLogo(JOINED), kept).join()).toMatch(/replaces the logo/);
   });
 });
