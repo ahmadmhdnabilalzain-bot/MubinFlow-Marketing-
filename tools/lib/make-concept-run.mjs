@@ -2,8 +2,8 @@
 // director's team writes the document around the council's five; the
 // five are blind-judged against the owner's five first, then the creative
 // director reviews the document; the document is filed awaiting the
-// owner's go (our own site). A gate fault and a review's changes each
-// get one revision, then refused. No picture.
+// owner's go (our own site). A gate fault gets one revision and a
+// review's changes two (4mq, am-17, am-18), then refused. No picture.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
@@ -27,6 +27,9 @@ import {
 } from './visual-flow-make.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { dirOf, docOf, json, refuse, rel, uae } from './make-util.mjs';
+import {
+  pointerOf, reviewPath, reviewShared,
+} from './make-concept-reviews.mjs';
 
 const ART = 'website-concept';
 const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
@@ -61,18 +64,20 @@ async function bench(job, five, deps, file) {
   return rec;
 }
 
-/** The creative director's review of the document, filed; its text and
- * verdict, and what it cost. */
-async function review(order, job, doc, deps, file) {
+/** The creative director's review of the document, filed under its own
+ * name; its text and verdict, what it cost and where it is. `earlier`:
+ * the texts of the reviews before it. */
+async function review(order, job, doc, deps, file, earlier) {
   const { text: system, sent } = buildSystem('creative-director', {
     business: order.businessRead?.file });
   const r = await ask(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
-    orderContext(order)), system);
+    orderContext(order), earlier), system);
   fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
-  return { text: r.text, verdict: verdictOf(r.text), costUsd: r.costUsd };
+  return { text: r.text, verdict: verdictOf(r.text), costUsd: r.costUsd,
+    abs: file };
 }
 
 /** The starting step for the maker: who runs, on what, with which
@@ -103,24 +108,31 @@ function refusalOf(base, code, fix) {
 
 /** The gates on the stored document, then (if they stand) the creative
  * director's review: approved, or the kind of fault, the words to send
- * back and every reason in full. */
+ * back and every reason in full. The review reaches the maker whole,
+ * through the shared material (am-17). */
 async function judge(w, order, base, deps, c) {
   const body = c.doc.record.body;
   const bad = [...keptProblems(body, c.kept),
     ...docProblems(body, order, suiteRecordOf(order)),
     ...producedFaults(w.m, order, body)];
   if (bad.length > 0) return { kind: 'gate', fix: bad, whole: bad };
-  c.review = await review(order, base.job, c.doc, deps, c.reviewAbs);
-  if (c.review.verdict === 'approved') return { approved: true };
-  const say = "The creative director's review asks for changes: ";
-  return { kind: 'review', fix: [say + c.review.text.slice(0, 700)],
-    whole: [say + c.review.text] };
+  const n = c.reviews.length + 1;
+  const r = await review(order, base.job, c.doc, deps,
+    reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text));
+  c.reviews.push(r);
+  if (r.verdict === 'approved') return { approved: true };
+  return { kind: 'review', fix: [pointerOf(n)], whole: [
+    `The creative director's review ${n} asks for changes: ${r.text}`] };
 }
 
-/** The maker's runs and the reviews, over the product store. A fault
- * found by the gates and a review that asks for changes each get one
- * revision of their own (4mq): a second of either kind is a refusal, so
- * the maker runs three times at most. */
+/** How many revisions each kind of fault gets (4mq, am-18): a gate fault
+ * one, a review's changes two. */
+const REVISIONS = { gate: 1, review: 2 };
+
+/** The maker's runs and the reviews, over the product store. A third
+ * review that still asks for changes, or a second gate fault, is a
+ * refusal: the maker runs four times at most (start, one gate revision,
+ * two review revisions). */
 async function loop(w, order, life, base, deps, c) {
   const runs = [];
   c.doc = currentOf(await docOf(w, ART), life);
@@ -128,8 +140,8 @@ async function loop(w, order, life, base, deps, c) {
   const start = await startOf(w, order, base, c.kept, c.extra, c.benchRel,
     (life.after ?? 0) + 1);
   let next = c.doc ? null : start;
-  const spent = { gate: false, review: false };
-  for (let n = 0; n < 4; n++) {
+  const spent = { gate: 0, review: 0 };
+  for (let n = 0; n < 5; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
       runs.push(r);
@@ -141,12 +153,13 @@ async function loop(w, order, life, base, deps, c) {
     const j = await judge(w, order, base, deps, c);
     if (j.approved) return { runs, doc: c.doc };
     const { kind, fix, whole } = j;
-    if (spent[kind]) return { runs, why: refusalOf(base, 'make-out-of-'
-      + `step: ${ART} still fails after its ${kind} revision, so nothing `
-      + 'is filed', whole) };
-    spent[kind] = true;
+    if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
+      `make-out-of-step: ${ART} still fails after its ${kind} revision`
+      + `${REVISIONS[kind] > 1 ? 's' : ''}, so nothing is filed`, whole) };
+    spent[kind] += 1;
     next = { agent: 'creative-director', kind: 'submit', fix,
-      shared: start.shared, extra: start.extra, builtFrom: start.builtFrom,
+      shared: reviewShared(start.shared, c.reviews.map((x) => x.text)),
+      extra: start.extra, builtFrom: start.builtFrom,
       version: c.doc.record.envelope.version };
   }
   return { runs, why: 'make-out-of-step: too many runs' };
@@ -162,7 +175,8 @@ function recordOf(order, runs, c, cost) {
     returns: runs.filter((r) => r.kind === 'submit').length,
     decidedBy: null, done: true, started: at(0), finished: at(-1),
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
-    reviewFile: rel(c.reviewAbs) };
+    reviewFile: rel(c.reviews.at(-1).abs),
+    reviewFiles: c.reviews.map((x) => rel(x.abs)) };
 }
 
 /** `make <order> website-concept`: the whole step. `council`: the
@@ -171,7 +185,7 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   council) {
   const dir = path.join(dirOf(fileName), 'docs');
   const c = { order, docFile: path.join(dir, `${ART}.json`),
-    reviewAbs: path.join(dir, `${ART}-review.md`),
+    dir, reviews: [],
     benchAbs: path.join(dir, `${ART}-bench.json`) };
   c.benchRel = rel(c.benchAbs);
   const rule = await import('../../packages/contract/src/index.ts');
@@ -186,7 +200,7 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   if (!made.doc) return refuse([made.why]);
   const kept = { ...order, signed: council.signed };
   const cost = made.runs.reduce((a, r) => a + (r.costUsd ?? 0), 0)
-    + bn.costUsd + (c.review?.costUsd ?? 0);
+    + bn.costUsd + c.reviews.reduce((a, x) => a + x.costUsd, 0);
   const rec = recordOf(order, made.runs, c, cost);
   const { envelope, body } = made.doc.record;
   const bad = [...recordProblems(kept, [rec], deps.agents),

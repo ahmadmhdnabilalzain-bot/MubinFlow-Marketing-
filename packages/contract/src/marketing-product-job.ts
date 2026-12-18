@@ -164,6 +164,9 @@ export const MarketingStepRecord = z.strictObject({
   judgement: z.enum(["route", "picture", "render", "film", "sound",
     "web"]).optional(),
   reviewFile: text(1, 200).optional(),
+  /** Every review file of a step in order, the last is `reviewFile`
+   * (am-17). */
+  reviewFiles: z.array(text(1, 200)).max(10).optional(),
   /** Patch rounds, and the flag once there are more than two (4it). */
   patches: z.array(z.strictObject({ round: z.number().int().min(1),
     what: text(1, 300) })).max(20).optional(),

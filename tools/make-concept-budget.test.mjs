@@ -57,16 +57,16 @@ test('4mq: two gate slips are refused, in full, with no review', async () => {
     x.artifact === 'website-concept').length, 0);
 });
 
-test('4mq: a gate slip then two review asks are refused after three '
+test('4mq: a gate slip then three review asks are refused after four '
   + 'maker calls', async () => {
   const w = await prepare('b-review2');
   const input = planted(w, await keptOf(), [slip]);
   const ask = scriptedAsk(['changes-asked']);
-  const r = await make(w, {}, sessions(3, input), ask.ask);
+  const r = await make(w, {}, sessions(4, input), ask.ask);
   assert.equal(r.code, 1);
   assert.match(r.out, /make-out-of-step: .*review revision/);
-  assert.equal(ask.seen.filter((t) => !t.startsWith('Ten')).length, 2,
-    'two reviews: the first asks, the second after its revision');
+  assert.equal(ask.seen.filter((t) => !t.startsWith('Ten')).length, 3,
+    'three reviews: the first asks, then one after each of two revisions');
 });
 
 test('4mq: a refusal writes every reason in full to the run folder',
@@ -88,7 +88,7 @@ test('4mq: a refusal writes every reason in full to the run folder',
       ? x : { ...x, text: `${x.text}\n${'Reason. '.repeat(400)}END` }));
     const w2 = await prepare('b-long2');
     const one = planted(w2, kept, []);
-    const r2 = await make(w2, {}, sessions(2, one), ask);
+    const r2 = await make(w2, {}, sessions(3, one), ask);
     assert.equal(r2.code, 1);
     assert.match(refusalOf(w2), /END\n$/, 'a long review is whole');
     assert.ok(r2.out.length < 2500, 'the printed text stays short');

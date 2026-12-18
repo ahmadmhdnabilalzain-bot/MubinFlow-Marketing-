@@ -291,8 +291,8 @@ test('a gate fault is revised once and the document then stands, '
   assert.equal(nextStep(order, true, (f) => read(f)).step, 'owner-go');
 });
 
-test('the creative director\'s review asks for changes: one revision, '
-  + 'then the document stands; a second ask is a refusal', async () => {
+test('the creative director\'s review asks for changes: a revision, '
+  + 'then the document stands; a third ask is a refusal', async () => {
   const w = await prepare('review');
   const kept = await keptOf();
   const one = versioned(good(w, kept));
@@ -305,7 +305,7 @@ test('the creative director\'s review asks for changes: one revision, '
   const two = versioned(good(w2, kept));
   const no = scriptedAsk(['changes-asked']);
   const bad = await make(w2, {}, inOrder(makerSession(two),
-    makerSession(two)), no.ask);
+    makerSession(two), makerSession(two)), no.ask);
   assert.equal(bad.code, 1);
   assert.match(bad.out, /make-out-of-step: .*asks for changes/);
 });

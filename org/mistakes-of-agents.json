@@ -343,6 +343,65 @@
     "file": "tools/family-suite.test.mjs",
     "name": "am-13:"
    }
+  },
+  {
+   "id": "am-17",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The maker was sent the review cut to 700 characters, fixed what ",
+    "it saw, and the next review asked for the rest; each review also ",
+    "overwrote the last one's file."
+   ],
+   "fix": [
+    "tools/lib/make-concept-run.mjs",
+    "tools/lib/make-concept-reviews.mjs",
+    "packages/contract/src/marketing-product-job.ts",
+    "org/step-record.json"
+   ],
+   "test": {
+    "file": "tools/make-concept-review.test.mjs",
+    "name": "am-17:"
+   }
+  },
+  {
+   "id": "am-18",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The second review read the whole document afresh and raised points ",
+    "it had not raised before, so the rounds did not converge."
+   ],
+   "fix": [
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-reviews.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept-review.test.mjs",
+    "name": "am-18:"
+   }
+  },
+  {
+   "id": "am-19",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "Faults that code can see reached the review: a bare action label, ",
+    "a header with no language switch, a page link outside the signed ",
+    "list, an action that is not the product's own."
+   ],
+   "fix": [
+    "tools/lib/concept-signed.mjs",
+    "tools/lib/make-concept.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept-review.test.mjs",
+    "name": "am-19:"
+   }
   }
  ]
 }
