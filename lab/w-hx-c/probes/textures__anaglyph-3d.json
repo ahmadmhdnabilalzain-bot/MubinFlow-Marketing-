@@ -1,0 +1,122 @@
+{
+ "url": "https://horizonx.so/textures/anaglyph-3d",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Anaglyph 3D",
+ "metaTitle": "Anaglyph 3D | HorizonX Textures",
+ "metaDesc": "Turn a photo into a red and cyan stereo print for 3D glasses.",
+ "blurb": "Turn a photo into a red and cyan stereo print for 3D glasses.",
+ "groups": [
+  "Assets",
+  "Lens",
+  "Finish",
+  "More finish controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · anaglyph 3d source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Chroma Shift",
+   "value": "Chroma Shift",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Anaglyph",
+   "value": "Anaglyph",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Light Leak",
+   "value": "Light Leak",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Separation",
+   "min": "4",
+   "max": "120",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "color",
+   "label": "Leading fringe",
+   "value": "#ff1f2d"
+  },
+  {
+   "kind": "color",
+   "label": "Trailing fringe",
+   "value": "#00e1ff"
+  },
+  {
+   "kind": "range",
+   "label": "Focus depth",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Light comes forward",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "-0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Detail comes forward",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "0.15"
+  },
+  {
+   "kind": "range",
+   "label": "Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.18"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0004,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

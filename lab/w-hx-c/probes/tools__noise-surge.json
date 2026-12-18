@@ -1,0 +1,136 @@
+{
+ "url": "https://horizonx.so/tools/noise-surge",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Noise Surge",
+ "metaTitle": "Noise Surge: Interactive 3D Scene for WebGL | HorizonX",
+ "metaDesc": "Noise Surge: The card is a WebGL plane, not an image, so opening it is a deformation rather than a crossfade. Try it free in your browser.",
+ "blurb": "Click the card and it grows to fill the frame, every vertex pushed around by simplex noise on the way so the picture boils before it settles.",
+ "groups": [
+  "Assets",
+  "Card",
+  "Motion",
+  "Fewer motion controls",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · card with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "180",
+   "max": "420",
+   "step": "10",
+   "value": "320"
+  },
+  {
+   "kind": "range",
+   "label": "Card ratio",
+   "min": "0.6",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1.25"
+  },
+  {
+   "kind": "range",
+   "label": "Card radius",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Duration",
+   "min": "0.6",
+   "max": "4",
+   "step": "0.1",
+   "value": "2.5"
+  },
+  {
+   "kind": "range",
+   "label": "Amplitude X",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Amplitude Y",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Frequency X",
+   "min": "0.05",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Frequency Y",
+   "min": "0.05",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Peak at",
+   "min": "0.1",
+   "max": "0.9",
+   "step": "0.05",
+   "value": "0.25"
+  },
+  {
+   "kind": "range",
+   "label": "Noise seed",
+   "min": "0",
+   "max": "2000",
+   "step": "50",
+   "value": "800"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0096,
+  "hover": 0.0031,
+  "click": 0.0654,
+  "drag": 0.0721,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

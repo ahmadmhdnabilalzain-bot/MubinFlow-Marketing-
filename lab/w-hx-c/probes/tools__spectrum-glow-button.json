@@ -1,0 +1,141 @@
+{
+ "url": "https://horizonx.so/tools/spectrum-glow-button",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Spectrum Glow Button",
+ "metaTitle": "Spectrum Glow Button: Interactive Buttons | HorizonX",
+ "metaDesc": "Spectrum Glow Button: A compact, pure-CSS button that keeps a restrained black surface until its spectrum border comes alive on hover or keyboard focus.",
+ "blurb": "A dark call-to-action with an animated spectrum border.",
+ "groups": [
+  "Copy",
+  "Layout",
+  "Glow",
+  "Motion",
+  "Preview"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "Explore more"
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "30",
+   "max": "100",
+   "step": "1",
+   "value": "38"
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "140",
+   "max": "360",
+   "step": "1",
+   "value": "168"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "44",
+   "max": "90",
+   "step": "1",
+   "value": "44"
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "0",
+   "max": "28",
+   "step": "1",
+   "value": "19"
+  },
+  {
+   "kind": "range",
+   "label": "Blur",
+   "min": "0",
+   "max": "16",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Intensity",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:play",
+   "value": "play",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:pause",
+   "value": "pause",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cycle",
+   "min": "3",
+   "max": "40",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "radio",
+   "label": "State:auto",
+   "value": "auto",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "State:glow",
+   "value": "glow",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "State:pressed",
+   "value": "pressed",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 45,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0056,
+  "hover": 0.0031,
+  "click": 0.0022,
+  "drag": 0.0023,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

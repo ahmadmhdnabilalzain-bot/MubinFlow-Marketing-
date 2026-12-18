@@ -1,0 +1,301 @@
+{
+ "url": "https://horizonx.so/tools/crystal-hand",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Crystal Hand",
+ "metaTitle": "Crystal Hand: Interactive 3D Scene for Three.js | HorizonX",
+ "metaDesc": "Crystal Hand: A real-time WebGL scene: a posable, skinned hand reaches towards a glass cube that refracts a spectral backdrop with chromatic dispersion.",
+ "blurb": "A hyper-real hand points at a prismatic glass cube floating in its own light cone. The hand is a cloud of light-catching particles, or solid skin, and every finger bends.",
+ "groups": [
+  "Hand",
+  "More hand controls 5",
+  "Particles",
+  "Skin",
+  "Cube",
+  "More cube controls 6",
+  "Light",
+  "Dust",
+  "Finish",
+  "More finish controls 2",
+  "Stage",
+  "More stage controls 4"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Hand look:Particles",
+   "value": "Particles",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Hand look:Mixed",
+   "value": "Mixed",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Hand look:Solid",
+   "value": "Solid",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Hand size",
+   "min": "2",
+   "max": "14",
+   "step": "0.05",
+   "value": "6.2"
+  },
+  {
+   "kind": "range",
+   "label": "Thumb bend",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Thumb across palm",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Hand particles",
+   "min": "2000",
+   "max": "90000",
+   "step": "500",
+   "value": "18000"
+  },
+  {
+   "kind": "range",
+   "label": "Particle size",
+   "min": "0.3",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.65"
+  },
+  {
+   "kind": "range",
+   "label": "Particle glow",
+   "min": "0",
+   "max": "4",
+   "step": "0.01",
+   "value": "2.8"
+  },
+  {
+   "kind": "range",
+   "label": "Sparkle",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.67"
+  },
+  {
+   "kind": "range",
+   "label": "Skin brightness",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.01",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Dust on skin",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Red edge glow",
+   "min": "0",
+   "max": "4",
+   "step": "0.01",
+   "value": "0.7"
+  },
+  {
+   "kind": "color",
+   "label": "Edge glow colour",
+   "value": "#ff4d2a"
+  },
+  {
+   "kind": "range",
+   "label": "Cube size",
+   "min": "0.3",
+   "max": "2.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Cube height",
+   "min": "-1",
+   "max": "3.5",
+   "step": "0.01",
+   "value": "1.75"
+  },
+  {
+   "kind": "range",
+   "label": "Spin speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "0.15"
+  },
+  {
+   "kind": "color",
+   "label": "Glass tint",
+   "value": "#d6e6ff"
+  },
+  {
+   "kind": "radio",
+   "label": "Prism palette:Prism",
+   "value": "Prism",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Prism palette:Neon",
+   "value": "Neon",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Prism palette:Gold",
+   "value": "Gold",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Prism palette:Ice",
+   "value": "Ice",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Prism palette:Mono",
+   "value": "Mono",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Beam intensity",
+   "min": "0",
+   "max": "3",
+   "step": "0.01",
+   "value": "0.15"
+  },
+  {
+   "kind": "range",
+   "label": "Beam width",
+   "min": "4",
+   "max": "60",
+   "step": "0.5",
+   "value": "51.5"
+  },
+  {
+   "kind": "range",
+   "label": "Beam length",
+   "min": "1.5",
+   "max": "12",
+   "step": "0.05",
+   "value": "12"
+  },
+  {
+   "kind": "color",
+   "label": "Beam colour",
+   "value": "#dfe9ff"
+  },
+  {
+   "kind": "range",
+   "label": "Rim light",
+   "min": "0",
+   "max": "12",
+   "step": "0.05",
+   "value": "3"
+  },
+  {
+   "kind": "color",
+   "label": "Rim colour",
+   "value": "#ff7050"
+  },
+  {
+   "kind": "range",
+   "label": "Floating dust",
+   "min": "0",
+   "max": "6000",
+   "step": "50",
+   "value": "450"
+  },
+  {
+   "kind": "range",
+   "label": "Dust brightness",
+   "min": "0",
+   "max": "3",
+   "step": "0.01",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom",
+   "min": "0",
+   "max": "3",
+   "step": "0.01",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Colour fringe",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Vignette",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#010102"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 40,
+ "iframes": 0,
+ "videos": 48,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.0308,
+  "hover": 0.0413,
+  "click": 0.0272,
+  "drag": 0.1143,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "url": "https://horizonx.so/tools/dotted-globe",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Dotted Globe",
+ "metaTitle": "Dotted Globe: Spinnable Dotted Earth for the Web | HorizonX",
+ "metaDesc": "A spinnable Earth drawn as dots, with coastlines, a graticule and markers pinned by latitude and longitude. Export the code. Try it free in your browser.",
+ "blurb": "A spinnable Earth drawn as a field of dots, with coastlines, a graticule and pinned markers.",
+ "groups": [
+  "Globe",
+  "Dots",
+  "Outline",
+  "Grid",
+  "Markers",
+  "Motion",
+  "Fewer motion controls",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Land:dots",
+   "value": "dots",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Land:solid",
+   "value": "solid",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Globe size",
+   "min": "0.5",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Ocean",
+   "value": "#000000"
+  },
+  {
+   "kind": "color",
+   "label": "Land fill",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Dot spacing",
+   "min": "0.5",
+   "max": "6",
+   "step": "0.01",
+   "value": "0.92"
+  },
+  {
+   "kind": "range",
+   "label": "Dot size",
+   "min": "0.15",
+   "max": "1.4",
+   "step": "0.01",
+   "value": "0.39"
+  },
+  {
+   "kind": "color",
+   "label": "Dot color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Dot opacity",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Coastline color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Coastline width",
+   "min": "0.1",
+   "max": "6",
+   "step": "0.01",
+   "value": "0.16"
+  },
+  {
+   "kind": "text",
+   "label": "Markers (lat, lng per line)",
+   "value": ""
+  },
+  {
+   "kind": "color",
+   "label": "Marker color",
+   "value": "#f9731a"
+  },
+  {
+   "kind": "range",
+   "label": "Marker size",
+   "min": "0.3",
+   "max": "6",
+   "step": "0.1",
+   "value": "1.2"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Auto spin",
+   "min": "0",
+   "max": "40",
+   "step": "0.5",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Drag sensitivity",
+   "min": "0.5",
+   "max": "12",
+   "step": "0.1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Spin friction",
+   "min": "0.4",
+   "max": "12",
+   "step": "0.1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "-60",
+   "max": "60",
+   "step": "1",
+   "value": "23"
+  },
+  {
+   "kind": "range",
+   "label": "Start longitude",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "113"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.02,
+  "hover": 0.0119,
+  "click": 0.0058,
+  "drag": 0.0331,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

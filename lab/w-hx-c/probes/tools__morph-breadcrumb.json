@@ -1,0 +1,188 @@
+{
+ "url": "https://horizonx.so/tools/morph-breadcrumb",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Morph Breadcrumb",
+ "metaTitle": "Morph Breadcrumb: Interactive Breadcrumb | HorizonX",
+ "metaDesc": "Morph Breadcrumb: A breadcrumb that morphs. Long trails fold their middle levels into a more button that unfolds them one after another; going up a level…",
+ "blurb": "A breadcrumb bar that reshapes instead of re-rendering: long trails fold into a more button that unfolds level by level, and a highlight glides between crumbs.",
+ "groups": [
+  "Layout",
+  "Trail",
+  "Palette",
+  "Motion",
+  "Preview",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "30",
+   "max": "120",
+   "step": "1",
+   "value": "86"
+  },
+  {
+   "kind": "text",
+   "label": "Levels (comma separated)",
+   "value": "Home, Workspace, Projects, HorizonX, Com"
+  },
+  {
+   "kind": "range",
+   "label": "Levels before folding",
+   "min": "3",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "radio",
+   "label": "Separator:caret",
+   "value": "caret",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Separator:slash",
+   "value": "slash",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Home as icon:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Home as icon:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Current page mark:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Current page mark:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Page heading:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Page heading:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Container:pill",
+   "value": "pill",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Container:none",
+   "value": "none",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Bar",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Bar border",
+   "value": "#e2e2e2"
+  },
+  {
+   "kind": "color",
+   "label": "Current page",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Other levels",
+   "value": "#6b6b6b"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight",
+   "value": "#f1f1f1"
+  },
+  {
+   "kind": "color",
+   "label": "Current page mark",
+   "value": "#5b4bff"
+  },
+  {
+   "kind": "range",
+   "label": "Spring bounce",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.02",
+   "value": "0.22"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:loop",
+   "value": "loop",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0328,
+  "hover": 0.0335,
+  "click": 0.043,
+  "drag": 0.0081,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "url": "https://horizonx.so/shaders/liquid-surface",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Liquid Surface",
+ "metaTitle": "Liquid Surface: Animated Wave Shader Background | HorizonX",
+ "metaDesc": "Liquid Surface: animated WebGL wave shader background. Satin liquid with a receding horizon, iridescent highlights and a cursor swell.",
+ "blurb": "Satin liquid with a receding horizon, iridescent highlights and a cursor swell.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Texture",
+  "More texture controls 1",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Shadow",
+   "value": "#111316"
+  },
+  {
+   "kind": "color",
+   "label": "Mid-tone",
+   "value": "#33363b"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight",
+   "value": "#999da2"
+  },
+  {
+   "kind": "radio",
+   "label": "View:horizon",
+   "value": "horizon",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "View:flat",
+   "value": "flat",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Recede:cycle",
+   "value": "cycle",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Recede:fixed",
+   "value": "fixed",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Iridescence",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "1",
+   "max": "12",
+   "step": "0.1",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Quality:auto",
+   "value": "auto",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Quality:high",
+   "value": "high",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Quality:low",
+   "value": "low",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Pointer:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Pointer:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Swell radius",
+   "min": "30",
+   "max": "400",
+   "step": "1",
+   "value": "100"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 33,
+ "iframes": 0,
+ "videos": 7,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0533,
+  "hover": 0.0849,
+  "click": 0.0616,
+  "drag": 0.0879,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

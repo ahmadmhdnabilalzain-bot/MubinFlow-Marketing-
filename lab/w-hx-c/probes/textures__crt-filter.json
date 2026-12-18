@@ -1,0 +1,132 @@
+{
+ "url": "https://horizonx.so/textures/crt-filter",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "CRT Filter for Images and Video",
+ "metaTitle": "CRT Filter for Images and Video | HorizonX",
+ "metaDesc": "Give an image or video an old CRT screen look: phosphor grid, curved glass and a soft glare, previewed live, then export. Try it free in your browser.",
+ "blurb": "Turn images and video into a tinted CRT screen with a fine RGB grid and soft window glare. Edit Phosphor Bloom live.",
+ "groups": [
+  "Assets",
+  "Screen",
+  "Glass",
+  "Tone",
+  "More tone controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · crt screen with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · crt screen with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · crt screen with a local image",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Grid size",
+   "min": "1",
+   "max": "12",
+   "step": "0.1",
+   "value": "4.1"
+  },
+  {
+   "kind": "range",
+   "label": "Curvature",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "1",
+   "max": "3",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Window shape:Wide window",
+   "value": "Wide window",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Window shape:Small window",
+   "value": "Small window",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Window shape:Tall window",
+   "value": "Tall window",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Window shape:Ceiling strip",
+   "value": "Ceiling strip",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Window shape:Soft glare",
+   "value": "Soft glare",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Screen tint",
+   "value": "#e4fff6"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0004,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "url": "https://horizonx.so/tools/glass-folder-cards",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Glass Folder Cards",
+ "metaTitle": "Glass Folder Cards: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Glass Folder Cards: A frosted glass folder, built in real 3D, stands on a dark stage with a plain glass front pocket. Try it free in your browser.",
+ "blurb": "A frosted glass folder: a click on its tab brings three glass component cards out of the pocket in a fan.",
+ "groups": [
+  "Folder",
+  "Cards",
+  "Motion",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Folder size",
+   "min": "60",
+   "max": "130",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Resting angle",
+   "min": "-40",
+   "max": "40",
+   "step": "1",
+   "value": "-21"
+  },
+  {
+   "kind": "range",
+   "label": "Frost",
+   "min": "0",
+   "max": "100",
+   "step": "5",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "100",
+   "step": "5",
+   "value": "40"
+  },
+  {
+   "kind": "radio",
+   "label": "Card set:alternate",
+   "value": "alternate",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Card set:studio",
+   "value": "studio",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Card set:everyday",
+   "value": "everyday",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Demo loop:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Demo loop:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Glass cursor:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Glass cursor:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#0a0a0c"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Pause the animation",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 45,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0155,
+  "hover": 0.0479,
+  "click": 0.0747,
+  "drag": 0.077,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

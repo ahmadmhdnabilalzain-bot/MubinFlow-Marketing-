@@ -1,0 +1,180 @@
+{
+ "url": "https://horizonx.so/tools/expanding-search",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Expanding Search",
+ "metaTitle": "Expanding Search: Interactive Inputs | HorizonX",
+ "metaDesc": "Expanding Search: A CSS-only search field whose entire behaviour is three widths: 200px at rest, 240px under the pointer, 280px once focused, eased over…",
+ "blurb": "A translucent search pill that widens under the cursor and again on focus.",
+ "groups": [
+  "Copy",
+  "Field",
+  "Fewer field controls",
+  "Palette",
+  "More palette controls 3",
+  "Motion",
+  "Preview",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Placeholder",
+   "value": "Search 'HorizonX'"
+  },
+  {
+   "kind": "text",
+   "label": "Screen-reader label",
+   "value": "Search"
+  },
+  {
+   "kind": "range",
+   "label": "Text size",
+   "min": "12",
+   "max": "22",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "radio",
+   "label": "Text align:center",
+   "value": "center",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Text align:left",
+   "value": "left",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Rest width",
+   "min": "120",
+   "max": "340",
+   "step": "1",
+   "value": "200"
+  },
+  {
+   "kind": "range",
+   "label": "Hover width",
+   "min": "120",
+   "max": "400",
+   "step": "1",
+   "value": "240"
+  },
+  {
+   "kind": "range",
+   "label": "Focus width",
+   "min": "120",
+   "max": "460",
+   "step": "1",
+   "value": "280"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "36",
+   "max": "76",
+   "step": "1",
+   "value": "56"
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "0",
+   "max": "50",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "color",
+   "label": "Fill start",
+   "value": "#d9d9d9"
+  },
+  {
+   "kind": "color",
+   "label": "Fill end",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Focus ring",
+   "value": "#171717"
+  },
+  {
+   "kind": "range",
+   "label": "Transition",
+   "min": "0",
+   "max": "900",
+   "step": "25",
+   "value": "500"
+  },
+  {
+   "kind": "radio",
+   "label": "State:auto",
+   "value": "auto",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "State:idle",
+   "value": "idle",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "State:hover",
+   "value": "hover",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "State:focus",
+   "value": "focus",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 48,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0017,
+  "hover": 0.0045,
+  "click": 0.0047,
+  "drag": 0.0066,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

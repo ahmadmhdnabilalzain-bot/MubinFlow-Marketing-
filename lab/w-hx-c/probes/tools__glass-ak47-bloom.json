@@ -1,0 +1,116 @@
+{
+ "url": "https://horizonx.so/tools/glass-ak47-bloom",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Glass AK-47 Bloom",
+ "metaTitle": "Glass AK-47 Bloom: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Glass AK-47 Bloom: A real-time WebGL scene of a clear glass rifle on a light studio backdrop. Try it free in your browser.",
+ "blurb": "A clear glass AK-47 in a light studio that moss, grass and small purple flowers overgrow. Hover it and the moss spreads from the pointer and stays.",
+ "groups": [
+  "Composition",
+  "Growth",
+  "Lighting",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.6",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.35"
+  },
+  {
+   "kind": "radio",
+   "label": "Grow on hover:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Grow on hover:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Purple flowers:shown",
+   "value": "shown",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Purple flowers:hidden",
+   "value": "hidden",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Light intensity",
+   "min": "0.3",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Light direction",
+   "min": "-3.14",
+   "max": "3.14",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Vignette",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.1"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 33,
+ "iframes": 0,
+ "videos": 48,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.009,
+  "hover": 0.0081,
+  "click": 0.0076,
+  "drag": 0.0285,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

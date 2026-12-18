@@ -1,0 +1,325 @@
+{
+ "url": "https://horizonx.so/shaders/crimson-velvet-aurora",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Crimson Velvet Aurora",
+ "metaTitle": "Crimson Velvet Aurora: WebGL Shader Background | HorizonX",
+ "metaDesc": "Crimson Velvet Aurora: animated WebGL shader background. Flowing 3D aurora curtain shader gradient with deep crimson, warm amber, and violet light folds.",
+ "blurb": "Flowing 3D aurora curtain shader gradient with deep crimson, warm amber, and violet light folds.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 9",
+  "Relief",
+  "Transform 7",
+  "Grade",
+  "Camera 6",
+  "Warp",
+  "Effects 6",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#0c0412"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#7e1244"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#eb2a2a"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#ff942e"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#ffe8b2"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Night Sky Backdrop",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Crepuscular Ray Frequency",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Ray Shaft Sharpness",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Solar Wind Shimmer",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.51"
+  },
+  {
+   "kind": "range",
+   "label": "Coronal Ray Twist",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Plume Core Span",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Upper Canopy Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Spectral Ray Split",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Luminous Shaft Outlines:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Luminous Shaft Outlines:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence Spatial Frequency",
+   "min": "0.2",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fractal Harmonic Octaves",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Obsidian Valley Trench Depth",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Subsurface Core Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Native Oklab Contrast",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Native Chroma Saturation",
+   "min": "0.2",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Native Luminous Exposure",
+   "min": "0.4",
+   "max": "2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Anamorphic Highlight Bloom",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Oklch Hue Shift (°)",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Selective Chroma Vibrance",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1.12"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Midtone Gamma Curve",
+   "min": "0.4",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tonal Posterize Steps",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Kaleidoscope Mirror Slices",
+   "min": "0",
+   "max": "12",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Polar Tunnel Projection",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Depth",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Frequency",
+   "min": "1",
+   "max": "20",
+   "step": "0.25",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Mosaic Pixelation Grid",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Scanline Glitch Slice",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.66"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2338,
+  "hover": 0.2985,
+  "click": 0.2688,
+  "drag": 0.3305,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "url": "https://horizonx.so/tools/particle-winding",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Particle Winding",
+ "metaTitle": "Particle Winding: Particle Orb Animation | HorizonX",
+ "metaDesc": "Particle Winding is a particle orb animation: one strand of sliding dots wound around a sphere. Tune it live and export as HTML, Svelte or React.",
+ "blurb": "One strand of dots wound around a sphere, the number of turns breathing from a few to many while the dots keep sliding along the strand.",
+ "groups": [
+  "Coil",
+  "Fewer coil controls",
+  "Dots",
+  "Depth",
+  "More depth controls 2",
+  "View",
+  "Motion",
+  "Pointer",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Dots",
+   "min": "60",
+   "max": "1024",
+   "step": "2",
+   "value": "450"
+  },
+  {
+   "kind": "range",
+   "label": "Fewest turns",
+   "min": "0",
+   "max": "12",
+   "step": "0.5",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Most turns",
+   "min": "2",
+   "max": "12",
+   "step": "0.5",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Coil axis turn",
+   "min": "-180",
+   "max": "180",
+   "step": "0.1",
+   "value": "17.2"
+  },
+  {
+   "kind": "range",
+   "label": "Coil axis tilt",
+   "min": "-90",
+   "max": "90",
+   "step": "0.1",
+   "value": "20.6"
+  },
+  {
+   "kind": "range",
+   "label": "Dot size",
+   "min": "0.05",
+   "max": "4",
+   "step": "0.01",
+   "value": "0.57"
+  },
+  {
+   "kind": "range",
+   "label": "Pole taper",
+   "min": "0.05",
+   "max": "3",
+   "step": "0.05",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Size at the poles",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Accent every",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "color",
+   "label": "Dots",
+   "value": "#f4f1ea"
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#00ffe5"
+  },
+  {
+   "kind": "range",
+   "label": "Orb size",
+   "min": "20",
+   "max": "100",
+   "step": "1",
+   "value": "83"
+  },
+  {
+   "kind": "range",
+   "label": "Camera distance",
+   "min": "1.5",
+   "max": "12",
+   "step": "0.1",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Far-side opacity",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "-180"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "View spin",
+   "min": "-4",
+   "max": "4",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Loop length",
+   "min": "0.5",
+   "max": "20",
+   "step": "0.01",
+   "value": "4.69"
+  },
+  {
+   "kind": "radio",
+   "label": "Flow:forward",
+   "value": "forward",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Flow:reverse",
+   "value": "reverse",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Drag gain",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Flick glide",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "0.18"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1280",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1280",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0091,
+  "hover": 0.0095,
+  "click": 0.008,
+  "drag": 0.0097,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

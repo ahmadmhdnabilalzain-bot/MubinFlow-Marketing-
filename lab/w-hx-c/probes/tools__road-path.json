@@ -1,0 +1,229 @@
+{
+ "url": "https://horizonx.so/tools/road-path",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Road Path",
+ "metaTitle": "Road Path: Interactive Gallery | HorizonX",
+ "metaDesc": "Road Path: A scroll-driven picture gallery that is only the animation, with no intro or closing screen. Try it free in your browser.",
+ "blurb": "A thin path winds towards the horizon as the page scrolls, with picture cards standing beside it like buildings along a road.",
+ "groups": [
+  "Captions",
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "Path",
+  "Colours",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Title 1",
+   "value": "Discover"
+  },
+  {
+   "kind": "text",
+   "label": "Line 1",
+   "value": "We map the goals, the audience and what "
+  },
+  {
+   "kind": "text",
+   "label": "Title 2",
+   "value": "Design"
+  },
+  {
+   "kind": "text",
+   "label": "Line 2",
+   "value": "Wireframes turn into a visual system bui"
+  },
+  {
+   "kind": "text",
+   "label": "Title 3",
+   "value": "Build"
+  },
+  {
+   "kind": "text",
+   "label": "Line 3",
+   "value": "Every section is coded, tested and tuned"
+  },
+  {
+   "kind": "text",
+   "label": "Title 4",
+   "value": "Launch"
+  },
+  {
+   "kind": "text",
+   "label": "Line 4",
+   "value": "The site goes live and is measured from "
+  },
+  {
+   "kind": "text",
+   "label": "Title 5",
+   "value": "Grow"
+  },
+  {
+   "kind": "text",
+   "label": "Line 5",
+   "value": "What the numbers say shapes the next rou"
+  },
+  {
+   "kind": "text",
+   "label": "Title 6",
+   "value": "Repeat"
+  },
+  {
+   "kind": "text",
+   "label": "Line 6",
+   "value": "Each round starts again from what the la"
+  },
+  {
+   "kind": "file",
+   "label": "Replace 04 · 41 visor rosa w800 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 04 · 41 visor rosa w800 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "60",
+   "max": "140",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Gap to the path",
+   "min": "0",
+   "max": "15",
+   "step": "0.5",
+   "value": "4.5"
+  },
+  {
+   "kind": "range",
+   "label": "Far card opacity",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Curves",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Path width",
+   "min": "0.02",
+   "max": "0.16",
+   "step": "0.01",
+   "value": "0.05"
+  },
+  {
+   "kind": "color",
+   "label": "Card 1 colour",
+   "value": "#ff7a4d"
+  },
+  {
+   "kind": "color",
+   "label": "Card 2 colour",
+   "value": "#6f92ff"
+  },
+  {
+   "kind": "color",
+   "label": "Card 3 colour",
+   "value": "#b4b1ff"
+  },
+  {
+   "kind": "color",
+   "label": "Card 4 colour",
+   "value": "#ff8f88"
+  },
+  {
+   "kind": "color",
+   "label": "Card 5 colour",
+   "value": "#3d63f5"
+  },
+  {
+   "kind": "color",
+   "label": "Card 6 colour",
+   "value": "#e2553a"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll length",
+   "min": "3",
+   "max": "12",
+   "step": "0.1",
+   "value": "6.2"
+  },
+  {
+   "kind": "range",
+   "label": "Slow down at cards",
+   "min": "0",
+   "max": "0.95",
+   "step": "0.01",
+   "value": "0.93"
+  },
+  {
+   "kind": "range",
+   "label": "Smoothing",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.28"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 54,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.084,
+  "hover": 0.0833,
+  "click": 0.1849,
+  "drag": 0.0119,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

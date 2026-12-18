@@ -1,0 +1,102 @@
+{
+ "url": "https://horizonx.so/shaders/flowing-waves",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Flowing Waves",
+ "metaTitle": "Flowing Waves: Animated Wave Shader Background | HorizonX",
+ "metaDesc": "Flowing Waves: animated WebGL wave shader background. Liquid waves with silver highlights, flowing distortion and adjustable center dimming.",
+ "blurb": "Liquid waves with silver highlights, flowing distortion and adjustable center dimming.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Graphite",
+   "value": "#2a2a2a"
+  },
+  {
+   "kind": "color",
+   "label": "Silver",
+   "value": "#d9d9d9"
+  },
+  {
+   "kind": "color",
+   "label": "White",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.25",
+   "max": "3",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Flow distortion",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Highlight intensity",
+   "min": "0.1",
+   "max": "2",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Center dimming",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Speed / direction",
+   "min": "-2",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 31,
+ "iframes": 0,
+ "videos": 7,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2435,
+  "hover": 0.1773,
+  "click": 0.1325,
+  "drag": 0.2369,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

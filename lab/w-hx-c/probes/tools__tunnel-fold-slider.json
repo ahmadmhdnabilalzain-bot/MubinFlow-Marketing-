@@ -1,0 +1,220 @@
+{
+ "url": "https://horizonx.so/tools/tunnel-fold-slider",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Tunnel Fold Slider",
+ "metaTitle": "Tunnel Fold Slider: Interactive Carousel | HorizonX",
+ "metaDesc": "Tunnel Fold Slider: A card slider drawn in WebGL with three.js. Try it free in your browser.",
+ "blurb": "A WebGL slider seen from inside a tunnel: cards grow and turn toward the lens, then smear into streaks with a spectral fringe as they leave the frame.",
+ "groups": [
+  "Photos",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "Corner words",
+  "Optics",
+  "Motion",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · retrato ambar with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · retrato ambar with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Photos. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card spacing",
+   "min": "1",
+   "max": "1.6",
+   "step": "0.02",
+   "value": "1.06"
+  },
+  {
+   "kind": "text",
+   "label": "Top left",
+   "value": "Light"
+  },
+  {
+   "kind": "text",
+   "label": "Top right",
+   "value": "Wave"
+  },
+  {
+   "kind": "text",
+   "label": "Bottom left",
+   "value": "Space"
+  },
+  {
+   "kind": "text",
+   "label": "Bottom right",
+   "value": "Future"
+  },
+  {
+   "kind": "radio",
+   "label": "Show words:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Show words:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Door fold",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Exit stretch",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Colour fringe",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Colour haze",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:horizontal",
+   "value": "horizontal",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:both",
+   "value": "both",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Pause autoplay",
+  "Pause animation",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 43,
+ "iframes": 0,
+ "videos": 43,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.0598,
+  "hover": 0.0875,
+  "click": 0.0811,
+  "drag": 0.1097,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

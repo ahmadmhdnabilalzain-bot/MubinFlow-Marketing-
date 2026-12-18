@@ -1,0 +1,110 @@
+{
+ "url": "https://horizonx.so/tools/firework-todo-checkbox",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Firework Todo Checkbox",
+ "metaTitle": "Firework Todo Checkbox: Interactive Checkbox | HorizonX",
+ "metaDesc": "Firework Todo Checkbox: A compact CSS-only checkbox for task lists and completion states. Try it free in your browser.",
+ "blurb": "A minimal task checkbox that draws its check, strikes its label and finishes with a six-point burst.",
+ "groups": [
+  "Copy",
+  "Checkbox",
+  "Palette",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "To-do"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "50",
+   "max": "300",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Check and burst",
+   "value": "#4f29f0"
+  },
+  {
+   "kind": "color",
+   "label": "Completed",
+   "value": "#9d9d9d"
+  },
+  {
+   "kind": "range",
+   "label": "Check duration",
+   "min": "0",
+   "max": "1200",
+   "step": "20",
+   "value": "400"
+  },
+  {
+   "kind": "range",
+   "label": "Burst distance",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "200",
+   "max": "860",
+   "step": "10",
+   "value": "560"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 45,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0041,
+  "hover": 0.0024,
+  "click": 0.0017,
+  "drag": 0.0019,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

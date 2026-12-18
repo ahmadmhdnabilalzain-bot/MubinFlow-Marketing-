@@ -1,0 +1,181 @@
+{
+ "url": "https://horizonx.so/tools/planetrise",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Planetrise",
+ "metaTitle": "Planetrise: Interactive Effect for WebGL | HorizonX",
+ "metaDesc": "Planetrise: A full-bleed WebGL backdrop of a light rising on the edge of a world, seen from just above the surface. Try it free in your browser.",
+ "blurb": "A star breaking over the limb of a planet: a blown-out core on the horizon, a violet dome of haze above it, and a lit hairline running away to either side.",
+ "groups": [
+  "Horizon",
+  "Fewer horizon controls",
+  "Light",
+  "Plumes",
+  "Motion",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Horizon height",
+   "min": "5",
+   "max": "85",
+   "step": "0.05",
+   "value": "29.45"
+  },
+  {
+   "kind": "range",
+   "label": "Planet radius",
+   "min": "0.4",
+   "max": "12",
+   "step": "0.05",
+   "value": "3.65"
+  },
+  {
+   "kind": "range",
+   "label": "Rim width",
+   "min": "0.001",
+   "max": "0.08",
+   "step": "0.001",
+   "value": "0.014"
+  },
+  {
+   "kind": "range",
+   "label": "Rim reach",
+   "min": "0.005",
+   "max": "0.6",
+   "step": "0.005",
+   "value": "0.07"
+  },
+  {
+   "kind": "range",
+   "label": "Rim brightness",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.55"
+  },
+  {
+   "kind": "range",
+   "label": "Core radius",
+   "min": "0.004",
+   "max": "0.2",
+   "step": "0.002",
+   "value": "0.04"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "0.2",
+   "max": "6",
+   "step": "0.05",
+   "value": "2"
+  },
+  {
+   "kind": "color",
+   "label": "Core",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Mid",
+   "value": "#b79bfa"
+  },
+  {
+   "kind": "color",
+   "label": "Deep",
+   "value": "#3a2a78"
+  },
+  {
+   "kind": "range",
+   "label": "Density",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Reach",
+   "min": "0.05",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "0.1"
+  },
+  {
+   "kind": "range",
+   "label": "Drift speed",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer lead",
+   "min": "0",
+   "max": "0.4",
+   "step": "0.005",
+   "value": "0.06"
+  },
+  {
+   "kind": "range",
+   "label": "Hover response",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Follow the pointer:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Follow the pointer:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Sky",
+   "value": "#08080a"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0115,
+  "hover": 0.3548,
+  "click": 0.2702,
+  "drag": 0.1098,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

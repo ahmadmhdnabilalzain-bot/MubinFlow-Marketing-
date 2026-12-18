@@ -1,0 +1,85 @@
+{
+ "url": "https://horizonx.so/shaders/old-television",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Old Television",
+ "metaTitle": "Old Television: Animated Grain Shader Background | HorizonX",
+ "metaDesc": "Old Television: animated WebGL grain shader background. Soft monochrome luminance blooms through dense analogue grain and follows your pointer.",
+ "blurb": "Soft monochrome luminance blooms through dense analogue grain and follows your pointer.",
+ "groups": [
+  "Colors",
+  "Look",
+  "More look controls 1",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Light colour",
+   "value": "#d4d4d4"
+  },
+  {
+   "kind": "color",
+   "label": "Dark colour",
+   "value": "#050505"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom spread",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Noise scale",
+   "min": "0.25",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer influence",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 32,
+ "iframes": 0,
+ "videos": 23,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0741,
+  "hover": 0.1786,
+  "click": 0.1143,
+  "drag": 0.1968,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

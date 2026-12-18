@@ -1,0 +1,331 @@
+{
+ "url": "https://horizonx.so/tools/stagger-testimonials",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Stagger Testimonials",
+ "metaTitle": "Stagger Testimonials: Interactive Testimonials | HorizonX",
+ "metaDesc": "Stagger Testimonials: A testimonial deck that keeps every quote on screen instead of hiding all but one. Try it free in your browser.",
+ "blurb": "A row of quote cards zig-zagging off a raised centre; click any card and the whole row rotates, with the card that wraps around the end jumping rather than sliding through its neighbours.",
+ "groups": [
+  "Quotes",
+  "Fewer quotes controls",
+  "Deck",
+  "More deck controls 3",
+  "Card",
+  "Palette",
+  "Type",
+  "Fewer type controls",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Quote 1",
+   "value": "We shipped the new site in a third of th"
+  },
+  {
+   "kind": "text",
+   "label": "By 1",
+   "value": "Alex, Head of Product"
+  },
+  {
+   "kind": "text",
+   "label": "Quote 2",
+   "value": "The handoff was the first one in years t"
+  },
+  {
+   "kind": "text",
+   "label": "By 2",
+   "value": "Dana, Engineering Lead"
+  },
+  {
+   "kind": "text",
+   "label": "Quote 3",
+   "value": "Every screen came back on brand without "
+  },
+  {
+   "kind": "text",
+   "label": "By 3",
+   "value": "Stephanie, Brand Director"
+  },
+  {
+   "kind": "text",
+   "label": "Quote 4",
+   "value": "It is the only part of our stack nobody "
+  },
+  {
+   "kind": "text",
+   "label": "By 4",
+   "value": "Marie, Operations"
+  },
+  {
+   "kind": "text",
+   "label": "Quote 5",
+   "value": "Our team was productive in an afternoon,"
+  },
+  {
+   "kind": "text",
+   "label": "By 5",
+   "value": "Andre, Design Manager"
+  },
+  {
+   "kind": "text",
+   "label": "Quote 6",
+   "value": "The details hold up under a designer loo"
+  },
+  {
+   "kind": "text",
+   "label": "By 6",
+   "value": "Jeremy, Creative Director"
+  },
+  {
+   "kind": "text",
+   "label": "Quote 7",
+   "value": "We stopped keeping a list of things the "
+  },
+  {
+   "kind": "text",
+   "label": "By 7",
+   "value": "Nadia, Marketing Lead"
+  },
+  {
+   "kind": "range",
+   "label": "Cards",
+   "min": "3",
+   "max": "7",
+   "step": "2",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "240",
+   "max": "460",
+   "step": "5",
+   "value": "365"
+  },
+  {
+   "kind": "range",
+   "label": "Step",
+   "min": "40",
+   "max": "110",
+   "step": "1",
+   "value": "67"
+  },
+  {
+   "kind": "radio",
+   "label": "Corner:round",
+   "value": "round",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Corner:notch",
+   "value": "notch",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Notch",
+   "min": "16",
+   "max": "90",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Padding",
+   "min": "12",
+   "max": "48",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "range",
+   "label": "Border",
+   "min": "0",
+   "max": "4",
+   "step": "1",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Shadow:soft",
+   "value": "soft",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Shadow:hard",
+   "value": "hard",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Card",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Quote",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Attribution",
+   "value": "#7a7a7a"
+  },
+  {
+   "kind": "color",
+   "label": "Border",
+   "value": "#e6e6e6"
+  },
+  {
+   "kind": "color",
+   "label": "Raised card",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Raised text",
+   "value": "#fafafa"
+  },
+  {
+   "kind": "radio",
+   "label": "Quote weight:400",
+   "value": "400",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Quote weight:500",
+   "value": "500",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Quote weight:600",
+   "value": "600",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Monogram:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Monogram:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Quote size",
+   "min": "12",
+   "max": "30",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Attribution",
+   "min": "10",
+   "max": "20",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "range",
+   "label": "Monogram width",
+   "min": "24",
+   "max": "96",
+   "step": "1",
+   "value": "48"
+  },
+  {
+   "kind": "range",
+   "label": "Monogram height",
+   "min": "24",
+   "max": "96",
+   "step": "1",
+   "value": "56"
+  },
+  {
+   "kind": "range",
+   "label": "Transition",
+   "min": "120",
+   "max": "1200",
+   "step": "10",
+   "value": "500"
+  },
+  {
+   "kind": "radio",
+   "label": "Arrows:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Arrows:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "40",
+   "max": "160",
+   "step": "1",
+   "value": "100"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0107,
+  "hover": 0.01,
+  "click": 0.0015,
+  "drag": 0.0161,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

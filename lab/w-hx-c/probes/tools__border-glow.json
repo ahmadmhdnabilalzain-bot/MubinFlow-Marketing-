@@ -1,0 +1,213 @@
+{
+ "url": "https://horizonx.so/tools/border-glow",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Border Glow",
+ "metaTitle": "Border Glow: Card Border Light That Tracks Cursor | HorizonX",
+ "metaDesc": "A card outline that glows at the point nearest your cursor and takes the color of the edge it lands on. Tune it live. Try it free in your browser.",
+ "blurb": "A card with a lamp on its outline: the light slides to the point nearest the pointer and takes the colour of the edge it lands on.",
+ "groups": [
+  "Copy",
+  "Card",
+  "Lamp",
+  "Fewer lamp controls",
+  "Palette",
+  "Motion",
+  "More motion controls 3",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Eyebrow",
+   "value": "HorizonX"
+  },
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Ship the interface, not the plumbing"
+  },
+  {
+   "kind": "text",
+   "label": "Description",
+   "value": "HorizonX ships production-ready React an"
+  },
+  {
+   "kind": "text",
+   "label": "Action",
+   "value": "Browse the catalogue"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "180",
+   "max": "640",
+   "step": "2",
+   "value": "380"
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "120",
+   "max": "640",
+   "step": "2",
+   "value": "300"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "28"
+  },
+  {
+   "kind": "range",
+   "label": "Inner padding",
+   "min": "0",
+   "max": "72",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "color",
+   "label": "Card surface",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer reach",
+   "min": "20",
+   "max": "320",
+   "step": "4",
+   "value": "120"
+  },
+  {
+   "kind": "range",
+   "label": "Lamp spread",
+   "min": "20",
+   "max": "400",
+   "step": "4",
+   "value": "132"
+  },
+  {
+   "kind": "range",
+   "label": "Filament",
+   "min": "0.5",
+   "max": "6",
+   "step": "0.5",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Halo",
+   "min": "0",
+   "max": "120",
+   "step": "2",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "0.1",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Inner wash",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.1"
+  },
+  {
+   "kind": "color",
+   "label": "Palette one",
+   "value": "#c084fc"
+  },
+  {
+   "kind": "color",
+   "label": "Palette two",
+   "value": "#f472b6"
+  },
+  {
+   "kind": "color",
+   "label": "Palette three",
+   "value": "#38bdf8"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Activation:pointer",
+   "value": "pointer",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Activation:orbit",
+   "value": "orbit",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "200",
+   "max": "900",
+   "step": "10",
+   "value": "620"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy",
+  "Show copy"
+ ],
+ "canvases": 1,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0042,
+  "hover": 0.0046,
+  "click": 0.0072,
+  "drag": 0.0032,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "url": "https://horizonx.so/tools/curtain-menu",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Curtain Menu",
+ "metaTitle": "Curtain Menu: Interactive Menu | HorizonX",
+ "metaDesc": "Curtain Menu: A full-page hamburger menu with a sense of theatre. Try it free in your browser.",
+ "blurb": "A hamburger menu that drops a dark curtain over the page with a curved edge, then raises its links out of masked lines beside a tilted preview card.",
+ "groups": [
+  "Copy",
+  "Assets",
+  "Layout",
+  "Palette",
+  "Motion",
+  "Preview",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Wordmark",
+   "value": "Vale"
+  },
+  {
+   "kind": "text",
+   "label": "Eyebrow",
+   "value": "Spring / Summer 26"
+  },
+  {
+   "kind": "text",
+   "label": "Heading",
+   "value": "Clothes for slow mornings"
+  },
+  {
+   "kind": "text",
+   "label": "Link 1",
+   "value": "Collections"
+  },
+  {
+   "kind": "text",
+   "label": "Link 2",
+   "value": "Atelier"
+  },
+  {
+   "kind": "text",
+   "label": "Link 3",
+   "value": "Journal"
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · look 1 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 02 · look 2 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 03 · look 3 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "30",
+   "max": "120",
+   "step": "1",
+   "value": "92"
+  },
+  {
+   "kind": "color",
+   "label": "Page",
+   "value": "#f7f5f1"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Secondary text",
+   "value": "#5f5f5f"
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#d9583f"
+  },
+  {
+   "kind": "color",
+   "label": "Curtain",
+   "value": "#141414"
+  },
+  {
+   "kind": "color",
+   "label": "Curtain text",
+   "value": "#f2efe9"
+  },
+  {
+   "kind": "range",
+   "label": "Curve depth",
+   "min": "0",
+   "max": "400",
+   "step": "10",
+   "value": "260"
+  },
+  {
+   "kind": "range",
+   "label": "Fall time",
+   "min": "600",
+   "max": "1800",
+   "step": "50",
+   "value": "1100"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:loop",
+   "value": "loop",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0053,
+  "hover": 0.0022,
+  "click": 0.0011,
+  "drag": 0.0026,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "url": "https://horizonx.so/tools/motion-poster",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Motion Poster",
+ "metaTitle": "Motion Poster: Interactive Carousel | HorizonX",
+ "metaDesc": "Motion Poster: Configure direction, card geometry, spacing and speed in a live editor, then export production-ready HTML, Svelte or React code.",
+ "blurb": "A continuous horizontal poster marquee with precise spacing, edge fades and flat-speed motion.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Scene",
+  "Fewer scene controls",
+  "Timing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "140",
+   "max": "420",
+   "step": "1",
+   "value": "250"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Band padding",
+   "min": "0",
+   "max": "160",
+   "step": "1",
+   "value": "93"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fade",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "20",
+   "max": "600",
+   "step": "1",
+   "value": "126"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0692,
+  "hover": 0.0603,
+  "click": 0.0671,
+  "drag": 0.0601,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "url": "https://horizonx.so/tools/layer-stack",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Layer Stack",
+ "metaTitle": "Layer Stack: Interactive Gallery | HorizonX",
+ "metaDesc": "Layer Stack: Seven square dark glass layers lie stacked and tilted in 3D on a near-black stage, each labelled at its corner. Try it free in your browser.",
+ "blurb": "Square glass layers stacked and tilted in 3D. Hover one and the stack spreads, the layer lifts, and a square card follows the pointer with its whole picture.",
+ "groups": [
+  "Layers",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "Card",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Layer spacing",
+   "min": "50",
+   "max": "160",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Hover lift",
+   "min": "0",
+   "max": "400",
+   "step": "10",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "radio",
+   "label": "Labels:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Labels:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Hover edge",
+   "value": "#ced2e4"
+  },
+  {
+   "kind": "range",
+   "label": "Follow speed",
+   "min": "25",
+   "max": "200",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Reveal speed",
+   "min": "50",
+   "max": "200",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#131514"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.055,
+  "hover": 0.0894,
+  "click": 0.0509,
+  "drag": 0.049,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

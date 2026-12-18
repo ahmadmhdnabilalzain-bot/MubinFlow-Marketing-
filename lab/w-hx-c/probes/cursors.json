@@ -1,0 +1,520 @@
+{
+ "url": "https://horizonx.so/cursors",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Cursors",
+ "metaTitle": "Cursors: 41 cursors to play with, tune and copy | HorizonX",
+ "metaDesc": "Pick from 41 cursors, adjust each one right in the browser and take it home as HTML, Svelte or React code.",
+ "blurb": "",
+ "groups": [
+  "Instrument",
+  "Matter",
+  "Characters",
+  "Originals",
+  "",
+  "All",
+  "More +10",
+  "Featured",
+  "Filter",
+  "Instrument  11",
+  "Matter  9",
+  "Characters  15",
+  "Originals  6"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "All Instrument",
+   "value": "Instrument"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dot & Ring",
+   "value": "Dot & Ring"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Crosshair",
+   "value": "Crosshair"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Multiplayer",
+   "value": "Multiplayer"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dot Chain",
+   "value": "Dot Chain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Trail",
+   "value": "Pixel Trail"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text Flag",
+   "value": "Text Flag"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Compass Field",
+   "value": "Compass Field"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text Heat",
+   "value": "Text Heat"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dot Cloth",
+   "value": "Dot Cloth"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Click Burst",
+   "value": "Click Burst"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Magnetic Buttons",
+   "value": "Magnetic Buttons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Matter",
+   "value": "Matter"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Liquid Glass",
+   "value": "Liquid Glass"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Liquid Glass Trail",
+   "value": "Liquid Glass Trail"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Velocity Squish",
+   "value": "Velocity Squish"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Spring Chain",
+   "value": "Spring Chain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Flashlight",
+   "value": "Flashlight"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ink Stroke",
+   "value": "Ink Stroke"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Silk Ribbon",
+   "value": "Silk Ribbon"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Smoke",
+   "value": "Smoke"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ghost Arrows",
+   "value": "Ghost Arrows"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Characters",
+   "value": "Characters"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shape Pointer",
+   "value": "Shape Pointer"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Peeking Button",
+   "value": "Peeking Button"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Butterfly",
+   "value": "Butterfly"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Stardust",
+   "value": "Stardust"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Glass Arrow",
+   "value": "Glass Arrow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bubblegum",
+   "value": "Bubblegum"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bun Bun",
+   "value": "Bun Bun"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Twinkle",
+   "value": "Twinkle"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cherry Pop",
+   "value": "Cherry Pop"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sweetheart",
+   "value": "Sweetheart"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Arrow",
+   "value": "Pixel Arrow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Extra Life",
+   "value": "Extra Life"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Pencil",
+   "value": "Pixel Pencil"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Mochi",
+   "value": "Mochi"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Peepers",
+   "value": "Peepers"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Originals",
+   "value": "Originals"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ink Fluid",
+   "value": "Ink Fluid"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shockwave",
+   "value": "Shockwave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Rope",
+   "value": "Rope"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Curtain",
+   "value": "Curtain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Variable Type",
+   "value": "Variable Type"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Particle Web",
+   "value": "Particle Web"
+  },
+  {
+   "kind": "search",
+   "label": "Search Cursors",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search Cursors",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Instrument 11",
+   "value": "Instrument"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dot & Ring 1",
+   "value": "Dot & Ring"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Crosshair 1",
+   "value": "Crosshair"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Multiplayer 1",
+   "value": "Multiplayer"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dot Chain 1",
+   "value": "Dot Chain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Trail 1",
+   "value": "Pixel Trail"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text Flag 1",
+   "value": "Text Flag"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Compass Field 1",
+   "value": "Compass Field"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text Heat 1",
+   "value": "Text Heat"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Dot Cloth 1",
+   "value": "Dot Cloth"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Click Burst 1",
+   "value": "Click Burst"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Magnetic Buttons 1",
+   "value": "Magnetic Buttons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Matter 9",
+   "value": "Matter"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Liquid Glass 1",
+   "value": "Liquid Glass"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Liquid Glass Trail 1",
+   "value": "Liquid Glass Trail"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Velocity Squish 1",
+   "value": "Velocity Squish"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Spring Chain 1",
+   "value": "Spring Chain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Flashlight 1",
+   "value": "Flashlight"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ink Stroke 1",
+   "value": "Ink Stroke"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Silk Ribbon 1",
+   "value": "Silk Ribbon"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Smoke 1",
+   "value": "Smoke"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ghost Arrows 1",
+   "value": "Ghost Arrows"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Characters 15",
+   "value": "Characters"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shape Pointer 1",
+   "value": "Shape Pointer"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Peeking Button 1",
+   "value": "Peeking Button"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Butterfly 1",
+   "value": "Butterfly"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Stardust 1",
+   "value": "Stardust"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Glass Arrow 1",
+   "value": "Glass Arrow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bubblegum 1",
+   "value": "Bubblegum"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bun Bun 1",
+   "value": "Bun Bun"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Twinkle 1",
+   "value": "Twinkle"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cherry Pop 1",
+   "value": "Cherry Pop"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sweetheart 1",
+   "value": "Sweetheart"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Arrow 1",
+   "value": "Pixel Arrow"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Extra Life 1",
+   "value": "Extra Life"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pixel Pencil 1",
+   "value": "Pixel Pencil"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Mochi 1",
+   "value": "Mochi"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Peepers 1",
+   "value": "Peepers"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Originals 6",
+   "value": "Originals"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ink Fluid 1",
+   "value": "Ink Fluid"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Shockwave 1",
+   "value": "Shockwave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Rope 1",
+   "value": "Rope"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Curtain 1",
+   "value": "Curtain"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Variable Type 1",
+   "value": "Variable Type"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Particle Web 1",
+   "value": "Particle Web"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 15,
+ "iframes": 0,
+ "videos": 41,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0348,
+  "hover": 0.0056,
+  "click": 0.0047,
+  "drag": 0.0067,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

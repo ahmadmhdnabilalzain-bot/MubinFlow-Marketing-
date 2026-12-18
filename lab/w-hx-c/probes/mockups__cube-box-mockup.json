@@ -1,0 +1,373 @@
+{
+ "url": "https://horizonx.so/mockups/cube-box-mockup",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Cube Box Mockup",
+ "metaTitle": "Cube Box Mockup: 3D Mockup Generator | HorizonX",
+ "metaDesc": "Cube Box Mockup: 3D mockup generator. Export PNG, JPG, MP4 video or an HTML embed, no watermark. Try it free in your browser.",
+ "blurb": "A 3D cube box mockup: your print on a black corrugated cube, flaps shut and taped, on a light grey backdrop.",
+ "groups": [
+  "Artwork",
+  "Object",
+  "Camera",
+  "Lights",
+  "Background",
+  "Box",
+  "Shadow",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · print with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · print with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · print with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Fit:cover",
+   "value": "cover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Fit:contain",
+   "value": "contain",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Fill color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:hero",
+   "value": "hero",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:front",
+   "value": "front",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:high",
+   "value": "high",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:side",
+   "value": "side",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:back",
+   "value": "back",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "-28"
+  },
+  {
+   "kind": "range",
+   "label": "Lean",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Position X",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Position Y",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "0.4",
+   "max": "2.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Perspective",
+   "min": "8",
+   "max": "60",
+   "step": "1",
+   "value": "26"
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "horizon",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "sheen",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "streak",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "planet",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "seamless",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "band",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "spotlight",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "beam",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "ember",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "window",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "dusk",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "tabletop",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "gradient",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "radial",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "solid",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "transparent",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "ocean",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "aurora",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "citrus",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "candy",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "peach",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "forest",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "lavender",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "mint",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "sand",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "ink",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Color A",
+   "value": "#ececec"
+  },
+  {
+   "kind": "color",
+   "label": "Color B",
+   "value": "#e4e4e4"
+  },
+  {
+   "kind": "color",
+   "label": "Color C",
+   "value": "#e8e8e8"
+  },
+  {
+   "kind": "range",
+   "label": "Gradient angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "180"
+  },
+  {
+   "kind": "color",
+   "label": "Glow color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow strength",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.32"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow softness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.75"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Export",
+  "Reset scene",
+  "Play timeline"
+ ],
+ "canvases": 1,
+ "svgs": 42,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export mockup The shot as you see it, as an image, a video or an embed. Format PNG Image, lossless JPG Image, small file MP4 Video, H.264 HTML Interactive embed Frame Fill 9:16 4:5 1:1 16:9 The editor’s shape Size 1× · 1600 × 1522 2× · 3200 × 3044 Transparent background Removes the background, for your own layout. Shadows and anything the box stands on stay; switch those off in the panel for the box alone. Export PNG · 3200 × 3044"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0.1791,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

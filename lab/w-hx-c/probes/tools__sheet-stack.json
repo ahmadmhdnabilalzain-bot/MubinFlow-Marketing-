@@ -1,0 +1,208 @@
+{
+ "url": "https://horizonx.so/tools/sheet-stack",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Sheet Stack",
+ "metaTitle": "Sheet Stack: Card Stack Slider Animation | HorizonX",
+ "metaDesc": "Sheet Stack is a card stack slider: the front sheet slides out while the stack rises in its place. Drag or autoplay it and export as HTML, Svelte or React.",
+ "blurb": "A slider of three stacked documentation sheets in HorizonX colours: the front sheet slides away, the stack rises to take its place, and autoplay, a drag, a tap or one of three dots turns it.",
+ "groups": [
+  "Header",
+  "Sheets",
+  "Pagination",
+  "Colours",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Brand",
+   "value": "HorizonX Design System"
+  },
+  {
+   "kind": "text",
+   "label": "Site",
+   "value": "horizonx.so"
+  },
+  {
+   "kind": "radio",
+   "label": "Logo:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Logo:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Kicker",
+   "value": "Base Components"
+  },
+  {
+   "kind": "text",
+   "label": "Sheet 1",
+   "value": "Date Picker"
+  },
+  {
+   "kind": "text",
+   "label": "Sheet 2",
+   "value": "Range Picker"
+  },
+  {
+   "kind": "text",
+   "label": "Sheet 3",
+   "value": "Time Filter"
+  },
+  {
+   "kind": "radio",
+   "label": "Show dots:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Show dots:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Pill",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Dot",
+   "value": "#767676"
+  },
+  {
+   "kind": "color",
+   "label": "Active dot",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Front sheet",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Second sheet",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Third sheet",
+   "value": "#e4e4e4"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Calendar",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Selected day",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Autoplay",
+   "min": "0",
+   "max": "10",
+   "step": "0.1",
+   "value": "3"
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#e4e4e4"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "800"
+  },
+  {
+   "kind": "range",
+   "label": "Stack size",
+   "min": "50",
+   "max": "160",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Sheet radius",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "24"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 87,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0185,
+  "hover": 0.0106,
+  "click": 0.014,
+  "drag": 0.0178,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "url": "https://horizonx.so/tools/orb-composing",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Composing Orb",
+ "metaTitle": "Composing Orb: AI Writing Indicator | HorizonX",
+ "metaDesc": "Composing Orb is an AI writing indicator: a rippling multi-lane ribbon wrapped over a sphere. Tune it live and export as HTML, Svelte or React.",
+ "blurb": "A rippling multi-lane ribbon wrapped over a sphere.",
+ "groups": [
+  "Appearance",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Tone:ink",
+   "value": "ink",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Tone:paper",
+   "value": "paper",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "0.2",
+   "max": "0.95",
+   "step": "0.01",
+   "value": "0.72"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:play",
+   "value": "play",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:pause",
+   "value": "pause",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 42,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0049,
+  "hover": 0.0041,
+  "click": 0.0035,
+  "drag": 0.0032,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "url": "https://horizonx.so/tools/liquid-reveal",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Liquid Reveal",
+ "metaTitle": "Liquid Reveal: Interactive Pointer Effect | HorizonX",
+ "metaDesc": "Liquid Reveal: Two pixel-registered frames of the same subject share one stage. Try it free in your browser.",
+ "blurb": "The cursor paints a second photograph over the first, and the trail dries out behind it.",
+ "groups": [
+  "Assets",
+  "Brush",
+  "Trail",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · base with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 02 · reveal with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "40",
+   "max": "260",
+   "step": "1",
+   "value": "118"
+  },
+  {
+   "kind": "range",
+   "label": "Softness",
+   "min": "0.05",
+   "max": "0.95",
+   "step": "0.05",
+   "value": "0.55"
+  },
+  {
+   "kind": "range",
+   "label": "Flow",
+   "min": "0.05",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Dry rate",
+   "min": "0.002",
+   "max": "0.08",
+   "step": "0.002",
+   "value": "0.016"
+  },
+  {
+   "kind": "range",
+   "label": "Release",
+   "min": "0.05",
+   "max": "0.9",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Hold",
+   "min": "20",
+   "max": "400",
+   "step": "5",
+   "value": "120"
+  },
+  {
+   "kind": "range",
+   "label": "Viewport height",
+   "min": "280",
+   "max": "760",
+   "step": "1",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "24"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0286,
+  "hover": 0.0279,
+  "click": 0.0204,
+  "drag": 0.0201,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

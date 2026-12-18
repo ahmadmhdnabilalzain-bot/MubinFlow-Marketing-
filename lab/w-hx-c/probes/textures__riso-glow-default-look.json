@@ -1,0 +1,253 @@
+{
+ "url": "https://horizonx.so/textures/riso-glow-default-look",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Warm Press",
+ "metaTitle": "Warm Press: Risograph Effect for Images | HorizonX",
+ "metaDesc": "Preview a risograph effect on your image. Tune the print-inspired texture. Try it free in your browser.",
+ "blurb": "Turn images and video into warm halftone prints. Edit Warm Press live.",
+ "groups": [
+  "Assets",
+  "Blocks",
+  "Inks",
+  "More inks controls 1",
+  "Tone",
+  "Fewer tone controls",
+  "Motion",
+  "Surface 7",
+  "Fade blur",
+  "Echo"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · riso glow with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · riso glow with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · riso glow with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Blocks",
+   "value": "Blocks",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Round dots",
+   "value": "Round dots",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Continuous",
+   "value": "Continuous",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Screen shape:Photo",
+   "value": "Photo",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Block size",
+   "min": "1",
+   "max": "24",
+   "step": "0.5",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Block gap",
+   "min": "0",
+   "max": "0.9",
+   "step": "0.05",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Additive glow",
+   "value": "Additive glow",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Opaque inks",
+   "value": "Opaque inks",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Overprint",
+   "value": "Overprint",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Ink blending:Knockout",
+   "value": "Knockout",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Ink strength",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1.3"
+  },
+  {
+   "kind": "color",
+   "label": "Ink A",
+   "value": "#211a13"
+  },
+  {
+   "kind": "color",
+   "label": "Ink B",
+   "value": "#3d3831"
+  },
+  {
+   "kind": "color",
+   "label": "Ground",
+   "value": "#efe8d8"
+  },
+  {
+   "kind": "range",
+   "label": "Plate offset",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Plate balance",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Invert tones:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Auto level",
+   "min": "-0.01",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Gamma",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate plates:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animate plates:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.1",
+   "max": "4",
+   "step": "0.1",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Amount",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Blur reach",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Echo strength",
+   "min": "0",
+   "max": "200",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 56,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0038,
+  "hover": 0.0042,
+  "click": 0.0009,
+  "drag": 0.0014,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

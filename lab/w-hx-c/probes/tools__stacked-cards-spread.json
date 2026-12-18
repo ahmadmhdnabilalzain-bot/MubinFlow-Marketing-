@@ -1,0 +1,205 @@
+{
+ "url": "https://horizonx.so/tools/stacked-cards-spread",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Stacked Cards Spread",
+ "metaTitle": "Stacked Cards Spread: Interactive Gallery | HorizonX",
+ "metaDesc": "Stacked Cards Spread: A deck of white polaroid-style cards rests stacked in the middle of a dark stage. Try it free in your browser.",
+ "blurb": "Polaroid-style cards rest in one stack and slide out side by side into a single row under the pointer, the card beneath it lifting.",
+ "groups": [
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "29",
+  "30",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39",
+  "40",
+  "41",
+  "42",
+  "43",
+  "44",
+  "Fewer cards controls",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Photos. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Cards in the row",
+   "min": "3",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Draw (0 = new every load)",
+   "min": "0",
+   "max": "99",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "60",
+   "max": "140",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "radio",
+   "label": "Captions:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Captions:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Card",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Caption",
+   "value": "#2a2a2c"
+  },
+  {
+   "kind": "range",
+   "label": "Gap in the row",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "28"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "12",
+   "step": "0.1",
+   "value": "5.6"
+  },
+  {
+   "kind": "range",
+   "label": "Spring speed",
+   "min": "50",
+   "max": "200",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Hover lift",
+   "min": "0",
+   "max": "300",
+   "step": "10",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Lean in motion",
+   "min": "0",
+   "max": "200",
+   "step": "10",
+   "value": "100"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#0a0a0b"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "800"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0181,
+  "hover": 0.0028,
+  "click": 0.0306,
+  "drag": 0.0319,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

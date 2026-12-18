@@ -1,0 +1,104 @@
+{
+ "url": "https://horizonx.so/cursors/shockwave",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Shockwave",
+ "metaTitle": "Shockwave cursor: Cursors by HorizonX",
+ "metaDesc": "Clicks send rings of light across the page like a drop in still water, and moving leaves small ripples. Waves overlap and interfere; hold the press longer for a bigger swell.",
+ "blurb": "Exported cursors need a mouse or trackpad. On phones and tablets they stay off and the page keeps its normal touch behaviour. You can still drag on the stage here to try each one.",
+ "groups": [
+  "",
+  "SOUND AND VIBRATION(3)"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Ring strength",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.1",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Damping",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Ring speed",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.1",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Drop size",
+   "min": "6",
+   "max": "40",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight second colour",
+   "value": "#8fc2ff"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  }
+ ],
+ "toolbar": [
+  "Multiplayer",
+  "Reset all",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export format: HTML",
+  "Copy code"
+ ],
+ "canvases": 1,
+ "svgs": 12,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export asHTMLSvelteReact",
+  "Use in your AI agent Connect HorizonX once and your agent can search and export the HorizonX catalogue on its own, cursors included. Step 2 asks it to export the selected cursor with your settings. 1 · Connect Claude Code Codex CLI Cursor Add to Cursor 2 · Ask HTML Svelte React Prompt Using claude.ai or ChatGPT? Add HorizonX from the Claude directory or ChatGPT apps, then paste the same prompt.",
+  "Members only Export the cursor Get it as HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0149,
+  "click": 0.0843,
+  "drag": 0.1762,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

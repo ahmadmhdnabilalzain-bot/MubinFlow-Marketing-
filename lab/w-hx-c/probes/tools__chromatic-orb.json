@@ -1,0 +1,153 @@
+{
+ "url": "https://horizonx.so/tools/chromatic-orb",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Chromatic Orb",
+ "metaTitle": "Chromatic Orb: Interactive Orbs for WebGL | HorizonX",
+ "metaDesc": "Chromatic Orb: A liquid glass drop rendered in real time with WebGL 2 and no library. Try it free in your browser.",
+ "blurb": "A liquid glass orb in WebGL 2: its rippled skin splits light into thin rainbow lines, with soft reflections moving inside, in a slow motion that never visibly repeats.",
+ "groups": [
+  "Glass",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Ripple depth",
+   "min": "0",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Rainbow split",
+   "min": "0",
+   "max": "0.14",
+   "step": "0.005",
+   "value": "0.07"
+  },
+  {
+   "kind": "range",
+   "label": "Rim iridescence",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Inner reflections",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.1",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Motion:natural",
+   "value": "natural",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Motion:loop",
+   "value": "loop",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1040",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Orb size",
+   "min": "0.3",
+   "max": "0.75",
+   "step": "0.01",
+   "value": "0.5"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0259,
+  "hover": 0.0229,
+  "click": 0.0183,
+  "drag": 0.0232,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

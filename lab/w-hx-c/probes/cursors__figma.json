@@ -1,0 +1,93 @@
+{
+ "url": "https://horizonx.so/cursors/figma",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Multiplayer",
+ "metaTitle": "Multiplayer cursor: Cursors by HorizonX",
+ "metaDesc": "A teammate in a shared file: a sharp dart in their signal colour and a cut-corner presence tag on a leader line, with a live readout of where they are or how fast they move.",
+ "blurb": "Exported cursors need a mouse or trackpad. On phones and tablets they stay off and the page keeps its normal touch behaviour. You can still drag on the stage here to try each one.",
+ "groups": [
+  "",
+  "SOUND AND VIBRATION(3)"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Name",
+   "value": "you"
+  },
+  {
+   "kind": "range",
+   "label": "Arrow size",
+   "min": "12",
+   "max": "32",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "range",
+   "label": "Follow",
+   "min": "0.08",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "color",
+   "label": "Signal colour",
+   "value": "#ff5a1f"
+  },
+  {
+   "kind": "color",
+   "label": "Signal second colour",
+   "value": "#ffb547"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  }
+ ],
+ "toolbar": [
+  "Multiplayer",
+  "Reset all",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export format: HTML",
+  "Copy code"
+ ],
+ "canvases": 0,
+ "svgs": 13,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export asHTMLSvelteReact",
+  "Use in your AI agent Connect HorizonX once and your agent can search and export the HorizonX catalogue on its own, cursors included. Step 2 asks it to export the selected cursor with your settings. 1 · Connect Claude Code Codex CLI Cursor Add to Cursor 2 · Ask HTML Svelte React Prompt Using claude.ai or ChatGPT? Add HorizonX from the Claude directory or ChatGPT apps, then paste the same prompt.",
+  "Members only Export the cursor Get it as HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0036,
+  "click": 0.0028,
+  "drag": 0.0036,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

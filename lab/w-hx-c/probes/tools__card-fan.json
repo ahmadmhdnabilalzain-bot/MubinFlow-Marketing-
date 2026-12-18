@@ -1,0 +1,127 @@
+{
+ "url": "https://horizonx.so/tools/card-fan",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Card Fan",
+ "metaTitle": "Card Fan: Interactive Gallery for Three.js | HorizonX",
+ "metaDesc": "Card Fan: A scroll-driven WebGL gallery on a pale grey stage. Try it free in your browser.",
+ "blurb": "Eight rounded picture cards pinned at one corner spin open into a rosette, then fold shut as the page scrolls.",
+ "groups": [
+  "Title",
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": ""
+  },
+  {
+   "kind": "color",
+   "label": "Title colour",
+   "value": "#121214"
+  },
+  {
+   "kind": "file",
+   "label": "Replace 08 · card 08 silver with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 08 · card 08 silver with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Card faces. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Twist",
+   "min": "0",
+   "max": "30",
+   "step": "0.5",
+   "value": "11.5"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll speed",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Follow",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.14"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ebebed"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.124,
+  "hover": 0.1297,
+  "click": 0.1159,
+  "drag": 0.013,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

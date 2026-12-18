@@ -1,0 +1,184 @@
+{
+ "url": "https://horizonx.so/textures/amber-oil",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Amber Oil",
+ "metaTitle": "Amber Oil: Oil Painting Photo Effect | HorizonX",
+ "metaDesc": "Amber Oil: online oil painting photo effect. Repaint your image in oil: brush strokes that follow its forms, raised paint under a raking light, on linen.",
+ "blurb": "Repaint your image in oil: brush strokes that follow its forms, raised paint under a raking light, on linen. Edit Amber Oil live.",
+ "groups": [
+  "Assets",
+  "Brush",
+  "Paint",
+  "Light",
+  "Tone",
+  "More tone controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · 12 retrato ambar with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Crop position",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Brush size",
+   "min": "0.008",
+   "max": "0.08",
+   "step": "0.001",
+   "value": "0.034"
+  },
+  {
+   "kind": "range",
+   "label": "Passes",
+   "min": "1",
+   "max": "4",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Detail",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Stroke length",
+   "min": "0.5",
+   "max": "8",
+   "step": "0.1",
+   "value": "4.5"
+  },
+  {
+   "kind": "range",
+   "label": "Follow the form",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Hand angle",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "60"
+  },
+  {
+   "kind": "range",
+   "label": "Loose hand",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Seed",
+   "min": "0",
+   "max": "99",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Bristle marks",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Impasto",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Canvas weave",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Colour richness",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Light direction",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "135"
+  },
+  {
+   "kind": "range",
+   "label": "Varnish gloss",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-0.8",
+   "max": "2",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0005,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

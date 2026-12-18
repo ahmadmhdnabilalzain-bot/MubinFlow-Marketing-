@@ -1,0 +1,56 @@
+{
+ "url": "https://horizonx.so/nl",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "UI-kits en code om sneller te ontwerpen en bouwen. UI-kits en codeom sneller te ontwerpen en bouwen.",
+ "metaTitle": "HorizonX | UI-kits, texturen, shaders en mockups voor vibe coders",
+ "metaDesc": "Geanimeerde shader-achtergronden, texturen, mockups, Figma UI-kits en interactieve React-componenten, klaar voor Claude Code, Cursor, Codex en Lovable.",
+ "blurb": "",
+ "groups": [
+  "Bronnen",
+  "",
+  "Verken de bibliotheek",
+  "Word lid",
+  "Downloaden en bouwen",
+  "Mag ik HorizonX-assets gebruiken in comm",
+  "Moet ik producten één voor één kopen?",
+  "Hoe werken de downloadlimieten?",
+  "Heeft mijn AI-codeeragent (MCP) eigen li",
+  "Kan ik HorizonX ook buiten de website ge",
+  "Hoeveel mockupexports krijg ik?",
+  "In welke formaten worden de assets gelev",
+  "Krijg ik updates voor producten die ik h",
+  "Kan ik mijn abonnement op elk moment opz",
+  "Wie maakt de producten op HorizonX?",
+  "Nederlands"
+ ],
+ "controls": [
+  {
+   "kind": "email",
+   "label": "Email address",
+   "value": ""
+  }
+ ],
+ "toolbar": [
+  "Pause animation",
+  "Downloaden en bouwen",
+  "Hoe werken de downloadlimieten?",
+  "Heeft mijn AI-codeeragent (MCP) eigen li",
+  "Hoeveel mockupexports krijg ik?"
+ ],
+ "canvases": 1,
+ "svgs": 233,
+ "iframes": 0,
+ "videos": 22,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0507,
+  "click": 0.2011,
+  "drag": 0.0681,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

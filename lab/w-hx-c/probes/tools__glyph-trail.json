@@ -1,0 +1,143 @@
+{
+ "url": "https://horizonx.so/tools/glyph-trail",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Glyph Trail",
+ "metaTitle": "Glyph Trail: Interactive Pointer Effect for WebGL | HorizonX",
+ "metaDesc": "Glyph Trail: A grid of small glyphs drawn live in WebGL on a black stage: hollow rounded squares, rings, dots and squares with a dot inside.",
+ "blurb": "A black grid of tiny glyphs that lights up in organic patches of yellow, magenta, cyan, green and violet wherever the pointer passes, then fades to a faint afterglow.",
+ "groups": [
+  "Grid",
+  "Brush",
+  "Fade",
+  "Colours",
+  "Fewer colours controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Cell size",
+   "min": "6",
+   "max": "24",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Glyph size",
+   "min": "0.6",
+   "max": "1.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Brush radius",
+   "min": "2",
+   "max": "10",
+   "step": "0.1",
+   "value": "4.4"
+  },
+  {
+   "kind": "range",
+   "label": "Tail taper",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Trail length",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Afterglow",
+   "min": "0.05",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.34"
+  },
+  {
+   "kind": "range",
+   "label": "Afterglow fade",
+   "min": "1",
+   "max": "10",
+   "step": "0.1",
+   "value": "3.6"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Colour speed",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.16"
+  },
+  {
+   "kind": "range",
+   "label": "Colour spread",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.82"
+  },
+  {
+   "kind": "range",
+   "label": "Shimmer",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0199,
+  "hover": 0.0147,
+  "click": 0.0148,
+  "drag": 0.0184,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "url": "https://horizonx.so/tools/twin-arc-gallery",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Twin Arc Gallery",
+ "metaTitle": "Twin Arc Gallery: Interactive Gallery | HorizonX",
+ "metaDesc": "Twin Arc Gallery: A scroll-driven project gallery that is only the animation, with no intro or closing screen. Try it free in your browser.",
+ "blurb": "A column of pictures scrolls through a pinned stage between two half-circles of numbers and names turning in opposite directions.",
+ "groups": [
+  "Names",
+  "Fewer names controls",
+  "Pictures",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Arcs",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Name 1",
+   "value": "Amber Portrait"
+  },
+  {
+   "kind": "text",
+   "label": "Name 2",
+   "value": "Dot Orbit"
+  },
+  {
+   "kind": "text",
+   "label": "Name 3",
+   "value": "Cobalt Visor"
+  },
+  {
+   "kind": "text",
+   "label": "Name 4",
+   "value": "Red Fold"
+  },
+  {
+   "kind": "text",
+   "label": "Name 5",
+   "value": "Aluminium Edge"
+  },
+  {
+   "kind": "text",
+   "label": "Name 6",
+   "value": "Concentric Blue"
+  },
+  {
+   "kind": "text",
+   "label": "Name 7",
+   "value": "Felt Waves"
+  },
+  {
+   "kind": "text",
+   "label": "Name 8",
+   "value": "Mono Module"
+  },
+  {
+   "kind": "text",
+   "label": "Name 9",
+   "value": "Blue Silhouette"
+  },
+  {
+   "kind": "text",
+   "label": "Name 10",
+   "value": "Ivory Field"
+  },
+  {
+   "kind": "file",
+   "label": "Replace 10 · 30 campo marfil with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 10 · 30 campo marfil with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Picture width",
+   "min": "20",
+   "max": "60",
+   "step": "1",
+   "value": "35"
+  },
+  {
+   "kind": "range",
+   "label": "Other pictures",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Window parallax",
+   "min": "0",
+   "max": "0.4",
+   "step": "0.01",
+   "value": "0.22"
+  },
+  {
+   "kind": "range",
+   "label": "Sideways drift",
+   "min": "0",
+   "max": "0.2",
+   "step": "0.01",
+   "value": "0.08"
+  },
+  {
+   "kind": "range",
+   "label": "Arc radius",
+   "min": "0.4",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.62"
+  },
+  {
+   "kind": "range",
+   "label": "Label spacing",
+   "min": "6",
+   "max": "18",
+   "step": "0.5",
+   "value": "11"
+  },
+  {
+   "kind": "range",
+   "label": "Text size",
+   "min": "0.7",
+   "max": "1.4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Lit label",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Other labels",
+   "value": "#4a4a4a"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll length",
+   "min": "2",
+   "max": "10",
+   "step": "0.5",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Smoothing",
+   "min": "0",
+   "max": "1",
+   "step": "0.025",
+   "value": "0.3"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.175,
+  "hover": 0.1142,
+  "click": 0.0745,
+  "drag": 0.0066,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

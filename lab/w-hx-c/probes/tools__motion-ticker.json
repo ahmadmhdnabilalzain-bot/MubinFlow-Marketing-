@@ -1,0 +1,121 @@
+{
+ "url": "https://horizonx.so/tools/motion-ticker",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Motion Ticker",
+ "metaTitle": "Motion Ticker: Infinite Text Marquee Animation | HorizonX",
+ "metaDesc": "Motion Ticker is an infinite marquee: a column of text or images scrolls at a steady speed and loops without a seam. Export it as HTML, Svelte or React.",
+ "blurb": "A continuous vertical marquee: the whole column travels as one rigid body at a constant speed, wrapping off-screen so the run never seams.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Scene",
+  "Timing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:up",
+   "value": "up",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:down",
+   "value": "down",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "140",
+   "max": "420",
+   "step": "1",
+   "value": "255"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "37"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fade",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "20",
+   "max": "600",
+   "step": "1",
+   "value": "165"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 50,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0404,
+  "hover": 0.0375,
+  "click": 0.029,
+  "drag": 0.0386,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}
