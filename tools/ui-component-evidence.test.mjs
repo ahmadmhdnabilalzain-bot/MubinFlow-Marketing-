@@ -7,9 +7,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { hashedPictures } from './check-visual-evidence.mjs';
 import { referencesOf } from './lib/visual-floor.mjs';
+import { readRefused } from './lib/refused.mjs';
+import { picturesOf } from './floor-all.mjs';
 
 const ev = JSON.parse(fs.readFileSync('org/visual-evidence.json', 'utf8'));
-const held = hashedPictures();
+const refused = new Set(readRefused().map((r) => r.path));
+const held = new Set([...hashedPictures(), ...refused]);
 const rows = (id) => ev.entries.filter((e) => e.id === id);
 const text = (v) => [v?.reason ?? v].flat(9).join(' ').trim();
 
@@ -58,4 +61,25 @@ test('the five aspects of the kind each have pictures or a reason', () => {
       for (const f of x?.pictures ?? []) assert.ok(held.has(f), f);
     }
   }
+});
+
+test('Tailwind UI pictures are on the refused list, dated, with a reason',
+  () => {
+    const [e] = rows('tailwindcss.com');
+    const pics = e.pages.flatMap((p) => p.pictures);
+    assert.ok(pics.length >= 9);
+    for (const p of pics) {
+      const r = readRefused().find((x) => x.path === p);
+      assert.ok(r, `${p} not listed`);
+      assert.equal(r.reason, 'sign-in wall');
+      assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+test('the gate leaves a refused reference out and does not throw', () => {
+  const evid = Object.assign({}, { 'tailwindcss.com': Object.assign(
+    rows('tailwindcss.com')[0].pages.flatMap((p) => p.pictures),
+    { aspects: {}, aspectPictures: [] }) });
+  const r = picturesOf('ui-component', evid);
+  assert.equal(r.pictures['tailwindcss.com'], undefined);
 });

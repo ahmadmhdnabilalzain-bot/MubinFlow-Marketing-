@@ -175,6 +175,32 @@ export const SAMPLE_AR: Sample = {
     { id: "ads", label: "الإعلانات", text: "حد شهري تحدده أنت." }],
   langs: [{ lang: "en", label: "English", href: "/en/" },
     { lang: "ar", label: "العربية", href: "/ar/", current: true }],
+  menus: {
+    dropdown: { label: "الخدمات", items: [
+      { label: "المواقع", href: "#s1", note: "صفحات سريعة بلغتين",
+        icon: ic("globe") },
+      { label: "البحث", href: "#s2", note: "كن حاضرًا بالقرب منك",
+        icon: ic("search") },
+      { label: "التواصل الاجتماعي", href: "#s3",
+        note: "منشورات تشبهك", icon: ic("chat") },
+      { label: "التقارير", href: "#s4", note: "صفحة واحدة كل شهر",
+        icon: ic("chart") }] },
+    search: { label: "ابحث في الموقع", placeholder: "ابحث في الصفحات "
+      + "والإجابات", submit: "بحث", quick: "عمليات بحث شائعة",
+      items: [lk("الأسعار", "#pricing"), lk("الصفحات العربية", "#arabic"),
+        lk("التقارير", "#reports")] },
+    command: { label: "ابحث عن صفحة", placeholder: "اكتب للبحث عن صفحة",
+      empty: "لا شيء يطابق ذلك.", groups: [
+        { heading: "الصفحات", items: [
+          { label: "الخدمات", href: "#services", icon: ic("globe") },
+          { label: "الأسعار", href: "#pricing", icon: ic("tag") },
+          { label: "تواصل معنا", href: "#contact", icon: ic("mail") }] },
+        { heading: "مساعدة", items: [
+          { label: "كيف نحدد السعر", href: "#how",
+            note: "فترات محددة", icon: ic("info") },
+          { label: "احجز مكالمة", href: "#call",
+            icon: ic("calendar") }] }] },
+  },
   ui: { announce: "إعلان", announceText: "الحجز مفتوح لشهر يناير.",
     announceLink: lk("اعرف كيف", "#how"), tabsLabel: "الخدمات",
     compare: "صفحة رئيسية قبل التعديل وبعده", before: "قبل",

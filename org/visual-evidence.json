@@ -20942,14 +20942,155 @@
    "id": "tailwindcss.com",
    "source": "floor",
    "category": "website",
-   "url": "",
-   "notSeen": {
-    "reason": [
-     "Behind a sign-in: the capture was refused on every page",
-     "it tried and was not got round."
+   "date": "2026-12-18",
+   "url": "https://tailwindcss.com/plus/ui-blocks",
+   "pictures": [
+    "lab/w-ui-floor/rivals/tailwindcss.com/pricing-light-d1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/pricing-light-p1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/pricing-dark-d1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/pricing-dark-p1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/headers-light-d1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/headers-light-p1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/headers-dark-d1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/headers-dark-p1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/modals-light-d1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/modals-light-p1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/modals-dark-d1.webp",
+    "lab/w-ui-floor/rivals/tailwindcss.com/modals-dark-p1.webp"
+   ],
+   "mapKinds": {},
+   "missingKinds": {
+    "home": [
+     "Behind a sign-in wall."
     ]
    },
-   "pages": []
+   "pages": [
+    {
+     "label": "pricing",
+     "kind": "pricing",
+     "url": "https://tailwindcss.com/plus/ui-blocks/marketing/sections/pricing",
+     "pictures": [
+      "lab/w-ui-floor/rivals/tailwindcss.com/pricing-light-d1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/pricing-light-p1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/pricing-dark-d1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/pricing-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "headers",
+     "kind": "headers",
+     "url": "https://tailwindcss.com/plus/ui-blocks/marketing/elements/headers",
+     "pictures": [
+      "lab/w-ui-floor/rivals/tailwindcss.com/headers-light-d1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/headers-light-p1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/headers-dark-d1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/headers-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "modals",
+     "kind": "modals",
+     "url": "https://tailwindcss.com/plus/ui-blocks/application-ui",
+     "pictures": [
+      "lab/w-ui-floor/rivals/tailwindcss.com/modals-light-d1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/modals-light-p1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/modals-dark-d1.webp",
+      "lab/w-ui-floor/rivals/tailwindcss.com/modals-dark-p1.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "imagery": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "type": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "colour": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "layout": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "motion": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "icons": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "texture": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "templates": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "menus": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "interaction": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "forms": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "arabic": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "speed": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    },
+    "phone": {
+     "absent": [
+      "Behind a sign-in wall: the capture was refused",
+      "on every page and was not got round (LEDGER 4od)."
+     ]
+    }
+   }
   },
   {
    "id": "untitledui.com",

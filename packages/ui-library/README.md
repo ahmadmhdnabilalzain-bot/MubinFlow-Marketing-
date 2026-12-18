@@ -2,7 +2,7 @@
 
 Original React components for marketing sites: heroes, navigation,
 pricing, proof, features, forms, footers, galleries, counters,
-timelines, FAQ, calls to action and cards. 48 components in 14 families.
+timelines, FAQ, calls to action and cards. 51 components in 14 families.
 Every one works in English and Arabic (Modern Standard Arabic, right to
 left), in light and dark, and wears a brand's colours from its
 DESIGN.md. Made by MubinFlow; no rival code, picture or font is in it
@@ -87,7 +87,7 @@ the fixed palette and tints of it; a test fails on any other colour.
 `MarketingArt` draws lit spheres on ink from a seed. Fields take an
 optional `icon`; stats take an optional `icon`.
 
-`src/families.ts` groups the 48 components into the eight gallery pages the
+`src/families.ts` groups the 51 components into the eight gallery pages the
 floor judge sees (`?family=pricing` on the gallery). The judging
 tools and the record of each round are in `lab/w-ui-floor/`
 (`live-run.md`, `final-scores-r7.md`, `plan.md`).

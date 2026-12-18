@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { MARKETING_SPECS, MARKETING_UI_FAMILIES, MarketingArt,
   MarketingButton, MarketingIcon, MarketingProvider, SAMPLE_AR, SAMPLE_EN,
-  type MarketingLang, type MarketingMode } from "../src";
+  parseProps, type MarketingLang, type MarketingMode } from "../src";
 import { marketingAudit } from "../src/audit";
 
 const q = new URLSearchParams(location.search);
@@ -69,6 +69,28 @@ function OpenModal() {
   );
 }
 
+/** How to use it: the import and the call with the required props, and
+ * every prop with its type, from the same spec the docs are made from. */
+function Usage(p: { s: (typeof specs)[number] }) {
+  const props = parseProps(p.s);
+  const need = props.filter((x) => x.required);
+  const call = `<${p.s.name}\n${need.map((x) => `  ${x.name}={${x.type
+    .includes("[]") ? "[…]" : x.type === "string" ? '"…"' : "…"}}`)
+    .join("\n")}\n/>`;
+  return (
+    <div className="gal-usage" dir="ltr" lang="en">
+      <pre className="gal-code"><code>{`import { ${p.s.name} } from `
+        + `"@payroll/marketing-ui-library";\n\n${call}`}</code></pre>
+      <table className="gal-props"><thead><tr><th>Prop</th><th>Type</th>
+        <th>What it does</th></tr></thead><tbody>
+        {props.map((x) => (
+          <tr key={x.name}><td><code>{x.name}{x.required ? "*" : ""}</code>
+          </td><td><code>{x.type}</code></td><td>{x.doc}</td></tr>))}
+      </tbody></table>
+    </div>
+  );
+}
+
 /** One component in a frame with its name and what it is for. */
 function Specimen(p: { s: (typeof specs)[number] }) {
   return (
@@ -81,6 +103,7 @@ function Specimen(p: { s: (typeof specs)[number] }) {
       <div className="gal-frame"><div data-sample>
         {p.s.sample(sample, lang)}
         {p.s.id === "modal" ? <OpenModal /> : null}</div></div>
+      <Usage s={p.s} />
     </section>
   );
 }

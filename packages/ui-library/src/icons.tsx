@@ -43,6 +43,24 @@ const PATHS: Record<IconName, string> = {
     + "0 7z",
 };
 
+/** The soft body of an icon: a second tone drawn under the line, in the
+ * same colour at low opacity, so the set reads as duotone. Icons that
+ * are only lines (arrow, check, plus, menu) have none. */
+const TONE: Partial<Record<IconName, string>> = {
+  star: PATHS.star, chat: "M5 6h14v9H10l-4 3.5V15H5z", pin: "M12 21s6-5.6 "
+    + "6-10.5A6 6 0 0 0 6 10.5C6 15.4 12 21 12 21z",
+  clock: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z", spark: PATHS.spark,
+  shield: PATHS.shield, pen: PATHS.pen, mail: "M4 6h16v12H4z",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", bolt: PATHS.bolt,
+  lock: "M6 11h12v9H6z", calendar: "M4 6h16v14H4z",
+  building: "M5 21V4h9v17z", heart: PATHS.heart, tag: "M3 12V4h8l10 10-8 8z",
+  bell: PATHS.bell, home: "M6 10v10h12V10l-6-5z",
+  info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+  camera: "M4 8h3l2-3h6l2 3h3v11H4z", play: PATHS.play,
+  chart: "M4 14h3v6H4zM10.5 6h3v14h-3zM17 11h3v9h-3z",
+};
+
 /** Decorative icon. Flips in right-to-left when `flip` is set. */
 export function MarketingIcon(p: { name: IconName; flip?: boolean;
   size?: number }) {
@@ -51,6 +69,8 @@ export function MarketingIcon(p: { name: IconName; flip?: boolean;
       focusable="false" viewBox="0 0 24 24" width={p.size ?? 20}
       height={p.size ?? 20} fill="none" stroke="currentColor"
       strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      {TONE[p.name] ? <path d={TONE[p.name]} fill="currentColor"
+        fillOpacity=".16" stroke="none" /> : null}
       <path d={PATHS[p.name]} />
     </svg>
   );

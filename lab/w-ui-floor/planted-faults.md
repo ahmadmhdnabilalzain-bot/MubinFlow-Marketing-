@@ -84,3 +84,22 @@ not ok 2 - a score most runs left null stays null
 Fault removed:
 # pass 7
 # fail 0
+
+## 10. Tailwind UI pictures are refused with a date and reason (tools/ui-component-evidence.test.mjs)
+Fault: one Tailwind record removed from org/refused-references.json.
+not ok 2 - a row is seen with held pictures on every page, or not seen with a reason
+not ok 5 - Tailwind UI pictures are on the refused list, dated, with a reason
+not ok 6 - the gate leaves a refused reference out and does not throw
+# pass 3
+# fail 3
+Fault removed:
+# pass 6
+# fail 0
+
+## 11. The search field is a search landmark (packages/ui-library render test, parts of the spec)
+Fault: role="search" removed from MarketingSearchField.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/render.test.tsx > search-field > lists only parts that are really in the markup
+      Tests  1 failed | 360 passed (361)
+Fault removed:
+      Tests  361 passed (361)

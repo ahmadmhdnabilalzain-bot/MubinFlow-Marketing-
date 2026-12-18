@@ -86,3 +86,15 @@ No money cap applied (4nd, 4of).
 - Judge noise is about one point a call: the median of three runs is
   kept, and a score the runs mostly left null (a menu that is not drawn)
   is null, not the one run that scored it low.
+
+## After round 7: built, not judged (4oj)
+
+By the owner's decision (4om) no further judge call was made, picture-fit
+included. Built and tested without a judge: the Tailwind UI pages on the
+refused list (4od), the brand Latin face (Montserrat Variable, OFL) and
+Plex Arabic in the gallery, a code and usage panel under each part, three
+new components (dropdown menu, search field, command palette; the library
+is now 51), a duotone icon set, a diamond-lattice signature on picture,
+hero and call to action. Generated pictures through app-art and the
+picture-fit check: not done, not judged (4oj). Rows and verdicts that need a
+judge for these changes: not judged (4oj); the last judged round is r7.

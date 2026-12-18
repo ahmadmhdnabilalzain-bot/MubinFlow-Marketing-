@@ -4,9 +4,10 @@ padding:calc(var(--mf-block)*1.15) var(--mf-pad);display:grid;
 gap:calc(var(--mf-space)*6);align-items:center;}
 .mf-hero::before{content:"";position:absolute;inset:0;z-index:-1;
 pointer-events:none;
-background-image:radial-gradient(color-mix(in oklab,var(--mf-fg) 16%,
-transparent) 1px,transparent 1.5px),radial-gradient(40rem 22rem at 50% 0%,
-var(--mf-glow),transparent 70%);background-size:24px 24px,auto;
+background-image:linear-gradient(45deg,var(--mf-hair) 1px,transparent 1px),
+linear-gradient(-45deg,var(--mf-hair) 1px,transparent 1px),
+radial-gradient(40rem 22rem at 50% 0%,var(--mf-glow),transparent 70%);
+background-size:36px 36px,36px 36px,auto;
 -webkit-mask-image:radial-gradient(80% 90% at 50% 20%,
 oklch(0 0 0) 30%,transparent);
 mask-image:radial-gradient(80% 90% at 50% 20%,oklch(0 0 0) 30%,transparent);}

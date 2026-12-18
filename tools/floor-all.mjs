@@ -25,6 +25,7 @@ import {
 } from './lib/ensure-references.mjs';
 import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
 import { medianVerdict } from './lib/floor-median.mjs';
+import { readRefused, splitRefused } from './lib/refused.mjs';
 import {
   evidenceNow, pictureVersion, referencesOf,
 } from './lib/visual-floor.mjs';
@@ -63,13 +64,16 @@ const file = (p) => ({ name: path.basename(p),
 
 /** The pictures of each reference that has some on disk: a path that
  * does not exist is no picture, so that reference is not seen. */
-export function picturesOf(kind, evidence, base = root) {
+export function picturesOf(kind, evidence, base = root,
+  refused = readRefused().map((r) => r.path)) {
   const out = {};
   const seen = {};
   for (const id of referencesOf(kind)) {
-    const ok = [...(evidence[id] ?? []), ...(evidence[id]?.aspectPictures
-      ?? [])].map((p) => path.resolve(base, p))
-      .filter((p) => fs.existsSync(p));
+    const left = (evidence[id] ?? []).filter((p) => !refused.includes(p));
+    if ((evidence[id] ?? []).length > 0 && left.length === 0) continue;
+    const ok = [...left, ...(evidence[id]?.aspectPictures
+      ?? [])].filter((p) => !refused.includes(p))
+      .map((p) => path.resolve(base, p)).filter((p) => fs.existsSync(p));
     if (ok.length > 0) { out[id] = ok.map(file); seen[id] = ok; }
     else if ((evidence[id] ?? []).length > 0) {
       const held = hashedPictures();
@@ -84,8 +88,8 @@ export async function main(argv) {
   const a = parseArgs(argv);
   const ev = evidenceNow();
   await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: evidencePictures(ev,
-      referencesOf(a.kind), root) });
+    guidelines: true, evidence: true, pictures: splitRefused(
+      evidencePictures(ev, referencesOf(a.kind), root)).reach });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
@@ -96,6 +100,11 @@ export async function main(argv) {
   const { refsDir } = await import('./lib/references.mjs');
   const seat = seatModel();
   const { pictures, evidence } = picturesOf(a.kind, ev);
+  // A reference whose every picture the source refuses (4od) is left
+  // out and named; it does not block the pass.
+  const refusedIds = referencesOf(a.kind).filter((id) =>
+    (ev[id] ?? []).length > 0 && !pictures[id]);
+  for (const id of refusedIds) console.log(`refused at source: ${id}`);
   const judge = checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: a.job, step: 'floor-all',
       role: 'creative-director' }, () => claudeAsk({ model: seat, system,
@@ -116,7 +125,8 @@ export async function main(argv) {
       new Date().toISOString(), shuffle: shuffler(a.seed === undefined
         ? undefined : Number(a.seed) + i) }, { kind: a.kind,
       subject: a.subject, version: pictureVersion(a.ours[0]),
-      ours: a.ours.map(file), pictures, evidence, live });
+      ours: a.ours.map(file), pictures, evidence, live,
+      unreachable: refusedIds });
     if (n > 1) fs.writeFileSync(`${a.out}.run${i + 1}.json`,
       JSON.stringify(r, null, 2) + '\n');
     runs.push(r);

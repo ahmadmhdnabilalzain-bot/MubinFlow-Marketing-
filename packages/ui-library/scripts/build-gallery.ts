@@ -21,7 +21,16 @@ function plexArabic(): string {
       + `src:url(data:font/woff2;base64,${b}) format("woff2")}`;
   }).join("");
 }
-const PAGE_CSS = plexArabic() + "body{margin:0}"
+/** The brand's Latin face (OFL), embedded for the gallery page only. */
+function montserrat(): string {
+  const f = join(here, "../gallery/fonts/montserrat-latin-wght-normal.woff2");
+  if (!existsSync(f)) return "";
+  return `@font-face{font-family:"Montserrat Variable";font-weight:100 900;`
+    + `src:url(data:font/woff2;base64,${readFileSync(f).toString("base64")})`
+    + ` format("woff2")}`;
+}
+
+const PAGE_CSS = montserrat() + plexArabic() + "body{margin:0}"
   + ".gal-item:not(:only-child){border-block-end:1px solid #8883}"
   + ".gal-label{font:600 12px/1 ui-monospace,monospace;padding:6px 10px;"
   + "background:#8882;margin:0}"
@@ -48,6 +57,22 @@ const PAGE_CSS = plexArabic() + "body{margin:0}"
   + ".gal-showcase .mf-dialog:not([open]){display:none}"
   + ".gal-showcase div.mf-dialog{display:block;margin:8px auto 40px}"
   + ".gal-spec[data-spec=accordion] .gal-frame{padding:clamp(24px,5vw,64px)}"
+  + ".gal-usage{display:grid;gap:16px;margin-block-start:14px;"
+  + "grid-template-columns:minmax(0,1fr)}"
+  + "@media(min-width:56rem){.gal-usage{grid-template-columns:"
+  + "minmax(0,.9fr) minmax(0,1.1fr)}}"
+  + ".gal-code{margin:0;padding:16px 18px;border-radius:14px;"
+  + "background:var(--mf-ink-2);color:#e9edf2;overflow:auto;"
+  + "font:500 .8125rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;"
+  + "box-shadow:var(--mf-shadow-1)}"
+  + ".gal-props{border-collapse:collapse;font-size:.8125rem;inline-size:100%;"
+  + "background:var(--mf-card-bg);border-radius:14px;overflow:hidden;"
+  + "box-shadow:0 0 0 1px var(--mf-hair)}"
+  + ".gal-props th,.gal-props td{padding:8px 12px;text-align:start;"
+  + "border-block-end:1px solid var(--mf-hair);vertical-align:top}"
+  + ".gal-props th{font-size:.75rem;letter-spacing:.04em;"
+  + "text-transform:uppercase;color:var(--mf-fg-2)}"
+  + ".gal-props code{font:600 .75rem ui-monospace,monospace}"
   + ".gal-frame{--mf-block:clamp(2.25rem,4vw,3.75rem);"
   + "border:1px solid var(--mf-hair);border-radius:18px;"
   + "overflow:hidden;background:var(--mf-bg);box-shadow:var(--mf-shadow-2)}";

@@ -172,6 +172,31 @@ export const SAMPLE_EN = {
     { id: "ads", label: "Ads", text: "A monthly limit you set." }],
   langs: [{ lang: "en", label: "English", href: "/en/", current: true },
     { lang: "ar", label: "العربية", href: "/ar/" }],
+  menus: {
+    dropdown: { label: "Services", items: [
+      { label: "Websites", href: "#s1", note: "Fast pages in two languages",
+        icon: ic("globe") },
+      { label: "Search", href: "#s2", note: "Be found nearby",
+        icon: ic("search") },
+      { label: "Social", href: "#s3", note: "Posts that sound like you",
+        icon: ic("chat") },
+      { label: "Reports", href: "#s4", note: "One page a month",
+        icon: ic("chart") }] },
+    search: { label: "Search the site", placeholder: "Search pages and "
+      + "answers", submit: "Search", quick: "Popular searches",
+      items: [lk("Prices", "#pricing"), lk("Arabic pages", "#arabic"),
+        lk("Reports", "#reports")] },
+    command: { label: "Find a page", placeholder: "Type to find a page",
+      empty: "Nothing matches that.", groups: [
+        { heading: "Pages", items: [
+          { label: "Services", href: "#services", icon: ic("globe") },
+          { label: "Pricing", href: "#pricing", icon: ic("tag") },
+          { label: "Contact", href: "#contact", icon: ic("mail") }] },
+        { heading: "Help", items: [
+          { label: "How we price", href: "#how", note: "Set periods",
+            icon: ic("info") },
+          { label: "Book a call", href: "#call", icon: ic("calendar") }] }] },
+  },
   ui: { announce: "Announcement", announceText: "Booking now for January.",
     announceLink: lk("See how", "#how"), tabsLabel: "Services",
     compare: "A home page before and after", before: "Before",

@@ -59,7 +59,7 @@ async function main() {
       const tops = await page.evaluate(() => [...document.querySelectorAll(
         ".gal-head,.gal-spec")].map((e) => Math.floor(e.getBoundingClientRect()
         .top + scrollY)));
-      const cuts = cutsAt(tops, h, SLICE, v.width === 390 ? 4 : 6);
+      const cuts = cutsAt(tops, h, SLICE, v.width === 390 ? 8 : 12);
       for (let i = 0; i < cuts.length - 1; i++) {
         await page.screenshot({ path: join(dir, `${v.tag}-${i + 1}.png`),
           clip: { x: 0, y: cuts[i]!, width: v.width,

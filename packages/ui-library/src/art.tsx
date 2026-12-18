@@ -27,7 +27,7 @@ export function MarketingArt({ seed, label, ratio = "wide" }: Props) {
   const orbs = Array.from({ length: 3 }, () => ({
     x: Math.round(r() * 320), y: Math.round(r() * h),
     s: 18 + Math.round(r() * 42) }));
-  const grid = Array.from({ length: 9 }, (_, i) => i);
+  const lattice = Array.from({ length: 14 }, (_, i) => i * 40 - h);
   return (
     <svg className="mf-art" viewBox={`0 0 320 ${h}`} preserveAspectRatio=
       "xMidYMid slice" {...(label ? { role: "img", "aria-label": label }
@@ -64,9 +64,10 @@ export function MarketingArt({ seed, label, ratio = "wide" }: Props) {
       <rect width="320" height={h} fill={`url(#${uid}g)`}
         className="mf-art-bg" />
       <g stroke={PAPER} strokeOpacity="0.07" strokeWidth="1">
-        {grid.map((i) => <path key={`v${i}`} d={`M${i * 40} 0V${h}`} />)}
-        {grid.slice(0, Math.ceil(h / 40) + 1).map((i) => (
-          <path key={`h${i}`} d={`M0 ${i * 40}H320`} />))}
+        {lattice.map((x) => <path key={`a${x}`} d={`M${x} 0L${x + h} ${h}`}
+        />)}
+        {lattice.map((x) => <path key={`b${x}`} d={`M${x + h} 0L${x} ${h}`}
+        />)}
       </g>
       <circle cx={big.x} cy={big.y} r={big.s * 1.9}
         fill={`url(#${uid}h)`} />

@@ -33,8 +33,10 @@ overflow:hidden;margin:calc(var(--mf-space)*3) var(--mf-pad);
 border-radius:calc(var(--mf-r3)*1.5);}
 .mf-cta-band::before,.mf-cta-split::before{content:"";position:absolute;
 inset:0;z-index:-1;pointer-events:none;
-background-image:radial-gradient(color-mix(in oklab,var(--mf-ink) 16%,
-transparent) 1px,transparent 1.5px);background-size:22px 22px;
+background-image:linear-gradient(45deg,color-mix(in oklab,var(--mf-ink) 14%,
+transparent) 1px,transparent 1px),linear-gradient(-45deg,color-mix(in oklab,
+var(--mf-ink) 14%,transparent) 1px,transparent 1px);
+background-size:30px 30px;
 -webkit-mask-image:radial-gradient(70% 90% at 50% 0%,oklch(0 0 0),transparent);
 mask-image:radial-gradient(70% 90% at 50% 0%,oklch(0 0 0),transparent);}
 .mf-cta-band{padding:calc(var(--mf-block)*.9) var(--mf-gutter);

@@ -18,6 +18,7 @@ export { MARKETING_SPECS } from "./specs";
 export { MARKETING_UI_FAMILIES } from "./families";
 export * from "./components/hero";
 export * from "./components/nav";
+export * from "./components/menus";
 export * from "./components/pricing";
 export * from "./components/proof";
 export * from "./components/features";
