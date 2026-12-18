@@ -15,6 +15,7 @@ export * from "./spec";
 export * from "./samples";
 export { SAMPLE_AR } from "./samples-ar";
 export { MARKETING_SPECS } from "./specs";
+export { MARKETING_UI_FAMILIES } from "./families";
 export * from "./components/hero";
 export * from "./components/nav";
 export * from "./components/pricing";

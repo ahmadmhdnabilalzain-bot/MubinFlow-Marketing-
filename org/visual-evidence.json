@@ -20319,6 +20319,944 @@
      "load."
     ]
    }
+  },
+  {
+   "id": "ui.shadcn.com",
+   "source": "floor",
+   "category": "website",
+   "date": "2026-12-18",
+   "url": "https://ui.shadcn.com/docs/components",
+   "pictures": [
+    "lab/w-ui-floor/rivals/ui.shadcn.com/button-light-d1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/button-dark-d1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/button-light-p1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/button-dark-p1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-light-d1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-dark-d1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-light-p1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-dark-p1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-light-d1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-dark-d1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-light-p1.webp",
+    "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-dark-p1.webp"
+   ],
+   "mapKinds": {},
+   "missingKinds": {
+    "home": [
+     "the library home page is a sales page; the component",
+     "pages are what is judged here"
+    ]
+   },
+   "pages": [
+    {
+     "label": "button",
+     "kind": "button",
+     "url": "https://ui.shadcn.com/docs/components/button",
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.shadcn.com/button-light-d1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/button-dark-d1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/button-light-p1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/button-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "dialog",
+     "kind": "dialog",
+     "url": "https://ui.shadcn.com/docs/components/dialog",
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-light-d1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-dark-d1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-light-p1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/dialog-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "blocks",
+     "kind": "blocks",
+     "url": "https://ui.shadcn.com/blocks",
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-light-d1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-dark-d1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-light-p1.webp",
+      "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-dark-p1.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "type": {
+     "absent": "the capture cut no section picture for type on this site"
+    },
+    "colour": {
+     "absent": [
+      "the capture cut no section picture for colour on this",
+      "site"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-light-d-band1.webp"
+     ],
+     "notes": [
+      "button: desktop 9461px tall, phone 10769px.",
+      "blocks: desktop 6227px tall in 10 sections."
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.shadcn.com/button-light-d-header0.webp"
+     ],
+     "notes": [
+      [
+       "button first capture has 30 icon or picture nodes in its",
+       "structure."
+      ],
+      "dialog has 16."
+     ]
+    },
+    "texture": {
+     "absent": [
+      "the capture cut no section picture for texture on this",
+      "site"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.shadcn.com/button-light-p-header0.webp"
+     ],
+     "notes": [
+      "button: 1 navigation regions, 195 links, 55 buttons.",
+      "blocks: 37 links, 12 buttons."
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.shadcn.com/blocks-light-d-band0.webp"
+     ],
+     "notes": [
+      "button: 1 form controls in the structure.",
+      "blocks: 15 form controls, 12 buttons."
+     ]
+    },
+    "copy": {
+     "absent": [
+      "a component library page is judged on how its pieces",
+      "look, not on its copy"
+     ]
+    },
+    "imagery": {
+     "absent": [
+      "the pieces are interface parts; imagery is scored on the",
+      "five points"
+     ]
+    },
+    "motion": {
+     "absent": "judged from a recording, not for this kind"
+    },
+    "templates": {
+     "absent": "components, not page templates"
+    },
+    "interaction": {
+     "absent": "judged from a probe, not for this kind"
+    },
+    "arabic": {
+     "absent": "no Arabic version of this library was offered"
+    },
+    "speed": {
+     "absent": "not judged for this kind"
+    },
+    "phone": {
+     "absent": "the phone pictures are part of the pages above"
+    }
+   }
+  },
+  {
+   "id": "radix-ui.com",
+   "source": "floor",
+   "category": "website",
+   "date": "2026-12-18",
+   "url": "https://www.radix-ui.com/themes/docs/components",
+   "pictures": [
+    "lab/w-ui-floor/rivals/radix-ui.com/button-light-d1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/button-dark-d1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/button-light-p1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/button-dark-p1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/card-light-d1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/card-dark-d1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/card-light-p1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/card-dark-p1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/dialog-light-d1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/dialog-dark-d1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/dialog-light-p1.webp",
+    "lab/w-ui-floor/rivals/radix-ui.com/dialog-dark-p1.webp"
+   ],
+   "mapKinds": {},
+   "missingKinds": {
+    "home": [
+     "the library home page is a sales page; the component",
+     "pages are what is judged here"
+    ]
+   },
+   "pages": [
+    {
+     "label": "button",
+     "kind": "button",
+     "url": "https://www.radix-ui.com/themes/docs/components/button",
+     "pictures": [
+      "lab/w-ui-floor/rivals/radix-ui.com/button-light-d1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/button-dark-d1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/button-light-p1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/button-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "card",
+     "kind": "card",
+     "url": "https://www.radix-ui.com/themes/docs/components/card",
+     "pictures": [
+      "lab/w-ui-floor/rivals/radix-ui.com/card-light-d1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/card-dark-d1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/card-light-p1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/card-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "dialog",
+     "kind": "dialog",
+     "url": "https://www.radix-ui.com/themes/docs/components/dialog",
+     "pictures": [
+      "lab/w-ui-floor/rivals/radix-ui.com/dialog-light-d1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/dialog-dark-d1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/dialog-light-p1.webp",
+      "lab/w-ui-floor/rivals/radix-ui.com/dialog-dark-p1.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "type": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/radix-ui.com/button-light-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Headings untitledSans 14/18/35px weight 500; body",
+       "soehneMono 13/14/16/18/24px weight 400/500/700."
+      ],
+      "Buttons -apple-system 12/14/16px weight 400/500."
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/radix-ui.com/card-dark-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Light palette: #ffffff 52%, #1c2024 18%, #f7f9ff 15%,",
+       "#3a5bc7 4%."
+      ],
+      "Dark page ground #111113, light #ffffff."
+     ]
+    },
+    "layout": {
+     "absent": [
+      "the capture cut no section picture for layout on this",
+      "site"
+     ]
+    },
+    "icons": {
+     "absent": [
+      "the capture cut no section picture for icons on this",
+      "site"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/radix-ui.com/card-dark-d-band0.webp"
+     ],
+     "notes": [
+      "Corners most used on button: 0px, 999px, 4px.",
+      "Corners most used on card: 0px, 999px, 8px."
+     ]
+    },
+    "menus": {
+     "absent": [
+      "the capture cut no section picture for menus on this",
+      "site"
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/radix-ui.com/dialog-light-d-band0.webp"
+     ],
+     "notes": [
+      "button: 0 form controls in the structure.",
+      "dialog: 0 form controls, 11 buttons."
+     ]
+    },
+    "copy": {
+     "absent": [
+      "a component library page is judged on how its pieces",
+      "look, not on its copy"
+     ]
+    },
+    "imagery": {
+     "absent": [
+      "the pieces are interface parts; imagery is scored on the",
+      "five points"
+     ]
+    },
+    "motion": {
+     "absent": "judged from a recording, not for this kind"
+    },
+    "templates": {
+     "absent": "components, not page templates"
+    },
+    "interaction": {
+     "absent": "judged from a probe, not for this kind"
+    },
+    "arabic": {
+     "absent": "no Arabic version of this library was offered"
+    },
+    "speed": {
+     "absent": "not judged for this kind"
+    },
+    "phone": {
+     "absent": "the phone pictures are part of the pages above"
+    }
+   }
+  },
+  {
+   "id": "ui.aceternity.com",
+   "source": "floor",
+   "category": "website",
+   "date": "2026-12-18",
+   "url": "https://ui.aceternity.com",
+   "pictures": [
+    "lab/w-ui-floor/rivals/ui.aceternity.com/index-light-d1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/index-dark-d1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/index-light-p1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/index-dark-p1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-light-d1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-dark-d1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-light-p1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-dark-p1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-light-d1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-dark-d1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-light-p1.webp",
+    "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-dark-p1.webp"
+   ],
+   "mapKinds": {},
+   "missingKinds": {
+    "home": [
+     "the library home page is a sales page; the component",
+     "pages are what is judged here"
+    ]
+   },
+   "pages": [
+    {
+     "label": "index",
+     "kind": "index",
+     "url": "https://ui.aceternity.com/components",
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/index-light-d1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/index-dark-d1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/index-light-p1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/index-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "card-hover",
+     "kind": "card-hover",
+     "url": "https://ui.aceternity.com/components/card-hover-effect",
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-light-d1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-dark-d1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-light-p1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "navbar",
+     "kind": "navbar",
+     "url": "https://ui.aceternity.com/components/floating-navbar",
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-light-d1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-dark-d1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-light-p1.webp",
+      "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-dark-p1.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "type": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/index-light-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Headings __Local_x2wexs 14/30px weight 600/700; body",
+       "__Local_x2wexs 10/11/12/14/15/16/18/20/36px weight",
+       "400/500/600/700."
+      ],
+      "Buttons __Local_x2wexs 12/14/16px weight 400/500."
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-dark-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Light palette: #ffffff 36%, #737373 25%, #f3f4f6 16%,",
+       "#e5e5e5 11%."
+      ],
+      "Dark page ground #0a0a0a, light #ffffff."
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-light-d-band1.webp"
+     ],
+     "notes": [
+      "index: desktop 21682px tall, phone 63555px.",
+      "navbar: desktop 3529px tall in 5 sections."
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/index-light-d-header0.webp"
+     ],
+     "notes": [
+      [
+       "index first capture has 196 icon or picture nodes in its",
+       "structure."
+      ],
+      "card-hover has 68."
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/card-hover-dark-d-band0.webp"
+     ],
+     "notes": [
+      "Corners most used on index: 0px, 16px, 8px.",
+      "Corners most used on card-hover: 0px, 8px, 10px."
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/index-light-p-header0.webp"
+     ],
+     "notes": [
+      "index: 2 navigation regions, 459 links, 27 buttons.",
+      "navbar: 334 links, 34 buttons."
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/ui.aceternity.com/navbar-light-d-band0.webp"
+     ],
+     "notes": [
+      "index: 4 form controls in the structure.",
+      "navbar: 4 form controls, 34 buttons."
+     ]
+    },
+    "copy": {
+     "absent": [
+      "a component library page is judged on how its pieces",
+      "look, not on its copy"
+     ]
+    },
+    "imagery": {
+     "absent": [
+      "the pieces are interface parts; imagery is scored on the",
+      "five points"
+     ]
+    },
+    "motion": {
+     "absent": "judged from a recording, not for this kind"
+    },
+    "templates": {
+     "absent": "components, not page templates"
+    },
+    "interaction": {
+     "absent": "judged from a probe, not for this kind"
+    },
+    "arabic": {
+     "absent": "no Arabic version of this library was offered"
+    },
+    "speed": {
+     "absent": "not judged for this kind"
+    },
+    "phone": {
+     "absent": "the phone pictures are part of the pages above"
+    }
+   }
+  },
+  {
+   "id": "magicui.design",
+   "source": "floor",
+   "category": "website",
+   "date": "2026-12-18",
+   "url": "https://magicui.design/docs/components",
+   "pictures": [
+    "lab/w-ui-floor/rivals/magicui.design/shimmer-button-light-d1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/shimmer-button-dark-d1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/shimmer-button-light-p1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/shimmer-button-dark-p1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/magic-card-light-d1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/magic-card-dark-d1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/magic-card-light-p1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/magic-card-dark-p1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/dock-light-d1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/dock-dark-d1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/dock-light-p1.webp",
+    "lab/w-ui-floor/rivals/magicui.design/dock-dark-p1.webp"
+   ],
+   "mapKinds": {},
+   "missingKinds": {
+    "home": [
+     "the library home page is a sales page; the component",
+     "pages are what is judged here"
+    ]
+   },
+   "pages": [
+    {
+     "label": "shimmer-button",
+     "kind": "shimmer-button",
+     "url": "https://magicui.design/docs/components/shimmer-button",
+     "pictures": [
+      "lab/w-ui-floor/rivals/magicui.design/shimmer-button-light-d1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/shimmer-button-dark-d1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/shimmer-button-light-p1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/shimmer-button-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "magic-card",
+     "kind": "magic-card",
+     "url": "https://magicui.design/docs/components/magic-card",
+     "pictures": [
+      "lab/w-ui-floor/rivals/magicui.design/magic-card-light-d1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/magic-card-dark-d1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/magic-card-light-p1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/magic-card-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "dock",
+     "kind": "dock",
+     "url": "https://magicui.design/docs/components/dock",
+     "pictures": [
+      "lab/w-ui-floor/rivals/magicui.design/dock-light-d1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/dock-dark-d1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/dock-light-p1.webp",
+      "lab/w-ui-floor/rivals/magicui.design/dock-dark-p1.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "type": {
+     "absent": "the capture cut no section picture for type on this site"
+    },
+    "colour": {
+     "absent": [
+      "the capture cut no section picture for colour on this",
+      "site"
+     ]
+    },
+    "layout": {
+     "absent": [
+      "the capture cut no section picture for layout on this",
+      "site"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/magicui.design/shimmer-button-light-d-header0.webp"
+     ],
+     "notes": [
+      [
+       "shimmer-button first capture has 12 icon or picture",
+       "nodes in its structure."
+      ],
+      "magic-card has 16."
+     ]
+    },
+    "texture": {
+     "absent": [
+      "the capture cut no section picture for texture on this",
+      "site"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/magicui.design/shimmer-button-light-p-header0.webp"
+     ],
+     "notes": [
+      [
+       "shimmer-button: 2 navigation regions, 117 links, 8",
+       "buttons."
+      ],
+      "dock: 131 links, 9 buttons."
+     ]
+    },
+    "forms": {
+     "absent": [
+      "the capture cut no section picture for forms on this",
+      "site"
+     ]
+    },
+    "copy": {
+     "absent": [
+      "a component library page is judged on how its pieces",
+      "look, not on its copy"
+     ]
+    },
+    "imagery": {
+     "absent": [
+      "the pieces are interface parts; imagery is scored on the",
+      "five points"
+     ]
+    },
+    "motion": {
+     "absent": "judged from a recording, not for this kind"
+    },
+    "templates": {
+     "absent": "components, not page templates"
+    },
+    "interaction": {
+     "absent": "judged from a probe, not for this kind"
+    },
+    "arabic": {
+     "absent": "no Arabic version of this library was offered"
+    },
+    "speed": {
+     "absent": "not judged for this kind"
+    },
+    "phone": {
+     "absent": "the phone pictures are part of the pages above"
+    }
+   }
+  },
+  {
+   "id": "tailwindcss.com",
+   "source": "floor",
+   "category": "website",
+   "url": "",
+   "notSeen": {
+    "reason": [
+     "Behind a sign-in: the capture was refused on every page",
+     "it tried and was not got round."
+    ]
+   },
+   "pages": []
+  },
+  {
+   "id": "untitledui.com",
+   "source": "floor",
+   "category": "website",
+   "date": "2026-12-18",
+   "url": "https://www.untitledui.com/react/components",
+   "pictures": [
+    "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/buttons-dark-d1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/buttons-light-p1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/buttons-dark-p1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/modals-light-d1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/modals-dark-d1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/modals-light-p1.webp",
+    "lab/w-ui-floor/rivals/untitledui.com/modals-dark-p1.webp"
+   ],
+   "mapKinds": {},
+   "missingKinds": {
+    "home": [
+     "the library home page is a sales page; the component",
+     "pages are what is judged here"
+    ]
+   },
+   "pages": [
+    {
+     "label": "buttons",
+     "kind": "buttons",
+     "url": "https://www.untitledui.com/react/components/buttons",
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-dark-d1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-p1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "modals",
+     "kind": "modals",
+     "url": "https://www.untitledui.com/react/components/modals",
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/modals-light-d1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/modals-dark-d1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/modals-light-p1.webp",
+      "lab/w-ui-floor/rivals/untitledui.com/modals-dark-p1.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "type": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Headings Inter 20/24px weight 600; body Inter",
+       "12/14/16/18/20px weight 400/500/600/700."
+      ],
+      "Buttons ui-monospace 12/14/16px weight 400/600/700."
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/modals-dark-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Light palette: #ffffff 63%, #525252 23%, #737373 4%,",
+       "#171717 4%."
+      ],
+      "Dark page ground #0a0a0a, light #ffffff."
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d-band1.webp"
+     ],
+     "notes": [
+      "buttons: desktop 10581px tall, phone 18547px.",
+      "buttons: desktop 10581px tall in 20 sections."
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d-header0.webp"
+     ],
+     "notes": [
+      [
+       "buttons first capture has 35 icon or picture nodes in",
+       "its structure."
+      ],
+      "modals has 19."
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/modals-dark-d-band0.webp"
+     ],
+     "notes": [
+      "Corners most used on buttons: 0px, 6px, 8px.",
+      "Corners most used on modals: 0px, 6px, 20px."
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-p-header0.webp"
+     ],
+     "notes": [
+      "buttons: 1 navigation regions, 179 links, 213 buttons.",
+      "buttons: 179 links, 213 buttons."
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/untitledui.com/buttons-light-d-band0.webp"
+     ],
+     "notes": [
+      "buttons: 0 form controls in the structure.",
+      "buttons: 0 form controls, 213 buttons."
+     ]
+    },
+    "copy": {
+     "absent": [
+      "a component library page is judged on how its pieces",
+      "look, not on its copy"
+     ]
+    },
+    "imagery": {
+     "absent": [
+      "the pieces are interface parts; imagery is scored on the",
+      "five points"
+     ]
+    },
+    "motion": {
+     "absent": "judged from a recording, not for this kind"
+    },
+    "templates": {
+     "absent": "components, not page templates"
+    },
+    "interaction": {
+     "absent": "judged from a probe, not for this kind"
+    },
+    "arabic": {
+     "absent": "no Arabic version of this library was offered"
+    },
+    "speed": {
+     "absent": "not judged for this kind"
+    },
+    "phone": {
+     "absent": "the phone pictures are part of the pages above"
+    }
+   }
+  },
+  {
+   "id": "heroui.com",
+   "source": "floor",
+   "category": "website",
+   "date": "2026-12-18",
+   "url": "https://www.heroui.com/docs/components",
+   "pictures": [
+    "lab/w-ui-floor/rivals/heroui.com/button-light-d1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/button-dark-d1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/button-light-p1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/button-dark-p1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/card-light-d1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/card-dark-d1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/card-light-p1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/card-dark-p1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/modal-light-d1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/modal-dark-d1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/modal-light-p1.webp",
+    "lab/w-ui-floor/rivals/heroui.com/modal-dark-p1.webp"
+   ],
+   "mapKinds": {},
+   "missingKinds": {
+    "home": [
+     "the library home page is a sales page; the component",
+     "pages are what is judged here"
+    ]
+   },
+   "pages": [
+    {
+     "label": "button",
+     "kind": "button",
+     "url": "https://www.heroui.com/docs/components/button",
+     "pictures": [
+      "lab/w-ui-floor/rivals/heroui.com/button-light-d1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/button-dark-d1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/button-light-p1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/button-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "card",
+     "kind": "card",
+     "url": "https://www.heroui.com/docs/components/card",
+     "pictures": [
+      "lab/w-ui-floor/rivals/heroui.com/card-light-d1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/card-dark-d1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/card-light-p1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/card-dark-p1.webp"
+     ]
+    },
+    {
+     "label": "modal",
+     "kind": "modal",
+     "url": "https://www.heroui.com/docs/components/modal",
+     "pictures": [
+      "lab/w-ui-floor/rivals/heroui.com/modal-light-d1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/modal-dark-d1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/modal-light-p1.webp",
+      "lab/w-ui-floor/rivals/heroui.com/modal-dark-p1.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "type": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/heroui.com/button-light-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Headings Inter 13/16/30px weight 500/600; body Inter",
+       "10/13/14/15/17/19px weight 400/500/600."
+      ],
+      "Buttons Inter 12/13/14/16px weight 400/500."
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/heroui.com/card-dark-d-hero0.webp"
+     ],
+     "notes": [
+      [
+       "Light palette: #ededee 37%, #f5f5f5 25%, #2a2a2d 21%,",
+       "#18181b 5%."
+      ],
+      "Dark page ground #17171a, light #ededee."
+     ]
+    },
+    "layout": {
+     "absent": [
+      "the capture cut no section picture for layout on this",
+      "site"
+     ]
+    },
+    "icons": {
+     "absent": [
+      "the capture cut no section picture for icons on this",
+      "site"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/heroui.com/card-dark-d-band0.webp"
+     ],
+     "notes": [
+      "Corners most used on button: 0px, 8px, 4px.",
+      "Corners most used on card: 0px, 8px, 4px."
+     ]
+    },
+    "menus": {
+     "absent": [
+      "the capture cut no section picture for menus on this",
+      "site"
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-ui-floor/rivals/heroui.com/modal-light-d-band0.webp"
+     ],
+     "notes": [
+      "button: 0 form controls in the structure.",
+      "modal: 0 form controls, 62 buttons."
+     ]
+    },
+    "copy": {
+     "absent": [
+      "a component library page is judged on how its pieces",
+      "look, not on its copy"
+     ]
+    },
+    "imagery": {
+     "absent": [
+      "the pieces are interface parts; imagery is scored on the",
+      "five points"
+     ]
+    },
+    "motion": {
+     "absent": "judged from a recording, not for this kind"
+    },
+    "templates": {
+     "absent": "components, not page templates"
+    },
+    "interaction": {
+     "absent": "judged from a probe, not for this kind"
+    },
+    "arabic": {
+     "absent": "no Arabic version of this library was offered"
+    },
+    "speed": {
+     "absent": "not judged for this kind"
+    },
+    "phone": {
+     "absent": "the phone pictures are part of the pages above"
+    }
+   }
   }
  ]
 }

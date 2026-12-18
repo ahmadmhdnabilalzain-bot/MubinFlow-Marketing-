@@ -1,0 +1,25 @@
+{
+  "note": "Public showcase pages of the component libraries (w-ui-floor).",
+  "pages": [
+    {"ref":"ui.shadcn.com","page":"button","url":"https://ui.shadcn.com/docs/components/button"},
+    {"ref":"ui.shadcn.com","page":"dialog","url":"https://ui.shadcn.com/docs/components/dialog"},
+    {"ref":"ui.shadcn.com","page":"blocks","url":"https://ui.shadcn.com/blocks"},
+    {"ref":"radix-ui.com","page":"button","url":"https://www.radix-ui.com/themes/docs/components/button"},
+    {"ref":"radix-ui.com","page":"card","url":"https://www.radix-ui.com/themes/docs/components/card"},
+    {"ref":"radix-ui.com","page":"dialog","url":"https://www.radix-ui.com/themes/docs/components/dialog"},
+    {"ref":"ui.aceternity.com","page":"index","url":"https://ui.aceternity.com/components"},
+    {"ref":"ui.aceternity.com","page":"card-hover","url":"https://ui.aceternity.com/components/card-hover-effect"},
+    {"ref":"ui.aceternity.com","page":"navbar","url":"https://ui.aceternity.com/components/floating-navbar"},
+    {"ref":"magicui.design","page":"shimmer-button","url":"https://magicui.design/docs/components/shimmer-button"},
+    {"ref":"magicui.design","page":"magic-card","url":"https://magicui.design/docs/components/magic-card"},
+    {"ref":"magicui.design","page":"dock","url":"https://magicui.design/docs/components/dock"},
+    {"ref":"tailwindcss.com","page":"pricing","url":"https://tailwindcss.com/plus/ui-blocks/marketing/sections/pricing"},
+    {"ref":"tailwindcss.com","page":"headers","url":"https://tailwindcss.com/plus/ui-blocks/marketing/elements/headers"},
+    {"ref":"tailwindcss.com","page":"modals","url":"https://tailwindcss.com/plus/ui-blocks/application-ui/overlays/modal-dialogs"},
+    {"ref":"untitledui.com","page":"buttons","url":"https://www.untitledui.com/react/components/buttons"},
+    {"ref":"untitledui.com","page":"modals","url":"https://www.untitledui.com/react/components/modals"},
+    {"ref":"heroui.com","page":"button","url":"https://www.heroui.com/docs/components/button"},
+    {"ref":"heroui.com","page":"card","url":"https://www.heroui.com/docs/components/card"},
+    {"ref":"heroui.com","page":"modal","url":"https://www.heroui.com/docs/components/modal"}
+  ]
+}

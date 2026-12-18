@@ -7,7 +7,9 @@
 // visual-floor` and `owner-show.mjs`. Exit code 3 when it fails.
 //   node --import tsx tools/floor-all.mjs --kind card-page --job INT-x
 //     --subject <piece> --ours a.png [b.png ...] --out verdict.json
-//     [--seed n] [--capture dir] [--probe dir] [--film file]
+//     [--seed n] [--runs n] [--capture dir] [--probe dir] [--film file]
+// With --runs n the judge runs n times (orders differ) and the verdict
+// is the median of the runs (each run is kept as <out>.run<i>.json).
 // Motion, interaction, speed and the phone (LEDGER 4nt) are judged from
 // what ours is measured as: --capture is a capture.mjs --video folder
 // (recording and lab figures), --probe a visual-probe.mjs folder (hover,
@@ -22,13 +24,14 @@ import {
   ensureReferences, evidencePictures,
 } from './lib/ensure-references.mjs';
 import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
+import { medianVerdict } from './lib/floor-median.mjs';
 import {
   evidenceNow, pictureVersion, referencesOf,
 } from './lib/visual-floor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
-  '--capture', '--probe', '--film'];
+  '--runs', '--capture', '--probe', '--film'];
 
 export function parseArgs(argv) {
   const a = { ours: [] };
@@ -45,6 +48,10 @@ export function parseArgs(argv) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   if (a.ours.length === 0) throw new Error('--ours names the pictures');
+  if (a.runs !== undefined && !(Number.isInteger(Number(a.runs))
+    && Number(a.runs) >= 1 && Number(a.runs) <= 9)) {
+    throw new Error('--runs is a whole number from 1 to 9');
+  }
   if (referencesOf(a.kind).length === 0) {
     throw new Error(`no reference judges a ${a.kind}`);
   }
@@ -102,11 +109,19 @@ export async function main(argv) {
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await m.marketingVisualJudge({ judge, now: () =>
-    new Date().toISOString(), shuffle: shuffler(a.seed === undefined
-      ? undefined : Number(a.seed)) }, { kind: a.kind, subject: a.subject,
-    version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
-    evidence, live });
+  const n = Number(a.runs ?? 1);
+  const runs = [];
+  for (let i = 0; i < n; i++) {
+    const r = await m.marketingVisualJudge({ judge, now: () =>
+      new Date().toISOString(), shuffle: shuffler(a.seed === undefined
+        ? undefined : Number(a.seed) + i) }, { kind: a.kind,
+      subject: a.subject, version: pictureVersion(a.ours[0]),
+      ours: a.ours.map(file), pictures, evidence, live });
+    if (n > 1) fs.writeFileSync(`${a.out}.run${i + 1}.json`,
+      JSON.stringify(r, null, 2) + '\n');
+    runs.push(r);
+  }
+  const v = n === 1 ? runs[0] : medianVerdict(runs, c);
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `

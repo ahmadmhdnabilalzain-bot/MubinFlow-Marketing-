@@ -6,7 +6,7 @@ import { build } from "esbuild";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PAGE_CSS = "body{margin:0}"
-  + ".gal-item:not(:only-child){border-block-end:2px dashed #8884}"
+  + ".gal-item:not(:only-child){border-block-end:1px solid #8883}"
   + ".gal-label{font:600 12px/1 ui-monospace,monospace;padding:6px 10px;"
   + "background:#8882;margin:0}";
 
