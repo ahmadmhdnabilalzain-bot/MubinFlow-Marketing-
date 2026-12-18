@@ -814,14 +814,8 @@
  {
   "id": "4og",
   "grade": "partial",
-  "unit": "w-social-templates",
-  "plan": [
-   "Now: tools/lib/picture-fit.mjs asks the Claude seat whether each",
-   "picture shows the business in the copy; floor-social fails on a no;",
-   "a planted dental picture on a tea-house post fails. Then every",
-   "judge (floor-all, effects-beat, app screens) uses it and past",
-   "passes are judged again."
-  ],
+  "unit": "w-void-verdicts",
+  "plan": "picture-fit in effects-beat and the app-screen judge",
   "files": [
    "docs/briefs/w-social-templates.md"
   ],
