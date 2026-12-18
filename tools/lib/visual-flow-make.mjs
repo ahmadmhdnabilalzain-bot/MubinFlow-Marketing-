@@ -20,6 +20,8 @@ import {
   refuse, rel, runStep, specOf, uae,
 } from './make-util.mjs';
 import { producedFaults } from './make-facts.mjs';
+import { makeConcept } from './make-concept-run.mjs';
+import { councilOf } from './make-concept-council.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -49,18 +51,19 @@ function nextOf(doc, life) {
 }
 
 /** One run of the document's loop; the store's state after it. */
-async function runOne(w, artifact, life, next, doc, base, deps) {
+export async function runOne(w, artifact, life, next, doc, base, deps) {
   const back = next.fix ? { openItems: [], back: { status:
     'changes-requested', by: [], notes: next.fix, blocking: [] } }
     : next.kind === 'submit'
       ? returnedOf(doc.record.envelope, life.signer) : undefined;
-  const from = next.kind === 'start' ? life.needs.filter((n) =>
-    n === 'client-brief').map((n) => ({ artifact: n, version: 1 }))
-    : [{ artifact, version: next.version }];
-  const { fix: _fix, ...step } = next;
+  const from = next.builtFrom ?? (next.kind === 'start'
+    ? life.needs.filter((n) => n === 'client-brief').map((n) =>
+      ({ artifact: n, version: 1 })) : [{ artifact, version: next.version }]);
+  const { fix: _fix, builtFrom: _b, extra: _x, shared: _s, ...step } = next;
   const r = await runStep(w, specOf(w, base, { ...step, artifact,
+    ...(next.shared ? { shared: next.shared } : {}),
     builtFrom: from, returned: back, extra: next.kind === 'sign-off'
-      ? undefined : makeTodo(artifact) }), deps);
+      ? undefined : next.extra ?? makeTodo(artifact) }), deps);
   const after = await docOf(w, artifact);
   return { role: next.agent, kind: next.kind, ...r,
     version: after?.record.envelope.version,
@@ -76,7 +79,7 @@ const stood = (artifact, at, life, runs) => ({ runs, why: at
 /** A made document the signer has not yet seen, as it stands: the
  * newest version filed after the order's own (a remake starts a new
  * version; the old one is kept, never taken for the new). */
-const currentOf = (doc, life) => doc && doc.record.envelope.version
+export const currentOf = (doc, life) => doc && doc.record.envelope.version
   > (life.after ?? 0) ? doc : undefined;
 
 /** The maker's runs and the signer's, over the product store; the
@@ -134,7 +137,7 @@ function recordsOf(order, artifact, runs, files) {
 }
 
 /** Why the records are refused as `step` would refuse them. */
-function recordProblems(order, recs, agents) {
+export function recordProblems(order, recs, agents) {
   return recs.flatMap((r) => [...gateProblems(r, { agents,
     orderVersion: order.orderVersion, businessRead: order.businessRead,
     businessVersion: order.businessRead?.version }), ...doneProblems(r)]);
@@ -155,7 +158,7 @@ function filed(order, artifact, made, life, recs, docFile) {
 }
 
 /** Writes the history of the runs in the store's job log. */
-async function logRuns(w, artifact, recs, runs) {
+export async function logRuns(w, artifact, recs, runs) {
   for (const [i, r] of recs.entries()) {
     const ref = `${artifact}-v${runs[i].version ?? 1}`;
     await logEvent(w, { kind: 'agent', id: r.role },
@@ -170,7 +173,7 @@ async function logRuns(w, artifact, recs, runs) {
  * records and its wait for the client are kept in the order's
  * `superseded` folder, taken off the order, and logged in `remakes`
  * and in the job's history, as `reintake` keeps a superseded intake. */
-async function supersede(w, fileName, order, artifact, docFile) {
+export async function supersede(w, fileName, order, artifact, docFile) {
   const old = (order.records ?? []).filter((r) => r.artifact === artifact);
   const wait = (order.awaiting ?? []).find((a) => a.artifact === artifact);
   if (old.length === 0 && !wait) return;
@@ -233,9 +236,12 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;
   const folder = jobsRoot && opts['job-number']
     ? jobDir(jobsRoot, opts['job-number']) : null;
+  const council = artifact === 'website-concept'
+    ? await councilOf(order, opts) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
-    jobFolder: folder, opts });
+    jobFolder: folder, opts, signed: council?.signed,
+    extra: council?.problems });
   if (bad.length > 0) return refuse(bad);
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };
@@ -250,6 +256,9 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     const base = baseOf(order, opts, d, artifact);
     if (artifact === READ) return await makeRead(w, fileName, order,
       base, d);
+    if (artifact === 'website-concept') {
+      return await makeConcept(w, fileName, order, life, base, d, council);
+    }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
     await file(w, fileName, order, artifact, made, life, d);

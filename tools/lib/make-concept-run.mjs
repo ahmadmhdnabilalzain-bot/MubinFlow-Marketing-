@@ -1,0 +1,197 @@
+// `make <order> website-concept` (LEDGER 4lc, 4ld, 4lk): the creative
+// director's team writes the document around the council's five; the
+// five are blind-judged against the owner's five first, then the creative
+// director reviews the document; the document is filed awaiting the
+// owner's go (our own site). Revised once, then refused. No picture.
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
+import { claudeAsk } from './claude-ask.mjs';
+import {
+  benchRecord, benchTask, blindSet, MODEL, parseScores,
+} from './concept-bench.mjs';
+import { ourFive, theirFive } from '../concept-bench.mjs';
+import { conceptFingerprint } from './step-loop.mjs';
+import { withUsage } from './usage.mjs';
+import { producedFaults } from './make-facts.mjs';
+import { makeTodo } from './make-text.mjs';
+import { verdictOf } from './make-rules.mjs';
+import {
+  brandHeader, CONCEPT_TODO, conceptShared, conceptsOf, docProblems,
+  keptProblems, reviewOf,
+} from './make-concept.mjs';
+import {
+  currentOf, logRuns, recordProblems, runOne, supersede,
+} from './visual-flow-make.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
+import { dirOf, docOf, json, refuse, rel, uae } from './make-util.mjs';
+
+const ART = 'website-concept';
+const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..', '..');
+
+/** One metered question to the creative director's model. */
+async function ask(deps, step, job, task, system) {
+  const call = deps.ask ?? claudeAsk;
+  return withUsage({ job, step, role: 'creative-director',
+    root: deps.jobsRoot }, () => call({ model: MODEL, system, task }));
+}
+
+/** The blind bench of the five against the owner's five, filed; the
+ * record, or why the five are beaten. */
+async function bench(job, five, deps, file) {
+  const fp = conceptFingerprint(five);
+  // a bench already paid for on these five is not paid for again
+  if (fs.existsSync(file)) {
+    const had = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (had.fingerprint === fp) return had;
+  }
+  const theirs = theirFive(fs.readFileSync(path.join(root, OWNERS), 'utf8'));
+  const { items, mapping } = blindSet(ourFive({ body: {
+    landingConcepts: five } }), theirs);
+  const { text: system } = buildSystem('creative-director');
+  const r = await ask(deps, 'concept-bench', job, benchTask(items), system);
+  const rec = benchRecord({ mapping, scores: parseScores(r.text,
+    Object.keys(mapping)), costUsd: r.costUsd, model: r.model ?? MODEL });
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
+  return rec;
+}
+
+const TASK = 'You are the creative director. Review the website concept '
+  + 'document below, written for our own site. Judge whether the five '
+  + 'approved concepts are whole page designs that differ from one '
+  + 'another, true to the fixed facts and the suite, and whether the '
+  + 'document keeps what the council chose. Your reply starts with '
+  + '`VERDICT: approved` or `VERDICT: changes-asked`, then your reasons '
+  + 'in a few lines.\n\n';
+
+/** The creative director's review of the document, filed; its text and
+ * verdict, and what it cost. */
+async function review(order, job, doc, deps, file) {
+  const { text: system, sent } = buildSystem('creative-director', {
+    business: order.businessRead?.file });
+  const body = JSON.stringify(doc.record.body).slice(0, 80_000);
+  const r = await ask(deps, ART, job, `${TASK}${body}${FORMAT_NOTE}`,
+    system);
+  fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
+    r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
+  thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
+  return { text: r.text, verdict: verdictOf(r.text), costUsd: r.costUsd };
+}
+
+/** The starting step for the maker: who runs, on what, with which
+ * words; `from`: the signed documents the concept is built from. */
+async function startOf(w, order, base, kept, extra, bench0, version) {
+  const from = [];
+  for (const a of ['client-brief', 'assessment-website']) {
+    const d = await docOf(w, a);
+    if (d) from.push({ artifact: a, version: d.record.envelope.version });
+  }
+  const screens = [...new Set(kept.flatMap((c) => c.screenIds))].join(', ');
+  return { agent: 'creative-director', kind: 'start', version,
+    builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
+    shared: `${base.shared}\n\n${conceptShared(kept, extra,
+      reviewOf(bench0), brandHeader(order), screens || 'none named')}` };
+}
+
+/** The maker's runs and the reviews, over the product store: a fault
+ * found by the gates or a review that asks for changes sends the
+ * document back once; a second is a refusal. */
+async function loop(w, order, life, base, deps, c) {
+  const runs = [];
+  c.doc = currentOf(await docOf(w, ART), life);
+  // a document the store already holds (a run that stopped) is carried on
+  const start = await startOf(w, order, base, c.kept, c.extra, c.benchRel,
+    (life.after ?? 0) + 1);
+  let next = c.doc ? null : start;
+  let revised = false;
+  for (let n = 0; n < 4; n++) {
+    if (next) {
+      const r = await runOne(w, ART, life, next, c.doc, base, deps);
+      runs.push(r);
+      if (!r.ok) return { runs, why: `make-run-failed: ${r.role}: ${r.why}` };
+      c.doc = currentOf(await docOf(w, ART), life);
+    }
+    if (!c.doc) return { runs, why: `make-no-document: ${ART} was not `
+      + 'submitted to the product store' };
+    const body = c.doc.record.body;
+    const bad = [...keptProblems(body, c.kept),
+      ...docProblems(body, order, suiteRecordOf(order)),
+      ...producedFaults(w.m, order, body)];
+    let fix = bad;
+    if (bad.length === 0) {
+      c.review = await review(order, base.job, c.doc, deps, c.reviewAbs);
+      if (c.review.verdict === 'approved') return { runs, doc: c.doc };
+      fix = [`The creative director's review asks for changes: `
+        + c.review.text.slice(0, 700)];
+    }
+    if (revised) return { runs, why: `make-out-of-step: ${ART} still `
+      + `fails after one revision, so nothing is filed: ${fix.join(' | ')
+        .slice(0, 900)}` };
+    revised = true;
+    next = { agent: 'creative-director', kind: 'submit', fix,
+      shared: start.shared, extra: start.extra, builtFrom: start.builtFrom,
+      version: c.doc.record.envelope.version };
+  }
+  return { runs, why: 'make-out-of-step: too many runs' };
+}
+
+/** The record of the made concept, awaiting the owner's go. */
+function recordOf(order, runs, c, cost) {
+  const at = (k) => uae(Date.parse(runs.at(k)?.run?.[k === 0 ? 'startedAt'
+    : 'endedAt'] ?? Date.now()));
+  return { artifact: ART, role: 'creative-director', kind: 'make',
+    model: runs.at(-1)?.model ?? 'unknown', round: runs.length,
+    files: [rel(c.docFile)], findings: 0, points: [],
+    returns: runs.filter((r) => r.kind === 'submit').length,
+    decidedBy: null, done: true, started: at(0), finished: at(-1),
+    costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
+    reviewFile: rel(c.reviewAbs) };
+}
+
+/** `make <order> website-concept`: the whole step. `council`: the
+ * council's run and held signed list (councilOf). */
+export async function makeConcept(w, fileName, order, life, base, deps,
+  council) {
+  const dir = path.join(dirOf(fileName), 'docs');
+  const c = { order, docFile: path.join(dir, `${ART}.json`),
+    reviewAbs: path.join(dir, `${ART}-review.md`),
+    benchAbs: path.join(dir, `${ART}-bench.json`) };
+  c.benchRel = rel(c.benchAbs);
+  const rule = await import('../../packages/contract/src/index.ts');
+  const set = conceptsOf(w.m, council.run, brandHeader(order), rule);
+  c.kept = [...set.five, ...set.spare];
+  c.extra = set.extra;
+  const bn = await bench(base.job, set.five, deps, c.benchAbs);
+  if (bn.beaten) return refuse([`make-bench: the five are beaten by the `
+    + `owner's five (${bn.totals.ours} to ${bn.totals.theirs}); nothing `
+    + 'is written']);
+  const made = await loop(w, order, life, base, deps, c);
+  if (!made.doc) return refuse([made.why]);
+  const kept = { ...order, signed: council.signed };
+  const cost = made.runs.reduce((a, r) => a + (r.costUsd ?? 0), 0)
+    + bn.costUsd + (c.review?.costUsd ?? 0);
+  const rec = recordOf(order, made.runs, c, cost);
+  const { envelope, body } = made.doc.record;
+  const bad = [...recordProblems(kept, [rec], deps.agents),
+    ...(await refusalsOf(deps, kept, rec, { body }, life))];
+  if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
+  await supersede(w, fileName, order, ART, c.docFile);
+  fs.writeFileSync(c.docFile, json({ envelope, body }));
+  order.signed = council.signed;
+  order.records.push(rec);
+  await logRuns(w, ART, [rec], made.runs.slice(-1));
+  deps.write(fileName, order);
+  console.log(`RECORDED ${ART} make by ${rec.role} (USD `
+    + `${cost.toFixed(4)})\nAWAITING the owner's go on the five: `
+    + 'show <order>, then go <order> --by <name> (LEDGER 4ld)');
+}
+
+/** The flow's own gates on the record (`step` applies the same). */
+async function refusalsOf(deps, order, rec, doc, life) {
+  const { refusals } = deps.refusals ? deps : await import(
+    '../visual-flow.mjs');
+  return refusals(order, rec, doc, life.needs, life.prod, life.row);
+}

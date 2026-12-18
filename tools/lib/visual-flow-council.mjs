@@ -292,6 +292,13 @@ export async function councilCommand(file, opts, deps) {
     return run;
   }
   order.records.push(rec);
+  // the code's gate (councilProblems) is the council-record's sign-off,
+  // and the concept step reads the run it was made from (LEDGER 4lc)
+  order.signed = [...new Set([...(order.signed ?? []), 'council-record'])];
+  if (opts.out) {
+    order.councilRun = { file: path.relative(process.cwd(), opts.out),
+      coreHash: run.coreHash };
+  }
   deps.write(file, order);
   console.log(`RECORDED council-record by ${rec.role} (${run.seats.length} `
     + `members, ${Math.round(run.elapsedMs / 1000)}s, USD ${

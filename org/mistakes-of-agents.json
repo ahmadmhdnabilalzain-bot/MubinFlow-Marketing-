@@ -236,6 +236,28 @@
     "file": "packages/marketing/tests/marketing/council-facts.test.ts",
     "name": "am-11:"
    }
+  },
+  {
+   "id": "am-12",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The fact fill set the primary logo file on every concept, even on ",
+    "dark grounds, and left colours the model added in the palette beside ",
+    "the client's kept colours; the creative director's review sent both ",
+    "back."
+   ],
+   "fix": [
+    "packages/contract/src/marketing-brand-source.ts",
+    "packages/marketing/src/marketing/services/council-facts.ts",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "packages/marketing/tests/marketing/council-facts.test.ts",
+    "name": "am-12:"
+   }
   }
  ]
 }
