@@ -399,9 +399,11 @@
     "evidence": [
       "site-v2/tests/site.test.mjs",
       "test: 4ih/4ir: the eight products, live flags, no HR product",
-      "site-v2/src/content/products.js"
+      "site-v2/src/content/products.js",
+      "tools/family-suite.test.mjs",
+      "tools/lib/family.mjs"
     ],
-    "fix": "Test PRODUCTS: ids, live flags, no HR product"
+    "fix": "Test PRODUCTS: ids, live flags, no HR product; + family test"
   },
   {
     "id": "4ii",
@@ -507,9 +509,11 @@
     "evidence": [
       "site-v2/tests/site.test.mjs",
       "test: 4ih/4ir: the eight products, live flags, no HR product",
-      "site-v2/src/content/products.js"
+      "site-v2/src/content/products.js",
+      "tools/family-suite.test.mjs",
+      "org/mubinflow-family.json"
     ],
-    "fix": "Test PRODUCTS ids, live flags and hrefFor"
+    "fix": "Test PRODUCTS ids, live flags and hrefFor; + family test"
   },
   {
     "id": "4is",
@@ -518,9 +522,11 @@
     "evidence": [
       "site-v2/tests/site.test.mjs",
       "test: 4is: a coming-soon card is name and mark only",
-      "site-v2/src/content/products.js"
+      "site-v2/src/content/products.js",
+      "tools/family-suite.test.mjs",
+      "tools/lib/concept-facts.mjs"
     ],
-    "fix": "Render test: a not-live card has no a, button or text"
+    "fix": "Render test: a not-live card is name and mark; + family test"
   },
   {
     "id": "4it",

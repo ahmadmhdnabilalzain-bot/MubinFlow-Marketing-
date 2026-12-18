@@ -1,0 +1,88 @@
+# live run, 18 Dec (copy of the real order, MF_JOBS_ROOT at the copy)
+
+## next (before)
+{"step":"website-concept", ...}
+
+## make, run 2 (maker v1, v2 revision; refused)
+REFUSED make-out-of-step: website-concept still fails after one revision, so nothing is filed: concept council-1: "MubinFlow for Insurance Brokers" is not a MubinFlow product | concept council-1: it shows 0 of 2 live products; the suite is shown whole, not one product | concept council-1: it shows 0 of 6 coming products; the suite is shown whole, not one product | concept council-2: "MubinFlow for Insurance Brokers" is not a MubinFlow product | concept council-2: it shows 0 of 2 live products; the suite is shown whole, not one product | concept council-2: it shows 0 of 6 coming products; the suite is shown whole, not one product | concept council-3: "MubinFlow for Insurance Brokers" is not a MubinFlow product | concept council-3: it shows 0 of 2 live products; the suite is shown whole, not one product | concept council-3: it shows 0 of 6 coming products; the suite is shown whole, not one product | concept council-4: "MubinFlow for Insurance Brokers" is not a MubinFlow product | co
+
+real	6m20.399s
+user	0m18.534s
+sys	0m2.419s
+
+## make, run 3 (resumed from stored v2; review asked changes, one revision, refused)
+REFUSED make-out-of-step: website-concept still fails after one revision, so nothing is filed: The creative director's review asks for changes: VERDICT: changes-asked
+
+The five are council-1 to council-5, and council-6 is rightly left out. The
+document is not ready, for the reasons below.
+
+- **Product names are wrong in all five approved concepts.** The signed facts
+  name the products "Insurance Brokers" and "Marketing". The five call them
+  "MubinFlow for Insurance Brokers" and "MubinFlow Marketing". Council-2's
+  picture prints these names on the page. "Fixed by contract" does not make an
+  invented name true. Ask the council to correct the names, or get the client
+  to accept them in writing.
+- **Council-3, 4 and 5 are not distinct as approved.** Their pictures share one
+  first screen: dark ink, headline left, real screen right
+
+real	5m0.769s
+user	0m17.382s
+sys	0m3.046s
+
+## next (after)
+{"step":"website-concept", ...}  (nothing filed, so it stays)
+
+## usage, steps website-concept and concept-bench (USD)
+concept-bench opus 2.4553 | maker 0.2375 | maker v1 0.4558 | maker v2 0.9460
+review 1 opus 0.3228 | revision maker 0.7289 | review 2 opus 0.2645 | total 5.411
+
+## creative director review (second)
+VERDICT: changes-asked
+
+The five are council-1 to council-5, and council-6 is rightly left out. The
+document is not ready, for the reasons below.
+
+- **Product names are wrong in all five approved concepts.** The signed facts
+  name the products "Insurance Brokers" and "Marketing". The five call them
+  "MubinFlow for Insurance Brokers" and "MubinFlow Marketing". Council-2's
+  picture prints these names on the page. "Fixed by contract" does not make an
+  invented name true. Ask the council to correct the names, or get the client
+  to accept them in writing.
+- **Council-3, 4 and 5 are not distinct as approved.** Their pictures share one
+  first screen: dark ink, headline left, real screen right, and Start beside
+  Book a demo. The fix ("ledger stage", "centred plate", "bottom dock") lives
+  only in comment answers and in theIdea. We approve the pages we see, so put
+  each composition into its own heroTreatment, layout and pagePicture, or
+  re-sit the council.
+- **The suite is not honest in council-3.** Marketing "has no status claim",
+  which breaks S2. Mark it Not live yet, as the other four do.
+- **Empty rows in council-3 and council-5.** Council-3 shows six dim unnamed
+  lines. Council-5 has an eight-entry rail with six unnamed items. That is the
+  same "six empty rows beside one real product" fault for which cd-reject-1
+  was rejected. Make them one sentence, as council-1 and council-2 do.
+- **Council-5 adds actions the brief does not hold.** "Ask to be told" is a
+  new action. The "gold thread" uses F7C948 as decoration, against yellow on
+  the action only. Remove both.
+- **Colours outside the client's palette.** E6EAEE (council-2), C9CFD8
+  (council-3) and 1B222B (council-4) are not client colours. Use only the
+  seven supplied colours.
+- **The footer breaks S7 in council-3, 4 and 5.** It lacks the copyright line
+  in council-3 and 4. In council-5 it lists only "the licence line". Each must
+  carry the maker, the licence as given, copyright, Privacy and Terms.
+- **The logo file is wrong on dark grounds.** Council-1, 3, 4 and 5 sit on
+  dark ink but name mubinflow-wordmark-ink.svg. Use
+  mubinflow-wordmark-paper.svg there.
+- **cd-reject-1's reason cites council-6.** Council-6 is rejected. The reason
+  also condemns a pattern that council-3 and council-5 still carry. Rewrite it
+  once those two are fixed.
+
+Send it back to me for review once these changes are in the concept fields.
+
+---
+
+Files sent (2):
+- skills/creative-director/SKILL.md
+- ../../..<copy>/jobs/mubinflow-ae-site/docs/business-read.md
+Model: claude-opus-5-5
+Tokens: 31471 in, 3661 out, 0 thinking
+Cost: USD 0.2645

@@ -47,7 +47,10 @@ function run(alias, system, content) {
   return new Promise((resolve, reject) => {
     const args = ["-p", "--model", alias, "--input-format", "stream-json",
       "--output-format", "stream-json", "--verbose", "--tools", "",
-      "--no-session-persistence"];
+      "--no-session-persistence",
+      // the judge reads what it is sent, not the machine's plugins
+      // (they added about 300 thousand tokens to every call)
+      "--disable-slash-commands", "--strict-mcp-config"];
     if (system) args.push("--system-prompt", system);
     const p = spawnClaude(args);
     let out = ""; let err = "";

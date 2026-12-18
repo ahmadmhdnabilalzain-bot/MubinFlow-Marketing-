@@ -151,7 +151,7 @@
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema38"}
+        "items": {"$ref": "#/$defs/__schema39"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -160,7 +160,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema40"}
+            "items": {"$ref": "#/$defs/__schema41"}
           },
           "imagery": {"type": "string", "minLength": 1, "maxLength": 600},
           "motion": {"type": "string", "minLength": 1, "maxLength": 600}
@@ -749,7 +749,12 @@
           },
           "rejectedWhy": {"type": "string", "minLength": 1, "maxLength": 300},
           "fit": {"type": "string", "enum": ["fit", "not fit"]},
-          "fitBy": {"type": "string", "const": "creative-director"}
+          "fitBy": {"type": "string", "const": "creative-director"},
+          "corrections": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema38"}
+          }
         },
         "required": [
           "id",
@@ -803,13 +808,24 @@
       "__schema38": {
         "type": "object",
         "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 80},
+          "was": {"type": "string", "minLength": 1, "maxLength": 900},
+          "now": {"type": "string", "minLength": 1, "maxLength": 900},
+          "rule": {"type": "string", "minLength": 1, "maxLength": 400}
+        },
+        "required": ["field", "was", "now", "rule"],
+        "additionalProperties": false
+      },
+      "__schema39": {
+        "type": "object",
+        "properties": {
           "page": {"type": "string", "minLength": 1, "maxLength": 80},
           "purpose": {"type": "string", "minLength": 1, "maxLength": 200},
           "mainSections": {"type": "string", "minLength": 1, "maxLength": 300},
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema39"}
+            "items": {"$ref": "#/$defs/__schema40"}
           },
           "visitorAction": {"type": "string", "minLength": 1, "maxLength": 200}
         },
@@ -822,8 +838,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema39": {"type": "string", "enum": ["en", "ar"]},
-      "__schema40": {
+      "__schema40": {"type": "string", "enum": ["en", "ar"]},
+      "__schema41": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 60},

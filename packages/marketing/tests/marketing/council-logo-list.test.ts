@@ -37,9 +37,9 @@ describe("am-9: the kept logo as a list", () => {
     const m = three();
     m[0] = member("alpha", { logo: "other.svg" });
     const r = await run(withLogo(JOINED), m);
-    // am-11: code sets the primary file; the gate still refuses it
+    // am-11, am-12: code sets the kept file for the ground (dark: paper)
     expect(r.drafts.filter((d) => d.drafter === "alpha")
-      .map((d) => d.logo)).toEqual(["ink.svg", "ink.svg"]);
+      .map((d) => d.logo)).toEqual(["paper.svg", "paper.svg"]);
     const kept = { logo: "ink.svg", files: ["ink.svg", "paper.svg"],
       colours: ["0A0A0A"] };
     expect(draftProblems({ ...r.drafts[0]!, logo: "other.svg" },

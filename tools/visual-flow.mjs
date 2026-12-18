@@ -33,6 +33,15 @@
 //     --job-number <n>  (the agents make business-read, client-brief or
 //     assessment-website; run under tsx, LEDGER 4lc) and
 //     signoff <order.json> <artifact> --typed <word> [--by name]
+//   node tools/visual-flow.mjs make <order.json> website-concept
+//     --job-number <n> [--council-run run.json] [--model m]  (the
+//     creative director's team writes the document around the council's
+//     five; blind bench and the director's review; filed awaiting the
+//     owner's go on our own site, LEDGER 4ld, 4lk)
+//   node tools/visual-flow.mjs show <order.json>   (the five, in plain
+//     text, filed as the sheet the owner is shown)
+//   node tools/visual-flow.mjs go <order.json> --by <owner's name>
+//     --said "<the owner's words>"  (the owner's go on the five shown)
 //   node tools/visual-flow.mjs next <order.json>
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
@@ -84,10 +93,13 @@ import {
 import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
+import { amendCommand } from './lib/visual-flow-amend.mjs';
 import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
-import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
+import {
+  councilCommand, floorReady, suiteRecordOf,
+} from './lib/visual-flow-council.mjs';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { sectorReadyProblems } from './lib/reference-index.mjs';
 import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
@@ -97,6 +109,8 @@ import {
   NO_FILE, deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
 import { judgementProblems } from './media-review.mjs';
+import { readText } from './lib/read-text.mjs';
+import { goCommand, showCommand } from './lib/concept-show.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
@@ -115,8 +129,6 @@ const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
 
 const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
-const readText = (f) => (fs.existsSync(path.join(root, f))
-  ? fs.readFileSync(path.join(root, f), 'utf8') : null);
 
 const STEPS = ['council-record', 'website-concept', ...PICTURE_STEPS];
 
@@ -157,7 +169,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
-      job: order.job, brand: brandKept(order) }),
+      job: order.job, brand: brandKept(order),
+      suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job, awaiting));
     if (order.job === 'agency-only') {
@@ -261,13 +274,15 @@ async function send(file, picture, opts) {
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   // make and signoff make and judge no picture: text products only
-  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff']
+  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff', 'show',
+    'go', 'amend']
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
-  const args = ['init', 'paid', 'next', 'reintake', 'council', ...NO_FILE]
+  const args = ['init', 'paid', 'next', 'reintake', 'council', 'show', 'go',
+    'amend', ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -280,10 +295,11 @@ export async function main(argv) {
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init') init(file, opts);
   else if (cmd === 'reintake') reintake(file, opts);
+  else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'make' || cmd === 'signoff') {
     await makeDispatch(cmd, file, rec, opts,
-      { read, write, needsOf, agents, root });
+      { read, write, needsOf, agents, root, refusals });
   }
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'council') {
@@ -291,8 +307,12 @@ export async function main(argv) {
   }
   else if (cmd === 'next') {
     const o = read(file);
-    console.log(JSON.stringify(nextStep(o, await floorReady(o))));
+    const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
+    console.log(JSON.stringify(nextStep(o, await floorReady(o), doc)));
   }
+  else if (cmd === 'show') showCommand(file, { read });
+  else if (cmd === 'go') goCommand(file, opts, { read, write, needsOf,
+    refusals });
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') {

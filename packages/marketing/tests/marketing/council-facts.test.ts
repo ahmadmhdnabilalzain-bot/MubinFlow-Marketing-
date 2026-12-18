@@ -2,8 +2,10 @@
 // colours, the suite's product names) are set by code, not written by
 // the model; the draft question states the hard limits of every field
 // the model still writes, read from the schema.
-import { MarketingCouncilConceptBody, type MarketingCouncilInput }
-  from "@payroll/contract";
+import {
+  MARKETING_SUITE_COMING_RULE, MARKETING_SUITE_LIVE_RULE,
+  MarketingCouncilConceptBody, type MarketingCouncilInput,
+} from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_COUNCIL_PREFACE as PREFACE,
@@ -15,7 +17,7 @@ import {
 } from "../../src/marketing/services/council-facts";
 import { conceptLimits } from "../../src/marketing/services/council-limits";
 import {
-  draftPrompt, readConcepts,
+  COUNCIL_SYSTEM, draftPrompt, readConcepts,
 } from "../../src/marketing/services/council-prompts";
 import { draftOf, input } from "./council-kit";
 
@@ -36,35 +38,49 @@ const text = (edit: (c: Record<string, unknown>) => void) => {
 const read = (t: string, i = input) =>
   readConcepts(t, (c) => fillFacts(c, i, kept))[0]!;
 
-describe("am-11: the kept colours are set by code", () => {
-  it("adds a kept colour the draft left out", () => {
-    const d = read(text((c) => { c["palette"] = ["112233", "445566"]; }));
-    expect(d.palette).toEqual(expect.arrayContaining(["0A0A0A", "5B6471",
-      "112233", "445566"]));
+describe("am-12: the palette is exactly the kept colours", () => {
+  it("adds a kept colour the draft left out, drops the extras", () => {
+    const d = read(text((c) => { c["palette"] = ["112233", "0A0A0A"]; }));
+    expect(d.palette).toEqual(["0A0A0A", "5B6471"]);
   });
-  it("lets the kept colours win when the palette is too long", () => {
-    const many = Array.from({ length: 8 }, (_, n) => `00000${n}`);
-    const out = keepColours(many, ["0A0A0A", "5B6471"]);
-    expect(out).toHaveLength(8);
-    expect(out).toEqual(expect.arrayContaining(["0A0A0A", "5B6471"]));
+  it("keeps the model's order of the kept colours", () => {
+    expect(keepColours(["5B6471", "ABCDEF", "0A0A0A"],
+      ["0A0A0A", "5B6471"])).toEqual(["5B6471", "0A0A0A"]);
   });
   it("reads a colour written with # or in lower case", () => {
-    expect(keepColours(["#5b6471", "112233"], ["5B6471"]))
+    expect(keepColours(["#5b6471", "112233", "445566"],
+      ["5B6471", "0A0A0A"])).toEqual(["5B6471", "0A0A0A"]);
+  });
+  it("fills to two colours only when the brand has one", () => {
+    expect(keepColours(["#5b6471", "112233", "445566"], ["5B6471"]))
       .toEqual(["5B6471", "112233"]);
   });
 });
 
-describe("am-11: the logo is set by code", () => {
-  it("sets the primary when it is missing", () => {
-    expect(read(text((c) => { delete c["logo"]; })).logo).toBe("ink.svg");
+describe("am-12: the logo follows the ground", () => {
+  const ground = (g: string, logo = "ink.svg") =>
+    read(text((c) => { c["palette"] = [g, "5B6471"]; c["logo"] = logo; }))
+      .logo;
+  it("takes the dark-ground file on a dark ground", () => {
+    expect(ground("0A0A0A")).toBe("paper.svg");
   });
-  it("sets the primary when the draft names a file not kept", () => {
-    expect(read(text((c) => { c["logo"] = "new.svg"; })).logo)
-      .toBe("ink.svg");
+  it("takes the ink file on a light ground", () => {
+    expect(ground("F4F6F8", "paper.svg")).toBe("ink.svg");
   });
-  it("keeps another kept file the draft chose", () => {
-    expect(read(text((c) => { c["logo"] = "paper.svg"; })).logo)
-      .toBe("paper.svg");
+  it("keeps a stated ground over the palette order", () => {
+    const d = read(text((c) => { c["ground"] = "F4F6F8";
+      c["palette"] = ["0A0A0A", "5B6471"]; c["logo"] = "paper.svg"; }));
+    expect(d.logo).toBe("ink.svg");
+  });
+  it("keeps the model's kept file when the ground is unknown", () => {
+    expect(read(text((c) => { delete c["palette"]; c["logo"] = "paper.svg";
+    })).logo).toBe("paper.svg");
+  });
+  it("sets the primary when unknown and the file is not kept", () => {
+    expect(read(text((c) => { delete c["palette"]; c["logo"] = "new.svg";
+    })).logo).toBe("ink.svg");
+    expect(read(text((c) => { delete c["palette"]; delete c["logo"]; }))
+      .logo).toBe("ink.svg");
   });
 });
 
@@ -149,5 +165,17 @@ describe("am-11: the draft question states the hard limits", () => {
         expect(task.length).toBeLessThanOrEqual(TASK_MAX - 20);
       }
     }
+  });
+});
+
+describe("4px: the council is told the suite display rules", () => {
+  const norm = (t: string) => t.replace(/\s+/g, " ");
+  it("4px: the system prompt carries the coming-soon rule", () => {
+    expect(norm(COUNCIL_SYSTEM)).toContain(MARKETING_SUITE_COMING_RULE);
+    expect(norm(COUNCIL_SYSTEM)).toMatch(/"Coming soon" mark only/);
+  });
+  it("4px: the system prompt carries the live rule", () => {
+    expect(norm(COUNCIL_SYSTEM)).toContain(MARKETING_SUITE_LIVE_RULE);
+    expect(norm(COUNCIL_SYSTEM)).toMatch(/"Live" mark, stated in `suite/);
   });
 });

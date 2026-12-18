@@ -236,6 +236,172 @@
     "file": "packages/marketing/tests/marketing/council-facts.test.ts",
     "name": "am-11:"
    }
+  },
+  {
+   "id": "am-12",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The fact fill set the primary logo file on every concept, even on ",
+    "dark grounds, and left colours the model added in the palette beside ",
+    "the client's kept colours; the creative director's review sent both ",
+    "back."
+   ],
+   "fix": [
+    "packages/contract/src/marketing-brand-source.ts",
+    "packages/marketing/src/marketing/services/council-facts.ts",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "packages/marketing/tests/marketing/council-facts.test.ts",
+    "name": "am-12:"
+   }
+  },
+  {
+   "id": "am-14",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The concept maker was barred from correcting rule faults in the ",
+    "council's five, so a fixable fault (names, suite status, footer, ",
+    "actions, alike pictures) refused the step."
+   ],
+   "fix": [
+    "tools/lib/make-concept-kept.mjs",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept.test.mjs",
+    "name": "am-14:"
+   }
+  },
+  {
+   "id": "am-15",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The concept review was not given the signed client brief, its ",
+    "deliverables and the website study, so it judged scope and facts ",
+    "from memory."
+   ],
+   "fix": [
+    "tools/lib/order-context.mjs",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept.test.mjs",
+    "name": "am-15:"
+   }
+  },
+  {
+   "id": "am-16",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The maker copied a product name from the wording of the client's ",
+    "amendment text instead of the suite record's exact name, and a gate ",
+    "slip then a review point refused the whole step on one revision."
+   ],
+   "fix": [
+    "tools/lib/order-context.mjs",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept-budget.test.mjs",
+    "name": "am-16:"
+   }
+  },
+  {
+   "id": "am-13",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding, creative-director",
+   "what": [
+    "The client brief recorded the coming-soon products as a count ",
+    "(\"Six sector products (coming soon)\") without naming them, so ",
+    "the council's suite record carried a bare count and the concepts ",
+    "could not name the products. Any client could hit the same fault."
+   ],
+   "fix": [
+    "packages/contract/src/marketing-counted-group.ts",
+    "packages/contract/src/marketing-art-client-brief.ts",
+    "tools/lib/counted-group.mjs",
+    "tools/lib/intake-gate.mjs",
+    "tools/lib/visual-flow-council.mjs",
+    "tools/lib/family.mjs",
+    "org/mubinflow-family.json"
+   ],
+   "test": {
+    "file": "tools/family-suite.test.mjs",
+    "name": "am-13:"
+   }
+  },
+  {
+   "id": "am-17",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The maker was sent the review cut to 700 characters, fixed what ",
+    "it saw, and the next review asked for the rest; each review also ",
+    "overwrote the last one's file."
+   ],
+   "fix": [
+    "tools/lib/make-concept-run.mjs",
+    "tools/lib/make-concept-reviews.mjs",
+    "packages/contract/src/marketing-product-job.ts",
+    "org/step-record.json"
+   ],
+   "test": {
+    "file": "tools/make-concept-review.test.mjs",
+    "name": "am-17:"
+   }
+  },
+  {
+   "id": "am-18",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The second review read the whole document afresh and raised points ",
+    "it had not raised before, so the rounds did not converge."
+   ],
+   "fix": [
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-reviews.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept-review.test.mjs",
+    "name": "am-18:"
+   }
+  },
+  {
+   "id": "am-19",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "Faults that code can see reached the review: a bare action label, ",
+    "a header with no language switch, a page link outside the signed ",
+    "list, an action that is not the product's own."
+   ],
+   "fix": [
+    "tools/lib/concept-signed.mjs",
+    "tools/lib/make-concept.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept-review.test.mjs",
+    "name": "am-19:"
+   }
   }
  ]
 }

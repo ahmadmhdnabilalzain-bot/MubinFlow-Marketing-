@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { metaFaults, textOf } from './make-meta.mjs';
+import { countedGroupProblems } from './counted-group.mjs';
 
 /** A sentence that says files were sent: only there is a stated count
  * of screens or images the count of uploads (not "3 hero images"). */
@@ -64,4 +65,15 @@ export function producedFaults(m, order, v) {
   const files = distinctFiles(sends);
   return [...m.marketingUploadFaults(text, files, sends.length, SENT,
     files.length), ...metaFaults(text)];
+}
+
+/** The faults of a client brief's own content when it is made or
+ * revised (am-13): a counted line in the service lines or hero stock
+ * names no product, so the maker asks the client for the names. The
+ * rule is here, at the gate, and not in the contract schema, which
+ * replays briefs signed before the rule (a stored order never breaks
+ * on a rule made later). `body`: the document body. */
+export function briefFaults(artifact, body) {
+  if (artifact !== 'client-brief') return [];
+  return countedGroupProblems({ brief: body ?? {} });
 }

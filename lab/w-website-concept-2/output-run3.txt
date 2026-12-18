@@ -1,0 +1,43 @@
+# live run 3, 18 Dec (fresh copy, tree 6a1628bf6)
+
+Same method as run 2: amend (six names), next, make website-concept --council-run, no --model.
+
+## make output
+REFUSED make-out-of-step: website-concept still fails after its review revision, so nothing is filed: The creative director's review asks for changes: VERDICT: changes-asked
+
+The five are whole pages, and they differ in idea, statement (S5, S2, S4, S6,
+S3), hero and screen. No screen is used twice. Every suite block matches the
+record exactly. Only MubinFlow for Insurance Brokers carries Live, Marketing is
+Not live yet, and the six are named and marked Coming soon. The footers hold
+the maker, licence, copyright, Privacy and Terms. The palettes and logo files
+are the kept brand. Each idea survives its corrections. The faults below are
+the maker's to correct, field by field. The council need not re-sit.
+
+- **council-3, heroTreatment, productAndWork and pagePicture.prompt:**
+  - The client-home screen carries no Example data tag. Only the ledger line
+    does. Tag the screen, as the other four do (S2).
+  - Mark the ledger as a sample of the suite. Do not present it as a feature
+    of the I (every reason, in full: jobs/mubinflow-ae-site/runs/website-concept-refusal.txt)
+
+real	15m54.530s
+user	0m31.423s
+sys	0m4.789s
+
+## usage (USD)
+22:13:56 concept-bench claude-opus-5-5 0 pending
+22:14:08 concept-bench claude-opus-5-5 0.101657 ok
+22:14:09 website-concept claude-opus-5-5 0 pending
+22:18:02 website-concept claude-opus-5-5 1.490417 ok
+22:18:03 website-concept claude-opus-5-5 0 pending
+22:23:16 website-concept claude-opus-5-5 1.812783 ok
+22:23:17 website-concept claude-opus-5-5 0 pending
+22:24:04 website-concept claude-opus-5-5 0.435528 ok
+22:24:05 website-concept claude-opus-5-5 0 pending
+22:29:04 website-concept claude-opus-5-5 1.769005 ok
+22:29:04 website-concept claude-opus-5-5 0 pending
+22:29:48 website-concept claude-opus-5-5 0.428504 ok
+total 6.0379
+
+Order of calls: bench, maker, gate revision, review (asked), review revision, review (asked). Nothing filed; no show sheet.
+
+Full reasons: refusal-run3.txt; last review: review-run3.md.
