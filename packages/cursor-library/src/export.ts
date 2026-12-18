@@ -71,7 +71,8 @@ export async function marketingExportCursor(id: string, opts: {
     file = `${name}.tsx`;
     code = `// ${HEAD(id)}\n// Generated runtime below: type checking is `
       + `off for this file only.\n// @ts-nocheck\nimport { useEffect, `
-      + `useRef } from "react";\n\n${mount.replace("var mf=", "const mf=")}\n\nexport `
+      + `useRef } from "react";\n\n`
+      + `${mount.replace("var mf=", "const mf=")}\n\nexport `
       + `function ${name}({ children, style, className }: { children?: `
       + `any; style?: any; className?: string }) {\n  const ref = useRef`
       + `(null);\n  useEffect(() => {\n    const m = mf(ref.current, `
