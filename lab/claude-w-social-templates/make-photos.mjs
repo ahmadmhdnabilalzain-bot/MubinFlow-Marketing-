@@ -3,6 +3,7 @@
 // gateway in an INT job folder (cap {"capUsd": 100} as a runaway guard).
 // Usage: node --import tsx make-photos.mjs <photos-dir> <jobs-root>
 import fs from "node:fs";
+import { CLIENTS } from "./clients.mjs";
 import path from "node:path";
 import { withUsage, gatedFetch, writeCap, jobDir }
   from "../../tools/lib/usage.mjs";
@@ -20,9 +21,10 @@ const SCENES = {
   hosp: ["a brass teapot pouring a long stream of amber tea into a small "
     + "glass, steam rising, warm dark moody backdrop, backlit, magazine "
     + "campaign photograph, 85mm",
-  "overhead flat lay of a copper tray with dates, a small cup of "
-    + "cardamom coffee and a hand reaching for a date, soft natural light, "
-    + "magazine campaign photograph",
+  "a tea house table: a tall glass of hot mint tea with fresh mint "
+    + "leaves on a brass tray beside a small brass teapot, a hand "
+    + "reaching for the glass, soft natural light, magazine campaign "
+    + "photograph",
   "macro close-up of steam rising from a glass of amber tea beside "
     + "cardamom pods and a cinnamon stick, shallow depth of field, "
     + "magazine campaign photograph"],
@@ -51,16 +53,16 @@ const dir = jobDir(root, JOB);
 fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
 writeCap(dir, 100);
 
-async function make(file, prompt, ratio) {
+async function make(file, prompt, ratio, business) {
   for (let t = 1; ; t++) {
-    try { return await once(file, prompt, ratio); } catch (e) {
+    try { return await once(file, prompt, ratio, business); } catch (e) {
       if (t >= 4) throw e;
       console.log("retry", file, String(e).slice(0, 80));
     }
   }
 }
 
-async function once(file, prompt, ratio) {
+async function once(file, prompt, ratio, business) {
   if (fs.existsSync(file)) return;
   const body = { contents: [{ parts: [{ text: `${prompt}, ${STYLE}` }] }],
     generationConfig: { responseModalities: ["IMAGE"],
@@ -74,6 +76,7 @@ async function once(file, prompt, ratio) {
     x.inlineData)?.inlineData;
   if (!img?.data) throw new Error(`${file}: ${JSON.stringify(j).slice(0, 300)}`);
   fs.writeFileSync(file, Buffer.from(img.data, "base64"));
+  fs.writeFileSync(`${file}.business`, `${business}\n`);
   console.log("made", file);
 }
 fs.mkdirSync(out, { recursive: true });
@@ -81,9 +84,10 @@ const jobs = [];
 for (const [k, list] of Object.entries(SCENES)) {
   if (process.env.ONLY && process.env.ONLY !== k) continue;
   list.forEach((p, i) => {
-    jobs.push(() => make(path.join(out, `${k}-${i + 1}-45.jpg`), p, "4:5"));
+    jobs.push(() => make(path.join(out, `${k}-${i + 1}-45.jpg`), p, "4:5",
+      CLIENTS[k].brand.name));
     jobs.push(() => make(path.join(out, `${k}-${i + 1}-916.jpg`), p,
-      "9:16"));
+      "9:16", CLIENTS[k].brand.name));
   });
 }
 if (process.env.ONE) jobs.length = 1;

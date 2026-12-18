@@ -1,0 +1,14 @@
+{
+  "job": "INT-social-templates",
+  "subject": "planted",
+  "judge": "claude-opus-5-5",
+  "outcome": "fail",
+  "reason": "a picture does not show the business",
+  "fit": [
+    {
+      "file": "slide-1.jpg",
+      "fits": false,
+      "reason": "The picture is a dental clinic ad for \"Bright Smile Dental\" showing a smile in a hand mirror, with no tea, tea house or afternoon tea in sight."
+    }
+  ]
+}

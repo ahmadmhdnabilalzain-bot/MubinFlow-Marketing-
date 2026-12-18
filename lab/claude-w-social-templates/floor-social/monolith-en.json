@@ -2,7 +2,24 @@
   "job": "INT-social-templates",
   "subject": "monolith-en",
   "judge": "claude-opus-5-5",
-  "costUsd": 0.191687,
+  "fit": [
+    {
+      "file": "picture-en/monolith-prop-picture-en/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A modern single-storey villa with a lit pool and private garden at dusk shows the kind of home a buyer would expect from Mirage Villas, though the cacti and mountains look like an American desert rather than the UAE."
+    },
+    {
+      "file": "carousel-en/monolith-prop-carousel-en/social/slide-1.jpg",
+      "fits": true,
+      "reason": "It shows a finished, high-end double-height villa living room with tall windows onto a garden, which matches what a villa business sells, though the lush temperate greenery looks less like a UAE setting."
+    },
+    {
+      "file": "story-en/monolith-prop-story-en/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A hand resting on an oak handrail of a finished, sunlit villa staircase with white balusters, an interior finish detail a villa buyer would expect."
+    }
+  ],
+  "costUsd": 0.20155499999999998,
   "runs": 3,
   "ours": {
     "type": 8,
@@ -18,7 +35,7 @@
     "layout": 6,
     "imagery": 7,
     "clarity": 5,
-    "originality": 5
+    "originality": 6
   },
   "falls": [],
   "outcome": "pass",
@@ -28,13 +45,13 @@
         "type": 8,
         "colour": 7,
         "layout": 7,
-        "imagery": 7,
+        "imagery": 6,
         "clarity": 8,
         "originality": 6
       },
       "rivals": [
         {
-          "type": 6,
+          "type": 5,
           "colour": 6,
           "layout": 6,
           "imagery": 7,
@@ -51,47 +68,11 @@
         },
         {
           "type": 5,
-          "colour": 5,
-          "layout": 4,
-          "imagery": 5,
-          "clarity": 3,
-          "originality": 5
-        }
-      ]
-    },
-    {
-      "ours": {
-        "type": 8,
-        "colour": 7,
-        "layout": 6,
-        "imagery": 7,
-        "clarity": 8,
-        "originality": 6
-      },
-      "rivals": [
-        {
-          "type": 6,
           "colour": 6,
           "layout": 5,
-          "imagery": 7,
-          "clarity": 5,
-          "originality": 4
-        },
-        {
-          "type": 4,
-          "colour": 4,
-          "layout": 4,
-          "imagery": 5,
-          "clarity": 5,
-          "originality": 2
-        },
-        {
-          "type": 5,
-          "colour": 5,
-          "layout": 4,
-          "imagery": 5,
+          "imagery": 6,
           "clarity": 4,
-          "originality": 5
+          "originality": 6
         }
       ]
     },
@@ -100,7 +81,7 @@
         "type": 8,
         "colour": 7,
         "layout": 7,
-        "imagery": 8,
+        "imagery": 7,
         "clarity": 8,
         "originality": 6
       },
@@ -126,7 +107,43 @@
           "colour": 6,
           "layout": 5,
           "imagery": 6,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 8,
+        "colour": 8,
+        "layout": 7,
+        "imagery": 8,
+        "clarity": 8,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
           "clarity": 5,
+          "originality": 5
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 5,
+          "originality": 3
+        },
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 6,
+          "clarity": 4,
           "originality": 6
         }
       ]

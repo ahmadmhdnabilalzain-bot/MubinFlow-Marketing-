@@ -155,3 +155,6 @@ AssertionError: expected 45 to be less than 14
 round 4: new family mirror; its inner/post sameness was caught by pages.test (own layout), fixed
 round 4: mirror removed from HELD -> held.test failed (its median is back); restored -> passes
 round 5: leaf/post equalled arch/post in html -> pages.test own-layout failed; layouts changed, passes
+round 6 (4og): tag.test: assert call removed -> 2 tests failed, restored -> pass.
+round 6 (4og): floor-social planted run, leaf's dental post claimed for Majlis Tea House -> FAIL (picture-fit/planted-dental-on-tea-house.json).
+round 6 (4og): held.test: atelier-en verdict with its fit rows deleted -> failed, restored -> pass.
