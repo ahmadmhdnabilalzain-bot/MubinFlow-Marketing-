@@ -57,5 +57,28 @@ const ok = bad.status !== 0 && /cursors-no-row-planted/.test(bad.stdout)
 if (!ok) fail += 1;
 note(`${ok ? 'OK ' : 'BAD'} planted: a site-map URL with no row\n    broken: `
   + `exit ${bad.status}; removed: exit ${good.status}`);
+// Faults in the real part a and part b files (read through the converter).
+const other = [
+  ['a', 'a sound row of part a with neither ours nor lacks',
+    /neither ours nor gap/,
+    (r) => { const x = r.find((y) => y.family === 'sound');
+      delete x.ours; delete x.lacks; }],
+  ['b', 'a row of part b with a gap without a unit',
+    /gap needs reason and unit/, (r) => { r[2].gap.unit = ''; }],
+];
+for (const [part, name, re, mutate] of other) {
+  const f = `org/horizonx-catalogue/${part}.json`;
+  const o = fs.readFileSync(f, 'utf8');
+  const rows = JSON.parse(o);
+  mutate(rows);
+  fs.writeFileSync(f, `${JSON.stringify(rows, null, 1)}\n`);
+  const bad = run();
+  fs.writeFileSync(f, o);
+  const good = run();
+  const ok = bad.status !== 0 && re.test(bad.stdout) && good.status === 0;
+  if (!ok) fail += 1;
+  note(`${ok ? 'OK ' : 'BAD'} planted: ${name}\n    broken: exit `
+    + `${bad.status}; removed: exit ${good.status}`);
+}
 fs.writeFileSync('lab/w-hx-c/planted-faults.txt', `${log.join('\n')}\n`);
 process.exit(fail ? 1 : 0);

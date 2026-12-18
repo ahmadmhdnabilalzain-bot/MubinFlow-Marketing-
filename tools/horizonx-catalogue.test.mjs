@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { convertPart } from './lib/horizonx-convert.mjs';
 import { check, debtUrls, groupOf, PART_FILES, rowProblems, shotsList,
   sitemapUrls, urlOf } from './lib/horizonx-catalogue.mjs';
 
@@ -21,7 +22,12 @@ const parts = {};
 for (const p of PART_FILES) {
   if (fs.existsSync(path.join(DIR, `${p}.json`))) parts[p] = json(`${p}.json`);
 }
-const lists = { c: shotsList(ROOT, 'c') };
+const raw = { a: parts.a, b: parts.b };
+// Parts a and b keep their own row shapes; the test reads them through
+// the converter, which keeps every measured field.
+for (const p of ['a', 'b']) parts[p] = convertPart(ROOT, p, raw[p]);
+const lists = Object.fromEntries(['a', 'b', 'c']
+  .map((p) => [p, shotsList(ROOT, p)]));
 
 test('the catalogue holds: every URL, every row, every capture', () => {
   const bad = check({ root: ROOT, map, parts, unassigned, lists });
@@ -87,7 +93,7 @@ test('a URL with no row fails', () => {
 test('a URL in two parts fails', () => {
   const dup = structuredClone(parts.a[3]);
   const bad = run({ b: [...parts.b, dup] });
-  assert.deepEqual(bad, [`${urlOf(dup)} is in parts a and b`]);
+  assert.ok(bad.includes(`${urlOf(dup)} is in parts a and b`));
 });
 
 test('d, d2 and d3 count as one part', () => {
@@ -100,12 +106,46 @@ test('a listed URL that gained a row fails', () => {
   const row = structuredClone(parts.a[3]);
   row.url = unassigned[0];
   const bad = run({ b: [...parts.b, row] });
-  assert.deepEqual(bad, [`${unassigned[0]} has a row: drop it from `
-    + 'unassigned']);
+  assert.ok(bad.includes(`${unassigned[0]} has a row: drop it from `
+    + 'unassigned'));
 });
 
 test('a part file that is missing fails', () => {
   const { b, ...rest } = parts;
   const bad = check({ root: ROOT, map, parts: rest, unassigned, lists });
   assert.ok(bad.includes('part b file missing'));
+});
+
+test('a planted fault in a converted a row fails', () => {
+  const rows = structuredClone(raw.a);
+  const i = rows.findIndex((r) => r.family === 'sound');
+  delete rows[i].ours; delete rows[i].lacks;
+  const bad = run({ a: convertPart(ROOT, 'a', rows) });
+  assert.match(bad.join('\n'), /neither ours nor gap/);
+});
+
+test('a planted fault in a converted b row fails', () => {
+  const rows = structuredClone(raw.b);
+  rows[2].gap.unit = '';
+  const bad = run({ b: convertPart(ROOT, 'b', rows) });
+  assert.match(bad.join('\n'), /gap needs reason and unit/);
+});
+
+test('a converted row whose capture is not held fails', () => {
+  const rows = structuredClone(parts.b);
+  rows[2].capture = { files: ['lab/w-hx-b/shots/not-held/x.png'] };
+  assert.match(run({ b: rows }).join('\n'), /not in shots.sha256/);
+});
+
+test('conversion keeps every measured field', () => {
+  for (const p of ['a', 'b']) {
+    parts[p].forEach((row, i) => {
+      for (const k of Object.keys(raw[p][i])) {
+        const kept = k in row || k in row.measured
+          || ['onLoad', 'onScroll', 'onHover', 'onClick', 'onDrag',
+            'lacks', 'whatItIs', 'subtype'].includes(k);
+        assert.ok(kept, `${p}:${row.slug} lost ${k}`);
+      }
+    });
+  }
 });

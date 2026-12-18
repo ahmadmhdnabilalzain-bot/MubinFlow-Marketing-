@@ -2,6 +2,7 @@
 // by a file of ours that exists, or is a named gap with its unit.
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseList } from './references.mjs';
 
 export const FAMILIES = new Set(['template', 'section', 'component',
   'design-system', 'dashboard', 'ui-kit', '3d-site', 'texture', 'shader',
@@ -33,6 +34,8 @@ export function sitemapUrls(map) {
 export const debtUrls = (j) => j.urls.join(' ').split(' ').filter(Boolean)
   .map((p) => `${SITE}${p}`);
 
+/** Parts whose captures must be held in their own .sha256 list. */
+export const HELD_PARTS = ['a', 'b', 'c'];
 export const PART_FILES = ['a', 'b', 'c', 'd', 'd2', 'd3'];
 export const groupOf = (p) => (p.startsWith('d') ? 'd' : p);
 
@@ -45,8 +48,8 @@ export const urlOf = (r) => {
 export function shotsList(root, part) {
   const f = path.join(root, 'lab', `w-hx-${part}`, 'shots.sha256');
   if (!fs.existsSync(f)) return null;
-  return new Set(fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)
-    .map((l) => l.trim().split(/\s+/)[1]));
+  return new Set(parseList(fs.readFileSync(f, 'utf8'),
+    `lab/w-hx-${part}/shots.sha256`).map((e) => e.path));
 }
 
 /** Returns a list of problems; empty means the catalogue holds.
@@ -113,16 +116,18 @@ function captureProblems(id, part, r, lists) {
   }
   const bad = [];
   const list = lists[part];
-  if (part !== 'c') {
-    return Object.keys(c).length ? [] : [`${id}: empty capture`];
-  }
+  const files = (Array.isArray(c) || typeof c === 'string'
+    ? [['file', c]] : Object.entries(c))
+    .filter(([k]) => k !== 'note').flatMap(([k, v]) => (k === 'files'
+      ? v.map(flat) : [typeof v === 'string' || Array.isArray(v)
+        ? flat(v) : '']))
+    .filter(Boolean);
+  if (!Object.keys(c).length) return [`${id}: empty capture`];
+  if (!HELD_PARTS.includes(part)) return [];
   if (!list) return [`${id}: no lab/w-hx-${part}/shots.sha256 list`];
-  const files = (Array.isArray(c) ? c.map((v) => ['file', v])
-    : typeof c === 'string' ? [['file', c]] : Object.entries(c))
-    .filter(([k]) => k !== 'note');
-  for (const f of files.map(([, v]) => flat(v))) {
+  if (!files.length) bad.push(`${id}: no held file in capture`);
+  for (const f of files) {
     if (!list.has(f)) bad.push(`${id}: ${f} not in shots.sha256`);
   }
-  if (!files.length) bad.push(`${id}: empty capture`);
   return bad;
 }

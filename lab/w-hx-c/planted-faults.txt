@@ -14,3 +14,7 @@ OK  planted: a claim without quoted words
     broken: exit 1, message matched; removed: exit 0
 OK  planted: a site-map URL with no row
     broken: exit 1; removed: exit 0
+OK  planted: a sound row of part a with neither ours nor lacks
+    broken: exit 1; removed: exit 0
+OK  planted: a row of part b with a gap without a unit
+    broken: exit 1; removed: exit 0
