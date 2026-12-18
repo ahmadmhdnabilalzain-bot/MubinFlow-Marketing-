@@ -715,5 +715,13 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: restates 4nd for judging; enforced under 4nd (4of)"
+  },
+  {
+    "id": "4og",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ]
   }
 ]
