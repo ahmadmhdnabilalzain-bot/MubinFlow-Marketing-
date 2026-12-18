@@ -1,52 +1,52 @@
 fault: 7-moved-file-fails in tools/lib/no-gemini-arabic.mjs
 command: node --test tools/no-gemini-arabic.test.mjs
 planted run exit 1 (must be non-zero)
-fuses before any request leaves (planted)
+refuses before any request leaves (planted)
 ok 11 - geminiFetch refuses before any request leaves (planted)
   ---
-  duration_ms: 0.268823
+  duration_ms: 0.24906
   type: 'test'
   ...
 # Subtest: no pack or agent says Gemini reads Arabic
 ok 12 - no pack or agent says Gemini reads Arabic
   ---
-  duration_ms: 96.727331
+  duration_ms: 87.276745
   type: 'test'
   ...
 # Subtest: a pack line that gives Arabic to Gemini fails (planted)
 ok 13 - a pack line that gives Arabic to Gemini fails (planted)
   ---
-  duration_ms: 0.483119
+  duration_ms: 0.430032
   type: 'test'
   ...
 # Subtest: every Google call site is a picture, film or speech route
 ok 14 - every Google call site is a picture, film or speech route
   ---
-  duration_ms: 48.624421
+  duration_ms: 40.42153
   type: 'test'
   ...
 # Subtest: a new Gemini call site fails until it is listed (planted)
 ok 15 - a new Gemini call site fails until it is listed (planted)
   ---
-  duration_ms: 0.618502
+  duration_ms: 0.689845
   type: 'test'
   ...
 # Subtest: no seat runs Gemini, whoever asks (4na, 4nb)
 ok 16 - no seat runs Gemini, whoever asks (4na, 4nb)
   ---
-  duration_ms: 0.416633
+  duration_ms: 0.383914
   type: 'test'
   ...
 # Subtest: no pack tells a role to call Gemini for text (4na)
 ok 17 - no pack tells a role to call Gemini for text (4na)
   ---
-  duration_ms: 140.806601
+  duration_ms: 120.160333
   type: 'test'
   ...
 # Subtest: a pack line that tells a role to call Gemini fails (planted)
 ok 18 - a pack line that tells a role to call Gemini fails (planted)
   ---
-  duration_ms: 0.234191
+  duration_ms: 0.191694
   type: 'test'
   ...
 1..18
@@ -57,14 +57,14 @@ ok 18 - a pack line that tells a role to call Gemini fails (planted)
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 609.192162
+# duration_ms 552.923485
 
 --- restored run exit 0 (must be 0)
 
 # Subtest: a pack line that tells a role to call Gemini fails (planted)
 ok 18 - a pack line that tells a role to call Gemini fails (planted)
   ---
-  duration_ms: 0.208354
+  duration_ms: 0.218671
   type: 'test'
   ...
 1..18
@@ -75,5 +75,5 @@ ok 18 - a pack line that tells a role to call Gemini fails (planted)
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 635.692321
+# duration_ms 563.677334
 

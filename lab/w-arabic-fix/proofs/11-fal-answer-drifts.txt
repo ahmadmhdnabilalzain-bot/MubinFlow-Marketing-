@@ -1,18 +1,9 @@
 fault: 11-fal-answer-drifts in tools/fixtures/fal-scribe-v2-example.json
 command: node --test tools/fal-scribe.test.mjs
 planted run exit 1 (must be non-zero)
-low-Marketing-/tools/fal-scribe.test.mjs:65:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
-  ...
-# Subtest: one submit, a poll to COMPLETED, one read
-not ok 6 - one submit, a poll to COMPLETED, one read
+k 6 - one submit, a poll to COMPLETED, one read
   ---
-  duration_ms: 15.409339
+  duration_ms: 13.553203
   type: 'test'
   location: '/home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:87:1'
   failureType: 'testCodeFailure'
@@ -28,35 +19,45 @@ not ok 6 - one submit, a poll to COMPLETED, one read
 # Subtest: a refusal or a timeout is an error, never a quiet null
 ok 7 - a refusal or a timeout is an error, never a quiet null
   ---
-  duration_ms: 1.63535
+  duration_ms: 1.491432
   type: 'test'
   ...
-1..7
-# tests 7
+# Subtest: the recorded Arabic answer passes and reads as Arabic
+ok 8 - the recorded Arabic answer passes and reads as Arabic
+  ---
+  duration_ms: 0.438337
+  type: 'test'
+  ...
+# Subtest: voiceOf: no sound gives null and sends nothing; a film with sound goes to fal, metered, and Arabic words are kept
+ok 9 - voiceOf: no sound gives null and sends nothing; a film with sound goes to fal, metered, and Arabic words are kept
+  ---
+  duration_ms: 179.528236
+  type: 'test'
+  ...
+1..9
+# tests 9
 # suites 0
-# pass 4
+# pass 6
 # fail 3
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 76.380849
+# duration_ms 245.038074
 
 --- restored run exit 0 (must be 0)
-ype: 'test'
-  ...
-# Subtest: a refusal or a timeout is an error, never a quiet null
-ok 7 - a refusal or a timeout is an error, never a quiet null
+Arabic words are kept
+ok 9 - voiceOf: no sound gives null and sends nothing; a film with sound goes to fal, metered, and Arabic words are kept
   ---
-  duration_ms: 2.252846
+  duration_ms: 186.039906
   type: 'test'
   ...
-1..7
-# tests 7
+1..9
+# tests 9
 # suites 0
-# pass 7
+# pass 9
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 86.242634
+# duration_ms 252.363851
 

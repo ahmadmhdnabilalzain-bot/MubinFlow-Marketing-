@@ -6,12 +6,12 @@ planted run exit 1 (must be non-zero)
 
  ❯ tests/no-arabic-gemini.test.ts (8 tests | 1 failed) 13ms
    ❯ the Gemini door (twin of tools/lib/gemini-door.mjs) (5)
-     × a refusal in createInteraction is thrown, not a charge 6ms
+     × a refusal in createInteraction is thrown, not a charge 5ms
 
  Test Files  1 failed (1)
       Tests  1 failed | 7 passed (8)
-   Start at  05:15:25
-   Duration  180ms (transform 44%, import 30%, tests 21%, worker 5%)
+   Start at  05:45:06
+   Duration  411ms (transform 75%, import 20%, tests 4%, worker 1%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
@@ -31,13 +31,13 @@ AssertionError: promise resolved "{ ok: false, …(3) }" instead of rejecting
 +   "ok": false,
   }
 
- ❯ tests/no-arabic-gemini.test.ts:91:54
-     89|   it("a refusal in createInteraction is thrown, not a charge", async (…
-     90|     const c: any = { http: bad, key: "k", relay: "https://r" };
-     91|     await expect(createInteraction(c, { input: AR }))
+ ❯ tests/no-arabic-gemini.test.ts:90:54
+     88|   it("a refusal in createInteraction is thrown, not a charge", async (…
+     89|     const c: any = { http: bad, key: "k", relay: "https://r" };
+     90|     await expect(createInteraction(c, { input: AR }))
        |                                                      ^
-     92|       .rejects.toThrow(/gemini door/);
-     93|   });
+     91|       .rejects.toThrow(/gemini door/);
+     92|   });
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
@@ -49,7 +49,7 @@ AssertionError: promise resolved "{ ok: false, …(3) }" instead of rejecting
 
  Test Files  1 passed (1)
       Tests  8 passed (8)
-   Start at  05:15:25
-   Duration  159ms (transform 45%, import 32%, tests 18%, worker 6%)
+   Start at  05:45:07
+   Duration  172ms (import 53%, transform 36%, tests 8%, worker 3%)
 
 

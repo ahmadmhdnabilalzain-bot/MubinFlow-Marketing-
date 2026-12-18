@@ -4,27 +4,27 @@ planted run exit 1 (must be non-zero)
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
 
- ❯ tests/no-arabic-gemini.test.ts (8 tests | 1 failed) 13ms
+ ❯ tests/no-arabic-gemini.test.ts (8 tests | 1 failed) 11ms
    ❯ the Gemini door (twin of tools/lib/gemini-door.mjs) (5)
-     × throws on Arabic letters, before any call 5ms
+     × throws on Arabic letters, before any call 4ms
 
  Test Files  1 failed (1)
       Tests  1 failed | 7 passed (8)
-   Start at  05:15:26
-   Duration  176ms (transform 40%, import 34%, tests 21%, worker 5%)
+   Start at  05:45:07
+   Duration  181ms (import 55%, transform 29%, tests 12%, worker 3%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/no-arabic-gemini.test.ts > the Gemini door (twin of tools/lib/gemini-door.mjs) > throws on Arabic letters, before any call
 TypeError: .toMatch() expects to receive a string, but got object
- ❯ tests/no-arabic-gemini.test.ts:67:31
-     65|     await expect(geminiHttp(c, r)).rejects.toThrow(/Arabic script/);
-     66|     const text = { ...r, body: `plain text ${AR}` };
-     67|     expect(doorRefusal(text)).toMatch(/Arabic script/);
+ ❯ tests/no-arabic-gemini.test.ts:66:31
+     64|     await expect(geminiHttp(c, r)).rejects.toThrow(/Arabic script/);
+     65|     const text = { ...r, body: `plain text ${AR}` };
+     66|     expect(doorRefusal(text)).toMatch(/Arabic script/);
        |                               ^
-     68|   });
-     69|   it("throws on an Arabic language code", () => {
+     67|   });
+     68|   it("throws on an Arabic language code", () => {
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
@@ -36,7 +36,7 @@ TypeError: .toMatch() expects to receive a string, but got object
 
  Test Files  1 passed (1)
       Tests  8 passed (8)
-   Start at  05:15:27
-   Duration  169ms (transform 41%, import 36%, tests 17%, worker 6%)
+   Start at  05:45:08
+   Duration  165ms (import 56%, transform 34%, tests 8%, worker 3%)
 
 
