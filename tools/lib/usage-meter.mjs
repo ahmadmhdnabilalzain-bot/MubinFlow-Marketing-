@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
@@ -18,9 +19,7 @@ const PRICES = JSON.parse(fs.readFileSync(
 
 /** The paid hosts, by provider. Anything else is not metered. */
 export const PAID_HOSTS = {
-  "generativelanguage.googleapis.com": "google",
-  "mf-gemini-relay.mubinflow.workers.dev": "google",
-  "mf-google-relay.mubinflow.workers.dev": "google",
+  ...Object.fromEntries(GOOGLE_HOSTS.map((h) => [h, "google"])),
   "api.elevenlabs.io": "elevenlabs",
   "queue.fal.run": "fal", "queue.falrun.com": "fal", "fal.run": "fal",
   "api.higgsfield.ai": "higgsfield",
@@ -211,11 +210,28 @@ function perUnitEstimate(r, row, dflt) {
   basis: p.floor ? "floor" : "estimate" };
 }
 
+/** Scribe v2 on fal (tools/lib/fal-scribe.mjs): priced by the second of
+ * audio; the sound goes in as a data URI of a 32 kbps mp3 (4000 bytes a
+ * second), so its length gives the seconds. Keyterms add 30%. */
+function falScribeEstimate(r, row) {
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const uri = String(r.json?.audio_url ?? "");
+  const secs = uri.startsWith("data:")
+    ? Math.ceil(uri.length * 0.75 / 4000) : 300;
+  const more = r.json?.keyterms?.length ? 1.3 : 1;
+  return { micros: p.micros * secs * more, units: { seconds: secs },
+    rows: [row], basis: "estimate" };
+}
+
 /** A fal call: the endpoint names the model; film is by the second
  * (Happy Wan at the body's tier, 1080p if none), a picture by its 1K
  * image tokens and the number asked. */
 function falEstimate(r, model) {
   const j = r.json ?? {};
+  if (/speech-to-text/.test(model)) {
+    return falScribeEstimate(r, `fal/${model}`);
+  }
   if (/^meta\/muse-video-2\//.test(model)) {
     return perUnitEstimate(r, "fal/muse-video-2:second", 5);
   }

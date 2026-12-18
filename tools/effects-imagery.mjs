@@ -10,13 +10,13 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { GEMINI_V1BETA, geminiFetch } from './lib/gemini-door.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 export const ART = path.join(root, 'packages/site-shaders/demo');
 export const CAP_USD = 5;
-const RELAY = 'https://mf-gemini-relay.mubinflow.workers.dev/'
-  + 'generativelanguage.googleapis.com/v1beta/interactions';
+const RELAY = `${GEMINI_V1BETA}/interactions`;
 const TAIL = ' Editorial still life or finished 3D render, portrait 2:3, '
   + 'razor-sharp, soft studio light, no text, no letters, no logos, no '
   + 'people, no watermark, no screenshots or interfaces.';
@@ -90,7 +90,7 @@ async function picture(label, prompt, ratio, d) {
   const body = d.nb3Body({ prompt, refs: [], ratio, tier: '1K',
     thinking: 'minimal' });
   const r = await d.withUsage({ job: 'INT-effects-imagery',
-    step: 'imagery', role: 'media-generation' }, () => d.gatedFetch(RELAY,
+    step: 'imagery', role: 'media-generation' }, () => geminiFetch(RELAY,
     { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body) }));
   if (!r.ok) throw new Error(`${label}: ${r.status} `
@@ -135,8 +135,7 @@ export async function main(argv) {
     '../packages/media-gen/src/google-current-image.ts');
   const { nb3Images } = await import(
     '../packages/media-gen/src/google-current-out.ts');
-  const d = { nb3Body, nb3Images, withUsage: usage.withUsage,
-    gatedFetch: usage.gatedFetch };
+  const d = { nb3Body, nb3Images, withUsage: usage.withUsage };
   if (a.env) {
     await makeEnv(a.env, d);
     console.log(`env ${a.env} written`);

@@ -1,0 +1,114 @@
+{
+ "endpoint": "fal-ai/elevenlabs/speech-to-text/scribe-v2",
+ "source": "https://fal.ai/api/openapi/queue/openapi.json",
+ "readAt": "2026-12-18",
+ "price": "USD 0.008 a minute of audio; keyterms add 30%",
+ "input": {
+  "type": "object",
+  "properties": {
+   "keyterms": {
+    "type": "array",
+    "default": [],
+    "items": {
+     "type": "string"
+    },
+    "maxItems": 100
+   },
+   "language_code": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "tag_audio_events": {
+    "type": "boolean",
+    "default": true
+   },
+   "audio_url": {
+    "type": "string"
+   },
+   "diarize": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [
+   "audio_url"
+  ]
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "words": {
+    "type": "array",
+    "items": {
+     "$ref": "#/components/schemas/TranscriptionWord"
+    }
+   },
+   "language_code": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   },
+   "language_probability": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "text",
+   "language_code",
+   "language_probability",
+   "words"
+  ]
+ },
+ "word": {
+  "type": "object",
+  "properties": {
+   "type": {
+    "type": "string"
+   },
+   "start": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "end": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "text": {
+    "type": "string"
+   },
+   "speaker_id": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   }
+  },
+  "required": [
+   "text",
+   "type"
+  ]
+ }
+}
