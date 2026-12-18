@@ -857,15 +857,25 @@
   {
     "id": "4ou",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "partial",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4ou a missing section is refused, whichever it is",
+      "test: 4ou none needs code to confirm it",
+      "test: 4na the Arabic captions are time and region, never letters"
+    ],
     "why": "owner: a full breakdown of every video (4ou)"
   },
   {
     "id": "4ov",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/video-floor.test.mjs",
+      "test: 4ov, 4ow with no note a film is not seen and blocks a pass",
+      "test: 4ov, 4ow a note below the floor is not evidence",
+      "apps/web/tests/visual-evidence.test.ts"
+    ],
     "why": "owner: the Astra film is a video quality reference (4ov)"
   },
   {
@@ -878,8 +888,12 @@
   {
     "id": "4ox",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "partial",
+    "evidence": [
+      "tools/video-paths.test.mjs",
+      "tools/motion-notes.test.mjs",
+      "packages/viewer-av/tests/notes.test.ts"
+    ],
     "why": "owner: no video frames sent to Claude (4ox)"
   },
   {

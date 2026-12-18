@@ -9,7 +9,6 @@
 //     [--seed n]
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
@@ -19,8 +18,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const DIR = path.join(ROOT, 'lab', 'w-gap-props');
 const JOB = 'INT-scenes-judge';
-const TIMES = [2.0, 2.6, 3.2, 3.8];
 const CAP_USD = 1000;
+const TIMES = [2.0, 2.6, 3.2, 3.8];
 
 /** The clip of a scene: the newest card, else the hero preview. */
 export function cardClip(slug, lists) {
@@ -32,19 +31,10 @@ export function cardClip(slug, lists) {
   return pick[pick.length - 1];
 }
 
-/** Four frames of the rival's clip over the same two seconds. */
-function rivalFrames(slug, clip, out) {
-  fs.mkdirSync(out, { recursive: true });
-  const src = path.join(out, `${slug}-rival.mp4`);
-  fs.writeFileSync(src, Buffer.from(readHeld(ROOT, clip)));
-  return TIMES.map((t, i) => {
-    const f = path.join(out, `${slug}-rival-${i + 1}.jpg`);
-    const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(t),
-      '-i', src, '-frames:v', '1', '-vf', 'scale=1280:720', f]);
-    if (r.status !== 0) throw new Error(String(r.stderr));
-    return { name: `rival-${i + 1}.jpg`, bytes: new Uint8Array(
-      fs.readFileSync(f)) };
-  });
+/** The rival's clip itself: the judge is given its note (LEDGER 4ox). */
+function rivalClip(slug, clip) {
+  return [{ name: `${slug}-rival.mp4`, bytes: new Uint8Array(
+    readHeld(ROOT, clip)) }];
 }
 
 export function parseArgs(argv) {
@@ -95,7 +85,7 @@ export async function main(argv) {
       piece: 'card', url: `https://horizonx.so/explore/${a.id}` },
     ours: mine[a.id].map((f, i) => ({ name: `ours-${i + 1}.jpg`,
       bytes: new Uint8Array(fs.readFileSync(f)) })),
-    theirs: rivalFrames(a.id, cardClip(a.id, held), out) });
+    theirs: rivalClip(a.id, cardClip(a.id, held)) });
   fs.writeFileSync(path.join(dir, `${a.id}--r${a.round}.json`),
     `${JSON.stringify(v, null, 1)}\n`);
   console.log(`${a.id} r${a.round}: ${v.outcome}; ours ${v.oursOverall}; `

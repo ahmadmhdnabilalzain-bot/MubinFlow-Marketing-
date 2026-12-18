@@ -14,7 +14,7 @@ const rec = () => ({
   lessons: [{ at: "00:00", text: "Open on the pour." }],
 });
 
-describe("describing a film by its frames (4na)", () => {
+describe("describing a film by its note (4na, 4ox)", () => {
   it("returns the record, each item with its time", async () => {
     const ask = scripted(answer(JSON.stringify(rec())));
     const r = await describeFilm(clipFile(), { ask });
@@ -22,7 +22,7 @@ describe("describing a film by its frames (4na)", () => {
     expect(r.record.hook).toMatchObject({ from: 0, to: 2000 });
     expect(r.record.cuts.times).toEqual([1000]);
     expect(r.price.costMicros).toBeGreaterThan(0);
-    expect(ask.seen[0]!.parts.some((p) => p.type === "image")).toBe(true);
+    expect(ask.seen[0]!.parts.some((p) => p.type === "image")).toBe(false);
   });
   it("asks for nothing about how many saw it, and refuses it unasked",
     async () => {

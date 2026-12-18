@@ -5,10 +5,14 @@
 // call goes through the usage gateway (job INT-motion-notes, role
 // motion-notes); a note below the floor of 4os is asked for again, up
 // to three more times, then reported, never used.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { geminiRefusal } from './gemini-role.mjs';
 import { gatedFetch, withUsage } from './usage.mjs';
 import { measureVideo } from './motion-measure.mjs';
+import { cutPart, mergeAnswers, planSegments } from './motion-segments.mjs';
 import {
   hashOf, noteProblems, SECTIONS, wordFloor, wordsOf, writeNote,
 } from './motion-notes.mjs';
@@ -23,31 +27,58 @@ const RELAY = 'https://mf-gemini-relay.mubinflow.workers.dev/'
 const MIME = { '.mp4': 'video/mp4', '.webm': 'video/webm',
   '.mov': 'video/quicktime' };
 
-/** What Gemini is asked, with the floor of this video spelled out. */
-export function promptFor(durationS, problems = []) {
-  const floor = wordFloor(durationS);
+const COVER = {
+  hook: 'the first 3 seconds and why they stop the scroll or not',
+  shots: 'each shot: start, end, framing, camera move, subject, action',
+  captions: 'words on screen with timing, position, size, style, entry '
+    + 'and exit',
+  transitions: 'each: type, time, duration',
+  effects: 'effects and VFX',
+  sfx: 'each sound effect, timed, on a cut or an action',
+  music: 'style, tempo, energy curve, cuts on the beat or not',
+  voiceover: 'words, timing, tone, pace',
+  colour: 'colour and grade', typography: 'type faces, weights, sizes',
+  pacing: 'cuts per second, where it speeds up or slows down',
+  branding: 'logo, product, name, and when each shows',
+  cta: 'the call to action: words and timing',
+  endingLoop: 'how it ends, and whether it loops',
+};
+
+/** What Gemini is asked: the full breakdown (4ou), the floor of this
+ * video spelled out, and the facts code has already measured. */
+export function promptFor(m, problems = [], part = null) {
+  const floor = wordFloor(m.durationS);
   const redo = problems.length === 0 ? '' : '\n\nYour last answer was '
     + `refused: ${problems.join('; ')}. Write it again, fuller.`;
-  return 'You watch a video for a motion designer who cannot watch it. '
-    + 'Describe what happens, in English only, in great detail. Judge '
-    + 'nothing and give no score or opinion of quality.\n'
-    + `The video lasts ${durationS} s. Write at least ${floor} words in `
-    + `all (aim for ${Math.ceil(floor * 1.3)}, so a short count still `
-    + 'clears it). Cover every moment: no stretch of more '
-    + 'than 2 seconds may be left out of the timeline. Name each thing '
-    + 'that moves, where it starts and ends, its direction, its speed, '
-    + 'how it eases (starts and stops softly or abruptly), and whether it '
-    + 'moves smoothly. Text on screen: say what it does and where; if it '
-    + 'is Arabic, write "Arabic text" and never copy its letters.\n'
+  const sound = m.hasAudio ? 'It has a sound track.'
+    : 'It has no sound track: sfx, music and voiceover are "none".';
+  return 'You watch a video for a motion designer who cannot watch or '
+    + 'hear it. Write a full breakdown, in English only, in great '
+    + 'detail. Judge nothing and give no score or opinion of quality.\n'
+    + (part ? `This clip is part ${part.n} of ${part.of} of a longer `
+      + 'video; its times start at 0.\n' : '')
+    + `The video lasts ${m.durationS} s, ${m.aspectRatio}. ${sound} Code `
+    + `found ${m.cutCount} cuts at [${m.cutTimes.join(', ')}] s.\n`
+    + `Write at least ${floor} words in all (aim for `
+    + `${Math.ceil(floor * 1.3)}, so a short count still clears it). `
+    + 'Cover every moment: no stretch of more than 2 seconds may be '
+    + 'left out of the timeline. Name each thing that moves, where it '
+    + 'starts and ends, its direction, speed, easing (soft or abrupt '
+    + 'start and stop) and whether it moves smoothly.\n'
     + 'Answer with JSON only: {"timeline":[{"start":seconds,"end":'
     + 'seconds,"what":"...","direction":"...","speed":"...","easing":'
     + '"...","smooth":true|false}],"sections":{'
-    + `${SECTIONS.map((k) => `"${k}":"..."`).join(',')}}}. The sections: `
-    + 'smoothness (judder, steps, pops), camera (moves, zoom, parallax), '
-    + 'transitions (cuts, fades, wipes), text (motion and timing of '
-    + 'type), loops (does it repeat, is the join seamless), rhythm '
-    + '(pace, beats, pauses). Every section is filled; if one does not '
-    + `apply, say so and why.${redo}`;
+    + `${SECTIONS.map((k) => `"${k}":"..."`).join(',')}},`
+    + '"arabicCaptions":[{"at":seconds,"box":{"x":0-1,"y":0-1,"w":0-1,'
+    + '"h":0-1}}]}.\nThe sections: '
+    + `${SECTIONS.map((k) => `${k} (${COVER[k]})`).join('; ')}. Every `
+    + 'section is filled; never write only "none": say what you see or '
+    + 'hear, or that nothing of the kind appears and what is there '
+    + 'instead. Arabic: never write Arabic letters or words anywhere; '
+    + 'for each Arabic caption give its time and its region in '
+    + 'arabicCaptions (a fraction of the picture, from the top left) '
+    + 'and in the text say "Arabic caption" with its timing and '
+    + `placement only.${redo}`;
 }
 
 function bodyOf(bytes, mime, prompt) {
@@ -67,6 +98,24 @@ export function parseAnswer(text) {
     throw new Error('the answer has no timeline and sections');
   }
   return j;
+}
+
+const INLINE_LIMIT = 12 * 1024 * 1024;
+
+/** The bytes Gemini is sent: the file, or for a large one a smaller
+ * copy (720 p, same length, rate and sound) that fits the request. The
+ * note is still kept under the original's hash and figures. */
+export function bytesForGemini(file) {
+  const size = fs.statSync(file).size;
+  if (size <= INLINE_LIMIT) return new Uint8Array(fs.readFileSync(file));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'motion-copy-'));
+  const out = path.join(dir, 'copy.mp4');
+  try {
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', file, '-vf',
+      'scale=-2:min(720\\,ih)', '-c:v', 'libx264', '-crf', '30',
+      '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '64k', out]);
+    return new Uint8Array(fs.readFileSync(out));
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
 /** One call: the answer's parts and the model that served it. */
@@ -98,26 +147,30 @@ export function assemble({ answer, measured, sha256, model, date }) {
     start: e.start, end: e.end, what: e.what, direction: e.direction,
     speed: e.speed, easing: e.easing, smooth: e.smooth })),
   sections: Object.fromEntries(SECTIONS.map((k) => [k,
-    answer.sections[k]])), model, date };
+    answer.sections[k]])), arabicCaptions: answer.arabicCaptions ?? [],
+  model, date };
   return { ...note, words: wordsOf(note) };
 }
 
-/** Describes a video file and stores the note; asks again while the
- * note is below the floor. Returns { note, asks, problems } where note
- * is null when every ask fell short (nothing is stored then). */
-export async function describeVideo(file, { usage, date, root, askFn }) {
-  const bytes = new Uint8Array(fs.readFileSync(file));
-  const measured = measureVideo(file);
-  const mime = MIME[file.slice(file.lastIndexOf('.')).toLowerCase()];
-  if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
-  const sha256 = hashOf(bytes);
-  const asked = askFn ?? ask;
+const MIME_OF = (file) => MIME[file.slice(file.lastIndexOf('.'))
+  .toLowerCase()];
+
+/** The measured facts of one part of the video, in its own time. */
+const partFacts = (m, seg) => ({ ...m, durationS: Math.round(seg.length
+  * 100) / 100, cutTimes: m.cutTimes.filter((t) => t >= seg.start
+  && t < seg.start + seg.length).map((t) => Math.round((t - seg.start)
+  * 100) / 100), cutCount: m.cutTimes.filter((t) => t >= seg.start
+  && t < seg.start + seg.length).length });
+
+/** One part: asked again while it falls short of its own floor. */
+async function describePart({ sent, mime, facts, usage, asked, part }) {
   let problems = [];
   const refused = [];
   for (let n = 1; n <= REDOS + 1; n++) {
-    const prompt = promptFor(measured.durationS, problems);
     let r;
-    try { r = await asked(bytes, mime, prompt, usage); } catch (e) {
+    try {
+      r = await asked(sent, mime, promptFor(facts, problems, part), usage);
+    } catch (e) {
       if (!(e instanceof SyntaxError) && !/no timeline/.test(e.message)) {
         throw e;
       }
@@ -125,14 +178,42 @@ export async function describeVideo(file, { usage, date, root, askFn }) {
       refused.push(problems);
       continue;
     }
-    const note = assemble({ answer: r.answer, measured, sha256,
-      model: r.model, date });
-    problems = noteProblems(note);
-    if (problems.length === 0) {
-      writeNote(note, root);
-      return { note, asks: n, problems: [], refused };
-    }
+    problems = noteProblems(assemble({ answer: r.answer, measured: facts,
+      sha256: '', model: r.model, date: '' }));
+    if (problems.length === 0) return { r, asks: n, refused };
     refused.push(problems);
   }
-  return { note: null, asks: REDOS + 1, problems, refused };
+  return { r: null, asks: REDOS + 1, refused, problems };
+}
+
+/** Describes a video file and stores the note. A long one is described
+ * in parts (motion-segments.mjs). Returns { note, asks, problems,
+ * refused } where note is null when a part fell short after its asks
+ * (nothing is stored then). */
+export async function describeVideo(file, { usage, date, root, askFn }) {
+  const measured = measureVideo(file);
+  const mime = MIME_OF(file);
+  if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
+  const sha256 = hashOf(new Uint8Array(fs.readFileSync(file)));
+  const segs = planSegments(measured.durationS);
+  const done = [];
+  let asks = 0;
+  const refused = [];
+  for (const [i, seg] of segs.entries()) {
+    const out = await describePart({ usage, mime, asked: askFn ?? ask,
+      sent: segs.length === 1 ? bytesForGemini(file) : cutPart(file, seg),
+      facts: partFacts(measured, seg),
+      part: segs.length === 1 ? null : { n: i + 1, of: segs.length } });
+    asks += out.asks;
+    refused.push(...out.refused);
+    if (!out.r) return { note: null, asks, problems: out.problems,
+      refused };
+    done.push({ seg, answer: out.r.answer, model: out.r.model });
+  }
+  const note = assemble({ answer: mergeAnswers(done), measured, sha256,
+    model: done[0].model, date });
+  const problems = noteProblems(note);
+  if (problems.length > 0) return { note: null, asks, problems, refused };
+  writeNote(note, root);
+  return { note, asks, problems: [], refused };
 }

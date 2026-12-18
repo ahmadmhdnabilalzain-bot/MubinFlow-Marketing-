@@ -49,12 +49,12 @@ describe("the detail schema", () => {
 });
 
 describe("asking for the detail of a local file", () => {
-  it("sends frames and the schema, and reads the reply", async () => {
+  it("sends the note and the schema, and reads the reply", async () => {
     const ask = scripted(answer(JSON.stringify(RECORDED)));
     const r = await askDetail(clipFile(), { ask });
     expect(r.ok && r.detail).toEqual(RECORDED);
     const q = ask.seen[0]!;
-    expect(q.parts.some((p) => p.type === "image")).toBe(true);
+    expect(q.parts.some((p) => p.type === "image")).toBe(false);
     expect(q.prompt).toContain(JSON.stringify(DETAIL_SCHEMA));
     expect(q.model).toBe("claude-opus-5-5");
   });

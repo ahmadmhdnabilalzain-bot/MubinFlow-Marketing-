@@ -6,29 +6,29 @@
     "fpsAverage": 25,
     "width": 960,
     "height": 416,
+    "aspectRatio": "30:13",
     "frames": 300,
     "duplicateFrames": 249,
-    "droppedFrames": 0
+    "droppedFrames": 0,
+    "cutCount": 0,
+    "cutTimes": [],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
   },
   "timeline": [
     {
       "start": 0,
       "end": 2,
       "what": [
-        "Static display of the English hero section on a light cream",
-        "dotted background. Top tag: 'Marketing for Dubai and Abu Dhabi'.",
-        "Main headline: 'Customers who find you, then come back'.",
-        "Subheading: 'One team for your website, search, social and ads,",
-        "in Arabic and English.'. Two CTA buttons below: 'Book a call'",
-        "(dark background) and 'See our work' (light bordered",
-        "background). Footnote: 'Replies within one working day.' with a",
-        "yellow indicator dot."
+        "English landing hero interface displayed against an off-white",
+        "background with subtle yellow upper gradient glow"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "stationary"
+        "none"
       ],
       "easing": [
         "none"
@@ -39,18 +39,17 @@
       "start": 2,
       "end": 2.6,
       "what": [
-        "The background transitions smoothly from light cream with subtle",
-        "gold grid dots to dark charcoal black with golden ambient",
-        "highlights at the top."
+        "Background fades from light off-white to a dark slate-gray while",
+        "text shifts to white"
       ],
       "direction": [
-        "none (color fade)"
+        "color shift in place"
       ],
       "speed": [
         "moderate"
       ],
       "easing": [
-        "ease-in-out"
+        "soft start and stop"
       ],
       "smooth": true
     },
@@ -58,14 +57,14 @@
       "start": 2.6,
       "end": 4.5,
       "what": [
-        "The dark theme hero section remains completely static in English",
-        "text with inverted white and light button colors."
+        "English hero layout displayed on dark theme background with",
+        "reversed button fills"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "stationary"
+        "none"
       ],
       "easing": [
         "none"
@@ -76,19 +75,17 @@
       "start": 4.5,
       "end": 5,
       "what": [
-        "A simultaneous crossfade and background color shift occurs. The",
-        "dark background transitions back to light cream, while the",
-        "English text crossfades into Arabic text, and the dual CTA",
-        "buttons invert positions/language to match right-to-left layout."
+        "Cross-fade transition from English text on dark theme to Arabic",
+        "layout on light theme"
       ],
       "direction": [
-        "none (crossfade transition)"
+        "dissolve in place"
       ],
       "speed": [
         "moderate"
       ],
       "easing": [
-        "ease-in-out"
+        "soft start and stop"
       ],
       "smooth": true
     },
@@ -96,15 +93,14 @@
       "start": 5,
       "end": 7,
       "what": [
-        "Static hold of the light theme hero layout displayed in Arabic",
-        "script, including top tag, multi-line header, descriptive body",
-        "text, two call-to-action buttons, and response time footer note."
+        "Arabic landing page hero shown on light theme background with",
+        "RTL orientation"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "stationary"
+        "none"
       ],
       "easing": [
         "none"
@@ -115,18 +111,17 @@
       "start": 7,
       "end": 7.6,
       "what": [
-        "Background color shifts from off-white cream to dark charcoal",
-        "gray/black, keeping the Arabic text in place while font colors",
-        "invert to white."
+        "Background fades from off-white to dark slate while Arabic text",
+        "transitions to white"
       ],
       "direction": [
-        "none (color fade)"
+        "color shift in place"
       ],
       "speed": [
         "moderate"
       ],
       "easing": [
-        "ease-in-out"
+        "soft start and stop"
       ],
       "smooth": true
     },
@@ -134,13 +129,14 @@
       "start": 7.6,
       "end": 9.5,
       "what": [
-        "Static hold of the dark theme Arabic interface."
+        "Arabic hero interface displayed in dark mode with dark",
+        "background and reversed pill buttons"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "stationary"
+        "none"
       ],
       "easing": [
         "none"
@@ -151,18 +147,17 @@
       "start": 9.5,
       "end": 10,
       "what": [
-        "Crossfade transition: background fades from dark charcoal back",
-        "to light cream, while the Arabic text fades out and the English",
-        "hero text and button arrangement fades in."
+        "Cross-fade dissolve from Arabic dark mode back to original",
+        "English light mode layout"
       ],
       "direction": [
-        "none (crossfade)"
+        "dissolve in place"
       ],
       "speed": [
         "moderate"
       ],
       "easing": [
-        "ease-in-out"
+        "soft start and stop"
       ],
       "smooth": true
     },
@@ -170,14 +165,14 @@
       "start": 10,
       "end": 12,
       "what": [
-        "Static hold on the starting state: light cream English hero",
-        "section."
+        "English landing hero resting on light background, perfectly",
+        "matching the opening frame"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "stationary"
+        "none"
       ],
       "easing": [
         "none"
@@ -186,43 +181,138 @@
     }
   ],
   "sections": {
-    "smoothness": [
-      "The video maintains consistent, clean digital rendering without",
-      "dropped frames, tearing, or popping artifacts. Opacity fades and",
-      "color value transitions blend linearly and smoothly."
+    "hook": [
+      "[0.0-12.0 s] Begins with a clean, high-contrast digital",
+      "marketing agency hero screen in light mode, switching smoothly",
+      "to dark mode at 2 seconds to instantly demonstrate UI",
+      "responsiveness."
     ],
-    "camera": [
-      "The camera remains entirely fixed and static throughout the",
-      "video. There is zero camera pan, tilt, roll, zoom, or parallax",
-      "motion."
+    "shots": [
+      "[0.0-12.0 s] Single continuous front-facing screen presentation",
+      "shot without cuts, rotating through four interface variations:",
+      "English light mode, English dark mode, Arabic light mode, and",
+      "Arabic dark mode."
+    ],
+    "captions": [
+      "[0.0-12.0 s] English text displays 'Marketing for Dubai and Abu",
+      "Dhabi' pill tag at top center, bold headline 'Customers who find",
+      "you, then come back', subtext 'One team for your website,",
+      "search, social and ads, in Arabic and English.', buttons 'Book a",
+      "call' and 'See our work', and footer note 'Replies within one",
+      "working day.' Corresponding translated Arabic captions appear in",
+      "identical positions from 04.600 to 09.900."
     ],
     "transitions": [
-      "The presentation cycles through four states using two types of",
-      "transitions: direct background color fades (from light mode to",
-      "dark mode around 00:02.0 and 00:07.0) and full opacity",
-      "crossfades between English and Arabic layouts (around 00:04.5",
-      "and 00:09.5)."
+      "[0.0-12.0 s] Smooth color fades occur at 02.000-02.600 (light to",
+      "dark) and 07.000-07.600 (light to dark). Cross-dissolves occur",
+      "at 04.500-05.000 (English dark to Arabic light) and",
+      "09.500-10.000 (Arabic dark to English light)."
     ],
-    "text": [
-      "The English copy stays centered across two primary lines,",
-      "accompanied by a smaller pill tag above and a subheader below.",
-      "When switching to Arabic text, all elements retain equivalent",
-      "vertical hierarchy and layout logic while flipping the button",
-      "sequence to respect right-to-left layout."
+    "effects": [
+      "[0.0-12.0 s] Subtle dotted background grid pattern with warm",
+      "radial gradient ambient spotlight at top center that preserves",
+      "its yellow hue across both light and dark variations."
     ],
-    "loops": [
-      "The video loops seamlessly. It starts on the English light-mode",
-      "frame at 00:00.0 and finishes on the exact same English",
-      "light-mode frame at 00:12.0, creating an endless, matching loop."
+    "sfx": [
+      "[0.0-12.0 s] None. The video has no audio tracks or recorded",
+      "sound effects."
     ],
-    "rhythm": [
-      "The pacing operates on an even, rhythmic schedule: approximately",
-      "two seconds of static hold per state (English light, English",
-      "dark, Arabic light, Arabic dark), interspersed with half-second",
-      "gradual crossfade/color shift transitions."
+    "music": [
+      "[0.0-12.0 s] None. Entire presentation plays in complete",
+      "silence."
+    ],
+    "voiceover": [
+      "[0.0-12.0 s] None. No spoken commentary or vocal narrative is",
+      "present."
+    ],
+    "colour": [
+      "[0.0-12.0 s] Monochrome foundation oscillating between warm",
+      "off-white (#FAF9F6) and deep dark graphite slate (#1C1E22),",
+      "accented with a soft gold/amber radial glow and status dot."
+    ],
+    "typography": [
+      "[0.0-12.0 s] Modern clean geometric sans-serif for English text",
+      "with heavy bold weights on the headline. Matching rounded, clean",
+      "geometric modern Arabic typography with heavy weights for",
+      "headlines and regular for body."
+    ],
+    "pacing": [
+      "[0.0-12.0 s] Slow, methodical UI showcase rhythm with states",
+      "lingering for approximately 2 to 2.5 seconds, punctuated by",
+      "half-second smooth cross-fades."
+    ],
+    "branding": [
+      "[0.0-12.0 s] Agency services marketed for Dubai and Abu Dhabi",
+      "highlighted directly in the top badge tag and body copy without",
+      "a traditional graphic logo mark."
+    ],
+    "cta": [
+      "[0.0-12.0 s] Prominent primary button 'Book a call' alongside",
+      "secondary button 'See our work', alternating with translated",
+      "Arabic equivalents."
+    ],
+    "endingLoop": [
+      "[0.0-12.0 s] Ends on English light mode identical to 00:00.000,",
+      "creating an imperceptible seamless loop."
     ]
   },
+  "arabicCaptions": [
+    {
+      "at": 5,
+      "box": {
+        "x": 0.4,
+        "y": 0.12,
+        "w": 0.2,
+        "h": 0.05
+      }
+    },
+    {
+      "at": 5,
+      "box": {
+        "x": 0.25,
+        "y": 0.23,
+        "w": 0.5,
+        "h": 0.25
+      }
+    },
+    {
+      "at": 5,
+      "box": {
+        "x": 0.2,
+        "y": 0.52,
+        "w": 0.6,
+        "h": 0.1
+      }
+    },
+    {
+      "at": 5,
+      "box": {
+        "x": 0.38,
+        "y": 0.68,
+        "w": 0.24,
+        "h": 0.08
+      }
+    },
+    {
+      "at": 5,
+      "box": {
+        "x": 0.42,
+        "y": 0.78,
+        "w": 0.16,
+        "h": 0.04
+      }
+    },
+    {
+      "at": 7.5,
+      "box": {
+        "x": 0.25,
+        "y": 0.23,
+        "w": 0.5,
+        "h": 0.25
+      }
+    }
+  ],
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T06:50:34.707+04:00",
-  "words": 463
+  "date": "2026-12-18T07:28:11.911+04:00",
+  "words": 521
 }

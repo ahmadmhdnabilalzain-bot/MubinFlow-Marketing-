@@ -6,23 +6,48 @@
     "fpsAverage": 25,
     "width": 1440,
     "height": 900,
+    "aspectRatio": "8:5",
     "frames": 250,
     "duplicateFrames": 217,
-    "droppedFrames": 0
+    "droppedFrames": 0,
+    "cutCount": 19,
+    "cutTimes": [
+      0.6,
+      4.64,
+      4.84,
+      5.04,
+      5.24,
+      5.44,
+      5.68,
+      5.88,
+      6.12,
+      6.32,
+      6.52,
+      6.72,
+      6.92,
+      7.12,
+      7.36,
+      7.96,
+      8.2,
+      8.36,
+      8.6
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
   },
   "timeline": [
     {
       "start": 0,
       "end": 0.6,
       "what": [
-        "Blank white background remains static until the full BrandCrowd",
-        "webpage UI abruptly appears without animation at 00:00.600."
+        "Static blank white screen before webpage load"
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "instantaneous switch"
+        "none"
       ],
       "easing": [
         "none"
@@ -31,100 +56,245 @@
     },
     {
       "start": 0.6,
-      "end": 4.5,
+      "end": 4.6,
       "what": [
-        "The webpage display remains completely static at the top hero",
-        "section showing Logo Design header, search bar, and sample",
-        "graphics."
+        "BrandCrowd homepage hero section with logo search bar and sample",
+        "designs"
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "stationary"
+        "none"
       ],
       "easing": [
         "none"
       ],
-      "smooth": true
+      "smooth": false
     },
     {
-      "start": 4.5,
-      "end": 8.7,
+      "start": 4.6,
+      "end": 4.8,
       "what": [
-        "The entire web page view scrolls continuously downward, bringing",
-        "intermediate sections like 'Make a design...', 'Business Card",
-        "Maker', 'Facebook Cover Maker', 'Facebook Post Maker',",
-        "'Instagram Story Maker', 'Instagram Post Maker', 'YouTube Banner",
-        "Maker', 'LinkedIn Banner Maker', 'Email Signature Maker', and",
-        "'Letterhead Maker' into frame from the bottom while upper",
-        "sections exit at the top."
+        "Page scrolls down revealing 'Make a design...' category tiles"
       ],
       "direction": [
-        "upward vertical scroll (content travels up)"
+        "downward"
       ],
       "speed": [
-        "moderate continuous scrolling velocity"
+        "fast"
       ],
       "easing": [
-        "starts abruptly, scrolls with minor linear adjustments, eases to",
-        "a brief stop"
+        "abrupt"
       ],
       "smooth": true
     },
     {
-      "start": 8.7,
+      "start": 4.8,
+      "end": 5.2,
+      "what": [
+        "Screen scrolls to Business Card Maker showcase module"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 5.2,
+      "end": 5.6,
+      "what": [
+        "Page steps down to Facebook Cover Maker section"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 5.6,
+      "end": 6.1,
+      "what": [
+        "Page steps down to Facebook Post Maker section with phone mockup"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 6.1,
+      "end": 6.5,
+      "what": [
+        "Page scrolls to Facebook Story Maker and Instagram Story Maker",
+        "sections"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 6.5,
+      "end": 7.1,
+      "what": [
+        "Scrolling past Instagram Post Maker and YouTube Banner Maker",
+        "modules"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.1,
+      "end": 7.9,
+      "what": [
+        "Scrolling through LinkedIn Banner Maker and Email Signature",
+        "Maker"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.9,
+      "end": 8.6,
+      "what": [
+        "Scroll reveals Letterhead Maker section and top of directory",
+        "footer"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 8.6,
       "end": 10,
       "what": [
-        "The page reaches the dark footer section containing detailed",
-        "link columns and copyright information, remaining stationary",
-        "until the end of the recording."
+        "Page reaches bottom footer displaying multi-column navigation",
+        "directory links and copyright bar"
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "stationary"
+        "none"
       ],
       "easing": [
-        "abrupt stop into rest"
+        "none"
       ],
-      "smooth": true
+      "smooth": false
     }
   ],
   "sections": {
-    "smoothness": [
-      "The initial transition from white to webpage occurs in a single",
-      "jump cut. The vertical page scroll between 00:04.500 and",
-      "00:08.700 moves steadily with consistent frame updates and",
-      "minimal stutter, concluding cleanly at the footer."
+    "hook": [
+      "[0.0-10.0 s] The video opens with a clean full-screen look at",
+      "the BrandCrowd logo design creation platform, featuring vibrant",
+      "sample badges and cards to draw attention."
     ],
-    "camera": [
-      "No physical camera motion. The presentation is a direct digital",
-      "screen capture exhibiting standard vertical scrolling along the",
-      "y-axis."
+    "shots": [
+      "[0.0-10.0 s] Single continuous screen capture displaying",
+      "discrete step-scroll increments down the BrandCrowd landing",
+      "page, ending at the extensive directory footer."
+    ],
+    "captions": [
+      "[0.0-10.0 s] No overlaid animated captions. On-page UI text",
+      "includes headers like 'Logo Design', 'Make a design...',",
+      "'Business Card Maker', and various social media maker titles."
     ],
     "transitions": [
-      "A single hard cut takes place from the initial blank white",
-      "canvas to the loaded web interface at 00:00.600. No further",
-      "graphic wipes, fades, or cuts occur."
+      "[0.0-10.0 s] Instant step cuts corresponding to rapid discrete",
+      "scroll increments down the page between 4.6s and 8.6s."
     ],
-    "text": [
-      "Text across all webpage modules remains fixed relative to its",
-      "document position, scrolling upward across the screen viewport",
-      "as the browser window moves downwards."
+    "effects": [
+      "[0.0-10.0 s] No digital visual effects or composited graphics",
+      "added."
     ],
-    "loops": [
-      "The video does not loop; it starts on a blank white screen and",
-      "finishes positioned statically over the dark footer of the page."
+    "sfx": [
+      "[0.0-10.0 s] None present in the video audio track."
     ],
-    "rhythm": [
-      "Pacing consists of a brief 0.6s blank delay, a 3.9s static hold",
-      "on the hero banner, a steady 4.2s downward scroll displaying",
-      "product features, and a final 1.3s pause at the site footer."
+    "music": [
+      "[0.0-10.0 s] None present in the video audio track."
+    ],
+    "voiceover": [
+      "[0.0-10.0 s] None present in the video audio track."
+    ],
+    "colour": [
+      "[0.0-10.0 s] High-contrast dark mode hero banner and footer in",
+      "charcoal black, contrasted with bright white middle section",
+      "cards and coral-red CTA buttons."
+    ],
+    "typography": [
+      "[0.0-10.0 s] Modern clean sans-serif UI typography across",
+      "headings, descriptive body text, category pills, and",
+      "multi-column directory lists."
+    ],
+    "pacing": [
+      "[0.0-10.0 s] Static for the first 4.6 seconds, followed by rapid",
+      "successive scroll steps (~0.2s each) until resting on the footer",
+      "from 8.6s to 10.0s."
+    ],
+    "branding": [
+      "[0.0-10.0 s] BrandCrowd logo placed prominently in the top left",
+      "header throughout, along with BrandCrowd copyright and product",
+      "references in the footer."
+    ],
+    "cta": [
+      "[0.0-10.0 s] Multiple coral-red button CTAs including 'CREATE",
+      "LOGOS', 'MAKE A BUSINESS CARD', and 'MAKE A FACEBOOK COVER'."
+    ],
+    "endingLoop": [
+      "[0.0-10.0 s] The recording halts on the full black footer",
+      "directory without looping back to the top hero section."
     ]
   },
+  "arabicCaptions": [],
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T06:46:43.383+04:00",
-  "words": 309
+  "date": "2026-12-18T07:23:39.056+04:00",
+  "words": 392
 }

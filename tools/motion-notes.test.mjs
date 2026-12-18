@@ -8,6 +8,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { contentOf } from './lib/claude-ask.mjs';
 import { assemble, describeVideo, REDOS } from './lib/motion-gemini.mjs';
+import { planSegments } from './lib/motion-segments.mjs';
 import { measureVideo, missingFrames } from './lib/motion-measure.mjs';
 import {
   hashOf, judgeText, longestGap, MotionNoteGap, noteFor, noteProblems,
@@ -24,8 +25,10 @@ const clip = (name, src, extra = []) => {
 };
 const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`).join(' ');
 const measured = (durationS) => ({ durationS, fpsStated: 10,
-  fpsAverage: 10, width: 160, height: 120, frames: durationS * 10,
-  duplicateFrames: 0, droppedFrames: 0 });
+  fpsAverage: 10, width: 160, height: 120, aspectRatio: '4:3',
+  frames: durationS * 10, duplicateFrames: 0, droppedFrames: 0,
+  cutCount: 2, cutTimes: [1, 1.5], hasAudio: false, sampleRateHz: null,
+  loudnessLufs: null });
 
 /** A note that meets the floor for a video `d` seconds long. */
 function goodNote(d, sha256 = 'a'.repeat(64)) {
@@ -42,11 +45,15 @@ function goodNote(d, sha256 = 'a'.repeat(64)) {
   return { ...note, words: wordsOf(note) };
 }
 
-test('4os: the floor is 300 words, plus 150 per 10 s after 20 s', () => {
+test('4os: the floor is 300 words, plus 150 per started 10 s', () => {
   assert.equal(wordFloor(5), 300);
   assert.equal(wordFloor(20), 300);
-  assert.equal(wordFloor(29.9), 300);
+  assert.equal(wordFloor(20.1), 450); // a started block counts whole
+  assert.equal(wordFloor(28.5), 450);
   assert.equal(wordFloor(30), 450);
+  assert.equal(wordFloor(30.1), 600);
+  assert.equal(wordFloor(55.1), 900);
+  assert.equal(wordFloor(129.5), 1950);
   assert.equal(wordFloor(60), 900);
 });
 
@@ -57,7 +64,7 @@ test('4os: a note that meets every rule has no problem', () => {
 
 test('4os: a note below the floor is refused', () => {
   const n = goodNote(8);
-  n.sections.rhythm = 'short';
+  n.sections.pacing = 'short';
   n.timeline = n.timeline.map((e) => ({ ...e, what: 'x', direction: 'x',
     speed: 'x', easing: 'x' }));
   const bad = noteProblems(n);
@@ -70,7 +77,7 @@ test('4os: a longer video needs more words than a short one', () => {
   short.timeline = short.timeline.map((e) => ({ ...e,
     what: words(3), direction: words(3), speed: words(3),
     easing: words(3) }));
-  assert.match(noteProblems(short).join(), /needs 600/);
+  assert.match(noteProblems(short).join(), /needs 750/);
 });
 
 test('4os: a 2-second-plus gap in the timeline is refused', () => {
@@ -214,7 +221,7 @@ test('4or: a judge input with a film carries notes and figures, '
   const text = blocks.map((b) => b.text ?? '').join('\n');
   assert.match(text, /Measured by code \(true\): 2\.0 s, 160x120/);
   assert.match(text, /frame rate 10 stated and 10 average/);
-  assert.match(text, /smoothness: w0/);
+  assert.match(text, /hook: w0/);
   assert.match(text, /judge it$/);
   assert.equal(blocks.at(-1).text, 'judge it');
 });
@@ -234,16 +241,16 @@ test('4os: a stored note that breaks the rules is a gap, not used', () => {
   const note = goodNote(2, hashOf(bytes));
   writeNote(note, root);
   const f = path.join(root, 'org/motion-notes', `${note.sha256}.json`);
-  const bad = { ...note, sections: { ...note.sections, camera: '' } };
+  const bad = { ...note, sections: { ...note.sections, shots: '' } };
   fs.writeFileSync(f, JSON.stringify(bad));
-  assert.throws(() => noteFor(bytes, 'v.mp4', root), /section camera/);
+  assert.throws(() => noteFor(bytes, 'v.mp4', root), /section shots/);
   fs.writeFileSync(f, JSON.stringify({ ...note, sha256: 'b'.repeat(64) }));
   assert.throws(() => noteFor(bytes, 'v.mp4', root), /another video/);
 });
 
 test('a note below the rules is not written', () => {
   const n = goodNote(8);
-  n.sections.loops = '';
+  n.sections.endingLoop = '';
   assert.throws(() => writeNote(n, path.join(tmp, 'store-f')), /not stored/);
 });
 
@@ -279,3 +286,111 @@ test('a stored note keeps every line within 80 characters', () => {
   assert.equal(noteFor(bytes, 'v.mp4', root).timeline[0].what,
     n.timeline[0].what);
 });
+
+test('4ou: a missing section is refused, whichever it is', () => {
+  for (const k of SECTIONS) {
+    const n = goodNote(8);
+    delete n.sections[k];
+    assert.match(noteProblems(n).join(), new RegExp(`section ${k}`));
+  }
+  assert.equal(SECTIONS.length, 14);
+});
+
+test('4ou: "none" needs code to confirm it', () => {
+  const n = goodNote(8);
+  n.measured.hasAudio = true;
+  for (const k of ['sfx', 'music', 'voiceover']) {
+    n.sections[k] = 'None.';
+    assert.match(noteProblems(n).join(), new RegExp(`section ${k} says none`),
+      `${k} with sound`);
+    assert.doesNotMatch(noteProblems({ ...n, measured: { ...n.measured,
+      hasAudio: false } }).join(), new RegExp(`section ${k} says none`));
+    n.sections[k] = words(5);
+  }
+  n.sections.captions = 'none';
+  assert.match(noteProblems({ ...n, measured: { ...n.measured,
+    hasAudio: false } }).join(), /section captions says none/);
+  n.sections.captions = words(5);
+  n.sections.transitions = 'n/a';
+  assert.match(noteProblems(n).join(), /transitions says none/); // 2 cuts
+  assert.doesNotMatch(noteProblems({ ...n, measured: { ...n.measured,
+    cutCount: 0, cutTimes: [] } }).join(), /transitions says none/);
+});
+
+test('4ou: sound present, a sound section cannot be bare none', () => {
+  const n = goodNote(8);
+  n.measured.hasAudio = true;
+  n.sections.music = 'none';
+  assert.match(noteProblems(n).join(), /music says none/);
+});
+
+test('4na: the Arabic captions are time and region, never letters', () => {
+  const n = goodNote(8);
+  n.arabicCaptions = [{ at: 3, box: { x: 0.1, y: 0.8, w: 0.5, h: 0.1 } }];
+  assert.deepEqual(noteProblems(n), []);
+  n.arabicCaptions = [{ at: 30, box: { x: 0.1, y: 0.8, w: 0.5, h: 0.1 } }];
+  assert.match(noteProblems(n).join(), /arabicCaptions\[0\]/);
+  n.arabicCaptions = [{ at: 1, box: { x: 0.9, y: 0.8, w: 0.5, h: 0.1 } }];
+  assert.match(noteProblems(n).join(), /arabicCaptions\[0\]/);
+});
+
+const arabicNote = (bytes, root, n) => {
+  const note = { ...goodNote(2, hashOf(bytes)), measured: {
+    ...measured(2), width: 160, height: 120 }, arabicCaptions:
+    Array.from({ length: n }, (_, i) => ({ at: 0.5 + i * 0.4,
+      box: { x: 0.1, y: 0.7, w: 0.6, h: 0.2 } })) };
+  writeNote(note, root);
+};
+const imagesOf = (blocks) => blocks.filter((b) => b.type === 'image');
+
+test('4ox: a film gives Claude no image but the Arabic caption crops',
+  () => {
+    const bytes = filmBytes();
+    for (const n of [0, 1, 3]) {
+      const root = path.join(tmp, `store-crops-${n}`);
+      arabicNote(bytes, root, n);
+      const blocks = contentOf('t', [{ name: 'film.mp4', bytes }], root);
+      assert.equal(imagesOf(blocks).length, n, `${n} captions`);
+      const named = blocks.filter((b) => /Arabic caption/.test(b.text ?? ''));
+      assert.equal(named.length, n);
+    }
+  });
+
+test('4ox: a crop is a region, not a whole frame', () => {
+  const bytes = filmBytes();
+  const root = path.join(tmp, 'store-crop-size');
+  arabicNote(bytes, root, 1);
+  const blocks = contentOf('t', [{ name: 'film.mp4', bytes }], root);
+  const jpg = path.join(tmp, 'crop.jpg');
+  fs.writeFileSync(jpg, Buffer.from(imagesOf(blocks)[0].source.data,
+    'base64'));
+  const dim = execFileSync('ffprobe', ['-v', 'error', '-show_entries',
+    'stream=width,height', '-of', 'csv=p=0', jpg], { encoding: 'utf8' });
+  assert.equal(dim.trim(), '96,24'); // 0.6 x 160, 0.2 x 120
+});
+
+test('4os: a long video is described in parts, each meeting its floor',
+  async () => {
+    const f = path.join(tmp, 'long.mp4');
+    ff('-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=5', '-t', '100',
+      '-pix_fmt', 'yuv420p', f);
+    const root = path.join(tmp, 'store-long');
+    const asked = [];
+    const askFn = async (_b, _m, prompt) => {
+      const len = Number(/lasts ([\d.]+) s/.exec(prompt)[1]);
+      asked.push(len);
+      assert.match(prompt, /part \d of 3/);
+      const g = goodNote(len);
+      return { answer: { timeline: g.timeline, sections: g.sections },
+        model: 'm' };
+    };
+    const r = await describeVideo(f, { usage: {}, date: 'd', root, askFn });
+    assert.deepEqual(asked.map(Math.round), [33, 33, 33]);
+    assert.ok(r.note, r.problems.join());
+    assert.equal(noteProblems(r.note).length, 0);
+    assert.ok(r.note.words >= wordFloor(100));
+    assert.equal(r.note.timeline.at(-1).end > 99, true);
+    assert.match(r.note.sections.hook, /^\[0\.0-33\.3 s\] w0/);
+    assert.equal(planSegments(60).length, 1);
+    assert.equal(planSegments(129.5).length, 3);
+  });

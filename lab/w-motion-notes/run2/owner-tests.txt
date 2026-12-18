@@ -1,0 +1,11 @@
+(node:11090) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+videos/solace-agent-mesh.mp4: written, 531 words, 1 ask(s) (fc60e6d7ee98)
+videos/oracle-ai-database.mp4: written, 1006 words, 1 ask(s) (95391d09ceae)
+videos/gpt-astra-intro.mp4: short, 0 words, 4 ask(s) (19ff9b9b9533)
+  ask 1 refused: timeline[22]: starts after the end; timeline[23]: starts after the end; timeline[24]: starts after the end; timeline[25]: starts after the end; timeline[26]: starts after the end; timeline[27]: starts after the end; timeline[28]: starts after the end
+  ask 2 refused: 1606 words; a video of 129.474 s needs 1950
+  ask 3 refused: 1574 words; a video of 129.474 s needs 1950
+  ask 4 refused: 1486 words; a video of 129.474 s needs 1950
+  not used: 1486 words; a video of 129.474 s needs 1950
+exit 3

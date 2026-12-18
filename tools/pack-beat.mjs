@@ -9,7 +9,6 @@
 // MF_JOBS_ROOT defaults to lab/w-gap-logos/jobs (job INT-pack-beat).
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
@@ -46,22 +45,12 @@ export function ourPictures(pack) {
     bytes: new Uint8Array(f.data) }));
 }
 
-/** The rival page's first screen and three frames of its film. */
-export function rivalPictures(dir, out) {
-  readHeld(root, `${dir}/desktop-first.png`);
-  const film = readHeld(root, `${dir}/scroll.webm`) && J(dir, 'scroll.webm');
-  const secs = Number(execFileSync('ffprobe', ['-v', 'error',
-    '-show_entries', 'format=duration', '-of', 'csv=p=0', film],
-  { encoding: 'utf8' }).trim()) || 1;
-  const files = [{ name: 'rival-1.png', file: J(dir, 'desktop-first.png') }];
-  for (const [i, k] of [0.3, 0.55, 0.8].entries()) {
-    const f = path.join(out, `rival-${i + 2}.png`);
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(secs * k),
-      '-i', film, '-frames:v', '1', f]);
-    files.push({ name: `rival-${i + 2}.png`, file: f });
-  }
-  return files.map((x) => ({ name: x.name,
-    bytes: new Uint8Array(fs.readFileSync(x.file)) }));
+/** The rival page's first screen and its scroll film itself: the judge
+ * is given the film's note, never frames of it (LEDGER 4ox). */
+export function rivalPictures(dir) {
+  return [{ name: 'rival-1.png', bytes: new Uint8Array(readHeld(root,
+    `${dir}/desktop-first.png`)) }, { name: 'rival-scroll.webm',
+    bytes: new Uint8Array(readHeld(root, `${dir}/scroll.webm`)) }];
 }
 
 async function judgeOne(env, brand, row, a) {
@@ -70,7 +59,7 @@ async function judgeOne(env, brand, row, a) {
   const pack = await env.lib.marketingBrandPack(brand);
   const ours = ourPictures(pack);
   for (const f of ours) fs.writeFileSync(path.join(dir, f.name), f.bytes);
-  const theirs = rivalPictures(`lab/w-hx-b/shots/${row}`, dir);
+  const theirs = rivalPictures(`lab/w-hx-b/shots/${row}`);
   const answers = path.join(dir, 'answers.txt');
   const d = { shuffle: env.shuffler(a.seed === undefined ? undefined
     : Number(a.seed)), now: () => new Date().toISOString(),
