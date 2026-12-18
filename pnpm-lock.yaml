@@ -1094,6 +1094,8 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/image-effects: {}
+
   packages/image-score: {}
 
   packages/intake-reader:
