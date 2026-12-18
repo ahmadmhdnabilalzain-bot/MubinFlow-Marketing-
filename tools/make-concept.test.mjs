@@ -236,6 +236,19 @@ test('am-14: an idea rewritten into another is not the council\'s',
       .join(), /logo is not the council's/);
   });
 
+test('am-14: the stored concept schema keeps the corrections list',
+  async () => {
+    const { MarketingWrittenConcept: W } = await import(
+      '../packages/contract/src/marketing-landing-concepts.ts');
+    const kept = (await keptOf())[0];
+    const note = { field: 'suite', was: 'no status', now: 'Not live yet',
+      rule: 'S2' };
+    const r = W.safeParse({ ...kept, suite: { ...kept.suite, live: ['A',
+      'B'] }, corrections: [note] });
+    assert.ok(r.success, JSON.stringify(r.error?.issues));
+    assert.deepEqual(r.data.corrections, [note]);
+  });
+
 test('am-15: the review is given the suite record and the signed facts', () => {
   const rec = { live: ['Insurance Brokers'], next: ['Marketing'],
     comingCount: 6 };

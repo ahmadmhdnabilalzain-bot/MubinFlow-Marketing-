@@ -52,6 +52,15 @@ const Suite = z.strictObject({
   path: ["live"], message: "a concept that covers one product is "
     + "refused: the suite is shown, live or next" });
 
+/** A correction the maker made to what the council wrote, for a rule or
+ * a signed fact: the field, what it was, what it is now, and the rule. */
+export const MarketingConceptCorrection = z.strictObject({
+  field: text(1, 80),
+  was: text(1, 900),
+  now: text(1, 900),
+  rule: text(1, 400),
+});
+
 /** A concept as written, reviewed and judged for fit. On our own site a
  * concept the owner drops after seeing the five is `dropped` and is
  * replaced through the loop; it stays in the record like a rejected one
@@ -77,6 +86,8 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   rejectedWhy: marketingProse(300).optional(),
   fit: z.enum(["fit", "not fit"]),
   fitBy: z.literal("creative-director"),
+  /** Listed by the maker for each field it changed (am-14). */
+  corrections: z.array(MarketingConceptCorrection).max(20).optional(),
 });
 export type MarketingWrittenConcept = z.infer<typeof MarketingWrittenConcept>;
 

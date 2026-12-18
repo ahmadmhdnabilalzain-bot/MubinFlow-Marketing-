@@ -1,0 +1,35 @@
+# live run 2, 18 Dec (copy of the real order, MF_JOBS_ROOT at the copy)
+
+Code run from the repository tree; the copy holds the order
+(`jobs/mubinflow-ae-site`), the intake and `council-run4.json`.
+No --model passed: the creative director ran on its own Opus seat.
+
+## amend (the owner's 14 Dec words, six coming products added)
+$ visual-flow.mjs amend jobs/mubinflow-ae-site/order.json --by "MubinFlow owner" --said "<the 14 Dec words>" --changes changes.json
+AMENDED jobs/mubinflow-ae-site/order.json: amendment 1, 6 change(s)
+
+## suiteRecordOf afterwards
+{"live":["MubinFlow for Insurance Brokers"],"next":["MubinFlow Marketing"],"coming":["MubinFlow - Projects Management","MubinFlow - Legal","MubinFlow - F&B","MubinFlow - Event Management","MubinFlow - Facilities Management","MubinFlow - Factories"],"comingCount":6}
+
+## next (before)
+{"step":"website-concept", ...}
+
+## make website-concept --job-number INT-mubinflow-ae-site --council-run council-run4.json
+REFUSED make-out-of-step: website-concept still fails after one revision, so nothing is filed: concept council-1: layout differs from the council's and is not listed in `corrections` (field, was, now, rule) | concept council-1: heroTreatment differs from the council's and is not listed in `corrections` (field, was, now, rule) | concept council-1: suite differs from the council's and is not listed in `corrections` (field, was, now, rule) | concept council-1: pagePicture differs from the council's and is not listed in `corrections` (field, was, now, rule) | concept council-2: layout differs from the council's and is not listed in `corrections` (field, was, now, rule) | concept council-2: lookAndFeel differs from the council's and is not listed in `corrections` (field, was, now, rule) | concept council-2: heroTreatment differs from the council's and is not listed in `corrections` (field, was, now, rule) | concept council-2: suite differs from the council's and is not listed in `corre
+
+real	16m11.596s
+user	0m29.785s
+sys	0m4.070s
+
+## usage (USD; the "0 pending" rows are the call starts)
+20:53:06 concept-bench claude-opus-5-5 0 pending
+20:53:18 concept-bench claude-opus-5-5 0.184696 ok
+20:53:19 website-concept claude-opus-5-5 0 pending
+20:59:33 website-concept claude-opus-5-5 2.379921 ok
+20:59:34 website-concept claude-opus-5-5 0 pending
+21:09:15 website-concept claude-opus-5-5 3.205543 ok
+total 5.7702
+
+## next (after)
+website-concept (nothing filed, so it stays); no review was reached, so
+there is no review file and no sheet to show.
