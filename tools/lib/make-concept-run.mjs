@@ -14,13 +14,12 @@ import {
 import { ourFive, theirFive } from '../concept-bench.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
-import { producedFaults } from './make-facts.mjs';
+import { conceptGateFaults } from './concept-gates.mjs';
 import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { verdictOf } from './make-rules.mjs';
 import {
-  brandHeader, CONCEPT_TODO, conceptsOf, docProblems, keptProblems,
-  makerShared, reviewOf, reviewTask,
+  brandHeader, CONCEPT_TODO, conceptsOf, makerShared, reviewOf, reviewTask,
 } from './make-concept.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
@@ -112,9 +111,7 @@ function refusalOf(base, code, fix) {
  * through the shared material (am-17). */
 async function judge(w, order, base, deps, c) {
   const body = c.doc.record.body;
-  const bad = [...keptProblems(body, c.kept),
-    ...docProblems(body, order, suiteRecordOf(order)),
-    ...producedFaults(w.m, order, body)];
+  const bad = conceptGateFaults(w.m, order, body, c.kept);
   if (bad.length > 0) return { kind: 'gate', fix: bad, whole: bad };
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,

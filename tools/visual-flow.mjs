@@ -94,6 +94,7 @@ import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
+import { spendCommand } from './lib/spend-rule.mjs';
 import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
@@ -275,14 +276,14 @@ export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   // make and signoff make and judge no picture: text products only
   if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff', 'show',
-    'go', 'amend']
+    'go', 'amend', 'spend']
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'show', 'go',
-    'amend', ...NO_FILE]
+    'amend', 'spend', ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -296,6 +297,7 @@ export async function main(argv) {
   else if (cmd === 'init') init(file, opts);
   else if (cmd === 'reintake') reintake(file, opts);
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
+  else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'make' || cmd === 'signoff') {
     await makeDispatch(cmd, file, rec, opts,

@@ -101,17 +101,21 @@ function sentenceAt(say: string, at: number): string {
  * `total`: the sends in all (a file sent twice is two sends); with
  * `distinct` (the count of distinct files), a count of files, screens or
  * screenshots is judged against the distinct record and only a count of
- * uploads or sends against `total` (am-6). */
+ * uploads or sends against `total` (am-6). `groups` (am-25): the sizes
+ * of the groups of files (one extension, one folder); a count of files,
+ * screens, screenshots or images may be the size of any group, a count
+ * of uploads or sends may not. */
 export function marketingUploadFaults(say: string,
   files: MarketingTurnFile[], total: number, cue?: RegExp,
-  distinct?: number): string[] {
+  distinct?: number, groups: readonly number[] = []): string[] {
   if (files.length === 0 && !cue) return [];
   const faults: string[] = [];
   const okN = files.filter((f) => f.read).length;
   const kinds = [files.length, okN, files.length - okN];
-  const ofFiles = new Set(distinct === undefined ? [...kinds, total]
-    : [...kinds, distinct]);
-  const ofSends = new Set([...ofFiles, total]);
+  const base = distinct === undefined ? [...kinds, total]
+    : [...kinds, distinct];
+  const ofFiles = new Set([...base, ...groups]);
+  const ofSends = new Set([...base, total]);
   for (const m of say.matchAll(COUNT)) {
     if (cue && !cue.test(sentenceAt(say, m.index ?? 0))) continue;
     const raw = (m[2] ?? "").toLowerCase();

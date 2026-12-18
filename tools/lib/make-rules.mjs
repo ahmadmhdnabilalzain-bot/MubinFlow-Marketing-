@@ -4,6 +4,7 @@
 // Pure: each rule returns coded reasons for a refusal, [] when it
 // stands. Nothing here runs a model and nothing here writes.
 import { businessReadProblems } from './business-read.mjs';
+import { staleReadProblems } from './read-brief.mjs';
 import { startProblems } from './step-loop.mjs';
 import { sectorReadyProblems } from './reference-index.mjs';
 
@@ -125,7 +126,9 @@ export function makeProblems(order, artifact, ctx) {
   const read = businessReadProblems(artifact, order.businessRead,
     order.businessRead?.version).map((p) => `make-no-read: ${p}`);
   const sector = sectorReadyProblems(order);
-  return [...out, ...existsProblems(order, artifact), ...read,
+  const stale = artifact === 'website-concept'
+    ? staleReadProblems(order, ctx.file) : [];
+  return [...out, ...existsProblems(order, artifact), ...read, ...stale,
     ...sector.map((p) => `make-sector: ${p}`),
     ...startProblems(artifact, ctx.signed ?? order.signed ?? [], ctx.needs)
       .map((p) => `make-needs: ${p}`), ...(ctx.extra ?? [])];

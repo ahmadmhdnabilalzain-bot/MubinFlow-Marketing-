@@ -167,3 +167,19 @@ describe("am-6: a file sent again is one file, read when any send was",
       expect(bad("The favicon-32.png is unreadable.")).toHaveLength(1);
     });
   });
+
+describe("am-25: a count of one kind of file is judged by its group", () => {
+  const f = Array.from({ length: 14 }, (_, i) => ({
+    name: `f${i}`, read: true }));
+  const bad = (say: string, groups?: number[]) =>
+    marketingUploadFaults(say, f, 14, /supplied/, 14, groups);
+  it("am-25: a group size is accepted for files, not for uploads", () => {
+    expect(bad("The client supplied 8 screenshots.")).toHaveLength(1);
+    expect(bad("The client supplied 8 screenshots.", [8, 3]))
+      .toEqual([]);
+    expect(bad("The client supplied 12 screenshots.", [8, 3]))
+      .toHaveLength(1);
+    expect(bad("The client supplied 8 uploads.", [8, 3])).toHaveLength(1);
+    expect(bad("The client supplied 14 files.", [8, 3])).toEqual([]);
+  });
+});
