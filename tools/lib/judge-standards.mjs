@@ -60,6 +60,32 @@ function referenceLine(r, entry) {
   return `- ${r.id} (${r.group}): ${r.url}; ${seen}.`;
 }
 
+/** The reference notes. Where the evidence names sectors for its
+ * entries (`sectors`), they are grouped by sector, with the entries that
+ * name none under General, so that a maker reads its job's sector and
+ * General only; without that field the list is flat. */
+function referenceNotes(ev) {
+  const line = (r) => referenceLine(r, ev.find((e) => e.id === r.id));
+  const grouped = ev.some((e) => Array.isArray(e.sectors));
+  const head = ['# Reference notes', '',
+    'The references the judge scores a piece beside, by site, with what '
+    + 'is filed of each (org/visual-evidence.json). Open the reference '
+    + 'sites themselves to study them; an aspect with no picture filed '
+    + 'is studied from the live site or written as not seen. A '
+    + 'reference not seen is never described from memory.', ''];
+  if (!grouped) {
+    return block([...head, ...c.MARKETING_REFERENCES.map(line), '']) + '\n';
+  }
+  const of = (r) => ev.find((e) => e.id === r.id)?.sectors ?? [];
+  const names = [...new Set(c.MARKETING_REFERENCES.flatMap(of))].sort();
+  const section = (title, rows) => rows.length === 0 ? []
+    : [`## ${title}`, '', ...rows.map(line), ''];
+  return block([...head, ...section('General', c.MARKETING_REFERENCES
+    .filter((r) => of(r).length === 0)),
+  ...names.flatMap((n) => section(n, c.MARKETING_REFERENCES
+    .filter((r) => of(r).includes(n))))]) + '\n';
+}
+
 function cdSection(kind) {
   const aspects = c.marketingCdAspectsOf(kind);
   if (aspects.length === 0) return [];
@@ -104,15 +130,7 @@ export function buildJudgeStandards(root = '.') {
     files[`standards-${kind}.md`] = standardsFile(kind, general) + '\n';
   }
   const ev = evidenceOf(root);
-  const refs = c.MARKETING_REFERENCES.map((r) => referenceLine(r,
-    ev.find((e) => e.id === r.id)));
-  files['reference-notes.md'] = block(['# Reference notes', '',
-    'The references the judge scores a piece beside, by site, with what '
-    + 'is filed of each (org/visual-evidence.json). Open the reference '
-    + 'sites themselves to study them; an aspect with no picture filed '
-    + 'is studied from the live site or written as not seen. A '
-    + 'reference not seen is never described from memory.', '', ...refs,
-  '']) + '\n';
+  files['reference-notes.md'] = referenceNotes(ev);
   const sectors = all.sectors.map((s) => [`## ${s.sector}`, '',
     ...s.guidelines.map((x) => `- ${x.id}: ${x.sentence}`), '']).flat();
   files['guidelines.md'] = block(['# Floor guidelines', '',

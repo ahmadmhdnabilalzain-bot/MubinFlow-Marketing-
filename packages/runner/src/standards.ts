@@ -10,7 +10,7 @@ import { buildTaskMessage } from "./prompt";
 export function standardsPreload(root: string, t: MarketingTask): string {
   const kind = marketingVisualKindOf(t.artifact);
   return kind === null ? ""
-    : `\n\n${marketingStandardsFor(kind, root)}\n`;
+    : `\n\n${marketingStandardsFor(kind, root, false, t.sector)}\n`;
 }
 
 /** The task's first message: the task, the step's rules, and the

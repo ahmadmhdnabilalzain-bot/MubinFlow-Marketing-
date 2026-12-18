@@ -284,7 +284,8 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   const still = i.kind === "pictures";
   const { j, marks, reskin, absent, r } = await askAndRead(d, order,
     marketingFloorTask(order, i.kind, want, marketingStandardsFor(
-      still ? "concept" : "page", undefined, true)), want, still);
+      still ? "concept" : "page", undefined, true,
+      marketingFloorSectorOf(i.sector) ?? undefined)), want, still);
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
     return scoresOf(j[LABELS[at] as string] ?? {}, order[at]!.cap,
