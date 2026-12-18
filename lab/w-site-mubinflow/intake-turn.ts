@@ -18,6 +18,7 @@ import {
 } from "../../packages/runner/src";
 import { gatedCommand, withUsage } from "../../tools/lib/usage.mjs";
 import { signedIntakeProblems } from "../../tools/lib/intake-gate.mjs";
+import { createIntakeReader, sdkSee } from "../../packages/intake-reader/src";
 import { liveSite } from "../w-intake-chat/live-site.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -53,7 +54,19 @@ const host = marketingMemoryHost({ start: new Date().toISOString() });
 const ports = { ...host.ports, site: liveSite() };
 const cfg = { root: ROOT, session, model: MODEL, limits };
 const reviewer = runnerIntakeReviewer(cfg, stats);
-const chat = marketingIntakeChat({ ports, agent: runnerIntakeAgent(cfg, stats),
+// The file reader, as the production host wires it; a picture is seen by
+// a model, so that call is metered like every other paid call.
+const see = sdkSee(MODEL);
+const reader = createIntakeReader({ see: (r) => {
+  let end!: Awaited<ReturnType<typeof see>>;
+  return withUsage({ job: "INT-mubinflow-ae-site", step: "read-file",
+    role: "intake", dir: JOBDIR }, () => gatedCommand({
+    provider: "anthropic", model: MODEL, estimateUsd: 0.05 }, async () => {
+    end = await see(r);
+    return { costUsd: end.costMicros / 1e6, units: {} };
+  }).then(() => end));
+} });
+const chat = marketingIntakeChat({ ports, reader: reader.reader, agent: runnerIntakeAgent(cfg, stats),
   reviewer: async (i) => { step = "review"; const v = await reviewer(i);
     log("(reviewer)", JSON.stringify(v)); return v; } });
 

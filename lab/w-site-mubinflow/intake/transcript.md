@@ -35,3 +35,20 @@ I'll upload the logo files at the brand step.
 
 **Agent:** Thank you, that's a clear picture: calm, premium, ultra-luxury and minimal with modern motion. I've noted your colours, with no pure white, and that the page copy and photos are what we'll create. Your app screenshots can be used. Please attach the logo files here when you're ready. Now the scope. 1) Should the new site stay at around six pages or grow, for example a page for each product, and do you want a single landing page for any of them? 2) Which tools must it connect to: WhatsApp, booking, CRM, payment or email? 3) Should it be in English, Arabic or both? The Arabic will be Modern Standard Arabic.
 
+**Client (the lead, verbatim):** The logo files are attached.
+
+(1) Grow it slightly, but keep it tight. We want these pages:
+- Home, with the eight product cards.
+- MubinFlow for Insurance Brokers: its own page.
+- About the company.
+- Contact, which takes demo requests, with a product choice.
+- Privacy and Terms.
+
+The six coming-soon products get no page of their own, just their card on Home with the name and "Coming soon". The Marketing card's "Start" goes to our existing Marketing site, so it needs no new page here. No separate landing pages for now.
+
+(2) The contact form only: it sends the request to our team by email. No WhatsApp, booking widget, CRM link or payment on this site.
+
+(3) Both: English and Arabic, with Modern Standard Arabic and full right-to-left. [uploads: mubinflow-wordmark-ink.svg,mubinflow-wordmark-paper.svg,favicon.svg,favicon-32.png,app-icon-180.png,source.js]
+
+**Agent:** Thank you, I've noted the scope: Home with eight product cards, an Insurance Brokers page, About, Contact with a product choice, and Privacy and Terms. The form sends by email only, and the site is in English and Arabic (Modern Standard Arabic, full right-to-left). One problem: none of the logo files opened on our side. Please attach them again, ideally the SVGs. If they still won't open, we'll use the logo from your current site. Now the launch details. 1) Do you own the domain mubinflow.ae, and do you know who holds its login? Please don't send us any passwords. 2) By what date do you need the new site live? 3) Which email address should form requests go to, and who answers them?
+

@@ -1,0 +1,14 @@
+The logo files are attached.
+
+(1) Grow it slightly, but keep it tight. We want these pages:
+- Home, with the eight product cards.
+- MubinFlow for Insurance Brokers: its own page.
+- About the company.
+- Contact, which takes demo requests, with a product choice.
+- Privacy and Terms.
+
+The six coming-soon products get no page of their own, just their card on Home with the name and "Coming soon". The Marketing card's "Start" goes to our existing Marketing site, so it needs no new page here. No separate landing pages for now.
+
+(2) The contact form only: it sends the request to our team by email. No WhatsApp, booking widget, CRM link or payment on this site.
+
+(3) Both: English and Arabic, with Modern Standard Arabic and full right-to-left.
