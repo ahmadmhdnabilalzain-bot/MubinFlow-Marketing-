@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verdictCounts } from '../../../tools/lib/verdict-void.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '../../..');
@@ -19,11 +20,14 @@ const ENGINE_FILE = { glyph: 'glyph', dither: 'dither', glint: 'glint',
   drift: 'matrix', melt: 'liquid', scales: 'liquid', pool: 'liquid',
   rain: 'liquid', split: 'liquid', trace: 'liquid' };
 
-const verdictOf = (rep) => {
-  const f = path.join(root, 'lab/w-gap-image-fx/verdicts', `${rep}.json`);
+export const verdictOf = (rep, base = root) => {
+  const f = path.join(base, 'lab/w-gap-image-fx/verdicts', `${rep}.json`);
   if (!fs.existsSync(f)) return null;
   const rounds = JSON.parse(fs.readFileSync(f, 'utf8')).rounds;
-  return { file: path.relative(root, f), last: rounds[rounds.length - 1] };
+  const last = rounds[rounds.length - 1];
+  // LEDGER 4op: a round made before the cut, or undated, is no verdict.
+  if (!verdictCounts(last)) return null;
+  return { file: path.relative(base, f), last };
 };
 
 export async function main() {

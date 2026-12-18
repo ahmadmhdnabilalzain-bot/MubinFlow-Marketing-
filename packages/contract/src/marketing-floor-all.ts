@@ -23,6 +23,7 @@ import {
   MarketingCdVerdict, marketingCdGateProblems,
 } from "./marketing-cd-verdict";
 import { marketingIdsFor } from "./marketing-reference-index";
+import { marketingVerdictCounts } from "./marketing-verdict-void";
 import floor from "../../../org/reference-floor.json";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
@@ -285,7 +286,8 @@ export function marketingVisualShownProblems(verdicts: Row[],
   const name = `${want.kind} ${want.subject} ${want.version}`;
   const own = verdicts.filter((v) => v.kind === want.kind
     && v.subject === want.subject && v.version === want.version
-    && v.outcome === "pass" && marketingCdGateProblems({ kind: v.kind,
+    && v.outcome === "pass" && marketingVerdictCounts(v)
+    && marketingCdGateProblems({ kind: v.kind,
       at: v.at ?? "", cd: v.cd }).length === 0);
   if (own.length === 0) return [`floor of the whole list: ${name} has no `
     + `passing verdict; it is not ${at}`];

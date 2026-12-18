@@ -1,0 +1,3 @@
+social floor verdict files: 28; outcome pass: 10; pass that counts: 0
+families: 15; on offer to clients: 0 (none); held: 15
+effects pairs judged: 22; pairs whose latest verdict is a win: 12; that count: 0

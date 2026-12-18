@@ -33,7 +33,7 @@ export function verdictOf(o: { job: string; kind?: "pictures" | "page";
     guidelines: [], reskin: [], shown: ["ours", ...SITES], ours,
     oursOriginality: o.ours, floor, ...c, notes: [],
     outcome: marketingFloorOutcome(c.falls, round),
-    at: o.at ?? "2026-12-17T09:00:00.000Z" };
+    at: o.at ?? FRESH };
 }
 
 /** Files a passing floor verdict of a page version on a job: the
@@ -55,6 +55,8 @@ import {
   type MarketingVisualEvidence, type MarketingVisualFiled,
 } from "@payroll/contract";
 import { marketingFileVisualVerdict } from "../../src/marketing";
+import { MarketingCdVerdict, marketingCdRequired } from "@payroll/contract";
+import { verdict as cdVerdict } from "../../../contract/tests/cd-kit";
 
 /** A picture for every reference of the kind, each aspect of the kind
  * shown: all are "seen" and the category is closed (LEDGER 4nu). */
@@ -64,12 +66,17 @@ export const evidenceOf = (kind: MarketingFloorPieceKind):
     aspects: Object.fromEntries(marketingAspectsOf(kind).map(
       (a) => [a, { pictures: ["x.png"] }])) })]));
 
+/** A date after the cut of old verdicts (LEDGER 4op): a verdict made
+ * before it, or undated, does not count. */
+export const FRESH = "2026-12-18T09:00:00.000Z";
+
 /** A verdict beside every reference of the kind in `evidence` (the
  * rest named not seen); each reference scores `floor`, ours `ours`. */
 export function visualVerdictOf(o: { client: string;
   kind: MarketingFloorPieceKind; subject: string; version: string;
   ours: number; floor?: number; evidence: MarketingVisualEvidence;
   only?: string[]; at?: string }): MarketingVisualFiled {
+  const at = o.at ?? FRESH;
   const ids = marketingReferencesOf(o.kind).map((r) => r.id);
   const seen = ids.filter((id) => (o.evidence[id] ?? []).length > 0
     && (o.only === undefined || o.only.includes(id)));
@@ -94,7 +101,9 @@ export function visualVerdictOf(o: { client: string;
     version: o.version, judge: "claude-test", costUsd: 0.1, references,
     notSeen, ours: row(o.ours), oursOriginality: o.ours, ...c, notes: [],
     liveAbsent: {}, liveGaps: [], liveExcused: [],
-    outcome: pass ? "pass" : "fail", at: o.at ?? "2026-12-17T09:00:00.000Z" };
+    outcome: pass ? "pass" : "fail", at,
+    ...(marketingCdRequired(o.kind, at) ? { cd: MarketingCdVerdict.parse(
+      cdVerdict({ kind: o.kind })) } : {}) };
 }
 
 /** Files a passing verdict of a piece, and gives the env its pictures. */

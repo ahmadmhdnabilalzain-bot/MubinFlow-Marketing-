@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { idsFor } from './reference-index.mjs';
+import { verdictCounts } from './verdict-void.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -158,7 +159,7 @@ export function visualShownProblems(verdicts, want, evidence, at,
     .trim();
   const own = list(verdicts).filter((v) => v.kind === want.kind
     && v.subject === want.subject && v.outcome === 'pass'
-    && !rubricMissing(v)
+    && verdictCounts(v) && !rubricMissing(v)
     && (want.version === null || v.version === want.version));
   if (own.length === 0) return [`floor of the whole list: ${name} has `
     + `no passing verdict; it is not ${at}`];

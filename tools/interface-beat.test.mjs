@@ -129,7 +129,8 @@ function verdictIn(dir, id, over) {
   fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
   const r = (o) => ({ outcome: o });
   fs.writeFileSync(path.join(dir, rel), JSON.stringify({ outcome: 'ours',
-    rounds: [r('ours'), r('ours')], ...over }));
+    date: '2026-12-18T09:00:00.000Z', rounds: [r('ours'), r('ours')],
+    ...over }));
   return rel;
 }
 
@@ -146,12 +147,17 @@ test('a verdict file must say ours from two rounds', () => {
       rounds: [{ outcome: 'ours' }, { outcome: 'rival' }] })).join(),
     /does not follow/);
     assert.match(verdictProblems(dir, 'lab/nope.json').join(), /no verdict/);
+    assert.match(verdictProblems(dir, verdictIn(dir, 'e', {
+      date: '2026-12-18T02:00:00.000Z' })).join(), /\(4op\)/);
+    assert.match(verdictProblems(dir, verdictIn(dir, 'f', {
+      date: undefined })).join(), /\(4op\)/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('every verdict a catalogue row names says ours', () => {
   const named = [];
   for (const r of c) {
+    if (r.gap) continue; // a gap names its verdict as history only
     for (const f of (r.ours ?? []).map(flat)) {
       if (f.startsWith('lab/w-gap-mcp/verdicts/')) named.push(f);
     }
@@ -179,10 +185,23 @@ const gapRow = () => ({ url: 'https://horizonx.so/robots.txt',
     unit: 'w-hx-mcp-server' } });
 
 test('a won pair moves the row to ours with files and verdict', () => {
-  const r = rowAfter(gapRow(), pair, { outcome: 'ours', rounds: [] });
+  const r = rowAfter(gapRow(), pair, { outcome: 'ours', rounds: [],
+    date: '2026-12-18T09:00:00.000Z' });
   assert.equal(r.gap, undefined);
   assert.deepEqual(r.ours, ['skills/old.md', 'packages/x/a.ts',
     verdictPath('robots')]);
+});
+
+test('4op: a win made before the cut leaves the row a gap', () => {
+  for (const date of ['2026-12-18T02:59:59Z', undefined]) {
+    const row = { ...gapRow(), ours: ['skills/old.md', verdictPath('robots')] };
+    const won = { outcome: 'ours', ours: 8, rival: 6, reason: 'r',
+      oursLacks: [] };
+    const r = rowAfter(row, pair, { outcome: 'ours', rounds: [won, won],
+      date });
+    assert.match(r.gap.reason.join(' '), /^not judged \(4op\):/);
+    assert.deepEqual(r.ours, ['skills/old.md']);
+  }
 });
 
 test('a lost pair keeps the gap and records scores and next change', () => {

@@ -11,11 +11,18 @@ import { MARKETING_SECTORS } from "../src/types";
 const DIR = path.resolve(import.meta.dirname,
   "../../../lab/claude-w-social-templates/floor-social");
 
+const CUT = Date.parse((JSON.parse(fs.readFileSync(path.resolve(
+  import.meta.dirname, "../../../org/verdict-void.json"), "utf8")) as
+  { before: string }).before);
+/** LEDGER 4op: a verdict counts only if dated on or after the cut. */
+const counts = (v: { at?: string } | null) => typeof v?.at === "string"
+  && Date.parse(v.at) >= CUT;
+
 function verdict(id: string, lang: string) {
   const f = path.join(DIR, `${id}-${lang}.json`);
   if (!fs.existsSync(f)) return null;
   return JSON.parse(fs.readFileSync(f, "utf8")) as { outcome: string;
-    runs?: number; fit?: { fits: boolean }[] };
+    at?: string; runs?: number; fit?: { fits: boolean }[] };
 }
 
 describe("held families (4nt)", () => {
@@ -25,6 +32,8 @@ describe("held families (4nt)", () => {
         for (const lang of ["en", "ar"]) {
           const v = verdict(f.id, lang);
           expect(v?.outcome, `${f.id} ${lang}`).toBe("pass");
+          expect(counts(v ?? null), `${f.id} ${lang} is dated on or `
+            + "after the cut (4op)").toBe(true);
           expect(v?.runs ?? 1, `${f.id} ${lang} runs`)
             .toBeGreaterThanOrEqual(3);
           // 4og: every picture shows the business named in its copy
@@ -35,6 +44,20 @@ describe("held families (4nt)", () => {
         }
       }
     });
+
+  it("holds every family whose pass was made before the cut (4op)", () => {
+    for (const f of FAMILIES) {
+      const passed = ["en", "ar"].every((l) => {
+        const v = verdict(f.id, l);
+        return v?.outcome === "pass" && counts(v);
+      });
+      if (!passed && !HELD[f.id]) throw new Error(`${f.id} is offered `
+        + "without a pass that counts");
+    }
+    for (const id of ["atelier", "monolith", "arch", "leaf"]) {
+      expect(HELD[id], id).toMatch(/^not judged \(4op\)/);
+    }
+  });
 
   it("gives every held family a reason, and names only real families",
     () => {

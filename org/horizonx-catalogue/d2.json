@@ -55,10 +55,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX ascii-field, round 3: lost, ours 5.5 (originality 5) against",
-    "4 originality; falls: motion 5<6, aesthetics 5.5<6.5. Next: more tonal",
-    "range; keep the shape centred."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "5.5, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX ascii-field. Next: more tonal range;",
+    "keep the shape centred."
    ],
    "unit": "cursor-library"
   }
@@ -117,10 +117,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX aero-arrow, round 3: lost, ours 4.25 (originality 4) against",
-    "4 originality; falls: layout 4<5, motion 1<3, aesthetics 4.25<6,",
-    "originality 4<5. Next: centre the art and add a little idle motion."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -177,14 +177,17 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/cursor-library/src/cursors/matter.ts",
-   "packages/cursor-library/catalogue.json"
-  ],
-  "verdict": {
-   "file": "org/cursor-verdicts.json",
-   "effect": "cloth",
-   "round": 3
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "5.75, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX cloth. Next: smoother folds and a",
+    "calmer start."
+   ],
+   "unit": "cursor-library",
+   "history": [
+    "org/cursor-verdicts.json#cloth-r3"
+   ]
   }
  },
  {
@@ -242,12 +245,11 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX dot-grid-warp, round 3: lost, ours 5 (originality 5) against",
-    "6 originality; falls: colour 5<6, layout 5<7, imagery 5<7, motion 5<7,",
-    "aesthetics 5<7.75, originality 5<7. Next: judging is on hold (owner);",
-    "next round: re-run the pair with the latest build and fix what the",
-    "judge named."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 5,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX dot-grid-warp. Next: judging is on",
+    "hold (owner); next round: re-run the pair with the latest build and",
+    "fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -307,12 +309,11 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX eyes, round 3: lost, ours 4 (originality 4) against 6",
-    "originality; falls: colour 5<6, layout 3<6, imagery 4<6, motion 4<6,",
-    "aesthetics 4<7, originality 4<7. Next: judging is on hold (owner);",
-    "next round: re-run the pair with the latest build and fix what the",
-    "judge named."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 4,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX eyes. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -372,11 +373,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX fluid-smoke, round 3: lost, ours 4 (originality 4) against 6",
-    "originality; falls: colour 5<6, layout 3<6, imagery 4<7, motion 4<6,",
-    "aesthetics 4<7.25, originality 4<7. Next: finer fibrous strands and",
-    "more smoke volume."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 4,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX fluid-smoke. Next: finer fibrous",
+    "strands and more smoke volume."
    ],
    "unit": "cursor-library"
   }
@@ -436,10 +436,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX aero-arrow, round 3: lost, ours 4.25 (originality 4) against",
-    "4 originality; falls: layout 4<5, motion 1<3, aesthetics 4.25<6,",
-    "originality 4<5. Next: centre the art and add a little idle motion."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -499,11 +499,11 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX magnet-lines, round 3: lost, ours 5.75 (originality 4)",
-    "against 4 originality; falls: aesthetics 5.75<6, originality 4<5.",
-    "Next: judging is on hold (owner); next round: re-run the pair with the",
-    "latest build and fix what the judge named."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "5.75, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX magnet-lines. Next: judging is on",
+    "hold (owner); next round: re-run the pair with the latest build and",
+    "fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -562,10 +562,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX aero-arrow, round 3: lost, ours 4.25 (originality 4) against",
-    "4 originality; falls: layout 4<5, motion 1<3, aesthetics 4.25<6,",
-    "originality 4<5. Next: centre the art and add a little idle motion."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -625,11 +625,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX shockwave, round 3: lost, ours 5 (originality 4) against 7",
-    "originality; falls: colour 5<6, imagery 5<7, motion 5<7, aesthetics",
-    "5<7.25, originality 4<8. Next: more depth: caustic highlights and a",
-    "wider palette; the rival scored 7 for motion."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 5,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX shockwave. Next: more depth: caustic",
+    "highlights and a wider palette; the rival scored 7 for motion."
    ],
    "unit": "cursor-library"
   }
@@ -689,11 +688,11 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX squish, round 3: lost, ours 3.75 (originality 4) against 4",
-    "originality; falls: colour 4<5, imagery 3<6, motion 4<5, aesthetics",
-    "3.75<6, originality 4<5. Next: judging is on hold (owner); next round:",
-    "re-run the pair with the latest build and fix what the judge named."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "3.75, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX squish. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -754,11 +753,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX text-flag, round 3: lost, ours 5 (originality 5) against 6",
-    "originality; falls: colour 5<6, imagery 5<6, motion 5<6, aesthetics",
-    "5<6.75, originality 5<7. Next: letters sit crude on the path; set the",
-    "type on the rule with even offsets."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 5,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX text-flag. Next: letters sit crude",
+    "on the path; set the type on the rule with even offsets."
    ],
    "unit": "cursor-library"
   }
@@ -817,10 +815,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX aero-arrow, round 3: lost, ours 4.25 (originality 4) against",
-    "4 originality; falls: layout 4<5, motion 1<3, aesthetics 4.25<6,",
-    "originality 4<5. Next: centre the art and add a little idle motion."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -879,10 +877,10 @@
   "status": "seen",
   "gap": {
    "reason": [
-    "Not judged (4oj) further. Built in packages/cursor-library; judged vs",
-    "HorizonX aero-arrow, round 3: lost, ours 4.25 (originality 4) against",
-    "4 originality; falls: layout 4<5, motion 1<3, aesthetics 4.25<6,",
-    "originality 4<5. Next: centre the art and add a little idle motion."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -943,9 +941,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours ripple-twin ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/aqua-ripple.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours ripple-twin (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/aqua-ripple.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1005,9 +1004,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours orbit-swept ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/blue-orbit.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours orbit-swept (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/blue-orbit.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1067,9 +1067,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours spiral-wind ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/blue-spiral.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours spiral-wind (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/blue-spiral.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1129,9 +1130,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours wave-bands ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/blue-waves.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours wave-bands (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/blue-waves.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1191,9 +1193,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours wing-pair ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/ember-swoosh.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "7, made 2026-12-18); history only.",
+    "Ours wing-pair (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/ember-swoosh.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1253,8 +1256,9 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours quill ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.25, made 2026-12-18); history only.",
+    "Ours quill (packages/logo-library) is built; the verdicts are in ",
     "lab/w-gap-logos/verdicts/gold-quill.json."
    ],
    "unit": "placeholder-logo-library"
@@ -1316,9 +1320,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours link-loop ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/green-link.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours link-loop (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/green-link.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1379,9 +1384,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours leaf-turn ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/leaf-whirl.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours leaf-turn (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/leaf-whirl.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1442,9 +1448,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours view-brackets ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/lime-brackets.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours view-brackets (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/lime-brackets.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1505,9 +1512,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours molecule ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/lime-molecule.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Ours molecule (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/lime-molecule.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1568,9 +1576,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours seal-loop ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/loop-seal.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Ours seal-loop (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/loop-seal.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1631,9 +1640,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours chain-nodes ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/node-chain.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours chain-nodes (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/node-chain.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1694,9 +1704,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours lattice-weave ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/olive-lattice.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours lattice-weave (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/olive-lattice.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1757,9 +1768,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours orange-loop ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/orange-loop.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours orange-loop (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/orange-loop.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1820,9 +1832,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours dandelion ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/pink-burst.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours dandelion (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/pink-burst.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1883,9 +1896,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours tulip-disc ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/red-bloom.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours tulip-disc (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/red-bloom.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1945,9 +1959,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours chevron-k ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/red-chevrons.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours chevron-k (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/red-chevrons.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2008,9 +2023,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours stripe-tile ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/red-tile.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours stripe-tile (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/red-tile.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2071,9 +2087,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours script-letter ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/script-accent.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Ours script-letter (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/script-accent.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2134,9 +2151,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours sprout-ribs ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/sprout-tile.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours sprout-ribs (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/sprout-tile.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2196,9 +2214,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours dune-rise ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/tan-crescent.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours dune-rise (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/tan-crescent.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2259,9 +2278,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours tilt-ring ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/tilted-ring.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours tilt-ring (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/tilted-ring.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2321,9 +2341,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours ink-dragon ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/violet-dragon.json."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.25, made 2026-12-18); history only.",
+    "Ours ink-dragon (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/violet-dragon.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2384,8 +2405,9 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours knot-x ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours knot-x (packages/logo-library) is built; the verdicts are in ",
     "lab/w-gap-logos/verdicts/violet-knot-x.json."
    ],
    "unit": "placeholder-logo-library"
@@ -2447,9 +2469,10 @@
   ],
   "gap": {
    "reason": [
-    "Not judged (4oj): the judge is on hold. Ours wire-cube ",
-    "(packages/logo-library) is built; earlier verdicts are in ",
-    "lab/w-gap-logos/verdicts/wire-cube.json."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours wire-cube (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/wire-cube.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2754,13 +2777,17 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4, made 2026-12-18); history only.",
     "judged lose, round 1 (lab/w-gap-mockups/verdicts/credit-card.json):",
     "ours 4; next: lighting, materials, real",
     "backdrop and model detail"
    ],
-   "unit": "mockup-studio"
-  },
-  "verdict": "lab/w-gap-mockups/verdicts/credit-card.json"
+   "unit": "mockup-studio",
+   "history": [
+    "lab/w-gap-mockups/verdicts/credit-card.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/mockups/desktop-mockup",
@@ -2979,13 +3006,17 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.33, made 2026-12-18); history only.",
     "judged lose, round 1 (lab/w-gap-mockups/verdicts/hand.json):",
     "ours 3.33; next: lighting, materials, real",
     "backdrop and model detail"
    ],
-   "unit": "mockup-studio"
-  },
-  "verdict": "lab/w-gap-mockups/verdicts/hand.json"
+   "unit": "mockup-studio",
+   "history": [
+    "lab/w-gap-mockups/verdicts/hand.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/mockups/lanyard-mockup",
@@ -3683,7 +3714,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-foil-002",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "7, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/alabaster-ice-silk",
@@ -3764,14 +3804,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look orchid-folds-005 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "orchid-folds-005",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "orchid-folds-005"
  },
  {
   "url": "https://horizonx.so/shaders/amethyst-slate-canopy",
@@ -3863,7 +3907,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "copper-fluid-008",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/apricot-pearl-vortex",
@@ -3957,7 +4010,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-rays-011",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/arctic-ice-beam",
@@ -4037,14 +4099,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
     "Built as look rose-beam-014 (technique beam); judged blind against",
     "the held capture, lost: aesthetics 5.5 under 5.75. Next: raise",
     "aesthetics (5.5 to 5.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+   ]
   },
-  "look": "rose-beam-014",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+  "look": "rose-beam-014"
  },
  {
   "url": "https://horizonx.so/shaders/azure-crown-spires",
@@ -4123,7 +4189,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-rays-017",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/bamboo-jade-canopy",
@@ -4202,7 +4277,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "rose-fluid-020",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/borealis-slate-silk",
@@ -4296,14 +4380,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look meadow-folds-023 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "meadow-folds-023",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "meadow-folds-023"
  },
  {
   "url": "https://horizonx.so/shaders/brushed-titanium-disc",
@@ -4397,6 +4485,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "4.75, made 2026-12-18); history only.",
     "Built as look meadow-crest-026 (technique crest); judged blind",
     "against the held capture, lost: colour 5 under 7, layout 5 under",
     "7, imagery 5 under 6, motion 4 under 5, aesthetics 4.75 under",
@@ -4404,10 +4494,12 @@
     "(5 to 7), imagery (5 to 6), motion (4 to 5), aesthetics (4.75 to",
     "7.25), originality (3 to 7)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
+   ]
   },
-  "look": "meadow-crest-026",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
+  "look": "meadow-crest-026"
  },
  {
   "url": "https://horizonx.so/shaders/celadon-sea-veil",
@@ -4498,7 +4590,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-fluid-029",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/cerulean-trench-wave",
@@ -4590,7 +4691,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "rose-pleat-032",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/chroma-phase-ribbons",
@@ -4683,7 +4793,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-foil-035",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "7, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/cmyk-rosette-halftone",
@@ -4775,7 +4894,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "meadow-halftone-038",
-  "verdict": "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/cobalt-electric-ribbon",
@@ -4866,7 +4994,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "dusk-arms-041",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/cobalt-mint-veil",
@@ -4957,7 +5094,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "lagoon-drip-044",
-  "verdict": "lab/w-gap-shaders/verdicts/lagoon-drip-044-r3.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "6, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/lagoon-drip-044-r3.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/color-eclipse",
@@ -5038,7 +5184,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "lagoon-eclipse-047",
-  "verdict": "lab/w-gap-shaders/verdicts/lagoon-eclipse-047-r3.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "7.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/lagoon-eclipse-047-r3.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/copper-cyan-filaments",
@@ -5118,14 +5273,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
     "Built as look saffron-beam-050 (technique beam); judged blind",
     "against the held capture, lost: aesthetics 5.5 under 5.75. Next:",
     "raise aesthetics (5.5 to 5.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+   ]
   },
-  "look": "saffron-beam-050",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+  "look": "saffron-beam-050"
  },
  {
   "url": "https://horizonx.so/shaders/crimson-amaranth-vortex",
@@ -5217,7 +5376,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-arms-053",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/crimson-rose-vortex",
@@ -5309,7 +5477,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "rose-rays-056",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/crimson-volumetric-aurora",
@@ -5402,7 +5579,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "glacier-shafts-059",
-  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/cyan-barcode-curtain",
@@ -5493,7 +5679,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "lagoon-shafts-062",
-  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/deep-sapphire-glow",
@@ -5584,7 +5779,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "meadow-shafts-065",
-  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/double-slit-wave-tank",
@@ -5677,16 +5881,20 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look glacier-chladni-068 (technique chladni); judged",
     "blind against the held capture, lost: colour 5 under 8, layout 6",
     "under 7, aesthetics 6 under 7.75, originality 5 under 6. Next:",
     "raise colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
     "originality (5 to 6)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+   ]
   },
-  "look": "glacier-chladni-068",
-  "verdict": "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+  "look": "glacier-chladni-068"
  },
  {
   "url": "https://horizonx.so/shaders/electric-emerald-vortex",
@@ -5778,7 +5986,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-fluid-071",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/elysian-terracotta-silk",
@@ -5859,14 +6076,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look lagoon-folds-074 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "lagoon-folds-074",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "lagoon-folds-074"
  },
  {
   "url": "https://horizonx.so/shaders/filament-flow",
@@ -5945,6 +6166,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "5.25, made 2026-12-18); history only.",
     "Built as look lagoon-filament-flow-077 (technique filament-flow);",
     "judged blind against the held capture, lost: colour 5 under 6,",
     "layout 5 under 7, imagery 6 under 8, motion 5 under 6, aesthetics",
@@ -5952,10 +6175,12 @@
     "6), layout (5 to 7), imagery (6 to 8), motion (5 to 6), aesthetics",
     "(5.25 to 7.75), originality (4 to 9)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/lagoon-filament-flow-077-r3.json"
+   ]
   },
-  "look": "lagoon-filament-flow-077",
-  "verdict": "lab/w-gap-shaders/verdicts/lagoon-filament-flow-077-r3.json"
+  "look": "lagoon-filament-flow-077"
  },
  {
   "url": "https://horizonx.so/shaders/flowing-waves",
@@ -6023,14 +6248,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "6.25, made 2026-12-18); history only.",
     "Built as look glacier-wave-centre-080 (technique wave-centre);",
     "judged blind against the held capture, lost: originality 4 under",
     "7. Next: raise originality (4 to 7)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-wave-centre-080-r3.json"
+   ]
   },
-  "look": "glacier-wave-centre-080",
-  "verdict": "lab/w-gap-shaders/verdicts/glacier-wave-centre-080-r3.json"
+  "look": "glacier-wave-centre-080"
  },
  {
   "url": "https://horizonx.so/shaders/frosted-prism-louvers",
@@ -6123,7 +6352,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "slate-flutes-083",
-  "verdict": "lab/w-gap-shaders/verdicts/jade-flutes-049-r3.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "5.25, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-flutes-049-r3.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/glacial-sapphire-silk",
@@ -6216,7 +6454,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "slate-fluid-086",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/golden-deep-horizon",
@@ -6309,7 +6556,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "rose-shafts-089",
-  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/halftone-orbit",
@@ -6392,14 +6648,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6.75, made 2026-12-18); history only.",
     "Built as look copper-halftone-orbit-092 (technique",
     "halftone-orbit); judged blind against the held capture, lost:",
     "originality 5 under 6. Next: raise originality (5 to 6)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/copper-halftone-orbit-092-r2.json"
+   ]
   },
-  "look": "copper-halftone-orbit-092",
-  "verdict": "lab/w-gap-shaders/verdicts/copper-halftone-orbit-092-r2.json"
+  "look": "copper-halftone-orbit-092"
  },
  {
   "url": "https://horizonx.so/shaders/holographic-aurora-sheet",
@@ -6494,7 +6754,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "orchid-foil-095",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "7, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/hyperdrive-ice-vortex",
@@ -6586,7 +6855,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "jade-rays-098",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/iceberg-sapphire-crest",
@@ -6678,14 +6956,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
     "Built as look copper-beam-101 (technique beam); judged blind",
     "against the held capture, lost: aesthetics 5.5 under 5.75. Next:",
     "raise aesthetics (5.5 to 5.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+   ]
   },
-  "look": "copper-beam-101",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+  "look": "copper-beam-101"
  },
  {
   "url": "https://horizonx.so/shaders/indigo-lilac-beam",
@@ -6778,14 +7060,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
     "Built as look ember-beam-104 (technique beam); judged blind",
     "against the held capture, lost: aesthetics 5.5 under 5.75. Next:",
     "raise aesthetics (5.5 to 5.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+   ]
   },
-  "look": "ember-beam-104",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+  "look": "ember-beam-104"
  },
  {
   "url": "https://horizonx.so/shaders/iridescent-petal",
@@ -6865,6 +7151,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
     "Built as look meadow-iridescent-petal-107 (technique",
     "iridescent-petal); judged blind against the held capture, lost:",
     "colour 6 under 7, layout 5 under 7, imagery 5 under 6, aesthetics",
@@ -6872,10 +7160,12 @@
     "layout (5 to 7), imagery (5 to 6), aesthetics (5.5 to 7.5),",
     "originality (4 to 8)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-iridescent-petal-107-r2.json"
+   ]
   },
-  "look": "meadow-iridescent-petal-107",
-  "verdict": "lab/w-gap-shaders/verdicts/meadow-iridescent-petal-107-r2.json"
+  "look": "meadow-iridescent-petal-107"
  },
  {
   "url": "https://horizonx.so/shaders/kinetic-fuchsia-silk",
@@ -6955,7 +7245,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "meadow-fluid-110",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/kyoto-persimmon-silk",
@@ -7036,14 +7335,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look jade-folds-113 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "jade-folds-113",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "jade-folds-113"
  },
  {
   "url": "https://horizonx.so/shaders/light-warp",
@@ -7125,6 +7428,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.25, made 2026-12-18); history only.",
     "Built as look meadow-light-warp-116 (technique light-warp); judged",
     "blind against the held capture, lost: colour 6 under 7, layout 6",
     "under 7, imagery 5 under 7, aesthetics 5.25 under 7.25,",
@@ -7132,10 +7437,12 @@
     "7), imagery (5 to 7), aesthetics (5.25 to 7.25), originality (5 to",
     "7)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-light-warp-116-r2.json"
+   ]
   },
-  "look": "meadow-light-warp-116",
-  "verdict": "lab/w-gap-shaders/verdicts/meadow-light-warp-116-r2.json"
+  "look": "meadow-light-warp-116"
  },
  {
   "url": "https://horizonx.so/shaders/liquid-surface",
@@ -7219,6 +7526,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "4.25, made 2026-12-18); history only.",
     "Built as look rose-liquid-surface-119 (technique liquid-surface);",
     "judged blind against the held capture, lost: colour 5 under 7,",
     "layout 3 under 6, imagery 4 under 6, aesthetics 4.25 under 7,",
@@ -7226,10 +7535,12 @@
     "6), imagery (4 to 6), aesthetics (4.25 to 7), originality (3 to",
     "7)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-liquid-surface-119-r2.json"
+   ]
   },
-  "look": "rose-liquid-surface-119",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-liquid-surface-119-r2.json"
+  "look": "rose-liquid-surface-119"
  },
  {
   "url": "https://horizonx.so/shaders/luminous-jade-silk",
@@ -7309,7 +7620,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "jade-fluid-122",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/magma-ridge-wave",
@@ -7388,7 +7708,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "jade-horizon-125",
-  "verdict": "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.25, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/melting-grains",
@@ -7466,6 +7795,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "4, made 2026-12-18); history only.",
     "Built as look glacier-melting-grains-128 (technique",
     "melting-grains); judged blind against the held capture, lost:",
     "colour 4 under 6, imagery 3 under 6, motion 4 under 5, aesthetics",
@@ -7473,10 +7804,12 @@
     "imagery (3 to 6), motion (4 to 5), aesthetics (4 to 6.5),",
     "originality (4 to 7)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-melting-grains-128-r2.json"
+   ]
   },
-  "look": "glacier-melting-grains-128",
-  "verdict": "lab/w-gap-shaders/verdicts/glacier-melting-grains-128-r2.json"
+  "look": "glacier-melting-grains-128"
  },
  {
   "url": "https://horizonx.so/shaders/midnight-indigo-flare",
@@ -7568,7 +7901,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "cobalt-arms-131",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/molten-amber-silk",
@@ -7662,14 +8004,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look meadow-folds-134 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "meadow-folds-134",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "meadow-folds-134"
  },
  {
   "url": "https://horizonx.so/shaders/molten-gold-horizon",
@@ -7762,7 +8108,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "slate-arms-137",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/neon-candy-coral",
@@ -7840,7 +8195,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "copper-pleat-140",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/nocturne-tanzanite-plume",
@@ -7931,7 +8295,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "jade-shafts-143",
-  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/old-television",
@@ -8007,7 +8380,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-old-television-146",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-old-television-146-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "4.25, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-old-television-146-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/orchid-amethyst-silk",
@@ -8101,14 +8483,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look glacier-folds-149 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "glacier-folds-149",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "glacier-folds-149"
  },
  {
   "url": "https://horizonx.so/shaders/orchid-coral-pleats",
@@ -8199,7 +8585,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "lagoon-pleat-152",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/pacific-turquoise-reef",
@@ -8277,7 +8672,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-fluid-155",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/peach-lavender-wave",
@@ -8356,7 +8760,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-pleat-158",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/periwinkle-electric-silk",
@@ -8437,7 +8850,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-pleat-161",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/periwinkle-starbloom-wave",
@@ -8520,7 +8942,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "dusk-rays-164",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/phosphor-flow",
@@ -8584,16 +9015,20 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5, made 2026-12-18); history only.",
     "Built as look cobalt-phosphor-flow-167 (technique phosphor-flow);",
     "judged blind against the held capture, lost: layout 4 under 6,",
     "imagery 6 under 7, aesthetics 5 under 5.5, originality 4 under 8.",
     "Next: raise layout (4 to 6), imagery (6 to 7), aesthetics (5 to",
     "5.5), originality (4 to 8)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/cobalt-phosphor-flow-167-r2.json"
+   ]
   },
-  "look": "cobalt-phosphor-flow-167",
-  "verdict": "lab/w-gap-shaders/verdicts/cobalt-phosphor-flow-167-r2.json"
+  "look": "cobalt-phosphor-flow-167"
  },
  {
   "url": "https://horizonx.so/shaders/pleiades-cerulean-tide",
@@ -8672,14 +9107,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look dusk-folds-170 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "dusk-folds-170",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "dusk-folds-170"
  },
  {
   "url": "https://horizonx.so/shaders/prism-iris-lavender",
@@ -8773,14 +9212,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look meadow-folds-173 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "meadow-folds-173",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "meadow-folds-173"
  },
  {
   "url": "https://horizonx.so/shaders/prism-plum-champagne",
@@ -8873,7 +9316,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "meadow-arms-176",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/pulsar-ember-silk",
@@ -8967,14 +9419,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look jade-folds-179 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "jade-folds-179",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "jade-folds-179"
  },
  {
   "url": "https://horizonx.so/shaders/rainbow-diffraction-grooves",
@@ -9065,7 +9521,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "copper-foil-182",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "7, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/rose-sage-ribbon",
@@ -9156,7 +9621,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-fluid-185",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/sakura-orchid-wave",
@@ -9235,7 +9709,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "orchid-arms-188",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/scarlet-alabaster-wave",
@@ -9327,7 +9810,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "slate-pleat-191",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/shader-animation",
@@ -9403,6 +9895,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
     "Built as look dusk-ripple-bands-194 (technique ripple-bands);",
     "judged blind against the held capture, lost: layout 5 under 7,",
     "imagery 6 under 8, motion 5 under 6, aesthetics 5.5 under 7.75,",
@@ -9410,10 +9904,12 @@
     "8), motion (5 to 6), aesthetics (5.5 to 7.75), originality (3 to",
     "8)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-ripple-bands-194-r2.json"
+   ]
   },
-  "look": "dusk-ripple-bands-194",
-  "verdict": "lab/w-gap-shaders/verdicts/dusk-ripple-bands-194-r2.json"
+  "look": "dusk-ripple-bands-194"
  },
  {
   "url": "https://horizonx.so/shaders/shadow-moon-sphere",
@@ -9506,7 +10002,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-rays-197",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/silkscreen-duotone-mesh",
@@ -9599,7 +10104,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-halftone-200",
-  "verdict": "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/siri-wave",
@@ -9673,6 +10187,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look lagoon-siri-wave-203 (technique siri-wave); judged",
     "blind against the held capture, lost: colour 6 under 7, layout 6",
     "under 7, imagery 6 under 7, motion 6 under 7, aesthetics 6 under",
@@ -9680,10 +10196,12 @@
     "to 7), imagery (6 to 7), motion (6 to 7), aesthetics (6 to 8),",
     "originality (4 to 6)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/lagoon-siri-wave-203-r2.json"
+   ]
   },
-  "look": "lagoon-siri-wave-203",
-  "verdict": "lab/w-gap-shaders/verdicts/lagoon-siri-wave-203-r2.json"
+  "look": "lagoon-siri-wave-203"
  },
  {
   "url": "https://horizonx.so/shaders/solar-cobalt-wave",
@@ -9775,7 +10293,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "jade-fluid-206",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/solar-pillar-curtain",
@@ -9866,7 +10393,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "lagoon-pleat-209",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/solstice-copper-dawn",
@@ -9957,7 +10493,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "orchid-arms-212",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/steel-storm-slash",
@@ -10048,7 +10593,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "jade-rays-215",
-  "verdict": "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/sunset-coral-swirl",
@@ -10139,7 +10693,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "ember-arms-218",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/tangerine-sienna-dome",
@@ -10230,7 +10793,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "rose-pleat-221",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/topographic-flow",
@@ -10310,7 +10882,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-topographic-flow-224",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-topographic-flow-224-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-topographic-flow-224-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/turing-coral-reaction",
@@ -10402,16 +10983,20 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look glacier-chladni-227 (technique chladni); judged",
     "blind against the held capture, lost: colour 5 under 8, layout 6",
     "under 7, aesthetics 6 under 7.75, originality 5 under 6. Next:",
     "raise colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
     "originality (5 to 6)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+   ]
   },
-  "look": "glacier-chladni-227",
-  "verdict": "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+  "look": "glacier-chladni-227"
  },
  {
   "url": "https://horizonx.so/shaders/ultramarine-grid-silk",
@@ -10504,7 +11089,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "glacier-pleat-230",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/velvet-plume-cloud",
@@ -10595,7 +11189,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "dusk-fluid-233",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/vermilion-ember-swell",
@@ -10686,7 +11289,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "meadow-pleat-236",
-  "verdict": "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/violet-iris-glass",
@@ -10778,7 +11390,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "copper-fluid-239",
-  "verdict": "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/volcanic-magma-silk",
@@ -10858,7 +11479,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "meadow-shafts-242",
-  "verdict": "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/warm-amber-silk",
@@ -10951,7 +11581,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "saffron-arms-245",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/wisteria-mist-sunburst",
@@ -11042,7 +11681,16 @@
    "packages/shader-library/src/looks/export.ts"
   ],
   "look": "meadow-arms-248",
-  "verdict": "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
+   ],
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/shaders/zephyr-vermilion-crest",
@@ -11134,14 +11782,18 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
     "Built as look ember-folds-251 (technique folds); judged blind",
     "against the held capture, lost: colour 6 under 7, aesthetics 6",
     "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
   },
-  "look": "ember-folds-251",
-  "verdict": "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+  "look": "ember-folds-251"
  },
  {
   "url": "https://horizonx.so/textures/anaglyph-3d",
@@ -11214,13 +11866,17 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.25, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.25.",
     "Falls: aesthetics 4.25<5",
     "originality 4<5"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/anaglyph-3d.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/anaglyph-3d.json"
+   ]
   }
  },
  {
@@ -11305,6 +11961,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 5.",
     "Falls: colour 5<7",
@@ -11313,7 +11971,9 @@
     "originality 3<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/astral-dust.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/astral-dust.json"
+   ]
   }
  },
  {
@@ -11384,6 +12044,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.",
     "Falls: colour 3<4",
@@ -11393,7 +12055,9 @@
     "originality 4<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/ink-crosshatch.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/ink-crosshatch.json"
+   ]
   }
  },
  {
@@ -11476,6 +12140,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.75.",
     "Falls: colour 4<6",
@@ -11485,7 +12151,9 @@
     "originality 5<7"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/chrome-scales-default-look.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/chrome-scales-default-look.json"
+   ]
   }
  },
  {
@@ -11561,13 +12229,17 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.5, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.5.",
     "Falls: aesthetics 4.5<5",
     "originality 5<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/contour-type-default-look.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/contour-type-default-look.json"
+   ]
   }
  },
  {
@@ -11649,6 +12321,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.75.",
     "Falls: colour 4<5",
@@ -11657,7 +12331,9 @@
     "aesthetics 3.75<5.75"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/image-dithering.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/image-dithering.json"
+   ]
   }
  },
  {
@@ -11732,6 +12408,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.25, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.25.",
     "Falls: colour 3<4",
@@ -11741,7 +12419,9 @@
     "originality 4<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/emboss.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/emboss.json"
+   ]
   }
  },
  {
@@ -11824,6 +12504,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.25, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.25.",
     "Falls: layout 5<6",
@@ -11831,7 +12513,9 @@
     "aesthetics 4.25<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/mezzotint.json"
+   ]
   }
  },
  {
@@ -11922,6 +12606,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.75, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.75.",
     "Falls: imagery 4<6",
@@ -11929,7 +12615,9 @@
     "originality 5<7"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/fluted-glass.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/fluted-glass.json"
+   ]
   }
  },
  {
@@ -12022,12 +12710,16 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.25, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 5.25.",
     "Falls: motion 2<4"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/glass-block-default-look.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/glass-block-default-look.json"
+   ]
   }
  },
  {
@@ -12107,6 +12799,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.75.",
     "Falls: colour 4<5",
@@ -12115,7 +12809,9 @@
     "aesthetics 3.75<5.75"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/image-dithering.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/image-dithering.json"
+   ]
   }
  },
  {
@@ -12202,7 +12898,16 @@
    "packages/image-effects/src/presets.ts",
    "packages/image-effects/src/looks.json"
   ],
-  "verdict": "lab/w-gap-image-fx/verdicts/holo-default-look.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "5.5, made 2026-12-18); history only."
+   ],
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/holo-default-look.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/textures/ink-crosshatch",
@@ -12271,6 +12976,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.",
     "Falls: colour 3<4",
@@ -12280,7 +12987,9 @@
     "originality 4<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/ink-crosshatch.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/ink-crosshatch.json"
+   ]
   }
  },
  {
@@ -12349,6 +13058,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.25, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.25.",
     "Falls: colour 5<6",
@@ -12357,7 +13068,9 @@
     "originality 5<7"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/knit.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/knit.json"
+   ]
   }
  },
  {
@@ -12434,6 +13147,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.5, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.5.",
     "Falls: colour 5<7",
@@ -12443,7 +13158,9 @@
     "originality 4<5"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/light-leak.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/light-leak.json"
+   ]
   }
  },
  {
@@ -12533,6 +13250,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.75.",
     "Falls: colour 4<7",
@@ -12542,7 +13261,9 @@
     "originality 6<7"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/frosted-glass.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/frosted-glass.json"
+   ]
   }
  },
  {
@@ -12622,6 +13343,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.25, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.25.",
     "Falls: layout 5<6",
@@ -12629,7 +13352,9 @@
     "aesthetics 4.25<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/mezzotint.json"
+   ]
   }
  },
  {
@@ -12710,7 +13435,16 @@
    "packages/image-effects/src/presets.ts",
    "packages/image-effects/src/looks.json"
   ],
-  "verdict": "lab/w-gap-image-fx/verdicts/marquee.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "5.5, made 2026-12-18); history only."
+   ],
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/marquee.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/textures/pixel-sort",
@@ -12775,13 +13509,17 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.75, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 5.75.",
     "Falls: motion 2<4",
     "originality 5<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/pixel-sort.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/pixel-sort.json"
+   ]
   }
  },
  {
@@ -12862,6 +13600,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 5.5.",
     "Falls: colour 5<6",
@@ -12869,7 +13609,9 @@
     "originality 4<5"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/prism-strands.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/prism-strands.json"
+   ]
   }
  },
  {
@@ -12944,6 +13686,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.",
     "Falls: layout 4<6",
@@ -12952,7 +13696,9 @@
     "originality 4<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/retro-matrix-default-look.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/retro-matrix-default-look.json"
+   ]
   }
  },
  {
@@ -13032,13 +13778,17 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 5.5.",
     "Falls: imagery 6<7",
     "aesthetics 5.5<6.5"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/riso-offset.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/riso-offset.json"
+   ]
   }
  },
  {
@@ -13114,6 +13864,8 @@
   "ours": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 3.",
     "Falls: colour 3<4",
@@ -13123,7 +13875,9 @@
     "originality 5<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/bit-plate.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/bit-plate.json"
+   ]
   }
  },
  {
@@ -13196,7 +13950,16 @@
    "packages/image-effects/src/presets.ts",
    "packages/image-effects/src/looks.json"
   ],
-  "verdict": "lab/w-gap-image-fx/verdicts/slit-scan.json"
+  "gap": {
+   "reason": [
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "6, made 2026-12-18); history only."
+   ],
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/slit-scan.json"
+   ]
+  }
  },
  {
   "url": "https://horizonx.so/textures/stained-glass",
@@ -13273,6 +14036,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.75, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.75.",
     "Falls: colour 6<7",
@@ -13280,7 +14045,9 @@
     "aesthetics 4.75<6.5"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/stained-glass.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/stained-glass.json"
+   ]
   }
  },
  {
@@ -13357,12 +14124,16 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.5, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.5.",
     "Falls: originality 4<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/trace-motion-default-look.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/trace-motion-default-look.json"
+   ]
   }
  },
  {
@@ -13447,6 +14218,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 5.5.",
     "Falls: colour 6<7",
@@ -13456,7 +14229,9 @@
     "originality 5<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/vignette-bloom.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/vignette-bloom.json"
+   ]
   }
  },
  {
@@ -13536,6 +14311,8 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.25, made 2026-12-18); history only.",
     "Own editor built (packages/image-effects); judged",
     "round 1 beside the capture: ours 4.25.",
     "Falls: layout 5<6",
@@ -13543,7 +14320,9 @@
     "aesthetics 4.25<6"
    ],
    "unit": "image-effect-editor",
-   "verdict": "lab/w-gap-image-fx/verdicts/mezzotint.json"
+   "history": [
+    "lab/w-gap-image-fx/verdicts/mezzotint.json"
+   ]
   }
  },
  {

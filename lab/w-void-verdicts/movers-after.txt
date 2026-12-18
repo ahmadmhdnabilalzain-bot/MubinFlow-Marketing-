@@ -1,0 +1,43 @@
+today 2026-12-18T03:17:13Z
+counts before: {"rows":7779,"verdictKey":0,"oursNoGap":0,"oursOnCountingVerdict":0,"oursOnVoidVerdict":0,"gapNamesVerdict":0,"gapSaysNotJudged4op":973}
+== cursor rows
+   run: node tools/cursors-rows.mjs
+   | rows already settled
+   catalogue hash 0444dcc9afa4 -> 0444dcc9afa4 (unchanged)
+== interface rows (MCP)
+   run: node tools/interface-rows.mjs
+   | manifest: rival
+   | api-catalog: ours
+   | signin: rival
+   | endpoint: ours
+   | tools: rival
+   | export: rival
+   | copy-prompt: ours
+   | llms: rival
+   | llms-full: ours
+   | llms-catalog: ours
+   | robots: rival
+   | sitemap: ours
+   catalogue hash 0444dcc9afa4 -> 0444dcc9afa4 (unchanged)
+== logo rows
+   run: node tools/logo-rows.mjs
+   catalogue hash 0444dcc9afa4 -> 0444dcc9afa4 (unchanged)
+== props rows
+   run: node tools/props-rows.mjs
+   | rows written
+   catalogue hash 0444dcc9afa4 -> 0444dcc9afa4 (unchanged)
+== image-effect rows
+   run: node packages/image-effects/live/rows.mjs
+   | moved 0, kept as gap 140
+   catalogue hash 0444dcc9afa4 -> 0444dcc9afa4 (unchanged)
+== shader rows
+   run: node --import tsx packages/shader-library/live/update-catalogue.ts
+   | d: 1 rows updated
+   | d2: 0 rows updated
+   | d3: 1 rows updated
+   catalogue hash 0444dcc9afa4 -> 0444dcc9afa4 (unchanged)
+== void migration
+   run: node tools/verdict-void-rows.mjs
+   | 0 rows were put back on a void verdict {}
+   catalogue hash 0444dcc9afa4 -> 0444dcc9afa4 (unchanged)
+counts after: {"rows":7779,"verdictKey":0,"oursNoGap":0,"oursOnCountingVerdict":0,"oursOnVoidVerdict":0,"gapNamesVerdict":0,"gapSaysNotJudged4op":973}

@@ -2,6 +2,13 @@
 // judged blind beside the social rivals' own feed pictures (their shown
 // work), not beside web pages. Pure parts: the task, the parse and the
 // comparison; the call itself is in tools/floor-social.mjs.
+import { verdictCounts } from './verdict-void.mjs';
+
+/** Whether a social floor verdict is a pass that counts (LEDGER 4op):
+ * its outcome is "pass" and it is dated on or after the cut. */
+export const socialPasses = (v) => v?.outcome === 'pass'
+  && verdictCounts(v);
+
 export const POINTS = ['type', 'colour', 'layout', 'imagery', 'clarity',
   'originality'];
 const LETTERS = ['A', 'B', 'C', 'D'];

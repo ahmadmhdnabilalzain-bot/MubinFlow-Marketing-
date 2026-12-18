@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseList } from './references.mjs';
+import { voidProblems } from './verdict-void-rows.mjs';
 
 export const FAMILIES = new Set(['template', 'section', 'component',
   'design-system', 'dashboard', 'ui-kit', '3d-site', 'texture', 'shader',
@@ -111,6 +112,7 @@ export function rowProblems(root, part, r, lists = {}) {
     bad.push(`${id}: claim without quoted words`);
   }
   bad.push(...captureProblems(id, part, r, lists));
+  bad.push(...voidProblems(root, id, r, part));
   return bad;
 }
 

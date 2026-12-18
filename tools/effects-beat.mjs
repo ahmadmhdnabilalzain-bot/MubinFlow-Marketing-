@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
+import { countingVerdicts } from './lib/verdict-void.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -28,6 +29,18 @@ export function readVerdicts() {
   return fs.existsSync(VERDICTS)
     ? JSON.parse(fs.readFileSync(VERDICTS, 'utf8'))
     : { ledger: ['4ng', '4nh'], verdicts: [] };
+}
+
+/** The pairs whose latest verdict that counts (LEDGER 4op) is a win;
+ * a verdict made before the cut, or undated, is history only. */
+export function wonPairs(rec) {
+  const latest = new Map();
+  for (const v of [...countingVerdicts(rec.verdicts)]
+    .sort((a, b) => a.round - b.round)) {
+    latest.set(`${v.effect}|${v.rival.id}|${v.rival.piece}`, v);
+  }
+  return [...latest.entries()].filter(([, v]) => v.outcome === 'win')
+    .map(([k]) => k);
 }
 
 /** Files a verdict: replaces the same pair and round, else appends. */
@@ -105,7 +118,8 @@ export async function main(argv) {
       + `${v.outcome}; ours ${v.oursOverall} originality `
       + `${v.oursOriginality} vs ${v.rivalOriginality}; falls `
       + `${v.falls.map((f) => `${f.criterion} ${f.ours}<${f.floor}`)
-        .join(', ') || 'none'}; USD ${v.costUsd}`);
+        .join(', ') || 'none'}; USD ${v.costUsd}; pairs won that count `
+      + `${wonPairs(readVerdicts()).length}`);
   }
 }
 

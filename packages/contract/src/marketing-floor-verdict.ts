@@ -11,6 +11,7 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingFloorSector } from "./marketing-floor";
+import { marketingVerdictCounts } from "./marketing-verdict-void";
 import margin from "../../../org/floor-margin.json";
 
 /** The ten points of the floor (LEDGER 4mi), in the owner's order:
@@ -302,7 +303,7 @@ export const marketingFloorKey = (v: { jobNumber: string; kind: string;
   `${v.jobNumber}/${v.kind}/${v.subject}/r${v.round}`;
 
 type Row = Pick<MarketingFloorVerdict, "kind" | "subject" | "round"
-  | "outcome">;
+  | "outcome"> & { at?: string };
 
 /** Why a verdict may not follow the ones before it: rounds run one by
  * one from 1, each after a "back", and nothing follows a pass or a hold. */
@@ -315,7 +316,8 @@ export function marketingFloorRoundProblems(prior: Row[], next: Row):
     out.push(`floor gate: round ${next.round} of ${next.subject} follows `
       + `${same.length} earlier round(s); rounds run one by one`);
   }
-  if (same.some((p) => p.outcome !== "back")) {
+  if (same.some((p) => p.outcome !== "back"
+    && marketingVerdictCounts(p))) {
     out.push(`floor gate: ${next.subject} was already passed or held`);
   }
   return out;
@@ -326,6 +328,7 @@ export function marketingFloorRoundProblems(prior: Row[], next: Row):
 export function marketingFloorShownProblems(verdicts: Row[],
   kind: Row["kind"], subjects: string[], at: string): string[] {
   return subjects.filter((s) => !verdicts.some((v) => v.kind === kind
-    && v.subject === s && v.outcome === "pass")).map((s) =>
+    && v.subject === s && v.outcome === "pass"
+    && marketingVerdictCounts(v))).map((s) =>
     `floor gate: ${s} has no passing floor verdict; it is not ${at}`);
 }
