@@ -221,7 +221,9 @@ test('floor-all asks the rubric of every kind it covers', () => {
     'o', '--ours', 'a.png'];
   assert.throws(() => allArgs(base), /--brief is required/);
   assert.throws(() => allArgs([...base, '--brief', 'b']), /--piece/);
-  assert.equal(allArgs([...base, '--brief', 'b', '--piece', 'p']).lang,
+  const pg = [...base, '--brief', 'b', '--piece', 'p'];
+  assert.throws(() => allArgs(pg), /--business and --copy/);
+  assert.equal(allArgs([...pg, '--business', 'B', '--copy', 'c']).lang,
     'en');
   const post = ['--kind', 'post', '--job', 'j', '--subject', 's', '--out',
     'o', '--ours', 'a.png', '--brief', 'b', '--piece', 'p'];

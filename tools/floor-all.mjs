@@ -16,8 +16,8 @@
 // The creative director's rubric (LEDGER 4oh, tools/cd-judge.mjs) is
 // asked of every kind it covers: --brief brief.json, --lang en|ar, and
 // the piece's words from --piece piece.json (a page's from --capture).
-// A post, story or ad also needs --business and --copy, so that each
-// picture is checked to show the business (LEDGER 4og); a "no" fails.
+// Every kind with pictures and copy also needs --business and --copy,
+// so that each picture is checked to show the business (LEDGER 4og); a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,7 +36,8 @@ import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
 
 const CD_KINDS = Object.keys(rubric.kinds);
-const FIT_KINDS = ['post', 'story', 'ad'];
+const FIT_KINDS = CD_KINDS.filter((k) => !['effect', 'app-screen']
+  .includes(k));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--capture', '--probe', '--film', '--piece', '--brief', '--lang',
