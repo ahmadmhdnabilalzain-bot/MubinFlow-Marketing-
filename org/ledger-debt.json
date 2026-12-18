@@ -899,17 +899,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
- },
- {
-  "id": "4qa",
-  "grade": "missing",
-  "unit": "live-mark",
-  "plan": "a live product shows a Live mark; a gate refuses its absence",
-  "files": [
-   "tools/lib/concept-facts.mjs",
-   "org/mubinflow-family.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
  }
 ]

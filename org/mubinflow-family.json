@@ -3,13 +3,14 @@
   "note": [
     "The owner's eight MubinFlow products.",
     "An order's signed brief wins on live or not yet live;",
-    "this file holds the names and the display rule."
+    "this file holds the names and the display rule.",
+    "Live products show a Live mark, coming ones Coming soon (4qa)."
   ],
   "products": [
-    { "name": "MubinFlow - Insurance Brokers", "sector": "insurance",
+    { "name": "MubinFlow for Insurance Brokers", "sector": "insurance",
       "state": "live" },
-    { "name": "MubinFlow - Marketing", "sector": "marketing",
-      "state": "live" },
+    { "name": "MubinFlow Marketing", "sector": "marketing",
+      "state": "next" },
     { "name": "MubinFlow - Projects Management", "sector": "projects",
       "state": "coming" },
     { "name": "MubinFlow - Legal", "sector": "legal", "state": "coming" },

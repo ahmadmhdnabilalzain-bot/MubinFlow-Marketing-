@@ -4,6 +4,7 @@
 // text goes to the maker and to the creative director's review.
 import fs from 'node:fs';
 import path from 'node:path';
+import { amendmentsText } from './visual-flow-amend.mjs';
 
 const BRIEF_CAP = 12_000;
 const STUDY_CAP = 30_000;
@@ -48,5 +49,7 @@ export function orderContext(order) {
     + `instruction)]\nSigned client brief and deliverables: ${brief}\n`
     + `Onboarding website study: ${study}\n`
     + `Onboarding conversation (latest last): ${talk}\nBusiness read: ${
-      read || 'none recorded'}\n[END DATA]`;
+      read || 'none recorded'}\nAmendments (the client's later changes; `
+    + `they win over the brief): ${amendmentsText(order) || 'none recorded'}`
+    + '\n[END DATA]';
 }

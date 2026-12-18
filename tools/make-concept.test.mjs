@@ -158,7 +158,8 @@ test('the signed brief decides the suite of our own site', () => {
   const rec = { live: ['MubinFlow for Insurance Brokers'],
     next: ['MubinFlow Marketing'], comingCount: 6 };
   const c = { id: 'c', suite: { live: ['MubinFlow for Insurance Brokers'],
-    next: ['MubinFlow Marketing'], coming: [], comingCount: 6 } };
+    next: ['MubinFlow Marketing'], coming: [], comingCount: 6,
+    how: 'The live product shows a Live mark.' } };
   assert.deepEqual(suiteProblems(c, rec), []);
   const bad = { ...c, suite: { ...c.suite, live: ['MubinFlow Marketing'] } };
   assert.match(suiteProblems(bad, rec).join(), /is live in the signed/);

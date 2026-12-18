@@ -1153,8 +1153,10 @@
  {
   "id": "4qa",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "not built yet (debt 4qa)"
+  "grade": "enforced",
+  "evidence": [
+   "tools/live-mark.test.mjs: 4qa: a live product without",
+   "tools/live-mark.test.mjs: 4qa: the family file"
+  ]
  }
 ]
