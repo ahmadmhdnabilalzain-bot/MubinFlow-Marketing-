@@ -45,6 +45,6 @@ export function propRow(item, built, spec, family, heldDir) {
     asked: [spec.w, spec.d, spec.h],
     fbx: hashOf(at('fbx')),
     blend: hashOf(at('blend')),
-    cover: `covers/${item.id}.webp`,
+    cover: `covers/prop-${item.id}.webp`,
   });
 }
