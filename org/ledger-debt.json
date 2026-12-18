@@ -932,5 +932,19 @@
   ],
   "due": "2026-12-20",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4ou",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": [
+   "every section filled or code-confirmed none",
+   "test fails on a missing section"
+  ],
+  "files": [
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
  }
 ]

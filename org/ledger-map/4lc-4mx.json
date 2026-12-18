@@ -787,5 +787,7 @@
   { "id": "4os", "class": "rule", "grade": "missing", "evidence": [],
     "why": "owner: motion notes have a minimum length (4os)" },
   { "id": "4ot", "class": "fact", "grade": "n/a", "evidence": [],
-    "why": "owner: 4or covers every video in every service (4ot)" }
+    "why": "owner: 4or covers every video in every service (4ot)" },
+  { "id": "4ou", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: a full breakdown of every video (4ou)" }
 ]

@@ -7265,3 +7265,8 @@ The owner's words are in
   we have in videos no matter what service it is". Fact: every video in
   every service (social, ads, UGC, film, website and app recordings,
   effects, shaders, cursors, motion), ours and references alike.
+- **4ou** (2026-12-18) Owner: the description is "literally a full
+  breakdown of the video ... length with caption, hooks, transition
+  details, effects, sfx, vfx, literally everything". Rule: every note
+  carries the full section list (unit w-motion-notes); "none" only
+  where code confirms it; Arabic words are read by Claude, not Gemini.
