@@ -149,6 +149,7 @@ export * from "./marketing-lesson";
 export * from "./marketing-lifecycle";
 export * from "./marketing-meeting";
 export * from "./marketing-motion-note";
+export * from "./marketing-note-overlap";
 export * from "./marketing-order-id";
 export * from "./marketing-org";
 export * from "./marketing-period";

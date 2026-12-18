@@ -926,9 +926,12 @@
  },
  {
   "id": "4pk",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-motion-notes",
-  "plan": "overlap check against reference notes; wired into specs",
+  "plan": [
+   "check built (noteOverlap, refuseCopiedNote)",
+   "callers: w-ui-motion, w-gen-models wire it where specs are taken"
+  ],
   "files": [
    "tools/lib/motion-notes.mjs",
    "packages/contract/src"

@@ -997,8 +997,12 @@
   {
     "id": "4pk",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "partial",
+    "evidence": [
+      "tools/note-overlap.test.mjs",
+      "test: 4pk a spec written from scratch passes against every note",
+      "test: 4pk a lightly edited copy of a note timeline is refused"
+    ],
     "why": "owner: video notes guide thinking; specs never copy them"
   }
 ]
