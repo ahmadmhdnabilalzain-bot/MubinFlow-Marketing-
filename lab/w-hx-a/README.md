@@ -1,9 +1,11 @@
-# w-hx-a: HorizonX /explore, first 3156 of the sorted list
+# w-hx-a: HorizonX sounds and first-half non-sound /explore items
 
-Rows: `org/horizonx-catalogue/a.json` (3156). List: `explore-a.txt`:
-`/explore` and the first 3155 /explore URLs of `explore-full-sorted.txt`
-(6312 items; from part c's sitemap.json), up to but not including
-`low-dwarf-upset-04-voice`. Part b has the rest.
+Rows: `org/horizonx-catalogue/a.json` (5599): every sound URL of
+`sitemap-sounds.txt` (4853) and the 746 non-sound items of the first
+half of the sorted /explore list (`nonsound-list.txt`: /explore, six
+category pages, 739 items, up to `low-dwarf-upset-04-voice`).
+Lists: `shots.sha256` (item media) and `captures-1..10.sha256` (page
+captures), all in the private references repository.
 
 ## Findings the lead needs
 - Row `url` is the site path (`/explore/<slug>`), not the full address,
@@ -18,14 +20,20 @@ Rows: `org/horizonx-catalogue/a.json` (3156). List: `explore-a.txt`:
   (306 clips, 456 MB) and 45 glTF models for the non-sounds; for sounds
   the preview mp3 and cover, measured with ffmpeg (`heard`: length,
   LUFS for clips of 0.4 s or more, peak, rms, dark/mid/bright).
-  Full page captures (desktop, phone, scroll video) for 21 pages: one
-  per family and sub-kind, in `shots/capture/<slug>/`.
+  Full page captures (desktop, phone, scroll video) for 744 of the 746
+  non-sound pages and 4 sound pages, in `shots/capture/<slug>/`. Two
+  were refused by the capture tool ("the page is heavier than a look
+  may load"): `/explore` and `/explore/category/code`; recorded as
+  not seen with that reason, not worked round.
 - Family comes from the page's own Category and Subcategory (shader
   from the slug). 3D models, videos, imagery, illustrations and
   3D environments have no brief family: `other`, `kind` says which.
-- Not seen: nothing refused; 0 pages blocked, no sign-in used.
+- Sounds (4853): 2 held per page (preview, cover), measured; 4
+  previews are not decodable audio. Loudness not normalised on the
+  source (-36 to -3 LUFS, median -22). 1346 CC0, 3507 commercial.
+- No sign-in used, no bot check met.
 
-## Counts (3156 rows)
+## Counts (non-sounds 746; sounds 4853 in README of the earlier run)
 sound 2410 (effect 1373, voice 568, ui 388, ambience 48, music 33),
 other 282 (3D models 228, imagery 21, videos 9, 3D environments 16,
 illustrations 1, index and category pages 7), component 113, shader

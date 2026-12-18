@@ -1,0 +1,103 @@
+{
+ "url": "https://horizonx.so/tools/horizon-loader",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "HorizonX Loader",
+ "metaTitle": "HorizonX Loader: Interactive Loader | HorizonX",
+ "metaDesc": "HorizonX Loader: Four shapes travel together, turning 45° on every change while each one morphs: the diagonal ring of four thin ellipses, the HALO figure…",
+ "blurb": "The HorizonX loading animation: four shapes alternate between a diagonal ring and the HALO figure, then resolve into the logo and its name.",
+ "groups": [
+  "Copy",
+  "Ink",
+  "Motion",
+  "Fewer motion controls",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Screen-reader label",
+   "value": "Loading"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#f2f2f0"
+  },
+  {
+   "kind": "radio",
+   "label": "Mode:intro",
+   "value": "intro",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Mode:loop",
+   "value": "loop",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Shape cycles",
+   "min": "1",
+   "max": "4",
+   "step": "1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Logo hold before replay",
+   "min": "0.4",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.6"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy",
+  "Replay after the logo"
+ ],
+ "canvases": 1,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0568,
+  "hover": 0.0053,
+  "click": 0.0088,
+  "drag": 0.008,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "url": "https://horizonx.so/tools/mirror-globe",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Mirror Globe",
+ "metaTitle": "Mirror Globe: Interactive 3D Scene for Three.js | HorizonX",
+ "metaDesc": "Mirror Globe: A real mirror pass (the scene is rendered a second time from a camera reflected through the floor plane), so the globe is reflected rather…",
+ "blurb": "A globe over a wet mirror floor, with hover ripples that warp its reflection.",
+ "groups": [
+  "Camera",
+  "Environment",
+  "Glass",
+  "Fewer glass controls",
+  "Mirror",
+  "More mirror controls 4",
+  "Ripple",
+  "Fewer ripple controls",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Field of view",
+   "min": "22",
+   "max": "70",
+   "step": "1",
+   "value": "38"
+  },
+  {
+   "kind": "range",
+   "label": "Framing",
+   "min": "1.1",
+   "max": "3.4",
+   "step": "0.02",
+   "value": "2.6"
+  },
+  {
+   "kind": "range",
+   "label": "Camera height",
+   "min": "-0.4",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "0.35"
+  },
+  {
+   "kind": "color",
+   "label": "Core",
+   "value": "#76909f"
+  },
+  {
+   "kind": "color",
+   "label": "Falloff",
+   "value": "#3d5566"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom threshold",
+   "min": "0.1",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1.15"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.25",
+   "max": "1.4",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "0.6",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Lift",
+   "min": "-0.2",
+   "max": "0.8",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Refraction index",
+   "min": "1.05",
+   "max": "2.2",
+   "step": "0.01",
+   "value": "1.5"
+  },
+  {
+   "kind": "color",
+   "label": "Tint",
+   "value": "#dff2ff"
+  },
+  {
+   "kind": "range",
+   "label": "Dispersion",
+   "min": "0",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.32"
+  },
+  {
+   "kind": "range",
+   "label": "Lens spread",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.42"
+  },
+  {
+   "kind": "range",
+   "label": "Lens gain",
+   "min": "0.4",
+   "max": "2.6",
+   "step": "0.05",
+   "value": "1.15"
+  },
+  {
+   "kind": "range",
+   "label": "Iridescence",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Spectral tint",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.06"
+  },
+  {
+   "kind": "range",
+   "label": "Rim falloff",
+   "min": "1",
+   "max": "8",
+   "step": "0.05",
+   "value": "5.5"
+  },
+  {
+   "kind": "range",
+   "label": "Opacity",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.72"
+  },
+  {
+   "kind": "range",
+   "label": "Strength",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.95"
+  },
+  {
+   "kind": "range",
+   "label": "Roughness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.08"
+  },
+  {
+   "kind": "range",
+   "label": "Wet distortion",
+   "min": "0",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.18"
+  },
+  {
+   "kind": "color",
+   "label": "Tint",
+   "value": "#bcd6e6"
+  },
+  {
+   "kind": "range",
+   "label": "Hover strength",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Amplitude",
+   "min": "0",
+   "max": "0.2",
+   "step": "0.005",
+   "value": "0.05"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.3",
+   "max": "4",
+   "step": "0.05",
+   "value": "1.4"
+  },
+  {
+   "kind": "range",
+   "label": "Frequency",
+   "min": "3",
+   "max": "24",
+   "step": "0.5",
+   "value": "9"
+  },
+  {
+   "kind": "range",
+   "label": "Ring tightness",
+   "min": "1",
+   "max": "20",
+   "step": "0.5",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Decay",
+   "min": "0.6",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.6"
+  },
+  {
+   "kind": "range",
+   "label": "Idle drops",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.36"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0048,
+  "hover": 0.0022,
+  "click": 0.0051,
+  "drag": 0.0052,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

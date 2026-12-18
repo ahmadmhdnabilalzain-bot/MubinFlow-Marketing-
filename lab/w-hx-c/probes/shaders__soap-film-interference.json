@@ -1,0 +1,349 @@
+{
+ "url": "https://horizonx.so/shaders/soap-film-interference",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Soap Film Interference",
+ "metaTitle": "Soap Film Interference: WebGL Gradient Shader | HorizonX",
+ "metaDesc": "Soap Film Interference: animated WebGL gradient shader background. Try it free in your browser.",
+ "blurb": "Iridescent 3D holographic foil and spectral chroma shader gradient blending magenta, cyan, and gold light with customizable diffraction, speed, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief",
+  "Transform 9",
+  "Grade",
+  "Camera 6",
+  "Warp",
+  "Effects 6",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#0c0a1c"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#2694f8"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#e838c4"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#fcc63e"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#eefcff"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Obsidian Foil Substrate",
+   "value": "#0c0a1c"
+  },
+  {
+   "kind": "range",
+   "label": "Diffraction & Foil Facet Frequency",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.25"
+  },
+  {
+   "kind": "range",
+   "label": "Optical Path Difference Span",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Higher-Order Spectral Fringes",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Specular Diffraction Lobe Focus",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Thin-Film Phase Circulation",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.55"
+  },
+  {
+   "kind": "range",
+   "label": "Mylar & Nacre Angular Tilt",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Micro-Prism Stamp Bevel",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Pearlescent Specular Coat",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.98"
+  },
+  {
+   "kind": "range",
+   "label": "Rainbow Dispersion Gain",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Wavelength Phase Separation",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Phase Interference Contours:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Iso-Phase Interference Contours:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence Spatial Frequency",
+   "min": "0.2",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fractal Harmonic Octaves",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Obsidian Valley Trench Depth",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Subsurface Core Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.36"
+  },
+  {
+   "kind": "range",
+   "label": "Native Oklab Contrast",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.02",
+   "value": "1.16"
+  },
+  {
+   "kind": "range",
+   "label": "Native Chroma Saturation",
+   "min": "0.2",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1.28"
+  },
+  {
+   "kind": "range",
+   "label": "Native Luminous Exposure",
+   "min": "0.4",
+   "max": "2",
+   "step": "0.02",
+   "value": "1.06"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Anamorphic Highlight Bloom",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Oklch Hue Shift (°)",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Selective Chroma Vibrance",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1.12"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Midtone Gamma Curve",
+   "min": "0.4",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tonal Posterize Steps",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Kaleidoscope Mirror Slices",
+   "min": "0",
+   "max": "12",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Polar Tunnel Projection",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Depth",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Frequency",
+   "min": "1",
+   "max": "20",
+   "step": "0.25",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Mosaic Pixelation Grid",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Scanline Glitch Slice",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 15,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2492,
+  "hover": 0.3028,
+  "click": 0.2677,
+  "drag": 0.2562,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

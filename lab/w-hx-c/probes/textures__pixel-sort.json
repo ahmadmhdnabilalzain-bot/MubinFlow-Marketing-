@@ -1,0 +1,130 @@
+{
+ "url": "https://horizonx.so/textures/pixel-sort",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Pixel Sort",
+ "metaTitle": "Pixel Sort | HorizonX Textures",
+ "metaDesc": "Drag highlights into horizontal ribbons without rearranging the shadows.",
+ "blurb": "Drag highlights into horizontal ribbons without rearranging the shadows.",
+ "groups": [
+  "Assets",
+  "Signal"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · pixel sort source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Mode:Pixel Sort",
+   "value": "Pixel Sort",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Mode:Slit Scan",
+   "value": "Slit Scan",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Mode:VHS Tracking",
+   "value": "VHS Tracking",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Axis:Rows",
+   "value": "Rows",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Axis:Columns",
+   "value": "Columns",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Brightness threshold",
+   "min": "0.14",
+   "max": "0.64",
+   "step": "0.01",
+   "value": "0.24"
+  },
+  {
+   "kind": "radio",
+   "label": "Sort by:Luminance",
+   "value": "Luminance",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Sort by:Hue",
+   "value": "Hue",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Order:Ascending",
+   "value": "Ascending",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Order:Descending",
+   "value": "Descending",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Maximum span",
+   "min": "32",
+   "max": "1536",
+   "step": "1",
+   "value": "1350"
+  },
+  {
+   "kind": "range",
+   "label": "Sort coverage",
+   "min": "0.2",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.58"
+  },
+  {
+   "kind": "range",
+   "label": "Span jitter",
+   "min": "0",
+   "max": "0.25",
+   "step": "0.01",
+   "value": "0.16"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 48,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0004,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

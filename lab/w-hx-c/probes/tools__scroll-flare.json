@@ -1,0 +1,134 @@
+{
+ "url": "https://horizonx.so/tools/scroll-flare",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Scroll Flare",
+ "metaTitle": "Scroll Flare: Interactive 3D Scene for GSAP | HorizonX",
+ "metaDesc": "Scroll Flare: Built around a geometry contract rather than a preference: the depth curve recedes away from the centre so the flat card is the near one…",
+ "blurb": "A stack read as three cards at once: the previous plate hinges away above, the centre sits flat and lit, the next arrives from below.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Scene",
+  "Fewer scene controls",
+  "Motion",
+  "Timing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "120",
+   "max": "420",
+   "step": "1",
+   "value": "200"
+  },
+  {
+   "kind": "range",
+   "label": "Card ratio",
+   "min": "0.5",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "-102",
+   "max": "160",
+   "step": "1",
+   "value": "63"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Viewport height",
+   "min": "280",
+   "max": "760",
+   "step": "1",
+   "value": "560"
+  },
+  {
+   "kind": "range",
+   "label": "Perspective",
+   "min": "300",
+   "max": "2000",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Hinge",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "62"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "900",
+   "step": "5",
+   "value": "420"
+  },
+  {
+   "kind": "range",
+   "label": "Drift speed",
+   "min": "10",
+   "max": "200",
+   "step": "1",
+   "value": "54"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0951,
+  "hover": 0.0789,
+  "click": 0.025,
+  "drag": 0.0095,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

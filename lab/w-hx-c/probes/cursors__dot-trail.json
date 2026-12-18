@@ -1,0 +1,130 @@
+{
+ "url": "https://horizonx.so/cursors/dot-trail",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Dot Chain",
+ "metaTitle": "Dot Chain cursor: Cursors by HorizonX",
+ "metaDesc": "A signal dot replaces the arrow and leaves a dotted path behind it, measured as you go: ticks mark every 100 px and the tip reads the distance travelled.",
+ "blurb": "Exported cursors need a mouse or trackpad. On phones and tablets they stay off and the page keeps its normal touch behaviour. You can still drag on the stage here to try each one.",
+ "groups": [
+  "",
+  "SOUND AND VIBRATION(3)"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Dots",
+   "min": "8",
+   "max": "120",
+   "step": "1",
+   "value": "64"
+  },
+  {
+   "kind": "range",
+   "label": "Dot spacing",
+   "min": "3",
+   "max": "16",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Fade",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.1",
+   "value": "1.2"
+  },
+  {
+   "kind": "range",
+   "label": "Tick every",
+   "min": "40",
+   "max": "400",
+   "step": "10",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Tip size",
+   "min": "2",
+   "max": "12",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "color",
+   "label": "Ink colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Ink second colour",
+   "value": "#9a9a9a"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Signal colour",
+   "value": "#ff5a1f"
+  },
+  {
+   "kind": "color",
+   "label": "Signal second colour",
+   "value": "#ffb547"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  }
+ ],
+ "toolbar": [
+  "Multiplayer",
+  "Reset all",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export format: HTML",
+  "Copy code"
+ ],
+ "canvases": 1,
+ "svgs": 12,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export asHTMLSvelteReact",
+  "Use in your AI agent Connect HorizonX once and your agent can search and export the HorizonX catalogue on its own, cursors included. Step 2 asks it to export the selected cursor with your settings. 1 · Connect Claude Code Codex CLI Cursor Add to Cursor 2 · Ask HTML Svelte React Prompt Using claude.ai or ChatGPT? Add HorizonX from the Claude directory or ChatGPT apps, then paste the same prompt.",
+  "Members only Export the cursor Get it as HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0041,
+  "click": 0.003,
+  "drag": 0.004,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

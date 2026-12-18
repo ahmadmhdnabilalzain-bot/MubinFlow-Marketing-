@@ -1,0 +1,167 @@
+{
+ "url": "https://horizonx.so/tools/letters-menu",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "3D Letters Menu",
+ "metaTitle": "3D Letters Menu: Interactive 3D Scene | HorizonX",
+ "metaDesc": "3D Letters Menu: The word is not text on top of an image, it is a row of letters each holding its own rotation. Try it free in your browser.",
+ "blurb": "Point at the word and it opens. Every letter tips away on its own axis while a picture swings in from behind them, hinged on the same perspective the type sits in.",
+ "groups": [
+  "Assets",
+  "Reveal",
+  "Fewer reveal controls",
+  "Type",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Image width",
+   "min": "180",
+   "max": "520",
+   "step": "10",
+   "value": "240"
+  },
+  {
+   "kind": "range",
+   "label": "Image height",
+   "min": "220",
+   "max": "620",
+   "step": "10",
+   "value": "300"
+  },
+  {
+   "kind": "range",
+   "label": "Enter delay",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.025",
+   "value": "0.1"
+  },
+  {
+   "kind": "range",
+   "label": "Letter duration",
+   "min": "0.1",
+   "max": "1.2",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Letter stagger",
+   "min": "0",
+   "max": "0.12",
+   "step": "0.005",
+   "value": "0.025"
+  },
+  {
+   "kind": "range",
+   "label": "Image duration",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.1",
+   "value": "1.3"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer follow",
+   "min": "0.03",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.15"
+  },
+  {
+   "kind": "range",
+   "label": "Base rotation",
+   "min": "0",
+   "max": "60",
+   "step": "2",
+   "value": "30"
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Explore"
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "32",
+   "max": "130",
+   "step": "2",
+   "value": "78"
+  },
+  {
+   "kind": "radio",
+   "label": "Text:paper",
+   "value": "paper",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Text:ink",
+   "value": "ink",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor:ember",
+   "value": "ember",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor:cyan",
+   "value": "cyan",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor:violet",
+   "value": "violet",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor:paper",
+   "value": "paper",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0224,
+  "hover": 0.0137,
+  "click": 0.0033,
+  "drag": 0.0057,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

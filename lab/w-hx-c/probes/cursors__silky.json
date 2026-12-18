@@ -1,0 +1,112 @@
+{
+ "url": "https://horizonx.so/cursors/silky",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Silk Ribbon",
+ "metaTitle": "Silk Ribbon cursor: Cursors by HorizonX",
+ "metaDesc": "A streak of light follows the pointer like a long exposure of a moving lamp: a white-hot core in a soft glow that cools to amber along the tail. It folds back into the pointer when you stop.",
+ "blurb": "Exported cursors need a mouse or trackpad. On phones and tablets they stay off and the page keeps its normal touch behaviour. You can still drag on the stage here to try each one.",
+ "groups": [
+  "",
+  "SOUND AND VIBRATION(3)"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Samples",
+   "min": "10",
+   "max": "90",
+   "step": "2",
+   "value": "56"
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "4",
+   "max": "60",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "Smoothing",
+   "min": "0.05",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Intensity",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.9"
+  },
+  {
+   "kind": "color",
+   "label": "Colour colour",
+   "value": "#f6f3ee"
+  },
+  {
+   "kind": "color",
+   "label": "Colour second colour",
+   "value": "#ffb547"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  }
+ ],
+ "toolbar": [
+  "Multiplayer",
+  "Reset all",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export format: HTML",
+  "Copy code"
+ ],
+ "canvases": 1,
+ "svgs": 12,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export asHTMLSvelteReact",
+  "Use in your AI agent Connect HorizonX once and your agent can search and export the HorizonX catalogue on its own, cursors included. Step 2 asks it to export the selected cursor with your settings. 1 · Connect Claude Code Codex CLI Cursor Add to Cursor 2 · Ask HTML Svelte React Prompt Using claude.ai or ChatGPT? Add HorizonX from the Claude directory or ChatGPT apps, then paste the same prompt.",
+  "Members only Export the cursor Get it as HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0102,
+  "click": 0.0073,
+  "drag": 0.0088,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "url": "https://horizonx.so/tools/orbit-cards",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Orbit Cards",
+ "metaTitle": "Orbit Cards: Interactive Carousel | HorizonX",
+ "metaDesc": "Orbit Cards: Configure Orbit Cards in the live HorizonX editor, swap the assets and edit the copy, then export production-ready HTML, Svelte or React code.",
+ "blurb": "A carousel of cards orbiting a shared centre with drag and autoplay.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Orbit",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Image. They fill the sample slots firs",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "160",
+   "max": "330",
+   "step": "1",
+   "value": "250"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "90",
+   "max": "180",
+   "step": "1",
+   "value": "116"
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "120",
+   "max": "220",
+   "step": "1",
+   "value": "148"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "36",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:clockwise",
+   "value": "clockwise",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:counterclockwise",
+   "value": "counterclockwise",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Cards:tangent",
+   "value": "tangent",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Cards:upright",
+   "value": "upright",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Revolution",
+   "min": "6",
+   "max": "60",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Drag response",
+   "min": "0.1",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.34"
+  },
+  {
+   "kind": "radio",
+   "label": "Pause hover:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Pause hover:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:true",
+   "value": "true",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:false",
+   "value": "false",
+   "checked": true
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0563,
+  "hover": 0.0594,
+  "click": 0.0161,
+  "drag": 0.0523,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

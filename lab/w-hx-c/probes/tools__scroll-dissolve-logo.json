@@ -1,0 +1,123 @@
+{
+ "url": "https://horizonx.so/tools/scroll-dissolve-logo",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Kinetic Scroll Logo",
+ "metaTitle": "Kinetic Scroll Logo: Interactive Effect for WebGL | HorizonX",
+ "metaDesc": "Kinetic Scroll Logo: A scroll-driven kinetic type loop for a wordmark on a dark page. It starts on a single word in its row. Try it free in your browser.",
+ "blurb": "A wordmark opens into rows of kinetic type as the page scrolls: rows slide, flip in a wave and fold back to one word, filled with a flowing blue gradient.",
+ "groups": [
+  "Logo",
+  "Colour",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · lumora wordmark with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:blue",
+   "value": "blue",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:violet",
+   "value": "violet",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:teal",
+   "value": "teal",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:ember",
+   "value": "ember",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:silver",
+   "value": "silver",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Flow speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll length",
+   "min": "1.5",
+   "max": "8",
+   "step": "0.5",
+   "value": "3"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#0b0b0b"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "720"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0828,
+  "hover": 0.1006,
+  "click": 0.092,
+  "drag": 0.0339,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

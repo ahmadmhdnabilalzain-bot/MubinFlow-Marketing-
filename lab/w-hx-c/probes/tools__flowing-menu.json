@@ -1,0 +1,240 @@
+{
+ "url": "https://horizonx.so/tools/flowing-menu",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Flowing Menu",
+ "metaTitle": "Flowing Menu: Animated Navigation Menu | HorizonX",
+ "metaDesc": "Flowing Menu is an animated navigation menu: each row opens from the edge the pointer enters and shows a moving ribbon. Export it as HTML, Svelte or React.",
+ "blurb": "A vertical menu whose rows open from the edge your pointer arrived at, revealing a scrolling ribbon of the label.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Rows",
+  "Menu",
+  "More menu controls 2",
+  "Panel",
+  "More panel controls 4",
+  "Palette",
+  "Type",
+  "Motion",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 03 · img 3 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 03 · img 3 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Panel plates. They fill the sample slo",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Row 1",
+   "value": "Explore"
+  },
+  {
+   "kind": "text",
+   "label": "Row 2",
+   "value": "Collections"
+  },
+  {
+   "kind": "text",
+   "label": "Row 3",
+   "value": "Creators"
+  },
+  {
+   "kind": "text",
+   "label": "Row 4",
+   "value": "Resources"
+  },
+  {
+   "kind": "text",
+   "label": "Row 5",
+   "value": "Community"
+  },
+  {
+   "kind": "text",
+   "label": "Row 6",
+   "value": "Projects"
+  },
+  {
+   "kind": "range",
+   "label": "Rows",
+   "min": "2",
+   "max": "6",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Menu width",
+   "min": "280",
+   "max": "1400",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Menu height",
+   "min": "200",
+   "max": "820",
+   "step": "10",
+   "value": "520"
+  },
+  {
+   "kind": "range",
+   "label": "Cycle",
+   "min": "3",
+   "max": "40",
+   "step": "0.5",
+   "value": "15"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Copies",
+   "min": "2",
+   "max": "10",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Ribbon size",
+   "min": "10",
+   "max": "64",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "color",
+   "label": "Menu",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Label",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Panel",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Ribbon",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Rules",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Label size",
+   "min": "12",
+   "max": "80",
+   "step": "1",
+   "value": "46"
+  },
+  {
+   "kind": "range",
+   "label": "Weight",
+   "min": "300",
+   "max": "900",
+   "step": "100",
+   "value": "600"
+  },
+  {
+   "kind": "range",
+   "label": "Tracking",
+   "min": "-4",
+   "max": "8",
+   "step": "0.1",
+   "value": "-0.5"
+  },
+  {
+   "kind": "radio",
+   "label": "Case:none",
+   "value": "none",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Case:uppercase",
+   "value": "uppercase",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Reveal",
+   "min": "0",
+   "max": "1600",
+   "step": "10",
+   "value": "600"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 53,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0058,
+  "hover": 0.0233,
+  "click": 0.041,
+  "drag": 0.0254,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

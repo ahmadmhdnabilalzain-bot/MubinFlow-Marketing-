@@ -1,0 +1,122 @@
+{
+ "url": "https://horizonx.so/cursors/magnetic",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Magnetic Buttons",
+ "metaTitle": "Magnetic Buttons cursor: Cursors by HorizonX",
+ "metaDesc": "Buttons lean toward your pointer. A thin tension line joins the button centre to the pointer, a dashed outline marks where the button rests and a small readout shows the pull from 0 to 1.",
+ "blurb": "Exported cursors need a mouse or trackpad. On phones and tablets they stay off and the page keeps its normal touch behaviour. You can still drag on the stage here to try each one.",
+ "groups": [
+  "",
+  "SOUND AND VIBRATION(3)"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "20",
+   "max": "200",
+   "step": "5",
+   "value": "80"
+  },
+  {
+   "kind": "range",
+   "label": "Strength",
+   "min": "0.05",
+   "max": "0.8",
+   "step": "0.05",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Text parallax",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Return ease",
+   "min": "0.05",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.15"
+  },
+  {
+   "kind": "color",
+   "label": "Signal colour",
+   "value": "#ff5a1f"
+  },
+  {
+   "kind": "color",
+   "label": "Signal second colour",
+   "value": "#ff5a1f"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Lines colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Lines second colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  }
+ ],
+ "toolbar": [
+  "Multiplayer",
+  "Reset all",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export format: HTML",
+  "Copy code"
+ ],
+ "canvases": 1,
+ "svgs": 12,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export asHTMLSvelteReact",
+  "Use in your AI agent Connect HorizonX once and your agent can search and export the HorizonX catalogue on its own, cursors included. Step 2 asks it to export the selected cursor with your settings. 1 · Connect Claude Code Codex CLI Cursor Add to Cursor 2 · Ask HTML Svelte React Prompt Using claude.ai or ChatGPT? Add HorizonX from the Claude directory or ChatGPT apps, then paste the same prompt.",
+  "Members only Export the cursor Get it as HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0069,
+  "click": 0.0079,
+  "drag": 0.0087,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

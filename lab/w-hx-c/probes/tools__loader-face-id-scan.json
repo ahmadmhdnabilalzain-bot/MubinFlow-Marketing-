@@ -1,0 +1,105 @@
+{
+ "url": "https://horizonx.so/tools/loader-face-id-scan",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Face ID",
+ "metaTitle": "Face ID: Loading Animation | HorizonX",
+ "metaDesc": "Face ID is a loading animation. Tune palette, contrast, scale, speed and playback in the HorizonX editor, then export a transparent, self-contained…",
+ "blurb": "Face ID rebuilt in framework-independent HTML, CSS, SVG and Vanilla JavaScript.",
+ "groups": [
+  "Appearance",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Palette:graphite",
+   "value": "graphite",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:blue",
+   "value": "blue",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:emerald",
+   "value": "emerald",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Contrast:dark",
+   "value": "dark",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Contrast:light",
+   "value": "light",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:play",
+   "value": "play",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:pause",
+   "value": "pause",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.5",
+   "max": "1.75",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Upload 3 files. Press Escape to clear",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 43,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Members only Export the code Get the HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0116,
+  "hover": 0.0089,
+  "click": 0.0106,
+  "drag": 0.0093,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "url": "https://horizonx.so/tools/amber-sphere",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Amber Sphere",
+ "metaTitle": "Amber Sphere: 3D Particle Sphere | HorizonX",
+ "metaDesc": "Amber Sphere is a 3D particle sphere in WebGL: granular amber lit by a slowly travelling light. Tune it live and export as HTML, Svelte or React.",
+ "blurb": "A granular amber sphere illuminated by a slowly traveling light and a soft curved wake.",
+ "groups": [
+  "Particles",
+  "Light",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Sphere scale",
+   "min": "0.4",
+   "max": "1.25",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Density",
+   "min": "0.15",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Particle size",
+   "min": "0.5",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Particle colour",
+   "value": "#ff6c18"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight colour",
+   "value": "#ffa441"
+  },
+  {
+   "kind": "range",
+   "label": "Light intensity",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "1.2",
+   "step": "0.05",
+   "value": "0.4"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence",
+   "min": "0",
+   "max": "0.15",
+   "step": "0.005",
+   "value": "0.05"
+  },
+  {
+   "kind": "range",
+   "label": "Travel speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1920",
+   "step": "10",
+   "value": "960"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1080",
+   "step": "10",
+   "value": "720"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0136,
+  "hover": 0.0131,
+  "click": 0.0163,
+  "drag": 0.0122,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

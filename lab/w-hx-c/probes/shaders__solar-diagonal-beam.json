@@ -1,0 +1,286 @@
+{
+ "url": "https://horizonx.so/shaders/solar-diagonal-beam",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Solar Diagonal Beam",
+ "metaTitle": "Solar Diagonal Beam: WebGL Shader Background | HorizonX",
+ "metaDesc": "Solar Diagonal Beam: animated WebGL shader background. Try it free in your browser.",
+ "blurb": "Smooth 3D shader gradient blending solar and copper tones with customizable speed, colors, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief",
+  "Transform 7",
+  "Grade",
+  "Camera 6",
+  "Warp",
+  "Effects 6"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#100806"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#8e2610"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#ea6218"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#ffba38"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#fff6d6"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Night Sky Backdrop",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Aurora Curtain Reach",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Ray Harmonic Sub-Shafts",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Ray Shaft Sharpness",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Coronal Ray Twist",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Plume Core Span",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Upper Canopy Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Luminous Shaft Outlines:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Luminous Shaft Outlines:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence Spatial Frequency",
+   "min": "0.12",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Fractal Harmonic Octaves",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Obsidian Valley Trench Depth",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Subsurface Core Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Anamorphic Highlight Bloom",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Oklch Hue Shift (°)",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Selective Chroma Vibrance",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1.12"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Midtone Gamma Curve",
+   "min": "0.4",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tonal Posterize Steps",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Kaleidoscope Mirror Slices",
+   "min": "0",
+   "max": "12",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Polar Tunnel Projection",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Depth",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Frequency",
+   "min": "1",
+   "max": "20",
+   "step": "0.25",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Mosaic Pixelation Grid",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Scanline Glitch Slice",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 37,
+ "iframes": 0,
+ "videos": 23,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0142,
+  "hover": 0.0312,
+  "click": 0.0054,
+  "drag": 0.0801,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

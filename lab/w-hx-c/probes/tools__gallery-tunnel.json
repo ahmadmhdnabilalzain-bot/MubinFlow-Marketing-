@@ -1,0 +1,227 @@
+{
+ "url": "https://horizonx.so/tools/gallery-tunnel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Gallery Tunnel",
+ "metaTitle": "Gallery Tunnel: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Gallery Tunnel: A dependency-free image tunnel. Try it free in your browser.",
+ "blurb": "A corridor of images and colour tiles that travels toward you forever. Configure it live and export the HTML.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Label",
+  "Tunnel",
+  "Fewer tunnel controls",
+  "Surface",
+  "Fewer surface controls",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:Prism",
+   "value": "Prism",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:Neon",
+   "value": "Neon",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:Ember",
+   "value": "Ember",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:Mono",
+   "value": "Mono",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Text",
+   "value": "Press to start"
+  },
+  {
+   "kind": "radio",
+   "label": "Walls:3",
+   "value": "3",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Walls:4",
+   "value": "4",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Walls:6",
+   "value": "6",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Walls:8",
+   "value": "8",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tunnel size",
+   "min": "40",
+   "max": "160",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Cells per wall",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Cell depth",
+   "min": "20",
+   "max": "200",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Depth of field",
+   "min": "4",
+   "max": "20",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Twist",
+   "min": "0",
+   "max": "30",
+   "step": "0.5",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Image density",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "45"
+  },
+  {
+   "kind": "range",
+   "label": "Colour density",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "55"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "24",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Grid opacity",
+   "min": "10",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.1",
+   "max": "6",
+   "step": "0.1",
+   "value": "1.6"
+  },
+  {
+   "kind": "range",
+   "label": "Click boost",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer sway",
+   "min": "0",
+   "max": "120",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Middle fade",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "55"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1917,
+  "hover": 0.1777,
+  "click": 0.2507,
+  "drag": 0.276,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "url": "https://horizonx.so/tools/image-dissolve",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Image Dissolve",
+ "metaTitle": "Image Dissolve: Interactive Pointer Effect | HorizonX",
+ "metaDesc": "Image Dissolve: A hover effect for a photograph, drawn in real time with WebGL 2. At rest the picture is as sharp as the file. Try it free in your browser.",
+ "blurb": "A photograph whose subject disintegrates into drifting particles when you hover it, starting where the pointer touches, while the backdrop stays, and flies back together when the pointer leaves.",
+ "groups": [
+  "Picture",
+  "Particles",
+  "Dissolve",
+  "Wind",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · 11 retrato rizos with a local file",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Alt text",
+   "value": "Monochrome portrait of a woman with curl"
+  },
+  {
+   "kind": "radio",
+   "label": "Dissolve:subject",
+   "value": "subject",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Dissolve:picture",
+   "value": "picture",
+   "checked": false
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · Slot 1 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Grain",
+   "min": "1.5",
+   "max": "6",
+   "step": "0.1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Dust size",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1.4"
+  },
+  {
+   "kind": "range",
+   "label": "Dust left",
+   "min": "0",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Depth blur",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.7"
+  },
+  {
+   "kind": "radio",
+   "label": "Idle loop:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Idle loop:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dissolve on hover:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Dissolve on hover:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Loop every",
+   "min": "5",
+   "max": "20",
+   "step": "0.5",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Amount",
+   "min": "0.3",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Dissolve time",
+   "min": "0.4",
+   "max": "4",
+   "step": "0.1",
+   "value": "2.6"
+  },
+  {
+   "kind": "range",
+   "label": "Return time",
+   "min": "0.4",
+   "max": "5",
+   "step": "0.1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Scatter",
+   "min": "0.3",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Direction",
+   "min": "0",
+   "max": "360",
+   "step": "5",
+   "value": "35"
+  },
+  {
+   "kind": "range",
+   "label": "Wind",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Stage size:full",
+   "value": "full",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Stage size:custom",
+   "value": "custom",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Picture fit:cover",
+   "value": "cover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Picture fit:contain",
+   "value": "contain",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Picture size",
+   "min": "0.3",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.2934,
+  "hover": 0.2566,
+  "click": 0.2394,
+  "drag": 0.1392,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

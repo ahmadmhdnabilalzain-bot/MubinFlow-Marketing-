@@ -1,0 +1,152 @@
+{
+ "url": "https://horizonx.so/tools/parallax-totem",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Parallax Totem",
+ "metaTitle": "Parallax Totem: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Parallax Totem: A dependency-free parallax wall. Tune columns, scatter, size variation and curvature, then export a self-contained HTML file.",
+ "blurb": "Columns of images that drift at different depths as the pointer moves. Configure it live and export the HTML.",
+ "groups": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "Fewer  controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Loop duration:5s",
+   "value": "5",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Loop duration:10s",
+   "value": "10",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Loop duration:15s",
+   "value": "15",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Loop duration:20s",
+   "value": "20",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Loop duration:30s",
+   "value": "30",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Text",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Columns",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Scatter",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "15"
+  },
+  {
+   "kind": "range",
+   "label": "Size variation",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "35"
+  },
+  {
+   "kind": "range",
+   "label": "Parallax depth",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Padding",
+   "min": "0",
+   "max": "10",
+   "step": "0.1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "5",
+   "step": "0.1",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Curvature",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "30"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 213,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0192,
+  "hover": 0.0735,
+  "click": 0.0864,
+  "drag": 0.0862,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

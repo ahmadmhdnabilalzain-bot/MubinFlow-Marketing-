@@ -1,0 +1,148 @@
+{
+ "url": "https://horizonx.so/tools/glyph-sphere",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Glyph Sphere",
+ "metaTitle": "Glyph Sphere: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Glyph Sphere: Configure Glyph Sphere in the live HorizonX editor, set the glyph string and field size, tune the flicker and rotation, then export…",
+ "blurb": "A globe of flickering glyphs with continuous rotation and a clockwise reveal entrance.",
+ "groups": [
+  "Field",
+  "More field controls 3",
+  "Light",
+  "More light controls 4",
+  "Motion",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Field fill",
+   "min": "0.3",
+   "max": "0.95",
+   "step": "0.01",
+   "value": "0.67"
+  },
+  {
+   "kind": "range",
+   "label": "Core radius",
+   "min": "0",
+   "max": "0.8",
+   "step": "0.01",
+   "value": "0.32"
+  },
+  {
+   "kind": "range",
+   "label": "Glyphs",
+   "min": "500",
+   "max": "30000",
+   "step": "100",
+   "value": "17000"
+  },
+  {
+   "kind": "color",
+   "label": "Glyph color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "text",
+   "label": "Alphabet",
+   "value": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+  },
+  {
+   "kind": "range",
+   "label": "Inner brightness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.85"
+  },
+  {
+   "kind": "range",
+   "label": "Outer brightness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness jitter",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Rotation speed",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Entrance duration",
+   "min": "0",
+   "max": "5",
+   "step": "0.05",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Entrance ramp",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Entrance fade",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.15"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Uploading",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0796,
+  "hover": 0.0803,
+  "click": 0.0807,
+  "drag": 0.0793,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

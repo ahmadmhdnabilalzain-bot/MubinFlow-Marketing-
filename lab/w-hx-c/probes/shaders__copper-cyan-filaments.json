@@ -1,0 +1,349 @@
+{
+ "url": "https://horizonx.so/shaders/copper-cyan-filaments",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Copper Cyan Filaments",
+ "metaTitle": "Copper Cyan Filaments: Animated WebGL Wave Shader | HorizonX",
+ "metaDesc": "Copper Cyan Filaments: animated WebGL wave shader background. Try it free in your browser.",
+ "blurb": "Smooth 3D shader gradient blending copper and cyan tones with customizable speed, colors, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief",
+  "Transform 9",
+  "Grade",
+  "Camera 6",
+  "Warp",
+  "Effects 6",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#010504"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#348ed6"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#a8340c"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#f27412"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#e0eef6"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Abyssal Water Backdrop",
+   "value": "#010504"
+  },
+  {
+   "kind": "range",
+   "label": "Transverse Streak Density",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.8"
+  },
+  {
+   "kind": "range",
+   "label": "Anisotropic Wave Undulation",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Dual-Hue Interference Packets",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Filament Focus Sharpness",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Refractive Current Warp",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.67"
+  },
+  {
+   "kind": "range",
+   "label": "Eddy Vortex Twist",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Vignette Pool Aperture",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "White Caustic Apex Glint",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.76"
+  },
+  {
+   "kind": "range",
+   "label": "Warm/Cool Flank Glow",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Prismatic Water Split",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Caustic Phase Contours:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Caustic Phase Contours:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence Spatial Frequency",
+   "min": "0.2",
+   "max": "4",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fractal Harmonic Octaves",
+   "min": "1",
+   "max": "8",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Obsidian Valley Trench Depth",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Subsurface Core Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.36"
+  },
+  {
+   "kind": "range",
+   "label": "Native Oklab Contrast",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.02",
+   "value": "1.08"
+  },
+  {
+   "kind": "range",
+   "label": "Native Chroma Saturation",
+   "min": "0.2",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1.12"
+  },
+  {
+   "kind": "range",
+   "label": "Native Luminous Exposure",
+   "min": "0.4",
+   "max": "2",
+   "step": "0.02",
+   "value": "1.06"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Anamorphic Highlight Bloom",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Oklch Hue Shift (°)",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Selective Chroma Vibrance",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1.12"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Midtone Gamma Curve",
+   "min": "0.4",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tonal Posterize Steps",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Kaleidoscope Mirror Slices",
+   "min": "0",
+   "max": "12",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Polar Tunnel Projection",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Depth",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Shockwave Ripple Frequency",
+   "min": "1",
+   "max": "20",
+   "step": "0.25",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Mosaic Pixelation Grid",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Scanline Glitch Slice",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 23,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.4602,
+  "hover": 0.4719,
+  "click": 0.3472,
+  "drag": 0.5021,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

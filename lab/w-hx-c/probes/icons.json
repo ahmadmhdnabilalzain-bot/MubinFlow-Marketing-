@@ -1,0 +1,232 @@
+{
+ "url": "https://horizonx.so/icons",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Icon Libraries",
+ "metaTitle": "Icon Libraries: Lucide, Phosphor, Tabler & More as SVG | HorizonX",
+ "metaDesc": "Download complete open-source icon libraries as SVG packs: Lucide, Phosphor, Tabler, Heroicons, Material Symbols, Fluent UI and more, each with its original licence.",
+ "blurb": "",
+ "groups": [
+  "Style",
+  "Design system",
+  "Library size",
+  "Licence",
+  "",
+  "All",
+  "More +10",
+  "Featured",
+  "Filter",
+  "Style  12",
+  "Design system  12",
+  "Library size  12",
+  "Licence  12"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "Outline",
+   "value": "Outline"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Filled",
+   "value": "Filled"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Duotone",
+   "value": "Duotone"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Material Design",
+   "value": "Material Design"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Microsoft Fluent",
+   "value": "Microsoft Fluent"
+  },
+  {
+   "kind": "checkbox",
+   "label": "IBM Carbon",
+   "value": "IBM Carbon"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bootstrap",
+   "value": "Bootstrap"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tailwind CSS",
+   "value": "Tailwind CSS"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ionic",
+   "value": "Ionic"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Independent",
+   "value": "Independent"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Under 1,000 icons",
+   "value": "Under 1,000 icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "1,000–3,000 icons",
+   "value": "1,000–3,000 icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "3,000+ icons",
+   "value": "3,000+ icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "MIT",
+   "value": "MIT"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Apache 2.0",
+   "value": "Apache 2.0"
+  },
+  {
+   "kind": "checkbox",
+   "label": "ISC",
+   "value": "ISC"
+  },
+  {
+   "kind": "search",
+   "label": "Search Icons",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Most viewed",
+    "Best of the week",
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search Icons",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "Outline 12",
+   "value": "Outline"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Filled 10",
+   "value": "Filled"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Duotone 1",
+   "value": "Duotone"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Material Design 2",
+   "value": "Material Design"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Microsoft Fluent 1",
+   "value": "Microsoft Fluent"
+  },
+  {
+   "kind": "checkbox",
+   "label": "IBM Carbon 1",
+   "value": "IBM Carbon"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Bootstrap 1",
+   "value": "Bootstrap"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tailwind CSS 1",
+   "value": "Tailwind CSS"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Ionic 1",
+   "value": "Ionic"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Independent 5",
+   "value": "Independent"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Under 1,000 icons 3",
+   "value": "Under 1,000 icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "1,000–3,000 icons 6",
+   "value": "1,000–3,000 icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "3,000+ icons 3",
+   "value": "3,000+ icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "MIT 8",
+   "value": "MIT"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Apache 2.0 3",
+   "value": "Apache 2.0"
+  },
+  {
+   "kind": "checkbox",
+   "label": "ISC 1",
+   "value": "ISC"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 26,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0987,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

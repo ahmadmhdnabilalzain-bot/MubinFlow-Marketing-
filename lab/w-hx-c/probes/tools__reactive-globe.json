@@ -1,0 +1,131 @@
+{
+ "url": "https://horizonx.so/tools/reactive-globe",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Reactive Globe",
+ "metaTitle": "Reactive Globe: Interactive 3D Scene for Three.js | HorizonX",
+ "metaDesc": "Reactive Globe: Three thousand GPU-instanced capsules form a tactile globe while four refractive orbiters pull its surface into luminous tendrils.",
+ "blurb": "A silver capsule globe that bends around four glass orbiters.",
+ "groups": [
+  "Globe",
+  "Orbiters",
+  "Stage 3"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "0.9",
+   "max": "2.2",
+   "step": "0.05",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Capsules",
+   "min": "600",
+   "max": "4000",
+   "step": "100",
+   "value": "3000"
+  },
+  {
+   "kind": "range",
+   "label": "Capsule scale",
+   "min": "0.03",
+   "max": "0.12",
+   "step": "0.005",
+   "value": "0.06"
+  },
+  {
+   "kind": "range",
+   "label": "Capsule width",
+   "min": "0.03",
+   "max": "0.12",
+   "step": "0.005",
+   "value": "0.06"
+  },
+  {
+   "kind": "color",
+   "label": "Globe colour",
+   "value": "#b2b8bb"
+  },
+  {
+   "kind": "range",
+   "label": "Influence radius",
+   "min": "0.25",
+   "max": "1.4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Displacement",
+   "min": "0",
+   "max": "1.2",
+   "step": "0.02",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Orbiter size",
+   "min": "0.08",
+   "max": "0.42",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Orbit speed",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Orbiter colour",
+   "value": "#b2b8bb"
+  },
+  {
+   "kind": "radio",
+   "label": "Auto rotate:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Auto rotate:on",
+   "value": "on",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 31,
+ "iframes": 0,
+ "videos": 48,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.0199,
+  "hover": 0.0155,
+  "click": 0.0196,
+  "drag": 0.0194,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

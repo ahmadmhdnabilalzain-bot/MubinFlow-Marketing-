@@ -1,0 +1,236 @@
+{
+ "url": "https://horizonx.so/textures/glass-drift-default-look",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Chrome Drift",
+ "metaTitle": "Chrome Drift: Glass Shatter Photo Effect | HorizonX",
+ "metaDesc": "Chrome Drift: online glass shatter photo effect. Try it free in your browser.",
+ "blurb": "Break the trailing side of images and video into horizontal glass bars that smear, refract and prism-split the subject. Edit Chrome Drift live.",
+ "groups": [
+  "Assets",
+  "Direction",
+  "Bars",
+  "Subject",
+  "Glass",
+  "Tone",
+  "More tone controls 1",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · mascara plata with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · mascara plata with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · mascara plata with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Trailing side:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Trailing side:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Leading bars",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Bars down the frame",
+   "min": "8",
+   "max": "120",
+   "step": "1",
+   "value": "34"
+  },
+  {
+   "kind": "range",
+   "label": "Irregular thickness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Bar amount",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Bar length",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Cut into subject",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Follow subject",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Bar origin",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Subject threshold",
+   "min": "0.03",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.12"
+  },
+  {
+   "kind": "range",
+   "label": "Smear",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Refraction",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Lens",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Prism split",
+   "min": "0",
+   "max": "16",
+   "step": "0.5",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Prism tint",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Edge light",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Tail fade",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Fragments",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.35"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-0.8",
+   "max": "2",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animate:on",
+   "value": "on",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 54,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0003,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

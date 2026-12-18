@@ -1,0 +1,119 @@
+{
+ "url": "https://horizonx.so/shaders/silk-current",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Silk Current",
+ "metaTitle": "Silk Current: Animated Line Shader Background | HorizonX",
+ "metaDesc": "Silk Current: animated WebGL line shader background. Editable copper and blue filaments flow across dark folds and pale silk-like fans.",
+ "blurb": "Editable copper and blue filaments flow across dark folds and pale silk-like fans.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Motion",
+  "More motion controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#c9d5d7"
+  },
+  {
+   "kind": "color",
+   "label": "Deep folds",
+   "value": "#050914"
+  },
+  {
+   "kind": "color",
+   "label": "Copper fibers",
+   "value": "#e8ae71"
+  },
+  {
+   "kind": "color",
+   "label": "Blue sheen",
+   "value": "#387b9b"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.5",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Fold twist",
+   "min": "1",
+   "max": "4",
+   "step": "0.05",
+   "value": "2.6"
+  },
+  {
+   "kind": "range",
+   "label": "Fan spread",
+   "min": "1",
+   "max": "3.2",
+   "step": "0.05",
+   "value": "1.9"
+  },
+  {
+   "kind": "range",
+   "label": "Filament density",
+   "min": "80",
+   "max": "320",
+   "step": "1",
+   "value": "118"
+  },
+  {
+   "kind": "range",
+   "label": "Filament relief",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.5",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 32,
+ "iframes": 0,
+ "videos": 17,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0648,
+  "hover": 0.073,
+  "click": 0.1081,
+  "drag": 0.4271,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

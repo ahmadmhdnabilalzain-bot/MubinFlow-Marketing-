@@ -1,0 +1,56 @@
+{
+ "url": "https://horizonx.so/",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "The premium UI & code library for the vibecoding era. The premium UI & code libraryfor the vibecoding era.",
+ "metaTitle": "HorizonX | UI Kits, Textures, Shaders & Mockups for Vibe Coders",
+ "metaDesc": "Animated shader backgrounds, textures, mockups, Figma UI kits and interactive React components, ready to use in Claude Code, Cursor, Codex and Lovable.",
+ "blurb": "",
+ "groups": [
+  "RReessoouurrcceess",
+  "",
+  "Browse the library",
+  "Become a member",
+  "Download & build",
+  "Can I use HorizonX assets in commercial ",
+  "Do I have to buy products one by one?",
+  "How do the download limits work?",
+  "Does my AI coding agent (MCP) have its o",
+  "Can I use HorizonX outside the website?",
+  "How many mockup exports do I get?",
+  "What formats do the assets come in?",
+  "Do I get updates to products I've downlo",
+  "Can I cancel my subscription anytime?",
+  "Who makes the products on HorizonX?",
+  "English"
+ ],
+ "controls": [
+  {
+   "kind": "email",
+   "label": "Email address",
+   "value": ""
+  }
+ ],
+ "toolbar": [
+  "Pause animation",
+  "Download & build",
+  "How do the download limits work?",
+  "Does my AI coding agent (MCP) have its o",
+  "How many mockup exports do I get?"
+ ],
+ "canvases": 1,
+ "svgs": 233,
+ "iframes": 0,
+ "videos": 22,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0.1411,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "url": "https://horizonx.so/tools/cinema-arc-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Cinema Arc Carousel",
+ "metaTitle": "Cinema Arc Carousel: Interactive Carousel | HorizonX",
+ "metaDesc": "Cinema Arc Carousel: An interactive Three.js screening-room carousel where luminous curved screens glide along a single convex cylindrical arc projecting…",
+ "blurb": "A widescreen curved screening-room carousel bowing forward toward the viewer, with a dominant center screen, edge-bleeding side screens and floor reflections.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Arc",
+  "Fewer arc controls",
+  "Atmosphere",
+  "Chrome",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Screen images. They fill the sample sl",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Side screen size",
+   "min": "0.45",
+   "max": "0.88",
+   "step": "0.01",
+   "value": "0.82"
+  },
+  {
+   "kind": "range",
+   "label": "Arc curvature",
+   "min": "0.15",
+   "max": "1.45",
+   "step": "0.01",
+   "value": "1.2"
+  },
+  {
+   "kind": "range",
+   "label": "Screen spacing",
+   "min": "0.06",
+   "max": "0.34",
+   "step": "0.01",
+   "value": "0.12"
+  },
+  {
+   "kind": "radio",
+   "label": "Image fit:cover",
+   "value": "cover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Image fit:contain",
+   "value": "contain",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Screen ratio",
+   "min": "0.85",
+   "max": "1.95",
+   "step": "0.01",
+   "value": "1.78"
+  },
+  {
+   "kind": "range",
+   "label": "Screen corners",
+   "min": "0",
+   "max": "0.08",
+   "step": "0.002",
+   "value": "0.02"
+  },
+  {
+   "kind": "range",
+   "label": "Floor reflection",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "36"
+  },
+  {
+   "kind": "radio",
+   "label": "Ceiling lights:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Ceiling lights:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Controls:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Controls:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:true",
+   "value": "true",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:false",
+   "value": "false",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Transition blur",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.85"
+  },
+  {
+   "kind": "radio",
+   "label": "Scroll wheel:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Scroll wheel:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#0b0c10"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "360",
+   "max": "1920",
+   "step": "10",
+   "value": "1440"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "280",
+   "max": "1600",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Stage radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 56,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0209,
+  "hover": 0.023,
+  "click": 0.0145,
+  "drag": 0.0962,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "url": "https://horizonx.so/tools/appear-text",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Appear Text",
+ "metaTitle": "Appear Text: Interactive Effect | HorizonX",
+ "metaDesc": "Appear Text: A kinetic type wall for a hero or a section opener. Try it free in your browser.",
+ "blurb": "A staggered wall of one repeated word that splays open, is wiped away in a sweep until a single word survives in the middle, holds, and is written back in.",
+ "groups": [
+  "Grid",
+  "Type",
+  "Fewer type controls",
+  "Motion 5",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Rows (odd)",
+   "min": "1",
+   "max": "15",
+   "step": "2",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Repeats per row (odd)",
+   "min": "1",
+   "max": "15",
+   "step": "2",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Row gap",
+   "min": "0",
+   "max": "120",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "Word gap",
+   "min": "0",
+   "max": "160",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "APPEAR TEXT"
+  },
+  {
+   "kind": "radio",
+   "label": "Typeface:sans",
+   "value": "sans",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Typeface:serif",
+   "value": "serif",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Typeface:mono",
+   "value": "mono",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Font size",
+   "min": "12",
+   "max": "160",
+   "step": "1",
+   "value": "64"
+  },
+  {
+   "kind": "range",
+   "label": "Font weight",
+   "min": "100",
+   "max": "900",
+   "step": "100",
+   "value": "700"
+  },
+  {
+   "kind": "color",
+   "label": "Text colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Letter spacing",
+   "min": "-6",
+   "max": "30",
+   "step": "0.5",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Line height",
+   "min": "0.8",
+   "max": "2.4",
+   "step": "0.05",
+   "value": "1.5"
+  },
+  {
+   "kind": "text",
+   "label": "Stage colour (hex or transparent)",
+   "value": "transparent"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1080",
+   "step": "10",
+   "value": "720"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0197,
+  "hover": 0.0031,
+  "click": 0.0282,
+  "drag": 0.0184,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

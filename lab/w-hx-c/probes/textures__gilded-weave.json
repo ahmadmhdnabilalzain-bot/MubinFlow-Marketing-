@@ -1,0 +1,257 @@
+{
+ "url": "https://horizonx.so/textures/gilded-weave",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Gilded Weave",
+ "metaTitle": "Gilded Weave: Holographic Foil Effect | HorizonX",
+ "metaDesc": "Gilded Weave is a holographic foil effect that runs in your browser. Crumpled metallic cloth with interlaced gold threads and silver highlights.",
+ "blurb": "Crumpled metallic cloth with interlaced gold threads and silver highlights.",
+ "groups": [
+  "Assets",
+  "More assets controls 2",
+  "Prism",
+  "Fewer prism controls",
+  "Woven surface",
+  "Color",
+  "Tone",
+  "More tone controls 1",
+  "Motion",
+  "Surface"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:facets",
+   "value": "facets",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:veil",
+   "value": "veil",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:liquid",
+   "value": "liquid",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:dust",
+   "value": "dust",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:strands",
+   "value": "strands",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:spectral",
+   "value": "spectral",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:moire",
+   "value": "moire",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:weave",
+   "value": "weave",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:surge",
+   "value": "surge",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:opaline",
+   "value": "opaline",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:frost",
+   "value": "frost",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Image influence",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0",
+   "max": "3",
+   "step": "0.1",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Thread count",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "75"
+  },
+  {
+   "kind": "range",
+   "label": "Highlight sharpness",
+   "min": "0.5",
+   "max": "6",
+   "step": "0.1",
+   "value": "1.8"
+  },
+  {
+   "kind": "range",
+   "label": "Light intensity",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Thread thickness",
+   "min": "1",
+   "max": "12",
+   "step": "0.5",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Weave angle",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "range",
+   "label": "Weave ratio",
+   "min": "1",
+   "max": "40",
+   "step": "0.5",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Metallic sheen",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "75"
+  },
+  {
+   "kind": "range",
+   "label": "Fold depth",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "65"
+  },
+  {
+   "kind": "range",
+   "label": "Hue",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "43"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "88"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate folds:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animate folds:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Ground",
+   "value": "#090602"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 56,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0009,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

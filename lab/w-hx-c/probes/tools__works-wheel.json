@@ -1,0 +1,225 @@
+{
+ "url": "https://horizonx.so/tools/works-wheel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Works Wheel",
+ "metaTitle": "Works Wheel: Interactive Carousel for WebGL | HorizonX",
+ "metaDesc": "Works Wheel: A library wheel drawn in WebGL with three.js. Try it free in your browser.",
+ "blurb": "A HorizonX library on a vertical wheel you turn with scroll or drag: the front piece lies flat while the ones above and below fold away like doors and smear into streaks with a thin colour fringe.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "Copy",
+  "Fewer copy controls",
+  "Cards",
+  "Optics",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Work image. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Title 1",
+   "value": "Imagery"
+  },
+  {
+   "kind": "text",
+   "label": "Title 2",
+   "value": "Design Systems"
+  },
+  {
+   "kind": "text",
+   "label": "Title 3",
+   "value": "Mockups"
+  },
+  {
+   "kind": "text",
+   "label": "Title 4",
+   "value": "Shaders"
+  },
+  {
+   "kind": "text",
+   "label": "Title 5",
+   "value": "3D & Perspective"
+  },
+  {
+   "kind": "text",
+   "label": "Title 6",
+   "value": "UI/UX Kits"
+  },
+  {
+   "kind": "text",
+   "label": "Title 7",
+   "value": "Branding"
+  },
+  {
+   "kind": "text",
+   "label": "Title 8",
+   "value": "Textures"
+  },
+  {
+   "kind": "text",
+   "label": "Title 9",
+   "value": "Tools"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "1",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "12",
+   "step": "0.5",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Wheel curve",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1.8"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fringe",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Edge haze",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Streak smear",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Settle speed",
+   "min": "4",
+   "max": "20",
+   "step": "0.5",
+   "value": "9"
+  },
+  {
+   "kind": "range",
+   "label": "Autoplay",
+   "min": "0",
+   "max": "10",
+   "step": "0.5",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1080",
+   "step": "10",
+   "value": "800"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy",
+  "Fewer copy controls"
+ ],
+ "canvases": 2,
+ "svgs": 53,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0203,
+  "hover": 0.0171,
+  "click": 0.0163,
+  "drag": 0.0182,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

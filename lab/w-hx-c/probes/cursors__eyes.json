@@ -1,0 +1,254 @@
+{
+ "url": "https://horizonx.so/cursors/eyes",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Peeking Button",
+ "metaTitle": "Peeking Button cursor: Cursors by HorizonX",
+ "metaDesc": "An orange pill button trails your pointer while Mochi, the round mascot of the set, peeks over its top edge. Its eyes glance where you are heading and blink now and then.",
+ "blurb": "Exported cursors need a mouse or trackpad. On phones and tablets they stay off and the page keeps its normal touch behaviour. You can still drag on the stage here to try each one.",
+ "groups": [
+  "",
+  "BUTTON(6)",
+  "MASCOT(5)",
+  "BLINK(3)",
+  "MOTION(3)",
+  "PAINT(4)",
+  "SOUND AND VIBRATION(3)"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "Explore"
+  },
+  {
+   "kind": "select-one",
+   "label": "Typeface",
+   "options": [
+    "Inter",
+    "Mono",
+    "System",
+    "Serif"
+   ],
+   "value": "Inter"
+  },
+  {
+   "kind": "select-one",
+   "label": "Weight",
+   "options": [
+    "Regular",
+    "Medium",
+    "Semibold",
+    "Bold"
+   ],
+   "value": "Semibold"
+  },
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "60",
+   "max": "320",
+   "step": "2",
+   "value": "128"
+  },
+  {
+   "kind": "range",
+   "label": "Height",
+   "min": "22",
+   "max": "72",
+   "step": "1",
+   "value": "36"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "36",
+   "step": "1",
+   "value": "36"
+  },
+  {
+   "kind": "range",
+   "label": "Head size",
+   "min": "0.6",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Eye size",
+   "min": "0.6",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Peek height",
+   "min": "0.2",
+   "max": "0.8",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Eye travel",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Gaze gain",
+   "min": "8",
+   "max": "120",
+   "step": "2",
+   "value": "26"
+  },
+  {
+   "kind": "range",
+   "label": "Interval",
+   "min": "0.6",
+   "max": "10",
+   "step": "0.2",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Duration",
+   "min": "60",
+   "max": "400",
+   "step": "10",
+   "value": "170"
+  },
+  {
+   "kind": "range",
+   "label": "Randomness",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Trail",
+   "min": "0.03",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.08"
+  },
+  {
+   "kind": "color",
+   "label": "Button colour",
+   "value": "#ff5a1f"
+  },
+  {
+   "kind": "color",
+   "label": "Button second colour",
+   "value": "#ff8a4c"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Mascot colour",
+   "value": "#f4ead8"
+  },
+  {
+   "kind": "color",
+   "label": "Mascot second colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Eyes colour",
+   "value": "#1d1824"
+  },
+  {
+   "kind": "color",
+   "label": "Eyes second colour",
+   "value": "#1d1824"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Label colour",
+   "value": "#1d1824"
+  },
+  {
+   "kind": "color",
+   "label": "Label second colour",
+   "value": "#1d1824"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  }
+ ],
+ "toolbar": [
+  "Multiplayer",
+  "Reset all",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export format: HTML",
+  "Copy code"
+ ],
+ "canvases": 0,
+ "svgs": 12,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export asHTMLSvelteReact",
+  "Use in your AI agent Connect HorizonX once and your agent can search and export the HorizonX catalogue on its own, cursors included. Step 2 asks it to export the selected cursor with your settings. 1 · Connect Claude Code Codex CLI Cursor Add to Cursor 2 · Ask HTML Svelte React Prompt Using claude.ai or ChatGPT? Add HorizonX from the Claude directory or ChatGPT apps, then paste the same prompt.",
+  "Members only Export the cursor Get it as HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0131,
+  "click": 0.0212,
+  "drag": 0.0215,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

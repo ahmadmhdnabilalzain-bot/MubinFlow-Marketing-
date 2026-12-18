@@ -1,0 +1,9 @@
+{
+ "note": [
+  "Catalogue URLs no part file covers yet (the lead assigns them).",
+  "A debt list: it can only shrink. The test fails if a listed URL",
+  "gains a row, or an unlisted URL has none."
+ ],
+ "count": 0,
+ "urls": []
+}

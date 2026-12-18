@@ -1,0 +1,259 @@
+{
+ "url": "https://horizonx.so/tools/fold-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Fold Carousel",
+ "metaTitle": "Fold Carousel: Interactive Carousel for WebGL | HorizonX",
+ "metaDesc": "Fold Carousel: A card carousel drawn in WebGL with three.js. Try it free in your browser.",
+ "blurb": "A looping card carousel in WebGL: the centre card lies flat while its neighbours fold away like doors and curl back toward the lens, smeared into streaks with a spectral edge fringe.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Card 1",
+  "Card 2",
+  "Card 3",
+  "Card 4 4",
+  "Card 5",
+  "Card 6 4",
+  "Optics",
+  "Motion",
+  "Interaction",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Card image. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Night sky"
+  },
+  {
+   "kind": "text",
+   "label": "Subtitle",
+   "value": "Moon phase"
+  },
+  {
+   "kind": "text",
+   "label": "Tag",
+   "value": "Waxing"
+  },
+  {
+   "kind": "text",
+   "label": "Caption",
+   "value": "Waxing gibbous · Rises 18:42"
+  },
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Solar output"
+  },
+  {
+   "kind": "text",
+   "label": "Subtitle",
+   "value": "Rooftop array"
+  },
+  {
+   "kind": "text",
+   "label": "Tag",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Caption",
+   "value": "Peak today at 13:10"
+  },
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Surf report"
+  },
+  {
+   "kind": "text",
+   "label": "Subtitle",
+   "value": "North beach"
+  },
+  {
+   "kind": "text",
+   "label": "Tag",
+   "value": "Offshore"
+  },
+  {
+   "kind": "text",
+   "label": "Caption",
+   "value": "Period 14 s · Low tide 16:05"
+  },
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Heart rate"
+  },
+  {
+   "kind": "text",
+   "label": "Subtitle",
+   "value": "Morning run"
+  },
+  {
+   "kind": "text",
+   "label": "Tag",
+   "value": "● Live"
+  },
+  {
+   "kind": "text",
+   "label": "Caption",
+   "value": "Zone 3 · 5.2 km"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fringe",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Edge haze",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Streak smear",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Settle speed",
+   "min": "4",
+   "max": "20",
+   "step": "0.5",
+   "value": "10.5"
+  },
+  {
+   "kind": "range",
+   "label": "Autoplay",
+   "min": "0",
+   "max": "10",
+   "step": "0.5",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:both",
+   "value": "both",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:horizontal",
+   "value": "horizontal",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Show hint:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Show hint:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1080",
+   "step": "10",
+   "value": "720"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 61,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0199,
+  "hover": 0.0184,
+  "click": 0.0212,
+  "drag": 0.0962,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

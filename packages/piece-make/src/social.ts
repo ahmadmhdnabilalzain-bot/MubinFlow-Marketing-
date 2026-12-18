@@ -26,6 +26,7 @@ export function planOf(c: Ctx, raws: string[]): MarketingSetPlan {
     : c.spec.kind === "story" ? "story" : "carousel";
   return { kind, shape: shapeOf(c), lang, brand: soc.brand, family: fam.id,
     ...(soc.proof ? { proof: true } : {}),
+    ...(soc.business ? { business: soc.business } : {}),
     slides: raws.map((photo, i) => {
       const beat = beats[Math.min(i, beats.length - 1)]!;
       const more = soc.slides?.[i] ?? {};

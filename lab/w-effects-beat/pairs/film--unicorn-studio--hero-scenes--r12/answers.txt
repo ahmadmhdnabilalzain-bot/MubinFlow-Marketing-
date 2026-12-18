@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.2584742
+```json
+{"A": {"colour": 6, "layout": 6, "imagery": 7, "motion": 7, "originality": 7, "reason": "A curved carousel that bulges the centre card is a strong mechanic, and the iridescent material renders (foil, soap film, chrome spheres) are well lit. The scene is murky and grey-on-grey, though, and the gold outlines, tiny LCD numerals and half-visible play buttons look cluttered and cheap next to the renders."},
+ "B": {"colour": 7, "layout": 7, "imagery": 7, "motion": 4, "originality": 6, "reason": "The pastel iridescent pieces sit cleanly on near-black and the centred hero is well balanced, with the ornate frames adding a gallery feel. Across the stills only small rotations and texture shifts move, so the motion barely registers. The framed-mockup collage is also a familiar landing-page pattern."},
+ "verdict": "A is the better live effect: its distorting carousel delivers real, purposeful motion and a more original interaction, while B is the more polished composition but reads almost as a static page."}
+```

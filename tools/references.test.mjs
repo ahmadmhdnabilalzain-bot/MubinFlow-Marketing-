@@ -147,3 +147,57 @@ test('4nx: held files off disk are listed with the list to pull', () => {
   pull(root, ref, ['lab/x/a.sha256'], never);
   assert.deepEqual(offDisk(root), []);
 });
+
+/** A clone with a bare remote; `behind` leaves the clone one commit
+ * behind the remote main. */
+function remoteRig(behind) {
+  const { root, ref } = rig();
+  fs.rmSync(path.join(ref, 'lab/x/shots/a.png'));
+  put(root, 'lab/x/shots/a.png', 'picture');
+  const g = (d, ...a) => execFileSync('git', ['-C', d, ...a],
+    { encoding: 'utf8' });
+  fs.rmSync(path.join(ref, '.git'), { recursive: true });
+  g(ref, 'init', '-q', '-b', 'main');
+  g(ref, 'config', 'user.name', 't'); g(ref, 'config', 'user.email', 't@t');
+  g(ref, 'commit', '-q', '--allow-empty', '-m', 'root');
+  const bare = path.join(path.dirname(ref), 'bare.git');
+  execFileSync('git', ['init', '-q', '--bare', '-b', 'main', bare]);
+  g(ref, 'remote', 'add', 'origin', bare);
+  g(ref, 'push', '-q', 'origin', 'main');
+  if (behind) {
+    const other = path.join(path.dirname(ref), 'other');
+    execFileSync('git', ['clone', '-q', bare, other]);
+    g(other, 'config', 'user.name', 't');
+    g(other, 'config', 'user.email', 't@t');
+    g(other, 'commit', '-q', '--allow-empty', '-m', 'ahead');
+    g(other, 'push', '-q', 'origin', 'main');
+  }
+  return { root, ref, bare };
+}
+
+test('4nx: a rejected push throws and names the cause', () => {
+  const { root, ref, bare } = remoteRig(true);
+  assert.throws(() => push(root, ref, 'lab/x/a.sha256', ''),
+    /git push rejected: .*behind the remote main/);
+  const main = execFileSync('git', ['-C', bare, 'log', '--format=%s',
+    'main'], { encoding: 'utf8' });
+  assert.ok(!/Add 2 files/.test(main), 'the remote took nothing');
+});
+
+test('4nx: a good push is confirmed on the remote main', () => {
+  const { root, ref, bare } = remoteRig(false);
+  const r = push(root, ref, 'lab/x/a.sha256', '');
+  assert.equal(execFileSync('git', ['-C', bare, 'rev-parse', 'main'],
+    { encoding: 'utf8' }).trim(), r.sha);
+});
+
+test('4nx: nothing new still fails when the remote lacks HEAD', () => {
+  const { root, ref } = remoteRig(false);
+  const g = (...a) => execFileSync('git', ['-C', ref, ...a],
+    { encoding: 'utf8' });
+  stage(root, ref, 'lab/x/a.sha256');
+  g('add', '-A'); g('commit', '-q', '-m', 'local only');
+  g('remote', 'set-url', 'origin', path.join(ref, 'missing.git'));
+  assert.throws(() => push(root, ref, 'lab/x/a.sha256', ''),
+    /git push failed/);
+});

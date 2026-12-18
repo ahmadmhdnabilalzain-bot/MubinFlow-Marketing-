@@ -1,0 +1,139 @@
+{
+ "url": "https://horizonx.so/tools/noir-deck",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Noir Deck",
+ "metaTitle": "Noir Deck: Interactive Gallery | HorizonX",
+ "metaDesc": "Noir Deck: A scroll-driven card deck on a plain white stage. Try it free in your browser.",
+ "blurb": "A deck of square picture cards on a white stage: one scroll throws the front card down and away, one card at a time.",
+ "groups": [
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Card faces. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "40",
+   "max": "80",
+   "step": "0.5",
+   "value": "66"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "12",
+   "step": "0.1",
+   "value": "2.8"
+  },
+  {
+   "kind": "range",
+   "label": "Cards behind",
+   "min": "1",
+   "max": "3",
+   "step": "1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Stack spacing",
+   "min": "0.4",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Throw time",
+   "min": "0.3",
+   "max": "1.4",
+   "step": "0.05",
+   "value": "0.65"
+  },
+  {
+   "kind": "range",
+   "label": "Throw tilt",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "7"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll per card",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Vignette",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Grain",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 167,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0112,
+  "hover": 0.0106,
+  "click": 0.0085,
+  "drag": 0.0108,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

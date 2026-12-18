@@ -1,0 +1,186 @@
+{
+ "url": "https://horizonx.so/tools/curve-card-path",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Curve Card Path",
+ "metaTitle": "Curve Card Path: Interactive Gallery | HorizonX",
+ "metaDesc": "Curve Card Path: A scroll-driven card gallery that is only the animation, with no intro or closing screen. Try it free in your browser.",
+ "blurb": "Picture cards that glide one after another along a wide curve, growing and straightening from a 3D tilt as the page scrolls.",
+ "groups": [
+  "Captions",
+  "More captions controls 10",
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "Path",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Title 1",
+   "value": "Night Profile"
+  },
+  {
+   "kind": "text",
+   "label": "Line 1",
+   "value": "Low-key monochrome portrait in a black t"
+  },
+  {
+   "kind": "text",
+   "label": "Title 2",
+   "value": "Amber Shield"
+  },
+  {
+   "kind": "text",
+   "label": "Line 2",
+   "value": "Mirrored amber glasses on a warm studio "
+  },
+  {
+   "kind": "text",
+   "label": "Title 3",
+   "value": "Nine Points"
+  },
+  {
+   "kind": "text",
+   "label": "Line 3",
+   "value": "A quiet ring of nine dots on an ivory ti"
+  },
+  {
+   "kind": "file",
+   "label": "Replace 08 · 32 auricular marfil w800 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 08 · 32 auricular marfil w800 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "14",
+   "max": "34",
+   "step": "1",
+   "value": "23"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "16",
+   "step": "0.5",
+   "value": "8.5"
+  },
+  {
+   "kind": "range",
+   "label": "Bottom shade",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Curve",
+   "min": "0",
+   "max": "2.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:Right to left",
+   "value": "Right to left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:Left to right",
+   "value": "Left to right",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Scroll speed",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Card spacing",
+   "min": "0.1",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.25"
+  },
+  {
+   "kind": "range",
+   "label": "3D tilt",
+   "min": "0",
+   "max": "45",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Smoothing",
+   "min": "0",
+   "max": "0.8",
+   "step": "0.025",
+   "value": "0.35"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 48,
+ "iframes": 0,
+ "videos": 201,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.2612,
+  "hover": 0.1547,
+  "click": 0.1773,
+  "drag": 0.0096,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

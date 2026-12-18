@@ -1,0 +1,168 @@
+{
+ "url": "https://horizonx.so/tools/card-marquee",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Card Marquee",
+ "metaTitle": "Card Marquee: Interactive Gallery | HorizonX",
+ "metaDesc": "Card Marquee: A scroll animation that is only the animation, with no intro or closing screen. Try it free in your browser.",
+ "blurb": "An endless row of portrait cards that drifts on its own, rides the page scroll and spreads apart under the pointer.",
+ "groups": [
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "Hover",
+  "Drag",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · 12 retrato ambar w800 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · 12 retrato ambar w800 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "14",
+   "max": "30",
+   "step": "0.5",
+   "value": "21"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.2"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "22"
+  },
+  {
+   "kind": "range",
+   "label": "Neighbour spread",
+   "min": "0",
+   "max": "200",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Lift",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "22"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "1",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "1.07"
+  },
+  {
+   "kind": "range",
+   "label": "Throw resistance",
+   "min": "500",
+   "max": "6000",
+   "step": "50",
+   "value": "2500"
+  },
+  {
+   "kind": "range",
+   "label": "Drift speed",
+   "min": "0",
+   "max": "160",
+   "step": "1",
+   "value": "55"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll drift",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Scroll boost",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1.1"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1504,
+  "hover": 0.157,
+  "click": 0.1587,
+  "drag": 0.1778,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

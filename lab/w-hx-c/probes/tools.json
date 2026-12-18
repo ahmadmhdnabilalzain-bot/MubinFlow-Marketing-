@@ -1,0 +1,646 @@
+{
+ "url": "https://horizonx.so/tools",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Interactive Tools: Configure and Export Code",
+ "metaTitle": "Animated UI Components for React, Svelte and HTML | HorizonX",
+ "metaDesc": "Preview animated UI components in your browser. Tune live controls and export as React, Svelte or HTML with a HorizonX membership.",
+ "blurb": "",
+ "groups": [
+  "UI/UX",
+  "3D & Perspective",
+  "Loading",
+  "Effect",
+  "Carousel",
+  "Pointer Physics",
+  "Scroll",
+  "",
+  "All",
+  "More +12",
+  "Featured",
+  "Filter",
+  "UI/UX  147",
+  "3D & Perspective  48",
+  "Loading  5",
+  "Effect  36",
+  "Carousel  44",
+  "Pointer Physics  46",
+  "Scroll  28"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "All UI/UX",
+   "value": "UI/UX"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Loaders",
+   "value": "Loaders"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Buttons",
+   "value": "Buttons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Thinking",
+   "value": "Thinking"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Hover",
+   "value": "Hover"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Checkbox",
+   "value": "Checkbox"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Orbs",
+   "value": "Orbs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tooltips",
+   "value": "Tooltips"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Switch",
+   "value": "Switch"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Inputs",
+   "value": "Inputs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Selectors",
+   "value": "Selectors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pagination",
+   "value": "Pagination"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cards",
+   "value": "Cards"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Brands",
+   "value": "Brands"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Menu",
+   "value": "Menu"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Accordion",
+   "value": "Accordion"
+  },
+  {
+   "kind": "checkbox",
+   "label": "AI",
+   "value": "AI"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Range Sliders",
+   "value": "Range Sliders"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Stepper",
+   "value": "Stepper"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Testimonials",
+   "value": "Testimonials"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Charts",
+   "value": "Charts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Breadcrumb",
+   "value": "Breadcrumb"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Modal",
+   "value": "Modal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All 3D & Perspective",
+   "value": "3D & Perspective"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Parallax",
+   "value": "Parallax"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Depth",
+   "value": "Depth"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tunnel",
+   "value": "Tunnel"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tube",
+   "value": "Tube"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Globe",
+   "value": "Globe"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Scroll",
+   "value": "Scroll"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Video",
+   "value": "Video"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image",
+   "value": "Image"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gallery",
+   "value": "Gallery"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Grid",
+   "value": "Grid"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Slider",
+   "value": "Slider"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Loading",
+   "value": "Loading"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text",
+   "value": "Text"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image",
+   "value": "Image"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Preloader",
+   "value": "Preloader"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Effect",
+   "value": "Effect"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Light Rays",
+   "value": "Light Rays"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image",
+   "value": "Image"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text",
+   "value": "Text"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wave",
+   "value": "Wave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Carousel",
+   "value": "Carousel"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Motion",
+   "value": "Motion"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Slider",
+   "value": "Slider"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gallery",
+   "value": "Gallery"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Pointer Physics",
+   "value": "Pointer Physics"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image Reveal",
+   "value": "Image Reveal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Particles",
+   "value": "Particles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Hover",
+   "value": "Hover"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Scroll",
+   "value": "Scroll"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image Reveal",
+   "value": "Image Reveal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gallery",
+   "value": "Gallery"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Scale",
+   "value": "Scale"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Marquee",
+   "value": "Marquee"
+  },
+  {
+   "kind": "search",
+   "label": "Search Tools",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Most viewed",
+    "Best of the week",
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search Tools",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "All UI/UX 147",
+   "value": "UI/UX"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Loaders 50",
+   "value": "Loaders"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Buttons 20",
+   "value": "Buttons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Orbs 17",
+   "value": "Orbs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Thinking 9",
+   "value": "Thinking"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Cards 9",
+   "value": "Cards"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Checkbox 5",
+   "value": "Checkbox"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Range Sliders 5",
+   "value": "Range Sliders"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tooltips 4",
+   "value": "Tooltips"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Switch 4",
+   "value": "Switch"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Inputs 4",
+   "value": "Inputs"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Menu 4",
+   "value": "Menu"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Selectors 2",
+   "value": "Selectors"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Pagination 2",
+   "value": "Pagination"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Brands 2",
+   "value": "Brands"
+  },
+  {
+   "kind": "checkbox",
+   "label": "AI 2",
+   "value": "AI"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Testimonials 2",
+   "value": "Testimonials"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Hover 1",
+   "value": "Hover"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Accordion 1",
+   "value": "Accordion"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Stepper 1",
+   "value": "Stepper"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Charts 1",
+   "value": "Charts"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Breadcrumb 1",
+   "value": "Breadcrumb"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Modal 1",
+   "value": "Modal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All 3D & Perspective 48",
+   "value": "3D & Perspective"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Depth 12",
+   "value": "Depth"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gallery 10",
+   "value": "Gallery"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Globe 7",
+   "value": "Globe"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Scroll 6",
+   "value": "Scroll"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image 5",
+   "value": "Image"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Grid 4",
+   "value": "Grid"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Parallax 1",
+   "value": "Parallax"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tunnel 1",
+   "value": "Tunnel"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Tube 1",
+   "value": "Tube"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Video 1",
+   "value": "Video"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Slider 1",
+   "value": "Slider"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Loading 5",
+   "value": "Loading"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image 3",
+   "value": "Image"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text 1",
+   "value": "Text"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Preloader 1",
+   "value": "Preloader"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Effect 36",
+   "value": "Effect"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Light Rays 20",
+   "value": "Light Rays"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image 12",
+   "value": "Image"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Text 2",
+   "value": "Text"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Wave 2",
+   "value": "Wave"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Carousel 44",
+   "value": "Carousel"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Slider 21",
+   "value": "Slider"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Motion 16",
+   "value": "Motion"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gallery 4",
+   "value": "Gallery"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Pointer Physics 46",
+   "value": "Pointer Physics"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image Reveal 37",
+   "value": "Image Reveal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Particles 5",
+   "value": "Particles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Hover 4",
+   "value": "Hover"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Scroll 28",
+   "value": "Scroll"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Gallery 25",
+   "value": "Gallery"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Image Reveal 1",
+   "value": "Image Reveal"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Scale 1",
+   "value": "Scale"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Marquee 1",
+   "value": "Marquee"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 387,
+ "iframes": 0,
+ "videos": 12,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0936,
+  "hover": 0.0923,
+  "click": 0.0598,
+  "drag": 0.5916,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

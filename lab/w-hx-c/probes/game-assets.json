@@ -1,0 +1,218 @@
+{
+ "url": "https://horizonx.so/game-assets",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Game Assets",
+ "metaTitle": "Game Assets: Weapons, Characters, Sprites and Game UI | HorizonX",
+ "metaDesc": "Download game-ready assets: weapons, characters, props, environments, sprites and pixel art, game UI, item icons and VFX for your next game.",
+ "blurb": "",
+ "groups": [
+  "Game Assets",
+  "Game UI",
+  "",
+  "All",
+  "More +10",
+  "Featured",
+  "Filter",
+  "Game Assets  48",
+  "Game UI  30"
+ ],
+ "controls": [
+  {
+   "kind": "checkbox",
+   "label": "All Game Assets",
+   "value": "Game Assets"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Weapons",
+   "value": "Weapons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vehicles",
+   "value": "Vehicles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Characters",
+   "value": "Characters"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Props",
+   "value": "Props"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Environments",
+   "value": "Environments"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Materials",
+   "value": "Materials"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sprites & Pixel Art",
+   "value": "Sprites & Pixel Art"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Icons",
+   "value": "Icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "VFX",
+   "value": "VFX"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Game UI",
+   "value": "Game UI"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Character select",
+   "value": "Character select"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vehicle select",
+   "value": "Vehicle select"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Loadout",
+   "value": "Loadout"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Inventory",
+   "value": "Inventory"
+  },
+  {
+   "kind": "search",
+   "label": "Search Game Assets",
+   "value": ""
+  },
+  {
+   "kind": "hidden",
+   "label": "",
+   "value": ""
+  },
+  {
+   "kind": "select-one",
+   "label": "",
+   "options": [
+    "Most viewed",
+    "Best of the week",
+    "Featured",
+    "Most Popular",
+    "Newest",
+    "A to Z"
+   ],
+   "value": "featured"
+  },
+  {
+   "kind": "search",
+   "label": "Search Game Assets",
+   "value": ""
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Game Assets 48",
+   "value": "Game Assets"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Materials 12",
+   "value": "Materials"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Props 2",
+   "value": "Props"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Environments 2",
+   "value": "Environments"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Weapons 1",
+   "value": "Weapons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Characters 1",
+   "value": "Characters"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vehicles 0",
+   "value": "Vehicles"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Sprites & Pixel Art 0",
+   "value": "Sprites & Pixel Art"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Icons 0",
+   "value": "Icons"
+  },
+  {
+   "kind": "checkbox",
+   "label": "VFX 0",
+   "value": "VFX"
+  },
+  {
+   "kind": "checkbox",
+   "label": "All Game UI 30",
+   "value": "Game UI"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Character select 5",
+   "value": "Character select"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Vehicle select 0",
+   "value": "Vehicle select"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Loadout 4",
+   "value": "Loadout"
+  },
+  {
+   "kind": "checkbox",
+   "label": "Inventory 0",
+   "value": "Inventory"
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 67,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

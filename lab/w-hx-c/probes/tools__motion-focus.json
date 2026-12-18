@@ -1,0 +1,169 @@
+{
+ "url": "https://horizonx.so/tools/motion-focus",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Motion Focus",
+ "metaTitle": "Motion Focus: Interactive Carousel | HorizonX",
+ "metaDesc": "Motion Focus: Configure direction, card geometry, timing and easing in a live editor, then export production-ready HTML code. Try it free in your browser.",
+ "blurb": "A stepped editorial carousel that enlarges the active image while the deck advances one spatial role at a time.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Scene",
+  "Fewer scene controls",
+  "Timing",
+  "Easing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:left",
+   "value": "left",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:right",
+   "value": "right",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "120",
+   "max": "360",
+   "step": "1",
+   "value": "207"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "140",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Band padding",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "119"
+  },
+  {
+   "kind": "range",
+   "label": "Edge fade",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "range",
+   "label": "Cycle",
+   "min": "0.8",
+   "max": "6",
+   "step": "0.1",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Step duration",
+   "min": "0.3",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Slot stagger",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.005",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 1",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0.33"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 2",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 3",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 4",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0705,
+  "hover": 0.0741,
+  "click": 0.0408,
+  "drag": 0.0677,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

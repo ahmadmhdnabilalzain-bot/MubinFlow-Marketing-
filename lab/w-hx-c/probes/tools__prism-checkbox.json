@@ -1,0 +1,157 @@
+{
+ "url": "https://horizonx.so/tools/prism-checkbox",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Prism Checkbox",
+ "metaTitle": "Prism Checkbox: Interactive Design System | HorizonX",
+ "metaDesc": "Prism Checkbox: A CSS-only checkbox built in layers. Try it free in your browser.",
+ "blurb": "A checkbox on the HorizonX palette: a spinning prism ring, an ambient bloom and a six-point particle burst.",
+ "groups": [
+  "Copy",
+  "Checkbox",
+  "Effects",
+  "Palette",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "Enable feature"
+  },
+  {
+   "kind": "text",
+   "label": "Description",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "18",
+   "max": "96",
+   "step": "1",
+   "value": "34"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Grid texture",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "range",
+   "label": "Ambient bloom",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "55"
+  },
+  {
+   "kind": "range",
+   "label": "Burst spread",
+   "min": "0",
+   "max": "32",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Check mark",
+   "value": "#171717"
+  },
+  {
+   "kind": "range",
+   "label": "State transition",
+   "min": "0",
+   "max": "1200",
+   "step": "10",
+   "value": "250"
+  },
+  {
+   "kind": "range",
+   "label": "Ring spin",
+   "min": "400",
+   "max": "9000",
+   "step": "100",
+   "value": "3000"
+  },
+  {
+   "kind": "range",
+   "label": "Burst duration",
+   "min": "120",
+   "max": "1600",
+   "step": "20",
+   "value": "620"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "200",
+   "max": "860",
+   "step": "10",
+   "value": "560"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 48,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0052,
+  "hover": 0.002,
+  "click": 0.0024,
+  "drag": 0.0035,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "url": "https://horizonx.so/tools/pixel-drift",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Pixel Drift",
+ "metaTitle": "Pixel Drift: Particle Text Animation | HorizonX",
+ "metaDesc": "Pixel Drift is a particle text animation: every pixel of a word flies in to its letter and scatters away from the cursor. Export one HTML file.",
+ "blurb": "A word assembled out of flying pixels that the cursor carves a void through.",
+ "groups": [
+  "Particles",
+  "Trigger",
+  "Type",
+  "Interaction",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Density",
+   "min": "1",
+   "max": "50",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Particle size",
+   "min": "1",
+   "max": "40",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "radio",
+   "label": "Mode:enter",
+   "value": "enter",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Mode:hover",
+   "value": "hover",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Replay:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Replay:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Position:top",
+   "value": "top",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Position:middle",
+   "value": "middle",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Position:bottom",
+   "value": "bottom",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Formation",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Ease:linear",
+   "value": "linear",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Ease:in",
+   "value": "in",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Ease:out",
+   "value": "out",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Ease:in-out",
+   "value": "in-out",
+   "checked": false
+  },
+  {
+   "kind": "text",
+   "label": "Text",
+   "value": "HORIZONX"
+  },
+  {
+   "kind": "range",
+   "label": "Font size",
+   "min": "24",
+   "max": "240",
+   "step": "1",
+   "value": "80"
+  },
+  {
+   "kind": "radio",
+   "label": "Auto fit:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Auto fit:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Particle colour 1",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Particle colour 2",
+   "value": "#f9731a"
+  },
+  {
+   "kind": "color",
+   "label": "Particle colour 3",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Mouse:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Mouse:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Radius",
+   "min": "0",
+   "max": "300",
+   "step": "5",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Force",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "480",
+   "max": "1200",
+   "step": "10",
+   "value": "800"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "260",
+   "max": "760",
+   "step": "10",
+   "value": "400"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0209,
+  "hover": 0.0342,
+  "click": 0.033,
+  "drag": 0.0412,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

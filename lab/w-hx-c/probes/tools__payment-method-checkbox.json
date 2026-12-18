@@ -1,0 +1,143 @@
+{
+ "url": "https://horizonx.so/tools/payment-method-checkbox",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Wallet Balance Card",
+ "metaTitle": "Wallet Balance Card: Interactive Cards | HorizonX",
+ "metaDesc": "Wallet Balance Card: An interactive wallet card for the HorizonX product design system. Try it free in your browser.",
+ "blurb": "A three-card digital wallet that fans open on hover and reveals the hidden balance.",
+ "groups": [
+  "Copy",
+  "Layout",
+  "State",
+  "Palette",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Balance",
+   "value": "$12,450.00"
+  },
+  {
+   "kind": "text",
+   "label": "Interaction hint",
+   "value": "Hover or focus to reveal balance"
+  },
+  {
+   "kind": "text",
+   "label": "Card holder",
+   "value": "ALEX SMITH"
+  },
+  {
+   "kind": "text",
+   "label": "Business",
+   "value": "STUDIO LLC"
+  },
+  {
+   "kind": "text",
+   "label": "PayPal email",
+   "value": "hello@work.com"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "45",
+   "max": "130",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Wallet width",
+   "min": "240",
+   "max": "420",
+   "step": "2",
+   "value": "360"
+  },
+  {
+   "kind": "range",
+   "label": "Pocket radius",
+   "min": "16",
+   "max": "44",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "color",
+   "label": "Pocket",
+   "value": "#171717"
+  },
+  {
+   "kind": "color",
+   "label": "Pocket ink",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "color",
+   "label": "Muted ink",
+   "value": "#a7a7a7"
+  },
+  {
+   "kind": "color",
+   "label": "Back card",
+   "value": "#3f3f3f"
+  },
+  {
+   "kind": "color",
+   "label": "Middle card",
+   "value": "#d8d8d8"
+  },
+  {
+   "kind": "color",
+   "label": "Front card",
+   "value": "#f3f3f3"
+  },
+  {
+   "kind": "range",
+   "label": "Card transition",
+   "min": "0",
+   "max": "1000",
+   "step": "25",
+   "value": "600"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 1,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0059,
+  "hover": 0.0028,
+  "click": 0.0024,
+  "drag": 0.0045,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

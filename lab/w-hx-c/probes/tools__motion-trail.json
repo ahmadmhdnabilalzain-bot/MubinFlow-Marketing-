@@ -1,0 +1,158 @@
+{
+ "url": "https://horizonx.so/tools/motion-trail",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Motion Trail",
+ "metaTitle": "Motion Trail: Interactive Pointer Effect for GSAP | HorizonX",
+ "metaDesc": "Motion Trail: A card is minted every time the pointer covers a set distance, tilted into its heading, held, and then faded out, so an untouched stage…",
+ "blurb": "The cursor leaves a trail of artwork behind it, each card tilted into the direction of travel.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Scene",
+  "Emission",
+  "Timing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "80",
+   "max": "360",
+   "step": "1",
+   "value": "200"
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "80",
+   "max": "480",
+   "step": "1",
+   "value": "300"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Viewport height",
+   "min": "280",
+   "max": "760",
+   "step": "1",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Travel",
+   "min": "20",
+   "max": "300",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Interval",
+   "min": "20",
+   "max": "400",
+   "step": "5",
+   "value": "70"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "0",
+   "max": "90",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Enter",
+   "min": "0.1",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Hold",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Exit",
+   "min": "0.1",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Overshoot",
+   "min": "0.5",
+   "max": "4",
+   "step": "0.1",
+   "value": "2"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0591,
+  "hover": 0.0629,
+  "click": 0.0431,
+  "drag": 0.0654,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}
