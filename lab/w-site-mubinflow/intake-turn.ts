@@ -105,6 +105,11 @@ if (cmd === "start") {
     text) : await chat.reply(CLIENT, text);
   if (r.ok) log("Agent", r.say); else log("(refused)", `${r.code}: ${r.message}`);
   show(r);
+} else if (cmd === "reopen") {
+  const r = await chat.reopen(CLIENT, text);
+  log(r.ok ? "(reopened)" : "(refused)", r.ok ? text
+    : `${r.code}: ${r.message}`);
+  show(r);
 } else if (cmd === "handover") {
   const h = await chat.handOver(CLIENT);
   if (!h.ok) console.log(`REFUSED ${h.message}`);
