@@ -30,6 +30,7 @@ be judged.
 - [deck](standards-deck.md): aspects, rubric, references
 - [guide](standards-guide.md): aspects, rubric, references
 - [email](standards-email.md): aspects, rubric, references
+- [ui-component](standards-ui-component.md): aspects, rubric, references
 - [floor guidelines](guidelines.md): every guideline, met or not met
 - [reference notes](reference-notes.md): the sites, and what is filed of each
 

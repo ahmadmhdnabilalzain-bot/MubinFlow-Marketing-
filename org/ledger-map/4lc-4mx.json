@@ -810,5 +810,15 @@
   { "id": "4ow", "class": "fact", "grade": "n/a", "evidence": [],
     "why": "owner: the Solace film is a second video reference (4ow)" },
   { "id": "4ox", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: no video frames sent to Claude (4ox)" }
+    "why": "owner: no video frames sent to Claude (4ox)" },
+  { "id": "4oy", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: motion notes and video briefs use the 7-part sheet" },
+  { "id": "4oz", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: a live-action sheet beside the motion one (4oz)" },
+  { "id": "4pa", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: video only from Muse Video 2.0 and Happy Wan (4pa)" },
+  { "id": "4pb", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: code tools for UI motion; models for live action" },
+  { "id": "4pc", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: pictures only by Nano Banana 3; others removed (4pc)" }
 ]

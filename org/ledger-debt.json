@@ -920,5 +920,53 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4oy",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "7-part sheet in every note; makers brief video models with it",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "skills/judge-standards"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oz",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "archetype picks the sheet; makers brief with the same sheet",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "docs/standards/video-sheets.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pa",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "allow-list of two video models at every picking site",
+  "files": [
+   "org/video-models.json",
+   "packages/media-gen/src/hf-routing.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pc",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "remove every generation model but Nano Banana 3, Muse, Happy Wan",
+  "files": [
+   "packages/media-gen/src",
+   "tools/lib/usage-prices.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]
