@@ -7446,3 +7446,8 @@ The owner's words are in
   is not translated: in Arabic copy, a brand written in Latin letters
   (MubinFlow) stays in Latin letters, never transliterated. For
   mubinflow.ae the Arabic name is "MubinFlow".
+- **4pv** (2026-12-18) Owner: "once he fix it consider the brief
+  confirmed. it has been the 3rd time we repeat the same steps". The
+  remade mubinflow.ae client brief is confirmed in advance, once the
+  count and tool-talk fixes (am-4, am-5) pass and the remake passes
+  them; the lead signs it off with the owner's word "Confirmed".
