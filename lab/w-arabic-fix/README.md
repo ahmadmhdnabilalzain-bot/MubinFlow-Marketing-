@@ -12,7 +12,8 @@
 - `plant.py` and `proofs/`: 14 planted faults, each failing its test,
   then the restored run passing.
 - None of the 18 stored motion notes names an Arabic voice-over, so no
-  reference film was used (the references clone was pulled and held).
-- The first fal call that day was refused 403 (account balance); it was
-  topped up by the owner's side and the run repeated. Nothing was charged
-  for the refused call.
+  reference film was used (the references repository was cloned and
+  checked; the sample above is the Arabic speech).
+- The first fal call of the day was refused 403 "Exhausted balance"
+  (nothing charged); later the same day it worked and the run was
+  repeated.
