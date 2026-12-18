@@ -1,0 +1,1352 @@
+{
+ "day": "2026-12-18T05:26:17.175Z",
+ "note": "Nothing was sent: no network is used by this script.",
+ "calls": [
+  {
+   "model": "nano_banana_3",
+   "fn": "generate",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 57186,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "generate",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven",
+     "enable_web_search": false,
+     "resolution": "1K",
+     "thinking_level": "medium",
+     "limit_generations": true,
+     "aspect_ratio": "auto",
+     "safety_tolerance": "4",
+     "sync_mode": false,
+     "seed": 1,
+     "enable_image_search": false,
+     "system_prompt": "the tin",
+     "output_format": "png",
+     "background": "auto",
+     "num_images": 1
+    }
+   },
+   "uploads": [],
+   "fields": 14,
+   "costMicros": 57186,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "edit",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/edit",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 57186,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "edit",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/edit",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "enable_web_search": false,
+     "resolution": "1K",
+     "thinking_level": "medium",
+     "safety_tolerance": "4",
+     "seed": 1,
+     "image_urls": [
+      "<image/png, 21 bytes>"
+     ],
+     "background": "auto",
+     "num_images": 1,
+     "output_format": "png",
+     "aspect_ratio": "auto",
+     "mask_url": "<image/png, 21 bytes>",
+     "limit_generations": true,
+     "prompt": "a baker lifts a loaf from the oven",
+     "sync_mode": false,
+     "enable_image_search": false,
+     "pdf_url": "<application/pdf, 9 bytes>",
+     "video_url": "<video/mp4, 18 bytes>",
+     "system_prompt": "the tin"
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_urls",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    },
+    {
+     "field": "mask_url",
+     "label": "local-image-2",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    },
+    {
+     "field": "pdf_url",
+     "label": "local-pdf-3",
+     "kind": "pdf",
+     "mime": "application/pdf",
+     "bytes": 9,
+     "sha256": "0716f9264c9fe19f5d7455276107f3ddcc1d3497f63d60689a73558ae8a1bf5e"
+    },
+    {
+     "field": "video_url",
+     "label": "local-video-4",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    }
+   ],
+   "fields": 18,
+   "costMicros": 65089,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "upsample",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/upsample",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "image_urls": [
+      "<image/png, 21 bytes>"
+     ]
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_urls",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 1,
+   "costMicros": 59146,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "upsample",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/upsample",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "safety_tolerance": "4",
+     "sync_mode": false,
+     "resolution": "2K",
+     "image_urls": [
+      "<image/png, 21 bytes>"
+     ],
+     "output_format": "png"
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_urls",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 5,
+   "costMicros": 78910,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "layers",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/layer-decomposition",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "image_url": "<image/png, 21 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 1,
+   "costMicros": 59146,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "layers",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/layer-decomposition",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "resolution": "2K",
+     "thinking_level": "high",
+     "aspect_ratio": "auto",
+     "num_layers": 4,
+     "sync_mode": false,
+     "seed": 1,
+     "safety_tolerance": "4",
+     "prompt": "a baker lifts a loaf from the oven",
+     "image_url": "<image/png, 21 bytes>",
+     "layers": [
+      "the tin",
+      "the tin",
+      "the tin"
+     ]
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 10,
+   "costMicros": 197514,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "segment",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/segment",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "image_url": "<image/png, 21 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 1,
+   "costMicros": 59146,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "segment",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/segment",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "placement": "original",
+     "objects": [
+      "the tin"
+     ],
+     "thinking_level": "medium",
+     "resolution": "2K",
+     "aspect_ratio": "auto",
+     "marked_image_url": "<image/png, 21 bytes>",
+     "sync_mode": false,
+     "seed": 1,
+     "safety_tolerance": "4",
+     "prompt": "a baker lifts a loaf from the oven",
+     "image_url": "<image/png, 21 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "marked_image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    },
+    {
+     "field": "image_url",
+     "label": "local-image-2",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 11,
+   "costMicros": 80902,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "dense-perception",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/dense-perception",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "task": "instance_segmentation",
+     "image_url": "<image/png, 21 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 2,
+   "costMicros": 59146,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "dense-perception",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/dense-perception",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "target": "the tin",
+     "task": "instance_segmentation",
+     "resolution": "2K",
+     "thinking_level": "high",
+     "aspect_ratio": "auto",
+     "safety_tolerance": "4",
+     "sync_mode": false,
+     "seed": 1,
+     "prompt": "a baker lifts a loaf from the oven",
+     "image_url": "<image/png, 21 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 10,
+   "costMicros": 78926,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "svg-layering",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/svg-layering",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 57186,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "svg-layering",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/svg-layering",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "resolution": "1K",
+     "thinking_level": "medium",
+     "aspect_ratio": "auto",
+     "safety_tolerance": "4",
+     "sync_mode": false,
+     "seed": 1,
+     "prompt": "a baker lifts a loaf from the oven",
+     "system_prompt": "the tin",
+     "image_urls": [
+      "<image/png, 21 bytes>"
+     ]
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_urls",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 9,
+   "costMicros": 59162,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "video-to-image",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/video-to-image",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "video_url": "<video/mp4, 18 bytes>",
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_url",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    }
+   ],
+   "fields": 2,
+   "costMicros": 59162,
+   "sent": false
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "video-to-image",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/google/nano-banana-3/video-to-image",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "video_url": "<video/mp4, 18 bytes>",
+     "enable_web_search": false,
+     "limit_generations": true,
+     "thinking_level": "medium",
+     "resolution": "1K",
+     "aspect_ratio": "auto",
+     "safety_tolerance": "4",
+     "sync_mode": false,
+     "seed": 1,
+     "prompt": "a baker lifts a loaf from the oven",
+     "system_prompt": "the tin",
+     "output_format": "png",
+     "image_urls": [
+      "<image/png, 21 bytes>"
+     ],
+     "num_images": 1
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_url",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    },
+    {
+     "field": "image_urls",
+     "label": "local-image-2",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 14,
+   "costMicros": 61138,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "text-to-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/text-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "text-to-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/text-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "aspect_ratio": "16:9",
+     "prompt": "a baker lifts a loaf from the oven",
+     "resolution": "720p",
+     "duration": 5
+    }
+   },
+   "uploads": [],
+   "fields": 4,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "image-to-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/image-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven",
+     "image_url": "<image/png, 21 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 2,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "image-to-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/image-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "aspect_ratio": "16:9",
+     "prompt": "a baker lifts a loaf from the oven",
+     "resolution": "720p",
+     "image_url": "<image/png, 21 bytes>",
+     "duration": 5
+    }
+   },
+   "uploads": [
+    {
+     "field": "image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 5,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "reference-to-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/reference-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "reference-to-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/reference-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "aspect_ratio": "16:9",
+     "prompt": "a baker lifts a loaf from the oven",
+     "reference_audio_urls": [
+      "<audio/wav, 18 bytes>"
+     ],
+     "resolution": "720p",
+     "duration": 5,
+     "reference_image_urls": [
+      "<image/png, 21 bytes>"
+     ]
+    }
+   },
+   "uploads": [
+    {
+     "field": "reference_audio_urls",
+     "label": "local-audio-1",
+     "kind": "audio",
+     "mime": "audio/wav",
+     "bytes": 16,
+     "sha256": "564867d8781dc7f4f43e66543e9db6631f464c90087e3cf87a04040f2e83217c"
+    },
+    {
+     "field": "reference_image_urls",
+     "label": "local-image-2",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 6,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "video-to-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/video-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven",
+     "video_urls": [
+      "<video/mp4, 18 bytes>"
+     ]
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_urls",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    }
+   ],
+   "fields": 2,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "video-to-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/video-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "aspect_ratio": "16:9",
+     "prompt": "a baker lifts a loaf from the oven",
+     "reference_audio_urls": [
+      "<audio/wav, 18 bytes>"
+     ],
+     "resolution": "720p",
+     "duration": 5,
+     "video_urls": [
+      "<video/mp4, 18 bytes>"
+     ],
+     "reference_image_urls": [
+      "<image/png, 21 bytes>"
+     ]
+    }
+   },
+   "uploads": [
+    {
+     "field": "reference_audio_urls",
+     "label": "local-audio-1",
+     "kind": "audio",
+     "mime": "audio/wav",
+     "bytes": 16,
+     "sha256": "564867d8781dc7f4f43e66543e9db6631f464c90087e3cf87a04040f2e83217c"
+    },
+    {
+     "field": "video_urls",
+     "label": "local-video-2",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    },
+    {
+     "field": "reference_image_urls",
+     "label": "local-image-3",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 7,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "continue-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/continue-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven",
+     "video_url": "<video/mp4, 18 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_url",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    }
+   ],
+   "fields": 2,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "continue-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/meta/muse-video-2/continue-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "aspect_ratio": "16:9",
+     "prompt": "a baker lifts a loaf from the oven",
+     "reference_audio_urls": [
+      "<audio/wav, 18 bytes>"
+     ],
+     "resolution": "720p",
+     "duration": 5,
+     "video_url": "<video/mp4, 18 bytes>",
+     "reference_image_urls": [
+      "<image/png, 21 bytes>"
+     ]
+    }
+   },
+   "uploads": [
+    {
+     "field": "reference_audio_urls",
+     "label": "local-audio-1",
+     "kind": "audio",
+     "mime": "audio/wav",
+     "bytes": 16,
+     "sha256": "564867d8781dc7f4f43e66543e9db6631f464c90087e3cf87a04040f2e83217c"
+    },
+    {
+     "field": "video_url",
+     "label": "local-video-2",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    },
+    {
+     "field": "reference_image_urls",
+     "label": "local-image-3",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 7,
+   "costMicros": 800000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "text-to-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/text-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 2000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "text-to-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/text-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "duration": 5,
+     "enable_safety_checker": true,
+     "prompt": "a baker lifts a loaf from the oven",
+     "audio": true,
+     "aspect_ratio": "adaptive",
+     "resolution": "1080p"
+    }
+   },
+   "uploads": [],
+   "fields": 6,
+   "costMicros": 2000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "image-to-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/image-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 2000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "image-to-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/image-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "duration": 5,
+     "enable_safety_checker": true,
+     "prompt": "a baker lifts a loaf from the oven",
+     "start_image_url": "<image/png, 21 bytes>",
+     "end_image_url": "<image/png, 21 bytes>",
+     "audio": true,
+     "aspect_ratio": "adaptive",
+     "resolution": "1080p"
+    }
+   },
+   "uploads": [
+    {
+     "field": "start_image_url",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    },
+    {
+     "field": "end_image_url",
+     "label": "local-image-2",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    }
+   ],
+   "fields": 8,
+   "costMicros": 2000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "reference-to-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/reference-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [],
+   "fields": 1,
+   "costMicros": 2000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "reference-to-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/reference-to-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "aspect_ratio": "adaptive",
+     "enable_safety_checker": true,
+     "prompt": "a baker lifts a loaf from the oven",
+     "reference_image_urls": [
+      "<image/png, 21 bytes>"
+     ],
+     "reference_video_urls": [
+      "<video/mp4, 18 bytes>"
+     ],
+     "reference_audio_urls": [
+      "<audio/wav, 18 bytes>"
+     ],
+     "audio": true,
+     "duration": 5,
+     "resolution": "1080p"
+    }
+   },
+   "uploads": [
+    {
+     "field": "reference_image_urls",
+     "label": "local-image-1",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    },
+    {
+     "field": "reference_video_urls",
+     "label": "local-video-2",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    },
+    {
+     "field": "reference_audio_urls",
+     "label": "local-audio-3",
+     "kind": "audio",
+     "mime": "audio/wav",
+     "bytes": 16,
+     "sha256": "564867d8781dc7f4f43e66543e9db6631f464c90087e3cf87a04040f2e83217c"
+    }
+   ],
+   "fields": 9,
+   "costMicros": 2000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "edit-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/edit-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven",
+     "video_url": "<video/mp4, 18 bytes>"
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_url",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    }
+   ],
+   "fields": 2,
+   "costMicros": 1000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "edit-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/edit-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven",
+     "video_url": "<video/mp4, 18 bytes>",
+     "reference_video_urls": [
+      "<video/mp4, 18 bytes>"
+     ],
+     "reference_image_urls": [
+      "<image/png, 21 bytes>"
+     ],
+     "reference_audio_urls": [
+      "<audio/wav, 18 bytes>"
+     ],
+     "audio": true,
+     "enable_safety_checker": true,
+     "resolution": "1080p"
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_url",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    },
+    {
+     "field": "reference_video_urls",
+     "label": "local-video-2",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    },
+    {
+     "field": "reference_image_urls",
+     "label": "local-image-3",
+     "kind": "image",
+     "mime": "image/png",
+     "bytes": 20,
+     "sha256": "d51696591e6a664adeecee08d772d017975c6d8d466d015246afd911ca06d7e8"
+    },
+    {
+     "field": "reference_audio_urls",
+     "label": "local-audio-4",
+     "kind": "audio",
+     "mime": "audio/wav",
+     "bytes": 16,
+     "sha256": "564867d8781dc7f4f43e66543e9db6631f464c90087e3cf87a04040f2e83217c"
+    }
+   ],
+   "fields": 8,
+   "costMicros": 1000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "extend-video",
+   "input": "smallest",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/extend-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "video_url": "<video/mp4, 18 bytes>",
+     "prompt": "a baker lifts a loaf from the oven"
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_url",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    }
+   ],
+   "fields": 2,
+   "costMicros": 2000000,
+   "sent": false
+  },
+  {
+   "model": "happy_wan",
+   "fn": "extend-video",
+   "input": "every field",
+   "request": {
+    "method": "POST",
+    "url": "https://queue.fal.run/alibaba/happy-wan/extend-video",
+    "headers": {
+     "content-type": "application/json",
+     "x-fal-no-retry": "1",
+     "x-fal-store-io": "0",
+     "authorization": "Key <the key the host holds>"
+    },
+    "body": {
+     "duration": 5,
+     "enable_safety_checker": true,
+     "video_url": "<video/mp4, 18 bytes>",
+     "prompt": "a baker lifts a loaf from the oven",
+     "audio": true,
+     "reference_video_urls": [
+      "<video/mp4, 18 bytes>"
+     ],
+     "resolution": "1080p"
+    }
+   },
+   "uploads": [
+    {
+     "field": "video_url",
+     "label": "local-video-1",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    },
+    {
+     "field": "reference_video_urls",
+     "label": "local-video-2",
+     "kind": "video",
+     "mime": "video/mp4",
+     "bytes": 16,
+     "sha256": "9ed32ed8c758438dcb73636d080fa4ffe65b94b8c737e0c3aa5199a3a7fb36b5"
+    }
+   ],
+   "fields": 7,
+   "costMicros": 2000000,
+   "sent": false
+  }
+ ]
+}

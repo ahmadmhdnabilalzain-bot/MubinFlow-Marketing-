@@ -37,7 +37,8 @@ export { falCost } from "./fal-cost";
 export type { CostFacts } from "./fal-cost";
 export { falAdapter, falSpec } from "./adapter-fal";
 export { planFal } from "./fal-plan";
-export { planFalOp, runFalOp } from "./fal-run";
+export { planFalEndpoint, planFalOp, runFalOp } from "./fal-run";
+export type { FalInputs } from "./fal-run";
 export type { FalOp } from "./fal-run";
 export { pickNb3Size } from "./fal-sizes";
 export { ELEVEN_PRICES } from "./prices-eleven";
@@ -289,14 +290,7 @@ export type {
 export { jobGuard, readStatus, settleJob, submitOnce } from "./job-join";
 export type { JobGuard, QueueJoin } from "./job-join";
 export { deliveredOf } from "./job-retain";
-export { SYNC_PRICES, syncPriceOf } from "./prices-sync";
-export type { SyncPriceTable } from "./prices-sync";
-export { syncLipsyncAdapter, SyncJob } from "./adapter-sync";
 export { defaultSlotName } from "./keys";
-export { syncEstimate, syncQuote } from "./sync-cost";
-export { syncCreate, syncLipsync, syncPoll } from "./sync-call";
-export { openSyncKey } from "./sync-key";
-export { SyncRequest, syncModelOf } from "./sync-request";
 export {
   CLIP_MAX_SAMPLES, LIMITS as TAKE_LIMITS, TRUE_PEAK_MAX_DBTP, WER_MAX,
   checkTake, wordErrorRate,
@@ -307,3 +301,12 @@ export type {
 } from "./take-check";
 export { FAILED_CHECK, checkedTake } from "./take-retry";
 export type { CheckedAsk, CheckedTake, Generate } from "./take-retry";
+export type { FalNb3Inputs } from "./fal-types-nb3";
+export type { FalMuseInputs } from "./fal-types-muse";
+export type { FalWanInputs } from "./fal-types-wan";
+export { refuseCopied, promptsOf } from "./copy-guard";
+export type { NoteCheck } from "./copy-guard";
+export {
+  applyUploads, makeUpload, sniff, UPLOAD_CAPS, uploadRecords,
+} from "./fal-upload";
+export type { Upload, UploadKind, UploadRecord } from "./fal-upload";

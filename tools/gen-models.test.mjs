@@ -85,3 +85,18 @@ test('4pa, 4pc: the allowed models are not on the off-list', () => {
     }
   }
 });
+
+test('4pa: Muse Video 2 is the only Muse; others are off-list', () => {
+  const m = list().video.find((e) => e.id === 'muse_video_2_0');
+  assert.equal(m.name, 'Muse Video 2');
+  for (const n of ['muse_video_1', 'meta/muse-video-1/text-to-video',
+    'meta/muse-video-3/text-to-video', 'fal-ai/muse-pose']) {
+    assert.ok(OFF_LIST.some((r) => r.test(n)), n);
+  }
+  const bad = structuredClone(list());
+  bad.video[0].names.push('meta/muse-video-1/text-to-video');
+  assert.ok(listProblems(bad).length > 0);
+  const named = structuredClone(list());
+  named.video.find((e) => e.id === 'muse_video_2_0').name = 'Muse';
+  assert.ok(listProblems(named).some((x) => /Muse Video 2/.test(x)));
+});

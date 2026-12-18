@@ -67,6 +67,11 @@ export type VendorDeps = {
   meta?: MarketingPublicFigures | undefined;
   /** Rows of the cost table the operator has set. */
   prices?: Record<string, PriceRow>;
+  /** The reference notes a film or picture prompt is held against
+   * (LEDGER 4pk). Not wired yet: unset, every film and picture call
+   * is refused before money moves, and says so. */
+  noteCheck?: (client: string) =>
+    Promise<import("@payroll/marketing-media-gen").NoteCheck | undefined>;
   /** For a test only: the gate state and brief of the first-shot gate. */
   shotDeps?: HostShotExtras["deps"];
 };
@@ -142,7 +147,8 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
     ...shots });
   d.parts.on("media:studio", "renders on the studio; buys nothing");
   return Object.keys(slots).length === 0 ? inner : createGeneratingMedia({
-    inner, firstShot, files: d.ports.files, clock: d.clock, keys: { secrets:
+    inner, firstShot, files: d.ports.files, clock: d.clock,
+    noteCheck: d.noteCheck ?? (async () => undefined), keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }

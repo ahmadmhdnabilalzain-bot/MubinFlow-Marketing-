@@ -21,11 +21,6 @@
       "by": "none",
       "why": "no ledger entry clears it for client work yet"
     },
-    "sync": {
-      "cleared": false,
-      "by": "none",
-      "why": "no ledger entry clears it for client work yet"
-    },
     "fal": {
       "cleared": true,
       "by": "4pa, 4pc",

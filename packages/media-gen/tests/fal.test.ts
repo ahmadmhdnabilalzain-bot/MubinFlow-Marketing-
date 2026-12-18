@@ -76,11 +76,14 @@ describe("the functions each model has on fal", () => {
   });
 });
 
+/** No reference note is held in these tests: said outright. */
+const CK = { check: { notes: [], sections: [] } };
+
 describe("a typed operation for every function", () => {
   for (const m of MODELS) {
     for (const f of m.functions) {
       it(`${m.id} ${f.fn}: valid input plans and prices`, () => {
-        const op: any = planFalOp(m.id, f.fn, minFor(m.id, f.fn));
+        const op: any = planFalOp(m.id, f.fn, minFor(m.id, f.fn), CK);
         expect(op.endpoint).toBe(f.endpoint);
         expect(op.cost).toBeGreaterThan(0);
         expect(falFunctions(m.id)).toContain(f.fn);
@@ -89,11 +92,11 @@ describe("a typed operation for every function", () => {
     }
   }
   it("refuses a function the model does not have", () => {
-    const e: any = planFalOp("muse_video_2_0", "upsample", MIN.upsample!);
+    const e: any = planFalOp("muse_video_2_0", "upsample", MIN.upsample!, CK);
     expect(e.ok).toBe(false);
     expect(e.message).toContain("has no function");
     const s: any = planFalOp("seedance", "text-to-video",
-      MIN["text-to-video"]!);
+      MIN["text-to-video"]!, CK);
     expect(s.message).toContain("not an allowed model");
   });
 });
@@ -177,7 +180,7 @@ describe("running an operation", () => {
   it("sends one submit to the endpoint and returns every file", async () => {
     const s = falQueue("image", (i) => new Uint8Array([137, 80, i]), 3);
     const r = await rig({ http: s.http });
-    const op: any = planFalOp("nano_banana_3", "layers", MIN.layers!);
+    const op: any = planFalOp("nano_banana_3", "layers", MIN.layers!, CK);
     const out: any = await runFalOp({ client: CLIENT, key: "id:secret",
       http: s.http, timeoutMs: 60_000, filmDelivery: "inline",
       sleep: async () => {}, ceilings: {}, references: [] } as any, op);
