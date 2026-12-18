@@ -14,6 +14,7 @@ import {
   marketingDeliverablesHash, marketingIntakeSet,
 } from "./intake-chat-sets";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
+import { marketingPlaceholderFaults } from "./intake-chat-facts";
 
 type Result<T> = { value: T; changed: boolean; problems: string[] };
 
@@ -126,7 +127,8 @@ Result<MarketingDeliverables | undefined> {
     .filter(Boolean);
   const problems = !spoke ? ["no list is recorded before the client "
     + "speaks"] : list.length < 1 || list.length > 30
-    ? ["deliverables: 1 to 30 lines, one deliverable each"] : [];
+    ? ["deliverables: 1 to 30 lines, one deliverable each"]
+    : marketingPlaceholderFaults(list, st);
   if (problems.length > 0) {
     return { value: st.deliverables, changed: false, problems };
   }

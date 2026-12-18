@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MarketingBrandSheet,
   MarketingClientIntake,
+  MarketingBilingualName,
   MarketingClientProfile,
   MarketingClientSettings,
   MarketingContentChoice,
@@ -180,4 +181,14 @@ describe("arabic lettering", () => {
     ["no time", "at", undefined],
     ["a key that is not known", "by", "x", ""],
   ]);
+});
+
+describe("a brand kept in Latin letters (LEDGER 4pu)", () => {
+  const ok = (n: unknown) => MarketingBilingualName.safeParse(n).success;
+  it("accepts only the brand exactly as written, marked kept", () => {
+    expect(ok({ en: "Rasid", ar: "راصد" })).toBe(true);
+    expect(ok({ en: "Rasid", ar: "Rasid", arKept: true })).toBe(true);
+    expect(ok({ en: "Rasid", ar: "Rasid" })).toBe(false);
+    expect(ok({ en: "Rasid", ar: "Rasid Pay", arKept: true })).toBe(false);
+  });
 });

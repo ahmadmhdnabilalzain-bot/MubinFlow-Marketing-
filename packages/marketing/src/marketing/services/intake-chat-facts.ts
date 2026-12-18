@@ -1,0 +1,113 @@
+// LEDGER 4pt (am-1, am-2): what the agent says about the files of a
+// turn must match the record, and a deliverable list must not promise
+// placeholders the client never asked for. The code holds the facts
+// (the record's list of this turn's files with what was read); the
+// agent's reply is checked against them after the call.
+import type {
+  MarketingIntakeChatState, MarketingIntakeUpload,
+} from "@payroll/contract";
+
+/** One file of this turn, as the record holds it. */
+export type MarketingTurnFile = { name: string; read: boolean };
+
+/** The files the client handed over in its last turn, read status as
+ * recorded. Empty when the last turn carried no upload. */
+export function marketingTurnFiles(st: MarketingIntakeChatState):
+MarketingTurnFile[] {
+  const last = st.turns.at(-1);
+  if (last?.from !== "client" || !last.text.includes("[the client "
+    + "uploaded ")) return [];
+  return st.uploads.filter((u: MarketingIntakeUpload) =>
+    u.at === last.at).map((u) => ({ name: u.name, read: u.read }));
+}
+
+/** The facts, in words, for the agent's notice. */
+export function marketingFactsText(files: MarketingTurnFile[]): string {
+  const ok = files.filter((f) => f.read).map((f) => f.name);
+  const bad = files.filter((f) => !f.read).map((f) => f.name);
+  return `this turn the client sent exactly ${files.length} file(s); `
+    + `${ok.length} read (${ok.join(", ") || "none"}); `
+    + `${bad.length} could not be read (${bad.join(", ") || "none"})`;
+}
+
+const WORDS: Record<string, number> = { one: 1, two: 2, three: 3,
+  four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
+  sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
+const NOUN = "(?:files?|screenshots?|images?|photos?|pictures?|uploads?"
+  + "|documents?|pdfs?|pngs?|jpe?gs?|attachments?)";
+const COUNT = new RegExp("\\b(all\\s+(?:the\\s+)?)?(\\d+|"
+  + `${Object.keys(WORDS).join("|")})\\s+(?:[a-z]+\\s+)?${NOUN}\\b`, "gi");
+const SAY_NO = new RegExp("(?:can(?:no|')?t|could(?:n't| not)|cannot"
+  + "|doesn't|does not|didn't|did not|won't|unable to)\\s+(?:be\\s+)?"
+  + "(?:read|open|opened|load|loaded|view|see|display)|unreadable"
+  + "|not (?:been )?(?:read|readable|opened)|failed to (?:read|open)"
+  + "|doesn't read", "i");
+const SAY_YES = new RegExp("\\b(?:read|reads|reviewed|opened|opens"
+  + "|looked at|can see|saw|seen|viewed|went through)\\b", "i");
+
+const tokens = (name: string) => name.toLowerCase()
+  .replace(/\.[a-z0-9]{1,8}$/, "").split(/[^a-z]+/).filter((t) =>
+    t.length >= 4);
+
+/** Whether a clause names this file: its name, its name without the
+ * extension, or a word that only this file's name carries. */
+function names(clause: string, f: MarketingTurnFile,
+  all: MarketingTurnFile[]): boolean {
+  const n = f.name.toLowerCase();
+  const stem = n.replace(/\.[a-z0-9]{1,8}$/, "");
+  if (clause.includes(n) || (stem.length >= 3 && clause.includes(stem))) {
+    return true;
+  }
+  const others = new Set(all.filter((o) => o !== f)
+    .flatMap((o) => tokens(o.name)));
+  return tokens(f.name).some((t) => !others.has(t)
+    && new RegExp(`\\b${t}`).test(clause));
+}
+
+/** What the agent's reply gets wrong about this turn's files, against
+ * the record. Empty when the reply is in step with it. */
+export function marketingUploadFaults(say: string,
+  files: MarketingTurnFile[], total: number): string[] {
+  if (files.length === 0) return [];
+  const faults: string[] = [];
+  const okN = files.filter((f) => f.read).length;
+  const allowed = new Set([files.length, total, okN,
+    files.length - okN]);
+  for (const m of say.matchAll(COUNT)) {
+    const raw = (m[2] ?? "").toLowerCase();
+    const n = WORDS[raw] ?? Number(raw);
+    const ok = m[1] ? n === files.length : allowed.has(n);
+    if (!ok) faults.push(`you wrote "${m[0].trim()}" but the record `
+      + `has ${files.length} file(s) this turn`);
+  }
+  for (const c of say.toLowerCase().split(/[.!?;\n,]|\bbut\b/)) {
+    for (const f of files) {
+      if (!names(c, f, files)) continue;
+      if (f.read && SAY_NO.test(c)) faults.push(`you said ${f.name} did `
+        + "not read, but the record has it read");
+      if (!f.read && !SAY_NO.test(c) && SAY_YES.test(c)) faults.push(
+        `you said ${f.name} was read, but the record has it unread`);
+    }
+  }
+  return [...new Set(faults)];
+}
+
+const PROMISE = new RegExp("\\bplace-?holders?\\b|\\bdummy\\b|\\blorem\\b"
+  + "|\\btemporary\\s+(?:copy|text|photos?|images?|pictures?)\\b"
+  + "|تجريبي|مؤقت", "i");
+
+/** Lines of a deliverable list that promise placeholders, unless the
+ * client's own words in the chat ask for them (an upload note, which
+ * holds a file's text, is not the client's word). */
+export function marketingPlaceholderFaults(list: readonly string[],
+  st: MarketingIntakeChatState): string[] {
+  const said = st.turns.filter((t) => t.from === "client")
+    .map((t) => t.text.replace(/\[the client uploaded[^\]]*\]/g, ""))
+    .join("\n");
+  if (PROMISE.test(said)) return [];
+  return list.filter((l) => PROMISE.test(l)).map((l) => `deliverables: `
+    + `"${l.slice(0, 80)}" promises placeholders; the client has not `
+    + "asked for them. A client who lacks copy or photos is a gap to "
+    + "settle (who writes or shoots them), not a placeholder");
+}

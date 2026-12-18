@@ -1,0 +1,21 @@
+== PLANT: am-1 has no fix
+not ok 1 - 4pt: the register is sound and holds the seen mistakes
+    +   'am-1: no fix'
+    0: 'am-1: no fix'
+# Subtest: planted fault: an entry with no fix fails
+ok 2 - planted fault: an entry with no fix fails
+== PLANT: am-1 names a test file that is not there
+not ok 1 - 4pt: the register is sound and holds the seen mistakes
+    +   'am-1: test file packages/marketing/tests/marketing/services/intake-chat-gone.test.ts does not exist',
+    +   'am-2: test file packages/marketing/tests/marketing/services/intake-chat-gone.test.ts does not exist'
+    0: 'am-1: test file packages/marketing/tests/marketing/services/intake-chat-gone.test.ts does not exist'
+    1: 'am-2: test file packages/marketing/tests/marketing/services/intake-chat-gone.test.ts does not exist'
+== PLANT: test file does not mention/carry the test line
+not ok 1 - 4pt: the register is sound and holds the seen mistakes
+    +   'am-1: packages/marketing/tests/marketing/services/intake-chat-facts.test.ts has no test line "am-1: a second wrong reply is a coded refusal, never kept"'
+    0: 'am-1: packages/marketing/tests/marketing/services/intake-chat-facts.test.ts has no test line "am-1: a second wrong reply is a coded refusal, never kept"'
+# pass 8
+# fail 1
+== CLEAN
+# pass 9
+# fail 0

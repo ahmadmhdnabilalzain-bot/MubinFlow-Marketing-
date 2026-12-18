@@ -17,6 +17,10 @@ import {
   marketingChatApply, type MarketingIntakeAgentTurn,
 } from "./intake-chat-apply";
 import {
+  marketingFactsText, marketingTurnFiles, marketingUploadFaults,
+  type MarketingTurnFile,
+} from "./intake-chat-facts";
+import {
   marketingChatClean, marketingChatMissing, marketingChatProblems,
   marketingChatReviewed, marketingChatScenario,
 } from "./intake-chat-fields";
@@ -41,6 +45,9 @@ export type MarketingIntakeAgentInput = {
   sectors: readonly string[];
   /** Facts of the client's site from the survey (upgrade only). */
   siteFacts: MarketingSiteFinding[];
+  /** The files of this turn, exactly as the record holds them (LEDGER
+   * 4pt, am-1): the reply is checked against them. */
+  turnFiles: MarketingTurnFile[];
   /** Why the agent's last try was refused, or the reviewer's gaps. */
   notice?: string;
 };
@@ -84,7 +91,8 @@ const inputOf = (st: MarketingIntakeChatState, notice?: string):
 MarketingIntakeAgentInput => ({ state: st,
   floorMissing: marketingChatMissing(st),
   open: marketingChatProblems(st, true), sectors: MARKETING_SECTORS,
-  siteFacts: st.study?.findings ?? [], ...(notice ? { notice } : {}) });
+  siteFacts: st.study?.findings ?? [], turnFiles: marketingTurnFiles(st),
+  ...(notice ? { notice } : {}) });
 
 function reviewInput(st: MarketingIntakeChatState):
 MarketingIntakeReviewerInput {
@@ -131,6 +139,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   /** Runs the agent until a turn passes the gates, then keeps it. */
   async function advance(st0: MarketingIntakeChatState) {
     let cur = st0; let notice = st0.notice;
+    const files = marketingTurnFiles(st0); let wrongFacts = 0;
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
@@ -139,6 +148,13 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (t instanceof Error) {
         notice = `the agent failed: ${t.message}`.slice(0, 400);
         break;
+      }
+      const bad = marketingUploadFaults(t.say, files, cur.uploads.length);
+      if (bad.length > 0) {
+        if (++wrongFacts > 1) return refuseFacts(cur, bad);
+        notice = `${bad.join("; ")}. The facts: ${
+          marketingFactsText(files)}`.slice(0, 600);
+        continue;
       }
       const a = marketingChatApply(cur, t, at);
       if (!a.ok) { notice = a.problems.join("; ").slice(0, 400); continue; }
@@ -167,6 +183,16 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       ?? "the agent gave no turn").slice(0, 1200) };
     const w = await save(held);
     return marketingRefuse("agent-refused", w.ok ? held.notice : w.message);
+  }
+
+  /** Twice wrong about the files: held with the facts, a coded
+   * refusal; what the agent said is never kept or shown. */
+  async function refuseFacts(cur: MarketingIntakeChatState, bad: string[]) {
+    const held = { ...cur, ready: false, notice: bad.join("; ")
+      .slice(0, 1200) };
+    const w = await save(held);
+    return marketingRefuse("reply-out-of-step", w.ok ? "the reply "
+      + "does not match the files of the record" : w.message);
   }
 
   async function open(client: string) {

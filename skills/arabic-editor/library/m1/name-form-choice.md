@@ -17,6 +17,12 @@ the reason field.
 
 ## The decision rule
 
+Owner rule first (LEDGER 4pu): a brand is not translated. A client
+brand written in Latin letters stays in Latin letters in Arabic copy
+(as "Nike" does); it is never transliterated, unless the client's own
+Arabic name is in Arabic script, and then that spelling is copied. The
+steps below decide the other kinds of name.
+
 Ask in this order [judgment]:
 
 1. **Is the form registered?** A licence, a trademark or a government
@@ -26,8 +32,8 @@ Ask in this order [judgment]:
    in Arabic reads it as that noun in translation.
 3. **Does the market already use a form?** The attested-usage sample
    decides, not the editor's taste.
-4. **Is the sound the identity?** An invented or personal name is the
-   sound: transliterate.
+4. **Is the sound the identity?** A personal name is the sound:
+   transliterate. A brand is not (the owner rule above).
 5. **If none holds:** keep the Latin form in a direction-safe position
    and add an Arabic descriptor.
 
@@ -45,7 +51,8 @@ Rule, starting point, departure and trap:
   Latin ([names framework](../../frameworks/transliteration-of-names.md)).
 - **Place:** the government's own Arabic; emirate names are in the
   [place names checklist](../../checklists/place-names-gender-numbers.md).
-- **Brand, invented word:** transliterate by sound, record the vowels.
+- **Brand, invented word:** keep the Latin as written; use an Arabic
+  spelling only when the client's own Arabic name is in Arabic script.
 - **Brand, descriptive word:** the client chooses; translate only if the
   client markets it that way in Arabic already.
 - **Product line and feature:** keep the Latin when the product's
@@ -81,12 +88,12 @@ resembles `راصد` and the unrelated `رصيد` (balance).
 1. Registered form: Latin only.
 2. Meaning: none in English; the Arabic resemblance could mislead.
 3. Market use: none yet.
-4. Sound is the identity: transliterate `راصد`.
+4. A brand is not transliterated: keep `Rasid Wallet` in Latin.
 5. Record:
-   - Chosen: `راصد` (sound; the stress on the first syllable).
-   - Not chosen: `رصيد` because it means balance and changes the
-     product's claim; `رَاصِد` marked because marks on a brand name make
-     it a spelling the client does not print.
+   - Chosen: `Rasid Wallet` as written, in a direction-safe position.
+   - Not chosen: `راصد` because the client has no Arabic-script name
+     and a brand is not transliterated; `رصيد` because it means
+     balance and changes the product's claim.
    - Evidence: client's brief of the day; decision owner: the client.
 
 ## Choosing: which way to carry the name
@@ -95,8 +102,8 @@ resembles `راصد` and the unrelated `رصيد` (balance).
   yours to choose.
 - Personal name: the person's form. Why not derive: the family name has
   more than one Arabic spelling.
-- Invented brand word: transliterate. Why not translate: there is no
-  meaning to carry.
+- Invented brand word: keep the Latin. Why not transliterate: a brand
+  is not translated, and the client's own Arabic name, if any, rules.
 - Descriptive brand word: ask the client, record the answer. Why not
   guess: either way changes the brand.
 - No decision available: Latin plus Arabic descriptor. Why not force

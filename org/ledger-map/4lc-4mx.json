@@ -1095,10 +1095,22 @@
   {
     "id": "4pt",
     "class": "rule",
-    "grade": "missing",
+    "grade": "enforced",
     "evidence": [
-      "brief: docs/briefs/w-agent-mistakes.md"
+      "tools/mistakes-of-agents.test.mjs",
+      "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts"
     ],
-    "why": "Test lands with w-agent-mistakes."
+    "why": "Each entry needs a fix and a test; checks tested."
+  },
+  {
+    "id": "4pu",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/visual-flow-make.test.mjs",
+      "packages/contract/tests/marketing-product-client.test.ts",
+      "packages/arabic-gate/tests/brand-kept.test.ts"
+    ],
+    "why": "make and the profile keep a Latin brand; live gate copy check owed"
   }
 ]

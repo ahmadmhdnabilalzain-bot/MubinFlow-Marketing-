@@ -37,8 +37,10 @@ you never clear (see [compliance](../../compliance/SKILL.md)).
 - Arabic has no capital letters and no short vowels in print, so a
   Latin name written in Arabic letters can be read two ways. Test the
   Arabic spelling aloud with the Gulf reader [judgment].
-- Spelling in Latin letters and Arabic must both be fixed in the
-  deliverable, with the transliteration chosen once [judgment].
+- A client brand written in Latin letters stays in Latin letters in
+  Arabic copy; it is never transliterated unless the client's own
+  Arabic name is in Arabic script (LEDGER 4pu). Other names: the
+  spelling is fixed once in the deliverable [judgment].
 - A line must hold in one language or be two lines. A pun in English
   rarely survives; write the Arabic line from the idea, not from the
   English words ([transcreation](../frameworks/localisation-transcreation.md)).

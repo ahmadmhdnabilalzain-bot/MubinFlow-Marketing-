@@ -1009,17 +1009,17 @@
   ]},
   {"file":
    "name-form-choice.md",
-   "hash":"17805fdb64",
+   "hash":"c72997c32a",
    "tags":[
-   "name","form","arabic","record","latin","brand","client","decision"
+   "name","arabic","latin","brand","form","record","client","decision"
   ],"sections":[
    [1,1,"Transliterate or translate a name, and record why"],
    [13,2,"Map"],
    [18,2,"The decision rule"],
-   [42,2,"Per kind of name"],
-   [57,2,"The why-not record"],
-   [75,2,"A worked case, invented"],
-   [92,2,"Choosing: which way to carry the name"]
+   [48,2,"Per kind of name"],
+   [64,2,"The why-not record"],
+   [82,2,"A worked case, invented"],
+   [99,2,"Choosing: which way to carry the name"]
   ]},
   {"file":
    "nlp-tools-and-corpora.md",

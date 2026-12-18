@@ -4,6 +4,7 @@
 // On a client job `--brand` and `--brand-file` are only a cross-check
 // and are refused when they contradict the intake.
 import fs from 'node:fs';
+import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
@@ -115,9 +116,42 @@ export function openedOrder(opts) {
     records: [], sent: [] } };
 }
 
+/** True when anything is recorded beyond init. Shared by `init`
+ * (re-opening) and `reintake` so both hold the same test. */
+export function orderBegan(order) {
+  return (order.records ?? []).length > 0 || (order.pictures ?? 0) > 0
+    || (order.sent ?? []).length > 0 || (order.payments ?? []).length > 0;
+}
+
+/** Keeps the order file at `file` beside it before it is re-opened. */
+function keepSuperseded(file) {
+  const dir = path.join(path.dirname(path.resolve(file)),
+    'superseded-orders');
+  fs.mkdirSync(dir, { recursive: true });
+  const at = new Date().toISOString().replace(/[:.]/g, '-');
+  const kept = path.join(dir, `${at}-${path.basename(file)}`);
+  fs.copyFileSync(file, kept);
+  return kept;
+}
+
 export function init(file, opts) {
   const r = openedOrder(opts);
   if (r.problems) return refuse(r.problems);
+  let kept;
+  if (fs.existsSync(file)) {
+    let old;
+    try { old = read(file); } catch {
+      return refuse([`REFUSED-EXISTING-UNREADABLE: ${file} exists and `
+        + 'cannot be read; it is not overwritten']);
+    }
+    if (orderBegan(old) || (old.intakeHistory ?? []).length > 0) {
+      return refuse([`ORDER-EXISTS-RECORDED: ${file} already has `
+        + 'records, pictures, sent, payments or intake history; init '
+        + 'will not overwrite it']);
+    }
+    kept = keepSuperseded(file);
+  }
   write(file, r.order);
+  if (kept) console.log(`old order kept as superseded: ${kept}`);
   console.log(`order opened: ${file}`);
 }
