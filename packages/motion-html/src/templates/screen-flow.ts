@@ -7,11 +7,17 @@ import { TRANS, type Plan } from "../walkthrough/plan";
 import type { Physics } from "../walkthrough/spec";
 import type { Part } from "./scene";
 
+// will-change pins each screen and the camera to a layer of its own at a
+// fixed raster scale; without it the browser resamples a screen
+// differently depending on which frames it drew before (a render was
+// not repeatable).
 const CSS = `
-.cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;
+will-change:transform}
 .vp{position:absolute;overflow:hidden;background:#05070a}
 .scr{position:absolute;inset:0;opacity:0}
-.pg{position:absolute;left:0;top:0;width:100%;height:auto;display:block}`;
+.pg{position:absolute;left:0;top:0;width:100%;height:auto;display:block;
+will-change:transform}`;
 
 const EASE: Record<Physics, Ease> = {
   snappy: "out", weighted: "inOut", elastic: "spring", liquid: "smooth",

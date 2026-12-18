@@ -5,10 +5,14 @@ import type { BrandInput } from "../tokens";
 import { brandTokens } from "../tokens";
 import { walkthrough } from "../templates/walkthrough";
 import { mixCues } from "./mix";
+import type { NoteCheck } from "./notes";
 import type { WalkthroughInput } from "./spec";
 
 export type WalkthroughOptions = {
   out: string;
+  /** The reference notes the spec must not copy (LEDGER 4pk). A film is
+   * never rendered without this check. */
+  notes: NoteCheck;
   work?: string;
   quality?: "draft" | "looks" | "delivery";
   /** The sound library folder (lab/w-sound-library/audio). */
@@ -24,7 +28,7 @@ export async function renderWalkthrough(brand: BrandInput,
       + "`silent: true` for a picture-only render");
   }
   const t = brandTokens.parse(brand);
-  const piece = walkthrough(t, input);
+  const piece = walkthrough(t, input, undefined, o.notes);
   const pic = o.silent ? o.out : `${o.out}.silent.mp4`;
   await renderPiece(piece, t, { out: pic, format: piece.format,
     quality: o.quality ?? "looks", ...(o.work ? { work: o.work } : {}) });

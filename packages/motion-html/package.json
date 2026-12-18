@@ -9,6 +9,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
     "@payroll/marketing-cursor-library": "workspace:*",
     "@payroll/marketing-mockup-studio": "workspace:*",
     "hyperframes": "0.10.34",
