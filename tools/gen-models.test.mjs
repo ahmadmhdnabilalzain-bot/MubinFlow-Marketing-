@@ -100,3 +100,13 @@ test('4pa: Muse Video 2 is the only Muse; others are off-list', () => {
   named.video.find((e) => e.id === 'muse_video_2_0').name = 'Muse';
   assert.ok(listProblems(named).some((x) => /Muse Video 2/.test(x)));
 });
+
+test('4pa: lip-sync is removed: no adapter file, no provider row', () => {
+  const src = fs.readdirSync('packages/media-gen/src');
+  const gone = /^(lipsync-|sync-|adapter-sync|prices-sync)/;
+  assert.deepEqual(src.filter((f) => gone.test(f)), []);
+  const clear = JSON.parse(fs.readFileSync('org/provider-clearance.json'));
+  assert.ok(!JSON.stringify(clear).includes('"sync"'));
+  assert.ok(!(list().exemptions ?? []).some((e) => /lipsync/i
+    .test(e.area ?? '')));
+});
