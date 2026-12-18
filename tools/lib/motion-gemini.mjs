@@ -217,7 +217,7 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
  * refused } where note is null when a part fell short after its asks
  * (nothing is stored then). */
 export async function describeVideo(file, { usage, date, root, askFn,
-  voiceAsk, withVoice = false }) {
+  voiceAsk, withVoice = true }) {
   const measured = measureVideo(file);
   const mime = MIME_OF(file);
   if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
@@ -241,8 +241,7 @@ export async function describeVideo(file, { usage, date, root, askFn,
     model: done[0].model, date });
   const problems = noteProblems(note);
   if (problems.length > 0) return { note: null, asks, problems, refused };
-  // off until the ElevenLabs key may use speech-to-text (it may not yet:
-  // 401 missing_permissions, 2026-12-18); then the default becomes on
+  // on by default: speech-to-text runs through fal (fal-scribe.mjs)
   const voice = withVoice
     ? await voiceOf(file, measured.hasAudio, usage, voiceAsk) : null;
   if (voice) {

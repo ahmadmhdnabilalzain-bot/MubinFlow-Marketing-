@@ -1,0 +1,62 @@
+fault: 11-fal-answer-drifts in tools/fixtures/fal-scribe-v2-example.json
+command: node --test tools/fal-scribe.test.mjs
+planted run exit 1 (must be non-zero)
+low-Marketing-/tools/fal-scribe.test.mjs:65:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: one submit, a poll to COMPLETED, one read
+not ok 6 - one submit, a poll to COMPLETED, one read
+  ---
+  duration_ms: 15.409339
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'fal scribe output: output.language_code is number, not string'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    scribeOutput (file:///home/user/MubinFlow-Marketing-/tools/lib/fal-scribe.mjs:84:25)
+    scribeRun (file:///home/user/MubinFlow-Marketing-/tools/lib/fal-scribe.mjs:118:10)
+    async TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:93:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a refusal or a timeout is an error, never a quiet null
+ok 7 - a refusal or a timeout is an error, never a quiet null
+  ---
+  duration_ms: 1.63535
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.380849
+
+--- restored run exit 0 (must be 0)
+ype: 'test'
+  ...
+# Subtest: a refusal or a timeout is an error, never a quiet null
+ok 7 - a refusal or a timeout is an error, never a quiet null
+  ---
+  duration_ms: 2.252846
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.242634
+

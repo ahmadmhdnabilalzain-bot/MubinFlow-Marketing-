@@ -46,6 +46,10 @@ export const FAL_PRICES: PriceTable = {
     "fal-ai/sync-lipsync/v3/image-to-video": sec(
       "fal-ai/sync-lipsync/v3/image-to-video", 133_300,
       "per output second; v3, v2/pro and react-1 pages state no price" ),
+    "fal-ai/elevenlabs/speech-to-text/scribe-v2": sec(
+      "fal-ai/elevenlabs/speech-to-text/scribe-v2", 134,
+      "USD 0.008 a minute of audio, rounded up to a second's share; "
+      + "keyterms add 30%, read 2026-12-18" ),
     "fal-ai/sync-lipsync/v2": sec("fal-ai/sync-lipsync/v2", 50_000,
       "the page states USD 3 a minute of video" ),
     "minimax/h3-max/text-to-video": sec("minimax/h3-max/text-to-video",

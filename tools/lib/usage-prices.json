@@ -152,6 +152,11 @@
    "unit": "picture",
    "readAt": "2026-12-06"
   },
+  "fal/fal-ai/elevenlabs/speech-to-text/scribe-v2": {
+   "micros": 134,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
   "fal/fal-ai/kling-video/v3/pro/text-to-video": {
    "micros": 168000,
    "unit": "second",

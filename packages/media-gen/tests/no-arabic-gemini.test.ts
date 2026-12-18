@@ -63,6 +63,8 @@ describe("the Gemini door (twin of tools/lib/gemini-door.mjs)", () => {
     const r = post({ input: [{ type: "text", text: AR }] });
     expect(() => assertDoor(r)).toThrow(/gemini door: no Arabic script/);
     await expect(geminiHttp(c, r)).rejects.toThrow(/Arabic script/);
+    const text = { ...r, body: `plain text ${AR}` };
+    expect(doorRefusal(text)).toMatch(/Arabic script/);
   });
   it("throws on an Arabic language code", () => {
     for (const code of ["ar", "ar-XX", "ara", "ARB"]) {

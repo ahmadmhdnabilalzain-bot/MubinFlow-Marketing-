@@ -82,6 +82,8 @@ test('Arabic letters in a body throw at the door (planted)', () => {
   const init = { body: body({ contents: [{ parts: [{ text: ar }] }] }) };
   assert.throws(() => throughDoor(GEMINI_V1BETA, init),
     /gemini door: no Arabic script/);
+  assert.match(doorRefusal({ url: '', body: `plain text ${ar}` }),
+    /Arabic script/);
   const escaped = '{"contents":[{"parts":[{"text":"\\u0645"}]}]}';
   assert.throws(() => throughDoor(GEMINI_V1BETA, { body: escaped }),
     /Arabic script/);

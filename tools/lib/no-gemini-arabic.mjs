@@ -48,10 +48,11 @@ export function walk(dir, out = []) {
   return out;
 }
 
-/** What reaches a Gemini or Google relay address: a host, or the
- * adapters' base address or address helper. Model names do not. */
+/** What reaches a Gemini or Google relay address: a host, or the base
+ * address or address helper. Model names do not. */
 const ENDPOINT = new RegExp(['generativelanguage', 'mf-gemini-relay',
-  'mf-google-relay', '\\bGOOGLE_BASE\\b', '\\bgoogleUrl\\('].join('|'));
+  'mf-google-relay', '\\bGEMINI_V1BETA\\b', '\\bGOOGLE_BASE\\b',
+  '\\bgoogleUrl\\('].join('|'));
 /** A request sent without the door: a bare fetch, or the HTTP seam. */
 const BARE = /(^|[^\w.])fetch\(|\bgatedFetch\(|\.http\(|\bgatedHttp\(/;
 const DOOR_IMPORT = /from\s+['"][^'"]*gemini-door(\.m?js)?['"]/;

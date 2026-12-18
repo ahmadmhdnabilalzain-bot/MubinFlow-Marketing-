@@ -210,6 +210,20 @@ function perUnitEstimate(r, row, dflt) {
   basis: p.floor ? "floor" : "estimate" };
 }
 
+/** Scribe v2 on fal (tools/lib/fal-scribe.mjs): priced by the second of
+ * audio; the sound goes in as a data URI of a 32 kbps mp3 (4000 bytes a
+ * second), so its length gives the seconds. Keyterms add 30%. */
+function falScribeEstimate(r, row) {
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const uri = String(r.json?.audio_url ?? "");
+  const secs = uri.startsWith("data:")
+    ? Math.ceil(uri.length * 0.75 / 4000) : 300;
+  const more = r.json?.keyterms?.length ? 1.3 : 1;
+  return { micros: p.micros * secs * more, units: { seconds: secs },
+    rows: [row], basis: "estimate" };
+}
+
 function runpodEstimate(r) {
   const row = "runpod/serverless:gpu-24gb-pro-second";
   const ms = r.json?.policy?.executionTimeout;
@@ -229,7 +243,8 @@ export function estimateCall(r) {
   if (r.provider === "google") e = googleEstimate(r, model);
   else if (r.provider === "elevenlabs") e = elevenEstimate(r, model);
   else if (r.provider === "fal") {
-    e = perUnitEstimate(r, `fal/${model}`, 5);
+    e = /speech-to-text/.test(model) ? falScribeEstimate(r, `fal/${model}`)
+      : perUnitEstimate(r, `fal/${model}`, 5);
   } else if (r.provider === "higgsfield") {
     e = perUnitEstimate(r, `higgsfield/${model}`, 5);
   } else e = runpodEstimate(r);

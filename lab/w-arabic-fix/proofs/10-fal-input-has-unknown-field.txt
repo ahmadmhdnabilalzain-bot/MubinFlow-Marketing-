@@ -1,0 +1,62 @@
+fault: 10-fal-input-has-unknown-field in tools/lib/fal-scribe.mjs
+command: node --test tools/fal-scribe.test.mjs
+planted run exit 1 (must be non-zero)
+_ms: 0.639169
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /submit 403.*Exhausted balance/. Input:
+    
+    "Error: fal scribe input: input.speakers is not in fal's schema"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: "fal scribe input: input.speakers is not in fal's schema"
+  stack: |-
+    scribeInput (file:///home/user/MubinFlow-Marketing-/tools/lib/fal-scribe.mjs:77:25)
+    scribeRun (file:///home/user/MubinFlow-Marketing-/tools/lib/fal-scribe.mjs:104:17)
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:104:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:104:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.17409
+
+--- restored run exit 0 (must be 0)
+ype: 'test'
+  ...
+# Subtest: a refusal or a timeout is an error, never a quiet null
+ok 7 - a refusal or a timeout is an error, never a quiet null
+  ---
+  duration_ms: 2.023517
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.566257
+

@@ -1,0 +1,75 @@
+fault: 13-voice-off-by-default in tools/lib/motion-gemini.mjs
+command: node --test tools/motion-notes.test.mjs
+planted run exit 1 (must be non-zero)
+and judge text
+  ---
+  duration_ms: 0.389899
+  type: 'test'
+  ...
+# Subtest: 4ou: Arabic voice-over words come from speech-to-text, not Gemini
+ok 38 - 4ou: Arabic voice-over words come from speech-to-text, not Gemini
+  ---
+  duration_ms: 463.384473
+  type: 'test'
+  ...
+# Subtest: 4ou: speech that is not Arabic is not kept; no sound, no call
+ok 39 - 4ou: speech that is not Arabic is not kept; no sound, no call
+  ---
+  duration_ms: 767.551548
+  type: 'test'
+  ...
+# Subtest: 4ml: speech-to-text is priced by the second of audio
+ok 40 - 4ml: speech-to-text is priced by the second of audio
+  ---
+  duration_ms: 1.363385
+  type: 'test'
+  ...
+# Subtest: 4ou: speech-to-text is on by default, through fal, off when asked
+not ok 41 - 4ou: speech-to-text is on by default, through fal, off when asked
+  ---
+  duration_ms: 385.191141
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/motion-notes.test.mjs:570:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/motion-notes.test.mjs:584:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 40
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5495.717608
+
+--- restored run exit 0 (must be 0)
+4ou: speech-to-text is on by default, through fal, off when asked
+ok 41 - 4ou: speech-to-text is on by default, through fal, off when asked
+  ---
+  duration_ms: 707.52857
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5963.759492
+

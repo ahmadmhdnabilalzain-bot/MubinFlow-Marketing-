@@ -1,0 +1,75 @@
+fault: 2-new-file-no-door in tools/lib/zz-plant.mjs
+command: node --test tools/no-gemini-arabic.test.mjs
+planted run exit 1 (must be non-zero)
+
+    +   'tools/lib/zz-plant.mjs'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'tools/lib/zz-plant.mjs'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/no-gemini-arabic.test.mjs:160:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a new Gemini call site fails until it is listed (planted)
+ok 15 - a new Gemini call site fails until it is listed (planted)
+  ---
+  duration_ms: 0.563533
+  type: 'test'
+  ...
+# Subtest: no seat runs Gemini, whoever asks (4na, 4nb)
+ok 16 - no seat runs Gemini, whoever asks (4na, 4nb)
+  ---
+  duration_ms: 0.350393
+  type: 'test'
+  ...
+# Subtest: no pack tells a role to call Gemini for text (4na)
+ok 17 - no pack tells a role to call Gemini for text (4na)
+  ---
+  duration_ms: 144.073461
+  type: 'test'
+  ...
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 18 - a pack line that tells a role to call Gemini fails (planted)
+  ---
+  duration_ms: 0.218596
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 16
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 651.965919
+
+--- restored run exit 0 (must be 0)
+.
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 18 - a pack line that tells a role to call Gemini fails (planted)
+  ---
+  duration_ms: 0.28263
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 641.401084
+
