@@ -49,6 +49,9 @@ export type MarketingStandardsIn = {
   kind: MarketingFloorPieceKind;
   /** The floor guidelines the piece is marked on, met or not met. */
   guidelines?: readonly { id: string; sentence: string }[];
+  /** For a judge, which is blind: the references are not named, or
+   * its task would say whose each candidate is. The rest is the same. */
+  blind?: boolean;
 };
 
 /** The one block of standards for a kind of piece. Maker, reviewer and
@@ -65,5 +68,7 @@ export function marketingStandardsBlock(i: MarketingStandardsIn): string {
   ...(guides.length === 0 ? [] : ["Floor guidelines, each met or not "
     + "met:", ...guides]),
   `Picture fit: ${MARKETING_PICTURE_FIT_RULE}`,
-  `References it is judged beside: ${refs.join(", ")}.`].join("\n");
+  ...(i.blind === true ? []
+    : [`References it is judged beside: ${refs.join(", ")}.`])]
+    .join("\n");
 }

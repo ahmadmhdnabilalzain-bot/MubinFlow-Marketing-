@@ -135,7 +135,8 @@ retries: number, now: string): Promise<Step> {
 export async function marketingSetTask(store: MarketingStore,
   client: string, id: string, state: MarketingTask["state"],
   blocked?: { reason: NonNullable<MarketingTask["blockedReason"]>;
-    at: string; note?: string }): Promise<MarketingAnswer<object, "store-failed">> {
+    at: string; note?: string }):
+  Promise<MarketingAnswer<object, "store-failed">> {
   const r = await store.transaction(client, async (tx) => {
     const t = await tx.get(client, "task", id);
     if (!t.ok) return marketingRefuse("store-failed", t.message);

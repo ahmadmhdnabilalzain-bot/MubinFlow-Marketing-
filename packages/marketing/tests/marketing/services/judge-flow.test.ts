@@ -33,7 +33,8 @@ async function flow(script: MarketingJudged[], STEP = DESIGN) {
   const now = await r.ports.clock.now();
   const task = { id: marketingTaskId(CLIENT, STEP), client: CLIENT,
     agent: STEP.by as never, artifact: STEP.artifact as never,
-    step: "start", version: 1, ...(STEP.key ? { key: STEP.key } : {}), todo: marketingTodoOf(STEP),
+    step: "start", version: 1, ...(STEP.key ? { key: STEP.key } : {}),
+    todo: marketingTodoOf(STEP),
     builtFrom: [], period: PERIOD, state: "queued" as const,
     createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
   await r.ports.store.create(CLIENT, "task", task);

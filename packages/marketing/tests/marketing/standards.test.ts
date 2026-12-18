@@ -50,15 +50,23 @@ describe("the block", () => {
 });
 
 describe("the judge's task carries the same block", () => {
+  it("is the maker's block less the references' names (it is blind)",
+    () => {
+      const maker = marketingStandardsFor("post");
+      const judge = marketingStandardsFor("post", undefined, true);
+      const refs = maker.split("\n").at(-1) as string;
+      expect(refs).toContain("References it is judged beside");
+      expect(judge).toBe(maker.slice(0, maker.length - refs.length - 1));
+    });
   it("the visual judge's task", () => {
-    const std = marketingStandardsFor("post");
+    const std = marketingStandardsFor("post", undefined, true);
     expect(marketingVisualTask("post", 2, ["A: a.png", "B: b.png"], std))
       .toContain(std);
     expect(marketingVisualTask("post", 2, ["A: a.png"])).not
       .toContain(std);
   });
   it("the floor judge's task", () => {
-    const std = marketingStandardsFor("concept");
+    const std = marketingStandardsFor("concept", undefined, true);
     expect(marketingFloorTask([], "pictures", [], std)).toContain(std);
   });
   it("every call the floor judge makes carries it, in full", async () => {
@@ -73,7 +81,8 @@ describe("the judge's task carries the same block", () => {
       subject: "c1", round: 1, sector: "software", ours: files("ours") });
     expect(tasks.length).toBeGreaterThan(0);
     for (const t of tasks) {
-      expect(marketingStandardsProblems(t, "concept")).toEqual([]);
+      expect(marketingStandardsProblems(t, "concept", undefined, true))
+        .toEqual([]);
     }
   });
   it("a prompt without the block, or with another text, fails", () => {

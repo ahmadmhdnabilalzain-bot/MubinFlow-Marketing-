@@ -12,16 +12,17 @@ import { repoRoot } from "../memory/repo-root";
 /** The block for a kind of piece, from the written guidelines. Throws
  * when they are missing or stale: nothing stands in for them. */
 export function marketingStandardsFor(kind: MarketingFloorPieceKind,
-  root: string = repoRoot()): string {
+  root: string = repoRoot(), blind = false): string {
   const g = marketingLoadFloorGuidelines(root);
   return marketingStandardsBlock({ kind, guidelines: g.general.map((x) =>
-    ({ id: x.id, sentence: x.sentence })) });
+    ({ id: x.id, sentence: x.sentence })), blind });
 }
 
 /** Why a prompt does not carry the standards of its kind: [] when the
  * block stands in it whole. */
 export function marketingStandardsProblems(prompt: string,
-  kind: MarketingFloorPieceKind, root: string = repoRoot()): string[] {
-  return prompt.includes(marketingStandardsFor(kind, root)) ? []
+  kind: MarketingFloorPieceKind, root: string = repoRoot(),
+  blind = false): string[] {
+  return prompt.includes(marketingStandardsFor(kind, root, blind)) ? []
     : [`the prompt does not carry the standards block of ${kind}`];
 }

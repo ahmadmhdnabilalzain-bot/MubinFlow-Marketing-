@@ -166,7 +166,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
     const task = marketingVisualTask(i.kind, order.length, order.map(
       (_, k) => `${LABELS[k]}: ${files.filter((f) => f.name.startsWith(
         `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`),
-    marketingStandardsFor(i.kind));
+    marketingStandardsFor(i.kind, undefined, true));
     const r = await ask(d, task, files, letters, extras);
     cost += r.cost; model = r.model;
     order.forEach((e, k) => {
