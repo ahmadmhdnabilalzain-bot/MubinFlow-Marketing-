@@ -15,7 +15,7 @@ function verdict(id: string, lang: string) {
   const f = path.join(DIR, `${id}-${lang}.json`);
   if (!fs.existsSync(f)) return null;
   return JSON.parse(fs.readFileSync(f, "utf8")) as { outcome: string;
-    runs?: number };
+    runs?: number; fit?: { fits: boolean }[] };
 }
 
 describe("held families (4nt)", () => {
@@ -27,6 +27,11 @@ describe("held families (4nt)", () => {
           expect(v?.outcome, `${f.id} ${lang}`).toBe("pass");
           expect(v?.runs ?? 1, `${f.id} ${lang} runs`)
             .toBeGreaterThanOrEqual(3);
+          // 4og: every picture shows the business named in its copy
+          expect(v?.fit?.length ?? 0, `${f.id} ${lang} fit`)
+            .toBeGreaterThan(0);
+          expect(v?.fit?.every((r) => r.fits), `${f.id} ${lang} fit`)
+            .toBe(true);
         }
       }
     });

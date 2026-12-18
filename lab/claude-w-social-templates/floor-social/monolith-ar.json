@@ -2,14 +2,31 @@
   "job": "INT-social-templates",
   "subject": "monolith-ar",
   "judge": "claude-opus-5-5",
-  "costUsd": 0.20537099999999997,
+  "fit": [
+    {
+      "file": "picture-ar/monolith-prop-picture-ar/social/slide-1.jpg",
+      "fits": true,
+      "reason": "The picture shows a modern villa at dusk with a lit pool and garden grounds, which matches a four-bedroom villa with a pool and land."
+    },
+    {
+      "file": "carousel-ar/monolith-prop-carousel-ar/social/slide-1.jpg",
+      "fits": true,
+      "reason": "It shows a bright double-height villa living room with tall garden-facing windows, which fits a villa business promising \"your villa as you drew it\"."
+    },
+    {
+      "file": "story-ar/monolith-prop-story-ar/social/slide-1.jpg",
+      "fits": true,
+      "reason": "A hand on a wooden staircase banister inside a bright home, a lived-in villa interior that suits a villa developer's promise of the home you imagined."
+    }
+  ],
+  "costUsd": 0.07126740000000001,
   "runs": 3,
   "ours": {
-    "type": 8,
+    "type": 7,
     "colour": 7,
     "layout": 6,
-    "imagery": 7,
-    "clarity": 8,
+    "imagery": 6,
+    "clarity": 7,
     "originality": 6
   },
   "best": {
@@ -17,98 +34,32 @@
     "colour": 6,
     "layout": 6,
     "imagery": 7,
-    "clarity": 5,
+    "clarity": 6,
     "originality": 6
   },
-  "falls": [],
-  "outcome": "pass",
+  "falls": [
+    {
+      "criterion": "imagery",
+      "ours": 6,
+      "floor": 7
+    }
+  ],
+  "outcome": "back",
   "each": [
     {
       "ours": {
         "type": 8,
         "colour": 7,
         "layout": 6,
-        "imagery": 7,
-        "clarity": 8,
-        "originality": 6
-      },
-      "rivals": [
-        {
-          "type": 6,
-          "colour": 6,
-          "layout": 6,
-          "imagery": 7,
-          "clarity": 5,
-          "originality": 4
-        },
-        {
-          "type": 4,
-          "colour": 4,
-          "layout": 3,
-          "imagery": 5,
-          "clarity": 4,
-          "originality": 2
-        },
-        {
-          "type": 5,
-          "colour": 6,
-          "layout": 5,
-          "imagery": 6,
-          "clarity": 4,
-          "originality": 6
-        }
-      ]
-    },
-    {
-      "ours": {
-        "type": 8,
-        "colour": 7,
-        "layout": 7,
-        "imagery": 7,
-        "clarity": 8,
-        "originality": 6
-      },
-      "rivals": [
-        {
-          "type": 6,
-          "colour": 6,
-          "layout": 6,
-          "imagery": 7,
-          "clarity": 5,
-          "originality": 4
-        },
-        {
-          "type": 4,
-          "colour": 4,
-          "layout": 4,
-          "imagery": 5,
-          "clarity": 4,
-          "originality": 2
-        },
-        {
-          "type": 6,
-          "colour": 6,
-          "layout": 5,
-          "imagery": 6,
-          "clarity": 4,
-          "originality": 6
-        }
-      ]
-    },
-    {
-      "ours": {
-        "type": 7,
-        "colour": 7,
-        "layout": 6,
         "imagery": 6,
-        "clarity": 7,
-        "originality": 5
+        "clarity": 8,
+        "originality": 6
       },
       "rivals": [
         {
-          "type": 5,
+          "type": 6,
           "colour": 6,
-          "layout": 5,
+          "layout": 6,
           "imagery": 6,
           "clarity": 5,
           "originality": 4
@@ -122,12 +73,84 @@
           "originality": 2
         },
         {
+          "type": 5,
+          "colour": 6,
+          "layout": 4,
+          "imagery": 5,
+          "clarity": 4,
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 7,
+        "colour": 7,
+        "layout": 6,
+        "imagery": 6,
+        "clarity": 7,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 5,
+          "originality": 4
+        },
+        {
           "type": 4,
+          "colour": 5,
+          "layout": 5,
+          "imagery": 5,
+          "clarity": 6,
+          "originality": 3
+        },
+        {
+          "type": 5,
           "colour": 5,
           "layout": 4,
           "imagery": 5,
           "clarity": 3,
-          "originality": 5
+          "originality": 6
+        }
+      ]
+    },
+    {
+      "ours": {
+        "type": 7,
+        "colour": 7,
+        "layout": 5,
+        "imagery": 6,
+        "clarity": 7,
+        "originality": 6
+      },
+      "rivals": [
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 6,
+          "imagery": 7,
+          "clarity": 6,
+          "originality": 4
+        },
+        {
+          "type": 4,
+          "colour": 4,
+          "layout": 4,
+          "imagery": 4,
+          "clarity": 6,
+          "originality": 2
+        },
+        {
+          "type": 6,
+          "colour": 6,
+          "layout": 5,
+          "imagery": 6,
+          "clarity": 5,
+          "originality": 6
         }
       ]
     }
