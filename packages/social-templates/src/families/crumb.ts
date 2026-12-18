@@ -21,6 +21,19 @@ const css = `
 .fam-crumb .card::before{content:"";position:absolute;inset:0;
   background:var(--a);border-radius:56px;transform:translate(22px,22px);
   border:6px solid var(--i)}
+.fam-crumb .dd{position:absolute;z-index:4;fill:none;stroke:var(--i);
+  stroke-width:7;stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none}
+.fam-crumb .dd1{top:-10px;inset-inline-end:250px;width:150px;
+  transform:rotate(8deg)}
+.fam-crumb .dd2{top:64px;inset-inline-start:46px;width:74px;fill:#fff;
+  stroke:var(--i);stroke-width:3}
+.fam-crumb .dd3{bottom:60px;inset-inline-end:70px;width:54px;fill:var(--a);
+  stroke:#fff;stroke-width:3}
+.fam-crumb .dd4{top:-26px;inset-inline-end:-26px;width:270px;
+  stroke:var(--a);stroke-width:6}
+[dir=rtl] .fam-crumb .dd1,[dir=rtl] .fam-crumb .dd4{
+  transform:scaleX(-1) rotate(8deg)}
 .fam-crumb .tape{position:absolute;width:150px;height:46px;top:-18px;
   inset-inline-start:60px;background:rgba(255,255,255,.55);
   transform:rotate(-6deg);z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.15)}
@@ -34,7 +47,20 @@ const css = `
 .fam-crumb .cta{background:var(--i);color:var(--g);padding:22px 44px;
   border-radius:999px;margin-top:22px;align-self:flex-start;
   box-shadow:8px 8px 0 var(--a)}
-.fam-crumb .cover{background:var(--a);color:var(--ai)}
+.fam-crumb .cover{background:var(--i);color:#fff}
+.fam-crumb .cover .full{position:absolute;inset:0;background-size:cover;
+  background-position:center}
+.fam-crumb .cover .row,.fam-crumb .cover .cta{position:relative;z-index:2}
+.fam-crumb .cover .wm{color:#fff}
+.fam-crumb .shout{margin-top:auto;position:relative;z-index:2;color:#fff;
+  text-shadow:8px 8px 0 var(--a);-webkit-text-stroke:0}
+.fam-crumb.role-post .s::before,.fam-crumb.role-inner .s::before{
+  content:"";position:absolute;width:780px;height:780px;border-radius:50%;
+  background:var(--a);inset-inline-end:-300px;top:-240px;z-index:0}
+.fam-crumb.role-post .s>*,.fam-crumb.role-inner .s>*{position:relative;
+  z-index:1}
+.fam-crumb.role-post h1{text-decoration:underline wavy var(--a) 5px;
+  text-underline-offset:14px;text-decoration-skip-ink:none}
 .fam-crumb .cover .big{flex:1;display:flex;align-items:flex-start;
   position:relative;padding-top:30px}
 .fam-crumb .disc{position:absolute;inset-inline-end:-150px;bottom:-250px;
@@ -63,20 +89,29 @@ const css = `
   box-shadow:8px 8px 0 var(--g)}
 `;
 
+const dd = `<svg class="dd dd1" viewBox="0 0 160 120">
+<path d="M10 24C70 0 140 40
+122 100"/><path d="M96 84L122 104L142 72"/></svg><svg class="dd dd2"
+viewBox="0 0 60 60"><path d="M30 0C34 20 40 26 60 30C40 34 34 40 30 60C26
+40 20 34 0 30C20 26 26 20 30 0Z"/></svg><svg class="dd dd3" viewBox="0 0
+60 60"><path d="M30 0C34 20 40 26 60 30C40 34 34 40 30 60C26 40 20 34 0
+30C20 26 26 20 30 0Z"/></svg><svg class="dd dd4" viewBox="0 0 200 200">
+<path d="M30 100C20 40 130 5 175 60C205 110 120 190 55 160C15 140 40 50
+120 30"/></svg>`;
+
 const post = `<div class="s grain"><div class="row"><span class="k"
 data-if="kicker">{kicker}</span>{brand}</div>
 <h1 data-fit style="margin-top:34px">{headline}</h1>
-<div class="card"><i class="tape"></i><span class="badge"
+<div class="card">${dd}<i class="tape"></i><span class="badge"
 data-if="stat">{stat}</span>
 <div class="ph" style="{bg}"></div></div>
 <p class="b" data-fit data-if="body">{body}</p></div>`;
 
-const cover = `<div class="s cover grain"><div class="row"><span class="k"
-data-if="kicker">{kicker}</span>{brand}</div><div class="big">
-<div class="disc" style="{bg}"></div>
-<h1 data-fit>{headline}</h1></div>
-<span class="cta" style="background:var(--i);color:var(--g);
-align-self:flex-start;margin-top:30px">{icon:swipe}{total}</span></div>`;
+const cover = `<div class="s cover grain"><div class="full" style="{bg}">
+</div><div class="scrim-b"></div><div class="row"><span class="k"
+data-if="kicker">{kicker}</span>{brand}</div><h1 class="shout" data-fit>
+{headline}</h1><span class="cta" style="background:var(--i);color:var(--g);
+align-self:flex-start;margin-top:30px">{icon:swipe}{pair}</span></div>`;
 
 const inner = `<div class="s grain"><div class="row">
 <span class="num">{n}</span>
@@ -95,7 +130,7 @@ const closing = `<div class="s end grain"><div>{brand}</div>
 const story = `<div class="s grain story"><div class="row"><span class="k"
 data-if="kicker">{kicker}</span>{brand}</div>
 <h1 data-fit style="margin-top:34px">{headline}</h1>
-<div class="card"><i class="tape"></i><span class="badge"
+<div class="card">${dd}<i class="tape"></i><span class="badge"
 data-if="stat">{stat}</span><div class="ph" style="{bg}"></div></div>
 <p class="b" data-fit data-if="body">{body}</p>
 <span class="cta" data-if="cta">{cta}{icon:arrow}</span></div>`;

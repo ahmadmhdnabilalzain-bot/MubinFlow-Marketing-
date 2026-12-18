@@ -56,6 +56,9 @@ export interface SlideInput {
   copy: SlideCopy;
   /** The picture for this slide as a file path; none draws brand art. */
   photo?: string | null;
+  /** The business the sample is for. When set the picture must carry
+   * a tag naming the same business (LEDGER 4og), or the slide is refused. */
+  business?: string;
   /** 1-based place in a carousel or story, and how many there are. */
   index?: number;
   total?: number;

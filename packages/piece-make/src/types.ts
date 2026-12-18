@@ -67,6 +67,9 @@ export interface SocialRef {
   family?: string;
   /** A studio proof of a held family (never set for a client). */
   proof?: boolean;
+  /** Business the pictures were made for; a picture whose tag names
+   * another business is refused (LEDGER 4og). */
+  business?: string;
   /** Families other clients of the sector already have. */
   taken?: string[];
   /** Kicker, body, call to action and figure of each slide, by index;

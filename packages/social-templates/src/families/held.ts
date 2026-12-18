@@ -16,4 +16,5 @@ export const HELD: Record<string, string> = {
   statement: `${R} (originality, imagery)`,
   panel: `${R} (imagery, originality)`,
   blueprint: `${R} (imagery)`,
+  mirror: `${R} (imagery, originality)`,
 };

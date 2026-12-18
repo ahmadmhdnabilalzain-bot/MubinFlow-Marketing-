@@ -29,10 +29,13 @@ test('social floor: the call needs ours, two rivals, a job and an out',
   () => {
     assert.throws(() => parseArgs(['--job', 'j']), /required/);
     assert.throws(() => parseArgs(['--job', 'j', '--subject', 's',
-      '--out', 'o', '--ours', 'a.jpg', '--rivals', 'r.jpg']),
-    /two --rivals/);
-    assert.equal(parseArgs(['--job', 'j', '--subject', 's', '--out', 'o',
-      '--ours', 'a.jpg', '--rivals', 'r.jpg', 'q.jpg']).rivals.length, 2);
+      '--out', 'o', '--business', 'B', '--copy', 'c', '--ours', 'a.jpg',
+      '--rivals', 'r.jpg']), /two --rivals/);
+    const ok = ['--job', 'j', '--subject', 's', '--out', 'o',
+      '--ours', 'a.jpg', '--rivals', 'r.jpg', 'q.jpg'];
+    assert.throws(() => parseArgs(ok), /--business is required/);
+    assert.equal(parseArgs([...ok, '--business', 'B', '--copy', 'c'])
+      .rivals.length, 2);
   });
 
 test('social floor: three runs give the median of each point', () => {
