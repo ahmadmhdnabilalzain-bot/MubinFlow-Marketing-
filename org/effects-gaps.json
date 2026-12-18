@@ -36,19 +36,6 @@
    "unit": "w-effects-imagery"
   },
   {
-   "effect": "chroma",
-   "rival": "horizonx",
-   "piece": "home-gallery",
-   "reason": [
-    "Round 5 judged short on: layout 6 against 7, aesthetics 6.75 against",
-    "7.25, originality 6 against 7. Judge: A is slightly better: its",
-    "curated palette and visible, purposeful rotation outweigh B's fuller",
-    "composition, though both rely on the same common curved-carousel",
-    "effect with chromatic-aberration edges."
-   ],
-   "unit": "w-effects-imagery"
-  },
-  {
    "effect": "film",
    "rival": "unicorn-studio",
    "piece": "hero-scenes",
@@ -63,27 +50,17 @@
   {
    "effect": "gallery",
    "rival": "horizonx",
-   "piece": "home-gallery",
-   "reason": [
-    "Round 5 judged short on: originality 6 against 7. Judge: B is better:",
-    "its imagery and palette are coherent and its perspective scroll reads",
-    "clearly, while A's carousel mixes clashing borrowed thumbnails and its",
-    "motion is muddied by heavy edge smearing."
-   ],
-   "unit": "w-effects-imagery"
-  },
-  {
-   "effect": "gallery",
-   "rival": "horizonx",
    "piece": "tools-spiral-flux",
    "reason": [
-    "Round 5 judged short on: colour 6 against 8, imagery 6 against 7,",
-    "motion 5 against 7, aesthetics 5.75 against 8, originality 4 against",
-    "9. Judge: B is better: its helix motion, curated palette and editorial",
-    "typography go well beyond A's competent but common 3D carousel, though",
-    "B needs its edge clipping and crowding fixed."
+    "Round 11 (rebuilt gallery: convex fan, hero card, glossy",
+    "floor, sun disc) judged short on: aesthetics 7 against 7.25,",
+    "originality 5 against 7 (best round 9: 7.25 against 7, originality",
+    "6 against 8). Judge: a curved card shelf is a familiar pattern;",
+    "the rival's S-ribbon with editorial type is the bolder idea. Next:",
+    "a ribbon that twists in depth (S-curve, not a fan) with large",
+    "type cards among the pictures, without copying the helix effect."
    ],
-   "unit": "w-effects-imagery"
+   "unit": "w-effects-fix-5"
   },
   {
    "effect": "glass",
