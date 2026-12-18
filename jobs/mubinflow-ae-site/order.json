@@ -100,28 +100,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-18T14:14:54.882+04:00",
-      "finished": "2026-12-18T14:17:38.664+04:00",
-      "costUsd": 0.656934,
-      "orderFileVersion": 1
-    },
-    {
-      "artifact": "client-brief",
-      "role": "client-onboarding",
-      "kind": "make",
-      "model": "claude-sonnet-5-5",
-      "round": 2,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-18T14:17:39.040+04:00",
-      "finished": "2026-12-18T14:20:42.108+04:00",
-      "costUsd": 0.639825,
+      "started": "2026-12-18T15:07:20.981+04:00",
+      "finished": "2026-12-18T15:09:47.517+04:00",
+      "costUsd": 0.584069,
       "orderFileVersion": 1
     },
     {
@@ -129,7 +110,7 @@
       "role": "account-manager",
       "kind": "sign-off",
       "model": "claude-sonnet-5-5",
-      "round": 2,
+      "round": 1,
       "files": [
         "jobs/mubinflow-ae-site/docs/client-brief.json"
       ],
@@ -138,9 +119,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-18T14:20:42.565+04:00",
-      "finished": "2026-12-18T14:20:58.450+04:00",
-      "costUsd": 0.168036,
+      "started": "2026-12-18T15:09:47.674+04:00",
+      "finished": "2026-12-18T15:10:06.725+04:00",
+      "costUsd": 0.184085,
       "orderFileVersion": 1,
       "verdict": "approved"
     }
@@ -169,8 +150,8 @@
   "awaiting": [
     {
       "artifact": "client-brief",
-      "version": 3,
-      "since": "2026-12-18T14:20:58.457+04:00",
+      "version": 4,
+      "since": "2026-12-18T15:10:06.737+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
     }
   ],
@@ -181,6 +162,13 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T10-20-58-454Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-18T10-20-58-454Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-18T11:10:06.732Z",
+      "artifact": "client-brief",
+      "version": 3,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-10-06-732Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-10-06-732Z-client-brief.records.json"
     }
   ]
 }

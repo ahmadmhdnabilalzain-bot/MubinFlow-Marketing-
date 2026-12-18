@@ -1,0 +1,12 @@
+== business-read
+REFUSED make-read-returned: account-manager did not sign the read: VERDICT: changes-asked
+
+I'm asking for one fix before approval. I filed and signed nothing else.
+
+- **The fault, item 2:** The read says Insurance Brokers and Marketing "are shown as live". The signed brief says the Marketing app is not live yet, and the client will tell us when it is. The intake's offer line does list Marketing as live, so the intake contradicts itself here.
+- **The fix:** The read should say Insurance Brokers is live. It should say the Marketing card's "Start" opens Contact with Marketing preselected. It should also add "Not known: whether Marketing counts as live", with the
+== client-brief
+RECORDED client-brief make by client-onboarding (USD 0.5841)
+RECORDED client-brief sign-off by account-manager (approved) (USD 0.1841)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+DONE
