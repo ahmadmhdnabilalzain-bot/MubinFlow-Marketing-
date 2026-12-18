@@ -32,8 +32,7 @@ const INK = ["#10151c", "#232b36", "#f7c948", "#aeb7c4", "#f4f6f8"];
 const PAPER = ["#f4f6f8", "#10151c", "#f7c948", "#aeb7c4", "#232b36"];
 
 export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
-  { name: "orb", hexes: ["#04060f", "#0a3cff", "#18d4ff", "#7a5cff",
-    "#e8f6ff"], dark: true, layout: "side",
+  { name: "orb", hexes: INK, dark: true, layout: "side",
     title: "Energy you can feel.", label: "Plasma orb",
     lead: "A live orb in your brand colours. It follows the pointer." },
   { name: "blob", hexes: ["#111114", "#1626ff", "#7480ff", "#ff6a3d",
