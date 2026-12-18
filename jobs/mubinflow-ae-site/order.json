@@ -286,5 +286,50 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-33-12-873Z-business-read.md"
     }
+  ],
+  "amendments": [
+    {
+      "date": "2026-12-18",
+      "by": "MubinFlow owner",
+      "said": "mubinflow.ae is the brand site for mubinflow and must cover all its products: MubinFlow - Marketing; MubinFlow - Insurance Brokers (book a demo); and, coming soon, MubinFlow - Projects Management, Legal, F & B, Event Management, Facilities Management and Factories.",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Projects Management",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Legal",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - F&B",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Event Management",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Facilities Management",
+          "status": "coming"
+        },
+        {
+          "kind": "product",
+          "action": "add",
+          "name": "MubinFlow - Factories",
+          "status": "coming"
+        }
+      ]
+    }
   ]
 }

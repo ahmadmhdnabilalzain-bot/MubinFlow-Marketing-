@@ -1,0 +1,40 @@
+{
+ "changes": [
+  {
+   "kind": "product",
+   "action": "add",
+   "name": "MubinFlow - Projects Management",
+   "status": "coming"
+  },
+  {
+   "kind": "product",
+   "action": "add",
+   "name": "MubinFlow - Legal",
+   "status": "coming"
+  },
+  {
+   "kind": "product",
+   "action": "add",
+   "name": "MubinFlow - F&B",
+   "status": "coming"
+  },
+  {
+   "kind": "product",
+   "action": "add",
+   "name": "MubinFlow - Event Management",
+   "status": "coming"
+  },
+  {
+   "kind": "product",
+   "action": "add",
+   "name": "MubinFlow - Facilities Management",
+   "status": "coming"
+  },
+  {
+   "kind": "product",
+   "action": "add",
+   "name": "MubinFlow - Factories",
+   "status": "coming"
+  }
+ ]
+}
