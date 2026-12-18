@@ -145,7 +145,7 @@
     "version": 1,
     "writtenBy": "marketing-strategist",
     "signedBy": "account-manager",
-    "costUsd": 0.42055699999999996
+    "costUsd": 0.245827
   },
   "awaiting": [
     {
@@ -169,6 +169,12 @@
       "version": 3,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-10-06-732Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-10-06-732Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-18T11:33:12.873Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-33-12-873Z-business-read.md"
     }
   ]
 }
