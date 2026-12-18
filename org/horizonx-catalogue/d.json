@@ -1001,10 +1001,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours finch (packages/logo-library) is judged beside the page, ",
-    "round 5: type 7/6, colour 7/6, layout 7/6, imagery 7/6, ",
-    "originality 5/6 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours finch ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/amber-bird.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1065,10 +1064,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours current-three (packages/logo-library) is judged beside the ",
-    "page, round 5: type 7/6, colour 7/5, layout 7/6, imagery 5/6, ",
-    "originality 5/4 (ours/theirs); short on imagery, aesthetics. Next: ",
-    "raise the finish of the drawing and the applications for the logo."
+    "Not judged (4oj): the judge is on hold. Ours current-three ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/blue-current.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1125,9 +1123,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-radial.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/blue-pinwheel.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours petal-quad ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/blue-pinwheel.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/blue-spire",
@@ -1185,10 +1190,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours spire (packages/logo-library) is judged beside the page, ",
-    "round 5: type 7/5, colour 6/5, layout 7/4, imagery 7/4, ",
-    "originality 5/5 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours spire ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/blue-spire.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1249,11 +1253,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours quarter-split (packages/logo-library) is judged beside the ",
-    "page, round 5: type 6/7, colour 5/6, layout 6/6, imagery 4/6, ",
-    "originality 3/5 (ours/theirs); short on type, colour, imagery, ",
-    "aesthetics, originality. Next: draw the idea with a fresher ",
-    "construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours quarter-split ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/copper-quarters.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1314,11 +1316,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours fold-tiles (packages/logo-library) is judged beside the page, ",
-    "round 5: type 6/7, colour 6/6, layout 6/5, imagery 6/5, ",
-    "originality 4/6 (ours/theirs); short on type, aesthetics, ",
-    "originality. Next: draw the idea with a fresher construction for ",
-    "the logo."
+    "Not judged (4oj): the judge is on hold. Ours fold-tiles ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/folded-layers.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1378,10 +1378,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours sparkle-ring (packages/logo-library) is judged beside the ",
-    "page, round 5: type 7/6, colour 6/4, layout 7/6, imagery 6/5, ",
-    "originality 3/4 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours sparkle-ring ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/gold-sparkle.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1442,11 +1441,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours pixel-tree (packages/logo-library) is judged beside the page, ",
-    "round 5: type 6/6, colour 5/6, layout 6/6, imagery 5/6, ",
-    "originality 4/5 (ours/theirs); short on colour, imagery, ",
-    "aesthetics, originality. Next: draw the idea with a fresher ",
-    "construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours pixel-tree ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/green-sapling.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1507,11 +1504,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours leaf-turn (packages/logo-library) is judged beside the page, ",
-    "round 5: type 6/5, colour 6/6, layout 7/5, imagery 5/6, ",
-    "originality 3/4 (ours/theirs); short on imagery, aesthetics, ",
-    "originality. Next: draw the idea with a fresher construction for ",
-    "the logo."
+    "Not judged (4oj): the judge is on hold. Ours leaf-turn ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/leaf-whirl.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1572,10 +1567,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours compass-star (packages/logo-library) is judged beside the ",
-    "page, round 5: type 7/6, colour 7/5, layout 7/5, imagery 6/5, ",
-    "originality 4/3 (ours/theirs); short on . Next: draw it again for ",
-    "the logo."
+    "Not judged (4oj): the judge is on hold. Ours compass-star ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/lilac-compass.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1636,10 +1630,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours fold-corner (packages/logo-library) is judged beside the ",
-    "page, round 5: type 6/6, colour 6/5, layout 6/6, imagery 5/5, ",
-    "originality 4/4 (ours/theirs); short on aesthetics, originality. ",
-    "Next: draw the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours fold-corner ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/lime-fold.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1700,10 +1693,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours notch-block (packages/logo-library) is judged beside the ",
-    "page, round 5: type 6/6, colour 7/6, layout 7/6, imagery 6/5, ",
-    "originality 5/4 (ours/theirs); short on aesthetics. Next: finish ",
-    "the craft: shape, shading and balance for the logo."
+    "Not judged (4oj): the judge is on hold. Ours notch-block ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/lime-notch.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1764,11 +1756,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours eight-tile (packages/logo-library) is judged beside the page, ",
-    "round 5: type 6/7, colour 4/7, layout 6/6, imagery 4/6, ",
-    "originality 3/6 (ours/theirs); short on type, colour, imagery, ",
-    "aesthetics, originality. Next: draw the idea with a fresher ",
-    "construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours eight-tile ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/maroon-eight.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1825,9 +1815,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-tile-a.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/olive-diamonds.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours diamond-grid ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/olive-diamonds.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/open-cube",
@@ -1881,9 +1878,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-v2.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/open-cube.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours open-cube ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/open-cube.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/orange-splat",
@@ -1941,10 +1945,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours asterisk-hand (packages/logo-library) is judged beside the ",
-    "page, round 5: type 7/5, colour 7/4, layout 7/3, imagery 7/4, ",
-    "originality 5/5 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours asterisk-hand ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/orange-splat.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2005,10 +2008,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours pixel-plus (packages/logo-library) is judged beside the page, ",
-    "round 5: type 7/6, colour 7/5, layout 7/5, imagery 6/5, ",
-    "originality 5/4 (ours/theirs); short on . Next: draw it again for ",
-    "the logo."
+    "Not judged (4oj): the judge is on hold. Ours pixel-plus ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/pixel-cross.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2065,9 +2067,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-v3.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/red-bow.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours bow-frame ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/red-bow.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/red-glitch",
@@ -2125,10 +2134,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours slash-glitch (packages/logo-library) is judged beside the ",
-    "page, round 5: type 7/6, colour 6/5, layout 7/6, imagery 6/5, ",
-    "originality 4/4 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours slash-glitch ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/red-glitch.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2188,10 +2196,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours ringed-planet (packages/logo-library) is judged beside the ",
-    "page, round 5: type 7/6, colour 7/6, layout 7/6, imagery 6/5, ",
-    "originality 4/4 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours ringed-planet ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/ringed-planet.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2247,9 +2254,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-radial.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/spark-streak.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours flash-cross ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/spark-streak.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/stacked-planes",
@@ -2307,10 +2321,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours plane-stack (packages/logo-library) is judged beside the ",
-    "page, round 5: type 7/6, colour 7/5, layout 7/6, imagery 7/5, ",
-    "originality 4/4 (ours/theirs); short on originality. Next: draw ",
-    "the idea with a fresher construction for the logo."
+    "Not judged (4oj): the judge is on hold. Ours plane-stack ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/stacked-planes.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2370,10 +2383,9 @@
   ],
   "gap": {
    "reason": [
-    "Ours quad-tan (packages/logo-library) is judged beside the page, ",
-    "round 5: type 7/6, colour 7/5, layout 7/5, imagery 6/5, ",
-    "originality 5/4 (ours/theirs); short on . Next: draw it again for ",
-    "the logo."
+    "Not judged (4oj): the judge is on hold. Ours quad-tan ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/tan-quad.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2429,9 +2441,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-v2.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/twin-arches.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours arch-twin ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/twin-arches.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/violet-frame",
@@ -2485,9 +2504,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-v2.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/violet-frame.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours view-circle ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/violet-frame.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/logos/violet-knots",
@@ -2541,9 +2567,16 @@
    "packages/vector-kit/src/svg.ts",
    "skills/logo-designer/SKILL.md",
    "packages/logo-library/src/marks-radial.ts",
-   "packages/logo-library/src/catalogue.ts",
-   "lab/w-gap-logos/verdicts/violet-knots.json"
-  ]
+   "packages/logo-library/src/catalogue.ts"
+  ],
+  "gap": {
+   "reason": [
+    "Not judged (4oj): the judge is on hold. Ours knot-ring ",
+    "(packages/logo-library) is built; earlier verdicts are in ",
+    "lab/w-gap-logos/verdicts/violet-knots.json."
+   ],
+   "unit": "placeholder-logo-library"
+  }
  },
  {
   "url": "https://horizonx.so/mockups/ajar-box-mockup",

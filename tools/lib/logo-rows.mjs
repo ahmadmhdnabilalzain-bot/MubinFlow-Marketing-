@@ -74,7 +74,7 @@ export function readVerdict(root, kind, slug) {
 }
 
 /** One row moved, or kept as a gap, by its verdict. Returns the row. */
-export function applyRow(root, kind, row) {
+export function applyRow(root, kind, row, hold = false) {
   const slug = slugOf(row);
   const v = readVerdict(root, kind, slug);
   if (!v) return row;
@@ -84,7 +84,11 @@ export function applyRow(root, kind, row) {
   const files = kind === 'logo' ? [markFile(root, v.rec.logo), ...SHARED.logo]
     : SHARED.pack;
   const next = { ...row, ours: [...held, ...files.filter(Boolean)] };
-  if (held2(v.rec)) {
+  if (hold) {
+    next.gap = { reason: lines('Not judged (4oj): the judge is on hold. '
+      + `Ours ${v.rec.logo} (${LIB}) is built; earlier verdicts are in `
+      + `${v.file}.`), unit: UNITS[kind] };
+  } else if (held2(v.rec)) {
     next.ours.push(v.file);
     delete next.gap;
   } else {
@@ -94,7 +98,7 @@ export function applyRow(root, kind, row) {
 }
 
 /** The part files with every row of the two units applied. */
-export function applyAll(root) {
+export function applyAll(root, hold = false) {
   const out = {};
   for (const part of ['b', 'd', 'd2', 'd3']) {
     const f = path.join(root, 'org/horizonx-catalogue', `${part}.json`);
@@ -106,7 +110,7 @@ export function applyAll(root) {
           `${LIB}/src/catalogue.ts`)) ? 'logo' : (r.ours ?? []).some((x) =>
           x === `${LIB}/src/pack.ts`) ? 'pack' : null;
       if (!kind) return r;
-      const n = applyRow(root, kind, r);
+      const n = applyRow(root, kind, r, hold);
       if (n !== r) changed++;
       return n;
     });

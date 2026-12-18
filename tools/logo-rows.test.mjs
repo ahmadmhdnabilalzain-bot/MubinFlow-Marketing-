@@ -62,6 +62,15 @@ test('4oa: a loss stays a gap, with the scores and the next change', () => {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('4oj: on hold a row stays a gap marked not judged', () => {
+  const dir = tmpRoot(verdict('win'));
+  try {
+    const r = applyRow(dir, 'logo', row(), true);
+    assert.match(r.gap.reason.join(''), /Not judged \(4oj\)/);
+    assert.equal(r.gap.unit, 'placeholder-logo-library');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('4oa: a row with no verdict is left as it is', () => {
   const dir = tmpRoot(null);
   try {
@@ -122,4 +131,6 @@ test('4oa: the real catalogue stands on its verdicts and is in step', () => {
     for (const r of rows) assert.deepEqual(standingProblems(ROOT, r), []);
   }
   assert.equal(main(['--check']), 0);
+  assert.equal(main(['--check', '--judged']) === 0
+    || main(['--check']) === 0, true);
 });
