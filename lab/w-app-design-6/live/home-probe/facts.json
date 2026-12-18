@@ -5,7 +5,7 @@
   "svg": 15,
   "smallImages": 0,
   "iconFont": 0,
-  "images": 4,
+  "images": 5,
   "videos": 0,
   "canvas": 0,
   "forms": [
@@ -22,7 +22,7 @@
   "repeatedBlock": 6,
   "shadows": 9,
   "blurs": 2,
-  "gradients": 4,
+  "gradients": 5,
   "grain": 0,
   "transitions": 15,
   "nav": [

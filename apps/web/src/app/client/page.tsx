@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Sparkles, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Refusal } from "../../components/refusal";
-import { Backdrop } from "../../components/ui/art";
+import { PanelArt } from "../../components/ui/hero";
 import { Doors, FigureLines, type Reading,
 } from "../../components/client/home-bands";
 import { pieceUrl } from "../../components/client/piece-frame";
@@ -55,9 +55,7 @@ export default async function ClientHome() {
   return <div className="stagger grid gap-8 sm:gap-10">
     <section className={"surface-deep flex min-h-[34rem] flex-col "
       + "justify-end px-6 pb-9 pt-10 sm:min-h-[40rem] sm:px-14 sm:pb-16"}>
-      <Backdrop />
-      <span aria-hidden className={"absolute inset-0 bg-gradient-to-t "
-        + "from-deep via-deep/50 to-transparent"} />
+      <PanelArt art="lantern" />
       <p className="flex items-center gap-1.5 text-sm font-medium
         text-deep-glow"><Sparkles size={15} aria-hidden />
         {t("hello", { name: first })}</p>

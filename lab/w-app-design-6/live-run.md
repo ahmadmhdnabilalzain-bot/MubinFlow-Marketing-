@@ -5,12 +5,19 @@ made-up bakery run folders (lab/w-app-visual-2/make-runs.sh),
 development sign-in, captures by tools/capture.mjs --scroll-set --video
 and tools/visual-probe.mjs, pictures by lab/w-app-design/shoot.mjs.
 
-Spend (USD 15 in all: 12 judging, 3 pictures): none so far.
-- Pictures: tools/app-art.mjs --ui, picture 7 of 9: HTTP 402 "prepayment
-  credits are depleted". No cost recorded. Blocked.
-- Judging: a first run was refused before any call: 15 pictures of
-  lab/w-app-design/ui-pick/ are not in the private references repository
-  (only refs/ and side-by-side/ were pushed). Reported to the lead.
+Spend: pictures USD ~0.11 (3 pictures, Nano Banana 3, tools/app-art.mjs
+--ui: horizon, steps, lantern; the first try answered 402 until the owner
+topped up, LEDGER 4oe). Judging USD 10.27 of 12 (home 390, 3 runs, seed
+81, scroll set, live evidence; runs 5.11, 5.22, 5.22). One scroll-set run
+set costs about USD 10, far above the USD 3 of earlier rounds (each side
+is up to 12 pictures), so the cap left no second try and plan and
+figures were NOT judged.
+
+Judged: home 390 median 5.22 (was 5.78): FAIL. aesthetics 4.6 vs 8.75,
+usability 6 vs 8.75, originality 5 vs 8; type 6, colour 6, layout 5,
+imagery 4, clarity 5, phone 5, motion 2. Not an improvement: the judge
+rates the new home lower than round 5 on the same references. File:
+floor/home.json (runs in home.json.runs.json).
 
 Found: the figures chart (recharts) never drew on the page as captured:
 its container stayed 0 by 0, so the judge saw an empty box (the round 5

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "../ui/badge";
+import { PanelArt } from "../ui/hero";
 import { Spark } from "./spark";
 
 export type Door = { href: string; title: string; end?: React.ReactNode;
@@ -35,6 +36,7 @@ export type Reading = { key: string; name: string; standing: string;
 export function FigureLines({ rows, title, href }: { rows: Reading[];
   title: string; href: string }) {
   return <section className="surface-deep px-6 py-9 sm:px-12 sm:py-12">
+    <PanelArt art="horizon" />
     <Link href={href} data-testid="tile-figures" className={"press "
       + "flex items-center justify-between gap-3"}>
       <h2 className="display text-5xl sm:text-6xl">{title}</h2>

@@ -37,7 +37,7 @@ export default async function Plan() {
     && today <= o.period.end) ?? mine[0];
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="stagger">
-    <ScreenHero art="ledger" title={t("title")} lead={t("lead")}>
+    <ScreenHero art="steps" title={t("title")} lead={t("lead")}>
       {order ? <div className="flex flex-wrap items-center gap-3">
         <Badge tone={order.state === "paid" ? "accent" : "warn"}>
           {t(`orderState.${order.state}` as never)}</Badge>

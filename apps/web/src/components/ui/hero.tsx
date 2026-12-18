@@ -3,10 +3,24 @@ import glass from "../../app/art/glass.jpg";
 import ledger from "../../app/art/ledger.jpg";
 import columns from "../../app/art/columns.jpg";
 import orbit from "../../app/art/orbit.jpg";
+import horizon from "../../app/art/horizon.jpg";
+import steps from "../../app/art/steps.jpg";
+import lantern from "../../app/art/lantern.jpg";
 
 /** Our own pictures, made in the palette (tools/app-art.mjs --ui): one
  * hero visual per screen, each tied to what the screen is about. */
-const ART = { ribbon, glass, ledger, columns, orbit } as const;
+const ART = { ribbon, glass, ledger, columns, orbit, horizon, steps,
+  lantern } as const;
+/** A picture of ours as the ground of a dark panel, lit from the end. */
+export function PanelArt({ art }: { art: HeroArt }) {
+  return <>{/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={ART[art].src} alt="" aria-hidden loading="eager"
+      className={"pointer-events-none absolute inset-0 size-full "
+        + "object-cover opacity-80 rtl:-scale-x-100"} />
+    <span aria-hidden className={"absolute inset-0 bg-gradient-to-t "
+      + "from-deep via-deep/55 to-deep/10"} /></>;
+}
+
 export type HeroArt = keyof typeof ART;
 
 /** The head of a screen: a dark panel with the title at display size,

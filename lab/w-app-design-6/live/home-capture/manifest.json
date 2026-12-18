@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:3101/client",
   "finalUrl": "http://127.0.0.1:3101/client",
   "status": 200,
-  "capturedAt": "2026-12-17T23:41:36.088Z",
+  "capturedAt": "2026-12-17T23:54:14.306Z",
   "out": "lab/w-app-design-6/live/home-capture",
   "views": [
     {
@@ -112,7 +112,7 @@
           "buttons": [],
           "images": [
             {
-              "src": "http://127.0.0.1:3101/_next/static/media/ribbon.0zi6_t01p-p8x.jpg",
+              "src": "http://127.0.0.1:3101/_next/static/media/lantern.3z7kgpz45z6p9.jpg",
               "alt": "",
               "box": {
                 "x": 16,
@@ -176,7 +176,18 @@
             }
           ],
           "buttons": [],
-          "images": [],
+          "images": [
+            {
+              "src": "http://127.0.0.1:3101/_next/static/media/horizon.3txl5xewk8uxp.jpg",
+              "alt": "",
+              "box": {
+                "x": 16,
+                "y": 1265,
+                "w": 358,
+                "h": 486
+              }
+            }
+          ],
           "picture": "sections/phone-04-band.png"
         },
         {
@@ -224,28 +235,28 @@
       "sectionsSkipped": 0,
       "firstScreenColours": [
         {
+          "hex": "#151c23",
+          "share": 0.465
+        },
+        {
           "hex": "#e4e7e8",
           "share": 0.352
-        },
-        {
-          "hex": "#12171d",
-          "share": 0.233
-        },
-        {
-          "hex": "#242c35",
-          "share": 0.226
         },
         {
           "hex": "#f7c948",
           "share": 0.059
         },
         {
-          "hex": "#3b4753",
-          "share": 0.047
+          "hex": "#26323d",
+          "share": 0.041
         },
         {
-          "hex": "#b5b8ba",
-          "share": 0.019
+          "hex": "#969a9d",
+          "share": 0.022
+        },
+        {
+          "hex": "#565c63",
+          "share": 0.018
         }
       ],
       "scroll": {
@@ -364,28 +375,28 @@
       ],
       "firstScreen": [
         {
+          "hex": "#151c23",
+          "share": 0.465
+        },
+        {
           "hex": "#e4e7e8",
           "share": 0.352
-        },
-        {
-          "hex": "#12171d",
-          "share": 0.233
-        },
-        {
-          "hex": "#242c35",
-          "share": 0.226
         },
         {
           "hex": "#f7c948",
           "share": 0.059
         },
         {
-          "hex": "#3b4753",
-          "share": 0.047
+          "hex": "#26323d",
+          "share": 0.041
         },
         {
-          "hex": "#b5b8ba",
-          "share": 0.019
+          "hex": "#969a9d",
+          "share": 0.022
+        },
+        {
+          "hex": "#565c63",
+          "share": 0.018
         }
       ]
     },
@@ -508,7 +519,7 @@
       "common": [
         {
           "px": 0,
-          "n": 58
+          "n": 60
         },
         {
           "px": 16,
@@ -598,7 +609,7 @@
     },
     {
       "kind": "image",
-      "src": "http://127.0.0.1:3101/_next/static/media/ribbon.0zi6_t01p-p8x.jpg",
+      "src": "http://127.0.0.1:3101/_next/static/media/lantern.3z7kgpz45z6p9.jpg",
       "alt": "",
       "shown": {
         "w": 358,
@@ -625,6 +636,21 @@
       },
       "loaded": true,
       "section": 3
+    },
+    {
+      "kind": "image",
+      "src": "http://127.0.0.1:3101/_next/static/media/horizon.3txl5xewk8uxp.jpg",
+      "alt": "",
+      "shown": {
+        "w": 358,
+        "h": 486
+      },
+      "natural": {
+        "w": 640,
+        "h": 640
+      },
+      "loaded": true,
+      "section": 4
     }
   ],
   "structure": {
@@ -664,9 +690,9 @@
     "sections/phone-05-footer.png"
   ],
   "measures": {
-    "lcpMs": 292,
-    "loadMs": 342,
-    "transferKb": 1907,
+    "lcpMs": 4344,
+    "loadMs": 274,
+    "transferKb": 1928,
     "cls": 0
   },
   "description": null,
