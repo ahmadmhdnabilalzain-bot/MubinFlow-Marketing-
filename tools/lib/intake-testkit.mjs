@@ -1,13 +1,39 @@
+import { listHash } from './intake-gate.mjs';
+
+/** The answers of a website order, one for each required question. */
+export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
+  const f = (value) => ({ value, at });
+  return { contact: f('Mariam, 0501234567'), site: f('none'),
+    offer: f('Custom cakes for families in Dubai'),
+    sector: f('home bakery, food and drink'),
+    action: f('Order a cake on WhatsApp'),
+    whyUs: f('Fresh, made to order, delivered the same day'),
+    feel: f('warm, trustworthy and approachable'),
+    pages: f('One landing page'), tools: f('WhatsApp'),
+    language: f('English and Arabic'), domain: f('Not yet'),
+    launch: f('1 February'), enquiries: f('WhatsApp, Mariam'),
+    licence: f('Trade licence shown as given') };
+}
+
+/** The list the client confirmed, with its hash. */
+export function confirmedList(at = '2026-12-16T09:00:00.000Z') {
+  const list = ['1 landing page', 'English and Arabic', 'WhatsApp link'];
+  const sha256 = listHash(list);
+  return { list, sha256, confirmedSha256: sha256, confirmedAt: at };
+}
+
 // A signed intake as the intake chat makes it, for the tests of the
 // gate (the chat's own tests build the real one in
 // packages/marketing). `change` is merged over it.
 export function signedIntake(change = {}) {
   const at = '2026-12-16T09:00:00.000Z';
-  const f = (value) => ({ value, at });
   return { artifact: 'client-brief', service: 'website',
     scenario: 'new', client: 'demo-bakery', order: 'o-1', version: 2,
     signedBy: 'client-onboarding', signedAt: at, clientConfirmedAt: at,
-    floor: { contact: f('Mariam'), language: f('en'), site: f('none') },
+    floor: websiteAnswers(at),
+    benchmarks: [{ url: 'https://example.com/', like: 'calm layout' }],
+    assetsMissing: { copy: true, photos: false, logo: false },
+    deliverables: confirmedList(at),
     brief: { 'The business': 'A home bakery.' }, uploads: [],
     brandSource: { kind: 'none' },
     websiteStudy: null, review: { enough: true, gaps: [],

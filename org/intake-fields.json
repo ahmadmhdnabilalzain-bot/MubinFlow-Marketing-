@@ -1,12 +1,14 @@
 {
   "note": [
-    "The floor of the intake chat of the website service (LEDGER 4lq):",
-    "facts the business cannot run without. The contract holds the same",
-    "lists in packages/contract/src/marketing-intake-chat.ts; a test",
-    "fails when the two differ. tools/lib/intake-gate.mjs reads this."
+    "The scenarios and the reviewer of the intake chat (LEDGER 4lq).",
+    "The questions and required answers of each service are in",
+    "org/intake/<service>.json (LEDGER 4pj); the contract holds the same",
+    "lists in packages/contract/src/marketing-intake-*.ts; a test fails",
+    "when they differ. tools/lib/intake-gate.mjs reads both."
   ],
-  "service": "website",
-  "scenarios": ["upgrade", "new"],
-  "floor": ["contact", "language", "site"],
+  "scenarios": [
+    "upgrade",
+    "new"
+  ],
   "reviewer": "account-manager"
 }

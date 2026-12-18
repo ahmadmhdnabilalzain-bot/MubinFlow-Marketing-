@@ -1,8 +1,12 @@
-// The intake gate of a website order (LEDGER 4lm steps 1 to 3, 4lc):
-// no concept step starts without the signed intake of the intake chat,
+// The intake gate of an order (LEDGER 4lm steps 1 to 3, 4lc, 4pj): no
+// concept step starts without the signed intake of the intake chat,
 // or, for our own site only, a recorded stand-in brief. The signed
-// intake is checked against the required fields of the service
-// (org/intake-fields.json; a test holds it equal to the contract).
+// intake is checked against the question set of its service
+// (org/intake/<service>.json; a test holds it equal to the contract):
+// the required answers (the sector among them), the reference sites or
+// a picked style direction, the assets flag, and the deliverable list
+// the client confirmed.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { sourceShapeProblems } from './brand-source.mjs';
@@ -14,33 +18,53 @@ const FIELDS = JSON.parse(fs.readFileSync(
   path.join(root, 'org', 'intake-fields.json'), 'utf8'));
 export const INTAKE_FIELDS = FIELDS;
 
+/** The question set of a service, or null when it has none. */
+export function intakeSet(service) {
+  const f = path.join(root, 'org', 'intake', `${service}.json`);
+  if (!/^[a-z-]+$/.test(String(service)) || !fs.existsSync(f)) return null;
+  return JSON.parse(fs.readFileSync(f, 'utf8'));
+}
+
+/** The answers a set requires: each required question's field and the
+ * fields it also fills. */
+export function requiredFields(set) {
+  return set.stages.flatMap((s) => s.questions).filter((q) =>
+    q.required && q.field).flatMap((q) => [q.field, ...(q.alsoFills ?? [])]);
+}
+
+/** The hash of a deliverable list (the same as the chat's). */
+export const listHash = (list) => crypto.createHash('sha256')
+  .update(list.join('\n')).digest('hex');
+
+/** Why the three guardrails of a signed intake do not hold. */
+function guardrailProblems(s, set) {
+  const out = [];
+  const dirs = set.guardrails.directions.map((d) => d.id);
+  if (!(s.benchmarks?.length > 0) && !dirs.includes(s.directionPicked)) {
+    out.push('no reference sites and no style direction picked');
+  }
+  const a = s.assetsMissing;
+  const kinds = ['copy', 'photos', 'logo'];
+  if (!a || kinds.some((k) => typeof a[k] !== 'boolean')) {
+    out.push('assetsMissing is not recorded for copy, photos and logo');
+  }
+  const d = s.deliverables;
+  if (!d?.list?.length) out.push('no deliverable list');
+  else if (d.sha256 !== listHash(d.list)) {
+    out.push('the deliverable list does not match its hash');
+  } else if (!d.confirmedAt || d.confirmedSha256 !== d.sha256) {
+    out.push('the client has not confirmed the current deliverable list');
+  }
+  return out;
+}
+
 const readJson = (file) => {
   try { return { ok: true, json: JSON.parse(fs.readFileSync(file, 'utf8')) };
   } catch (e) { return { ok: false, why: e.message.slice(0, 120) }; }
 };
 
-/** Why a signed intake is not one, as a list; [] when it stands. */
-export function signedIntakeProblems(s) {
-  if (!s || typeof s !== 'object') return ['the intake is not an object'];
+function brandProblems(s) {
   const out = [];
-  if (s.artifact !== 'client-brief') out.push('artifact is not client-brief');
-  if (s.service !== FIELDS.service) {
-    out.push(`service is not ${FIELDS.service}`);
-  }
-  if (s.signedBy !== 'client-onboarding') out.push('not signed by the '
-    + 'client-onboarding agent');
-  if (!s.clientConfirmedAt) out.push('the client has not confirmed');
-  if (!(s.transcript?.turns >= 1)) out.push('no transcript of the chat');
-  if (!FIELDS.scenarios.includes(s.scenario)) {
-    out.push('the scenario is not upgrade or new');
-  }
-  for (const f of FIELDS.floor) {
-    if (!s.floor?.[f]?.value) out.push(`floor fact not given: ${f}`);
-  }
-  if (Object.keys(s.brief ?? {}).length === 0) out.push('the brief is empty');
-  if (s.scenario === 'upgrade' && !s.websiteStudy) {
-    out.push('an upgrade needs the website study');
-  }
   const b = s.brandSource;
   out.push(...sourceShapeProblems(b));
   if (b?.kind === 'existing' && b.confirmedByClient !== true) {
@@ -51,6 +75,35 @@ export function signedIntakeProblems(s) {
     out.push('an upgrade has a logo on its site: the brand source is '
       + 'existing unless the survey found no logo and the client said so');
   }
+  return out;
+}
+
+/** Why a signed intake is not one, as a list; [] when it stands. */
+export function signedIntakeProblems(s) {
+  if (!s || typeof s !== 'object') return ['the intake is not an object'];
+  const out = [];
+  if (s.artifact !== 'client-brief') out.push('artifact is not client-brief');
+  const set = intakeSet(s.service);
+  if (!set) out.push(`no question set for service ${s.service}`);
+  if (s.signedBy !== 'client-onboarding') out.push('not signed by the '
+    + 'client-onboarding agent');
+  if (!s.clientConfirmedAt) out.push('the client has not confirmed');
+  if (!(s.transcript?.turns >= 1)) out.push('no transcript of the chat');
+  if (!FIELDS.scenarios.includes(s.scenario)) {
+    out.push('the scenario is not upgrade or new');
+  }
+  for (const f of set ? requiredFields(set) : []) {
+    if (!s.floor?.[f]?.value) {
+      out.push(f === 'sector' ? 'sector is not set: the client\'s '
+        + 'business sector is not recorded' : `answer not given: ${f}`);
+    }
+  }
+  if (set) out.push(...guardrailProblems(s, set));
+  if (Object.keys(s.brief ?? {}).length === 0) out.push('the brief is empty');
+  if (s.scenario === 'upgrade' && !s.websiteStudy) {
+    out.push('an upgrade needs the website study');
+  }
+  if (set?.needs.brandSource) out.push(...brandProblems(s));
   const r = s.review;
   if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {
     out.push('no recorded yes of the reviewer');
@@ -85,7 +138,11 @@ export function intakeProblems(opts) {
   }
   const r = readJson(path.resolve(intake));
   if (!r.ok) return [`the signed intake ${intake} cannot be read: ${r.why}`];
-  return signedIntakeProblems(r.json).map((p) => `signed intake: ${p}`);
+  const notWeb = r.json?.service === 'website' ? []
+    : ['the visual flow builds websites: the intake is for service '
+      + `${r.json?.service}`];
+  return [...notWeb, ...signedIntakeProblems(r.json)].map((p) =>
+    `signed intake: ${p}`);
 }
 
 /** What the order records of its intake. */

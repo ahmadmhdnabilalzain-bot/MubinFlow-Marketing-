@@ -32,6 +32,8 @@ export function marketingSignIntake(st: MarketingIntakeChatState,
     client: st.client, order: st.order, version: 2,
     signedBy: "client-onboarding", signedAt: at,
     clientConfirmedAt: st.confirmedAt, floor: st.floor, brief: st.brief,
+    benchmarks: st.benchmarks, directionPicked: st.directionPicked,
+    assetsMissing: st.assetsMissing, deliverables: st.deliverables,
     uploads: st.uploads, brandSource: st.brandSource,
     ...(st.noLogoConfirmedAt ? { noLogoConfirmedAt:
       st.noLogoConfirmedAt } : {}),

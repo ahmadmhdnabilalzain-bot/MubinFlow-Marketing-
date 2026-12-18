@@ -143,6 +143,7 @@ export * from "./marketing-hidden-names";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";
 export * from "./marketing-intake-chat";
+export * from "./marketing-intake-stages";
 export * from "./marketing-knowledge";
 export * from "./marketing-landing-concepts";
 export * from "./marketing-lesson";

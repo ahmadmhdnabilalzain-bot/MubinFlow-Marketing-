@@ -860,18 +860,18 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"13a36aaace",
+   "hash":"7a5bed387d",
    "tags":[
-   "client","site","brief","logo","read","upgrade","check","need"
+   "client","site","brief","logo","questions","read","upgrade","check"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
-   [13,2,"What the code holds, and nothing else"],
-   [28,2,"How long a turn is"],
-   [35,2,"Open items"],
-   [43,2,"First, the site"],
-   [50,2,"Coverage you must reach"],
-   [86,2,"Uploads"],
-   [94,2,"Site types"]
+   [14,2,"What the code holds, and nothing else"],
+   [30,2,"How long a turn is"],
+   [37,2,"Open items"],
+   [45,2,"First, the site"],
+   [52,2,"Coverage you must reach"],
+   [89,2,"Uploads"],
+   [97,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -897,6 +897,18 @@
    [34,2,"Portfolio (a studio, an artist, a freelancer)"],
    [38,2,"Restaurant or cafe"],
    [42,2,"Other"]
+  ]},
+  {"file":
+   "staged-questions.md",
+   "hash":"7676cf0596",
+   "tags":[
+   "client","questions","record","line","list","service","words",
+   "answers"
+  ],"sections":[
+   [1,1,"Staged questions: the owner's set for each service"],
+   [10,2,"How you ask"],
+   [28,2,"Guardrails"],
+   [48,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",

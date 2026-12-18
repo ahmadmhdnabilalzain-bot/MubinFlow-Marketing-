@@ -67,7 +67,7 @@ test('an intake missing a gate is refused', () => {
   assert.deepEqual(signedIntakeProblems(signedIntake()), []);
   const s = signedIntake();
   delete s.floor.contact;
-  bad(s, /floor fact not given: contact/);
+  bad(s, /answer not given: contact/);
   bad(signedIntake({ clientConfirmedAt: undefined }),
     /client has not confirmed/);
   bad(signedIntake({ review: undefined }), /no recorded yes/);
@@ -103,7 +103,7 @@ test('an intake missing a gate is refused', () => {
   assert.deepEqual(signedIntakeProblems(up), []);
   const f = put('bad.json', s);
   assert.match(intakeProblems({ intake: f, job: 'client' }).join(),
-    /signed intake: floor fact not given: contact/);
+    /signed intake: answer not given: contact/);
 });
 
 test('no step on an order that has no intake', () => {
