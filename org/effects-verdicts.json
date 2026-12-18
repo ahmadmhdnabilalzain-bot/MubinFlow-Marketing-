@@ -4916,6 +4916,485 @@
   },
   {
    "effect": "glass",
+   "round": 6,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2154182,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A rotating glass torus with chromatic dispersion makes a clear,",
+     "legible turn. The olive-green tint looks muddy, though, and the rim",
+     "shows jagged, aliased edges and grain, so the finish lets it down. The",
+     "glass-ring effect is also very familiar."
+    ],
+    "rival": [
+     "A centred four-petal glass mark with a warm-to-cool light sweep and a",
+     "soft halo. The edges and gradients are clean, and the composition is",
+     "balanced and restrained. The motion is only a light pass over a static",
+     "form, so it is tasteful but limited."
+    ],
+    "verdict": [
+     "B is better: its finish is cleaner, its palette is more controlled and",
+     "its composition is more disciplined, while A is let down by aliased",
+     "edges and a muddy tint."
+    ]
+   },
+   "at": "2026-12-18T00:16:08.637Z"
+  },
+  {
+   "effect": "glass",
+   "round": 7,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2102182,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 7,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 8.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A refractive glass torus with chromatic fringing: the lighting is",
+     "believable, but the edges are visibly jagged and aliased and the",
+     "background has faint noise and blockiness. A tumbling glass donut is",
+     "now a stock WebGL demo, and it sits slightly off-centre without any",
+     "compositional intent."
+    ],
+    "rival": [
+     "A four-petal glass mark lit from inside with warm amber and cool",
+     "violet against black: a restrained palette, centred with plenty of",
+     "negative space, and clean bevels with no banding. Across the stills",
+     "the light moves through the quadrants. That motion has a purpose and",
+     "makes the shape feel like a brand mark, though light sweeping across a",
+     "glass logo is a familiar device."
+    ],
+    "verdict": [
+     "A is better: its lighting is controlled and the finish is clean, and",
+     "it turns a common glass effect into a purposeful mark. B is a generic",
+     "refraction demo whose edges are visibly aliased."
+    ]
+   },
+   "at": "2026-12-18T00:24:27.375Z"
+  },
+  {
+   "effect": "glass",
+   "round": 8,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20945819999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 8.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The eight-point star has culturally grounded intent, but the vertical",
+     "light bars crowd the form. The refraction seam down the middle tears",
+     "the shape with jagged, warped edges, and the rendering looks soft and",
+     "muddy. The motion is a slight drift and rotation with little purpose."
+    ],
+    "rival": [
+     "The four-petal glass mark sits centred in plenty of black space, and",
+     "the warm-to-cool light sweeping across the quadrants gives it a",
+     "premium, Apple-like finish with smooth falloff and clean edges. The",
+     "light-sweep motion is controlled but familiar."
+    ],
+    "verdict": [
+     "A is clearly better: its render is cleaner, its composition calmer and",
+     "its light motion more polished, while B's distorted refraction seam",
+     "and cluttered background bars undercut a promising motif."
+    ]
+   },
+   "at": "2026-12-18T00:28:58.700Z"
+  },
+  {
+   "effect": "glass",
+   "round": 9,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2158502,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A dark nine-point star in front of a warm cream light bar, with a nice",
+     "chromatic fringe where they meet. The star looks soft and plasticky,",
+     "the composition sits crowded to one side with the bar cutting across",
+     "it, and the motion is only a slight tilt with the highlight shifting."
+    ],
+    "rival": [
+     "A centred four-petal glass mark on deep black, with warm amber and",
+     "cool lilac light sweeping through it. The edges and glow are clean and",
+     "the light moves with purpose. It is polished, but this glowing",
+     "glass-icon look is now a common style."
+    ],
+    "verdict": [
+     "B is better: its render is cleaner, its palette more refined and its",
+     "light movement richer, while A is murkier and less well composed,",
+     "though its star form is a little more unusual."
+    ]
+   },
+   "at": "2026-12-18T00:32:42.168Z"
+  },
+  {
+   "effect": "glass",
+   "round": 10,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2099662,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A frosted eight-point star in warm gold over black, with neat",
+     "chromatic edge highlights. The diagonal light bars crowd and clip the",
+     "right side of the star, and the motion is a small rotation with a",
+     "moving sheen, so it reads as a common glass-badge render."
+    ],
+    "rival": [
+     "A centred, well-spaced four-petal glass mark lit from inside, with a",
+     "light that sweeps across the quadrants in warm and cool tones. The",
+     "rotating gradient feels purposeful and premium, though the dark-glass",
+     "glow logo is a familiar trope and the low quadrants look soft and",
+     "slightly muddy."
+    ],
+    "verdict": [
+     "B is stronger: its centred composition, clean edges and purposeful",
+     "light sweep give a more polished, premium result than A, where the",
+     "star is crowded by the light bars and moves only a little."
+    ]
+   },
+   "at": "2026-12-18T00:35:20.474Z"
+  },
+  {
+   "effect": "glass",
    "round": 1,
    "rival": {
     "id": "paper-shaders",
@@ -5268,6 +5747,355 @@
    "at": "2026-12-17T15:32:38.326Z"
   },
   {
+   "effect": "glass",
+   "round": 6,
+   "rival": {
+    "id": "paper-shaders",
+    "name": "Paper Shaders",
+    "piece": "image-filters",
+    "url": "https://shaders.paper.design/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.17202059999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The glass torus shows convincing refraction and chromatic dispersion,",
+     "with gold highlights on black, and it turns clearly through the",
+     "stills. However, the rim is jagged and stair-stepped, the edge",
+     "dispersion is noisy, and a single glass shape centred on a black",
+     "background is a familiar WebGL showcase."
+    ],
+    "rival": [
+     "The orange flowers on pale blue make a pleasant pairing, but the",
+     "vertical-slice displacement leaves smeared, torn edges, and the",
+     "frame's rounded corners are cut off. All three stills are identical,",
+     "so no motion shows over the two seconds."
+    ],
+    "verdict": [
+     "A is better: it is a real, moving 3D render with rich light, while B",
+     "is a static distortion over a photo that shows no motion and has",
+     "visible artefacts."
+    ]
+   },
+   "at": "2026-12-18T00:16:43.406Z"
+  },
+  {
+   "effect": "glass",
+   "round": 7,
+   "rival": {
+    "id": "paper-shaders",
+    "name": "Paper Shaders",
+    "piece": "image-filters",
+    "url": "https://shaders.paper.design/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20677420000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A glass torus floating on black, with believable refraction, caustic",
+     "highlights and chromatic dispersion. Across the stills it turns",
+     "smoothly and shows the ring's form, though the edges are slightly",
+     "jagged, the object sits a touch high in frame, and glass-on-black is a",
+     "familiar WebGL look."
+    ],
+    "rival": [
+     "A warm orange-on-pale-blue floral photo seen through a vertical",
+     "slat-glass distortion. The palette is pleasant and the scattered",
+     "flowers balance well, but the slat effect leaves smeared, stretched",
+     "streaks, and the three stills are identical, so no motion shows."
+    ],
+    "verdict": [
+     "B is better: it is a cleaner, well-lit render that clearly moves and",
+     "reveals its form, while A is static across all three stills and its",
+     "distortion degrades the photo."
+    ]
+   },
+   "at": "2026-12-18T00:25:02.299Z"
+  },
+  {
+   "effect": "glass",
+   "round": 8,
+   "rival": {
+    "id": "paper-shaders",
+    "name": "Paper Shaders",
+    "piece": "image-filters",
+    "url": "https://shaders.paper.design/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2120942,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A moody black, warm-gold and cool-blue palette, with a centred",
+     "eight-pointed glass star that refracts the light bars behind it. The",
+     "star clearly rotates and the light shifts across the stills, but the",
+     "render is soft and a little low in resolution, and the pattern is a",
+     "familiar one."
+    ],
+    "rival": [
+     "A fresh, airy palette of saffron flowers on pale sky-blue, and the",
+     "ribbed-glass refraction is pleasant. The slices have hard, stepped",
+     "edges, some flowers are cut off at the frame, and the three stills are",
+     "identical, so no motion shows."
+    ],
+    "verdict": [
+     "B is the stronger live effect because it visibly moves, with the",
+     "rotation and changing light giving it purpose, while A has the nicer",
+     "palette but shows no motion across its stills."
+    ]
+   },
+   "at": "2026-12-18T00:29:32.636Z"
+  },
+  {
+   "effect": "glass",
+   "round": 9,
+   "rival": {
+    "id": "paper-shaders",
+    "name": "Paper Shaders",
+    "piece": "image-filters",
+    "url": "https://shaders.paper.design/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2060862,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Moody black and warm-gold palette with a well-lit glossy eight-point",
+     "star, soft rim light and a small chromatic glint; the star sits a",
+     "little cramped against the light bar, and the motion is a slow, smooth",
+     "but modest rotation with the highlight sweeping across it."
+    ],
+    "rival": [
+     "Cheerful orange flowers on a pale sky with a striped glass-distortion",
+     "effect, but the slicing leaves hard jagged seams and blocky streaks,",
+     "the composition is scattered, and the three stills are identical, so",
+     "no motion shows."
+    ],
+    "verdict": [
+     "A is better: it has a cleaner, more deliberate render and visible",
+     "motion, while B's distortion looks rough and appears static."
+    ]
+   },
+   "at": "2026-12-18T00:33:12.787Z"
+  },
+  {
+   "effect": "glass",
+   "round": 10,
+   "rival": {
+    "id": "paper-shaders",
+    "name": "Paper Shaders",
+    "piece": "image-filters",
+    "url": "https://shaders.paper.design/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2105142,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A glass eight-point star with a warm glow, edge dispersion and bright",
+     "light bars on black reads as premium, and the star motif gives it a",
+     "regional character. The motion is only a slight rotation with the",
+     "refraction shifting at the edges, and the render is a little soft,",
+     "with flat glass inside the inner outline."
+    ],
+    "rival": [
+     "Warm orange flowers sit well against a pale sky-blue, and the vertical",
+     "slit-scan smear has some charm. The smearing looks more like a filter",
+     "than a crafted render, and all three stills are identical, so no",
+     "motion shows over the two seconds."
+    ],
+    "verdict": [
+     "B is the stronger piece: it actually moves, and its lit glass object",
+     "is more crafted than A's static photo with a smear filter."
+    ]
+   },
+   "at": "2026-12-18T00:35:55.058Z"
+  },
+  {
    "effect": "glow",
    "round": 6,
    "rival": {
@@ -5364,6 +6192,487 @@
     ]
    },
    "at": "2026-12-17T23:30:19.537Z"
+  },
+  {
+   "effect": "glow",
+   "round": 7,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20985020000000001,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 8.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A warm gold portal against black with a sweeping prismatic beam reads",
+     "clearly and has a nice reflective floor, but the nested arches look",
+     "flat and vector-like, and the composition is a centred, symmetrical",
+     "cliché. The motion amounts to a beam sweeping across the portal; it is",
+     "purposeful but simple."
+    ],
+    "rival": [
+     "B's four-petal glass mark has a refined warm-to-violet palette, soft",
+     "volumetric glow and clean bevelled edges with no banding, so it feels",
+     "like a polished CG render. Light travelling across the quadrants gives",
+     "the motion depth and keeps it on-brand, though the centred hero-logo",
+     "staging is familiar."
+    ],
+    "verdict": [
+     "B is the stronger piece: its material rendering and the way light",
+     "moves through the glass are more premium and more controlled than A's",
+     "flatter arch and generic prism sweep."
+    ]
+   },
+   "at": "2026-12-18T00:13:44.323Z"
+  },
+  {
+   "effect": "glow",
+   "round": 8,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2100182,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A warm ivory glow inside the nested pointed arches, with a prismatic",
+     "beam and a floor reflection, makes a moody, centred scene. The rainbow",
+     "streak is a common lens trope, the edges are slightly soft and low in",
+     "resolution, and the motion is only a beam sweeping across a static",
+     "arch."
+    ],
+    "rival": [
+     "The four-petal glass mark has refined glossy lighting with soft bloom",
+     "and clean bevelled edges, and the light moving between the quadrants",
+     "from dim to bright gives it a sense of revealing. It still sits close",
+     "to the familiar glowing-glass-logo look on black, and the small card",
+     "corner and heart icon intrude on an otherwise empty frame."
+    ],
+    "verdict": [
+     "B is the stronger piece: its render finish is cleaner and its light",
+     "travels through the form with purpose, while A relies on a sweeping",
+     "rainbow beam over a static arch."
+    ]
+   },
+   "at": "2026-12-18T00:15:29.277Z"
+  },
+  {
+   "effect": "glow",
+   "round": 9,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20967020000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Nested pointed arches with a prismatic light beam and a reflective",
+     "floor make a more evocative scene, but the render is flat and soft,",
+     "with grey low-contrast arch layers, a visible horizon seam and sparse",
+     "particles; the motion barely changes beyond the beam shifting",
+     "slightly."
+    ],
+    "rival": [
+     "A clean, well-lit glass mark on black, with warm-to-cool reflections",
+     "that sweep convincingly across the four petals and a soft halo for",
+     "depth; it is restrained and premium but stays close to the familiar",
+     "'glowing app icon' look, with some muddy dark quadrants in the first",
+     "frame."
+    ],
+    "verdict": [
+     "A is better: its glass finish and light sweep are crafted and read as",
+     "deliberate motion, while B's stronger concept is let down by a flat,",
+     "low-contrast render and almost static movement."
+    ]
+   },
+   "at": "2026-12-18T00:18:15.008Z"
+  },
+  {
+   "effect": "glow",
+   "round": 10,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2101582,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Nested pointed arches with a prismatic god-ray and floor reflection",
+     "make an evocative idea, but the render is soft and slightly low-res,",
+     "the dust specks look sparse and clip-art, and the left-heavy beam",
+     "leaves the frame unbalanced; the motion is mostly a beam narrowing",
+     "with drifting dots, which feels thin."
+    ],
+    "rival": [
+     "A refined four-petal glass mark with soft warm-to-violet internal",
+     "light, crisp bevelled edges and clean grain-free gradients, well",
+     "centred on deep black; the light sweeping across the quadrants reads",
+     "as smooth and purposeful, though the composition is static and the",
+     "glowing-glass-icon idiom is fairly familiar."
+    ],
+    "verdict": [
+     "A is better: its lighting, edge finish and colour blending are far",
+     "more polished and controlled, while B has a richer idea but weaker",
+     "render quality and less purposeful motion."
+    ]
+   },
+   "at": "2026-12-18T00:23:48.595Z"
+  },
+  {
+   "effect": "glow",
+   "round": 11,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.21055819999999997,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 8,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 8.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Nested pointed arches with a prismatic beam and a floor reflection",
+     "make a strong motif, but the render looks flat and grey. It shows",
+     "visible noise and banding in the dark field, and the arch rims glow",
+     "harshly. Between stills only the beam fades and drifts a little while",
+     "the arch stays static, so the motion is thin, and a centred arch with",
+     "a light ray is a common choice."
+    ],
+    "rival": [
+     "The four-petal glass tile catches a sweeping light in warm amber, rose",
+     "and violet over black, with clean edges, soft falloff and no visible",
+     "banding. The light travels and flares across the petals from one still",
+     "to the next, which gives a rich, purposeful shimmer, though the form",
+     "itself is the familiar app-icon glassmorphism."
+    ],
+    "verdict": [
+     "A is better: its lighting is far more refined and its glass finish",
+     "cleaner, and the light moves across the tile in a lively, deliberate",
+     "way, while B has a good motif but a muddy render and almost no motion."
+    ]
+   },
+   "at": "2026-12-18T00:28:24.093Z"
   },
   {
    "effect": "helix",

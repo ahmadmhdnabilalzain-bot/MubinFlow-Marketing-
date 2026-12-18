@@ -67,26 +67,31 @@
    "rival": "horizonx",
    "piece": "tools-glow",
    "reason": [
-    "Round 5 judged short on: colour 6 against 7, layout 6 against 7,",
-    "imagery 5 against 8, motion 6 against 7, aesthetics 5.75 against 8.25,",
-    "originality 5 against 8. Judge: B is better: its light sweep across a",
-    "crisp, ownable mark is controlled and premium, whereas A's dispersion",
-    "bubble blows out its highlights and feels like a common shader demo."
+    "Round 10 judged short on: colour 6 against 7, layout 5 against 7,",
+    "imagery 6 against 7, motion 5 against 7, aesthetics 5.5 against 8,",
+    "originality 5 against 7. Rebuilt as a bevelled eight-pointed glass",
+    "star over sliding light bars (it now beats Paper Shaders). Judge: the",
+    "bars crowd and clip the star, the motion is a slow turn. Next: keep",
+    "the bars off the star and slower, tip the star in 3D so the bevel",
+    "swings through the light, and warm-to-cool light inside the glass."
    ],
-   "unit": "w-effects-imagery"
+   "unit": "w-effects-fix-3"
   },
   {
    "effect": "glow",
    "rival": "horizonx",
    "piece": "tools-glow",
    "reason": [
-    "Round 6 judged short on: colour 5 against 8, layout 6 against 7,",
-    "imagery 6 against 8, motion 5 against 7, aesthetics 5.5 against 8.5,",
-    "originality 3 against 7. Judge: the reference has deep black with",
-    "warm-to-cool light; ours is warm-grey frosted glass. Next: a true",
-    "black ground, hard wedge light, warm and cool fringes on the panes."
+    "Round 11 judged short on: colour 6 against 8, layout 6 against 7,",
+    "imagery 5 against 8, motion 4 against 8, aesthetics 5.25 against 8.75,",
+    "originality 5 against 8. Rebuilt as nested glass arches on black with a",
+    "hard prismatic wedge and a floor reflection (best was round 8, 6.5).",
+    "Judge: strong motif, but a flat grey render, thin motion beside the",
+    "rival's light travelling through its panes. Next: lit bevels with",
+    "depth on each arch, light that visibly moves inside the glass, finer",
+    "dark-field dither, and the beam kept to the mark."
    ],
-   "unit": "w-effects-lift-2"
+   "unit": "w-effects-fix-3"
   },
   {
    "effect": "orb",

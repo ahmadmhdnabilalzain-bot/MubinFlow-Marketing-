@@ -1,6 +1,6 @@
-// Two ray-marched spheres: a soft 3D blob in brushed metal and a glass
-// sphere with chromatic refraction. Both light themselves from the
-// brand colours (a studio of bands and soft boxes built from them).
+// A ray-marched soft 3D blob in brushed metal, lit by a studio of
+// bands and soft boxes built from the brand colours. (The glass ring
+// is in fx-glass.ts and shares the studio picture, ENVPIC.)
 // u_c[0] is the ground; the rest light and tint the surface.
 
 /** The studio picture (u_tex) as light: a mirrored panorama to reflect
@@ -93,37 +93,4 @@ col+=vec3(1.)*pow(max(dot(reflect(v,n),L),0.),70.)*.9;
 col=1.-exp(-col*1.5);
 float sh=exp(-length((p+vec2(.0,.95))*vec2(.8,2.))*1.4)*.3;
 vec3 o=mix(bg-bg*sh,col,hit);
-gl_FragColor=vec4(o+(h(gl_FragCoord.xy)-.5)*.02,1.);}`;
-
-export const GLASS = `${MARCH}
-vec3 glassAt(vec3 q,vec3 v,float ior){
-vec3 n=nrm(q,.03);
-vec3 a=refract(v,n,1./ior);
-float tt=-2.*dot(q,a);vec3 e=q+a*tt;
-vec3 ne=-normalize(e);
-vec3 b=refract(a,ne,ior);
-vec3 rr=reflect(a,ne);
-return env(mix(b,rr,smoothstep(.2,.0,dot(b,b))));}
-void main(){
-vec2 p=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);
-float hit;vec3 v;vec3 q=ray(p,hit,v,.03);
-vec3 bg=mix(u_c[0],pal(1.)*.3,smoothstep(1.5,-.2,length(p)))*.8;
-vec2 cp=(p+vec2(.0,1.05))*vec2(.62,2.6);
-float caus=exp(-dot(cp,cp)*1.6)*(.5+.5*sin(cp.x*14.+u_time));
-bg+=mix(pal(3.),pal(2.),.5+.5*sin(u_time*.5))*caus*.55;
-bg*=1.-.4*exp(-dot(cp*vec2(1.,1.4),cp)*3.);
-if(u_hasTex>.5)bg+=backdrop(p);
-vec3 n=nrm(q,.03);
-float sp=mix(.14,.045,step(.5,u_hasTex));
-vec3 c=vec3(glassAt(q,v,1.5-sp).r,glassAt(q,v,1.5).g,glassAt(q,v,1.5+sp).b);
-float nv=max(dot(-v,n),0.);
-float f=pow(1.-nv,4.);
-vec3 rf=env(reflect(v,n));
-vec3 col=mix(c*.95,rf,.08+.6*f);
-col+=vec3(1.)*smoothstep(.07,.0,abs(nv-.12))*.45;
-col+=mix(pal(3.),pal(2.),.5+.5*sin(u_time*.5))*pow(1.-nv,6.)*.5;
-col+=vec3(1.)*pow(max(dot(reflect(v,n),
-normalize(vec3(-.4,.7,.6))),0.),90.)*.9;
-col=1.-exp(-col*(1.15+.6*step(.5,u_hasTex)));
-vec3 o=mix(bg,col,hit);
 gl_FragColor=vec4(o+(h(gl_FragCoord.xy)-.5)*.02,1.);}`;
