@@ -165,7 +165,12 @@ describe("a film from an approved still", () => {
     const ref = await sheet(r, { kind: "video", prompt: "a baker" });
     const g: any = await r.media.generate(CLIENT, req(ref));
     expect(g.ok).toBe(true);
-    expect(s.seen.filter((x) => x.url === `${API}/${T2V}`)).toHaveLength(1);
+    const posts = s.seen.filter((x) => x.url === `${API}/${T2V}`);
+    expect(posts).toHaveLength(1);
+    // The fields the page for text to video lists, and no others.
+    expect(JSON.parse(posts[0]!.body!)).toEqual({ prompt: "a baker",
+      duration: 5, resolution: "720p", aspect_ratio: "9:16",
+      generate_audio: false });
   });
   it("makes nothing when the stated rate no longer matches the table",
     async () => {
