@@ -67,4 +67,23 @@ export const EFFECT_META: Record<string, EffectMeta> = {
     + "rest smaller and dimmer.", moods: ["clean", "calm", "premium"],
   tags: ["cards", "carousel", "slider", "product"],
   weight: "standard", pictures: true },
+  helix: { summary: "Picture cards climbing a spiral around a tilted "
+    + "axis: near cards large and sharp, far ones veiled; scroll winds "
+    + "it on.", moods: ["editorial", "premium", "immersive"],
+  tags: ["gallery", "cards", "helix", "3d", "scroll"],
+  weight: "rich", pictures: true },
+  sculpt: { summary: "Satin banded sphere in soft studio light, lobes "
+    + "breathing; the pointer turns it.", moods: ["premium", "soft",
+    "bold"], tags: ["hero", "3d", "sculpture", "sphere"],
+  weight: "rich", pictures: false },
+  glow: { summary: "Four glass panes in a cross lit by wandering "
+    + "light with a split-colour fringe; the pointer pulls the light.",
+  moods: ["dark", "tech", "premium", "futuristic"],
+  tags: ["hero", "glass", "light", "bloom"],
+  weight: "rich", pictures: false },
+  star: { summary: "Rounded diamond frame with a four-point star "
+    + "cut out, filled with rising light columns and a drifting grid.",
+  moods: ["dark", "bold", "tech", "futuristic"],
+  tags: ["hero", "portal", "light", "frame"],
+  weight: "rich", pictures: false },
 };

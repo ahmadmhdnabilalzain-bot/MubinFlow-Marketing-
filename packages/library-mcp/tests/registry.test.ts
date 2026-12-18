@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { marketingBuildCatalogue, marketingRegistryFind,
+  marketingRegistryIndex, marketingRegistryName } from "../src";
+
+const cat = marketingBuildCatalogue();
+
+describe("shadcn-compatible registry", () => {
+  it("names every item once, none with a slash", () => {
+    const idx = marketingRegistryIndex(cat, "https://x.test");
+    const names = idx.items.map((i) => i.name);
+    expect(names).toHaveLength(cat.items.length);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names.every((n) => /^[a-z0-9-]+$/.test(n))).toBe(true);
+    expect(idx.$schema).toMatch(/registry\.json$/);
+  });
+  it("keeps contents out of the index and in the item file", () => {
+    const idx = marketingRegistryIndex(cat, "https://x.test");
+    const orb = idx.items.find((i) => i.name === "effect-orb")!;
+    expect(orb.files.every((f) => f.content === undefined)).toBe(true);
+    const full = marketingRegistryFind(cat, "effect-orb")!;
+    const html = full.files.find((f) => f.path === "effects/orb.html")!;
+    expect(html.content).toContain("mf-fx-orb");
+    expect(html.target).toBe("public/marketing/orb.html");
+  });
+  it("installs a text entry as a markdown note", () => {
+    const f = marketingRegistryFind(cat, "design-design-md-guide")!;
+    expect(f.files[0]!.target).toBe(
+      "docs/marketing/design-design-md-guide.md");
+    expect(f.files[0]!.content!.length).toBeGreaterThan(200);
+  });
+  it("returns null for a name that is not an item", () => {
+    expect(marketingRegistryFind(cat, "effect-nope")).toBeNull();
+    expect(marketingRegistryName("effect/orb")).toBe("effect-orb");
+  });
+});

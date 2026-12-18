@@ -23,6 +23,9 @@ export function marketingStatus(c: MarketingCatalogue) {
   return { ok: true as const, counts: marketingCounts(c),
     total: c.items.length, exportFormats: marketingOfferedFormats(),
     billing: "free: no quota, no paid model call in any tool",
+    quota: { limited: false, exportsLeft: null, downloadsLeft: null,
+      note: "nothing counts against a limit: search, inspect and "
+        + "export are all free" },
     kinds: MARKETING_KINDS };
 }
 
@@ -74,14 +77,31 @@ function unknown(c: MarketingCatalogue, id: string) {
       + "marketing_search or marketing_browse to find an id");
 }
 
+/** The settings an effect export takes, with their allowed ranges. */
+function marketingControls(it: MarketingItem) {
+  return [{ name: "colours", required: true, min: 2, max: 6,
+    detail: "#rrggbb brand colours in order: ground first, then the "
+      + "body and light colours" },
+  { name: "format", required: false, values: marketingOfferedFormats(),
+    detail: "html by default" },
+  { name: "elementId", required: false, detail: "id of the element "
+    + "the effect fills" },
+  ...(it.needsPictures ? [{ name: "atlas", required: false, detail:
+    "picture atlas for the card faces; drawn plates when absent" }] : []),
+  { name: "poster", required: false, detail: "still shown while the "
+    + "effect loads or when motion is reduced" }];
+}
+
 export function marketingInspect(c: MarketingCatalogue, id: string):
   MarketingResult<{ item: Omit<MarketingItem, "text">;
-    exportFormats?: MarketingFormat[]; next: string }> {
+    exportFormats?: MarketingFormat[]; controls?: unknown[];
+    next: string }> {
   const it = c.byId.get(id);
   if (!it) return unknown(c, id);
   const base = { ok: true as const, item: marketingPublic(it) };
   return it.kind === "effect" ? { ...base,
     exportFormats: marketingOfferedFormats(),
+    controls: marketingControls(it),
     next: "marketing_export_effect with brand colours" }
     : { ...base, next: "marketing_read_entry for the full text" };
 }
