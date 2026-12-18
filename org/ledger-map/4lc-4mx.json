@@ -734,9 +734,15 @@
   {
     "id": "4oi",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner: judge reasons go back to the maker in a loop (4oi)"
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/judge-loop.test.ts",
+      "packages/marketing/tests/marketing/services/judge-flow.test.ts",
+      "packages/marketing/tests/marketing/standards.test.ts",
+      "packages/runner/tests/standards.test.ts",
+      "packages/piece-make/tests/judge-fixes.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4oj",

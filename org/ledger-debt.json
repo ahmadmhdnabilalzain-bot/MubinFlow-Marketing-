@@ -844,20 +844,5 @@
   ],
   "due": "2026-12-20",
   "added": "2026-12-18"
- },
- {
-  "id": "4oi",
-  "grade": "missing",
-  "unit": "w-judge-loop",
-  "plan": [
-   "Live flow: a sent-back piece returns to its maker with the",
-   "verdict's reasons and notes, is judged again, held at the round",
-   "limit. Makers and reviewers get the judge's standards up front."
-  ],
-  "files": [
-   "docs/briefs/w-judge-loop.md"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
  }
 ]
