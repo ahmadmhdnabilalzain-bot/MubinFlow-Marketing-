@@ -35,14 +35,17 @@ test('a signed intake needs a known sector', () => {
   assert.match(signedIntakeProblems(none).join(), /no sector/);
   assert.match(signedIntakeProblems(signedIntake({ sector: 'dentistry' }))
     .join(), /unknown sector dentistry/);
-  assert.deepEqual(signedIntakeProblems(signedIntake({ sector: 'general' })),
-    []);
+  assert.match(signedIntakeProblems(signedIntake({ sector: 'general' }))
+    .join(), /general is not a sector/);
 });
 
 test('the contract accepts the sector on a signed intake, no other', () => {
   assert.ok(c.MarketingSector.safeParse('health').success);
-  assert.ok(c.MarketingSector.safeParse('general').success);
-  assert.ok(!c.MarketingSector.safeParse('dentistry').success);
+  assert.ok(!c.MarketingSector.safeParse('general').success);
+  assert.ok(!c.MarketingSector.safeParse('Dental Clinic').success);
+  assert.ok(c.MarketingSector.safeParse('falconry-supplies').success);
+  assert.equal(c.marketingSectorIsNew('falconry-supplies'), true);
+  assert.equal(c.marketingSectorIsNew('health'), false);
 });
 
 const open = (change, opts = {}) => {
@@ -63,7 +66,7 @@ test('the order records the intake\'s sector', () => {
 
 const kind = 'concept';
 const verdict = (ids, sector) => ({ kind, subject: 'c1', version: 'v1',
-  outcome: 'pass', at: '2026-12-18T09:00:00.000Z', cd: { pass: true },
+  outcome: 'pass', at: '2026-12-31T09:00:00.000Z', cd: { pass: true },
   references: ids.map((id) => ({ id })),
   notSeen: referencesOf(kind, sector).filter((id) => !ids.includes(id)),
   ours: Object.fromEntries(['imagery', 'type', 'colour', 'layout', 'motion',
@@ -73,7 +76,8 @@ const verdict = (ids, sector) => ({ kind, subject: 'c1', version: 'v1',
 const mine = referencesFor({ kind, sector: 'health' }, raw).ids;
 const body = { shortlist: ['c1'] };
 const order = (sector, ids) => ({ sector, visualFloor: [verdict(ids, sector)],
-  floor: [{ kind: 'pictures', subject: 'c1', outcome: 'pass' }] });
+  floor: [{ kind: 'pictures', subject: 'c1', outcome: 'pass',
+    at: '2026-12-31T09:00:00.000Z' }] });
 
 test('the sign-off judges by the order\'s sector', () => {
   assert.ok(mine.length < referencesFor({ kind }, raw).ids.length);

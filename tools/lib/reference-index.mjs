@@ -1,8 +1,8 @@
 // Look references up by kind, business sector and aspect (LEDGER 4oq),
 // so an agent or a judge reads the few that fit a job instead of every
 // reference. Each entry of org/visual-evidence.json carries `sectors`:
-// ids from the sector guideline files, or `general` for a site that
-// sells across sectors. An unknown kind, sector or aspect throws; there
+// ids from the sector list, never empty, never `general`. An unknown
+// kind, sector or aspect throws; there
 // is no fallback to everything. Nothing here judges or calls a model.
 // The contract's marketing-reference-index.ts is the twin; a test holds
 // the two together.
@@ -16,9 +16,21 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const floor = read('org/reference-floor.json');
 const list = (v) => (Array.isArray(v) ? v : []);
 
-/** The sector a site that sells across every sector carries. */
-export const GENERAL = 'general';
-/** The 22 sector ids, from the sector guideline study. */
+/** There is no `general` sector (LEDGER 4pg): a label of it fails. */
+export const NOT_A_SECTOR = 'general';
+const ADDED = 'org/sector-additions.json';
+
+/** The sector ids now: the 22 of the sector guideline study and any
+ * sector the flow has added for an order (LEDGER 4pi; org/sector-
+ * additions.json). The list is open, read each time it is asked. */
+export function sectorsNow(root0 = root) {
+  const f = path.join(root0, ADDED);
+  const added = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))
+    .sectors.map((s) => s.sector) : [];
+  return [...read('org/floor-guidelines.json').sectors
+    .map((s) => s.sector), ...added];
+}
+/** The 22 study sectors alone (the added ones come from sectorsNow). */
 export const SECTORS = read('org/floor-guidelines.json').sectors
   .map((s) => s.sector);
 
@@ -40,15 +52,16 @@ const entriesOf = (raw) => list(raw?.entries ?? raw?.references);
 
 /** Why the sectors on the entries are not right: one line each for an
  * entry with no sector, a sector that is not a known id or twice. */
-export function sectorProblems(raw, known = SECTORS) {
-  const ok = new Set([...known, GENERAL]);
+export function sectorProblems(raw, known = sectorsNow()) {
+  const ok = new Set(known);
   return entriesOf(raw).flatMap((e) => {
     const s = e?.sectors;
     if (!Array.isArray(s) || s.length === 0) {
       return [`${e?.id}: no sectors`];
     }
     const out = s.filter((x) => !ok.has(x)).map((x) =>
-      `${e.id}: unknown sector ${x}`);
+      `${e.id}: ${x === NOT_A_SECTOR ? 'general is not a sector'
+        : `unknown sector ${x}`}`);
     if (new Set(s).size !== s.length) out.push(`${e.id}: a sector twice`);
     return out;
   });
@@ -58,24 +71,24 @@ export function sectorProblems(raw, known = SECTORS) {
  * the 22 sector ids or `general`. A job has exactly one. */
 export const sectorProblem = (sector) => (sector === undefined
   ? ['no sector: the client\'s business sector is not given']
-  : sector === GENERAL || SECTORS.includes(sector) ? []
-    : [`unknown sector ${sector}`]);
+  : sector === NOT_A_SECTOR ? ['general is not a sector']
+    : sectorsNow().includes(sector) ? []
+      : [`unknown sector ${sector}`]);
 
 function checkSector(sector) {
-  if (sector !== GENERAL && !SECTORS.includes(sector)) {
-    throw new Error(`unknown sector ${sector}`);
-  }
+  const bad = sectorProblem(sector);
+  if (bad.length > 0) throw new Error(bad[0].replace('no sector: ', ''));
 }
 
-/** Whether an entry serves a sector: it names it, or is general. */
+/** Whether an entry serves a sector: it names it. */
 function serves(e, sector) {
   if (!Array.isArray(e?.sectors) || e.sectors.length === 0) {
     throw new Error(`${e?.id}: no sectors`);
   }
-  return e.sectors.includes(sector) || e.sectors.includes(GENERAL);
+  return e.sectors.includes(sector);
 }
 
-/** The ids of a kind for a sector (and `general`); the whole list of
+/** The ids of a kind for one sector, only its own; the whole list of
  * the kind when the sector is not given. */
 export function idsFor(kind, sector, raw = rawEvidenceNow()) {
   const ids = idsOfKind(kind);
@@ -88,8 +101,7 @@ export function idsFor(kind, sector, raw = rawEvidenceNow()) {
 /** What a verdict says of the sector it was judged for. */
 export const sectorNote = (sector, count) => (sector === undefined
   ? 'sector unknown: judged beside every reference of the kind'
-  : `sector ${sector}: judged beside ${count} references of the sector `
-    + 'and general');
+  : `sector ${sector}: judged beside ${count} references of the sector`);
 
 /** The references for a kind, sector and aspect: `entries` (id,
  * sectors, how the aspect stands and its pictures) in the order of the

@@ -60,30 +60,27 @@ function referenceLine(r, entry) {
   return `- ${r.id} (${r.group}): ${r.url}; ${seen}.`;
 }
 
-/** The reference notes. Where the evidence names sectors for its
- * entries (`sectors`), they are grouped by sector, with the entries that
- * name none under General, so that a maker reads its job's sector and
- * General only; without that field the list is flat. */
+/** The reference notes, grouped by the sector each entry names (LEDGER
+ * 4pg): a maker reads its job's sector and no other. An entry that
+ * names none is refused, never filed under a general group. */
 function referenceNotes(ev) {
   const line = (r) => referenceLine(r, ev.find((e) => e.id === r.id));
-  const grouped = ev.some((e) => Array.isArray(e.sectors));
-  const head = ['# Reference notes', '',
-    'The references the judge scores a piece beside, by site, with what '
-    + 'is filed of each (org/visual-evidence.json). Open the reference '
-    + 'sites themselves to study them; an aspect with no picture filed '
-    + 'is studied from the live site or written as not seen. A '
-    + 'reference not seen is never described from memory.', ''];
-  if (!grouped) {
-    return block([...head, ...c.MARKETING_REFERENCES.map(line), '']) + '\n';
+  const bare = ev.filter((e) => !Array.isArray(e.sectors)
+    || e.sectors.length === 0).map((e) => e.id);
+  if (bare.length > 0) {
+    throw new Error(`reference notes: no sectors on ${bare.join(', ')}`);
   }
+  const head = ['# Reference notes', '',
+    'The references the judge scores a piece beside, by sector, with '
+    + 'what is filed of each (org/visual-evidence.json). Open the '
+    + 'reference sites themselves to study them; an aspect with no '
+    + 'picture filed is studied from the live site or written as not '
+    + 'seen. A reference not seen is never described from memory.', ''];
   const of = (r) => ev.find((e) => e.id === r.id)?.sectors ?? [];
   const names = [...new Set(c.MARKETING_REFERENCES.flatMap(of))].sort();
-  const section = (title, rows) => rows.length === 0 ? []
-    : [`## ${title}`, '', ...rows.map(line), ''];
-  return block([...head, ...section('General', c.MARKETING_REFERENCES
-    .filter((r) => of(r).length === 0)),
-  ...names.flatMap((n) => section(n, c.MARKETING_REFERENCES
-    .filter((r) => of(r).includes(n))))]) + '\n';
+  return block([...head, ...names.flatMap((n) => [`## ${n}`, '',
+    ...c.MARKETING_REFERENCES.filter((r) => of(r).includes(n)).map(line),
+    ''])]) + '\n';
 }
 
 function cdSection(kind) {
@@ -135,8 +132,8 @@ export function buildJudgeStandards(root = '.') {
     ...s.guidelines.map((x) => `- ${x.id}: ${x.sentence}`), '']).flat();
   files['guidelines.md'] = block(['# Floor guidelines', '',
     'Each guideline is met or not met, and the judge marks every one. The '
-    + 'general guidelines apply to every piece; a sector\'s own apply '
-    + 'to a business in that sector.', '', '## General', '',
+    + 'craft guidelines apply to every piece; a sector\'s own apply '
+    + 'to a business in that sector.', '', '## Craft, every piece', '',
   ...all.general.map((x) => `- ${x.id}: ${x.sentence}`), '', ...sectors])
     + '\n';
   files['SKILL.md'] = skillFile(kinds);

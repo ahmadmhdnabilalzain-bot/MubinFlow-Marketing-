@@ -12,12 +12,12 @@
   ]},
   {"file":
    "guidelines.md",
-   "hash":"454569eb0e",
+   "hash":"150c998311",
    "tags":[
-   "page","first","show","phone","screen","button","products","every"
+   "page","first","show","phone","screen","button","every","products"
   ],"sections":[
    [1,1,"Floor guidelines"],
-   [7,2,"General"],
+   [7,2,"Craft, every piece"],
    [87,2,"automotive"],
    [113,2,"beauty-salons"],
    [133,2,"construction"],
@@ -43,20 +43,20 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"0b9dbfd95f",
+   "hash":"8c42f17f65",
    "tags":[
-   "arabic","page","forms","pictures","filed","phone","templates","https"
+   "arabic","page","forms","filed","https","colour","copy","icons"
   ],"sections":[
    [1,1,"Reference notes"],
-   [8,2,"consumer"],
-   [46,2,"events"],
-   [65,2,"food-drink"],
-   [86,2,"general"],
-   [249,2,"hardware"],
-   [269,2,"health"],
-   [290,2,"law"],
-   [306,2,"property"],
-   [323,2,"software"]
+   [8,2,"consultancy"],
+   [100,2,"consumer"],
+   [138,2,"events"],
+   [157,2,"food-drink"],
+   [178,2,"hardware"],
+   [198,2,"health"],
+   [219,2,"law"],
+   [235,2,"property"],
+   [252,2,"software"]
   ]},
   {"file":
    "standards-ad.md",
