@@ -838,21 +838,6 @@
   "added": "2026-12-18"
  },
  {
-  "id": "4oq",
-  "grade": "missing",
-  "unit": "w-ref-sector",
-  "plan": [
-   "sectors on every evidence entry",
-   "referencesFor(kind, sector, aspect) and its twin"
-  ],
-  "files": [
-   "org/visual-evidence.json",
-   "tools/lib/reference-index.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
   "id": "4or",
   "grade": "missing",
   "unit": "w-motion-notes",

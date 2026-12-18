@@ -204,6 +204,7 @@ export * from "./marketing-product-switch";
 export * from "./marketing-product-ugc";
 export * from "./marketing-promises";
 export * from "./marketing-public-figures";
+export * from "./marketing-reference-index";
 export * from "./marketing-registry";
 export * from "./marketing-rhythm";
 export * from "./marketing-rights-record";
