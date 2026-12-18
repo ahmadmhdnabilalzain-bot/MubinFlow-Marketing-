@@ -123,7 +123,7 @@ function googleInTokens(r) {
 
 function googleOut(r, model) {
   const cfg = r.json?.generationConfig ?? {};
-  if (model.startsWith("nano-banana") || model.includes("image")) {
+  if (model.includes("nano-banana") || model.includes("image")) {
     const { size, images } = isInteractionsCreate(r)
       ? interactionImage(r.json) : { size: cfg.imageConfig?.imageSize
         ?? "1K", images: cfg.candidateCount ?? 1 };
