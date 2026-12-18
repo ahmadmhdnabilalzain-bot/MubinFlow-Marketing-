@@ -1,0 +1,85 @@
+rule: frame count and length per format
+  file: src/templates/walkthrough.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.render.test.ts > a six-second walkthrough in each format > 9:16 has 180 frames, 6 s and its size
+  fault removed: exit 0 (passes)
+rule: cursor reaches its target at the beat (6 frames late)
+  file: src/templates/cursor-layer.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > the cursor reaches each target at its beat time > beat at 1.2 s
+    tests/walkthrough.test.ts > the cursor reaches each target at its beat time > beat at 2.4 s
+    tests/walkthrough.test.ts > the cursor reaches each target at its beat time > beat at 5 s
+    tests/walkthrough.test.ts > the cursor reaches each target at its beat time > each move ends within one frame of its beat
+  fault removed: exit 0 (passes)
+rule: a zoom lands on its rectangle (frames the wrong centre)
+  file: src/walkthrough/geometry.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > a zoom lands on its rectangle > the camera frames the rectangle in the middle
+  fault removed: exit 0 (passes)
+rule: Arabic mirrors the slide
+  file: src/templates/screen-flow.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > Arabic mirrors the moves and the reading edge > a slide comes in from the other side
+  fault removed: exit 0 (passes)
+rule: Arabic starts the cursor at the right edge
+  file: src/walkthrough/track.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > Arabic mirrors the moves and the reading edge > the cursor starts at the right edge
+  fault removed: exit 0 (passes)
+rule: Arabic label hangs from the right edge
+  file: src/templates/callouts.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > Arabic mirrors the moves and the reading edge > the label hangs from the right edge of the ring
+  fault removed: exit 0 (passes)
+rule: Arabic is split by word, not by letter
+  file: src/templates/walkthrough.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > Arabic mirrors the moves and the reading edge > words are split by word, never by letter
+  fault removed: exit 0 (passes)
+rule: a spec without a camera part is refused
+  file: src/walkthrough/spec.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > a spec that misses a part is refused > without camera
+    tests/walkthrough.test.ts > a spec that misses a part is refused > names the sheet part that failed
+  fault removed: exit 0 (passes)
+rule: more than three baked words is refused
+  file: src/walkthrough/spec.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > a spec that breaks a rule of a part is refused > more than three words baked in
+  fault removed: exit 0 (passes)
+rule: a close-up never shows the void round the screen
+  file: src/walkthrough/geometry.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > a zoom lands on its rectangle > a close-up near an edge never shows the void round the screen
+  fault removed: exit 0 (passes)
+rule: the device takes the aspect of the capture
+  file: src/walkthrough/geometry.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > the device takes the shape of the capture > a laptop screen has the aspect of a 1280 by 800 capture
+    tests/walkthrough.test.ts > the device takes the shape of the capture > a phone screen has the aspect of a 390 by 844 capture
+  fault removed: exit 0 (passes)
+rule: centre 70% safe zone
+  file: src/walkthrough/geometry.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > a spec that breaks a rule of a part is refused > a tap outside the centre 70%
+  fault removed: exit 0 (passes)
+rule: a scrolled page moves the target
+  file: src/walkthrough/plan.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.test.ts > a drag and a scroll move the cursor and the page > the cursor lands on a target that has scrolled
+  fault removed: exit 0 (passes)
+rule: timed cues: the next click is another file
+  file: src/walkthrough/mix.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.render.test.ts > the sound cues are mixed at their times > picks a different click for the next click
+  fault removed: exit 0 (passes)
+rule: timed cues: delay in milliseconds
+  file: src/walkthrough/mix.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.render.test.ts > the sound cues are mixed at their times > delays each cue to its time in the filter
+  fault removed: exit 0 (passes)
+rule: two renders match frame for frame (a random ripple)
+  file: src/templates/cursor-layer.ts
+  with fault: exit 1 (FAILED as it must)
+    tests/walkthrough.render.test.ts > a six-second walkthrough in each format > two renders match frame for frame
+  fault removed: exit 0 (passes)

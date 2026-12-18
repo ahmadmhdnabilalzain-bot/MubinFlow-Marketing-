@@ -13,6 +13,37 @@ const piece = kineticType(brand, { text: "Make it move", duration: 3 });
 await renderPiece(piece, brand, { out: "out/clip.mp4", format: "9:16" });
 ```
 
+## Walkthroughs (LEDGER 4pb)
+
+`marketingWalkthrough(brand, spec)` turns real screens (PNG or WebP
+captures, for example from `tools/capture.mjs`) into a product
+walkthrough: the screens in a phone or laptop frame, a cursor that
+points, taps, drags and scrolls on eased paths, callouts (ring, short
+label, arrow), a virtual camera (zoom, pan, reset) and quoted words.
+Same runtime as the other templates, so a frame is a function of time.
+
+- Input: `MarketingWalkthroughInput`, sheet A of
+  `docs/standards/video-sheets.md` as a typed spec: anchors, canvas and
+  safe zone, three colours, choreography with motion verbs, camera,
+  words, audio cues. A spec that misses a part, or breaks a rule of one
+  (more than 3 baked words, a locked camera that moves, beats outside
+  the centre 70%, a tap with no click cue, a fourth colour, music),
+  is refused with the part named.
+- Formats 16:9, 9:16, 1:1; English and Arabic. In Arabic slides, the
+  cursor's entry edge, labels and arrows mirror, and words are split by
+  word, never by letter.
+- Parts: `templates/screen-flow.ts` (screens, moves, scroll, camera),
+  `cursor-layer.ts` (the arrow of `packages/cursor-library`, a touch dot
+  on a phone), `device-frame.ts` (sizes from the `mockup-studio`
+  recipes), `callouts.ts`, `walkthrough.ts`.
+- Sound: `marketingDeriveCues(spec)` lists a click on each tap and a
+  whoosh on each slide, scroll and camera move;
+  `marketingRenderWalkthrough` mixes them from our sound library
+  (`lab/w-sound-library/audio`) with ffmpeg. Foley only, no music.
+- Use: `node tools/walkthrough.mjs <spec.json> --brand <brand.json>
+  --out clip.mp4 --sounds lab/w-sound-library/audio` (`--check` only
+  checks the spec). The live run is in `lab/w-ui-motion/`.
+
 ## The look (LEDGER 4nt)
 
 Every premium template shares `templates/scene.ts`: an optional picture
@@ -52,3 +83,11 @@ stills: `lab/w-motion-email-visual/`.
 (60 at 30 fps), the length, the size in all three formats, that the
 picture changes over time, and that the first Arabic word lands on the
 right and the first English word on the left. About a minute.
+
+The walkthrough tests (`tests/walkthrough.test.ts`) run the real
+runtime against a stub page, so they read where the cursor and the
+camera are at any time: the cursor reaches each target at its beat,
+a zoom lands on its rectangle, Arabic mirrors, a spec missing a part
+is refused. `tests/walkthrough.render.test.ts` renders six-second
+clips in all three formats (180 frames, 6 s), renders one twice and
+compares every frame, and mixes the sound cues.

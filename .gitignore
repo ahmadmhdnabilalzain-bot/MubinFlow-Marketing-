@@ -96,3 +96,6 @@ lab/w-ui-floor/rivals/
 lab/w-ui-floor/ours/
 lab/owner-tests/videos/
 lab/w-hx-recapture/pairs/
+
+# w-ui-motion: walkthrough MP4s live in the private references repo
+lab/w-ui-motion/out/
