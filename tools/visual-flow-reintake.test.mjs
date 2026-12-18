@@ -88,3 +88,16 @@ test('refused for another order, a stand-in order, or no file', () => {
   const r = flow('reintake', s, '--intake', put('e-new.json', wider()));
   assert.match(r.stdout, /only an order opened on a signed intake/);
 });
+
+test('init refuses a signed intake of another client or order', () => {
+  const f = path.join(dir, 'mismatch.json');
+  const go = (signed, client, id) => flow('init', f, '--intake',
+    put('m.json', signed), '--client', client, '--order-id', id);
+  const wrong = go(signedIntake(), 'other-client', 'o-1');
+  assert.equal(wrong.status, 1);
+  assert.match(wrong.stdout, /REFUSED signed intake is for client/);
+  assert.ok(!fs.existsSync(f), 'no order written');
+  const order = go(signedIntake(), 'demo-bakery', 'o-9');
+  assert.match(order.stdout, /REFUSED signed intake is for order o-1/);
+  assert.equal(go(signedIntake(), 'demo-bakery', 'o-1').status, 0);
+});
