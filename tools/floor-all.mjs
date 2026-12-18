@@ -17,7 +17,8 @@
 // asked of every kind it covers: --brief brief.json, --lang en|ar, and
 // the piece's words from --piece piece.json (a page's from --capture).
 // Every kind with pictures and copy also needs --business and --copy,
-// so that each picture is checked to show the business (LEDGER 4og); a "no" fails.
+// so that each picture is checked to show the business (LEDGER 4og);
+// a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
 import fs from 'node:fs';
 import path from 'node:path';
