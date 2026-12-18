@@ -3,7 +3,8 @@
 The references the judge scores a piece beside, by sector, with what is filed
 of each (org/visual-evidence.json). Open the reference sites themselves to
 study them; an aspect with no picture filed is studied from the live site or
-written as not seen. A reference not seen is never described from memory.
+written as not seen. A reference not seen is never described from memory. Read
+your job's sector and, for video, the owner films.
 
 ## consultancy
 
@@ -365,4 +366,11 @@ written as not seen. A reference not seen is never described from memory.
   from a probe, not for this kind); arabic (no Arabic version of this library
   was offered); speed (not judged for this kind); phone (the phone pictures
   are part of the pages above).
+
+## Owner films: video floor for every order
+
+- gpt-astra-intro (video): private:lab/owner-tests/videos; an owner film,
+  studied through its motion note, never described from memory.
+- solace-agent-mesh (video): private:lab/owner-tests/videos; an owner film,
+  studied through its motion note, never described from memory.
 
