@@ -18,15 +18,16 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
 const HTML_BEFORE: Record<string, string> = {
   grain: "e8717a4c92d23531", mesh: "fb72ad11fc0fd971",
   noise: "fcd65f3ba3b4a4ad", orb: "2617c397265cc275",
-  blob: "91f290b2464c4a98", glass: "42bfaf06254f6e65",
+  blob: "91f290b2464c4a98", glass: "0437ffdd63516d72",
   gallery: "a8f8ac8dea1c9423", tunnel: "52d4eb64d1f73c28",
   chroma: "adf5b1738e144631", film: "496f04003f987437",
   tilt: "d41f1de18a4a88c5", beams: "f57ac890860b292a",
   marquee: "9c877d5d67a273d3", wobble: "d4cb2b86b5928944",
   carousel: "c32c4a3cae428b81",
-  // Added with the effects lift: new presets, and film rebuilt.
+  // Added with the effects lift: new presets, and film rebuilt. Glass
+  // and glow rebuilt again in w-effects-fix-3 (their pins moved).
   helix: "33747de0002905c4", sculpt: "88a79b91eadea675",
-  glow: "e729598fbae367d7", star: "dd45d785354f8266",
+  glow: "becc7ef5e325b893", star: "dd45d785354f8266",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });

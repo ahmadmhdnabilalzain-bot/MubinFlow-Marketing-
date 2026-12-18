@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.17202059999999997
+```json
+{"A": {"colour": 6, "layout": 6, "imagery": 6, "motion": 6, "originality": 5, "reason": "The glass torus shows convincing refraction and chromatic dispersion, with gold highlights on black, and it turns clearly through the stills. However, the rim is jagged and stair-stepped, the edge dispersion is noisy, and a single glass shape centred on a black background is a familiar WebGL showcase."}, "B": {"colour": 6, "layout": 5, "imagery": 4, "motion": 1, "originality": 4, "reason": "The orange flowers on pale blue make a pleasant pairing, but the vertical-slice displacement leaves smeared, torn edges, and the frame's rounded corners are cut off. All three stills are identical, so no motion shows over the two seconds."}, "verdict": "A is better: it is a real, moving 3D render with rich light, while B is a static distortion over a photo that shows no motion and has visible artefacts."}
+```
