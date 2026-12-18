@@ -955,9 +955,15 @@
   {
     "id": "4pd",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner: richest API per generation model (4pd)"
+    "grade": "enforced",
+    "evidence": [
+      "org/gen-models.json",
+      "tools/gen-models.test.mjs",
+      "packages/media-gen/tests/fal.test.ts",
+      "packages/media-gen/tests/fal-types.test.ts",
+      "packages/media-gen/tests/fal-upload.test.ts"
+    ],
+    "fix": "Proved: fal chosen by schema; every field typed; uploads listed"
   },
   {
     "id": "4pe",
@@ -1028,7 +1034,8 @@
     "evidence": [
       "tools/note-overlap.test.mjs",
       "test: 4pk a spec written from scratch passes against every note",
-      "test: 4pk a lightly edited copy of a note timeline is refused"
+      "test: 4pk a lightly edited copy of a note timeline is refused",
+      "packages/media-gen/tests/copy-guard.test.ts"
     ],
     "why": "owner: video notes guide thinking; specs never copy them"
   },

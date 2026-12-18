@@ -62,6 +62,7 @@ export const falAdapter: MediaAdapter = {
     return { ok: true, made: { bytes: made.bytes, extension: EXT(made.bytes),
       model: r.model, cost: p.cost, costBasis: "by table",
       providerRequestId: made.id,
+      ...(p.uploads.length ? { uploads: p.uploads } : {}),
       ...(made.units ? { billableUnits: made.units } : {}),
       ...(made.more ? { images: [made.bytes, ...made.more].map((b) =>
         ({ bytes: b, mime: `image/${EXT(b)}`, extension: EXT(b) })) }

@@ -16,6 +16,7 @@ export const OFF_LIST = [
   /nano[-_ ]banana[-_ ]2/i, /ideogram/i, /\bluma (ai|dream|labs)/i,
   /runway[-_ ]?(gen|ml)/i,
   /byteplus/i, /\bimagen[-_ ]?\d/i,
+  /muse[-_ ]?video[-_ ]?(1|3|4|5)\b/i, /muse[-_]pose/i,
   /midjourney/i, /\bsora[-_ ]?\d/i, /\bltx[-_ ]?\d/i, /pixverse/i,
   /cinema[-_ ]studio/i, /dola-/i, /magi-2/i,
 ];
@@ -84,6 +85,12 @@ export function listProblems(list) {
   for (const k of ['picture', 'video']) {
     for (const e of list[k] ?? []) {
       if (e.provider !== 'fal') out.push(`${e.id} is not on fal`);
+      if (e.id === 'muse_video_2_0' && e.name !== 'Muse Video 2') out.push(
+        `muse_video_2_0 must be named "Muse Video 2", not "${e.name}"`);
+      const muse = (e.names ?? []).filter((n) => /muse/i.test(n));
+      if (e.id === 'muse_video_2_0' && muse.some((n) => n !== e.id
+        && !/^meta\/muse-video-2\//.test(n))) out.push(
+        'a Muse name other than muse_video_2_0 or meta/muse-video-2/*');
       if (!(e.functions ?? []).length) out.push(`${e.id} has no function`);
       for (const f of e.functions ?? []) {
         if (!f.fn || !/^[a-z0-9-]+(\/[a-z0-9.-]+)+$/.test(f.endpoint ?? '')) {

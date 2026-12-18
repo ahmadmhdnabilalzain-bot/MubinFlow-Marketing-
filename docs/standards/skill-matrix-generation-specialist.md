@@ -246,7 +246,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   the model's clip limit, with the voice and mouth in step.
 - Proof task: plan a 40 second Arabic script into shots and generate
   one; compare the mouth to the voice.
-- Measured by: the lip-sync planner test and a viewer check.
+- Measured by: a viewer check.
 - Pass line: no shot over the model's limit; no sentence cut across
   shots; a viewer finds 0 visible drifts over 3 frames. Reference:
   broadcast sync tolerances published by standards bodies.
@@ -255,13 +255,11 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   frameworks/makers-finish-voice-sync.md, sound-method-arabic-voice.md
 - Backed by: skills/generation-specialist/playbooks/speech-to-camera.md,
   skills/generation-specialist/playbooks/talking-head-lip-sync.md,
-  packages/media-gen/src/lipsync-plan.ts,
-  packages/media-gen/tests/lipsync.test.ts,
   packages/viewer-frames/src/viewer.ts
-- Gap: the plan is built, and `lipsync-check.ts` diffs the clip's
-  transcript with the script, takes a mouth rating from the viewer and
-  holds an Arabic usage record (tests pass on recorded answers); mouth
-  sync on a real clip is not measured and the viewer needs the key.
+- Gap: lip-sync code was removed (4pa: only Muse Video 2 and Happy Wan
+  make or change film); mouth sync on a real clip is not measured
+  and the viewer needs the key. Happy Wan edit-video with an audio
+  reference is the way, when it is wanted.
 
 ### G11. Batches, variants and localisation
 

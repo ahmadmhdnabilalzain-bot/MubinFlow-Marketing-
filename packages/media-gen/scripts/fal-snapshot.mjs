@@ -50,5 +50,16 @@ for (const m of [...list.picture, ...list.video, ...(list.recorded ?? [])]) {
       params: await read(f.endpoint) };
   }
 }
-fs.writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`);
+const text = `${JSON.stringify(out, null, 1)}\n`;
+if (process.argv.includes("--check")) {
+  // Reads fal again and says whether the held snapshot still matches:
+  // the same endpoints with the same fields (the date is ignored).
+  const held = JSON.parse(fs.readFileSync(OUT, "utf8"));
+  const same = JSON.stringify(held.endpoints)
+    === JSON.stringify(out.endpoints);
+  console.log(same ? `snapshot of ${held.readAt} still matches fal`
+    : `fal has changed since ${held.readAt}: run without --check`);
+  process.exit(same ? 0 : 1);
+}
+fs.writeFileSync(OUT, text);
 console.log(`wrote ${Object.keys(out.endpoints).length} endpoints`);

@@ -4,6 +4,7 @@
  "picture": [
   {
    "id": "nano_banana_3",
+   "name": "Nano Banana 3",
    "ledger": "4pc",
    "maker": "Google",
    "names": [
@@ -59,6 +60,7 @@
  "video": [
   {
    "id": "muse_video_2_0",
+   "name": "Muse Video 2",
    "ledger": "4pa",
    "maker": "Meta",
    "names": [
@@ -97,6 +99,7 @@
   },
   {
    "id": "happy_wan",
+   "name": "Happy Wan",
    "ledger": "4pa",
    "maker": "Falcon (Alibaba)",
    "names": [
@@ -150,10 +153,6 @@
   {
    "path": "org/gen-models.json",
    "reason": "its own recorded, not allowed, entry"
-  },
-  {
-   "area": "lipsync (provider sync: adapter-sync.ts, lipsync-*.ts)",
-   "reason": "moves a mouth in footage already made; lead to confirm"
   },
   {
    "area": "matte, tracing, ffmpeg, Blender, site films",
