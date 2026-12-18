@@ -1,0 +1,7 @@
+Live run 2026-12-18: init over a copy of the real mubinflow-ae-site order
+(reintaked, intakeHistory set). Command: visual-flow.mjs init <copy> --job 
+agency-only --scenario upgrade --order-id mubinflow-ae-site --client 
+mubinflow-ae-site --intake <signed copy>
+REFUSED ORDER-EXISTS-RECORDED: <copy>/order.json already has records, pictures, 
+sent, payments or intake history; init will not overwrite it
+exit=1

@@ -4,6 +4,7 @@
 // On a client job `--brand` and `--brand-file` are only a cross-check
 // and are refused when they contradict the intake.
 import fs from 'node:fs';
+import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
@@ -47,39 +48,62 @@ function brandOf(opts, signed) {
       ?? 'logo-order-linked', status: 'waiting' } : undefined };
 }
 
-function refuse(problems) {
+/** Why a signed intake is not for this client or order; [] if it is.
+ * Shared by `init` and `reintake` so both hold the same comparison. */
+export function intakeIdentityProblems(signed, client, orderId) {
+  const bad = [];
+  if (signed?.client !== client) {
+    bad.push(`signed intake is for client ${signed?.client}, `
+      + `not ${client}`);
+  }
+  if (signed?.order !== undefined && signed.order !== orderId) {
+    bad.push(`signed intake is for order ${signed.order}, `
+      + `not ${orderId}`);
+  }
+  return bad;
+}
+
+export function refuse(problems) {
   for (const b of problems) console.log(`REFUSED ${b}`);
   process.exitCode = 1;
 }
 
-export function init(file, opts) {
+/** The order `opts` open: `{ order }`, or `{ problems }` when refused.
+ * Shared by `init` and `reintake` so both hold the same checks. */
+export function openedOrder(opts) {
   const intake = { intake: opts.intake,
     standIn: opts['stand-in-brief'] ?? opts['stand-in'],
     job: opts.job ?? 'client' };
   const bad = intakeProblems(intake);
-  if (bad.length > 0) return refuse(bad);
+  if (bad.length > 0) return { problems: bad };
   const signed = opts.intake ? read(opts.intake) : undefined;
   // The order's sector is the signed intake's, asked first and never
   // guessed (LEDGER 4ph, 4pi); our own site names it (--sector). A new
   // sector is added to the list for this order, which waits for its
   // guidelines and references before makers start.
+  // without --client / --order-id the order is the intake's own
+  const client = opts.client ?? signed?.client ?? 'fictional';
+  const orderId = opts['order-id'] ?? signed?.order ?? `${client}-site`;
+  const who = signed ? intakeIdentityProblems(signed, client, orderId)
+    : [];
+  if (who.length > 0) return { problems: who };
   const sector = signed?.sector ?? opts.sector;
   const sectorNew = signed?.sectorNew === true;
   const sbad = sectorNew ? [] : sectorProblem(sector);
-  if (sbad.length > 0) return refuse(sbad.map((b) => `order: ${b}`));
+  if (sbad.length > 0) return { problems: sbad.map((b) => `order: ${b}`) };
   if (sectorNew) {
     addSector({ sector, words: signed.sectorWords,
-      order: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site` });
+      order: orderId });
   }
   const cross = signed ? brandCrossProblems(signed.brandSource,
     optionBrand(opts)) : [];
-  if (cross.length > 0) return refuse(cross);
-  write(file, { ...brandOf(opts, signed), sector,
+  if (cross.length > 0) return { problems: cross };
+  return { order: { ...brandOf(opts, signed), sector,
     sectorWords: signed?.sectorWords ?? opts['sector-words'],
     sectorNew: sectorNew || undefined,
-    client: opts.client ?? 'fictional',
+    client,
     signed: (opts.signed ?? '').split(',').filter(Boolean),
-    orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
+    orderId,
     payments: [], job: opts.job ?? 'client',
     scenario: signed?.scenario ?? opts.scenario ?? 'new',
     ownSite: opts.job === 'agency-only',
@@ -89,6 +113,45 @@ export function init(file, opts) {
       file: opts.read, version: 1, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
     intake: intakeRecord(intake), ...intakeFields(signed),
-    records: [], sent: [] });
+    records: [], sent: [] } };
+}
+
+/** True when anything is recorded beyond init. Shared by `init`
+ * (re-opening) and `reintake` so both hold the same test. */
+export function orderBegan(order) {
+  return (order.records ?? []).length > 0 || (order.pictures ?? 0) > 0
+    || (order.sent ?? []).length > 0 || (order.payments ?? []).length > 0;
+}
+
+/** Keeps the order file at `file` beside it before it is re-opened. */
+function keepSuperseded(file) {
+  const dir = path.join(path.dirname(path.resolve(file)),
+    'superseded-orders');
+  fs.mkdirSync(dir, { recursive: true });
+  const at = new Date().toISOString().replace(/[:.]/g, '-');
+  const kept = path.join(dir, `${at}-${path.basename(file)}`);
+  fs.copyFileSync(file, kept);
+  return kept;
+}
+
+export function init(file, opts) {
+  const r = openedOrder(opts);
+  if (r.problems) return refuse(r.problems);
+  let kept;
+  if (fs.existsSync(file)) {
+    let old;
+    try { old = read(file); } catch {
+      return refuse([`REFUSED-EXISTING-UNREADABLE: ${file} exists and `
+        + 'cannot be read; it is not overwritten']);
+    }
+    if (orderBegan(old) || (old.intakeHistory ?? []).length > 0) {
+      return refuse([`ORDER-EXISTS-RECORDED: ${file} already has `
+        + 'records, pictures, sent, payments or intake history; init '
+        + 'will not overwrite it']);
+    }
+    kept = keepSuperseded(file);
+  }
+  write(file, r.order);
+  if (kept) console.log(`old order kept as superseded: ${kept}`);
   console.log(`order opened: ${file}`);
 }

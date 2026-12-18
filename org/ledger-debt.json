@@ -849,5 +849,17 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4pt",
+  "grade": "missing",
+  "unit": "w-agent-mistakes",
+  "plan": "register with a test per entry; fix am-1, am-2",
+  "files": [
+   "org/agent-mistakes.json",
+   "tools/agent-mistakes.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]
