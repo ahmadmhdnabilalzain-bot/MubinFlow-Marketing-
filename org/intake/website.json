@@ -81,10 +81,11 @@
       "records": "assets", "required": true,
       "source": "client-onboarding/library/discovery/index.md",
       "en": ["Do you already have a logo, brand colours (HEX codes),",
-            "or product and team photos, or are we creating the",
-            "visual identity from scratch?"],
-      "ar": ["هل لديك شعار أو ألوان للعلامة (برموز HEX) أو صور",
-            "للمنتجات والفريق، أم سننشئ الهوية البصرية من الصفر؟"] }
+            "written text for the pages, or product and team photos,",
+            "or are we creating the visual identity from scratch?"],
+      "ar": ["هل لديك شعار أو ألوان للعلامة (برموز HEX) أو نصوص مكتوبة",
+            "للصفحات أو صور للمنتجات والفريق، أم سننشئ الهوية البصرية",
+            "من الصفر؟"] }
     ] },
   { "id": "scope",
     "title": { "en": "Scope and practical logistics",

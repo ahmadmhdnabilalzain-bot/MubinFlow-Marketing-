@@ -9,7 +9,8 @@ import {
   MarketingSignedIntake, type MarketingIntakeService,
 } from "@payroll/contract";
 import {
-  marketingChatProblems, marketingIntakeSet, marketingSignIntake,
+  marketingChatProblems, marketingIntakeSet, marketingScopeReadBack,
+  marketingSignIntake,
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, LIST, READBACK, chatRig,
@@ -146,6 +147,15 @@ describe("the scope lock", () => {
       expect(rig.seen.at(-1)!.notice).toMatch(/read the exact list back/);
       expect(r.ok && r.state.ready).toBe(false);
     });
+  it("takes a numbered or punctuated read-back, not a paraphrase", () => {
+    const d = { list: ["1 landing page", "English and Arabic"],
+      sha256: "a".repeat(64) };
+    expect(marketingScopeReadBack("1) **1 landing page**; 2) English and "
+      + "Arabic.", d)).toBe(true);
+    expect(marketingScopeReadBack("One page, in both languages", d))
+      .toBe(false);
+    expect(marketingScopeReadBack("1 landing page only", d)).toBe(false);
+  });
   it("is confirmed only by the word the client types", async () => {
     const { rig } = await whole("website");
     for (const no of ["yes", "ok", "Confirmed, but add a blog", ""]) {

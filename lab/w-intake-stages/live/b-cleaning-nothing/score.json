@@ -1,0 +1,66 @@
+{
+  "profile": "b-cleaning-nothing",
+  "service": "website",
+  "confirmed": true,
+  "stopped": "",
+  "cost": {
+    "totalUsd": 0.448578,
+    "thisPassUsd": 0.448578,
+    "earlierPassUsd": 0,
+    "modelCalls": 18,
+    "agentCalls": 10,
+    "failedCalls": 0,
+    "maxCallUsd": 0.057368,
+    "verdicts": [
+      {
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "Trade licence number is still open. The brief says Omar sends it before the footer is built, but it gives no date.",
+          "No reference sites were named, so the taste is carried only by the Warm minimalist direction and the feel words.",
+          "Traffic source (mostly Instagram ads) is only the client's belief. It is unverified and has no benchmarks.",
+          "The client's typed confirming word on the read-back is still awaited. Confirm it before the build starts.",
+          "The brief doesn't say who writes the Arabic copy or checks it. Copy is marked as not missing."
+        ]
+      }
+    ],
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/staged-questions.md"
+    ],
+    "turnShapes": [
+      {
+        "sentences": 6,
+        "questions": 3
+      },
+      {
+        "sentences": 5,
+        "questions": 3
+      },
+      {
+        "sentences": 5,
+        "questions": 3
+      },
+      {
+        "sentences": 11,
+        "questions": 1
+      },
+      {
+        "sentences": 7,
+        "questions": 3
+      },
+      {
+        "sentences": 6,
+        "questions": 3
+      },
+      {
+        "sentences": 10,
+        "questions": 2
+      },
+      {
+        "sentences": 10,
+        "questions": 0
+      }
+    ]
+  }
+}

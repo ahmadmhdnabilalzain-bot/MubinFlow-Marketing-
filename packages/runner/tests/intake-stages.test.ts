@@ -61,7 +61,7 @@ describe("the rules", () => {
       expect(t).toMatch(/stage order/);
       expect(t).toMatch(/directionPick/);
       expect(t).toMatch(/placeholder/);
-      expect(t).toMatch(/read the exact deliverable list back/);
+      expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
       expect(stagedChatRules("conversion")).not.toMatch(
         /has a website and its address/);

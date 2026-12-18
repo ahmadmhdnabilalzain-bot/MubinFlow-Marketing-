@@ -17,7 +17,7 @@ import {
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
   marketingScopeAssets, marketingScopeBenchmarks, marketingScopeDirection,
-  marketingScopeList, marketingScopeShown,
+  marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
 
 /** What one turn of the agent says and learns. */
@@ -72,7 +72,9 @@ function floorOf(st: MarketingIntakeChatState,
     else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);
-      if (!a) problems.push("site is an address or none");
+      if (!a) problems.push(`site is a web address, or exactly the word `
+        + `none when the client has no website (you wrote "${v.slice(0,
+          60)}")`);
       else {
         if (a !== "none" && a !== st.floor["site"]?.value) site = a;
         floor["site"] = { value: a, at };
@@ -140,9 +142,11 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const problems = [...(marketingChatClean(t.say, 4000) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say), ...f.problems,
   ...b.problems, ...bs.problems, ...early, ...s.problems,
-  ...(t.ready === true && !marketingScopeShown(t.say, s.deliverables)
-    ? ["ready: set the deliverables and read the exact list back to "
-      + "the client in `say`, line by line"] : [])];
+  ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)
+    ? [`ready: set \`deliverables\` and read the exact list back to the `
+      + "client in `say`, line by line, in the same words (not shown: "
+      + `${marketingScopeMissing(t.say, s.deliverables).slice(0, 3)
+        .join(" | ").slice(0, 200)})`] : [])];
   if (problems.length > 0) return { ok: false, problems };
   const scenario = marketingChatScenario({ floor: f.floor,
     service: st.service });

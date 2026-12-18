@@ -1,0 +1,59 @@
+{
+  "profile": "a-dental-new-site",
+  "service": "website",
+  "confirmed": true,
+  "stopped": "",
+  "cost": {
+    "totalUsd": 0.705088,
+    "thisPassUsd": 0.198465,
+    "earlierPassUsd": 0.506623,
+    "modelCalls": 5,
+    "agentCalls": 4,
+    "failedCalls": 0,
+    "maxCallUsd": 0.06084,
+    "verdicts": [
+      {
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "Give the licence numbers a firm chase date. The brief only says the account manager chases them before the footer is built.",
+          "The logo upload has an empty summary and appears three times. Keep one copy and confirm the design team has opened it.",
+          "Say who writes and checks the placeholder Arabic and English copy, and by when the client reviews it.",
+          "Record which booking system the client uses and who gives access. No password is shared.",
+          "Add the year to the 1 March launch date."
+        ]
+      }
+    ],
+    "packFilesRead": [],
+    "turnShapes": [
+      {
+        "sentences": 6,
+        "questions": 3
+      },
+      {
+        "sentences": 8,
+        "questions": 3
+      },
+      {
+        "sentences": 8,
+        "questions": 3
+      },
+      {
+        "sentences": 10,
+        "questions": 3
+      },
+      {
+        "sentences": 8,
+        "questions": 3
+      },
+      {
+        "sentences": 11,
+        "questions": 3
+      },
+      {
+        "sentences": 17,
+        "questions": 0
+      }
+    ]
+  }
+}

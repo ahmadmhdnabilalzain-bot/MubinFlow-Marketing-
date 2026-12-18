@@ -101,10 +101,19 @@ Result<MarketingDeliverables | undefined> {
   return { value: { list, sha256 }, changed: true, problems: [] };
 }
 
-/** Whether what the agent says shows every line of the list. */
-export function marketingScopeShown(say: string,
-  d: MarketingDeliverables | undefined): boolean {
-  if (d === undefined) return false;
-  const flat = marketingChatClean(say, 4000).toLowerCase();
-  return d.list.every((l) => flat.includes(l.toLowerCase()));
+const squash = (s: string) => s.normalize("NFKC").toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/** The lines of the list that what the agent says does not show
+ * (compared by their words, not by punctuation or numbering). */
+export function marketingScopeMissing(say: string,
+  d: MarketingDeliverables | undefined): string[] {
+  if (d === undefined) return ["(no list set)"];
+  const flat = ` ${squash(say)} `;
+  return d.list.filter((l) => !flat.includes(` ${squash(l)} `));
 }
+
+/** Whether what the agent says shows every line of the list. */
+export const marketingScopeReadBack = (say: string,
+  d: MarketingDeliverables | undefined): boolean =>
+  marketingScopeMissing(say, d).length === 0;

@@ -1,0 +1,204 @@
+{
+  "client": "live-client",
+  "order": "o-live-1",
+  "service": "website",
+  "status": "open",
+  "scenario": "new",
+  "turns": [
+    {
+      "from": "agent",
+      "text": "Welcome, and thank you for choosing us for your website. I'll ask a few short questions, a stage at a time. First, what is your name, and what is the best number or email to reach you on? Second, do you have a website today? If so, what is the address? If not, just say none.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "Dr Layla, 050 000 0000. No website yet, just our Instagram page.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla. I've noted that you have no website yet, only Instagram, so we'll build a new one. In one plain sentence, what do you sell, and who is your ideal buyer? When someone lands on the site, what is the single most important action you want them to take (book, call, request a quote, WhatsApp you)?",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "We offer general dentistry, whitening and implants to families and expat professionals in Jumeirah and Umm Suqeim. The one action I want is for people to book a first consultation, by WhatsApp or the booking form.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla, that is clear: general dentistry, whitening and implants for families and expat professionals in Jumeirah and Umm Suqeim, with one goal, a booked first consultation by WhatsApp or the booking form. One more on the business: why do your best patients choose you over your top two competitors nearby?",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "Patients see the same dentist every visit, we're open until 9 pm, and we speak English and Arabic. The two big chains nearby can't really match that.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla. The same dentist every visit, hours until 9 pm and English and Arabic are strong reasons, and I've noted them. Now the look and feel. Are there two or three websites you love, even outside dentistry, and what do you like about each? Also, do you already have a logo, brand colours or photos of the clinic and team? If not, we'll make placeholders and mark them clearly for you.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "I love apple.com (https://www.apple.com) for being clean and calm, and aesop.com (https://www.aesop.com) because it feels warm and premium. We want a warm, trustworthy, approachable feel. We have a navy pearl logo and good photos of the clinic and team.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla. Apple and Aesop give a clean, calm, warm look, and I've noted the warm, trustworthy feel. Please upload your navy pearl logo here (a vector file or a large picture) and tell me its colour codes if you have them. Then three questions on scope: 1) Do you want one landing page, or several pages such as treatments, about the team and contact? 2) Which tools must the site connect to: WhatsApp, booking, CRM, payment or email? 3) Should the site be in English, Arabic or both? The Arabic will be Modern Standard Arabic.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "I can't upload the logo in this chat, but I'll send the file by email. I don't have the colour codes, only that it's navy. We need four pages: home, services, about the team and contact. We need WhatsApp and an online booking system, with no payments. The site should be in both English and Arabic.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla. I've noted four pages (home, services, about the team, contact), English and Arabic, WhatsApp and online booking, and no payments. The logo can come by email, and I'll check it against \"navy\" when it arrives. Now the launch details. 1) Do you already own a domain name, and do you know who holds its login (please don't send me any password)? 2) By what date do you need the site live? 3) Where should enquiries arrive (which email or WhatsApp number), and who answers them?",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "I own pearlsmile.example, and our practice manager holds the login. We need the site live by 1 March. Form enquiries should go to reception on WhatsApp and to an email inbox the practice manager reads. I'll send the email address.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla. I've noted pearlsmile.example (your practice manager holds the login, and please never send a password), going live by 1 March, and enquiries to reception on WhatsApp plus the practice manager's inbox. Please email me that address along with the logo file. Three last questions: 1) Should the footer show a trade licence number, a TRN or a DHA licence number? We only show what you give us. 2) Do you already have written text for the pages, or should we write placeholder copy, marked clearly for your review? 3) Who approves the work for you, and do you prefer WhatsApp or email?",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "Footer should show both the DHA facility licence number and the trade licence number. I'll send the numbers soon, so use placeholders for now. I haven't written any text, so please write placeholder copy for me to review. I approve the work myself, and WhatsApp is best: 050 000 0000.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla. I've noted that the footer will show the DHA facility licence and trade licence numbers, as placeholders until you send them. Here is the exact list of what we will deliver: 1. Home, services, about the team and contact pages (4 pages) 2. English and Arabic (Modern Standard Arabic) versions of every page 3. WhatsApp button and online booking connected; no payments 4. Contact form sending enquiries to reception WhatsApp and the practice manager's inbox 5. Placeholder page copy written by us, marked for your review 6. Your navy pearl logo and your clinic and team photos, used as supplied 7. Footer with DHA and trade licence number placeholders, replaced by the numbers you give us 8. Standard privacy, terms and cookies pages as starting text for your review 9. Set-up on pearlsmile.example for launch by 1 March Please also tell me by what date you will email the logo file and the enquiry address. If this list is right, type Confirmed.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "Confirmed",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Dr Layla, your Confirmed is noted. I need to settle two things on your brand before I can close the brief. 1) Please confirm that your existing brand is the navy pearl logo and that you have no HEX colour codes. We will take the exact navy from the logo file when it arrives, and I will check it with you before we use it. 2) By what date will you email the logo file, the enquiry email address and the licence numbers? Please don't send any passwords.",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    {
+      "from": "client",
+      "text": "Yes, the brand is the navy pearl logo, and I have no HEX codes. I'll email the logo, the enquiry address and the licence numbers by end of this week, so well before 1 March.",
+      "at": "2026-12-18T04:29:50.662Z"
+    }
+  ],
+  "floor": {
+    "contact": {
+      "value": "Dr Layla, 050 000 0000",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "site": {
+      "value": "none",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "offer": {
+      "value": "General dentistry, whitening and implants for families and expat professionals in Jumeirah and Umm Suqeim",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "sector": {
+      "value": "Dental clinic: general dentistry, whitening and implants",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "action": {
+      "value": "Book a first consultation by WhatsApp or the booking form",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "whyUs": {
+      "value": "Same dentist every visit; open until 9 pm; English and Arabic spoken; the two big nearby chains cannot match this",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "feel": {
+      "value": "warm, trustworthy and approachable",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "pages": {
+      "value": "Four pages: home, services, about the team, contact",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "tools": {
+      "value": "WhatsApp and an online booking system; no payments",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "language": {
+      "value": "English and Arabic (Modern Standard Arabic)",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "domain": {
+      "value": "Owns pearlsmile.example; practice manager holds the login (no password shared)",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "launch": {
+      "value": "1 March",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "enquiries": {
+      "value": "Reception on WhatsApp and an email inbox read by the practice manager; client will send the email address",
+      "at": "2026-12-18T04:29:50.662Z"
+    },
+    "licence": {
+      "value": "Footer to show DHA facility licence number and trade licence number; client will send the numbers, placeholders until then",
+      "at": "2026-12-18T04:29:50.662Z"
+    }
+  },
+  "benchmarks": [
+    {
+      "url": "https://www.apple.com/",
+      "like": "clean and calm"
+    },
+    {
+      "url": "https://www.aesop.com/",
+      "like": "warm and premium feel"
+    }
+  ],
+  "assetsMissing": {
+    "copy": true,
+    "photos": false,
+    "logo": false
+  },
+  "deliverables": {
+    "list": [
+      "Home, services, about the team and contact pages (4 pages)",
+      "English and Arabic (Modern Standard Arabic) versions of every page",
+      "WhatsApp button and online booking connected; no payments",
+      "Contact form sending enquiries to reception WhatsApp and the practice manager's inbox",
+      "Placeholder page copy written by us, marked for your review",
+      "Your navy pearl logo and your clinic and team photos, used as supplied",
+      "Footer with DHA and trade licence number placeholders, replaced by the numbers you give us",
+      "Standard privacy, terms and cookies pages as starting text for your review",
+      "Set-up on pearlsmile.example for launch by 1 March"
+    ],
+    "sha256": "ef0f913668cc56e451595bf4d854a3c5006b062abb09dc86eabb3d924061cff8"
+  },
+  "brief": {
+    "Client": "Dr Layla, 050 000 0000 (WhatsApp preferred). Approves work herself. No website; Instagram only. New site.",
+    "Business": "Dental clinic: general dentistry, whitening and implants for families and expat professionals in Jumeirah and Umm Suqeim.",
+    "Main action": "Book a first consultation by WhatsApp or booking form.",
+    "Open": "Client to email logo file, enquiry email address and licence numbers (date requested in chat); account manager checks on receipt. Deliverables read back; awaiting client's Confirmed.",
+    "Why us": "Same dentist every visit; open until 9 pm; English and Arabic spoken; two big nearby chains cannot match this.",
+    "Taste": "References: apple.com (clean, calm), aesop.com (warm, premium). Feel: warm, trustworthy, approachable.",
+    "Brand and assets": "Existing navy pearl logo, no HEX codes. Client emails the logo file; account manager checks it against 'navy' on receipt and brand source is then confirmed with client. Client holds good clinic and team photos. No page copy: we write placeholder copy marked for client review.",
+    "Scope": "Four pages: home, services, about the team, contact. English and Arabic (MSA). WhatsApp and online booking; no payments. Agency supplies standard privacy, terms and cookies pages as starting text for client review.",
+    "Technical and launch": "Domain pearlsmile.example owned; practice manager holds login (no password shared). Live by 1 March. Enquiries to reception WhatsApp and practice manager inbox. Traffic and post-launch maintainer not asked (optional).",
+    "Local details": "Footer: DHA facility licence number and trade licence number, placeholders until client sends them. No compliance claim."
+  },
+  "briefVersion": 7,
+  "uploads": [],
+  "study": null,
+  "ready": false,
+  "notice": "brandSource: existing needs the logo, colours and the client's confirmation (confirmedByClient true); none is {kind: none}; ready: set the deliverables and read the exact list back to the client in `say`, line by line",
+  "startedAt": "2026-12-18T04:29:50.662Z"
+}

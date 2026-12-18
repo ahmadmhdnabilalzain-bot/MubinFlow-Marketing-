@@ -900,7 +900,7 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"7676cf0596",
+   "hash":"06965213e6",
    "tags":[
    "client","questions","record","line","list","service","words",
    "answers"
@@ -908,7 +908,7 @@
    [1,1,"Staged questions: the owner's set for each service"],
    [10,2,"How you ask"],
    [28,2,"Guardrails"],
-   [48,2,"Local details"]
+   [50,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",
