@@ -1,0 +1,94 @@
+{
+ "mockup": "home-display",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "home-display-mockup",
+  "url": "https://horizonx.so/mockups/home-display-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.16988920000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The blue gradient screen against the warm cream backdrop is clean, and",
+   "the single yellow bar is a useful accent, but the palette is generic.",
+   "The tablet and its grey stand float apart with a detached shadow, so",
+   "the object reads as a flat, plasticky CG render with no believable",
+   "materials or contact, and a lot of the space above it is empty."
+  ],
+  "rival": [
+   "The cool glass-style UI sits well against the warm wall, wood shelf,",
+   "plant shadow and dark ceramic jar, and the device looks convincingly",
+   "grounded with real light, reflections and a speaker-mesh base. The",
+   "tight crop clips the base, the stray ring cursor and slight softness",
+   "cost some finish, and the concept stays close to familiar smart-home",
+   "hub imagery."
+  ],
+  "verdict": [
+   "B is clearly stronger: it places a believable, well-lit object in a",
+   "styled real-world scene with a considered warm-cool palette, while A",
+   "is a weak floating render whose separated stand and detached shadow",
+   "break the illusion."
+  ]
+ },
+ "at": "2026-12-18T01:31:05.281Z"
+}

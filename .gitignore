@@ -85,3 +85,6 @@ lab/w-gap-logos/pairs/*/rival-*.png
 lab/w-gap-logos/refs.sha256
 lab/w-gap-logos/packs/
 lab/w-gap-logos/pairs-packs/*/rival-*.png
+lab/*/pairs*/*/rival*.png
+lab/*/pairs*/*/rival*.webp
+lab/*/pairs*/*/rival*.jpg

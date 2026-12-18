@@ -1,0 +1,91 @@
+{
+ "mockup": "night-laptop",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "night-laptop-mockup",
+  "url": "https://horizonx.so/mockups/night-laptop-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2078142,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The blue dashboard on a warm grey ground is clean but generic, and the",
+   "one yellow bar is the only accent. The laptop's geometry is broken:",
+   "the base is a thin wedge with no keyboard, the perspective is wrong,",
+   "the shadow is detached, and the device sits low with dead space above",
+   "it."
+  ],
+  "rival": [
+   "The single violet palette with a glowing rim light hangs together and",
+   "gives a mood. However, the laptop is cropped awkwardly at the left and",
+   "bottom, the render is soft and low-resolution, and the keyboard and",
+   "materials read flat."
+  ],
+  "verdict": [
+   "B is better because its palette is coherent and the device is",
+   "believable, while A's model is broken; B is still held back by a tight",
+   "crop and a soft, low-detail finish."
+  ]
+ },
+ "at": "2026-12-18T01:30:36.802Z"
+}

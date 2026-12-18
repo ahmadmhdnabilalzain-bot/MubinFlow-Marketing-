@@ -1,0 +1,92 @@
+{
+ "mockup": "cube-box",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "cube-box-mockup",
+  "url": "https://horizonx.so/mockups/cube-box-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2090028,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The indigo gradient against warm beige is pleasant, and the single",
+   "yellow bar is a good accent. But the cube reads as flat CSS 3D: the",
+   "white side face has no shading, the shadow sits detached and offset",
+   "from the object, and a generic SaaS dashboard on a block is a familiar",
+   "idea."
+  ],
+  "rival": [
+   "The black, cream and red palette is restrained and well judged, and",
+   "the oversized 'NO 02' that bleeds off the edges gives the box real",
+   "presence. The lighting and grounded shadow are believable, but the",
+   "textures are low-resolution: the top face is smeared and the",
+   "side-panel text is blurry."
+  ],
+  "verdict": [
+   "B is the stronger mockup: it has a more disciplined palette, a bolder",
+   "typographic idea and a more believable object in its light and shadow,",
+   "while A looks like a flat web widget pasted onto a box."
+  ]
+ },
+ "at": "2026-12-18T01:31:31.866Z"
+}
