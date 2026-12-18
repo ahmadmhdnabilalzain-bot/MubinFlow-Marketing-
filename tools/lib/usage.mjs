@@ -50,7 +50,8 @@ export const lastRefusal = () => refusal;
 /** Runs `fn` with a caller: { job, step, role, root?, dir? }. */
 export const withUsage = (ctx, fn) => store.run(ctx, fn);
 
-function context() {
+/** The caller of a paid call: the environment, then withUsage. */
+export function usageContext() {
   const e = process.env;
   return { job: e.MF_USAGE_JOB, step: e.MF_USAGE_STEP,
     role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT,
@@ -239,7 +240,7 @@ export async function gatedFetch(url, init = {}) {
     : "GET");
   const r = readRequest(href, method, bodyOf(init));
   if (!r) return fetch(url, init);
-  const c = context();
+  const c = usageContext();
   const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
     provider: r.provider, model: modelOf(r), body: bodyOf(init) });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
@@ -288,7 +289,7 @@ export async function gatedHttp(r) {
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
-  const c = context();
+  const c = usageContext();
   const dir = folder(c);
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
     micros: Math.round(spec.estimateUsd * 1e6) };
