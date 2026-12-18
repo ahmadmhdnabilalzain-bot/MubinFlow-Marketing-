@@ -11,10 +11,12 @@ const PKG = 'packages/cursor-library';
 /** The cursor a row is about: the last piece of its address. */
 export const slugOf = (row) => flat(row.url).split('/').pop();
 
-/** The latest verdict of a pair's cursor (highest round), or null. */
+/** The verdict that stands for a pair's cursor: its latest win, else
+ * its latest round; null when it was never judged. */
 export function latest(verdicts, cursor) {
-  const mine = verdicts.verdicts.filter((v) => v.effect === cursor);
-  return mine.sort((a, b) => b.round - a.round)[0] ?? null;
+  const mine = verdicts.verdicts.filter((v) => v.effect === cursor)
+    .sort((a, b) => b.round - a.round);
+  return mine.find((v) => v.outcome === 'win') ?? mine[0] ?? null;
 }
 
 /** Words wrapped into lines of at most `n` characters. */
@@ -44,11 +46,11 @@ export function settle(row, { rep, verdict, files, next }) {
   }
   delete r.ours; delete r.verdict;
   const state = verdict
-    ? `Built in ${PKG}; judged against HorizonX ${rep}, round `
+    ? `Not judged (4oj) from here on. Built in ${PKG}; judged against HorizonX ${rep}, round `
       + `${verdict.round}: lost, ${score(verdict)}; falls: `
       + `${verdict.falls.map((f) => `${f.criterion} ${f.ours}<${f.floor}`)
         .join(', ') || 'none'}. Next: ${next}`
-    : `Built in ${PKG}; not yet judged against HorizonX ${rep}. `
+    : `Not judged (4oj). Built in ${PKG}; HorizonX ${rep}. `
       + `Next: ${next}`;
   r.gap = { reason: wrap(state), unit: UNIT };
   return r;

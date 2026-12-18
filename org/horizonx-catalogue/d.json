@@ -51,13 +51,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX aero-arrow, round 3: lost, ours 4.25",
+    "(originality 4) against 4 originality; falls: layout 4<5, motion 1<3,",
+    "aesthetics 4.25<6, originality 4<5. Next: centre the art and add a",
+    "little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -115,13 +115,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX aero-arrow, round 3: lost, ours 4.25",
+    "(originality 4) against 4 originality; falls: layout 4<5, motion 1<3,",
+    "aesthetics 4.25<6, originality 4<5. Next: centre the art and add a",
+    "little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -179,11 +179,14 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX butterfly, round 3: lost, ours 4.25",
+    "(originality 3) against 4 originality; falls: imagery 4<5, motion 4<5,",
+    "aesthetics 4.25<5.75, originality 3<5. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -241,13 +244,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX crosshair, round 3: lost, ours 6 (originality",
+    "5) against 4 originality; falls: aesthetics 6<6.5. Next: judging is on",
+    "hold (owner); next round: re-run the pair with the latest build and",
+    "fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -306,14 +309,13 @@
   "tier": "paid (export is members only)",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
+   "packages/cursor-library/src/cursors/guides.ts",
+   "packages/cursor-library/catalogue.json"
   ],
-  "gap": {
-   "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
-   ],
-   "unit": "cursor-library"
+  "verdict": {
+   "file": "org/cursor-verdicts.json",
+   "effect": "dot-ring",
+   "round": 3
   }
  },
  {
@@ -369,13 +371,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX figma, round 3: lost, ours 3.5 (originality 2)",
+    "against 3 originality; falls: colour 4<5, layout 3<5, imagery 4<5,",
+    "aesthetics 3.5<5.5, originality 2<4. Next: larger dart and tag, richer",
+    "colour."
    ],
    "unit": "cursor-library"
   }
@@ -433,13 +435,14 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
-  "gap": {
-   "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
-   ],
-   "unit": "cursor-library"
+  "ours": [
+   "packages/cursor-library/src/cursors/ribbons.ts",
+   "packages/cursor-library/catalogue.json"
+  ],
+  "verdict": {
+   "file": "org/cursor-verdicts.json",
+   "effect": "ghost",
+   "round": 2
   }
  },
  {
@@ -557,13 +560,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/hover-distort.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX liquid-glass, round 3: lost, ours 5.25",
+    "(originality 3) against 6 originality; falls: colour 6<7, layout 6<7,",
+    "imagery 5<7, motion 4<6, aesthetics 5.25<7.75, originality 3<7. Next:",
+    "show the bend more; the lens still reads as a plain disc."
    ],
    "unit": "cursor-library"
   }
@@ -622,14 +625,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts",
-   "packages/site-runtime/src/interact/math.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX magnetic, round 3: lost, ours 5.25",
+    "(originality 4) against 6 originality; falls: originality 4<7. Next:",
+    "judging is on hold (owner); next round: re-run the pair with the",
+    "latest build and fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -687,11 +689,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX pixel-trail, round 3: lost, ours 5.75",
+    "(originality 5) against 4 originality; falls: aesthetics 5.75<6.25.",
+    "Next: judging is on hold (owner); next round: re-run the pair with the",
+    "latest build and fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -750,13 +754,14 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/hover-distort.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX silky, round 3: lost, ours 5.75 (originality",
+    "4) against 5 originality; falls: colour 6<7, layout 5<6, imagery 6<7,",
+    "motion 6<7, aesthetics 5.75<7.75, originality 4<6. Next: softer bloom",
+    "and a rounder head; the judge found the gold flat and the path",
+    "mechanical."
    ],
    "unit": "cursor-library"
   }
@@ -814,11 +819,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX stardust, round 3: lost, ours 5.75",
+    "(originality 4) against 4 originality; falls: aesthetics 5.75<6.25,",
+    "originality 4<5. Next: judging is on hold (owner); next round: re-run",
+    "the pair with the latest build and fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -875,11 +882,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX variable-type, round 3: lost, ours 3.5",
+    "(originality 4) against 4 originality; falls: colour 4<5, layout 2<6,",
+    "imagery 4<5, aesthetics 3.5<6, originality 4<5. Next: fit the headline",
+    "in the stage; the weight wave needs a variable font."
    ],
    "unit": "cursor-library"
   }
@@ -936,11 +945,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML,",
-    "Svelte or React; ours is one ring cursor."
+    "Not judged (4oj) from here on. Built in packages/cursor-library;",
+    "judged against HorizonX aero-arrow, round 3: lost, ours 4.25",
+    "(originality 4) against 4 originality; falls: layout 4<5, motion 1<3,",
+    "aesthetics 4.25<6, originality 4<5. Next: centre the art and add a",
+    "little idle motion."
    ],
    "unit": "cursor-library"
   }

@@ -110,13 +110,16 @@ test('settle: a loss stays a gap with the scores and the next change',
 test('settle: no verdict yet says so', () => {
   const r = settle({ url: 'u', family: 'cursor' }, { rep: 'x',
     verdict: null, files: [], next: 'judge it' });
-  assert.match(r.gap.reason.join(' '), /not yet judged/);
+  assert.match(r.gap.reason.join(' '), /Not judged/);
 });
 
-test('latest takes the highest round of the cursor', () => {
-  const v = { verdicts: [{ effect: 'a', round: 1 }, { effect: 'a',
-    round: 3 }, { effect: 'b', round: 9 }] };
+test('latest takes the latest win, else the highest round', () => {
+  const v = { verdicts: [{ effect: 'a', round: 1, outcome: 'lose' },
+    { effect: 'a', round: 3, outcome: 'lose' }, { effect: 'b', round: 9 },
+    { effect: 'c', round: 2, outcome: 'win' }, { effect: 'c', round: 4,
+      outcome: 'lose' }] };
   assert.equal(latest(v, 'a').round, 3);
+  assert.equal(latest(v, 'c').round, 2);
   assert.equal(latest(v, 'z'), null);
 });
 

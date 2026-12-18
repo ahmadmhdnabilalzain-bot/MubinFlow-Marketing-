@@ -38,7 +38,7 @@ export function main(argv) {
       if (!rep) return row;
       const v = latest(verdicts, rep);
       return settle(row, { rep, verdict: v, files: filesOf(slug),
-        next: next[rep] ?? next['*'] });
+        next: (next[rep] ?? next['*']).join('') });
     });
     const text = `${JSON.stringify(out, null, 1)}\n`;
     if (text !== fs.readFileSync(J(rel), 'utf8')) {

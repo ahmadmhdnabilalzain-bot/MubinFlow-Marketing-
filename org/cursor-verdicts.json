@@ -190,6 +190,92 @@
    "at": "2026-12-18T01:24:23.242Z"
   },
   {
+   "effect": "aero-arrow",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "aero-arrow",
+    "url": "https://horizonx.so/cursors/aero-arrow"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2194388,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "motion",
+     "ours": 1,
+     "floor": 3
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The same cursor-and-sun idea, larger, with crisp hard drop shadows and",
+     "a two-tone sun. The mark sits awkwardly low and right with empty space",
+     "everywhere else, and all three stills are identical, so I could see no",
+     "motion."
+    ],
+    "rival": [
+     "A cream cursor with an orange half-sun, centred on a dotted dark grid.",
+     "The palette is warm and pleasant but the mark is small and the editor",
+     "toolbar crowds the frame. The only motion is a slight shift and scale",
+     "in the third still, which reads as a faint bob."
+    ],
+    "verdict": [
+     "A is slightly better: the two use nearly the same palette and idea,",
+     "but only A shows any motion and its centred composition is more",
+     "balanced."
+    ]
+   },
+   "at": "2026-12-18T01:32:24.852Z"
+  },
+  {
    "effect": "ascii-field",
    "round": 1,
    "rival": {
@@ -388,6 +474,242 @@
    "at": "2026-12-18T01:28:09.944Z"
   },
   {
+   "effect": "ascii-field",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "ascii-field",
+    "url": "https://horizonx.so/cursors/ascii-field"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2257588,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean monospace ASCII render of a two-lobed form with a restrained",
+     "grey palette and an orange hot core that has real tonal depth. The",
+     "composition sits low and right with dead space above, and the motion",
+     "is mostly a fade and shrink rather than a transformation."
+    ],
+    "rival": [
+     "A wider glyph set builds a convincing dense-to-sparse sphere with an",
+     "orange hotspot, and the motion shows a diffuse cloud condensing into a",
+     "ball. The first still reads as muddy, the tool bar and coordinate tag",
+     "crowd the frame, and an ASCII sphere is a familiar trope."
+    ],
+    "verdict": [
+     "A is slightly better: its form is more distinctive and its frame is",
+     "cleaner, though B has the more purposeful motion."
+    ]
+   },
+   "at": "2026-12-18T01:39:11.807Z"
+  },
+  {
+   "effect": "butterfly",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "butterfly",
+    "url": "https://horizonx.so/cursors/butterfly"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2157188,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A flat violet paper plane on a dark dot grid: the palette is tidy but",
+     "the plane is a simple two-tone shape. The stills show it drifting and",
+     "turning, but it is tiny in a big, empty frame."
+    ],
+    "rival": [
+     "A white paper plane with a lilac fold and a dark outline reads more",
+     "like folded paper and turns convincingly in 3D. It is still very",
+     "small, and the tool bar at the bottom pulls attention from it."
+    ],
+    "verdict": [
+     "B is slightly better: its plane looks more like real folded paper and",
+     "banks more convincingly. Both are thin ideas on a common dot-grid",
+     "background."
+    ]
+   },
+   "at": "2026-12-18T01:42:33.205Z"
+  },
+  {
+   "effect": "click-burst",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "click-burst",
+    "url": "https://horizonx.so/cursors/click-burst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2169388,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A dark dot grid sits empty until a click shows a reticle with",
+     "red-orange ticks and a coordinate label. The accent colour reads",
+     "clearly and the ring is crisp, but the first two stills are an empty",
+     "field with no prompt, and the effect is a familiar crosshair-on-grid",
+     "idea."
+    ],
+    "rival": [
+     "B has the same dot-grid-and-reticle idea and a useful 'click anywhere'",
+     "prompt, but the toolbar from the host page crowds the frame. The",
+     "reticle and its zero-padded coordinates are faint and low-contrast, so",
+     "they barely read."
+    ],
+    "verdict": [
+     "A is slightly better: its reticle and accent colour read crisply on",
+     "the grid, while B's faint reticle and the toolbar overlay weaken it,",
+     "though neither goes far beyond a common cursor effect."
+    ]
+   },
+   "at": "2026-12-18T01:35:30.760Z"
+  },
+  {
    "effect": "cloth",
    "round": 1,
    "rival": {
@@ -543,6 +865,73 @@
     ]
    },
    "at": "2026-12-18T01:26:47.375Z"
+  },
+  {
+   "effect": "cloth",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "cloth",
+    "url": "https://horizonx.so/cursors/cloth"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2226788,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A restrained near-black field with faintly warm and cool grid lines,",
+     "full-bleed and uncluttered. Soft ripples travel across the mesh and",
+     "change from still to still, so it reads as a living surface, but the",
+     "lines are thin with slight aliasing and the idea is a familiar",
+     "displaced grid."
+    ],
+    "rival": [
+     "The bulge lens over the grid is crisply rendered, but the palette is",
+     "flat grey-on-charcoal, the frame bows at the edges, and an editor",
+     "toolbar sits over the composition. The lens moves position, then the",
+     "third still collapses to a small pinched kink: the motion is legible",
+     "but thin, and a cursor-lens on a grid is a stock effect."
+    ],
+    "verdict": [
+     "A is the stronger piece: its travelling ripples cover the whole field",
+     "and make it feel alive. B is a common cursor-lens with weaker colour",
+     "and a toolbar covering the frame."
+    ]
+   },
+   "at": "2026-12-18T01:38:04.478Z"
   },
   {
    "effect": "crosshair",
@@ -727,6 +1116,175 @@
    "at": "2026-12-18T01:27:27.161Z"
   },
   {
+   "effect": "crosshair",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "crosshair",
+    "url": "https://horizonx.so/cursors/crosshair"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2200668,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The same crosshair idea, but the ticks fade out with distance, the dot",
+     "has a red ring and the label sits in a tinted chip. A pulse ring grows",
+     "outward after the cursor stops, which gives the motion a purpose. The",
+     "ticks are a little soft and dim."
+    ],
+    "rival": [
+     "A clean, restrained crosshair: graphite ground, white ruler ticks and",
+     "one orange dot, with crisp ticks and a neat mono readout. The cursor",
+     "only moves to a new spot and then holds, with no secondary motion. The",
+     "toolbar crowds the bottom of the frame."
+    ],
+    "verdict": [
+     "B edges ahead: its fading ticks and expanding pulse ring make the",
+     "cursor feel responsive, while A only moves the cursor and holds. Both",
+     "stay close to a common cursor-HUD idea."
+    ]
+   },
+   "at": "2026-12-18T01:40:15.191Z"
+  },
+  {
+   "effect": "dot-grid-warp",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "dot-grid-warp",
+    "url": "https://horizonx.so/cursors/dot-grid-warp"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2175108,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The orange dots on near-black clash slightly with the thin red-orange",
+     "ring, and the dots ring the disc unevenly with an empty middle, so the",
+     "composition looks unfinished. The level line has no ticks or pivot,",
+     "and the motion is a small tilt correction with little secondary life."
+    ],
+    "rival": [
+     "A restrained monochrome palette with a single orange pivot dot reads",
+     "like a precise instrument, and the tick-marked level line, the",
+     "monospace degree readout and the dot field fading with depth are",
+     "crisply rendered. The line settles from −12.7° to level as the disc",
+     "drifts, which feels purposeful but is a familiar dot-grid widget",
+     "wrapped in a UI shell."
+    ],
+    "verdict": [
+     "A is better: its tick-marked line, its pivot point and the dot field",
+     "that fades with depth make the disc read as a crafted instrument with",
+     "clear motion, where B is sparser, cruder and less legible."
+    ]
+   },
+   "at": "2026-12-18T01:39:54.340Z"
+  },
+  {
    "effect": "dot-ring",
    "round": 1,
    "rival": {
@@ -866,6 +1424,430 @@
     ]
    },
    "at": "2026-12-18T01:27:46.636Z"
+  },
+  {
+   "effect": "dot-ring",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "dot-ring",
+    "url": "https://horizonx.so/cursors/dot-ring"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2160804,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The blue-black ground, finer dot grid and warm amber glow on the focus",
+     "dot work well together and feel more polished. The rounded button and",
+     "soft halo look cleaner. Still, the motion is a simple slide of the",
+     "bracket reticle with a slight glow change, and the custom bracket",
+     "cursor is a common pattern."
+    ],
+    "rival": [
+     "The grey-on-charcoal palette is neat, and the small orange dot gives",
+     "one sharp accent. But the first still shows the cursor bracket",
+     "overlapping the 'OK' button with a stray size readout ('43 × 30'), so",
+     "the piece reads as a dev-tool demo, not a finished effect. The motion",
+     "is just the bracket moving off to empty space and shrinking a little."
+    ],
+    "verdict": [
+     "B is better: it uses the same bracket-cursor idea with a richer",
+     "palette, a glowing focus point and a cleaner finish, while A shows",
+     "overlap and debug-style labels that make it look unfinished."
+    ]
+   },
+   "at": "2026-12-18T01:40:35.299Z"
+  },
+  {
+   "effect": "dot-trail",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "dot-trail",
+    "url": "https://horizonx.so/cursors/dot-trail"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2169622,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A warmer palette: gold ticks and a glowing head on a dark blue-grey",
+     "dot grid, which gives more atmosphere and depth. The dots grow larger",
+     "toward the head, but the ticks have no labels, so the piece says less,",
+     "and the trail fades in much the same way as A's."
+    ],
+    "rival": [
+     "A clean neutral palette with one orange accent. The dotted path, the",
+     "tick labels (100, 200…) and the px readout make it a precise",
+     "measurement tool, and the tail fades out cleanly over time. Even so,",
+     "it is sparse, and the mixed grey-on-black text looks a little dim."
+    ],
+    "verdict": [
+     "The two are almost even. A edges ahead for its clearer, more original",
+     "measuring idea with labelled distances, while B wins on warmth and",
+     "glow but is more generic."
+    ]
+   },
+   "at": "2026-12-18T01:34:49.381Z"
+  },
+  {
+   "effect": "eyes",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "eyes",
+    "url": "https://horizonx.so/cursors/eyes"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2164222,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 4,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B shows the same peeking-character idea, but the button is a flat pill",
+     "labelled 'Hi' set off-centre on a bare dotted field with no framing.",
+     "The character is a plain white blob, and the stills show only a small",
+     "drift with no change in expression."
+    ],
+    "rival": [
+     "The orange pill and cream peeking character sit well on a soft dark",
+     "gradient card, and the caption adds context. The character ducks",
+     "behind the button as it moves, which is charming but small. The button",
+     "has a clean outlined finish."
+    ],
+    "verdict": [
+     "A is better: it frames the same peeking-character idea in a finished",
+     "card with a caption, and its character visibly reacts as it hides,",
+     "where B is a bare, flatter version with almost no expressive motion."
+    ]
+   },
+   "at": "2026-12-18T01:42:53.525Z"
+  },
+  {
+   "effect": "figma",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "figma",
+    "url": "https://horizonx.so/cursors/figma"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2167788,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 2,
+   "rivalOriginality": 3,
+   "oursOverall": 3.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "layout",
+     "ours": 3,
+     "floor": 5
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.5,
+     "floor": 5.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 2,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A dotted dark grid with one periwinkle cursor and a",
+     "name-and-coordinates tag. The colour is cohesive but thin. The frame",
+     "is almost empty, and the motion is only a small cursor move with a",
+     "slight lag in the label tether."
+    ],
+    "rival": [
+     "The same multiplayer-cursor idea with a warmer accent: an orange",
+     "arrow, a monospace tag and a crisp pill toolbar with good contrast.",
+     "The toolbar anchors the composition and the finish is cleaner, but the",
+     "motion is the same plain cursor shift."
+    ],
+    "verdict": [
+     "B is somewhat better: it is the same basic cursor-presence effect, but",
+     "its accent colour, cleaner type and toolbar give it a more finished,",
+     "balanced composition, and neither shows rich motion or real",
+     "originality."
+    ]
+   },
+   "at": "2026-12-18T01:40:54.401Z"
+  },
+  {
+   "effect": "flashlight",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "flashlight",
+    "url": "https://horizonx.so/cursors/flashlight"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2220222,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The particles in the beam add texture, but the navy-black and dim",
+     "beige light feel muddy and the unlit text is almost unreadable. The",
+     "left-aligned headline breaks with 'dark.' orphaned on its own line,",
+     "and the bottom half of the frame is empty, so the piece feels",
+     "unfinished."
+    ],
+    "rival": [
+     "A warm gold spotlight on pure black with a gradient-lit headline gives",
+     "a clean, premium palette, and the centred stack of eyebrow, headline,",
+     "subline and three icons is well balanced. The torch-reveal with a dot",
+     "grid is a familiar pattern, though, and across the stills the light",
+     "only drifts sideways."
+    ],
+    "verdict": [
+     "A is the better piece: its composition is balanced and the type and",
+     "palette are finished, while B's particles don't make up for its weak",
+     "layout, low contrast and empty space."
+    ]
+   },
+   "at": "2026-12-18T01:36:14.606Z"
   },
   {
    "effect": "fluid-smoke",
@@ -1060,6 +2042,102 @@
    "at": "2026-12-18T01:27:07.297Z"
   },
   {
+   "effect": "fluid-smoke",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "fluid-smoke",
+    "url": "https://horizonx.so/cursors/fluid-smoke"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2162588,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 4,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A muted grey smoke trail with one warm cream highlight on a dot grid.",
+     "It hangs off to the right and drops off the bottom of the frame, fades",
+     "almost to nothing by the third still, and its soft blur reads as",
+     "low-resolution rather than atmospheric."
+    ],
+    "rival": [
+     "A centred mass of flowing fibres with fine striated detail, soft",
+     "volumetric falloff and clean edges. It changes shape across the stills",
+     "while staying centred in the frame, though the greyscale palette is",
+     "restrained to the point of plain."
+    ],
+    "verdict": [
+     "B is better: its render has finer detail, and its motion and",
+     "composition stay held together across the stills, while A drifts",
+     "off-frame and dissolves into murky blur."
+    ]
+   },
+   "at": "2026-12-18T01:38:25.820Z"
+  },
+  {
    "effect": "ghost",
    "round": 1,
    "rival": {
@@ -1212,6 +2290,648 @@
    "at": "2026-12-18T01:25:47.882Z"
   },
   {
+   "effect": "ghost",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "ghost",
+    "url": "https://horizonx.so/cursors/ghost"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2169422,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.25
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B uses a denser gold trail of ghost cursors with a glow and a halo on",
+     "the live cursor, so its path reads clearly (the V-shaped turn) and it",
+     "settles into a lit cursor; richer and more purposeful, though the",
+     "stacked copies look slightly crowded and jagged at speed."
+    ],
+    "rival": [
+     "A restrained cursor trail of fading ghost arrows on a dark dotted",
+     "grid, with a faint line and a warm-to-grey fade; clean and smooth, but",
+     "the trail is thin, low in contrast and quick to vanish, so it reads as",
+     "a common effect."
+    ],
+    "verdict": [
+     "B is the better piece: its gold glow and denser trail make the motion",
+     "legible and give it a finish, while A's sparse fading trail is tidy",
+     "but too faint and generic to register."
+    ]
+   },
+   "at": "2026-12-18T01:33:44.050Z"
+  },
+  {
+   "effect": "ink-fluid",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "ink-fluid",
+    "url": "https://horizonx.so/cursors/ink-fluid"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2171302,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 4,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B is a heavily blurred grey-lavender wisp that reads as low",
+     "resolution, with soft blobs and almost no fine structure. Over time it",
+     "bloats into vague overlapping lobes rather than evolving with purpose,",
+     "and the grey on near-black is muddy."
+    ],
+    "rival": [
+     "A crisp periwinkle smoke with real turbulent detail, curled edges and",
+     "lighter cores reads as a convincing fluid sim. It stays one hue on a",
+     "dark dotted grid, so the palette is safe, and the plume sits slightly",
+     "off centre with a UI bar crowding the bottom."
+    ],
+    "verdict": [
+     "A is clearly better: its fluid simulation has visible turbulent",
+     "detail, a cleaner colour and coherent swirling motion, while B looks",
+     "like a blurred, low-detail version of the same idea."
+    ]
+   },
+   "at": "2026-12-18T01:38:46.850Z"
+  },
+  {
+   "effect": "liquid-glass",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "liquid-glass",
+    "url": "https://horizonx.so/cursors/liquid-glass"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.21787879999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, balanced grid of flat pastel cards on a dark dotted ground,",
+     "but the glass lens does almost nothing optically: the green under it",
+     "is barely tinted, and in the first frame the 'Reports' label is",
+     "clipped under the lens edge. Two of the three stills are identical, so",
+     "the motion reads as one small drift and then a stop."
+    ],
+    "rival": [
+     "A restrained dark grid with a strong 'Glass' headline and a single",
+     "amber accent. The lens actually refracts: it bends the text, shows",
+     "chromatic fringing at the rim and warps the Amber pill as it passes",
+     "over. The distortion is a little noisy, with smeared letters and",
+     "colour speckles, but it moves across varied content with purpose."
+    ],
+    "verdict": [
+     "B is better: its lens visibly refracts and colour-splits the type and",
+     "the pill it crosses, so the glass effect itself is the point, while A",
+     "is a near-static frosted disc over flat cards that shows little",
+     "refraction and little motion."
+    ]
+   },
+   "at": "2026-12-18T01:41:34.351Z"
+  },
+  {
+   "effect": "liquid-glass-trail",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "liquid-glass-trail",
+    "url": "https://horizonx.so/cursors/liquid-glass-trail"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2169222,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 7,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, balanced bento grid of pleasant pastel tiles, and the glass",
+     "orb has a clean rim and shadow. The effect is a small cursor-following",
+     "lens whose trail settles into a nearly static bubble with a blurry",
+     "inner blob, so it adds little."
+    ],
+    "rival": [
+     "A rich violet, ember and teal glow behind a bold white wordmark sits",
+     "well on the grid. But the glass refraction breaks the text into",
+     "jagged, chromatic, glitchy fragments, and in every still the lens edge",
+     "reads as noise rather than as clean glass."
+    ],
+    "verdict": [
+     "A is the stronger piece: it is more ambitious and the full-page",
+     "refraction makes for a more memorable effect, even though its",
+     "rendering is rougher than B's polished but generic cursor bubble."
+    ]
+   },
+   "at": "2026-12-18T01:41:54.773Z"
+  },
+  {
+   "effect": "magnet-lines",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "magnet-lines",
+    "url": "https://horizonx.so/cursors/magnet-lines"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2235988,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Its navy ground, violet field lines and a warm yellow-to-grey falloff",
+     "around the focal point make a clear, graded palette, and the field",
+     "fills the frame evenly. The motion is only a cursor-follow",
+     "reorientation that barely changes between the later stills, and a line",
+     "field that points at the cursor is a common effect."
+    ],
+    "rival": [
+     "Its charcoal and white field with a few orange accent strokes is",
+     "restrained but flat. The focal cluster has gaps and a hard horizontal",
+     "streak through the cursor row, and the toolbar overlay crowds the",
+     "bottom of the frame. The motion shows more rotation between stills but",
+     "reads as scattered rather than purposeful."
+    ],
+    "verdict": [
+     "A is slightly better: both use the same cursor-attracted line field,",
+     "but A's graded colour falloff and cleaner focal halo give it more",
+     "depth and finish than B's sparse, streaky centre."
+    ]
+   },
+   "at": "2026-12-18T01:39:34.762Z"
+  },
+  {
+   "effect": "magnetic",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "magnetic",
+    "url": "https://horizonx.so/cursors/magnetic"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.21796279999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The warm yellow, coral and periwinkle buttons stand out clearly on the",
+     "dotted dark grid, but the three buttons are placed loosely, as if",
+     "scattered, and nothing balances them. The only motion is one button",
+     "shifting a few pixels while its 0.78 readout drops to 0.64; the last",
+     "two stills are the same, so little seems to happen."
+    ],
+    "rival": [
+     "The monochrome palette with a single orange point and the mono type",
+     "read as a coherent tool, and a string linking the nodes with a tension",
+     "readout is a fresh idea. In motion, though, the nodes overlap, the",
+     "'Contact' label gets cut off to 'Conta', and the readout box covers",
+     "the node. This looks broken rather than finished, and the bottom",
+     "toolbar takes attention away from the effect."
+    ],
+    "verdict": [
+     "A is slightly better because it stays clean and readable, while B has",
+     "the more original string-physics idea but its overlapping, clipped",
+     "nodes and cluttered toolbar spoil the result."
+    ]
+   },
+   "at": "2026-12-18T01:41:14.423Z"
+  },
+  {
+   "effect": "particle-web",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "particle-web",
+    "url": "https://horizonx.so/cursors/particle-web"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2223268,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean navy-and-white node graph with one gold accent that shows",
+     "where to look. The highlighted node pulls its links and the clusters",
+     "re-form visibly across the stills, so the motion has a purpose, though",
+     "the piece is still a familiar force-directed graph."
+    ],
+    "rival": [
+     "A low-contrast plexus with faint blue-grey lines and no focal accent.",
+     "The toolbar overlay eats the bottom of the frame. The motion is a",
+     "gentle drift plus one cluster gathering, which is the stock plexus",
+     "look."
+    ],
+    "verdict": [
+     "A is better because its single gold accent and its visible, directed",
+     "reflow give it a focal point and a purpose that B's even, low-contrast",
+     "plexus lacks."
+    ]
+   },
+   "at": "2026-12-18T01:36:37.649Z"
+  },
+  {
+   "effect": "pixel-trail",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "pixel-trail",
+    "url": "https://horizonx.so/cursors/pixel-trail"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2218588,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.25
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The trail runs from olive through mint to a white head on a dark",
+     "dotted grid. It is a well-judged ramp that makes direction and age",
+     "easy to read. The rest is a thin pixel snake with a small cursor grid,",
+     "crisp but flat, off-centre in a lot of empty space, and the motion is",
+     "a simple fading trail."
+    ],
+    "rival": [
+     "B is the same pixel-trail idea in one orange hue fading to dark, with",
+     "a pale head. It is warm but carries less information than A's ramp.",
+     "The cells are chunkier and doubled unevenly at the peaks, and the",
+     "toolbar overlay clutters the frame. The motion is a fade like A's,",
+     "with nothing more to it."
+    ],
+    "verdict": [
+     "A is slightly better: both are the same common pixel-snake trail with",
+     "similar motion, but A's multi-hue gradient and cleaner, cluttered-free",
+     "frame read more refined than B's single-hue orange and uneven cells."
+    ]
+   },
+   "at": "2026-12-18T01:34:28.828Z"
+  },
+  {
    "effect": "rope",
    "round": 1,
    "rival": {
@@ -1347,6 +3067,70 @@
     ]
    },
    "at": "2026-12-18T01:26:27.211Z"
+  },
+  {
+   "effect": "rope",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "rope",
+    "url": "https://horizonx.so/cursors/rope"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.21634219999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A warm gold glowing strand and a lit bead on a cool dark grid make a",
+     "tidy pairing with a soft bloom and more finish. The pendulum motion",
+     "reads smoothly, but the subject is still small and off-centre, and it",
+     "is a familiar rope-physics demo."
+    ],
+    "rival": [
+     "Plain white rope and grey bead on a dot grid: a clean, neutral render",
+     "with no shading. It shows clear physics in the swing, but the editor",
+     "toolbar is in shot and the piece is small and off-centre."
+    ],
+    "verdict": [
+     "B is better because its gold-on-dark glow gives the same rope physics",
+     "more atmosphere, finish and presence, while A looks like an unstyled",
+     "default."
+    ]
+   },
+   "at": "2026-12-18T01:36:57.670Z"
   },
   {
    "effect": "shockwave",
@@ -1544,6 +3328,97 @@
    "at": "2026-12-18T01:28:31.415Z"
   },
   {
+   "effect": "shockwave",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "shockwave",
+    "url": "https://horizonx.so/cursors/shockwave"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2168022,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 7,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B uses periwinkle and violet concentric rings around a dot, cleanly",
+     "drawn but flat, with thin glow and little depth. Its motion is a",
+     "simple ring pulse, close to a familiar orbit or radar effect, and it",
+     "sits off-centre without a reason."
+    ],
+    "rival": [
+     "A restrained steel-blue palette on near-black, with soft glow and good",
+     "depth. It has an organic swirl that settles into a glowing ring; this",
+     "reads as fluid and alive, though the middle state goes almost empty",
+     "and the ring sits off-centre."
+    ],
+    "verdict": [
+     "A is the stronger piece: its render has more depth and glow, and its",
+     "motion goes from a chaotic swirl to a resolved ring, while B is a tidy",
+     "but common concentric-ring pulse."
+    ]
+   },
+   "at": "2026-12-18T01:35:53.076Z"
+  },
+  {
    "effect": "silky",
    "round": 1,
    "rival": {
@@ -1738,6 +3613,277 @@
    "at": "2026-12-18T01:25:06.447Z"
   },
   {
+   "effect": "silky",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "silky",
+    "url": "https://horizonx.so/cursors/silky"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2166108,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean warm-gold stroke with a soft tail fade on a dotted dark",
+     "ground, but the glow is thin and the zigzag path looks mechanical: the",
+     "sharp peak reads as a sine or line path, not a designed gesture."
+    ],
+    "rival": [
+     "The gradient runs from amber to a white-hot head with a softer halo,",
+     "which gives more depth and finish, and the flowing, eased curve reads",
+     "as a purposeful light trail. It is still a familiar comet-trail",
+     "effect, and the tool bar crowds the bottom of the frame."
+    ],
+    "verdict": [
+     "B is the better of the two: its gradient from warm to white, its",
+     "richer glow and its smoother organic path make it feel finished, while",
+     "A's angular zigzag and thin glow look like a basic demo."
+    ]
+   },
+   "at": "2026-12-18T01:33:03.395Z"
+  },
+  {
+   "effect": "spring-chain",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "spring-chain",
+    "url": "https://horizonx.so/cursors/spring-chain"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18538520000000003,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lavender beads on a navy dot grid make a calm, coherent palette.",
+     "The chain is small and off-centre, and in one still it runs off the",
+     "right edge, leaving most of the frame empty. The motion reads clearly",
+     "as a swinging rope, though the spheres are flat gradient discs on a",
+     "hairline link."
+    ],
+    "rival": [
+     "The chrome spheres are shaded and feel more three-dimensional, but the",
+     "grey-on-grey palette is dull. The UI toolbar intrudes into the frame.",
+     "In the later stills the chain collapses into a tiny clump at the",
+     "centre, so the motion is hard to read and the object nearly",
+     "disappears."
+    ],
+    "verdict": [
+     "A is marginally better: its swinging-rope motion and palette read more",
+     "clearly. B has the stronger 3D render, but its object shrinks into an",
+     "unreadable clump. Both are common chain-physics demos with weak use of",
+     "the frame."
+    ]
+   },
+   "at": "2026-12-18T01:37:21.025Z"
+  },
+  {
+   "effect": "squish",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "squish",
+    "url": "https://horizonx.so/cursors/squish"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2169988,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 3.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.75,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A drop that flips into a sphere with a sky-blue over sand split; the",
+     "palette idea is pleasant, but the render is flat, with a hard",
+     "horizontal band, a jagged dark sliver at the tip in the first frame",
+     "and no real depth or lighting."
+    ],
+    "rival": [
+     "A small chrome droplet morphing into a sphere on a dot grid; the",
+     "metallic finish is clean with believable highlights, but the object is",
+     "tiny in a vast empty frame and the restrained greyscale palette reads",
+     "as a common liquid-metal demo."
+    ],
+    "verdict": [
+     "A is better: its chrome render has convincing light and a cleaner",
+     "morph, while B's flat banded shading and broken edge undercut a nicer",
+     "colour idea, though both leave the object far too small in an empty",
+     "frame."
+    ]
+   },
+   "at": "2026-12-18T01:37:42.285Z"
+  },
+  {
    "effect": "stardust",
    "round": 1,
    "rival": {
@@ -1907,6 +4053,83 @@
    "at": "2026-12-18T01:26:07.388Z"
   },
   {
+   "effect": "stardust",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "stardust",
+    "url": "https://horizonx.so/cursors/stardust"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2207788,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Coral and lavender four-point stars on near-black make a warm, simple",
+     "pair. Varied size and opacity give the trail real depth, and it fades",
+     "and breaks into a soft burst. It is still a familiar cursor sparkle",
+     "trail sitting small in a large empty frame."
+    ],
+    "rival": [
+     "The same palette appears as crisp, white-outlined stars that read as",
+     "stickers more than light, and they are smaller with less depth. The",
+     "trail decays and bursts about as well as A's. The app toolbar sitting",
+     "inside the frame cuts into the composition."
+    ],
+    "verdict": [
+     "A is slightly better: its glowing stars of varied size have more depth",
+     "and finish than B's flat outlined stickers, and its frame is clean",
+     "where B's has a toolbar in it, though both are a common sparkle-trail",
+     "effect."
+    ]
+   },
+   "at": "2026-12-18T01:34:05.867Z"
+  },
+  {
    "effect": "swirl",
    "round": 2,
    "rival": {
@@ -1970,6 +4193,71 @@
     ]
    },
    "at": "2026-12-18T01:25:27.301Z"
+  },
+  {
+   "effect": "swirl",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "swirl",
+    "url": "https://horizonx.so/cursors/swirl"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2165308,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "B's periwinkle glow and white head give a clear focal point and some",
+     "depth, and the bends are smoother and rounder. It is still a common",
+     "glowing-cursor-trail effect, placed off-centre on a plain dotted",
+     "ground."
+    ],
+    "rival": [
+     "A grey-white tube with a chrome-like outline reads as a neutral demo",
+     "on a flat dark grid. The edges are clean, but the trail tapers into a",
+     "hairline, and by the third still it has shrunk to a sliver, so the",
+     "motion feels like it collapses instead of resolving."
+    ],
+    "verdict": [
+     "B is better: it has a warmer accent colour, a lit head that leads the",
+     "eye, and smoother, steadier curves, while A's flat grey and collapsing",
+     "trail feel unfinished."
+    ]
+   },
+   "at": "2026-12-18T01:33:24.453Z"
   },
   {
    "effect": "text-flag",
@@ -2134,6 +4422,187 @@
     ]
    },
    "at": "2026-12-18T01:28:51.979Z"
+  },
+  {
+   "effect": "text-flag",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "text-flag",
+    "url": "https://horizonx.so/cursors/text-flag"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2166542,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The letter tiles snake along the path with a red head and a fading",
+     "tail. The tiles at the turns pile up and overlap, the empty boxes read",
+     "as glitches, and the chunky tiles look busier and less refined than A."
+    ],
+    "rival": [
+     "The monospace text runs along a thin zig-zag path on charcoal, with",
+     "one orange accent on the leading head. It is restrained and clean. The",
+     "text rides the path and fades its trail, which works, but the piece is",
+     "small and lost in the frame, and the letters crowd and overlap at the",
+     "vertices."
+    ],
+    "verdict": [
+     "A is better: its typography along the path is lighter, its single",
+     "accent is more controlled and its trail fades more cleanly, while B's",
+     "colliding tiles and empty boxes look unresolved."
+    ]
+   },
+   "at": "2026-12-18T01:35:09.218Z"
+  },
+  {
+   "effect": "variable-type",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "variable-type",
+    "url": "https://horizonx.so/cursors/variable-type"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2162422,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 2,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 3.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "layout",
+     "ours": 2,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.5,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A weight wave travels across the letters on a dotted dark grid, but",
+     "the headline breaks badly mid-word ('wei / ght'), sits left-heavy and",
+     "overflows the frame. The motion is visible, but the broken word",
+     "undercuts it."
+    ],
+    "rival": [
+     "A centred, well-balanced headline on a quiet dotted ground, with a",
+     "weight shift through 'closer' that fits the words. The motion is",
+     "subtle and only partly visible across the stills, and an editor",
+     "toolbar sits in the frame."
+    ],
+    "verdict": [
+     "B is better: the same variable-weight idea, but composed cleanly with",
+     "no broken word. A's broken line is a craft fault that disqualifies it."
+    ]
+   },
+   "at": "2026-12-18T01:42:13.980Z"
   },
   {
    "effect": "y2k-arrow",
@@ -2322,6 +4791,71 @@
     ]
    },
    "at": "2026-12-18T01:24:45.815Z"
+  },
+  {
+   "effect": "y2k-arrow",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "y2k-arrow",
+    "url": "https://horizonx.so/cursors/y2k-arrow"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2171822,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "B is a clean sticker-style pointing hand with a crisp cream outline",
+     "and a hard offset shadow on an uncluttered dotted field. It reads well",
+     "and the edges are clean, though the motion is only a small bob and",
+     "squash, and the motif itself is common."
+    ],
+    "rival": [
+     "A lilac hand with a cream outline on a dotted dark ground reads as",
+     "pleasant, but the fingers are fused into a lumpy, melted mass and the",
+     "drop shadow is muddy. The editor toolbar sits in frame and crowds the",
+     "composition, and the motion is only a faint wobble."
+    ],
+    "verdict": [
+     "B is better: its hand is cleanly drawn with legible fingers, its frame",
+     "is uncluttered, and it has a slight squash in its motion, while A's",
+     "hand is malformed and an editor toolbar sits in its frame."
+    ]
+   },
+   "at": "2026-12-18T01:32:44.410Z"
   }
  ]
 }
