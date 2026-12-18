@@ -944,5 +944,12 @@
     "grade": "missing",
     "evidence": [],
     "why": "owner: no general sector; every reference in a named sector"
+  },
+  {
+    "id": "4ph",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: intake asks the sector first; order requires it"
   }
 ]

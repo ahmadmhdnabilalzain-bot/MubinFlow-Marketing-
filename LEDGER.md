@@ -7372,3 +7372,9 @@ The owner's words are in
   is. A check fails on a "general" or missing sector label, and no
   judge or maker reads a "General" reference group. Unit
   w-ref-sector.
+- **4ph** (2026-12-18) Owner: the agent who takes a client's order
+  asks for the business sector at the start of the conversation,
+  before anything else is gathered. The order carries that sector
+  (one of the 22) as a required field; no order moves on without
+  it, and every later step reads it from the order rather than
+  guessing it from the brief. Unit w-ref-sector.

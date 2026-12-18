@@ -933,5 +933,17 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4ph",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "intake asks sector first; order sector required; flow reads it",
+  "files": [
+   "packages/contract/src",
+   "skills"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]
