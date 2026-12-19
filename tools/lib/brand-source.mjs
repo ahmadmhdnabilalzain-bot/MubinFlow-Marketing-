@@ -4,6 +4,8 @@
 // first: the website job records a linked logo order and waits for the
 // logo to be delivered and approved. The twin of the contract's
 // `marketing-brand-source.ts`.
+import { conceptFingerprint } from './step-loop.mjs';
+
 const list = (v) => (Array.isArray(v) ? v : []);
 const HEX = /^[0-9A-F]{6}$/;
 const FROM = ['client-upload', 'current-site'];
@@ -154,9 +156,31 @@ const made = (order, artifact) => list(order?.records)
 const PICTURES = ['website-concept-pictures', 'website-visuals',
   'website-design', 'website-motion'];
 
-/** The concept step once the council is recorded: waiting for the
- * owner's go (our own site) or the director's approval (a client job),
- * then the picture steps. `readDoc(file)`: a recorded document or null. */
+const PREVIEW_CMD = 'node tools/visual-flow.mjs make <order.json> '
+  + 'concept-preview --job-number <n>';
+
+/** The step that shows the concepts as pages (LEDGER 4qe): due while no
+ * concept-preview record stands for the concepts now filed. `conceptDoc`:
+ * the filed concept document, `readDoc(file)` reads a recorded one. */
+function previewDue(order, conceptDoc, readDoc) {
+  const rec = list(order.records).findLast((r) =>
+    r.artifact === 'concept-preview');
+  if (!rec) return true;
+  const had = rec.files?.[0] ? readDoc?.(rec.files[0]) : null;
+  const now = conceptDoc ? conceptFingerprint(list(
+    conceptDoc.body?.landingConcepts)) : null;
+  return had && now ? had.body?.fingerprint !== now : false;
+}
+
+const previewStep = (own) => ({ step: 'concept-preview',
+  command: PREVIEW_CMD, why: 'every concept gets a coded preview page, '
+  + 'captured on desktop and phone and judged against the reference '
+  + `list (LEDGER 4qe) before ${own ? 'the owner\'s go' : 'the pictures'}` });
+
+/** The concept step once the council is recorded: the concepts, their
+ * previews, then waiting for the owner's go (our own site) or the
+ * director's approval (a client job), then the picture steps.
+ * `readDoc(file)`: a recorded document or null. */
 function afterCouncil(order, readDoc) {
   const signed = list(order.signed);
   if (!made(order, 'website-concept')) {
@@ -165,20 +189,22 @@ function afterCouncil(order, readDoc) {
     why: 'the council is recorded: the creative director\'s team drafts '
       + 'the five landing concepts' };
   }
+  const rec = list(order.records).findLast((r) =>
+    r.artifact === 'website-concept');
+  const doc = rec?.files?.[0] ? readDoc?.(rec.files[0]) : null;
   if (!signed.includes('website-concept')) {
-    const rec = list(order.records).findLast((r) =>
-      r.artifact === 'website-concept');
-    const doc = rec?.files?.[0] ? readDoc?.(rec.files[0]) : null;
     const wait = doc?.body?.conceptReview?.awaitingGo === true;
     if (order.job === 'agency-only' && wait && !order.ownerGo) {
+      if (previewDue(order, doc, readDoc)) return previewStep(true);
       return { step: 'owner-go', command: 'node tools/visual-flow.mjs '
-        + 'show <order.json>, then go <order.json> --by <name>',
-      why: 'the five concepts wait for the owner\'s go (LEDGER 4ld); no '
-        + 'picture call before it' };
+        + 'show <order.json>, then go <order.json> --by <name> --concept '
+        + '<id>', why: 'the previews wait for the owner\'s pick '
+        + '(LEDGER 4ld, 4qe); no picture call before it' };
     }
     return { step: 'website-concept', why: 'the concept is recorded but '
       + 'is not signed off: its loop is not finished' };
   }
+  if (previewDue(order, doc, readDoc)) return previewStep(false);
   const step = PICTURES.find((s) => !signed.includes(s));
   return { step: step ?? 'website-build', why: 'the concept stands' };
 }

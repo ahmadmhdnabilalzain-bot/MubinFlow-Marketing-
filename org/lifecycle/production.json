@@ -37,6 +37,7 @@
     "business-kit",
     "council-record",
     "website-concept",
+    "concept-preview",
     "website-concept-pictures",
     "website-motion-choice",
     "website-copy",
@@ -55,7 +56,7 @@
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
-      "feeds": ["website-concept"]
+      "feeds": ["website-concept", "concept-preview"]
     },
     "website-concept": {
       "needs": [
@@ -86,9 +87,17 @@
       "releasedBy": "person",
       "feeds": ["website-copy", "website-concept-pictures"]
     },
+    "concept-preview": {
+      "needs": [{ "artifact": "council-record", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-concept-pictures"]
+    },
     "website-concept-pictures": {
       "needs": [
-        { "artifact": "website-concept", "status": "signed-off" }
+        { "artifact": "website-concept", "status": "signed-off" },
+        { "artifact": "concept-preview", "status": "signed-off" }
       ],
       "needsWhen": [
         { "artifact": "logo-routes", "status": "signed-off",

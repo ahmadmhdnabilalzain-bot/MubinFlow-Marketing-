@@ -25,6 +25,7 @@ import {
 import {
   councilRun, makerSession, scriptedAsk,
 } from './lib/concept-testkit.mjs';
+import { previewed } from './lib/preview-flowkit.mjs';
 
 test('am-12: the five carry the kept palette and the logo by ground',
   async () => {
@@ -58,10 +59,14 @@ test('next walks the chain from what the order records', () => {
     { artifact: 'website-concept', files: ['d.json'] }] };
   const wait = nextStep(made, true, doc({ job: 'agency-only',
     awaitingGo: true }));
-  assert.equal(wait.step, 'owner-go');
+  assert.equal(wait.step, 'concept-preview', '4qe: the previews first');
+  const shown = { ...made, records: [...made.records,
+    { artifact: 'concept-preview' }] };
+  assert.equal(nextStep(shown, true, doc({ job: 'agency-only',
+    awaitingGo: true })).step, 'owner-go');
   assert.equal(nextStep(made, true, doc({ job: 'agency-only' })).step,
     'website-concept');
-  const gone = { ...made, ownerGo: true, signed: ['website-concept'] };
+  const gone = { ...shown, ownerGo: true, signed: ['website-concept'] };
   assert.equal(nextStep(gone, true).step, 'website-concept-pictures');
   assert.equal(nextStep({ ...gone, signed: ['website-concept',
     'website-concept-pictures'] }, true).step, 'website-visuals');
@@ -288,7 +293,8 @@ test('a gate fault is revised once and the document then stands, '
   assert.match(usage, /"step":"concept-bench"/);
   const review = fs.readFileSync(rec.reviewFile, 'utf8');
   assert.match(review, /^Model: claude-opus-5-5$/m);
-  assert.equal(nextStep(order, true, (f) => read(f)).step, 'owner-go');
+  assert.equal(nextStep(order, true, (f) => read(f)).step,
+    'concept-preview', '4qe: the previews come before the go');
 });
 
 test('the creative director\'s review asks for changes: a revision, '
@@ -332,6 +338,8 @@ test('show then go: the go needs the owner, the sheet shown and the '
   assert.equal(made.code, 0, made.out);
   const file = w.file;
   const deps = { read, write, needsOf, refusals };
+  const pv = await previewed(w);
+  assert.equal(pv.code, 0, pv.out);
   const quiet = (fn) => {
     const out = [];
     const log = console.log;

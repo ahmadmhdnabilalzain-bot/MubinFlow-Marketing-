@@ -8,6 +8,9 @@ import path from 'node:path';
 import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
 import { uaeToday } from './uae-today.mjs';
+import {
+  goPreviewProblems, passedIds, previewLines, previewOf, previewStands,
+} from './preview-flow.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -43,13 +46,15 @@ function conceptText(c, n) {
 }
 
 /** The sheet the owner is shown, as text; ends with the fingerprint the
- * go will carry. */
-export function sheetOf(body) {
+ * go will carry. `previews`: the concept-preview document (LEDGER 4qe):
+ * the previews that passed with their captures, then the held ones. */
+export function sheetOf(body, previews) {
   const five = list(body.landingConcepts).filter((c) =>
     c.status === 'approved');
   return [`The five landing concepts for our own site, approved by the `
     + 'creative director.', '', ...five.map((c, i) => conceptText(c, i + 1))
-    .flatMap((t) => [t, '']), `Set: ${five.map((c) => c.id).sort().join(', ')}`,
+    .flatMap((t) => [t, '']), ...previewLines(previews), '',
+  `Set: ${five.map((c) => c.id).sort().join(', ')}`,
   `Fingerprint: ${conceptFingerprint(list(body.landingConcepts))}`, ''
   ].join('\n');
 }
@@ -59,7 +64,10 @@ export function showCommand(file, deps) {
   const order = deps.read(file);
   const got = recorded(order);
   if (got.why) return refuse([`show: ${got.why}`]);
-  const text = sheetOf(got.doc.body);
+  if (!previewStands(order, got.doc.body)) return refuse(['show: no '
+    + 'concept preview stands for these five; run make concept-preview '
+    + '(LEDGER 4qe: the owner sees the previews, not words alone)']);
+  const text = sheetOf(got.doc.body, previewOf(order).doc);
   const out = path.join(path.dirname(path.resolve(file)), 'docs', SHEET);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, text);
@@ -80,6 +88,9 @@ function goOf(order, got, opts, file, now) {
       + 'shows no concept to the client)');
   }
   if (order.ownerGo) bad.push('go: the owner has already given the go');
+  const chosen = String(opts.concept ?? '').split(',').map((x) => x.trim())
+    .filter(Boolean);
+  bad.push(...goPreviewProblems(order, body, chosen));
   if (typeof opts.by !== 'string' || opts.by.trim() === '') {
     bad.push('go: --by <the owner\'s name> is needed');
   }
@@ -95,7 +106,8 @@ function goOf(order, got, opts, file, now) {
   if (bad.length > 0) return { bad };
   return { go: { sheet: path.relative(process.cwd(), sheet),
     set: list(body.landingConcepts).filter((c) => c.status === 'approved')
-      .map((c) => c.id), fingerprint: fp,
+      .map((c) => c.id), fingerprint: fp, chosen: chosen.length > 0
+      ? chosen : passedIds(previewOf(order).doc),
     by: { name: opts.by.trim(), role: 'owner' },
     date: uaeToday(now) } };
 }

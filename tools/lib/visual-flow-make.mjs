@@ -23,6 +23,7 @@ import {
 import { briefFaults, producedFaults } from './make-facts.mjs';
 import { makeConcept } from './make-concept-run.mjs';
 import { councilOf } from './make-concept-council.mjs';
+import { makePreview } from './make-preview.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -261,6 +262,9 @@ export async function makeCommand(fileName, artifact, opts, deps) {
       base, d);
     if (artifact === 'website-concept') {
       return await makeConcept(w, fileName, order, life, base, d, council);
+    }
+    if (artifact === 'concept-preview') {
+      return await makePreview(w, fileName, order, life, { ...d, opts });
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
