@@ -1,0 +1,6 @@
+  council-1: ready (screens: 1, logo: mubinflow-wordmark-paper.svg)
+  council-2: ready (screens: 1, logo: mubinflow-wordmark-ink.svg)
+  council-3: ready (screens: 1, logo: mubinflow-wordmark-paper.svg)
+  council-4: ready (screens: 1, logo: mubinflow-wordmark-paper.svg)
+  council-5: ready (screens: 1, logo: mubinflow-wordmark-paper.svg)
+PREFLIGHT concept-preview: 5 of 5 ready; no model call, no image call, no judge call
