@@ -1186,8 +1186,8 @@
  },
  {
   "id": "4qe",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [
    "tools/concept-preview.test.mjs",
    "tools/concept-preview-flow.test.mjs",
@@ -1199,6 +1199,13 @@
    "tools/lib/concept-show.mjs",
    "test: 4qe: a floor fail revises once with the whole verdict"
   ],
-  "why": "every concept gets a coded preview, floor-judged, before the go"
+  "why": "coded preview page replaced by one image per concept (4qf)"
+ },
+ {
+  "id": "4qf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "one Nano Banana 3 PNG per concept, floor-judged first"
  }
 ]

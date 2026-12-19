@@ -7515,3 +7515,15 @@ The owner's words are in
   against the reference list before anyone sees it (4nt). On our own
   site the owner picks from the five previews; for clients the
   creative director reviews with them. No preview, no owner-go.
+- **4qf** (2026-12-19) Owner, on the lead's plan for coded preview
+  pages: "Previews are not codes. Basically each concept need to be
+  transformed into an image generation prompt that exactly
+  represents the concept. Thats it. So 5 concepts = 5 png images
+  generated with nano banana 3". This replaces the coded page of 4qe.
+  - Each concept becomes one image-generation prompt that exactly
+    represents it.
+  - Nano Banana 3 makes one PNG per concept, so five concepts give
+    five images.
+  - 4qe's other rules still hold: each image is judged against the
+    reference list before anyone sees it (4nt), the owner picks from
+    the images that passed, and there is no owner-go without one.
