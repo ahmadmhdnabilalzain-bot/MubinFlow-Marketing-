@@ -37,20 +37,53 @@ export function previewStands(order, conceptBody, read = readText) {
 export const passedIds = (doc) => list(doc?.body?.previews)
   .filter((p) => p.outcome === 'passed').map((p) => p.concept);
 
-/** The lines `show` prints for the previews: passed ones with their
- * captures, then the held ones with their reasons in plain words. A
- * held concept's capture is never listed. */
-export function previewLines(doc) {
+const ARABIC_RUN = new RegExp('[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-'
+  + '\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF][\\u0600-\\u06FF\\u0750-'
+  + '\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF\\s\\p{P}\\d]*',
+'gu');
+
+/** A concept's headlines as `show` gives them (LEDGER 4qg): the English
+ * headline (the headline's Latin part) and the Arabic ones as text (the
+ * Arabic runs of its headline, message and lead belief). */
+export function headlinesOf(c) {
+  const head = String(c?.headline ?? '');
+  const english = head.replace(ARABIC_RUN, ' ').replace(/\s+/g, ' ')
+    .replace(/^[\s|/\-\u2013\u2014:.,]+|[\s|/\-\u2013\u2014:.,]+$/g, '');
+  const arabic = [head, c?.message, c?.leadBelief].flatMap((t) =>
+    String(t ?? '').match(ARABIC_RUN) ?? []).map((x) => x.trim())
+    .filter(Boolean);
+  return { english, arabic: [...new Set(arabic)] };
+}
+
+/** The lines `show` prints for the previews: the passed ones with the
+ * PNG path, the English headline and the Arabic headlines as text, then
+ * the held ones with their reasons in plain words and no image.
+ * `concepts`: the filed concepts, for their headlines. */
+export function previewLines(doc, concepts = []) {
   const rows = list(doc?.body?.previews);
   const ok = rows.filter((p) => p.outcome === 'passed');
   const held = rows.filter((p) => p.outcome !== 'passed');
-  return ['Previews that passed the floor gate (desktop and phone):',
-    ...ok.map((p) => `  ${p.concept}: ${p.headline}\n    desktop: `
-      + `${p.desktop}\n    phone: ${p.phone}`),
-    ...(ok.length === 0 ? ['  none'] : []), '',
-    ...(held.length === 0 ? [] : ['Held, not shown:',
-      ...held.map((p) => `  ${p.concept}: ${p.headline}: ${
-        list(p.reasons).join('; ')}`)])];
+  const by = (id) => list(concepts).find((c) => c.id === id);
+  return ['Previews that passed the floor gate (one image each, English '
+    + 'only; the Arabic headlines are the text beside it):',
+  ...ok.flatMap((p) => {
+    const h = headlinesOf(by(p.concept) ?? { headline: p.headline });
+    return [`  ${p.concept}: ${h.english || p.headline}`,
+      `    image: ${p.image}`,
+      ...(h.arabic.length > 0 ? [`    Arabic headlines: ${h.arabic
+        .join(' | ')}`] : [])];
+  }),
+  ...(ok.length === 0 ? ['  none'] : []), '',
+  ...(held.length === 0 ? [] : ['Held, not shown:',
+    ...held.map((p) => `  ${p.concept}: ${p.headline}: ${
+      list(p.reasons).join('; ')}`)])];
+}
+
+/** The last prompt of a concept's prompt file (each round's is under
+ * its own `=== round n ... ===` line). */
+export function lastPrompt(text) {
+  const parts = String(text).split(/^=== round [^\n]*===\n/m);
+  return (parts.at(-1) ?? '').trim();
 }
 
 /** Why `go` is refused on the previews: none stands, or a chosen
@@ -74,7 +107,7 @@ export function goPreviewProblems(order, body, chosen, read = readText) {
 
 /** The record of the made previews. */
 export function recordOf(order, rows, docFile, model, started, cost) {
-  return { artifact: PREVIEW, role: 'web-developer', kind: 'make',
+  return { artifact: PREVIEW, role: 'generation-specialist', kind: 'make',
     model, round: 1, files: [rel(docFile)], findings: 0, points: [],
     returns: 0, decidedBy: null, done: true, started,
     finished: uae(Date.now()), costUsd: Number(cost.toFixed(4)),

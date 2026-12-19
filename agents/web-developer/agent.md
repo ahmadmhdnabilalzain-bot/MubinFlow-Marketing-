@@ -800,7 +800,7 @@ For every task:
 - You manage: none
 - Your pack: `skills/web-developer/SKILL.md`
 - You make: `assessment-website`, `landing-page-build`, `qa-report`,
-  `concept-preview`, `website-motion`, `website-build`
+  `website-motion`, `website-build`
 - You must never do these yourself (a person decides, or no-one does):
   `delete-live-data-or-accounts`, `change-site-prices-legal-or-settings`,
   `bypass-consent`, `change-domain-ownership-or-transfer`. Detail under "Never,
@@ -851,18 +851,6 @@ For every task:
     for each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)
   - feeds: none
-  - released: no, this kind of document is never released
-- `concept-preview`: Concept previews: each concept as a coded page,
-  floor-judged
-  - stage production; cadence once
-  - reviewed by: `creative-director`
-  - signed off by: `operations-manager`
-  - client approval: none
-  - needs first: `council-record` (signed-off)
-  - hands off to: `creative-director`, `generation-specialist`,
-    `account-manager` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
-  - feeds: `website-concept-pictures`
   - released: no, this kind of document is never released
 - `website-motion`: Website motion: concepts, previews, the choice
   - stage production; cadence once

@@ -965,13 +965,12 @@
     },
     {
       "id": "concept-preview",
-      "name": "Concept previews: each concept as a coded page, floor-judged",
+      "name": "Concept previews: each concept as an image, floor-judged",
       "stage": "production",
       "inProduct": true,
-      "producer": "web-developer",
+      "producer": "generation-specialist",
       "consumers": [
         "creative-director",
-        "generation-specialist",
         "account-manager"
       ],
       "reviewers": [

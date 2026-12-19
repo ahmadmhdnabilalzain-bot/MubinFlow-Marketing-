@@ -7,14 +7,14 @@ const good = loadFixture("concept-preview");
 const path = (p: string, v: unknown) =>
   firstIssuePath(MarketingConceptPreview, withPath(good, p, v));
 
-describe("concept-preview (LEDGER 4qe)", () => {
+describe("concept-preview (LEDGER 4qe, 4qf)", () => {
   it("accepts the pack's example", () => {
     const r = MarketingConceptPreview.safeParse(good);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
     ["no preview at all", "body.previews", [], "body.previews"],
-    ["a preview that passed with no capture", "body.previews.0.desktop",
+    ["a preview that passed with no image", "body.previews.0.image",
       undefined, "body.previews"],
     ["a held concept with no reasons", "body.previews.1.reasons", [],
       "body.previews"],

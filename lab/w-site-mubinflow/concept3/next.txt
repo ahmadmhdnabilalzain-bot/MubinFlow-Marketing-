@@ -1,0 +1,1 @@
+{"step":"owner-go","command":"node tools/visual-flow.mjs show <order.json>, then go <order.json> --by <name>","why":"the five concepts wait for the owner's go (LEDGER 4ld); no picture call before it"}

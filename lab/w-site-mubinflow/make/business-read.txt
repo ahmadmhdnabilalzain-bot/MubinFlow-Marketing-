@@ -1,0 +1,5 @@
+RECORDED business-read by marketing-strategist, signed by account-manager (USD 0.4206)
+
+real	0m49.737s
+user	0m11.758s
+sys	0m2.012s

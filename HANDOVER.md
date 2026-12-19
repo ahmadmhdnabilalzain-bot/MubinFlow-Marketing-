@@ -1,5 +1,121 @@
 # Handover
 
+## START HERE (19 December 2026, 15:20 UTC: move to another account)
+
+The owner is moving to another Claude account. Continue the mubinflow.ae
+order from the preview-image (generation) step onwards. Do not re-ask
+anything below; the owner's words are in LEDGER.md and, verbatim, in the
+private repo `MubinFlow-References` at
+`history/owner-messages-2026-12-16-to-19.md` (all 220 messages).
+
+### 1. Where the order stands
+
+- Order `jobs/mubinflow-ae-site/order.json`, job `INT-mubinflow-ae-site`
+  (MF_JOBS_ROOT=jobs/mubinflow-ae-site). Intake signed; brief confirmed;
+  the five landing concepts (council-1..5) are filed and accepted in
+  `jobs/mubinflow-ae-site/docs/website-concept.json`. Spend rule on the
+  order: no cap until the order is finished (4qb).
+- The preview step (4qf, 4qg, 4qh, 4qi, 4qj) is built and green: each
+  concept becomes one English prompt (generation-specialist seat), code
+  gates it (no Arabic, no "AI", no compliance or certification claim,
+  every palette hex, signed facts), Nano Banana 3 on fal
+  (`google/nano-banana-3/edit`, 16:9, 2K) makes a desktop shot of the
+  first screen with a 3D centrepiece and floating cards, references the
+  wordmark and one app screen, then the judge (pictures floor plus a
+  concept match) passes it or it gets one remake, else it is held.
+- Format samples from the owner (format only, NOT content): private
+  repo `ours/preview-style-samples/`.
+- First paid run (14:41 UTC, `lab/w-site-mubinflow/preview/run1.txt`):
+  the prompts were written (USD 3.53) but the gateway refused every
+  image, because it ignored the no-cap rule. Fixed in 4d5ab965f
+  (am-31..am-34): the gateway honours the rule, the preflight asks the
+  gateway, a refusal says so, RECORDED counts the prompt calls.
+- The owner's go for the paid run stands (4qk): run it as soon as the
+  free preflight passes, without asking again.
+
+### 2. The next step, exactly
+
+```
+export MF_JOBS_ROOT=$PWD/jobs/mubinflow-ae-site NODE_USE_ENV_PROXY=1
+O=jobs/mubinflow-ae-site/order.json B=docs/briefs/site-v3-client
+C="node --import tsx tools/visual-flow.mjs make $O concept-preview \
+ --job-number INT-mubinflow-ae-site \
+ --screens-dir $B/screens/insurance-brokers --brand-dir $B/brand"
+$C --preflight   # free; must say 5 of 5 ready, gateway included
+$C               # paid; run once, never twice, do not interrupt
+```
+
+- Estimate: about USD 3.20 if nothing needs a remake (Claude prompts
+  about 0.44 each, image 0.08, judgement 0.11). Takes about 10 to 15
+  minutes (concepts run one after another).
+- Output: `jobs/mubinflow-ae-site/docs/concept-preview/<concept>/`
+  `{prompt.txt, preview.png, verdict.json}` and
+  `docs/concept-preview.json`. Commit them.
+- The lead looks at every preview.png before the owner sees it (4nt),
+  then sends the passed PNGs, each with its English and Arabic headline
+  as text beside it (Arabic is never in the image, 4qg), and every held
+  concept with its reason. Wordmark: paper for council-1, 3, 4, 5; ink
+  for council-2.
+- The owner picks one: `visual-flow go <order> --concept <id>` records
+  it with its preview (4qh). Then: pictures, design, build, and the
+  built page judged against the chosen preview (debt `concept-binds-
+  build`, due 2026-12-21). Before the build, the Arabic editor approves
+  the Arabic headlines (Claude only, 4mn).
+
+### 3. Keys: the owner must add them once on the new account
+
+Keys live on the old account's environment "MubinFlow-Marketing" as
+network secrets; no session can read or copy them. On the new account,
+create an environment for this repo (network unrestricted, or these
+hosts allowed) and add, under Network secrets:
+
+| Host | Header | What |
+|---|---|---|
+| queue.fal.run | Authorization (`Key <key>`) | fal.ai: Nano Banana 3, video |
+| mf-gemini-relay.mubinflow.workers.dev | Authorization | Gemini relay |
+| mf-google-relay.mubinflow.workers.dev | Authorization | Google relay |
+| api.elevenlabs.io | xi-api-key | ElevenLabs |
+| api.higgsfield.ai | Authorization | Higgsfield (ID:SECRET) |
+| api.runpod.ai, api.runpod.io, rest.runpod.io | Authorization | RunPod |
+| api.scrapecreators.com | x-api-key | ScrapeCreators |
+
+Environment variable: `RUNPOD_STUDIO_ENDPOINT_ID` (not secret). Claude
+calls need no key in cloud sessions. The preview step needs only fal
+(and Claude); the rest serve other steps. If the new account is in the
+same Claude organization, an organization-scoped environment shares
+the keys with every later account.
+
+### 4. How to work (owner rules of this week, all in LEDGER.md)
+
+- Before building any step, say in one or two lines what it produces
+  and get the owner's yes ("so you dont move in steps unless i tell you
+  proceed"). Prove each step on the real order with a free dry run
+  before calling it done; run the full check set before every push
+  (tools tests, check-lines, gen:chk/chkf/chka, check-org, contract,
+  engine and marketing vitest, typecheck).
+- Every agent or lead mistake goes into `org/mistakes-of-agents.json`
+  with its fix and a test titled with its id (4pt; am-26..am-34 this
+  week). Every owner rule lands in code with a map row in
+  `org/ledger-map/` and, until enforced, a debt in
+  `org/ledger-debt.json`.
+- Commit with explicit paths while any worker is active.
+- Report to the owner in short plain words; previews never say "AI"
+  (4kl); no compliance or certification claim anywhere.
+
+### 5. Open items (after the pick)
+
+- am-27: upload refs point into the DB/object store, so
+  `--screens-dir` is still needed.
+- `show` reads Arabic headlines from mixed concept fields; a dedicated
+  field would be cleaner.
+- Previews run concepts one after another; running them together would
+  take about 3 minutes.
+- visual-flow.mjs and visual-flow-council.mjs are over 300 lines;
+  tools/app-art.mjs is stale (imports deleted files).
+- Older items: 4ox, 4ei, 4po (prices later), am-19 gates, 4py(b), 4pu.
+- Branch state: keen-hawking holds everything, including the order's
+  job folder merged from claude/w-site-mubinflow. PR 65 to main.
+
 ## Latest state (18 December 2026, 06:30 UTC)
 
 - keen-hawking at fd469a8b2 holds every unit of 18 Dec: motion-notes,

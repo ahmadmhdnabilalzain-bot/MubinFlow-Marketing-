@@ -43,10 +43,10 @@ export const STEPS = [
     gates: [chain, sl('conceptProblems'), sl('conceptLoopProblems'),
       sl('citeProblems'), sl('conceptReviewProblems'),
       sl('conceptFingerprint')] },
-  { id: 'previews', title: 'Each concept shown as a coded page, ' +
-    'captured and floor-judged', artifacts: ['concept-preview'],
+  { id: 'previews', title: 'Each concept shown as an image, ' +
+    'floor-judged', artifacts: ['concept-preview'],
   clientSees: 'no preview on a client job (the director\'s seat judges)',
-  gates: [{ file: 'tools/lib/preview-gates.mjs', fn: 'previewFaults' },
+  gates: [{ file: 'tools/lib/preview-prompt.mjs', fn: 'promptFaults' },
     { file: 'tools/lib/preview-flow.mjs', fn: 'goPreviewProblems' },
     needs, life] },
   { id: 'pictures', title: 'Prompts, then the five pictures made',

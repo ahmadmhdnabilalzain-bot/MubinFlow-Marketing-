@@ -1,0 +1,178 @@
+// The image of a concept preview (LEDGER 4qf): Nano Banana 3 on fal,
+// through the typed path of packages/media-gen (LEDGER 4pa, 4pc): the
+// body is checked and priced by `planFalEndpoint`, sent by `runFalOp`
+// with the gateway's `gatedHttp` as the seam, so the call is metered
+// and capped. The references are the order's wordmark (a PNG, rasterised
+// from the supplied SVG, never redrawn) and the concept's screens, sent
+// as data addresses by the `/edit` function. Run under `node --import
+// tsx`; every part that reaches the network is replaceable (`d`).
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { logoFiles } from './brand-source.mjs';
+import { screenFolders } from './preview-screens.mjs';
+
+export const ENDPOINT = 'google/nano-banana-3/edit';
+/** A preview is the landing page's first screen as a desktop shot
+ * (LEDGER 4qj): landscape 16:9. The size is the highest fal offers up
+ * to 2K. */
+export const RATIO = '16:9';
+export const SIZE = '2K';
+export const WORDMARK = 'mubinflow-wordmark-ink.svg';
+const here = new URL('../../', import.meta.url);
+const PNG = [0x89, 0x50, 0x4e, 0x47];
+export const isPng = (b) => PNG.every((x, i) => b[i] === x);
+
+/** The wordmark file of a concept, or undefined. The concept's own
+ * `logo` file name comes first; only a concept that names none falls
+ * back to the order's kept logo files, then the supplied wordmark. A
+ * named file that is not found is never swapped for another. The
+ * folders: `--brand-dir`, then the screen folders. */
+export function wordmarkFile(order, opts = {}, concept) {
+  const kept = [];
+  try {
+    const s = order?.brand;
+    kept.push(...logoFiles(s?.kind === 'existing' ? s.logo?.file
+      : order?.logoJob?.file));
+  } catch { /* none recorded */ }
+  const folders = [opts['brand-dir'], ...screenFolders(order, opts)]
+    .filter(Boolean).map((d) => path.resolve(d));
+  const names = concept?.logo ? [concept.logo] : [...kept, WORDMARK];
+  for (const name of names) {
+    const direct = path.resolve(name);
+    if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
+    for (const dir of folders) {
+      const f = path.join(dir, path.basename(name));
+      if (fs.existsSync(f) && fs.statSync(f).isFile()) return f;
+    }
+  }
+  return undefined;
+}
+
+/** The wordmark of one concept for a run's facts `i`: the run's
+ * `wordmarkOf` when set, else the fixed `wordmark`. */
+export const wordmarkFor = (c, i) => (i.wordmarkOf ? i.wordmarkOf(c)
+  : i.wordmark);
+
+/** Why a concept has no wordmark, as a reason. */
+export const noWordmarkReason = (c) => (c?.logo
+  ? `the logo file ${c.logo} the concept names is not in the brand or `
+    + 'screen folders (--brand-dir)'
+  : 'no wordmark file for the order in the uploads');
+
+/** The Chromium this machine has (site-look's finder), or null. */
+async function findBrowser() {
+  const { findChromium } = await import(new URL(
+    'packages/site-look/src/index.ts', here).href);
+  return findChromium();
+}
+
+/** An SVG as PNG bytes, drawn by the browser at 1600 px wide on a
+ * transparent ground; the supplied file itself is never changed. */
+export async function rasterise(file) {
+  const exe = await findBrowser();
+  if (!exe) throw new Error('no Chromium found to rasterise the wordmark '
+    + '(site-look findChromium)');
+  const req = createRequire(new URL('packages/web-capture/package.json',
+    here));
+  const pw = await import(pathToFileURL(req.resolve(
+    'playwright-core')).href);
+  const browser = await (pw.chromium ?? pw.default.chromium)
+    .launch({ executablePath: exe });
+  try {
+    const svg = fs.readFileSync(file, 'utf8');
+    const page = await browser.newPage({ viewport: { width: 1600,
+      height: 400 } });
+    await page.setContent(`<body style="margin:0;background:none">`
+      + `<div id="w" style="width:1600px">${svg}</div></body>`);
+    await page.evaluate(() => {
+      const s = document.querySelector('#w svg');
+      s.setAttribute('width', '1600');
+      s.removeAttribute('height');
+    });
+    return await page.locator('#w').screenshot({ omitBackground: true });
+  } finally { await browser.close(); }
+}
+
+/** The wordmark as PNG bytes: a PNG as it is, an SVG rasterised. */
+export async function wordmarkPng(file, d = {}) {
+  const bytes = fs.readFileSync(file);
+  if (isPng(bytes)) return bytes;
+  if (/\.svg$/i.test(file)) return Buffer.from(await (d.rasterise
+    ?? rasterise)(file));
+  throw new Error(`the wordmark ${path.basename(file)} is neither a PNG `
+    + 'nor an SVG');
+}
+
+/** Bytes as PNG: as they are, or converted by ffmpeg. */
+export function asPng(bytes) {
+  if (isPng(bytes)) return Buffer.from(bytes);
+  const tmp = fs.mkdtempSync(path.join(path.resolve('.'), '.png-'));
+  try {
+    fs.writeFileSync(path.join(tmp, 'in'), bytes);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(tmp,
+      'in'), '-f', 'image2', '-c:v', 'png', path.join(tmp, 'out.png')]);
+    return fs.readFileSync(path.join(tmp, 'out.png'));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+/** The gateway as the seam, remembering a refusal of this call: a
+ * refusal sent nothing, and the seam would call it a lost submit. */
+async function seamOf(d, seen) {
+  const { gatedHttp, UsageRefusal } = await import('./usage.mjs');
+  const inner = d.http ?? gatedHttp;
+  return async (r) => {
+    try { return await inner(r); } catch (e) {
+      if (e instanceof UsageRefusal) seen.refusal = e;
+      throw e;
+    }
+  };
+}
+
+/** The context of a media-gen call: the gateway is the seam; the key is
+ * a dummy, the proxy adds the real one. */
+async function contextOf(d, seen) {
+  return { client: d.client ?? 'agency', key: 'x',
+    http: await seamOf(d, seen), timeoutMs: 600_000, filmDelivery: 'inline',
+    sleep: (ms) => new Promise((r) => setTimeout(r, ms)), ceilings: {},
+    references: [] };
+}
+
+/** What the call is held against: the reference notes (LEDGER 4pk). */
+async function noteCheck(d) {
+  if (d.check) return d.check;
+  const { motionNoteCheck } = await import(new URL(
+    'packages/host-prod/src/note-source.ts', here).href);
+  const got = await motionNoteCheck()('agency');
+  if (!got) throw new Error('the reference notes are not on disk: '
+    + 'every prompt is held against them (LEDGER 4pk)');
+  return got;
+}
+
+/** One image: `{ prompt, refs: [{ label, bytes }] }` to `{ png, costUsd }`.
+ * The plan is made first; a refusal (a field, a size, a note copied)
+ * throws in the plan's words before any money moves. */
+export async function makeImage(i, d = {}) {
+  const m = await import(new URL('packages/media-gen/src/index.ts',
+    here).href);
+  const uploads = i.refs.map((r) => m.makeUpload('image_urls', r.label,
+    r.bytes));
+  const bad = uploads.find((u) => u.ok === false);
+  if (bad) throw new Error(`reference refused: ${bad.message}`);
+  const op = m.planFalEndpoint(ENDPOINT, { prompt: i.prompt,
+    aspect_ratio: RATIO, resolution: SIZE, num_images: 1,
+    output_format: 'png' }, { check: await noteCheck(d), uploads,
+    facts: { inputPictures: i.refs.length } });
+  if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
+  const seen = { refusal: null };
+  const got = await (d.run ?? m.runFalOp)(await contextOf(d, seen), op);
+  if (got.ok === false && seen.refusal) throw new Error(`image call `
+    + `failed: ${seen.refusal.message}; nothing was sent`);
+  if (got.ok === false) throw new Error(`image call failed: ${
+    got.message}`);
+  if (!got.files?.[0]) throw new Error('no picture came back');
+  return { png: asPng(got.files[0]), costUsd: got.cost / 1e6,
+    plan: op };
+}

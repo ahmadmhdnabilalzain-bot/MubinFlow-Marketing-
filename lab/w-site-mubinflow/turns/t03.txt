@@ -1,0 +1,24 @@
+(1) Sites we like:
+- https://lusion.co : the real 3D scene and smooth scroll motion. It feels engineered, not decorated.
+- https://obys.agency : the confident type and generous space, with motion that guides you through the page.
+Both are outside our industry. We want that level of craft, but clear enough that a business owner understands what we sell in seconds.
+
+(2) Ultra-luxury and minimal, with modern motion. Calm and premium, never loud.
+
+(3) We have all of these:
+- The original logo as vector: a wordmark in a dark version and a light version, plus a favicon and an app icon.
+- Our colours are fixed:
+  - ink #10151C
+  - ink-2 #232B36
+  - paper #F4F6F8
+  - text #434C59
+  - muted text #5B6471
+  - light text on dark #AEB7C4
+  - accent #F7C948 (the gold mark)
+  Please never use pure white.
+
+We lack two things:
+- Finished page copy, apart from the company footer details and the two live products' descriptions, which we will give you.
+- Photos. We have screenshots of our live apps, which you may use, but no team or product photos.
+
+I'll upload the logo files at the brand step.

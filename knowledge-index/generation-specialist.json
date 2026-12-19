@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3030509189",
+   "hash":"25218510df",
    "tags":[
-   "frameworks","playbooks","model","examples","plan","prompts","skill",
+   "frameworks","playbooks","examples","model","plan","prompts","skill",
    "words"
   ],"sections":[
    [14,1,"Generation Specialist"],
@@ -435,6 +435,18 @@
    [29,2,"Clock (36 hours; method: back from the slot, 2 hours re…"],
    [39,2,"Money table (USD; method: made seconds x price x attemp…"],
    [61,2,"To the agency"]
+  ]},
+  {"file":
+   "zahra-concept-preview.md",
+   "hash":"8c7f9e771c",
+   "tags":[
+   "concept","held","passed","previews","image","creative-director",
+   "screen","first"
+  ],"sections":[
+   [1,1,"Concept previews (concept-preview)"],
+   [13,2,"Previews"],
+   [29,2,"Open items"],
+   [34,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -2480,6 +2492,15 @@
   ]}
  ]},
  {"dir":"templates","files":[
+  {"file":
+   "concept-preview.md",
+   "hash":"e32fe2c1ca",
+   "tags":[
+   "image","concepts","prompt","preview","client","held","yyyy-mm-dd",
+   "concept's"
+  ],"sections":[
+   [1,1,"Template: concept-preview"]
+  ]},
   {"file":
    "generation-plan.md",
    "hash":"f9db24209e",

@@ -270,6 +270,12 @@ export const MarketingOwnerGo = z.strictObject({
   /** The concepts the owner chose from the previews that passed the
    * floor gate (LEDGER 4qe). */
   chosen: z.array(MarketingStepId).optional(),
+  /** What the go records of each chosen concept (LEDGER 4qh): the
+   * preview image, the concept's own fingerprint and the last image
+   * prompt, as the reference of every later step. */
+  previews: z.array(z.strictObject({ concept: MarketingStepId,
+    image: text(1, 200), fingerprint: text(1, 40),
+    prompt: text(1, 4000) })).optional(),
   fingerprint: text(1, 40),
   by: z.strictObject({ name: text(1, 80), role: z.literal("owner") }),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

@@ -246,5 +246,4 @@ Templates, examples, checklists, reference:
 - [Rich sites](w4-index.md), [files](library/rich/index.md),
   [repos](repos-w4.md), [interactive features](library/m13/index.md).
 - Website: [t](templates/website-build.md) [e](examples/zahra-website-build.md),
-  [t](templates/website-motion.md) [e](examples/najma-website-motion.md),
-  [t](templates/concept-preview.md) [e](examples/zahra-concept-preview.md)
+  [t](templates/website-motion.md) [e](examples/najma-website-motion.md)

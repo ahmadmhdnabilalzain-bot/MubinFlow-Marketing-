@@ -1,0 +1,8 @@
+$ node tools/visual-flow.mjs init jobs/mubinflow-ae-site/order-probe.json --job agency-only --scenario upgrade --order-id mubinflow-ae-site --client mubinflow --intake lab/w-site-mubinflow/intake/signed-intake-v1.json
+REFUSED signed intake is for client mubinflow-ae-site, not mubinflow
+$ node tools/visual-flow.mjs init jobs/mubinflow-ae-site/order.json --job agency-only --scenario upgrade --order-id mubinflow-ae-site --client mubinflow-ae-site --intake lab/w-site-mubinflow/intake/signed-intake-v1.json
+order opened: jobs/mubinflow-ae-site/order.json
+$ node tools/visual-flow.mjs reintake jobs/mubinflow-ae-site/order.json --intake lab/w-site-mubinflow/intake/signed-intake.json
+intake replaced: jobs/mubinflow-ae-site/order.json (old kept as /home/user/MubinFlow-Marketing-/jobs/mubinflow-ae-site/superseded-intakes/2026-12-18T07-37-11-581Z-signed-intake-v1.json)
+$ node tools/visual-flow.mjs next jobs/mubinflow-ae-site/order.json
+{"step":"council-record","why":"the brand is settled"}

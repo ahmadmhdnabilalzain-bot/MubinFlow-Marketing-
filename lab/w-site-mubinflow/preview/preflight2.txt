@@ -1,0 +1,6 @@
+  council-1: ready
+  council-2: ready
+  council-3: ready
+  council-4: ready
+  council-5: ready
+PREFLIGHT concept-preview: 5 of 5 ready; no model call, no capture

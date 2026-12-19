@@ -1,0 +1,366 @@
+{
+ "job": "INT-mubinflow-ae-site",
+ "status": "refused",
+ "refusedWhy": "after round 2 only 2 members are left, at least 3 are needed",
+ "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+ "seats": [
+  {
+   "id": "claude-opus-creative-director",
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5",
+   "ms": 120413,
+   "costUsd": 0.7950090000000001,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/master-guide-2.md",
+     "website-guide/master-guide-3.md",
+     "website-guide/master-guide.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [
+    "L2",
+    "D1",
+    "I5",
+    "G18",
+    "C6",
+    "S7",
+    "M5",
+    "C3",
+    "S2",
+    "S3",
+    "G2",
+    "G10",
+    "G20",
+    "L4",
+    "I7",
+    "C5"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 31031,
+   "costUsd": 0.153141,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/master-guide.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [
+    "L2",
+    "L4",
+    "I5",
+    "C3",
+    "C4",
+    "S7",
+    "G1",
+    "G2",
+    "G10",
+    "G18",
+    "D1",
+    "M5"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 55979,
+   "costUsd": 0.252973,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.0.suite.live.1 Too big: expected string to have <=60 characters; concepts.1.suite.live.1 Too big: expected string to have <=60 characters"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "member": "claude-opus-creative-director",
+   "sector": "UAE SME owners buying CRM or ERP want to see the real product within seconds and know it fits their trade. They want Arabic and English with true RTL, an honest status for each product (live, not live yet, coming soon), real proof such as screens and the DET licence line (C3), and a short path to Start or a demo.",
+   "attractive": "One lit 3D scene with a job (I5, G10): eight matt slate tiles on a grained #10151C ground. Scroll lifts the Insurance Brokers tile into its real screens, shown full-bleed (D1), while the others dim as coming soon. Big editorial type (G18). Yellow is kept for Start only (G1, S2). The Arabic hero is composed RTL from the start.",
+   "extraValue": "A status rail for all eight products that the client team can edit as plain text. A designed reduced-motion still for every scene (M5). A matched Arabic display face (bar 6). A test lead in both languages before hand-off (T3). Proof from real specifics instead of invented logos (C3, bar 11). Every headline is four words or fewer (C7)."
+  },
+  {
+   "member": "claude-sonnet",
+   "sector": "UAE software buyers are owners and managers of small and mid-sized firms. They want to know in seconds what each system does for their trade, see real screens, and trust a Dubai maker. They want Arabic and English with full RTL, and clear control of work and cost.",
+   "attractive": "A calm, lit scene on the ink ground (#10151C), with one yellow action (#F7C948) and big editorial type. It opens on the real Insurance Brokers screens, and the Marketing card Start is clear. Arabic is designed right to left first. Nothing covers the hero. Motion has a still fallback.",
+   "extraValue": "A plain 'what was done and what it cost' view, shown as a real sample of the client-approval flow. Add a coming-soon sequence for the six other products, an Arabic and English demo walkthrough, and a Contact form that preselects the product. Use only supplied facts."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "UAE owners and managers of small and mid-sized firms want CRM and ERP software that shows its job in seconds: real product screens, full Arabic and English right-to-left, one clear next step, and no invented proof (C3, minimum-bar 11).",
+   "attractive": "One lit 3D scene of records flowing as the centrepiece (I5), real Insurance Brokers screens shown full-bleed (D1), oversized type, and one gold #F7C948 action for Marketing Start. Charcoal ground, never pure white (S7). Arabic designed right-to-left first, with a still under reduced motion (M5).",
+   "extraValue": "Show the client-approves-everything promise as a sample approval trail with the work and its cost. Add a calm roadmap of the six coming-soon products with a Contact interest link. Add a bilingual one-page product sheet to forward to a partner. Invent no figures."
+  }
+ ],
+ "drafts": [
+  {
+   "headline": "One system, two scripts",
+   "message": "MubinFlow runs a UAE company's records and marketing in one calm system, read as easily in Arabic as in English.",
+   "leadBelief": "A UAE owner trusts software that speaks his trade and his language at first glance, before any feature list.",
+   "centralIdea": "The bilingual ledger: one lit slate tablet carries the live Insurance Brokers cover screen, read from the left in English and from the right in Arabic, both first-class.",
+   "layout": [
+    "Floating header",
+    "Bilingual hero tablet",
+    "Maker and licence line",
+    "Insurance Brokers cover scrub",
+    "Marketing Start card",
+    "Coming soon shelf",
+    "Approval and cost trail",
+    "Arabic switch moment",
+    "Closing action band",
+    "Footer"
+   ],
+   "palette": [
+    "10151C",
+    "232B36",
+    "F4F6F8",
+    "434C59",
+    "5B6471",
+    "AEB7C4",
+    "F7C948"
+   ],
+   "lookAndFeel": "Grained ink ground with one soft key light from upper right; matt slate surfaces with hairline edges; warm off-white type; yellow only fills Start and its shape. Editorial asymmetry, wide air, no cards.",
+   "type": {
+    "families": "Instrument Serif display with Inter text; Arabic: IBM Plex Sans Arabic in two weights",
+    "scale": "Display 9rem at 0.95 line, -0.04em; H2 3rem; body 18px; label 12px; Arabic display 10rem, tracking 0"
+   },
+   "heroTreatment": "A lit slate tablet in WebGL tilts slowly; on its face the real client-cover screen, full-bleed, marked Example data. English headline left, Arabic right at matching scale; one yellow Start, Book a demo outlined.",
+   "suite": {
+    "live": [
+     "Insurance Brokers",
+     "Marketing (contact request until live)"
+    ],
+    "coming": [
+     "Six more sector systems, coming soon"
+    ],
+    "how": "A shelf of eight slate tablets under one light: Insurance Brokers lit and open with Book a demo, Marketing lit with its made picture and Start, six dimmed and engraved Coming soon."
+   },
+   "productAndWork": "Insurance Brokers shown by its real client-cover screen, demo data marked Example, scrubbed on scroll; Marketing by a made picture, no screenshot; our work as an approval trail with what was done and its cost.",
+   "motion": "Scroll turns the tablet a quarter on a written path (Motion and Theatre.js, no GSAP); masked line reveals, Arabic by word; reduced motion shows a designed still of each scene.",
+   "statement": "S1",
+   "shows": "product",
+   "screenIds": [
+    "client-cover"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Dark grained ink landing page, lit slate tablet showing an insurance client cover screen, English headline left, Arabic right, one yellow Start button",
+   "logo": "mubinflow-wordmark-paper.svg",
+   "cites": [
+    "L2",
+    "D1",
+    "I5",
+    "G18",
+    "C6",
+    "S7",
+    "M5",
+    "C3"
+   ],
+   "id": "claude-opus-creative-director-1",
+   "drafter": "claude-opus-creative-director"
+  },
+  {
+   "headline": "Restraint, by design",
+   "message": "Fewer screens, nothing loud: MubinFlow keeps a UAE company's working day in quiet order, in Arabic and English.",
+   "leadBelief": "Owners of busy UAE firms read calm as competence; a page that holds back noise shows the software will too.",
+   "centralIdea": "The quiet sheet: a warm off-white page lit like paper on a desk, where one real client-home screen rests as an embossed plate and each section takes something away.",
+   "layout": [
+    "Thin header",
+    "Paper plate hero",
+    "Dubai maker line",
+    "Client home plate",
+    "Marketing Start line",
+    "Coming soon index",
+    "Approve and see cost slip",
+    "Arabic page turn",
+    "Closing band",
+    "Footer"
+   ],
+   "palette": [
+    "F4F6F8",
+    "10151C",
+    "232B36",
+    "434C59",
+    "5B6471",
+    "AEB7C4",
+    "F7C948"
+   ],
+   "lookAndFeel": "Warm off-white paper ground with fine fibre grain and low daylight raking from the left; ink type, slate hairlines; yellow only on Start. Pictures sit as embossed plates with soft shadow; ordered air, never void.",
+   "type": {
+    "families": "Newsreader italic display with Inter Tight text; Arabic: Noto Naskh Arabic display, IBM Plex Sans Arabic text",
+    "scale": "Display 8rem italic at 1.0 line; H2 2.75rem; body 17px; label 12px; Arabic display 9rem, tracking 0"
+   },
+   "heroTreatment": "A paper plate embossed into the page in WebGL, raking light moving with the pointer; on it the real client-home screen, marked Example data. Italic serif headline set left; one yellow Start, Book a demo as an ink outline.",
+   "suite": {
+    "live": [
+     "Insurance Brokers",
+     "Marketing (contact request until live)"
+    ],
+    "coming": [
+     "Six more sector systems, coming soon"
+    ],
+    "how": "A printed index like a book's contents: eight product lines in serif, Insurance Brokers and Marketing in ink with their actions, six in slate grey marked Coming soon."
+   },
+   "productAndWork": "Insurance Brokers by its real client-home screen as one embossed plate, data marked Example; Marketing by a made still-life picture; our work as an approval slip showing work done and its cost.",
+   "motion": "Light rakes slowly across the paper as you scroll; plates lift a few pixels on a spring; sections fold in like turned pages. Reduced motion: still light, flat pages, no scrub.",
+   "statement": "S6",
+   "shows": "product",
+   "screenIds": [
+    "client-home"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Warm off-white paper landing page, embossed plate holding an insurance client home screen, italic serif headline, slate index, one yellow button",
+   "logo": "mubinflow-wordmark-ink.svg",
+   "cites": [
+    "S2",
+    "S3",
+    "G2",
+    "G10",
+    "G20",
+    "L4",
+    "I7",
+    "C5"
+   ],
+   "id": "claude-opus-creative-director-2",
+   "drafter": "claude-opus-creative-director"
+  },
+  {
+   "headline": "A Dubai maker, named",
+   "message": "QuotesDone Technologies builds MubinFlow in Dubai, under Dubai Trader Licence No. 1633275.",
+   "leadBelief": "A buyer trusts a business that puts its maker, licence and real screens in plain view.",
+   "centralIdea": "The page is a nameplate. Maker, licence line and real Insurance Brokers screens are the proof, shown before any claim.",
+   "layout": [
+    "Header with Book a demo",
+    "Hero: nameplate and live screen",
+    "Who makes it",
+    "Insurance Brokers, shown real",
+    "Book a demo",
+    "Marketing: Start",
+    "Six coming soon",
+    "Arabic, first-class",
+    "Privacy and Terms, as they are",
+    "Closing band",
+    "Footer with licence"
+   ],
+   "palette": [
+    "10151C",
+    "232B36",
+    "434C59",
+    "5B6471",
+    "AEB7C4",
+    "F4F6F8",
+    "F7C948"
+   ],
+   "lookAndFeel": "Deep ink ground with matt slate plates, like an engraved brass nameplate in cool light. Engraved licence numerals as large type. Quiet, restrained, no gold-on-black cliché; yellow is used for the action only.",
+   "type": {
+    "families": "Engraved-style high-contrast display, neo-grotesque text, mono for licence labels, Arabic display pair",
+    "scale": "Display 9rem, H2 3rem, body 1.125rem, mono label 0.75rem; four sizes"
+   },
+   "heroTreatment": "A lit slate plate engraved with QuotesDone Technologies and the licence number. Behind it, the real Insurance Brokers screen is full-bleed, and the plate slides aside on scroll to open it. One Book a demo button.",
+   "suite": {
+    "live": [
+     "Insurance Brokers",
+     "Marketing app (contact request)"
+    ],
+    "coming": [
+     "Six more systems, Coming soon"
+    ],
+    "how": "Eight slate plates in a row on one shelf, each engraved with name and status. Only Insurance Brokers is lit. The same facts appear in the same order on each plate."
+   },
+   "productAndWork": "Real Insurance Brokers screens are shown with demo data and labelled as demo. The Marketing card is a made picture. The footer repeats the maker and licence line exactly as given.",
+   "motion": "A slow light sweep crosses the engraved plate, and the plate slides to reveal the screen. Under reduced motion the plate and screen are stills, and the sweep stops.",
+   "statement": "S7",
+   "shows": "product",
+   "screenIds": [
+    "broker-insurance"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Full landing page on deep ink 10151C: a lit matt slate nameplate engraved with QuotesDone Technologies and licence numerals, a real Insurance Brokers screen full-bleed behind it labelled demo, eight engraved status plates on a shelf, one yellow Book a demo button, a licence footer. No pure black or white.",
+   "logo": "mubinflow-wordmark-paper.svg",
+   "cites": [
+    "L2",
+    "L4",
+    "I5",
+    "C3",
+    "C4",
+    "S7",
+    "G1",
+    "G2",
+    "G10",
+    "G18",
+    "D1",
+    "M5"
+   ],
+   "id": "claude-sonnet-2",
+   "drafter": "claude-sonnet"
+  }
+ ],
+ "dropped": [
+  {
+   "id": "claude-sonnet-1",
+   "drafter": "claude-sonnet",
+   "why": "the brand colour 5B6471 is not in its palette; an existing brand is kept"
+  }
+ ],
+ "reviews": [],
+ "picks": [],
+ "repairs": [
+  {
+   "seat": "claude-sonnet-web",
+   "phase": "draft",
+   "problem": "the answer is not the asked shape: concepts.0.suite.live Too small: expected array to have >=2 items",
+   "fixed": false
+  },
+  {
+   "seat": "claude-opus-creative-director",
+   "phase": "draft",
+   "problem": "the answer is not the asked shape: concepts.0.suite.coming.0 Too big: expected string to have <=60 characters; concepts.1.suite.coming.0 Too big: expected string to have <=60 characters",
+   "fixed": true
+  }
+ ],
+ "failureBudget": {
+  "limit": 2,
+  "used": 2,
+  "held": false
+ },
+ "elapsedMs": 120416,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": false,
+ "phaseMs": {
+  "brainstorm": 3,
+  "draft": 120410,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 1.201123
+}

@@ -1,0 +1,5 @@
+make-out-of-step: website-concept still fails after its gate revision, so nothing is filed
+
+1. you wrote "eight screenshots" but the record has 14 file(s)
+
+2. you wrote "eight supplied screenshots" but the record has 14 file(s)

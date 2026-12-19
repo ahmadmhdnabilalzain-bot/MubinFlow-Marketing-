@@ -19,6 +19,9 @@ import {
   marketingFloorSectorOf, marketingFloorSpeed,
   type MarketingFloorCriterion, type MarketingFloorScores,
 } from "@payroll/contract";
+import {
+  marketingFloorMatchAsk, marketingFloorMatches,
+} from "./floor-match";
 import { marketingEnsureReferences } from "./references";
 import { marketingStandardsFor } from "./standards";
 
@@ -44,6 +47,9 @@ export type MarketingFloorJudgeInput = {
   /** The guidelines ours is marked on, met or not met (LEDGER 4mj);
    * none while none are written. */
   guidelines?: { id: string; sentence: string; check: string }[];
+  /** The concept ours is the picture of (LEDGER 4qh): the judge says
+   * whether ours matches it; a point not met sends ours back. */
+  concept?: string;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -126,7 +132,7 @@ const ORIGINALITY = '"originality" (0 to 10, never null) is how far the '
 /** The judge's task: the four, blind, and the form of the answer. */
 export function marketingFloorTask(order: Entry[], kind: string,
   guidelines: { id: string; sentence: string }[] = [],
-  standards = ""): string {
+  standards = "", concept = ""): string {
   const names = (e: Entry, i: number) => `${LABELS[i]}: ${e.cap.files
     .map((f) => blindName(i, f)).join(", ")}`;
   const form = MARKETING_FLOOR_JUDGED.map((c) => `\"${c}\": n or null`)
@@ -139,6 +145,7 @@ export function marketingFloorTask(order: Entry[], kind: string,
     + `{"A": {${form}, "originality": n}, ...} for every letter. `
     + ABSENT + ORIGINALITY,
   ...marketingFloorGuidelineAsk(order, guidelines),
+  ...marketingFloorMatchAsk(oursLetter(order), concept),
   ...marketingFloorReskinAsk(oursLetter(order),
     floorSites(order).map((f) => f.letter)),
   ...(standards === "" ? [] : [standards])].join("\n");
@@ -254,12 +261,13 @@ export function marketingFloorAbsent(j: Judged[string] | undefined,
  * once, with the same pictures: the judgement's one slip, as the repair
  * turn of LEDGER 4mq; a second slip stops it. Both calls are paid. */
 async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
-  task: string, want: { id: string }[], still: boolean) {
+  task: string, want: { id: string }[], still: boolean, asked = false) {
   const files = blindFiles(order);
   const read = (t: string) => ({ j: marketingFloorParse(t),
     absent: marketingFloorAbsent(marketingFloorParse(t)[oursLetter(order)],
       still), marks: marketingFloorMarks(t, want),
-    reskin: marketingFloorReskins(t, floorSites(order)) });
+    reskin: marketingFloorReskins(t, floorSites(order)),
+    matches: marketingFloorMatches(t, asked) });
   const r = await d.judge({ task, files });
   try { return { ...read(r.text), r }; } catch (e) {
     const again = await d.judge({ files, task: `${task}\n\nYour last `
@@ -282,10 +290,11 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     ...caps]);
   const want = i.guidelines ?? [];
   const still = i.kind === "pictures";
-  const { j, marks, reskin, absent, r } = await askAndRead(d, order,
-    marketingFloorTask(order, i.kind, want, marketingStandardsFor(
+  const { j, marks, reskin, absent, r, matches } = await askAndRead(d,
+    order, marketingFloorTask(order, i.kind, want, marketingStandardsFor(
       still ? "concept" : "page", undefined, true,
-      marketingFloorSectorOf(i.sector) ?? undefined)), want, still);
+      marketingFloorSectorOf(i.sector) ?? undefined), i.concept ?? ""),
+    want, still, (i.concept ?? "") !== "");
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
     return scoresOf(j[LABELS[at] as string] ?? {}, order[at]!.cap,
@@ -313,7 +322,9 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     ...(Object.keys(absent).length > 0 ? { absent } : {}),
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
     outcome: marketingFloorOutcome(c.falls, i.round,
-      marks.filter((g) => !g.met).length, reskin.length), at: d.now() });
+      marks.filter((g) => !g.met).length + matches.filter((x) => !x.met)
+        .length, reskin.length), at: d.now(),
+    ...(matches.length > 0 ? { matches } : {}) });
 }
 
 /** The judge's mark on each guideline: every id, once; throws when one
