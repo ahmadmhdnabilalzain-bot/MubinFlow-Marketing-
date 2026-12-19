@@ -1186,19 +1186,59 @@
  },
  {
   "id": "4qe",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
   "evidence": [
    "tools/concept-preview.test.mjs",
    "tools/concept-preview-flow.test.mjs",
-   "tools/lib/preview-gates.mjs",
    "tools/lib/preview-run.mjs",
    "tools/lib/preview-flow.mjs",
    "tools/lib/make-preview.mjs",
    "tools/lib/brand-source.mjs",
    "tools/lib/concept-show.mjs",
-   "test: 4qe: a floor fail revises once with the whole verdict"
+   "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
-  "why": "every concept gets a coded preview, floor-judged, before the go"
+  "why": "coded preview page replaced by one image per concept (4qf)"
+ },
+ {
+  "id": "4qf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-preview.test.mjs",
+   "tools/concept-preview-flow.test.mjs",
+   "tools/lib/preview-prompt.mjs",
+   "tools/lib/preview-image.mjs",
+   "tools/lib/preview-run.mjs",
+   "tools/lib/make-preview.mjs",
+   "test: 4qf: five concepts give five PNGs, five prompts"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4qg",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-preview.test.mjs",
+   "tools/lib/preview-prompt.mjs",
+   "tools/lib/preview-flow.mjs",
+   "test: 4qg: an Arabic letter in a prompt is a fault"
+  ],
+  "fix": "None needed"
+ },
+ {
+  "id": "4qh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "go records the chosen preview; the build is judged against it"
+ },
+ {
+  "id": "4qi",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: previews stay on fal, as 4pd chose for Nano Banana 3"
  }
 ]

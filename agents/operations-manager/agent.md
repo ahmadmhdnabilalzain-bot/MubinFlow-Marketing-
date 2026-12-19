@@ -971,7 +971,7 @@ Not in the product, so never request them: `freelancer-roster`.
   signer's manager `managing-director`
 - `website-brief` (you sign): maker `account-manager`; signer
   `operations-manager`; signer's manager `managing-director`
-- `concept-preview` (you sign): maker `web-developer`; signer
+- `concept-preview` (you sign): maker `generation-specialist`; signer
   `operations-manager`; signer's manager `managing-director`
 - `council-record` (you sign): maker `creative-director`; signer
   `operations-manager`; signer's manager `managing-director`

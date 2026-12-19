@@ -1,10 +1,12 @@
-// `make <order> concept-preview` (LEDGER 4qe): for each of the five
-// kept concepts of the filed website-concept document, the web
-// developer's seat builds one static page, the code gates and the floor
-// gate judge it (tools/lib/preview-run.mjs), and the order records, per
-// concept, the page, its captures, its verdict, whether it passed or is
-// held and why, and what it cost. A held concept never stops the run
-// (LEDGER 4mq). Spend is metered under the order's spend rule.
+// `make <order> concept-preview` (LEDGER 4qf, 4qg, 4qh): for each of the
+// five kept concepts of the filed website-concept document, the
+// generation specialist's seat writes one image prompt, Nano Banana 3
+// makes one PNG, and the creative director's seat judges it against the
+// reference list and the concept (tools/lib/preview-run.mjs). The order
+// records, per concept, the image, its prompt, its verdict, whether it
+// passed or is held and why, and what it cost. A held concept never
+// stops the run (LEDGER 4mq). Spend is metered under the order's spend
+// rule.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSystem } from '../media-review.mjs';
@@ -15,17 +17,15 @@ import { dirOf, json, logEvent, refuse, rel, uae } from './make-util.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import { MAKER, makerModel } from './preview-maker.mjs';
-import { previewOne } from './preview-run.mjs';
+import { WRITER, writerModel } from './preview-prompt.mjs';
+import { imageSeam, previewOne } from './preview-run.mjs';
 import {
   PREVIEW, recordOf, supersedePreview, tmpDir,
 } from './preview-flow.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
-import { fetchFont } from './preview-google.mjs';
-import { knownFamilies, preflightOne } from './preview-preflight.mjs';
-import {
-  capturePreview, probeFonts, serve,
-} from './preview-browser.mjs';
+import { preflightOne, seatFaults } from './preview-preflight.mjs';
+import { wordmarkFile } from './preview-image.mjs';
+import { costLine, estimate, readPrices } from './preview-cost.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -33,19 +33,18 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 
 /** The seams of a run: the real ones, each replaceable by a test's. */
 export function seamsOf(order, opts, deps) {
-  const model = deps.model ?? makerModel(root);
-  const ask = deps.ask ?? ((r) => withUsage({ job: opts['job-number'],
-    step: PREVIEW, role: MAKER, root: deps.jobsRoot },
-  () => claudeAsk(r)));
+  const model = deps.model ?? writerModel(root);
+  const meter = (role, fn) => withUsage({ job: opts['job-number'],
+    step: PREVIEW, role, root: deps.jobsRoot }, fn);
+  const ask = deps.ask ?? ((r) => meter(WRITER, () => claudeAsk(r)));
+  const image = deps.image ?? ((a) => meter(WRITER, () => imageSeam({
+    client: order.orderId })(a)));
   const floor = deps.floor ?? (async (a) => (await import(
-    '../floor-gate.mjs')).floorVerdict({ kind: 'page', job: a.job,
-    subject: a.subject, sector: a.sector, round: a.round,
-    'ours-dir': a.dir, out: a.out }));
-  return { model, one: deps.previewOne ?? previewOne, d: { ask, floor,
-    serve: deps.serve ?? serve,
-    probe: deps.probe ?? probeFonts,
-    capture: deps.capture ?? capturePreview,
-    fetchFont: deps.fetchFont ?? fetchFont } };
+    '../floor-gate.mjs')).floorVerdict({ kind: 'pictures', job: a.job,
+    subject: a.subject, sector: a.sector, round: a.round, ours: a.ours,
+    concept: a.concept, out: a.out }));
+  return { model, one: deps.previewOne ?? previewOne,
+    d: { ask, image, floor } };
 }
 
 /** The five kept concepts of the order's filed concept document. */
@@ -66,45 +65,43 @@ async function factsOf(w, order, opts, deps, model) {
   const text = order.businessRead?.file
     && fs.existsSync(order.businessRead.file)
     ? fs.readFileSync(order.businessRead.file, 'utf8') : undefined;
+  const limits = await import('../../packages/media-gen/src/'
+    + 'prompt-limits.ts');
   return { order, opts, m, root, model, sector: order.sector ?? sector,
     job: opts['job-number'], docs: path.join(dirOf(deps.file), 'docs'),
-    system: buildSystem(MAKER).text, shared: sharedOf(order, text),
+    system: buildSystem(WRITER).text, shared: sharedOf(order, text),
     context: orderContext(order), suite: suiteRecordOf(order),
     limits: deps.limits ?? limitsOf(order), tmp: tmpDir(),
-    guidelines: deps.guidelines ?? m.marketingFloorGuidelinesInUse(sector,
-      'page', root) };
+    limit: deps.limit ?? limits.LIMITS['nano-banana'].hardChars,
+    ...(deps.wordmark ? { wordmark: deps.wordmark }
+      : { wordmarkOf: (c) => wordmarkFile(order, opts, c) }) };
 }
 
 /** One concept, never stopping the run: a failure holds that concept. */
 async function safely(c, i, d, one) {
   try { return await one(c, i, d); } catch (e) {
-    return { concept: c.id, headline: c.headline, page: `docs/${
-      PREVIEW}/${c.id}/index.html`, outcome: 'held', rounds: 1,
-    reasons: [`the call failed: ${String(e.message).slice(0, 300)}`],
-    costUsd: 0 };
+    return { concept: c.id, headline: c.headline, outcome: 'held',
+      rounds: 1, reasons: [`the call failed: ${String(e.message)
+        .slice(0, 300)}`], costUsd: 0 };
   }
 }
 
 /** The free preflight of every concept, printed: "ready" or each reason.
- * Returns how many are ready. A font that cannot be fetched is told
- * here; the run holds the concept only when the page's own families
- * cannot be loaded. */
-async function preflight(five, i, d) {
-  const cache = path.join(i.docs, PREVIEW, '_fonts');
-  const known = await knownFamilies(cache, d);
+ * Returns how many are ready. */
+function preflight(five, i) {
   let ready = 0;
   for (const c of five) {
-    const r = await preflightOne(c, i, d, cache, known).catch((e) => ({
-      reasons: [`preflight failed: ${String(e.message).slice(0, 200)}`],
-      families: [] }));
+    const r = preflightOne(c, i);
     if (r.reasons.length === 0) ready += 1;
-    const fonts = r.families.length > 0 ? ` (fonts: ${r.families
-      .join(', ')})` : '';
-    console.log(`  ${c.id}: ${r.reasons.length === 0 ? `ready${fonts}`
-      : `${r.reasons.join('; ')}${fonts}`}`);
+    console.log(`  ${c.id}: ${r.reasons.length === 0 ? `ready (screens: ${
+      r.screens}, logo: ${r.logo || 'no'})` : r.reasons.join('; ')}`);
   }
   return ready;
 }
+
+/** The judge seat's model, as org/runtime.json gives it. */
+const judgeOf = () => JSON.parse(fs.readFileSync(path.join(root, 'org',
+  'runtime.json'), 'utf8')).models['creative-director'];
 
 /** `make <order> concept-preview --job-number n [--preflight]`. */
 export async function makePreview(w, fileName, order, life, deps) {
@@ -114,9 +111,16 @@ export async function makePreview(w, fileName, order, life, deps) {
   const opts = deps.opts ?? {};
   const { model, d, one } = seamsOf(order, opts, deps);
   const i = await factsOf(w, order, opts, deps, model);
-  const ready = await preflight(five, i, d);
-  if (opts.preflight !== undefined) return console.log(`PREFLIGHT ${PREVIEW}: ${
-    ready} of ${five.length} ready; no model call, no capture`);
+  if (opts.preflight !== undefined) {
+    const ready = preflight(five, i);
+    return console.log(`PREFLIGHT ${PREVIEW}: ${ready} of ${five.length} `
+      + 'ready; no model call, no image call, no judge call');
+  }
+  const bad = seatFaults(root);
+  if (bad.length > 0) return refuse(bad.map((b) => `make-preview: ${b}`));
+  console.log(costLine(estimate(readPrices(path.join(root, 'tools', 'lib',
+    'usage-prices.json')), { writer: i.model, judge: judgeOf(), n:
+    five.length })));
   const started = uae(Date.now());
   const rows = [];
   try { for (const c of five) rows.push(await safely(c, i, d, one)); } finally {
@@ -149,12 +153,12 @@ async function fileIt(w, fileName, order, life, k, deps) {
   order.records.push(k.rec);
   const passed = k.rows.filter((r) => r.outcome === 'passed').length;
   if (passed > 0) order.signed = [...new Set([...order.signed, PREVIEW])];
-  await logEvent(w, { kind: 'agent', id: MAKER }, 'version-saved', PREVIEW,
-    `${PREVIEW}-v1`, `${MAKER} made ${PREVIEW}: ${passed} of ${
+  await logEvent(w, { kind: 'agent', id: WRITER }, 'version-saved', PREVIEW,
+    `${PREVIEW}-v1`, `${WRITER} made ${PREVIEW}: ${passed} of ${
       k.rows.length} passed (USD ${k.cost.toFixed(4)})`);
   deps.write(fileName, order);
   for (const r of k.rows) console.log(`  ${r.concept}: ${r.outcome}${
     r.outcome === 'held' ? ` (${r.reasons.join('; ').slice(0, 200)})` : ''}`);
-  console.log(`RECORDED ${PREVIEW} make by ${MAKER}: ${passed} of ${
+  console.log(`RECORDED ${PREVIEW} make by ${WRITER}: ${passed} of ${
     k.rows.length} passed (USD ${k.cost.toFixed(4)}); ${rel(k.docFile)}`);
 }

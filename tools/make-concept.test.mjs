@@ -368,7 +368,8 @@ test('show then go: the go needs the owner, the sheet shown and the '
   const go = quiet(() => goCommand(file, said, deps));
   assert.equal(go.code, 0, go.out);
   const order = read(file);
-  assert.equal(order.ownerGo, true);
+  assert.ok(order.ownerGo, '4qh: the go is on the order');
+  assert.equal(order.ownerGo.chosen.length, 5);
   assert.ok(order.signed.includes('website-concept'));
   const doc = read(order.records.at(-1).files[0]);
   const g = doc.body.conceptReview.ownerGo;

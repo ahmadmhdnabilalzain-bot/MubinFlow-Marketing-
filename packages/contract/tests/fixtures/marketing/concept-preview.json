@@ -1,11 +1,11 @@
 {
-  "_from": "skills/web-developer/examples/zahra-concept-preview.md",
+  "_from": "skills/generation-specialist/examples/zahra-concept-preview.md",
   "envelope": {
     "artifact": "concept-preview",
     "client": "Zahra Home Furnishing (fictional)",
     "version": 1,
     "date": "2026-12-10",
-    "author": "web-developer",
+    "author": "generation-specialist",
     "status": "signed-off",
     "builtFrom": [
       {
@@ -36,10 +36,6 @@
         "next": "judges the held concepts, approves the rest"
       },
       {
-        "to": "generation-specialist",
-        "next": "makes the pictures of the chosen concepts"
-      },
-      {
         "to": "account-manager",
         "next": "shows the passed previews to the owner"
       }
@@ -52,28 +48,25 @@
       {
         "concept": "warm-ledger",
         "headline": "Rooms that feel settled",
-        "page": "docs/concept-preview/warm-ledger/index.html",
-        "desktop": "docs/concept-preview/warm-ledger/capture/desktop.png",
-        "phone": "docs/concept-preview/warm-ledger/capture/phone.png",
         "verdict": "docs/concept-preview/warm-ledger/verdict.json",
         "outcome": "passed",
         "reasons": [],
         "rounds": 1,
-        "costUsd": 0.9
+        "costUsd": 0.9,
+        "image": "docs/concept-preview/warm-ledger/preview.png",
+        "prompt": "docs/concept-preview/warm-ledger/prompt.txt"
       },
       {
         "concept": "tile-story",
         "headline": "A maker for each piece",
-        "page": "docs/concept-preview/tile-story/index.html",
-        "desktop": "docs/concept-preview/tile-story/capture/desktop.png",
-        "phone": "docs/concept-preview/tile-story/capture/phone.png",
         "verdict": "docs/concept-preview/tile-story/verdict.json",
         "outcome": "held",
         "reasons": [
           "Text too small on phone."
         ],
         "rounds": 3,
-        "costUsd": 1.6
+        "costUsd": 1.6,
+        "prompt": "docs/concept-preview/tile-story/prompt.txt"
       }
     ]
   }

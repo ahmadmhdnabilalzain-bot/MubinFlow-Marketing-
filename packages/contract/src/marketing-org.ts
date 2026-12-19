@@ -1316,15 +1316,11 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "concept-preview",
-    name: "Concept previews: each concept as a coded page, floor-judged",
+    name: "Concept previews: each concept as an image, floor-judged",
     stage: "production",
-    producer: "web-developer",
+    producer: "generation-specialist",
     inProduct: true,
-    consumers: [
-      "creative-director",
-      "generation-specialist",
-      "account-manager",
-    ],
+    consumers: ["creative-director", "account-manager"],
     reviewers: ["creative-director"],
     signOff: "operations-manager",
     approval: null,

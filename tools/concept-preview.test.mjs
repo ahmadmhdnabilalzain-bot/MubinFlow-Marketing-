@@ -1,353 +1,361 @@
-// Every concept gets a judged visual preview (LEDGER 4qe): a coded page
-// of its own, held to the concept's palette, faces, signed facts and
-// screens, captured on desktop and phone, judged by the floor gate, and
-// shown to the owner only if it passed. The maker, the browser, the
-// capture and the judge are fakes: nothing is paid.
+// Every concept gets one judged preview image (LEDGER 4qf, 4qg, 4qh):
+// the generation specialist's seat writes an image prompt, code holds it
+// to the concept before any image call, Nano Banana 3 makes one PNG, and
+// the creative director's seat judges it against the reference list and
+// the concept. The writer, the image call and the judge are fakes:
+// nothing is paid and no network is reached.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { nextStep } from './lib/brand-source.mjs';
-import { previewFaults, loadFaults } from './lib/preview-gates.mjs';
+import {
+  conceptText, promptFaults, writerTask,
+} from './lib/preview-prompt.mjs';
 import { previewOne } from './lib/preview-run.mjs';
-import { filesOf } from './lib/preview-maker.mjs';
-import { serve, probeFonts, findBrowser } from './lib/preview-browser.mjs';
-import { writeFonts } from './lib/preview-fonts.mjs';
+import { preflightOne } from './lib/preview-preflight.mjs';
+import { makeImage, wordmarkPng, wordmarkFile } from './lib/preview-image.mjs';
 import {
-  goPreviewProblems, previewLines, previewStands,
+  goPreviewProblems, headlinesOf, lastPrompt, previewLines,
 } from './lib/preview-flow.mjs';
-import { conceptFingerprint } from './lib/step-loop.mjs';
+import { estimate, readPrices } from './lib/preview-cost.mjs';
 import {
-  block, concept, facts, page, seams, verdict,
+  PNG, concept, facts, prompt, ROOT, seams, verdict,
 } from './lib/preview-testkit.mjs';
 
 register();
 const m = await import('../packages/marketing/src/marketing/index.ts');
-const c = await import('../packages/contract/src/index.ts');
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'preview-gate-'));
-const gates = (html, over = {}) => previewFaults({ concept: concept(),
-  files: { 'index.html': html }, dir: tmp(), order: {}, suite: undefined,
-  screens: [], m, ...over });
+const faults = (p, over = {}) => promptFaults({ prompt: p,
+  concept: concept(), order: {}, suite: undefined, m, limit: 4000,
+  ...over });
+const run = (s, c = concept(), over = {}) => previewOne(c,
+  facts({}, { m, ...over }), s.d);
 
-test('4qe: a good page has no fault', () => {
-  assert.deepEqual(gates(page()), []);
+test('4qf: a good prompt has no fault', () => {
+  assert.deepEqual(faults(prompt()), []);
 });
 
-test('4qe: a colour outside the concept\'s palette is a fault', () => {
-  for (const css of ['h1{color:#FF0000}', 'p{background:rgb(1,2,3)}',
-    'p{border:1px solid white}']) {
-    const bad = gates(page({ css }));
-    assert.ok(bad.some((f) => /not in the concept's palette/.test(f)),
-      css);
-  }
-  assert.deepEqual(gates(page({ css: 'h1{color:#c9a227;border:1px solid '
-    + 'rgba(16,21,28,.5)}' })), []);
-});
-
-test('4qe: a face that cannot load is a fault, before and in the '
-  + 'browser', () => {
-  const first = gates(page({ css: 'h1{font-family:sans-serif}' }));
-  assert.ok(first.some((f) => /first family of a rule is a default/
-    .test(f)));
-  const own = gates(page({ css: '@font-face{font-family:X;src:url(x)}' }));
-  assert.ok(own.some((f) => /declares its own @font-face/.test(f)));
-  const slow = loadFaults({ families: { Inter: { used: true,
-    loaded: false } } }, ['Inter']);
-  assert.match(slow[0], /did not load in the browser/);
-  assert.match(loadFaults({ families: { Inter: { used: false,
-    loaded: false } } }, ['Inter'])[0], /no text of the page uses it/);
-  assert.deepEqual(loadFaults({ families: { Inter: { used: true,
-    loaded: true } } }, ['Inter']), []);
-});
-
-test('4qe: the word AI, a headline not word for word and a page that '
-  + 'is not static are faults', () => {
-  const ai = gates(page({ body: '<p>Built with AI for you.</p>' }));
-  assert.ok(ai.some((f) => /says "AI"/.test(f)));
-  assert.equal(gates(page({ body: '<p>Maine and AIM are words.</p>' }))
-    .some((f) => /says "AI"/.test(f)), false);
-  const head = gates(page().replace('velvet harbour', 'copper'));
-  assert.ok(head.some((f) => /headline is not on the page/.test(f)));
-  const live = gates(page({ body: '<script>1</script>' }));
-  assert.ok(live.some((f) => /page is static/.test(f)));
-  const net = gates(page({ css: '@import url(https://x.com/a.css);' }));
-  assert.ok(net.some((f) => /loads from the network/.test(f)));
-});
-
-test('4qe: the page keeps the concept\'s language and direction', () => {
-  const ar = concept({ lookAndFeel: 'Arabic-first, set right to left.' });
-  assert.ok(gates(page(), { concept: ar }).some((f) =>
-    /leads with Arabic/.test(f)));
-  assert.ok(gates(page({ lang: 'ar' }), { concept: ar }).some((f) =>
-    /dir="rtl"/.test(f)));
-  assert.deepEqual(gates(page({ lang: 'ar', dir: 'rtl' }),
-    { concept: ar }), []);
-});
-
-test('4qe: a screen that is not the supplied file, byte for byte, is a '
-  + 'fault; so is a picture that is not a supplied screen', () => {
-  const dir = tmp();
-  const src = path.join(dir, 'shot-1.png');
-  fs.writeFileSync(src, 'the supplied bytes');
-  const screens = [{ id: 'shot-1', file: src, name: 'shot-1.png' }];
-  const shown = page({ body: '<img src="screens/shot-1.png" alt="">' });
-  fs.mkdirSync(path.join(dir, 'screens'));
-  fs.writeFileSync(path.join(dir, 'screens', 'shot-1.png'), 'the supplied '
-    + 'bytes');
-  assert.deepEqual(gates(shown, { dir, screens }), []);
-  fs.writeFileSync(path.join(dir, 'screens', 'shot-1.png'), 'redrawn');
-  assert.ok(gates(shown, { dir, screens }).some((f) =>
-    /not the supplied file, byte for byte/.test(f)));
-  const stock = page({ body: '<img src="hero.jpg" alt="">' });
-  assert.ok(gates(stock, { dir, screens }).some((f) =>
-    /stock or generated picture is refused/.test(f)));
-  const other = page({ body: '<img src="screens/other.png" alt="">' });
-  assert.ok(gates(other, { dir, screens }).some((f) =>
-    /not a screen this concept names/.test(f)));
-});
-
-test('4qe: the maker writes pages only; fonts and screens are code\'s',
-  () => {
-    const ok = filesOf(`${block('index.html', page())}\n${block('style.css',
-      'p{color:#C9A227}')}`);
-    assert.deepEqual(Object.keys(ok.files), ['index.html', 'style.css']);
-    const bad = filesOf(block('screens/x.png', 'raw'));
-    assert.match(bad.faults[0], /not allowed/);
-    assert.match(filesOf('no files here').faults[0], /FILE index\.html/);
-  });
-
-test('4qe: code writes the faces of the catalogue from files kept in '
-  + 'this repository', () => {
-  const dir = tmp();
-  const got = writeFonts(path.resolve(import.meta.dirname, '..'), dir,
-    ['Inter', 'Noto Sans Arabic', 'Nonesuch']);
-  assert.deepEqual(got.sort(), ['inter-latin-wght.woff2',
-    'noto-sans-arabic-arabic-wght.woff2']);
-  const css = fs.readFileSync(path.join(dir, 'fonts.css'), 'utf8');
-  assert.match(css, /font-family:"Inter"/);
-  assert.doesNotMatch(css, /Nonesuch/);
-});
-
-const bad = () => block('index.html', page({ css: 'h1{color:#FF0000}' }));
-const good = () => block('index.html', page());
-const run = (i, d) => previewOne(concept(), i, d);
-const fx = (change = {}) => facts({}, { m, ...change });
-
-test('4qe: a code fault is revised once, then that concept is held '
-  + 'with its reasons and never judged', async () => {
-  const s = seams({ pages: [bad()] });
-  const row = await run(fx(), s.d);
-  assert.equal(s.calls.ask, 2);
-  assert.equal(s.calls.floor, 0);
+test('4qg: an Arabic letter in a prompt is a fault, before any image '
+  + 'call, then rewritten once, then the concept is held', async () => {
+  const arabic = prompt('Headline \u0645\u0631\u062d\u0628\u0627.');
+  assert.ok(faults(arabic).some((f) => /Arabic letter/.test(f)));
+  const s = seams({ prompts: [arabic] });
+  const row = await run(s);
   assert.equal(row.outcome, 'held');
-  assert.match(row.reasons.join(), /not in the concept's palette/);
-  assert.equal(row.desktop, undefined);
-  assert.match(s.calls.tasks[1], /not in the concept's palette/);
+  assert.equal(s.calls.ask, 2, 'written, then rewritten once');
+  assert.equal(s.calls.image, 0, 'no image call');
+  assert.equal(s.calls.floor, 0);
+  assert.match(row.reasons.join(' '), /Arabic/);
+  assert.match(s.calls.tasks[1], /Arabic letter/, 'the faults are given');
 });
 
-test('4qe: a code fault fixed in the revision goes on to the judge',
-  async () => {
-    const s = seams({ pages: [bad(), good()] });
-    const i = fx();
-    const row = await run(i, s.d);
-    assert.equal(row.outcome, 'passed');
-    assert.equal(s.calls.ask, 2);
-    assert.equal(row.rounds, 2);
-    assert.ok(fs.existsSync(path.join(i.docs, 'concept-preview',
-      'council-1', 'fonts.css')), 'code wrote the faces');
-  });
-
-test('4qe: a floor fail revises once with the whole verdict, then a '
-  + 'pass stands with its captures and verdict recorded', async () => {
-  const s = seams({ pages: [good()], verdicts: [verdict('back'),
-    verdict('pass')] });
-  const i = fx();
-  const row = await run(i, s.d);
+test('4qg: a rewrite that drops the Arabic goes on to the image',
+async () => {
+  const s = seams({ prompts: [prompt('\u0645'), prompt()] });
+  const row = await run(s);
   assert.equal(row.outcome, 'passed');
   assert.equal(s.calls.ask, 2);
+  assert.equal(s.calls.image, 1);
+});
+
+test('4qf: a prompt with "AI", one missing a palette hex or one over the '
+  + 'limit is refused', async () => {
+  assert.ok(faults(prompt('Smart AI tools.')).some((f) => /"AI"/.test(f)));
+  assert.deepEqual(faults(prompt('Smart tools.')), []);
+  const lost = 'A tall page with a hero in #10151C and the headline.';
+  assert.ok(faults(lost).some((f) => /#C9A227/.test(f)));
+  assert.ok(faults(prompt(), { limit: 50 }).some((f) => /limit is 50/
+    .test(f)));
+  const s = seams({ prompts: [lost] });
+  const row = await run(s);
+  assert.equal(row.outcome, 'held');
+  assert.equal(s.calls.image, 0);
+});
+
+test('4qf: an empty prompt is refused twice and held with its reason',
+async () => {
+  const s = seams({ prompts: [''] });
+  const row = await run(s);
+  assert.equal(row.outcome, 'held');
+  assert.ok(row.reasons.length > 0);
+});
+
+test('4qf: a judge fail remakes once with the whole verdict, then '
+  + 'holds', async () => {
+  const s = seams({ verdicts: [verdict('back'), verdict('held', 2)] });
+  const f = facts({}, { m });
+  const row = await previewOne(concept(), f, s.d);
+  assert.equal(row.outcome, 'held');
+  assert.equal(row.rounds, 2);
+  assert.equal(s.calls.image, 2);
   assert.equal(s.calls.floor, 2);
-  assert.match(s.calls.tasks[1], /floor gate sent the page back/);
+  assert.match(s.calls.tasks[1], /The judge sent the image back/);
   assert.match(s.calls.tasks[1], /"criterion":"type"/);
-  for (const k of ['page', 'desktop', 'phone', 'verdict']) {
-    assert.ok(fs.existsSync(path.join(i.docs, row[k].replace(
-      /^docs\//, ''))), `${k}: ${row[k]}`);
-  }
-  assert.equal(row.costUsd, Number((0.05 * 2 + 0.2 * 2).toFixed(4)));
+  assert.match(row.reasons.join(' '), /fell short .* on type/);
+  assert.equal(row.image, undefined, 'a held concept shows no image');
+  const dir = path.join(f.docs, 'concept-preview', 'council-1');
+  const log = JSON.parse(fs.readFileSync(path.join(dir, 'verdict.json'),
+    'utf8'));
+  assert.deepEqual(log.map((x) => x.round), [1, 2]);
+  const said = fs.readFileSync(path.join(dir, 'prompt.txt'), 'utf8');
+  assert.match(said, /=== round 1, attempt 1 ===/);
+  assert.match(said, /=== round 2, attempt 1 ===/);
 });
 
-test('4qe: a second floor fail holds the concept with its reasons; '
-  + 'its captures are kept but the row says held', async () => {
-  const s = seams({ pages: [good()], verdicts: [verdict('back')] });
-  const row = await run(fx(), s.d);
-  assert.equal(s.calls.ask, 2);
+test('4qf: a fail then a pass is passed after one remake, with the '
+  + 'files kept', async () => {
+  const s = seams({ verdicts: [verdict('back'), verdict('pass', 2)] });
+  const f = facts({}, { m });
+  const row = await previewOne(concept(), f, s.d);
+  assert.equal(row.outcome, 'passed');
+  assert.equal(row.rounds, 2);
+  assert.equal(row.image, 'docs/concept-preview/council-1/preview.png');
+  assert.ok(fs.readFileSync(path.join(f.docs, 'concept-preview',
+    'council-1', 'preview.png')).equals(PNG));
+  assert.equal(row.costUsd, Number((2 * (0.05 + 0.07 + 0.2)).toFixed(4)));
+  const c = await import('../packages/contract/src/index.ts');
+  assert.deepEqual(c.marketingConceptPreviewProblems({ fingerprint: 'f',
+    costUsd: 1, previews: [row] }), []);
+});
+
+test('4qh: a mismatch the judge marks is a fail with its reason, and '
+  + 'the judge is given the concept', async () => {
+  const miss = verdict('back', 1, [{ point: 'hero', met: false,
+    note: 'a photo hero, not the dark one' }]);
+  miss.falls = [];
+  const s = seams({ verdicts: [miss, verdict('pass', 2)] });
+  const row = await run(s);
+  assert.equal(row.outcome, 'passed');
+  assert.match(s.calls.tasks[1], /"point":"hero"/);
+  assert.match(s.calls.judged[0].concept, /Palette: #C9A227 #10151C/);
+  assert.match(s.calls.judged[0].concept, /Layout and section order/);
+  const only = seams({ verdicts: [miss] });
+  const held = await run(only);
+  assert.match(held.reasons.join(' '), /does not match its concept on hero/);
+});
+
+test('4qf: the references are the wordmark, then the concept\'s screens',
+async () => {
+  const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
+  fs.writeFileSync(path.join(shots, 'screen-1.png'), PNG);
+  fs.writeFileSync(path.join(shots, 'screen-2.png'), PNG);
+  const s = seams();
+  const f = facts({}, { m, opts: { 'screens-dir': shots } });
+  const row = await previewOne(concept({ screenIds: ['screen-1',
+    'screen-2'] }), f, s.d);
+  assert.equal(row.outcome, 'passed');
+  assert.deepEqual(s.calls.refs[0], ['wordmark', 'screen screen-1',
+    'screen screen-2']);
+  assert.match(s.calls.tasks[0], /Reference images, in order: wordmark/);
+  const none = seams();
+  const lost = await previewOne(concept({ screenIds: ['screen-9'] }),
+    facts({}, { m, opts: { 'screens-dir': shots } }), none.d);
+  assert.equal(lost.outcome, 'held');
+  assert.match(lost.reasons[0], /no file for the screen screen-9/);
+  assert.equal(none.calls.ask, 0);
+});
+
+test('4qf: no wordmark file holds the concept before any call', async () => {
+  const s = seams();
+  const row = await run(s, concept(), { wordmark: undefined });
   assert.equal(row.outcome, 'held');
-  assert.match(row.reasons.join(), /fell short of the reference list/);
-  assert.ok(row.desktop && row.phone, 'the captures are recorded');
-});
-
-test('4qe: a screen missing from the uploads holds the concept before '
-  + 'any paid call', async () => {
-  const s = seams({ pages: [good()] });
-  const row = await previewOne(concept({ screenIds: ['no-such-shot'] }),
-    facts(), s.d);
+  assert.match(row.reasons[0], /no wordmark file/);
   assert.equal(s.calls.ask, 0);
-  assert.equal(row.outcome, 'held');
-  assert.match(row.reasons[0], /no file for the screen no-such-shot/);
 });
 
-test('4qe: a run that costs more than the order\'s spend rule allows '
-  + 'is held', async () => {
-  const s = seams({ pages: [good()] });
-  const row = await run(fx({ limits: { maxCostMicros: 1000 } }), s.d);
-  assert.equal(row.outcome, 'held');
-  assert.match(row.reasons.join(), /spend rule/);
+test('4qf: the writer\'s task holds the concept\'s own pagePicture '
+  + 'prompt as the starting draft, and says English only', () => {
+  const c = concept();
+  const t = writerTask({ concept: c, shared: 's', context: 'c',
+    refs: ['wordmark'], limit: 4000, fix: [] });
+  assert.ok(t.includes(c.pagePicture.prompt), 'the draft is in the task');
+  assert.match(t, /starting draft/);
+  assert.match(t, /turn it into the English left-to-right page/);
+  assert.match(t, /FULL landing page/);
+  assert.match(t, /#C9A227 #10151C/);
+  const bare = writerTask({ concept: concept({ pagePicture: undefined }),
+    shared: 's', context: 'c', refs: [], limit: 4000, fix: ['one fault'] });
+  assert.match(bare, /none written/);
+  assert.match(bare, /1\. one fault/);
 });
 
-const chrome = await findBrowser();
-
-test('am-30: the font probe with no browser says so in plain words, '
-  + 'and never launches with null', async () => {
-  await assert.rejects(probeFonts('http://127.0.0.1:1/', ['Inter'],
-    { find: async () => null }),
-  /no Chromium found for the font probe \(site-look findChromium\)/);
+test('4qf: the wordmark is the PNG as it is, or the SVG rasterised; '
+  + 'other files are refused', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wm-'));
+  const png = path.join(dir, 'a.png');
+  const svg = path.join(dir, 'mubinflow-wordmark-ink.svg');
+  fs.writeFileSync(png, PNG);
+  fs.writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  assert.ok((await wordmarkPng(png)).equals(PNG));
+  const got = await wordmarkPng(svg, { rasterise: async () => PNG });
+  assert.ok(got.equals(PNG));
+  fs.writeFileSync(path.join(dir, 'x.txt'), 'x');
+  await assert.rejects(wordmarkPng(path.join(dir, 'x.txt')),
+    /neither a PNG nor an SVG/);
+  assert.equal(wordmarkFile({}, { 'screens-dir': dir }), svg);
+  assert.equal(wordmarkFile({}, { 'screens-dir': os.tmpdir() }), undefined);
 });
 
-test('4qe: a real browser finds the catalogue faces loaded and one '
-  + 'that is named but not used', { skip: !chrome }, async () => {
-  const dir = tmp();
-  const html = page().replace('</head>',
-    '<link rel="stylesheet" href="fonts.css"></head>');
-  fs.writeFileSync(path.join(dir, 'index.html'), html);
-  writeFonts(path.resolve(import.meta.dirname, '..'), dir, ['Inter']);
-  const srv = await serve(dir);
-  try {
-    const got = await probeFonts(srv.url, ['Inter', 'Roboto Flex']);
-    assert.equal(got.families.Inter.loaded, true);
-    assert.equal(got.families.Inter.used, true);
-    assert.equal(got.families['Roboto Flex'].used, false);
-    assert.ok(loadFaults(got, ['Inter', 'Roboto Flex']).length > 0);
-  } finally { await srv.close(); }
+function brand() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-'));
+  for (const n of ['ink', 'paper']) fs.writeFileSync(path.join(dir,
+    `mubinflow-wordmark-${n}.svg`),
+  '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  return dir;
+}
+
+test('4qf: a concept naming the paper mark gets the paper mark, from '
+  + '--brand-dir; one naming none gets the supplied wordmark', () => {
+  const dir = brand();
+  const o = { 'brand-dir': dir };
+  const paper = wordmarkFile({}, o, { logo: 'mubinflow-wordmark-paper.svg' });
+  assert.equal(path.basename(paper), 'mubinflow-wordmark-paper.svg');
+  assert.equal(path.basename(wordmarkFile({}, o, {})),
+    'mubinflow-wordmark-ink.svg');
+  const r = preflightOne(concept({ logo: 'mubinflow-wordmark-paper.svg' }),
+    facts({}, { wordmark: undefined, wordmarkOf: (c) => wordmarkFile({}, o, c),
+      opts: { ...o, 'screens-dir': fs.mkdtempSync(path.join(os.tmpdir(),
+        'sc-')) } }));
+  assert.equal(r.logo, 'mubinflow-wordmark-paper.svg');
 });
 
-const kept = (n) => Array.from({ length: n }, (_, k) => concept({
-  id: `c${k}`, status: 'approved', headline: `Headline ${k}` }));
-const orderOf = (job, signed, doc, previewDoc) => ({ job, signed,
-  ownerGo: false, brand: { kind: 'existing' }, doc, previewDoc,
-  records: [{ artifact: 'council-record' }, { artifact: 'website-concept',
-    files: ['concept.json'] }, ...(previewDoc ? [{ artifact:
-    'concept-preview', files: ['preview.json'] }] : [])] });
-const readFrom = (o) => (f) => (f === 'concept.json' ? o.doc
-  : f === 'preview.json' ? o.previewDoc : null);
-const textFrom = (o) => (f) => JSON.stringify(readFrom(o)(f));
-
-test('4qe: next gives the preview before the go on our own site and '
-  + 'before the pictures on a client job; a changed concept needs a '
-  + 'new one', () => {
-  const five = kept(5);
-  const doc = { body: { landingConcepts: five,
-    conceptReview: { awaitingGo: true } } };
-  const own = orderOf('agency-only', [], doc);
-  const read = readFrom(own);
-  assert.equal(nextStep(own, true, read).step, 'concept-preview');
-  const fp = conceptFingerprint(five);
-  const withPreview = orderOf('agency-only', [], doc,
-    { body: { fingerprint: fp, previews: [] } });
-  assert.equal(nextStep(withPreview, true, readFrom(withPreview)).step,
-    'owner-go');
-  const stale = orderOf('agency-only', [], doc, { body: {
-    fingerprint: 'old', previews: [] } });
-  assert.equal(nextStep(stale, true, readFrom(stale)).step,
-    'concept-preview');
-  const client = orderOf('client', ['website-concept'], doc);
-  assert.equal(nextStep(client, true, readFrom(client)).step,
-    'concept-preview');
+test('4qf: a concept naming a missing mark is held at preflight, never '
+  + 'given another mark', () => {
+  const dir = brand();
+  const o = { 'brand-dir': dir };
+  const c = concept({ logo: 'mubinflow-wordmark-gold.svg' });
+  assert.equal(wordmarkFile({}, o, c), undefined);
+  const r = preflightOne(c, facts({}, { wordmark: undefined,
+    wordmarkOf: (x) => wordmarkFile({}, o, x), opts: o }));
+  assert.ok(r.reasons.some((x) => /mubinflow-wordmark-gold\.svg/.test(x)));
+  assert.equal(r.logo, '');
 });
 
-const rows = [{ concept: 'c0', headline: 'Headline 0', outcome: 'passed',
-  desktop: 'docs/p/c0/capture/desktop.png',
-  phone: 'docs/p/c0/capture/phone.png' },
-{ concept: 'c1', headline: 'Headline 1', outcome: 'held',
-  desktop: 'docs/p/c1/capture/desktop.png',
-  phone: 'docs/p/c1/capture/phone.png',
-  reasons: ['it fell short of the reference list on type'] }];
-
-test('4qe: show lists the passed previews with their captures, then '
-  + 'the held ones with reasons and no capture', () => {
-  const text = previewLines({ body: { previews: rows } }).join('\n');
-  assert.match(text, /c0: Headline 0\s+desktop: docs\/p\/c0\/capture\/d/);
-  assert.match(text, /Held, not shown:\n\s+c1: Headline 1: it fell short/);
-  assert.doesNotMatch(text, /c1\/capture/);
-  assert.match(previewLines({ body: { previews: [] } }).join('\n'),
-    /none/);
+test('4qf: the image call is the typed fal edit, 9:16 at 2K, with the '
+  + 'references as data addresses, through the metered seam', async () => {
+  const seen = [];
+  const got = await makeImage({ prompt: prompt(), refs: [{ label:
+    'wordmark', bytes: PNG }, { label: 'screen a', bytes: PNG }] }, {
+    check: { notes: [], sections: [] },
+    run: async (ctx, op) => {
+      seen.push({ ctx, op });
+      return { ok: true, files: [PNG], id: 'x', cost: op.cost,
+        uploads: op.uploads };
+    } });
+  assert.equal(seen[0].op.endpoint, 'google/nano-banana-3/edit');
+  assert.equal(seen[0].op.body.aspect_ratio, '9:16');
+  assert.equal(seen[0].op.body.resolution, '2K');
+  assert.equal(seen[0].op.body.image_urls.length, 2);
+  assert.match(seen[0].op.body.image_urls[0], /^data:image\/png;base64,/);
+  assert.equal(seen[0].ctx.key, 'x');
+  assert.equal(typeof seen[0].ctx.http, 'function');
+  assert.ok(got.png.equals(PNG));
+  assert.ok(got.costUsd > 0);
+  await assert.rejects(makeImage({ prompt: 'x', refs: [{ label: 'bad',
+    bytes: Buffer.from('not a picture') }] }, { check: { notes: [],
+    sections: [] } }), /reference refused/);
 });
 
-test('4qe: go is refused with no preview, with a stale one, and for a '
-  + 'concept whose preview did not pass', () => {
-  const five = kept(2);
-  const doc = { body: { landingConcepts: five } };
-  const fp = conceptFingerprint(five);
-  const none = orderOf('agency-only', [], doc);
-  assert.match(goPreviewProblems(none, doc.body, ['c0'],
-    textFrom(none)).join(), /no concept preview stands/);
-  const o = orderOf('agency-only', [], doc, { body: { fingerprint: fp,
-    previews: rows } });
-  assert.equal(previewStands(o, doc.body, textFrom(o)), true);
-  assert.deepEqual(goPreviewProblems(o, doc.body, ['c0'], textFrom(o)),
-    []);
-  assert.match(goPreviewProblems(o, doc.body, ['c1'], textFrom(o))
-    .join(), /preview of c1 did not pass/);
-  assert.match(goPreviewProblems(o, doc.body, [], textFrom(o)).join(),
-    /not every preview passed; name the concepts chosen .*--concept c0/);
+test('4qf: show lists the PNG, the English headline and the Arabic '
+  + 'headlines as text; held concepts have no image', () => {
+  const both = { id: 'a', headline: 'Rooms that feel settled \u0645\u0631'
+    + '\u062d\u0628\u0627', message: '\u0645\u0633\u0627\u0621 \u062c\u0645'
+    + '\u064a\u0644', leadBelief: 'Plain English.' };
+  assert.deepEqual(headlinesOf(both), { english: 'Rooms that feel '
+    + 'settled', arabic: ['\u0645\u0631\u062d\u0628\u0627',
+    '\u0645\u0633\u0627\u0621 \u062c\u0645\u064a\u0644'] });
+  const lines = previewLines({ body: { previews: [{ concept: 'a',
+    headline: both.headline, outcome: 'passed', image:
+      'docs/concept-preview/a/preview.png', reasons: [] }, { concept: 'b',
+    headline: 'Held one', outcome: 'held', reasons: ['too small'] }] } },
+  [both, { id: 'b', headline: 'Held one' }]).join('\n');
+  assert.match(lines, /a: Rooms that feel settled/);
+  assert.match(lines, /image: docs\/concept-preview\/a\/preview\.png/);
+  assert.match(lines, /Arabic headlines: \u0645\u0631\u062d\u0628\u0627 \|/);
+  assert.match(lines, /Held, not shown:\n {2}b: Held one: too small/);
+  assert.doesNotMatch(lines, /preview\.png[^]*b\//);
+  assert.equal(lastPrompt('=== round 1, attempt 1 ===\none\n\n=== round 2, '
+    + 'attempt 1 ===\ntwo\n'), 'two');
 });
 
-const GOOGLE_CSS = (name) => ['latin', 'arabic', 'latin-ext'].map((x) =>
-  `/* ${x} */\n@font-face {\n  font-family: '${name}';\n  font-style: `
-  + `normal;\n  font-weight: 400;\n  src: url(https://fonts.gstatic.com/s/${
-    x}.woff2) format('woff2');\n  unicode-range: U+0000-00FF;\n}`)
-  .join('\n');
+test('4qf: runFalOp runs from a tool with the gateway context: submit, '
+  + 'status, result, file, as one metered path', async () => {
+  const FAL = 'https://queue.fal.run';
+  const FILE = 'https://v3b.fal.media/files/out/0.png';
+  const reply = (status, body, headers = {}) => ({ status, headers:
+    { 'content-type': 'application/json', ...headers }, body: body });
+  const j = (o) => new TextEncoder().encode(JSON.stringify(o));
+  const seen = [];
+  const http = async (r) => {
+    seen.push(r);
+    if (r.method === 'POST') return reply(200, j({ status: 'IN_QUEUE',
+      request_id: 'r-1', status_url: `${FAL}/requests/r-1/status`,
+      response_url: `${FAL}/requests/r-1`, cancel_url:
+      `${FAL}/requests/r-1/cancel` }));
+    if (r.url.endsWith('/status')) return reply(200, j({
+      status: 'COMPLETED' }));
+    if (r.url === `${FAL}/requests/r-1`) return reply(200, j({
+      images: [{ url: FILE }] }));
+    return { status: 200, headers: {}, body: new Uint8Array(PNG) };
+  };
+  const got = await makeImage({ prompt: prompt(), refs: [{ label:
+    'wordmark', bytes: PNG }] }, { http, check: { notes: [], sections: [] } });
+  assert.ok(got.png.equals(PNG));
+  const post = seen.filter((x) => x.method === 'POST');
+  assert.equal(post.length, 1, 'one submit');
+  assert.equal(post[0].url, `${FAL}/google/nano-banana-3/edit`);
+  assert.equal(JSON.parse(post[0].body).aspect_ratio, '9:16');
+  assert.equal(post[0].headers.authorization, 'Key x');
+});
 
-/** A fetch that serves the families in `known`; the rest answer 404. */
-const fakeFetch = (known, log = []) => async (url) => {
-  log.push(url);
-  if (url.includes('fonts.googleapis.com')) {
-    const name = decodeURIComponent(/family=([^:&]+)/.exec(url)[1])
-      .replace(/\+/g, ' ');
-    return known.includes(name) ? { status: 200, body: Buffer.from(
-      GOOGLE_CSS(name)) } : { status: 404, body: Buffer.from('') };
+test('4qf: go refuses every concept while no preview stands', () => {
+  const body = { landingConcepts: [{ ...concept(), status: 'approved' }] };
+  assert.match(goPreviewProblems({ records: [] }, body, [])[0],
+    /no concept preview stands/);
+  assert.match(goPreviewProblems({ records: [] }, body, ['council-1'])[0],
+    /no concept preview stands/);
+});
+
+test('4qf: the cost line prices the writer, the image and the judge '
+  + 'from the price table, and the worst case of five', () => {
+  const e = estimate(readPrices(path.join(ROOT, 'tools', 'lib',
+    'usage-prices.json')), { writer: 'claude-opus-5-5', judge:
+    'claude-opus-5-5', n: 5 });
+  assert.ok(e.writer > 0 && e.image > 0 && e.judge > 0);
+  assert.equal(e.worst, 5 * e.perConcept);
+  assert.equal(e.perConcept, 2 * (2 * e.writer + e.image + e.judge));
+  assert.ok(conceptText(concept()).includes('#C9A227'));
+});
+
+// am-28, am-29, am-30 were faults of the coded page's font code and its
+// browser probe; both left the step with the coded page (LEDGER 4qf).
+// The one browser use that remains is the wordmark's rasterising, which
+// finds Chromium by site-look's finder alone (am-30).
+test('am-28: the preview step holds no font code: no module guesses '
+  + 'family names, and no preview file fetches a face', () => {
+  for (const f of ['preview-fonts', 'preview-families', 'preview-google',
+    'preview-html', 'preview-maker', 'preview-browser', 'preview-gates']) {
+    assert.ok(!fs.existsSync(path.join(ROOT, 'tools', 'lib', `${f}.mjs`)),
+      f);
   }
-  return { status: 200, body: Buffer.from('woff2 bytes') };
-};
-const own = (name) => block('index.html', page({ css: `h1{font-family:"${
-  name}",serif}` }));
-
-test('4qe: a family outside the catalogue is fetched from Google Fonts '
-  + 'once, kept in the cache, and passes the font gates', async () => {
-  const log = [];
-  const s = seams({ pages: [own('Newsreader')] });
-  const i = fx();
-  const d = { ...s.d, fetchFont: fakeFetch(['Newsreader'], log) };
-  const row = await run(i, d);
-  assert.equal(row.outcome, 'passed', row.reasons.join());
-  const dir = path.join(i.docs, 'concept-preview', 'council-1');
-  const css = fs.readFileSync(path.join(dir, 'fonts.css'), 'utf8');
-  assert.match(css, /font-family:"Newsreader"/);
-  assert.match(css, /fonts\/newsreader-latin-400\.woff2/);
-  assert.doesNotMatch(css, /latin-ext/);
-  assert.ok(fs.existsSync(path.join(dir, 'fonts',
-    'newsreader-arabic-400.woff2')));
-  assert.ok(fs.existsSync(path.join(i.docs, 'concept-preview', '_fonts')));
-  const before = log.length;
-  await previewOne(concept({ id: 'council-2' }), i, d);
-  assert.equal(log.length, before, 'the second concept uses the cache');
 });
 
-test('4qe: a family Google Fonts does not serve holds the concept '
-  + 'with that reason in plain words', async () => {
-  const s = seams({ pages: [own('Papyrus')] });
-  const row = await run(fx(), { ...s.d, fetchFont: fakeFetch([]) });
-  assert.equal(row.outcome, 'held');
-  assert.match(row.reasons.join(), /does not serve the family "Papyrus"/);
-  assert.equal(s.calls.floor, 0);
+test('am-29: no weight is read from a type line: the image prompt '
+  + 'carries the concept\'s type as words, never as a number to fetch',
+() => {
+  const t = writerTask({ concept: concept({ type: { families: 'Inter 96/100',
+    scale: '1.25' } }), shared: 's', context: 'c', refs: [], limit: 4000,
+  fix: [] });
+  assert.match(t, /described as letterforms/);
+  assert.ok(!/font-weight|@font-face|fonts\.css/.test(t));
+});
+
+test('am-30: the wordmark is rasterised through site-look\'s one '
+  + 'Chromium finder, and says plainly when there is none', async () => {
+  const src = fs.readFileSync(path.join(ROOT, 'tools', 'lib',
+    'preview-image.mjs'), 'utf8');
+  assert.match(src, /findChromium/);
+  assert.match(src, /no Chromium found/);
+  assert.doesNotMatch(src, /google-chrome|chromium-browser|\/usr\/bin/);
 });

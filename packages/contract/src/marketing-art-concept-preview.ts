@@ -5,16 +5,17 @@ import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import { MarketingStepId } from "./marketing-product-ids";
 
-/** One concept's preview page (LEDGER 4qe): where the coded page is,
- * its captures on desktop and phone, the floor gate's verdict file, and
- * whether the preview passed or the concept is held, and why. A held
- * concept's captures are never shown to the owner. */
+/** One concept's preview image (LEDGER 4qf, 4qg): the PNG that Nano
+ * Banana 3 made from the concept's image prompt, the last round's prompt
+ * file, the floor gate's verdict file, and whether the preview passed or
+ * the concept is held, and why. The image carries no Arabic; the
+ * concept's Arabic headlines are shown beside it as text. A held
+ * concept's image is never shown to the owner. */
 const Preview = z.strictObject({
   concept: MarketingStepId,
   headline: text(1, 200),
-  page: text(1, 200),
-  desktop: text(1, 200).optional(),
-  phone: text(1, 200).optional(),
+  image: text(1, 200).optional(),
+  prompt: text(1, 200).optional(),
   verdict: text(1, 200).optional(),
   outcome: z.enum(["passed", "held"]),
   reasons: z.array(text(1, 2000)).max(40),
@@ -34,8 +35,8 @@ export const MarketingConceptPreviewBody = z.strictObject({
 export type MarketingConceptPreviewBody =
   z.infer<typeof MarketingConceptPreviewBody>;
 
-/** A preview that passed has its captures and its verdict; one held
- * has its reasons; a concept has one preview. */
+/** A preview that passed has its image, its prompt and its verdict; one
+ * held has its reasons; a concept has one preview. */
 export function marketingConceptPreviewProblems(
   b: MarketingConceptPreviewBody): string[] {
   const out: string[] = [];
@@ -43,10 +44,10 @@ export function marketingConceptPreviewProblems(
   for (const p of b.previews) {
     if (seen.has(p.concept)) out.push(`${p.concept}: two previews`);
     seen.add(p.concept);
-    if (p.outcome === "passed" && (p.desktop === undefined
-      || p.phone === undefined || p.verdict === undefined)) {
-      out.push(`${p.concept}: a preview that passed has its captures `
-        + "and its floor verdict");
+    if (p.outcome === "passed" && (p.image === undefined
+      || p.prompt === undefined || p.verdict === undefined)) {
+      out.push(`${p.concept}: a preview that passed has its image, `
+        + "its prompt and its floor verdict");
     }
     if (p.outcome === "held" && p.reasons.length === 0) {
       out.push(`${p.concept}: a held concept keeps its reasons`);

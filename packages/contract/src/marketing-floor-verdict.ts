@@ -208,6 +208,12 @@ const shape = {
    * like a low score: the outcome follows from the falls and these. */
   guidelines: z.array(z.strictObject({ id: text(1, 40), met: z.boolean(),
     note: text(1, 300).optional() })).max(60),
+  /** Where ours is the picture of a concept (LEDGER 4qh): the judge's
+   * mark on whether it shows the concept's layout, section order,
+   * palette and hero. One not met sends ours back like a guideline. */
+  matches: z.array(z.strictObject({
+    point: z.enum(["layout", "order", "palette", "hero"]),
+    met: z.boolean(), note: text(1, 300).optional() })).max(4).optional(),
   /** The floor sites ours re-skins (LEDGER 4mt): the judge's "yes" on
    * a site shown, or the layout fingerprint's match with any floor
    * site. Any one sends the work back whatever the scores; the reason
@@ -252,7 +258,8 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
   if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
   if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
-  const unmet = v.guidelines.filter((g) => !g.met).length;
+  const unmet = v.guidelines.filter((g) => !g.met).length
+    + (v.matches ?? []).filter((x) => !x.met).length;
   if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet,
     v.reskin.length)) {
     out.push("the outcome does not follow from the falls, the guidelines "

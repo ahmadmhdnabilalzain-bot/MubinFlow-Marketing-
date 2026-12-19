@@ -1029,7 +1029,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   `creative-director`; signer's manager `managing-director`
 - `website-concept` (you sign): maker `creative-director`; signer
   `creative-director`; signer's manager `managing-director`
-- `concept-preview` (you review): maker `web-developer`; signer
+- `concept-preview` (you review): maker `generation-specialist`; signer
   `operations-manager`; signer's manager `managing-director`
 - `website-copy` (you sign): maker `copywriter`; signer `creative-director`;
   signer's manager `managing-director`
