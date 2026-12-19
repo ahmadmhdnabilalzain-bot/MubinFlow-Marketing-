@@ -7560,3 +7560,7 @@ The owner's words are in
   - The samples set the style only. Their claims (certified,
     compliant, ministry badges) and their invented logos are not
     copied: no compliance or certification claim reaches a prompt.
+- **4qk** (2026-12-19) Owner: "Yea" to the lead starting the paid
+  preview run (4qf, 4qj) as soon as the free checks and the free
+  preflight pass, without asking again. Estimate: about USD 2.54 at most
+  for five concepts.
