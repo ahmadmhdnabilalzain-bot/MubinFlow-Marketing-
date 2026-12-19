@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { copyScreens, screenFaults, screensOf } from './preview-screens.mjs';
+import { noWordmarkReason, wordmarkFor } from './preview-image.mjs';
 
 const SEATS = ['generation-specialist', 'creative-director'];
 
@@ -35,8 +36,9 @@ export function preflightOne(c, i) {
     reasons.push(...screenFaults(sc.found.map((s) => `screens/${s.name}`),
       tmp, sc.found));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-  if (!i.wordmark) reasons.push('no wordmark file for the order in the '
-    + 'uploads');
+  const wm = wordmarkFor(c, i);
+  if (!wm) reasons.push(noWordmarkReason(c));
   reasons.push(...seatFaults(i.root));
-  return { reasons, screens: sc.found.length, logo: Boolean(i.wordmark) };
+  return { reasons, screens: sc.found.length,
+    logo: wm ? path.basename(wm) : '' };
 }

@@ -73,7 +73,8 @@ async function factsOf(w, order, opts, deps, model) {
     context: orderContext(order), suite: suiteRecordOf(order),
     limits: deps.limits ?? limitsOf(order), tmp: tmpDir(),
     limit: deps.limit ?? limits.LIMITS['nano-banana'].hardChars,
-    wordmark: deps.wordmark ?? wordmarkFile(order, opts) };
+    ...(deps.wordmark ? { wordmark: deps.wordmark }
+      : { wordmarkOf: (c) => wordmarkFile(order, opts, c) }) };
 }
 
 /** One concept, never stopping the run: a failure holds that concept. */
@@ -93,7 +94,7 @@ function preflight(five, i) {
     const r = preflightOne(c, i);
     if (r.reasons.length === 0) ready += 1;
     console.log(`  ${c.id}: ${r.reasons.length === 0 ? `ready (screens: ${
-      r.screens}, logo: ${r.logo ? 'yes' : 'no'})` : r.reasons.join('; ')}`);
+      r.screens}, logo: ${r.logo || 'no'})` : r.reasons.join('; ')}`);
   }
   return ready;
 }

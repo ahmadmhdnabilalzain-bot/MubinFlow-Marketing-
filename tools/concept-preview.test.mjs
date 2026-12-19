@@ -14,6 +14,7 @@ import {
   conceptText, promptFaults, writerTask,
 } from './lib/preview-prompt.mjs';
 import { previewOne } from './lib/preview-run.mjs';
+import { preflightOne } from './lib/preview-preflight.mjs';
 import { makeImage, wordmarkPng, wordmarkFile } from './lib/preview-image.mjs';
 import {
   goPreviewProblems, headlinesOf, lastPrompt, previewLines,
@@ -194,6 +195,41 @@ test('4qf: the wordmark is the PNG as it is, or the SVG rasterised; '
     /neither a PNG nor an SVG/);
   assert.equal(wordmarkFile({}, { 'screens-dir': dir }), svg);
   assert.equal(wordmarkFile({}, { 'screens-dir': os.tmpdir() }), undefined);
+});
+
+function brand() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-'));
+  for (const n of ['ink', 'paper']) fs.writeFileSync(path.join(dir,
+    `mubinflow-wordmark-${n}.svg`),
+  '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  return dir;
+}
+
+test('4qf: a concept naming the paper mark gets the paper mark, from '
+  + '--brand-dir; one naming none gets the supplied wordmark', () => {
+  const dir = brand();
+  const o = { 'brand-dir': dir };
+  const paper = wordmarkFile({}, o, { logo: 'mubinflow-wordmark-paper.svg' });
+  assert.equal(path.basename(paper), 'mubinflow-wordmark-paper.svg');
+  assert.equal(path.basename(wordmarkFile({}, o, {})),
+    'mubinflow-wordmark-ink.svg');
+  const r = preflightOne(concept({ logo: 'mubinflow-wordmark-paper.svg' }),
+    facts({}, { wordmark: undefined, wordmarkOf: (c) => wordmarkFile({}, o, c),
+      opts: { ...o, 'screens-dir': fs.mkdtempSync(path.join(os.tmpdir(),
+        'sc-')) } }));
+  assert.equal(r.logo, 'mubinflow-wordmark-paper.svg');
+});
+
+test('4qf: a concept naming a missing mark is held at preflight, never '
+  + 'given another mark', () => {
+  const dir = brand();
+  const o = { 'brand-dir': dir };
+  const c = concept({ logo: 'mubinflow-wordmark-gold.svg' });
+  assert.equal(wordmarkFile({}, o, c), undefined);
+  const r = preflightOne(c, facts({}, { wordmark: undefined,
+    wordmarkOf: (x) => wordmarkFile({}, o, x), opts: o }));
+  assert.ok(r.reasons.some((x) => /mubinflow-wordmark-gold\.svg/.test(x)));
+  assert.equal(r.logo, '');
 });
 
 test('4qf: the image call is the typed fal edit, 9:16 at 2K, with the '

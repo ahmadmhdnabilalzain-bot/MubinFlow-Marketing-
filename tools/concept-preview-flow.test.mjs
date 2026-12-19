@@ -217,7 +217,7 @@ test('4qf: --preflight checks the screens, the wordmark and the seats, '
   assert.equal(r.code, 0, r.out);
   assert.deepEqual([k.seen.ask, k.seen.image, k.seen.floor], [0, 0, 0]);
   assert.match(r.out, new RegExp(`${f.ids[0]}: ready \\(screens: 1, logo: `
-    + 'yes\\)'));
+    + 'wordmark\\.png\\)'));
   assert.match(r.out, /no file for the screen screen-3/);
   assert.match(r.out, /PREFLIGHT concept-preview: 4 of 5 ready; no model/);
   assert.match(r.out, /no image call, no judge call/);
@@ -227,5 +227,5 @@ test('4qf: --preflight checks the screens, the wordmark and the seats, '
   const bare = await run('make', f.w.file, 'concept-preview', { ...f.w.o,
     model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
   { wordmark: null });
-  assert.match(bare.out, /no wordmark file for the order/);
+  assert.match(bare.out, /the logo file logo\.svg the concept names/);
 });

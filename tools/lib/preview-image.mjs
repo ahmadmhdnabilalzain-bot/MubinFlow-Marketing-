@@ -25,18 +25,22 @@ const here = new URL('../../', import.meta.url);
 const PNG = [0x89, 0x50, 0x4e, 0x47];
 export const isPng = (b) => PNG.every((x, i) => b[i] === x);
 
-/** The order's wordmark file, or undefined: the kept logo's files (the
- * order's brand record) found by name in the screen folders, else the
- * supplied wordmark in the uploads. */
-export function wordmarkFile(order, opts = {}) {
+/** The wordmark file of a concept, or undefined. The concept's own
+ * `logo` file name comes first; only a concept that names none falls
+ * back to the order's kept logo files, then the supplied wordmark. A
+ * named file that is not found is never swapped for another. The
+ * folders: `--brand-dir`, then the screen folders. */
+export function wordmarkFile(order, opts = {}, concept) {
   const kept = [];
   try {
     const s = order?.brand;
     kept.push(...logoFiles(s?.kind === 'existing' ? s.logo?.file
       : order?.logoJob?.file));
   } catch { /* none recorded */ }
-  const folders = screenFolders(order, opts);
-  for (const name of [...kept, WORDMARK]) {
+  const folders = [opts['brand-dir'], ...screenFolders(order, opts)]
+    .filter(Boolean).map((d) => path.resolve(d));
+  const names = concept?.logo ? [concept.logo] : [...kept, WORDMARK];
+  for (const name of names) {
     const direct = path.resolve(name);
     if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
     for (const dir of folders) {
@@ -46,6 +50,17 @@ export function wordmarkFile(order, opts = {}) {
   }
   return undefined;
 }
+
+/** The wordmark of one concept for a run's facts `i`: the run's
+ * `wordmarkOf` when set, else the fixed `wordmark`. */
+export const wordmarkFor = (c, i) => (i.wordmarkOf ? i.wordmarkOf(c)
+  : i.wordmark);
+
+/** Why a concept has no wordmark, as a reason. */
+export const noWordmarkReason = (c) => (c?.logo
+  ? `the logo file ${c.logo} the concept names is not in the brand or `
+    + 'screen folders (--brand-dir)'
+  : 'no wordmark file for the order in the uploads');
 
 /** The Chromium this machine has (site-look's finder), or null. */
 async function findBrowser() {

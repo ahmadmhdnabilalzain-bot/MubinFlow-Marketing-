@@ -14,7 +14,8 @@ import path from 'node:path';
 import {
   conceptText, promptFaults, promptOf, writerTask,
 } from './preview-prompt.mjs';
-import { makeImage, wordmarkPng } from './preview-image.mjs';
+import { makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
+  from './preview-image.mjs';
 import { screensOf } from './preview-screens.mjs';
 
 /** A refused prompt and a judge's fail each get one more try. */
@@ -122,7 +123,7 @@ async function oneRound(c, i, d, k) {
 /** The references of the concept: the wordmark first, then its screens,
  * each with the label the writer is told. */
 export async function refsOf(i, d, found) {
-  const wm = await wordmarkPng(i.wordmark, d);
+  const wm = await wordmarkPng(i.wmFile, d);
   const shots = found.map((s) => ({ label: `screen ${s.id}`,
     bytes: fs.readFileSync(s.file) }));
   return [{ label: 'wordmark', bytes: wm }, ...shots];
@@ -141,9 +142,9 @@ export async function previewOne(c, i, d) {
   const stop = (reasons) => rowOf(c, i, k, { reasons });
   if (sc.missing.length > 0) return stop([`no file for the screen ${
     sc.missing.join(', ')} in the uploads`]);
-  if (!i.wordmark) return stop(['no wordmark file for the order in the '
-    + 'uploads']);
-  k.refs = await refsOf(i, d, sc.found);
+  const wmFile = wordmarkFor(c, i);
+  if (!wmFile) return stop([noWordmarkReason(c)]);
+  k.refs = await refsOf({ ...i, wmFile }, d, sc.found);
   k.labels = [REF_WORDMARK, ...sc.found.map((s) => `the app screen `
     + `${s.id} (place it as supplied)`)];
   for (let n = 0; n < 4; n++) {
