@@ -1,0 +1,17 @@
+{
+ "live": [
+  "MubinFlow for Insurance Brokers"
+ ],
+ "next": [
+  "MubinFlow Marketing"
+ ],
+ "coming": [
+  "MubinFlow - Projects Management",
+  "MubinFlow - Legal",
+  "MubinFlow - F&B",
+  "MubinFlow - Event Management",
+  "MubinFlow - Facilities Management",
+  "MubinFlow - Factories"
+ ],
+ "comingCount": 6
+}

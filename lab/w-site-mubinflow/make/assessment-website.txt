@@ -1,0 +1,1 @@
+REFUSED make-needs: assessment-website: client-brief is not signed off

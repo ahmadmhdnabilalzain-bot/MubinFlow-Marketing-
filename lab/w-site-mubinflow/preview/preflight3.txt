@@ -1,0 +1,6 @@
+  council-1: ready (fonts: Amiri, IBM Plex Sans Arabic, Instrument Serif, IBM Plex Sans)
+  council-2: ready (fonts: Newsreader, Inter, Noto Naskh Arabic, IBM Plex Sans Arabic)
+  council-3: ready (fonts: Fraunces, Amiri, Manrope, Cairo, Ledger, IBM Plex Mono)
+  council-4: ready (fonts: Cormorant Garamond, Amiri, Inter, Noto Sans Arabic)
+  council-5: ready (fonts: Space Grotesk, Noto Kufi Arabic, Inter, IBM Plex Sans Arabic, IBM Plex Mono)
+PREFLIGHT concept-preview: 5 of 5 ready; no model call, no capture

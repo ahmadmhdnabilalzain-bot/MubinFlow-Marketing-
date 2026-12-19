@@ -1,0 +1,102 @@
+{
+  "model": "claude-opus-5-5",
+  "costUsd": 0.1393356,
+  "mapping": {
+    "A": "theirs",
+    "B": "theirs",
+    "C": "ours",
+    "D": "ours",
+    "E": "ours",
+    "F": "theirs",
+    "G": "theirs",
+    "H": "ours",
+    "I": "ours",
+    "J": "theirs"
+  },
+  "scores": {
+    "A": {
+      "idea": 4,
+      "suite": 6,
+      "distinct": 3,
+      "premium": 5
+    },
+    "B": {
+      "idea": 6,
+      "suite": 5,
+      "distinct": 5,
+      "premium": 5
+    },
+    "C": {
+      "idea": 6,
+      "suite": 6,
+      "distinct": 6,
+      "premium": 8
+    },
+    "D": {
+      "idea": 8,
+      "suite": 7,
+      "distinct": 8,
+      "premium": 8
+    },
+    "E": {
+      "idea": 7,
+      "suite": 8,
+      "distinct": 6,
+      "premium": 7
+    },
+    "F": {
+      "idea": 5,
+      "suite": 6,
+      "distinct": 3,
+      "premium": 5
+    },
+    "G": {
+      "idea": 5,
+      "suite": 5,
+      "distinct": 3,
+      "premium": 5
+    },
+    "H": {
+      "idea": 6,
+      "suite": 8,
+      "distinct": 7,
+      "premium": 6
+    },
+    "I": {
+      "idea": 8,
+      "suite": 7,
+      "distinct": 8,
+      "premium": 8
+    },
+    "J": {
+      "idea": 4,
+      "suite": 5,
+      "distinct": 4,
+      "premium": 6
+    }
+  },
+  "totals": {
+    "ours": 143,
+    "theirs": 95,
+    "byCriterion": {
+      "idea": {
+        "ours": 35,
+        "theirs": 24
+      },
+      "suite": {
+        "ours": 36,
+        "theirs": 27
+      },
+      "distinct": {
+        "ours": 35,
+        "theirs": 18
+      },
+      "premium": {
+        "ours": 37,
+        "theirs": 26
+      }
+    }
+  },
+  "beaten": false,
+  "fingerprint": "4c79675782f7b"
+}

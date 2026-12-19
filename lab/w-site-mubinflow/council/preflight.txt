@@ -1,0 +1,8 @@
+WORST CASE (no call is made):
+  claude-opus-creative-director: 1 brainstorm, 3 draft, 3 review, 3 distinct, 1 bench = USD 3.85
+  claude-sonnet: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 1.40
+  claude-sonnet-web: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 1.40
+  2 slips at the largest ask = USD 0.91
+  total USD 7.57 (of which both refill rounds USD 3.22)
+REFUSED no rehearsal of this order has passed: run the council with --rehearse first (a paid run needs one, LEDGER 4mq)
+REFUSED resume needs --run-dir: the answers of each round are filed there

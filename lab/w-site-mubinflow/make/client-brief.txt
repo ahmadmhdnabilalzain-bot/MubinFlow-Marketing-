@@ -1,0 +1,3 @@
+RECORDED client-brief make by client-onboarding (USD 0.6063)
+RECORDED client-brief sign-off by account-manager (approved) (USD 0.2234)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
