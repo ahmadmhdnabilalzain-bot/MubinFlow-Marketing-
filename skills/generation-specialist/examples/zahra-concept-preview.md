@@ -15,7 +15,8 @@ Two of the five concepts passed on the first round. One passed after a
 remake. One was held after two floor failures; its image is not shown. One
 was held before any image was made, because a supplied screen was missing
 from the uploads. Each image is English only; the Arabic headlines sit
-beside it as text.
+beside it as text. Each image is the first screen of the concept as a
+16:9 desktop shot, not the whole page.
 
 | Concept | Headline | Image | Outcome | Reasons |
 |---|---|---|---|---|

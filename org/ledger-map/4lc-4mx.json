@@ -1240,5 +1240,18 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner: previews stay on fal, as 4pd chose for Nano Banana 3"
+ },
+ {
+  "id": "4qj",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-preview.test.mjs",
+   "tools/concept-preview-flow.test.mjs",
+   "tools/lib/preview-prompt.mjs",
+   "tools/lib/preview-image.mjs",
+   "test: 4qj: each compliance or certification word is a fault"
+  ],
+  "why": "owner: previews are the first screen, 16:9, no claims"
  }
 ]

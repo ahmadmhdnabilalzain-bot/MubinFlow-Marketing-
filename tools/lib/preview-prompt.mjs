@@ -1,9 +1,12 @@
-// The image prompt of a concept preview (LEDGER 4qf, 4qg, 4qh). The
-// generation specialist's seat (org/runtime.json) writes one prompt that
-// exactly represents the concept's full landing page, header to footer,
-// starting from the concept's own `pagePicture` prompt. Code holds the
-// prompt before any image call: no Arabic letter, no "AI", every palette
-// hex named, nothing outside the signed facts, within the model's limit.
+// The image prompt of a concept preview (LEDGER 4qf, 4qg, 4qh, 4qj). The
+// generation specialist's seat (org/runtime.json) writes one prompt for
+// the concept's first screen (header and hero) as a 16:9 desktop shot,
+// in a browser window or on a monitor, with a 3D centrepiece and
+// floating glass cards, starting from the concept's own `pagePicture`
+// prompt. Code holds the prompt before any image call: no Arabic
+// letter, no "AI", no claim of compliance or certification, every
+// palette hex named, nothing outside the signed facts, within the
+// model's limit.
 // The words of the task live here; the model is the seat's, never named.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,17 +33,35 @@ export function writerModel(root) {
 const RULES = [
   'Answer with the image prompt alone: plain text, no title, no '
   + 'commentary, no code fence.',
-  'The image is the concept\'s FULL landing page as one tall design of '
-  + 'a desktop-width page, from the header to the footer, nothing left '
-  + 'out: describe every part of the concept\'s `layout` in its order, '
-  + 'beginning with the header, then the hero, then each next section '
-  + 'down to the footer.',
-  'For the whole page give the concept\'s layout, its colours as hex '
+  'The image is the concept\'s FIRST SCREEN as a landscape 16:9 desktop '
+  + 'shot, not the whole page: the page sits inside a browser window '
+  + '(traffic-light dots, an address bar reading mubinflow.ae) or on a '
+  + 'desktop monitor on a calm desk, on a quiet ground, in studio light '
+  + 'with depth and a soft glow in the concept\'s accent colour. Show '
+  + 'the header and the hero only; no later section and no footer.',
+  'The header has the wordmark at the left, five or six short menu '
+  + 'items and one or two buttons at the right. The hero is at the '
+  + 'left: a small label pill, a large two- or three-line headline, one '
+  + 'lead sentence, a filled main button and an outlined second button, '
+  + 'and one short proof line under them. At the right is one large '
+  + 'rendered 3D centrepiece that stands for the concept\'s idea (glass, '
+  + 'stone, metal, soft clay or light trails, as its mood calls for), '
+  + 'with two to four floating glass data cards around it, joined to it '
+  + 'by thin lines. Give the header above the hero and the hero\'s parts '
+  + 'in the concept\'s `layout` order.',
+  'The headline is the concept\'s English headline word for word. The '
+  + 'main button, menu items, label pill, proof line and card labels use '
+  + 'only what the signed facts give (product names, Live / Coming '
+  + 'soon, the contact page); never a figure or status the facts do not '
+  + 'give. Make no claim of compliance, certification or regulator '
+  + 'acceptance anywhere (LEDGER 4qj).',
+  'For the first screen give the concept\'s layout, its colours as hex '
   + 'values written #RRGGBB (name every colour of the palette, and each '
   + 'text colour with the ground it sits on), its type (the families '
   + 'described as letterforms, never as a font name alone), its mood '
   + '(look and feel), the hero treatment, and how the supplied app '
-  + 'screens are shown.',
+  + 'screen is shown inside the scene: on one floating card or as a '
+  + 'screen panel beside the centrepiece, placed as supplied.',
   'Text in the image is English only: the concept\'s English headline '
   + 'word for word where it has one, short English labels, and the '
   + 'brand\'s wordmark exactly as the first reference image shows it. '
@@ -84,11 +105,22 @@ export const promptOf = (text) => String(text).trim()
 
 /** The concept as the judge is given it: what the image must show. */
 export const conceptText = (c) => [`Concept ${c.id}: ${c.centralIdea}`,
-  `Layout and section order, top to bottom: ${(c.layout ?? []).join(' > ')}`,
+  `The image shows the first screen only, the header above the hero, in `
+  + 'a browser window or on a monitor at 16:9; the concept\'s later '
+  + 'sections are not in it and their absence is not a fault.',
+  `Layout, the header then the hero's parts, in order: ${(c.layout ?? [])
+    .join(' > ')}`,
   `Palette: ${(c.palette ?? []).map((h) => `#${h}`).join(' ')}`,
   `Hero: ${c.heroTreatment}`, `Look and feel: ${c.lookAndFeel}`,
   `The image shows English text only; the Arabic is not in the image.`]
   .join('\n');
+
+/** A claim of compliance, certification or regulator acceptance (4qj).
+ * "Approved." alone is not one. */
+export const CLAIM_WORD = new RegExp('(?<![\\p{L}\\p{N}])(compliant|'
+  + 'compliance|certified|certification|certificate|accredited|'
+  + 'accreditation|ISO[\\s-]?\\d+|approved by|endorsed by|ministry|'
+  + 'regulator|regulatory)(?![\\p{L}\\p{N}])', 'iu');
 
 /** Each sentence of the prompt as one layout row, so the concept step's
  * own signed-fact gates read the prompt as they read a concept. */
@@ -111,6 +143,10 @@ export function promptFaults(i) {
     + '(LEDGER 4qg): write the English page');
   if (AI_WORD.test(p)) out.push('the prompt says "AI"; our own words '
     + 'never use the word (LEDGER 4kl)');
+  const claim = p.match(CLAIM_WORD);
+  if (claim) out.push(`the prompt says "${claim[0]}"; no claim of `
+    + 'compliance, certification or regulator acceptance appears '
+    + 'anywhere (LEDGER 4qj)');
   const up = p.toUpperCase();
   const lost = (i.concept.palette ?? []).filter((h) => !new RegExp(
     `(?<![0-9A-F])${h.toUpperCase()}(?![0-9A-F])`).test(up));

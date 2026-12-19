@@ -17,14 +17,14 @@ export const concept = (change = {}) => ({ id: 'council-1',
   type: { families: 'Inter', scale: '1.25' },
   heroTreatment: 'One clear action.', motion: 'Still.',
   layout: ['Header', 'Hero', 'Products'], screenIds: [],
-  pagePicture: { target: 'full landing page', prompt: 'DRAFT: the full '
-    + 'page, right to left, in Arabic.' }, ...change });
+  pagePicture: { target: 'first screen', prompt: 'DRAFT: the first '
+    + 'screen, right to left, in Arabic.' }, ...change });
 
 /** A prompt the gates accept; `extra` is added to it. */
-export const prompt = (extra = '') => 'A tall desktop landing page, header '
-  + 'to footer: a header with the wordmark, then a hero in #10151C with '
-  + 'text in #C9A227 and the headline "The velvet harbour way", then the '
-  + `products section.${extra ? ` ${extra}` : ''}`;
+export const prompt = (extra = '') => 'A 16:9 desktop shot of a browser '
+  + 'window: a header with the wordmark, then a hero in #10151C with '
+  + 'text in #C9A227, the headline "The velvet harbour way" and a glass '
+  + `3D centrepiece.${extra ? ` ${extra}` : ''}`;
 
 /** A floor verdict as the judge returns it. */
 export const verdict = (outcome, round = 1, matches = []) => ({

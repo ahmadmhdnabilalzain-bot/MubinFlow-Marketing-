@@ -7548,3 +7548,15 @@ The owner's words are in
 - **4qi** (2026-12-19) Owner: "Stay on fal". Nano Banana 3 previews
   (4qf) are made through fal, as 4pd chose for the model, not through
   Google's own API.
+- **4qj** (2026-12-19) Owner, with five sample images: "The concepts
+  preview should be in similar style". Rule: each 4qf preview is the
+  landing page's first screen as a desktop shot, in that style.
+  - Landscape 16:9, the page inside a browser window or on a desktop
+    monitor, hero section only (header, headline, lead line, two
+    buttons, one proof line).
+  - One rendered 3D centrepiece that stands for the concept, with a
+    few floating glass data cards beside it.
+  - The real MubinFlow wordmark and the concept's palette and type.
+  - The samples set the style only. Their claims (certified,
+    compliant, ministry badges) and their invented logos are not
+    copied: no compliance or certification claim reaches a prompt.

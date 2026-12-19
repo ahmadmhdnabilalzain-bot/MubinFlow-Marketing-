@@ -59,7 +59,7 @@ function fakes(ids, table = {}) {
   return { seen, ask: async ({ task }) => {
     seen.ask += 1;
     const hex = /Palette hex values to name: (.*)/.exec(task)[1];
-    return { text: `A tall desktop landing page, header to footer, with `
+    return { text: `A 16:9 desktop shot, header and hero, with `
       + `a language switch EN / AR and a hero in ${hex}.`, costUsd: 0.05 };
   }, image: async () => {
     seen.image += 1;
@@ -100,7 +100,7 @@ test('4qf: five concepts give five PNGs, five prompts and five '
     const at = path.join(dir, 'concept-preview', row.concept);
     assert.ok(fs.readFileSync(path.join(at, 'preview.png')).equals(PNG));
     assert.match(fs.readFileSync(path.join(at, 'prompt.txt'), 'utf8'),
-      /=== round 1, attempt 1 ===\nA tall desktop/);
+      /=== round 1, attempt 1 ===\nA 16:9 desktop/);
     assert.equal(read(path.join(at, 'verdict.json')).length, 1);
     assert.equal(row.outcome, 'passed');
     assert.equal(row.image, `docs/concept-preview/${row.concept}/`
@@ -164,7 +164,7 @@ test('4qh: go records the chosen concept, its preview image, its '
   assert.equal(one.concept, f.ids[2]);
   assert.equal(one.image, `docs/concept-preview/${f.ids[2]}/preview.png`);
   assert.match(one.fingerprint, /^[0-9a-f]{10,16}$/);
-  assert.match(one.prompt, /^A tall desktop landing page/);
+  assert.match(one.prompt, /^A 16:9 desktop shot/);
   assert.doesNotMatch(one.prompt, /===/);
   const go = read(order.records.at(-1).files[0]).body.conceptReview.ownerGo;
   assert.deepEqual(go.chosen, [f.ids[2]]);
