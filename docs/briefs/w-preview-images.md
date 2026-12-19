@@ -168,3 +168,45 @@ British spelling. UAE only. No model identifiers in comments.
 - the cost estimate the step prints;
 - the fake-run output;
 - every check's counts.
+
+## Revised decisions (lead, after the worker's stop)
+
+These replace decisions 1, 3 and 4 where they differ.
+
+- **Writer and roles.** The producer of `concept-preview` is the
+  `generation-specialist`, whose seat in org/runtime.json writes the
+  prompt. The reviewer is the `creative-director`, whose seat judges.
+  The signer stays `operations-manager`. Move the template and example
+  to skills/generation-specialist. Update org/artifacts.json, the
+  contract org and lifecycle files, packs, services, production
+  lifecycle, the agents' generated files (through the generators) and
+  the flow map.
+- **Starting draft.** The writer gets the concept's own `pagePicture`
+  prompt as its starting draft and returns an English prompt for the
+  full landing page, header to footer (4qg).
+- **Image route: fal.** Use the typed path in packages/media-gen
+  (4pa, 4pc):
+  - Check and price the body with `planFalEndpoint` or `planFalOp`,
+    then send it with `runFalOp`.
+  - Build the `CallContext` like this: `http` is `gatedHttp` from
+    tools/lib/usage.mjs, the gateway's seam for media-gen, so every
+    call is metered; `key` is the dummy `x`, because the proxy injects
+    the real one. Set the other fields as the media-gen tests build a
+    context.
+  - Run the call under `withUsage` (job from `--job-number`, step
+    `concept-preview`, role `generation-specialist`). Price rows are
+    `fal/google/nano-banana-3:*`.
+  - If `runFalOp` cannot run from a tool through `tsx` with that
+    context, stop and report.
+- **References.** Use `google/nano-banana-3/edit`, with `image_urls` as
+  data URIs, built the way packages/media-gen/src/fal-upload.ts does.
+  The wordmark SVG is rasterised to PNG with an existing tool (never
+  redrawn); the concept's screens are sent as they are.
+- **Ratio.** 9:16, at the highest resolution fal offers up to 2K.
+- **Judge.** Use `floorVerdict` with kind `pictures` and the PNG as a
+  still file. Give the judge the concept's central idea, layout and
+  palette so it also checks the image is that concept. If
+  `marketingFloorJudge` has no place for that text, add it as part of
+  the subject in the smallest change, and report what you did.
+- `tools/app-art.mjs` is stale. Leave it alone and name it in your
+  report.
