@@ -155,15 +155,25 @@ function fail(msg) {
   throw new UsageRefusal(msg);
 }
 
-function folder(c) {
-  if (!c.job || !JOB.test(c.job)) fail("a paid call needs a job number "
-    + `(C-0001-J001 or INT-<name>); got ${c.job ?? "none"}`);
-  if (!c.step) fail(`job ${c.job}: a paid call needs a step`);
+/** Why a caller has no job folder, or { dir }; nothing is created. */
+function folderOf(c) {
+  const why = (m) => ({ why: m });
+  if (!c.job || !JOB.test(c.job)) return why("a paid call needs a job "
+    + `number (C-0001-J001 or INT-<name>); got ${c.job ?? "none"}`);
+  if (!c.step) return why(`job ${c.job}: a paid call needs a step`);
   const dir = c.dir ?? (c.root ? jobDir(c.root, c.job) : null);
-  if (!dir) fail(`job ${c.job}: no job folder (set MF_JOBS_ROOT)`);
-  if (c.job.startsWith("INT-")) fs.mkdirSync(dir, { recursive: true });
-  else if (!fs.existsSync(dir)) fail(`job ${c.job}: folder not found`);
-  return dir;
+  if (!dir) return why(`job ${c.job}: no job folder (set MF_JOBS_ROOT)`);
+  if (!c.job.startsWith("INT-") && !fs.existsSync(dir)) {
+    return why(`job ${c.job}: folder not found`);
+  }
+  return { dir };
+}
+
+function folder(c) {
+  const f = folderOf(c);
+  if (f.why) fail(f.why);
+  if (c.job.startsWith("INT-")) fs.mkdirSync(f.dir, { recursive: true });
+  return f.dir;
 }
 
 /** The cap the order record holds (order-file/order.json), or null. */
@@ -179,21 +189,56 @@ export function recordCap(dir) {
 export const heldUsd = (lines) => spentUsd(lines.filter((l) =>
   !isUncapped(l.provider)));
 
-function checkCap(c, dir, e, provider) {
-  if (isUncapped(provider)) return; // LEDGER 4nd: no cap for Claude
+/** The owner's no-cap rule (LEDGER 4qb) as the order records it:
+ * cap "none" until the order is finished, said by someone. */
+export const noCapRule = (sp) => sp?.cap === "none"
+  && sp.until === "order-finished"
+  && [sp.by, sp.said].every((v) => typeof v === "string"
+    && v.trim().length > 0);
+
+/** The cap a job is held to: cap.json, else a number the order's spend
+ * rule gives; null when none (a no-cap rule is not a cap). */
+function capOf(c, dir) {
+  const cap = readCap(dir);
+  if (cap !== null) return cap;
+  const n = c.spend?.cap;
+  return typeof n === "number" && n > 0 ? n : null;
+}
+
+/** The reason a paid call to `provider` of up to `next` USD is refused
+ * by the cap, or null. Sends nothing, writes nothing. */
+function capReason(c, dir, provider, next) {
+  if (isUncapped(provider)) return null; // LEDGER 4nd: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
-  if (rec !== null && rec !== cap) fail(`job ${c.job}: the order record `
-    + `holds a cap of USD ${rec} and ${CAP_FILE} says ${cap}`);
-  if (cap === null) fail(`job ${c.job}: its order file holds no cap `
-    + `(${CAP_FILE})`);
-  const held = heldUsd(readUsage(dir));
-  const next = usd(capMicros(e, provider));
-  if (held + next > cap + 1e-9) {
-    fail(`job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
-      + `USD ${held.toFixed(4)} is spent and the cap is USD `
-      + `${cap.toFixed(4)}`);
+  if (rec !== null && rec !== cap) return `job ${c.job}: the order record `
+    + `holds a cap of USD ${rec} and ${CAP_FILE} says ${cap}`;
+  const held = capOf(c, dir);
+  if (held === null) return noCapRule(c.spend) ? null
+    : `job ${c.job}: its order file holds no cap (${CAP_FILE})`;
+  const spent = heldUsd(readUsage(dir));
+  if (spent + next > held + 1e-9) {
+    return `job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
+      + `USD ${spent.toFixed(4)} is spent and the cap is USD `
+      + `${held.toFixed(4)}`;
   }
+  return null;
+}
+
+function checkCap(c, dir, e, provider) {
+  const why = capReason(c, dir, provider, usd(capMicros(e, provider)));
+  if (why) fail(why);
+}
+
+/** Free: the reason the gateway would refuse a call to `provider` of up
+ * to `nextUsd` for this caller (the folder, the job, the cap), or null.
+ * `ctx` is merged over the environment as `withUsage` is. Nothing is
+ * sent and no line is written (am-32). */
+export function capRefusal(ctx, provider, nextUsd = 0) {
+  const c = { ...usageContext(), ...defined(ctx) };
+  const f = folderOf(c);
+  if (f.why) return f.why;
+  return capReason(c, f.dir, provider, nextUsd);
 }
 
 function toLine(c, r, e, o) {

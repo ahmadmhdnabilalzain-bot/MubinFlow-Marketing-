@@ -118,12 +118,24 @@ export function asPng(bytes) {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
+/** The gateway as the seam, remembering a refusal of this call: a
+ * refusal sent nothing, and the seam would call it a lost submit. */
+async function seamOf(d, seen) {
+  const { gatedHttp, UsageRefusal } = await import('./usage.mjs');
+  const inner = d.http ?? gatedHttp;
+  return async (r) => {
+    try { return await inner(r); } catch (e) {
+      if (e instanceof UsageRefusal) seen.refusal = e;
+      throw e;
+    }
+  };
+}
+
 /** The context of a media-gen call: the gateway is the seam; the key is
  * a dummy, the proxy adds the real one. */
-async function contextOf(d) {
-  const { gatedHttp } = await import('./usage.mjs');
+async function contextOf(d, seen) {
   return { client: d.client ?? 'agency', key: 'x',
-    http: d.http ?? gatedHttp, timeoutMs: 600_000, filmDelivery: 'inline',
+    http: await seamOf(d, seen), timeoutMs: 600_000, filmDelivery: 'inline',
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), ceilings: {},
     references: [] };
 }
@@ -154,7 +166,10 @@ export async function makeImage(i, d = {}) {
     output_format: 'png' }, { check: await noteCheck(d), uploads,
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
-  const got = await (d.run ?? m.runFalOp)(await contextOf(d), op);
+  const seen = { refusal: null };
+  const got = await (d.run ?? m.runFalOp)(await contextOf(d, seen), op);
+  if (got.ok === false && seen.refusal) throw new Error(`image call `
+    + `failed: ${seen.refusal.message}; nothing was sent`);
   if (got.ok === false) throw new Error(`image call failed: ${
     got.message}`);
   if (!got.files?.[0]) throw new Error('no picture came back');

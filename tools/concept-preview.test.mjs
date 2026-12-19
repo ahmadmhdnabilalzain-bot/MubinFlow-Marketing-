@@ -20,6 +20,7 @@ import {
   goPreviewProblems, headlinesOf, lastPrompt, previewLines,
 } from './lib/preview-flow.mjs';
 import { estimate, readPrices } from './lib/preview-cost.mjs';
+import { UsageRefusal } from './lib/usage.mjs';
 import {
   PNG, concept, facts, prompt, ROOT, seams, verdict,
 } from './lib/preview-testkit.mjs';
@@ -388,4 +389,33 @@ test('am-30: the wordmark is rasterised through site-look\'s one '
   assert.match(src, /findChromium/);
   assert.match(src, /no Chromium found/);
   assert.doesNotMatch(src, /google-chrome|chromium-browser|\/usr\/bin/);
+});
+
+test('am-33: a call the gateway refused is held as "usage refused", '
+  + 'never as a submit that went out', async () => {
+  const http = async () => { throw new UsageRefusal('job INT-x: its order '
+    + 'file holds no cap (order-file/cap.json)'); };
+  await assert.rejects(makeImage({ prompt: prompt(), refs: [{ label: 'w',
+    bytes: PNG }] }, { check: { notes: [], sections: [] }, http }),
+  (e) => /usage refused: job INT-x: its order file holds no cap/
+    .test(e.message) && /nothing was sent/.test(e.message)
+    && !/submit went out/.test(e.message));
+  const lost = async () => { throw new Error('socket hang up'); };
+  await assert.rejects(makeImage({ prompt: prompt(), refs: [{ label: 'w',
+    bytes: PNG }] }, { check: { notes: [], sections: [] }, http: lost }),
+  /the submit went out and no answer came/);
+});
+
+test('am-34: the estimate prices the writer on the real task, its '
+  + 'characters / 4 as input tokens, at the writer model\'s row', () => {
+  const table = readPrices(path.join(ROOT, 'tools', 'lib',
+    'usage-prices.json'));
+  const base = { writer: 'claude-opus-5-5', judge: 'claude-opus-5-5' };
+  const small = estimate(table, { ...base, writerChars: 4000 });
+  const big = estimate(table, { ...base, writerChars: 80000 });
+  const r = table.rows;
+  assert.equal(small.writer, (r['anthropic/claude-opus-5-5:in'].micros
+    * 1000 + r['anthropic/claude-opus-5-5:out'].micros * 1500) / 1e6);
+  assert.ok(big.writer > small.writer);
+  assert.equal(big.worst, 5 * 2 * (2 * big.writer + big.image + big.judge));
 });

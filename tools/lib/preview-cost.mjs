@@ -25,9 +25,12 @@ const usd = (rows, key, n) => priceOf(rows, key) * n / 1e6;
 
 /** The cost of one call of each kind, and the worst case of a run of
  * `n` concepts. `writer` and `judge` are model ids from the runtime. */
-export function estimate(table, { writer, judge, n = 5 }) {
+export function estimate(table, { writer, judge, n = 5, writerChars }) {
   const rows = table.rows;
-  const w = usd(rows, `anthropic/${writer}:in`, ALLOW.writer.in)
+  // the real task's characters / 4 as input tokens (am-34)
+  const tokensIn = writerChars === undefined ? ALLOW.writer.in
+    : Math.ceil(writerChars / 4);
+  const w = usd(rows, `anthropic/${writer}:in`, tokensIn)
     + usd(rows, `anthropic/${writer}:out`, ALLOW.writer.out);
   const img = usd(rows, 'fal/google/nano-banana-3:in', ALLOW.image.in)
     + usd(rows, 'fal/google/nano-banana-3:out-image', ALLOW.image.out)

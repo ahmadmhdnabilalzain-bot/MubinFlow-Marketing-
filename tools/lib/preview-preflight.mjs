@@ -9,6 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { copyScreens, screenFaults, screensOf } from './preview-screens.mjs';
 import { noWordmarkReason, wordmarkFor } from './preview-image.mjs';
+import { capRefusal } from './usage.mjs';
+import { WRITER } from './preview-prompt.mjs';
 
 const SEATS = ['generation-specialist', 'creative-director'];
 
@@ -21,6 +23,21 @@ export function seatFaults(root) {
   } catch { return ['org/runtime.json cannot be read']; }
   return SEATS.filter((s) => !models[s]).map((s) => `org/runtime.json has `
     + `no ${s} model`);
+}
+
+/** The reasons the gateway would refuse the image call (fal) or the
+ * judge's call, asked of the gateway itself with the context the run
+ * uses; nothing is sent, no line is written (am-32). `i`: { job,
+ * jobsRoot, order, judge, imageUsd }. */
+export function gatewayFaults(i) {
+  const ctx = { job: i.job, step: 'concept-preview', role: WRITER,
+    root: i.jobsRoot, spend: i.order?.spend };
+  const provider = /^gemini/.test(i.judge ?? '') ? 'google' : 'anthropic';
+  return [['fal', 'image', i.imageUsd ?? 0], [provider, 'judge', 0]]
+    .map(([p, what, usd]) => [what, capRefusal(ctx, p, usd)])
+    .filter(([, why]) => why)
+    .map(([what, why]) => `the gateway would refuse the ${what} call: ${
+      why}`);
 }
 
 /** One concept's free preflight: { reasons, screens, logo }; no reasons
@@ -38,7 +55,7 @@ export function preflightOne(c, i) {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   const wm = wordmarkFor(c, i);
   if (!wm) reasons.push(noWordmarkReason(c));
-  reasons.push(...seatFaults(i.root));
+  reasons.push(...seatFaults(i.root), ...gatewayFaults(i));
   return { reasons, screens: sc.found.length,
     logo: wm ? path.basename(wm) : '' };
 }

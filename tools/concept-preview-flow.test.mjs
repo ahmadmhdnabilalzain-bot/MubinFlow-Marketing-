@@ -17,6 +17,7 @@ import {
 import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
 import { PNG, verdict } from './lib/preview-testkit.mjs';
+import { jobDir, nowUae } from './lib/usage.mjs';
 
 const deps = { read, write, needsOf, refusals };
 const quiet = (fn) => {
@@ -30,6 +31,8 @@ const quiet = (fn) => {
   return { out: out.join('\n'), code };
 };
 const said = { by: 'Ahmad', said: 'Go ahead.' };
+const RULE = { cap: 'none', until: 'order-finished', by: 'Ahmad',
+  said: 'No cap until the order is finished.', date: '2026-12-19' };
 const AR_MSG = '\u0643\u0644 \u0635\u0641\u062d\u0629 \u0645\u0628\u0646\u064a'
   + '\u0629 \u0628\u0647\u062f\u0648\u0621';
 
@@ -210,6 +213,9 @@ test('4qf: --preflight checks the screens, the wordmark and the seats, '
   const k = fakes(f.ids);
   const never = (name) => async () => { k.seen[name] += 1; };
   fs.rmSync(path.join(f.shots, 'screen-3.png'));
+  const owned = read(f.w.file);
+  owned.spend = RULE;
+  write(f.w.file, owned);
   const r = await run('make', f.w.file, 'concept-preview', { ...f.w.o,
     model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
   { ask: never('ask'), image: never('image'), floor: never('floor'),
@@ -228,4 +234,43 @@ test('4qf: --preflight checks the screens, the wordmark and the seats, '
     model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
   { wordmark: null });
   assert.match(bare.out, /the logo file logo\.svg the concept names/);
+});
+
+test('am-32: preflight holds every concept when the gateway would '
+  + 'refuse, and passes with the no-cap rule', async () => {
+  const f = await filed('previews-gateway');
+  const pre = () => run('make', f.w.file, 'concept-preview', { ...f.w.o,
+    model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
+  { wordmark: f.wordmark });
+  const held = await pre();
+  assert.match(held.out, /the gateway would refuse the image call: .*no cap/);
+  assert.match(held.out, /PREFLIGHT concept-preview: 0 of 5 ready/);
+  const order = read(f.w.file);
+  order.spend = RULE;
+  write(f.w.file, order);
+  const ok = await pre();
+  assert.match(ok.out, /PREFLIGHT concept-preview: 5 of 5 ready/);
+});
+
+test('am-34: RECORDED and the record count every usage line of the '
+  + 'run, the prompt calls included', async () => {
+  const f = await filed('previews-money');
+  const order = read(f.w.file);
+  order.spend = RULE;
+  write(f.w.file, order);
+  const k = fakes(f.ids);
+  const dir = jobDir(f.w.jobs, f.w.o['job-number']);
+  const ask = async (a) => {
+    fs.appendFileSync(path.join(dir, 'usage.jsonl'), `${JSON.stringify({
+      at: nowUae(), job: f.w.o['job-number'], step: 'concept-preview',
+      provider: 'anthropic', outcome: 'ok', costUsd: 0.44 })}\n`);
+    return k.ask(a);
+  };
+  const pv = await realMake(f, { ...k, ask });
+  assert.equal(pv.code, 0, pv.out);
+  assert.match(pv.out, /RECORDED concept-preview .*\(USD 2\.2000\)/);
+  const rec = read(f.w.file).records.findLast((r) => r.artifact
+    === 'concept-preview');
+  assert.equal(rec.costUsd, 2.2);
+  assert.equal(read(rec.files[0]).body.costUsd, 2.2);
 });

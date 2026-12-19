@@ -602,6 +602,88 @@
     "file": "tools/concept-preview.test.mjs",
     "name": "am-30:"
    }
+  },
+  {
+   "id": "am-31",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The gateway ignored the owner's no-cap rule (4qb): ",
+    "every image call was refused for want of cap.json. A spend ",
+    "rule with cap none, until, by and said now lifts the cap test; ",
+    "metering and the usage line stay."
+   ],
+   "fix": [
+    "tools/lib/usage.mjs",
+    "tools/lib/make-preview.mjs",
+    "tools/usage-spend-rule.test.mjs"
+   ],
+   "test": {
+    "file": "tools/usage-spend-rule.test.mjs",
+    "name": "am-31:"
+   }
+  },
+  {
+   "id": "am-32",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The free preflight said 5 of 5 ready though the gateway ",
+    "would refuse the image call. It now asks the gateway's own ",
+    "free capRefusal, with the run's context, and holds the concept."
+   ],
+   "fix": [
+    "tools/lib/usage.mjs",
+    "tools/lib/preview-preflight.mjs",
+    "tools/concept-preview-flow.test.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-preview-flow.test.mjs",
+    "name": "am-32:"
+   }
+  },
+  {
+   "id": "am-33",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "A refusal by the gateway was held as a lost submit (the ",
+    "submit went out and no answer came). It is now reported as ",
+    "usage refused, nothing was sent."
+   ],
+   "fix": [
+    "tools/lib/preview-image.mjs",
+    "tools/concept-preview.test.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-preview.test.mjs",
+    "name": "am-33:"
+   }
+  },
+  {
+   "id": "am-34",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The step printed USD 0.0000 after USD 3.53 of prompt calls, ",
+    "and the estimate used a fixed prompt size. RECORDED and the ",
+    "record now sum the run's usage lines, and the estimate prices ",
+    "the real writer task."
+   ],
+   "fix": [
+    "tools/lib/make-preview.mjs",
+    "tools/lib/preview-cost.mjs",
+    "tools/concept-preview-flow.test.mjs",
+    "tools/concept-preview.test.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-preview-flow.test.mjs",
+    "name": "am-34:"
+   }
   }
  ]
 }
