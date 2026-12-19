@@ -1183,5 +1183,12 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner: go for one concept run; the step stops for the pick"
+ },
+ {
+  "id": "4qe",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "being built: concept preview step before owner-go"
  }
 ]
