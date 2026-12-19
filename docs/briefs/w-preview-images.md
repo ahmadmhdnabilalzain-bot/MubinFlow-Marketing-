@@ -210,3 +210,14 @@ These replace decisions 1, 3 and 4 where they differ.
   the subject in the smallest change, and report what you did.
 - `tools/app-art.mjs` is stale. Leave it alone and name it in your
   report.
+
+## Addendum: 4qh (read LEDGER 4qh)
+
+In this unit:
+- the judge's verdict says whether the image matches its concept (its
+  layout, section order, palette and hero), and a mismatch is a fail;
+- `go --concept <id>` records, in `order.ownerGo`, the chosen concept's
+  id, its `preview.png` path and its fingerprint, and the last prompt.
+
+Binding the later build to that preview is a separate unit. Do not
+build it here.

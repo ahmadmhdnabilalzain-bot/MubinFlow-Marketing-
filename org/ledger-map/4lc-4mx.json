@@ -1214,5 +1214,12 @@
   "grade": "missing",
   "evidence": [],
   "fix": "preview prompts hold no Arabic; Arabic headlines shown as text"
+ },
+ {
+  "id": "4qh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "go records the chosen preview; the build is judged against it"
  }
 ]
