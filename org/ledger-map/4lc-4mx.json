@@ -1221,5 +1221,12 @@
   "grade": "missing",
   "evidence": [],
   "fix": "go records the chosen preview; the build is judged against it"
+ },
+ {
+  "id": "4qi",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: previews stay on fal, as 4pd chose for Nano Banana 3"
  }
 ]

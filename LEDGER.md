@@ -7545,3 +7545,6 @@ The owner's words are in
   - The built landing page is captured and judged against the chosen
     preview. A page that departs from it is refused, and does not
     reach the owner.
+- **4qi** (2026-12-19) Owner: "Stay on fal". Nano Banana 3 previews
+  (4qf) are made through fal, as 4pd chose for the model, not through
+  Google's own API.
