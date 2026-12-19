@@ -1187,8 +1187,18 @@
  {
   "id": "4qe",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "fix": "being built: concept preview step before owner-go"
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-preview.test.mjs",
+   "tools/concept-preview-flow.test.mjs",
+   "tools/lib/preview-gates.mjs",
+   "tools/lib/preview-run.mjs",
+   "tools/lib/preview-flow.mjs",
+   "tools/lib/make-preview.mjs",
+   "tools/lib/brand-source.mjs",
+   "tools/lib/concept-show.mjs",
+   "test: 4qe: a floor fail revises once with the whole verdict"
+  ],
+  "why": "every concept gets a coded preview, floor-judged, before the go"
  }
 ]

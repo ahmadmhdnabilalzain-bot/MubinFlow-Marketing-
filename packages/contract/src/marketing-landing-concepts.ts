@@ -267,6 +267,9 @@ export function marketingConceptFingerprint(
 export const MarketingOwnerGo = z.strictObject({
   sheet: text(1, 200),
   set: z.array(MarketingStepId),
+  /** The concepts the owner chose from the previews that passed the
+   * floor gate (LEDGER 4qe). */
+  chosen: z.array(MarketingStepId).optional(),
   fingerprint: text(1, 40),
   by: z.strictObject({ name: text(1, 80), role: z.literal("owner") }),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

@@ -901,17 +901,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
- },
- {
-  "id": "4qe",
-  "grade": "missing",
-  "unit": "concept-preview",
-  "plan": "coded preview per concept, floor-judged, before owner-go",
-  "files": [
-   "tools/lib/make-concept-run.mjs",
-   "tools/visual-flow.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-19"
  }
 ]

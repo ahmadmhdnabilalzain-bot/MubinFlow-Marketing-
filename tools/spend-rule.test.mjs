@@ -26,6 +26,7 @@ import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
 import {
   good, keptOf, make, prepare, run, versioned,
 } from './lib/concept-flow-kit.mjs';
+import { previewed } from './lib/preview-flowkit.mjs';
 
 const quiet = async (fn) => {
   const out = [];
@@ -231,6 +232,7 @@ test('am-20: the owner\'s go at 20:04 UTC on 18 Dec is dated 19 Dec',
     const made = await make(w, {}, inOrder(makerSession(versioned(good(w,
       await keptOf())))), scriptedAsk().ask);
     assert.equal(made.code, 0, made.out);
+    assert.equal((await previewed(w)).code, 0);
     const deps = { read, write, needsOf, refusals,
       now: Date.parse('2026-12-18T20:04:00Z') };
     await quiet(() => showCommand(w.file, deps));

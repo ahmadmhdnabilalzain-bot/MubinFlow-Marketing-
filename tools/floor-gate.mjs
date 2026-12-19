@@ -88,9 +88,14 @@ function finish(a, v) {
   if (v.outcome !== 'pass') process.exitCode = 3;
 }
 
-export async function main(argv) {
-  const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'],
+/** The floor verdict of one set of arguments (`parseArgs`), the one
+ * function the command line and the concept preview (LEDGER 4qe) both
+ * run. `d` may replace the parts that reach the network or a model:
+ * `capturePage(url, out)`, `judge({ task, files })` and `ensure()`. The
+ * verdict is returned; the answers are filed beside `a.out`. */
+export async function floorVerdict(a, d = {}) {
+  if (d.ensure) await d.ensure();
+  else await ensureReferences({ pack: ['creative-director'],
     guidelines: true });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
@@ -99,8 +104,9 @@ export async function main(argv) {
   const { text: system } = buildSystem('creative-director');
   const seat = seatModel();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-gate-'));
+  const cap = d.capturePage ?? capturePage;
   try {
-    const { ours, dir } = await oursOf(a, tmp, capturePage);
+    const { ours, dir } = await oursOf(a, tmp, cap);
     const round = Number(a.round ?? 1);
     const now = () => new Date().toISOString();
     if (dir) {
@@ -108,14 +114,11 @@ export async function main(argv) {
       const g = layoutGate(m.marketingFloorLayoutVerdict, { dir, root,
         job: a.job, kind: a.kind, subject: a.subject, round,
         sector: a.sector, now });
-      if (g.verdict) return finish(a, g.verdict);
+      if (g.verdict) return g.verdict;
       ours.notes = [...(ours.notes ?? []), g.note];
     }
     let n = 0;
-    const d = { shuffle: shuffler(a.seed === undefined ? undefined
-      : Number(a.seed)), now,
-    capture: (url) => capturePage(url, path.join(tmp, `site-${n++}`)),
-    judge: async ({ task, files }) => {
+    const judge = d.judge ?? (async ({ task, files }) => {
       const r = await withUsage({ job: a.job, step: 'floor-gate',
         role: 'creative-director' }, () => claudeAsk({ model: seat,
         system, task, files }));
@@ -123,15 +126,22 @@ export async function main(argv) {
       fs.appendFileSync(`${a.out}.answers.txt`,
         `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
-    } };
-    d.judge = checkedSeat(d.judge, seat);
-    const v = await m.marketingFloorJudge(d, { job: a.job, kind: a.kind,
-      subject: a.subject, round,
-      sector: a.sector, ours, guidelines: m.marketingFloorGuidelinesInUse(
+    });
+    const deps = { shuffle: shuffler(a.seed === undefined ? undefined
+      : Number(a.seed)), now,
+    capture: (url) => cap(url, path.join(tmp, `site-${n++}`)),
+    judge: checkedSeat(judge, seat) };
+    return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
+      subject: a.subject, round, sector: a.sector, ours,
+      guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
-    finish(a, v);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+export async function main(argv) {
+  const a = parseArgs(argv);
+  finish(a, await floorVerdict(a));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

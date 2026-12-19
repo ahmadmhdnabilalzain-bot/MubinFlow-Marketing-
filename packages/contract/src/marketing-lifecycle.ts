@@ -864,7 +864,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "none",
     release: false,
-    feeds: ["website-concept"],
+    feeds: ["website-concept", "concept-preview"],
   },
   "website-concept": {
     stage: "production",
@@ -909,9 +909,20 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "person",
     feeds: ["website-copy", "website-concept-pictures"],
   },
+  "concept-preview": {
+    stage: "production",
+    needs: [{ artifact: "council-record", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-concept-pictures"],
+  },
   "website-concept-pictures": {
     stage: "production",
-    needs: [{ artifact: "website-concept", status: "signed-off" }],
+    needs: [
+      { artifact: "website-concept", status: "signed-off" },
+      { artifact: "concept-preview", status: "signed-off" },
+    ],
     needsWhen: [
       {
         artifact: "logo-routes",
@@ -1848,6 +1859,7 @@ export const MARKETING_ORDER = {
     "business-kit",
     "council-record",
     "website-concept",
+    "concept-preview",
     "website-concept-pictures",
     "website-motion-choice",
     "website-copy",
