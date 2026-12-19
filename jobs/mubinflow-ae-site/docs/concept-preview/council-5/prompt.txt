@@ -1,0 +1,46 @@
+=== round 1, attempt 1 ===
+A landscape 16:9 studio shot of a desktop monitor on a calm matt-charcoal desk against a quiet dark ground. Soft studio light gives gentle depth, and a faint warm glow of #F7C948 sits behind the right side of the screen. On the monitor is a browser window with three traffic-light dots and an address bar reading mubinflow.ae. It shows only the first screen of an English, left-to-right landing page: the header and the hero, with no later section and no footer.
+
+Mood: quiet, tactile, ultra-luxury and minimal. The page is built of layered matt slate planes with fine grain, soft depth and generous space. It is calm and engineered, never loud, and has no pure white anywhere.
+
+Palette: page ground #232B36; deep panels and dock #10151C; headings and main text #F4F6F8; small text and hairlines #AEB7C4; plane edges and card shadows #434C59; muted dividers #5B6471; accent #F7C948, used only on the one main action and the faint glow.
+
+Text colours:
+- headline and lead #F4F6F8 on #232B36
+- menu, proof line and small labels #AEB7C4 on #232B36
+- dock text #F4F6F8 and #AEB7C4 on #10151C
+- main button #10151C on #F7C948
+- outlined buttons #F4F6F8 on #232B36 with a 2px #AEB7C4 border
+
+Type:
+- Display: a geometric grotesque with squared, open letterforms and slightly quirky terminals (Space Grotesk), set large with tight but even spacing.
+- Text: a clean neutral grotesque with a tall x-height (Inter).
+- Labels: a small monospaced face (IBM Plex Mono).
+
+Layout, top to bottom, in the concept's order:
+
+1. Header: the wordmark at left. Then five menu items: Home, Products, Insurance Brokers, About, Contact. At right, a small outlined language switch reading AR and an outlined button reading Contact.
+
+2. Hero, left column, set on a deep #10151C dock slab that runs across the lower part of the screen, with a thin #AEB7C4 hairline rising from it. Its parts, in order:
+   - a small label pill reading "Live · MubinFlow for Insurance Brokers"
+   - a large two-line headline reading exactly "Start where you stand"
+   - one lead sentence: "MubinFlow: business systems for UAE companies, in Arabic and English."
+   - a filled yellow main button "Start MubinFlow Marketing" beside an outlined second button "Book a demo, MubinFlow for Insurance Brokers"
+   - one short proof line under the buttons: "MubinFlow Marketing is not live yet; Start opens a request to our team."
+
+3. Hero, right side: one large rendered 3D centrepiece standing for "the next step is always close". It is a stepped plinth of stacked matt slate stone planes in #232B36, #434C59 and #10151C, like a dock. A tall, narrow, portrait glass screen panel rises from it, holding the supplied app screen. A thin #AEB7C4 light line climbs from the plinth.
+   - Around it float three frosted glass data cards, each joined to the centrepiece by a thin #AEB7C4 line.
+   - Card labels:
+     - "Live · MubinFlow for Insurance Brokers"
+     - "Selector: MubinFlow Marketing"
+     - "6 Coming soon"
+   - The tall screen panel carries a small tag reading "Example data".
+
+Reference images follow this prompt, in this order:
+
+1. The brand wordmark. Place it at the left of the header in its light version, exactly as supplied. Never redraw, restyle or recolour it.
+2. The app screen client-cover. Place it on the tall portrait glass screen panel rising from the centrepiece, exactly as supplied and unaltered. Never redraw it, invent interface detail, or add text to it.
+
+Draw no other interface anywhere.
+
+Text in the image is English only and limited to the words given above. There are no people, no other logos, no figures, no badges and no claims.

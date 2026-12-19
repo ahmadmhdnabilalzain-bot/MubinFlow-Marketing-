@@ -1,0 +1,92 @@
+=== round 1, attempt 1 ===
+Landscape 16:9 desktop shot of one website's first screen only: the header and the hero, with no later section and no footer. The page sits inside a clean browser window that floats on a quiet, softly lit ground of #AEB7C4 fading to #F4F6F8. The browser chrome is #F4F6F8 with three small dots in #5B6471, #AEB7C4 and #F7C948, and an address bar reading mubinflow.ae in #434C59 on #F4F6F8. Studio light comes from the top left, with real depth, a long soft shadow under the window and a faint warm glow of #F7C948 behind the centrepiece. The page is English, left to right.
+
+Mood: light editorial, calm, ultra-premium and minimal, like a signed printed register on cool off-white paper with fine paper grain. It is never pure white, never cream and never loud. There is generous empty space and nothing decorative.
+
+Palette, every colour named:
+- Page ground: #F4F6F8.
+- Headline and product names: #232B36 on #F4F6F8.
+- Lead sentence, menu links and small notes: #434C59 on #F4F6F8.
+- Proof line: #5B6471 on #F4F6F8.
+- Label pill: #F4F6F8 on #232B36.
+- Main button: #10151C on #F7C948. Yellow appears only on this button and as the faint glow.
+- Outlined second button: #232B36 on #F4F6F8, with a 2px #232B36 border.
+- Hairlines and the thin connecting lines: #AEB7C4 only.
+- Deepest shadows on the centrepiece: #10151C.
+
+Type: the display is a high-contrast editorial serif in the manner of Newsreader, with sharp wedge serifs, crisp hairline strokes, tight tracking and a line height near 0.98. All other text and labels are a clean, neutral neo-grotesque sans in the manner of Inter, with open apertures, 13px labels in sentence case and an 18px lead sentence.
+
+Header, in this order. The brand wordmark sits at the far left, in ink #10151C on #F4F6F8: insert the first reference image exactly as supplied and never redraw or retype it. Next come five short menu links in #434C59: Home, Products, Insurance Brokers, About, Contact. At the right is a small text language switch reading "EN / AR", then a yellow filled button reading "Start MubinFlow Marketing". A single #AEB7C4 hairline runs under the header.
+
+Hero left, in this order:
+1. A small label pill reading "Business systems for UAE companies".
+2. A huge serif headline over two lines, reading exactly "Live means live", set "Live means" on the first line and "live" on the second.
+3. One lead sentence: "MubinFlow builds business systems for UAE companies, in Arabic and English."
+4. A filled yellow main button, "Start MubinFlow Marketing", with a tiny note beneath it reading "Not live yet · opens a request to our team".
+5. Beside it, an outlined second button: "Book a demo, MubinFlow for Insurance Brokers".
+6. Under the buttons, one short proof line in #5B6471: "MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates · DET Dubai Trader Licence No. 1633275".
+
+Hero right, bleeding slightly off the edge: one large rendered 3D centrepiece that stands for a signed register. It is a calm stack of thick matte paper sheets and honed slate-stone slabs in #F4F6F8, #AEB7C4, #5B6471 and #232B36. The top sheet is lifted and gently tilted, as if just signed. The pieces have soft clay-like edges and subtle grain, with the faint #F7C948 glow beneath.
+
+Around the centrepiece float four frosted glass data cards, each joined to it by a thin #AEB7C4 line:
+- The largest card is a glass screen panel carrying the second reference image, the supplied client-claims app screen. Insert it exactly as supplied, upright and sharp, and never redraw, extend or invent any interface on it. A small tag on this card reads "Example data".
+- A small card reads "Live · MubinFlow for Insurance Brokers".
+- A small card reads "MubinFlow Marketing · Not live yet".
+- A small card reads "Six products · Coming soon".
+
+Text in the image is English only: the headline word for word, the short labels above, and the wordmark as supplied. Do not add any other words, figures, numbers, statuses, logos, badges, icons, people, robots, glowing brains or seals. Do not add any claim of compliance, certification or approval.
+
+Reference images, in order:
+1. The brand wordmark, placed at the header's left, unaltered.
+2. The client-claims app screen, placed on the largest glass card, unaltered.
+
+=== round 1, attempt 2 ===
+Landscape 16:9 desktop shot of a website's first screen only: header and hero, with no later section and no footer. The page sits inside a browser window with three traffic-light dots and an address bar reading mubinflow.ae. The window rests on a quiet ground of soft slate #AEB7C4 in calm studio light, with real depth, a gentle shadow and a faint warm glow of #F7C948 behind the right side. English, left to right.
+
+Mood: light editorial luxury, like a signed printed register on cool paper. It is calm, restrained and premium, with generous space and never loud. The page ground is cool off-white #F4F6F8 with fine paper grain and soft light from the top left. Never pure white or cream.
+
+Palette, every colour named:
+- #F4F6F8 page ground.
+- #232B36 headlines and names.
+- #434C59 links, lead and small text.
+- #10151C wordmark ink, and text on yellow.
+- #F7C948 accent, for the main button and the glow only.
+- #5B6471 slate stone tone in the 3D piece.
+- #AEB7C4 hairline rules and the outer ground.
+
+Text colours with their grounds:
+- Headline #232B36 on #F4F6F8.
+- Menu, lead, note and proof #434C59 on #F4F6F8.
+- Label pill #F4F6F8 on #232B36.
+- Main button #10151C on #F7C948.
+- Outlined button #232B36 on #F4F6F8 with a 2px #232B36 border.
+
+Type:
+- Headline in a refined high-contrast editorial serif with sharp fine serifs, set large and tight (Newsreader).
+- All other text in a clean neutral geometric-humanist sans, sentence case, small labels (Inter).
+
+Layout, in this order:
+1. Header left: the brand wordmark from the first reference image, placed exactly as supplied in its dark ink, never redrawn.
+2. Header menu, in #434C59: Products, Insurance Brokers, About, Contact, and a language switch reading 'Arabic'.
+3. Header right: one yellow filled button, 'Start MubinFlow Marketing'.
+4. Hero left, top to bottom:
+   - A small pill reading 'Live · MubinFlow for Insurance Brokers'.
+   - The huge serif headline on two lines, word for word: 'Live means' / 'live'.
+   - One lead sentence: 'MubinFlow builds business systems for UAE companies, in Arabic and English.'
+   - A yellow filled button, 'Start MubinFlow Marketing', with a small note under it: 'MubinFlow Marketing: not live yet · opens a request to our team'.
+   - An outlined button, 'Book a demo, MubinFlow for Insurance Brokers'.
+   - One short proof line under the buttons: 'MubinFlow is made by QuotesDone Technologies, Dubai · DET Dubai Trader Licence No. 1633275'.
+5. Hero right, bleeding slightly off the edge: one large rendered 3D centrepiece standing for the signed register. It is a calm stack of fine paper sheets and honed slate stone planes in #5B6471 and #F4F6F8, edged with thin #AEB7C4 hairlines. The top plane is a slightly tilted pane of clear glass holding the screen panel.
+   - The screen panel carries the second reference image, the client-claims app screen. Place it exactly as supplied, frameless, unaltered and sharp. Never redraw it, and draw no screen, list or figures of your own.
+6. Three small floating frosted-glass data cards around the centrepiece, each joined to it by a thin #AEB7C4 line, labels #232B36 on frosted #F4F6F8:
+   - 'Live · MubinFlow for Insurance Brokers'
+   - 'Example data'
+   - 'MubinFlow Marketing · Not live yet'
+
+Hero treatment: the left column is quiet typeset space and the right is the lit stone-and-glass register. Yellow appears only on the main buttons and the faint glow.
+
+Reference images, in order:
+1. The brand wordmark: header left, exactly as supplied.
+2. The client-claims app screen: on the glass screen panel in the centrepiece, exactly as supplied.
+
+No other words, numbers, logos, icons, people, badges or seals anywhere. No letters other than the English labels above.

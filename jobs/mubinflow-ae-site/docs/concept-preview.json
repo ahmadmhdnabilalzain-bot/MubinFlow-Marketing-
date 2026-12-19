@@ -1,0 +1,59 @@
+{
+  "artifact": "concept-preview",
+  "body": {
+    "fingerprint": "6ee556939b290",
+    "previews": [
+      {
+        "concept": "council-1",
+        "headline": "Arabic first, English its equal / بالعربية أولاً، وبالإنجليزية على قدم المساواة",
+        "outcome": "held",
+        "rounds": 1,
+        "reasons": [
+          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        ],
+        "costUsd": 0
+      },
+      {
+        "concept": "council-2",
+        "headline": "Live means live",
+        "outcome": "held",
+        "rounds": 1,
+        "reasons": [
+          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        ],
+        "costUsd": 0
+      },
+      {
+        "concept": "council-3",
+        "headline": "Approved.",
+        "outcome": "held",
+        "rounds": 1,
+        "reasons": [
+          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        ],
+        "costUsd": 0
+      },
+      {
+        "concept": "council-4",
+        "headline": "Quiet by design.",
+        "outcome": "held",
+        "rounds": 1,
+        "reasons": [
+          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        ],
+        "costUsd": 0
+      },
+      {
+        "concept": "council-5",
+        "headline": "Start where you stand",
+        "outcome": "held",
+        "rounds": 1,
+        "reasons": [
+          "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
+        ],
+        "costUsd": 0
+      }
+    ],
+    "costUsd": 0
+  }
+}

@@ -1,0 +1,100 @@
+=== round 1, attempt 1 ===
+Landscape 16:9 desktop shot of the first screen of the MubinFlow website only, header and hero, no later section and no footer. A browser window with three traffic-light dots and an address bar reading mubinflow.ae floats on a quiet deep ink ground #10151C. Studio light comes from the left, with soft depth, a gentle shadow under the window and a faint warm glow in accent #F7C948 behind the centrepiece. The page inside is an English, left-to-right page.
+
+Mood: ultra-luxury and minimal, calm, engineered, never loud. It is one dark matt slate room with one lit object, much empty space, fine grain and no pure white anywhere. Page ground is matt slate #232B36. The hero rests on a deeper band of #10151C at the far edges. Hairline rules are #434C59. Card strokes and the plate's edge shading are #5B6471.
+
+Colour and contrast:
+- Headline #F4F6F8 on #232B36.
+- Lead sentence, menu items and proof line #AEB7C4 on #232B36.
+- Label pill text #F4F6F8 on #10151C.
+- Filled main button text #10151C on #F7C948.
+- Outlined button text #F4F6F8 on #232B36, with a 2px #AEB7C4 border.
+- Yellow #F7C948 appears only on the main actions and the soft glow.
+
+Type:
+- Display: a light, high-contrast old-style serif with fine hairlines, small bracketed serifs and a graceful italic, in the manner of Cormorant Garamond. It is used very large, with comfortable line spacing.
+- Text: a clean, neutral grotesque sans with open, even letterforms, in the manner of Inter. It is used small and quiet.
+
+Layout, top to bottom:
+
+1. Header, one slim row on #232B36 with a #434C59 hairline beneath it.
+   - At the left is the light wordmark. Place it exactly as the first reference image shows it and never redraw it.
+   - Next come five short menu items in small sans #AEB7C4: Home, Products, Insurance Brokers, About, Contact.
+   - At the right is a small language switch reading "EN · AR" in #AEB7C4. Beside it is one small filled yellow button, "Start MubinFlow Marketing", #10151C on #F7C948.
+
+2. Hero, left column, in this order:
+   - A small label pill, "Live · MubinFlow for Insurance Brokers", #F4F6F8 on #10151C with a #5B6471 hairline edge.
+   - The huge light serif headline over two lines, word for word: "Quiet by design."
+   - One lead sentence in sans #AEB7C4: "MubinFlow: business systems for UAE companies, in Arabic and English."
+   - A filled main button, "Start MubinFlow Marketing", #10151C on #F7C948. Under it is a tiny note in #AEB7C4: "MubinFlow Marketing: not live yet · opens a request to our team".
+   - Next to it, an outlined second button, "Book a demo, MubinFlow for Insurance Brokers", #F4F6F8 on #232B36 with a 2px #AEB7C4 border.
+   - Below them, one short proof line in small sans #AEB7C4: "You approve every piece of work and see what it cost."
+
+3. Hero, right half: the centrepiece.
+   - One large rendered 3D plate of matt slate stone, colour #232B36 with edges catching light toward #5B6471. It floats at a slight tilt, lit from the left, with a soft #F7C948 rim glow and a long, soft shadow.
+   - Set in front of the plate, slightly overlapping its face, is a flat screen panel without window chrome. Place the second reference image (the company-fleet app screen) on it exactly as supplied, cropped to its vehicles list, unaltered, never redrawn. Invent no interface and draw nothing over it.
+   - Three small floating frosted-glass data cards surround the plate. Each is joined to it by a thin #434C59 line. Each card holds one short label in #F4F6F8 sans:
+     - "Example data"
+     - "Arabic and English"
+     - "Six more · Coming soon"
+
+Restraint throughout: no other text, no figures, no people, no hands, no robots, no glowing brains, no stock imagery, no logos other than the supplied wordmark. Make no claim of compliance or certification. Use only English text plus the wordmark.
+
+Reference images, in order:
+1. Brand wordmark: placed at the header's left exactly as supplied.
+2. company-fleet app screen: placed as supplied on the screen panel beside the slate plate.
+
+=== round 1, attempt 2 ===
+Landscape 16:9 desktop shot of the first screen of the MubinFlow landing page, header and hero only, with no later section and no footer. The page sits inside a dark browser window with three small traffic-light dots and an address bar reading mubinflow.ae. The window floats over a quiet matt ground of deep ink #10151C. Studio light comes from the left, with real depth and a soft, low glow of yellow #F7C948 behind the centrepiece.
+
+Mood: ultra-luxury and minimal, calm and premium, never loud. It is one dark room with one lit object, and restraint is the idea. The page ground is matt slate #232B36 with fine grain and generous empty space. There is no pure white anywhere, and no people, robots, crowds or stock imagery.
+
+Palette, every colour named:
+- #232B36: page ground.
+- #10151C: window frame, outer ground, tag fills, text on yellow.
+- #F4F6F8: headline and main text.
+- #AEB7C4: small text, menu links and outline borders.
+- #5B6471: browser chrome and soft shadow tones.
+- #434C59: hairline rules and the thin lines joining the cards.
+- #F7C948: the main button and the faint glow only.
+
+Text colours, each with its ground, all at WCAG AA contrast:
+- Headline and lead: #F4F6F8 on #232B36.
+- Menu links and proof line: #AEB7C4 on #232B36.
+- Tags and pill: #F4F6F8 on #10151C.
+- Main button: #10151C on #F7C948.
+- Outlined button: #F4F6F8 on #232B36 with a 2px #AEB7C4 border.
+
+Type:
+- Display: a light, high-contrast old-style serif with fine hairline strokes, open counters and graceful italic accents (Cormorant Garamond Light).
+- Text: a clean, neutral grotesque sans with even strokes and a tall x-height (Inter).
+
+Layout, top to bottom, in the concept's order:
+
+1. Header, on #232B36 with a #434C59 hairline beneath it.
+   - At left: the brand wordmark exactly as the first reference image shows it, placed as supplied, light on slate, never redrawn.
+   - At right, small sans menu items: "Products", "Insurance Brokers", "Coming soon", "About", "Contact".
+   - Then a language switch reading "EN | AR".
+   - Then one small yellow filled button: "Start MubinFlow Marketing".
+
+2. Hero, left half, stacked in this order:
+   - A small label pill, #F4F6F8 on #10151C: "Live · MubinFlow for Insurance Brokers".
+   - A huge light serif headline on two lines, word for word: "Quiet by design."
+   - One lead sentence in sans: "MubinFlow: business systems for UAE companies, in Arabic and English."
+   - A filled yellow button: "Start MubinFlow Marketing", with a tiny note beneath it: "Not live yet · opens a request to our team".
+   - Beside it, an outlined button: "Book a demo, MubinFlow for Insurance Brokers".
+   - Under them, one short proof line in #AEB7C4: "You approve every piece of work and see what it cost."
+
+3. Hero, right half: the lit plate, which comes first in the concept's hero order.
+   - One large rendered 3D centrepiece: a thick floating plate of matt slate stone with softly bevelled, brushed-metal edges. It tilts a few degrees and is lit from the left, casting a long soft shadow, with the faint #F7C948 glow behind it.
+   - Set flush into the plate's face is a screen panel holding the second reference image, the company-fleet app screen, placed exactly as supplied. It is not redrawn, retyped or extended. Draw no interface of your own.
+   - Three small floating frosted-glass data cards sit around the plate, each joined to it by a thin #434C59 line. Their labels, #F4F6F8 on a translucent #10151C tint, read:
+     - "Live · MubinFlow for Insurance Brokers"
+     - "Example data"
+     - "Next · MubinFlow Marketing"
+
+All text in the image is English only, left to right, and uses no words beyond those listed.
+
+Reference images, in order:
+1. The MubinFlow wordmark, used at the left of the header, placed as supplied.
+2. The company-fleet app screen, used on the plate's screen panel, placed as supplied.

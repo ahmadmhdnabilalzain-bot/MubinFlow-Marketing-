@@ -1,0 +1,13 @@
+ESTIMATE concept-preview (USD, from tools/lib/usage-prices.json): a prompt 0.07, an image 0.08, a judgement 0.11; 5 concepts at worst (two rounds each, a prompt written twice a round): 3.20
+usage refused: job INT-mubinflow-ae-site: its order file holds no cap (order-file/cap.json)
+usage refused: job INT-mubinflow-ae-site: its order file holds no cap (order-file/cap.json)
+usage refused: job INT-mubinflow-ae-site: its order file holds no cap (order-file/cap.json)
+usage refused: job INT-mubinflow-ae-site: its order file holds no cap (order-file/cap.json)
+usage refused: job INT-mubinflow-ae-site: its order file holds no cap (order-file/cap.json)
+  council-1: held (the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known)
+  council-2: held (the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known)
+  council-3: held (the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known)
+  council-4: held (the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known)
+  council-5: held (the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known)
+RECORDED concept-preview make by generation-specialist: 0 of 5 passed (USD 0.0000); jobs/mubinflow-ae-site/docs/concept-preview.json
+DONE
