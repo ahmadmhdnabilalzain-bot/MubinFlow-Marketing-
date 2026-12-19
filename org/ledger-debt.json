@@ -901,5 +901,40 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4qf",
+  "grade": "missing",
+  "unit": "concept-preview-images",
+  "plan": "one Nano Banana 3 PNG per concept, floor-judged",
+  "files": [
+   "tools/lib/make-preview.mjs",
+   "tools/lib/preview-run.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-19"
+ },
+ {
+  "id": "4qg",
+  "grade": "missing",
+  "unit": "concept-preview-images",
+  "plan": "a prompt with Arabic script is refused before the image call",
+  "files": [
+   "tools/lib/make-preview.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-19"
+ },
+ {
+  "id": "4qh",
+  "grade": "missing",
+  "unit": "concept-binds-build",
+  "plan": "ownerGo keeps the preview; build capture judged against it",
+  "files": [
+   "tools/lib/brand-source.mjs",
+   "tools/floor-gate.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-19"
  }
 ]

@@ -7515,3 +7515,36 @@ The owner's words are in
   against the reference list before anyone sees it (4nt). On our own
   site the owner picks from the five previews; for clients the
   creative director reviews with them. No preview, no owner-go.
+- **4qf** (2026-12-19) Owner, on the lead's plan for coded preview
+  pages: "Previews are not codes. Basically each concept need to be
+  transformed into an image generation prompt that exactly
+  represents the concept. Thats it. So 5 concepts = 5 png images
+  generated with nano banana 3". This replaces the coded page of 4qe.
+  - Each concept becomes one image-generation prompt that exactly
+    represents it.
+  - Nano Banana 3 makes one PNG per concept, so five concepts give
+    five images.
+  - 4qe's other rules still hold: each image is judged against the
+    reference list before anyone sees it (4nt), the owner picks from
+    the images that passed, and there is no owner-go without one.
+- **4qg** (2026-12-19) Owner: "No need for arabic in images." The
+  preview images of 4qf carry no Arabic text: each shows the English
+  side of its concept, and the concept's Arabic headlines sit beside
+  the image as text, written and checked by Claude (4mn). No Arabic
+  goes into an image prompt.
+- **4qh** (2026-12-19) Owner: "The preview will basically help the
+  customer understand how the landing page will look like. Cause thats
+  the main reason the concepts are important. If they just words that
+  wont be applied then they are not concepts anymore". Rule: a concept
+  binds the build.
+  - The preview image must show the landing page as it will be built.
+  - The judge refuses an image that does not match its concept.
+  - The chosen concept and its preview image are recorded with the
+    owner's go, and every later step (pictures, design, build) is
+    given them as the reference.
+  - The built landing page is captured and judged against the chosen
+    preview. A page that departs from it is refused, and does not
+    reach the owner.
+- **4qi** (2026-12-19) Owner: "Stay on fal". Nano Banana 3 previews
+  (4qf) are made through fal, as 4pd chose for the model, not through
+  Google's own API.
