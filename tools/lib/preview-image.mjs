@@ -15,10 +15,10 @@ import { logoFiles } from './brand-source.mjs';
 import { screenFolders } from './preview-screens.mjs';
 
 export const ENDPOINT = 'google/nano-banana-3/edit';
-/** The tallest ratio the endpoint offers that is a portrait page view
- * of a whole landing page that still reads: 9:16 (1:4 and 1:8 are
- * strips). The size is the highest fal offers up to 2K. */
-export const RATIO = '9:16';
+/** A preview is the landing page's first screen as a desktop shot
+ * (LEDGER 4qj): landscape 16:9. The size is the highest fal offers up
+ * to 2K. */
+export const RATIO = '16:9';
 export const SIZE = '2K';
 export const WORDMARK = 'mubinflow-wordmark-ink.svg';
 const here = new URL('../../', import.meta.url);

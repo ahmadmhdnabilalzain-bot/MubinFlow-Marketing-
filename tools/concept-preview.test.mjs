@@ -36,6 +36,31 @@ test('4qf: a good prompt has no fault', () => {
   assert.deepEqual(faults(prompt()), []);
 });
 
+test('4qj: each compliance or certification word is a fault, before '
+  + 'any image call', () => {
+  const words = ['compliant', 'compliance', 'certified', 'certification',
+    'certificate', 'accredited', 'accreditation', 'ISO 27001', 'ISO27001',
+    'approved by', 'endorsed by', 'ministry', 'regulator', 'regulatory',
+    'COMPLIANT'];
+  for (const w of words) {
+    assert.ok(faults(prompt(`A badge reading ${w} here.`))
+      .some((f) => /4qj/.test(f)), w);
+  }
+});
+
+test('4qj: "Approved." alone is not a claim, and a good prompt stands',
+  () => {
+    assert.deepEqual(faults(prompt('A button: Approved.')), []);
+    assert.deepEqual(faults(prompt()), []);
+  });
+
+test('4qj: the judge is told the image is the first screen only', () => {
+  const t = conceptText(concept());
+  assert.match(t, /first screen only/);
+  assert.match(t, /16:9/);
+  assert.match(t, /not a fault/);
+});
+
 test('4qg: an Arabic letter in a prompt is a fault, before any image '
   + 'call, then rewritten once, then the concept is held', async () => {
   const arabic = prompt('Headline \u0645\u0631\u062d\u0628\u0627.');
@@ -129,7 +154,7 @@ test('4qh: a mismatch the judge marks is a fail with its reason, and '
   assert.equal(row.outcome, 'passed');
   assert.match(s.calls.tasks[1], /"point":"hero"/);
   assert.match(s.calls.judged[0].concept, /Palette: #C9A227 #10151C/);
-  assert.match(s.calls.judged[0].concept, /Layout and section order/);
+  assert.match(s.calls.judged[0].concept, /Layout, the header then the hero/);
   const only = seams({ verdicts: [miss] });
   const held = await run(only);
   assert.match(held.reasons.join(' '), /does not match its concept on hero/);
@@ -172,7 +197,12 @@ test('4qf: the writer\'s task holds the concept\'s own pagePicture '
   assert.ok(t.includes(c.pagePicture.prompt), 'the draft is in the task');
   assert.match(t, /starting draft/);
   assert.match(t, /turn it into the English left-to-right page/);
-  assert.match(t, /FULL landing page/);
+  assert.match(t, /FIRST SCREEN/);
+  assert.match(t, /browser window/);
+  assert.match(t, /3D centrepiece/);
+  assert.match(t, /no footer/);
+  assert.ok(!/from the header to the footer|each next section/.test(t),
+    'no longer asks for the footer');
   assert.match(t, /#C9A227 #10151C/);
   const bare = writerTask({ concept: concept({ pagePicture: undefined }),
     shared: 's', context: 'c', refs: [], limit: 4000, fix: ['one fault'] });
@@ -232,7 +262,7 @@ test('4qf: a concept naming a missing mark is held at preflight, never '
   assert.equal(r.logo, '');
 });
 
-test('4qf: the image call is the typed fal edit, 9:16 at 2K, with the '
+test('4qf: the image call is the typed fal edit, 16:9 at 2K, with the '
   + 'references as data addresses, through the metered seam', async () => {
   const seen = [];
   const got = await makeImage({ prompt: prompt(), refs: [{ label:
@@ -244,7 +274,7 @@ test('4qf: the image call is the typed fal edit, 9:16 at 2K, with the '
         uploads: op.uploads };
     } });
   assert.equal(seen[0].op.endpoint, 'google/nano-banana-3/edit');
-  assert.equal(seen[0].op.body.aspect_ratio, '9:16');
+  assert.equal(seen[0].op.body.aspect_ratio, '16:9');
   assert.equal(seen[0].op.body.resolution, '2K');
   assert.equal(seen[0].op.body.image_urls.length, 2);
   assert.match(seen[0].op.body.image_urls[0], /^data:image\/png;base64,/);
@@ -305,7 +335,7 @@ test('4qf: runFalOp runs from a tool with the gateway context: submit, '
   const post = seen.filter((x) => x.method === 'POST');
   assert.equal(post.length, 1, 'one submit');
   assert.equal(post[0].url, `${FAL}/google/nano-banana-3/edit`);
-  assert.equal(JSON.parse(post[0].body).aspect_ratio, '9:16');
+  assert.equal(JSON.parse(post[0].body).aspect_ratio, '16:9');
   assert.equal(post[0].headers.authorization, 'Key x');
 });
 

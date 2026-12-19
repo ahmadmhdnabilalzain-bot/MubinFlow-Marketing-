@@ -4,8 +4,10 @@ The preview step of a website order (`LEDGER.md` 4qe, 4qf, 4qg). One per
 website, written after the five landing concepts are filed and before the
 owner's go (our own site) or the pictures (a client job): each kept
 concept as one image, made by Nano Banana 3 from one image prompt that
-exactly represents the concept's full landing page, header to footer, in
-its own colours, type, layout and supplied screens. The image carries
+exactly represents the concept's first screen (header and hero) as a
+desktop shot at 16:9, in a browser window or on a monitor, with a 3D
+centrepiece and floating glass cards, in its own colours, type, layout
+and supplied screen. The image carries
 English text only: no Arabic goes into an image or its prompt. The
 concept's Arabic headlines sit beside the image as text. The
 `generation-specialist` writes the prompt and makes the image; code holds
