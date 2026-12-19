@@ -1240,5 +1240,12 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner: previews stay on fal, as 4pd chose for Nano Banana 3"
+ },
+ {
+  "id": "4qj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "desktop hero shot 16:9, 3D centrepiece, cards; no claims"
  }
 ]
