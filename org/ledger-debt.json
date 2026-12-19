@@ -913,5 +913,16 @@
   ],
   "due": "2026-12-20",
   "added": "2026-12-19"
+ },
+ {
+  "id": "4qg",
+  "grade": "missing",
+  "unit": "concept-preview-images",
+  "plan": "a prompt with Arabic script is refused before the image call",
+  "files": [
+   "tools/lib/make-preview.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-19"
  }
 ]

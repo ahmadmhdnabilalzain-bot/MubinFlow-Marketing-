@@ -1207,5 +1207,12 @@
   "grade": "missing",
   "evidence": [],
   "fix": "one Nano Banana 3 PNG per concept, floor-judged first"
+ },
+ {
+  "id": "4qg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "fix": "preview prompts hold no Arabic; Arabic headlines shown as text"
  }
 ]

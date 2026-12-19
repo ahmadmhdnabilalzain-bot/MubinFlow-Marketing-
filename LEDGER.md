@@ -7527,3 +7527,8 @@ The owner's words are in
   - 4qe's other rules still hold: each image is judged against the
     reference list before anyone sees it (4nt), the owner picks from
     the images that passed, and there is no owner-go without one.
+- **4qg** (2026-12-19) Owner: "No need for arabic in images." The
+  preview images of 4qf carry no Arabic text: each shows the English
+  side of its concept, and the concept's Arabic headlines sit beside
+  the image as text, written and checked by Claude (4mn). No Arabic
+  goes into an image prompt.
