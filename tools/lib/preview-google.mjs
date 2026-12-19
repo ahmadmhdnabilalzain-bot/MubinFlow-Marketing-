@@ -24,12 +24,27 @@ export async function fetchFont(url) {
   return { status: r.status, body: Buffer.from(await r.arrayBuffer()) };
 }
 
-/** The weights the concept's type names (100 to 900), else 400 and 700. */
+const NAMED = [['thin', 100], ['extra[- ]?light', 200], ['light', 300],
+  ['regular', 400], ['medium', 500], ['semi[- ]?bold', 600],
+  ['extra[- ]?bold', 800], ['bold', 700], ['black', 900]];
+const WORD = new RegExp('\\b(?:weights?|wght)\\s*[:=]?\\s*((?:[1-9]00\\b'
+  + '(?:\\s*(?:,|;|\\/|and|&)\\s*)?)+)', 'gi');
+const BEFORE = /\b([1-9]00)\s*[- ]?weight\b/gi;
+
+/** The weights the concept's type names as weights: a number 100 to 900
+ * beside a weight word, or a weight name (thin to black); always 400
+ * and 700. A size and line-height pair such as "96/100" gives none. */
 export function weightsOf(c) {
   const text = `${c.type?.families ?? ''} ${c.type?.scale ?? ''}`;
-  const got = [...text.matchAll(/\b([1-9])00\b/g)].map((m) => +m[0]);
-  return got.length > 0 ? [...new Set(got)].sort((a, b) => a - b)
-    : [400, 700];
+  const got = new Set([400, 700]);
+  for (const m of text.matchAll(WORD)) {
+    for (const n of m[1].match(/[1-9]00/g)) got.add(+n);
+  }
+  for (const m of text.matchAll(BEFORE)) got.add(+m[1]);
+  for (const [name, n] of NAMED) {
+    if (new RegExp(`\\b${name}\\b`, 'i').test(text)) got.add(n);
+  }
+  return [...got].sort((x, y) => x - y);
 }
 
 const BLOCK = new RegExp('/\\*\\s*([\\w-]+)\\s*\\*/\\s*@font-face\\s*'

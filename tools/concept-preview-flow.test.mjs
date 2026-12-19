@@ -141,6 +141,10 @@ async () => {
     serve: never('serve'), probe: never('probe'),
     fetchFont: async (url) => {
       fetched.push(url);
+      if (/metadata\/fonts/.test(url)) return { status: 200, body:
+        Buffer.from(JSON.stringify({ familyMetadataList: [
+          'Newsreader', 'Manrope', 'Papyrus'].map((family) => ({
+          family })) })) };
       if (/Papyrus/.test(url)) return { status: 404, body: Buffer.from('') };
       return /googleapis/.test(url) ? { status: 200, body: Buffer.from(
         '/* latin */\n@font-face{font-family:x;font-weight:400;src:'
@@ -150,7 +154,8 @@ async () => {
   assert.equal(r.code, 0, r.out);
   assert.deepEqual(calls, []);
   assert.ok(fetched.length > 0);
-  assert.match(r.out, new RegExp(`${five[0].id}: ready`));
+  assert.match(r.out, new RegExp(
+    `${five[0].id}: ready \\(fonts: Newsreader, Manrope\\)`));
   assert.match(r.out, /Papyrus" \(answer 404\)/);
   assert.match(r.out, /PREFLIGHT concept-preview: \d of 5 ready; no model/);
   const order = read(w.file);

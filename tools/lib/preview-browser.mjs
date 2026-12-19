@@ -35,17 +35,25 @@ export function serve(dir) {
     close: () => new Promise((r) => server.close(r)) })));
 }
 
-/** The browser's own reading of the page: for each family, whether a
- * face of it loaded for the page's words, and whether any word used it. */
-export async function probeFonts(url, families) {
+/** The Chromium this machine has (site-look's finder), or null. */
+export async function findBrowser() {
   const { findChromium } = await import(new URL(
     'packages/site-look/src/index.ts', here).href);
+  return findChromium();
+}
+
+/** The browser's own reading of the page: for each family, whether a
+ * face of it loaded for the page's words, and whether any word used it. */
+export async function probeFonts(url, families, opts = {}) {
+  const executablePath = await (opts.find ?? findBrowser)();
+  if (!executablePath) throw new Error('no Chromium found for the font '
+    + 'probe (site-look findChromium)');
   const req = createRequire(new URL('packages/web-capture/package.json',
     here));
   const pw = await import(pathToFileURL(req.resolve(
     'playwright-core')).href);
   const chromium = pw.chromium ?? pw.default.chromium;
-  const browser = await chromium.launch({ executablePath: findChromium() });
+  const browser = await chromium.launch({ executablePath });
   try {
     const page = await browser.newPage();
     await page.goto(url, { waitUntil: 'load' });

@@ -21,7 +21,8 @@ const facts = (job: Parameters<typeof marketingClientFacts>[2]) =>
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);
 const intake = have("client-brief", "council-record");
-const chain = have("website-concept");
+// LEDGER 4qe: the pictures step needs a passed concept-preview first.
+const chain = have("website-concept", "concept-preview");
 const STEPS = ["website-concept", "website-concept-pictures",
   "website-visuals"] as const;
 const base = (id: string) => id === "website-concept" ? intake
