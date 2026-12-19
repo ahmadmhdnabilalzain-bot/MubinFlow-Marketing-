@@ -814,7 +814,8 @@ For every task:
 - You report to: `creative-director`
 - You manage: none
 - Your pack: `skills/generation-specialist/SKILL.md`
-- You make: `generation-plan`, `website-concept-pictures`, `website-visuals`
+- You make: `generation-plan`, `concept-preview`, `website-concept-pictures`,
+  `website-visuals`
 - You must never do these yourself (a person decides, or no-one does): none.
   Detail under "Never, for your role" below.
 
@@ -833,6 +834,17 @@ For every task:
     and no other; the signer and reviewers are reached by the sign-off route,
     not a Hand-off row)
   - feeds: `rough-cut`, `design-deliverable`
+  - released: no, this kind of document is never released
+- `concept-preview`: Concept previews: each concept as an image, floor-judged
+  - stage production; cadence once
+  - reviewed by: `creative-director`
+  - signed off by: `operations-manager`
+  - client approval: none
+  - needs first: `council-record` (signed-off)
+  - hands off to: `creative-director`, `account-manager` (one Hand-off row for
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
+  - feeds: `website-concept-pictures`
   - released: no, this kind of document is never released
 - `website-concept-pictures`: Website concept pictures: five concepts, one
   chosen
@@ -871,7 +883,7 @@ For every task:
 
 - You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
   `brand-guidelines`, `creative-brief`, `production-plan`, `website-concept`,
-  `concept-preview`, `council-record`, `sop`, `meeting-notes`.
+  `council-record`, `sop`, `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

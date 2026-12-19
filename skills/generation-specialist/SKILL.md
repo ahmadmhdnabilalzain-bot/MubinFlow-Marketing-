@@ -229,9 +229,8 @@ Frameworks:
 
 Templates, checklists, examples:
 - [generation-plan](templates/generation-plan.md),
-  [before submit](checklists/before-submit.md),
-  [plan review](checklists/plan-review.md); examples:
-  [roastery film](examples/rimal-film-three-shots.md),
+  [submit](checklists/before-submit.md), [review](checklists/plan-review.md);
+  examples: [roastery film](examples/rimal-film-three-shots.md),
   [clinic pictures](examples/sahaab-picture-set.md),
   [technician](examples/daleel-technician-plate.md),
   [advisory post](examples/tharwa-vat-post.md).
@@ -247,4 +246,5 @@ Shared: [media](../media-generation/SKILL.md),
 [uae-market](../uae-market/SKILL.md); [taste](../taste/SKILL.md).
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
 - [t](templates/website-visuals.md) [e](examples/najma-website-visuals.md);
-  [t](templates/website-concept-pictures.md) [e](examples/qahwa-pictures.md)
+  [t](templates/website-concept-pictures.md) [e](examples/qahwa-pictures.md);
+  [t](templates/concept-preview.md) [e](examples/zahra-concept-preview.md)

@@ -242,8 +242,7 @@
         "qa-report",
         "assessment-website",
         "website-build",
-        "website-motion",
-        "concept-preview"
+        "website-motion"
       ]
     },
     "marketing-analyst": {
@@ -270,7 +269,8 @@
       "templates": [
         "generation-plan",
         "website-concept-pictures",
-        "website-visuals"
+        "website-visuals",
+        "concept-preview"
       ]
     },
     "film-producer": {

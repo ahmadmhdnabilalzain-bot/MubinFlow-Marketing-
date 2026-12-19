@@ -479,9 +479,8 @@
         "properties": {
           "concept": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
           "headline": {"type": "string", "minLength": 1, "maxLength": 200},
-          "page": {"type": "string", "minLength": 1, "maxLength": 200},
-          "desktop": {"type": "string", "minLength": 1, "maxLength": 200},
-          "phone": {"type": "string", "minLength": 1, "maxLength": 200},
+          "image": {"type": "string", "minLength": 1, "maxLength": 200},
+          "prompt": {"type": "string", "minLength": 1, "maxLength": 200},
           "verdict": {"type": "string", "minLength": 1, "maxLength": 200},
           "outcome": {"type": "string", "enum": ["passed", "held"]},
           "reasons": {
@@ -495,7 +494,6 @@
         "required": [
           "concept",
           "headline",
-          "page",
           "outcome",
           "reasons",
           "rounds",

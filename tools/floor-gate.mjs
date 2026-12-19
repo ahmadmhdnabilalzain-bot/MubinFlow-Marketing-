@@ -133,6 +133,7 @@ export async function floorVerdict(a, d = {}) {
     judge: checkedSeat(judge, seat) };
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
+      ...(a.concept ? { concept: a.concept } : {}),
       guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });

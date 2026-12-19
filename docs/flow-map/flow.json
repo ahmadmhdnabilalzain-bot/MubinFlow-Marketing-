@@ -1181,41 +1181,38 @@
     {
       "order": 6,
       "id": "previews",
-      "title": [
-        "Each concept shown as a coded page, captured and",
-        "floor-judged"
-      ],
+      "title": "Each concept shown as an image, floor-judged",
       "inCode": true,
       "status": "proven",
       "actors": [],
       "requirements": [
         {
           "id": "previews-gates",
-          "ledger": "4qe",
+          "ledger": "4qf, 4qg",
           "text": [
-            "a preview page with a colour outside the",
-            "concept's palette, a face that does not load,",
-            "the word \"AI\", a broken signed fact or an",
-            "altered screen is faulted before it is judged"
+            "an image prompt with an Arabic letter, the word",
+            "\"AI\", a missing palette hex, a broken signed",
+            "fact or too many characters is refused before",
+            "any image call"
           ],
           "proven": true,
           "probes": [
             {
-              "file": "tools/lib/preview-gates.mjs",
-              "fn": "previewFaults",
+              "file": "tools/lib/preview-prompt.mjs",
+              "fn": "promptFaults",
               "test": "tools/concept-preview.test.mjs",
-              "label": "tools/lib/preview-gates.mjs previewFaults",
+              "label": "tools/lib/preview-prompt.mjs promptFaults",
               "problems": []
             }
           ]
         },
         {
           "id": "previews-floor",
-          "ledger": "4qe, 4nt",
+          "ledger": "4qf, 4qh, 4nt",
           "text": [
-            "each page is captured on desktop and phone and",
-            "judged by the floor gate; a fail goes back once,",
-            "a second holds that concept only"
+            "each image is judged by the floor gate against",
+            "the reference list and its concept; a fail goes",
+            "back once, a second holds that concept only"
           ],
           "proven": true,
           "probes": [
@@ -1253,11 +1250,11 @@
           "model": "claude-opus-5-5"
         },
         {
-          "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "role": "generation-specialist",
+          "model": "claude-opus-5-5"
         },
         {
-          "role": "web-developer",
+          "role": "operations-manager",
           "model": "claude-sonnet-5-5"
         }
       ],
@@ -1266,11 +1263,11 @@
           "id": "concept-preview",
           "inCatalogue": true,
           "name": [
-            "Concept previews: each concept as a coded page,",
+            "Concept previews: each concept as an image,",
             "floor-judged"
           ],
           "stage": "production",
-          "producer": "web-developer",
+          "producer": "generation-specialist",
           "signOff": "operations-manager",
           "reviewers": [
             "creative-director"
@@ -1294,8 +1291,8 @@
       "records": [],
       "roles": [
         "creative-director",
-        "operations-manager",
-        "web-developer"
+        "generation-specialist",
+        "operations-manager"
       ],
       "clientSees": [
         "no preview on a client job (the director's seat",
@@ -1304,8 +1301,8 @@
       "inStepLoop": false,
       "gates": [
         {
-          "file": "tools/lib/preview-gates.mjs",
-          "fn": "previewFaults",
+          "file": "tools/lib/preview-prompt.mjs",
+          "fn": "promptFaults",
           "found": true,
           "calledBy": [
             "tools/lib/preview-run.mjs"
@@ -3929,6 +3926,10 @@
             "model": "claude-opus-5-5"
           },
           {
+            "role": "generation-specialist",
+            "model": "claude-opus-5-5"
+          },
+          {
             "role": "operations-manager",
             "model": "claude-sonnet-5-5"
           },
@@ -3953,17 +3954,17 @@
         "proof": [
           {
             "id": "previews-gates",
-            "ledger": "4qe",
+            "ledger": "4qf, 4qg",
             "text": [
-              "a preview page with a colour outside the",
-              "concept's palette, a face that does not load,",
-              "the word \"AI\", a broken signed fact or an",
-              "altered screen is faulted before it is judged"
+              "an image prompt with an Arabic letter, the word",
+              "\"AI\", a missing palette hex, a broken signed",
+              "fact or too many characters is refused before",
+              "any image call"
             ],
             "proven": true,
             "probes": [
               {
-                "label": "tools/lib/preview-gates.mjs previewFaults",
+                "label": "tools/lib/preview-prompt.mjs promptFaults",
                 "test": "tools/concept-preview.test.mjs",
                 "problems": []
               }
@@ -3971,11 +3972,11 @@
           },
           {
             "id": "previews-floor",
-            "ledger": "4qe, 4nt",
+            "ledger": "4qf, 4qh, 4nt",
             "text": [
-              "each page is captured on desktop and phone and",
-              "judged by the floor gate; a fail goes back once,",
-              "a second holds that concept only"
+              "each image is judged by the floor gate against",
+              "the reference list and its concept; a fail goes",
+              "back once, a second holds that concept only"
             ],
             "proven": true,
             "probes": [
@@ -8118,7 +8119,7 @@
     },
     {
       "step": "previews",
-      "gap": "previewFaults is run by no tool"
+      "gap": "promptFaults is run by no tool"
     },
     {
       "step": "details",

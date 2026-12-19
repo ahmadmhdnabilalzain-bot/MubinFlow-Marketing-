@@ -1,6 +1,6 @@
-// The concept preview in the coded flow (LEDGER 4qe): `make
-// concept-preview` through the real command, then `show` and `go`.
-// The maker and judge of each concept are a fake; the order, the gates
+// The concept preview in the coded flow (LEDGER 4qf, 4qg, 4qh): `make
+// concept-preview` through the real command, then `show` and `go`. The
+// writer, the image call and the judge are fakes; the order, the gates
 // of the flow, the sheet and the go are the real ones.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,6 +16,7 @@ import {
 } from './lib/concept-flow-kit.mjs';
 import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
+import { PNG, verdict } from './lib/preview-testkit.mjs';
 
 const deps = { read, write, needsOf, refusals };
 const quiet = (fn) => {
@@ -28,78 +29,173 @@ const quiet = (fn) => {
   process.exitCode = 0;
   return { out: out.join('\n'), code };
 };
+const said = { by: 'Ahmad', said: 'Go ahead.' };
+const AR_MSG = '\u0643\u0644 \u0635\u0641\u062d\u0629 \u0645\u0628\u0646\u064a'
+  + '\u0629 \u0628\u0647\u062f\u0648\u0621';
 
-test('4qe: no preview, no owner-go: show and go refuse until `make '
-  + 'concept-preview`; then only a passed concept can be chosen',
-async () => {
-  const w = await prepare('previews');
+/** An order with the concepts filed, the screens and the wordmark on
+ * disk: { w, ids, shots, wordmark }. */
+async function filed(name) {
+  const w = await prepare(name);
   const kept = await keptOf();
   const ids = kept.filter((c) => c.status === 'approved').map((c) => c.id);
-  const one = versioned(good(w, kept));
-  const made = await make(w, {}, inOrder(makerSession(one)),
-    scriptedAsk().ask);
+  const made = await make(w, {}, inOrder(makerSession(versioned(good(w,
+    kept)))), scriptedAsk().ask);
   assert.equal(made.code, 0, made.out);
-  assert.equal(nextStep(read(w.file), true, (f) => read(f)).step,
+  const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
+  for (const n of [1, 2, 3, 4, 5]) {
+    fs.writeFileSync(path.join(shots, `screen-${n}.png`), PNG);
+  }
+  const wordmark = path.join(shots, 'wordmark.png');
+  fs.writeFileSync(wordmark, PNG);
+  return { w, ids, shots, wordmark, kept };
+}
+
+/** Fakes of the three seams: a writer that obeys the gates, an image,
+ * and a judge that answers `table[concept id]` ('pass' or 'fail'). */
+function fakes(ids, table = {}) {
+  const seen = { ask: 0, image: 0, floor: 0, subjects: [] };
+  const tag = { current: '' };
+  return { seen, ask: async ({ task }) => {
+    seen.ask += 1;
+    const hex = /Palette hex values to name: (.*)/.exec(task)[1];
+    return { text: `A tall desktop landing page, header to footer, with `
+      + `a language switch EN / AR and a hero in ${hex}.`, costUsd: 0.05 };
+  }, image: async () => {
+    seen.image += 1;
+    return { png: PNG, costUsd: 0.07 };
+  }, floor: async (a) => {
+    seen.floor += 1;
+    seen.subjects.push(a.subject);
+    tag.current = a.subject;
+    const fail = (table[a.subject] ?? 'pass') === 'fail';
+    return { ...(fail ? verdict('back', a.round) : verdict('pass',
+      a.round)), round: a.round, outcome: fail ? (a.round < 2 ? 'back'
+      : 'held') : 'pass' };
+  }, ids };
+}
+
+const realMake = (f, k, extra = {}) => run('make', f.w.file,
+  'concept-preview', { ...f.w.o, model: 'claude-sonnet-5-5',
+    'screens-dir': f.shots }, { ask: k.ask, image: k.image, floor: k.floor,
+  wordmark: f.wordmark, ...extra });
+
+test('4qf: five concepts give five PNGs, five prompts and five '
+  + 'verdicts through the real make command', async () => {
+  const f = await filed('previews-five');
+  const k = fakes(f.ids);
+  const pv = await realMake(f, k);
+  assert.equal(pv.code, 0, pv.out);
+  assert.match(pv.out, /ESTIMATE concept-preview .*5 concepts at worst/);
+  assert.match(pv.out, /5 of 5 passed/);
+  assert.deepEqual([k.seen.ask, k.seen.image, k.seen.floor], [5, 5, 5]);
+  const order = read(f.w.file);
+  assert.ok(order.signed.includes('concept-preview'));
+  const rec = order.records.findLast((r) => r.artifact === 'concept-preview');
+  assert.equal(rec.role, 'generation-specialist');
+  const doc = read(rec.files[0]);
+  const dir = path.dirname(rec.files[0]);
+  assert.equal(doc.body.previews.length, 5);
+  for (const row of doc.body.previews) {
+    const at = path.join(dir, 'concept-preview', row.concept);
+    assert.ok(fs.readFileSync(path.join(at, 'preview.png')).equals(PNG));
+    assert.match(fs.readFileSync(path.join(at, 'prompt.txt'), 'utf8'),
+      /=== round 1, attempt 1 ===\nA tall desktop/);
+    assert.equal(read(path.join(at, 'verdict.json')).length, 1);
+    assert.equal(row.outcome, 'passed');
+    assert.equal(row.image, `docs/concept-preview/${row.concept}/`
+      + 'preview.png');
+  }
+});
+
+test('4qf: one concept the judge fails twice is held and the other '
+  + 'four pass; show lists the PNGs, the English headlines and the '
+  + 'Arabic as text; go refuses the held one', async () => {
+  const f = await filed('previews-held');
+  const doc0 = read(read(f.w.file).records.findLast((r) => r.artifact
+    === 'website-concept').files[0]);
+  const rec0 = read(f.w.file).records.findLast((r) => r.artifact
+    === 'website-concept').files[0];
+  doc0.body.landingConcepts.find((c) => c.id === f.ids[1]).message = AR_MSG;
+  write(rec0, doc0);
+  const held = f.ids[0];
+  const k = fakes(f.ids, { [held]: 'fail' });
+  const pv = await realMake(f, k);
+  assert.equal(pv.code, 0, pv.out);
+  assert.match(pv.out, /4 of 5 passed/);
+  assert.equal(k.seen.image, 6, 'one remake of the held concept');
+  const order = read(f.w.file);
+  assert.equal(nextStep(order, true, (x) => read(x)).step, 'owner-go');
+  const sheet = quiet(() => showCommand(f.w.file, deps));
+  assert.equal(sheet.code, 0, sheet.out);
+  assert.match(sheet.out, /Previews that passed the floor gate/);
+  assert.match(sheet.out, new RegExp(`${f.ids[1]}: .*\\n {4}image: docs/`
+    + `concept-preview/${f.ids[1]}/preview\\.png\\n {4}Arabic headlines: `
+    + AR_MSG));
+  assert.match(sheet.out, /Held, not shown:/);
+  assert.doesNotMatch(sheet.out, new RegExp(`${held}/preview`));
+  assert.match(quiet(() => goCommand(f.w.file, said, deps)).out,
+    /not every preview passed/);
+  assert.match(quiet(() => goCommand(f.w.file, { ...said, concept: held },
+    deps)).out, new RegExp(`preview of ${held} did not pass`));
+});
+
+test('4qh: go records the chosen concept, its preview image, its '
+  + 'fingerprint and its last prompt in the order', async () => {
+  const f = await filed('previews-go');
+  const k = fakes(f.ids);
+  assert.equal((await realMake(f, k)).code, 0);
+  assert.equal(quiet(() => showCommand(f.w.file, deps)).code, 0);
+  const lost = read(f.w.file).records.findLast((r) => r.artifact
+    === 'concept-preview').files[0];
+  const gone = path.join(path.dirname(lost), 'concept-preview', f.ids[3],
+    'prompt.txt');
+  const kept = fs.readFileSync(gone);
+  fs.rmSync(gone);
+  assert.match(quiet(() => goCommand(f.w.file, { ...said, concept:
+    f.ids[3] }, deps)).out, /prompt file of .* is not on disk/);
+  fs.writeFileSync(gone, kept);
+  const pick = quiet(() => goCommand(f.w.file, { ...said, concept: f.ids[2] },
+    deps));
+  assert.equal(pick.code, 0, pick.out);
+  const order = read(f.w.file);
+  assert.equal(order.ownerGo.chosen.length, 1);
+  const [one] = order.ownerGo.chosen;
+  assert.equal(one.concept, f.ids[2]);
+  assert.equal(one.image, `docs/concept-preview/${f.ids[2]}/preview.png`);
+  assert.match(one.fingerprint, /^[0-9a-f]{10,16}$/);
+  assert.match(one.prompt, /^A tall desktop landing page/);
+  assert.doesNotMatch(one.prompt, /===/);
+  const go = read(order.records.at(-1).files[0]).body.conceptReview.ownerGo;
+  assert.deepEqual(go.chosen, [f.ids[2]]);
+  assert.deepEqual(go.previews, order.ownerGo.chosen);
+});
+
+test('4qf: no preview, no owner-go; every concept held still files '
+  + 'the record but nothing is signed or chosen', async () => {
+  const w = await prepare('previews-none');
+  const kept = await keptOf();
+  const ids = kept.filter((c) => c.status === 'approved').map((c) => c.id);
+  const made = await make(w, {}, inOrder(makerSession(versioned(good(w,
+    kept)))), scriptedAsk().ask);
+  assert.equal(made.code, 0, made.out);
+  assert.equal(nextStep(read(w.file), true, (x) => read(x)).step,
     'concept-preview');
-  const said = { by: 'Ahmad', said: 'Go ahead.' };
   assert.match(quiet(() => showCommand(w.file, deps)).out,
     /no concept preview stands/);
   assert.match(quiet(() => goCommand(w.file, said, deps)).out,
     /no concept preview stands/);
-
-  const held = ids[0];
-  const pv = await previewed(w, { [held]: 'held' });
-  assert.equal(pv.code, 0, pv.out);
-  assert.match(pv.out, /4 of 5 passed/);
-  const order = read(w.file);
-  assert.ok(order.signed.includes('concept-preview'));
-  const rec = order.records.findLast((r) => r.artifact === 'concept-preview');
-  const doc = read(rec.files[0]);
-  assert.equal(doc.body.previews.length, 5);
-  assert.equal(doc.body.previews.find((p) => p.concept === held).outcome,
-    'held');
-  assert.equal(nextStep(order, true, (f) => read(f)).step, 'owner-go');
-
-  const sheet = quiet(() => showCommand(w.file, deps));
-  assert.equal(sheet.code, 0, sheet.out);
-  assert.match(sheet.out, /Previews that passed the floor gate/);
-  assert.match(sheet.out, /Held, not shown:/);
-  assert.doesNotMatch(sheet.out, new RegExp(`${held}/capture`));
-  const all = quiet(() => goCommand(w.file, said, deps));
-  assert.match(all.out, /not every preview passed/);
-  const bad = quiet(() => goCommand(w.file, { ...said, concept: held },
-    deps));
-  assert.match(bad.out, new RegExp(`preview of ${held} did not pass`));
-  const pick = quiet(() => goCommand(w.file, { ...said,
-    concept: ids[1] }, deps));
-  assert.equal(pick.code, 0, pick.out);
-  const done = read(w.file);
-  assert.equal(done.ownerGo, true);
-  const go = read(done.records.at(-1).files[0]).body.conceptReview.ownerGo;
-  assert.deepEqual(go.chosen, [ids[1]]);
-});
-
-test('4qe: every concept held still files the record, so the run '
-  + 'does not stop (4mq), but nothing is signed or chosen', async () => {
-  const w = await prepare('previews-held');
-  const kept = await keptOf();
-  const ids = kept.filter((c) => c.status === 'approved').map((c) => c.id);
-  const one = versioned(good(w, kept));
-  const made = await make(w, {}, inOrder(makerSession(one)),
-    scriptedAsk().ask);
-  assert.equal(made.code, 0, made.out);
   const pv = await previewed(w, Object.fromEntries(ids.map((i) => [i,
     'held'])));
   assert.equal(pv.code, 0, pv.out);
   assert.match(pv.out, /0 of 5 passed/);
   assert.ok(!read(w.file).signed.includes('concept-preview'));
-  const g = quiet(() => goCommand(w.file, { by: 'Ahmad', said: 'Go.',
-    concept: ids[0] }, deps));
-  assert.match(g.out, /did not pass/);
+  assert.match(quiet(() => goCommand(w.file, { ...said, concept: ids[0] },
+    deps)).out, /did not pass/);
 });
 
-test('4qe: make concept-preview refuses before the concept is filed '
-  + 'and is the same command for a remake', async () => {
+test('4qf: make concept-preview refuses before the concept is filed',
+async () => {
   const w = await prepare('previews-early');
   const r = await run('make', w.file, 'concept-preview', { ...w.o,
     model: 'claude-sonnet-5-5' }, {});
@@ -108,56 +204,28 @@ test('4qe: make concept-preview refuses before the concept is filed '
   assert.ok(fs.existsSync(w.file));
 });
 
-test('4qe: --preflight reads every concept, fetches its faces and '
-  + 'prints ready or each reason, with no maker, judge or capture call',
-async () => {
-  const w = await prepare('previews-pre');
-  const kept = await keptOf();
-  const one = versioned(good(w, kept));
-  const made = await make(w, {}, inOrder(makerSession(one)),
-    scriptedAsk().ask);
-  assert.equal(made.code, 0, made.out);
-  const five = kept.filter((c) => c.status === 'approved');
-  five[1].type.families = 'Manrope for text, Papyrus for headlines';
-  const doc = read(read(w.file).records.findLast((r) =>
-    r.artifact === 'website-concept').files[0]);
-  const fam = (c) => doc.body.landingConcepts.find((x) => x.id === c.id);
-  fam(five[0]).type.families = 'Newsreader and Manrope';
-  fam(five[1]).type.families = five[1].type.families;
-  write(read(w.file).records.findLast((r) => r.artifact
-    === 'website-concept').files[0], doc);
-  const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
-  for (const n of [1, 2, 3, 4, 5]) {
-    fs.writeFileSync(path.join(shots, `screen-${n}.png`), `bytes ${n}`);
-  }
-  five[2].screenIds = [];
-  const calls = [];
-  const never = (name) => async () => { calls.push(name); };
-  const fetched = [];
-  const r = await run('make', w.file, 'concept-preview', { ...w.o,
-    model: 'claude-sonnet-5-5', preflight: true,
-    'screens-dir': shots }, {
-    ask: never('ask'), floor: never('floor'), capture: never('capture'),
-    serve: never('serve'), probe: never('probe'),
-    fetchFont: async (url) => {
-      fetched.push(url);
-      if (/metadata\/fonts/.test(url)) return { status: 200, body:
-        Buffer.from(JSON.stringify({ familyMetadataList: [
-          'Newsreader', 'Manrope', 'Papyrus'].map((family) => ({
-          family })) })) };
-      if (/Papyrus/.test(url)) return { status: 404, body: Buffer.from('') };
-      return /googleapis/.test(url) ? { status: 200, body: Buffer.from(
-        '/* latin */\n@font-face{font-family:x;font-weight:400;src:'
-        + 'url(https://fonts.gstatic.com/a.woff2) format(\'woff2\');}')
-      } : { status: 200, body: Buffer.from('bytes') };
-    } });
+test('4qf: --preflight checks the screens, the wordmark and the seats, '
+  + 'and makes no writer, image or judge call', async () => {
+  const f = await filed('previews-pre');
+  const k = fakes(f.ids);
+  const never = (name) => async () => { k.seen[name] += 1; };
+  fs.rmSync(path.join(f.shots, 'screen-3.png'));
+  const r = await run('make', f.w.file, 'concept-preview', { ...f.w.o,
+    model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
+  { ask: never('ask'), image: never('image'), floor: never('floor'),
+    previewOne: never('floor'), wordmark: f.wordmark });
   assert.equal(r.code, 0, r.out);
-  assert.deepEqual(calls, []);
-  assert.ok(fetched.length > 0);
-  assert.match(r.out, new RegExp(
-    `${five[0].id}: ready \\(fonts: Newsreader, Manrope\\)`));
-  assert.match(r.out, /Papyrus" \(answer 404\)/);
-  assert.match(r.out, /PREFLIGHT concept-preview: \d of 5 ready; no model/);
-  const order = read(w.file);
-  assert.ok(!order.records.some((x) => x.artifact === 'concept-preview'));
+  assert.deepEqual([k.seen.ask, k.seen.image, k.seen.floor], [0, 0, 0]);
+  assert.match(r.out, new RegExp(`${f.ids[0]}: ready \\(screens: 1, logo: `
+    + 'yes\\)'));
+  assert.match(r.out, /no file for the screen screen-3/);
+  assert.match(r.out, /PREFLIGHT concept-preview: 4 of 5 ready; no model/);
+  assert.match(r.out, /no image call, no judge call/);
+  assert.doesNotMatch(r.out, /ESTIMATE/);
+  assert.ok(!read(f.w.file).records.some((x) => x.artifact
+    === 'concept-preview'));
+  const bare = await run('make', f.w.file, 'concept-preview', { ...f.w.o,
+    model: 'claude-sonnet-5-5', preflight: true, 'screens-dir': f.shots },
+  { wordmark: null });
+  assert.match(bare.out, /no wordmark file for the order/);
 });

@@ -538,7 +538,6 @@
     "a send, and the download goes through gatedFetch."
    ],
    "fix": [
-    "tools/lib/preview-google.mjs",
     "tools/rules-u11.test.mjs"
    ],
    "test": {
@@ -558,12 +557,11 @@
     "families, longest first, and the report names what it found."
    ],
    "fix": [
-    "tools/lib/preview-families.mjs",
     "tools/lib/preview-preflight.mjs",
     "tools/lib/make-preview.mjs"
    ],
    "test": {
-    "file": "tools/preview-families.test.mjs",
+    "file": "tools/concept-preview.test.mjs",
     "name": "am-28:"
    }
   },
@@ -578,10 +576,10 @@
     "A weight is now one the text names as a weight, plus 400 and 700."
    ],
    "fix": [
-    "tools/lib/preview-google.mjs"
+    "tools/lib/preview-image.mjs"
    ],
    "test": {
-    "file": "tools/preview-families.test.mjs",
+    "file": "tools/concept-preview.test.mjs",
     "name": "am-29:"
    }
   },
@@ -597,7 +595,7 @@
     "finder now, and the probe says plainly when none is found."
    ],
    "fix": [
-    "tools/lib/preview-browser.mjs",
+    "tools/lib/preview-image.mjs",
     "tools/concept-preview.test.mjs"
    ],
    "test": {

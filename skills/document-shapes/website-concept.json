@@ -111,6 +111,32 @@
                     "type": "array",
                     "items": {"$ref": "#/$defs/__schema26"}
                   },
+                  "previews": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "concept": {"$ref": "#/$defs/__schema26"},
+                        "image": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "fingerprint": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        }
+                      },
+                      "required": ["concept", "image", "fingerprint", "prompt"],
+                      "additionalProperties": false
+                    }
+                  },
                   "fingerprint": {
                     "type": "string",
                     "minLength": 1,

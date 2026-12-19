@@ -13,7 +13,7 @@ const BR = 'tools/lib/brand-source.mjs';
 const BRT = 'tools/brand-source.test.mjs';
 const WFT = 'tools/website-flow.test.mjs';
 const CHAT = `${MT}services/intake-chat.test.ts`;
-const PG = 'tools/lib/preview-gates.mjs';
+const PG = 'tools/lib/preview-prompt.mjs';
 const PT = 'tools/concept-preview.test.mjs';
 const fn = (file, name, test) => ({ file, fn: name, test });
 
@@ -135,14 +135,13 @@ export const REQS = {
       fn(OW, 'councilProblems', OWT)] },
   ],
   previews: [
-    { id: 'previews-gates', ledger: '4qe', text: 'a preview page with a ' +
-      'colour outside the concept\'s palette, a face that does not load, ' +
-      'the word "AI", a broken signed fact or an altered screen is ' +
-      'faulted before it is judged', probes: [fn(PG, 'previewFaults',
-      PT)] },
-    { id: 'previews-floor', ledger: '4qe, 4nt', text: 'each page is ' +
-      'captured on desktop and phone and judged by the floor gate; a ' +
-      'fail goes back once, a second holds that concept only',
+    { id: 'previews-gates', ledger: '4qf, 4qg', text: 'an image prompt ' +
+      'with an Arabic letter, the word "AI", a missing palette hex, a ' +
+      'broken signed fact or too many characters is refused before any ' +
+      'image call', probes: [fn(PG, 'promptFaults', PT)] },
+    { id: 'previews-floor', ledger: '4qf, 4qh, 4nt', text: 'each image ' +
+      'is judged by the floor gate against the reference list and its ' +
+      'concept; a fail goes back once, a second holds that concept only',
     probes: [fn('tools/lib/preview-run.mjs', 'previewOne', PT)] },
     { id: 'previews-go', ledger: '4qe', text: 'no owner-go without a ' +
       'standing preview, and only on a concept whose preview passed',

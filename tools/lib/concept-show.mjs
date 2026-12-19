@@ -9,7 +9,8 @@ import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
 import { uaeToday } from './uae-today.mjs';
 import {
-  goPreviewProblems, passedIds, previewLines, previewOf, previewStands,
+  goPreviewProblems, lastPrompt, passedIds, previewLines, previewOf,
+  previewStands,
 } from './preview-flow.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -53,7 +54,7 @@ export function sheetOf(body, previews) {
     c.status === 'approved');
   return [`The five landing concepts for our own site, approved by the `
     + 'creative director.', '', ...five.map((c, i) => conceptText(c, i + 1))
-    .flatMap((t) => [t, '']), ...previewLines(previews), '',
+    .flatMap((t) => [t, '']), ...previewLines(previews, five), '',
   `Set: ${five.map((c) => c.id).sort().join(', ')}`,
   `Fingerprint: ${conceptFingerprint(list(body.landingConcepts))}`, ''
   ].join('\n');
@@ -75,6 +76,22 @@ export function showCommand(file, deps) {
   console.log(`Sheet filed at ${path.relative(process.cwd(), out)}. `
     + 'The owner\'s go: go <order> --by <name> --said "<the owner\'s '
     + 'words>".');
+}
+
+/** What the go records of each chosen concept (LEDGER 4qh): its id, the
+ * path of its preview image, its fingerprint and its last image prompt;
+ * the later steps are given them as the reference. */
+function chosenPreviews(order, body, ids, file) {
+  const dir = path.dirname(path.resolve(file));
+  const rows = list(previewOf(order).doc.body.previews);
+  return ids.map((id) => {
+    const row = rows.find((r) => r.concept === id);
+    const text = row?.prompt ? readText(path.join(dir, row.prompt)) ?? ''
+      : '';
+    return { concept: id, image: row.image, fingerprint: conceptFingerprint(
+      list(body.landingConcepts).filter((c) => c.id === id)),
+    prompt: lastPrompt(text) };
+  });
 }
 
 /** The go as the document holds it, or why it cannot be given. */
@@ -104,7 +121,13 @@ function goOf(order, got, opts, file, now) {
       + 'first); a concept changed after it needs a new sheet');
   }
   if (bad.length > 0) return { bad };
-  return { go: { sheet: path.relative(process.cwd(), sheet),
+  const ids = chosen.length > 0 ? chosen : passedIds(previewOf(order).doc);
+  const previews = chosenPreviews(order, body, ids, file);
+  const empty = previews.filter((p) => p.prompt === '').map((p) => p.concept);
+  if (empty.length > 0) return { bad: [`go: the prompt file of ${empty
+    .join(', ')} is not on disk; the go records the last prompt (LEDGER 4qh)`
+  ] };
+  return { go: { previews, sheet: path.relative(process.cwd(), sheet),
     set: list(body.landingConcepts).filter((c) => c.status === 'approved')
       .map((c) => c.id), fingerprint: fp, chosen: chosen.length > 0
       ? chosen : passedIds(previewOf(order).doc),
@@ -133,7 +156,7 @@ export function goCommand(file, opts, deps) {
   write(path.resolve(got.file), { envelope: got.doc.envelope, body });
   order.records.push(rec);
   order.signed = [...new Set([...order.signed, 'website-concept'])];
-  order.ownerGo = true;
+  order.ownerGo = { chosen: go.previews };
   deps.write(file, order);
   console.log(`RECORDED website-concept sign-off: the go of ${go.by.name} `
     + `on ${go.set.length} concepts (${go.fingerprint})`);
