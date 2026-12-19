@@ -13,7 +13,7 @@ import { nextStep } from './lib/brand-source.mjs';
 import { previewFaults, loadFaults } from './lib/preview-gates.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { filesOf } from './lib/preview-maker.mjs';
-import { serve, probeFonts } from './lib/preview-browser.mjs';
+import { serve, probeFonts, findBrowser } from './lib/preview-browser.mjs';
 import { writeFonts } from './lib/preview-fonts.mjs';
 import {
   goPreviewProblems, previewLines, previewStands,
@@ -205,8 +205,14 @@ test('4qe: a run that costs more than the order\'s spend rule allows '
   assert.match(row.reasons.join(), /spend rule/);
 });
 
-const chrome = ['/usr/bin/google-chrome', '/usr/bin/chromium',
-  '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
+const chrome = await findBrowser();
+
+test('am-30: the font probe with no browser says so in plain words, '
+  + 'and never launches with null', async () => {
+  await assert.rejects(probeFonts('http://127.0.0.1:1/', ['Inter'],
+    { find: async () => null }),
+  /no Chromium found for the font probe \(site-look findChromium\)/);
+});
 
 test('4qe: a real browser finds the catalogue faces loaded and one '
   + 'that is named but not used', { skip: !chrome }, async () => {

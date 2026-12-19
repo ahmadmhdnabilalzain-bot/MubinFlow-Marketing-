@@ -22,7 +22,7 @@ import {
 } from './preview-flow.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { fetchFont } from './preview-google.mjs';
-import { preflightOne } from './preview-preflight.mjs';
+import { knownFamilies, preflightOne } from './preview-preflight.mjs';
 import {
   capturePreview, probeFonts, serve,
 } from './preview-browser.mjs';
@@ -91,12 +91,17 @@ async function safely(c, i, d, one) {
  * cannot be loaded. */
 async function preflight(five, i, d) {
   const cache = path.join(i.docs, PREVIEW, '_fonts');
+  const known = await knownFamilies(cache, d);
   let ready = 0;
   for (const c of five) {
-    const why = await preflightOne(c, i, d, cache).catch((e) => [
-      `preflight failed: ${String(e.message).slice(0, 200)}`]);
-    if (why.length === 0) ready += 1;
-    console.log(`  ${c.id}: ${why.length === 0 ? 'ready' : why.join('; ')}`);
+    const r = await preflightOne(c, i, d, cache, known).catch((e) => ({
+      reasons: [`preflight failed: ${String(e.message).slice(0, 200)}`],
+      families: [] }));
+    if (r.reasons.length === 0) ready += 1;
+    const fonts = r.families.length > 0 ? ` (fonts: ${r.families
+      .join(', ')})` : '';
+    console.log(`  ${c.id}: ${r.reasons.length === 0 ? `ready${fonts}`
+      : `${r.reasons.join('; ')}${fonts}`}`);
   }
   return ready;
 }

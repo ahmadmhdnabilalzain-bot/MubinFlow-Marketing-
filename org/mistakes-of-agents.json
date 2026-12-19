@@ -545,6 +545,65 @@
     "file": "tools/rules-u11.test.mjs",
     "name": "am-26:"
    }
+  },
+  {
+   "id": "am-28",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The preflight guessed font names from word shapes, so ",
+    "real type lines lost Noto and Cormorant names and cut DM Serif ",
+    "Display to DM Serif. Names are now looked up in the known ",
+    "families, longest first, and the report names what it found."
+   ],
+   "fix": [
+    "tools/lib/preview-families.mjs",
+    "tools/lib/preview-preflight.mjs",
+    "tools/lib/make-preview.mjs"
+   ],
+   "test": {
+    "file": "tools/preview-families.test.mjs",
+    "name": "am-28:"
+   }
+  },
+  {
+   "id": "am-29",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The font weights were any 100 to 900 number in the type text, ",
+    "so a size and line height such as 96/100 asked for weight 100. ",
+    "A weight is now one the text names as a weight, plus 400 and 700."
+   ],
+   "fix": [
+    "tools/lib/preview-google.mjs"
+   ],
+   "test": {
+    "file": "tools/preview-families.test.mjs",
+    "name": "am-29:"
+   }
+  },
+  {
+   "id": "am-30",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The browser test skipped on its own list of Chrome paths while ",
+    "the code used site-look's finder, so on a machine where only the ",
+    "second found nothing the code launched with null. Both use one ",
+    "finder now, and the probe says plainly when none is found."
+   ],
+   "fix": [
+    "tools/lib/preview-browser.mjs",
+    "tools/concept-preview.test.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-preview.test.mjs",
+    "name": "am-30:"
+   }
   }
  ]
 }
