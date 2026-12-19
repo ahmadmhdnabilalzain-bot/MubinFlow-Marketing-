@@ -64,9 +64,9 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-concept-pictures,website-visuals,
-      website-design,council-record,website-motion-choice,website-motion,
-      website-build,website-launch,lifecycle-map,email-campaign,
+      website-concept,concept-preview,website-copy,website-concept-pictures,
+      website-visuals,website-design,council-record,website-motion-choice,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
       optimisation-plan,learning-log,performance-dashboard,performance-report,
       social-report,ranking-report,paid-report,lifecycle-report,client-report,
       effectiveness-case,client-update,account-plan,escalation,ops-review,
@@ -874,8 +874,8 @@ For every task:
   `service-plan`, `meeting-notes`.
 - You review: `cost-model`, `service-plan`.
 - You sign off: `assessment-website`, `project-plan`, `landing-page-build`,
-  `qa-report`, `website-brief`, `council-record`, `website-motion-choice`,
-  `website-build`, `website-launch`.
+  `qa-report`, `website-brief`, `concept-preview`, `council-record`,
+  `website-motion-choice`, `website-build`, `website-launch`.
 - You approve: none.
 
 ### Stages you work in
@@ -970,6 +970,8 @@ Not in the product, so never request them: `freelancer-roster`.
 - `qa-report` (you sign): maker `web-developer`; signer `operations-manager`;
   signer's manager `managing-director`
 - `website-brief` (you sign): maker `account-manager`; signer
+  `operations-manager`; signer's manager `managing-director`
+- `concept-preview` (you sign): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
 - `council-record` (you sign): maker `creative-director`; signer
   `operations-manager`; signer's manager `managing-director`

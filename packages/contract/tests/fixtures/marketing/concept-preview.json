@@ -1,0 +1,80 @@
+{
+  "_from": "skills/web-developer/examples/zahra-concept-preview.md",
+  "envelope": {
+    "artifact": "concept-preview",
+    "client": "Zahra Home Furnishing (fictional)",
+    "version": 1,
+    "date": "2026-12-10",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "website-concept",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "creative-director",
+        "verdict": "agree",
+        "date": "2026-12-10"
+      }
+    ],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-11"
+    },
+    "openItems": [
+      {
+        "item": "Decide whether to remake the held concepts",
+        "owner": "creative-director"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "creative-director",
+        "next": "judges the held concepts, approves the rest"
+      },
+      {
+        "to": "generation-specialist",
+        "next": "makes the pictures of the chosen concepts"
+      },
+      {
+        "to": "account-manager",
+        "next": "shows the passed previews to the owner"
+      }
+    ]
+  },
+  "body": {
+    "fingerprint": "3f9a1c07d2b84e55",
+    "costUsd": 4.12,
+    "previews": [
+      {
+        "concept": "warm-ledger",
+        "headline": "Rooms that feel settled",
+        "page": "docs/concept-preview/warm-ledger/index.html",
+        "desktop": "docs/concept-preview/warm-ledger/capture/desktop.png",
+        "phone": "docs/concept-preview/warm-ledger/capture/phone.png",
+        "verdict": "docs/concept-preview/warm-ledger/verdict.json",
+        "outcome": "passed",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.9
+      },
+      {
+        "concept": "tile-story",
+        "headline": "A maker for each piece",
+        "page": "docs/concept-preview/tile-story/index.html",
+        "desktop": "docs/concept-preview/tile-story/capture/desktop.png",
+        "phone": "docs/concept-preview/tile-story/capture/phone.png",
+        "verdict": "docs/concept-preview/tile-story/verdict.json",
+        "outcome": "held",
+        "reasons": [
+          "Text too small on phone."
+        ],
+        "rounds": 3,
+        "costUsd": 1.6
+      }
+    ]
+  }
+}

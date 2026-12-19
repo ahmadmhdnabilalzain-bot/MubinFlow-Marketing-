@@ -256,6 +256,12 @@ Screen: queue, with the action it feeds.
 Needs: client-brief, council-record, assessment-website (site-is-upgrade),
 logo-routes (brand-is-none), brand-guidelines (brand-guidelines-ordered).
 
+#### `concept-preview`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: council-record.
+
 #### `council-record`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
@@ -266,8 +272,8 @@ Needs: client-brief, assessment-website (site-is-upgrade).
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-concept, logo-routes (brand-is-none), brand-guidelines
-(brand-guidelines-ordered).
+Needs: website-concept, concept-preview, logo-routes (brand-is-none),
+brand-guidelines (brand-guidelines-ordered).
 
 #### `website-motion-choice`
 Service: website. Cadence: once.
@@ -280,10 +286,3 @@ Service: website. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: website-concept, arabic-brand-sheet.
-
-#### `website-visuals`
-Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: website-concept-pictures, logo-routes (brand-is-none), brand-guidelines
-(brand-guidelines-ordered).

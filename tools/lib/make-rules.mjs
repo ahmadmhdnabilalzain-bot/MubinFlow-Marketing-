@@ -20,7 +20,7 @@ export const READ_SIGNER = 'account-manager';
 
 /** The artifacts this command makes, in the order a job needs them. */
 export const MAKEABLE = [READ, 'client-brief', 'assessment-website',
-  'website-concept'];
+  'website-concept', 'concept-preview'];
 
 /** The statements of a read the council works from (at least five). */
 export const READ_STATEMENTS = 5;
@@ -61,6 +61,14 @@ export function readExistsProblems(order) {
     + 'client brief not signed off by the client)'];
 }
 
+/** Why a concept preview cannot start: it is made from the filed
+ * website-concept document (LEDGER 4qe). */
+export function previewStartProblems(order, artifact) {
+  if (artifact !== 'concept-preview') return [];
+  return list(order.records).some((r) => r.artifact === 'website-concept')
+    ? [] : ['make-needs: concept-preview needs the filed website-concept'];
+}
+
 /** The version an artifact was filed at on the order, or 0 when it
  * was not filed: an unsigned one is made again after it (am-4's remake);
  * a signed one is not (`awaiting` holds the version, else version 1). */
@@ -74,6 +82,9 @@ export function filedVersion(order, artifact) {
  * one signed off (by the client too) stays; an unsigned one is remade,
  * the old document and records kept in the order's superseded folder. */
 export function existsProblems(order, artifact) {
+  // a preview is made again while its concept is not yet signed
+  if (artifact === 'concept-preview' && !list(order.signed)
+    .includes('website-concept')) return [];
   return list(order.signed).includes(artifact)
     ? [`make-exists: ${artifact} is already made and signed off for this `
       + 'order; a signed document is not made again'] : [];
@@ -129,6 +140,7 @@ export function makeProblems(order, artifact, ctx) {
   const stale = artifact === 'website-concept'
     ? staleReadProblems(order, ctx.file) : [];
   return [...out, ...existsProblems(order, artifact), ...read, ...stale,
+    ...previewStartProblems(order, artifact),
     ...sector.map((p) => `make-sector: ${p}`),
     ...startProblems(artifact, ctx.signed ?? order.signed ?? [], ctx.needs)
       .map((p) => `make-needs: ${p}`), ...(ctx.extra ?? [])];

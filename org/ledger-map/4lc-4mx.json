@@ -1176,5 +1176,29 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner: confirms the signed brief, form on Contact only"
+ },
+ {
+  "id": "4qd",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: go for one concept run; the step stops for the pick"
+ },
+ {
+  "id": "4qe",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-preview.test.mjs",
+   "tools/concept-preview-flow.test.mjs",
+   "tools/lib/preview-gates.mjs",
+   "tools/lib/preview-run.mjs",
+   "tools/lib/preview-flow.mjs",
+   "tools/lib/make-preview.mjs",
+   "tools/lib/brand-source.mjs",
+   "tools/lib/concept-show.mjs",
+   "test: 4qe: a floor fail revises once with the whole verdict"
+  ],
+  "why": "every concept gets a coded preview, floor-judged, before the go"
  }
 ]

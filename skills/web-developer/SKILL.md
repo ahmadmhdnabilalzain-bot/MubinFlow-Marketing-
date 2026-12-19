@@ -234,9 +234,8 @@ Templates, examples, checklists, reference:
   [assessment](checklists/assessment-checks.md), [review](checklists/review.md).
 - [Atlas](library/bar/index.md): 100 sites; [craft](library/craft/index.md).
 - Premium: [art ordering](library/craft/art-ordering.md) (real art,
-  `site_workspace` import), [review loop](library/craft/review-loop.md)
-  (three film rounds), [study set](library/craft/study-set.md): 20 sites,
-  grade "weekend" unless real glb or gltf exist.
+  `site_workspace` import), [review loop](library/craft/review-loop.md),
+  [study set](library/craft/study-set.md): 20 sites; "weekend" without glb.
 - [UAE](uae.md): Arabic, phones, VAT, .ae. [Sources](sources.md): tags [S..].
   [Tools](tools.md), [tool pages](library/tools/index.md),
   [legal pages](library/legal/index.md): standard text, client reviews.
@@ -247,4 +246,5 @@ Templates, examples, checklists, reference:
 - [Rich sites](w4-index.md), [files](library/rich/index.md),
   [repos](repos-w4.md), [interactive features](library/m13/index.md).
 - Website: [t](templates/website-build.md) [e](examples/zahra-website-build.md),
-  [t](templates/website-motion.md) [e](examples/najma-website-motion.md)
+  [t](templates/website-motion.md) [e](examples/najma-website-motion.md),
+  [t](templates/concept-preview.md) [e](examples/zahra-concept-preview.md)

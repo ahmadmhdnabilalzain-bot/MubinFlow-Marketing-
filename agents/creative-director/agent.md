@@ -80,9 +80,9 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-concept-pictures,website-visuals,
-      website-design,council-record,website-motion-choice,website-motion,
-      website-build,website-launch,lifecycle-map,email-campaign,
+      website-concept,concept-preview,website-copy,website-concept-pictures,
+      website-visuals,website-design,council-record,website-motion-choice,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
       optimisation-plan,learning-log,performance-dashboard,performance-report,
       social-report,ranking-report,paid-report,lifecycle-report,client-report,
       effectiveness-case,client-update,account-plan,escalation,ops-review,
@@ -928,7 +928,7 @@ For every task:
   - hands off to: `generation-specialist`, `marketing-strategist`,
     `quality-reviewer` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
-  - feeds: `website-concept`
+  - feeds: `website-concept`, `concept-preview`
   - released: no, this kind of document is never released
 
 ### What else you handle
@@ -937,11 +937,12 @@ For every task:
   `research-dossier`, `competitor-watch`, `marketing-strategy`,
   `content-pillars`, `project-plan`, `work-request`, `brand-guidelines`,
   `disclosure-record`, `copy-deliverable`, `production-plan`, `trend-watch`,
-  `website-brief`, `website-concept-pictures`, `website-design`,
-  `website-motion-choice`, `learning-log`, `sop`, `agency-scorecard`,
-  `logo-brief`, `logo-routes`, `meeting-notes`.
+  `website-brief`, `concept-preview`, `website-concept-pictures`,
+  `website-design`, `website-motion-choice`, `learning-log`, `sop`,
+  `agency-scorecard`, `logo-brief`, `logo-routes`, `meeting-notes`.
 - You review: `win-plan`, `marketing-strategy`, `content-calendar`,
-  `website-visuals`, `website-motion-choice`, `website-build`.
+  `concept-preview`, `website-visuals`, `website-motion-choice`,
+  `website-build`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `generation-plan`, `rough-cut`, `video-deliverable`,
@@ -1028,6 +1029,8 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   `creative-director`; signer's manager `managing-director`
 - `website-concept` (you sign): maker `creative-director`; signer
   `creative-director`; signer's manager `managing-director`
+- `concept-preview` (you review): maker `web-developer`; signer
+  `operations-manager`; signer's manager `managing-director`
 - `website-copy` (you sign): maker `copywriter`; signer `creative-director`;
   signer's manager `managing-director`
 - `website-concept-pictures` (you sign): maker `generation-specialist`; signer

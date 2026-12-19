@@ -2,6 +2,13 @@
 
 Part 9 of 9.
 
+#### `website-visuals`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-concept-pictures, logo-routes (brand-is-none), brand-guidelines
+(brand-guidelines-ordered).
+
 #### `website-design`
 Service: website. Cadence: once.
 Client approval: none. Release: no.

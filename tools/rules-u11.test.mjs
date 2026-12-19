@@ -134,7 +134,7 @@ test('4lw: no per-website budget field exists in code or data', () => {
 export function ungated(name, text) {
   const out = [];
   const sends = /\bfetch\(/.test(text) || /spawn\(\s*["']claude["']/.test(
-    text);
+    text) || /globalThis\.fetch\b/.test(text) || /=\s*fetch\b/.test(text);
   const gated = /gated(Fetch|Command|Http)/.test(text) || name.endsWith(
     'lib/usage.mjs');
   if (sends && !gated) out.push(name);
@@ -155,6 +155,15 @@ test('4md: no tool sends a paid call except through the gateway', () => {
     'import { gatedCommand } from "./usage.mjs"; spawn("claude", a)'), []);
   assert.ok(files(['tools'], ['.mjs']).some((f) =>
     f === 'tools/claude-seat.mjs'));
+});
+
+test('am-26: an alias of the global fetch counts as a send', () => {
+  assert.deepEqual(ungated('tools/a.mjs',
+    'const get = globalThis.fetch; get(u)'), ['tools/a.mjs']);
+  assert.deepEqual(ungated('tools/a.mjs', 'const f = fetch; f(u)'),
+    ['tools/a.mjs']);
+  assert.deepEqual(ungated('tools/a.mjs',
+    'import { gatedFetch } from "./usage.mjs"; const f = fetch;'), []);
 });
 
 // 4li: generation of our own site's five pictures waits for the

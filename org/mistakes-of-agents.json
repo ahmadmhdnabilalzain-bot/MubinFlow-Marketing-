@@ -525,6 +525,26 @@
     "file": "tools/concept-gates.test.mjs",
     "name": "am-25:"
    }
+  },
+  {
+   "id": "am-26",
+   "seen": "2026-12-19",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "A font download aliased the global fetch (const get = ",
+    "globalThis.fetch) so the 4md scan for paid calls outside the ",
+    "gateway did not see it. The scan now counts an alias of fetch as ",
+    "a send, and the download goes through gatedFetch."
+   ],
+   "fix": [
+    "tools/lib/preview-google.mjs",
+    "tools/rules-u11.test.mjs"
+   ],
+   "test": {
+    "file": "tools/rules-u11.test.mjs",
+    "name": "am-26:"
+   }
   }
  ]
 }

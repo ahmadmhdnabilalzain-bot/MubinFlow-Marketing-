@@ -7505,3 +7505,13 @@ The owner's words are in
 - **4qc** (2026-12-18) Owner: "Yea contact page is better". The
   mubinflow.ae contact form sits on the Contact page only, not on
   the home page, as the signed brief already has it.
+- **4qd** (2026-12-18) Owner: "Yea of course", to the lead's plan to
+  run the mubinflow.ae concept step again after the am-25 fix (one
+  run, stop at the owner's pick).
+- **4qe** (2026-12-19) Owner: "The concepts should have a visual
+  representation". Every concept the website-concept step files gets
+  a coded preview page (its own colours, type, layout and the
+  supplied screens), captured on desktop and phone and judged
+  against the reference list before anyone sees it (4nt). On our own
+  site the owner picks from the five previews; for clients the
+  creative director reviews with them. No preview, no owner-go.

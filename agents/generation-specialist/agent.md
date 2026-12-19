@@ -79,9 +79,9 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-concept-pictures,website-visuals,
-      website-design,council-record,website-motion-choice,website-motion,
-      website-build,website-launch,lifecycle-map,email-campaign,
+      website-concept,concept-preview,website-copy,website-concept-pictures,
+      website-visuals,website-design,council-record,website-motion-choice,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
       optimisation-plan,learning-log,performance-dashboard,performance-report,
       social-report,ranking-report,paid-report,lifecycle-report,client-report,
       effectiveness-case,client-update,account-plan,escalation,ops-review,
@@ -840,7 +840,7 @@ For every task:
   - reviewed by: `quality-reviewer`, `marketing-strategist`
   - signed off by: `creative-director`
   - client approval: none
-  - needs first: `website-concept` (signed-off)
+  - needs first: `website-concept` (signed-off); `concept-preview` (signed-off)
   - needs first when the client has no brand, so the logo job comes first:
     `logo-routes` (signed-off, client approved)
   - needs first when the order includes a brand-guidelines document:
@@ -871,7 +871,7 @@ For every task:
 
 - You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
   `brand-guidelines`, `creative-brief`, `production-plan`, `website-concept`,
-  `council-record`, `sop`, `meeting-notes`.
+  `concept-preview`, `council-record`, `sop`, `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

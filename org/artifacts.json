@@ -964,6 +964,22 @@
       "signOff": "creative-director"
     },
     {
+      "id": "concept-preview",
+      "name": "Concept previews: each concept as a coded page, floor-judged",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "web-developer",
+      "consumers": [
+        "creative-director",
+        "generation-specialist",
+        "account-manager"
+      ],
+      "reviewers": [
+        "creative-director"
+      ],
+      "signOff": "operations-manager"
+    },
+    {
       "id": "website-copy",
       "name": "Website copy: every page, English and Modern Standard Arabic",
       "stage": "production",

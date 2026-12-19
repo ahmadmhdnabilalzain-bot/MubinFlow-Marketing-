@@ -242,7 +242,8 @@
         "qa-report",
         "assessment-website",
         "website-build",
-        "website-motion"
+        "website-motion",
+        "concept-preview"
       ]
     },
     "marketing-analyst": {

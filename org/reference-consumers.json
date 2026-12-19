@@ -17,7 +17,7 @@
  "consumers": [
   {
    "path": "tools/floor-gate.mjs",
-   "export": "main",
+   "export": "floorVerdict",
    "needs": [
     "pack",
     "guidelines"

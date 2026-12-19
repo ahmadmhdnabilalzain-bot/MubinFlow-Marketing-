@@ -107,6 +107,10 @@
                     "type": "array",
                     "items": {"$ref": "#/$defs/__schema26"}
                   },
+                  "chosen": {
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/__schema26"}
+                  },
                   "fingerprint": {
                     "type": "string",
                     "minLength": 1,
@@ -475,6 +479,7 @@
           "qa-report",
           "website-brief",
           "website-concept",
+          "concept-preview",
           "website-copy",
           "website-concept-pictures",
           "website-visuals",

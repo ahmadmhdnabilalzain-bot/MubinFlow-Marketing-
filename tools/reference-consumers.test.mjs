@@ -49,9 +49,9 @@ test('planted fault: a call removed from an entry point fails', () => {
 });
 
 test('planted fault: the call moved after the paid act fails', () => {
-  const c = one('tools/floor-gate.mjs', 'main');
+  const c = one('tools/floor-gate.mjs', 'floorVerdict');
   const src = read(c.path);
-  const body = bodyOf(src, 'main');
+  const body = bodyOf(src, 'floorVerdict');
   const call = /await ensureReferences\([\s\S]*?\);\n/.exec(body)[0];
   const line = "const { claudeAsk } = await import('./lib/claude-ask.mjs');\n";
   const moved = src.replace(call, '').replace(line, `${line}${call}`);
