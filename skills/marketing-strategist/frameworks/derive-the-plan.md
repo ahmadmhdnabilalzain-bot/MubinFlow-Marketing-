@@ -57,7 +57,7 @@ Each piece takes one source (intake rule): the client's own, AI-made
 from their material, or a shoot. Pick per piece: a hero piece with the
 real venue or product needs the client's own (if it passes) or a
 shoot; a menu list or an offer card can be AI-made. A shoot goes
-first in the calendar. A reshoot is never in the free revision.
+first in the calendar. A reshoot is never in a counted round.
 
 ## Calendar
 A shoot is booked before the first piece that needs it, so order the

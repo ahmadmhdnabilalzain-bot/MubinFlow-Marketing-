@@ -9,6 +9,7 @@ import { allowance, BOUND, runBound } from './lib/website-steps.mjs';
 import { stateOf, SEQUENCE } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
+const PAID = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ws-'));
 const orderAt = (extra) => ({ client: 'c', brand: { kind: 'existing' },
   signed: ['website-concept'], records: [{ artifact: 'council-record' },
@@ -55,7 +56,7 @@ test('no spend allowance: a bound step refuses, its maker never runs',
 test('with an allowance the maker runs and the flow files its records',
   async () => {
     const ran = [];
-    const f = put(orderAt({ spend: { cap: 'none' } }));
+    const f = put(orderAt({ spend: { cap: 'none' }, ...PAID }));
     const r = await runBound('website-concept-pictures', { file: f,
       flow: flowStub(ran), makers: { 'website-concept-pictures':
         async (c) => { ran.push(`maker:${c.limits.maxCostMicros > 6e6}`);
@@ -67,7 +68,7 @@ test('with an allowance the maker runs and the flow files its records',
 
 test('a step out of sequence is refused before any call', async () => {
   const ran = [];
-  const f = put(orderAt({ spend: { cap: 5 } }));
+  const f = put(orderAt({ spend: { cap: 5 }, ...PAID }));
   const r = await runBound('website-design', { file: f,
     flow: flowStub(ran), makers: { 'website-design':
       async () => { ran.push('maker'); return { records: [] }; } } });
@@ -78,7 +79,7 @@ test('a step out of sequence is refused before any call', async () => {
 
 test('the flow\'s refusal comes back as a failed step', async () => {
   const ran = [];
-  const f = put(orderAt({ spend: { cap: 5 } }));
+  const f = put(orderAt({ spend: { cap: 5 }, ...PAID }));
   const r = await runBound('website-concept-pictures', { file: f,
     flow: flowStub(ran, true), makers: { 'website-concept-pictures':
       async () => ({ records: [{ artifact: 'a' }] }) } });
@@ -87,7 +88,7 @@ test('the flow\'s refusal comes back as a failed step', async () => {
 });
 
 test('no maker connected: refused, not faked', async () => {
-  const f = put(orderAt({ spend: { cap: 5 } }));
+  const f = put(orderAt({ spend: { cap: 5 }, ...PAID }));
   const r = await runBound('website-concept-pictures', { file: f,
     flow: flowStub([]), makers: {} });
   assert.equal(r.code, 'not-connected');
@@ -96,7 +97,7 @@ test('no maker connected: refused, not faked', async () => {
 
 test('a filed step is not run again (re-tick is idempotent)', async () => {
   const ran = [];
-  const f = put(orderAt({ spend: { cap: 5 },
+  const f = put(orderAt({ spend: { cap: 5 }, ...PAID,
     signed: ['website-concept', 'website-concept-pictures'] }));
   const r = await runBound('website-concept-pictures', { file: f,
     flow: flowStub(ran), makers: { 'website-concept-pictures':
@@ -117,7 +118,7 @@ test('the build waits for payment: the port holds it unpaid', async () => {
 });
 
 test('dry mode runs nothing', async () => {
-  const f = put(orderAt({ spend: { cap: 5 } }));
+  const f = put(orderAt({ spend: { cap: 5 }, ...PAID }));
   const ran = [];
   const port = websiteOrderPort('c', { c: f }, flowStub(ran), true, {});
   const r = await port.run('c', 'c', 'website-concept-pictures');

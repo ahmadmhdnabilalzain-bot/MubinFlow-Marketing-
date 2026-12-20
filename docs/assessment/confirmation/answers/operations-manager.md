@@ -46,7 +46,7 @@ at renewal. The Account Manager owns the client talk; the Managing Director
 signs the change order. No client figure leaves the agency.
 
 Files read: skills/operations-manager/SKILL.md;
-frameworks/agency-financials.md; playbooks/scope-and-change-orders.md;
+frameworks/agency-financials.md; playbooks/scope-and-new-orders.md;
 frameworks/utilisation-queues.md.
 
 ### Scenario 16: out-of-scope work without a signature
@@ -92,7 +92,7 @@ as a leak with its cost, not a complaint about the client. Hours worked
 unsigned must be zero.
 
 Files read: skills/operations-manager/SKILL.md;
-playbooks/scope-and-change-orders.md; frameworks/agency-financials.md;
+playbooks/scope-and-new-orders.md; frameworks/agency-financials.md;
 playbooks/capacity-planning.md.
 
 ### Scenario 17: a service-level promise

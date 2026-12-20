@@ -30,11 +30,18 @@ the official logo followed by " - <Product>". Add to the check: any
 per-product logo file or icon used in place of the official logo
 (scan shipped site assets and app manifests) is a fault.
 
+Owner (LEDGER 4sx, newest, wins): "marketing app should launch
+soon so keep it "live" and its linked to the app you are building
+now". MubinFlow - Marketing shows Live; its Start links to our
+client app (sign-in and start), not Contact. The summary line "The
+Marketing app is not live" changes accordingly; file it in the same
+amendment.
+
 Owner (LEDGER 4sw): "all those apps will be tailored systems that
 will be sold for related companies. only the marketing app is what
 lives on our website. the rest are directed to contact page for demo
 booking or any inquiry". Only MubinFlow - Marketing is self-serve
-(until launch its Start opens Contact with Marketing preselected).
+(4sx: shown Live, Start opens our client app).
 Every other product's card and page: no sign-up, price or start;
 only Contact for a demo or inquiry with that product preselected.
 File this in the same amendment as the names; the check also fails

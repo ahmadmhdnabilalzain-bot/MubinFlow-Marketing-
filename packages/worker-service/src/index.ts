@@ -32,3 +32,11 @@ export {
 } from "./search-set";
 export { supportHook, type SupportHookOptions } from "./support-hook";
 export { claudeSeatDrafter } from "./support-draft";
+export {
+  recordClientStep as recordSearchStep, searchJobs,
+  startSearchOrder,
+} from "./search-jobs";
+export type { SearchJobPorts } from "./search-jobs";
+export {
+  folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
+} from "./search-adapters";

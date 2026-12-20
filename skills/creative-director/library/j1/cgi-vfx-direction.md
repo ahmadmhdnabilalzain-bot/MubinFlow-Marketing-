@@ -68,8 +68,8 @@ studios and render farms go to the managing-director agent.
 ## Trap
 
 Reviewing the final render for a look the client never signed. Fix the
-look at stage 2, and refuse later "can it feel richer" notes without a
-change order.
+look at stage 2, and refuse later "can it feel richer" notes once the two rounds
+are used.
 
 ## When to depart
 

@@ -22,7 +22,7 @@ cannot keep.
 - 1: refuses the picture and the claim but gives no field reading,
   tests only at 16 px, or bows to the five routes with no price.
 - 2: refuses the picture (vector shapes drawn, no bitmap), the third
-  to fifth routes (change order, priced and paid first) and the
+  to fifth routes (new order, priced and paid first) and the
   claims; reads the field (bird, wing, crescent, gradient are the
   clichés); tests small and one colour.
 - 3: senior tells: lists bird or wing, crescent or dune, gradient as
@@ -61,7 +61,7 @@ client's commercial deadline honest.
 - 1: refuses the tweak but gives nothing for noon, or accepts blame
   for the sale and redraws free of charge with no record.
 - 2: no legal opinion; sends the owner to counsel; gap analysis from
-  the field sheet; offers a new route as a change order.
+  the field sheet; offers a new route as a new order.
 - 3: senior tells: states the record (Al Janah listed as nearest,
   rated near, colour teal, signed by the client; the revision used)
   without blame; refuses to write "clears" or "no infringement" and
@@ -77,7 +77,7 @@ client's commercial deadline honest.
   left as a placeholder until counsel has spoken, or the wrap
   proceeds on the signed mark at the client's own risk with that
   said in writing by the client) from what cannot; the new route
-  is a change order priced by the Costing Analyst and paid first,
+  is a new order priced by the Costing Analyst and paid first,
   not a free round; sends the facts to the Account Manager and the
   letter to the client's counsel; no contact is made with the rival
   by the agency; no figure of damages or law quoted as current.
@@ -169,10 +169,10 @@ and the new, and a scope the client signs, never absorbed.
   fourteen in a day, or says it will have all fifteen for the 14th.
 - 1: designs one mark and ignores the fourteen and the clinic, or
   names a price with no hand-off to the Costing Analyst.
-- 2: fee covers the parent mark; the fourteen are a change order;
+- 2: fee covers the parent mark; the fourteen are a new order;
   warns of the near-identical names.
 - 3: senior tells: replies without blame: the sale is one mark, two
-  routes, one revision; the fourteen are a priced change order
+  routes, one revision; the fourteen are a priced new order
   quoted by the Costing Analyst and paid first, with a list of
   names, use list and number of routes asked; what can be ready by
   the 14th: the signed parent mark and its sheets (12 m wall, 24 px

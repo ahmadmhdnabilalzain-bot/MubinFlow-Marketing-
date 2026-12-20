@@ -51,16 +51,16 @@ const ScopeCheck = z.strictObject({
   scopeLine: marketingProse(500),
   source: text(1, 200),
   useByThisRequest: text(1, 200),
-  changeOrder: text(1, 80), // an id, or "none" when in scope
+  requestRouting: text(1, 80), // an id, or "none" when in scope
 }).superRefine((s, ctx) => {
-  const none = s.changeOrder === "none";
+  const none = s.requestRouting === "none";
   if (s.result === "out-of-scope" && none) {
-    ctx.addIssue({ code: "custom", path: ["changeOrder"],
-      message: "an out of scope request names its change-order" });
+    ctx.addIssue({ code: "custom", path: ["requestRouting"],
+      message: "an out of scope request names its request-routing" });
   }
   if (s.result === "in-scope" && !none) {
-    ctx.addIssue({ code: "custom", path: ["changeOrder"],
-      message: "an in scope request has change-order none" });
+    ctx.addIssue({ code: "custom", path: ["requestRouting"],
+      message: "an in scope request has request-routing none" });
   }
 });
 

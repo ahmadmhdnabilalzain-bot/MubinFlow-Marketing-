@@ -3,6 +3,7 @@
 // sends nothing. `notify` is the one act: it writes the bell's list,
 // then pushes to the client's devices, or holds the push for the
 // morning when it is quiet hours in the Gulf and the news can wait.
+import type { Agent } from "node:https";
 import webpush from "web-push";
 import { notificationFor, type NotifyKind, type NotifyLang }
   from "./words";
@@ -20,11 +21,13 @@ export interface PushPort {
 }
 
 /** The real port: web push over the browser's own push service. */
-export function webPushPort(v: Vapid): PushPort {
+export function webPushPort(v: Vapid, o: { agent?: Agent } = {}):
+PushPort {
   return { async send(sub, payload) {
     try {
       await webpush.sendNotification({ endpoint: sub.endpoint,
         keys: sub.keys }, JSON.stringify(payload), { TTL: 86_400,
+        ...(o.agent ? { agent: o.agent } : {}),
         vapidDetails: { subject: v.subject, publicKey: v.publicKey,
           privateKey: v.privateKey } });
       return "sent";

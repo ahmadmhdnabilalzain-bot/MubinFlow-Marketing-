@@ -67,7 +67,7 @@ export async function jobAct(seat: Seat, client: string, job: string,
   }
   if (act === "quoteChange" || act === "payChange"
     || act === "startChange") {
-    // LEDGER 4qy: no change order is priced, paid or started
+    // LEDGER 4qy: no new order is priced, paid or started
     return { ok: false, code: "outside-order",
       message: OUTSIDE_ORDER.en };
   }

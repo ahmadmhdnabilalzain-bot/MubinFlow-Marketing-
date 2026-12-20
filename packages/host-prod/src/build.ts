@@ -13,7 +13,9 @@ import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKit, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { chooseSession } from "@payroll/marketing-queue";
-import { sdkSession, type ModelSession } from "@payroll/marketing-runner";
+import {
+  doorSession, sdkSession, type ModelSession,
+} from "@payroll/marketing-runner";
 import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
 } from "@payroll/marketing-watch";
@@ -221,7 +223,8 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
 /** The agents' model: metered when its key is stored. */
 async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
   parts: Parts) {
-  const m = await chooseSession(vendors.metered, d.session ?? sdkSession());
+  const m = await chooseSession(vendors.metered, d.session
+    ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
   else if (c.vendors.model.on) parts.notConnected("vendor:model", m.why);
   else parts.off("vendor:model", m.why);

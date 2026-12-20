@@ -813,7 +813,7 @@ Every source used in this pack, retrieved on the date shown.
 - published: 2026-12-13
 - retrieved: 2026-12-14
 - tier: P
-- supports: one free revision on clear feedback; reshoot is a change
+- supports: one free revision on clear feedback; reshoot is a new
   order paid first; no refund and no credit on any service (4no);
   a UGC payment is held, taken on a creator's acceptance, or let go
   at the deadline (4nq)

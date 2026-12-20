@@ -44,8 +44,8 @@ const Option = z.strictObject({
 
 const cents = (m: string) => Math.round(Number(m) * 100);
 
-/** The body of a change order, one key per template section. */
-export const MarketingChangeOrderBody = z.strictObject({
+/** The body of a new order, one key per template section. */
+export const MarketingRequestRoutingBody = z.strictObject({
   request: Request,
   change: Change,
   effect: Effect,
@@ -61,16 +61,16 @@ export const MarketingChangeOrderBody = z.strictObject({
       message: "price is hours at the rate card" });
   }
 });
-export type MarketingChangeOrderBody =
-  z.infer<typeof MarketingChangeOrderBody>;
+export type MarketingRequestRoutingBody =
+  z.infer<typeof MarketingRequestRoutingBody>;
 
-/** The whole change order: frame and body. */
-export const MarketingChangeOrder =
-  marketingArtifact("change-order", MarketingChangeOrderBody);
-export type MarketingChangeOrder = z.infer<typeof MarketingChangeOrder>;
+/** The whole new order: frame and body. */
+export const MarketingRequestRouting =
+  marketingArtifact("request-routing", MarketingRequestRoutingBody);
+export type MarketingRequestRouting = z.infer<typeof MarketingRequestRouting>;
 
 /** Template heading -> body key. */
-export const MARKETING_CHANGE_ORDER_SECTIONS = {
+export const MARKETING_REQUEST_ROUTING_SECTIONS = {
   "Request": "request",
   "Change": "change",
   "Effect": "effect",
@@ -79,4 +79,4 @@ export const MARKETING_CHANGE_ORDER_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_CHANGE_ORDER_HEADER = [] as const;
+export const MARKETING_REQUEST_ROUTING_HEADER = [] as const;

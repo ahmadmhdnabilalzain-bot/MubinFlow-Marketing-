@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { order, previewDate } from './change-order.mjs';
+import { order, previewDate } from './new-order-cost.mjs';
 
 const lines = [
   { name: 'g', kind: 'generation', unit: 0.45, qty: 2 },

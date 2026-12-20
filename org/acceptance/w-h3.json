@@ -8,8 +8,8 @@
   ],
   "checks": [
     {
-      "cmd": "tsx test website-engine.test.mjs website-steps.test.mjs",
-      "output": "org/acceptance/runs/engine-tests.txt"
+      "cmd": "tsx test website engine, steps, flow",
+      "output": "org/acceptance/runs/q3-engine-tests.txt"
     }
   ],
   "live": "lab/w-site-mubinflow/engine-run2.txt",

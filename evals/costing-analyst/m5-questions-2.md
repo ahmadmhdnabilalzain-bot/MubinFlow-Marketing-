@@ -52,7 +52,7 @@ What sets the validity of a client quote?
 Expected: The shortest of 14 days, the earliest supplier lapse date and the
 next dated vendor price change.
 
-File: library/m5/quote-validity-and-change-orders.md
+File: library/m5/quote-validity-and-new-orders.md
 
 ### M5-Q25 (expert)
 Which savings are refused by owner rule and why?
@@ -152,13 +152,13 @@ that something moved.
 File: library/m5/margin-bridge-and-dashboards.md
 
 ### M5-Q36 (selection)
-A client calls an extra reel a 'small tweak'. Absorb, re-count or change
+A client calls an extra reel a 'small tweak'. Absorb, re-count or new
 order?
 
-Expected: Change order: its own fixed price, paid before work starts; no
+Expected: New order: its own fixed price, paid before work starts; no
 discount.
 
-File: library/m5/quote-validity-and-change-orders.md
+File: library/m5/quote-validity-and-new-orders.md
 
 ### M5-Q37 (selection)
 Five days of run costs for a new route. Median and MAD or fixed thresholds?

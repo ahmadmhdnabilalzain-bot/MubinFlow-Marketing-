@@ -148,4 +148,4 @@ Expected: From 12 January 2027 cache writes cost 1.25x the tier input rate; a
 quote running past it carries the new rate, so validity is cut to the earlier
 date.
 
-File: library/m5/quote-validity-and-change-orders.md
+File: library/m5/quote-validity-and-new-orders.md

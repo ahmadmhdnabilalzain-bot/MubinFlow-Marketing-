@@ -1,13 +1,13 @@
-# Template: change-order
+# Template: request-routing
 
-A change to scope or dates, with no price (4qy: no price is set or adjusted by
+Where a client request goes, with no price (4qy: no price is set or adjusted by
 hand), produced by the Account Manager and signed
 off by the Managing Director agent before it is prepared for release to the
-client. Work starts only after client approval is on record. Process:
-[Scope and change control](../playbooks/scope-change.md).
+client. Work starts only after client approval is on record. Process: [Scope and
+request routing](../playbooks/scope-change.md).
 
 ```
-# Change to scope or dates (`change-order`)
+# Where a request goes: scope and dates (`request-routing`)
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
@@ -17,7 +17,7 @@ client. Work starts only after client approval is on record. Process:
 - Built from: `proposal` v<n>, `roadmap-90d` v<n>, `work-request` v<n>
 - Sign-off: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n>; class `send-change-order-to-client`
+- Release: who, YYYY-MM-DD, level <n>; class `send-request-routing-to-client`
   (shown) or, signed, `move-client-date-or-scope` (`ref` this version)
 
 ## Request
@@ -26,10 +26,11 @@ quoted. Scope line it falls outside, quoted; scope line source: document and
 section.
 
 ## Change
-What is added, removed or moved: deliverables; hours; dates (YYYY-MM-DD). Hours
-are a delivery plan only. No price appears: a request outside the signed scope
-is a new order from the client, priced from the set price list and paid in full
-in advance.
+
+One line per ask, by where it goes (4rk): inside this order (a new page, an
+extra language, a fact correction: no round used); a counted round; another
+service, so a link to that service's own chat; refused (a third round, a change
+of a locked pick). Hours and dates are a delivery plan only. No price appears.
 
 ## Effect
 Four labelled lines: schedule (dates moved); resources (hours, people);

@@ -12,7 +12,7 @@ a resource or an approved deliverable after the plan is signed off.
 ## Inputs
 
 The signed `project-plan`, the change log, current forecast, the
-request as a `work-request` or `change-order` from the Account
+request as a `work-request` or `request-routing` from the Account
 Manager (or an internal request), `client-update` for what the client
 was told.
 
@@ -66,8 +66,8 @@ was told.
 - Change inside an approved asset after sign-off: new version and a
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
-- Revisions: two rounds with clear, workable feedback; a
-  rework or a new direction is a new order, paid first
+- Revisions: two rounds with clear, workable feedback; a new direction after the
+  pick is refused: the pick is locked (4rk)
   (4qr). Work that spends starts only after payment.
 - The second revision round on one asset: a new order,
   paid first (4qr); two rounds are all the price includes.
@@ -119,9 +119,8 @@ Work item by item:
 2. An item outside that person's authority waits for the right
    approver, in writing; the other items go on.
 3. Work the agency did wrongly is remade at the agency's cost.
-4. A first clear revision is free, on the agency, with no line on the
-   quote. A new direction or a second revision is a new order, paid first (4gg,
-   4qr).
+4. Two clear revision rounds are included. A third round, or a new direction
+   after the pick, is refused plainly (4qr, 4rk).
 5. Answer in one reply that lists each item and its treatment.
 
 Worked case: [Fujairah batch](
@@ -162,8 +161,8 @@ Pick the response to a change by what the client's reason needs
   not the others: Telling the client early alarms them for nothing.
 - **Moves a committed date or spend**: Major: costed options to the client.
   Why not the others: Absorbing it silently spends the buffer.
-- **New direction on an approved asset**: New order,
-  paid first. Why not the others: Free rework teaches the client the price is
+- **New direction on an approved asset**: Refused, the pick is locked. Why not
+  the others: Free rework teaches the client the price is
   soft.
 
 - Compress fits a client with an event date. It does not fit a client

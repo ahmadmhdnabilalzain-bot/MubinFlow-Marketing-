@@ -61,7 +61,7 @@ Also read: [strategy approval checks](
 
 For `budget-allocation`, `sop` and `ops-review` use the [sign-off
 checks](../checklists/sign-off-checks.md); for `account-plan` and
-`change-order` use the gates in [quality governance](
+`request-routing` use the gates in [quality governance](
 ../frameworks/quality-governance.md) and the
 [pricing playbook](pricing-and-packaging.md): 20 minutes each, three
 working days. The result is the Sign-off line plus Open items rows.

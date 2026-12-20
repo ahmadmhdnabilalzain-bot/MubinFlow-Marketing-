@@ -8104,3 +8104,65 @@ The owner's words are in
   start, only Contact for a demo booking or an inquiry, with the
   product preselected. Filed on the mubinflow.ae order as an
   amendment with 4sv.
+- **4sx** (2026-12-20) Owner: "marketing app should launch soon so
+  keep it "live" and its linked to the app you are building now".
+  Rule: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its
+  Start links to the MubinFlow - Marketing client app built in this
+  repo (sign-in and start), not to Contact. Replaces the "until
+  launch, Start opens Contact" part of 4sw and the read-back line
+  "The Marketing app is not live". A check fails if the site marks
+  Marketing as not live or points its Start anywhere but the app.
+- **4sy** (2026-12-20) Owner: "make sure the workflow has no gaps
+  cause i am expecting 0 bugs". Rule: every service's journey (sign-up,
+  service chat, brief and read-back, payment, concepts, pick, making,
+  approval, previews, revision, delivery, after-sale and support, and
+  the owner's dashboard) is mapped step by step in a filed workflow
+  gap list: each step names its code, its test, its live run and its
+  owner unit. One end-to-end journey test per launch service runs the
+  real flow from sign-up to delivery in EN and AR. The lead reports
+  "no gaps" only when the list has no open row, the full
+  `npm run check` and every package suite are green with zero
+  failures and zero unexplained skips, and the done gate passes.
+- **4sz** (2026-12-20) Owner, after the C2 sphere: "so again the
+  agents skip the guidelines." Cause found by the lead: the three app
+  design drafts (W-Xa, W-Xb, W-Xc) are made by worker sessions from
+  hand-written briefs, outside the coded flow and the agent door
+  (a side door, 4lc), and the code checker that would stop a breach
+  (check-ui-bans, W-K) is still not on keen, so each worker only
+  self-audits. Rule: no visual work proceeds until check-ui-bans is
+  on keen and wired into `npm run check` over lab/ and apps/; every
+  visual commit runs it; a visual made outside the flow is never a
+  deliverable, only an input the flow's own agents may use.
+- **4ta** (2026-12-20) Owner gave "for logos guidelines: 150 THINGS
+  TOP BRANDS NEVER DO IN LOGO DESIGN (FLAGSHIP BLACKLIST)" in five
+  groups (clichés 1-25, geometry 26-50, colour 51-75, wordmark and
+  bilingual craft 76-105, scale and production 106-150). The full
+  text and the lead's rulings are in docs/briefs/w-n-logo-bans.md,
+  filed as docs/standards/logo-bans.md. Rulings: they bind every logo
+  made for a client and every agent in a logo order (4su), not the
+  owner's own MubinFlow logo; library marks are starting geometry
+  only, every delivered mark gets a bespoke cut and none is ever
+  delivered twice; no image model draws a logo or letters (4mn);
+  test surfaces are #FFFFFF and our void #08080A; UAE meanings only
+  (4fq); the stricter rule wins where two overlap (4se). Every
+  machine-checkable item is a gate with a planted fault; the rest is
+  the held judges' rubric.
+- **4tb** (2026-12-20) Owner gave "for business cards: 100 THINGS
+  TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN" in
+  four groups (layout 1-25, typography 26-55, bilingual 56-75, colour
+  76-100). Full text in docs/briefs/w-n-card-bans-list.md, rulings in
+  docs/briefs/w-n-card-bans.md, filed as docs/standards/card-bans.md.
+  Rulings: client cards and every agent on them (4su); client palette
+  leads, near-black never #000000, gold only an example; two faces,
+  EN and AR; Arabic sizes never smaller than English; no free-mail;
+  print sizes, not screen rules; UAE only; stricter rule wins.
+- **4tc** (2026-12-20) Owner gave "100 THINGS TOP BRANDS NEVER DO IN
+  SEO & GEO (FLAGSHIP BLACKLIST)" in five groups. Full text in
+  docs/briefs/w-g-seo-geo/list.md (sources beside it), rulings in
+  docs/briefs/w-g-seo-geo/brief.md, filed as
+  docs/standards/seo-geo-bans.md. Rulings: binds client sites and
+  content and our own mubinflow.ae and every agent on them (4su);
+  UAE only; nothing posted off-site or anyone contacted without the
+  client's approval; no fake reviews or accounts; only verified
+  figures; prices only where released. Every checkable item is a
+  gate in the website makers' preflight and in `npm run check`.

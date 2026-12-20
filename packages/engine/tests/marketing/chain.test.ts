@@ -226,7 +226,7 @@ const BY_EVENT: Record<string, string> = {
   "meeting-notes": "the host, when a chair closes a meeting",
 };
 const BY_PERSON: Record<string, string> = {
-  "change-order": "the account manager, when a request goes past scope",
+  "request-routing": "the account manager, when a request goes past scope",
   "review-decision": "the reviewer's own record tool, on a decision",
   "disclosure-record": "the quality reviewer, beside each review decision",
   "publishing-log": "the social media manager, when a post is published",

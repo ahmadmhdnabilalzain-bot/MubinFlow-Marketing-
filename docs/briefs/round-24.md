@@ -43,7 +43,7 @@ manager and account manager through the existing document-reading
 path, summed by client, agent and kind for a period. Update the
 operations-manager and project-manager packs where they speak of
 "time entries" or "hours" (`capacity-planning.md`,
-`scope-and-change-orders.md`) to name this record and its fields.
+`scope-and-new-orders.md`) to name this record and its fields.
 Tests: one row per finished task, none for a task not done, a replay
 does not duplicate, the sums equal the rows.
 

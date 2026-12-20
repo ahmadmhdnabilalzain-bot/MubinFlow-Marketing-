@@ -1,0 +1,20 @@
+# Engine run 3: the makers, live on a scratch copy of the own-site order
+# 2026-12-20T06:10:21Z. Cap USD 3, writer seat Sonnet 5.5, pictures Nano Banana 3 on fal,
+# every call through the agent door and the metered gateway (usage.jsonl).
+# Command:
+#   NODE_USE_ENV_PROXY=1 MF_JOBS_ROOT=<scratch>/jobs node --import tsx tools/w-makers-live.mjs <scratch> --live
+
+scratch order SCRATCH/order.json, state website-concept-pictures, live true
+website-concept-pictures (engine path): {"ok":true}
+state after: ready-to-judge
+website-visuals (maker called directly): made ../../..SCRATCH/pictures/website-visuals-council-1.png, USD 0.10777300000000001
+website-design (maker called directly): made ../../..SCRATCH/pictures/website-design-council-1.png, USD 0.1161809
+website-motion: {"ok":false,"code":"not-connected","message":"website-motion: dry, a named gap: motion needs Gemini, which has no key here"}
+website-build: {"ok":false,"code":"not-connected","message":"website-build: dry, a named gap: the web-developer toolchain is not wired to a maker"}
+floor-guidelines: {"ok":false,"code":"not-connected","message":"floor-guidelines: dry, a named gap: the live run is far above the test cap (Opus checker over the whole floor study)"}
+usage lines 6, spent USD 0.2092 of cap 3
+exit 0
+
+# Filed: filed-make-record.json (the make record the engine filed through the flow's own step gates), usage.jsonl (each call, cost), *-thumb.jpg (640 px thumbnails of the three pictures; the PNGs are 6 MB each and stay out of git).
+# The three pictures are NOT judged (4sm): the step stands at 'ready-to-judge'.
+# Spent this run: see the last line above; all runs of the unit together about USD 0.7 (two earlier tries stopped on a fal key and an edit endpoint that needs a reference picture; one probe of two empty fal requests by hand).
