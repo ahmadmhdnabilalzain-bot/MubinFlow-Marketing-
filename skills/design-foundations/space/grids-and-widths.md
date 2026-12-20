@@ -6,8 +6,7 @@ many columns a card grid uses.
 Map: column grids from "Columns"; widths from "Widths"; card grids from
 "Card grids"; ratios from "Ratios"; RTL from the last section.
 
-Verified: 2026-12-14. Read today: GOV.UK default maximum page width
-1020 px [S53]; MDN container-type and container-name [S16].
+Verified: 2026-12-14. Read today: MDN container-type and container-name [S16].
 
 ## Columns
 
@@ -39,8 +38,7 @@ at the right.
   wider than 90 characters [S34].
 - Form column: 24 rem (384 px) to 32 rem. Long forms stay one column;
   put only short related fields side by side (day, month, year).
-- Narrow service layouts: GOV.UK's default maximum page width is 1020 px
-  [S53].
+- Narrow text layouts: a maximum page width of 1020 px. [judgment]
 - Modal: 480 px for a form, 640 px for content, full width on phones.
 - Always `max-inline-size` and `inline-size: 100%` for media. Never a
   fixed `width` above 320 px: content must reflow at 320 CSS px with no
@@ -57,13 +55,13 @@ Auto-fit grids need no breakpoints: [S16]
 
 Built and run: at 390 px a card was 358 px wide in one column; at 1280
 px (1200 px container) the grid made four tracks of 272 px. The
-`min(100%, 16rem)` stops overflow below 256 px.
+`min(100%, 16rem)` stops overflow below 256 px. [judgment]
 
 - Minimum card width: 256 px (16rem) for text cards; 160 px for image
   tiles in a two-column phone grid.
 - Equal-height rows: grid does it; do not set heights.
 - Empty last row: accept it; `auto-fit` stretches the last cards and
-  hurts a catalogue, so prefer `auto-fill`.
+  hurts a catalogue, so prefer `auto-fill`. [judgment]
 
 ## Ratios
 
@@ -96,11 +94,11 @@ Pick the layout system by the brief. [judgment]
   comparison table or a dashboard.
 - Container width: 1200 px for brand sites; 1440 px only when the
   brief is photographic or creative and full-bleed media leads; a
-  1020 px column (GOV.UK's default maximum [S53]) when the page is
+  1020 px column when the page is
   forms and text. Beyond 1440 px stop growing: lines and eyes both
   lose the page.
 - Gutter by columns, not by taste: the gutter is the card gap, so one
-  token serves both.
+  token serves both. [judgment]
 
 Traps: a 12-column grid on a 4-column phone with spans copied from
 desktop (a `span 6` on 4 columns breaks the row); `auto-fit` with two

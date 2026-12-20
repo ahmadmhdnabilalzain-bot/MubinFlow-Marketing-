@@ -45,7 +45,7 @@ portrait is always compact, so 320 to 430 needs no further split.
 |-----------------------|--------------------------|------|
 | page container        | max 1200; wide 1440      | grids |
 | reading column        | 65ch, about 640 to 720   | measure |
-| text-heavy page       | 1020 (GOV.UK default)    | grids |
+| text-heavy page       | 1020                     | grids |
 | form column           | 384 to 512 (24 to 32 rem)| forms |
 | modal, form           | 480; content 640         | modals |
 | card, minimum         | 256 (16 rem); tile 160   | grids |
