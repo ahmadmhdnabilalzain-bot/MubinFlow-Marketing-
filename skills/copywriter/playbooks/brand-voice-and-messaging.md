@@ -37,15 +37,16 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
    [specificity and proof](../frameworks/specificity-proof-claims.md));
    objection answers; the words we use and the words we avoid.
    Done when each pillar has a proof or is marked "needs proof".
-7. **Add the Arabic voice.** Decide the register (MSA, light Khaleeji, or a mix
-   by channel), address form (formal plural or singular), and which English
-   terms stay Latin. Write the three traits in Arabic, in Arabic, not from the
-   English. See [Arabic craft](../frameworks/arabic-craft.md). Choose the Arabic
-   form of address once for the client, with the reason: masculine singular as
-   the mixed-audience default, plural for a community voice, or neutral nouns
-   where both genders are addressed; every example and template for that client
-   then obeys it. Done when the attested-usage check shows each trait line in
-   real Gulf use and the two reads agree they sound like one brand.
+7. **Add the Arabic voice.** Set the register (formal MSA; a dialect only when
+   the client asked, 4rh), address form (formal plural or singular), and which
+   English terms stay Latin. Write the three traits in Arabic, in Arabic, not
+   from the English. See [Arabic craft](../frameworks/arabic-craft.md). Choose
+   the Arabic form of address once for the client, with the reason: masculine
+   singular as the mixed-audience default, plural for a community voice, or
+   neutral nouns where both genders are addressed; every example and template
+   for that client then obeys it. Done when the Arabic gate (4me) shows each
+   trait line in real Gulf use and the two reads agree they sound like one
+   brand.
 8. **Test it.** Write the same three messages (a launch post, an
    apology, a price rise) in the voice; give them to the Creative
    Director with the brand name masked. Done when they can say whose
@@ -108,8 +109,8 @@ Two working days with owner time of about one hour.
    words describe it, or rate it on a 5-point scale between opposite
    ends of a dimension. If many pick "snarky" where you aimed at
    "funny", the humour is reading as irreverent [S14110].
-4. **Expect small, real differences.** In NN/G's survey of 50
-   American respondents, tone changes shifted ratings of friendliness
+4. **Expect small, real differences.** In a published survey of 50
+   respondents, tone changes shifted ratings of friendliness
    and formality by about 0.5 to 1 point on a 5-point scale, yet
    consistently [S14110]. The sample and market were not UAE, so run
    the masked test with the client's own Arabic and English readers
@@ -146,7 +147,7 @@ Two working days with owner time of about one hour.
   must agree a position; a single before/after pair is enough for a
   small client with one writer.
 - Masked test with the Creative Director: fits a guide with
-  three or more writers; a reader panel fits a client with enough
+  three or more writers; the Arabic gate fits a client with enough
   customers to ask.
 - Strong irreverent voice: fits a challenger brand with a young
   audience and no regulator; does not fit finance, health, tax or a

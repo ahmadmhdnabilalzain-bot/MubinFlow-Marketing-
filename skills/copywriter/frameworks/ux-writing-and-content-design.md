@@ -49,10 +49,9 @@ often skipped or rushed [S101].
    in both directions. Done when each frame reads correctly in
    English left to right and in Arabic right to left, with no
    clipped, wrapped or reversed text.
-8. **Test with five readers, or hand to the CRO Specialist.** A quick
-   check: five people from the audience read the screen and say what
-   to do next, in their own words. Where the agent cannot run the
-   session, write the three questions for the client to put to their users.
+8. **Hand to the CRO Specialist.** Write the three questions the test
+   must answer: what the screen is for, what to do next, and what
+   would stop the reader. The CRO Specialist runs the test.
 
 ## Rules for the common strings [S31][S32]
 
@@ -163,7 +162,7 @@ Flow: ad, landing page, quote form, confirmation, WhatsApp follow-up.
   a quote), not an imperative: "احصل على" is a masculine imperative and
   would address a woman wrongly. Customers include households and
   landlords, so no address form is needed. A UAE mobile written 05X XXX
-  XXXX has 8 digits after "05". Marked for the attested-usage check,
+  XXXX has 8 digits after "05". Marked for the Arabic gate (4me),
   with the error line.
 - Hand-off: string table keyed to the frame names; open item: whether
   the form accepts Arabic-Indic digits, for the Web Developer.

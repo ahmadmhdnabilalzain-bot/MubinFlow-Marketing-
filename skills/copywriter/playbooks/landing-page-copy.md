@@ -160,7 +160,7 @@ A full page in two languages: one to two days with revisions.
 1. **Front-load by line.** Write the headline, then read only the first
    two words of every subhead and bullet; they must carry the sense.
    Rule: if the skim of first words tells no story, rewrite. Depart in
-   Arabic: read down the right edge and test with a native reader.
+   Arabic: read down the right edge and send it through the Arabic gate (4me).
 2. **One idea per paragraph.** The reader skips a second idea that the
    first words did not catch [S12415]. Split, do not join.
 3. **Replace each boast by a fact.** "Best", "leading", "premium" go

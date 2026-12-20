@@ -51,7 +51,7 @@ writing any benefit line; each one goes where the choice is made.
   Western digits for money; original, neutral address. ar: "3 دفعات من
   200 درهم خلال 8 أسابيع. رسوم 12 درهماً مرة واحدة. بدون فوائد. رسوم
   تأخير 20 درهماً عن كل دفعة، بحد أقصى 20% من الطلب." Gloss as English.
-  Every Arabic line is `[AU pending]` (4cx).
+  Every Arabic line goes through the Arabic gate (4me).
 - Call to action: "Choose Pay in 3".
 - Form text: Not applicable.
 - Title and description: Not applicable.
@@ -104,7 +104,7 @@ writing any benefit line; each one goes where the choice is made.
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `ras_checkout_choice_en_v1`, `ras_checkout_choice_ar_v1`
   - Case of: `creative-brief` v1.
