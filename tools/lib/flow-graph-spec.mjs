@@ -52,7 +52,7 @@ export const NODES = [
     reqs: ['concepts-five', 'concepts-time'] }),
   n('previews', 'Each concept as a coded page, floor-judged', {
     step: 'previews', agents: ['web-developer'], seats: true,
-    reqs: ['previews-gates', 'previews-floor', 'previews-go'] }),
+    reqs: ['previews-gates', 'previews-floor', 'previews-signoff'] }),
   n('pictures', 'Prompts and the five pictures', { step: 'pictures',
     reqs: ['pictures-prompts', 'pictures-make'] }),
   d('premium', 'Director: premium?', { agents: [PICTURE_APPROVER],

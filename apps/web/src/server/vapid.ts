@@ -1,25 +1,23 @@
-// The keys a web push is signed with. In production they come from
-// the environment and are never in the code; anywhere else a pair is
-// made when first asked for, so development and the tests need none.
+// The keys a web push is signed with: VAPID_PUBLIC_KEY,
+// VAPID_PRIVATE_KEY and VAPID_SUBJECT in the environment, never in
+// the code. Without them push is off (the bell still works). Tests
+// make a throwaway pair with `fresh`; nothing else does.
 import webpush from "web-push";
 
 export type Vapid = { publicKey: string; privateKey: string;
   subject: string };
 type Env = Record<string, string | undefined>;
-type Slot = { __mubinVapid?: Vapid };
 
-/** The signing keys, or null when none are set in production. */
+/** The signing keys, or null when push is off. */
 export function vapidOf(env: Env = process.env): Vapid | null {
-  const publicKey = env.MARKETING_VAPID_PUBLIC;
-  const privateKey = env.MARKETING_VAPID_PRIVATE;
-  const subject = env.MARKETING_VAPID_SUBJECT ?? "https://localhost";
-  if (publicKey && privateKey) return { publicKey, privateKey, subject };
-  if (env.NODE_ENV === "production") return null;
-  const g = globalThis as unknown as Slot;
-  return (g.__mubinVapid ??= { ...fresh(), subject });
+  const publicKey = env.VAPID_PUBLIC_KEY;
+  const privateKey = env.VAPID_PRIVATE_KEY;
+  const subject = env.VAPID_SUBJECT;
+  return publicKey && privateKey && subject
+    ? { publicKey, privateKey, subject } : null;
 }
 
-/** A new pair, for development and for tests. */
+/** A new pair, for tests and for the live run only. */
 export function fresh(): { publicKey: string; privateKey: string } {
   const k = webpush.generateVAPIDKeys();
   return { publicKey: k.publicKey, privateKey: k.privateKey };

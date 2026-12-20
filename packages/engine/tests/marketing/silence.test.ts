@@ -3,6 +3,7 @@ import fc from "fast-check";
 import {
   marketingIsSilenceProof, marketingSilenceProof, marketingSilenceVerdict,
   MARKETING_FINAL_WINDOW_HOURS, MARKETING_FIRST_WINDOW_HOURS,
+  MARKETING_REMINDER_HOURS,
   MARKETING_PREVIEW_LEAD_HOURS, MARKETING_REVISION_HOURS,
   MARKETING_SILENCE_MAX_HOURS, type MarketingSilenceFacts,
 } from "../../src/marketing/silence";
@@ -18,10 +19,10 @@ const NOT_PIECES = ["agency-recommendation", "period-budget",
   "budget-allocation", "marketing-strategy", "content-calendar"];
 
 describe("silence approves a piece", () => {
-  it("holds the owner's windows: 5 days, 48 h, 24 h, 24 h (4ft)", () => {
+  it("4ry: 5 days, 48 h, a 24 h revision, 48 h on the final (4ft)", () => {
     expect([MARKETING_PREVIEW_LEAD_HOURS, MARKETING_FIRST_WINDOW_HOURS,
-      MARKETING_REVISION_HOURS, MARKETING_FINAL_WINDOW_HOURS])
-      .toEqual([120, 48, 24, 24]);
+      MARKETING_REVISION_HOURS, MARKETING_FINAL_WINDOW_HOURS,
+      MARKETING_REMINDER_HOURS]).toEqual([120, 48, 24, 48, 24]);
   });
 
   it("the first preview: after 48 h, not at it", () => {
@@ -31,12 +32,14 @@ describe("silence approves a piece", () => {
       .toEqual({ approved: true, window: 48, hoursWaited: 48.5 });
   });
 
-  it("the final preview: after 24 h, not at it", () => {
+  it("4ry: the final preview has 48 h too, not the 24 h of 4ft", () => {
     const f = { stage: "final" as const };
-    expect(marketingSilenceVerdict(base({ ...f, now: at(24) })))
+    expect(marketingSilenceVerdict(base({ ...f, now: at(30) })))
       .toMatchObject({ approved: false, why: "not-yet" });
-    expect(marketingSilenceVerdict(base({ ...f, now: at(24.5) })))
-      .toEqual({ approved: true, window: 24, hoursWaited: 24.5 });
+    expect(marketingSilenceVerdict(base({ ...f, now: at(48) })))
+      .toMatchObject({ approved: false, why: "not-yet" });
+    expect(marketingSilenceVerdict(base({ ...f, now: at(48.5) })))
+      .toEqual({ approved: true, window: 48, hoursWaited: 48.5 });
   });
 
   it("a client may lengthen a window, never shorten it", () => {

@@ -59,7 +59,6 @@ describe("a returned document is revised as the next version", () => {
       expect(task!.state).not.toBe("blocked");
       const docs = await stateOf(r);
       expect(docs).toContain(`${ART}@1 changes-requested`);
-      // LEDGER 4qp: the document's own seat releases it, no person waits
       expect(docs).toContain(`${ART}@2 released`);
     }, 120_000);
 

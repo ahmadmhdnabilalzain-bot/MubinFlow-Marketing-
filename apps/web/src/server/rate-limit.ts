@@ -18,17 +18,25 @@ function trim(now: number) {
   }
 }
 
-/** True while `key` has made fewer than `max` tries in `ms`. */
-export function allow(key: string, max: number, ms: number,
-  now = Date.now()): boolean {
+/** 0 when `key` has made fewer than `max` tries in `ms` (this one is
+ * counted), else the seconds until it may try again. */
+export function wait(key: string, max: number, ms: number,
+  now = Date.now()): number {
   const { hits } = slot();
   const h = (hits.get(key)?.at ?? []).filter((t) => t > now - ms);
   hits.delete(key);
-  if (h.length >= max) { hits.set(key, { at: h, ms }); return false; }
+  if (h.length >= max) {
+    hits.set(key, { at: h, ms });
+    return Math.max(1, Math.ceil((h[h.length - max]! + ms - now) / 1000));
+  }
   hits.set(key, { at: [...h, now], ms });
   if (hits.size > MAX_KEYS) trim(now);
-  return true;
+  return 0;
 }
+
+/** True while `key` has made fewer than `max` tries in `ms`. */
+export const allow = (key: string, max: number, ms: number,
+  now = Date.now()): boolean => wait(key, max, ms, now) === 0;
 
 /** How many keys are held (tests only). */
 export const keysHeld = () => slot().hits.size;

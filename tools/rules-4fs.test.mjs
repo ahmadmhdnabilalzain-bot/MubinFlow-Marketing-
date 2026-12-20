@@ -56,19 +56,13 @@ test('4fs: payment is parked behind MARKETING_PAYMENTS (4qq)', () => {
   assert.match(read('apps/web/tests/flags-off.test.tsx'), /MARKETING_PAYMENTS/);
 });
 
-test('4fs: operator pages only read, and sit behind their switch', () => {
+test('4fs, 4qp: no operator screen exists; the owner side only reads', () => {
   const flags = read(FLAGS);
-  assert.match(flags, /operatorUi[^;]*MARKETING_OPERATOR_UI/s);
-  assert.match(flags, /under\(pathname, "\/operator"\)/);
-  // no action page: change orders and manual prices are gone (4qy)
-  assert.ok(!fs.existsSync(`${WEB}/operator/changes`));
-  const dir = `${WEB}/operator`;
-  const files = fs.readdirSync(dir, { recursive: true })
-    .filter((f) => /\.(tsx?|mjs)$/.test(f));
-  for (const f of files) {
-    assert.doesNotMatch(read(`${dir}/${f}`),
-      /["']use server["']|markPaid|liveCheck|confirmLive/, f);
-  }
+  assert.doesNotMatch(flags, /operatorUi|MARKETING_OPERATOR_UI/);
+  assert.doesNotMatch(flags, /"\/operator"/);
+  assert.ok(!fs.existsSync(`${WEB}/operator`));
+  assert.ok(!fs.existsSync('apps/web/src/components/operator'));
+  assert.ok(fs.existsSync(`${WEB}/owner/page.tsx`));
   assert.ok(fs.existsSync(`${WEB}/client/figures/page.tsx`));
 });
 

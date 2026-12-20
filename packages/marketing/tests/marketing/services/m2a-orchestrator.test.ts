@@ -248,7 +248,7 @@ describe("orchestrator: returned work carries its open items", () => {
       expect(l.ok && l.records[0]!.record.todo)
         .toMatch(/Add the ad account/);
       const docs = await stateOf(r);
-      // LEDGER 4qp: the document's own seat releases it, no person waits
+      // 4qp: the seat releases it in the same walk
       expect(docs).toContain("access-checklist@2 released");
     });
 });

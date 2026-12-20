@@ -3,7 +3,7 @@
 // in cannot differ (LEDGER 4ft, 4qw: the e-mailed code is the only way
 // in; a phone number is never one).
 import type { MarketingSigner } from "@payroll/contract";
-import { authOf } from "./auth";
+import { authOf, type Auth } from "./auth";
 import { allow } from "./rate-limit";
 import { config, kit } from "./host";
 import { loadServer } from "./load";
@@ -30,15 +30,20 @@ const within = (kind: "send" | "verify", email: string, ip: string) =>
 
 /** Sends a code to a person the product knows; says the same to all
  * others, so it tells no one who is a client. */
-export async function sendCode(email: string, ip = "local"):
-Promise<"ok" | "no-provider" | "bad-email" | "failed" | "limited"> {
-  const auth = authOf(config());
+export const sendCode = (email: string, ip = "local") =>
+  sendWith(authOf(config()), email, ip);
+
+/** The mail is sent in the background: a known and an unknown address
+ * are answered in the same time, so the time tells no one who is a
+ * client. A failed send is the provider's to say, not ours to tell. */
+export async function sendWith(auth: Auth | null, email: string,
+  ip = "local"):
+Promise<"ok" | "no-provider" | "bad-email" | "limited"> {
   if (!auth) return "no-provider";
   if (!EMAIL.test(email)) return "bad-email";
   if (!within("send", email, ip)) return "limited";
   if (await (await who())(email)) {
-    const r = await auth.provider.sendCode(email);
-    if (!r.ok) return "failed";
+    void auth.provider.sendCode(email).catch(() => undefined);
   }
   return "ok";
 }
