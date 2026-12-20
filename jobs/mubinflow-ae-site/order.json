@@ -375,6 +375,26 @@
           "status": "coming"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool. Owner, on the last five concepts: \"in terms of the text ... trash, absolute trash. ... we are a software solution company that is literally doing everything for different sectors. ... This is literally the strongest, most advanced tech company in the world ... if I open a new session that does not know anything about my repo ... it will come with better options than this.\" And: \"the vision should be always really big and ambition. every client would like to have the best thing.\"",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "tone",
+          "was": "quiet, plain",
+          "to": "A big, ambitious, international technology company: the most advanced in its field. Never the voice of a small-business tool."
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool."
+        }
+      ]
     }
   ],
   "spend": {
