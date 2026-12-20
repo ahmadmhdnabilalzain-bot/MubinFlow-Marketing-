@@ -97,3 +97,5 @@ export * as webBAudio from "./web-b/audio";
 export * as webBShatter from "./web-b/shatter";
 // web-b explode
 export * as webBExplode from "./web-b/explode";
+// web-b portal
+export * as webBPortal from "./web-b/portal";
