@@ -10,8 +10,6 @@ import { JobProgress } from "../../../../components/client/job-progress";
 import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
 import { JobHosting } from "../../../../components/client/job-hosting";
-import { JobAdjust, JobChangeOrders } from
-  "../../../../components/client/job-adjust";
 import { JobApproval, JobChanges, JobPay } from
   "../../../../components/client/job-cards";
 import { pageTitle } from "../../../../lib/page-title";
@@ -35,32 +33,29 @@ export default async function JobPage({ params, searchParams }: {
   const v = r.value;
   const pay = paymentsOn();
   const ts = await getTranslations("me.jobProgress.staging");
-  const labels = Object.fromEntries(["title", "lead", "open", "phone",
-    "desktop", "english", "arabic", "frame", "note"].map((k) =>
-    [k, ts(k as never)])) as Parameters<typeof JobStaging>[0]["labels"];
+  const labels = { ...Object.fromEntries(["title", "lead", "open",
+    "phone", "desktop", "english", "arabic", "frame", "note"].map((k) =>
+    [k, ts(k as never)])), trouble: a("previewTrouble") } as
+    Parameters<typeof JobStaging>[0]["labels"];
+  const title = v.job.kind === "website" && a.has("kind.website")
+    ? a("kind.website") : v.job.title;
   const p = { v, job, client: seat.client };
   return <div className="app-rise grid gap-5">
-    <div>
-      <Button asChild variant="quiet" size="sm" className="-ms-3">
-        <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
-          className="app-dir" />{a("back")}</Link></Button>
-      <h1 className="app-t-h1 mt-2 break-words" dir="auto">
-        {v.job.title}</h1>
-    </div>
+    <Button asChild variant="quiet" size="sm" className="-ms-3 w-fit">
+      <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
+        className="app-dir" />{a("back")}</Link></Button>
     {q.e ? <Refusal code={q.e} message={q.m ?? ""} /> : null}
     {q.r === "ok" ? <p role="status" className={
       "app-t-label rounded-app-control bg-app-ok-wash px-4 py-3 "
       + "text-app-ok"}>{t("saved")}</p> : null}
     <JobProgress rows={v.stage.rows} expected={v.stage.expected}
-      paid={v.paid} />
+      paid={v.paid} title={title} />
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />
       : null}
     <JobQuality checks={v.quality} />
     {pay ? <JobPay {...p} /> : null}
-    <JobHosting v={v} job={job} />
     <JobChanges {...p} />
-    {v.built > 0 ? <JobAdjust v={v} job={job} orders={pay
-      ? <JobChangeOrders v={v} job={job} /> : null} /> : null}
     <JobApproval {...p} />
+    <JobHosting v={v} job={job} />
   </div>;
 }

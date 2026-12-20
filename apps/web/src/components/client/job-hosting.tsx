@@ -3,7 +3,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ExternalLink } from "lucide-react";
 import type { JobView } from "../../server/data/mine-job";
-import { Card, CardHeader, Field, Input, Status } from "../app";
+import { Badge, Card, CardHeader, Field, Input, Status } from "../app";
 import { Select } from "./select";
 import { Submit } from "./submit";
 import { AssistedPaths } from "./assisted-paths";
@@ -23,7 +23,11 @@ export async function JobHosting({ v, job }: { v: JobView; job: string }) {
   const next = v.next?.kind === "connect" ? v.next : null;
   return <Card data-testid="hosting">
     <CardHeader level={2} title={t("hosting.title")}
-      hint={a("hostingLead")} />
+      hint={a("hostingLead")} action={<Badge tone="info">
+        {a("hostingTag")}</Badge>} />
+    {v.delivery ? <p data-testid="guide-in-zip" className={
+      "app-t-small mb-3"}>{a("guideInZip", { name: v.delivery.name })}</p>
+      : null}
     {v.hosting ? <p data-testid="hosting-done" className="app-t-body mb-3
       flex items-center gap-2"><Status tone="ok">{t("hosting.done",
         { host: t(`host.${v.hosting.host}` as never) })}</Status></p>
