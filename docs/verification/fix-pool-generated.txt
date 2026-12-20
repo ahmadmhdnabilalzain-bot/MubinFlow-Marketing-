@@ -1,0 +1,68 @@
+FIX-POOL-GENERATED live proof, 2026-12-20
+branch claude/fix-pool-generated, real repo, no paid call
+
+== 1. before: node tools/pool.mjs ingest-check (exit 1)
+5 pool file(s) changed outside an ingest, all in
+skills/studio-catalogue (SKILL.md, data-race, path-morph,
+text-warp, write-on); each named: generated file changed
+outside its generator: run npm run gen:studio
+
+== 2. before: node tools/pool.mjs audit --full
+check 1 coverage website: PASS 0
+check 1 coverage: FAIL 4
+check 2 duplication website: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping website: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions website: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: FAIL 2
+check 6 staleness: FAIL 1
+check 7 owner rules website: PASS 0
+check 7 owner rules: PASS 0
+
+== 3. npm run gen (exit 0); last step, gen:pool:
+
+served: website, social-content, social-campaigns
+cache kept for: website, logo-and-identity, social-content, seo-geo, 
+social-campaigns, ugc-photo-video
+skills/studio-catalogue/SKILL.md -> website, social-content, 
+social-campaigns/craft
+skills/studio-catalogue/data-race.md -> website, social-content, 
+social-campaigns/craft
+skills/studio-catalogue/path-morph.md -> website, social-content, 
+social-campaigns/craft
+skills/studio-catalogue/text-warp.md -> website, social-content, 
+social-campaigns/craft
+skills/studio-catalogue/write-on.md -> website, social-content, 
+social-campaigns/craft
+recorded 5 generated file(s) in org/pool-ingests.json
+
+== 4. after: node tools/pool.mjs ingest-check (exit 0)
+pool ingests: every source is at the baseline or ingested
+
+== 5. after: node tools/pool.mjs ingest-generated (again)
+generated pool files: every file is recorded
+
+== 6. after: node tools/pool.mjs audit --full
+check 1 coverage website: PASS 0
+check 1 coverage: PASS 0
+check 2 duplication website: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping website: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions website: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: FAIL 2
+check 6 staleness: PASS 0
+check 7 owner rules website: PASS 0
+check 7 owner rules: PASS 0
+
+== 7. diff of audit --full before and after
+< check 1 coverage: FAIL 4
+> check 1 coverage: PASS 0
+< check 6 staleness: FAIL 1
+> check 6 staleness: PASS 0
+No count rose. Checks 1 (coverage) and 6 (staleness) fell to 0:
+the rebuilt index and pool copies repaired a stale state. Check 5
+(2) is unchanged and is not touched by this work.

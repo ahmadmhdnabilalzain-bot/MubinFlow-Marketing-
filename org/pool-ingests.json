@@ -2,7 +2,7 @@
  "note": [
   "Every file that entered the knowledge pool after its baseline:",
   "where, when, and the audit counts before and after (LEDGER 4uv).",
-  "Written by node tools/pool.mjs ingest."
+  "Written by node tools/pool.mjs ingest and ingest-generated."
  ],
  "ingests": [
   {
@@ -214,6 +214,171 @@
     "website",
     "logo-and-identity"
    ]
+  },
+  {
+   "file": "skills/studio-catalogue/SKILL.md",
+   "sha": "2cdbabaa0c809824",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/data-race.md",
+   "sha": "32af43c13b7f3499",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/path-morph.md",
+   "sha": "9c3f0e9b0c65a03c",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/text-warp.md",
+   "sha": "0de636018559ff18",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/write-on.md",
+   "sha": "f825aee810ca4002",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

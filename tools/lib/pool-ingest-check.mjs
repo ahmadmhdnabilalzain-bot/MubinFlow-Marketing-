@@ -13,6 +13,17 @@ export const BASELINE = "org/pool-baseline.json";
 /** Generated from the ledger by the build, never ingested by hand:
  * the audit's staleness check holds it to the ledger. */
 export const GENERATED = ["docs/ledger/rules-in-force.md"];
+/** Pool sources written by a generator, not by a person (LEDGER 4uv):
+ * the folder, the command that writes it, the generator file (a
+ * missing one is skipped, not an error) and the command that exits 1
+ * when a file differs from what the generator writes. */
+export const GENERATED_SOURCES = [
+  { folder: "skills/studio-catalogue", command: "npm run gen:studio",
+    generator: "tools/gen-studio.mjs",
+    check: "npm run gen:studio -- --check" },
+  { folder: "skills/web-blocks", command: "node tools/gen-web-blocks.mjs",
+    generator: "tools/gen-web-blocks.mjs",
+    check: "node tools/gen-web-blocks.mjs --check" }];
 /** The owner's record: guarded by the ledger map and the digest, not
  * by an ingest. It passes when the generated files are current. */
 export const LEDGER = "LEDGER.md";
@@ -41,7 +52,21 @@ export function addRecord(root, rec) {
 export const shape = (ingests) => ({ note: [
   "Every file that entered the knowledge pool after its baseline:",
   "where, when, and the audit counts before and after (LEDGER 4uv).",
-  "Written by node tools/pool.mjs ingest."], ingests });
+  "Written by node tools/pool.mjs ingest and ingest-generated."],
+ingests });
+
+/** The generated sources whose generator exists in the repo. */
+export const liveSources = (root, sources = GENERATED_SOURCES) =>
+  sources.filter((s) => fs.existsSync(path.join(root, s.generator)));
+
+/** The live generated source a file belongs to, or undefined. */
+export const generatedOf = (root, rel, sources = GENERATED_SOURCES) =>
+  liveSources(root, sources).find((s) => rel.startsWith(`${s.folder}/`));
+
+/** The services of a record: old records name one `service`, new
+ * ones a `services` list. */
+export const recordServices = (r) => r.services
+  ?? (r.service ? [r.service] : []);
 
 /** The pool's source files with their shas. */
 export function sourceShas(root) {
@@ -116,20 +141,34 @@ function scopeGaps(root, text) {
       + "add the id to org/ledger-scope.json (lead, all or services)");
 }
 
-/** Faults: files added or changed outside an ingest. The ledger is
- * not ingested: its change passes while its generated files are
- * current. Every other source is at the baseline or ingested. */
-export function ingestFaults(root) {
+/** The source files that are neither at the baseline nor recorded at
+ * their current sha, or null when there is no baseline. */
+export function changedFiles(root) {
   const base = read(root, BASELINE);
   if (!base) return null;
   const at = flatten(base.files), recs = loadIngests(root);
   const known = new Set(recs.map((r) => `${r.file}@${r.sha}`));
-  const had = new Set(recs.map((r) => r.file));
-  const changed = Object.entries(sourceShas(root)).filter(([f, sha]) =>
+  return Object.entries(sourceShas(root)).filter(([f, sha]) =>
     at[f] !== sha && !known.has(`${f}@${sha}`)).map(([f]) => f);
-  const faults = changed.filter((f) => f !== LEDGER).map((f) =>
-    at[f] || had.has(f) ? `${f}: changed outside an ingest`
-      : `${f}: added outside an ingest`);
-  return [...faults, ...(changed.includes(LEDGER) ? ledgerFaults(root)
-    : [])];
+}
+
+/** Faults: files added or changed outside an ingest. The ledger is
+ * not ingested: its change passes while its generated files are
+ * current. A generated file enters by its generator, so a change to
+ * one that no record holds was a hand edit. Every other source is at
+ * the baseline or ingested. */
+export function ingestFaults(root) {
+  const changed = changedFiles(root);
+  if (changed === null) return null;
+  const base = flatten(read(root, BASELINE).files);
+  const had = new Set(loadIngests(root).map((r) => r.file));
+  const fault = (f) => {
+    const g = generatedOf(root, f);
+    if (g) return `${f}: generated file changed outside its generator: `
+      + `run ${g.command}`;
+    return base[f] || had.has(f) ? `${f}: changed outside an ingest`
+      : `${f}: added outside an ingest`;
+  };
+  return [...changed.filter((f) => f !== LEDGER).map(fault),
+    ...(changed.includes(LEDGER) ? ledgerFaults(root) : [])];
 }
