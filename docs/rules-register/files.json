@@ -30557,6 +30557,21 @@
    ]
   },
   {
+   "id": "packages/motion-html/src/gif.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** How many times the loop plays in the file; players ",
+    "that do not"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/motion-html/src/runtime.ts",
    "rules": 1,
    "kinds": "all",
@@ -33392,6 +33407,20 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/web-b/post/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// mirror is one extra small draw into its own target, ",
+    "only when a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-shaders/src/colour.ts",
    "rules": 1,
    "kinds": "website",
@@ -33705,11 +33734,9 @@
     "/** Refuses copy the layouts were not drawn for; says ",
     "which and why. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/trend.test.ts"
    ]
   },
   {
@@ -33777,8 +33804,21 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/social-templates/tests/overlay.test.ts",
-    "packages/social-templates/tests/reflow.test.ts"
+    "packages/social-templates/tests/keepsake-listing.test.ts",
+    "packages/social-templates/tests/overlay.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/runs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* padding of a marker take room the fit must leave. 1 ",
+    "means none. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/runs.test.ts"
    ]
   },
   {
@@ -33796,6 +33836,19 @@
    ]
   },
   {
+   "id": "packages/social-templates/src/trend.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "/** When set, every picture must carry this business tag ",
+    "(4og). */ ⏎ /** Real names to refuse outright. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/trend.test.ts"
+   ]
+  },
+  {
    "id": "packages/social-templates/src/types.ts",
    "rules": 2,
    "kinds": "all",
@@ -33807,7 +33860,7 @@
    "check": "code",
    "evidence": [
     "packages/social-templates/tests/held.test.ts",
-    "packages/social-templates/tests/kit.ts"
+    "packages/social-templates/tests/keepsake-listing.test.ts"
    ]
   },
   {
