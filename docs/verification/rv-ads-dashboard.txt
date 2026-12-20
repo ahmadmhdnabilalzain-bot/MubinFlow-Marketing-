@@ -1,0 +1,13 @@
+rv-ads-dashboard: live run, 20 December 2026
+Real code path: adsReportJobs (the month's report job, run over recorded platform doors, 4uo; no network, no model) -> records folder -> adsFiguresFor (seat check, read only) -> the page client/ads-figures rendered in English and Arabic. The month is recorded figures: Facebook and Instagram AED 1480 of 1500, 12 results (4 before); TikTok AED 1500 of 1500, 5 results, no earlier figures, paused at its limit.
+
+before the month is reported: empty state shown
+
+PAGE EN (text of the page, | between parts):
+|Your ads figures|Spend against your limit, and results, for each platform.|2026-12-02 to 2026-12-31|Spent AED 2,980 of the AED 3,000 you approved.|Platform|Spent|Results|Facebook and Instagram|1,480| |of AED 1,500|12|Before we started: 4|TikTok|Paused at its limit|1,500| |of AED 1,500|5|No earlier figures: none shown|The figures each platform reports. Read only.|
+
+PAGE AR:
+|أرقام إعلاناتكم|المصروف مقابل حدكم، والنتائج، لكل منصة.|2026-12-02 إلى 2026-12-31|صُرف 2,980 درهماً من 3,000 درهماً التي وافقتم عليها.|المنصة|المصروف|النتائج|فيسبوك وإنستغرام|1,480| |من 1,500 درهماً|12|قبل أن نبدأ: 4|تيك توك|أُوقفت عند حدها|1,500| |من 1,500 درهماً|5|لا أرقام سابقة: لا نعرض شيئاً|هذه الأرقام كما تعلنها كل منصة. لا شيء هنا يمكن تغييره.|
+
+form, input or button on the page: false
+own rival names on the page: none (checked by the test)

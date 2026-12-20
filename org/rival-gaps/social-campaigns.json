@@ -3359,15 +3359,21 @@
     ]
    },
    "ours": [
-    "No white-label view: our clients are the businesses",
-    "themselves."
+    "The client signs in and sees, per platform, what was spent of",
+    "the limit approved and the results the platform reports, in the",
+    "app's own look, read only, in English and Arabic",
+    "(apps/web/src/app/client/ads-figures/page.tsx). Our clients are",
+    "the businesses themselves, so there is no white-label view."
    ],
    "gap": [
-    "Not an exception (4sn): to be built; unit to be named by",
-    "the lead."
+    "Closed 2026-12-20: the page on a recorded month made by the",
+    "report job (rv-ads-dashboard); test",
+    "apps/web/tests/ads-figures.test.ts. Not yet linked from the",
+    "client home, and no real platform account read (4uo)."
    ],
    "unit": "rv-ads-dashboard",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-dashboard.txt"
   },
   {
    "id": "social-campaigns.jellyfish.cap-preflight-testing",
