@@ -16,6 +16,12 @@ on a breach; a picture judge asks "would a viewer guess this was
 generated?" and a yes fails; tests prove each with a planted fault;
 4se is mapped. Same checks and limits as W-K2.
 
+## Branch and report
+
+Work on the branch the lead names for W-K3 (the W-K2 branch carries both
+files). Report to the lead session with the sha, the checks run and the
+planted-fault tests.
+
 ## Text to file as docs/standards/ui-bans-2.md
 
 # Banned patterns, part 2: rulings, anti-cheap, anti-AI-look (4se)
