@@ -91,4 +91,4 @@ the approval from the store.
   the channel once each too.
 
 Live run: `docs/verification/w-e3-run.txt`
-(`node --import tsx tools/w-e3-scenario.mjs`).
+(`node --import tsx tools/w-e3-scenario.fixture.mjs`).

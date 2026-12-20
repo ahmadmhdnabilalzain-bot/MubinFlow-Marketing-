@@ -1,7 +1,7 @@
 // The judge: recorded adapter, live adapter (off), and the gate's use
 // of it: the measured score is a floor, the judge decides above it.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -10,6 +10,7 @@ import {
   type Judge, type Pick,
 } from "../src";
 import { field, measures, ours, piece } from "./kit";
+import { clip, fileNote } from "../../viewer-av/tests/kit";
 
 const O = { deliver: { w: 1080, h: 1920 } };
 const GOOD = { sharpness: 0.6 };
@@ -98,10 +99,15 @@ describe("the live judge", () => {
   it("when on, asks the viewer, both orders, and maps A and B",
     async () => {
       const dir = mkdtempSync(path.join(tmpdir(), "lj-"));
+      // a film reaches the model as its motion note, never as frames
+      // (LEDGER 4ox): the film is filed with a valid note
+      const film = clip();
+      fileNote(film);
       const f = (n: string) => { const p = path.join(dir, n);
+        if (n.endsWith(".mp4")) { writeFileSync(p, film); return p; }
         execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i",
           "testsrc=size=160x120:rate=10:duration=2", "-pix_fmt", "yuvj420p",
-          ...(n.endsWith(".jpg") ? ["-frames:v", "1"] : []), p]);
+          "-frames:v", "1", p]);
         return p; };
       const ev = (n: string) => ({ files: [f(`${n}.mp4`)],
         stills: [f(`${n}.jpg`)] });

@@ -154,7 +154,7 @@ is their home, with the sources:
   cloud crawler (needs the owner), plus the bulk export.
 - Brief: field speed for many URLs. CrUX API with a key, not the PSI
   field fields.
-- Brief: rank tracking for a monthly report. A fixed-sample tracker
+- Brief: rank tracking for the order's report. A fixed-sample tracker
   beside Search Console; paid trackers need the owner.
 - Brief: link research. Search Console links as a sample first; a paid
   backlink index only for a defined job.

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { main } from './claude-seat.mjs';
+import { fileDraft, main } from './claude-seat.mjs';
 import { writeCap } from './lib/usage.mjs';
 import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
 import { assemble as assembleRaw } from './lib/model-door.mjs';
@@ -25,24 +25,24 @@ const NOCAP = { uncapped: false };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 
-test('4td: the default cap is USD 0.25 and can be set', () => {
-  assert.equal(DEFAULT_SEAT_CAP_USD, 0.25);
-  assert.equal(seatCapUsd({}), 0.25);
-  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: '0.5' }), 0.5);
-  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: 'x' }), 0.25);
-  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: '-1' }), 0.25);
+test('4td: the default cap is USD 0.75 and can be set', () => {
+  assert.equal(DEFAULT_SEAT_CAP_USD, 0.75);
+  assert.equal(seatCapUsd({}), 0.75);
+  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: '0.3' }), 0.3);
+  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: 'x' }), 0.75);
+  assert.equal(seatCapUsd({ MF_SEAT_REPLY_CAP_USD: '-1' }), 0.75);
 });
 
 test('4td: the estimate grows with the packed input', () => {
   const small = estimateSeatUsd('sonnet', 'a'.repeat(20_000), 'hi');
-  const big = estimateSeatUsd('sonnet', 'a'.repeat(200_000), 'hi');
-  assert.ok(small < 0.25, `small ${small}`);
-  assert.ok(big > 0.25, `big ${big}`);
+  const big = estimateSeatUsd('sonnet', 'a'.repeat(600_000), 'hi');
+  assert.ok(small < 0.75, `small ${small}`);
+  assert.ok(big > 0.75, `big ${big}`);
   assert.equal(seatCostProblem('sonnet', 'a'.repeat(20_000), 'hi', undefined,
     0, NOCAP), null);
-  assert.match(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi',
+  assert.match(seatCostProblem('sonnet', 'a'.repeat(600_000), 'hi',
     undefined, 0, NOCAP),
-    /the cap is USD 0.25/);
+    /the cap is USD 0.75/);
 });
 
 test('4td: every claude command is lean, unless it asks for the repo',
@@ -125,7 +125,7 @@ test('planted: a reply over the cap is refused before any model call',
   async () => {
     const { dir, log } = world();
     const task = path.join(dir, 't.md');
-    fs.writeFileSync(task, 'x'.repeat(400_000));
+    fs.writeFileSync(task, 'x'.repeat(1_200_000));
     await assert.rejects(() => call(dir, task), /seat spend refused/);
     assert.equal(fs.existsSync(log), false, 'the model was called');
   });
@@ -199,7 +199,7 @@ test('4td: the cap holds a reply of the door as measured', () => {
 test('4nd: with the flag true the seat caps do not apply', async () => {
   const { dir, log } = world(true);
   const task = path.join(dir, 't.md');
-  fs.writeFileSync(task, 'x'.repeat(400_000)); // far over 0.25
+  fs.writeFileSync(task, 'x'.repeat(1_200_000)); // far over 0.75
   await call(dir, task);
   assert.equal(fs.existsSync(log), true, 'the model was not called');
   assert.equal(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi'),
@@ -209,11 +209,11 @@ test('4nd: with the flag true the seat caps do not apply', async () => {
 test('4nd: with the flag false the seat caps apply', async () => {
   const { dir, log } = world(false);
   const task = path.join(dir, 't.md');
-  fs.writeFileSync(task, 'x'.repeat(400_000));
+  fs.writeFileSync(task, 'x'.repeat(800_000));
   await assert.rejects(() => call(dir, task), /seat spend refused/);
   assert.equal(fs.existsSync(log), false);
-  assert.match(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi'),
-    /the cap is USD 0.25/);
+  assert.match(seatCostProblem('sonnet', 'a'.repeat(600_000), 'hi'),
+    /the cap is USD 0.75/);
 });
 
 for (const flag of [true, false]) {
@@ -228,3 +228,53 @@ for (const flag of [true, false]) {
     } finally { delete process.env.MF_RUN_BUDGET_USD; }
   });
 }
+
+test('4tz: a warm call of the real door stays under USD 0.25', () => {
+  for (const svc of ['website', 'logo-and-identity', 'social-content',
+    'seo-geo', 'social-campaigns', 'ugc-photo-video']) {
+    const k = assembleRaw('account-manager', undefined, { service: svc });
+    const sys = `Answer.\n${k.prefix}`;
+    const warm = estimateSeatUsd('sonnet', sys, 'Where is my zip?', 0,
+      { prefix: k.prefix, warm: true });
+    const cold = estimateSeatUsd('sonnet', sys, 'Where is my zip?', 0,
+      { prefix: k.prefix });
+    assert.ok(warm < 0.25, `${svc} warm ${warm}`);
+    assert.ok(cold < 0.75, `${svc} cold ${cold}`);
+  }
+});
+
+test('4tz: a warm logo call, with its passages, stays under USD 0.15', () => {
+  const task = 'A logo for a neighbourhood bakery in Al Quoz: five routes '
+    + 'and the revision rounds.';
+  const k = assembleRaw('logo-designer', undefined, { service:
+    'logo-and-identity', query: task });
+  const sys = `Draft.\n${k.prefix}\n${k.tail}`;
+  const warm = estimateSeatUsd('sonnet', sys, task, 0, { prefix: k.prefix,
+    warm: true });
+  assert.ok(warm < 0.15, `warm logo call ${warm}`);
+  assert.ok(k.passages.length > 0);
+});
+
+test('4tz: a call with --job files the whole draft in the run', async () => {
+  const { dir } = world();
+  const task = path.join(dir, 't.md');
+  fs.writeFileSync(task, '{"message":"where is my zip?"}');
+  await call(dir, task);
+  const f = path.join(process.env.MF_JOBS_ROOT, 'internal', 'INT-seat-cost',
+    'drafts', 'support-managing-director-r1.md');
+  assert.equal(fs.readFileSync(f, 'utf8'), 'ok');
+  assert.equal(fs.readFileSync(path.join(dir, 'o.md'), 'utf8'), 'ok');
+});
+
+test('4tz: no --job, no filed draft; a record is filed beside it', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'filed-'));
+  const env = { MF_JOBS_ROOT: root };
+  assert.equal(fileDraft({ step: 's' }, 'text', undefined, env), null);
+  const f = fileDraft({ job: 'INT-x', step: 's1' }, 'whole draft',
+    { pool: 'done' }, env);
+  assert.equal(fs.readFileSync(f, 'utf8'), 'whole draft');
+  assert.deepEqual(JSON.parse(fs.readFileSync(`${f}.loop.json`, 'utf8')),
+    { pool: 'done' });
+  assert.equal(fileDraft({ job: 'INT-x', step: 's1' }, 't', undefined, {}),
+    null);
+});

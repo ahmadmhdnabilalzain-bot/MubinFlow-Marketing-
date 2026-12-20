@@ -1,0 +1,20 @@
+W-POOL-2 item 0: a chat opens the pool as the door does (LEDGER 4tz). No model spend.
+
+Before: chatSession put the pool segments in the first message, on top of
+the door's system text (doubled, and the real segments are large).
+Now: the first message carries only the pool record (ids, shas) and the
+message; the rules and the order steps ride once, in the door's system
+text, one cacheable block. Chat, seat and loop steps share one prefix per
+service, byte for byte (tools/gen-loop-chat-pool.test.mjs).
+
+service: door prefix chars | chat opening cold / warm (USD, Sonnet estimate)
+website: 335899 | 0.544 / 0.079
+logo-and-identity: 363667 | 0.586 / 0.083
+social-content: 340719 | 0.551 / 0.079
+seo-geo: 257265 | 0.423 / 0.067
+social-campaigns: 313782 | 0.510 / 0.075
+ugc-photo-video: 332666 | 0.539 / 0.078
+
+Estimate: Sonnet, the door's prefix priced at the cache-write rate cold and
+the read rate warm, first message 'Where is my zip?', 600 output tokens.
+A chat's later turns are warm. No money cap stops a call (LEDGER 4ui).

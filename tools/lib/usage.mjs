@@ -299,6 +299,7 @@ function doorOf(c, dir) {
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root,
       service: c.services ?? c.service ?? readService(dir),
+      query: c.query, stepKind: c.stepKind,
       order: c.order ?? readOrderId(dir) ?? undefined,
       preBrief: c.preBrief });
     if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
@@ -479,7 +480,9 @@ export async function gatedHttp(r) {
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
-  const c = usageContext();
+  // `query` is the task's words: the door retrieves passages for them
+  const c = { ...usageContext(), ...defined({ query: spec.query,
+    stepKind: spec.stepKind }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
   const k = doorOf(c, dir);

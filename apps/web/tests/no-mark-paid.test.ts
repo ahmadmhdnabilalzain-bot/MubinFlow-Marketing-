@@ -26,12 +26,15 @@ const ALLOWED = new Set([
   "packages/signup/src/callback.ts", // the verified event
   "packages/signup/src/flow.ts", // the study credit covers it whole
   "packages/marketing/src/marketing/services/billing-order.ts",
+  // puts a payment the verified event recorded (recordVerifiedPayment,
+  // called only after the signature check) on its order file
+  "packages/host-prod/src/runner-orders.ts",
 ]); // a provider charge that succeeded
 const WRITES = /state:\s*["']paid["']|markPaid|markedBy|paid:\s*true\b/;
 
 describe("4qx: no code path marks an order paid except the verified "
   + "Stripe event", () => {
-  it("no file outside the allowed three writes the paid state", () => {
+  it("no file outside the allowed four writes the paid state", () => {
     const hits = product.filter((f) => !ALLOWED.has(rel(f)))
       .filter((f) => !rel(f).startsWith("packages/delivery-profiles/"))
       .filter((f) => WRITES.test(readFileSync(f, "utf8"))).map(rel);

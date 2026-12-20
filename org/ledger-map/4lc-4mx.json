@@ -1510,9 +1510,10 @@
  {
   "id": "4rh",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: formal Arabic unless the client says otherwise"
+  "grade": "enforced",
+  "evidence": [
+   "tools/arabic-dialect.test.mjs"
+  ]
  },
  {
   "id": "4rj",
@@ -1705,23 +1706,23 @@
  {
   "id": "4sd",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: banned UI patterns for every agent"
+  "why": "register: 16 of 21 items are code with a planted fault"
  },
  {
   "id": "4se",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: premium, never looks machine-made"
+  "why": "register: 17 of 41 items are code with a planted fault"
  },
  {
   "id": "4sf",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: artwork and media rules, zero tolerance"
+  "why": "register: 4 of 10 items are code with a planted fault"
  },
  {
   "id": "4sg",
@@ -1733,9 +1734,9 @@
  {
   "id": "4sh",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: 200 banned patterns for every agent"
+  "why": "register: 115 of 200 items are code with a planted fault"
  },
  {
   "id": "4si",
@@ -1768,9 +1769,10 @@
  {
   "id": "4sm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: judging lifts only after all built, tested, merged"
+  "grade": "enforced",
+  "evidence": [
+   "tools/judging-hold.test.mjs"
+  ]
  },
  {
   "id": "4sn",
@@ -1859,23 +1861,24 @@
  {
   "id": "4sz",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: agents skip guidelines; visual work stops until checker"
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs"
+  ]
  },
  {
   "id": "4ta",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: 150-item logo blacklist, gated and in every logo seat"
+  "why": "register: 64 of 150 items are code with a planted fault"
  },
  {
   "id": "4tb",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner card bans; gates and standard pending"
+  "why": "register: 54 of 100 items are code with a planted fault"
  },
  {
   "id": "4tc",
@@ -1886,7 +1889,7 @@
    "tools/site-layer.test.mjs",
    "tools/seo-geo-standard.test.mjs"
   ],
-  "why": "61 gates in build, deploy and check; live site run open."
+  "why": "register: 68 of 100 items are code with a planted fault"
  },
  {
   "id": "4td",
@@ -1936,9 +1939,10 @@
  {
   "id": "4tj",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no templates or ready-made sites; all bespoke"
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-no-templates.test.mjs"
+  ]
  },
  {
   "id": "4tk",
@@ -1955,7 +1959,7 @@
    "tools/element-library.test.mjs",
    "tools/effects-void.test.mjs"
   ],
-  "why": "Catalogue and six checks enforced; no element passes yet."
+  "why": "never-sold test held; no element has passed all checks yet"
  },
  {
   "id": "4tm",
@@ -1967,9 +1971,9 @@
  {
   "id": "4tn",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: guidelines enforced in code before making"
+  "why": "register: 0 of 4 items are code with a planted fault"
  },
  {
   "id": "4to",
@@ -1981,30 +1985,30 @@
  {
   "id": "4tp",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: pre-make gate, refuse before spending"
+  "why": "register: 1 of 4 items are code with a planted fault"
  },
  {
   "id": "4tq",
   "class": "rule",
-  "grade": "missing",
+  "grade": "text only",
   "evidence": [],
-  "why": "owner: CD review bar is perfection"
+  "why": "register: 0 of 1 items are code with a planted fault"
  },
  {
   "id": "4tr",
   "class": "rule",
-  "grade": "missing",
+  "grade": "text only",
   "evidence": [],
-  "why": "owner: past visuals garbage; making paused"
+  "why": "register: 0 of 1 items are code with a planted fault"
  },
  {
   "id": "4ts",
   "class": "rule",
-  "grade": "missing",
+  "grade": "partial",
   "evidence": [],
-  "why": "owner: no judging now; bugs first"
+  "why": "register: the hold is code; the bug priority is conduct"
  },
  {
   "id": "4tt",
@@ -2138,5 +2142,21 @@
   ],
   "why": "ledger keeps only rules in force; replaced entries removed",
   "fix": "None"
+ },
+ {
+  "id": "4ui",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "no spend cap stops a Claude call; cost logged and flagged",
+  "note": "test due: no cap aborts a Claude call; over-expected flagged"
+ },
+ {
+  "id": "4uj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "every service runs as a chat conversation",
+  "note": "social workflow awaits owner approval of the proposal"
  }
 ]

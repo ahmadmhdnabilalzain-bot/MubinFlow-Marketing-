@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"033264a9d7",
+   "hash":"877dbdff68",
    "tags":[
    "playbook","frameworks","read","library","arabic","files","print",
    "cards"
@@ -16,6 +16,15 @@
    [114,2,"Acting alone"],
    [134,2,"Escalate"],
    [147,2,"Router"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"92687e5598",
+   "tags":[
+   "round","terms","client","hours","never","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",
