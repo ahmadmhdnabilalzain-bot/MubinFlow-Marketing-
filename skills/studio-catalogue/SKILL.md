@@ -484,3 +484,10 @@ steps, by family. Open the file of the family you need.
   then carries moving dots. Boxes sit on a snake grid so a line is always one
   short run through a gap and never crosses a label. Arabic mirrors the grid
   and reads right to left.
+
+### Track pin
+
+- [track-pin](track-pin.md#track-pin): A label that rides a stored track over
+  footage, such as a place name on a moving car or a price tag on a product in
+  the hand. It follows the track frame by frame and hides where the track was
+  lost.

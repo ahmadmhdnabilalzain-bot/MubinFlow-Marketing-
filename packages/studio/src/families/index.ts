@@ -1,4 +1,4 @@
-// The nineteen families, once. A family worker never edits this file:
+// The twenty families, once. A family worker never edits this file:
 // the folders are listed here and nowhere else.
 import type { Family } from '../family';
 import { family as typeInMotion } from './type-in-motion';
@@ -20,9 +20,11 @@ import { family as joinsFx } from './joins-fx';
 import { family as puppet } from './puppet';
 import { family as physics2d } from './physics2d';
 import { family as diagram } from './diagram';
+import { family as trackPin } from './track-pin';
 
 export const FAMILIES: readonly Family[] = [
   typeInMotion, joins, camera, picture, finish, graphics, brand,
   recipes, writeOn, pathMorph, dataRace, textWarp,
   stylise, geo, particles, joinsFx, puppet, physics2d, diagram,
+  trackPin,
 ];

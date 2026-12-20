@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fddc46ca48",
+   "hash":"260b1f312f",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -32,7 +32,8 @@
    [443,3,"Filter-built transitions"],
    [467,3,"Layered 2D character rig"],
    [474,3,"Baked 2D physics"],
-   [480,3,"Flow diagram"]
+   [480,3,"Flow diagram"],
+   [488,3,"Track pin"]
   ]},
   {"file":
    "brand.md",
@@ -278,6 +279,15 @@
   ],"sections":[
    [1,1,"Studio catalogue: Warped type"],
    [6,2,"text-warp"]
+  ]},
+  {"file":
+   "track-pin.md",
+   "hash":"135026d294",
+   "tags":[
+   "track","text","default","frame","point","label","number","clip"
+  ],"sections":[
+   [1,1,"Studio catalogue: Track pin"],
+   [6,2,"track-pin"]
   ]},
   {"file":
    "type-in-motion-2.md",
