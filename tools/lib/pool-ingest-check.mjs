@@ -1,0 +1,101 @@
+// The record of what entered the pool, the baseline it entered after,
+// and the check that fails on any knowledge file that is neither at
+// the baseline nor ingested (LEDGER 4uv).
+import fs from "node:fs";
+import path from "node:path";
+import { render } from "../build-pool.mjs";
+import { MAP_FILE, loadMap, sha16, walkKnowledge } from "./pool-map.mjs";
+
+export const INGESTS = "org/pool-ingests.json";
+export const BASELINE = "org/pool-baseline.json";
+/** Generated from the ledger by the build, never ingested by hand:
+ * the audit's staleness check holds it to the ledger. */
+export const GENERATED = ["docs/ledger/rules-in-force.md"];
+
+const read = (root, rel) => {
+  const f = path.join(root, rel);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+};
+/** JSON with one space of indent; a line too long for the 80 character
+ * rule (a long file name and its sha) is broken after the colon. */
+export const jsonOf = (o) => JSON.stringify(o, null, 1).split("\n")
+  .map((l) => l.length <= 80 ? l : l.replace(/^(\s*"[^"]+"):( .+)$/,
+    (_, k, v) => `${k}:\n${" ".repeat(k.search(/\S/) + 1)}${v.trim()}`))
+  .join("\n");
+const write = (root, rel, o) => fs.writeFileSync(path.join(root, rel),
+  `${jsonOf(o)}\n`);
+
+export const loadIngests = (root) => read(root, INGESTS)?.ingests ?? [];
+
+export function addRecord(root, rec) {
+  const old = read(root, INGESTS);
+  write(root, INGESTS, shape([...(old?.ingests ?? []), rec]));
+}
+
+/** The file's content for a list of records. */
+export const shape = (ingests) => ({ note: [
+  "Every file that entered the knowledge pool after its baseline:",
+  "where, when, and the audit counts before and after (LEDGER 4uv).",
+  "Written by node tools/pool.mjs ingest."], ingests });
+
+/** The pool's source files with their shas. */
+export function sourceShas(root) {
+  return Object.fromEntries(walkKnowledge(root).filter((f) =>
+    !GENERATED.includes(f)).map((f) => [f, sha16(fs.readFileSync(
+    path.join(root, f)))]));
+}
+
+const nest = (flat) => {
+  const tree = {};
+  for (const [f, sha] of Object.entries(flat)) {
+    const parts = f.split("/");
+    let node = tree;
+    for (const p of parts.slice(0, -1)) node = node[p] ??= {};
+    node[parts.at(-1)] = sha;
+  }
+  return tree;
+};
+
+const flatten = (tree, base = "", out = {}) => {
+  for (const [k, v] of Object.entries(tree)) {
+    if (typeof v === "string") out[base + k] = v;
+    else flatten(v, `${base}${k}/`, out);
+  }
+  return out;
+};
+
+/** Writes the baseline once; `force` writes it again. */
+export function writeBaseline(root, { force = false, date } = {}) {
+  if (fs.existsSync(path.join(root, BASELINE)) && !force) {
+    throw new Error(`${BASELINE} exists: it is written once (--force)`);
+  }
+  const files = sourceShas(root);
+  write(root, BASELINE, { note: ["The pool's source files and their shas",
+    "when the pool was green (LEDGER 4uv). A file not here must have an",
+    "ingest record in org/pool-ingests.json with its current sha."],
+  date: date ?? new Date().toISOString().slice(0, 10),
+  files: nest(files) });
+  leaveOut(root);
+  return Object.keys(files).length;
+}
+
+/** The baseline is a gate's data, not guidance: the map leaves it out. */
+function leaveOut(root) {
+  const map = loadMap(root);
+  if ((map.leftOut ?? []).some((o) => o.match === BASELINE)) return;
+  map.leftOut = [...(map.leftOut ?? []), { match: BASELINE, why: "a gate "
+    + "or hold of the checker, not guidance for making" }];
+  fs.writeFileSync(path.join(root, MAP_FILE), render(map));
+}
+
+/** Faults: files added or changed outside an ingest. */
+export function ingestFaults(root) {
+  const base = read(root, BASELINE);
+  if (!base) return null;
+  const at = flatten(base.files), recs = loadIngests(root);
+  const known = new Set(recs.map((r) => `${r.file}@${r.sha}`));
+  const had = new Set(recs.map((r) => r.file));
+  return Object.entries(sourceShas(root)).filter(([f, sha]) =>
+    at[f] !== sha && !known.has(`${f}@${sha}`)).map(([f]) => at[f] || had.has(f)
+    ? `${f}: changed outside an ingest` : `${f}: added outside an ingest`);
+}
