@@ -81,8 +81,8 @@ more; the mix differs by supermarket and emirate [judgment].
   own layout, and the label rules decide the minimum; check consumer
   protection for the Arabic requirement. For campaign lines, lead in
   the language of the main shopper group.
-- **Register:** simple Gulf-friendly MSA on pack; Khaleeji only in
-  campaign lines the brand sheet allows ([Arabic craft](arabic-craft.md)).
+- **Register:** simple formal MSA on pack and in campaign lines; a dialect
+  only if the client asked (4rh) ([Arabic craft](arabic-craft.md)).
 - **Transcreate for the moment:** the English "Milk every day" becomes a
   line about the daily family habit in Arabic, not a literal line.
 - **Other languages:** ask the strategist for the language plan; this

@@ -33,7 +33,5 @@ children and calques that read as subtitles. Marks as in
 - [ ] One spelling of each greeting across copy, design and film.
 - [ ] Each register on the sheet has three sample lines that differ
       in words, not only spelling.
-- [!] The holding line for a crisis passes the gulf-reader's
-      attested-usage check
-      (`../gulf-reader/frameworks/attested-usage.md`) before release,
+- [!] The holding line for a crisis passes the Arabic gate (4me) before release,
       and the release is gated on its sheet.

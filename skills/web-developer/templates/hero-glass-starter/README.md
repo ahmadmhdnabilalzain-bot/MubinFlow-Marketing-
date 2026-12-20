@@ -30,7 +30,7 @@ comes from drawn panels in `src/Scene.jsx`.
 
 ## Rules it already follows
 
-- Exact dependency versions, no GSAP. Scroll uses Lenis; motion is
+- Exact dependency versions, no GSAP. Scroll is native and only read; motion is
   transform, opacity and clip only.
 - Reduced motion shows one composed frame: no cursor, no veil.
 - The canvas pauses when the tab is hidden; pixel ratio is clamped to 2.

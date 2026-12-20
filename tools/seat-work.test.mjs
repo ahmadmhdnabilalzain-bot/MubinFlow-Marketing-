@@ -90,3 +90,19 @@ test('planted: only claude-seat and ensure-references know seatWork', () => {
   assert.deepEqual(users, ['tools/claude-seat.mjs',
     'tools/lib/ensure-references.mjs', 'tools/seat-work.test.mjs']);
 });
+
+test('4td, 4rr: a social post draft passes; unnamed work is refused',
+  () => {
+    assert.equal(seatWorkProblem('social-post', 'social-write'), null);
+    assert.equal(seatWorkProblem('social-post', 'social-write-r2'), null);
+    // a judge step is held even under the social prefix
+    assert.notEqual(seatWorkProblem('social-post', 'social-judge'), null);
+    assert.notEqual(seatWorkProblem('social-post', 'social-score-1'),
+      null);
+    // a prefix that is not social's, and work nobody named
+    assert.notEqual(seatWorkProblem('social-post', 'support-x'), null);
+    assert.notEqual(seatWorkProblem('social-reel', 'social-write'), null);
+    assert.notEqual(seatWorkProblem('', 'social-write'), null);
+    const row = seatWorkList().find((r) => r.work === 'social-post');
+    assert.deepEqual(row.pool, ['social-content']);
+  });

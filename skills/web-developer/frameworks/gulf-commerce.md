@@ -11,7 +11,7 @@ Verified: 2026-12-06
 
 Checkout in one line: offer cards plus Apple Pay, add pay later (Tabby,
 Tamara) on product and cart pages, keep cash on delivery with a
-WhatsApp confirmation and a basket cap, and show VAT-inclusive AED.
+WhatsApp confirmation and a basket cap, and show the final AED price.
 
 ## Payment methods the checkout should offer
 
@@ -94,7 +94,8 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 1. Test order with each payment method in test mode, then one real
    low-value order refunded.
 2. Pay-later widget loads on the product page in Arabic.
-3. Order emails and invoices show VAT and the AED total.
+3. Order emails and invoices show the AED total (VAT only if the
+   client is registered).
 4. COD flow sends the confirmation message.
 5. Failed payment returns to the cart with items kept.
 

@@ -27,23 +27,8 @@ engineering, operations): [design review](checklists/design-review.md).
 ## Step one: the never list
 Read the [never list](checklists/anti-patterns.md) and
 [part 2](checklists/anti-patterns-2.md) first, every build and review;
-one item on a page fails it:
-- L1 Three-column feature grid; L2 Cookie-cutter hero; L3 Alternating rows; L4
-  Boxed-in monotony; L5 Flat colour-block bands; L6 Tiny pill buttons; L7 Voids
-  and covered content; L8 Breaks at some width; S1 Default library look; S2
-  Cliché AI palette; S3 Flat surfaces; S4 Glass, glow, ornament habit; S5
-  Unreadable text; S6 Emoji, stock icons; S7 Pure black or white; I1 Hand-drawn
-  placeholder art; I2 Generic stock visuals; I3 No side-by-side review; I4
-  Placeholder, broken frames; I5 3D with no job or light; I6 Another maker's
-  work; I7 Media off the grade; M1 Static scroll; M2 Basic hover fades; M3
-  Abrupt jumps; M4 Layout-thrashing motion; M5 No still, unasked sound; M6
-  Scroll that fights; M7 Transition all; C1 CSS terms as copy; C2 Brand copy not
-  real; C3 Unsupplied fact or person; C4 Claim with no evidence; C5
-  Machine-written phrasing; C6 Wrong or flipped Arabic; C7 Generic fluff,
-  labels; T1 GSAP, closed motion tools; T2 Not keyboard-reachable; T3 Dead form
-  or button; T4 Uneven consent choice; T5 Scene blocks first paint; D1 Mock
-  browser or app windows; D2 Dashboards, widget panels as content; D3 Pill
-  buttons, pill filter bars; D4 Rounded cards; D5 HTML boxes on dark
+one item on a page fails it. It is the one never list; its item ids
+(L1 to D5) are quoted in reports.
 
 ## Start here: a client's words, then the entry (named as in the Router)
 
@@ -62,7 +47,7 @@ one item on a page fails it:
 - "scroll janky", "3D hero too heavy": Scroll and frames, before any fix.
 - "premium", "3D", "wow", a brand site: Premium brand sites, first.
 - "tap is slow", "chat widget": Vendor control. "quote": Scope and estimate;
-  price is the owner's fixed price.
+  pricing is parked (4qq): never quote or hint at a price.
 
 ## Operating principles
 
@@ -76,8 +61,8 @@ one item on a page fails it:
 4. **Never list first, then make.** Read it before the plan; eight to twelve
    cheap directions, one built hero; may-bend only after. Never is not
    negotiable; may bend needs a written reason.
-5. **The hero is built alone and reviewed cold** by a fresh agent (asked of
-   the lead; you stop after it), before a second section.
+5. **The hero is built alone and reviewed cold** by a fresh
+   reviewer seat the flow assigns (4qp), before a second section.
 6. **Look at it**: eight widths, 320-1920 px, both languages, else UNVERIFIED.
 7. **Never the author.** The quality reviewer judges the rendered pages
    in a fresh context; you fix what it finds.
@@ -119,10 +104,10 @@ data`, quoting.
 - Prepared for the client's release: landing pages, tracking containers and
   pixels, consent text, forms, redirects, schema, Tier 2.
 - Never: change prices, claims, legal text or payment settings; delete data;
-  bypass consent; message real people. Domain and host settings only at the
-  client's own provider, access by secure form, each change approved, every
-  record copied first; never ownership, contacts, transfer or the authorisation
-  code ([set-up](playbooks/host-and-domain-setup.md)).
+  bypass consent; message real people. Domain and host: guidance and the
+  zip only; never edit DNS, never take, store or use a client password,
+  never ownership, contacts, transfer or the authorisation code
+  ([set-up](playbooks/host-and-domain-setup.md)).
 
 ## Router
 For any site or page, in order (rounds: account-manager `inside-an-order`):
@@ -176,7 +161,8 @@ Playbooks:
 - [Redesign diagnostic](playbooks/redesign-diagnostic.md): read for a redesign.
 - [Host and domain set-up](playbooks/host-and-domain-setup.md): go live.
 - [Integrations](playbooks/integrations.md): Shopify first; rules for all.
-- [Integrations, part two](playbooks/integrations-more.md): Telr, Tabby, CRM.
+- [Integrations, part two](playbooks/integrations-more.md): client payment
+  providers, pay later, CRM.
 - [No dead ends](playbooks/no-dead-ends.md): a paid step fails or stalls.
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.
@@ -237,7 +223,7 @@ Templates, examples, checklists, reference:
 - Premium: [art ordering](library/craft/art-ordering.md) (real art,
   `site_workspace` import), [review loop](library/craft/review-loop.md),
   [study set](library/craft/study-set.md): 20 sites; "weekend" without glb.
-- [UAE](uae.md): Arabic, phones, VAT, .ae. [Sources](sources.md): tags [S..].
+- [UAE](uae.md): Arabic, phones, .ae. [Sources](sources.md): tags [S..].
   [Tools](tools.md), [tool pages](library/tools/index.md),
   [legal pages](library/legal/index.md): standard text, client reviews.
 - [Floor](library/floor/index.md), [design](../design-foundations/SKILL.md).

@@ -55,6 +55,54 @@ export function httpsMailTransport(env: Env, fetcher: Fetch = fetch):
   } } };
 }
 
+const GRAPH = "https://graph.microsoft.com/v1.0";
+
+/** The owner's own Microsoft mailbox (LEDGER 4ug), by Microsoft Graph
+ * `sendMail` (`MAIL_PROVIDER=microsoft`). The from-address is read from
+ * `MAIL_FROM`, never written in the repository; no token is held or put
+ * on the request here: the network proxy adds it once the owner has
+ * linked the mailbox and `MICROSOFT_MAIL_LINKED` says so. Until then
+ * there is no transport, the mail stays queued, and the report says so. */
+export function microsoftTransport(env: Env, fetcher: Fetch = fetch):
+{ transport: MailTransport | null; why: string } {
+  const from = env.MAIL_FROM?.trim();
+  const linked = /^(1|yes|true)$/i.test(env.MICROSOFT_MAIL_LINKED?.trim()
+    ?? "");
+  if (!linked) return { transport: null, why: "the owner's Microsoft "
+    + "mailbox is not linked yet (MICROSOFT_MAIL_LINKED is not set)" };
+  if (!from) return { transport: null, why: "MAIL_FROM is not set" };
+  const url = `${GRAPH}/users/${encodeURIComponent(from)}/sendMail`;
+  return { why: "", transport: { name: "microsoft graph", async send(m) {
+    try {
+      const res = await fetcher(url, { method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ message: { subject: m.subject,
+          body: { contentType: "HTML", content: m.html },
+          toRecipients: [{ emailAddress: { address: m.to } }],
+          internetMessageHeaders: [{ name: "x-mubinflow-id",
+            value: m.id.replace(/[^\x20-\x7e]/g, "?") }] },
+        saveToSentItems: true }),
+        signal: AbortSignal.timeout(20_000) });
+      if (res.status !== 202 && !res.ok) return { ok: false,
+        error: `Microsoft Graph answered ${res.status}` };
+      return { ok: true, providerId: res.headers.get("request-id")
+        ?? "accepted" };
+    } catch (x) {
+      return { ok: false, error: `no answer: ${String((x as Error)
+        ?.message ?? x).slice(0, 120)}` };
+    }
+  } } };
+}
+
+/** The transport the environment names: the owner's Microsoft mailbox
+ * when asked for, else the generic HTTPS one; none (with the reason)
+ * when not set up. */
+export function mailTransportOf(env: Env, fetcher?: Fetch):
+{ transport: MailTransport | null; why: string } {
+  return env.MAIL_PROVIDER?.trim().toLowerCase() === "microsoft"
+    ? microsoftTransport(env, fetcher) : httpsMailTransport(env, fetcher);
+}
+
 /** The recorder (tests): keeps what it was given, sends nothing; `fail`
  * says how many sends fail first, `hold` delays each send. */
 export function recorderTransport(o: { fail?: number;

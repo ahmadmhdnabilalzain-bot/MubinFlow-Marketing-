@@ -572,7 +572,7 @@
     "owner.cro-specialist": "Conversion specialist",
     "owner.arabic-editor": "Arabic editor",
     "set.title": [
-      "Your search and AI visibility change set"
+      "Your search and AI-answer visibility change set"
     ],
     "set.lead": [
       "Each change below is written for your site, ",
@@ -593,7 +593,7 @@
       "read the site again."
     ],
     "report.title": [
-      "Monthly search and AI visibility report"
+      "Search and AI-answer visibility report"
     ],
     "pack.readme": [
       "Everything in this pack, and how to use it."

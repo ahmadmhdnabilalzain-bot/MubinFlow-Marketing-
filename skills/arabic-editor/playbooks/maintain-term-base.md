@@ -19,7 +19,7 @@ a row with no evidence, and putting a client name in the base.
    disputed forms. Done when each has a source line.
 2. **Check the evidence.** Look the term up in an Arabic-Arabic dictionary
    (S24); for a regulated term read the regulator's own Arabic page; for a Gulf
-   word run the attested-usage check. Done when the row has evidence or stays
+   word run the Arabic gate (4me). Done when the row has evidence or stays
    proposed.
 3. **Write the row** in the row template. Strip names, figures
    and the client's brand; keep the sector.

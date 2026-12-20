@@ -13,10 +13,7 @@ export function askPorts(ask, extra = {}) {
       task: c.task, files: c.files ?? [], step: c.step,
       carried: c.carried });
     cost.usd += r.costUsd ?? 0;
-    // a stand-in's own label is not a served model: only a Claude id
-    // the command reports is checked against the role
-    const m = /^claude-/.test(r.model ?? "") ? r.model : c.model;
-    return { text: r.text, model: m };
+    return { text: r.text, model: r.model ?? c.model };
   } };
 }
 

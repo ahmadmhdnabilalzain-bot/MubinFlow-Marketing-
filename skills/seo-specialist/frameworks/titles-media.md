@@ -10,10 +10,10 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 - Google states there is no limit on `<title>` length; it truncates to
   fit the device width. Any "60 characters" rule is a heuristic, not a
   Google limit. [S12209]
-- Working rule: front-load the main phrase and set the limit in
-  pixels, not characters: rendered width under about 560 px at a 20 px
-  desktop title size (see the next section), which is roughly 50 to 62
-  characters in Latin script and 50 to 64 in Arabic, spaces included.
+- Rule (owner list, 4tc item 87): a title is 55 to 60 characters and a
+  meta description 150 to 155, with the main phrase first. Rendered
+  width under about 560 px at a 20 px desktop title size (see the next
+  section) is a second check only; it never lifts the character limit.
   Check rendered width in a snippet tool [judgment].
 - Every page needs a unique, descriptive title; avoid vague text such as
   "Home", keyword stuffing and repeated boilerplate. [S12209]

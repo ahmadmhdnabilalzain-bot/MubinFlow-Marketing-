@@ -1,7 +1,7 @@
 # Template: assessment-arabic
 
 Artifact id `assessment-arabic`. Produced by the Arabic editor, passed
-by the automated reader panel; no other reviewers. It stays inside
+by the Arabic gate (4me); no other reviewers. It stays inside
 the agency and feeds the `agency-recommendation`, which the account
 manager builds from it. Fill every field; write "Not known:" and how
 it will be found rather than leave one empty. The body is the shared
@@ -19,7 +19,7 @@ Build it with [the playbook](../playbooks/assess-new-client.md).
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `client-brief` v<n>; other material in plain words
-- Reader panel: passed (editor, Gulf, back-translation), <YYYY-MM-DD>
+- Arabic gate (4me): passed, <YYYY-MM-DD>
   or Not known: when
 - Sign-off: `creative-director`, <YYYY-MM-DD> or Not known: when
 

@@ -58,8 +58,9 @@ Consequences a senior states plainly:
 
 Eligibility: indexed, snippet-eligible, and the site included in
 Search generative AI features in Search Console. [S46130][S46131]
-There is no special markup, `llms.txt` or rewrite for AI to add; do not
-sell them. [S46130]
+Google needs no special markup, `llms.txt` or rewrite for these
+features [S46130]; do not sell them as a Google tactic. We still make
+`llms.txt` and `llms-full.txt` for every site (4tc).
 
 ## Method (in order)
 

@@ -1,51 +1,42 @@
-// Module 2a: Lenis smooth scroll exposed as a store. Lenis owns the
-// scrolling; this store republishes progress (0..1) and velocity so the
+// Module 2a: native scroll exposed as a store. The page keeps its own
+// scroll; this store republishes progress (0..1) and velocity so the
 // camera, the type overlay and the post stack read one source.
-import Lenis from 'lenis';
 import { createStore } from '../store';
 
 export const scrollStore = createStore({ progress: 0, velocity: 0 });
 
-let lenis: Lenis | null = null;
 let rafId = 0;
-let external = false;
+let lastY = 0;
+let lastT = 0;
 
-/** The render loop takes over Lenis's clock: one clock, no drift. */
-export function setExternalClock(on: boolean): void {
-  external = on;
-}
+/** Kept for the render loop: the loop reads scroll itself each frame. */
+export function setExternalClock(_on: boolean): void {}
 
 export function tickScroll(now: number): void {
-  lenis?.raf(now);
-}
-
-function publish(l: Lenis): void {
-  const limit = l.limit || 1;
+  const el = document.documentElement;
+  const limit = el.scrollHeight - innerHeight || 1;
+  const dt = Math.max(1, now - lastT);
   scrollStore.set({
-    progress: Math.min(1, Math.max(0, l.scroll / limit)),
-    velocity: l.velocity,
+    progress: Math.min(1, Math.max(0, scrollY / limit)),
+    velocity: ((scrollY - lastY) / dt) * 16.7,
   });
+  lastY = scrollY;
+  lastT = now;
 }
 
-/** Start smooth scroll. Returns a stop function (call in cleanup). */
+/** Start reading scroll. Returns a stop function (call in cleanup). */
 export function startScroll(): () => void {
-  lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
-  lenis.on('scroll', publish);
-  publish(lenis);
-  // Until the canvas mounts (or if it never does) Lenis ticks itself.
+  lastY = scrollY;
+  lastT = performance.now();
   const loop = (t: number) => {
-    if (!external) lenis?.raf(t);
+    tickScroll(t);
     rafId = requestAnimationFrame(loop);
   };
   rafId = requestAnimationFrame(loop);
-  return () => {
-    cancelAnimationFrame(rafId);
-    lenis?.destroy();
-    lenis = null;
-  };
+  return () => cancelAnimationFrame(rafId);
 }
 
-/** Reduced motion: no Lenis, native scroll, same progress signal. */
+/** Reduced motion: same progress signal, no velocity. */
 export function startNativeScroll(): () => void {
   const read = () => {
     const el = document.documentElement;
@@ -59,6 +50,5 @@ export function startNativeScroll(): () => void {
 
 export function scrollToProgress(p: number): void {
   const limit = document.documentElement.scrollHeight - innerHeight;
-  if (lenis) lenis.scrollTo(p * limit, { duration: 1.4 });
-  else scrollTo({ top: p * limit });
+  scrollTo({ top: p * limit, behavior: 'smooth' });
 }

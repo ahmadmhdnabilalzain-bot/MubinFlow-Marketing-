@@ -100,7 +100,7 @@ on a description to finish the claim.
    a page the whole family reads gets a noun line or the brand "we",
    not a feminine or masculine verb
    ([address and gender](arabic-address-gender.md)). Arabic lines
-   here are marked for the attested-usage check.
+   here are marked for the Arabic gate (4me).
 6. The CTA must match the destination's first screen word for word or
    nearly: the ad says "Get my quote", the page headline and button
    say the same.
@@ -143,12 +143,12 @@ praised and the single action.
    were the only thing the reader saw, what would they know?" Depart
    when the line is a brand tagline whose job is memory, not
    information; judge it by recall, not by clarity.
-2. **Page title.** NN/G puts a page title at 40 to 60 characters, key
-   word first, no leading "the" or "a" [S14100]. Check the live
-   truncation width in a search preview, since displayed width is set
-   by pixels and the engine, not a fixed count `[unverified]` for
-   Arabic. Trap: opening with "Welcome to" or the brand name on every
-   page.
+2. **Page title.** A page title is 55 to 60 characters and a meta description
+   150 to 155 (`docs/standards/seo-geo-bans.md`, item 87),
+   key word first, no leading "the" or "a" [S14100]. Check the live truncation
+   width in a search preview, since displayed width is set by pixels and the
+   engine, not a fixed count `[unverified]` for Arabic. Trap: opening with
+   "Welcome to" or the brand name on every page.
 3. **Specific beats broad.** "Alternative treatment for PTSD" lost to
    "Birds heal PTSD" in NN/G's examples because the second gives a
    concrete fact [S14100]. Use the client's own number, place or

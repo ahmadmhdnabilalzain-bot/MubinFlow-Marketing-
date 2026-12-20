@@ -1,10 +1,6 @@
 # Review check: a voice script
 
-Marks: `[!]` is a line whose failure may block the document, but
-only on a ground the protocol names: a fault of fact, a broken rule, a
-figure with no basis, harm to the client, or your own department
-unable to deliver what the document commits it to. A failure of a
-line marked `[ ]` is a note: advice that never holds the document.
+Marks: see [checklist marks](../frameworks/checklist-marks.md).
 
 Run before any Arabic speech is generated or recorded.
 
@@ -20,7 +16,7 @@ Run before any Arabic speech is generated or recorded.
       two ways.
 - [ ] The pronunciation list covers every name and each line names who
       confirmed it.
-- [ ] The register is msa unless a Gulf voice is approved by the attested-usage
-      voice step.
+- [ ] The register is msa unless the client asked for a dialect (4rh; Arabic
+      gate (4me)).
 - [ ] The verdict lists each "automated check" and says nothing
       about how the voice will sound.

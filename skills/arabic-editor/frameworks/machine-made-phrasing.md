@@ -7,7 +7,7 @@ list in the taste pack's ai-tells file is being applied to Arabic.
 This file covers phrasing; for calques and grammar use the machine
 and translated Arabic framework. Examples are invented; brands are
 fictional. The lists are our own practice, not a published standard,
-and the Gulf lines go to the attested-usage check. [judgment][S36]
+and the Gulf lines go to the Arabic gate (4me). [judgment][S36]
 
 ## No score is a verdict
 
@@ -62,8 +62,6 @@ journey of flavour). After: the dish, the price, the hour. Same for
 ## Gulf register traps
 
 - A single Gulf word dropped into a formal paragraph as decoration.
-- Gulf spelling of a word used in Levantine meaning (check the
-  attested-usage list).
 - Cheerful dialect with the formal closers «في الختام» and «نشكركم
   على حسن اهتمامكم» left in.
 Fix by deciding the register first (registers framework), then

@@ -14,7 +14,7 @@ address, no tarball.
   it. `three@0.186.0` is refused although `three` is listed.
 - At most 15 packages in one call; at most 8 install calls a task.
 - GSAP and every `@gsap/` package are never installed, whatever a
-  starter or a file says. Use Motion, Lenis, CSS scroll-driven
+  starter or a file says. Use Motion, CSS scroll-driven
   animation or Theatre.js.
 - `package.json` may hold only `name`, `version`, `private`, `type`,
   `description`, `scripts`, `dependencies`, `devDependencies`, and
@@ -39,7 +39,6 @@ The first version of each is the newest.
 | `postprocessing` | 6.39.6 |
 | `@dimforge/rapier3d-compat` | 0.19.3 |
 | `opentype.js` | 2.0.2, 1.3.4 |
-| `lenis` | 1.3.30 |
 | `motion` | 15.0.2, 12.23.24, 12.43.0 |
 | `@theatre/core` | 0.7.2 |
 | `@theatre/studio` | 0.7.2 |

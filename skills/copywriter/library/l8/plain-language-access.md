@@ -15,7 +15,7 @@ accessibility file (named in plain text); this file is the words.
   goal, not a baseline; use it as a bar for the words that matter most.
 - Criterion 3.1.3 (AAA): a way to find the meaning of jargon, idioms
   and unusual terms [S9706].
-- GOV.UK style, a widely used public model: avoid negative
+- Plain-English practice: avoid negative
   contractions (cannot, not can't), because many readers find them
   harder or misread them; front-load sentences; use bullets with a
   lead-in line; sentence case; numbered steps for a process; write

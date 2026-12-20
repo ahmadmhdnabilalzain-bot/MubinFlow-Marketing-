@@ -46,7 +46,8 @@ Item ids are quoted in reports.
 - Rule: no smooth scroll that breaks keyboard, find-in-page or anchors;
   no scroll jank on the throttled phone trace.
 - Why: access and trust; a hijacked scroll is a leave signal.
-- Instead: Lenis on the 3D page only; native scroll everywhere else.
+- Instead: native scroll everywhere; scroll position is read, never
+  taken over (4sh item 103).
 - Checked: keyboard test; throttled phone trace; mechanical: timing.
 
 ## Copy
@@ -90,14 +91,14 @@ Item ids are quoted in reports.
 - Why: Arabic readers see the break at once ([Arabic slop](
   ../../taste/slop-arabic.md)).
 - Instead: designed right to left first; the Arabic gate passed.
-- Checked: mechanical: arabic; the Arabic gate scripts; three readers.
+- Checked: mechanical: arabic; the Arabic gate scripts (4me).
 
 ## Tech
 
 ### T1. GSAP and other closed motion tools
 - Rule: no GSAP, ScrollTrigger or Spline in anything we build.
 - Why: owner ruling 4dx; licence and account limits; open tools match.
-- Instead: Lenis, Motion, CSS scroll-driven animation, Theatre.js.
+- Instead: Motion, CSS scroll-driven animation, Theatre.js.
 - Checked: grep imports and the lockfile; map
   (`skills/web-developer/frameworks/gsap-to-open-map.md`) gives each effect its
   open tool.
@@ -136,25 +137,31 @@ Instead of all five below: a live 3D WebGL scene as the centrepiece
 and massive editorial type over the canvas.
 
 ### D1. Mock browser windows and app-window frames
-- Rule: no fake browser chrome or app window around a screenshot.
+- Rule: no fake browser chrome or app window around a screenshot, except
+  the browser-frame preview image of a concept (4qj).
 - Why: it is the stock SaaS hero; it shows a template, not the product.
 - Instead: the live scene, or the real interface shown full-bleed.
 - Checked: by eye: any title bar, traffic-light dots or window frame.
 
 ### D2. Dashboards and widget panels as page content
-- Rule: no analytics dashboard or widget panel as a section's content.
+- Rule: no analytics dashboard or widget panel as a section's main
+  content. A few floating glass data cards beside a 3D centrepiece, where
+  the owner's preview style places them (4qj), are allowed.
 - Why: it reads as a product tour, and the figures are usually invented.
 - Instead: the object or place in 3D; one real figure as large type.
 - Checked: by eye: charts, stat tiles or toggles standing as a section.
 
 ### D3. Pill buttons and pill filter or segment bars
-- Rule: no pill buttons, pill filters or segmented controls.
+- Rule: no default pill buttons, pill filters or segmented controls.
+  Soft pill controls designed for the brand (4ng) are allowed.
 - Why: the default 2D control set of every SaaS page.
 - Instead: actions designed from the brand: type, shape, motion.
 - Checked: by eye: fully rounded controls in a row or as the action.
 
 ### D4. Rounded rectangular cards as the content unit
-- Rule: no rounded cards as the way a page holds its content.
+- Rule: no rounded cards as the way a page holds its content. Glass
+  data cards in the owner's preview style (4qj) and cards that show the
+  same facts in the same order (judge floor) are allowed.
 - Why: cards flatten every idea to the same box.
 - Instead: type on the canvas, depth, scale shifts, spatial sections.
 - Checked: by eye: three or more rounded boxes carrying a section.

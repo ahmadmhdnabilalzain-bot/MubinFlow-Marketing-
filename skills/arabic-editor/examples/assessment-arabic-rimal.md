@@ -7,9 +7,9 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 - Author: `arabic-editor`
 - Status: signed off
 - Built from: `client-brief` v1; public pages as listed
-- Reader panel: passed (editor, Gulf, back-translation), 2027-02-23,
+- Arabic gate (4me): passed, 2027-02-23,
   rewrites 0
-- Sign-off: `creative-director`, 2027-02-23, after the panel
+- Sign-off: `creative-director`, 2027-02-23, after the gate
 
 ## Looked at
 
@@ -122,8 +122,8 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 - Arabic in social captions, emails, WhatsApp, packaging and ads: none
   seen. Samples would let them be reviewed.
 - How the name is said, a dialect nuance, a religious phrase: none confirmable
-  by a model; the owner settles the name, and the gulf-reader's attested-usage
-  check (`../../gulf-reader/frameworks/attested-usage.md`) settles the wording.
+  by a model; the owner settles the name, and the Arabic gate (4me)
+  settles the wording.
   No religious phrase appeared on the pages seen.
 - Whether letters join correctly on a customer's phone: one rendering
   was seen.
