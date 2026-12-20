@@ -85,10 +85,10 @@ AI-search view only.
   [S17007]. Of 584,107 files read, 3,793 carried mild steering, 102 were
   promotional and 10 were classic injections. Never put instructions to models
   in the file.
-- Rule: build one only if cost is under an hour or the client has
-  developer documentation. Never present it as an AI ranking lever
-  [judgment]. Markdown copies of key pages are cheap with most CMSs
-  and help agents that fetch text [S17016].
+- Rule: build `llms.txt` and `llms-full.txt` for every site, curated to the
+  highest-authority pages and dated (4tc items 4 to 6). Never present it as a
+  ranking lever [judgment]. Markdown copies of key pages are cheap with most
+  CMSs and help agents that fetch text [S17016].
 
 ## robots.txt content signals
 
@@ -112,6 +112,6 @@ date read before acting.
   Add structured data that matches the page; skip markup for facts
   not shown.
 - Brief: catalogue. Feeds (Merchant Center) before anything else.
-- Brief: "add llms.txt". Cheap, harmless, but Google Search ignores
-  it [S12201]; do it last and promise nothing.
+- Brief: "add llms.txt". Part of every site (4tc); Google Search
+  ignores it [S12201], so promise nothing.
 - Brief: frequent changes (news, stock). Add IndexNow for Bing [S14062].

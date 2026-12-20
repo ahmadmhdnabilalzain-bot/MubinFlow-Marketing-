@@ -86,7 +86,7 @@ sub-question your pages must answer in plain text.
 
 - Brief: "why are we not in Google AI Overviews". Check indexing and
   snippet eligibility first, then Search Console generative AI
-  setting, then content [S12201]. Why not llms.txt: Google ignores it.
+  setting, then content [S12201]. llms.txt does not decide Google's answer.
 - Brief: "why does ChatGPT not name us". Check `OAI-SearchBot` access
   and CDN rules first; ChatGPT search uses partner search [S17047]. Why
   not content rewrite: a blocked bot cannot read a better page.

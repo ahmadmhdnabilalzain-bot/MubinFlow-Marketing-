@@ -6,9 +6,20 @@ Verified: 2026-12-16. No client is named here. The flow is defined in
 
 ## The rule that comes first
 
-- Website Arabic is Modern Standard Arabic, no dialect (LEDGER 4ke).
-  The arabic-editor checks it. The gulf-reader reads `website-copy`
-  for the cultural read only, never for dialect or grammar.
+- Website Arabic is formal Modern Standard Arabic (LEDGER 4ke, 4rh); a
+  dialect only when the client asks for it. The arabic-editor checks
+  it and it passes the Arabic gate (4me). The gulf-reader reads
+  `website-copy` for the cultural read only, never for grammar.
+- English and Arabic are always included; a third language is an extra
+  language inside the order (4rs, 4rk). New pages are inside the order.
+- Another service (logo, social, search) is answered with a link to
+  that service's own chat, never handled here (4rk). We sell no
+  templates, theme packs or ready-made sector sites (4tj), make no game
+  assets, courses, labs page or newsletter (4tk), and build no Figma or
+  ChatGPT plug-in (4ti).
+- No person on our side waits or releases: the senior agent for the
+  matter approves (4qp, 4rd). Nothing goes to the owner.
+- Pricing is parked (4qq): no step here quotes or hints at a price.
 - The gulf-reader reviews a website only when it holds Arabic copy.
 - UAE only: no other country's law, calendar, regulator or market.
 - No claim of compliance, certification or regulator acceptance.
@@ -17,64 +28,74 @@ Verified: 2026-12-16. No client is named here. The flow is defined in
 
 Each step needs the one before it signed off. Nothing starts early.
 
+0. **Intake and payment.** The first question is "Do you have a
+   website?" (4lz): no site is a new site, a site is an upgrade (4ls).
+   The sector is an open question kept in the client's words; no list
+   of sectors is shown and a sector outside ours is added, never
+   refused (4ph, 4pi). The stages: business and goal; brand taste (two
+   or three liked sites become the order's benchmarks, or three style
+   directions when none are named); scope and tools; launch logistics;
+   local details. Missing assets are flagged and filled with
+   placeholder copy and Nano Banana 3 pictures; the deliverable list is
+   confirmed by the client's word "Confirmed" before building (4pj). An
+   upgrade records a change list against the current site, each page,
+   product and service marked keep, change, remove or add (4py).
+   Everything the client says is registered in the order (4py). The
+   client pays in full once intake is complete and before any concept
+   is made (4re, 4qs); the concepts then come within minutes (4rp).
 1. **Business read and brief.** `assessment-website` and the
    `client-brief` are signed off first. The account-manager writes
    `website-brief`: goals, pages, audience, proof, limits.
    Reviewer: marketing-strategist, who checks it against the business
    read. Sign-off: operations-manager.
-2. **Concept** (LEDGER 4ku, 4kz). Nothing starts without the signed
-   `client-brief` and `assessment-website` in the job folder, ours
-   included (the study of the current site is part of intake, LEDGER
-   4lm). The `creative-direction` of a
-   website follows the chosen concept (LEDGER 4ll). The
-   creative-director writes `website-concept`: five whole landing-page
-   designs, each with its message, headline, look and feel, layout and
-   section order, type, palette, hero, suite, work shown, motion and a
-   full-page picture prompt; the page map, tone and look of the site come
-   from the chosen one. The writer reads and cites the `client-brief`,
-   the `assessment-website` and the `product-screen-inventory`. At least
-   eight concepts are written before
-   the owner sees five; the creative-director reviews each for fit and
-   the business read's reaction wanted; every point is answered, done or
-   refused with a reason; each is fixed or replaced until five are
-   approved; a rejected concept stays in the record. Distinct means a
-   different whole design (headline, message, lead belief, hero, layout
-   and palette). The idea stage checks fixed facts and the suite only;
-   the build rules (the sector file's hero judgement, a real screen, stock
-   looks) run on the chosen design and its pictures. Before the owner
-   sees the five, they are judged blind beside the owner's own five and
-   must not be beaten (`tools/concept-bench.mjs`). The writer is shown
-   the client's approved lessons and cites them; each rejected or
-   returned concept becomes a lesson candidate (LEDGER 4lb) and stays in
-   the record. Reviewer:
-   marketing-strategist. Sign-off: creative-director. The client approves
-   the idea, page map and words; the picture look is step 3's.
-   Our own site: the owner sees the five approved, each with its idea,
-   screens or world and prompt, and a one-page sheet, and gives a recorded
-   go (LEDGER 4ld); the owner's comments go back into the loop, a dropped
-   concept is replaced and feeds the lessons. A client job: the client
-   never sees or approves a concept; the creative-director's approval of
-   the five is final.
-3. **Concept pictures** (LEDGER 4kp). No picture call before five
-   concepts are approved and, on our own site, the owner's go is on them. The
-   generation-specialist, who makes them and does not sign, turns each
-   approved concept into a prompt and reviews it before a paid call. One
-   picture per approved concept, made directly by the picture model: the
-   whole landing page designed that way (a long page, not a hero scene).
-   Blender only where a real object must keep its exact shape. The
-   creative-director ranks the pictures against the owner's or the
-   client's references, each `premium` or `not premium` (a `not premium`
-   picture returns), and approves one. Artifact:
-   `website-concept-pictures`. Reviewers: quality-reviewer (spelling,
-   artefacts), marketing-strategist (fit to the business read).
-   Sign-off: creative-director. On a client job the client then sees the
-   five pictures and selects: the pick, the order and comments are
-   recorded, and a picture turned down feeds the lessons. The owner and
-   the client do not approve the pictures themselves. A picture shown to a
-   client is a watermarked preview
-   (LEDGER 4kv); the clean original is released only when the order is
-   paid and the picture approved. A rejected look is retired, not
-   polished: words, logic and legal text carry over.
+2. **Concept** (LEDGER 4ku, 4kz, 4rf). Nothing starts without the
+   signed `client-brief` and `assessment-website` in the job folder,
+   ours included (LEDGER 4lm), and without payment (step 0). The
+   `creative-direction` of a website follows the chosen concept (4ll).
+   The creative-director writes `website-concept`: five whole
+   landing-page designs, each with its message, headline, look and
+   feel, layout and section order, type, palette, hero, suite, work
+   shown, motion and a full-page picture prompt. The five differ in
+   idea, story, structure and visual world, not in layout, font or
+   colour alone; a set that does not is remade (4rf). The writer reads
+   and cites the `client-brief`, the `assessment-website` and the
+   `product-screen-inventory`, and is shown the client's approved
+   lessons. At least eight concepts are written before five go forward;
+   the creative-director reviews each for fit and the business read's
+   reaction wanted; every point is answered, done or refused with a
+   reason; each is fixed or replaced until five are approved; a
+   rejected concept stays in the record and becomes a lesson candidate
+   (4lb). The idea stage checks fixed facts and the suite only; the
+   build rules run on the chosen design and its pictures. Before the
+   five are shown they are judged blind beside the owner's own five and
+   must not be beaten (`tools/concept-bench.mjs`), and beside the floor
+   references (4mw). Reviewer: marketing-strategist. Sign-off:
+   creative-director. No third set (4rq): if the client likes none, one
+   more set of five is made and is not a revision round; after it the
+   chat agent asks for feedback and adjusts one concept. On our own
+   site the five are shown to the owner with a recorded go (4ld).
+3. **Concept pictures** (LEDGER 4kp, 4qf, 4qj). No picture call before
+   five concepts are approved. The generation-specialist, who makes
+   them and does not sign, turns each approved concept into one prompt
+   that exactly represents it and reviews it before a paid call; Nano
+   Banana 3 makes one picture per concept, through fal (4qi): the
+   first screen of the landing page as a 16:9 desktop shot, with one
+   rendered 3D centrepiece and a few floating glass data cards, the
+   real wordmark and the concept's palette and type. No Arabic text
+   goes in a picture or its prompt (4qg); the concept's Arabic headline
+   sits beside the picture as text. Blender only where a real object
+   must keep its exact shape. The creative-director ranks the pictures
+   against the references, each `premium` or `not premium` (a `not
+   premium` picture returns). Artifact `website-concept-pictures`.
+   Reviewers: quality-reviewer (spelling, artefacts), marketing-
+   strategist (fit to the business read). Sign-off: creative-director.
+   The client sees the five pictures and picks one: the pick and
+   comments are recorded and a picture turned down feeds the lessons.
+   The client may change the pick to another of the same set for 5
+   minutes; then it is locked and no work starts on it before then
+   (4rn, 4rk). A picture is never watermarked; payment came first
+   (4re). A rejected look is retired, not polished: words, logic and
+   legal text carry over.
 4. **Copy and the picture set**, both from what is signed.
    - `website-copy`: the copywriter writes every page in English and
      Modern Standard Arabic, from the signed concept. Reviewers:
@@ -104,10 +125,28 @@ Each step needs the one before it signed off. Nothing starts early.
 8. **QA.** `qa-report` (tracking, links, speed, access) on the build.
    Reviewers: seo-specialist, cro-specialist. Sign-off:
    operations-manager.
-9. **Launch.** The project-manager prepares `website-launch`. The
-   operations-manager signs off, then the client approves. Only a
-   person releases the site live. Spend and what the public sees at
-   launch still go to the owner.
+9. **Delivery.** The project-manager prepares `website-launch`. The
+   operations-manager signs off. We never host and never sell or
+   register a domain (4qt, 4rz): the client gets the finished site as
+   a zip with plain English and Arabic instructions and a set-up guide
+   for every common registrar and host, written for the least
+   technical reader (4rx, 4nf); the order is delivered and closed on
+   our side, and when the client has a host we help them link up by
+   guidance and answers in the chat. We never take, store or use a
+   client password and never edit DNS. The built page is captured and
+   judged against the chosen preview; a page that departs from it is
+   refused (4qh). The live check runs by itself (4qz).
+10. **Rounds and silence.** Two revision rounds, told up front and
+   counted (4qr); a third request is not a round. Correcting the
+   client's own facts (phone, address, staff, prices, hours) is free
+   and never a round (4rl). Reminders go every 24 hours to the sign-up
+   email, before and after payment; thirty days of silence after
+   payment closes the order with no refund, and a new order is needed
+   (4rg, 4no). Silence never approves a website: seven days after the
+   last round with no approval, the client is emailed and asked what
+   exactly is wrong (4rm). The site's support page holds an FAQ and a
+   complaint form, handled by the senior agent for the matter (4rm).
+   We write all site text and rework any existing text (4rr).
 
 ## The order file (LEDGER 4kh)
 
@@ -138,15 +177,15 @@ Every step runs the review loop of `docs/standards/hand-offs.md`,
 3. The reviewer **closes** the point or **holds** it.
 4. The step closes only when every reviewer has closed every blocking
    point. A note never blocks.
-5. Each trip back to the maker is a **return**. After two returns the
-   signer decides; a further return goes to the signer's lead, then to
-   the owner. A new blocking point after the first return must rest
-   on a fault of fact or rule, or on what the revision brought in.
+5. Each trip back to the maker is a **return**. After two returns the signer
+   decides; a further return goes to the signer's lead, then to the next senior
+   seat on the org chart (4rd). A new blocking point after the first return must
+   rest on a fault of fact or rule, or on what the revision brought in.
 
 Example, `website-copy`, round 1 then round 2:
 
-- arabic-editor raises P1, blocking, rule "Modern Standard Arabic, no
-  dialect", section Home: the headline uses a Gulf dialect word.
+- arabic-editor raises P1, blocking, rule "formal Modern Standard Arabic
+  (4rh)", section Home: the headline uses a spoken-form word.
 - gulf-reader raises P2, note, section About: the greeting reads cold.
 - copywriter answers P1: "Rewritten in Modern Standard Arabic." Return
   1. Answers P2: "Kept: the brief asks for a formal tone."
@@ -184,7 +223,7 @@ in USD, and the number of findings a reviewer raised (0 for a maker).
 
 ## Common mistakes
 
-- Writing Arabic in a Gulf dialect on a page.
+- Writing Arabic in a dialect on a page when the client did not ask.
 - Asking the gulf-reader to fix grammar, or the arabic-editor to rule
   on culture.
 - Making a final visual before its prompt is reviewed.
@@ -195,10 +234,14 @@ in USD, and the number of findings a reviewer raised (0 for a maker).
   line) into a picture: it is live text in code.
 - Redrawing an approved picture from zero instead of editing it: the
   layers drift off the base.
-- Showing the owner or the client, for approval, what the creative
-  director approves (the concepts, the pictures, the set, the motion).
-- Sending a client the clean original of a picture before the order is
-  paid and the picture approved: only the watermarked preview goes.
+- Showing the client, for approval, anything but the five concept
+  pictures; the set, the motion and the build are the creative
+  director's to approve.
+- Making a concept before the order is paid (4re), or a third set of
+  concepts (4rq).
+- Counting a correction of the client's phone, address or hours as a
+  revision round (4rl), or letting silence approve a website (4rm).
+- Quoting or hinting at a price, or adding a VAT line (4qq, 4ru).
 - Polishing a rejected look instead of retiring it and carrying over
   the words, logic and legal text.
 - Deciding the motion before the pictures are approved.
