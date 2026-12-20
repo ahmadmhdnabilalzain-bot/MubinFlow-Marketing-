@@ -34,6 +34,9 @@ export const NOT_ON_AN_ORDER = [
       + 'amendments, never the order context, by design' },
   { file: 'tools/lib/floor-run.mjs',
     why: 'shared helpers of the floor tools; they ask nothing themselves' },
+  { file: 'tools/lib/concept-distinct-paid.mjs',
+    why: 'the blind pairwise judge sees two concepts\' fields and no '
+      + 'order context, by design (4rf)' },
   { file: 'tools/lib/reference-consumers.mjs',
     why: 'a list of paid calls the references check scans for' },
   { file: 'tools/lib/bar-fresh.mjs',

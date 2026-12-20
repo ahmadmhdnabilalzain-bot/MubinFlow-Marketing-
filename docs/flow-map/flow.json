@@ -729,9 +729,12 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1101,9 +1104,12 @@
           "fn": "chainProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/approvals.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/approvals-scenario.mjs",
+            "tools/check-org.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1171,6 +1177,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/brand-source.mjs",
+            "tools/lib/concept-distinct-paid.mjs",
             "tools/lib/concept-gates.mjs",
             "tools/lib/concept-show.mjs",
             "tools/lib/make-concept-run.mjs",
@@ -1179,6 +1186,7 @@
             "tools/lib/step-loop.mjs"
           ],
           "runners": [
+            "tools/concept-distinct.mjs",
             "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
