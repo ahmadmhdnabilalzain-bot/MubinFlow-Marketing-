@@ -32,13 +32,24 @@ vi.mock("../src/server/seat", () => ({
 vi.mock("../src/app/start/social/actions", () => ({
   sendSocialForm: async () => undefined }));
 
-import { fileSocialForm, filedForm }
+import { fileSocialForm, filedForm, ordersOf, startStudy }
   from "../src/server/data/social-form-write";
 import Page from "../src/app/start/social/page";
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
-beforeAll(async () => { w = await jobWorld(); }, 120_000);
+/** The client's content order: picked by its service id, apart from
+ * the website order the world opens. */
+let social = "";
+beforeAll(async () => {
+  w = await jobWorld();
+  const start = new Date(Date.now() + 90 * 86_400_000).toISOString()
+    .slice(0, 10);
+  const c = await w.w.flow.choose(CLIENT, "lean", { start, days: 30 },
+    "organic-social");
+  if (!c.ok) throw new Error(c.message);
+  social = c.order.id;
+}, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 beforeEach(() => { hoisted.lang.value = "en";
   hoisted.seat.value = w?.owner ?? null; });
@@ -111,22 +122,42 @@ describe("the record is written once per order", () => {
 describe("the data path, for the seat's own order", () => {
   it("files in the service's records, once, for an order of the client",
     async () => {
-      const a = await fileSocialForm(w.owner, w.orderId, ok);
+      const a = await fileSocialForm(w.owner, social, ok);
       expect(a.ok).toBe(true);
       const read = await readSocialForm(fileRecords(path.join(FOLDER,
-        "service")), CLIENT, w.orderId);
+        "service")), CLIENT, social);
       expect(read).toMatchObject({ goal: "orders", package: 1 });
-      const b = await fileSocialForm(w.member, w.orderId, ok);
+      const b = await fileSocialForm(w.member, social, ok);
       expect(b).toMatchObject({ ok: false, code: "already-filed" });
-      const f = await filedForm(w.owner, w.orderId);
+      const f = await filedForm(w.owner, social);
       expect(f.ok && f.value?.platforms.length).toBe(2);
     });
+  it("offers the content order by its service id, not the website "
+    + "order, and queues the study once the form is filed", async () => {
+    expect(await ordersOf(w.owner)).toEqual([social]);
+    expect(await ordersOf(w.owner)).not.toContain(w.orderId);
+    expect(await fileSocialForm(w.owner, w.orderId, ok))
+      .toMatchObject({ ok: false, code: "not-found" });
+  });
+  it("queues the study under the order's own key, once", async () => {
+    const put: { client: string; kind: string; key: string;
+      payload: unknown }[] = [];
+    const prod = { queue: { enqueue: async (x: typeof put[number]) => {
+      put.push(x); } } };
+    await startStudy({ prod }, CLIENT, social);
+    expect(put).toEqual([{ client: CLIENT, kind: "profile-study",
+      key: `study:${social}`, payload: { order: social } }]);
+    // a host with no queue, or a queue that refuses, never undoes the form
+    await startStudy({}, CLIENT, social);
+    await startStudy({ prod: { queue: { enqueue: async () => {
+      throw new Error("down"); } } } }, CLIENT, social);
+  });
   it("refuses an order that is not the client's", async () => {
     const r = await fileSocialForm(w.owner, "someone-elses-order", ok);
     expect(r).toMatchObject({ ok: false, code: "not-found" });
   });
   it("names the platform of a missing handle", async () => {
-    const r = await fileSocialForm(w.owner, w.orderId, { ...ok,
+    const r = await fileSocialForm(w.owner, social, { ...ok,
       platforms: [{ platform: "tiktok", handle: "" }] });
     expect(r).toMatchObject({ ok: false, code: "missing-handle",
       field: "tiktok" });

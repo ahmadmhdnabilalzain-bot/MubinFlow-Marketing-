@@ -3,6 +3,7 @@ export * from "./list";
 export * from "./piece";
 export * from "./findings";
 export * from "./report";
+export * from "./profile-report";
 export * from "./study";
 export * from "./adapters";
 export * from "./dossier-types";

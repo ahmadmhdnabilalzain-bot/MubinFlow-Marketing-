@@ -4,6 +4,7 @@
 // by file address as Node loads it, never bundled; this file holds the
 // seat checks and the order check. The record holds no price (4ro).
 import { loadServer } from "../load";
+import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { moneyOf } from "./mine-money";
 import { no, seatFor, yes, type Result } from "./common";
@@ -15,18 +16,22 @@ export type FormInput = import(
 export type Filed = import(
   "../../../../../packages/host-prod/src/social-form").SocialForm;
 
+/** The service id of the content package at sign-up. */
+export const SOCIAL_SERVICE = "organic-social";
 const OWN = ["client-owner", "client-member"] as const;
 const form = () => loadServer<Form>(
   "../../../../packages/host-prod/src/social-form.ts");
 
-/** The seat's own client and one of its own orders, or why not. */
+/** The seat's own client and one of its own content orders, or why
+ * not. */
 async function mine(seat: Seat, order: string) {
   const client = seat.client;
   if (!client) return no("not-found", "this is for a client's own order");
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
   const m = await moneyOf(seat, client);
-  if (!m.ok || !m.value.orders.some((o) => o.id === order)) {
+  if (!m.ok || !m.value.orders.some((o) => o.id === order
+    && o.service === SOCIAL_SERVICE)) {
     return no("not-found", "that order is not yours");
   }
   return yes({ client, kit: s.value });
@@ -43,11 +48,13 @@ Promise<Result<Filed | undefined>> {
     : undefined);
 }
 
-/** The client's own orders, newest first, for the page to offer. */
+/** The client's own content orders, newest first, for the page to
+ * offer: picked by the order's service id, never by its position. */
 export async function ordersOf(seat: Seat): Promise<string[]> {
   if (!seat.client) return [];
   const m = await moneyOf(seat, seat.client);
-  return m.ok ? m.value.orders.map((o) => o.id) : [];
+  return m.ok ? m.value.orders.filter((o) => o.service === SOCIAL_SERVICE)
+    .map((o) => o.id) : [];
 }
 
 /** Files the form of one of the seat's own orders, once. Refusals
@@ -60,6 +67,48 @@ export async function fileSocialForm(seat: Seat, order: string,
   const r = f.socialFormRecords(o.value.kit.prod);
   if (!r) return no("not-connected", "the form cannot be kept yet");
   const w = await f.writeSocialForm(r, o.value.client, order, input);
-  return w.ok ? yes(w.form) : { ...no(w.code, w.message),
+  if (!w.ok) return { ...no(w.code, w.message),
     ...(w.field ? { field: w.field } : {}) };
+  await startStudy(o.value.kit, o.value.client, order);
+  return yes(w.form);
+}
+
+/** The order's study step, queued once after the form is filed (the
+ * unit's key is the order's). A host with no queue keeps the form and
+ * the study waits; a refusal of the queue never undoes the filing. */
+export async function startStudy(k: { prod?: { queue: { enqueue(w: {
+  client: string; kind: string; key: string; payload: unknown }):
+  Promise<unknown> } } }, client: string, order: string) {
+  if (!k.prod) return;
+  try {
+    await k.prod.queue.enqueue({ client, kind: "profile-study",
+      key: `study:${order}`, payload: { order } });
+  } catch { /* the form stays filed; the study can be queued again */ }
+}
+
+/** The chat's port over the form records, for the briefing of a
+ * content order (the same records the form is filed in); none where
+ * the host keeps no records. */
+export async function chatSocialPort(prod: HostKit["prod"]) {
+  const f = await form();
+  const r = f.socialFormRecords(prod);
+  return r ? f.socialChatPort(r) : undefined;
+}
+
+type Study = typeof import(
+  "../../../../../packages/host-prod/src/study-record");
+export type StudyView = import(
+  "../../../../../packages/host-prod/src/study-record").StudyRecord;
+
+/** The profile study of one of the seat's own orders: undefined while
+ * the step has not kept one. */
+export async function studyOf(seat: Seat, order: string):
+Promise<Result<StudyView | undefined>> {
+  const o = await mine(seat, order);
+  if (!o.ok) return o;
+  const f = await form();
+  const r = f.socialFormRecords(o.value.kit.prod);
+  const s = await loadServer<Study>(
+    "../../../../packages/host-prod/src/study-record.ts");
+  return yes(r ? await s.readStudy(r, o.value.client, order) : undefined);
 }

@@ -24,9 +24,12 @@ export function pgKeyValue(db: SqlRunner, area: string,
   };
 }
 
-/** The worker service's records, in the database. */
+/** The worker service's records, in the database. `putIfAbsent` is the
+ * compare-and-set of a once-only record: one insert wins, the rest
+ * are told no, whatever process they run in. */
 export function pgRecords(db: SqlRunner, now: () => string):
-ServiceRecords {
+ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
+  Promise<boolean> } {
   const kv = (c: string) => pgKeyValue(db, `svc/${c}`, now);
   return {
     get: async <T>(c: string, k: string) => {
@@ -34,6 +37,10 @@ ServiceRecords {
       return v === undefined ? undefined : JSON.parse(v) as T;
     },
     put: async (c, k, v) => kv(c).put(k, JSON.stringify(v)),
+    putIfAbsent: async (c, k, v) => (await db.query("insert into "
+      + "host_kv values ($1, $2, $3, $4) on conflict (area, key) do "
+      + "nothing returning key", [`svc/${c}`, k, JSON.stringify(v),
+      now()])).rows.length > 0,
     list: async <T>(c: string) => {
       const keys = await kv(c).keys("");
       return Promise.all(keys.map(async (key) => ({ key,

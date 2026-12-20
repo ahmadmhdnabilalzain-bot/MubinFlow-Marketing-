@@ -91,6 +91,12 @@ export default async function Orders() {
             data-testid="card-invoice" className={"app-focus app-t-label "
               + "flex min-h-11 items-center underline "
               + "underline-offset-4"}>{t("cardInvoice")}</a> : null}
+          {o.service === "organic-social" ? <Button asChild
+            variant="secondary" data-testid="study-link"
+            className="w-full sm:w-auto sm:self-start">
+            <Link href={`/client/study?order=${encodeURIComponent(o.id)}`}>
+              {locale === "ar" ? "دراسة صفحتك" : "Your page study"}
+            </Link></Button> : null}
           {o.job ? <Button asChild variant="secondary"
             className="mt-auto w-full sm:w-auto sm:self-start">
             <Link href={`/client/job/${o.job}`}>{a("openJob")}

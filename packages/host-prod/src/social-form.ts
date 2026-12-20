@@ -114,17 +114,65 @@ export function checkSocialForm(i: SocialFormInput): FormCheck {
     package: i.package, answers: {} } };
 }
 
-/** Files the form of an order, once: a second filing is refused and
- * the first stays. The briefing chat adds its answers later. */
-export async function writeSocialForm(r: ServiceRecords, client: string,
+/** Records that can file a key only when it is absent, in one step
+ * (the database's). */
+export type OnceRecords = ServiceRecords & { putIfAbsent?(
+  collection: string, key: string, value: unknown): Promise<boolean> };
+
+const gates = new Map<string, Promise<boolean>>();
+
+/** The compare-and-set of the form: true for the one filing that
+ * wins. Records without one (files, memory) are guarded inside this
+ * process, one filing at a time per key. */
+async function fileOnce(r: OnceRecords, key: string, form: SocialForm):
+Promise<boolean> {
+  if (r.putIfAbsent) return r.putIfAbsent(FORM_COLLECTION, key, form);
+  const run = (gates.get(key) ?? Promise.resolve(false)).catch(() => false)
+    .then(async () => {
+      if (await r.get(FORM_COLLECTION, key)) return false;
+      await r.put(FORM_COLLECTION, key, form);
+      return true;
+    });
+  gates.set(key, run);
+  return run;
+}
+
+/** Files the form of an order, once: of two filings at the same time
+ * one wins and the other is refused as already filed, and the first
+ * stays. The briefing chat adds its answers later. */
+export async function writeSocialForm(r: OnceRecords, client: string,
   order: string, i: SocialFormInput): Promise<FormCheck> {
   const c = checkSocialForm(i);
   if (!c.ok) return c;
-  if (await readSocialForm(r, client, order)) {
-    return bad("already-filed", "this order's form is already filed");
-  }
-  await r.put(FORM_COLLECTION, `${client}/${order}`, c.form);
-  return c;
+  const won = await fileOnce(r, `${client}/${order}`, c.form);
+  return won ? c : bad("already-filed", "this order's form is already "
+    + "filed");
+}
+
+/** The answers of the briefing chat, as the chat's port reads and
+ * writes them on the form record (the shape of the chat's own
+ * `MarketingSocialPort`). */
+export type SocialChatPort = {
+  read(client: string, order: string):
+    Promise<SocialForm["answers"] | undefined>;
+  write(client: string, order: string, a: SocialForm["answers"]):
+    Promise<{ ok: true } | { ok: false; message: string }>;
+};
+
+/** The chat's port over the form record: it reads the answers and puts
+ * its own back; it never files a form, and it never touches the
+ * platforms, the goal or the package. */
+export function socialChatPort(r: ServiceRecords): SocialChatPort {
+  return {
+    read: async (c, o) => (await readSocialForm(r, c, o))?.answers,
+    write: async (c, o, answers) => {
+      const f = await readSocialForm(r, c, o);
+      if (!f) return { ok: false, message: "the order's form is not "
+        + "filed yet" };
+      await r.put(FORM_COLLECTION, `${c}/${o}`, { ...f, answers });
+      return { ok: true };
+    },
+  };
 }
 
 /** The records the form is filed in, as the host reads them: the
@@ -133,7 +181,7 @@ export async function writeSocialForm(r: ServiceRecords, client: string,
 export function socialFormRecords(
   h: Pick<ProdHost, "db" | "time"> | undefined,
   env: Record<string, string | undefined> = process.env):
-  ServiceRecords | undefined {
+  OnceRecords | undefined {
   if (h) return pgRecords(h.db, h.time.iso);
   const f = env["MARKETING_SERVICE_FOLDER"] ?? env["MARKETING_RUN_FOLDER"];
   return f ? fileRecords(path.join(f, "service")) : undefined;
