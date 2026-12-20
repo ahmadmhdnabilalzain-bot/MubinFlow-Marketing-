@@ -1,0 +1,53 @@
+// What the client of the ads management service is told, in English and
+// in Arabic. Plain sentences: no ids, no rule numbers, no jargon (the
+// outbox refuses them). The money is always the client's own, paid to
+// the platforms; our fee is never named here (prices are held).
+export type Words = { en: string; ar: string };
+
+export const paidAndStarting = (): Words => ({
+  en: "Your payment is received. We are setting up your ads service now "
+    + "and will ask you to link your own ad accounts.",
+  ar: "وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم "
+    + "الإعلانية الخاصة." });
+
+export const linkAccounts = (links: string[]): Words => ({
+  en: "To start, link your own ad accounts with one tap each: "
+    + `${links.join(", ")}. We never ask for a password.`,
+  ar: "للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: "
+    + `${links.join("، ")}. لا نطلب كلمة مرور أبداً.` });
+
+export const payFirst = (): Words => ({
+  en: "Your ads service starts once the payment is made. Nothing is "
+    + "started or spent before then.",
+  ar: "تبدأ خدمة الإعلانات بعد إتمام الدفع. لن يبدأ شيء ولن يُصرف شيء "
+    + "قبل ذلك." });
+
+export const silenceReminder = (by: string): Words => ({
+  en: "Your ads wait for you. If we hear nothing by "
+    + `${by} the wording goes ahead as shown. The money is never `
+    + "approved this way: you approve it yourself.",
+  ar: `إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل ${by} نعتمد الصياغة `
+    + "كما عُرضت. أما المبلغ فلا يُعتمد بهذه الطريقة أبداً: أنتم من "
+    + "توافقون عليه." });
+
+export const moneyAsk = (total: number, daily: number): Words => ({
+  en: "Your campaigns are built and paused. To start them, sign in and "
+    + `approve AED ${total} in all, up to AED ${daily} a day at most `
+    + "per platform. It is your own budget, paid to the platforms. "
+    + "Nothing is spent until you approve.",
+  ar: "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على "
+    + `${total} درهماً إجمالاً، وبحد أقصى ${daily} درهماً يومياً لكل `
+    + "منصة. هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن يُصرف شيء قبل "
+    + "موافقتكم." });
+
+export const launched = (total: number): Words => ({
+  en: `Your campaigns have started within the AED ${total} you approved. `
+    + "They pause by themselves at that amount.",
+  ar: `بدأت حملاتكم ضمن ${total} درهماً التي وافقتم عليها. تتوقف `
+    + "تلقائياً عند هذا المبلغ." });
+
+export const held = (): Words => ({
+  en: "We could not finish a step of your ads set-up and are fixing it. "
+    + "Nothing is spent beyond what you approved.",
+  ar: "لم نتمكن من إتمام خطوة في إعداد إعلاناتكم ونعمل على إصلاحها. "
+    + "لن يُصرف شيء يتجاوز ما وافقتم عليه." });

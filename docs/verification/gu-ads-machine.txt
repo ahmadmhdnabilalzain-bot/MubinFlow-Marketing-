@@ -1,0 +1,138 @@
+LEDGER 4kg live run, gu-ads-machine: a paid ads order through the worker-service kit
+Run: npx tsx proof.ts (packages/worker-service; recorded ad doors, no network, no real account)
+Order o1 for client demo-bakery, form: meta + tiktok, monthly ad budget AED 3001 (client's own, paid to platforms)
+
+=== Case A: client approves creatives (sign-in) and the money (sign-in) ===
+day  0 h00 unpaid order (form saved only)     -> no job | calls: -
+        paid at 2026-12-01T10:00:00.000Z; record opened
+day  0 h01 paid: link, plan, preview mailed   -> creatives/waiting-client | calls: -
+        message: Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts.
+day  0 h07 tick                               -> creatives/waiting-client | calls: -
+day  1 h01 tick                               -> creatives/waiting-client | calls: -
+        message: Your ads wait for you. If we hear nothing by 2026-12-03 14:00 the wording goes ahead as shown. The money is never approved this way: you approve it yourself.
+day  1 h07 client approves creatives          -> money/waiting-client | calls: build:meta build:tiktok
+        message: Your campaigns are built and paused. To start them, sign in and approve AED 3000 in all, up to AED 50 a day at most per platform. It is your own budget, paid to the platforms. Nothing is spent until you approve.
+day  1 h13 tick                               -> money/waiting-client | calls: -
+day  2 h07 client signs in, approves money    -> running/done | calls: start:meta start:tiktok
+        message: Your campaigns have started within the AED 3000 you approved. They pause by themselves at that amount.
+day  2 h13 tick                               -> running/done | calls: -
+month end: step=running plan total AED 3000 of budget 3001
+built (all paused): {"meta":{"platform":"meta","campaignId":"meta-c1","status":"paused","dailyAed":50,"totalAed":1500},"tiktok":{"platform":"tiktok","campaignId":"tiktok-c1","status":"paused","dailyAed":50,"totalAed":1500}}
+started platforms: {"meta":{"at":"2026-12-03T16:00:00.000Z"},"tiktok":{"at":"2026-12-03T16:00:00.000Z"}}; money approval: {"plan":"o1-plan1","totalAed":3000,"by":"Sara","at":"2026-12-03T16:00:00.000Z","how":"client-signed-in"}
+start calls over the month: 2
+
+=== Case B: client stays silent for the whole month (wording by silence, never money) ===
+day  0 h00 unpaid order (form saved only)     -> no job | calls: -
+        paid at 2026-12-01T10:00:00.000Z; record opened
+day  0 h01 paid: link, plan, preview mailed   -> creatives/waiting-client | calls: -
+        message: Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts.
+day  0 h07 tick                               -> creatives/waiting-client | calls: -
+day  1 h01 tick                               -> creatives/waiting-client | calls: -
+        message: Your ads wait for you. If we hear nothing by 2026-12-03 14:00 the wording goes ahead as shown. The money is never approved this way: you approve it yourself.
+day  1 h07 tick                               -> creatives/waiting-client | calls: -
+day  2 h07 tick                               -> money/waiting-client | calls: build:meta build:tiktok
+        message: Your campaigns are built and paused. To start them, sign in and approve AED 3000 in all, up to AED 50 a day at most per platform. It is your own budget, paid to the platforms. Nothing is spent until you approve.
+day  2 h13 tick                               -> money/waiting-client | calls: -
+month end: step=money plan total AED 3000 of budget 3001
+built (all paused): {"meta":{"platform":"meta","campaignId":"meta-c1","status":"paused","dailyAed":50,"totalAed":1500},"tiktok":{"platform":"tiktok","campaignId":"tiktok-c1","status":"paused","dailyAed":50,"totalAed":1500}}
+started platforms: {}; money approval: null
+start calls over the month: 0
+
+=== Case C: planted - a writer that starts on build ===
+day  0 h00 unpaid order (form saved only)     -> no job | calls: -
+        paid at 2026-12-01T10:00:00.000Z; record opened
+day  0 h01 paid: link, plan, preview mailed   -> creatives/waiting-client | calls: -
+        message: Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts.
+day  0 h07 tick                               -> creatives/waiting-client | calls: -
+day  1 h01 tick                               -> creatives/waiting-client | calls: -
+        message: Your ads wait for you. If we hear nothing by 2026-12-03 14:00 the wording goes ahead as shown. The money is never approved this way: you approve it yourself.
+day  1 h07 client approves creatives          -> build/retrying | calls: build:meta
+day  1 h19 tick                               -> build/gave-up | calls: build:meta
+        message: We could not finish a step of your ads set-up and are fixing it. Nothing is spent beyond what you approved.
+day  2 h01 tick                               -> build/gave-up | calls: build:meta
+month end: step=build plan total AED 3000 of budget 3001
+built (all paused): {}
+started platforms: {}; money approval: null
+start calls over the month: 0
+
+=== Case D: planted - a plan above the account limit (AED 1000) ===
+day  0 h00 unpaid order (form saved only)     -> no job | calls: -
+        paid at 2026-12-01T10:00:00.000Z; record opened
+day  0 h01 paid: link, plan, preview mailed   -> creatives/waiting-client | calls: -
+        message: Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts.
+day  0 h07 tick                               -> creatives/waiting-client | calls: -
+day  1 h01 tick                               -> creatives/waiting-client | calls: -
+        message: Your ads wait for you. If we hear nothing by 2026-12-03 14:00 the wording goes ahead as shown. The money is never approved this way: you approve it yourself.
+day  1 h07 client approves creatives          -> build/held | calls: build:meta build:tiktok
+month end: step=build plan total AED 3000 of budget 3001
+built (all paused): {}
+started platforms: {}; money approval: null
+start calls over the month: 0
+
+=== Case E: tiktok has no campaign writer yet ===
+day  0 h00 unpaid order (form saved only)     -> no job | calls: -
+        paid at 2026-12-01T10:00:00.000Z; record opened
+day  0 h01 paid: link, plan, preview mailed   -> creatives/waiting-client | calls: -
+        message: Your payment is received. We are setting up your ads service now and will ask you to link your own ad accounts.
+day  0 h07 tick                               -> creatives/waiting-client | calls: -
+day  1 h01 tick                               -> creatives/waiting-client | calls: -
+        message: Your ads wait for you. If we hear nothing by 2026-12-03 14:00 the wording goes ahead as shown. The money is never approved this way: you approve it yourself.
+day  1 h07 client approves creatives          -> build/held | calls: build:meta
+day  1 h13 tick                               -> build/held | calls: -
+month end: step=build plan total AED 3000 of budget 3001
+built (all paused): {"meta":{"platform":"meta","campaignId":"meta-c1","status":"paused","dailyAed":50,"totalAed":1500}}
+started platforms: {}; money approval: null
+start calls over the month: 0
+
+=== DRIVER (run from packages/worker-service: npx tsx proof.mts) ===
+import { rig, at, own, START, ORDER, C } from "/home/user/MubinFlow-Marketing-/packages/worker-service/tests/ads-kit";
+const line = (s: string) => console.log(s);
+async function month(name: string, approves: boolean, o: Parameters<typeof rig>[0] = {}) {
+  line(`\n=== ${name} ===`);
+  const r = rig(o);
+  let last = "", seenCalls = 0;
+  const seen = new Set<string>();
+  const report = async (h: number, what: string) => {
+    const ran = await r.tick(at(h));
+    const calls = r.log.slice(seenCalls).filter((l) => l !== "linked");
+    seenCalls = r.log.length;
+    const msgs = (await r.msgs()).map((m) => m.en);
+    const fresh = msgs.filter((m) => !seen.has(m));
+    fresh.forEach((m) => seen.add(m));
+    const sig = JSON.stringify([ran.map((x) => `${x.slot}/${x.state}`), calls.map((c) => c.split(":")[0]), fresh.length]);
+    if (sig === last) return;
+    last = sig;
+    line(`day ${String(Math.floor(h / 24)).padStart(2)} h${String(h % 24).padStart(2, "0")} `
+      + `${what.padEnd(34)} -> ${ran.map((x) => `${x.slot}/${x.state}`).join(",") || "no job"}`
+      + ` | calls: ${calls.join(" ") || "-"}`);
+    fresh.forEach((m) => line(`        message: ${m}`));
+  };
+  r.st.linked = [own("meta"), own("tiktok")];
+  await report(0, "unpaid order (form saved only)");
+  await r.pay(at(1));
+  line(`        paid at ${at(1)}; record opened`);
+  for (let h = 1; h <= 31 * 24; h += 6) {
+    let what = "tick";
+    if (h === 1) what = "paid: link, plan, preview mailed";
+    if (approves && h === 31) { r.act({ kind: "approve-creative", creative: "cr-meta", at: at(h) });
+      r.act({ kind: "approve-creative", creative: "cr-tiktok", at: at(h) }); what = "client approves creatives"; }
+    if (approves && h === 55) { const s = (await r.records.get<{ plan: { id: string; totalAed: number } }>("ads-order", `${C}/${ORDER}`))!;
+      r.act({ kind: "approve-money", plan: s.plan.id, totalAed: s.plan.totalAed, at: at(h) }); what = "client signs in, approves money"; }
+    const quiet = false && !["paid: link, plan, preview mailed", "client approves creatives", "client signs in, approves money"].includes(what);
+    if (quiet) { await r.tick(at(h)); continue; }
+    await report(h, what);
+  }
+  const s = (await r.records.get<{ step: string; plan: { totalAed: number; monthlyAed: number }; built: object; launched: object; money?: object }>("ads-order", `${C}/${ORDER}`))!;
+  line(`month end: step=${s.step} plan total AED ${s.plan.totalAed} of budget ${s.plan.monthlyAed}`);
+  line(`built (all paused): ${JSON.stringify(s.built)}`);
+  line(`started platforms: ${JSON.stringify(s.launched)}; money approval: ${JSON.stringify(s.money ?? null)}`);
+  line(`start calls over the month: ${r.log.filter((l) => l.startsWith("start:")).length}`);
+}
+line("LEDGER 4kg live run, gu-ads-machine: a paid ads order through the worker-service kit");
+line("Run: npx tsx proof.ts (packages/worker-service; recorded ad doors, no network, no real account)");
+line(`Order ${ORDER} for client ${C}, form: meta + tiktok, monthly ad budget AED 3001 (client's own, paid to platforms)`);
+await month("Case A: client approves creatives (sign-in) and the money (sign-in)", true);
+await month("Case B: client stays silent for the whole month (wording by silence, never money)", false);
+await month("Case C: planted - a writer that starts on build", true, { startsOnBuild: true });
+await month("Case D: planted - a plan above the account limit (AED 1000)", true, { limitAed: 1000 });
+await month("Case E: tiktok has no campaign writer yet", true, { writes: ["meta"] });

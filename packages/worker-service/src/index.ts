@@ -72,3 +72,11 @@ export { postHandler as schedulePostHandler } from "./schedule-post-handler";
 export type { SchedulePorts } from "./schedule-order";
 export { scheduleOrderJobs } from "./schedule-order";
 export { openScheduling } from "./schedule-machine";
+export {
+  adsOrderJobs, openAdsOrder,
+} from "./ads-order";
+export {
+  adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,
+  ORDERS as ADS_ORDERS, type AdsOrderRecord, type AdsState,
+} from "./ads-core";
+export type * from "./ads-ports";
