@@ -232,59 +232,15 @@
       "kind": "make",
       "model": "claude-opus-5-5, claude-sonnet-5-5, claude-sonnet-5-5",
       "round": 1,
-      "started": "2026-12-18T18:09:03.268+04:00",
-      "finished": "2026-12-18T18:11:10.693+04:00",
+      "started": "2026-12-20T08:02:03.726+04:00",
+      "finished": "2026-12-20T08:03:46.622+04:00",
       "files": [],
       "findings": 0,
       "points": [],
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "costUsd": 1.7314235,
-      "orderFileVersion": 1
-    },
-    {
-      "artifact": "website-concept",
-      "role": "creative-director",
-      "kind": "make",
-      "model": "claude-opus-5-5",
-      "round": 2,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 2,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-19T01:54:42.158+04:00",
-      "finished": "2026-12-19T02:22:37.017+04:00",
-      "costUsd": 10.823582000000002,
-      "orderFileVersion": 1,
-      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
-      "reviewFiles": [
-        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
-      ]
-    },
-    {
-      "artifact": "concept-preview",
-      "role": "generation-specialist",
-      "kind": "make",
-      "model": "claude-opus-5-5",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/concept-preview.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-20T04:49:31.372+04:00",
-      "finished": "2026-12-20T06:14:45.232+04:00",
-      "costUsd": 2.4493,
+      "costUsd": 1.3507233,
       "orderFileVersion": 1
     }
   ],
@@ -305,9 +261,11 @@
   "businessRead": {
     "file": "jobs/mubinflow-ae-site/docs/business-read.md",
     "version": 1,
+    "briefVersion": 2,
+    "amendmentsSeen": 2,
     "writtenBy": "marketing-strategist",
     "signedBy": "account-manager",
-    "costUsd": 0.245827
+    "costUsd": 0.614975
   },
   "awaiting": [],
   "remakes": [
@@ -330,6 +288,27 @@
       "artifact": "business-read",
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-33-12-873Z-business-read.md"
+    },
+    {
+      "at": "2026-12-20T03:53:30.103Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T03-53-30-103Z-business-read.md"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "council-record",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "website-concept",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-20T04:02:03.474Z",
+      "artifact": "concept-preview",
+      "why": "the council is run again after an amendment (4py)"
     }
   ],
   "amendments": [
@@ -375,6 +354,26 @@
           "status": "coming"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool. Owner, on the last five concepts: \"in terms of the text ... trash, absolute trash. ... we are a software solution company that is literally doing everything for different sectors. ... This is literally the strongest, most advanced tech company in the world ... if I open a new session that does not know anything about my repo ... it will come with better options than this.\" And: \"the vision should be always really big and ambition. every client would like to have the best thing.\"",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "tone",
+          "was": "quiet, plain",
+          "to": "A big, ambitious, international technology company: the most advanced in its field. Never the voice of a small-business tool."
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool."
+        }
+      ]
     }
   ],
   "spend": {
@@ -383,5 +382,69 @@
     "by": "MubinFlow owner",
     "said": "No cap. For anything till we finish.",
     "date": "2026-12-19"
+  },
+  "ownerGo": false,
+  "councilAmendments": 2,
+  "councilRun": {
+    "file": "lab/w-site-mubinflow/redo/council/council-run.json",
+    "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31"
+  },
+  "readBack": {
+    "status": "held",
+    "seat": "quality-reviewer",
+    "at": "2026-12-20T05:24:43.927Z",
+    "factsHash": "2f87b9e45d2cbf6e",
+    "facts": {
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "colours": [
+        "10151C",
+        "232B36",
+        "434C59",
+        "5B6471",
+        "AEB7C4",
+        "F4F6F8",
+        "F7C948"
+      ],
+      "brandKind": "existing",
+      "deliverableCount": 9,
+      "launchDate": null,
+      "live": [
+        "MubinFlow for Insurance Brokers"
+      ],
+      "coming": [
+        "MubinFlow - Event Management",
+        "MubinFlow - F&B",
+        "MubinFlow - Facilities Management",
+        "MubinFlow - Factories",
+        "MubinFlow - Legal",
+        "MubinFlow - Projects Management"
+      ]
+    },
+    "diff": [],
+    "faults": [
+      "the en summary does not state \"MubinFlow - Legal\"",
+      "the en summary does not state \"MubinFlow - F&B\"",
+      "the en summary does not state \"MubinFlow - Event Management\"",
+      "the en summary does not state \"MubinFlow - Facilities Management\"",
+      "the en summary does not state \"MubinFlow - Factories\""
+    ],
+    "summary": {
+      "en": "Signed brief: upgrade of mubinflow.ae for MubinFlow, made by QuotesDone Technologies, Dubai. MubinFlow builds sector-specific CRM and ERP systems for UAE companies and has eight products. The audience is owners and managers of UAE businesses; the original brief says small and mid-sized ones.\n\nProducts: MubinFlow for Insurance Brokers is live. MubinFlow - Marketing is not live yet. Six are coming soon: MubinFlow - Projects Management, Legal, F&B, Event Management, Facilities Management and Factories.\n\nPages: Home, Insurance Brokers, About, Contact, Privacy and Terms, in English and Modern Standard Arabic with full right-to-left layout. Home shows eight product cards. The Marketing card's Start opens Contact with Marketing preselected, and will link to the Marketing app once the client says it is live. Book a demo on the Insurance Brokers page opens Contact with that product preselected. The Contact form sends by email to an inbox the client sets in the order account.\n\nDesign: ultra-luxury, minimal, calm modern motion, with the offer clear in seconds, studied from lusion.co, obys.agency and horizonx.so. Official logo files from the client are confirmed. Colours are #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4 and accent #F7C948. Pure white is never used. We choose the fonts.\n\nContent: we write finished English and Arabic copy and make finished pictures, including the Marketing card, with no placeholders. The client supplies two product descriptions and real Insurance Brokers screenshots (demo, fictional data). Privacy and Terms are carried over as they are, and we draft no legal terms.\n\nFooter: company line, DET Dubai Trader Licence No. 1633275 and © 2026 QuotesDone Technologies. There is no TRN and there are no prices.\n\nAmendments: Amendment 1 (2026-12-18) added the six coming products. Amendment 2 (2026-12-20) changed the brand tone to a big, ambitious, international technology leader, never a small-business tool.\n\nLaunch: the client owns the domain and points it after approving the final preview. There is no fixed date. The client typed Confirmed on the final changed list.",
+      "ar": "الموجز الموقّع: ترقية موقع mubinflow.ae لصالح MubinFlow من إنتاج QuotesDone Technologies في دبي. تبني MubinFlow أنظمة CRM وERP مخصصة للقطاعات لشركات الإمارات، ولها ثمانية منتجات. الجمهور هو أصحاب ومديرو الأعمال في الإمارات؛ ويذكر الموجز الأصلي أنها صغيرة ومتوسطة الحجم.\n\nالمنتجات: MubinFlow for Insurance Brokers متاح الآن. MubinFlow - Marketing غير متاح بعد. وستة منتجات قريبًا: MubinFlow - Projects Management وLegal وF&B وEvent Management وFacilities Management وFactories.\n\nالصفحات: الرئيسية، وسطاء التأمين، من نحن، التواصل، الخصوصية، الشروط، بالإنجليزية والعربية الفصحى الحديثة مع اتجاه كامل من اليمين إلى اليسار. تعرض الرئيسية ثماني بطاقات منتجات. زر Start في بطاقة التسويق يفتح صفحة التواصل مع اختيار Marketing مسبقًا، وسيُربط بتطبيق التسويق عندما يخبرنا العميل بأنه صار متاحًا. زر Book a demo في صفحة وسطاء التأمين يفتح التواصل مع اختيار المنتج مسبقًا. يُرسل نموذج التواصل بالبريد الإلكتروني إلى صندوق يحدده العميل في حساب الطلب.\n\nالتصميم: فخامة فائقة وبساطة وحركة حديثة هادئة، والعرض واضح في ثوانٍ، مستوحى من lusion.co وobys.agency وhorizonx.so. ملفات الشعار الرسمية من العميل مؤكدة. الألوان: #10151C و#232B36 و#F4F6F8 و#434C59 و#5B6471 و#AEB7C4 واللون المميز #F7C948. لا يُستخدم الأبيض النقي أبدًا. نحن نختار الخطوط.\n\nالمحتوى: نكتب نصوصًا نهائية بالإنجليزية والعربية ونصنع صورًا نهائية، ومنها بطاقة التسويق، دون أي عناصر نائبة. يقدّم العميل وصفين للمنتجين ولقطات شاشة حقيقية لتطبيق وسطاء التأمين (عرض تجريبي وبيانات وهمية). تُنقل الخصوصية والشروط كما هي ولا نصوغ أي بنود قانونية.\n\nالتذييل: سطر الشركة ورخصة DET Dubai Trader رقم 1633275 و© 2026 QuotesDone Technologies. لا يوجد رقم تسجيل ضريبي ولا أسعار.\n\nالتعديلات: أضاف التعديل الأول (2026-12-18) المنتجات الستة القادمة. وغيّر التعديل الثاني (2026-12-20) نبرة العلامة إلى شركة تقنية دولية طموحة وكبيرة ورائدة، وليست أداة لشركات صغيرة.\n\nالإطلاق: يملك العميل النطاق ويوجّهه بعد اعتماد المعاينة النهائية. لا يوجد موعد محدد. وقد كتب العميل Confirmed على القائمة النهائية المعدّلة."
+    },
+    "lang": "en",
+    "history": [
+      {
+        "at": "2026-12-20T05:23:35.443Z",
+        "status": "held"
+      },
+      {
+        "at": "2026-12-20T05:24:17.143Z",
+        "status": "held"
+      }
+    ]
   }
 }
