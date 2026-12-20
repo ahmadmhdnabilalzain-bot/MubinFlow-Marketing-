@@ -1627,13 +1627,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.unicorn-studio.after-sale",
@@ -1659,13 +1659,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.lusion.after-sale",
@@ -1690,13 +1690,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.igloo.after-sale",
@@ -1720,13 +1720,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.paper-shaders.after-sale",
@@ -1751,13 +1751,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.react-bits.after-sale",
@@ -1781,13 +1781,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.aceternity.after-sale",
@@ -1812,13 +1812,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.obys-agency.after-sale",
@@ -1843,13 +1843,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.apple-siri.after-sale",
@@ -1874,13 +1874,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.overrrides.after-sale",
@@ -1904,13 +1904,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.lovable.after-sale",
@@ -1936,13 +1936,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.figma.after-sale",
@@ -1968,13 +1968,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.wix.after-sale",
@@ -2002,13 +2002,13 @@
     "client pages. No public support page yet."
    ],
    "gap": [
-    "Support page with FAQ and form is built",
-    "(apps/web/src/app/support, test",
-    "apps/web/tests/support-page.test.tsx; 4rm, 4rt). Still",
-    "missing: the no-refund terms stated in the public FAQ (4no)."
+    "Closed 2026-12-20: public /support has the FAQ, the form and",
+    "the no-refund answer (4rm, 4rt, 4no), English and Arabic; test",
+    "apps/web/tests/support-page.test.tsx."
    ],
    "unit": "U4 support page",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "website.horizonx.delivery",
