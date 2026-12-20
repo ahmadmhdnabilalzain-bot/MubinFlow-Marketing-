@@ -83,3 +83,17 @@ Caveats: the baseline uses "intelligent" and "intelligence"
 ("AI"-adjacent; not allowed in our client copy), and has no
 licence or product truth; ours keep the signed facts. The judge saw no
 Arabic. One revision through the flow was due; it did not fit the cap.
+
+## Second round (owner funded the finish; LEDGER 4rf)
+
+- Concept sheet: `make website-concept` on Sonnet (USD 6.6) was refused
+  after three director reviews; the last open point was the footer line
+  count in four layouts. Nothing is filed. A fourth round is needed.
+- Difference between the five of a set (blind judge, both orders):
+  ours 6 of 10, baseline 3 to 4 of 10. Ours are more different than
+  the baseline's but not "totally different": the closest pair is
+  "One standard. Eight sectors." and "Start with your sector" (both a
+  typographic index of sectors ending in a pick-your-sector request).
+  The baseline's 1 and 4 are the same single-engine glowing-form story.
+- So 4rf is not met by our set; the council's five need a remake.
+- Recorded spend after this round: USD 15.73 in all.

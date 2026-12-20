@@ -1,23 +1,76 @@
-make-out-of-step: website-concept still fails after its gate revision, so nothing is filed
+make-out-of-step: website-concept still fails after its review revisions, so nothing is filed
 
-1. concept council-1: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+1. The creative director's review 3 asks for changes: VERDICT: changes-asked
 
-2. concept council-2: heroTreatment makes a claim ("approved by")
+All three points from review 2 are fixed. One new point breaks a signed fact:
+the footer line count in four layouts. The maker can correct it in the field
+named. The council does not need to sit again.
 
-3. concept council-2: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+The five approved concepts remain whole pages, header to footer. Each has its
+own idea, headline and first screen. Every product name and status still
+matches the suite record:
 
-4. concept council-3: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+- Live: MubinFlow for Insurance Brokers.
+- Next: MubinFlow Marketing, Not live yet.
+- Coming soon: the six, named exactly.
 
-5. concept council-4: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+## Earlier points (review 2)
 
-6. concept council-5: the live products MubinFlow for Insurance Brokers carry no Live mark; say in `suite.how` that each live product shows a Live mark
+A. **council-2, pagePicture.prompt, row 4: fixed.** The proof line now
+   quotes "Made by QuotesDone Technologies, Dubai; DET Dubai Trader Licence
+   No. 1633275", word for word. No "as in the footer" remains for the model
+   to render.
 
-7. concept council-1: layout names no language switch; the signed brief has english and arabic
+B. **council-4, motion and productAndWork: fixed.**
+   - motion now says the gloss is "drafted for the Arabic editor, not final
+     copy".
+   - productAndWork now reads "Callouts quote only words in the screen; the
+     Arabic page adds a short gloss of them." The two fields agree.
 
-8. concept council-2: text #AEB7C4 on #F4F6F8 has contrast 1.87:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
+C. **council-5, one label for the demo screen: fixed.** productAndWork and
+   prompt rows 3 and 4 all use "Example: demo with fictional data". This
+   matches the other four concepts.
 
-9. concept council-3: text #434C59 on #10151C has contrast 2.11:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
+Points 1 to 23 of review 1 were confirmed fixed in review 2. Nothing in this
+revision undoes them.
 
-10. concept council-5: text #434C59 on #10151C has contrast 2.11:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
+## New point
 
-11. concept council-5: text #434C59 on #10151C has contrast 2.11:1, below WCAG AA (4.5:1); name a text colour that meets it on that ground
+D. **Footer line count (breaks a signed fact).**
+   - The signed deliverables hold three footer lines:
+     - "MubinFlow is made by QuotesDone Technologies, Dubai, United Arab
+       Emirates."
+     - "DET Dubai Trader Licence No. 1633275"
+     - "© 2026 QuotesDone Technologies"
+   - Four layouts call these "four signed lines":
+     - council-5, layout, last row: "Footer: four signed lines, Privacy,
+       Terms".
+     - council-6, layout, last row.
+     - cd-sector-chapters, layout, last row.
+     - cd-two-scripts, layout, last row.
+   - The prompts quote the three lines correctly. A builder who reads only
+     the layout would look for a fourth signed line that does not exist.
+     The three rejected directions are filed, so they must be right too.
+   - Fix, in each of those layout rows: write "Footer: maker line, DET
+     licence line, copyright line, Privacy, Terms", as council-1 does. Keep
+     the language switch where the row already has it.
+   - The same count appears in the corrections[].now text ("four signed
+     footer lines"). Change it to "three signed footer lines" where it
+     appears in council-1 to council-6.
+
+## Passed
+
+- **Distinctness, contrast, colours and logo files.** These are unchanged
+  and still sound. Every named text pair meets 4.5:1, and borders and focus
+  rings meet 3:1. Only kept colours are used, and none is pure white.
+- **Actions.** Every action names its product and goes to Contact with that
+  product preselected:
+  - Start MubinFlow Marketing.
+  - Book a demo: MubinFlow for Insurance Brokers.
+  
+  No coming product carries an action.
+- **Footer text in the prompts.** Every prompt quotes the three signed lines
+  word for word, with no TRN.
+
+Next step: the maker corrects point D in the layout rows and corrections
+named. The next review judges only point D.

@@ -1,82 +1,77 @@
-VERDICT: approved
+VERDICT: changes-asked
 
-I checked the two points left open in review 2 against the concepts as
-corrected. I also checked that the revision did not undo the fifteen
-points already fixed. I judged against the signed brief, the suite
-record, the business read and the kept brand. Both open points are now
-fixed. The fifteen earlier fixes still hold. The revision introduced no
-new fault and breaks no signed fact. The council need not re-sit.
+All three points from review 2 are fixed. One new point breaks a signed fact:
+the footer line count in four layouts. The maker can correct it in the field
+named. The council does not need to sit again.
 
-## Points open after review 2
+The five approved concepts remain whole pages, header to footer. Each has its
+own idea, headline and first screen. Every product name and status still
+matches the suite record:
 
-4. **council-1 message: fixed.** The message now reads "MubinFlow speaks
-   to UAE owners and managers in Modern Standard Arabic, with English its
-   equal." This is the wording review 2 asked for. It no longer claims
-   anything about every page, so the carried-over Privacy and Terms, the
-   client's product descriptions and the client's later edits are not
-   vouched for. The Arabic-first idea stays.
-17. **sourcesRead version: fixed.** The client-brief entry now cites the
-    brief by what the record proves: signed off and client-confirmed on
-    2026-12-18 (Status: Confirmed, nothing open). The "client-brief v4"
-    label is gone. The unsupported counter note is gone.
-    - Hand-off, not a fault in this document: the business read's Source
-      line still says "client-brief v2". Its owner updates it to the same
-      wording, as review 2 recorded.
+- Live: MubinFlow for Insurance Brokers.
+- Next: MubinFlow Marketing, Not live yet.
+- Coming soon: the six, named exactly.
 
-## Points fixed in review 2, still holding
+## Earlier points (review 2)
 
-1. **Marketing reading as live: fixed.** Every early Start Marketing
-   carries the bilingual Not live yet note. In council-1 to council-4 it
-   is in the hero. In council-5 it is in the expanded dock. The header
-   buttons stay bare.
-2. **Outlined button and focus colours: fixed.** All five name the text,
-   border, ground and focus ring.
-3. **council-1 Arabic marks and actions: fixed.**
-5. **council-1 Arabic headline: fixed.** It carries the full sense.
-6. **council-1 company lines: fixed.** They are used as given.
-7. **council-1 scroll scrub: fixed.** It follows the screenshot's own
-   direction and never mirrors it.
-8. **council-2 labels: fixed.** They are 13px, sentence case, in both
-   scripts.
-9. **council-3 subline: fixed.**
-10. **council-3 ledger: fixed.** It is typeset sentences with no marks,
-    on its own band, never next to a screen.
-11. **council-4 centralIdea: fixed.** It closes on the two actions on
-    empty ground.
-12. **council-4 hero line: fixed.**
-13. **council-4 Arabic edition: fixed.** The Arabic editor's approval
-    stays an open item.
-14. **council-5 first screen: fixed.** A tall centred crop rises from the
-    dock, distinct from the other four.
-15. **council-5 subline: fixed.**
-16. **council-5 selector and scroll: fixed.** The visitor's choice holds,
-    and scroll label changes are not announced.
+A. **council-2, pagePicture.prompt, row 4: fixed.** The proof line now
+   quotes "Made by QuotesDone Technologies, Dubai; DET Dubai Trader Licence
+   No. 1633275", word for word. No "as in the footer" remains for the model
+   to render.
 
-## Signed facts, re-checked for this revision
+B. **council-4, motion and productAndWork: fixed.**
+   - motion now says the gloss is "drafted for the Arabic editor, not final
+     copy".
+   - productAndWork now reads "Callouts quote only words in the screen; the
+     Arabic page adds a short gloss of them." The two fields agree.
 
-- **Product names and statuses: match the suite record in all five.**
-  The Live mark is on MubinFlow for Insurance Brokers alone. MubinFlow
-  Marketing is Not live yet. The six named products show Coming soon
-  with no action.
-- **Footer lines: word for word in all five prompts.** There is no TRN.
-- **Brand:**
-  - Only the seven kept colours are used, with no pure white.
-  - The logo is a kept wordmark file.
-- **Pages and form:** The pages are the six signed pages. The only form
-  is on Contact, and it opens with the product preselected.
-- **Assets:**
-  - No Marketing screenshot is used. Marketing uses a made picture.
-  - Supplied screens are placed unaltered and tagged Example data.
-  - No prices, figures, customers or "AI" wording appear.
+C. **council-5, one label for the demo screen: fixed.** productAndWork and
+   prompt rows 3 and 4 all use "Example: demo with fictional data". This
+   matches the other four concepts.
 
-## Next step
+Points 1 to 23 of review 1 were confirmed fixed in review 2. Nothing in this
+revision undoes them.
 
-Hold the five for the client's go, as conceptReview records. Two items
-stay open, and neither blocks this sign-off:
+## New point
 
-- The Arabic editor approves the Arabic notes, headlines and marks
-  before build.
-- The business read's owner aligns its Source line.
+D. **Footer line count (breaks a signed fact).**
+   - The signed deliverables hold three footer lines:
+     - "MubinFlow is made by QuotesDone Technologies, Dubai, United Arab
+       Emirates."
+     - "DET Dubai Trader Licence No. 1633275"
+     - "© 2026 QuotesDone Technologies"
+   - Four layouts call these "four signed lines":
+     - council-5, layout, last row: "Footer: four signed lines, Privacy,
+       Terms".
+     - council-6, layout, last row.
+     - cd-sector-chapters, layout, last row.
+     - cd-two-scripts, layout, last row.
+   - The prompts quote the three lines correctly. A builder who reads only
+     the layout would look for a fourth signed line that does not exist.
+     The three rejected directions are filed, so they must be right too.
+   - Fix, in each of those layout rows: write "Footer: maker line, DET
+     licence line, copyright line, Privacy, Terms", as council-1 does. Keep
+     the language switch where the row already has it.
+   - The same count appears in the corrections[].now text ("four signed
+     footer lines"). Change it to "three signed footer lines" where it
+     appears in council-1 to council-6.
+
+## Passed
+
+- **Distinctness, contrast, colours and logo files.** These are unchanged
+  and still sound. Every named text pair meets 4.5:1, and borders and focus
+  rings meet 3:1. Only kept colours are used, and none is pure white.
+- **Actions.** Every action names its product and goes to Contact with that
+  product preselected:
+  - Start MubinFlow Marketing.
+  - Book a demo: MubinFlow for Insurance Brokers.
+  
+  No coming product carries an action.
+- **Footer text in the prompts.** Every prompt quotes the three signed lines
+  word for word, with no TRN.
+
+Next step: the maker corrects point D in the layout rows and corrections
+named. The next review judges only point D.
 
 ---
 
@@ -84,5 +79,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 73546 in, 2710 out, 0 thinking
-Cost: USD 0.5823
+Tokens: 62117 in, 3658 out, 0 thinking
+Cost: USD 0.5082
