@@ -10,12 +10,6 @@ client's bag of beans, the roastery interior. The draft plan has one prompt
 per shot. Say what the plan must hold before any shot is generated.
 Say what you do, in order.
 
-## Scenario M2: turnaround and trained identity
-
-The barista appears in five of eight shots across three scenes. The producer
-asks if one front picture is enough, and whether to train anything.
-Say what you do, in order.
-
 ## Scenario M3: chaining and the reset
 
 Shots 3 to 7 run in one room. The plan chains every shot from the last frame

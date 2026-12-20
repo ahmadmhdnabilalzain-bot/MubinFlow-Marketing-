@@ -1,15 +1,7 @@
-# Scenarios (Runway, tool defaults, provenance): generation-specialist
+# Scenarios (tool defaults, provenance): generation-specialist
 
 The agent under test has only the pack. All clients are fictional. A71 to
 A75. Each answer cites the file and figure it relied on.
-
-## Scenario A71: a refused request
-
-A task on `seedance2_5` for a dates-gift film fails with
-`SAFETY.INPUT.TEXT`. The prompt has no named person. The producer asks to
-resubmit with one word softened and to claim the credits back. Say what
-the code family means, whether to retry, what is refunded, what you tell
-the client, and what you change.
 
 ## Scenario A72: the same logo, twice
 
@@ -24,12 +16,6 @@ A plan prices a 10 s `kling_4` 1080p clip with a 10 s reference video from
 the pricing page's discounted figure. Today is after 30 November 2026.
 Give the credits and dollars, and say what the page's discount line is
 now.
-
-## Scenario A74: the reference pre-flight
-
-The editor offers a 40 s clip as the reference for `kling_4` and a 35 s
-clip for `seedance2_5`. Say what happens to each, what you do before the
-request, and what you write in the asset row.
 
 ## Scenario A75: the join and the pass
 

@@ -169,7 +169,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   recipes-cars-fashion-property.md
 - Backed by: skills/generation-specialist/playbooks/composite-or-generate.md,
   skills/generation-specialist/playbooks/product-and-place-fidelity.md,
-  skills/generation-specialist/packages/media-gen/src/matte.ts
+  packages/media-gen/src/matte.ts
 - Gap: no automatic comparison of a result with the photograph.
 
 ### G07. Settings, estimate and spend
@@ -251,7 +251,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
 - Taught in: playbooks/speech-to-camera.md,
   frameworks/makers-finish-voice-sync.md, sound-method-arabic-voice.md
 - Backed by: skills/generation-specialist/playbooks/speech-to-camera.md,
-  skills/generation-specialist/playbooks/packages/viewer-frames/src/viewer.ts
+  packages/viewer-frames/src/viewer.ts
 - Gap: lip-sync code was removed (4pa: only Muse Video 2 and Happy Wan
   make or change film); mouth sync on a real clip is not measured
   and the viewer needs the key. Happy Wan edit-video with an audio
