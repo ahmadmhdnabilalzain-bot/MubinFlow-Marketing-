@@ -7883,3 +7883,18 @@ The owner's words are in
   filed in the mubinflow.ae order (wordmark, ink 10151C and 232B36,
   slates, paper F4F6F8, never pure white, one yellow F7C948; calm,
   ultra-luxury, minimal, never loud).
+- **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something
+  like this". Rule: those two are the minimum bar for the client app
+  (kept in the private references repo, ours/app-look-owner/): a dark
+  frosted glass panel floating in dark space, a warm amber rim light
+  and glow, a glowing gold node on the progress track, glass buttons,
+  cards and a glass pill language switch, a floating glass tab bar,
+  quiet light type. The 4sa vision goes further than them.
+- **4sd** (2026-12-20) Owner: "all our agents should have this as a
+  rule: BANNED UI/UX & VISUAL PATTERNS (STRICT ENFORCEMENT)", followed
+  by five lists: layout and containers, colour and lighting,
+  typography and bilingual, iconography, motion and interaction. Rule:
+  the full text is kept word for word in docs/standards/ui-bans.md.
+  Every agent that designs, builds, reviews or judges a screen, site,
+  app or visual works to it, for clients and for us, and every check
+  that can be made by code fails the work that breaks it.

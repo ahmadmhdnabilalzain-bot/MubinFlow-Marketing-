@@ -38,8 +38,8 @@ test('4rq: a third set is refused, and the refusal says what to do', () => {
   assert.equal(SECOND_REFUSED.includes('no third set'), true);
 });
 
-test('4rq: an adjustment of one concept is accepted, alone, and is '
-  + 'not a revision round', () => {
+test('4rq: an adjustment of one concept is accepted, alone, not a round',
+  () => {
   const had = order(SET);
   assert.deepEqual(amendProblems('s', 'b', [ADJ('c2')], had), []);
   assert.match(amendProblems('s', 'b', [ADJ('c2'), ADJ('c3')], had).join(),

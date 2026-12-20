@@ -5,13 +5,16 @@ import { describe, expect, it } from "vitest";
 import { normalMobile } from "../src";
 import { world } from "./kit";
 
+const proofs = new Map<string, string>();
 async function proved(w: ReturnType<typeof world>, email: string) {
   const s = await w.flow.start(email);
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
+  proofs.set(email, s.proof);
 }
 const input = (w: ReturnType<typeof world>, email: string,
-  mobile: string) => ({ email, business: "Rimal Cafe", mobile,
+  mobile: string) => ({ email, proof: proofs.get(email) ?? "",
+  business: "Rimal Cafe", mobile,
   terms: w.texts.terms.version, privacy: w.texts.privacy.version });
 
 describe("sign-up needs a mobile number", () => {

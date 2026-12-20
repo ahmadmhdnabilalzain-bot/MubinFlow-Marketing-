@@ -17,9 +17,14 @@
     "index": "index.html and the pages: your website, ready to upload",
     "assets": "assets/: the pictures, fonts and scripts the pages use",
     "readme": "README.txt: this note",
+    "guide": [
+      "guide/index.html: how to put your website online, step by step, ",
+      "with any domain name provider and host"
+    ],
     "upload": [
-      "To put it online, upload every file to your host, keeping the ",
-      "folders as they are."
+      "To put it online, upload every file except the guide folder and ",
+      "this note to your host, keeping the folders as they are. Open ",
+      "guide/index.html first: it shows you how."
     ],
     "delivery": [
       "Your website {name} is finished. Download it from your order ",

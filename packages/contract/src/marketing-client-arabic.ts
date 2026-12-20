@@ -6,6 +6,7 @@
 import ar from "../../../org/client-arabic/ar.json";
 import en from "../../../org/client-arabic/en.json";
 import status from "../../../org/client-arabic/gated.json";
+import { marketingClientGroupFiles } from "./marketing-client-groups";
 
 type Store = Readonly<Record<string, Readonly<Record<string,
   string | readonly string[]>>>>;
@@ -14,8 +15,8 @@ export type MarketingClientLine = { readonly en: string;
 export type MarketingClientVars = Readonly<Record<string,
   string | number>>;
 
-const AR: Store = ar;
-const EN: Store = en;
+const AR: Store = { ...ar, ...marketingClientGroupFiles("ar") };
+const EN: Store = { ...en, ...marketingClientGroupFiles("en") };
 
 /** Groups whose Arabic has a passing gate record. */
 export const MARKETING_CLIENT_ARABIC_GATED: readonly string[] =
