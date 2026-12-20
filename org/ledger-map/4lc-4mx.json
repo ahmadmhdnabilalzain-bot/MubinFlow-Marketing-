@@ -1712,5 +1712,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: beat every filed rival on every aspect before launch"
+ },
+ {
+  "id": "4sm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: judging lifts only after all built, tested, merged"
  }
 ]
