@@ -39,7 +39,7 @@ describe("the change set", () => {
       "guide.ar.md", "guide.en.md"]);
     expect(files["change-set.en.md"]).toContain("Technical health");
     expect(files["change-set.en.md"]).toContain(
-      "Visibility in AI answer engines");
+      "Visibility in smart answer engines");
     expect(files["guide.en.md"]).toContain("we do not host");
   });
   it("shows English where the Arabic group has no passing record "
