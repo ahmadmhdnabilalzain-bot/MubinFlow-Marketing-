@@ -3645,3 +3645,11 @@ The owner's words are in
   running unit, with a brief that names its files, so it reads little;
   no session is opened to fill a slot. 4ux still decides where a unit
   runs.
+- **4va** (2026-12-20) Owner: "Fine, activate it. I need, at least if
+  you're asking me stuff to do it, give me results. Give me a fixed,
+  ready code." Asked: may the Opus review and the quality judge run for
+  the pool exams only, with the hold kept on for everything else. The
+  owner lifts 4ua and the judging hold (4oj) for pool exam runs
+  (tools/pool-exam.mjs) only; every other review and judge stays held.
+  The lift is coded and tested: an exam-scoped lift that opens nothing
+  else. Then the exams run and the results are reported, not options.
