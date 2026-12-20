@@ -6,6 +6,7 @@
 //   node tools/pool.mjs read <file>         one file, whole
 //   node tools/pool.mjs search <words> [--service s] [--limit n]
 //   node tools/pool.mjs audit [--limit n]   candidates for the lead
+//   node tools/pool.mjs audit --full        the 7 checks and door size
 import { search, read, open, mapAt } from "./lib/knowledge-pool.mjs";
 
 const [cmd, ...rest] = process.argv.slice(2);
@@ -42,6 +43,13 @@ async function run() {
       console.log(`${h.path}  [${h.services.join(",")}] ${h.segment}`);
       console.log(`  ${h.title} - ${h.summary}`);
     }
+  } else if (cmd === "audit" && rest.includes("--full")) {
+    const m = await import("./lib/pool-audit-full.mjs");
+    const results = m.runFull();
+    m.writeItems(process.cwd(), results);
+    for (const l of m.linesOf(results)) console.log(l);
+    console.log(`items: ${m.OUT_DIR}/check-N.txt`);
+    process.exitCode = results.some((r) => r.count && !r.info) ? 1 : 0;
   } else if (cmd === "audit") {
     const { audit, format } = await import("./lib/pool-audit.mjs");
     console.log(format(audit({ limit: Number(flag("limit") ?? 40) })));

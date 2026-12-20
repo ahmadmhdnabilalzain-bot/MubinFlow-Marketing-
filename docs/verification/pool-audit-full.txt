@@ -1,0 +1,16 @@
+pool audit, node tools/pool.mjs audit --full (2026-12-20)
+commit audited: a985941f1
+check 1 coverage: PASS 0
+check 2 duplication: FAIL 6
+check 3 scoping: FAIL 2610
+check 4 contradictions: FAIL 426
+check 5 model call paths: FAIL 1
+check 6 staleness: FAIL 8
+check 7 owner rules: FAIL 346
+check 8 door size: INFO tokens a call, 4 characters each:
+  website 98652 tokens
+  logo-and-identity 103165 tokens
+  social-content 99096 tokens
+  seo-geo 78321 tokens
+  social-campaigns 77818 tokens
+  ugc-photo-video 94533 tokens
