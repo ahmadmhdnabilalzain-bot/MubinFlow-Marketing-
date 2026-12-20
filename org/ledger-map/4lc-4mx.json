@@ -770,7 +770,7 @@
  {
   "id": "4ol",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/contract/tests/marketing-knowledge.test.ts",
    "packages/marketing/tests/marketing/services/brief-line.test.ts",
@@ -778,7 +778,7 @@
    "tools/order-context.test.mjs",
    "test: 4ol: the judge and the makers read the brief one way"
   ],
-  "why": "per-order brief gate (4px) fails today on one call site"
+  "fix": "None needed"
  },
  {
   "id": "4om",
@@ -1133,12 +1133,13 @@
  {
   "id": "4px",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/order-context.test.mjs",
-   "test: 4px: every file that asks Claude is an order call site"
+   "tools/lib/order-call-sites.mjs",
+   "test: 4px: an approval seat call carries the order context (4rd)"
   ],
-  "why": "gate test exists; one call site unlisted"
+  "fix": "None needed"
  },
  {
   "id": "4py",
@@ -1204,7 +1205,6 @@
    "tools/lib/preview-flow.mjs",
    "tools/lib/make-preview.mjs",
    "tools/lib/brand-source.mjs",
-   "tools/lib/concept-show.mjs",
    "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
   "why": "coded preview page replaced by one image per concept (4qf)"
@@ -1308,11 +1308,14 @@
   "evidence": [
    "tools/no-person-waits.test.mjs",
    "tools/released-by.test.mjs",
-   "test: 4qp planted violations are caught (the check can fail)"
+   "test: 4qp planted violations are caught (the check can fail)",
+   "test: 4qp: no client order step is named for a person of ours",
+   "test: 4qp: the website flow holds no state for a person of ours",
+   "test: 4qp: planted owner steps and held states are caught"
   ],
   "why": "owner: no person from our side in any order step",
   "fix": [
-   "Open: timed runner and some operator notices."
+   "Open: timed runner; our own site pick still names the owner."
   ]
  },
  {
@@ -1528,5 +1531,159 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: concept pick can change for 5 minutes, then locks"
+ },
+ {
+  "id": "4ro",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: price list waits; real cost per order measured first"
+ },
+ {
+  "id": "4rp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: concepts made and shown straight after payment"
+ },
+ {
+  "id": "4rq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/concept-chat.test.ts",
+   "tools/rules-4rq.test.mjs",
+   "test: 4rq: a third set is refused, and the refusal says what to do",
+   "test: 4rq: an adjustment of one concept is accepted, alone, not a round",
+   "test: 4rq: the adjusted concept keeps its id, in either set",
+   "test: 4rq: distinctness applies between sets, not to an adjustment"
+  ],
+  "why": "owner: no third concept set; chat agent adjusts one concept"
+ },
+ {
+  "id": "4rr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: we write and rework all site text; skills in code"
+ },
+ {
+  "id": "4rs",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every site comes in English and Arabic"
+ },
+ {
+  "id": "4rt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every support-form entry is emailed to management"
+ },
+ {
+  "id": "4ru",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no VAT anywhere"
+ },
+ {
+  "id": "4rv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: a unit is done only with every gap closed, all green"
+ },
+ {
+  "id": "4rw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: five services launch together, UGC later"
+ },
+ {
+  "id": "4rx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: the zip carries set-up guides for every domain"
+ },
+ {
+  "id": "4ry",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: content preview email, 48 h, one free revision"
+ },
+ {
+  "id": "4rz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no domain sales, guidance only"
+ },
+ {
+  "id": "4sa",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: big-tech bar; dark space glass app look"
+ },
+ {
+  "id": "4sb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Nano Banana imagery, follow the brand"
+ },
+ {
+  "id": "4sc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: two mock-ups are the minimum app bar"
+ },
+ {
+  "id": "4sd",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: banned UI patterns for every agent"
+ },
+ {
+  "id": "4se",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: premium, never looks machine-made"
+ },
+ {
+  "id": "4sf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: artwork and media rules, zero tolerance"
+ },
+ {
+  "id": "4sg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: rules coded into our agents; Nano Banana 3 only"
+ },
+ {
+  "id": "4sh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 200 banned patterns for every agent"
+ },
+ {
+  "id": "4si",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: a rule is done only after prompt, check, live and owner run"
  }
 ]

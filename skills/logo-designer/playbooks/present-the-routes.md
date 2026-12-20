@@ -14,7 +14,7 @@ usage list.
 
 ## Why two, and why the recommendation leads
 
-The client bought two routes and one decision (`LEDGER.md` 4ea).
+The client bought two routes and one decision (`LEDGER.md` 4qr).
 Two real ideas make the choice about meaning; three or more make it
 about taste, and the client mixes them. Leading with the
 recommendation is the service: the client paid for a judgement, and
@@ -44,7 +44,7 @@ an unranked pair hands the work back to them.
 6. Put on every sheet: "Not registered, not searched for trade
    mark." Done when the line is on all pages.
 7. State the choice: sign one route as it stands, or choose one
-   and use the single revision, with feedback that is specific and
+   and use the two rounds, with feedback that is specific and
    inside the brief ([revision rules](../frameworks/revision-rules.md)).
    Done when the page names the next step.
 8. Send through the Account Manager, who requests `shown-to-client`
@@ -54,8 +54,7 @@ an unranked pair hands the work back to them.
 ## Decision points
 
 - Never show a third route. The third built mark stays in the
-  file; if the client asks for another direction, it is a change
-  order.
+  file; if the client asks for another direction, it is a new order.
 - The client picks both: one route is chosen; a named element of
   the other may be asked for in the revision, if it is specific.
 - The client prefers the route you did not recommend: it was
@@ -94,7 +93,7 @@ Two to three hours.
 
 ## Choosing
 
-- Two routes, recommendation first: fits every logo sale (4ea).
+- Two routes, recommendation first: fits every logo sale (4qr).
   Near alternative, three routes: why not, the client then picks by
   taste and the weakest is never the one argued for.
 - Live walk-through: fits a client whose approver decides in the

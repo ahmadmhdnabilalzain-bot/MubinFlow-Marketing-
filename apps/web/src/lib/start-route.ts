@@ -17,7 +17,7 @@ export function startTarget(o: { signedIn: boolean; operator?: boolean;
   lang?: string | null; next?: string | null }): string {
   const lang = startLang(o.lang);
   if (o.signedIn) {
-    const home = o.operator ? "/operator" : safePath(o.next, CLIENT_HOME);
+    const home = o.operator ? "/owner" : safePath(o.next, CLIENT_HOME);
     return lang ? `${home}${home.includes("?") ? "&" : "?"}lang=${lang}`
       : home;
   }

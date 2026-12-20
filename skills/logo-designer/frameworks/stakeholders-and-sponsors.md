@@ -51,7 +51,7 @@ the vendor's own claim; do not repeat it to a client.
 - The sheet: the two routes, the recommendation first, the test
   sheets, the field reading, what the routes answer in the brief.
 - A wish from the board is heard as a revision note on a drawn route,
-  worded by the approver, and counted against the one revision.
+  worded by the approver, and counted against the two revision rounds.
 - The decision record names the approver, the date, and what the
   board's voices changed, in a line each. Nothing is built from an
   unsigned mark.
@@ -79,7 +79,7 @@ A service in a third language (for instance Urdu classes) is a
 service, not a script of the mark, unless the brief says so. Raise it
 once, in writing: "Is Urdu to appear in the mark?" Record the answer.
 A third script in a lockup triples the small-size problem; it is a
-change order if added.
+new order if added.
 
 ## Spelling decided by evidence
 

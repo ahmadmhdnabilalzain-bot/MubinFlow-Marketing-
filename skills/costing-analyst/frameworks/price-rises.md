@@ -42,13 +42,13 @@ watch ([rate card](rate-card.md)).
 
 - **At renewal**: the owner's table at that date; a rise in a price is
   the owner's decision, never worked out from the sheet.
-- **Mid-term**: none on the price. The fixed term holds its price (4ea);
+- **Mid-term**: none on the price. The fixed term holds its price (4qr);
   the cost of a rate rise inside a term sits in the agency's result, and
   [vendor benchmarking](vendor-benchmarking.md) is the response.
 - **Pass-through lines** (permits, licences, venues, stock): at cost, as
   separate lines ([pass-through lines](pass-through-lines.md)); a change
   in such a line is the actual cost from the supplier's document.
-- **A scope change** is a change order or a new sheet, never a rise.
+- **A scope change** is a new order or a new sheet, never a rise.
 - Never raise a price to restore a margin target; a margin the table
   cannot reach is shown as a gap and the owner decides.
 

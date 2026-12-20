@@ -1,0 +1,93 @@
+{
+  "note": "The services and each one's chat route (LEDGER 4rw, 4rk).",
+  "services": [
+    {
+      "id": "website",
+      "name": {
+        "en": "Website",
+        "ar": "الموقع الإلكتروني"
+      },
+      "route": "/client/chat?service=website",
+      "launch": true,
+      "open": true,
+      "intake": "website"
+    },
+    {
+      "id": "logo",
+      "name": {
+        "en": "Logo and identity (business cards, email signatures, stamps)",
+        "ar": "الشعار والهوية البصرية (بطاقات الأعمال وتواقيع البريد والأختام)"
+      },
+      "route": "/client/chat?service=logo",
+      "launch": true,
+      "open": false,
+      "intake": "logo-identity"
+    },
+    {
+      "id": "social-content",
+      "name": {
+        "en": "Social media content creation",
+        "ar": "إنشاء محتوى وسائل التواصل الاجتماعي"
+      },
+      "route": "/client/chat?service=social-content",
+      "launch": true,
+      "open": false,
+      "intake": "organic-social"
+    },
+    {
+      "id": "seo-geo",
+      "name": {
+        "en": "SEO, GEO and related services",
+        "ar": "تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة"
+      },
+      "route": "/client/chat?service=seo-geo",
+      "launch": true,
+      "open": false,
+      "intake": "search-optimisation"
+    },
+    {
+      "id": "social-campaigns",
+      "name": {
+        "en": "Social media scheduling and campaign management",
+        "ar": "جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي"
+      },
+      "route": "/client/chat?service=social-campaigns",
+      "launch": true,
+      "open": false,
+      "intake": "paid-social"
+    },
+    {
+      "id": "ugc",
+      "name": {
+        "en": "UGC",
+        "ar": "محتوى صنّاع المحتوى (UGC)"
+      },
+      "route": null,
+      "launch": false,
+      "open": false,
+      "intake": null
+    },
+    {
+      "id": "photography",
+      "name": {
+        "en": "Photography",
+        "ar": "التصوير الفوتوغرافي"
+      },
+      "route": null,
+      "launch": false,
+      "open": false,
+      "intake": null
+    },
+    {
+      "id": "videography",
+      "name": {
+        "en": "Videography",
+        "ar": "التصوير بالفيديو"
+      },
+      "route": null,
+      "launch": false,
+      "open": false,
+      "intake": null
+    }
+  ]
+}

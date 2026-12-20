@@ -52,8 +52,7 @@ a dispute route. Never a bare discount.
 No notice period or cancellation right is offered or traded; payment in
 advance is final. The client owns commissioned
 creative; the agency keeps templates and tools under a licence.
-Reporting: live view plus a monthly call, or weekly as a change
-order at the owner's fixed price.
+Reporting: live view plus a monthly call, or weekly as a new order.
 
 ## Evidence page
 

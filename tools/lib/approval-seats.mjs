@@ -39,14 +39,13 @@ export function parseAnswer(text) {
   return JSON.parse(m[0]);
 }
 
-/** An `ask` for `approve()`: `docOf(artifact)` gives the text shown; the
- * call carries the order's context when `order` (its file) is given. */
-export function seatAsk(opts) {
-  const { root, docOf } = opts;
-  const call = opts.call ?? orderAsk(claudeAsk, opts.order);
+/** An `ask` for `approve()`: `docOf(artifact)` gives the text shown.
+ * `order` (an order file) puts the shared order context first (4px). */
+export function seatAsk({ root, docOf, call = claudeAsk, order }) {
+  const ask = orderAsk(call, order);
   return async (i) => {
     const model = seatModelOf(root, i.seat);
-    const r = await call({ model, system: `You are the ${i.seat} of a `
+    const r = await ask({ model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)) });
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {
       throw new Error(`the ${i.seat} seat is ${model}; answered by `

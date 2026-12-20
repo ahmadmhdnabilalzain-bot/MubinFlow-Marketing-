@@ -7828,3 +7828,131 @@ The owner's words are in
   every gap its worker reported is closed, the full check set is green
   on the integration branch (not only the unit's own tests), and a live
   run is filed. No unit is reported done with a known gap.
+- **4rw** (2026-12-20) Owner, the services of the module: "website /
+  logo including (business cards, email signatures, stamps) / social
+  media content creation / SEO, GEO AND RELATED SERVICES / social media
+  scheduling and campaigns management. for UGC, photography and
+  videography, we will need to start a campaign to collect talents and
+  influencers first then we can launch it". Rule: five services launch
+  together (4ri): website; logo with business cards, email signatures
+  and stamps; social media content creation; SEO, GEO and related
+  services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later,
+  after a talent and influencer recruiting campaign.
+- **4rx** (2026-12-20) Owner: "for the zip file it includes the full
+  delivery along with the guide for all possible domains in terms of
+  the set up guide". Rule: the delivery zip holds the full delivery
+  and a set-up guide that covers every common domain registrar and
+  host, step by step.
+- **4ry** (2026-12-20) Owner: "for the silence on social posts, yes
+  after 48 hours its automatically approved. and whenever we have any
+  content created an email with the preview link should be shared with
+  the customer with 48 hours reminder. they have to log in and approve
+  or share comments for a one free revision". Rule: every content piece
+  made for a client (social and the other content services) is emailed
+  to the sign-up address with a preview link at once; the client signs
+  in to approve it or comment. One free revision per piece. A reminder
+  is sent, and 48 hours of silence approves the piece. Websites keep
+  4rm: silence never approves a website.
+- **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how
+  to host". Rule: we never sell, register or resell domains, and never
+  host (4qt); our help with going live is guidance only: the zip guides
+  (4rx) and answers in the chat.
+- **4sa** (2026-12-20) Owner, on the app design: "would 'meta' for
+  example accept this app by their standard of design? if not then
+  you didnt do the right thing. think of me like 'meta' 'apple'
+  'openAI'", and "i am expecting such design for the app or even
+  better 'Smooth 3D UI motion graphics animation, a translucent
+  frosted glass dashboard floating in dark space, glowing holographic
+  data rings smoothly rotating and expanding, subtle camera push-in,
+  iridescent light reflections gliding across metallic edges, 60fps,
+  ultra-clean big tech product reveal style, Octane render.'" Rule:
+  the pass mark for every app screen is that a big-tech design team
+  would ship it unchanged. The app's look is dark space, frosted
+  glass panels, live holographic rings for state, camera push-in on
+  transitions and light gliding on edges, at 60 fps, with a
+  reduced-motion fallback and full Arabic RTL. Owner: "the app
+  visuals and pictures you shared with me earlier are 100% rejected
+  and no where near my vision": every earlier app look and shot is
+  rejected, none is a base.
+- **4sb** (2026-12-20) Owner: "you can generate pictures using nano
+  banana using google api you have and animate them as well. and in
+  terms of my logo and brand identity you have to follow". Rule: app
+  imagery is made with Nano Banana through the Google API and
+  animated; the app follows the MubinFlow logo and brand identity as
+  filed in the mubinflow.ae order (wordmark, ink 10151C and 232B36,
+  slates, paper F4F6F8, never pure white, one yellow F7C948; calm,
+  ultra-luxury, minimal, never loud).
+- **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something
+  like this". Rule: those two are the minimum bar for the client app
+  (kept in the private references repo, ours/app-look-owner/): a dark
+  frosted glass panel floating in dark space, a warm amber rim light
+  and glow, a glowing gold node on the progress track, glass buttons,
+  cards and a glass pill language switch, a floating glass tab bar,
+  quiet light type. The 4sa vision goes further than them.
+- **4sd** (2026-12-20) Owner: "all our agents should have this as a
+  rule: BANNED UI/UX & VISUAL PATTERNS (STRICT ENFORCEMENT)", followed
+  by five lists: layout and containers, colour and lighting,
+  typography and bilingual, iconography, motion and interaction. Rule:
+  the full text is kept word for word in docs/standards/ui-bans.md.
+  Every agent that designs, builds, reviews or judges a screen, site,
+  app or visual works to it, for clients and for us, and every check
+  that can be made by code fails the work that breaks it.
+- **4se** (2026-12-20) Owner, on 4sd against older guidance: "which
+  2 contradicts, pick what is better"; "add more guidelines that would
+  prevent cheap and basic designs"; "anything that looks like it was
+  made with AI we also need to avoid it"; "no one should look at any
+  design we made and say 'it was made with ai in 2 minutes'; I want
+  them to have a premium feel of what we deliver". Rule: the lead's
+  ruling on each clash, the anti-cheap list and the machine-made list
+  are kept in docs/standards/ui-bans-2.md (text in
+  docs/briefs/w-k-ui-bans-2.md) and bind every agent like 4sd; every
+  picture and page faces a "would a viewer guess this was generated?"
+  judge, and a yes fails it.
+- **4sf** (2026-12-20) Owner: "ARTWORK, ILLUSTRATION & MEDIA RULES
+  (ZERO TOLERANCE)": no hand-coded SVG illustration (inline SVG only
+  for 16-24 px one-colour UI icons at 1.25 px), no flat geometric or
+  Corporate Memphis art, no wireframe-block previews, no flat
+  beige template cards; brand and content previews are studio-lit
+  editorial photographs or photoreal 3D renders, site previews are
+  live styled frames with real type and assets, ambient elements are
+  WebGL shaders, 3D scenes or soft light with film grain; a self-audit
+  before any UI ships deletes SVG over 28 px and solid decorative divs
+  and turns flat light card layouts into dark obsidian glass (08080A
+  void, heavy backdrop blur, 0.5 px hairlines). Full text in
+  docs/standards/ui-bans-2.md part E. Lead's reading: the obsidian
+  conversion binds our app and every in-app preview frame; a client's
+  own site keeps the palette of the concept the client chose, but
+  never flat template cards. 08080A is the deepest void; the brand
+  inks sit above it. Photographs from free libraries are allowed only
+  if editorial, licence-clear and free of the 4se stock cliches.
+- **4sg** (2026-12-20) Owner: "these guidelines i am sharing are not
+  for the sub sessions only. they are for the repo code. my agents
+  need to follow the guidelines fully." and "we always generate
+  pictures with nano banana 3 so we have no issues." Rule: 4sd, 4se
+  and 4sf are coded into the product: every MubinFlow agent that
+  designs, writes, reviews or judges carries them in its prompt and
+  its checks, and a test fails if one does not. Every picture is made
+  with Nano Banana 3 through our Google door; no stock or free-library
+  photographs anywhere (this replaces the free-library allowance in
+  4sf).
+- **4sh** (2026-12-20) Owner sent 200 banned patterns in ten groups
+  (layout, type, colour, artwork, icons, motion, forms and flows,
+  copy and bilingual craft, performance and engineering, brand
+  polish): "check these and add them as well to guidelines of the
+  agents ... verify" (not blindly). Rule: all 200 bind every MubinFlow
+  agent like 4sd to 4sg, in the prompts and the checks; the text and
+  the lead's rulings where they meet earlier rules (Arabic type,
+  WebGL budget, hero reveal, faces, UAE week and formats, the real
+  device gap) are in docs/standards/ui-bans-3.md, from
+  docs/briefs/w-k-ui-bans-3.md.
+- **4si** (2026-12-20) Owner: "i am assuming when i say add stuff
+  that in the future when i do any test, not a single mistake will
+  happen. so make sure this is the case." Rule: an owner rule is done
+  only when (1) it is in the prompt of every agent it binds, (2) a
+  code check or judge fails on a planted breach of it, (3) a live run
+  through the real agents on a realistic case shows it obeyed, and
+  (4) an owner-style acceptance run (the owner's own path, EN and AR,
+  phone and desktop) finds no breach. The lead reports a rule done to
+  the owner only after all four, with the run filed; anything short
+  of that is reported as not done, with the gap named.

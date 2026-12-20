@@ -32,8 +32,7 @@ export function HelpWidget({ labels }: { labels: HelpLabels }) {
   const page = usePathname();
   const note = useSearchParams().get("help");
   return <aside data-testid="help-widget" aria-label={labels.title}
-    className={"fixed bottom-[4.75rem] end-4 z-20 max-w-[calc(100vw-2rem)] "
-      + "md:bottom-6 md:end-6"}>
+    className="mt-12 w-fit max-w-md">
     {note ? <p role="status" data-testid="help-note" className={
       "app-t-label mb-2 rounded-app-control bg-app-surface px-4 py-3 "
       + "shadow-app-float"}>

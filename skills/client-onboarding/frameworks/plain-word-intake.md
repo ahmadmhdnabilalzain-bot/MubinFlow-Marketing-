@@ -1,5 +1,10 @@
 # Plain-word intake: clients who are not marketers
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Use when the client is a business owner, not a marketer (most are,
 LEDGER 4fy). Do not use to skip a number the work cannot start
 without: those are still asked once ([discovery](

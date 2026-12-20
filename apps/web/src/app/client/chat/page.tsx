@@ -10,6 +10,7 @@ import { pageTitle } from "../../../lib/page-title";
 import { markThreadRead, threadOf } from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
+import { serviceChat } from "../../../lib/service-chats";
 import {
   approveChat, confirmChat, handOverChat, sendChat, sendThread, startChat,
   uploadChat,
@@ -21,6 +22,8 @@ export default async function Messages({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
   const seat = await requireClientPerson();
   const q = await searchParams;
+  const asked = serviceChat(q["service"] ?? "website");
+  if (asked && !asked.open) return <SoonService id={asked.id} />;
   const t = await getTranslations("me.thread");
   const c = await getTranslations("me.chat");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
@@ -51,6 +54,7 @@ export default async function Messages({ searchParams }: {
       {!intake && website ? <Card data-testid="chat-none">
         <form action={startChat} className="grid gap-3">
           <input type="hidden" name="order" value={website.id} />
+          <input type="hidden" name="service" value="website" />
           <p>{c("begin")}</p>
           <Button type="submit">{c("start")}</Button>
         </form></Card> : null}
@@ -97,5 +101,17 @@ export default async function Messages({ searchParams }: {
       {intake?.status === "handed-over" ? <p role="status"
         data-testid="chat-done">{c("done")}</p> : null}
     </div>
+  </div>;
+}
+
+/** A service no client can order yet: said plainly, with a way back. */
+async function SoonService({ id }: { id: string }) {
+  const t = await getTranslations("appServiceChat");
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const name = serviceChat(id)!.name[lang];
+  return <div className="rise" data-testid="service-soon">
+    <h1 className="app-t-h1">{name}</h1>
+    <EmptyState className="mt-6" icon={<MessagesSquare size={20} />}
+      title={t("soonTitle")} body={t("soon", { name })} />
   </div>;
 }

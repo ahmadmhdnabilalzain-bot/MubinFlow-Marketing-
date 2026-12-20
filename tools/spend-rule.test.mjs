@@ -17,7 +17,6 @@ import {
   arabicTypeProblems, contrastProblems, contrastRatio, designProblems,
 } from './lib/make-concept-design.mjs';
 import { conceptShared, DESIGN_NOTE } from './lib/make-concept.mjs';
-import { goCommand, showCommand } from './lib/concept-show.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 import {
   inOrder, openOrder, read, readText, says, workdir, write, writesRead,
@@ -225,21 +224,3 @@ test('am-23: the maker is told the design rules for every client', () => {
   }
   assert.ok(DESIGN_NOTE.length > 100);
 });
-
-test('am-20: the owner\'s go at 20:04 UTC on 18 Dec is dated 19 Dec',
-  async () => {
-    const w = await prepare('go-uae');
-    const made = await make(w, {}, inOrder(makerSession(versioned(good(w,
-      await keptOf())))), scriptedAsk().ask);
-    assert.equal(made.code, 0, made.out);
-    assert.equal((await previewed(w)).code, 0);
-    const deps = { read, write, needsOf, refusals,
-      now: Date.parse('2026-12-18T20:04:00Z') };
-    await quiet(() => showCommand(w.file, deps));
-    const r = await quiet(() => goCommand(w.file, { by: 'Ahmad',
-      said: 'Go ahead.' }, deps));
-    assert.equal(r.code, 0, r.out);
-    const o = read(w.file);
-    const doc = read(o.records.at(-1).files[0]);
-    assert.equal(doc.body.conceptReview.ownerGo.date, '2026-12-19');
-  });

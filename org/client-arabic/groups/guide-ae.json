@@ -1,0 +1,91 @@
+{
+  "en": {
+    "title": ".ae domain names: point your domain name to your website",
+    "intro": [
+      "Names ending in `.ae` are bought through registrars that the UAE ",
+      "registry accredits. The steps are the same whichever accredited ",
+      "registrar you use."
+    ],
+    "s1": [
+      "Find your registrar. If you have none yet, the TDRA publishes a ",
+      "list of accredited registrars on its `aeDA` pages."
+    ],
+    "s2": [
+      "Sign in to your registrar's client area and open the list of your ",
+      "domain names."
+    ],
+    "s3": [
+      "Open your `.ae` domain name and find where its DNS records are ",
+      "edited. It depends on where your name servers point: the ",
+      "registrar's `DNS Management`, your host's `Zone Editor` in ",
+      "cPanel, or another provider such as Cloudflare."
+    ],
+    "s4": [
+      "If the registrar asks whether to create DNS for the domain name, ",
+      "confirm. No record works until that is done."
+    ],
+    "s5": [
+      "Add the `A` record for the main name and the `CNAME` record for ",
+      "`www` with the values from your host, then save."
+    ],
+    "s6": [
+      "Wait. At the accredited registrar we read, changes usually work ",
+      "within a couple of hours."
+    ],
+    "n1": [
+      "Editing or deleting the wrong `A` or `MX` record can take your ",
+      "website or email offline. If you are not sure, ask your ",
+      "registrar's support to add the records for you."
+    ],
+    "n2": [
+      "Each registrar has its own screens. If yours is not shown here, ",
+      "look for `DNS`, `DNS Management` or `Zone Editor` in the settings ",
+      "of the domain name."
+    ]
+  },
+  "ar": {
+    "title": "أسماء النطاقات `.ae`: توجيه اسم النطاق إلى موقعك",
+    "intro": [
+      "تُشترى الأسماء المنتهية بـ `.ae` عبر شركات تسجيل معتمدة لدى سجل ",
+      "النطاقات في دولة الإمارات. والخطوات واحدة أياً كانت شركة التسجيل ",
+      "المعتمدة التي تستخدمها."
+    ],
+    "s1": [
+      "حدّد شركة التسجيل لديك. وإن لم تكن لديك شركة بعد، فتنشر الهيئة ",
+      "العامة لتنظيم قطاع الاتصالات والحكومة الرقمية (TDRA) قائمة ",
+      "بالشركات المعتمدة في صفحات `aeDA`."
+    ],
+    "s2": [
+      "سجّل الدخول إلى منطقة العملاء لدى شركة التسجيل وافتح قائمة أسماء ",
+      "نطاقاتك."
+    ],
+    "s3": [
+      "افتح اسم نطاقك `.ae` وابحث عن موضع تعديل سجلات DNS الخاصة به. ",
+      "ويتوقف ذلك على الجهة التي تشير إليها خوادم الأسماء: أداة `DNS ",
+      "Management` لدى شركة التسجيل، أو `Zone Editor` في cPanel لدى جهة ",
+      "الاستضافة، أو مزوّد آخر مثل Cloudflare."
+    ],
+    "s4": [
+      "إذا سألتك شركة التسجيل عن إنشاء DNS لاسم النطاق فأكّد ذلك؛ إذ لا ",
+      "يعمل أي سجل قبل ذلك."
+    ],
+    "s5": [
+      "أضف سجل `A` للاسم الرئيس وسجل `CNAME` للعنوان `www` بالقيم التي ",
+      "زوّدتك بها جهة الاستضافة، ثم احفظ."
+    ],
+    "s6": [
+      "انتظر؛ ففي شركة التسجيل المعتمدة التي قرأنا صفحاتها تسري ",
+      "التغييرات عادةً خلال ساعتين تقريباً."
+    ],
+    "n1": [
+      "قد يؤدي تعديل سجل `A` أو `MX` الخاطئ أو حذفه إلى توقف موقعك أو ",
+      "بريدك الإلكتروني. وإن لم تكن متأكداً فاطلب من دعم شركة التسجيل أن ",
+      "تضيف السجلات نيابةً عنك."
+    ],
+    "n2": [
+      "لكل شركة تسجيل شاشاتها الخاصة. فإن لم تكن شركتك مذكورة هنا فابحث ",
+      "عن `DNS` أو `DNS Management` أو `Zone Editor` في إعدادات اسم ",
+      "النطاق."
+    ]
+  }
+}

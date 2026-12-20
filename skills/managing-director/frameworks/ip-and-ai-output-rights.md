@@ -56,7 +56,7 @@ another is edited.
 
 Starting point for the payment trigger: assignment takes effect on
 receipt of the final instalment; because payment in advance is the
-rule (4ea), the trigger is nearly always met before delivery. When to
+rule (4qr), the trigger is nearly always met before delivery. When to
 depart: a client who needs to publish before final payment (a launch) is
 given a written licence to publish that one asset, and the assignment
 still waits for the whole balance.

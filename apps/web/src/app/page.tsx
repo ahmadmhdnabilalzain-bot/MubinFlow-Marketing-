@@ -5,5 +5,5 @@ import { currentSeat } from "../server/seat";
 export default async function Home() {
   const seat = await currentSeat();
   if (!seat) redirect("/sign-in");
-  redirect(seat.reader === "operator" ? "/operator" : "/client");
+  redirect(seat.reader === "operator" ? "/owner" : "/client");
 }

@@ -1,40 +1,48 @@
-# Scope control and change orders (the operations side)
+# Scope control and scope changes (the operations side)
 
-Verified: 2026-12-10
+Verified: 2026-12-10; rules updated 2026-12-20 (LEDGER 4qq to 4qy).
 
 **Trigger:** logged hours pass hours sold; a request arrives outside the
-signed scope; revision rounds pass the count; a client asks for a date
-earlier than planned; margin on a client falls under the test line
-(a measure, not a price).
+signed scope; revision rounds pass two; a client asks for a date earlier
+than planned; margin on a client falls under the test line (a measure,
+not a price).
 
-Price is the owner's fixed price (4ml). Hours are a delivery plan and a burn
+**The rules.** Pricing is parked (4qq): you never quote or set a price.
+There are no new orders that carry a price and no manual adjustment
+(4qy): a request outside the signed scope is a new order the client
+places, from the set price list, paid in full in advance with no
+deposit (4qs), confirmed by the provider and never marked paid by
+anyone (4qx). Every order includes two revision rounds; a third is
+refused plainly (4qr). No person from our side waits or confirms
+(4qp): the flow and the agents do. Hours are a delivery plan and a burn
 measure only; they never set or discount a price.
 
 **Who owns what.** The account manager owns the client conversation and
-the `change-order` artifact (method: the account-manager pack's
-scope-change playbook and negotiation-scope framework; the Managing
-Director signs). Operations owns the evidence: hours, approvals, load
-and the cost of the change. This playbook is that evidence and the
-rule that work does not start before the signature.
+the `change-order` artifact, a scope and dates record with no price
+(method: the account-manager pack's scope-change playbook; the Managing
+Director agent signs). Operations owns the evidence: hours, approvals,
+load and the cost of the change to us. This playbook is that evidence
+and the rule that out-of-scope work does not start before the client's
+new order is paid.
 
 **Inputs:** `proposal` (scope, exclusions, rounds, change control),
 `resource-confirmation`, `task-log`, the effort record (one host row
 for each finished task: `kind`, `jobRef`, `runs`, `cost`), approvals trail,
-`project-plan`, cost sheet, capacity table.
+`project-plan`, capacity table.
 
-**Output:** a creep finding with numbers, a priced change, and a hold
-or release for the work. Never contact the client; hand to the account
-manager.
+**Output:** a creep finding with numbers, a cost to us in hours and
+calendar, and a hold or release for the work. Never contact the client;
+hand to the account manager.
 
 ## What a senior does, in order
 
 1. Reads the scope line first, then the hours. The signed words decide
    whether something is creep; the hours show it early.
 2. Detects creep from the log, not from feeling (below).
-3. Prices the change in hours, money, calendar and load.
-4. Holds the out-of-scope work until the change order is signed, and says
-   so to the project manager in writing the same day.
-5. Reports the leak to the Managing Director with its cost, not as a
+3. Measures the change in hours, calendar and load, never in a price.
+4. Holds the out-of-scope work until the client's new order is paid, and
+   says so to the project manager in writing the same day.
+5. Reports the leak to the Managing Director with its cost to us, not as a
    complaint about the client.
 
 ## Detect from hours and approvals
@@ -46,8 +54,8 @@ Weekly, per client, from the log and the effort record (read with
   working days). Amber at 1.10, red at 1.20 [judgment]. Hours are a
   burn measure only; they never set or discount a price (4ch).
 - **Rounds**: count review-to-rework returns per deliverable from the
-  approvals trail. Over the proposal's round count is a change, whatever
-  the reason; under it with rising hours is a quality problem, not
+  approvals trail. A third round is refused plainly, whatever the
+  reason; under it with rising hours is a quality problem, not
   scope (see [quality system](quality-system.md)).
 - **Request type**: tag each new task as in scope, in scope but over
   volume, or out of scope, quoting the scope line [S82]. Log every
@@ -63,85 +71,65 @@ forces the decision, so fixed-fee creep is the costliest [S82]. A
 change at any of the moments (kick-off, a request, a round, a date)
 would have stopped it [S82].
 
-## Price the change
+## Measure the change (hours and calendar, no price)
 
 1. Hours by role from the specialist and the project manager. Done
    when each role has hours, with the measured overrun ratio from
    [capacity planning](capacity-planning.md), not the optimistic
    estimate.
-2. Cost = hours x loaded rate (see
-   [agency financials](../frameworks/agency-financials.md)) plus tools,
-   model spend and freelancers. Price is the owner's fixed price (4ml); the
-   account manager carries it to the client.
-3. Capacity: does the added load keep every person, agent and
+2. Capacity: does the added load keep every person, agent and
    releaser at or under 80 per cent in each affected week? If not,
    state the fix (later start, freelancer, agent) and its approver.
-4. Calendar: new dates with Ramadan, Eid and client approval windows
+3. Calendar: new dates with Ramadan, Eid and client approval windows
    (see [uae-market](../../uae-market/SKILL.md)); never promise a date
    operations has not placed in the plan.
-5. Margin: client delivery margin with and without the change. A change
-   is priced by a new cost sheet; the Managing Director gets the
-   margin number.
-
-6. **State the price of the out-of-scope hours as a figure,** not only
-   a share.
-   1. Split the logged hours line by line against the signed scope: in
-      scope, in scope but over volume, out of scope. Done when each
-      hour has one label and the scope line it rests on.
-   2. Out-of-scope hours x the loaded hourly cost, plus model and
-      freelancer cost, is the cost sheet; the price is the owner's,
-      in AED (4ml). Done when an AED figure stands next to the
-      hours. Show the margin lost at cost only as contrast.
-   3. Hours in scope but over a volume cap are priced the same way;
-      say which part is which.
-   4. Run `node skills/operations-manager/scripts/change-price.mjs
-      --rate AED --in H --over H --out H --extras AED`. Never
-      discount (4ch).
-
-   Worked example: [Sharjah retail](../examples/change-price-sharjah.md).
+4. Split the logged hours line by line against the signed scope: in
+   scope, in scope but over volume, out of scope. Done when each hour
+   has one label and the scope line it rests on. State the cost to us
+   as hours and, for the Managing Director only, as cost. The
+   [Sharjah example](../examples/change-price-sharjah.md) and its
+   script are parked under 4qq: never show their output to a client.
 
 ## Hold and release
 
-- No signature, no start. There is no goodwill cap and no free extra:
-  one free revision on clear feedback is in the price; anything more is
-  a change order at the owner's price, paid first.
-- Emergency (a wrong claim live, a legal request): protect first, price
-  after; log the hours and send the change order within two working
-  days [judgment].
-- On signature: project manager updates the plan; operations updates
+- No payment, no start. There is no goodwill cap and no free extra: two
+  revision rounds on clear feedback are in the order; anything more is a
+  new order the client places, paid in full first, or refused.
+- Emergency (a wrong claim live, a legal request): protect first; log
+  the hours and hand the record to the account manager within two
+  working days [judgment]. A fix of our own miss is never charged.
+- On payment: project manager updates the plan; operations updates
   the capacity table and the resource confirmation (see
   [confirm resources](confirm-resources.md)); the change is added to the
   change log.
-- A change order that the client will not sign: the work stays out;
-  the account manager owns the talk (see the account-manager pack).
+- A new order that the client will not place: the work stays out; the
+  account manager owns the talk (see the account-manager pack).
 
 ## Report to the Managing Director
 
-One block in the `ops-review`: hours sold, logged, ratio, changes
-priced and signed, changes declined, hours worked unsigned (must be
-zero), margin effect. Repeat clients with creep two months in a row are
-named, with a recommendation (price at renewal, a volume cap, a rounds
-cap, a different delivery model).
+One block in the `ops-review`: hours sold, logged, ratio, scope changes
+recorded, requests refused, hours worked before payment (must be zero), margin
+effect. Repeat clients with creep two months in a row are
+named, with a recommendation (a volume cap, a different delivery model).
 
 ## Worked example (Daleel Home Care, one month)
 
-- Scope: 8 blog articles, one free revision each, 30 hours, fee AED 7,500.
+- Scope: 8 blog articles, two revision rounds each, 30 hours.
 - By day 15 of 20: logged 21 hours against 22.5 pro rata (0.93, fine).
   By day 20: 41 hours; ratio 41 / 30 = 1.37.
 - Approvals trail: 5 of 8 articles had 3 or 4 review rounds; the client's
   dispatcher and the owner reviewed in turn. Rounds, not volume, caused
   the leak: 9 extra rounds at about 1.2 hours = 10.8 of the 11 hours.
-- Price: the extra work gets a new cost sheet (the 11 hours at AED 130
-  loaded = AED 1,430 of cost, plus any tool or model spend); the client
-  price is the owner's fixed price (4ml), AED 7,150 for this change. The
-  hours table is the delivery plan, not the price. Margin on the line,
-  measured only, fell from 48.0 to 28.9 per cent (cost 3,900 then 5,330
-  against AED 7,500).
+- Cost to us: the 11 extra hours at AED 130 loaded = AED 1,430, plus any tool or
+  model spend. The hours table is the delivery plan, not a price; no price is
+  quoted (4qq). Margin on the line, measured only, fell from 48.0 to 28.9 per
+  cent.
 - Action: a request for Urdu versions arrived in week 4; operations
-  tells the project manager to hold it. The account manager gets the
-  rounds table and a draft `change-order` for the Urdu versions and a
-  rounds cap (one consolidated review from one named approver). The
-  Managing Director signs. Owner and date go in the change log; review
+  tells the project manager to hold it. The account manager gets the rounds
+  table; the Urdu versions are a new order for the client to place, and rounds
+  are capped at two (one consolidated review per round from one named approver).
+  The Managing Director agent signs the record. Owner and date go in the change
+  log; review
   next month's rounds.
 
 ## The memo to the Managing Director
@@ -155,8 +143,7 @@ anything. Fixed shape, one page, in this order:
    logged, margin before and after; items counted).
 2. **Cause:** which change was taken without an order, and in which
    round or week. Name the approvals-trail rows, not a person.
-3. **Effect:** extra hours and AED (cost of the hours, and the price a
-   signed order would have carried, the owner's fixed price).
+3. **Effect:** extra hours and AED of cost to us.
 4. **Prevention:** the one change to the process, with owner and date.
    One change only, so the result can be read.
 5. **Check row:** the metric that shows it worked, its baseline, the
@@ -174,9 +161,9 @@ complete.
 8. **Dependency risk.** Name any line resting on one supplier, one
    creator network or one shooter, the day it fails, and the
    fall-back with its cost.
-9. **One change-order trigger.** A stated, measurable condition (for
-   example burn at amber, a third pass on one piece) that opens a
-   change order without a meeting.
+9. **One trigger.** A stated, measurable condition (for example burn at amber, a
+   third pass on one piece) that holds the work and opens a scope record without
+   a meeting.
 10. **Order limit.** When the client's own control caps a single
    order, never split one piece of work into two orders to stay
    under it. Show the real value, hand the approval to the account
@@ -189,14 +176,13 @@ Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
 Worked case (invented agency, fixed fee AED 9,000 per period, 40 hours sold, 3
 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4
-rounds against 1 free revision sold; approvals trail from three reviewers. Memo:
+rounds against 2 sold; approvals trail from three reviewers. Memo:
 finding, margin 46 per cent down to 31 per cent (n = 6 deliverables, one month);
-cause, the third and fourth rounds were taken on a verbal yes with no order
-(every round after the free revision is a change order); effect, 12 hours, AED
-1,560 cost, and AED 7,800 of work a signed order would have priced; prevention,
-from 1 next month one consolidated round from one named approver, no third round
-starts without an order, owner the project manager; check row, rounds per
-deliverable, baseline 4, target 1, read after four weeks; not doing, no discount
+cause, the third and fourth rounds were taken on a verbal yes (every round after
+the second is refused plainly); effect, 12 hours, AED 1,560 cost; prevention,
+from next month one consolidated round from one named approver, no third round
+ever starts, owner the project manager; check row, rounds per
+deliverable, baseline 4, target 2, read after four weeks; not doing, no discount
 and no free round. One change, one check.
 
 ## Failure modes
@@ -204,10 +190,10 @@ and no free round. One change, one check.
 - Apology after the work: the hours are sunk and the client now expects
   them free. Catch with the weekly burn.
 - Counting hours without rounds: the cause is lost. Always split.
-- A change priced at cost: the margin on the extra work is zero. Price
-  by the owner's fixed price (4ml). No discount.
-- Starting work "to keep the client happy" on a verbal yes: a verbal yes
-  is not a signature (see the account-manager pack on approvals).
+- Extra work taken without a new paid order: the margin on it is zero. Hold it.
+  No discount.
+- Starting work "to keep the client happy" on a verbal yes: a verbal yes is not
+  a paid order (see the account-manager pack on approvals).
 
 **Effort:** one hour a week across all clients; two hours per change.
 
@@ -215,17 +201,18 @@ and no free round. One change, one check.
 
 Pick the handling by what the extra work is [judgment].
 
-- **Inside the package's counts**: Do it, record it. Why not the others: A
-  change order for a counted item insults the client.
-- **Over the count, small, first time**: A written change order at the owner's
-  price, paid first. Why not the others: Free work sets the price at nothing.
-- **A new direction on approved work**: New sheet and a re-baseline. Why not
+- **Inside the package's counts**: Do it, record it. Why not the others:
+  Refusing a counted item insults the client.
+- **Over the count, small, first time**: A new order from the client, paid in
+  full first, or a swap. Why not the others: Free work sets the price at
+  nothing.
+- **A new direction on approved work**: A new order and a re-baseline. Why not
   the others: Rework inside the old price spends the buffer.
-- **Repeating over-count**: Re-price the package on a new sheet. Why not
-  the others: Order after order tires the client.
+- **Repeating over-count**: A volume cap in the next order. Why not the others:
+  Order after order tires the client.
 
-- Hold and release fits work waiting on payment. It does not fit an
-  urgent safety or legal correction: do that and invoice after.
+- Hold and release fits work waiting on payment. It does not fit an urgent
+  safety or legal correction: do that first.
 - Never grant a discount to settle it; trade scope or term by a new
   sheet (4ch).
 - Trap: finding out at month end. Detect from hours and approvals

@@ -1,0 +1,410 @@
+TAP version 13
+# Subtest: our own site opens a job; launch lists every open record
+ok 1 - our own site opens a job; launch lists every open record
+  ---
+  duration_ms: 6058.889292
+  type: 'test'
+  ...
+# Subtest: hosting: none yet shows the steps, a named host needs a domain
+not ok 2 - hosting: none yet shows the steps, a named host needs a domain
+  ---
+  duration_ms: 1879.188707
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/delivery-cli.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /STEP Pick a registrar/. Input:
+    
+    'RECORDED hosting none-yet\n' +
+      'STEP We deliver your finished website as a zip file, with a note in English and Arabic.\n' +
+      'STEP This is your website. When you get a host, tell us and we will connect it for you.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    RECORDED hosting none-yet
+    STEP We deliver your finished website as a zip file, with a note in English and Arabic.
+    STEP This is your website. When you get a host, tell us and we will connect it for you.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/delivery-cli.test.mjs:63:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: an adjustment is recorded, one round at a time
+ok 3 - an adjustment is recorded, one round at a time
+  ---
+  duration_ms: 8361.477602
+  type: 'test'
+  ...
+# Subtest: a failed live check is filed and keeps the launch refused
+ok 4 - a failed live check is filed and keeps the launch refused
+  ---
+  duration_ms: 22711.629356
+  type: 'test'
+  ...
+# Subtest: every service has a question set of five stages
+ok 5 - every service has a question set of five stages
+  ---
+  duration_ms: 2.099446
+  type: 'test'
+  ...
+# Subtest: a signed intake of each service stands, and one sample breaks per gate
+ok 6 - a signed intake of each service stands, and one sample breaks per gate
+  ---
+  duration_ms: 37.121265
+  type: 'test'
+  ...
+# Subtest: the sector comes from the intake's own record, not the set
+ok 7 - the sector comes from the intake's own record, not the set
+  ---
+  duration_ms: 1.990436
+  type: 'test'
+  ...
+# Subtest: no reference sites needs a picked style direction
+ok 8 - no reference sites needs a picked style direction
+  ---
+  duration_ms: 1.024754
+  type: 'test'
+  ...
+# Subtest: the assets flag must be recorded for copy, photos and logo
+ok 9 - the assets flag must be recorded for copy, photos and logo
+  ---
+  duration_ms: 1.218481
+  type: 'test'
+  ...
+# Subtest: the deliverable list must be confirmed as it now stands
+ok 10 - the deliverable list must be confirmed as it now stands
+  ---
+  duration_ms: 5.469606
+  type: 'test'
+  ...
+# Subtest: a service with no set, or the wrong shape, is refused
+ok 11 - a service with no set, or the wrong shape, is refused
+  ---
+  duration_ms: 0.402412
+  type: 'test'
+  ...
+# Subtest: the client's benchmarks are kept with the order
+ok 12 - the client's benchmarks are kept with the order
+  ---
+  duration_ms: 0.372791
+  type: 'test'
+  ...
+# Subtest: a handle stays a handle: no page, no made-up address
+ok 13 - a handle stays a handle: no page, no made-up address
+  ---
+  duration_ms: 1.70925
+  type: 'test'
+  ...
+# Subtest: captures go into the private references clone, never here
+ok 14 - captures go into the private references clone, never here
+  ---
+  duration_ms: 0.731135
+  type: 'test'
+  ...
+# Subtest: client benchmarks sit beside the floor and never change it
+ok 15 - client benchmarks sit beside the floor and never change it
+  ---
+  duration_ms: 0.312244
+  type: 'test'
+  ...
+# Subtest: missing assets lead to placeholders and Nano Banana 3 only
+ok 16 - missing assets lead to placeholders and Nano Banana 3 only
+  ---
+  duration_ms: 0.140001
+  type: 'test'
+  ...
+# Subtest: the order opened from a signed intake keeps the client's sites and the assets flag, and only a website intake opens it
+ok 17 - the order opened from a signed intake keeps the client's sites and the assets flag, and only a website intake opens it
+  ---
+  duration_ms: 390.768898
+  type: 'test'
+  ...
+# Subtest: a licence is required only of the sectors the set names
+ok 18 - a licence is required only of the sectors the set names
+  ---
+  duration_ms: 1.415726
+  type: 'test'
+  ...
+# Subtest: the scheduling playbook exists and the Router names it
+ok 19 - the scheduling playbook exists and the Router names it
+  ---
+  duration_ms: 0.84776
+  type: 'test'
+  ...
+# Subtest: peak-time step and posting-only access are stated
+ok 20 - peak-time step and posting-only access are stated
+  ---
+  duration_ms: 0.422077
+  type: 'test'
+  ...
+# Subtest: the costing example shows cost, the fixed price and the margin
+ok 21 - the costing example shows cost, the fixed price and the margin
+  ---
+  duration_ms: 0.350227
+  type: 'test'
+  ...
+# Subtest: each pack service list names all three new offers
+ok 22 - each pack service list names all three new offers
+  ---
+  duration_ms: 19.05766
+  type: 'test'
+  ...
+# Subtest: no pack line says the content package posts
+ok 23 - no pack line says the content package posts
+  ---
+  duration_ms: 121.041162
+  type: 'test'
+  ...
+# Subtest: campaigns are the fixed ads service, not x 20 (4gr, 4hq)
+ok 24 - campaigns are the fixed ads service, not x 20 (4gr, 4hq)
+  ---
+  duration_ms: 0.298374
+  type: 'test'
+  ...
+# Subtest: no pack prices campaign work at x 20; the price is the sheet (4gr)
+ok 25 - no pack prices campaign work at x 20; the price is the sheet (4gr)
+  ---
+  duration_ms: 14.311849
+  type: 'test'
+  ...
+# Subtest: 4oa: a verdict of the same row and round replaces the old one
+ok 26 - 4oa: a verdict of the same row and round replaces the old one
+  ---
+  duration_ms: 5.892162
+  type: 'test'
+  ...
+# Subtest: 4oa: the arguments are read, an unknown one refused
+ok 27 - 4oa: the arguments are read, an unknown one refused
+  ---
+  duration_ms: 0.300074
+  type: 'test'
+  ...
+# Subtest: 4oa: the rows are the logo rows of the catalogue, each with a capture
+ok 28 - 4oa: the rows are the logo rows of the catalogue, each with a capture
+  ---
+  duration_ms: 8.843175
+  type: 'test'
+  ...
+# Subtest: 4oa: the stage is the grey panel, found by colour
+ok 29 - 4oa: the stage is the grey panel, found by colour
+  ---
+  duration_ms: 1.829411
+  type: 'test'
+  ...
+# Subtest: 4qt: no client-facing path offers hosting by us
+ok 30 - 4qt: no client-facing path offers hosting by us
+  ---
+  duration_ms: 577.830802
+  type: 'test'
+  ...
+# Subtest: 4qt: the scan finds a planted offer to host
+ok 31 - 4qt: the scan finds a planted offer to host
+  ---
+  duration_ms: 1.373869
+  type: 'test'
+  ...
+# Subtest: 4qt: the open pricing line for hosting stays in view
+ok 32 - 4qt: the open pricing line for hosting stays in view
+  ---
+  duration_ms: 564.934676
+  type: 'test'
+  ...
+# Subtest: 4qp: no org/lifecycle artefact is released by person or operator
+ok 33 - 4qp: no org/lifecycle artefact is released by person or operator
+  ---
+  duration_ms: 2.530761
+  type: 'test'
+  ...
+# Subtest: 4qp: no code path files a person actor or a person wait for an order step
+ok 34 - 4qp: no code path files a person actor or a person wait for an order step
+  ---
+  duration_ms: 61.949206
+  type: 'test'
+  ...
+# Subtest: 4qp: the release data itself reads client, agent or show
+ok 35 - 4qp: the release data itself reads client, agent or show
+  ---
+  duration_ms: 0.50421
+  type: 'test'
+  ...
+# Subtest: 4qp: planted violations are caught (the check can fail)
+ok 36 - 4qp: planted violations are caught (the check can fail)
+  ---
+  duration_ms: 1.935861
+  type: 'test'
+  ...
+# order opened: /tmp/read-back-default-gQI9dC/held.json
+# order opened: /tmp/read-back-default-gQI9dC/plant.json
+# Subtest: read-back: an order on a signed intake is held until the client confirms the read-back
+ok 37 - read-back: an order on a signed intake is held until the client confirms the read-back
+  ---
+  duration_ms: 5.128985
+  type: 'test'
+  ...
+# Subtest: read-back: a stand-in brief is exempt
+ok 38 - read-back: a stand-in brief is exempt
+  ---
+  duration_ms: 0.118398
+  type: 'test'
+  ...
+# Subtest: a planted bypass is caught: no flag, forged record, stale brief
+ok 39 - a planted bypass is caught: no flag, forged record, stale brief
+  ---
+  duration_ms: 1.565325
+  type: 'test'
+  ...
+# Subtest: 4nj: technical rows name the built-site checkers
+ok 40 - 4nj: technical rows name the built-site checkers
+  ---
+  duration_ms: 0.511535
+  type: 'test'
+  ...
+# Subtest: 4nj: proof rows name the evidence pack files and checkers
+ok 41 - 4nj: proof rows name the evidence pack files and checkers
+  ---
+  duration_ms: 0.09763
+  type: 'test'
+  ...
+# Subtest: 4nj: the gaps left are only those needing an owner or the lead
+ok 42 - 4nj: the gaps left are only those needing an owner or the lead
+  ---
+  duration_ms: 0.515255
+  type: 'test'
+  ...
+# Subtest: 4nj: a held row keeps no gap that says nothing was built
+ok 43 - 4nj: a held row keeps no gap that says nothing was built
+  ---
+  duration_ms: 0.136262
+  type: 'test'
+  ...
+# Subtest: a consistent set passes
+ok 44 - a consistent set passes
+  ---
+  duration_ms: 1.940753
+  type: 'test'
+  ...
+# Subtest: a missing service fails
+ok 45 - a missing service fails
+  ---
+  duration_ms: 0.248673
+  type: 'test'
+  ...
+# Subtest: an unknown or repeated service fails
+ok 46 - an unknown or repeated service fails
+  ---
+  duration_ms: 0.193525
+  type: 'test'
+  ...
+# Subtest: available must be true or false; agency-only is never available
+ok 47 - available must be true or false; agency-only is never available
+  ---
+  duration_ms: 0.183221
+  type: 'test'
+  ...
+# Subtest: a service with no documents needs partOf, with documents
+ok 48 - a service with no documents needs partOf, with documents
+  ---
+  duration_ms: 0.290863
+  type: 'test'
+  ...
+# Subtest: local-profile is no longer a service
+ok 49 - local-profile is no longer a service
+  ---
+  duration_ms: 0.102065
+  type: 'test'
+  ...
+# Subtest: an artifact in no service fails
+ok 50 - an artifact in no service fails
+  ---
+  duration_ms: 0.142901
+  type: 'test'
+  ...
+# Subtest: an artifact in two services fails
+ok 51 - an artifact in two services fails
+  ---
+  duration_ms: 0.092713
+  type: 'test'
+  ...
+# Subtest: a service listing an unknown artifact fails
+ok 52 - a service listing an unknown artifact fails
+  ---
+  duration_ms: 0.24823
+  type: 'test'
+  ...
+# Subtest: an artifact needs inProduct, true outside agency-only
+ok 53 - an artifact needs inProduct, true outside agency-only
+  ---
+  duration_ms: 0.302343
+  type: 'test'
+  ...
+# Subtest: a whenId is kebab-case and names one condition
+ok 54 - a whenId is kebab-case and names one condition
+  ---
+  duration_ms: 0.26938
+  type: 'test'
+  ...
+# Subtest: inScopeWhenAny names other known services
+ok 55 - inScopeWhenAny names other known services
+  ---
+  duration_ms: 0.286739
+  type: 'test'
+  ...
+# Subtest: holdsWhen may be plan
+ok 56 - holdsWhen may be plan
+  ---
+  duration_ms: 0.079091
+  type: 'test'
+  ...
+# Subtest: holdsWhen is agent, plan or known services only
+ok 57 - holdsWhen is agent, plan or known services only
+  ---
+  duration_ms: 0.203422
+  type: 'test'
+  ...
+# Subtest: 4dz: the three service names and Arabic match the ledger
+ok 58 - 4dz: the three service names and Arabic match the ledger
+  ---
+  duration_ms: 0.10902
+  type: 'test'
+  ...
+# Subtest: 4dv: a standalone route lists the signers its documents need
+ok 59 - 4dv: a standalone route lists the signers its documents need
+  ---
+  duration_ms: 0.330609
+  type: 'test'
+  ...
+# Subtest: 4dv: no standalone route goes through marketing-strategy
+ok 60 - 4dv: no standalone route goes through marketing-strategy
+  ---
+  duration_ms: 0.250909
+  type: 'test'
+  ...
+# Subtest: 4lg: the search service names all five parts in both languages
+ok 61 - 4lg: the search service names all five parts in both languages
+  ---
+  duration_ms: 0.122185
+  type: 'test'
+  ...
+# Subtest: 4lg: the priced search item carries the five-part name
+ok 62 - 4lg: the priced search item carries the five-part name
+  ---
+  duration_ms: 0.897673
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 61
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39108.737087

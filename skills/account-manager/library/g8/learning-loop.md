@@ -17,7 +17,7 @@ A project closes, a campaign ends, or twelve months of a package pass.
    manager, two specialists; the client is invited only if the
    agency's contract and mood allow.
 2. Before the meeting gather: the brief, the plan, the results, the
-   change orders, the margin
+   new orders, the margin
    ([client profitability](../../frameworks/account-financials.md)),
    the satisfaction comments ([satisfaction](client-satisfaction.md)).
 3. Run it in four parts: what we set out to do; what happened (with

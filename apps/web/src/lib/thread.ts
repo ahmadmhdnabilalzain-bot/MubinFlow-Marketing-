@@ -46,11 +46,22 @@ function turnsOf(kind: "intake" | "adjust", job: string | null,
     unread: open && t.from === "agent" && i === last }));
 }
 
+/** What a queued message is, by the reason the flow gave it. */
+function kindOf(reason: string): ThreadKind {
+  return reason === "delivery" ? "delivery"
+    : reason === "site-live" ? "site-live"
+      : reason === "site-waiting" ? "site-waiting" : "reminder";
+}
+
+/** The sender files a `<id>/sent` copy of each message it hands on:
+ * the thread shows the message once, not its copy. */
+const mirror = (id: string) => id.endsWith("/sent");
+
 function messageEntry(m: ThreadInput["messages"][number],
   by: Map<string, ThreadInput["deliveries"][number]>): ThreadEntry {
   const d = m.delivery ? by.get(m.delivery) : undefined;
   return { id: `message:${m.id}`, at: m.at,
-    kind: m.reason === "delivery" ? "delivery" : "reminder",
+    kind: kindOf(m.reason),
     from: m.direction === "in" ? "you" : "system", text: m.text,
     job: m.job ?? null, unread: !m.read,
     download: d ? { job: d.job, version: d.version, name: d.name,
@@ -66,7 +77,8 @@ export function buildThread(i: ThreadInput): ThreadEntry[] {
     ...(i.intake ? turnsOf("intake", null, i.intake.turns,
       i.intake.status === "open") : []),
     ...i.adjust.flatMap((a) => turnsOf("adjust", a.job, a.turns, a.open)),
-    ...i.messages.map((m) => messageEntry(m, by)),
+    ...i.messages.filter((m) => !mirror(m.id))
+      .map((m) => messageEntry(m, by)),
     ...i.notices.map((n): ThreadEntry => ({ id: `notice:${n.id}`,
       at: n.at, kind: n.kind === "live" ? "site-live" : "site-waiting",
       from: "system", text: liveNotice(n.kind, n.domain), job: n.job,

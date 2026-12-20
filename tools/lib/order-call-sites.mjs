@@ -13,8 +13,6 @@ export const ORDER_CALL_SITES = [
     needle: 'context: orderContext(order)' },
   { file: 'tools/lib/visual-flow-council.mjs', call: 'council seats',
     needle: 'orderContext: orderContext(order' },
-  { file: 'tools/lib/approval-seats.mjs', call: 'approval seats',
-    needle: 'orderAsk(claudeAsk, opts.order)' },
   { file: 'tools/floor-gate.mjs', call: 'floor judge',
     needle: 'withContext(judge, a.context)' },
   { file: 'tools/floor-all.mjs', call: 'floor judge',
@@ -25,6 +23,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(raw, a.order)' },
   { file: 'tools/concept-bench.mjs', call: 'blind bench (command)',
     needle: 'orderAsk(raw, a.order)' },
+  { file: 'tools/lib/approval-seats.mjs', call: 'approval seats (4rd)',
+    needle: 'orderAsk(call, order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];
@@ -36,6 +36,9 @@ export const NOT_ON_AN_ORDER = [
       + 'amendments, never the order context, by design' },
   { file: 'tools/lib/floor-run.mjs',
     why: 'shared helpers of the floor tools; they ask nothing themselves' },
+  { file: 'tools/lib/concept-distinct-paid.mjs',
+    why: 'the blind pairwise judge sees two concepts\' fields and no '
+      + 'order context, by design (4rf)' },
   { file: 'tools/lib/reference-consumers.mjs',
     why: 'a list of paid calls the references check scans for' },
   { file: 'tools/lib/bar-fresh.mjs',

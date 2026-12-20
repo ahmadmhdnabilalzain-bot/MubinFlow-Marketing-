@@ -101,7 +101,7 @@ A job never stays amber for two weekly cycles without a decision.
    or not, options with their costs.
 2. You choose within one working day: absorb (float or buffer), trade
    (scope or a quality step), move (new date with the client's
-   consent), add (a change order for added work).
+   consent), add (a new order for added work).
 3. You tell the client in your own words with the options and a
    recommendation, then confirm in writing; the plan is changed after.
 4. Record the cause in the job file: client-caused, agency-caused or

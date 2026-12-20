@@ -46,7 +46,7 @@ The Account Manager produces it; you sign it off when it changes scope,
 price or dates. Pass only if all hold:
 - the new price is the owner's fixed price, and is not matched to a
   competitor's quote;
-- extra work is counted (deliverables, rounds) and a change order
+- extra work is counted (deliverables, rounds) and a new order
   (a new sheet, the owner's fixed price, paid first), or the scope is cut to
   keep the fee;
 - media stays off the fee line and with the client;
@@ -125,7 +125,7 @@ known before the failure). Thresholds are house rules [judgment].
 ## Traps
 
 - Judging by polish. Check numbers against their sources first.
-- Signing a change order because the client is pushing; the gate is
+- Signing a new order because the client is pushing; the gate is
   the same under pressure.
 - Letting the gate become a checklist that no one reads: sample five
   signed items a month and re-check them.

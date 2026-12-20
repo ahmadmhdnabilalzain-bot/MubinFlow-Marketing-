@@ -2,7 +2,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it }
   from "vitest";
 import { allow, clientIp, forgetTries, keysHeld, MAX_KEYS }
   from "../src/server/rate-limit";
-import { openSession, sendCode } from "../src/server/sign-in-core";
+import { openSession, sendCode, sendWith }
+  from "../src/server/sign-in-core";
+import { signupWait } from "../src/server/signup-limits";
+import type { Auth } from "../src/server/auth";
 import { scriptedCode } from "../src/server/auth";
 import { jobWorld } from "./job-world";
 
@@ -65,4 +68,32 @@ describe("the counter of tries", () => {
       expect(clientIp(h("a, 1.1.1.1, 9.9.9.9"),
         { MARKETING_TRUSTED_HOPS: "2" })).toBe("1.1.1.1");
     });
+});
+
+describe("the sign-up steps limit their tries", () => {
+  it("stops code requests and code checks, with a wait", () => {
+    const a = Array.from({ length: 8 }, () =>
+      signupWait("start", "x@example.test", "8.8.8.8"));
+    expect(a[0]).toBe(0);
+    expect(a.at(-1)).toBeGreaterThan(0);
+    const b = Array.from({ length: 14 }, () =>
+      signupWait("check", "proof-abc", "8.8.4.4"));
+    expect(b[0]).toBe(0);
+    expect(b.at(-1)).toBeGreaterThan(0);
+  });
+});
+
+describe("a known and an unknown address take the same time", () => {
+  it("does not wait for the mail to be sent", async () => {
+    let done = false;
+    const slow: Auth = { scripted: false, provider: {
+      sendCode: () => new Promise((r) => setTimeout(() => {
+        done = true; r({ ok: true });
+      }, 400)),
+      verifyCode: async () => ({ ok: false, message: "no" }) } };
+    const t0 = Date.now();
+    expect(await sendWith(slow, OWNER, "9.9.9.9")).toBe("ok");
+    expect(Date.now() - t0).toBeLessThan(300);
+    expect(done).toBe(false);
+  });
 });

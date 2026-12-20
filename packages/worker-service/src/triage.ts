@@ -3,6 +3,7 @@
 // record of what it did, and always queues a plain message to the
 // client that there is a delay and when to expect the work. No person
 // is asked: nothing is addressed to an operator.
+import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage, dateAfter } from "./client-messages";
 import type { JobEnv, JobState } from "./jobs";
 
@@ -19,11 +20,9 @@ export type TriageRecord = {
 export const DELAY_DAYS = 2;
 
 const wordsOf = (job: string): { en: string; ar: string } =>
-  job.startsWith("website-order") ? { en: "your website",
-    ar: "موقعك الإلكتروني" }
-    : job.startsWith("read-post") || job === "read-day"
-      ? { en: "your results report", ar: "تقرير نتائجك" }
-      : { en: "your marketing work", ar: "أعمالك التسويقية" };
+  marketingClientLine(job.startsWith("website-order") ? "delay.website"
+    : job.startsWith("read-post") || job === "read-day" ? "delay.report"
+      : "delay.work");
 
 /** Handles a job that gave up: one alternative try, then the message. */
 export async function triage(e: JobEnv, client: string, s: JobState,
@@ -40,9 +39,9 @@ export async function triage(e: JobEnv, client: string, s: JobState,
   const w = wordsOf(s.job);
   await queueClientMessage(e, { client, kind: "delay", at,
     key: `delay/${s.job}/${s.slot}`,
-    en: `There is a short delay with ${w.en}. We are on it and expect `
-      + `to be back on track by ${expectedBy}.`,
-    ar: `هناك تأخير بسيط في ${w.ar}. نعمل على حله ونتوقع العودة إلى `
-      + `المسار الصحيح بحلول ${expectedBy}.` });
+    en: marketingClientLine("delay.message",
+      { what: w.en, by: expectedBy }).en,
+    ar: marketingClientLine("delay.message",
+      { what: w.ar, by: expectedBy }).ar });
   return rec;
 }

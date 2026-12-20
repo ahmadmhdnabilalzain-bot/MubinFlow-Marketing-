@@ -9,6 +9,8 @@ import { MarketingId } from "./marketing-id";
 import { MarketingAgentId } from "./marketing-org";
 import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
+import { marketingClientBoth, marketingClientLine }
+  from "./marketing-client-arabic";
 
 /** The rounds of change every order includes, and no more (LEDGER
  * 4qr). A number, never free text; the flow writes it on the job and
@@ -16,25 +18,21 @@ import { MarketingClientId } from "./marketing-product-ids";
 export const MARKETING_REVISION_ROUNDS = 2 as const;
 
 /** What the client is told about the rounds, in both languages: up
- * front, on each round and when the rounds are used. */
+ * front, on each round and when the rounds are used. The Arabic comes
+ * from the gated store (LEDGER 4me). */
 export const MARKETING_ROUNDS_TEXT = {
-  included: { en: "Two rounds of changes are included.",
-    ar: "تشمل خدمتك جولتين من التعديلات." },
-  used: { en: "Both included rounds of changes are used, so we cannot "
-    + "take another change round on this order. Thank you for your "
-    + "understanding.",
-  ar: "تم استخدام جولتَي التعديلات المشمولتين، لذلك لا يمكننا قبول "
-    + "جولة تعديل أخرى على هذا الطلب. شكرًا لتفهمك." },
+  included: marketingClientLine("rounds.included"),
+  used: marketingClientLine("rounds.used"),
 } as const;
 
 /** The refusal of a third round: the plain line in both languages. */
 export const MARKETING_ROUNDS_USED_MESSAGE =
-  `${MARKETING_ROUNDS_TEXT.used.en} ${MARKETING_ROUNDS_TEXT.used.ar}`;
+  marketingClientBoth(MARKETING_ROUNDS_TEXT.used);
 
 /** The line that names a round: `Round 1 of 2`. */
 export const marketingRoundLine = (n: number): { en: string; ar: string } =>
-  ({ en: `Round ${n} of ${MARKETING_REVISION_ROUNDS}`,
-    ar: `الجولة ${n} من ${MARKETING_REVISION_ROUNDS}` });
+  marketingClientLine("rounds.round",
+    { n, total: MARKETING_REVISION_ROUNDS });
 
 /** A client's number, as people read it: `C-0042`. */
 export const MarketingClientNumber = z.string().regex(/^C-\d{4,}$/);
@@ -278,5 +276,6 @@ export const MARKETING_JOB_COLLECTIONS = [
   "cost-entry", "step-record", "job-review", "job-test",
   "job-hosting", "job-adjustment", "job-approval", "job-live-check",
   "job-site-bar", "job-grant", "job-dns-change", "job-floor",
-  "adjust-chat", "guide-task", "job-change-order",
+  "adjust-chat", "guide-task", "job-change-order", "concept-chat",
+  "concept-adjustment",
 ] as const;

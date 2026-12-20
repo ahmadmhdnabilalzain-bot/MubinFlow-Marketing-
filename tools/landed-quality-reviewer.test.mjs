@@ -99,8 +99,8 @@ test("Router names the playbook for each task", () => {
 });
 
 test("owner lines are corrected", () => {
-  has("owner-terms.md", "on the agency", "4gg free revision");
-  has("frameworks/accept-rows.md", "on the agency", "4gg free revision");
+  has("owner-terms.md", "two revision rounds", "4qr rounds");
+  has("frameworks/accept-rows.md", "part of every order", "4qr rounds");
   has("playbooks/write-a-refusal.md", "nearest workable route", "4gi");
 });
 

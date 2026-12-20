@@ -141,12 +141,12 @@ quote. The hours below are your internal measure and never the price.
    frame rate.
 4. **Give a range, not a point:** the sum of the low ends to the sum
    of the high ends.
-5. **Review rounds.** One free revision on clear, workable feedback
-   within the signed brief (4ea; the wording is in the account
+5. **Review rounds.** Two rounds on clear, workable feedback
+   within the signed brief (4qr; the wording is in the account
    manager's [standalone orders](
    ../../account-manager/playbooks/standalone-service-orders.md)). A
    later round, a new direction, or feedback that is really rework
-   is a change order, priced at the owner's price (4ml), paid
+   is a new order, priced at the owner's price (4ml), paid
    first, raised with the account manager with the reason. Never
    price a round as a percentage of the hours: hours are your
    internal measure, never the price (4ch).
@@ -157,9 +157,9 @@ reflection from a glass shopfront, labelled "easy" by the brief: it
 reflects, so hard, 4 to 8 per 5 s x 8 / 5 = 6.4 to 12.8, so 7 to 13
 h; a 5 s clean roto (2 to 4 h); a 10 s hair roto on a busy plate (4
 to 8 x 2 = 8 to 16 h); a 5 s still patch (1 to 2 h). Total 21 to 43
-h, assumptions listed. The client asks for a third round after one
-free revision: the free one is spent, so rounds two and three are
-change orders at the owner's price, paid first, through the account
+h, assumptions listed. The client asks for a third round after two rounds: the
+free one is spent, so rounds two and three are
+new order, paid first, through the account
 manager.
 
 ## Worked example (Rimal Roastery)

@@ -59,7 +59,7 @@ full rework, itemised on its own fixed price. Removals: website builds
 move to a fixed-scope landing-page sprint priced from a new sheet,
 so full site builds are declined or partnered; social content is
 sold as the two fixed-price packages (16 pieces AED 5,000, 24 pieces
-AED 8,000, no VAT charged), with one free revision; other AI-assisted
+AED 8,000, no VAT charged), with two rounds; other AI-assisted
 packages are costed where the approval rate supports it ([AI package
 pricing](../playbooks/ai-package-pricing.md)).
 

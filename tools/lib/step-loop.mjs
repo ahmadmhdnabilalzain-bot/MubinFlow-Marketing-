@@ -222,12 +222,12 @@ export function conceptFingerprint(list) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
 }
 
-/** Who sees the five concepts (LEDGER 4ld). Our own site (agency-only):
- * the owner sees them and gives a go on the five approved, with no concept
- * changed after it. A client job: the client never sees or approves a
- * concept; the creative director's approval is final. No go, no picture
- * call on our own site. */
-export function conceptReviewProblems(body, job, awaiting = false) {
+/** Who sees the five concepts (LEDGER 4ld, 4qp). Our own site
+ * (agency-only) and a client job alike: no person of ours sees or
+ * approves a concept; the creative director's sign-off is final (the
+ * senior seat, org/approvals.json). A client job shows no concept to
+ * the client. */
+export function conceptReviewProblems(body, job) {
   const rv = body?.conceptReview;
   if (!rv) return ['website-concept: no concept review (who sees the five)'];
   if (rv.job !== job) {
@@ -237,25 +237,7 @@ export function conceptReviewProblems(body, job, awaiting = false) {
     return rv.shownToClient === false ? []
       : ['website-concept: a client job shows no concept to the client'];
   }
-  const go = rv.ownerGo;
-  if (!go && awaiting) return [];
-  if (!go) return ['website-concept: no owner go on the five concepts'];
-  const all = list(body.landingConcepts);
-  const ids = all.filter((c) => c.status === 'approved').map((c) => c.id)
-    .sort().join();
-  const out = [];
-  if (ids !== [...list(go.set)].sort().join()) {
-    out.push('website-concept: the go is on a set other than the five ' +
-      'approved');
-  }
-  if (go.fingerprint !== conceptFingerprint(all)) {
-    out.push('website-concept: a concept changed after the go; the ' +
-      'owner sees the set again and gives a new go');
-  }
-  if (go.by?.role !== 'owner') {
-    out.push('website-concept: the go is given by the owner');
-  }
-  return out;
+  return [];
 }
 
 /** The selection among the five pictures (LEDGER 4ld, 4lo): binding. The

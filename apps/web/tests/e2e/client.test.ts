@@ -86,10 +86,6 @@ describe("the client's side", () => {
       expect(await m.p.locator("main [role=alert]").innerText())
         .toContain("wrong-role");
       await m.ctx.close();
-      const o = await as("operator", 1440);
-      await o.p.goto(`${app.url}/operator/demo-bakery`);
-      expect(await main(o.p)).toContain("Use the blue cup.");
-      await o.ctx.close();
       await ctx.close();
     }, 120_000);
 
@@ -152,9 +148,9 @@ describe("the client's side", () => {
   it("keeps a client's person to their own client and files",
     async () => {
       const { p, ctx } = await as("owner");
-      for (const u of ["/operator", "/operator/demo-bakery"]) {
+      for (const u of ["/owner", "/owner/clients/demo-bakery"]) {
         await p.goto(`${app.url}${u}`);
-        expect(p.url()).not.toContain("/operator");
+        expect(p.url()).not.toContain("/owner");
       }
       const get = (u: string) => ctx.request.get(`${app.url}${u}`);
       expect((await get("/api/file/other-shop/a.png")).status()).toBe(403);

@@ -5,13 +5,15 @@ import {
 } from "../src";
 import { world } from "./kit";
 
+let proof = "";
 const join = (w: ReturnType<typeof world>) => ({ mobile: "0500000001",
-  email: "o@y.test", business: "Co", terms: w.texts.terms.version,
+  email: "o@y.test", proof, business: "Co", terms: w.texts.terms.version,
   privacy: w.texts.privacy.version });
 async function proved(w: ReturnType<typeof world>) {
   const s = await w.flow.start("o@y.test");
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
+  proof = s.proof;
 }
 
 describe("the terms the client accepts before paying", () => {

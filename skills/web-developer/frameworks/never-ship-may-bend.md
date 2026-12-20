@@ -174,7 +174,7 @@ risk note before anything ships. It holds:
    rewriting history.
 5. **Support scope**: who supports what, until when, and what is
    outside (for example "fixes to the animation until day 14; a
-   redesign is a change order").
+   redesign is a new order").
 6. **A closing line**: "this record does not protect: ..." naming the
    loss it cannot cover (lost sales while the page is down, a
    visitor's bad first visit, a client's own brand harm).
@@ -196,7 +196,7 @@ add-to-cart falls 15% against the last week or any frame passes 100 ms.
 Refused lines: "it was tested"; "it is safe on every phone"; "the
 agency approved it".
 Support: fixes and rollback until 2026-12-27; new motion or a redesign
-is a change order.
+is a new order.
 This record does not protect: sales lost while the page is slow, a
 buyer's first bad visit, or the client's own brand harm.
 ```

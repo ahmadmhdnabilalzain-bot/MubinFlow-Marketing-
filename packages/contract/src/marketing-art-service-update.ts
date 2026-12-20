@@ -62,7 +62,7 @@ export const MARKETING_SERVICE_UPDATE_SECTIONS = {
   "Needed from you": "neededFromClient",
   "Approvals waiting": "approvalsWaiting",
   "Rounds": "rounds",
-  "Change orders": "changeOrdersOpen",
+  "New orders": "changeOrdersOpen",
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */

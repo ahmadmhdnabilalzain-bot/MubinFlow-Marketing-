@@ -43,7 +43,7 @@ under Open items with owner and due date, and the work is returned.
 ## Contract draft (for a SOW, terms or an exit clause)
 
 - [ ] Payment in advance is final: no cancellation, a fixed term, no
-      auto-renewal (4ea). A refund or exit right is not offered.
+      auto-renewal (4qr). A refund or exit right is not offered.
 - [ ] Every clause that lets any party end early is read, however mutual
       or long the notice: a mutual exit is still a cancellation right.
 - [ ] Who can use it is asked: a client above the concentration cap
