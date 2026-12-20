@@ -734,5 +734,95 @@
   ],
   "due": "2026-12-20",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4rd",
+  "grade": "missing",
+  "unit": "senior-approvals",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4re",
+  "grade": "missing",
+  "unit": "pay-before-concepts",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rf",
+  "grade": "missing",
+  "unit": "distinct-concepts",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rg",
+  "grade": "missing",
+  "unit": "silence-reminders",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rh",
+  "grade": "missing",
+  "unit": "formal-arabic",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rj",
+  "grade": "missing",
+  "unit": "stripe-only",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rk",
+  "grade": "missing",
+  "unit": "W-Q W-C",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rl",
+  "grade": "missing",
+  "unit": "W-Q",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rm",
+  "grade": "missing",
+  "unit": "support-page",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rn",
+  "grade": "missing",
+  "unit": "W-C",
+  "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

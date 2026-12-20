@@ -1451,5 +1451,82 @@
    "CLAUDE.md"
   ],
   "why": "conduct of the lead: where work runs; not checkable in code"
+ },
+ {
+  "id": "4rd",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing waits on a person; senior approvals"
+ },
+ {
+  "id": "4re",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: client pays before concepts"
+ },
+ {
+  "id": "4rf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: another five distinct concepts"
+ },
+ {
+  "id": "4rg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: reminders when a paying client goes silent"
+ },
+ {
+  "id": "4rh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: formal Arabic unless the client says otherwise"
+ },
+ {
+  "id": "4rj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Stripe only for payment"
+ },
+ {
+  "id": "4rk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: what is inside an order; other services by link, concept lock"
+ },
+ {
+  "id": "4rl",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: fact corrections outside the revision rounds"
+ },
+ {
+  "id": "4ri",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: launch policy; nothing to enforce"
+ },
+ {
+  "id": "4rm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 7-day silence email; support page with FAQ and form"
+ },
+ {
+  "id": "4rn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: concept pick can change for 5 minutes, then locks"
  }
 ]
