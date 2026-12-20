@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T17:50Z
+Updated: 2026-12-20T18:15Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -65,15 +65,36 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   intact). Lead re-ran: connectors x/pinterest/tiktok/snapchat/
   linkedin/zernio, host-prod 209, marketing 2846, signup 89, worker-
   service 248, tools 94+42, all pass.
-- Running now (17:50), cloud: W-EXAM-LIFT, W-REVIEW social-host and
-  orders-billing, W-LIVE-HARNESS, W-RIVAL-PLAN (483 rival rows into
-  units), gu-ads-meta, gu-ads-preview, gu-ads-run, gu-ads-replies,
-  FIX-ONCE (same-key race in 10 connector ledgers), FIX-ADS-GUARD
-  (snap/linkedin review findings applied to pinterest, tiktok, x,
-  google), W-REVIEW signup-intake, W-REVIEW ads-host.
-  Waiting: gu-ads-wire after the four ads units; connect-meta guard
-  after gu-ads-meta; CAM-17 and CAM-03 row edits; en/ar key for the
-  ads consent wording; Zernio connect names need a live read.
+- Merged 18:10: gu-ads-meta (CAM-08), gu-ads-preview (CAM-10, 12),
+  gu-ads-run (CAM-19, 20, 22), gu-ads-replies (CAM-21), w-live-harness
+  (tools/live-run.mjs for the 21 owner rows, about USD 3.82 a full
+  run), w-exam-lift (review and judge open for pool exams only, 4va;
+  same prefix hash proven), w-review-orders-billing (4 bugs fixed),
+  w-rival-plan (docs/plan/rival-units.md: 400 rows = 37 met, 2 in
+  flight, 271 owner-held, 90 to build in 30 units). Lead re-ran:
+  worker-service 308, host-prod 225, contract 3748, all pass.
+  First live exam (social-campaigns): 7 of 10 pass, mean 86: FAIL.
+  Causes being fixed: cam-10 and cam-07 tripped a copy rule, cam-08
+  missed a checklist; a judge mismatch only cost 10 marks (FIX-EXAM
+  makes it a fail, 4vc).
+  Rulings 18:10: 4tr leaves tool, component and library code free (no
+  visual is made or judged); listening and crisis sit in the ads
+  service (4uo); rival branches are claude/gu-rv-* (edit guard).
+- Running now (18:15), cloud: W-REVIEW social-host, signup-intake,
+  ads-host; FIX-ONCE; FIX-ADS-GUARD; gu-ads-wire (notes in
+  docs/briefs/attachments/ads-wire-notes.md); FIX-EXAM; FIX-SOCIAL-
+  ORDER; FIX-ROWS-2; 21 rival units (rv-unit.md): rv-k-site-story
+  (proves ingest), rv-site-proof, rv-front-walk, rv-seo-walk, rv-tuner,
+  rv-finish-editor, rv-mockup-video, rv-model-upload, rv-svg3d,
+  rv-view-index, rv-scene-chat, rv-site-forms, rv-site-booking,
+  rv-site-blog, rv-site-shop, rv-roi-content, rv-seo-fixes,
+  rv-ads-crisis, rv-ads-preflight, rv-ads-listen, rv-ads-commerce.
+  Waiting: rv-k-site-commerce, rv-k-seo-fix, rv-k-roi (one ingest
+  lane, after rv-k-site-story); rv-site-wire; rv-ads-roi and
+  rv-ads-dashboard; rv-combo-order; rv-timing; rv-sched-labels;
+  connect-meta guard after gu-ads-wire; W-REVIEW of gu-ads-meta,
+  preview, run, replies, live-harness, exam-lift when slots free.
+  After FIX-EXAM: sit all six services for real and report marks.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge
   it. FIX-4FQ closed with no change (the flag was stale).
