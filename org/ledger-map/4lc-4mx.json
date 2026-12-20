@@ -1361,5 +1361,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no change orders, no manual price adjustment"
+ },
+ {
+  "id": "4qz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: live check automatic, no person"
  }
 ]

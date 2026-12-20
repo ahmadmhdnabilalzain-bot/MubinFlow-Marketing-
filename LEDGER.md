@@ -7692,3 +7692,9 @@ The owner's words are in
   adjustment anywhere: every price comes from the set price list
   (when the owner sets it, 4qq); no screen, action or command lets
   anyone set or change a price on an order.
+- **4qz** (2026-12-20) Owner: "Live checks are automated as well. It
+  should require human intervention" (read, from "automated as well"
+  and 4qp, as "should not require"). Rule: the check that a client's
+  site is live runs automatically (fetch the domain, match the
+  delivered build, record the result as the system); no person
+  confirms it and the live-check screen goes.

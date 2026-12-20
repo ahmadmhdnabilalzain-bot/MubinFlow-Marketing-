@@ -722,5 +722,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4qz",
+  "grade": "missing",
+  "unit": "no-operator",
+  "plan": "automatic live check; remove liveCheck action and screen",
+  "files": [
+   "tools/lib/delivery-cli.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
