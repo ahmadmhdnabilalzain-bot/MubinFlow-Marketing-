@@ -60,7 +60,7 @@ import {
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
-  MarketingSupportEntry,
+  MarketingSupportEntry, MarketingSupportReply,
   marketingVisualKey,
   MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
   MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
@@ -274,6 +274,7 @@ export const MARKETING_COLLECTIONS = {
   "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
   // The support page's entries (LEDGER 4rm), written once.
   "support-entry": def(MarketingSupportEntry, (r) => r.id, true),
+  "support-reply": def(MarketingSupportReply, (r) => r.id, true),
   // Our own client record (LEDGER 4qt): the zip handed over, every
   // message to or from the client, and the follow-ups the flow raises.
   "job-delivery": def(MarketingJobDelivery, marketingDeliveryKey, true),

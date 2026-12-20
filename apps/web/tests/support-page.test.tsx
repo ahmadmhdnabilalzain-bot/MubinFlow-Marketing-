@@ -60,8 +60,8 @@ const answerOf = (m: typeof en, k: string) => Object.entries(item(m, k))
   .filter(([n]) => n.startsWith("a")).map(([, v]) => v).join(" ");
 describe("the FAQ", () => {
   const keys = Object.keys(en.support.faq);
-  it("answers the ten rules, in both languages", () => {
-    expect(keys).toHaveLength(10);
+  it("answers the rules, in both languages", () => {
+    expect(keys).toHaveLength(13);
     expect(Object.keys(ar.support.faq)).toEqual(keys);
     for (const k of keys) {
       expect(Object.keys(item(ar, k))).toEqual(Object.keys(item(en, k)));
@@ -73,9 +73,12 @@ describe("the FAQ", () => {
   });
   it("says the rules, with no figure, price or claim", () => {
     const all = keys.map((k) => answerOf(en, k)).join(" ");
-    for (const w of ["Stripe", "full", "in advance", "five",
-      "locked", "Two rounds", "at any time", "its own chat", "zip", "host",
-      "reminder", "thirty days", "no refund", "one-time code"]) {
+    for (const w of ["Stripe", "pay first", "in advance", "five",
+      "within minutes", "no third set", "within five minutes", "locked",
+      "Two rounds", "at any time", "its own chat", "English and Arabic",
+      "zip", "set-up guides", "do not sell domains", "forty-eight hours",
+      "one free revision", "never approved by silence", "reminder",
+      "thirty days", "no refund", "one-time code"]) {
       expect(all).toMatch(new RegExp(w, "i"));
     }
     for (const m of [en, ar]) {
@@ -83,6 +86,7 @@ describe("the FAQ", () => {
       expect(s).not.toMatch(/\d/);
       expect(s).not.toMatch(/\bAI\b|artificial|الذكاء|Telr|certif|complian/i);
       expect(s).not.toMatch(/AED|درهم|\$|%/);
+      expect(s).not.toMatch(/\bVAT\b|ضريبة/i);
     }
   });
   it("keeps the Arabic formal: no dialect words", () => {
@@ -95,7 +99,7 @@ describe("the page", () => {
   it("shows the FAQ and an empty form to a visitor", async () => {
     const h = await page();
     expect(h).toContain('data-testid="faq"');
-    expect((h.match(/<details/g) ?? [])).toHaveLength(10);
+    expect((h.match(/<details/g) ?? [])).toHaveLength(13);
     expect(h).toContain('data-testid="support-form"');
     expect(h).toContain('name="topic"');
     expect(h).toContain('name="message"');
@@ -113,8 +117,12 @@ describe("the page", () => {
     expect(Object.keys(en.support.topics)).toEqual(["complaint",
       "payment", "delivery", "account", "other"]);
   });
-  it("links the other services' chat from the order answer", async () => {
-    expect(await page()).toContain('href="/start"');
+  it("links each service's own chat from the order answer", async () => {
+    const h = await page();
+    for (const id of ["website", "logo", "social-content", "seo-geo",
+      "social-campaigns"]) {
+      expect(h).toContain(`href="/start?service=${id}"`);
+    }
   });
   it("prefills a signed-in client's e-mail (read-only) and orders",
     async () => {

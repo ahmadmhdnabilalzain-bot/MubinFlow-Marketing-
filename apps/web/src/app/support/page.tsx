@@ -5,12 +5,15 @@ import { Card, CardHeader, LanguageSwitch } from "../../components/app";
 import { currentSeat } from "../../server/seat";
 import { supportPrefill } from "../../server/data/support";
 import { pageTitle } from "../../lib/page-title";
+import { SERVICE_IDS } from "../../lib/start-route";
 import { SupportForm, type FormWords } from "./form";
 
 export const generateMetadata = pageTitle("support");
 
-const FAQ = ["pay", "concepts", "locked", "rounds", "facts", "inside",
-  "delivery", "reminders", "silence", "signin"] as const;
+const FAQ = ["pay", "concepts", "third", "locked", "rounds", "facts",
+  "inside", "languages", "delivery", "posts", "reminders", "silence",
+  "signin"] as const;
+const SERVICES = SERVICE_IDS;
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
 /** An answer is kept as short lines (a1, a2, ...); read as one. */
@@ -62,9 +65,12 @@ export default async function Support({ searchParams }: {
               + "group-open:rotate-180 motion-reduce:transition-none"} />
           </summary>
           <p className="app-t-body mt-2 text-app-text-2">{answer(t, k)}</p>
-          {k === "inside" ? <p className="mt-2"><Link href="/start"
-            className="app-focus app-t-body underline">{t("startOther")}
-          </Link></p> : null}
+          {k === "inside" ? <ul className="mt-2 flex flex-wrap gap-2"
+            aria-label={t("startOther")}>{SERVICES.map((id) => <li key={id}>
+              <Link href={`/start?service=${id}`} className={"app-focus "
+                + "app-t-small inline-flex min-h-11 items-center rounded-full "
+                + "bg-app-sunken px-4 underline-offset-2 hover:underline"}>
+                {t(`services.${id}`)}</Link></li>)}</ul> : null}
         </details>)}
       </Card>
     </section>

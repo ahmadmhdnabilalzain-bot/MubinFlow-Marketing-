@@ -46,7 +46,8 @@ export async function fileSupport(seat: Seat | null, client: string | null,
   if (!EMAIL.test(email)) return no("bad-email", "give an e-mail address");
   const k = await kit();
   const r = await marketingFileSupport({ store: k.ports.store,
-    now: () => new Date().toISOString(), fallbackClient: operatorClient() },
+    now: () => new Date().toISOString(), fallbackClient: operatorClient(),
+    forwardTo: process.env["SUPPORT_FORWARD_TO"] },
   { client: seat ? client : null, topic, email, order,
     message: i.message.trim(), lang: i.lang });
   return r.ok ? yes({ ref: r.entry.id }) : no(r.code, r.message);

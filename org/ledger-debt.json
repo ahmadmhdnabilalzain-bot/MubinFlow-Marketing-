@@ -782,9 +782,9 @@
  },
  {
   "id": "4rm",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "support-page",
-  "plan": "build the rule and a failing test; due on the lead's plan",
+  "plan": "the 7-day silence email still needs its rule and a failing test",
   "files": [],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -853,15 +853,6 @@
   "id": "4rs",
   "grade": "missing",
   "unit": "en-ar-default",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rt",
-  "grade": "missing",
-  "unit": "support-email",
   "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",

@@ -34,6 +34,7 @@ describe("filing from the page", () => {
       expect(e).toMatchObject({ client: CLIENT, signedIn: true,
         email: "owner@kestrel.example", topic: "payment",
         order: w.orderId, seat: MARKETING_SUPPORT_ROUTES.payment.seat,
+        forward: "no-address",
         escalatesTo: MARKETING_SUPPORT_ROUTES.payment.escalatesTo,
         state: "open", lang: "en" });
     });
@@ -50,7 +51,7 @@ describe("filing from the page", () => {
       expect(r.ok).toBe(true);
       const e = (await list("operator-own")).at(-1)!;
       expect(e).toMatchObject({ signedIn: false, lang: "ar",
-        email: "visitor@shop.example", seat: "quality-reviewer" });
+        email: "visitor@shop.example", seat: "account-manager" });
       expect(e.order).toBeUndefined();
     });
   it("refuses a visitor with no e-mail, and an unknown topic",
@@ -59,6 +60,21 @@ describe("filing from the page", () => {
         message: "hi", lang: "en" })).ok).toBe(false);
       expect((await fileSupport(null, null, { topic: "refund",
         email: "a@b.example", message: "hi", lang: "en" })).ok).toBe(false);
+    });
+  it("queues a copy for the management address, from the environment",
+    async () => {
+      process.env["SUPPORT_FORWARD_TO"] = "forward@placeholder.example";
+      try {
+        await fileSupport(w.owner, CLIENT, { topic: "other",
+          message: "Line one\nLine two", lang: "en" });
+      } finally { delete process.env["SUPPORT_FORWARD_TO"]; }
+      const e = (await list(CLIENT)).at(-1)!;
+      expect(e).toMatchObject({ forward: "queued",
+        message: "Line one Line two" });
+      const m = await w.kit.ports.store.list(CLIENT, "client-message");
+      expect(m.ok && m.records.some((x) => x.record.reason
+        === "support-forward" && x.record.to
+        === "forward@placeholder.example")).toBe(true);
     });
   it("queues an acknowledgement, and tells no person", async () => {
     const m = await w.kit.ports.store.list(CLIENT, "client-message");
@@ -89,7 +105,7 @@ describe("filing from the API", () => {
     expect(o.body).toMatchObject({ ok: true });
     const all = await list(CLIENT);
     expect(all).toHaveLength(before + 1);
-    expect(all.at(-1)).toMatchObject({ seat: "web-developer",
+    expect(all.at(-1)).toMatchObject({ seat: "operations-manager",
       email: "owner@kestrel.example" });
   });
   it("refuses another client's order and a bad form", async () => {

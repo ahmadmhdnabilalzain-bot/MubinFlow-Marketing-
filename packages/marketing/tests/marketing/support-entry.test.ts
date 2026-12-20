@@ -11,6 +11,10 @@ import {
 const org = JSON.parse(readFileSync(path.resolve(import.meta.dirname,
   "../../../../org/org.json"), "utf8")) as { agents: { id: string }[] };
 const ids = new Set(org.agents.map((a) => a.id));
+const chart = JSON.parse(readFileSync(path.resolve(import.meta.dirname,
+  "../../../../org/approvals.json"), "utf8")) as {
+  matters: Record<string, { seat: string }>;
+  escalation: Record<string, string | null> };
 const env = () => ({ store: marketingMemoryStore(), fallbackClient:
   "operator-own", now: () => "2026-12-20T09:00:00.000Z" });
 const base = { email: "noor@example.com", message: "My invoice is wrong",
@@ -21,8 +25,8 @@ describe("support routing", () => {
     (t) => {
       const r = MARKETING_SUPPORT_ROUTES[t];
       expect(ids.has(r.seat)).toBe(true);
-      expect(ids.has(r.escalatesTo)).toBe(true);
-      expect(r.escalatesTo).not.toBe(r.seat);
+      expect(chart.matters[r.matter]?.seat).toBe(r.seat);
+      expect(r.escalatesTo).toBe(chart.escalation[r.seat]);
     });
   it("never routes to the owner or waits on a person", () => {
     for (const r of Object.values(MARKETING_SUPPORT_ROUTES)) {
@@ -37,7 +41,8 @@ describe("filing an entry", () => {
     const r = await marketingFileSupport(e, { ...base, client: "rimal-cafe",
       topic: "payment", order: "ord-1" });
     expect(r.ok && r.entry).toMatchObject({ client: "rimal-cafe",
-      signedIn: true, seat: "costing-analyst", state: "open",
+      signedIn: true, seat: "managing-director", escalatesTo: null,
+      forward: "no-address", state: "open",
       order: "ord-1" });
     const l = await e.store.list("rimal-cafe", "support-entry");
     expect(l.ok && l.records.length).toBe(1);
@@ -47,7 +52,7 @@ describe("filing an entry", () => {
     const r = await marketingFileSupport(e, { ...base, client: null,
       topic: "complaint" });
     expect(r.ok && r.entry).toMatchObject({ client: "operator-own",
-      signedIn: false, seat: "quality-reviewer" });
+      signedIn: false, seat: "account-manager" });
   });
   it("numbers entries one after another and queues an acknowledgement",
     async () => {
@@ -61,6 +66,35 @@ describe("filing an entry", () => {
       const m = await e.store.list("operator-own", "client-message");
       expect(m.ok && m.records.map((x) => x.record.state))
         .toEqual(["queued", "queued"]);
+    });
+  it("keeps a message with line breaks in one line", async () => {
+    const e = env();
+    const r = await marketingFileSupport(e, { ...base, client: null,
+      topic: "other", message: "Line one\n\nLine   two" });
+    expect(r.ok && r.entry.message).toBe("Line one Line two");
+  });
+  it("queues a copy for the management address, from config only",
+    async () => {
+      const e = { ...env(), forwardTo: "forward@placeholder.example" };
+      const r = await marketingFileSupport(e, { ...base, client: null,
+        topic: "payment" });
+      expect(r.ok && r.entry.forward).toBe("queued");
+      const m = await e.store.list("operator-own", "client-message");
+      const f = m.ok ? m.records.map((x) => x.record)
+        .find((x) => x.reason === "support-forward") : undefined;
+      expect(f).toMatchObject({ to: "forward@placeholder.example",
+        state: "queued", direction: "out" });
+      expect(f?.text.en).toContain("My invoice is wrong");
+    });
+  it("with no address set, files the entry and marks no address",
+    async () => {
+      const e = env();
+      const r = await marketingFileSupport(e, { ...base, client: null,
+        topic: "other" });
+      expect(r.ok && r.entry.forward).toBe("no-address");
+      const m = await e.store.list("operator-own", "client-message");
+      expect(m.ok && m.records.some((x) =>
+        x.record.reason === "support-forward")).toBe(false);
     });
   it("refuses a bad address and an empty message", async () => {
     const e = env();

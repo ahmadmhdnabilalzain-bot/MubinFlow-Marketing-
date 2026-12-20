@@ -6,6 +6,8 @@ import { z } from "zod";
 import { Lang, Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 
+const Seat = z.string().regex(/^[a-z][a-z0-9-]{1,40}$/);
+
 export const MARKETING_SUPPORT_TOPICS =
   ["complaint", "payment", "delivery", "account", "other"] as const;
 export const MarketingSupportTopic = z.enum(MARKETING_SUPPORT_TOPICS);
@@ -26,10 +28,32 @@ export const MarketingSupportEntry = z.strictObject({
   message: text(1, 2000),
   lang: Lang,
   at: Timestamp,
-  /** The senior agent the matter is routed to, and the next one up
-   * when that seat doubts or disagrees. */
-  seat: z.string().regex(/^[a-z][a-z0-9-]{1,40}$/),
-  escalatesTo: z.string().regex(/^[a-z][a-z0-9-]{1,40}$/),
+  /** The matter of org/approvals.json, the senior agent that holds it,
+   * and the next seat up when that one cannot settle it (none for the
+   * final seat). */
+  matter: z.string().regex(/^[a-z][a-z0-9-]{1,40}$/),
+  seat: Seat,
+  escalatesTo: Seat.nullable(),
+  /** The copy for the owner's management address (LEDGER 4rt): queued
+   * in the outbox, or "no-address" when none is configured. */
+  forward: z.enum(["queued", "no-address"]),
   state: z.enum(["open", "closed"]),
 });
 export type MarketingSupportEntry = z.infer<typeof MarketingSupportEntry>;
+
+/** One round of a seat on an entry (LEDGER 4rm, 4qp). Key: entry and
+ * round. Written once. `answered`: the reply is queued for the client.
+ * `escalated`: the seat could not settle it and the next one has it.
+ * `held`: the last seat could not settle it; a holding line is queued. */
+export const MarketingSupportReply = z.strictObject({
+  id: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}\/r[1-9]$/),
+  entry: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}$/),
+  client: MarketingClientId,
+  round: z.number().int().min(1).max(9),
+  seat: Seat,
+  outcome: z.enum(["answered", "escalated", "held"]),
+  /** The queued message, when one was queued. */
+  message: text(1, 120).optional(),
+  at: Timestamp,
+});
+export type MarketingSupportReply = z.infer<typeof MarketingSupportReply>;

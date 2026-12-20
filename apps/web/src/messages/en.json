@@ -1471,7 +1471,7 @@
     "lead": "Common questions, and a form for a complaint or related matter.",
     "back": "Back",
     "faqTitle": "Common questions",
-    "startOther": "Start another service",
+    "startOther": "Start another service:",
     "formTitle": "Write to us",
     "formLead": "Tell us what happened. We reply by email.",
     "topic": "What is it about?",
@@ -1502,7 +1502,7 @@
     "faq": {
       "pay": {
         "q": "When do I pay?",
-        "a1": "You pay once, in full, in advance.",
+        "a1": "You pay first: once, in full, in advance.",
         "a2": "It comes after we have all we need from you,",
         "a3": "and before we make any concept. We use Stripe only."
       },
@@ -1510,12 +1510,19 @@
         "q": "What do I get to choose from?",
         "a1": "Five concepts that truly differ in idea, story,",
         "a2": "structure and look, not only in colour or font.",
-        "a3": "If none fits, we make one more set of five."
+        "a3": "They arrive within minutes of your payment.",
+        "a4": "If none fits, we make one more set of five."
+      },
+      "third": {
+        "q": "What if I like none of the second set?",
+        "a1": "There is no third set. Instead, we work with you",
+        "a2": "in the chat to adjust one of the concepts."
       },
       "locked": {
         "q": "Can I change the concept after I pick it?",
-        "a1": "No. Once you pick a concept it is locked,",
-        "a2": "and the work goes on in that direction."
+        "a1": "Yes, within five minutes of picking, to another",
+        "a2": "concept of the same set. After that it is locked,",
+        "a3": "and the work goes on in that direction."
       },
       "rounds": {
         "q": "How many rounds of changes do I get?",
@@ -1532,13 +1539,26 @@
         "q": "Can I add pages or another language?",
         "a1": "Yes. New pages and extra languages are in your order.",
         "a2": "A logo, social posts or any other service",
-        "a3": "has its own chat. You can start it from the link below."
+        "a3": "has its own chat. You can start it from the links below."
+      },
+      "languages": {
+        "q": "Will my website be in Arabic too?",
+        "a1": "Yes. Every website comes in English and Arabic.",
+        "a2": "A third language counts as an extra language."
       },
       "delivery": {
         "q": "Where will my website live?",
-        "a1": "We deliver a zip file with plain instructions.",
-        "a2": "We do not host your website.",
-        "a3": "When you have a host, we help you link it up."
+        "a1": "We deliver a zip file with plain instructions",
+        "a2": "and set-up guides for common domain registrars",
+        "a3": "and hosts. We do not sell domains or host your site.",
+        "a4": "When you have a host, we help you link it up."
+      },
+      "posts": {
+        "q": "When is a social post approved?",
+        "a1": "We email you a preview link when it is ready.",
+        "a2": "Sign in to approve it or comment: one free revision.",
+        "a3": "With no reply, it is approved after forty-eight hours.",
+        "a4": "A website is never approved by silence."
       },
       "reminders": {
         "q": "Will you remind me?",
@@ -1557,6 +1577,13 @@
         "a1": "With a one-time code that we send to your email.",
         "a2": "There are no passwords."
       }
+    },
+    "services": {
+      "website": "Website",
+      "logo": "Logo",
+      "social-content": "Social content",
+      "seo-geo": "Search and answer-engine visibility",
+      "social-campaigns": "Social campaigns"
     }
   }
 }
