@@ -647,27 +647,27 @@
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14552907
+   "bytes": 14552978
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105772
+   "bytes": 11105827
   },
   "social-content/studies": {
    "files": 2545,
-   "bytes": 12974318
+   "bytes": 12974397
   },
   "social-campaigns/studies": {
    "files": 2537,
-   "bytes": 13121761
+   "bytes": 13121832
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490777
+   "bytes": 5490848
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521471
+   "bytes": 4521526
   },
   "website/review-bar": {
    "files": 238,
@@ -695,27 +695,27 @@
   },
   "website/craft": {
    "files": 2016,
-   "bytes": 13348526
+   "bytes": 13348620
   },
   "logo-and-identity/craft": {
    "files": 1030,
-   "bytes": 6911394
+   "bytes": 6911476
   },
   "social-content/craft": {
    "files": 1991,
-   "bytes": 12894494
+   "bytes": 12894584
   },
   "seo-geo/craft": {
    "files": 1166,
-   "bytes": 7812962
+   "bytes": 7813048
   },
   "social-campaigns/craft": {
    "files": 1986,
-   "bytes": 12981075
+   "bytes": 12981165
   },
   "ugc-photo-video/craft": {
    "files": 1678,
-   "bytes": 11145025
+   "bytes": 11145115
   },
   "website/order-steps": {
    "files": 48,
@@ -12613,9 +12613,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "ff9011c729aed73d",
+      "eb26f78ea9d16747",
       "craft",
-      6879
+      6882
      ],
      "client-update.md": [
       "Template: client-update",
@@ -15174,9 +15174,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "c3bac113d8a42723",
+     "2a803aa7be0cb420",
      "craft",
-     13424
+     13436
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15240,9 +15240,9 @@
      "noor-bakery-plain-intake.md": [
       "Example: a plain-word intake (Noor Bakery, Mina...",
       "Invented clients. Intake agent's work on three...",
-      "2f16bd03a812a550",
+      "e7a44e926b36d64d",
       "studies",
-      1952
+      1964
      ],
      "property-permit-ask-worked.md": [
       "Example: the permit ask and the hold for Wadi H...",
@@ -15368,9 +15368,9 @@
      "media-source-per-piece.md": [
       "Media source for each piece, and the field-work...",
       "Use for every piece the plan holds, before the...",
-      "de39960dcfe401e4",
+      "7cb817c4abe442a3",
       "craft",
-      3705
+      3717
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
@@ -15733,9 +15733,9 @@
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
-      "c1500331741a312b",
+      "251c413bf68b08d3",
       "craft",
-      2327
+      2335
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
@@ -15812,9 +15812,9 @@
      "client-brief.md": [
       "Client brief (`client-brief`)",
       "Producer: client-onboarding. A line marked Opti...",
-      "1284f5cf0972bc8a",
+      "b1d4cf17cfa6008b",
       "craft",
-      9315
+      9327
      ],
      "onboarding-pack.md": [
       "Onboarding pack (`onboarding-pack`)",
@@ -24167,16 +24167,16 @@
      "rimal-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "off), `copy-deliverable` v1, `arabic-brand-shee...",
-      "21b0b02ba9d72133",
+      "8f2332b0baa92b5d",
       "studies",
-      7143
+      7151
      ],
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "2027-06-07; the clinic's regulator approval is...",
-      "abaa0285c5cd9011",
+      "4c2cd5d2bfa75fd8",
       "studies",
-      5496
+      5504
      ],
      "sidr-recitation-cut.md": [
       "Worked example: a film cut to a five-line verse",
@@ -24888,9 +24888,9 @@
      "video-deliverable.md": [
       "Template: video-deliverable",
       "One per finished video or audio piece, made by...",
-      "fb874d3a2b60e119",
+      "9af9d82933960ef3",
       "craft",
-      6060
+      6068
      ]
     },
     "tools.md": [
@@ -26425,9 +26425,9 @@
      "daleel-banners.md": [
       "Design deliverable (`design-deliverable`)",
       "level 1, expected 2026-12-11",
-      "8cbd899bb6683c6b",
+      "30025f8c03d4ae1e",
       "studies",
-      6034
+      6042
      ],
      "fujairah-dive-leads.md": [
       "Worked example: platform leads against the log...",
@@ -26460,16 +26460,16 @@
      "rimal-carousel.md": [
       "Design deliverable (`design-deliverable`)",
       "expected 2026-12-09",
-      "ec63217f227165ab",
+      "0af01c31145bb632",
       "studies",
-      7003
+      7011
      ],
      "sahaab-variations.md": [
       "Design deliverable (`design-deliverable`)",
       "level 1, expected 2026-12-11",
-      "d9d201b8ad8beac1",
+      "81b2910b096b6dd0",
       "studies",
-      6650
+      6658
      ],
      "tea-tin-barcode.md": [
       "Worked example: a tea tin with a bad check digi...",
@@ -26481,9 +26481,9 @@
      "tharwa-data-post.md": [
       "Design deliverable (`design-deliverable`)",
       "level 1, expected 2026-12-11",
-      "bd14a9db8f9ce8ac",
+      "1330a57d97cf493e",
       "studies",
-      5711
+      5719
      ]
     },
     "f1-index.md": [
@@ -27446,9 +27446,9 @@
      "design-deliverable.md": [
       "Template: design-deliverable",
       "One per job. Fill every field. Where something...",
-      "c5470673b274dbde",
+      "187ef8448b19a498",
       "craft",
-      5672
+      5680
      ],
      "website-design.md": [
       "Template: website-design",
@@ -29192,9 +29192,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "4e4683519609ebe0",
+      "ffae1a340e2053d0",
       "studies",
-      6135
+      6154
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -29787,9 +29787,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`. Producer: Managing Directo...",
-      "c6f765bf40222816",
+      "41edf0a1e71f3dbd",
       "craft",
-      5090
+      5109
      ]
     },
     "tools.md": [
@@ -33655,9 +33655,9 @@
      "security-questionnaire-answers.md": [
       "Template: security-questionnaire-answers",
       "Artifact `security-questionnaire-answers`. Prod...",
-      "888923ea6ee71e34",
+      "bb9451a79cb965a9",
       "craft",
-      3839
+      3847
      ],
      "sop.md": [
       "Template: sop",
@@ -38536,9 +38536,9 @@
      "ranking-report.md": [
       "Template: ranking-report",
       "Artifact `ranking-report`: organic search ranki...",
-      "c38bca68546067c4",
+      "73c42368ea6dd5c4",
       "craft",
-      4259
+      4263
      ],
      "seo-audit.md": [
       "Template: seo-audit",
