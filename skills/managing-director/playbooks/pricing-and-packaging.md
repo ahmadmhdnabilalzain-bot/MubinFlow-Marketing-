@@ -1,5 +1,10 @@
 # Playbook: price and package services
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
@@ -229,7 +234,7 @@ price whichever shape you choose (4cl, 4gq) [judgment].
   (4hq), its cost lines shown for the margin; the client's ad spend stays on the
   client's card and never enters the sheet. Mixing them overstates the cost.
 - Near alternative: a quote built line by line. Why not: it invites
-  haggling over lines; a package fixes counts and a change order moves
+  haggling over lines; a package fixes counts and a new order moves
   them.
 - Trap: a package with no count of revisions or pieces. Without a
   count, the first request beyond it becomes an argument.

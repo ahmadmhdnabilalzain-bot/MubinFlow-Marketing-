@@ -12,8 +12,11 @@
 //   node tools/arabic-gate.mjs run <subject> --job INT-w-arabic
 //        --jobs-root <dir> [--out dir] [--log file] [--apply yes]
 //        [--brand name]   (the brand kept in Latin letters, LEDGER 4pu)
-// Subjects: a guide id, `common`, `plain`, or `messages:<file>:<prefix>`
-// (the strings of an apps/web messages file under a key prefix).
+// Subjects: a guide id, `common`, `plain`, `messages:<file>:<prefix>`
+// (the strings of an apps/web messages file under a key prefix), or
+// `client:<group>` (a group of org/client-arabic/, the client-facing
+// Arabic that code reads; its record is filed in org/client-arabic/
+// records/ and the group is then added to org/client-arabic/gated.json).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -60,6 +63,14 @@ export async function linesOf(subject) {
   if (subject === "plain") return dc.marketingPlainArabicLines();
   const g = dc.MARKETING_GUIDES.find((x) => x.id === subject);
   if (g) return dc.marketingGuideArabicLines(g);
+  const cg = /^client:([a-z-]+)$/.exec(subject ?? "");
+  if (cg) {
+    const st = await import(SRC(
+      "packages/contract/src/marketing-client-arabic.ts"));
+    const l = st.marketingClientArabicLines(cg[1]);
+    if (l.length === 0) throw new Error(`no group ${cg[1]}`);
+    return l;
+  }
   const m = /^messages:([^:]+):(.+)$/.exec(subject ?? "");
   if (m) {
     const dir = path.join(ROOT, "apps/web/src/messages");
@@ -129,7 +140,8 @@ async function run(subject, f) {
     writer: seat("writer", "copywriter", rt.editor),
   });
   const out = f.out ?? (subject.startsWith("messages:")
-    ? path.join(ROOT, "apps/web/src/messages/arabic-records") : RECORDS);
+    ? path.join(ROOT, "apps/web/src/messages/arabic-records")
+    : subject.startsWith("client:") ? CLIENT_RECORDS : RECORDS);
   fs.mkdirSync(out, { recursive: true });
   const file = path.join(out, `${subject.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
   fs.writeFileSync(file, gate.marketingArabicRecordJson(r.record));
@@ -146,11 +158,15 @@ async function run(subject, f) {
   // run starts from them, and the held record is never served.
   if (f.apply === "yes" && changed.length > 0) {
     if (subject.startsWith("messages:")) applyMessages(changed);
-    else applyAll(lines, changed);
+    else if (subject.startsWith("client:")) {
+      console.log("  client lines: set the changed lines in "
+        + "org/client-arabic/ar.json by hand (they wrap at 80)");
+    } else applyAll(lines, changed);
   }
   return r.approved ? 0 : 3;
 }
 
+const CLIENT_RECORDS = path.join(ROOT, "org/client-arabic/records");
 const RECORDS = path.join(ROOT,
   "packages/domain-connect/guides/arabic-records");
 const recordFile = (s) => path.join(RECORDS,

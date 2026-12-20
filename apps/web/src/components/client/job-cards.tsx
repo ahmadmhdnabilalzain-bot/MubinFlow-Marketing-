@@ -1,10 +1,9 @@
 // The smaller cards of the client's job page: payment (only where
 // payments are on), the changes asked for, and the final approval.
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
-import { MARKETING_ROUNDS_TEXT, marketingRoundLine }
-  from "@payroll/contract";
+import { MARKETING_REVISION_ROUNDS } from "@payroll/contract";
 import type { JobView } from "../../server/data/mine-job";
 import { Badge, Card, CardHeader, Status, Textarea, Field, Button }
   from "../app";
@@ -36,16 +35,28 @@ export async function JobPay({ v, client }: P) {
   </Card>;
 }
 
-/** The rounds included, the ones asked for, and the box to ask. */
+/** The rounds of change: how many are used, the ones asked for, and
+ * the one form to ask (through the change guard). Two rounds are
+ * included; correcting a fact is always free (LEDGER 4rl). */
 export async function JobChanges({ v, job }: P) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const total = MARKETING_REVISION_ROUNDS;
+  const used = v.rounds.length;
+  const left = Math.max(0, total - used);
   return <Card data-testid="changes">
     <CardHeader level={2} title={t("changes.title")}
       hint={a("changesLead")} />
-    <p className="app-t-small" data-testid="rounds-included">
-      {MARKETING_ROUNDS_TEXT.included[lang]}</p>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <ol aria-hidden className="m-0 flex list-none gap-1.5 p-0">
+        {Array.from({ length: total }, (_, i) => <li key={i} className={
+          "h-2 w-10 rounded-full " + (i < used ? "bg-app-ink"
+            : "bg-app-line-strong")} />)}</ol>
+      <p className="app-t-label m-0" data-testid="rounds-left">
+        {a("roundsLeft", { left, total })}</p>
+    </div>
+    <p className="app-t-small mt-2" data-testid="rounds-included">
+      {a("roundsIncluded")}</p>
     {v.rounds.length === 0 ? <p className="app-t-small mt-3 font-medium
       text-app-ink">{a("roundsNone")}</p>
       : <ul className="m-0 mt-3 grid list-none gap-2.5 p-0">
@@ -53,18 +64,20 @@ export async function JobChanges({ v, job }: P) {
           className="rounded-app-control bg-app-sunken p-3.5">
           <div className="flex items-center justify-between gap-3">
             <span className="app-t-label">
-              {marketingRoundLine(x.round)[lang]}</span>
+              {a("round", { n: x.round, total })}</span>
             <Badge tone={x.done ? "ok" : "mark"}>{x.done
               ? t("changes.done") : t("changes.open")}</Badge></div>
           <p className="app-t-body mt-1" dir="auto">{x.request}</p>
         </li>)}</ul>}
-    <form action={askChange} className="mt-4 grid gap-3">
+    {left === 0 ? <p className="app-t-label mt-4" data-testid="rounds-used">
+      {a("roundsUsedUp")}</p> : <form action={askChange}
+      className="mt-4 grid gap-3">
       <Hidden job={job} />
       <Field id="change-request" label={t("changes.ask")}>
-        <Textarea name="request" /></Field>
+        <Textarea name="request" required /></Field>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {t("changes.send")}</Submit>
-    </form>
+    </form>}
   </Card>;
 }
 

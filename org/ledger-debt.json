@@ -396,21 +396,6 @@
   "redatedBy": "4ql"
  },
  {
-  "id": "4px",
-  "grade": "partial",
-  "unit": "shared-order-context",
-  "plan": [
-   "tools/order-context.test.mjs 4px fails: tools/lib/bar-fresh.mjs",
-   "is in neither ORDER_CALL_SITES nor NOT_ON_AN_ORDER."
-  ],
-  "files": [
-   "tools/order-context.test.mjs",
-   "tools/lib/order-call-sites.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
   "id": "4qh",
   "grade": "missing",
   "unit": "concept-binds-build",
@@ -724,18 +709,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ol",
-  "grade": "partial",
-  "unit": "shared-order-context",
-  "plan": "closes with 4px: the per-order brief and study reach every call",
-  "files": [
-   "tools/lib/order-context.mjs",
-   "tools/order-context.test.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
   "id": "4rd",
   "grade": "missing",
   "unit": "senior-approvals",
@@ -821,6 +794,114 @@
   "grade": "missing",
   "unit": "W-C",
   "plan": "build the rule and a failing test; due on the lead's plan",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ro",
+  "grade": "missing",
+  "unit": "service-costs",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rp",
+  "grade": "missing",
+  "unit": "concepts-after-pay",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rq",
+  "grade": "missing",
+  "unit": "no-third-set",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rr",
+  "grade": "missing",
+  "unit": "site-text",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rs",
+  "grade": "missing",
+  "unit": "en-ar-default",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rt",
+  "grade": "missing",
+  "unit": "support-email",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ru",
+  "grade": "missing",
+  "unit": "no-vat",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rv",
+  "grade": "missing",
+  "unit": "done-means-done",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rw",
+  "grade": "missing",
+  "unit": "launch-services",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rx",
+  "grade": "missing",
+  "unit": "zip-guides",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ry",
+  "grade": "missing",
+  "unit": "content-preview",
+  "plan": "build the rule and a failing test",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4rz",
+  "grade": "missing",
+  "unit": "zip-guides",
+  "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",
   "added": "2026-12-20"

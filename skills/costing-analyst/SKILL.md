@@ -41,7 +41,7 @@ signature on a proposal is the owner's decision and stays theirs.
 4. **Count, do not guess**: text runs from their playbook steps at
    the published price; generations at the published unit price x
    1 / 0.9 (90% pass first time, owner 4de); an extra revision round
-   is a change order, paid first, on its own line.
+   is a new order, paid first, on its own line.
 5. **Price is the owner's, never cost times a number** (4ml): the
    fixed table or talent plus 20% (4hp); nothing added, discounted or
    floored. An item in neither has no price: the owner sets it.

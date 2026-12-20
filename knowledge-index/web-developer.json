@@ -2035,7 +2035,7 @@
   ]},
   {"file":
    "never-ship-may-bend.md",
-   "hash":"a563135b7d",
+   "hash":"3f96b07edd",
    "tags":[
    "bend","page","line","client","first","list","reason","client's"
   ],"sections":[
@@ -5776,7 +5776,7 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"c6f9a0c987",
+   "hash":"19b8f870e9",
    "tags":[
    "pages","site","brand","default","hero","build","client","brief"
   ],"sections":[
@@ -6046,7 +6046,7 @@
   ]},
   {"file":
    "no-dead-ends.md",
-   "hash":"94bf5b2934",
+   "hash":"5c0f0f47f1",
    "tags":[
    "route","second","client","fails","step","date","same","agent"
   ],"sections":[
@@ -6103,22 +6103,23 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"d29b16096f",
+   "hash":"c958c527e7",
    "tags":[
-   "hours","price","fixed","page","content","contingency","cost","plan"
+   "price","hours","fixed","page","content","contingency","cost",
+   "working"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and prioritise a web project"],
-   [38,2,"Steps"],
-   [62,2,"A sizing scale, in hours, a senior starts from"],
-   [79,2,"A flagship build calendar with a gate day"],
-   [115,2,"Contingency base and price against cost"],
-   [144,2,"The usual bottlenecks"],
-   [157,2,"Prioritise features (MVP vs later)"],
-   [163,2,"Change requests"],
-   [169,2,"How this agent gets the result"],
-   [175,2,"Choosing"],
-   [191,2,"Failure modes"],
-   [198,2,"Worked example: Rimal Roastery"]
+   [44,2,"Steps"],
+   [68,2,"A sizing scale, in hours, a senior starts from"],
+   [85,2,"A flagship build calendar with a gate day"],
+   [121,2,"Contingency base and price against cost"],
+   [150,2,"The usual bottlenecks"],
+   [163,2,"Prioritise features (MVP vs later)"],
+   [169,2,"Change requests"],
+   [175,2,"How this agent gets the result"],
+   [181,2,"Choosing"],
+   [197,2,"Failure modes"],
+   [204,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "shopify-store-setup.md",

@@ -70,7 +70,7 @@ agency: [judgment]
 - Cap at 25% of revenue for any client; amber from 20%.
 - Top three clients combined under 55%.
 - A client above the cap needs a written reduction plan within 90 days
-  and a fixed term with no auto-renewal (4ea).
+  and a fixed term with no auto-renewal (4qr).
 - Also watch delivery concentration: a client using more than 25% of
   senior hours is concentrated even at a lower revenue share.
 

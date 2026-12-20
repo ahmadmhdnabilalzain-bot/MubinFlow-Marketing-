@@ -36,7 +36,7 @@ known: `marketing-analyst` reads the last lot's first-month orders by
 ## Scope check
 
 Result: in scope. Scope line: "12 Instagram posts and 4 reels a month". Source:
-proposal, Scope of work. Use by this request: 4 posts and 2 reels. Change order:
+proposal, Scope of work. Use by this request: 4 posts and 2 reels. New order:
 none.
 
 ## Constraints

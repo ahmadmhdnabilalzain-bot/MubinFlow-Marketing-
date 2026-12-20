@@ -44,7 +44,7 @@ the package's own licence file. Read on the registry 2026-12-11:
 - Ghostscript is used only as an unmodified separate program, as the
   brand kit's print code does now. The licence question is the owner's.
 - LibreOffice (as a check tool), Scribus, sharp's bundled libraries and
-  any paid tool wait for an owner decision; do not call them.
+  any paid tool are not used; do not call them.
 - Paid seats (InDesign, Canva, Figma) are the client's or the owner's
   decision; no price is stated here because none was read.
 
@@ -77,4 +77,4 @@ PDF placed in their templates. Ask who edits before packing.
 - IDML or INDD: refused. Misfit: a client who owns a DTP seat; offer
   PDF, SVG, DOCX, PPTX, fonts and licences.
 - MIT, ISC, BSD or Apache-2.0 libraries only. Misfit: any other
-  licence, which waits for an owner decision.
+  licence, which is not used.

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"16039afa2b",
+   "hash":"020226ba0d",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","dates",
    "levels"
@@ -340,17 +340,17 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"1dabc8d5f8",
+   "hash":"8b39a2abe7",
    "tags":[
-   "cost","hours","price","scope","orders","owner's","out-of-scope",
-   "change"
+   "cost","hours","price","orders","scope","owner's","out-of-scope",
+   "client"
   ],"sections":[
    [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
-   [12,2,"Step 1. Label every hour against the signed scope"],
-   [23,2,"Step 2. Cost sheet and the owner's price"],
-   [30,2,"Step 3. Over-volume hours, costed the same way"],
-   [36,2,"The script's output"],
-   [49,2,"What goes to the account manager"]
+   [13,2,"Step 1. Label every hour against the signed scope"],
+   [24,2,"Step 2. Cost sheet and the owner's price"],
+   [31,2,"Step 3. Over-volume hours, costed the same way"],
+   [37,2,"The script's output"],
+   [50,2,"What goes to the account manager"]
   ]},
   {"file":
    "incident-wrong-post-sahaab.md",
@@ -375,7 +375,7 @@
   ]},
   {"file":
    "margin-memo-ajman.md",
-   "hash":"329c70bf00",
+   "hash":"648bcadfdc",
    "tags":[
    "line","orders","reels","memo","monthly","price","client","cost"
   ],"sections":[
@@ -389,9 +389,9 @@
   ]},
   {"file":
    "ops-review-rimal.md",
-   "hash":"fbdc425eed",
+   "hash":"5f7e0f408b",
    "tags":[
-   "items","days","review","cent","rework","time","change","agent"
+   "items","days","review","cent","rework","time","agent","brand"
   ],"sections":[
    [1,1,"Operations review (ops-review)"],
    [10,2,"Summary"],
@@ -454,7 +454,7 @@
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"1493a70dc5",
+   "hash":"27efbe2831",
    "tags":[
    "cent","hour","target","tier","credit","days","level","arabic"
   ],"sections":[
@@ -552,7 +552,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"45c951f4b5",
+   "hash":"4b432dc82e",
    "tags":[
    "margin","hours","client","costing","fees","monthly","cent","delivery"
   ],"sections":[
@@ -690,7 +690,7 @@
   ]},
   {"file":
    "flow-metrics.md",
-   "hash":"7c3c86570f",
+   "hash":"feaa56e237",
    "tags":[
    "time","items","lead","finished","guard","metrics","throughput","work"
   ],"sections":[
@@ -718,7 +718,7 @@
   ]},
   {"file":
    "resource-models.md",
-   "hash":"303e9d15b9",
+   "hash":"a287a5e3f5",
    "tags":[
    "agent","hours","costs","review","work","accepted","drafts","item"
   ],"sections":[
@@ -1009,7 +1009,7 @@
   ]},
   {"file":
    "service-management.md",
-   "hash":"5366d0d732",
+   "hash":"3d4aec314e",
    "tags":[
    "review","requests","error","budget","catalogue","client","clock",
    "incident"
@@ -1133,7 +1133,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"338871bef8",
+   "hash":"b15584b490",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1162,7 +1162,7 @@
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"c689c6598b",
+   "hash":"9f7dbe5fdf",
    "tags":[
    "tiers","cent","monthly","hours","client","service","days","working"
   ],"sections":[
@@ -1178,7 +1178,7 @@
   ]},
   {"file":
    "confirm-resources.md",
-   "hash":"eaf7b77302",
+   "hash":"faad3be38f",
    "tags":[
    "client","date","confirm","manager","start","tool","done","client's"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"6e93825b64",
+   "hash":"b5847519e4",
    "tags":[
    "client","cost","model","spend","monthly","tool","cent","margin"
   ],"sections":[
@@ -1338,20 +1338,20 @@
   ]},
   {"file":
    "scope-and-change-orders.md",
-   "hash":"a62cbb27e0",
+   "hash":"66a1353264",
    "tags":[
-   "hours","change","price","client","work","orders","rounds","cost"
+   "hours","client","rounds","orders","scope","work","change","price"
   ],"sections":[
-   [1,1,"Scope control and change orders (the operations side)"],
-   [29,2,"What a senior does, in order"],
-   [40,2,"Detect from hours and approvals"],
-   [66,2,"Price the change"],
-   [103,2,"Hold and release"],
-   [118,2,"Report to the Managing Director"],
-   [126,2,"Worked example (Daleel Home Care, one month)"],
-   [147,2,"The memo to the Managing Director"],
-   [202,2,"Failure modes"],
-   [214,2,"Choosing"]
+   [1,1,"Scope control and scope changes (the operations side)"],
+   [37,2,"What a senior does, in order"],
+   [48,2,"Detect from hours and approvals"],
+   [74,2,"Measure the change (hours and calendar, no price)"],
+   [93,2,"Hold and release"],
+   [108,2,"Report to the Managing Director"],
+   [115,2,"Worked example (Daleel Home Care, one month)"],
+   [135,2,"The memo to the Managing Director"],
+   [188,2,"Failure modes"],
+   [200,2,"Choosing"]
   ]},
   {"file":
    "service-levels-arabic.md",
@@ -1493,9 +1493,9 @@
  {"dir":"templates","files":[
   {"file":
    "ops-review.md",
-   "hash":"b8fd280219",
+   "hash":"c36fb28083",
    "tags":[
-   "table","days","metrics","review","time","change","date","items"
+   "table","days","metrics","review","time","date","items","lines"
   ],"sections":[
    [1,1,"Template: ops-review"]
   ]},

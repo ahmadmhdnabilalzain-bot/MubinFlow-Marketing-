@@ -49,9 +49,9 @@ to a person.
   Permits, location fees, licences pass through at cost; ad spend never.
   A service with no set price takes the higher end of three dated UAE
   sources (4fz).
-- One free revision on clear feedback, on the agency, with no revision
+- Two rounds on clear feedback, on the agency, with no revision
   line on the quote (4gg); work to avoid revisions. A rework or new
-  direction is a change order, paid first (4ea).
+  direction is a new order, paid first (4qr).
 - Payment in advance and committed spend are final; no cancellation.
 Worked sum and spec-cost: [tools.md](tools.md), "The edit suite and the
 cost sheet"; the shoot method: "A shoot".

@@ -170,7 +170,7 @@ Worked case (invented): a florist's owner writes at 22:10 on Thu
 When a note holds several asks, the memo takes one decision. Order:
 1. The single decision that the others depend on (usually the date).
 2. Each other ask, one line, with the answer type: needs a form
-   (an image release), needs a change order (a budget rise), held for
+   (an image release), needs a new order (a budget rise), held for
    a permit (a free gift), declined with a path (a verse on a poster).
 3. A table or list of owners and dates.
 4. Say yes to the goal and no to the method, kindly, where we decline.

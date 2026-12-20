@@ -1,0 +1,18 @@
+4rh live run, real reply check (marketingArabicChatFaults)
+
+1. default client, the shipped refusal line
+  variety: msa
+  reply:   لم نتمكن من حفظ هذا. حاولوا مرة أخرى.
+  result:  SENT
+2. default client, a reply in Gulf dialect
+  variety: msa
+  reply:   ما قدرنا نحفظ هذا. جرّبوا بعد شوي.
+  result:  REFUSED ["\"شوي\": a spoken-Arabic word, not Modern Standard Arabic"]
+3. client who asked for the Gulf variety, the same dialect reply
+  variety: gulf
+  reply:   ما قدرنا نحفظ هذا. جرّبوا بعد شوي.
+  result:  SENT
+4. client who asked for the Gulf variety, the formal reply
+  variety: gulf
+  reply:   لم نتمكن من حفظ هذا. حاولوا مرة أخرى.
+  result:  SENT

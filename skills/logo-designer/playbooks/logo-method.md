@@ -49,7 +49,7 @@ shape only [S33]; the judgements and the Arabic are ours.
    when each surviving mark has a sheet you have looked at and a
    line on what it showed.
 5. Show the best two ([present the routes](present-the-routes.md)),
-   recommended first (`LEDGER.md` 4ea: two routes). Done when
+   recommended first (`LEDGER.md` 4qr: two routes). Done when
    `logo-routes` goes for review to the Creative Director, its
    signer, with both sheets.
 
@@ -64,7 +64,7 @@ shape only [S33]; the judgements and the Arabic are ours.
   build the fourth and fifth picks from the concept list.
 - The third built mark is as strong as the two shown: it stays in
   the file. A third route is never shown unasked; if the client
-  asks, it is a change order
+  asks, it is a new order
   ([revision rules](../frameworks/revision-rules.md)).
 - The kit lacks a named function on this machine: say so on the
   sheet, render the views another way (the brand kit's renders, a
@@ -105,7 +105,7 @@ looking.
 The spine has one decision at the top: how much of the method a job
 needs. Write the answer in the job record before step 1.
 
-- Full method (field, concepts, three built, two shown, one revision):
+- Full method (field, concepts, three built, two shown, two revision rounds):
   fits every logo sold alone. Near alternative, show one route: why
   not, the client then has no choice and the recommendation cannot be
   tested.

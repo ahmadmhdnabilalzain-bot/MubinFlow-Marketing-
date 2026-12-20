@@ -1,5 +1,6 @@
 // The client's own records: who it is, what it handed over, the
 // switch, the settings, its scope and its content choice.
+import { MarketingArabicVariety } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { Lang, Timestamp, text } from "./primitives";
 import { MarketingPeriod } from "./marketing-fields";
@@ -42,6 +43,8 @@ export const MarketingClientProfile = z.strictObject({
   cameBy: z.enum(["self-serve", "proposal"]),
   /** A made-up client: it may be priced with demonstration costs. */
   sample: z.literal(true).optional(),
+  /** The Arabic the client asked for (LEDGER 4rh); absent: formal. */
+  arabicVariety: MarketingArabicVariety.optional(),
   languages: z.array(Lang).min(1).refine(
     (l) => new Set(l).size === l.length, { message: "no repeats" }),
   links: z.array(z.strictObject({

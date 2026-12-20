@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"877c18953c",
+   "hash":"c6061b664c",
    "tags":[
    "playbook","frameworks","read","library","arabic","files","print",
    "cards"
@@ -181,7 +181,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"62b0a8b868",
+   "hash":"96c6e5235f",
    "tags":[
    "arabic","fonts","limits","profile","marks","client","open","word"
   ],"sections":[
@@ -196,9 +196,9 @@
    [107,2,"Image and font sources"],
    [115,2,"Client apps"],
    [122,2,"What the role does not use"],
-   [128,2,"IDML templates (packages/business-kit/src/idml)"],
-   [142,2,"Choosing"],
-   [151,2,"Traps"]
+   [127,2,"IDML templates (packages/business-kit/src/idml)"],
+   [141,2,"Choosing"],
+   [150,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -222,7 +222,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"a207877339",
+   "hash":"e94ffbecf2",
    "tags":[
    "file","every","both","checked","item","line","note","sheet"
   ],"sections":[
@@ -297,7 +297,7 @@
   ]},
   {"file":
    "sahaab-profile-and-sheet.md",
-   "hash":"b21aa307bb",
+   "hash":"34e7bd46f4",
    "tags":[
    "confirms","doctors","pages","arabic","client","licence","sheet",
    "clinic"
@@ -672,9 +672,9 @@
   ]},
   {"file":
    "formats-and-libraries.md",
-   "hash":"4d70d8a3be",
+   "hash":"5124a06ccb",
    "tags":[
-   "client","docx","file","decision","indesign","formats","misfit","pptx"
+   "client","docx","file","indesign","formats","misfit","pptx","wording"
   ],"sections":[
    [1,1,"Framework: file formats and what code may use"],
    [5,2,"When to use it"],
@@ -1992,7 +1992,7 @@
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"0652a84584",
+   "hash":"d4c449ba19",
    "tags":[
    "client","items","note","done","logo","director","creative","prints"
   ],"sections":[
@@ -2101,9 +2101,9 @@
   ]},
   {"file":
    "take-changes-after-signoff.md",
-   "hash":"d35cf342a9",
+   "hash":"09eda33a12",
    "tags":[
-   "change","client","revision","fact","version","done","feedback","item"
+   "change","client","fact","version","done","feedback","item","revision"
   ],"sections":[
    [1,1,"Playbook: take changes after sign-off"],
    [3,2,"Trigger"],
@@ -2118,21 +2118,21 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"5cd0b6923a",
+   "hash":"44c810aacf",
    "tags":[
-   "item","price","free","budget","idea","number","never","carries"
+   "item","price","budget","idea","number","never","carries","finishes"
   ],"sections":[
    [1,1,"Playbook: triage a small-budget kit"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [15,2,"Steps"],
-   [54,2,"Decision points"],
-   [68,2,"What a smaller budget changes, and what it does not"],
-   [87,2,"Quality gate"],
-   [93,2,"Output"],
-   [98,2,"Failure modes"],
-   [103,2,"Effort"],
-   [110,2,"Choosing"]
+   [53,2,"Decision points"],
+   [67,2,"What a smaller budget changes, and what it does not"],
+   [86,2,"Quality gate"],
+   [92,2,"Output"],
+   [97,2,"Failure modes"],
+   [102,2,"Effort"],
+   [109,2,"Choosing"]
   ]},
   {"file":
    "write-the-company-profile.md",

@@ -13,7 +13,8 @@ export const SHORT: Record<Locale, string> = {
 
 export function manifestFor(locale: Locale, base?: string) {
   const w = (p: string) => withBase(p, base);
-  const icon = (n: number, purpose: string, file = `icon-${n}`) => ({
+  const icon = (n: number, purpose: "any" | "maskable",
+    file = `icon-${n}`) => ({
     src: w(`/icons/${file}.png`), sizes: `${n}x${n}`,
     type: "image/png", purpose });
   return {

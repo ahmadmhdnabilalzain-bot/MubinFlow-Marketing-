@@ -48,7 +48,7 @@ onboarding, and the licence record for assets
    date, say you will close cleanly. Never argue or sell in this
    message. Make no retention offer and no discount (4ch). Done when the
    reply is logged.
-3. **List open work.** Each live piece, request and change order with
+3. **List open work.** Each live piece, request and new order with
    status: finished, finishing before the end date, stopped. For each
    stopped piece say what is owed and what the client keeps. Done when
    no item is "in progress" without a decision.
@@ -111,7 +111,7 @@ onboarding, and the licence record for assets
   [commercial basics](../frameworks/commercial-basics.md); never hold
   access, files or data back as leverage.
 - The client wants the agency to keep running the ads for a short
-  period: that is a change order, not part of the close.
+  period: that is a new order, not part of the close.
 
 ## Failure modes
 

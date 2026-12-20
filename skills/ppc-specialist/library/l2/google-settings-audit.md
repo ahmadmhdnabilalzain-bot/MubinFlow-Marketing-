@@ -62,7 +62,7 @@ import](offline-conversion-import.md).
 ## Hand-in
 
 One page: goal and value; red, amber, green table with setting, found,
-should be, effect on cost; the week-by-week change order; what needs the
+should be, effect on cost; the week-by-week new order; what needs the
 client (access, landing page, feed fix); and the next review date.
 
 ## Choosing

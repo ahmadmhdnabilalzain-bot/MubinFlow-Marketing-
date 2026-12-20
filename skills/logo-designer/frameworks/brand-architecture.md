@@ -7,8 +7,8 @@ Verified: 2026-12-14
 Use it when one mark must serve a group of companies, or one company
 with sub-brands, and when a client asks for "the fourteen to sit with
 it". The sale is one parent mark. Everything below the parent is a
-rule written with the sale, and the subsidiary marks are a priced
-change order ([open the job](../playbooks/open-the-job.md)).
+rule written with the sale, and the subsidiary marks are a new order ([open the
+job](../playbooks/open-the-job.md)).
 
 ## The three patterns
 
@@ -82,7 +82,7 @@ drawn small, each with the cost:
   parts and a one-colour form, as `warner-bros.md` keeps an emblem
   everyone knows and fixes its proportions, or `nbc.md` reduces to
   regular shapes. The idea survives.
-- Replace: a new mark, a change order, and a plan for the equity
+- Replace: a new mark, a new order, and a plan for the equity
   the old mark holds.
 
 The owner of that business signs the choice. Record it.
@@ -136,8 +136,7 @@ group keeps its mark under pattern 2 until its owner decides.
 
 - The group name used as an endorsement on companies whose customers
   do not trust or know the group.
-- Fourteen marks redrawn when the sale was one: price it as a change
-  order.
+- Fourteen marks redrawn when the sale was one: price it as a new order.
 - A UAE company whose licensed trade name must appear as written in the
   licence; check the name on the licence before it goes in a lockup
   [judgment; confirm with the client's licence].

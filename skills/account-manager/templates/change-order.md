@@ -1,12 +1,13 @@
 # Template: change-order
 
-A change to scope, price or dates, produced by the Account Manager and signed
+A change to scope or dates, with no price (4qy: no price is set or adjusted by
+hand), produced by the Account Manager and signed
 off by the Managing Director agent before it is prepared for release to the
 client. Work starts only after client approval is on record. Process:
 [Scope and change control](../playbooks/scope-change.md).
 
 ```
-# Change to scope, price or dates (`change-order`)
+# Change to scope or dates (`change-order`)
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
@@ -25,18 +26,19 @@ quoted. Scope line it falls outside, quoted; scope line source: document and
 section.
 
 ## Change
-What is added, removed or moved: deliverables; hours; price (AED); dates
-(YYYY-MM-DD). Hours are a delivery plan only; the price is the costing analyst's
-the owner's fixed price, with the sheet reference.
+What is added, removed or moved: deliverables; hours; dates (YYYY-MM-DD). Hours
+are a delivery plan only. No price appears: a request outside the signed scope
+is a new order from the client, priced from the set price list and paid in full
+in advance.
 
 ## Effect
 Four labelled lines: schedule (dates moved); resources (hours, people);
-results or budget (AED); account margin (percentage points). Each only a
+results or budget; account margin (percentage points). Each only a
 value, or "Not known:" and who will find out by when.
 
 ## Options
 Two or three for the client. Each: offer worded "we can do X if you do Y";
-price (AED); date (YYYY-MM-DD).
+date (YYYY-MM-DD).
 
 ## Recommendation
 The option recommended and why, in the client's terms.
@@ -45,7 +47,8 @@ The option recommended and why, in the client's terms.
 | Item | Owner | Due |
 |---|---|---|
 One row for the client's decision, per dependency (assets, reviews) and for
-the invoice line to add. Owner is an agent id, `client` or a named person with
+the new order to place, if any. Owner is an agent id, `client` or a named person
+with
 role. Due is a date (YYYY-MM-DD) or a dash.
 
 ## Hand-off
@@ -53,18 +56,17 @@ role. Due is a date (YYYY-MM-DD) or a dash.
 |---|---|---|
 | `project-manager` | Re-plan after client approval | date |
 | `operations-manager` | Confirm resources and capacity | date |
-| `managing-director` | Sign off this version of the change order | date |
+| `managing-director` | Sign off this version of the change | date |
 ```
 
 ## Client wording: a request for another country
 
 When a client asks, inside a UAE dispute, for a version for another
-country, the change order covers the UAE part only. The message:
+country, the change covers the UAE part only. The message:
 
-"On the UAE contract fixes: here is the change order, price and date as
-above. On a branch outside the UAE: that is outside what we do, so we have
-planned, priced and dated nothing for it, and it is not part of this
-change order or of any trade. The UAE fixes can start once the order is
-paid."
+"On the UAE contract fixes: here is the change, with its date, as above. On a
+branch outside the UAE: that is outside what we do, so we have
+planned, priced and dated nothing for it, and it is not part of this change or
+of any trade. The UAE fixes can start once the new order is paid."
 
 No figure, no "later", no "if you also" for the foreign part.

@@ -1,7 +1,7 @@
 # Logo routes (`logo-routes`)
 
 Fictional client, made-up marks: Tharwa Advisory. A restrained bilingual
-mark, one revision used. Arabic below is a draft until its
+mark, two revision rounds used. Arabic below is a draft until its
 attested-usage sheet is attached.
 
 - Client: Tharwa Advisory (fictional)
@@ -64,11 +64,11 @@ back-translation and two dated UAE sources are on the sheet.
 
 ## Choice
 
-- Chosen: route A. The one revision round is used. Client note:
+- Chosen: route A. The two revision rounds are used. Client note:
   "Bolder Arabic and make the gold lighter. Maybe a different font?"
   Accepted: Arabic stroke 1.0 to 1.2 of the stem; gold lightened one
   step, contrast rechecked. "Different font" is asked about; no
-  reading fits the brief, so it is held for a change order.
+  reading fits the brief, so it is held for a new order.
 
 ## Open items
 

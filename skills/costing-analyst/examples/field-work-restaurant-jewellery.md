@@ -13,7 +13,7 @@ video); one reel needs a voice-over artist in Khaleeji Arabic.
 
 - Sanity check AED 2,000: the shoot line is within a tenth. No flag.
 - The shoot is booked before the first piece that uses it.
-- A reshoot is a change order, paid first.
+- A reshoot is a new order, paid first.
 
 ## Zahra Jewels (a product set and extras)
 Plan: 30 items photographed; 8 with a 360-degree video. The shooter's

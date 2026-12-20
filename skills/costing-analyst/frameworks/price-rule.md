@@ -1,5 +1,10 @@
 # Price rule: the owner's fixed prices, no discount (margin, K01 and K09)
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Two different things share the word "margin". Keep them apart.
 
 ## 1. The price rule (this pack)
@@ -32,7 +37,7 @@ costing](two-part-costing.md), [service costs](service-costs.md)). The
 engine does the same: `marketingProposalPrice` prices only table items
 and refuses the rest with `no-price`.
 
-A change order (4ea) is priced by the owner: its price is open. The
+A new order (4qr) is priced by the owner: its price is open. The
 engine takes the price from the caller and refuses a missing or zero
 price; it still reports the cost and the margin.
 

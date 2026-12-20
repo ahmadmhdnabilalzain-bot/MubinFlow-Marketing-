@@ -1,0 +1,38 @@
+Live run (LEDGER 4kg), 2026-12-20: copy of jobs/mubinflow-ae-site in a temp folder; stub translator, no model call.
+Driven by the real flow commands (next, make, readback, readback-confirm).
+
+facts the machine reads from the signed intake: {"languages":["ar","en"],"colours":["10151C","232B36","434C59","5B6471","AEB7C4","F4F6F8","F7C948"],"brandKind":"existing","deliverableCount":9,"launchDate":null,"live":["MubinFlow for Insurance Brokers"],"coming":["MubinFlow - Event Management","MubinFlow - F&B","MubinFlow - Facilities Management","MubinFlow - Factories","MubinFlow - Legal","MubinFlow - Projects Management"]}
+
+== 1. the hold: the order is on a signed intake, no read-back made
+$ visual-flow next <tmp>/site/order.json
+{"step":"held","held":"owner-go","why":"held-by-read-back: no read-back of the signed brief is made; owner-go waits for it"}
+$ visual-flow make <tmp>/site/order.json business-read --job-number INT-mubinflow-ae-site
+REFUSED held-by-read-back: no read-back of the signed brief is made; business-read waits for it
+REFUSED make-read-exists: the order already has a business read (jobs/mubinflow-ae-site/docs/business-read.md) and the council has run on it and the client signed the brief built on it; it is made again only while nothing downstream has used it (no council record, the client brief not signed off by the client)
+
+== 2a. stub translator mis-hears one fact: the order stays held
+READ-BACK held: 1 fact(s) differ, 0 fault(s)
+status: held [{"fact":"languages","brief":["ar","en"],"readBack":["en"]}]
+
+== 2b. stub translator restates faithfully: page goes to the client
+READ-BACK awaiting-client: 0 fact(s) differ, 0 fault(s)
+status: awaiting-client | model calls: 0 | stub calls: 2
+--- the read-back page (EN) ---
+You asked for a site with 9 deliverable(s) in ar and en; named: 10151C, 232B36, 434C59, 5B6471, AEB7C4, F4F6F8, F7C948, MubinFlow for Insurance Brokers, MubinFlow - Event Management, MubinFlow - F&B, MubinFlow - Facilities Management, MubinFlow - Factories, MubinFlow - Legal, MubinFlow - Projects Management.
+--- the read-back page (AR) ---
+موقعكم يضم الصفحات المتفق عليها بالعربية والإنجليزية 10151C 232B36 434C59 5B6471 AEB7C4 F4F6F8 F7C948.
+client queue: read-back/queued
+
+== 3. still held until the client types the word
+$ visual-flow make <tmp>/site/order.json business-read --job-number INT-mubinflow-ae-site
+REFUSED held-by-read-back: the client has not yet confirmed the page; business-read waits
+REFUSED make-read-exists: the order already has a business read (jobs/mubinflow-ae-site/docs/business-read.md) and the council has run on it and the client signed the brief built on it; it is made again only while nothing downstream has used it (no council record, the client brief not signed off by the client)
+$ visual-flow readback-confirm <tmp>/site/order.json --typed banana --by MubinFlow owner
+REFUSED the typed word is not a confirming word
+
+== 4. the client confirms, the order is released
+$ visual-flow readback-confirm <tmp>/site/order.json --typed Confirmed --by MubinFlow owner
+CONFIRMED read-back in en
+readBack.status: confirmed en
+$ visual-flow next <tmp>/site/order.json
+{"step":"owner-go","command":"node tools/visual-flow.mjs show <order.json>, then go <order.json> --by <name> --concept <id>","why":"the previews wait for the owner's pick (LEDGER 4ld, 4qe); no picture call before it"}

@@ -1,5 +1,10 @@
 # Playbook: scope, estimate and prioritise a web project
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Decision rule: estimate in hours as a range, show the base and each
 overhead. Price is the fixed AED 2,000 (4ho), else the owner's fixed price, no
 discount; hours are only a delivery plan.
@@ -11,14 +16,15 @@ from "A flagship build calendar"; changes from "Change requests".
 **Fixed price and full scope (LEDGER 4ho)**: a website sells at AED 2,000,
 with no VAT charged, never cost times a number. The estimate lists, in both
 languages: every page written well, terms and privacy pages (the client's
-adviser reads them; no claim of compliance), at least three client rounds
-of changes, configuration (DNS, redirects, caching and proxy on
+adviser reads them; no claim of compliance), two client revision rounds,
+configuration (DNS, redirects, caching and proxy on
 Cloudflare), security (headers, forms, bot protection), protected logins if
-any, phone testing, launch checks and hand-over. **Hosting is the client's
-choice**: the client hosts, or the agency hosts on Cloudflare for AED 500
-a year on the lean plan (4hs). A site that needs the Pro plan is quoted
-on its own line, never at AED 500. The domain is the client's cost. Ask
-it at the scope step and record the answer.
+any, phone testing, launch checks and hand-over. **We never host (4qt)**: a
+client with no host gets the finished site as a zip with plain EN/AR
+instructions, and the order is delivered and closed; once the client has a host,
+we help link it up. Our own client record keeps the history and raises the
+follow-up (for example "no host yet"). The domain and the host are the client's
+cost. Ask which the client has at the scope step and record the answer.
 
 Verified: 2026-12-13
 
@@ -52,8 +58,8 @@ Contracts and deadlines are the operations-manager's and the owner's.
    25% (the higher end when access, content or approvals are
    uncertain). [judgment] Each percentage is of the sized build
    hours; see "Contingency base and price against cost" below.
-6. **State assumptions** (access ready, copy final, one free
-   revision on clear feedback, no new integrations) and what a change costs.
+6. **State assumptions** (access ready, copy final, two rounds on clear
+   feedback, no new integrations) and what a change costs.
 7. **Find the bottlenecks** (below) and the date by which each must be
    cleared.
 8. **Present three options** if the budget is tight (A: landing page;
@@ -128,7 +134,7 @@ change request. [judgment]
    each range, high case the high end.
 4. **Price is the owner's fixed price; hours are only a delivery plan.** The
    price is the owner's fixed price in AED, with no
-   discount (4ch); one free revision, then a change order (4ea). Hours
+   discount (4ch); two rounds, then a new order (4qr). Hours
    size the delivery plan and the contingency reserve; they are never
    multiplied by a rate or a margin to make a price. If a brief gives
    hours or people costs, quote the owner's fixed price, name the gap, raise it
@@ -201,6 +207,6 @@ Goal: from direct orders to subscriptions. Option A (Shopify theme
 tune, subscription app vetted, tracking, 40 to 60 hours); Option B
 (A plus Arabic store, 70 to 100); Option C (B plus a custom product
 configurator, 120 to 170). Assumptions: logins and photography ready,
-one free revision. Bottleneck: Arabic copy. Recommendation: B; the
+two rounds. Bottleneck: Arabic copy. Recommendation: B; the
 configurator goes to "later" until the subscription app shows 30 days
 of conversion data.

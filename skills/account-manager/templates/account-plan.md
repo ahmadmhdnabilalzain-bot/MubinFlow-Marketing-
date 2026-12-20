@@ -37,8 +37,8 @@ attitude (champion | neutral | sceptic), last contact (YYYY-MM-DD); gaps.
 
 ## Commercial position
 Invoiced (AED); paid (AED); overdue days; hours worked against hours on the
-cost sheet (percent); extra hours a month (each a change order at the
-owner's price); pending `change-order` ids, or "none".
+cost sheet (percent); extra hours a month (each a new order); pending
+`change-order` ids, or "none".
 
 ## Growth
 Each opportunity naming: trigger; business case in the client's goal metric;
