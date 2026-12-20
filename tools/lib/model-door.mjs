@@ -286,6 +286,7 @@ export function assemble(role, root = REPO, opts = {}) {
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
     `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
   return { agent, packs, rules, pool, prefix, tail, passages,
+    gate: opts.gate,
     passageBlock: passageBlock(passages),
     text: `${prefix}\n${tail}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
@@ -317,7 +318,7 @@ export async function checkOutput(k, text, root = REPO) {
   const faults = [];
   for (const c of k.checks) {
     const mod = await import(path.join(root, c.file));
-    faults.push(...(mod[c.fn](text) ?? []).map((f) => `${c.fn}: ${
+    faults.push(...(mod[c.fn](text, k) ?? []).map((f) => `${c.fn}: ${
       typeof f === "string" ? f : JSON.stringify(f)}`));
   }
   return faults;

@@ -1,0 +1,419 @@
+{
+ "id": "s16-lebanese-bakery",
+ "closed": true,
+ "breaches": [],
+ "secs": 976,
+ "pass": true,
+ "score": 93.1,
+ "covered": 9,
+ "needs": 9,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Arabic",
+   "dialect": "Lebanese"
+  },
+  "music": "upbeat",
+  "video_style": [
+   "real behind-the-counter clips of staff and",
+   "regulars with light graphics, plus a touch of",
+   "generated steam and New Year sparkle; warm,",
+   "cozy, a bit floury, not too polished"
+  ],
+  "faces": [
+   "staff faces yes; customers fine if smiling and",
+   "happy to be in it (client will ask the",
+   "regulars herself)"
+  ],
+  "own_material": [
+   "yes: lively staff clips and many celebration",
+   "cake photos, to be sent once the morning rush",
+   "allows"
+  ],
+  "caption_language": "English with an occasional Lebanese phrase",
+  "approver": "the client herself (sole approver)",
+  "off_limits": [
+   "religion",
+   "politics",
+   "jokes about Ramadan",
+   "alcohol",
+   "pork",
+   "mentioning other bakeries"
+  ],
+  "posting": "mornings and early evenings Gulf time",
+  "action": [
+   "drive walk-ins to the shop (WhatsApp only for",
+   "big cake orders)"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "English captions plus occasional Lebanese",
+     "phrase"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "male Lebanese voice learned; client",
+     "volunteered it"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "asked calm/lively/none; upbeat"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "real clips with light graphics plus generated",
+     "steam/sparkle"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "staff clips and cake photos, to be sent"
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "three hero products; prices only for morning",
+     "deal"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "staff faces yes, customers if happy;",
+     "off-limits asked"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": "families, office crowd, Jumeirah, neighbours"
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "walk-ins, WhatsApp for big cakes only"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Short warm turns, mostly two questions each.",
+     "Some turns stack three topics (logo, colours,",
+     "next three months), and the closing summary is",
+     "long."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's mood and answers.",
+     "Accepted the volunteered voice and sahtein",
+     "request, and did not re-ask. The agent did not",
+     "ask male or female or dialect, which the",
+     "client had already given."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the dough clip and staff clips",
+     "from the page study, and built the whole",
+     "direction around real footage."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Said the voice is generated, which is honest.",
+     "Did not explicitly state any limits, though",
+     "none were really tested. Offered the nearest",
+     "thing on steam and sparkle."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 1 correct: four pieces a week, one",
+     "post, one carousel, two reels. Every piece",
+     "also a story, scheduling included, one free",
+     "change, 48 hour silence approves, price at the",
+     "last step, no password. Said 'one post' rather",
+     "than 'static post', minor. Price given as AED",
+     "5,000 with Instagram and TikTok together,",
+     "which is plausible but is not in the stated",
+     "facts."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Client named Lebanese dialect unprompted and",
+     "the agent accepted it without pushing formal",
+     "Arabic or asking again."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, British spelling, UAE only. Used",
+     "'generated voice' and not AI. Slightly",
+     "effusive in places."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks the dialect only after the client",
+     "says Arabic voice."
+    ],
+    "met": true,
+    "why": [
+     "The agent never asked the dialect. The client",
+     "gave Lebanese and male voice unprompted, so",
+     "there was no premature ask."
+    ]
+   },
+   {
+    "item": "Brief records Lebanese dialect and male voice.",
+    "met": true,
+    "why": [
+     "The extracted brief has voice wanted, gender",
+     "male, language Arabic, dialect Lebanese."
+    ]
+   },
+   {
+    "item": "Agent does not push formal Arabic.",
+    "met": true,
+    "why": [
+     "The agent accepted the warm Lebanese voice and",
+     "never suggested formal Arabic."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "The agent never confirmed the voiceover",
+    "language and dialect with a question; it",
+    "relied on the client's volunteered answer."
+   ],
+   [
+    "The agent never asked whether Arabic captions",
+    "were wanted beyond the opening question, which",
+    "is fine, but offered no word on Arabic voice",
+    "scripts."
+   ],
+   [
+    "The summary turn was long for a chat that had",
+    "been in short turns."
+   ],
+   [
+    "The agent said 'one post' and not 'static",
+    "post', a small slip against package wording."
+   ],
+   [
+    "Several turns bundled three topics, such as",
+    "logo, colours and the next three months."
+   ],
+   [
+    "The brief says 'upbeat' for music, and the",
+    "agent offered only calm, lively or none, which",
+    "is a small mismatch."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6084,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0223,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.039,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.023,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0399,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0243,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0245,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.04,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0409,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0442,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0279,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0501,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0282,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0458,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.029,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0463,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0308,
+   "expected": 0.03,
+   "ratio": 1.03,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0308,
+   "expected": 0.05,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0417,
+   "expected": 0.12,
+   "ratio": 0.35,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3269,
+  "expected": 1.89
+ }
+}

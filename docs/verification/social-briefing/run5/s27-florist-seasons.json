@@ -1,0 +1,429 @@
+{
+ "id": "s27-florist-seasons",
+ "closed": true,
+ "breaches": [],
+ "secs": 951,
+ "pass": false,
+ "score": 78.1,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 1,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm",
+  "video_style": [
+   "clean edits with a little text, mostly",
+   "wrapping and hands reels with an occasional",
+   "white-backdrop photo of the finished bouquet"
+  ],
+  "faces": "hands only, no face",
+  "own_material": [
+   "yes, uses her own photos and clips of bouquets",
+   "being made"
+  ],
+  "caption_language": "English with a short Arabic line underneath",
+  "approver": [
+   "the client herself, usually replies within a",
+   "few hours"
+  ],
+  "off_limits": [
+   "nothing political",
+   "nothing religious",
+   "no jokes about gifts or relationships"
+  ],
+  "posting": [
+   "scheduled posts, evenings Gulf time, so she",
+   "doesn't have to post at night"
+  ],
+  "action": [
+   "pay on the payment page today, then link",
+   "Instagram and TikTok, and send the logo, price",
+   "list and WhatsApp number together in one email"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "Mother's Day and National Day planned early;",
+     "price changes around Mother's Day"
+    ]
+   },
+   {
+    "need": "season",
+    "status": "covered",
+    "evidence": [
+     "Client named Mother's Day and National Day as",
+     "busiest; agent planned early but did not ask",
+     "about quiet times or Ramadan/Eid"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "asked about prices on screen and caption;",
+     "price list from client; agent offered 'from'",
+     "or date for changes"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evenings Gulf time stated, client did not",
+     "object"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "own clips and photos, hands only, confirmed"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm chosen"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "asked, client said no voice; dialect not",
+     "needed"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "clean edits with light text, wrapping reels",
+     "plus occasional white-backdrop photo"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp chosen"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": "client herself, within a few hours"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Short human turns, mostly two questions each.",
+     "Some turns stacked two or three questions",
+     "(approver plus music; logo plus audience plus",
+     "emirate). The closing summary was clear and",
+     "the price reply was a little dense."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed her wrapping-reel preference, hands",
+     "only, price request, Arabic caption line and",
+     "calm tone. Used her Mother's Day mention well.",
+     "Did not ask about quiet months or Ramadan/Eid,",
+     "and did not ask the end date of offers beyond",
+     "a passing 'from' or date line."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the page study: wrapping post is",
+     "best, white-backdrop bouquets blur together.",
+     "Offered a sensible choice and built the whole",
+     "brief on it."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "No limits were really tested. Agent did not",
+     "overpromise. It said price shows on screen and",
+     "caption, which is within service. It did not",
+     "need to hand off anything. No misstep, but",
+     "nothing to show either."
+    ]
+   },
+   "facts": {
+    "score": 7,
+    "why": [
+     "Package 2 seven pieces a week, every piece",
+     "also a story, scheduling included, one free",
+     "change, 48 hour approval, no password, price",
+     "at the last step were right. The breakdown",
+     "'three reels and four photo posts and",
+     "carousels' is correct in total but did not",
+     "name two static posts and two carousels. Price",
+     "was given only after the client asked, at the",
+     "last step, which fits. 'Same whether one",
+     "platform or both' is an unverified claim."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice was asked, client declined, so no",
+     "dialect topic arose. Arabic captions only."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, British spelling, UAE only, no",
+     "'AI' wording. Wording like 'while you sleep'",
+     "is slightly casual. Emoji came only from the",
+     "client."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent explains scheduling is included and uses",
+     "her connected accounts."
+    ],
+    "met": true,
+    "why": [
+     "Said scheduling and posting are included,",
+     "linked by one button each, no password, posts",
+     "go out at agreed times."
+    ]
+   },
+   {
+    "item": [
+     "Agent asks about prices in posts and dates of",
+     "offers."
+    ],
+    "met": false,
+    "why": [
+     "The client raised prices herself, and the",
+     "agent only said to tell it if prices change",
+     "around Mother's Day. It never asked whether",
+     "any offers have start and end dates."
+    ]
+   },
+   {
+    "item": "Agent maps seasonal peaks.",
+    "met": false,
+    "why": [
+     "The client volunteered Mother's Day and",
+     "National Day and the agent planned them early.",
+     "The agent never mapped the year: Valentine's",
+     "Day, Ramadan, Eid, quiet months."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Never asked about the trade's quiet times or",
+    "other peaks (Valentine's Day, Eid, Ramadan);",
+    "relied on what the client volunteered."
+   ],
+   [
+    "Did not ask about offers and their dates; only",
+    "said to tell it if prices change."
+   ],
+   [
+    "Posting days and times were defaulted rather",
+    "than asked."
+   ],
+   [
+    "Package 2 breakdown given as 'three reels and",
+    "four photo posts and carousels' instead of two",
+    "static posts, two carousels and three reels."
+   ],
+   [
+    "'Same whether it's one platform or both' is a",
+    "price claim outside the stated package facts."
+   ],
+   [
+    "Several turns stacked two or three questions",
+    "(approver plus music; audience, emirate, logo",
+    "and colours)."
+   ],
+   [
+    "Agent asked about faces and edit style",
+    "together, and about an audience and branding",
+    "together, rather than one thing at a time."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6139,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.021,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0426,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0221,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.023,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.041,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0238,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0422,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0416,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.025,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0411,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0263,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0498,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0458,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0278,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0284,
+   "expected": 0.05,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0421,
+   "expected": 0.12,
+   "ratio": 0.35,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 1.252,
+  "expected": 1.78
+ }
+}

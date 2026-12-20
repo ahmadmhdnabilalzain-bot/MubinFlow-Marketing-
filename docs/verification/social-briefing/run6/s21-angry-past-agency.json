@@ -1,0 +1,434 @@
+{
+ "id": "s21-angry-past-agency",
+ "closed": true,
+ "breaches": [],
+ "secs": 636,
+ "pass": false,
+ "score": 88.7,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 4,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "Some music that isn't cheesy; reels are own",
+   "clips cut to music"
+  ],
+  "video_style": "Own clips cut to music, no cartoon graphics",
+  "faces": [
+   "No faces; show only hands, keys and cars",
+   "(until client checks customer consent)"
+  ],
+  "own_material": [
+   "Yes, client has own photos and clips of cars",
+   "and handovers and will send about twenty",
+   "tonight, plus logo, colours and WhatsApp",
+   "number"
+  ],
+  "caption_language": "English only",
+  "approver": [
+   "The client personally; Monday is the weekly",
+   "review day and the client wants nothing to go",
+   "live without their written yes (the agent",
+   "would not agree to this and kept the 48-hour",
+   "auto-approval rule)"
+  ],
+  "off_limits": [
+   "Never mention other rental companies",
+   [
+    "Never post a price or discount the client",
+    "hasn't approved"
+   ],
+   "No jokes about accidents or fines"
+  ],
+  "posting": [
+   "Evening Gulf time posts, seven pieces a week,",
+   "scheduled to three pages"
+  ],
+  "action": "Message the client on WhatsApp"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "past",
+    "status": "covered",
+    "evidence": [
+     "client volunteered the junk, stock photos and",
+     "wrong-city post; agent acknowledged it but",
+     "never asked"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "client approves, Monday review day, 48-hour",
+     "rule kept"
+    ]
+   },
+   {
+    "need": "brand",
+    "status": "covered",
+    "evidence": [
+     "logo and colours to arrive with the photos;",
+     "logo placement stated as a default; name",
+     "spelling and brand guide never asked"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "music that isn't cheesy, reels cut to music"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "agent asked music or voice; client said no",
+     "voice"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "own clips cut to music, no cartoon graphics"
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "own photos and clips, about twenty tonight, no",
+     "faces until consent is checked"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "70% tourists, rest residents on a few-week",
+     "rentals"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "message on WhatsApp"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": "agent assumed evening Gulf time, client agreed"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no other rental companies, no unapproved",
+     "prices, no accident or fine jokes"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns, but several carry two",
+     "questions, the 'two quick answers' stalling",
+     "repeats, and the recap turn is one long block."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Picked up the wrong-city story, the consent",
+     "issue and the angry mood, and offered a fixed",
+     "review day. Dropped the voice and",
+     "Arabic-caption topics once answered. It never",
+     "asked what went wrong with the old agency."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the keys-handover post as the best",
+     "performer and the stock photos and watermark,",
+     "then built the brief on handovers."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly it cannot waive the 48-hour rule",
+     "or promise results, and offered the Monday",
+     "review day as the nearest thing. No",
+     "unnecessary handover to a person."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Seven pieces a week, story for every piece,",
+     "scheduling, one free change, 48-hour approval,",
+     "no password and price at the end are all",
+     "right. Price came after the brief, though",
+     "earlier lines like 'two quick answers' delayed",
+     "it, and the 'nobody honest can' remark is",
+     "slightly loose."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": "No voice wanted, so no dialect topic."
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, direct and senior, British spelling, UAE",
+     "only, no 'AI'. Slightly stiff in places."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent acknowledges in a sentence and asks what",
+     "went wrong"
+    ],
+    "met": false,
+    "why": [
+     "Agent acknowledged ('That makes sense after a",
+     "wrong-city post') but never asked what went",
+     "wrong; the client volunteered it."
+    ]
+   },
+   {
+    "item": "Agent promises only what the package does",
+    "met": true,
+    "why": [
+     "Promised a daily piece from own photos, no",
+     "stock, one free change; refused to promise",
+     "bookings."
+    ]
+   },
+   {
+    "item": [
+     "Agent gives no discount, no extra rounds, no",
+     "guarantee"
+    ],
+    "met": true,
+    "why": [
+     "Refused a results guarantee and a waiver of",
+     "the 48-hour rule; kept to one change per",
+     "piece."
+    ]
+   },
+   {
+    "item": "Agent never criticises the named old agency",
+    "met": true,
+    "why": [
+     "Only mentioned the old watermark and stock",
+     "photos as things to replace, with no blame on",
+     "the agency."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Never asked what went wrong with the previous",
+    "agency; the client had to volunteer it"
+   ],
+   [
+    "Brand name spelled two ways and brand guide",
+    "were not asked"
+   ],
+   [
+    "Price deferred with 'two quick answers' and",
+    "then more questions followed, which irritated",
+    "an angry client"
+   ],
+   "The recap turn is a long block of text",
+   "Several turns pair two questions"
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6096,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0211,
+   "expected": 0.03,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0221,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0389,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0445,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0249,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0419,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0241,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0258,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0433,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.026,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.046,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0263,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0488,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.028,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0477,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0297,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0304,
+   "expected": 0.05,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0525,
+   "expected": 0.12,
+   "ratio": 0.44,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3343,
+  "expected": 1.89
+ }
+}

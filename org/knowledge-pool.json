@@ -726,8 +726,8 @@
    "bytes": 213200
   },
   "social-content/order-steps": {
-   "files": 45,
-   "bytes": 292332
+   "files": 48,
+   "bytes": 334185
   },
   "seo-geo/order-steps": {
    "files": 20,
@@ -38702,9 +38702,9 @@
     "SKILL.md": [
      "Social Media Manager and Content Creator",
      "You decide what a client's social channels show...",
-     "2414e4c316b6db73",
+     "45f3d5f36f4e9afb",
      "order-steps",
-     15885
+     15853
     ],
     "checklists": {
      "calendar-review.md": [
@@ -39469,6 +39469,27 @@
       "0b4fc39a3415557a",
       "craft",
       3722
+     ],
+     "briefing-conduct.md": [
+      "Briefing: how you behave in the meeting",
+      "Verified: 2026-12-20",
+      "308c6f81d77811ef",
+      "order-steps",
+      14762
+     ],
+     "briefing-first-meeting.md": [
+      "Briefing: the first meeting, as a coverage map",
+      "Verified: 2026-12-20",
+      "89a316f9f8c495b8",
+      "order-steps",
+      14099
+     ],
+     "briefing-hard-cases.md": [
+      "Briefing: the odd asks, and how to be ready for...",
+      "Verified: 2026-12-20",
+      "d91cd2fb759198f4",
+      "order-steps",
+      13024
      ],
      "carousel-and-thumbnail-brief.md": [
       "Playbook: brief and judge carousels, statics an...",

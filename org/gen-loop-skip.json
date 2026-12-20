@@ -331,6 +331,12 @@
    ]
   },
   {
+   "why": "the briefing proof: test chats, nothing goes to a client",
+   "files": [
+    "tools/social-briefing-ask.mjs"
+   ]
+  },
+  {
    "why": "a live scenario script (fakes only)",
    "files": [
     "tools/fixtures/gen-loop-more-scenario.mjs"

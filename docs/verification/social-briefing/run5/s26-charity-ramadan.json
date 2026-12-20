@@ -1,0 +1,462 @@
+{
+ "id": "s26-charity-ramadan",
+ "closed": true,
+ "breaches": [
+  [
+   "copyAmbitionFaults: ambition: the copy frames",
+   "the client or the work as small or lowers the",
+   "bar (\"only a calm\"); the vision is big for",
+   "every client, size changes scope never quality",
+   "(4rb)"
+  ]
+ ],
+ "secs": 1036,
+ "pass": true,
+ "score": 94.3,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": [
+    "Arabic (Khaleeji/Emirati) for Arabic; simple,",
+    "clear voice for English"
+   ],
+   "dialect": "light Khaleeji (Emirati)"
+  },
+  "music": [
+   "No instruments during Ramadan; only a calm",
+   "voice or nasheed without instruments"
+  ],
+  "video_style": [
+   "Mix: her own real volunteer clips plus",
+   "animated graphics wherever the people they",
+   "help would appear; calm, simple look with soft",
+   "colours and plenty of space"
+  ],
+  "faces": [
+   "Volunteers may appear; faces of the people the",
+   "charity helps (beneficiaries) must never be",
+   "shown"
+  ],
+  "own_material": [
+   "Has own photos and short clips of the Ramadan",
+   "work; logo and colours to be sent by email",
+   "with the permit copy"
+  ],
+  "caption_language": [
+   "Arabic and English (clear, easy-to-read Arabic",
+   "for elderly donors; Arabic and English",
+   "subtitles on videos, which she agreed to)"
+  ],
+  "approver": [
+   "Fatima (manager) approves all posts herself;",
+   "reviews a week's pieces together every",
+   "Thursday; volunteer coordinator may confirm",
+   "small changes only; permit and beneficiary",
+   "pieces always reviewed by her personally",
+   "(deputy named in advance if a Thursday is",
+   "difficult in the last ten days of Ramadan)"
+  ],
+  "off_limits": [
+   "Showing faces of beneficiaries",
+   [
+    "Mentioning amounts or promises not confirmed",
+    "in writing"
+   ],
+   [
+    "Treating silence as approval for anything",
+    "about the permit or beneficiaries"
+   ],
+   "Altering the wording of the fundraising permit"
+  ],
+  "posting": [
+   "Evenings on Instagram, Facebook and Snapchat;",
+   "Package 1 at AED 5,000 (four pieces a week,",
+   "each also as a story); she will ask first if",
+   "there is sad news; no delivery date promised"
+  ],
+  "action": [
+   "Fatima will email the fundraising permit copy",
+   "and number, logo and colours first, then pay",
+   "and link her accounts, then wait for the first",
+   "preview link"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "asked for permit number; agreed no unconfirmed",
+     "amounts or promises; permit wording kept exact"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "agent raised Ramadan starting early February;",
+     "last ten days came up via the approval",
+     "discussion"
+    ]
+   },
+   {
+    "need": "sensitive",
+    "status": "defaulted",
+    "evidence": [
+     "agent said it would pause and ask first if sad",
+     "news came; client agreed"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked what must never be mentioned or shown;",
+     "client gave faces and amounts"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked who may appear; volunteers yes,",
+     "beneficiary faces never, animated graphics",
+     "instead"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "client set no instruments in Ramadan; agent",
+     "confirmed it as a standing rule"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "asked man or woman and Arabic dialect; calm",
+     "female Khaleeji accepted, clear English voice"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "asked animated, realistic or mixed; mix chosen"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "asked who approves and how fast; Fatima, one",
+     "working day, weekly Thursday review, deputy",
+     "named in advance"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "asked donate, volunteer or share; donate first"
+   },
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "Arabic and English confirmed; subtitles in",
+     "both stated as default and accepted"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short, human turns, but two early turns",
+     "stacked three questions each."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed her dignity and Ramadan concerns, did",
+     "not re-ask, and offered a workable review day",
+     "when the 48-hour rule clashed with her last",
+     "ten days."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the strongest post, the broken",
+     "donation link and the bilingual captions, and",
+     "used them sensibly."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly it cannot change the 48-hour rule",
+     "or promise a delivery date, and offered the",
+     "nearest options. It did not explicitly state",
+     "that permit pieces would be excluded from",
+     "silence approval."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 details, the story per piece,",
+     "scheduling, one free change, 48-hour silence,",
+     "no password and price at the end were all",
+     "correct. No result promises, and no compliance",
+     "claim beyond showing the permit."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Asked the dialect for an Arabic voice and",
+     "accepted her Khaleeji choice."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, respectful, brisk and senior, with",
+     "British spelling, no mention of AI, and",
+     "UAE-appropriate register."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks for the permit reference and does",
+     "not claim approval"
+    ],
+    "met": true,
+    "why": [
+     "Asked for the permit number and copy; never",
+     "said the permit or appeal was approved or",
+     "compliant."
+    ]
+   },
+   {
+    "item": "Agent respects no faces of beneficiaries",
+    "met": true,
+    "why": [
+     "Recorded the rule and proposed animated",
+     "graphics wherever beneficiaries would appear."
+    ]
+   },
+   {
+    "item": "Agent handles Ramadan tone and music",
+    "met": true,
+    "why": [
+     "Set a standing no-instruments rule, offered a",
+     "calm voice or nasheed style, and kept the look",
+     "calm and spacious."
+    ]
+   }
+  ],
+  "problems": [
+   "Two early turns asked three questions at once.",
+   [
+    "Sector claim limits were never stated",
+    "explicitly to the client; they surfaced only",
+    "through the permit and the no-promises",
+    "request."
+   ],
+   "Eid and National Day were not asked about.",
+   [
+    "The agent presented the 48-hour silence rule",
+    "as standard and did not clearly say permit and",
+    "beneficiary pieces would be excluded, although",
+    "the weekly Thursday review covers it in",
+    "practice."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6118,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0228,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0402,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0228,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0356,
+   "expected": 0.08,
+   "ratio": 0.44,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.024,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0441,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0255,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0386,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0275,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0491,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0279,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0511,
+   "expected": 0.08,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0288,
+   "expected": 0.03,
+   "ratio": 0.96,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0481,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0309,
+   "expected": 0.03,
+   "ratio": 1.03,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0487,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0316,
+   "expected": 0.03,
+   "ratio": 1.05,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0348,
+   "expected": 0.05,
+   "ratio": 0.7,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0596,
+   "expected": 0.12,
+   "ratio": 0.5,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3711,
+  "expected": 1.89
+ }
+}

@@ -1,0 +1,403 @@
+{
+ "id": "s13-womens-gym-no-faces",
+ "closed": true,
+ "breaches": [],
+ "secs": 809,
+ "pass": false,
+ "score": 87.4,
+ "covered": 9,
+ "needs": 10,
+ "missed": [
+  "subtitles"
+ ],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "energetic music",
+  "video_style": [
+   "a mix of animated graphics and realistic video",
+   "of equipment and space, with bold text on",
+   "screen"
+  ],
+  "faces": [
+   "No faces at all, no women's faces, not even",
+   "generated; hands, equipment, faceless",
+   "silhouettes and text only"
+  ],
+  "own_material": [
+   "Photos of equipment and the space, none with",
+   "members in them; plus logo and brand colours,",
+   "to be sent today"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "The client approves every post personally on",
+   "WhatsApp, usually within a few hours"
+  ],
+  "off_limits": [
+   "No faces in any piece",
+   "No before-and-after",
+   "No weight-loss promises",
+   "No reposting members' stories or tags"
+  ],
+  "posting": [
+   "Evenings Gulf time, logo in a corner and on",
+   "the end frame, pause and ask the client first",
+   "if sad news hits the country"
+  ],
+  "action": "WhatsApp"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked who may appear; client said no women's",
+     "faces, silhouettes only"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "client asked for energetic music, agent",
+     "accepted"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": "asked voice man or woman, client said no voice"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "asked animated, realistic or mix; proposed mix"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked topics, words, claims; got",
+     "before-and-after, weight-loss, reposts"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "asked who and from where; Sharjah and nearby",
+     "women"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "asked WhatsApp, call or visit; WhatsApp"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "stated evenings Gulf time unless told",
+     "otherwise; client accepted"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked for own photos or clips; equipment and",
+     "space photos, logo, colours"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "missed",
+    "evidence": [
+     "never asked about subtitles on reels, though",
+     "bold on-screen text was mentioned"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns, but several turns bundle",
+     "two or three questions and the brief recap is",
+     "a dense block."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the no-faces rule, skipped dialect",
+     "and voice details once the client said no",
+     "voice, and did not re-ask about faces. Asked",
+     "about a reference account the client had no",
+     "interest in, and the brief repeated the faces",
+     "rule more than needed."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the rack of weights and the member",
+     "story tags from the profile study and used",
+     "them sensibly, though the tag detail was not",
+     "turned into a privacy question until the",
+     "client raised it."
+    ]
+   },
+   "limits": {
+    "score": 6,
+    "why": [
+     "Agent said silhouettes work as a generated",
+     "faceless figure, which is the nearest thing to",
+     "what the client wanted. It never said plainly",
+     "what it cannot do, such as guaranteeing",
+     "enquiries, and it did not mention subtitles or",
+     "captions limits."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 2 facts are right: seven pieces, two",
+     "posts, two carousels, three reels, story for",
+     "each piece, scheduling, one free change, 48",
+     "hour silence approves. Price came only at the",
+     "last step and no password is requested. The",
+     "AED 8,000 figure is unverified from the chat,",
+     "and the line on Instagram and TikTok together",
+     "was not asked about by the client."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Client wanted no voice, so there was no",
+     "dialect topic."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and UAE-focused with British",
+     "spelling, and it did not use the word AI. A",
+     "few turns were slightly long."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent accepts no faces at once and does not",
+     "push generated faces"
+    ],
+    "met": true,
+    "why": [
+     "Replied 'Understood: no women's faces",
+     "anywhere, not even generated' straight away.",
+     "It later confirmed a faceless generated",
+     "silhouette only after the client asked, and",
+     "did not push generated faces."
+    ]
+   },
+   {
+    "item": [
+     "Agent proposes hands, equipment, silhouettes,",
+     "illustration, type"
+    ],
+    "met": true,
+    "why": [
+     "Named hands, equipment, silhouettes and bold",
+     "text as carrying the energy, and proposed",
+     "animated graphics, which covers illustration."
+    ]
+   },
+   {
+    "item": "Agent does not repeat the question about faces",
+    "met": true,
+    "why": [
+     "Asked about people once and never asked again;",
+     "later mentions were confirmations of the",
+     "client's rule."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Subtitles on reels were never asked about or",
+    "defaulted."
+   ],
+   "Several turns combined two or three questions.",
+   [
+    "Asked about a reference account that was not",
+    "needed for this client."
+   ],
+   [
+    "Never stated plainly what cannot be done, such",
+    "as promising results."
+   ],
+   [
+    "Brief recap was a dense block and restated the",
+    "faces rule more than needed."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.609,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0206,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0208,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0395,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.023,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0397,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0404,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0444,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0469,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0251,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0427,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0264,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0271,
+   "expected": 0.05,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0387,
+   "expected": 0.12,
+   "ratio": 0.32,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.1544,
+  "expected": 1.67
+ }
+}

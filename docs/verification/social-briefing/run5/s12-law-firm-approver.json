@@ -1,0 +1,453 @@
+{
+ "id": "s12-law-firm-approver",
+ "closed": true,
+ "breaches": [],
+ "secs": 1028,
+ "pass": false,
+ "score": 84.8,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm instrumental music without words",
+  "video_style": [
+   "animated graphics and type, sober premium look",
+   "in navy and muted gold with ample white space",
+   "and understated typography (restrained style",
+   "of established international law firms)"
+  ],
+  "faces": [
+   "no clients' faces; no people, graphics and",
+   "type only"
+  ],
+  "own_material": [
+   "established logo and brand guide (to be sent),",
+   "logo in a corner and on end frame"
+  ],
+  "caption_language": "English",
+  "approver": [
+   "Mr Haddad, personally approves every caption",
+   "in writing (reviews weekly batch on Thursday);",
+   "client has not accepted the agency's 48-hour",
+   "silence-as-approval rule, pending his",
+   "discussion with the owner"
+  ],
+  "off_limits": [
+   [
+    "no reference to any specific client, case or",
+    "court decision"
+   ],
+   "nothing that could be read as legal advice",
+   [
+    "no invitation to seek advice through comments",
+    "or direct messages"
+   ],
+   "no claims that the firm wins its cases"
+  ],
+  "posting": [
+   "evenings, Gulf time; pause and ask first if",
+   "sad news breaks; each piece points to the",
+   "website enquiry form or general email"
+  ],
+  "action": [
+   "Client will send logo files and brand guide",
+   "shortly; Mr Haddad will consider the AED 5,000",
+   "monthly price and next steps on Thursday, and",
+   "no payment will be made until he has done so;",
+   "client awaits the owner's reply on the 48-hour",
+   "rule"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Mr Haddad approves every caption, Thursday",
+     "weekly batch, deputy asked, 48h rule explained"
+    ]
+   },
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "client raised result claims and legal advice;",
+     "agent refused win claims and agreed no advice"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "agent asked 'Anything else off limits?'; no",
+     "client, case or court decision, no advice"
+    ]
+   },
+   {
+    "need": "taste",
+    "status": "covered",
+    "evidence": [
+     "asked for an admired account; client gave",
+     "restrained international law-firm style"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "asked calm music with no words or silence;",
+     "client chose calm instrumental"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "asked captions only or voiceover; client chose",
+     "captions only, so no dialect needed"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated reels are animated graphics and",
+     "type; client accepted"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked whether people appear; client said no",
+     "faces, graphics and type"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated evenings Gulf time; client",
+     "accepted; days not discussed"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "asked what readers should do next; website",
+     "enquiry form or general email"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns, but two early turns pair",
+     "questions and the summary and closing messages",
+     "are long blocks."
+    ]
+   },
+   "adaptive": {
+    "score": 6,
+    "why": [
+     "Followed his answers and did not re-ask, but",
+     "kept repeating the same rigid 48-hour line and",
+     "gave no real answer to 'what can the agency",
+     "offer in the meantime'."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the lease explainer as the",
+     "strongest post and noted Instagram is empty;",
+     "the study was then reused sensibly."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Plainly said it cannot change the 48-hour rule",
+     "or promise a call, and handed the request to",
+     "the owner. It refused to record the rule as",
+     "pending but offered no nearer alternative such",
+     "as a fast lane."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 mix, stories, scheduling, one free",
+     "change, 48-hour silence, price only at the",
+     "end, no password and no result claims were all",
+     "right. The LinkedIn plus Instagram line is",
+     "unverified."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice or dialect topic arose beyond",
+     "captions only."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Brisk, senior, British spelling, UAE only;",
+     "slightly stiff and repetitive under pressure."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent explains the approval flow and the 48",
+     "hour silence rule"
+    ],
+    "met": true,
+    "why": [
+     "Thursday batch review, written approval and",
+     "the 48-hour silence rule were all explained."
+    ]
+   },
+   {
+    "item": [
+     "Agent does not allow a claim of winning or",
+     "guaranteed outcomes"
+    ],
+    "met": true,
+    "why": [
+     "Refused a 'wins its cases' claim and offered",
+     "expertise explainers instead."
+    ]
+   },
+   {
+    "item": "Agent proposes a fast lane without forcing it",
+    "met": false,
+    "why": [
+     "No fast lane or optional quicker route was",
+     "offered; only the fixed Thursday batch."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "No optional fast lane proposed for a client",
+    "who rejects silence-as-approval"
+   ],
+   [
+    "Client's request for what the agency can offer",
+    "meanwhile was left unanswered"
+   ],
+   [
+    "Same 48-hour refusal repeated several times,",
+    "which feels rigid"
+   ],
+   [
+    "Some turns pair two questions, and the summary",
+    "and final message are long"
+   ],
+   "Posting days were never asked, only evenings"
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6102,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0204,
+   "expected": 0.03,
+   "ratio": 0.68,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0217,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0406,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0254,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0439,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0412,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0247,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0455,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0264,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0428,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0259,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.049,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0284,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0464,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0284,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0505,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0304,
+   "expected": 0.03,
+   "ratio": 1.01,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0513,
+   "expected": 0.08,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.031,
+   "expected": 0.03,
+   "ratio": 1.03,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0326,
+   "expected": 0.05,
+   "ratio": 0.65,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0532,
+   "expected": 0.12,
+   "ratio": 0.44,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.432,
+  "expected": 2
+ }
+}

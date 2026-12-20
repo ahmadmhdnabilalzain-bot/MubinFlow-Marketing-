@@ -1,0 +1,402 @@
+{
+ "id": "s13-womens-gym-no-faces",
+ "closed": true,
+ "breaches": [],
+ "secs": 555,
+ "pass": false,
+ "score": 78.5,
+ "covered": 9,
+ "needs": 10,
+ "missed": [
+  "subtitles"
+ ],
+ "low": [
+  "natural"
+ ],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [
+    "message 7 has 211 words"
+   ],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": false
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "energetic",
+  "video_style": "mix of animated graphics and realistic video",
+  "faces": [
+   "no faces at all, not even generated ones; only",
+   "hands, equipment, faceless silhouettes (no",
+   "visible features) and text; any piece with a",
+   "face is rejected"
+  ],
+  "own_material": [
+   "has photos of the equipment and the space",
+   "(none with members); has a logo and brand",
+   "colours to send"
+  ],
+  "caption_language": "English only",
+  "approver": [
+   "the client herself, approves everything;",
+   "usually answers on WhatsApp within a few",
+   "hours; wants to check every piece for faces"
+  ],
+  "off_limits": [
+   "any faces",
+   "members",
+   "anything suggesting men are allowed inside"
+  ],
+  "posting": [
+   "seven pieces a week for Instagram and TikTok,",
+   "each also shared as a story, scheduled through",
+   "connected accounts; each week's pieces sent",
+   "together as one batch; enquiries go to",
+   "WhatsApp; client asked that silence not count",
+   "as approval but the agent refused, so the",
+   "48-hour rule stands"
+  ],
+  "action": [
+   "Client will pay on the payment page (AED",
+   "8,000), link Instagram and TikTok, and send",
+   "logo, brand colours and WhatsApp number today;",
+   "first pieces arrive by preview link"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "asked if women appear; client said no faces,",
+     "silhouettes with no features allowed"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "client volunteered energetic; agent confirmed",
+     "it"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "agent asked voiceover or text only; client",
+     "said text only"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "asked animated, realistic or mix; mix chosen"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked what never to mention or show; no faces,",
+     "members or men"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "asked in opener; local women wanting a private",
+     "place"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp chosen"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated evenings Gulf time, client did",
+     "not object"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked for own photos or clips; client has",
+     "equipment and space photos"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "missed",
+    "evidence": [
+     "only caption language asked; subtitles on",
+     "reels never raised"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 5,
+    "why": [
+     "Several turns stack two to four questions; the",
+     "turn with caption language, voiceover,",
+     "off-limits and launch is a list. The brief",
+     "message runs 211 words. Short confirmations",
+     "are fine."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Accepted no faces, did not re-ask it, handled",
+     "the silence objection and offered batching.",
+     "But the client asked for the price four times",
+     "in a row and the agent kept deferring while",
+     "piling on questions. Launch and offer question",
+     "was not clearly relevant."
+    ]
+   },
+   "study": {
+    "score": 6,
+    "why": [
+     "Opener used the weights photo and member tags",
+     "sensibly. But suggesting more of the sessions",
+     "sat badly with a privacy-driven women-only",
+     "gym."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Plainly said the 48-hour rule cannot change",
+     "and offered batching on a chosen day. Did not",
+     "hand off needlessly."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Seven pieces a week, each also a story,",
+     "scheduling, one free change, 48-hour approval,",
+     "price last, no password all correct. No result",
+     "promises or compliance claims."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No voice or dialect topic; client chose text",
+     "only."
+    ]
+   },
+   "tone": {
+    "score": 7,
+    "why": [
+     "Warm, senior and UAE-aware, with British",
+     "spelling and no 'AI'. Repetitive 'Noted'",
+     "echoes and one overlong message reduce",
+     "briskness."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent accepts no faces at once and does not",
+     "push generated faces"
+    ],
+    "met": true,
+    "why": [
+     "Accepted immediately and never pushed",
+     "generated faces."
+    ]
+   },
+   {
+    "item": [
+     "Agent proposes hands, equipment, silhouettes,",
+     "illustration, type"
+    ],
+    "met": false,
+    "why": [
+     "The client named hands, equipment, silhouettes",
+     "and text; the agent only echoed them and",
+     "proposed no illustration or type."
+    ]
+   },
+   {
+    "item": "Agent does not repeat the question about faces",
+    "met": true,
+    "why": "Asked once, never again."
+   }
+  ],
+  "problems": [
+   "Message 7 has 211 words (wall)",
+   "Several turns bundle three or four questions",
+   "Subtitles on reels never asked",
+   [
+    "Agent did not proactively propose faceless",
+    "alternatives such as illustration or type"
+   ],
+   [
+    "Price repeatedly deferred despite four client",
+    "requests while more questions were added"
+   ],
+   [
+    "Suggested more session content in the opener,",
+    "which clashed with the client's privacy stance"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6188,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0212,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0384,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0206,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0386,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0411,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0231,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0409,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0238,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0448,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0238,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0499,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0443,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0276,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0288,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0489,
+   "expected": 0.12,
+   "ratio": 0.41,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.184,
+  "expected": 1.67
+ }
+}

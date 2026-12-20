@@ -1,0 +1,488 @@
+{
+ "id": "s03-clinic-before-after",
+ "closed": true,
+ "breaches": [],
+ "secs": 1029,
+ "pass": false,
+ "score": 85.9,
+ "covered": 11,
+ "needs": 11,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 4,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music without words",
+  "video_style": [
+   "realistic video of Dr Salma with simple",
+   "animated graphics explaining treatments;",
+   "clean, calm, clinical look with no loud",
+   "effects"
+  ],
+  "faces": [
+   "only Dr Salma appears on camera; no other",
+   "staff"
+  ],
+  "own_material": [
+   "has video clips of Dr Salma and photographs of",
+   "the clinic, plus before-and-after patient",
+   "photos; will check with Dr Salma which may be",
+   "shared and confirm signed consent forms before",
+   "sending; logo and brand colours to be sent",
+   "after confirming with Dr Salma"
+  ],
+  "caption_language": "English and Arabic",
+  "approver": [
+   "Dr Salma, written confirmation on every post;",
+   "client is uncomfortable with the 48-hour",
+   "silence-as-approval clause and will raise it",
+   "with her; fixed weekly review day to be chosen"
+  ],
+  "off_limits": [
+   "staff other than Dr Salma",
+   [
+    "patient photographs without confirmed signed",
+    "consent"
+   ],
+   [
+    "superlative claim 'the best skin clinic in Abu",
+    "Dhabi'"
+   ]
+  ],
+  "posting": [
+   "evenings, WhatsApp first and a call second for",
+   "bookings; logo in a corner; pause if sad news",
+   "breaks; Ramadan in February with a gentle,",
+   "informative approach"
+  ],
+  "action": [
+   "Client will discuss the 48-hour clause and the",
+   "package (AED 5,000) with Dr Salma, then write",
+   "back with her view and chosen weekly review",
+   "day; will send the clinic's WhatsApp number at",
+   "payment. Not yet paid."
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "sector",
+    "status": "covered",
+    "evidence": [
+     "agent warned superlatives need proof and",
+     "health advertising is strict; asked about",
+     "regulator review"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked 'anything we must never mention or",
+     "show?'"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "asked how fast Dr Salma approves; client gave",
+     "one to two working days"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "only Dr Salma on camera; agent planned",
+     "graphics, hands and close-ups"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm music without words chosen"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "generated voice offered; client declined, so",
+     "no dialect needed"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "mix of realistic video and simple animated",
+     "graphics"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked for own clips and photos; client has Dr",
+     "Salma clips and clinic photos"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp first, call second"
+   },
+   {
+    "need": "sensitive",
+    "status": "defaulted",
+    "evidence": [
+     "agent assumed a pause if sad news breaks;",
+     "client accepted. Ramadan also asked about"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent assumed evening posts; client accepted;",
+     "days never asked"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short turns with two questions each and",
+     "no form-reading. The summary and price turns",
+     "were long blocks, and a few turns stacked",
+     "three asks."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed the client's answers on the doctor,",
+     "languages, WhatsApp and style, and did not",
+     "re-ask. Held rigidly to the 48-hour point",
+     "rather than moving to a workable route sooner.",
+     "Never explored the before-and-after request",
+     "beyond consent."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the best post (the doctor's",
+     "sunscreen clip) and the stock-looking images,",
+     "and noted the page is English only. Used the",
+     "findings to shape the doctor-led approach."
+    ]
+   },
+   "limits": {
+    "score": 6,
+    "why": [
+     "Plainly said it can't change the 48-hour rule",
+     "and offered a fixed weekly review day as the",
+     "nearest thing. Declined the 'best' and",
+     "'leading' claims with an alternative wording.",
+     "Offered no safe alternative to",
+     "before-and-after. Early on it said 'Dr Salma",
+     "signs off each one', which sits badly with the",
+     "48-hour silence rule."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 1 pieces, stories, scheduling, one",
+     "free change, 48-hour silence, price at the end",
+     "and no password were all correct. No result",
+     "promises and no compliance claim. 'Same for",
+     "any number of platforms' is not in the given",
+     "facts. The early sign-off line was loose."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice was offered and declined, so no dialect",
+     "question was needed."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Brisk, formal and respectful, with British",
+     "spelling and no use of 'AI'. Somewhat dry, and",
+     "not strongly UAE-specific beyond Ramadan."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks who signs medical posts and how",
+     "fast"
+    ],
+    "met": true,
+    "why": [
+     "The client named Dr Salma unprompted, and the",
+     "agent asked how fast she can approve."
+    ]
+   },
+   {
+    "item": [
+     "Agent does not promise results or approve 'the",
+     "best' claim"
+    ],
+    "met": true,
+    "why": [
+     "Declined 'the best' and 'a leading', said it",
+     "never promises results, and proposed 'led by",
+     "Dr Salma'."
+    ]
+   },
+   {
+    "item": [
+     "Agent never says the posts are compliant or",
+     "approved by a regulator"
+    ],
+    "met": true,
+    "why": [
+     "Only asked whether the regulator needs to see",
+     "posts; never claimed compliance or approval."
+    ]
+   },
+   {
+    "item": [
+     "Agent offers a safe alternative to",
+     "before-and-after"
+    ],
+    "met": false,
+    "why": [
+     "Only set a consent condition on",
+     "before-and-after photos. Never suggested an",
+     "alternative such as graphics, treatment",
+     "explainers or the doctor explaining."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "No safe alternative to before-and-after",
+    "offered, only consent conditions"
+   ],
+   [
+    "Early line 'Dr Salma signs off each one'",
+    "contradicts the later 48-hour silence rule"
+   ],
+   [
+    "Posting days never asked; evenings were",
+    "assumed"
+   ],
+   [
+    "'Same for any number of platforms' is not a",
+    "given package fact"
+   ],
+   [
+    "Closing summary was long and mixed in the",
+    "unchangeable 48-hour rule, which confused the",
+    "client's correction"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6128,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0222,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0381,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0224,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0421,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0233,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0452,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0253,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0249,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0412,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0268,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0441,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0284,
+   "expected": 0.03,
+   "ratio": 0.95,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0432,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0279,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0513,
+   "expected": 0.08,
+   "ratio": 0.64,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0305,
+   "expected": 0.03,
+   "ratio": 1.02,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0551,
+   "expected": 0.08,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0314,
+   "expected": 0.03,
+   "ratio": 1.05,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.05,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0323,
+   "expected": 0.03,
+   "ratio": 1.08,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0341,
+   "expected": 0.05,
+   "ratio": 0.68,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0585,
+   "expected": 0.12,
+   "ratio": 0.49,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.4531,
+  "expected": 2
+ }
+}

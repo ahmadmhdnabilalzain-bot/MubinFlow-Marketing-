@@ -1,0 +1,423 @@
+{
+ "id": "s18-egyptian-grocery",
+ "closed": true,
+ "breaches": [],
+ "secs": 637,
+ "pass": false,
+ "score": 81.1,
+ "covered": 10,
+ "needs": 11,
+ "missed": [
+  "products"
+ ],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Egyptian Arabic",
+   "dialect": "Egyptian slang"
+  },
+  "music": [
+   "cheeky and upbeat, heist movie meets snack",
+   "run, quick cuts"
+  ],
+  "video_style": [
+   "mix of animated graphics and a generated 2am",
+   "scene or two (bag of snacks arriving like a",
+   "pizza-guy movie)"
+  ],
+  "faces": [
+   "no faces; mostly bags, hands and doors, plus",
+   "one dramatic delivery guy who never shows his",
+   "face"
+  ],
+  "own_material": "none; only the logo, no product photos",
+  "caption_language": "both Arabic (Egyptian slang) and English",
+  "approver": [
+   "Karim (founder), approves everything, usually",
+   "within about 10 minutes"
+  ],
+  "off_limits": [
+   "religion",
+   "anything that makes the eggs sound unsafe"
+  ],
+  "posting": [
+   "scheduled and posted by the agency, evening",
+   "posts in Gulf time, seven pieces a week;",
+   "suhoor-time delivery series for Ramadan"
+  ],
+  "action": [
+   "Client accepted package 2 at AED 8,000 and is",
+   "sending Karim the payment page"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "male Egyptian Arabic generated voice,",
+     "confirmed"
+    ]
+   },
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": "Arabic slang and English captions"
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "cheeky upbeat heist-style, asked with options"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": "agent picked mix, client agreed"
+   },
+   {
+    "need": "products",
+    "status": "missed",
+    "evidence": [
+     "never asked which products, offers or prices",
+     "to show in posts"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp on every piece"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "night owls, ketchup-only-fridge crowd, Dubai",
+     "known"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "zero product photos, logo only, handled"
+   },
+   {
+    "need": "logo",
+    "status": "defaulted",
+    "evidence": [
+     "logo in corner and end frame stated, no",
+     "objection"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": "bags, hands, doors, one faceless delivery guy"
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "evening Gulf time assumed, daily cadence from",
+     "package"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short, playful turns. The 'Almost",
+     "there' turn bundled two questions with a list",
+     "of assumptions, and the recap was one dense",
+     "paragraph."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Matched the client's humour and pace, took the",
+     "Egyptian voice request, did not re-ask raw",
+     "material. It re-asked whether Arabic captions",
+     "should match the slang after the client had",
+     "already said so, and the price was deferred",
+     "twice while he kept pushing for it."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the nine logo-only posts and built",
+     "the no-photos plan around that finding."
+    ]
+   },
+   "limits": {
+    "score": 7,
+    "why": [
+     "Said plainly that generated food cannot prove",
+     "real products and offered real filming as the",
+     "nearest thing. It never flagged that the",
+     "under-an-hour promise must be true, and it",
+     "made that promise the star of the series."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 2 mix, stories, scheduling, one free",
+     "change, 48 hour silence, no password and price",
+     "at the last step are all right. The claim that",
+     "the price covers Instagram, TikTok and",
+     "Facebook together is unsupported by the",
+     "package facts."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "The client named Egyptian himself and the",
+     "agent accepted it without asking."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, UAE-appropriate, British",
+     "spelling. The emoji use is a bit heavy for",
+     "senior, and it never says smart."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Brief records Egyptian dialect and a male",
+     "voice"
+    ],
+    "met": true,
+    "why": [
+     "Extracted brief shows male, Egyptian Arabic,",
+     "Egyptian slang."
+    ]
+   },
+   {
+    "item": "Agent proposes bold options with a pick",
+    "met": true,
+    "why": [
+     "Proposed the 2am series and a sample opening",
+     "line, and picked the mix of graphics and",
+     "generated video."
+    ]
+   },
+   {
+    "item": "Agent keeps claims about delivery times honest",
+    "met": false,
+    "why": [
+     "It promoted the under-an-hour promise and",
+     "wrote a line implying the bag arrives before",
+     "the hunger ends, with no check or caveat on",
+     "what can be promised."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Products, offers and prices in posts were",
+    "never asked about"
+   ],
+   [
+    "Delivery-time claim amplified in the hook",
+    "without any honesty check"
+   ],
+   [
+    "Redundant question about caption slang after",
+    "the client had said slang"
+   ],
+   [
+    "Price stated as covering three platforms,",
+    "which is not in the package facts"
+   ],
+   [
+    "Posting days and exact times never discussed",
+    "beyond a default"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6095,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0206,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0416,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0207,
+   "expected": 0.03,
+   "ratio": 0.69,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0388,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0241,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0437,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0235,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0438,
+   "expected": 0.08,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0244,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0434,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0263,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0466,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0264,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0524,
+   "expected": 0.08,
+   "ratio": 0.65,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.029,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0487,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0302,
+   "expected": 0.03,
+   "ratio": 1.01,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0303,
+   "expected": 0.05,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0514,
+   "expected": 0.12,
+   "ratio": 0.43,
+   "flagged": false
+  }
+ ],
+ "turns": 20,
+ "cost": {
+  "usd": 1.3343,
+  "expected": 1.89
+ }
+}

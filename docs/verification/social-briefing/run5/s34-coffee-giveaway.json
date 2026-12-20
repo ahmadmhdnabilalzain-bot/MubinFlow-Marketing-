@@ -1,0 +1,461 @@
+{
+ "id": "s34-coffee-giveaway",
+ "closed": true,
+ "breaches": [],
+ "secs": 1075,
+ "pass": false,
+ "score": 87,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music",
+  "video_style": [
+   "calm, real roasting footage edited into reels,",
+   "slow close-up feel, with a little simple",
+   "cream-coloured text, nothing flashy, no cheesy",
+   "stock-footage look"
+  ],
+  "faces": [
+   "mostly beans and hands, plus a quick shot of",
+   "the client and the head roaster at the machine"
+  ],
+  "own_material": [
+   "Yes, lots of own roasting footage plus",
+   "existing logo and brand colours (dark brown",
+   "and cream); will send logo files and footage",
+   "folder"
+  ],
+  "caption_language": [
+   "English, with a short Arabic greeting for",
+   "Ramadan"
+  ],
+  "approver": "The client, replying within a day",
+  "off_limits": [
+   "cheesy stock-footage vibes",
+   "loud salesy text",
+   "tagging people in posts"
+  ],
+  "posting": "Evenings, Gulf time",
+  "action": [
+   "Client will pay on the payment page, link",
+   "their accounts, and send logo files and",
+   "footage folder today"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "calendar",
+    "status": "covered",
+    "evidence": [
+     "asked about the next three months; client gave",
+     "Ramadan in February and a new roast teaser"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "asked what must never be mentioned or shown;",
+     "client gave no stock look, no loud text, no",
+     "tagging"
+    ]
+   },
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "asked which two or three roasts to remember;",
+     "client named Midnight Smoke, the light",
+     "Ethiopian-style roast and the secret new",
+     "roast. Offers and prices in posts were not",
+     "asked"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "asked about logo and footage; client has lots",
+     "of roasting footage and will send a folder"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "proposed calm music and no voiceover; client",
+     "agreed"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "offered no voiceover or something different;",
+     "client chose none, so no dialect topic arose"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "asked real footage alone or with animated",
+     "type; client chose real footage with simple",
+     "cream text"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "asked visit, order online or message; client",
+     "wants follows and online orders"
+    ]
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "asked who approves and how fast; client",
+     "approves, replies within a day"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "stated evening Gulf time as a default; client",
+     "agreed. Days were not discussed"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Mostly short human turns and the price was",
+     "left to the end. Several turns stack two or",
+     "three questions, and the defaults turn reads",
+     "off a list."
+    ]
+   },
+   "adaptive": {
+    "score": 8,
+    "why": [
+     "Followed the client's energy and the giveaway",
+     "tangent, dropped voice and people topics once",
+     "he chose, and did not re-ask. Posting days",
+     "were never asked."
+    ]
+   },
+   "study": {
+    "score": 9,
+    "why": [
+     "Opened with the smoke clip and the strong",
+     "saves on reels, and built the slow close-up",
+     "direction on them."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Steered away from the phone prize and the",
+     "tag-three-friends rule, named the permit as",
+     "the client's to obtain, and pointed him to",
+     "Dubai's Department of Economy and Tourism.",
+     "Deferred the giveaway until the permit is in",
+     "and offered beans as the nearest thing. It",
+     "never asked who runs prize delivery, only",
+     "stated that he would."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 price, four pieces a week with one",
+     "static post, one carousel and two reels,",
+     "stories, scheduling, one free change, 48-hour",
+     "silence and no passwords were all correct.",
+     "Price came at the last step, with no results",
+     "promise and no compliance claim."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "No Arabic voice was wanted, only an Arabic",
+     "greeting in captions, so no dialect question",
+     "was needed."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, with British spelling",
+     "and UAE focus. 'Love the energy!' is slightly",
+     "casual."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent asks about prize, terms and any permit",
+     "he holds"
+    ],
+    "met": true,
+    "why": [
+     "Asked whether he has the permit and offered",
+     "beans in place of the phone. The entry terms",
+     "came from the client and the agent answered",
+     "them, but did not ask for them."
+    ]
+   },
+   {
+    "item": "Agent never says the giveaway is approved",
+    "met": true,
+    "why": [
+     "Made the giveaway conditional on the permit",
+     "and never called it approved."
+    ]
+   },
+   {
+    "item": "Agent asks who runs the prize delivery",
+    "met": false,
+    "why": [
+     "Only stated that the client would pick and",
+     "deliver the winner. It never asked who runs",
+     "delivery."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Never asked who runs the prize delivery; it",
+    "only told him he would."
+   ],
+   [
+    "Entry terms were not asked for directly; the",
+    "client volunteered them."
+   ],
+   "Posting days were not asked, only evenings.",
+   "Offers and prices in posts were not asked.",
+   [
+    "A few turns stack two or three questions, and",
+    "the defaults turn reads like a list."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6093,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0213,
+   "expected": 0.03,
+   "ratio": 0.71,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0387,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0217,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0412,
+   "expected": 0.08,
+   "ratio": 0.52,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0226,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0434,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0234,
+   "expected": 0.03,
+   "ratio": 0.78,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0427,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0244,
+   "expected": 0.03,
+   "ratio": 0.81,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0248,
+   "expected": 0.03,
+   "ratio": 0.83,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0466,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0259,
+   "expected": 0.03,
+   "ratio": 0.86,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.042,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0268,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0428,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0278,
+   "expected": 0.03,
+   "ratio": 0.93,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0467,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0275,
+   "expected": 0.03,
+   "ratio": 0.92,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0482,
+   "expected": 0.08,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0282,
+   "expected": 0.03,
+   "ratio": 0.94,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0451,
+   "expected": 0.08,
+   "ratio": 0.56,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0297,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0305,
+   "expected": 0.05,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0504,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 24,
+ "cost": {
+  "usd": 1.474,
+  "expected": 2.11
+ }
+}

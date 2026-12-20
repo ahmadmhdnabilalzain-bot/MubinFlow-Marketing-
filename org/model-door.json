@@ -115,6 +115,20 @@
       ]
     },
     {
+      "id": "briefing-gate",
+      "files": [
+        "tools/lib/briefing-gate.mjs"
+      ],
+      "roles": "*",
+      "check": {
+        "file": "tools/lib/briefing-gate.mjs",
+        "fn": "briefingFaults"
+      },
+      "checkRoles": [
+        "social-media-manager"
+      ]
+    },
+    {
       "id": "seo-geo-answer-blocks",
       "files": [
         "docs/standards/seo-geo-answer-blocks.md"

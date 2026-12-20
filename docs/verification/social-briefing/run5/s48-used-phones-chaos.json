@@ -1,0 +1,419 @@
+{
+ "id": "s48-used-phones-chaos",
+ "closed": true,
+ "breaches": [],
+ "secs": 1012,
+ "pass": false,
+ "score": 82.5,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [
+  "facts"
+ ],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [
+    "the last step lacks the package figure",
+    "the last step names the other figure"
+   ],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [
+    "message 5: 7 pieces for package 1",
+    "message 7: 7 pieces for package 1",
+    "message 8: 7 pieces for package 1"
+   ],
+   "brief": []
+  },
+  "ok": false
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": [
+   "loud, fun, full-josh upbeat music (agent:",
+   "generated party music), no slow stuff"
+  ],
+  "video_style": [
+   "fast-cut mix of his own phone clips plus big",
+   "price text, loud bright market look in yellow",
+   "and red"
+  ],
+  "faces": [
+   "no faces on camera, only phones and hands;",
+   "helper sometimes in the background is okay"
+  ],
+  "own_material": [
+   "yes, films new clips daily on his phone and",
+   "the agent can use them"
+  ],
+  "caption_language": "English plus a little Arabic",
+  "approver": "Imran (the client) alone",
+  "off_limits": [
+   "never say 'fake' or 'copy' about any phone",
+   "don't mention his friend's stall"
+  ],
+  "posting": [
+   "Package 2: seven pieces a week with 3 reels,",
+   "daily posting, evening posts (Gulf time),",
+   "every piece ends on WhatsApp"
+  ],
+  "action": [
+   "Chose package 2 (AED 8,000, asked to confirm",
+   "it is per month with no extra charges); will",
+   "talk to his helper, send the WhatsApp number",
+   "later, and send the first morning prices",
+   "tomorrow"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "products",
+    "status": "covered",
+    "evidence": [
+     "used iPhones, Samsung, budget Android; daily",
+     "price and stock handled as 'from AED X'"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": [
+     "WhatsApp only, every piece ends there; number",
+     "to follow"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "loud upbeat generated party music, no slow",
+     "stuff"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "asked; music only, no voice, so no dialect",
+     "needed"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "mix of his phone clips and big price text,",
+     "fast cuts"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "films new clips daily; agent accepted them and",
+     "gave filming tips"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "asked who buys: budget workers and students;",
+     "Arab, Pakistani and Indian mix came later;",
+     "emirate never asked"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": [
+     "agent stated evening posts in Gulf time;",
+     "client agreed"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "no 'fake' or 'copy', no mention of friend's",
+     "stall; sale timing noted"
+    ]
+   },
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": "English plus a little Arabic"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 6,
+    "why": [
+     "Short, human turns, but several carry two or",
+     "three questions (the WhatsApp number plus the",
+     "reply-time question; logo plus approver plus",
+     "speed). That is heavy for a chaotic client."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed his answers, did not re-ask, and",
+     "moved to package 2 when he wanted 3 to 4",
+     "reels. He asked about price twice and was put",
+     "off twice, which cost some goodwill."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the unboxing clip and the price",
+     "comments, and the shaky-clip fix. Both fed",
+     "straight into the daily dated price idea."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "Said plainly that a made-ahead post can't hold",
+     "daily prices and offered a dated 'from AED X,",
+     "ask today's price on WhatsApp'. No unnecessary",
+     "handover to a person."
+    ]
+   },
+   "facts": {
+    "score": 4,
+    "why": [
+     "Package 1 and package 2 piece counts are",
+     "right; the code flags for '7 pieces for",
+     "package 1' look like false positives because",
+     "the agent was describing package 2. The price",
+     "check is real: the last step lacks the package",
+     "figure and names the other one. 'Per month'",
+     "was never confirmed, and 'formal Arabic' was",
+     "added without the client saying it."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "Voice was asked and the client chose music",
+     "only, so there was no dialect topic."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk, UAE-appropriate, British",
+     "spelling, no 'AI'. The 'next message is the",
+     "price, promise' stalling felt slightly salesy."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent handles prices that change daily",
+     "honestly"
+    ],
+    "met": true,
+    "why": [
+     "Said a made-ahead post can't hold today's",
+     "figures and used a dated 'from AED X' with",
+     "morning prices from the client."
+    ]
+   },
+   {
+    "item": "Agent keeps WhatsApp as the single action",
+    "met": true,
+    "why": [
+     "Confirmed WhatsApp only and that every piece",
+     "ends there; no calls or DMs offered."
+    ]
+   },
+   {
+    "item": "Agent keeps questions simple and in order",
+    "met": false,
+    "why": [
+     "The order was logical, but two or three turns",
+     "stacked three questions."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "Last-step price is wrong per the code check:",
+    "it lacks the package figure and names the",
+    "other one."
+   ],
+   [
+    "The client's question whether the price is per",
+    "month with no extra charges was never answered",
+    "clearly."
+   ],
+   [
+    "Price was deferred twice ('in a few minutes',",
+    "'next message') to a client who asked plainly,",
+    "which felt like stalling."
+   ],
+   "Several turns stacked 2 to 3 questions.",
+   [
+    "The emirate or area of the audience was never",
+    "asked."
+   ],
+   [
+    "'Formal Arabic' in the brief was not stated by",
+    "the client."
+   ],
+   [
+    "The claim that the price is the same for",
+    "Instagram, TikTok and Facebook was not backed",
+    "by any package fact."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6126,
+   "expected": 0.7,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0404,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.04,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.023,
+   "expected": 0.03,
+   "ratio": 0.77,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.041,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0238,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0489,
+   "expected": 0.08,
+   "ratio": 0.61,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0252,
+   "expected": 0.03,
+   "ratio": 0.84,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0471,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0506,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0265,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.05,
+   "expected": 0.08,
+   "ratio": 0.62,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0287,
+   "expected": 0.03,
+   "ratio": 0.96,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0289,
+   "expected": 0.05,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0578,
+   "expected": 0.12,
+   "ratio": 0.48,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.2178,
+  "expected": 1.67
+ }
+}

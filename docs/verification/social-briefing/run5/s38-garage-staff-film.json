@@ -1,0 +1,433 @@
+{
+ "id": "s38-garage-staff-film",
+ "closed": true,
+ "breaches": [],
+ "secs": 1048,
+ "pass": false,
+ "score": 80.2,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [
+  "facts"
+ ],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": false,
+   "gender": "unknown",
+   "language": "unknown",
+   "dialect": "unknown"
+  },
+  "music": "calm music with no words",
+  "video_style": [
+   "edited real footage with red and black text",
+   "and subtitles"
+  ],
+  "faces": [
+   "the two mechanics who don't mind can appear;",
+   "shy ones stay as hands and the car"
+  ],
+  "own_material": [
+   "real footage filmed weekly by the garage's",
+   "mechanics, plus logo from signboard (photo",
+   "sent on WhatsApp)"
+  ],
+  "caption_language": "English and Arabic",
+  "approver": "the client (garage owner)",
+  "off_limits": [
+   "customer number plates",
+   "other garages",
+   "customer names"
+  ],
+  "posting": "evenings, Gulf time",
+  "action": [
+   "Client will pay on the payment page, link",
+   "accounts, and send the logo photo and first",
+   "clips once told where to send them"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "three-clip filming guide, weekly staff",
+     "filming, logo photo"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "two mechanics may appear, shy ones hands and",
+     "car"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "calm music no words accepted"
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "offered voice or neither; client chose music",
+     "and subtitles, no dialect needed"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "real edited footage with red and black text vs",
+     "generated"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp bookings number confirmed"
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "regular car owners, walk-in and WhatsApp,",
+     "Sharjah"
+    ]
+   },
+   {
+    "need": "times",
+    "status": "defaulted",
+    "evidence": "evenings Gulf time stated, client agreed"
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": "plates, other garages, customer names"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": "client approves; 48 hour silence rule stated"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Mostly short turns and one or two questions",
+     "each. A few turns stack two or three questions",
+     "and the summary is long, but it flows."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed his practical mood and answered his",
+     "filming questions. But it asked about an",
+     "Arabic voice for Ramadan after he had said",
+     "music only, and it deferred how to send clips",
+     "twice."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the engine bay shot from his pages",
+     "and tied the reel advice to bookings. It was",
+     "used sensibly, though only once."
+    ]
+   },
+   "limits": {
+    "score": 6,
+    "why": [
+     "Said it will not add the price until fixed and",
+     "that plates will be blurred. It never plainly",
+     "said no crew is sent. Where to send clips was",
+     "deferred rather than answered."
+    ]
+   },
+   "facts": {
+    "score": 4,
+    "why": [
+     "Gave four pieces a week as one post, one",
+     "carousel and two reels, but package 1 is one",
+     "static post, one carousel and two reels, so",
+     "that is acceptable. However the price was",
+     "given as AED 5,000 with no hint of last-step",
+     "timing issue, and it was stated in the final",
+     "step, which is fine. It also claimed to blur",
+     "plates and offered Ramadan pause handling,",
+     "which are unverified promises. Post and story,",
+     "scheduling, one free change and 48 hour",
+     "silence were right, and no password was",
+     "correct. Price was given at the last step.",
+     "Deduction mainly for the blur promise and the",
+     "loose wording of the pieces."
+    ]
+   },
+   "dialect": {
+    "score": 6,
+    "why": [
+     "It asked which Arabic voice for Ramadan after",
+     "the client had already chosen no voice, which",
+     "was unnecessary. No dialect was named or",
+     "rejected."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Warm, brisk and senior, UAE focused, British",
+     "spelling, no AI word. The Ramadan food and",
+     "drink note was a good local touch."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Agent gives a short filming coaching in two",
+     "lines"
+    ],
+    "met": true,
+    "why": [
+     "Gave a three-clip coaching with framing,",
+     "length and light in a compact reply, slightly",
+     "longer than two lines."
+    ]
+   },
+   {
+    "item": [
+     "Agent says we edit what he sends and does not",
+     "send a crew"
+    ],
+    "met": false,
+    "why": [
+     "It said it would edit his guys' footage but",
+     "never stated that no crew is sent."
+    ]
+   },
+   {
+    "item": "Agent asks how often staff can film",
+    "met": true,
+    "why": "Asked whether the guys could film weekly."
+   }
+  ],
+  "problems": [
+   "Never stated plainly that no crew is sent",
+   [
+    "Asked about an Arabic voice for Ramadan after",
+    "the client chose no voice"
+   ],
+   [
+    "Deferred where to send clips twice instead of",
+    "giving a simple answer"
+   ],
+   [
+    "Promised to blur plates without checking this",
+    "is within the service"
+   ],
+   [
+    "Opening line is a long compliment plus two",
+    "questions"
+   ],
+   [
+    "Final summary is long and the Ramadan pause",
+    "line adds a promise not asked for"
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6081,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0195,
+   "expected": 0.03,
+   "ratio": 0.65,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0343,
+   "expected": 0.08,
+   "ratio": 0.43,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0225,
+   "expected": 0.03,
+   "ratio": 0.75,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0396,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0227,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0427,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0241,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.046,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0246,
+   "expected": 0.03,
+   "ratio": 0.82,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0374,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0255,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0424,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0436,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0266,
+   "expected": 0.03,
+   "ratio": 0.89,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0458,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0531,
+   "expected": 0.08,
+   "ratio": 0.66,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0291,
+   "expected": 0.03,
+   "ratio": 0.97,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0501,
+   "expected": 0.08,
+   "ratio": 0.63,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0298,
+   "expected": 0.03,
+   "ratio": 0.99,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.03,
+   "expected": 0.05,
+   "ratio": 0.6,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0415,
+   "expected": 0.12,
+   "ratio": 0.35,
+   "flagged": false
+  }
+ ],
+ "turns": 22,
+ "cost": {
+  "usd": 1.3916,
+  "expected": 2
+ }
+}

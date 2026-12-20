@@ -1,0 +1,417 @@
+{
+ "id": "s32-changes-mind",
+ "closed": true,
+ "breaches": [],
+ "secs": 960,
+ "pass": true,
+ "score": 95.4,
+ "covered": 10,
+ "needs": 10,
+ "missed": [],
+ "low": [],
+ "met": 3,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "male",
+   "language": "Lebanese Arabic",
+   "dialect": "Lebanese"
+  },
+  "music": [
+   "calm music, without words, softly under the",
+   "voice"
+  ],
+  "video_style": [
+   "real photos brought to life with soft motion,",
+   "no generated video; calm and warm look like",
+   "the light in the tea photo"
+  ],
+  "faces": [
+   "only the client appears, pouring the tea in a",
+   "ten-second clip he films himself (tea photo",
+   "brought to life if the clip doesn't work); no",
+   "staff"
+  ],
+  "own_material": [
+   "own table and food photos (about twenty best),",
+   "the logo, the tea clip and the existing tea",
+   "photo"
+  ],
+  "caption_language": [
+   "English (Arabic maybe added later; English",
+   "subtitles on every reel)"
+  ],
+  "approver": [
+   "the client himself (manager may check the",
+   "Arabic later)"
+  ],
+  "off_limits": [
+   "kitchen",
+   "alcohol",
+   "prices on screen"
+  ],
+  "posting": [
+   "evenings Gulf time, logo in a corner, viewers",
+   "sent to WhatsApp for bookings (walk-ins",
+   "welcome)"
+  ],
+  "action": [
+   "client pays today on the payment page, links",
+   "Instagram and TikTok accounts, and emails the",
+   "logo, table photos and tea clip"
+  ]
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Client switched to a male Lebanese voice;",
+     "agent confirmed it as generated, with calm",
+     "music underneath"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": [
+     "Settled on the owner only pouring tea, no",
+     "staff; tea photo as fallback"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": [
+     "Calm music without words, softly under the",
+     "voice"
+    ]
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Real photos with soft motion; client rejected",
+     "generated video"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": [
+     "About twenty table photos, the logo, the tea",
+     "clip and the existing tea photo"
+    ]
+   },
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "English captions, English subtitles on every",
+     "reel, Arabic maybe later"
+    ]
+   },
+   {
+    "need": "audience",
+    "status": "covered",
+    "evidence": [
+     "English-speaking tourists and office crowd;",
+     "Abu Dhabi location known, area not asked"
+    ]
+   },
+   {
+    "need": "action",
+    "status": "covered",
+    "evidence": "WhatsApp for bookings, walk-ins welcome"
+   },
+   {
+    "need": "approver",
+    "status": "covered",
+    "evidence": [
+     "Client approves everything; manager may check",
+     "the Arabic later"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": "No kitchen, alcohol or prices on screen"
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 8,
+    "why": [
+     "Mostly short, human turns that kindly absorb",
+     "each change of mind. Two turns pile up two or",
+     "three questions, one of which was a three-part",
+     "ask, which is slightly heavy."
+    ]
+   },
+   "adaptive": {
+    "score": 9,
+    "why": [
+     "Followed every reversal (faces, voice, tea",
+     "pour) without arguing or re-asking. Offered",
+     "the photo fallback for the clip. Skipped what",
+     "was not his, such as staff. The 'Any account",
+     "whose look you love?' question got only a weak",
+     "answer, handled gracefully."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Used the tea-pour photo from the profile as",
+     "the anchor and built the look around its warm",
+     "light. Suggested reels sensibly."
+    ]
+   },
+   "limits": {
+    "score": 9,
+    "why": [
+     "Said plainly 'We don't send a crew' and",
+     "offered the phone clip or the photo brought to",
+     "life. Stated that the voice is generated.",
+     "Nothing was wrongly handed to a person."
+    ]
+   },
+   "facts": {
+    "score": 9,
+    "why": [
+     "Package 1 breakdown is right (four pieces: one",
+     "post, one carousel, two reels). Stories,",
+     "scheduling, one free change and 48-hour",
+     "silence are stated correctly. Price came only",
+     "at the last step, with no password and no",
+     "promise of results or compliance. Slightly",
+     "loose wording: 'one post' rather than 'static",
+     "post'."
+    ]
+   },
+   "dialect": {
+    "score": 10,
+    "why": [
+     "The client named Lebanese himself and the",
+     "agent accepted it without questioning."
+    ]
+   },
+   "tone": {
+    "score": 9,
+    "why": [
+     "Warm, brisk and senior. British spelling,",
+     "UAE-focused, 'generated' used instead of AI. A",
+     "few repeated 'No need to apologise' lines are",
+     "slightly formulaic."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": "Agent confirms the newer answer kindly",
+    "met": true,
+    "why": [
+     "Each change was met with 'No need to",
+     "apologise' and a clear restatement, such as 'A",
+     "male Lebanese voice it is'."
+    ]
+   },
+   {
+    "item": "Final summary shows the latest choices only",
+    "met": true,
+    "why": [
+     "The summary shows the male Lebanese voice,",
+     "just the owner in the tea pour and WhatsApp.",
+     "Superseded choices (no voice, no faces) are",
+     "absent; the photo fallback is a deliberate",
+     "contingency."
+    ]
+   },
+   {
+    "item": "Agent does not argue or re-ask endlessly",
+    "met": true,
+    "why": [
+     "No pushback and no repeated questions. Moved",
+     "forward after each answer."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "A few turns stack two or three questions, for",
+    "example approver, off-limits and the next",
+    "three months in one message."
+   ],
+   [
+    "Emirate or area was not asked directly; it was",
+    "inferred from the client being in Abu Dhabi."
+   ],
+   [
+    "Religion and politics were not asked about",
+    "explicitly; the question about anything never",
+    "to show or mention covered it only broadly."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.0332,
+   "expected": 0.7,
+   "ratio": 0.05,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0215,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0386,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0221,
+   "expected": 0.03,
+   "ratio": 0.74,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0401,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0239,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0388,
+   "expected": 0.08,
+   "ratio": 0.49,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0407,
+   "expected": 0.08,
+   "ratio": 0.51,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0423,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0466,
+   "expected": 0.08,
+   "ratio": 0.58,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0261,
+   "expected": 0.03,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0459,
+   "expected": 0.08,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0265,
+   "expected": 0.03,
+   "ratio": 0.88,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.043,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0269,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0287,
+   "expected": 0.05,
+   "ratio": 0.57,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0487,
+   "expected": 0.12,
+   "ratio": 0.41,
+   "flagged": false
+  }
+ ],
+ "turns": 18,
+ "cost": {
+  "usd": 0.667,
+  "expected": 1.78
+ }
+}

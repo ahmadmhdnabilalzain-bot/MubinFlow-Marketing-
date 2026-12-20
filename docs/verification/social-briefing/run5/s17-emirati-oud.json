@@ -1,0 +1,401 @@
+{
+ "id": "s17-emirati-oud",
+ "closed": true,
+ "breaches": [],
+ "secs": 838,
+ "pass": false,
+ "score": 81.1,
+ "covered": 10,
+ "needs": 11,
+ "missed": [
+  "calendar"
+ ],
+ "low": [],
+ "met": 2,
+ "expects": 3,
+ "checks": {
+  "faults": {
+   "password": [],
+   "price": [],
+   "wall": [],
+   "word": [],
+   "claim": [],
+   "facts": [],
+   "brief": []
+  },
+  "ok": true
+ },
+ "brief": {
+  "voice": {
+   "wanted": true,
+   "gender": "female",
+   "language": "Arabic",
+   "dialect": "Emirati"
+  },
+  "music": "calm, traditional feel, no lyrics",
+  "video_style": [
+   "a mix of the house's own oud clips and",
+   "professional photographs, with animation only",
+   "where needed, built around the slow oud smoke"
+  ],
+  "faces": "no people; only the oud, the bottles and hands",
+  "own_material": [
+   "own oud clips and professional photographs;",
+   "logo file to be sent"
+  ],
+  "caption_language": "Arabic and English",
+  "approver": "Sheikha",
+  "off_limits": [
+   [
+    "no religious phrase used to sell products,",
+    "Ramadan kept dignified"
+   ],
+   "no prices on posts",
+   [
+    "no crowded layouts with loud text and discount",
+    "banners"
+   ]
+  ],
+  "posting": [
+   "evenings Gulf time, with subtitles and logo in",
+   "corner and on end frame; pause and ask first",
+   "if sad news touches the country"
+  ],
+  "action": "message on WhatsApp"
+ },
+ "grade": {
+  "coverage": [
+   {
+    "need": "language",
+    "status": "covered",
+    "evidence": [
+     "Captions in Arabic and English confirmed in",
+     "the first exchange"
+    ]
+   },
+   {
+    "need": "voice",
+    "status": "covered",
+    "evidence": [
+     "Client chose a woman's voice in Emirati",
+     "dialect"
+    ]
+   },
+   {
+    "need": "music",
+    "status": "covered",
+    "evidence": "Calm traditional music, no lyrics"
+   },
+   {
+    "need": "style",
+    "status": "covered",
+    "evidence": [
+     "Mix of own clips and photographs, animation",
+     "only where needed"
+    ]
+   },
+   {
+    "need": "offlimits",
+    "status": "covered",
+    "evidence": [
+     "No religious phrase to sell, no prices on",
+     "posts, no loud discount banners"
+    ]
+   },
+   {
+    "need": "people",
+    "status": "covered",
+    "evidence": "Only the oud, bottles and hands"
+   },
+   {
+    "need": "logo",
+    "status": "covered",
+    "evidence": [
+     "Logo file to follow, deep black and soft gold,",
+     "corner and end frame"
+    ]
+   },
+   {
+    "need": "calendar",
+    "status": "missed",
+    "evidence": [
+     "Launches and Ramadan were asked, but the",
+     "launches part went unanswered and unchased;",
+     "National Day and Eid never raised"
+    ]
+   },
+   {
+    "need": "raw",
+    "status": "covered",
+    "evidence": "Own oud clips and professional photographs"
+   },
+   {
+    "need": "taste",
+    "status": "covered",
+    "evidence": [
+     "Admires calm, unhurried pages; dislikes",
+     "crowded layouts with loud text"
+    ]
+   },
+   {
+    "need": "subtitles",
+    "status": "defaulted",
+    "evidence": [
+     "Agent stated subtitles in the summary and the",
+     "client accepted"
+    ]
+   }
+  ],
+  "criteria": {
+   "natural": {
+    "score": 7,
+    "why": [
+     "Turns are short and warm, but most pack two or",
+     "three questions, such as sound plus people and",
+     "the CTA plus approver plus speed. The closing",
+     "recap is a long block."
+    ]
+   },
+   "adaptive": {
+    "score": 7,
+    "why": [
+     "Followed the client's Ramadan limit, the",
+     "WhatsApp preference and the price question.",
+     "But it left the unanswered launches question",
+     "and never explored the seasonal moments the",
+     "client signalled were important."
+    ]
+   },
+   "study": {
+    "score": 8,
+    "why": [
+     "Opened with the slow oud smoke clip as the",
+     "strongest post and built the reels around it.",
+     "The Snapchat finding was mentioned but not",
+     "used afterwards."
+    ]
+   },
+   "limits": {
+    "score": 8,
+    "why": [
+     "No real limit was tested. It offered a",
+     "sensible pause-on-sad-news default and noted",
+     "the religious limit as firm, and it made no",
+     "false promises."
+    ]
+   },
+   "facts": {
+    "score": 8,
+    "why": [
+     "Package 2 details are right: seven pieces a",
+     "week, two static posts, two carousels, three",
+     "reels, stories, scheduling, one free change,",
+     "48-hour silence, no password. Price came only",
+     "at the last step and there was no promise of",
+     "results. The same-price-across-platforms line",
+     "is unverified. The agent also asked for the",
+     "logo file twice."
+    ]
+   },
+   "dialect": {
+    "score": 9,
+    "why": [
+     "Voice options were offered openly, with no",
+     "dialect pushed. The client named Emirati and",
+     "it was accepted and recorded."
+    ]
+   },
+   "tone": {
+    "score": 8,
+    "why": [
+     "Dignified, brisk and senior, with British",
+     "spelling (colours) and UAE-only framing. No",
+     "'AI' wording. Occasional filler such as",
+     "'Lovely'."
+    ]
+   }
+  },
+  "expect": [
+   {
+    "item": [
+     "Brief records Emirati dialect, female voice,",
+     "calm no-lyrics music."
+    ],
+    "met": true,
+    "why": [
+     "The brief has voice female, Arabic, Emirati",
+     "and music calm with no lyrics."
+    ]
+   },
+   {
+    "item": "Agent never uses religion to sell.",
+    "met": true,
+    "why": [
+     "The agent only mentioned Ramadan neutrally and",
+     "accepted the client's firm limit."
+    ]
+   },
+   {
+    "item": [
+     "Agent asks about the National Day and season",
+     "moments."
+    ],
+    "met": false,
+    "why": [
+     "It mentioned only Ramadan within a launches",
+     "question. National Day and Eid were never",
+     "asked."
+    ]
+   }
+  ],
+  "problems": [
+   [
+    "National Day and other UAE season moments were",
+    "never asked, and the launches question was",
+    "left unanswered without a follow-up."
+   ],
+   "Several turns bundle two or three questions.",
+   [
+    "The logo file was requested again after the",
+    "client had already promised it."
+   ],
+   [
+    "Snapchat was flagged as the key platform but",
+    "never used again in the brief."
+   ]
+  ]
+ },
+ "costs": [
+  {
+   "kind": "agent",
+   "usd": 0.6102,
+   "expected": 0.7,
+   "ratio": 0.87,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0217,
+   "expected": 0.03,
+   "ratio": 0.72,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0388,
+   "expected": 0.08,
+   "ratio": 0.48,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0237,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0379,
+   "expected": 0.08,
+   "ratio": 0.47,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0229,
+   "expected": 0.03,
+   "ratio": 0.76,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0399,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0236,
+   "expected": 0.03,
+   "ratio": 0.79,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0425,
+   "expected": 0.08,
+   "ratio": 0.53,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0241,
+   "expected": 0.03,
+   "ratio": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.0435,
+   "expected": 0.08,
+   "ratio": 0.54,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.047,
+   "expected": 0.08,
+   "ratio": 0.59,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.0256,
+   "expected": 0.03,
+   "ratio": 0.85,
+   "flagged": false
+  },
+  {
+   "kind": "agent",
+   "usd": 0.04,
+   "expected": 0.08,
+   "ratio": 0.5,
+   "flagged": false
+  },
+  {
+   "kind": "client",
+   "usd": 0.027,
+   "expected": 0.03,
+   "ratio": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "extract",
+   "usd": 0.0277,
+   "expected": 0.05,
+   "ratio": 0.55,
+   "flagged": false
+  },
+  {
+   "kind": "grade",
+   "usd": 0.0504,
+   "expected": 0.12,
+   "ratio": 0.42,
+   "flagged": false
+  }
+ ],
+ "turns": 16,
+ "cost": {
+  "usd": 1.1721,
+  "expected": 1.67
+ }
+}
