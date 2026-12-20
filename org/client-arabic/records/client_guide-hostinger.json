@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:guide-hostinger",
  "textHash": [
-  "584b12189a2d71baf2d03a01d5f61a6551bb400a7bc4fcac1a2d",
-  "f7be4b264a1e"
+  "27ed296e2bb3dd1c693bd1b5ea06d5c73ad1c064053cc8ede346",
+  "bc22a3fda17c"
  ],
  "lines": [
   {
@@ -82,7 +82,7 @@
    "ar": [
     "لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة ",
     "«Domain portfolio»، واختر «Manage» بجانبه، ثم اختر ",
-    "`DNS / Nameservers`."
+    "«DNS / Nameservers»."
    ],
    "en": [
     "To point a domain name registered with Hostinger, ",
@@ -118,8 +118,8 @@
    "id": "client.guide-hostinger.n1",
    "ar": [
     "وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد ",
-    "اسم مضيف FTP واسم المستخدم وكلمة المرور ضمن `FTP ",
-    "Accounts` في القسم «Files»، ثم ارفع الملفات إلى ",
+    "اسم مضيف FTP واسم المستخدم وكلمة المرور ضمن «FTP ",
+    "Accounts» في القسم «Files»، ثم ارفع الملفات إلى ",
     "`public_html`."
    ],
    "en": [
@@ -156,9 +156,8 @@
    ]
   }
  ],
- "date": "2026-12-20T22:08:19.982Z",
- "verdict": "held",
- "heldBecause": "the languagetool checker did not run",
+ "date": "2026-12-20T22:28:16.414Z",
+ "verdict": "approved",
  "rounds": [
   {
    "n": 0,
@@ -170,9 +169,52 @@
    "tools": [
     {
      "tool": "languagetool",
-     "ran": false,
-     "why": "fetch failed",
-     "findings": []
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "نطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.s5",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.n3",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F4"
+      }
+     ]
     },
     {
      "tool": "camel",
@@ -183,7 +225,7 @@
        "line": "client.guide-hostinger.intro",
        "excerpt": "نطاقات",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F1"
+       "ref": "F5"
       },
       {
        "source": "camel",
@@ -191,19 +233,494 @@
        "excerpt": "أيقونة",
        "message": "spelling: the lexicon writes this word as إيقونة",
        "fix": "إيقونة",
-       "ref": "F2"
+       "ref": "F6"
       },
       {
        "source": "camel",
        "line": "client.guide-hostinger.s5",
        "excerpt": "الفأرة الأيمن",
        "message": "agreement: gender does not agree",
-       "ref": "F3"
+       "ref": "F7"
       }
      ]
     }
    ],
-   "reviews": []
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-hostinger.s6",
+       "fault": [
+        "the screen label `DNS / Nameservers` is in ",
+        "backticks, but the house rule puts every provider ",
+        "label in « »."
+       ],
+       "fix": [
+        "لتوجيه اسم نطاق مسجَّل لدى Hostinger افتح الصفحة ",
+        "«Domain portfolio»، واختر «Manage» بجانبه، ثم اختر ",
+        "«DNS / Nameservers»."
+       ]
+      },
+      {
+       "line": "client.guide-hostinger.n1",
+       "fault": [
+        "the screen label `FTP Accounts` is in backticks ",
+        "instead of « », while «Files» in the same line has ",
+        "them."
+       ],
+       "fix": [
+        "وللرفع ببرنامج FTP مثل FileZilla بدلًا من ذلك، ستجد ",
+        "اسم مضيف FTP واسم المستخدم وكلمة المرور ضمن «FTP ",
+        "Accounts» في القسم «Files»، ثم ارفع الملفات إلى ",
+        "`public_html`."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«نطاقات» is the standard MSA plural of «نطاق», the ",
+        "usual UAE term for a domain, so the spelling is ",
+        "correct."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«خطة» in the sense of a hosting plan is the correct ",
+        "and standard spelling. The homophone rule is about ",
+        "«خِطّة» meaning a plot of land."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«مباشرة» in «مباشرة داخل public_html» is correct, ",
+        "established usage, and the suggested «قاصدًا» would ",
+        "change the meaning."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": "same as F2, «خطة» is correct."
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "the lexicon gap does not make «نطاقات» wrong, since ",
+        "it is standard, attested usage."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«أيقونة» is an accepted, widely used spelling, and ",
+        "«إيقونة» is only a variant."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "«زر الفأرة الأيمن» is correct. «الأيمن» modifies ",
+        "the masculine «زر», not the feminine «الفأرة»."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:26:16.320Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "27ed296e2bb3dd1c693bd1b5ea06d5c73ad1c064053cc8ede346",
+    "bc22a3fda17c"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "نطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.s5",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.n3",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F4"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "نطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-hostinger.s4",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-hostinger.s5",
+       "excerpt": "الفأرة الأيمن",
+       "message": "agreement: gender does not agree",
+       "ref": "F7"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-hostinger.s5",
+       "fault": [
+        "«زر الفأرة الأيمن» is wrong in agreement: «الفأرة» ",
+        "is feminine, but the correct idiom is «زر الفأرة ",
+        "الأيمن» where «الأيمن» modifies «زر» (masculine), ",
+        "so that part is correct; the real fault is ",
+        "«Extract» is written in Latin inside « » as the ",
+        "house rule requires, which is fine, and «مباشرة» is ",
+        "fine. No fault stands in agreement, so this line is ",
+        "retracted (see CLEAR F7). Correction: on re-check ",
+        "no fault stands."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«نطاقات» is the correct plural of «نطاق» and is the ",
+        "standard UAE term for domain names; the ",
+        "spell-checker's suggestion is wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«خطة» is the standard spelling for a plan (hosting ",
+        "plan); the homophone rule targets the other sense."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«مباشرة» as an adverbial «directly» is established ",
+        "modern usage; the purist suggestion is a ",
+        "preference, not a fault."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": "«خطة» is correct, as in F2."
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«نطاقات» is established standard Arabic for ",
+        "domains; the lexicon gap does not make it an error."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«أيقونة» is the common accepted spelling; «إيقونة» ",
+        "is a variant, so this is a preference."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "«زر الفأرة الأيمن» agrees correctly, because ",
+        "«الأيمن» modifies the masculine «زر», not «الفأرة»."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:26:50.526Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "27ed296e2bb3dd1c693bd1b5ea06d5c73ad1c064053cc8ede346",
+    "bc22a3fda17c"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "نطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافات",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.s5",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-hostinger.n3",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F4"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-hostinger.intro",
+       "excerpt": "نطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-hostinger.s4",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-hostinger.s5",
+       "excerpt": "الفأرة الأيمن",
+       "message": "agreement: gender does not agree",
+       "ref": "F7"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"نطاقات\" is the regular plural of \"نطاق\". It is the ",
+        "standard UAE term for a domain name, so the ",
+        "spell-checker's suggestion is a false positive."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"خطة\" in the sense of a hosting plan is correct and ",
+        "standard. The homophone rule is about the sense of ",
+        "a plot of land, which is not meant here."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"مباشرة\" meaning \"directly\" is accepted in Modern ",
+        "Standard Arabic. The rule is a purist preference, ",
+        "not an error a reader would notice."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "Same as F2. \"خطة\" is correct for a plan, and the ",
+        "finding is a false positive."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "Same as F1. \"نطاقات\" is a valid word, and the ",
+        "lexicon simply lacks this technical sense."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"أيقونة\" is the common, accepted spelling, and ",
+        "\"إيقونة\" is a variant. Neither misleads a reader, ",
+        "so this is not a fault."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "In \"بزر الفأرة الأيمن\", \"الأيمن\" modifies \"زر\", ",
+        "which is masculine, not \"الفأرة\". The agreement is ",
+        "correct."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:27:53.134Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«نطاقات» is the correct plural of «نطاق» (domain). ",
+        "The suggestion «نطافات» is a misspelling."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«خطة» here means a plan (خُطّة). The unvowelled ",
+        "spelling is standard. The tool's reading «خِطّة» (a ",
+        "plot of land) does not fit the context."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«مباشرة» is used as an adverb meaning \"directly\", ",
+        "which is established Modern Standard usage. The ",
+        "suggestion «قاصدًا» would change the meaning."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "The same case as F2. «خطة» means a hosting plan and ",
+        "is spelled correctly."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "The lexicon's coverage is incomplete here. «نطاقات» ",
+        "is a regular, attested plural and the standard web ",
+        "term."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«أيقونة» is the established modern spelling for ",
+        "\"icon\" in interface Arabic. «إيقونة» is a variant, ",
+        "so this is a preference, not an error."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "«الأيمن» describes «زر», which is masculine, so the ",
+        "agreement is correct. «الفأرة» is a genitive ",
+        "attached to «زر», not the noun being described."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:28:16.414Z"
+    }
+   ]
   }
  ]
 }
