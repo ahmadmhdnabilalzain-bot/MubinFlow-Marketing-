@@ -18194,6 +18194,21 @@
    ]
   },
   {
+   "id": "packages/connect-tiktok/src/ads-plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What a TikTok plan must say and how it maps to Smart+: ",
+    "the settings,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-tiktok/src/ads-read-rows.ts",
    "rules": 1,
    "kinds": "all",
@@ -26195,6 +26210,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* try again, give up the loop, refuse for the facts, or go ",
+    "on. */ ⏎ * refusal; what the agent said is never kept or ",
+    "shown. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-facts.ts",
    "rules": 2,
    "kinds": "all",
@@ -26293,13 +26324,29 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 6,
+   "id": "packages/marketing/src/marketing/services/intake-chat-types.ts",
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* to one. Never shown to the client (LEDGER 4pi). */ ⏎ /** ",
     "Nice to have; never blocks. */ later?: string[] | ",
     "undefined };"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
+    "must stand ⏎ * recorded. The agent reads the list back; ",
+    "the client must type"
    ],
    "check": "review",
    "reasonKey": "guidance",
