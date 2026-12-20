@@ -36,7 +36,9 @@ export type SearchOrder = {
   id: string; client: string; site: string; monthly: boolean;
   done: string[]; paid: boolean; findings: FindingIn[];
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
-  stuck?: string; attempts: Record<string, number>; log: string[];
+  stuck?: string;
+  /** Closed by the scheduler after 30 silent days (4rg). */
+  closed?: boolean; attempts: Record<string, number>; log: string[];
 };
 
 export const newOrder = (id: string, client: string, site: string,
@@ -139,7 +141,7 @@ async function approve(o: SearchOrder, p: SearchPorts, at: string,
 export async function tick(o: SearchOrder, p: SearchPorts, at: string,
   r: Rules): Promise<{ ran: string[]; waitingFor: string | null }> {
   const ran: string[] = [];
-  for (let n = 0; n < 20 && !o.stuck; n += 1) {
+  for (let n = 0; n < 20 && !o.stuck && !o.closed; n += 1) {
     const s = nextStep(o);
     if (!s) return { ran, waitingFor: null };
     if (s.who === "client") return { ran, waitingFor: s.id };

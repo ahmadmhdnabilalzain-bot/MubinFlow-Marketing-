@@ -12,8 +12,10 @@ const PRICE = { sonnet: { write: 6, out: 15 }, haiku: { write: 2, out: 5 },
  * tokens), with room; and the longest reply a seat is asked for. */
 const OVERHEAD_TOKENS = 6000;
 const OUT_TOKENS = 1000;
-/** What one picture sent to a judge may cost, in tokens, with room. */
-export const PICTURE_TOKENS = 3000;
+/** What one picture sent to a judge may cost, in tokens: measured on
+ * the app's own screenshots at 860 to 1,910 tokens each (the tall ones
+ * most), with room (docs/verification/w-s9-picture-tokens.txt). */
+export const PICTURE_TOKENS = 2500;
 /** Characters to a token, held low: Arabic packs more into a token
  * less well than English. */
 const CHARS_PER_TOKEN = 2.5;
@@ -31,12 +33,16 @@ export function seatCapUsd(env = process.env) {
   return Number.isFinite(n) && n > 0 ? n : DEFAULT_SEAT_CAP_USD;
 }
 
+/** The tokens a call may carry: the command, the pictures, the text. */
+export const estimateSeatTokens = (system, task, pictures = 0) =>
+  OVERHEAD_TOKENS + pictures * PICTURE_TOKENS
+    + Math.ceil((String(system).length + String(task).length)
+      / CHARS_PER_TOKEN);
+
 /** The most a call of `alias` may cost for this system and task text. */
 export function estimateSeatUsd(alias, system, task, pictures = 0) {
   const p = PRICE[alias] ?? PRICE.opus;
-  const tokens = OVERHEAD_TOKENS + pictures * PICTURE_TOKENS
-    + Math.ceil((String(system).length + String(task).length)
-      / CHARS_PER_TOKEN);
+  const tokens = estimateSeatTokens(system, task, pictures);
   return (tokens * p.write + OUT_TOKENS * p.out) / 1e6;
 }
 
