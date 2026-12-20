@@ -770,7 +770,7 @@
  {
   "id": "4ol",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "packages/contract/tests/marketing-knowledge.test.ts",
    "packages/marketing/tests/marketing/services/brief-line.test.ts",
@@ -778,7 +778,7 @@
    "tools/order-context.test.mjs",
    "test: 4ol: the judge and the makers read the brief one way"
   ],
-  "why": "last need of the judging hold: enforcing lifts paid judging"
+  "fix": "None needed"
  },
  {
   "id": "4om",

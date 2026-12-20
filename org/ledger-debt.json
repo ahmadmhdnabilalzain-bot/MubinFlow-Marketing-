@@ -799,21 +799,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ol",
-  "grade": "partial",
-  "unit": "shared-order-context",
-  "plan": [
-   "Enforced by tests now; grading it lifts the paid judging hold",
-   "(org/judging-hold.json needs it last). Owner's call."
-  ],
-  "files": [
-   "tools/order-context.test.mjs",
-   "org/judging-hold.json"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
   "id": "4ro",
   "grade": "missing",
   "unit": "service-costs",
