@@ -8340,3 +8340,14 @@ The owner's words are in
   gaps and upgrades, each settled at its source. The lead confirms to
   the owner only on evidence (the audit filed, every check green);
   anything not yet perfect is named, never glossed.
+- **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
+  want this way. split the pool as per our services breakdown". Rule:
+  the pool's top level is the services of 4rw: website; logo and
+  identity (business cards, email signatures, stamps); social media
+  content creation; SEO, GEO and related; social media scheduling and
+  campaign management; and UGC, photography and videography (later
+  launch, held). Each service section holds everything for that
+  service in the same segments: rules and bans, craft, taste, studies
+  and references, review bar, order steps. Knowledge used by more
+  than one service sits once in a shared section, and each service's
+  entry points to the shared segments it uses (links, never copies).

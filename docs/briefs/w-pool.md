@@ -138,3 +138,28 @@ pool".
   duplicates (near-identical rules in two places) and stale copies
   (a rule restated with an older wording than its source). Output is
   candidates with file and line; the lead decides each.
+
+## Addendum 3 (owner, LEDGER 4tw): split by our services
+
+This replaces any section list sent earlier. The top level is the
+services of LEDGER 4rw, plus one shared section:
+
+1. website
+2. logo-and-identity (logo, business cards, email signatures, stamps)
+3. social-content (social media content creation)
+4. seo-geo (SEO, GEO and related services)
+5. social-campaigns (scheduling and campaign management)
+6. ugc-photo-video (UGC, photography, videography; later launch,
+   held: its segment exists and is marked held)
+7. shared (used by more than one service: UAE market and Arabic,
+   compliance, client journey and operations, quality and judging,
+   design foundations, owner rulings that apply to all)
+
+Every service section has the same segments, in this order: rules
+and bans; craft; taste; studies and references; review bar; order
+steps. A file used by one service lives in that service; a file used
+by more than one lives once in shared, and each service entry lists
+the shared segments it uses as links. Tests: every service has all
+six segments (an empty one says why); a link to a missing shared
+segment fails; a file in two places fails; a service seat's door
+carries its service's rules and bans plus the shared rules, whole.
