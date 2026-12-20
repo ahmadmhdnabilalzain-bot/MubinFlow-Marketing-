@@ -16,7 +16,9 @@ import {
   marketingBuildZip, marketingDeliverZip, marketingRecordHosting,
   MARKETING_GUIDE_PATHS,
 } from "../../src/marketing";
-import { agent, C, client, ready, SITE, world } from "./zip-kit";
+import {
+  agent, C, client, ready, reportsFor, SITE, world,
+} from "./zip-kit";
 
 const say = (s: string) => process.stdout.write(`${s}\n`);
 const walk = (dir: string, rel = ""): string[] => readdirSync(
@@ -67,6 +69,7 @@ it("4rx: live scenario: the delivery zip of a no-host order holds the "
     at: w.now(), by: client });
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: SITE,
+    reports: reportsFor(SITE),
     keep: (n, b) => { writeFileSync(path.join(out, n), b);
       return path.join("delivered", n); } });
   expect(d.ok ? "" : d.message).toBe("");
