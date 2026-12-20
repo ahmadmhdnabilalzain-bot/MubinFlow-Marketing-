@@ -1594,5 +1594,42 @@
         "a2": "There are no passwords."
       }
     }
+  },
+  "orderConfirm": {
+    "title": "Confirm what we will build",
+    "lead": {
+      "sign-brief": "Read the brief again, then type the confirming word.",
+      "confirm-readback": "This is the page we read back. Is it right?",
+      "readback-pending": "Your brief is signed. We are writing the page now.",
+      "none": "Nothing is waiting for your word."
+    },
+    "briefTitle": "Your brief, version {version}",
+    "briefBody": "Signing it says this is what you want built.",
+    "pageTitle": "What we will build",
+    "wordLabel": "Your confirming word",
+    "signBrief": "Sign the brief",
+    "confirmPage": "Confirm this page",
+    "ownerOnly": "Only the owner of this account can sign.",
+    "done": "Thank you. Your word is recorded.",
+    "errWord": "That is not the confirming word. Nothing was signed.",
+    "errNotReady": "That step is not ready for your word yet.",
+    "empty": {
+      "readback-pending": {
+        "title": "We are writing the page",
+        "body": "It will appear here, ready for your word."
+      },
+      "none": {
+        "title": "Nothing to confirm",
+        "body": "When something needs your word, it is here."
+      },
+      "sign-brief": {
+        "title": "-",
+        "body": "-"
+      },
+      "confirm-readback": {
+        "title": "-",
+        "body": "-"
+      }
+    }
   }
 }
