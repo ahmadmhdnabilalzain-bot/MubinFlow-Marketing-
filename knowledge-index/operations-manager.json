@@ -523,7 +523,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-management.md",
-   "hash":"ce7fd22017",
+   "hash":"7b2424e3e5",
    "tags":[
    "access","accounts","admins","client","owner","assets","person",
    "tokens"
@@ -1206,9 +1206,9 @@
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"6ac9bfb2a3",
+   "hash":"3f2a44a2ed",
    "tags":[
-   "cost","marketing","message","monthly","rate","service","approved",
+   "cost","message","marketing","monthly","rate","service","approved",
    "done"
   ],"sections":[
    [1,1,"Cost per approved piece, and WhatsApp message cost"],
@@ -1217,7 +1217,7 @@
   ]},
   {"file":
    "hiring-onboarding.md",
-   "hash":"e3770556df",
+   "hash":"a8ac770ff7",
    "tags":[
    "access","contracts","days","months","hire","permit","role","work"
   ],"sections":[
@@ -1232,7 +1232,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"99fdd3f9d5",
+   "hash":"403cd64e0a",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1305,9 +1305,9 @@
   ]},
   {"file":
    "retention-schedule.md",
-   "hash":"388c7b6a49",
+   "hash":"b1344cc0ea",
    "tags":[
-   "data","deletion","list","client","record","schedule","tool",
+   "data","deletion","list","client","record","tool","schedule",
    "contract"
   ],"sections":[
    [1,1,"Retention schedule for client data and files"],

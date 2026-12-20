@@ -1,0 +1,17 @@
+FIX-PACK-TEXT live proof, 2026-12-20
+
+audit --full, before (base) and after (this branch, one build):
+check 3 scoping: FAIL 112 -> FAIL 3
+  (the 3 left are skills/social-media-manager/playbooks/briefing-*.md,
+  FIX-4FQ's files, out of this brief's scope)
+check 2 duplication: PASS 0 after one build-pool run
+check 4 contradictions: FAIL 1672 -> FAIL 1672 (unchanged)
+check 6 staleness: PASS 0; checks 1, 5, 7: PASS 0; check 8 INFO
+
+Seat call through the door (claude-seat, --work reply, service
+logo-and-identity, role costing-analyst, claude-sonnet-5-5, job
+INT-fix-pack-text), 2 calls:
+ 1. refused by the owner-terms gate (4qq/4qy): the model quoted a price.
+ 2. wrote answer; cost USD 0.0642; asked whether the logo seat's costing
+    notes hold comment and DM replies or a scheduling run, it answered
+    "No for both" and named only logo, website and kit costing topics.

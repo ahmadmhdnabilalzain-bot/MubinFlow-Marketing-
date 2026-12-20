@@ -17025,6 +17025,22 @@
    ]
   },
   {
+   "id": "packages/connect-google/src/gads-write.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// What it never does: start a campaign (the campaign and ",
+    "every ad are ⏎ /** The caller's ceiling; the writer never ",
+    "goes past it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/connect-google/src/gsc-auth.ts",
    "rules": 3,
    "kinds": "all",
@@ -34310,6 +34326,20 @@
    "evidence": [
     "packages/worker-service/tests/schedule-ports.test.ts",
     "packages/worker-service/tests/social-order-store.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* its words and pictures, never a second making. A piece ",
+    "the maker"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-order-store.test.ts",
+    "packages/worker-service/tests/social-order-stories.test.ts"
    ]
   },
   {
