@@ -54,7 +54,7 @@
     "apps/web/src/server/chat-people.ts"
    ],
    "kind": "text",
-   "why": "client chat: loop, not held; review off (4ua); the w-briefs driver uses it too"
+   "why": "client chat: loop, not held, review off (4ua); w-briefs too"
   },
   {
    "files": [
