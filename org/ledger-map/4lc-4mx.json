@@ -1699,5 +1699,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: every agent call carries its packs and rules, proven"
+ },
+ {
+  "id": "4sl",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: beat every filed rival on every aspect before launch"
  }
 ]

@@ -1022,5 +1022,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sl",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "per-service rival gate in launch-readiness; blind side-by-side",
+  "files": [
+   "docs/plan/launch-readiness.md"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-20"
  }
 ]
