@@ -1375,5 +1375,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tv",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "outside-map check; lead audit filed",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

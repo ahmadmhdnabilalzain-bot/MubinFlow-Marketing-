@@ -8328,3 +8328,15 @@ The owner's words are in
   the map, then only the segments its task needs; nothing loads the
   whole pool. Every file sits in exactly one segment; a test fails on
   an orphan file, an empty segment or a segment with no entry (W-POOL).
+- **4tv** (2026-12-20) Owner: "from now one anything that is related
+  to the pool will be injected directly there. once the pool is fully
+  done, you are going to audit it fully for conflicts and upgrades.
+  and once its done, you will give me a confirmation that is perfect".
+  Rule: the pool (4tt, 4tu) is the one home for knowledge. Every new
+  rule, list, standard, study, reference or taste item lands in a
+  pool segment in the same change; a check fails a knowledge file
+  added outside the map. When the pool is built the lead audits all
+  of it: conflicting rules, duplicates, stale or weaker versions,
+  gaps and upgrades, each settled at its source. The lead confirms to
+  the owner only on evidence (the audit filed, every check green);
+  anything not yet perfect is named, never glossed.

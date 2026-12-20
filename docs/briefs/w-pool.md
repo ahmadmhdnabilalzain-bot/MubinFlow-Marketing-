@@ -123,3 +123,18 @@ pool".
 - The live run shows a logo seat navigating map > design > logo >
   bans and reading one file, with the door size compared to loading
   the packs whole.
+
+## Addendum 2 (owner, LEDGER 4tv): the pool is the one home
+
+- From now on every new piece of knowledge (rule, ban list, standard,
+  study, reference, taste item, guideline) lands in a pool segment in
+  the same change. Build a check, wired into `npm run check`, that
+  fails when a knowledge file is added anywhere that the map does not
+  cover, with a planted fault. Name in the report which directories
+  count as knowledge and why.
+- Build an audit aid for the lead: `node tools/pool.mjs audit` lists
+  candidate conflicts (the same topic with differing numbers, a "never"
+  in one segment against an "always" or allowance in another),
+  duplicates (near-identical rules in two places) and stale copies
+  (a rule restated with an older wording than its source). Output is
+  candidates with file and line; the lead decides each.

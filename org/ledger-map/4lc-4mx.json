@@ -2016,5 +2016,13 @@
   "evidence": [],
   "why": "Sections and segments; seats open only what they need.",
   "note": "Pool as a map (W-POOL)."
+ },
+ {
+  "id": "4tv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "New knowledge lands in a segment; audit before confirmation.",
+  "note": "Pool is the one home; lead audit."
  }
 ]
