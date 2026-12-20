@@ -401,6 +401,12 @@
      "because": "correct: التي follows a non-human plural"},
     {"tool": "languagetool", "excerpt": "التسجيل التي",
      "startsWith": "gender_0010_alladhi",
-     "because": "correct: التي follows a non-human plural"}
+     "because": "correct: التي follows a non-human plural"},
+    {"tool": "languagetool", "excerpt": "لا تشير",
+     "startsWith": "grammar_0010_jazem_la_nahia",
+     "because": "misfire: لا negates a relative clause, not a ban"},
+    {"tool": "camel", "excerpt": "الهاتف أفقيًا",
+     "startsWith": "agreement: number does not agree",
+     "because": "misread: أفقيًا is an adverb, not an adjective"}
   ]
 }
