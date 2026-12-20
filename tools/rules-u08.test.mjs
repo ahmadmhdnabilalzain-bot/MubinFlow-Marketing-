@@ -156,7 +156,10 @@ test('4fk: no mark sheet or marking key is tracked in this repository', () => {
 });
 test('4fk: HANDOVER.md records the Sonnet markers and the private repo', () => {
   assert.match(flat(read('HANDOVER.md')), /4fk/);
-  assert.match(flat(read('LEDGER.md')),
+  // The lead's text of 4fk sits in docs/ledger/readings (LEDGER 4uh).
+  const readings = fs.readdirSync('docs/ledger/readings')
+    .map((f) => read(`docs/ledger/readings/${f}`)).join('\n');
+  assert.match(flat(readings),
     /Marks and causes stay in the private `mubinflow-exams` repository/);
 });
 

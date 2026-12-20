@@ -823,7 +823,7 @@
    "title": "The media maker runs on Fable 5.2",
    "class": "superseded",
    "grade": "n/a",
-   "why": "Replaced by 4hg",
+   "why": "replaced by 4hg",
    "evidence": ["org/runtime.json"],
    "fix": [
     "runtime.json now holds claude-opus-5-5 for graphic-designer.",
