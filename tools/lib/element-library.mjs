@@ -59,9 +59,6 @@ export function catalogueProblems(cat, read = records) {
       if (!Number.isInteger(k[f]) || k[f] < 1) p.push(`${k.id}: ${f}`);
     }
     const broader = k.single ? k.target >= k.theirs : k.target > k.theirs;
-    if (!Number.isInteger(k.existing) || k.existing < 0) {
-      p.push(`${k.id}: existing`);
-    }
     if (!broader) p.push(`${k.id}: target must be above theirs`);
     for (const f of ['madeBy', 'unit', 'theirsFrom']) {
       if (!text(k[f])) p.push(`${k.id}: ${f} is empty`);
@@ -115,6 +112,16 @@ export async function recount() {
     sounds: sound.count ?? sound.rows.length,
     'svg-to-3d': 0,
   };
+}
+
+/** What exists per kind, computed (never stored): the source scan plus
+ * the records of the kind (elements made through the flow). Not checked,
+ * so not "passed". `scan` and `read` can be given by a test. */
+export async function existing(cat = catalogue(), read = records,
+  scan = recount) {
+  const n = await scan();
+  return Object.fromEntries(cat.kinds.map((k) =>
+    [k.id, (n[k.id] ?? 0) + read(k.id).records.length]));
 }
 
 /** Order-facing places that must never offer the library as a pack. */

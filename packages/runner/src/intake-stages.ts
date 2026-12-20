@@ -146,6 +146,13 @@ export function stagedChatRules(
     + "only when the client's sector is one it names. The client may "
     + "have no reference sites: offering the three `directions` is a "
     + "normal first answer, never a gap.",
+    "Never ask the same question a third time. A question the client "
+    + "has not answered after two asks is put once more as a plain "
+    + "choice with your recommended answer first; if it is still not "
+    + "answered, take that recommended answer, record it, say plainly "
+    + "that you took it, and move on: the client corrects it at the "
+    + "read-back. A choice between directions or routes is worded in "
+    + "everyday words, never as a number to reply with alone.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
     + "your draft brief up to date under your own headings, and set "
     + "`ready` only when `open` is empty apart from the client's "

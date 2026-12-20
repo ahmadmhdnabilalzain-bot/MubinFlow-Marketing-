@@ -36,6 +36,9 @@ export interface OrderMachine {
 /** The search order's doors: what the host knows of the order, the
  * machine's own ports and the approval rules. */
 export type SearchWiring = { ports: SearchPorts; rules: Rules;
+  /** The orders of a client not yet whole, and when each began to
+   * wait (the scheduler's reminders and close read them). */
+  open?(client: string): Promise<{ order: string; since: string }[]>;
   facts(client: string, order: string): Promise<{ site: string;
     monthly: boolean; briefDone: boolean; readbackDone: boolean } | null> };
 
@@ -74,7 +77,7 @@ Promise<string[]> {
   const records = pgRecords(h.db, h.time.iso), out: string[] = [];
   for (const { key, value } of await records.list<SearchOrder>(
     COLLECTION)) {
-    if (value.stuck || !value.paid) continue;
+    if (value.stuck || value.closed || !value.paid) continue;
     const r = await tick(value, s.ports, h.time.iso(), s.rules);
     await records.put(COLLECTION, key, value);
     out.push(...r.ran.map((x) => `${key}:${x}`));
