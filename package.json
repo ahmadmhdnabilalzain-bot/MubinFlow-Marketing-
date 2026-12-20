@@ -9,7 +9,7 @@
     "lines": "node tools/check-lines.mjs",
     "names": "node tools/check-product-names.mjs",
     "validate": "node tools/validate-pack.mjs --all --strict",
-    "test:tools": "node --import tsx --test tools/*.test.mjs",
+    "test:tools": "node --test tools/*.test.mjs",
     "test:packs": "node --test skills/*/scripts/*.test.mjs",
     "test:py": "python3 -m unittest discover -s engines/gpu-studio",
     "test": "npm run test:tools && npm run test:packs && npm run test:py",
