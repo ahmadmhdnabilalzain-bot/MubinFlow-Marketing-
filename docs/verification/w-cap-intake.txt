@@ -24,3 +24,15 @@ merged base without this work: arabic-bypass (2), arabic-dict,
 client-ai-word. None touches rival gaps.
 npm run check: ui-bans step ran over 10 minutes; stopped, not
 failed. The intake --check step ahead of it passed.
+
+## Second run after merging the integration branch (e3851a9a)
+Pending then: video-b, web-a, web-b (social-static, video-a were in).
+The tool now takes the group from the file name (web-a has "group",
+web-b has service "website"), keeps a row's own capability text with no
+aspect, and refuses a bad file whole while the good files go in.
+website: 18 rows added (web-b); social-content: 23 rows added (video-b)
+web-a.json refused whole, exit 1:
+  row website.horizonx.capmap-t19: an assistant or Figma app must be a
+  4ti exception (a Figma export row filed open; owner rule 4ti)
+web-a.json stays pending, so `--check` fails until it is fixed.
+rival-gaps + intake tests: 40 of 40; index --check ok; line check ok.

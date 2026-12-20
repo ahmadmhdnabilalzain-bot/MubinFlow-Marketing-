@@ -37,9 +37,18 @@ export function appendRows(text, rows) {
   return `${text.slice(0, at)},\n${add}${text.slice(at)}`;
 }
 
+/** A row with its own capability text keeps it (the gap files take an
+ * aspect or a capability, not both); any other gets the aspect. */
+export function asCapability(raw) {
+  const { aspect, ...rest } = raw;
+  void aspect;
+  return rest.capability === undefined
+    ? { ...raw, aspect: CAPABILITY_ASPECT } : rest;
+}
+
 /** One pending file: the rows to add and the reasons to refuse it. */
 export function plan(name, data, have) {
-  const group = data?.service, service = serviceOf(group);
+  const group = name.replace(/\.json$/, ''), service = serviceOf(group);
   const out = { name, service, rows: [], problems: [] };
   if (!service) {
     out.problems.push(`${name}: group ${group} maps to no service`);
@@ -51,7 +60,7 @@ export function plan(name, data, have) {
   }
   const known = new Set(rivalsOf(service).map((r) => r.id)), seen = new Set();
   for (const raw of data.rows) {
-    const row = { ...raw, aspect: CAPABILITY_ASPECT };
+    const row = asCapability(raw);
     out.problems.push(...rowProblems(row, known).map((m) => `${name}: ${m}`));
     if (seen.has(row.id)) out.problems.push(`${name}: duplicate ${row.id}`);
     seen.add(row.id);
@@ -60,7 +69,8 @@ export function plan(name, data, have) {
   return out;
 }
 
-/** Runs the intake. With write false it only reports. */
+/** Runs the intake. A file with a bad row is refused whole and stays;
+ * the others go in. With write false it only reports. */
 export function intake({ pendingDir = PENDING_DIR, gapsDir = GAPS_DIR,
   write = true } = {}) {
   const texts = {}, ids = {}, plans = [], problems = [];
@@ -81,9 +91,12 @@ export function intake({ pendingDir = PENDING_DIR, gapsDir = GAPS_DIR,
     }
   }
   const added = Object.fromEntries(SERVICES.map((s) => [s, 0]));
-  if (!problems.length) apply(plans, texts, added, problems);
-  if (!problems.length && write) finish(plans, texts, pendingDir, gapsDir);
-  return { added, problems, files: plans.map((p) => p.name) };
+  const refused = problems.length, merge = [];
+  apply(plans, texts, added, merge);
+  if (!merge.length && write) finish(plans, texts, pendingDir, gapsDir);
+  if (merge.length) Object.keys(added).forEach((k) => { added[k] = 0; });
+  return { added, problems: [...problems, ...merge], refused,
+    files: merge.length ? [] : plans.map((p) => p.name) };
 }
 
 function apply(plans, texts, added, problems) {
@@ -120,13 +133,11 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     }
   } else {
     const r = intake();
-    if (r.problems.length) {
-      for (const m of r.problems) console.error(m);
-      process.exit(1);
-    }
     for (const [s, n] of Object.entries(r.added)) {
       if (n) console.log(`${s}: ${n} rows added`);
     }
     console.log(`files taken in: ${r.files.length}`);
+    for (const m of r.problems) console.error(m);
+    if (r.problems.length) process.exit(1);
   }
 }

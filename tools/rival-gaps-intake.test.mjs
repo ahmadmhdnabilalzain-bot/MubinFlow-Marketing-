@@ -105,6 +105,26 @@ test('an empty field in a row is refused', () => {
   assert.ok(intake(sb).problems.some((m) => m.includes('gap is empty')));
 });
 
+test('a row with its own capability text keeps it, with no aspect', () => {
+  const sb = sandbox('web-a', [row('web-a.cap', { rival: 'lovable',
+    capability: ['Particles'] })]);
+  assert.deepEqual(intake(sb).problems, []);
+  const d = JSON.parse(fs.readFileSync(`${sb.gapsDir}/website.json`, 'utf8'));
+  const got = d.rows.find((r) => r.id === 'web-a.cap');
+  assert.equal(got.aspect, undefined);
+  assert.deepEqual(got.capability, ['Particles']);
+});
+
+test('a bad file is refused whole; a good file still goes in', () => {
+  const sb = sandbox('web-a', [row('web-a.bad', { rival: 'Not A Slug' })]);
+  fs.writeFileSync(`${sb.pendingDir}/video-b.json`, JSON.stringify(
+    { service: 'video-b', rows: [row('video-b.fal.unit-test')] }));
+  const r = intake(sb);
+  assert.ok(r.refused > 0);
+  assert.equal(r.added['social-content'], 1);
+  assert.deepEqual(pendingFiles(sb.pendingDir), ['web-a.json']);
+});
+
 test('an unmapped group and a duplicate id are refused', () => {
   const a = intake(sandbox('logo', [row('logo.x')]));
   assert.ok(a.problems.some((m) => m.includes('maps to no service')));

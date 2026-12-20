@@ -4023,6 +4023,585 @@
    ],
    "unit": "owner:4pa",
    "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t06",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Ranking bar race with reordering bars."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Bar race chart (full project) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: gfx-chart holds at most 6 marks and never reorders."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-bar-race: Ranking bar race."
+   ],
+   "unit": "cm-vb-bar-race",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t07",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Shape and path morphing (logo, icon, blob)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured: icon, loading; Rive marketplace: raster and",
+     "shape files (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: gfx-stroke only draws; shape-match is a picture join."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-path-morph: Path and shape morph."
+   ],
+   "unit": "cm-vb-path-morph",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t08",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Text warped on a curve, wave or flag."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: text-warping (source and preview) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no component bends type."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-text-warp: Warped type: arc, wave, flag, bulge."
+   ],
+   "unit": "cm-vb-text-warp",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t09",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Handwriting and calligraphic write-on (Latin and Arabic)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion docs: Path animations; Lottie: signature and loop",
+     "sets (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: text-range refuses Arabic by letter; no outline write-",
+    "on."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-writeon: Write-on text, Latin and Arabic."
+   ],
+   "unit": "cm-vb-writeon",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t13",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Shader-style transitions: ripple, liquid warp, slices, iris."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: OpenGL transitions (dozens of kinds) (cap",
+     "map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: our 8 joins stop at wipe, whip, dissolve, zoom, leak."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-fx-joins: Filter-built transitions."
+   ],
+   "unit": "cm-vb-fx-joins",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t15",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Stylised video looks: halftone, dither, posterise, ink edge."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion tooling: restyle to claymation, watercolour; Giant",
+     "Ant: surreal flat worlds (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "packages/image-effects does stills only; no finish step uses it."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-stylise: Stylised video looks."
+   ],
+   "unit": "cm-vb-stylise",
+   "status": "open"
+  },
+  {
+   "id": "video-b.buck.t17",
+   "rival": "buck",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://buck.co",
+    "what": [
+     "Fluid, ink-in-water and metaball liquid motion."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Case copy only; reels not decoded (inferred) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: shader-library has sky, water, vortex, not ink or",
+    "metaball."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-liquid: Liquid shader looks."
+   ],
+   "unit": "cm-vb-liquid",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t18",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Particles: dust, sparks, confetti, embers over a scene."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured tag: confetti; Remotion: Noise visualisation",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: overlay plays a supplied pass; no emitter exists."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-particles: Particle emitter pass."
+   ],
+   "unit": "cm-vb-particles",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t20",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Import a supplied GLB, play its clips, orbit it."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion: glb-example; Blender Studio films: production files",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: glb.ts only exports; model schema has no glb kind."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-3d-glb: Supplied GLB in a 3D shot, with clips."
+   ],
+   "unit": "cm-vb-3d-glb",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t21",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Extruded 3D type and logo in a lit scene."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: 3D Text example (cap map docs/plan/cap-",
+     "map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: models are bean, sphere, box, can, panel."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-3d-type: Extruded type in a 3D shot."
+   ],
+   "unit": "cm-vb-3d-type",
+   "status": "open"
+  },
+  {
+   "id": "video-b.buck.t22",
+   "rival": "buck",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://buck.co",
+    "what": [
+     "Keyed camera flight on a spline through a 3D scene."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Case copy; open-movie camera work (inferred) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: camera has push and orbit only."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-3d-path: Spline camera path."
+   ],
+   "unit": "cm-vb-3d-path",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t23",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Animated map: route draw, zoom, pins; spinning globe arcs."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Mapbox, MapLibre, Globe.gl examples (cap",
+     "map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no map or globe component."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-geo-motion: Map route and globe arcs."
+   ],
+   "unit": "cm-vb-geo-motion",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t24",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "One film template, many data rows (wrapped, per-person)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion: GitHub Unwrapped, Spotify Wrapped tutorial; Strava",
+     "slug (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: a composition is rendered one at a time."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-data-batch: Template with data rows."
+   ],
+   "unit": "cm-vb-data-batch",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t25",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Rigged 2D character from layers (bones, pivots, secondary)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Rive marketplace: Character poses, Interactive Character",
+     "Follow; Giant Ant, Cartoon Saloon reels (cap map docs/plan/cap-",
+     "map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: cutout-in-scene sets a still; nano-banana layers exist."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-puppet: Layered 2D character rig."
+   ],
+   "unit": "cm-vb-puppet",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t26",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "2D physics: falling, stacking, bouncing elements."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Pool game with Matter.js (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "three-d has Rapier 3D; MISSING for flat studio layers."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-physics2d: Baked 2D physics."
+   ],
+   "unit": "cm-vb-physics2d",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t27",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Animated explainer diagram: nodes, links, moving dots."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Giant Ant Slack explainers; Remotion: D3, data video (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: callout and stroke exist; no node-link component."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-diagram: Animated flow diagram."
+   ],
+   "unit": "cm-vb-diagram",
+   "status": "open"
+  },
+  {
+   "id": "video-b.mvsm.t28",
+   "rival": "mvsm",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://mvsm.com",
+    "what": [
+     "Camera-tracked graphics pinned to footage."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Case copy: graphics integrated in film (inferred) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: edit has stabilise only; no tracker output."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-track: Point and planar tracker."
+   ],
+   "unit": "cm-vb-track",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t29",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Transparent deliverable: stinger, alpha WebM, ProRes."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Twitch stinger; Greenscreen docs (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: studio reads alpha, encodes none (render.ts)."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-alpha-out: Alpha delivery."
+   ],
+   "unit": "cm-vb-alpha-out",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t30",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Seamless loop that is checked, not hoped."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured tag: loop; Giant Ant slug facebook-sticker-",
+     "pack (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "shader-library loops 12 s; MISSING a check for any clip."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-loop-check: Loop check."
+   ],
+   "unit": "cm-vb-loop-check",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t31",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Play a Lottie or dotLottie file into frames."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Oddfellows page loads dotlottie-player; Remotion: Lottie docs",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: skills only; no package renders a Lottie."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-lottie-in: Lottie to frames."
+   ],
+   "unit": "cm-vb-lottie-in",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t32",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Author a light Lottie from code (icon, loader, shapes)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured: loading, success, icon; motion templates page",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no Lottie writer."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-lottie-out: Lottie writer."
+   ],
+   "unit": "cm-vb-lottie-out",
+   "status": "open"
+  },
+  {
+   "id": "video-b.rive.t33",
+   "rival": "rive",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://rive.app/marketplace/",
+    "what": [
+     "Play a Rive state-machine file to frames and web."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Rive use-cases: runtimes MIT; marketplace files; Remotion:",
+     "Rive docs (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no Rive runtime in any package."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-rive-play: Rive file to frames."
+   ],
+   "unit": "cm-vb-rive-play",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t36",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Speaking character with own voice, mouth in sync."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Animated dialogue pieces (reels not decoded) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "media-gen fal-types hold reference_audio_urls; no dialogue",
+    "planner or sync check."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-dialogue-shot: Dialogue shot with own voice."
+   ],
+   "unit": "cm-vb-dialogue-shot",
+   "status": "open"
   }
  ]
 }
