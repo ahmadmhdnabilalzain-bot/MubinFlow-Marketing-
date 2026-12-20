@@ -33,7 +33,9 @@ export type MarketingDocumentArgs = {
   visualEvidence?: MarketingVisualEvidence | undefined;
 };
 
-type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[] };
+type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[];
+  /** The client has already approved this version. */
+  approved: boolean };
 
 async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
   make: (d: Made) => MarketingMove[]):
@@ -60,7 +62,8 @@ async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
   const major = marketingMajorOf(all.records.map((x) => x.record));
   let env = held.record.envelope;
   const records = st.records.map((x) => x.record);
-  for (const move of make({ level: sw.record.level, records })) {
+  for (const move of make({ level: sw.record.level, records,
+    approved: env.clientApproval !== undefined })) {
     const r = marketingApplyMove(env, move, { today: a.today,
       major, newerSignedOff: false,
       ...standingFor(records, move) });
@@ -131,8 +134,9 @@ export async function marketingChooseDocument(
   s: MarketingStoreOps, a: MarketingDocumentArgs,
 ): Promise<MarketingActAnswer<{ status: string; note?: string }>> {
   const doc = await marketingFindDocument(s, a.client, a);
-  const first = await applied(s, a, (d) => [approve(a),
-    releaseMove(a, d.level, d.records, false)]);
+  // a document the client has already approved is only released
+  const first = await applied(s, a, (d) => [...(d.approved ? []
+    : [approve(a)]), releaseMove(a, d.level, d.records, false)]);
   if (!first.ok || !doc.ok) return first;
   const tiers = (doc.found.record.body as { tiers?: Tier[] }).tiers ?? [];
   const kept = () => marketingKeepShownOptions(s, a.client,

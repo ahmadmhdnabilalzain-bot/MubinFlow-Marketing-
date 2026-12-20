@@ -22,7 +22,7 @@ export function doorSession(inner: ModelSession,
   return { run: async (r) => {
     let end!: Awaited<ReturnType<ModelSession["run"]>>;
     await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
-      estimateUsd: spec.estimateUsd }, async (k) => {
+      query: r.first, estimateUsd: spec.estimateUsd }, async (k) => {
       end = await inner.run({ ...r,
         system: knowledgeSystem(r.system, k) });
       return { costUsd: end.costMicros / 1e6, units: {

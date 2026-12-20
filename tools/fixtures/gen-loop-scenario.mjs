@@ -21,13 +21,11 @@ import { writeCap } from "../lib/usage.mjs";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-live-"));
 process.env.MF_JOBS_ROOT = path.join(tmp, "jobs");
-process.env.MF_CLAUDE_UNCAPPED_FILE = path.join(tmp, "uncapped.json");
-fs.writeFileSync(process.env.MF_CLAUDE_UNCAPPED_FILE, JSON.stringify({
-  CLAUDE_UNCAPPED_DURING_BUILD: true }));
 const calls = [];
 useSpawn(fakeClaude(calls));
 const say = (s = "") => console.log(s);
-const shipped = loopConfig();
+// a test run: the stub segments, not the real pool (no real model is called)
+const shipped = { ...loopConfig(), stubPool: loopConfig().testStubPool };
 const flipped = { ...shipped, reviewHold: { held: false,
   rule: "4ts", note: "test config only" } };
 const unpaused = unpausedGate();
@@ -109,8 +107,8 @@ async function pictureRun(name, config) {
 
 say("PART A: the shipped hold (reviewHold.held "
   + `${shipped.reviewHold.held}, 4ts)`);
-await textRun("w-loop-text-held", undefined, deliver);
-await pictureRun("w-loop-pic-held", undefined);
+await textRun("w-loop-text-held", shipped, deliver);
+await pictureRun("w-loop-pic-held", shipped);
 say();
 say("PART B: hold flipped in a test config only (org/gen-loop.json "
   + "unchanged)");

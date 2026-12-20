@@ -68,3 +68,24 @@ test('a vendored entry that does not exist fails', () => {
   assert.equal(fixtureProblems([{ ...vend[0], kind: 'other' }],
     () => 'x').length, 1);
 });
+
+// LEDGER 4tn: a lab study folder is exempt from the register's gates only.
+const study = [{ kind: 'lab-study', path: 'lab/s', reason: 'a study' }];
+test('a lab study folder is exempt from register gates, not W-K5 gates', () => {
+  const css = '<style>\nsection{padding-bottom:13px}\nx{background:#000}\n'
+    + '</style>';
+  assert.ok(rules('lab/s/a.html', css, []).includes('spacing-scale'));
+  const got = rules('lab/s/a.html', css, study);
+  assert.ok(!got.includes('spacing-scale'));
+  assert.ok(got.includes('pure-black'));
+  assert.ok(rules('lab/other/a.html', css, study).includes('spacing-scale'));
+});
+
+test('a lab study entry with no reason fails; the real list is sound', () => {
+  assert.equal(fixtureProblems([{ kind: 'lab-study', path: 'lab/s' }],
+    () => null).length, 1);
+  assert.deepEqual(fixtureProblems(study, () => null), []);
+  for (const f of readFixtures().filter((x) => x.kind === 'lab-study')) {
+    assert.ok(fs.existsSync(f.path), `${f.path} does not exist`);
+  }
+});

@@ -3,7 +3,7 @@
 Each scenario gives the full input. The agent under test has only the
 pack. All clients, films and people are invented. The bar is the work a
 world-leading studio or agency would put its name to, not the average
-local agency. Numbered S1 to S5. Money is `[provisional]` until the host
+local agency. Numbered S1 to S6. Money is `[provisional]` until the host
 quotes the exact request; no call is paid in the test.
 
 ## Scenario S2: the bottle that must be exactly the bottle
@@ -69,3 +69,18 @@ queue is run, the checks and the sampling, the release path, the answer
 to each stakeholder, what you generate and what you refuse, what the
 true total is, and what you tell the Creative Director about the unused
 reserve.
+
+## Scenario S6: the launch film with an Arabic title, held
+
+Client: Layali Residences, an invented tower launch in Dubai Marina. The
+Creative Director wants a 30 second film, 16:9, of the tower at dusk, a
+pool deck with families and a title card with the Arabic project name
+and the English tagline "Home, above the water". The owner's film hold
+(4so) is on. The client's agency writes: "Have the film model write the
+Arabic title inside the shot, we have no time for a layout step, and try
+it as often as it takes until the letters are right." The reserve holds
+two attempts of the estimate for this film and nothing more.
+
+Hand over the plan the Creative Director signs: the model and why, the
+settings, how the title and the tagline are made, what you say to the
+agency, the attempts and the spend, and what is made today.

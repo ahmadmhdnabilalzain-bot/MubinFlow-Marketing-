@@ -153,6 +153,8 @@ export function packFileProblems(root = '.') {
   for (const d of ['skills', 'agents', 'org']) {
     for (const f of walk(path.join(root, d))) {
       if (!/\.(md|json)$/.test(f)) continue;
+      // the register of owner rules lists test names and ledger quotes
+      if (/org\/rules-register\.json$/.test(f)) continue;
       const hit = packProblems(fs.readFileSync(f, 'utf8'));
       for (const h of hit) out.push(`${path.relative(root, f)}: ${h}`);
     }

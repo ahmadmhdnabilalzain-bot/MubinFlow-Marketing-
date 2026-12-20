@@ -2,22 +2,31 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"cb62ff045a",
+   "hash":"69d9e5b2c5",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
    "lock"
   ],"sections":[
    [18,1,"Film Editor"],
    [20,2,"Start here"],
-   [26,2,"Role in brief"],
-   [38,2,"Operating principles"],
-   [57,2,"Team leadership is not yours"],
-   [64,2,"Applications you do not own"],
-   [69,2,"Definition of done"],
-   [77,2,"Acting alone"],
-   [93,2,"No people in the loop"],
-   [100,2,"Escalate"],
-   [120,2,"Router"]
+   [27,2,"Role in brief"],
+   [39,2,"Operating principles"],
+   [58,2,"Team leadership is not yours"],
+   [65,2,"Applications you do not own"],
+   [70,2,"Definition of done"],
+   [78,2,"Acting alone"],
+   [94,2,"No people in the loop"],
+   [101,2,"Escalate"],
+   [121,2,"Router"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"92687e5598",
+   "tags":[
+   "round","terms","client","hours","never","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",

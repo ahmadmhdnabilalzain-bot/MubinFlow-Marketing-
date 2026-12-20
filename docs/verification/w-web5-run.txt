@@ -1,0 +1,32 @@
+W-WEB5 run, 2026-12-20, branch claude/w-web5 (base 0880ffc60)
+
+1. Bundle: search-doors.ts renamed search-doors-node.ts (the Node-loaded
+   convention, loaded by file address through loadServer).
+   next build: bundling step
+✓ Compiled successfully in 12.6s
+   JS output files naming the worker service (none expected):
+0
+   browser chunks (.next/static) naming it:
+0
+   Build stops later at the type check on errors in packages/runner and
+   packages/intake-reader (the same 8 errors on the base; not touched).
+
+2. Owner sign-orders path in a running app (next dev, Playwright):
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/apps/web
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:46:26
+   Duration  58.54s (tests 100%)
+
+3. Non-e2e vitest, whole of apps/web:
+ Test Files  81 passed (81)
+      Tests  749 passed (749)
+
+4. Not reproduced on this base: stripe-only (passes; packages has only
+   pay-stripe; no other provider named in product code) and the
+   sign-orders message failure (the 'Your account cannot do this.' text
+   is only asserted by tests/e2e/client.test.ts, fed by the code
+   wrong-role through messages/en.json: the code goes to the client, the
+   text lives in the UI layer, as it should). The two sign-orders
+   non-e2e tests timed out at 5s once on a cold first full run, and pass
+   alone and in the second full run.

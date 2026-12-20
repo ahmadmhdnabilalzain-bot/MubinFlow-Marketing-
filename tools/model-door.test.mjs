@@ -34,7 +34,9 @@ function plant(fn) {
     "skills/creative-director/checklists/review-bar.md",
     "tools/lib/ambition-gate.mjs", "org/knowledge-map.json",
     "org/knowledge-pool.json",
-    ...openSegment("website", "rules").files.map((x) => x.path)]) {
+    ...openSegment("website", "rules").files.map((x) => x.path),
+    ...openSegment("website", "order-steps").files.filter((x) => x.inline)
+      .map((x) => x.path)]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));
   }
@@ -117,9 +119,9 @@ test("planted: a raw call to a model host is named", () => {
 test("planted: a door call that never carries its knowledge", () => {
   const bad = "await gatedCommand({ provider: 'anthropic' }, "
     + "async () => ask(system));";
-  assert.match(fileProblems("tools/y.mjs", bad)[0], /never puts/);
-  assert.deepEqual(fileProblems("tools/y.mjs", "gatedCommand(s, "
-    + "async (k) => ask(withKnowledge(sys, k)));"), []);
+  assert.match(fileProblems("tools/y.mjs", bad).join(), /never puts/);
+  assert.deepEqual(fileProblems("tools/y.mjs", "gatedCommand({ query: t "
+    + "}, async (k) => ask(withKnowledge(sys, k)));"), []);
 });
 
 function job(role, service) {
@@ -460,8 +462,8 @@ test("the usage line carries the pool record: services, shas", async () => {
   await call(j);
   for (const l of readUsageRaw(j.dir)) {
     assert.deepEqual(l.pool.services, ["website", "seo-geo"]);
-    assert.deepEqual(l.pool.segments.map((x) => x.id),
-      ["website/rules", "seo-geo/rules"]);
+    assert.deepEqual(l.pool.segments.map((x) => x.id), ["website/rules",
+      "seo-geo/rules", "website/order-steps", "seo-geo/order-steps"]);
     assert.match(l.pool.segments[0].sha, /^[0-9a-f]{16}$/);
   }
 });

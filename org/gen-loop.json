@@ -26,7 +26,7 @@
  "mediaKinds": [
   "picture", "film", "voice", "sound", "3d"
  ],
- "stubPool": {
+ "testStubPool": {
   "support": [
    {
     "id": "bar",
@@ -95,6 +95,7 @@
  "workServices": {
   "reply": "support",
   "logo-making": "logo",
+  "logo-brief": "logo",
   "picture-making": "social",
   "social-post": "social",
   "website-copy": "website",

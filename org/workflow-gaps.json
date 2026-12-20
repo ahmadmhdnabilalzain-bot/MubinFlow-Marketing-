@@ -394,20 +394,19 @@
       "journey": "social-content",
       "step": "brief",
       "code": [
-        "packages/contract/src/marketing-intake-stages.ts:",
-        "MARKETING_INTAKE_SERVICES"
+        "packages/marketing/src/marketing/services/",
+        "intake-chat.ts:marketingIntakeChat"
       ],
       "test": [
-        "packages/signup/tests/parts.test.ts:refuses a ",
-        "service the agency does not offer"
+        "tools/w-briefs.test.mjs:",
+        "brief passes the owner-terms gate"
       ],
-      "live": null,
-      "unit": "w-social-beat",
+      "live": "docs/verification/w-briefs-organic-social.txt",
+      "unit": "W-BRIEFING",
       "status": "open",
       "gap": [
-        "the question set \"organic-social\" exists, but nothing runs",
-        "the chat for it and no filed run shows a brief written for",
-        "it"
+        "4uk-4uo: the social order is a form, then an open",
+        "briefing chat; the old intake run is superseded"
       ]
     },
     {
@@ -674,20 +673,17 @@
       "journey": "seo-geo",
       "step": "brief",
       "code": [
-        "packages/contract/src/marketing-intake-stages.ts:",
-        "MARKETING_INTAKE_SERVICES"
+        "packages/marketing/src/marketing/services/",
+        "intake-chat.ts:marketingIntakeChat"
       ],
       "test": [
-        "packages/signup/tests/parts.test.ts:refuses a ",
-        "service the agency does not offer"
+        "tools/w-briefs.test.mjs:",
+        "brief passes the owner-terms gate"
       ],
-      "live": null,
+      "live": "docs/verification/w-briefs-search-optimisation.txt",
       "unit": "w-seo-beat",
-      "status": "open",
-      "gap": [
-        "the question set \"search-optimisation\" exists; no filed",
-        "run shows a brief written for it"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-04",
@@ -945,20 +941,17 @@
       "journey": "logo",
       "step": "brief",
       "code": [
-        "packages/contract/src/marketing-intake-stages.ts:MARKETI",
-        "NG_INTAKE_SERVICES"
+        "packages/marketing/src/marketing/services/",
+        "intake-chat.ts:marketingIntakeChat"
       ],
       "test": [
-        "packages/signup/tests/parts.test.ts:refuses a service th",
-        "e agency does not offer"
+        "tools/w-briefs.test.mjs:",
+        "brief passes the owner-terms gate"
       ],
-      "live": null,
+      "live": "docs/verification/w-briefs-logo-identity.txt",
       "unit": "w-card-redesign",
-      "status": "open",
-      "gap": [
-        "the question set \"logo-identity\" exists; no filed run",
-        "shows a brief written for it"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "LOGO-04",
@@ -1200,20 +1193,17 @@
       "journey": "social-campaigns",
       "step": "brief",
       "code": [
-        "packages/contract/src/marketing-intake-stages.ts:",
-        "MARKETING_INTAKE_SERVICES"
+        "packages/marketing/src/marketing/services/",
+        "intake-chat.ts:marketingIntakeChat"
       ],
       "test": [
-        "packages/signup/tests/parts.test.ts:refuses a ",
-        "service the agency does not offer"
+        "tools/w-briefs.test.mjs:",
+        "brief passes the owner-terms gate"
       ],
-      "live": null,
+      "live": "docs/verification/w-briefs-paid-social.txt",
       "unit": "unowned",
-      "status": "open",
-      "gap": [
-        "the question set \"paid-social\" exists; no filed run shows",
-        "a brief written for it"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "CAM-04",

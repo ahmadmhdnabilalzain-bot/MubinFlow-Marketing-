@@ -161,6 +161,7 @@ html:root {
 .app-t-body, .app-t-small, .app-t-label, .app-t-caption {
   color: var(--app-ink); font-feature-settings: "cv11", "ss03";
 }
+.app-t-display, .app-t-h1, .app-t-h2, .app-t-h3 { text-wrap: balance; }
 .app-t-display { font-size: 2rem; line-height: 2.25rem;
   font-weight: 600; letter-spacing: -0.03em; }
 .app-t-h1 { font-size: 1.625rem; line-height: 2rem; font-weight: 600;

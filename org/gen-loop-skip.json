@@ -143,6 +143,18 @@
    "files": [
     "tools/lib/preview-image.mjs"
    ]
+  },
+  {
+   "why": "builds the session; createRunner runs the loop",
+   "files": [
+    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts"
+   ]
+  },
+  {
+   "why": "floor seats; their record: gen-loop-floor.mjs",
+   "files": [
+    "packages/runner/src/floor-seats.ts"
+   ]
   }
  ],
  "notGeneration": [
@@ -297,6 +309,12 @@
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
+   ]
+  },
+  {
+   "why": "a live scenario script (fakes only)",
+   "files": [
+    "tools/fixtures/gen-loop-more-scenario.mjs"
    ]
   }
  ]

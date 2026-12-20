@@ -36,6 +36,7 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     const r = await withUsage({ job: c.job, step: c.step, role: c.role,
       service: c.service },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,
+        query: a.prompt, stepKind: a.phase === "review" ? "review" : "make",
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
           ?? c.estimateUsd }, async (k) => {
         // the door's knowledge and rules go into the seat's system
