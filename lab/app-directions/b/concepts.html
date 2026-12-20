@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concepts · MubinFlow Marketing</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/concept-art.css">
+<link rel="stylesheet" href="css/concepts.css">
+</head>
+<body data-page="concepts">
+<div id="shell"></div>
+<main class="cx">
+  <header class="cx-h page">
+    <h1 class="display d1 rise"><span data-t="c.title1"></span>
+      <span class="it" data-t="c.title2"></span></h1>
+    <p class="lede rise" style="--i:1" data-t="c.lede"></p>
+  </header>
+  <div class="track rise" style="--i:2" id="track" tabindex="0"></div>
+  <footer class="bar" id="bar">
+    <div class="bar-i">
+      <div class="bar-n"><span class="display d2 num" id="num"></span>
+        <div><b class="display d3" id="nm"></b><p class="small" id="why"></p>
+        </div></div>
+      <div class="bar-c">
+        <button class="rnd" id="prev" aria-label="‹"><span class="arr rev">
+          →</span></button>
+        <span class="small num" id="cnt"></span>
+        <button class="rnd" id="next" aria-label="›"><span class="arr">→
+          </span></button>
+        <button class="btn" id="choose"><span id="chooseT"></span></button>
+      </div>
+    </div>
+  </footer>
+  <section class="won" id="won" hidden>
+    <div class="seal" aria-hidden="true"></div>
+    <h2 class="display d2" id="wonH"></h2>
+    <p class="lede" data-t="c.donep"></p>
+    <a class="btn" href="job.html"><span data-t="c.go"></span>
+      <span class="arr">→</span></a>
+  </section>
+</main>
+<div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true">
+  <h3 class="display d3" id="qH"></h3><p data-t="c.qp"></p>
+  <div class="row"><button class="btn" id="yes" data-t="c.yes"></button>
+  <button class="btn ghost" id="no" data-t="c.no"></button></div>
+</div></div>
+<script src="js/i18n-core.js"></script>
+<script src="js/i18n-common.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/concept-art.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pick.js"></script>
+</body>
+</html>

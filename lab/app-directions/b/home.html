@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview · MubinFlow Marketing</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/concept-art.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+<div id="shell"></div>
+<main class="page">
+  <section class="hero">
+    <p class="small rise" data-t="h.greet"></p>
+    <h1 class="display d1 rise" style="--i:1"><span data-t="h.h1a"></span>
+      <br><span class="it" data-t="h.h1b"></span></h1>
+    <div class="hero-s rise" style="--i:2">
+      <p class="lede" data-t="h.lede"></p>
+      <a class="btn" href="concepts.html"><span data-t="h.cta"></span>
+        <span class="arr">→</span></a>
+    </div>
+  </section>
+  <section class="rail rise" style="--i:3" aria-label="Progress">
+    <ol id="stages"></ol>
+    <p class="small"><span data-t="h.stage"></span> ·
+      <span data-t="h.upd"></span></p>
+  </section>
+  <section class="live rise" style="--i:4">
+    <span class="pulse"></span>
+    <p class="display d3 it" id="tick" aria-live="polite"></p>
+  </section>
+  <div class="cols">
+    <section>
+      <article class="wait">
+        <p class="small" data-t="h.wait"></p>
+        <h2 class="display d2" data-t="h.waitH"></h2>
+        <p class="lede" data-t="h.waitP"></p>
+        <a class="strip" href="concepts.html" id="strip"></a>
+      </article>
+      <section class="act">
+        <h3 class="small" data-t="h.act"></h3>
+        <ul>
+          <li><span data-t="a1"></span><time data-t="a1t"></time></li>
+          <li><span data-t="a2"></span><time data-t="a2t"></time></li>
+          <li><span data-t="a3"></span><time data-t="a3t"></time></li>
+        </ul>
+      </section>
+    </section>
+    <aside class="team">
+      <h2 class="display d3" data-t="h.team"></h2>
+      <p class="small" data-t="h.teamSub"></p>
+      <ul id="team"></ul>
+    </aside>
+  </div>
+</main>
+<script src="js/i18n-core.js"></script>
+<script src="js/i18n-common.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/concept-art.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

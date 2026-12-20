@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · MubinFlow Marketing</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/concept-art.css">
+<link rel="stylesheet" href="css/signin.css">
+</head>
+<body data-page="signin">
+<main class="si">
+  <section class="si-l">
+    <a class="mark rise" href="index.html"><span data-t="brand"></span>
+      <small data-t="brandSub"></small></a>
+    <button class="lang si-lang" id="lang" data-t="lang.to"></button>
+    <div class="si-hd">
+      <h1 class="display d1 rise" style="--i:1">
+        <span data-t="si.h1a"></span><br>
+        <span class="it" data-t="si.h1b"></span></h1>
+      <p class="lede rise" style="--i:2" data-t="si.lede"></p>
+    </div>
+    <div class="si-form rise" style="--i:3">
+      <form id="f1" class="step on" autocomplete="off">
+        <label for="em" data-t="si.label"></label>
+        <input id="em" type="email" required dir="ltr"
+          data-t-ph="si.ph" value="maryam@alwaha.example">
+        <button class="btn" type="submit"><span data-t="si.send"></span>
+          <span class="arr">→</span></button>
+      </form>
+      <form id="f2" class="step" autocomplete="off">
+        <h2 class="display d3" data-t="si.h2"></h2>
+        <p class="small" data-t="si.sent"></p>
+        <div class="code" dir="ltr" id="code"></div>
+        <div class="row">
+          <button class="btn" type="submit"><span data-t="si.open"></span>
+            <span class="arr">→</span></button>
+          <button class="lnk" type="button" id="back"
+            data-t="si.other"></button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <aside class="si-r" aria-hidden="true">
+    <figure class="frame"><div class="cpw" id="art"></div></figure>
+    <figcaption class="cap"><span class="pulse"></span>
+      <span data-t="si.live"></span><small data-t="si.cap"></small>
+    </figcaption>
+  </aside>
+</main>
+<script src="js/i18n-core.js"></script>
+<script src="js/i18n-common.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/concept-art.js"></script>
+<script src="js/app.js"></script>
+<script src="js/signin.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+.si{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+.si-l{position:relative;padding:36px var(--gut);display:flex;
+  flex-direction:column;gap:48px}
+.si-lang{position:absolute;inset-block-start:32px;inset-inline-end:var(--gut)}
+.si-hd{margin-top:auto;display:grid;gap:28px}
+.si .d1{font-size:clamp(48px,7.4vw,118px)}
+:root[dir=rtl] .si .d1{font-size:clamp(40px,6vw,96px)}
+.si-form{min-height:210px;max-width:520px}
+.step{display:none;gap:14px}
+.step.on{display:grid;animation:rise var(--t-m) var(--ease) both}
+.si label{font-size:14px;color:var(--ink-2)}
+.si input{height:60px;border:0;border-bottom:1.5px solid var(--ink);
+  background:transparent;font-size:22px;padding:0;outline:0;width:100%}
+.si input:focus{border-color:var(--signal)}
+.si .btn{margin-top:14px;width:max-content}
+.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.row .btn{margin-top:0}
+.lnk{color:var(--ink-2);text-decoration:underline;text-underline-offset:4px;
+  font-size:15px}
+.code{display:flex;gap:10px;margin:10px 0 18px}
+.code input{width:54px;height:68px;text-align:center;font:400 34px
+  var(--f-display);border:1.5px solid var(--line);border-radius:var(--r-m);
+  background:var(--white);padding:0;transition:border-color var(--t-s),
+  transform var(--t-s) var(--ease)}
+.code input:focus{border-color:var(--signal);transform:translateY(-3px)}
+.si-r{background:var(--paper-2);display:grid;place-items:center;
+  align-content:center;gap:26px;padding:48px var(--gut);position:relative;
+  overflow:hidden}
+.frame{width:min(100%,460px);aspect-ratio:4/5;background:var(--white);
+  border-radius:6px;box-shadow:0 1px 0 var(--line),
+  0 40px 80px -30px rgba(14,15,18,.35);padding:14px;margin:0;
+  transform:rotate(-1.4deg)}
+:root[dir=rtl] .frame{transform:rotate(1.4deg)}
+.frame .cpw{border-radius:2px}
+.frame .cp{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-28%)}}
+.cap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px}
+.cap small{flex-basis:100%;color:var(--ink-3);padding-inline-start:21px}
+@media (max-width:820px){
+  .si{grid-template-columns:1fr}
+  .si-l{padding-top:28px;gap:28px;min-height:auto}
+  .si-hd{margin-top:20px}
+  .si-r{padding:8px var(--gut) 56px}
+  .frame{aspect-ratio:5/3.4;width:100%}
+  .si-lang{inset-block-start:22px}
+  .code input{width:44px;height:58px;font-size:28px}
+  .code{gap:7px}
+}
+@media (prefers-reduced-motion:reduce){.frame .cp{animation:none}}
