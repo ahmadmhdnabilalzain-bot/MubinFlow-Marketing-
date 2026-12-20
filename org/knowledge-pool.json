@@ -620,8 +620,8 @@
    "bytes": 14569916
   },
   "logo-and-identity/studies": {
-   "files": 2239,
-   "bytes": 11128938
+   "files": 2240,
+   "bytes": 11139044
   },
   "social-content/studies": {
    "files": 2497,
@@ -654,6 +654,10 @@
   "ugc-photo-video/order-steps": {
    "files": 36,
    "bytes": 305279
+  },
+  "website/craft": {
+   "files": 1651,
+   "bytes": 10852284
   },
   "ugc-photo-video/studies": {
    "files": 981,
@@ -710,10 +714,6 @@
   "ugc-photo-video/rules": {
    "files": 26,
    "bytes": 191623
-  },
-  "website/craft": {
-   "files": 1650,
-   "bytes": 10842178
   },
   "logo-and-identity/craft": {
    "files": 885,
@@ -10806,6 +10806,15 @@
       "6c493d2c260aab7a",
       "studies",
       999
+     ]
+    },
+    "website": {
+     "rv-k-site-story.md": [
+      "Playbook: project story pages, a reel and index...",
+      "Use when a client's own site must show their wo...",
+      "61db3bb1eac8562f",
+      "studies",
+      10106
      ]
     }
    },
