@@ -38,7 +38,7 @@ The quotes in hand (supplier, figure, validity); the shot list; the
   fresh one; no stale figure goes to the client.
 
 ## Quality gate
-Seedance is on generated seconds only; apart lines are outside the
+Happy Wan is on generated seconds only; apart lines are outside the
 total and not multiplied; each has a validity.
 
 ## Output

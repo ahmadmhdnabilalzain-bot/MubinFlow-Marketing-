@@ -23,7 +23,7 @@ const ROLE = {
     ['ugc-photo-video'], blender: ['ugc-photo-video'],
   compositor: ['ugc-photo-video'], colourist: ['ugc-photo-video'],
   'video-editing': ['ugc-photo-video'], 'video-production':
-    ['ugc-photo-video'], higgsfield: ['ugc-photo-video'],
+    ['ugc-photo-video'],
   elevenlabs: ['ugc-photo-video'], 'generation-specialist':
     ['social-content', 'ugc-photo-video'],
   'media-generation': ['social-content', 'ugc-photo-video'],

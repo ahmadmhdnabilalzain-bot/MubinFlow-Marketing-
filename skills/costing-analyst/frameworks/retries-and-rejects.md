@@ -5,7 +5,7 @@ Use to set the allowance on every generation line. Owner rule (LEDGER
 generation line is its published unit cost x 1 / 0.9 (about 1.11).
 
 ## What counts as a generation
-Higgsfield stills and film seconds, ElevenLabs speech and music.
+fal pictures and film seconds, ElevenLabs speech and music.
 Claude and Gemini text runs are counted once from their steps
 ([counts](token-budgets.md)) and carry no allowance.
 
@@ -16,7 +16,7 @@ Claude and Gemini text runs are counted once from their steps
   is counted as seconds generated first and then divided by 0.9
   ([coverage](coverage-and-film-seconds.md)).
 - A failed or moderated request is not charged
-  ([rate card](rate-card.md), [S11]); do not plan on it either.
+  ([rate card](rate-card.md)); do not plan on it either.
 - A generation step is still capped at two attempts by the engine
   ([media generation](../../media-generation/SKILL.md)); the 90% plan
   sits inside that cap.
@@ -55,7 +55,7 @@ line; the free one never is.
 - Rule: the plan is 90% (1 / 0.9 = 1.111) until the account has a
   measured rate on a subject. Start: count first-time passes over
   generations for the last 60 requests of that subject, failed and
-  moderated ones excluded because they are not charged [S11].
+  moderated ones excluded because they are not charged.
 - Depart: a measured rate under 85% on 20 or more generations is
   raised as a readiness issue: send the Operations Manager and the
   Generation Specialist the subject, the count, the rate and the

@@ -56,6 +56,15 @@ test('4bw: a worker branch, MF_ROLE or a detached head may edit', () => {
   assert.equal(lead(f, { branch: 'HEAD' }), null);
   assert.notEqual(lead(f, { branch: 'main' }), null);
 });
+test('4bw: gu-, fix- and w- branches are workers, others lead', () => {
+  const f = '/r/tools/a.mjs';
+  for (const b of ['claude/gu-ads-form', 'claude/fix-reach']) {
+    assert.equal(lead(f, { branch: b }), null, b);
+  }
+  for (const b of ['claude/magical-wright-yhgtbn', 'claude/fixer']) {
+    assert.notEqual(lead(f, { branch: b }), null, b);
+  }
+});
 test('4bw: settings.json wires the hook to the guard', () => {
   const s = JSON.parse(read('.claude/settings.json'));
   const h = s.hooks.PreToolUse.find((x) => /Edit/.test(x.matcher));

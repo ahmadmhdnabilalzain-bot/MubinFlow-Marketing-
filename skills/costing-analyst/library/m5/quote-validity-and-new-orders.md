@@ -39,11 +39,10 @@ language, a re-shot film, a further revision round.
 
 ## Worked
 
-Signed: 12 posts, AED 3,320. Client adds one 8-second film, on a
-sheet of USD 6.80 (8 s x 0.6518 x the 1 / 0.9 allowance, 5.79, plus
-voice 1.01). USD 6.80 x 3.6725 = AED 24.97 of cost. The new order
-is priced by the owner (4qr, 4ml): the owner sets AED 130, the margin
-is AED 105.03. Delivery moves by the film run. Paid first, then run.
+Signed: 12 posts. Client adds one 8-second film, on a sheet of
+USD 2.79 (8 s x 0.20 x the 1 / 0.9 allowance, 1.78, plus voice 1.01).
+The new order is priced by the owner (4qr, 4ml); the sheet shows cost
+only. Delivery moves by the film run. Paid first, then run.
 
 ## Terms
 

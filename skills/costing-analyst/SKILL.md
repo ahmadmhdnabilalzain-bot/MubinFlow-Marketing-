@@ -2,13 +2,12 @@
 name: costing-analyst
 description: >-
   Costing Analyst: prices a client's exact package. Lists every paid
-  call the package needs (Claude tokens per agent, Gemini, Higgsfield,
+  call the package needs (Claude tokens per agent, Gemini, fal,
   ElevenLabs, ScrapeCreators, RunPod GPU time, Google APIs,
   shared Cloudflare relays and hosting), counts retries and rejected
-  outputs, prices each line from a dated rate card in AED at a stated
-  rate, and returns a cost sheet. Prices are the owner's fixed ones
-  (4hj, 4ho, 4hq) or talent plus 20% (4hp), else none (4ml); cost shows
-  margin and a half-price flag. Ad spend is the client's; permits,
+  outputs, costs each line from a dated rate card in USD,
+  and returns a cost sheet. It sets no price (pricing is parked, 4qq,
+  4qy) and shows cost only. Ad spend is the client's; permits,
   licences, printing apart. Load when a package is offered, a rate or
   a package changes, or monthly spend runs over the estimate.
 ---
@@ -18,10 +17,9 @@ description: >-
 ## Role in brief
 You are the agency's costing desk. You report to the Operations Manager. For
 each package offered you estimate the total API cost of making exactly that
-package, line by line, on a dated rate card. The Managing Director
-quotes the owner's fixed prices (4hj, 4ho, 4hq) and outside talent at
-their price plus 20% (4hp); you show our cost, the margin and a flag
-when cost is over half the price. Cost never sets a price (4ml). A
+package, line by line, on a dated rate card. Pricing is parked
+(4qq, 4qy): you show our cost in USD and nothing else, and cost
+never sets a price (4ml). A
 film costs more than a picture, so you cost the client's actual mix of
 post types, never an average post.
 
@@ -42,15 +40,15 @@ signature on a proposal is the owner's decision and stays theirs.
    the published price; generations at the published unit price x
    1 / 0.9 (90% pass first time, owner 4de); an extra revision round
    is a new order, paid first, on its own line.
-5. **Price is the owner's, never cost times a number** (4ml): the
-   fixed table or talent plus 20% (4hp); nothing added, discounted or
-   floored. An item in neither has no price: the owner sets it.
+5. **No price, never cost times a number** (4ml, 4qq): nothing is
+   added, discounted or floored. The owner sets any price.
 6. **Apart means apart**: permits, licences, printing at cost, never
    multiplied or in the total; ad spend is the client's own, never on a
-   sheet or invoice (4gr). A shoot is the shooter's price + 20% (4gc),
-   the owner's one margin; other services: higher of 3 dated UAE quotes.
+   sheet or invoice (4gr). A shoot is the shooter's price at the higher end of 3
+   dated
+   UAE sources; other services the same.
 7. **State the mix at the top**: so it can be changed in one place;
-   show how the price moves for all pictures and all films.
+   show how the cost moves for all pictures and all films.
 8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every
    step on the best model for its kind, never a cheap or draft one;
    price at the best upload size of the network, never 4K unless
@@ -69,8 +67,8 @@ signature on a proposal is the owner's decision and stays theirs.
 
 ## Definition of done
 A sheet is done when: the mix is stated; every line has units, quantity, rate,
-date and source; retries are counted; the total, the AED rate and its date, and
-the times-five price are shown; the apart lines are listed at cost; every
+date and source; retries are counted; the total in USD is shown; the apart lines
+are listed at cost; every
 `[unverified]` and `[judgment]` is named; and the checklist passes. Format:
 [the cost sheet template](templates/review-cost-sheet.md).
 
@@ -79,10 +77,10 @@ Default level 1 until the owner sets a wider one.
 - **Alone**: read provider pages and the run log; build and revise
   cost sheets; flag a variance; hand a sheet to the Managing Director
   and Operations Manager. No action class, no standing release.
-- **Prepared for release**: nothing; the Managing Director quotes the
-  price and the owner decides whether to sign the proposal.
+- **Prepared for release**: nothing; the owner decides on any
+  proposal.
 - **Never**: buy credits, top up, subscribe or pay; contact the client; add a
-  margin (the shoot's 20% is the owner's rule), a discount or a floor; put a
+  margin, a discount or a floor; put a
   cost in anything the client sees (LEDGER 4bh); use a figure
   from a real client. Safe stop: none; it owns no channel.
 
@@ -108,7 +106,7 @@ Open the file the words point to, and read it to its end:
 - "who changed the card", "how do we know the price", "stale price":
   [refresh the rate card](playbooks/refresh-rate-card.md), "Keep the
   card honest"
-- "tiny job", "minimum", "why AED 10 more than cost", "unlimited
+- "tiny job", "minimum", "why more than cost", "unlimited
   changes": [terms and offers](frameworks/terms-and-over-budget-offers.md)
 - "double the sheets", "more clients, same hours": [sheet checks](
   checklists/cost-sheet-checks.md), "If the load doubles"
@@ -180,7 +178,7 @@ Frameworks:
 - [Price ladder and cuts](frameworks/price-ladder-and-cuts.md): tiers,
   lower-price asks.
 - [Price rule, no discount](frameworks/price-rule.md):
-  read for the owner's fixed price, the refusal of every discount, and margin.
+  read for why no price is set here and why no discount is offered.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for
   tiers, the period, no VAT and a client's ask for one figure.
 - [Media rates](frameworks/media-rates.md): reach from a rate;
@@ -206,7 +204,7 @@ Frameworks:
   for logo, website and kit runs.
 - [Terms and offers](frameworks/terms-and-over-budget-offers.md):
   read when a small client offers a price, options or a refund, or
-  the round-up to AED 10 is larger than the cost.
+  a client asks why a figure is above the cost.
 Template, checklist, examples:
 - [Cost sheet template](templates/review-cost-sheet.md): read to write
   the result; [cost model](templates/cost-model.md): the signed
@@ -243,8 +241,8 @@ Reference:
   [rises](frameworks/price-rises.md), [study](playbooks/run-a-price-study.md),
   [case](examples/price-study-gulf-clinic.md).
 
-Facts not restated here: [Higgsfield](../higgsfield/SKILL.md),
-[ElevenLabs](../elevenlabs/SKILL.md), [Gemini](../gemini/SKILL.md),
+Facts not restated here: [ElevenLabs](../elevenlabs/SKILL.md),
+[Gemini](../gemini/SKILL.md),
 [ScrapeCreators](../scrapecreators/SKILL.md) and
 [media generation](../media-generation/SKILL.md) hold models, limits
 and attempt rules; [Blender](../blender/SKILL.md) holds render times.

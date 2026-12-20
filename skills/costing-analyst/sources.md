@@ -11,24 +11,6 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: token prices by model, cache and batch multipliers, tokenizer note
 
-## S2
-- title: Higgsfield model catalogue (console API)
-- publisher: Higgsfield
-- url: https://dash.higgsfield.ai/api/v2/catalog-models/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: dollar price per second or image by model
-
-## S3
-- title: Higgsfield pricing, Markdown
-- publisher: Higgsfield
-- url: https://higgsfield.ai/pricing.md
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: plan prices in dollars, credits a month
-
 ## S4
 - title: ElevenAPI pricing
 - publisher: ElevenLabs
@@ -92,44 +74,6 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: per-product pricing and free allowance
 
-## S11
-- title: Billing and retention
-- publisher: Higgsfield Docs
-- url: https://docs.higgsfield.ai/docs/concepts/billing-and-retention.md
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: estimate endpoint, failed requests not charged, refunds
-
-## S12
-- title: Higgsfield estimate endpoint, Seedance 2.5 pricing description
-- publisher: Higgsfield
-- url: https://api.higgsfield.ai/estimate/bytedance/seedance-2.5/text-to-video
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Seedance 2.5 rates per second at 480p, 720p and 1080p
-
-## S13
-- title: What is VAT? (Federal Decree-Law No. 8 of 2017 and amendments)
-- publisher: Federal Tax Authority
-- url: https://tax.gov.ae/en/taxes/Vat/vat.topics/what.is.vat.aspx
-- published: 2024-05
-- retrieved: 2026-12-11
-- tier: P
-- supports: VAT is a tax at each step of supply; 5% rate is in the
-  decree-law linked
-
-## S14
-- title: Proposal discount and agency margin (our own engine code)
-- publisher: MubinFlow
-- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: no discount, the engine refuses every discount;
-  margin by piece and client
-
 ## S15
 - title: Facebook ads CPM in the United Arab Emirates
 - publisher: Superads
@@ -147,36 +91,6 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-11
 - tier: X
 - supports: UAE median CPC about USD 0.71
-
-## S17
-- title: How much does social media marketing cost in Dubai
-- publisher: Redberries
-- url: https://redberries.ae/how-much-does-social-media-marketing-cost-in-dubai/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: entry monthly range AED 2,500 to 5,000
-
-## S18
-- title: How much does a digital marketing agency cost in Dubai
-- publisher: Digital Gravity
-- url: https://www.digitalgravity.ae/blog/how-much-does-a-digital-marketing-agency-cost-in-dubai/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: monthly ranges by business size; management fee 10 to 20%
-  of ad spend
-
-## S19
-- title: Seedance 2.5, video edit and video extend API pages
-- publisher: Higgsfield Docs
-- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit.md
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: output framing follows the source video; resolution tiers
-  480p, 720p, 1080p; no per-second rate published on the page; the
-  video-extend page at the same address, video-extend.md, reads the same
 
 ## S20
 - title: Serverless pricing
@@ -228,16 +142,6 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: the first offer anchors the exchange; weigh both sides' knowledge of
   the bargaining zone and BATNA before opening
-## S5822
-- title: Quarterly economic review, June 2026
-- publisher: Central Bank of the UAE
-- url: https://centralbank.ae/media/ge5opjeq/qer_june_2026.pdf
-- published: 2026-06
-- retrieved: 2026-12-13
-- tier: P
-- supports: the central bank's 2026 inflation forecast is 2.3%; Dubai consumer
-  prices averaged 3.7% above a year earlier in January to April 2026; Abu Dhabi
-  1.4% in January to February
 ## S5823
 - title: Gabor-Granger pricing method
 - publisher: Conjointly
@@ -315,9 +219,10 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: scripted long-form location fee AED 2,500 for up to 30
-  days; fines AED 25,000 (no permission), 15,000 (no location
-  permission), 25,000 (activity differs from permit). The page is
+- supports: scripted long-form location fee USD 681 for up to 30
+  days; fines USD 6,807 (no permission), 4,084 (no location
+  permission), 6,807 (activity differs from permit), converted from
+  the dirham. The page is
   script-rendered: only the search excerpt was read, not the page
 
 ## S6001
@@ -411,17 +316,6 @@ Every volatile fact in this pack cites one of these.
   only inference 1.1x; fast mode premium; 1M context at standard price except
   Haiku 5.5 over 100,000 tokens; new tokenizer about 30% more tokens; no free
   tier
-
-## S10402
-- title: Higgsfield pricing, Markdown
-- publisher: Higgsfield
-- url: https://higgsfield.ai/pricing.md
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: plan prices and credits a month, monthly and annual billing, seats
-  on business plans, unlimited and free-generation rules, prices shown are
-  the page default and may differ for the UAE
 
 ## S10403
 - title: Gemini Developer API pricing
@@ -636,19 +530,6 @@ Every volatile fact in this pack cites one of these.
   caps content; code execution alone is billed by time, 5-minute
   minimum, 1,550 free hours a month, then USD 0.05 an hour a
   container (page: .../tool-use/code-execution-tool)
-
-## S35493
-- title: ModelArk pricing: video generation billing rules and examples
-- publisher: BytePlus (ByteDance)
-- url: https://docs.byteplus.com/en/docs/ModelArk/1544106
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Dreamina-Seedance-2.5 USD per second at 16:9, 5 s, no
-  input video: 480p 0.103, 720p 0.231, 1080p 0.569, 4K 0.914; Flash
-  480p 0.07, 720p 0.15; price = token price x tokens; tokens =
-  (input video s + output video s) x width x height x frame rate /
-  1024; failed generations not charged
 
 ## S35494
 - title: Gemini Developer API pricing

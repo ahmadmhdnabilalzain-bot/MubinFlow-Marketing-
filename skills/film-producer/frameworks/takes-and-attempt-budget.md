@@ -5,8 +5,8 @@ Verified: 2026-12-14
 Use when every shot row of a `production-plan` needs an attempt budget
 before any paid call. Do not use it to decide how many times to try
 something at run time: the engine's cap and the ladder in
-`higgsfield-cookbook-4` (a `generation-specialist` framework)
-govern that. This file sets the plan; the engine enforces it.
+the `generation-specialist` pack govern that. This file sets the plan; the
+engine enforces it.
 
 ## The two routes count differently
 

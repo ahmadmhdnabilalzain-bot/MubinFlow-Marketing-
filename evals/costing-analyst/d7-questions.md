@@ -4,12 +4,11 @@ Answer from the pack alone. Technical questions only. Levels: expert,
 selection (given a brief, which approach, why not the others).
 
 ### D7-Q1 (expert)
-Which Higgsfield Seedance 2.5 figures could not be re-read on 2026-12-14, and
-what does the card do with them?
+A rate page cannot be read today. What does the card do with the row?
 
-Expected: The 720p and 1080p tier rates: the estimate endpoint refused without
-credentials. The 2026-12-10 reading stands, dated, tagged [unverified] for
-today; only the catalogue "from" 0.1177 (480p) was re-read.
+Expected: The last reading stands, dated, tagged [unverified] with the reason;
+a sheet that uses the row is incomplete, not issued, and the row is listed to
+the Operations Manager.
 
 File: frameworks/rate-card.md
 
@@ -23,12 +22,12 @@ at the monthly list price; the first-month and annual prices are never used.
 File: frameworks/rate-card.md
 
 ### D7-Q3 (selection)
-A brief needs one 2K still on a month the agency pays Higgsfield by plan.
+A brief needs one 2K still on a month the agency pays a plan.
 Credit door or API-dollar door?
 
-Expected: The door the agency pays: credits for stills (2 credits at the plan
-credit price); film seconds are priced from the API seconds. Not both on one
-line.
+Expected: Stills are Nano Banana 3 through fal, priced as dollars an image
+(4pc, 4ud), never a credit; film seconds are priced from the per-second rate.
+Not both doors on one line.
 
 File: frameworks/rate-card.md
 
@@ -119,10 +118,10 @@ sum is delivered x ratio x rate / 0.9.
 File: frameworks/coverage-and-film-seconds.md
 
 ### D7-Q14 (expert)
-A 20-second film, two hero and two plates shots at 5 s, 1080p 0.6518: Seedance
-line?
+A 20-second film, two hero and two plates shots at 5 s, Happy Wan 1080p 0.20:
+film line?
 
-Expected: 5 x (2x3 + 2x2) = 50 s; /0.9 = 55.56; x 0.6518 = USD 36.21.
+Expected: 5 x (2x3 + 2x2) = 50 s; /0.9 = 55.56; x 0.20 = USD 11.11.
 
 File: frameworks/coverage-and-film-seconds.md
 
@@ -136,10 +135,11 @@ quarter.
 File: frameworks/coverage-and-film-seconds.md
 
 ### D7-Q16 (expert)
-Why is a 4K Seedance line tagged [unverified] but not left empty?
+Can a 4K video line be costed?
 
-Expected: The provider publishes no 4K rate, so it is a derived estimate (4 x
-0.6518 = 2.6072), not an unreadable page.
+Expected: No: Happy Wan stops at 1080p and Muse Video 2.0 at 720p, so the film
+is
+delivered at 1080p and no 4K video line is costed.
 
 File: frameworks/resolution-and-resizes.md
 
@@ -188,7 +188,7 @@ File: frameworks/shared-and-fixed-costs.md
 The Central Bank page refused the request on 2026-12-14. What rate does a
 sheet use?
 
-Expected: The 10 December reading AED 3.6725, tagged [unverified], and the
+Expected: The 10 December reading of 3.6725, tagged [unverified], and the
 Managing Director told.
 
 File: frameworks/currency-and-rounding.md
@@ -201,9 +201,10 @@ Expected: Rounding each line up inflates the price by the line count.
 File: frameworks/currency-and-rounding.md
 
 ### D7-Q24 (selection)
-Round to AED 10, 5 or 1?
+Round a sheet line to the dollar, the cent or not at all?
 
-Expected: AED 10 (4ch); finer rounding is not the rule.
+Expected: To the cent, once, at the end (never per line); no price rounding
+exists.
 
 File: frameworks/currency-and-rounding.md
 
@@ -233,7 +234,7 @@ mixed plan.
 File: frameworks/method-and-formula.md
 
 ### D7-Q28 (expert)
-A client wants a licensed song. Where does the AED 1,800 quote go and at what
+A client wants a licensed song. Where does the licence quote go and at what
 multiple?
 
 Expected: Apart, at cost, outside the total, with date and lapse; the

@@ -1,10 +1,10 @@
 # UAE: what changes in costing
 
 - **Currency**: providers bill in US dollars; the dirham is held at
-  AED 3.6725 per dollar, so a USD rate moves AED costs one for one
+  3.6725 to the dollar, so a USD rate moves dirham costs one for one
   ([currency](frameworks/currency-and-rounding.md)).
-- **VAT**: the agency charges none (LEDGER 4io): the price is a plain
-  AED amount and the sheet never carries VAT as a client line
+- **VAT**: the agency charges none (LEDGER 4io): pricing is parked
+  and the sheet never carries VAT as a client line
   ([client price](frameworks/client-price-and-vat.md)).
 - **Arabic and English**: both languages double the copy, edit and
   read runs and the voice tracks; Arabic text takes more tokens
@@ -23,8 +23,8 @@
   ([UAE market](../uae-market/SKILL.md)).
 - **Ad spend**: paid by the client direct to the platform and never
   part of the sheet.
-- **Region of the card**: Higgsfield's published prices may differ
-  by region [S3]; the price the agency's account shows governs.
+- **Region of the card**: a vendor's published prices may differ by
+  region; the price the agency's account shows governs.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

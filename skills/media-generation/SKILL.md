@@ -8,7 +8,7 @@ description: >-
   goes in a request (text, logos, Arabic lettering, real people),
   Arabic and English voice, pre-flight checks, judging a result from
   analysed frames and sound, the single change for the second
-  attempt, and fallbacks. Covers ElevenLabs and Higgsfield. Load it
+  attempt, and fallbacks. Covers ElevenLabs and the film models. Load it
   before writing any generation request, and when judging or
   retrying one.
 ---
