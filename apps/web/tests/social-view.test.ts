@@ -1,0 +1,173 @@
+// The client's side of a content order over a real host (LEDGER 4re,
+// 4ry): the job queues its previews, the client sees them in the
+// thread, opens the post, approves or asks one change; the delivered
+// package is theirs alone. Planted faults: another client, a member,
+// a post not waiting.
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import {
+  confirmSocialBrief, fileRecords, markSocialPaid, openSocialOrder,
+  recordsPorts, socialTick,
+} from "../src/server/social-test-kit";
+import { seatOfAccess } from "../src/server/api-tokens";
+import { handleApi } from "../src/server/api-v1";
+import { GET as download } from
+  "../src/app/client/messages/download/[job]/[version]/route";
+import { scriptedCode } from "../src/server/auth";
+import { threadOf, zipOf } from "../src/server/data/mine-thread";
+import {
+  actOn, pictureOf, pieceOf, socialDelivery,
+} from "../src/server/social-view";
+import { keepZip } from "../src/server/zip-store";
+import type { Seat } from "../src/server/seat";
+import { CLIENT, jobWorld } from "./job-world";
+
+// the route's seat is the one the test names in a header (the bearer
+// and cookie lookup itself is tested with the API)
+const seats = new Map<string, unknown>();
+vi.mock("../src/server/api-v1", async (orig) => ({
+  ...(await orig<typeof import("../src/server/api-v1")>()),
+  seatOfRequest: async (r: Request) => seats.get(
+    r.headers.get("x-seat") ?? "") ?? null }));
+
+process.env["MARKETING_AUTH"] = "scripted";
+const folder = mkdtempSync(path.join(tmpdir(), "svc-"));
+process.env["MARKETING_SERVICE_FOLDER"] = folder;
+process.env["MARKETING_ZIPS_DIR"] = path.join(folder, "zips");
+const ORDER = "o1", OLIVE = "olive-cafe", MAIL = "boss@olive.example";
+type W = Awaited<ReturnType<typeof jobWorld>>;
+let w: W, olive: Seat, tick: (at: string) => Promise<unknown>;
+const png = Buffer.from("89504e470d0a1a0a", "hex");
+const piece = (id: string) => ({ id, kind: "post" as const,
+  platform: "instagram", day: "2026-12-28", files: [`${id}.png`],
+  standIn: false, caption: { en: `Bread ${id}`, ar: `خبز ${id}` } });
+
+beforeAll(async () => {
+  w = await jobWorld();
+  const s = w.kit.ports.store, at = new Date().toISOString();
+  await s.create("operator-own", "client-number", { client: "operator-own",
+    n: 13, owner: OLIVE, at });
+  await s.create(OLIVE, "client-file", { client: OLIVE, number: "C-0013",
+    strict: true, createdAt: at });
+  await s.create(OLIVE, "signup-account", { client: OLIVE,
+    business: "Olive Cafe", email: MAIL, mobile: "+971500000002",
+    createdAt: at });
+  const open = (p: string, b: unknown) => handleApi(new Request(
+    `http://x/marketing/api/v1${p}`, { method: "POST", headers: {
+      "content-type": "application/json", "x-forwarded-for": "10.3.0.1" },
+    body: JSON.stringify(b) }), p.split("/").filter(Boolean));
+  await open("/auth/code", { email: MAIL });
+  const t = await (await open("/auth/token", { email: MAIL, device: "p",
+    code: scriptedCode(MAIL)! })).json() as { accessToken: string };
+  olive = (await seatOfAccess(t.accessToken))!.seat;
+  const rec = fileRecords(path.join(folder, "service"));
+  await openSocialOrder(rec, { client: CLIENT, order: ORDER,
+    business: "Kestrel Bakery", count: 2, regulated: false });
+  await confirmSocialBrief(rec, CLIENT, ORDER, { business: "K",
+    sector: "food", goals: "orders", tone: "warm", days: [] });
+  await markSocialPaid(rec, CLIENT, ORDER, { order: ORDER, paid: true,
+    event: { id: "evt_1", amount: 90000, currency: "AED", at } });
+  const dir = path.join(folder, "pieces", CLIENT, ORDER);
+  mkdirSync(dir, { recursive: true });
+  for (const id of ["p1", "p2"]) writeFileSync(path.join(dir,
+    `${id}.png`), png);
+  const ports = recordsPorts(rec, {
+    makeSet: async (_c, _o, n) => ({ ok: true, pieces: ["p1", "p2"]
+      .slice(0, n).map(piece) }),
+    senior: async () => ({ ok: true }), repair: async (_c, _o, p) => p,
+    revise: async (_c, _o, p) => p,
+    deliver: async () => {
+      const bytes = Buffer.from("PK-social");
+      return { ok: true, ref: keepZip(CLIENT, bytes), bytes: bytes.length,
+        sha256: createHash("sha256").update(bytes).digest("hex") };
+    } });
+  tick = socialTick(rec, ports, CLIENT);
+}, 120_000);
+afterAll(async () => { await w?.kit.close(); });
+
+describe("the client sees the order's posts", () => {
+  it("the previews are in the thread, with a link and unread", async () => {
+    await tick(new Date().toISOString());
+    const r = await threadOf(w.owner, CLIENT);
+    const t = r.ok ? r.value : null!;
+    const pieces = t.entries.filter((e) => e.kind === "piece");
+    expect(pieces).toHaveLength(2);
+    expect(pieces.every((e) => e.link?.startsWith("/client/chat?piece=o1/")
+      && e.unread)).toBe(true);
+    expect(pieces[0]!.text.ar).toMatch(/[\u0600-\u06FF]/);
+    expect(t.entries.some((e) => e.kind === "notice")).toBe(true);
+  });
+  it("only the order's own client can open a post or its picture",
+    async () => {
+      expect((await pieceOf(w.owner, CLIENT, ORDER, "p1")).ok).toBe(true);
+      expect((await pieceOf(olive, CLIENT, ORDER, "p1")).ok).toBe(false);
+      expect((await pieceOf(olive, OLIVE, ORDER, "p1")).ok).toBe(false);
+      expect((await pictureOf(w.owner, CLIENT, ORDER, "p1")).ok).toBe(true);
+      expect((await pictureOf(olive, CLIENT, ORDER, "p1")).ok).toBe(false);
+      expect((await pictureOf(w.owner, CLIENT, ORDER, "../p1")).ok)
+        .toBe(false);
+    });
+});
+
+describe("approve and ask a change", () => {
+  it("planted: a member, another client or a made-up post cannot act",
+    async () => {
+      const ok = { kind: "approve" } as const;
+      expect((await actOn(w.member, CLIENT, ORDER, "p1", ok)).ok)
+        .toBe(false);
+      expect((await actOn(olive, CLIENT, ORDER, "p1", ok)).ok).toBe(false);
+      expect((await actOn(w.owner, CLIENT, ORDER, "p9", ok)).ok)
+        .toBe(false);
+      expect((await actOn(w.owner, CLIENT, ORDER, "p1", { kind: "comment",
+        text: "  " })).ok).toBe(false);
+    });
+  it("the owner's acts reach the job; delivery is theirs alone",
+    async () => {
+      expect((await actOn(w.owner, CLIENT, ORDER, "p1", { kind: "approve" }))
+        .ok).toBe(true);
+      expect((await actOn(w.owner, CLIENT, ORDER, "p2", { kind: "approve" }))
+        .ok).toBe(true);
+      await tick(new Date().toISOString());
+      await tick(new Date().toISOString());
+      const r = await threadOf(w.owner, CLIENT);
+      const d = r.ok ? r.value.entries.find((e) => e.kind === "delivery")
+        : undefined;
+      expect(d?.download).toMatchObject({ job: ORDER, version: 1,
+        url: `/client/messages/download/${ORDER}/1` });
+      expect((await zipOf(w.owner, CLIENT, ORDER, 1)).ok).toBe(true);
+      expect((await zipOf(olive, CLIENT, ORDER, 1)).ok).toBe(false);
+      expect((await zipOf(olive, OLIVE, ORDER, 1)).ok).toBe(false);
+      // a post already approved is not waiting any more
+      expect((await actOn(w.owner, CLIENT, ORDER, "p1", { kind: "approve" }))
+        .ok).toBe(false);
+    });
+});
+
+describe("the download route serves the social order's own zip", () => {
+  const call = (job: string, seat?: string) => download(new Request(
+    `http://x/client/messages/download/${job}/1`, { headers: seat
+      ? { "x-seat": seat } : {} }), { params: Promise.resolve({ job,
+    version: "1" }) });
+  it("the order's owner gets the kept bytes; nobody else does",
+    async () => {
+      seats.set("owner", w.owner); seats.set("olive", olive);
+      const r = await call(ORDER, "owner");
+      expect(r.status).toBe(200);
+      expect(r.headers.get("content-type")).toBe("application/zip");
+      expect(Buffer.from(await r.arrayBuffer()).toString())
+        .toBe("PK-social");
+      expect((await call(ORDER)).status).toBe(401);
+      expect((await call(ORDER, "olive")).status).toBe(404);
+      expect((await call("o2", "owner")).status).toBe(404);
+    });
+  it("planted: a zip that no longer matches its record is refused",
+    async () => {
+      const d = await socialDelivery(CLIENT, ORDER);
+      writeFileSync(path.join(process.env["MARKETING_ZIPS_DIR"]!, CLIENT,
+        `${d!.sha256}.zip`), "tampered");
+      expect((await call(ORDER, "owner")).status).toBe(404);
+    });
+});

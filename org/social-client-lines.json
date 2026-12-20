@@ -202,5 +202,77 @@
         "نهائية؛ اطلب منا صنعها من جديد."
       ]
     }
+  },
+  "ui": {
+    "title": {
+      "en": "Your post for {day}",
+      "ar": "منشورك ليوم {day}"
+    },
+    "captionEn": {
+      "en": "Caption in English",
+      "ar": "النص بالإنجليزية"
+    },
+    "captionAr": {
+      "en": "Caption in Arabic",
+      "ar": "النص بالعربية"
+    },
+    "approve": {
+      "en": "Approve this post",
+      "ar": "اعتمد هذا المنشور"
+    },
+    "change": {
+      "en": "Ask for a change",
+      "ar": "اطلب تغييرًا"
+    },
+    "hint": {
+      "en": "Tell us what to change. Each post has one free change.",
+      "ar": "أخبرنا بما تريد تغييره. لكل منشور تعديل مجاني واحد."
+    },
+    "send": {
+      "en": "Send the change",
+      "ar": "أرسل التعديل"
+    },
+    "standIn": {
+      "en": "This picture is a placeholder; the final one is made for you.",
+      "ar": "هذه الصورة مؤقتة؛ تُصنع لك الصورة النهائية."
+    },
+    "waiting": {
+      "en": "Waiting for you",
+      "ar": "بانتظارك"
+    },
+    "approved": {
+      "en": "Approved",
+      "ar": "معتمد"
+    },
+    "revising": {
+      "en": "Being changed",
+      "ar": "قيد التعديل"
+    },
+    "held": {
+      "en": "Being polished",
+      "ar": "قيد الصقل"
+    },
+    "open": {
+      "en": "Open the post",
+      "ar": "افتح المنشور"
+    },
+    "done": {
+      "en": "Thank you. We have it.",
+      "ar": "شكرًا لك. وصلنا ردّك."
+    },
+    "noPicture": {
+      "en": "Picture",
+      "ar": "الصورة"
+    }
+  },
+  "labels": {
+    "piece": {
+      "en": "Your post",
+      "ar": "منشورك"
+    },
+    "notice": {
+      "en": "Your order",
+      "ar": "طلبك"
+    }
   }
 }

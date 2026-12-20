@@ -57,9 +57,18 @@ async function build() {
 
 window.render = async (w, h) => {
   const canvas = document.getElementById('c');
+  // One still, never a loop: wait for a visible tab so the browser does
+  // not throttle the draw, and keep the ratio at 1 so size means pixels.
+  if (document.hidden) {
+    await new Promise((go) => addEventListener('visibilitychange', go,
+      { once: true }));
+  }
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    .matches;
+  canvas.dataset.reducedMotion = String(reducedMotion);
   const r = new WebGLRenderer({ canvas, preserveDrawingBuffer: true,
     antialias: true });
-  r.setPixelRatio(1);
+  r.setPixelRatio(Math.min(devicePixelRatio, 1));
   r.setSize(w, h, false);
   r.toneMapping = NeutralToneMapping;
   r.shadowMap.enabled = true;

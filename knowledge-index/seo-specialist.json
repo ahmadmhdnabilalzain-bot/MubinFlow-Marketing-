@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"99b70eb333",
+   "hash":"eec2fc6bed",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -17,11 +17,11 @@
    [108,2,"Acting alone"],
    [131,2,"Router"],
    [132,3,"Playbooks"],
-   [180,3,"Frameworks"],
-   [223,3,"Templates"],
-   [229,3,"Examples"],
-   [235,3,"Checklists"],
-   [244,3,"Reference"]
+   [179,3,"Frameworks"],
+   [222,3,"Templates"],
+   [228,3,"Examples"],
+   [234,3,"Checklists"],
+   [243,3,"Reference"]
   ]},
   {"file":
    "sources.md",
@@ -438,9 +438,9 @@
   ]},
   {"file":
    "seo-geo-rubric.md",
-   "hash":"90b61343ae",
+   "hash":"486c167142",
    "tags":[
-   "page","client","plan","arabic","site","buyer","checks","gates"
+   "page","client","plan","arabic","site","buyer","checks","every"
   ],"sections":[
    [1,1,"SEO and GEO blacklist: what code cannot see (LEDGER 4tc)"],
    [18,2,"On the page: taste and strategy"],

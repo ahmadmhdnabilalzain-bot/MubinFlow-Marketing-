@@ -4,12 +4,11 @@ Run from the repo root. Shots are `shots/<screen>-<phone|desktop>-<en|ar>.jpg`.
 
 1. Content approval shows the finished post, not a drawing.
    Picture: Nano Banana 3 on fal, `art/post-1.jpg`, made by
-   `NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/make-art.mjs`
+   `NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/art.mjs <name>`
    (usage gateway, job INT-b2-art, `jobs/internal/INT-b2-art/usage.jsonl`).
    The caption sits beside it in the panel. Shots: `approval-*`.
-   Gap: made through `make-art.mjs` (text to image), not
-   `tools/lib/preview-image.mjs`, which is the `/edit` path that needs a
-   wordmark and screens.
+   The pictures now go through `makeImage` of
+   `tools/lib/preview-image.mjs` (`art.mjs`; `make-art.mjs` is removed).
 2. Preview headline clear of the art: a soft radial scrim sits under the
    text (`.shot::after`), light for the pale pictures, dark for the rest.
    Shots: `concepts-*`, `concepts-pick-*`.
@@ -64,3 +63,11 @@ Not done
 
 Checks: `node tools/check-ui-bans.mjs lab/app-directions` 0 breaches;
 whole repo 0 new; `rtl-check.mjs` passed; `contrast.mjs` passed.
+
+## Next unit
+
+- Pictures: `art.mjs` calls `makeImage` (the flow's picture path).
+  Concept 2 was remade (sharper date clusters), USD 0.08 of the 0.2 cap,
+  job INT-b2-art-concept-2.
+- Skeletons shimmer (a light sweep, mirrored in Arabic). It stops under
+  the system reduced-motion setting and `?motion=reduced`.

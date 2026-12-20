@@ -33,15 +33,52 @@ export function leanArgs(args) {
   return out;
 }
 
+let standIn = null;
+/** Replaces the process start for scenarios and tests (a fake model
+ * command in this process); `useSpawn(null)` restores it. */
+export function useSpawn(fn) { standIn = fn; }
+
+/** One argument may not pass the operating system's limit (128 KiB on
+ * Linux; the whole list about 2 MiB): a longer system prompt would end
+ * the call with E2BIG. Over this many bytes it goes in a file. */
+export const ARG_LIMIT = 60_000;
+const FLAGS = { "--system-prompt": "--system-prompt-file",
+  "--append-system-prompt": "--append-system-prompt-file" };
+
+/** The arguments with every long system prompt moved to a temp file the
+ * command reads; the files to remove after the call. */
+export function fileArgs(args, limit = ARG_LIMIT) {
+  const out = []; const files = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const flag = FLAGS[args[i]];
+    const text = args[i + 1];
+    if (flag && typeof text === "string"
+      && Buffer.byteLength(text) > limit) {
+      const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(),
+        "claude-sys-")), "prompt.txt");
+      fs.writeFileSync(f, text);
+      out.push(flag, f);
+      files.push(f);
+      i += 1;
+    } else out.push(args[i]);
+  }
+  return { args: out, files };
+}
+
 /** `spawn("claude", args)` in a clean directory (removed on exit),
  * lean unless the call asks for the repository. */
-export function spawnClaude(args, opts = {}, start = spawn) {
+export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
   const { dir, temp } = claudeCwd(opts);
-  const p = start("claude", opts.repo ? args : leanArgs(args),
+  const made = fileArgs(opts.repo ? args : leanArgs(args));
+  const p = start("claude", made.args,
     { stdio: ["pipe", "pipe", "pipe"], cwd: dir });
-  if (temp) {
-    p.on("close", () => fs.rmSync(dir, { recursive: true, force: true }));
-    p.on("error", () => fs.rmSync(dir, { recursive: true, force: true }));
-  }
+  const clean = () => {
+    if (temp) fs.rmSync(dir, { recursive: true, force: true });
+    for (const f of made.files) {
+      fs.rmSync(path.dirname(f), { recursive: true, force: true });
+    }
+  };
+  p.on("close", clean);
+  p.on("error", clean);
   return p;
 }

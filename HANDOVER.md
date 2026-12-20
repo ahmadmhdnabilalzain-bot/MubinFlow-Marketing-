@@ -1,27 +1,44 @@
 # Handover
 
-## State (lead, 20 December 2026, 07:10 UTC)
+## State (lead, 20 December 2026, 08:17 UTC)
 
 - Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
-  Owner rules this session: 4tb to 4tm in `LEDGER.md`, each mapped
+  Owner rules this session: 4tb to 4ub in `LEDGER.md`, each mapped
   in `org/ledger-map/` with a debt row naming its unit.
-- Merged today: model door (lean claude spawn, pre-call caps,
-  cacheable rules prefix), support seats (settle or pass up,
-  back-off), five-service sign-up and chat, payment by order id,
-  website maker runs the ui-bans gates, element library catalogue
-  (LIB-0), order materials from the product repositories, brief v6.
-- Owner sign-off: brief v7 (4tm) is being made; the owner signs it on
-  a new owner page (`/owner/orders/[id]`, W-I5). Nobody types his
-  word for him. Read-back waits for that signature.
-- Held (4sm): every judge, the Arabic gate, rival side by side. Gaps
-  stay "ready to judge": WEB-AR, picture judge, element quality.
-- Open owner decisions: "AI" or "smart" on product pages (4tm);
-  Stripe live, email provider, VAPID keys, phone tool, prices (4ro).
-- Named gaps: project.management and factories materials not filed
-  (worker clone refused); floor live run; phone fps; field web
-  vitals; worker-service vitest hang (W-A2).
-- Workers and units: see the lead's 5-minute check prompt; briefs in
-  `docs/briefs/` (element library: `w-lib-units.md`).
+- Visual making is paused (4tr) and judging is held (4ts, 4sm, 4ua):
+  every unit is bugs, wiring and enforcement. The pre-make gate
+  (`org/pre-make.json`) refuses picture work in code; no env var
+  opens it (tests open it in code only).
+- Knowledge pool (4tt to 4tz, W-POOL, `docs/briefs/w-pool.md`): built
+  on `claude/w-pool` (six services, six segments, copies with source
+  sha, door requires a service, pool record on every call). Not yet
+  merged: copies move out of git (built locally), the judges' rubric
+  moves to review-bar, and cost per call is measured cold and warm.
+  Three read-only audit workers (W-AUD-1/2/3) look for rule
+  conflicts, duplicates, stale rules and gaps per service; the lead
+  confirms to the owner only after that audit and the checks.
+- Workers (4ub, about 28): W-UB-A/B lab ui-bans fix-down, W-LOGO-M
+  logo order machine, W-RIVAL rival re-read, W-CARD2 digital card and
+  signature gates, plus the running units.
+- Generation loop (4ty, W-LOOP, `docs/briefs/w-loop.md`): pool,
+  Sonnet draft, Opus review, adjust, final. Review step held (4ua)
+  until all pending units are built and zero bugs is confirmed.
+- W-R builds the rules register over the whole repository.
+- On keen as code, units still open: W-N logo U6 (17d2208f2; its
+  two pictures made in the pause do not count), W-F notify and search
+  doors, W-S support, W-C pick and signed-in pages, W-H engine, W-K5
+  review bar, W-T7 pre-make gate with brief checklist, W-Xa lab
+  ui-bans fixes.
+- Waiting: W-I5 brief v8 (Arabic brief on the card, queued for the
+  held Arabic gate), W-D2, W-M2 re-merges. Owner signs v8 at
+  `/sign/orders/mubinflow-ae-site`; nobody types his word. Open
+  owner decisions: private preview host; Stripe live, email, VAPID,
+  phone tool, prices.
+- Tools suite (with tsx loader): 20 failures, each assigned (W-Xa:
+  scanner self-flags, PDFs, brief attachments, lab ui-bans,
+  test:tools gets `--import tsx`; W-M2 Arabic and queued list; W-Xc
+  flow-map and router; W-P4 4ic and gen:check; W-G rubric 4fq; W-I
+  apps/web seat word and 4qt).
 
 ## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
 

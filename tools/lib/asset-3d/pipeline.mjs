@@ -2,21 +2,24 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { MODELS_PRODUCTS } from './models-products.mjs';
-import { MODELS_CAFE } from './models-cafe.mjs';
-import { MODELS_ABSTRACT } from './models-abstract.mjs';
-import { MODELS_INTERIOR } from './models-interior.mjs';
-import { MODELS_DEVICES } from './models-devices.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MARKETING_ENVIRONMENTS } from './envs.mjs';
 import { exportGlb } from './glb.mjs';
 import { measure, checkBudget } from './budgets.mjs';
 
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+
+/** The model files of this folder: every models-*.mjs, so a unit adds a
+ * file and nothing else (LEDGER 4tl). Each exports arrays of items. */
+export const isModelFile = (f) => /^models-[a-z0-9-]+\.mjs$/.test(f);
+export const MODEL_FILES = fs.readdirSync(HERE).filter(isModelFile).sort();
+
+const found = await Promise.all(
+  MODEL_FILES.map((f) => import(pathToFileURL(path.join(HERE, f)).href)),
+);
+
 export const MARKETING_ITEMS = [
-  ...MODELS_PRODUCTS,
-  ...MODELS_ABSTRACT,
-  ...MODELS_CAFE,
-  ...MODELS_INTERIOR,
-  ...MODELS_DEVICES,
+  ...found.flatMap((m) => Object.values(m).filter(Array.isArray).flat()),
   ...MARKETING_ENVIRONMENTS,
 ];
 

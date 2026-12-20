@@ -31,6 +31,15 @@ export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
+export { socialOrderJobs } from "./social-order";
+export {
+  confirmSocialBrief, markSocialPaid, openSocialOrder, recordSocialAct,
+  recordsPorts, socialOrderOpen, socialOrdersOf, socialPieces, socialPieceView,
+  type FactsRecord, type SocialSeams,
+} from "./social-order-store";
+export type {
+  ClientAct, PieceState, SocialFacts, SocialPiece,
+} from "./social-order-types";
 export { supportHook, type SupportHookOptions } from "./support-hook";
 export { claudeSeatDrafter } from "./support-draft";
 export {

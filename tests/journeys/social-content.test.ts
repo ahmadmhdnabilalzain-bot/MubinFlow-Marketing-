@@ -6,6 +6,9 @@
 // port as the queued messages, and the model's pictures as recorded
 // stand-ins; the senior seat is the matter's seat of org/approvals.
 import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { socialOrderJobs }
   from "../../packages/worker-service/src/social-order";
@@ -17,34 +20,87 @@ import { queuedMessages }
   from "../../packages/worker-service/src/client-messages";
 import type { ClientAct, SocialFacts, SocialOrderPorts, SocialPiece }
   from "../../packages/worker-service/src/social-order-types";
+import {
+  confirmSocialBrief, openSocialOrder, recordSocialAct, runJobs,
+} from "../../packages/worker-service/src";
+import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
+import { pgRecords } from "../../packages/host-prod/src/kv";
+import { readZip } from "../../apps/web/src/server/zip-store";
 import { contentZip } from "../../apps/web/src/server/content-zip";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { serviceJobs } from "../../packages/host-prod/src";
-import { LANGS, signedPaid, Trail, wired, type Lang } from "./kit";
+import {
+  appHasRoute, LANGS, signedPaid, Trail, wired, type Lang,
+} from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
 const AR = /[\u0600-\u06FF]/;
 const HOUR = 3_600_000;
 
 describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
-  it("runs from sign-up on, or names the missing step", async () => {
+  it("runs from sign-up on to the delivered zip, through the "
+    + "production machine (seats scripted at the seat boundary)", async () => {
     const t = new Trail("social-content", lang, "SOC-AR");
-    const w = await world();
+    process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
+      os.tmpdir(), "sj-zips-"));
+    const w = await world({ social: true });
     const up = await signUp(w, "organic-social");
     if (!up.order) {
       t.stop("sign-up", "SOC-01", `the order cannot be started: `
-        + `${up.refused?.code} "${up.refused?.message}" (sign-up lists `
-        + "only the website in MARKETING_SIGNUP_SERVICES)");
+        + `${up.refused?.code} "${up.refused?.message}"`);
     }
     t.did("sign-up");
-    const unit = await payAndStart(w, t, up as Required<typeof up>);
+    const { client, order, job } = up as Required<typeof up>;
+    // what the chat's hand-over files (W-C6): the order and its brief
+    const rec = pgRecords(w.db, w.h.time.iso);
+    await openSocialOrder(rec, { client, order: order.id,
+      business: "Demo Bakery", count: 2, regulated: false });
+    await confirmSocialBrief(rec, client, order.id, { business: "Demo Bakery",
+      sector: "food", goals: "orders", tone: "warm", days: [] });
+    const unit = await payAndStart(w, t, { client, order, job });
     if (unit.includes("no order machine")) {
-      t.stop("making", "SOC-07", "the paid unit ended with no machine "
-        + `joined for the service (the social machine has no production doors for the writer, seats and pictures): ${unit.slice(0, 160)}`);
+      t.stop("making", "SOC-07", `no machine joined: ${unit.slice(0, 160)}`);
     }
     t.did("making");
+    expect((await rec.get<{ paid: boolean }>("social-facts",
+      `${client}/${order.id}`))?.paid).toBe(true);
+    const tick = (hours: number) => runJobs(jobsEnv(w.h, w.wiring,
+      "journey"), client, new Date(w.h.time.ms() + hours * HOUR)
+      .toISOString());
+    // previews at once, each with a link that is a route of the app
+    const app = new URL("../../apps/web/src/app", import.meta.url).pathname;
+    const previews = (await queuedMessages(rec, client))
+      .filter((m) => m.kind === "preview");
+    expect(previews.length).toBe(2);
+    for (const m of previews) {
+      expect(m.link).toContain("/client/chat?piece=");
+      expect(appHasRoute(app, m.link!)).toBe(true);
+      t.line("preview", m);
+    }
+    t.did("previews");
+    // the client's acts: what the Messages tab writes (SOC-11, SOC-12)
+    const at = new Date(w.h.time.ms()).toISOString();
+    await recordSocialAct(rec, client, order.id,
+      { piece: "p1", kind: "approve" }, at);
+    await recordSocialAct(rec, client, order.id,
+      { piece: "p2", kind: "approve" }, at);
+    t.did("client-acts");
+    await tick(1); await tick(2);
+    const d = await rec.get<{ name: string; ref: string; sha256: string }>(
+      "social-delivery", `${client}/${order.id}`);
+    expect(d?.sha256).toMatch(/^[0-9a-f]{64}$/);
+    const bytes = readZip(client, d!.ref)!;
+    expect(createHash("sha256").update(bytes).digest("hex"))
+      .toBe(d!.sha256);
+    expect((await queuedMessages(rec, client)).some((m) =>
+      m.key === `social/${order.id}/delivery`)).toBe(true);
+    // the kept zip is served by the download route of the app, to the
+    // order's own client only (apps/web/tests/social-download.test.ts)
+    expect(appHasRoute(app, `/client/messages/download/${order.id}/1`))
+      .toBe(true);
+    t.did("delivery");
     t.end();
-  });
+  }, 120_000);
 });
 
 const piece = (id: string, day: string): SocialPiece => ({ id,
@@ -123,7 +179,7 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     const previews = msgs.filter((m) => m.kind === "preview");
     expect(previews).toHaveLength(3);
     for (const m of previews) {
-      expect(m.link).toContain("/client/messages?piece=");
+      expect(m.link).toContain("/client/chat?piece=");
       expect(m[lang].length).toBeGreaterThan(0);
       if (lang === "ar") expect(AR.test(m.ar)).toBe(true);
     }
@@ -145,4 +201,42 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     expect(kinds.filter((k) => k === "reminder").length).toBeGreaterThan(0);
     expect(log.some((l) => l.startsWith("zip"))).toBe(true);
   });
+});
+
+describe.each(LANGS)("social content: the links it mails lead somewhere "
+  + "(%s)", (lang: Lang) => {
+  it("every link of a preview and of the delivery is a route of the app",
+    async () => {
+      const t = new Trail("social-content", lang, "SOC-AR");
+      const facts: SocialFacts = { briefConfirmed: true, paid: true,
+        regulated: false, count: 2, business: "Demo Bakery" };
+      const acts: ClientAct[] = [];
+      const records = memoryRecords();
+      const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
+        ports: { socialOrders: ports(facts, acts, []) },
+        host: { run: {}, ports: { notify: { put: async () => ({ ok:
+          true }) }, store: { get: async () => ({ ok: false }),
+          acquireRunLease: async () => ({ ok: true }),
+          releaseRunLease: async () => ({ ok: true }) } } } };
+      const row = JOBS.find((j) => j.id === "social-order")!;
+      let at = Date.parse("2026-12-21T08:00:00Z");
+      const tick = () => socialOrderJobs(e as never, row, "c",
+        new Date(at).toISOString(), "Asia/Dubai");
+      await tick();
+      acts.push({ id: "a1", piece: "p1", at: "", kind: "approve" },
+        { id: "a2", piece: "p2", at: "", kind: "approve" });
+      at += HOUR; await tick();
+      at += HOUR; await tick();
+      const links = (await queuedMessages(records, "c"))
+        .map((m) => m.link).filter((l): l is string => !!l);
+      expect(links.length).toBeGreaterThan(0);
+      const app = new URL("../../apps/web/src/app", import.meta.url)
+        .pathname;
+      const dead = [...new Set(links)].filter((l) =>
+        !appHasRoute(app, l));
+      if (dead.length > 0) {
+        t.stop("previews-by-email", "SOC-10", `the mail links lead to no `
+          + `page of the app: ${dead.join(", ")}`);
+      }
+    });
 });

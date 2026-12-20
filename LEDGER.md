@@ -8150,7 +8150,8 @@ The owner's words are in
 - **4tb** (2026-12-20) Owner gave "for business cards: 100 THINGS
   TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN" in
   four groups (layout 1-25, typography 26-55, bilingual 56-75, colour
-  76-100). Full text in docs/briefs/w-n-card-bans-list.md, rulings in
+  76-100). Full text in
+  docs/briefs/attachments/w-n-card-bans-list.md, rulings in
   docs/briefs/w-n-card-bans.md, filed as docs/standards/card-bans.md.
   Rulings: client cards and every agent on them (4su); client palette
   leads, near-black never #000000, gold only an example; two faces,
@@ -8306,3 +8307,112 @@ The owner's words are in
   included. The priority is bugs: every worker's unit is fixing
   failures and wiring, proved by tests and live runs, until the full
   check is green. Visual making stays paused (4tr).
+- **4tt** (2026-12-20) Owner, on agents missing knowledge others
+  hold: "what if you combine all the knowledge we have for everything
+  and kept it somewhere that its accesable by all agents. like a
+  knowledge pool" and "this we avoid the issue of missing knowledge
+  with some agents". Rule: one knowledge pool every agent can search
+  and read (all packs, standards and the taste library, indexed where
+  they live, never copied). Every rule that governs a kind of work is
+  given whole to every seat that makes or judges that kind, whatever
+  its role, so makers and the creative director share one set. A test
+  fails when any file is missing from the pool or any seat on a job
+  lacks a rule mapped to its kind (W-POOL).
+- **4tu** (2026-12-20) Owner, on the pool's shape: "that pool has to
+  be splitted into segments depending the sections it cover. it should
+  feel like an organized map where any agent can access what is needed
+  only instead of reading the whole pool". Rule: the pool (4tt) is a
+  map of sections and segments (for example design > logo > bans,
+  craft, taste, studies, references, review bar). Each segment has a
+  short entry saying what it holds and when to open it. A seat opens
+  the map, then only the segments its task needs; nothing loads the
+  whole pool. Every file sits in exactly one segment; a test fails on
+  an orphan file, an empty segment or a segment with no entry (W-POOL).
+- **4tv** (2026-12-20) Owner: "from now one anything that is related
+  to the pool will be injected directly there. once the pool is fully
+  done, you are going to audit it fully for conflicts and upgrades.
+  and once its done, you will give me a confirmation that is perfect".
+  Rule: the pool (4tt, 4tu) is the one home for knowledge. Every new
+  rule, list, standard, study, reference or taste item lands in a
+  pool segment in the same change; a check fails a knowledge file
+  added outside the map. When the pool is built the lead audits all
+  of it: conflicting rules, duplicates, stale or weaker versions,
+  gaps and upgrades, each settled at its source. The lead confirms to
+  the owner only on evidence (the audit filed, every check green);
+  anything not yet perfect is named, never glossed.
+- **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
+  want this way. split the pool as per our services breakdown". Rule:
+  the pool's top level is the services of 4rw: website; logo and
+  identity (business cards, email signatures, stamps); social media
+  content creation; SEO, GEO and related; social media scheduling and
+  campaign management; and UGC, photography and videography (later
+  launch, held). Each service section holds everything for that
+  service in the same segments: rules and bans, craft, taste, studies
+  and references, review bar, order steps. Knowledge used by more
+  than one service sits once in a shared section, and each service's
+  entry points to the shared segments it uses (links, never copies).
+- **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if
+  the same thing applies on multiples services then you duplicate it".
+  Rule: no shared section. Each service section is complete on its
+  own: anything that applies to several services is copied into each.
+  To keep the copies from drifting, each item has one source file;
+  the copies in the services are generated from it, and a test fails
+  when any copy differs from its source or a source lacks a copy in a
+  service it applies to. Edits are made at the source only.
+- **4ty** (2026-12-20) Owner, the workflow before any generation: "1-
+  prior any generation, the agent will go the related part of pool 2-
+  generate on sonnet 3- review by opus 4- apply adjustment 5- final
+  version generated. this applies to every type of generation wether
+  it was media or text or whatever". Rule: every generation, of any
+  kind, runs one loop in code: (1) the seat opens its service's pool
+  segments (4tt-4tx) and the call carries them; (2) Sonnet writes the
+  draft, or for media the full plan and prompt the media model renders
+  from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4) Sonnet
+  applies every adjustment; (5) the final version is made from the
+  adjusted draft or plan. No step can be skipped; a generation that
+  did not pass all five is refused and not delivered. Media models
+  stay as approved per kind (Nano Banana 3 for pictures, 4sg); the
+  pre-make gate (4tp) runs before any spend; the 4tr pause and the
+  4ts judging hold stay until the owner lifts them.
+- **4tz** (2026-12-20) Owner: "so every agent has to refer to the pool
+  prior doing any action". Rule: not only generation (4ty) but every
+  agent action (a chat reply, a read-back, a triage, an approval, a
+  plan, a report, a message to a client) opens the pool first. Every
+  seat call names its service (from its order or chat, 4rk) and
+  carries that service's pool segments; a call that touches several
+  services carries each one's. A seat call without a pool record is
+  refused, and a scan test fails on any model call that bypasses it.
+- **4ua** (2026-12-20) Owner, on whether step 3 of the generation loop
+  (4ty, the Opus review) runs now: "yea the review step remains on
+  hold till we build everything pending and you confirm 0 bugs".
+  Rule: the loop's review step stays held (with 4ts and 4sm) until
+  every pending unit is built and the lead confirms zero bugs on
+  evidence (full checks green, live runs filed). Until then seats may
+  draft (steps 1-2) and nothing becomes final; the lead flips the
+  review switch in org/gen-loop.json only after the owner's word.
+- **4ub** (2026-12-20) Owner, on the pace of the build: "use more sub
+  sessions". Rule: the lead runs more workers in parallel, up to the
+  30 cap (4fn, 4sq), splitting work into units whose files do not
+  overlap; read-only audit workers report by message only.
+- **4uc** (2026-12-20) Owner, on the pass mark: "pass mark 90". Rule:
+  one pass mark, 90 of 100, for every judged piece of every service;
+  the 80, 85 and 90 values in packs and standards collapse to 90 in
+  one source (org/cd-rubric.json). A hard ban hit fails at any score;
+  4tq (perfection, "fine or good" is returned) still governs.
+- **4ud** (2026-12-20) Owner, on models: "for pictures its nano banana
+  3 for generation through fal. for watching videos its google flash".
+  Rule: pictures are made only by Nano Banana 3 called through fal
+  (4pc, 4qi); videos are watched (described) by Gemini Flash (4or).
+  "Our Google door" in 4sg means the model, not the route; packs
+  teaching other picture models or routes are stale.
+- **4ue** (2026-12-20) Owner, on four rival rows the lead put to him
+  (Wix industry packages, Lovable web apps, Wix reseller and
+  enterprise plans, Figma's migration tool): "yea these are
+  exceptions". Rule: these four rival capabilities are owner
+  exceptions and are not built: website.wix.cap43 (no templates or
+  sector packs, as 4tj), website.lovable.cap23 (web apps are not a
+  launch service, 4rw), website.wix.cap46 (no reseller or
+  enterprise plans; we sell to UAE businesses directly) and
+  website.figma.cap31 (a tool for leaving a product that ends on
+  1 February 2027). The other Figma rows stay open as work.

@@ -83,3 +83,34 @@ test('planted: a prompt that lost an item is named', () => {
     'x');
   assert.deepEqual(missing(t), ['b3-012']);
 });
+
+import { cdTask } from './lib/cd-judge.mjs';
+import { buildPacket } from './app-judge/packet.mjs';
+import { judgeText } from './lib/ui-bans.mjs';
+
+test('the cd judge task carries the ban criteria and the question', () => {
+  const piece = { headline: 'h', ctas: [], copy: [] };
+  const brief = { business: 'b', facts: [], results: [] };
+  const t = cdTask({ kind: 'post', lang: 'en', piece, brief,
+    aspects: ['concept'] });
+  assert.ok(t.includes(GENERATED_QUESTION));
+  assert.match(t, /b3-001 /);
+  assert.match(judgeText(['picture']), /b3-064/);
+});
+
+test('the app judge packet rubric carries the visual criteria', () => {
+  const src = fs.readFileSync(`${REPO}/tools/app-judge/packet.mjs`, 'utf8');
+  assert.match(src, /judgeText\(\['visual', 'flow'\]\)/);
+  assert.equal(typeof buildPacket, 'function');
+});
+
+test('referenced standards: unique ids, group headings are not items', () => {
+  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+  const n = (tag) => items.filter((i) => i.id.startsWith(`${tag}-`)).length;
+  if (fs.existsSync(`${REPO}/docs/standards/logo-bans.md`)) {
+    assert.equal(n('logo'), 150);
+  }
+  if (fs.existsSync(`${REPO}/docs/standards/card-bans.md`)) {
+    assert.equal(n('card'), 100);
+  }
+});

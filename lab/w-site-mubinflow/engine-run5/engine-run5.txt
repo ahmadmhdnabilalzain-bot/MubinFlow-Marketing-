@@ -23,3 +23,5 @@ website-motion: {"ok":false,"code":"not-connected","message":"website-motion: dr
 usage lines 1, spent USD 0.1497 of cap 3
 exit 0
 # index.html, usage.jsonl and the two screenshots in this folder are of this rebuild; the earlier page's cost line above is of the first build.
+
+# Removed 2026-12-20: the built page and its screenshots described the products as CRM and ERP (LEDGER 4tm). The maker now refuses such a page (pageFaults, rule 4tm) and tells the seat the rule; the signed intake and the order's sectorWords still hold the old words (see the report).

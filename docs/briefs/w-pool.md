@@ -93,3 +93,115 @@ and after, with the failure count each time.
 Lines at most 80 characters, files under about 300 lines, functions
 under about 30. British spelling. Public repo: no client names,
 figures or secrets. UAE only.
+
+## Addendum (owner, LEDGER 4tu): the pool is a map, not a pile
+
+The owner: "that pool has to be splitted into segments depending the
+sections it cover. it should feel like an organized map where any
+agent can access what is needed only instead of reading the whole
+pool".
+
+- Shape: sections, then segments, at most three levels, e.g.
+  design > logo > {bans, craft, taste, studies, references,
+  review-bar}; website > {seo-geo, build, taste, ...}; copy >
+  {voice, arabic, product-names, ...}; market > uae; money; process.
+  Sources are everything: packs, standards, ban lists, the taste
+  library, studies, references, guidelines.
+- Every segment has a short entry (what it holds, when to open it,
+  its size) in the map file `org/knowledge-map.json`, generated with
+  the index. Every file sits in exactly one segment.
+- Access: `node tools/pool.mjs map` prints the sections; `map <path>`
+  prints one level down; `open <segment>` lists its files with their
+  summaries; `read <file>` reads one. A seat's call carries only the
+  top of the map plus the rules segments for its kind of work (whole,
+  as decided); it opens anything else on demand. Nothing loads the
+  whole pool.
+- Tests with planted faults: an orphan file (in no segment) fails; a
+  file in two segments fails; an empty segment fails; a segment with
+  no entry fails; a seat's door that inlines a segment outside its
+  kind's rules fails; the map's top level stays under a set size.
+- The live run shows a logo seat navigating map > design > logo >
+  bans and reading one file, with the door size compared to loading
+  the packs whole.
+
+## Addendum 2 (owner, LEDGER 4tv): the pool is the one home
+
+- From now on every new piece of knowledge (rule, ban list, standard,
+  study, reference, taste item, guideline) lands in a pool segment in
+  the same change. Build a check, wired into `npm run check`, that
+  fails when a knowledge file is added anywhere that the map does not
+  cover, with a planted fault. Name in the report which directories
+  count as knowledge and why.
+- Build an audit aid for the lead: `node tools/pool.mjs audit` lists
+  candidate conflicts (the same topic with differing numbers, a "never"
+  in one segment against an "always" or allowance in another),
+  duplicates (near-identical rules in two places) and stale copies
+  (a rule restated with an older wording than its source). Output is
+  candidates with file and line; the lead decides each.
+
+## Addendum 3 (owner, LEDGER 4tw): split by our services
+
+This replaces any section list sent earlier. The top level is the
+services of LEDGER 4rw, plus one shared section:
+
+1. website
+2. logo-and-identity (logo, business cards, email signatures, stamps)
+3. social-content (social media content creation)
+4. seo-geo (SEO, GEO and related services)
+5. social-campaigns (scheduling and campaign management)
+6. ugc-photo-video (UGC, photography, videography; later launch,
+   held: its segment exists and is marked held)
+7. shared (used by more than one service: UAE market and Arabic,
+   compliance, client journey and operations, quality and judging,
+   design foundations, owner rulings that apply to all)
+
+Every service section has the same segments, in this order: rules
+and bans; craft; taste; studies and references; review bar; order
+steps. A file used by one service lives in that service; a file used
+by more than one lives once in shared, and each service entry lists
+the shared segments it uses as links. Tests: every service has all
+six segments (an empty one says why); a link to a missing shared
+segment fails; a file in two places fails; a service seat's door
+carries its service's rules and bans plus the shared rules, whole.
+
+## Addendum 4 (owner, LEDGER 4tx): duplicate, no shared section
+
+The owner: "if the same thing applies on multiples services then you
+duplicate it". Drop the shared section. Each service section is
+complete on its own; anything that applies to several services is
+copied into each of them.
+
+- One source, many copies: each item keeps one source file where it
+  lives today. `tools/build-pool.mjs` writes the copies into each
+  service it applies to (under `pool/<service>/<segment>/`), with a
+  first line naming the source and its sha. Copies are generated,
+  never hand-edited.
+- Tests with planted faults: a copy that differs from its source
+  fails; a source missing from a service it is mapped to fails; a
+  hand edit to a copy fails; `--check` fails on any stale copy and
+  runs in `npm run check`.
+- The which-services mapping for each source lives in
+  `org/knowledge-map.json`. Report the per-service counts and the
+  total size of the copies.
+- Line rule: copies keep their source's lines, so they pass
+  check-lines as the source does; if a generated header line would
+  pass 80 characters, wrap it.
+
+## Addendum 5 (owner, LEDGER 4tz): the pool before every action
+
+"so every agent has to refer to the pool prior doing any action". Not
+only generation: every seat call of every agent (chat reply,
+read-back, triage, approval, plan, report, client message) opens the
+pool first.
+
+- The model door requires a `service` on every seat call (from the
+  order or the chat, 4rk); a call touching several services lists
+  each. The door adds those services' pool segments (rules whole,
+  plus the map entry so the seat can open more) and writes a pool
+  record (services, segments, shas) on the usage line.
+- A seat call with no service, or with no pool record, is refused
+  before it runs. A scan test fails on any model call that bypasses
+  the door. Find every seat call site and list it in the report.
+- Planted tests: a support reply without a service is refused; a
+  read-back carries the website segments; a two-service call carries
+  both; a call path outside the door is found by the scan.

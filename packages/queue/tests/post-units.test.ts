@@ -6,7 +6,7 @@ import { freshQueue, hand } from "./kit";
 
 const P = { piece: "s1", platform: "instagram", accountId: "ig1",
   publishAt: "2026-12-22T15:30:00Z", fingerprint: "f1",
-  caption: "Fresh bread" };
+  caption: "Fresh bread", order: "o1", attempt: 0 };
 
 describe("the post units", () => {
   it("queues a post once, however often it is asked", async () => {

@@ -37,6 +37,9 @@ function frame(dt, velocity, t) {
 
 ready(() => {
   $('curve').setAttribute('d', spiral());
-  autoSplit($('fill'), (lines) => { fillLines = lines; });
+  autoSplit($('fill'), (lines) => {
+    fillLines = lines;
+    lines.forEach((l) => { l.dataset.t = l.textContent; });
+  });
   startLoop(frame);
 });

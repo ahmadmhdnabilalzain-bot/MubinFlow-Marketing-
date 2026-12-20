@@ -7,7 +7,7 @@ import { liveNotice } from "@payroll/marketing-site-deploy";
 
 export type Both = { en: string; ar: string };
 export type ThreadKind = "intake" | "adjust" | "delivery" | "reminder"
-  | "site-live" | "site-waiting";
+  | "site-live" | "site-waiting" | "piece" | "notice";
 export type ThreadEntry = {
   id: string; at: string; kind: ThreadKind;
   /** Who speaks: the agent, the client, or the system's own notice. */
@@ -16,6 +16,8 @@ export type ThreadEntry = {
   /** Not yet read: a notice not opened, or an agent turn that waits
    * for the client's answer. */
   unread: boolean;
+  /** A page to open for this entry (a post waiting to be answered). */
+  link: string | null;
   download: { job: string; version: number; name: string; bytes: number;
     sha256: string; url: string } | null;
 };
@@ -25,7 +27,8 @@ export type ThreadInput = {
   adjust: { job: string; turns: Turn[]; open: boolean }[];
   messages: { id: string; job?: string | undefined; reason: string;
     text: Both; delivery?: string | undefined; at: string;
-    direction: "out" | "in"; read: boolean }[];
+    direction: "out" | "in"; read: boolean;
+    link?: string | undefined }[];
   deliveries: { job: string; version: number; name: string;
     bytes: number; sha256: string }[];
   notices: { id: string; kind: "live" | "waiting"; job: string;
@@ -42,7 +45,7 @@ function turnsOf(kind: "intake" | "adjust", job: string | null,
   const last = turns.length - 1;
   return turns.map((t, i) => ({ id: `${kind}:${job ?? "intake"}:${i}`,
     at: t.at, kind, from: t.from === "agent" ? "agent" : "you",
-    text: same(t.text), job, download: null,
+    text: same(t.text), job, download: null, link: null,
     unread: open && t.from === "agent" && i === last }));
 }
 
@@ -50,7 +53,9 @@ function turnsOf(kind: "intake" | "adjust", job: string | null,
 function kindOf(reason: string): ThreadKind {
   return reason === "delivery" ? "delivery"
     : reason === "site-live" ? "site-live"
-      : reason === "site-waiting" ? "site-waiting" : "reminder";
+      : reason === "site-waiting" ? "site-waiting"
+        : reason === "preview" ? "piece" : reason === "stage" ? "notice"
+          : "reminder";
 }
 
 /** The sender files a `<id>/sent` copy of each message it hands on:
@@ -63,7 +68,7 @@ function messageEntry(m: ThreadInput["messages"][number],
   return { id: `message:${m.id}`, at: m.at,
     kind: kindOf(m.reason),
     from: m.direction === "in" ? "you" : "system", text: m.text,
-    job: m.job ?? null, unread: !m.read,
+    job: m.job ?? null, unread: !m.read, link: m.link ?? null,
     download: d ? { job: d.job, version: d.version, name: d.name,
       bytes: d.bytes, sha256: d.sha256,
       url: downloadUrl(d.job, d.version) } : null };
@@ -82,7 +87,7 @@ export function buildThread(i: ThreadInput): ThreadEntry[] {
     ...i.notices.map((n): ThreadEntry => ({ id: `notice:${n.id}`,
       at: n.at, kind: n.kind === "live" ? "site-live" : "site-waiting",
       from: "system", text: liveNotice(n.kind, n.domain), job: n.job,
-      unread: !n.read, download: null })),
+      unread: !n.read, download: null, link: null })),
   ];
   return all.map((e, n) => ({ e, n }))
     .sort((a, b) => a.e.at < b.e.at ? -1 : a.e.at > b.e.at ? 1

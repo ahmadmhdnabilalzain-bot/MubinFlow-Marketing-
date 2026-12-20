@@ -9,7 +9,7 @@
   background:var(--s3);border-radius:2px;overflow:hidden}
 .ln b{position:absolute;inset-block:0;inset-inline-start:0;
   width:calc(var(--f)*100%);background:var(--ac);border-radius:2px;
-  transition:width var(--d3) var(--ease)}
+  transition:opacity var(--d3) var(--ease)}
 .spine li:last-child .ln{display:none}
 .lb{display:block;font-size:var(--t2);line-height:var(--l2);font-weight:500;
   color:var(--tx3)}
@@ -29,6 +29,10 @@
 .spine.v .ln{inset:32px auto -8px;width:4px;height:auto;
   inset-inline-start:10px}
 .spine.v .ln b{inset-inline:0;width:100%;height:calc(var(--f)*100%);
-  inset-block-start:0;inset-block-end:auto;transition:height var(--d3)
+  inset-block-start:0;inset-block-end:auto;transition:opacity var(--d3)
   var(--ease)}
 .spine.v small{max-width:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
