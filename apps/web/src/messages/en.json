@@ -1287,6 +1287,59 @@
     "toChat": "Go to the chat",
     "noneTitle": "No brief yet",
     "none": "Start the chat and we will write your brief together.",
-    "err": "That could not be approved now. Open the chat and try again."
+    "err": "That could not be approved now. Open the chat and try again."  },
+  "app": {
+    "skip": "Skip to the content",
+    "home": {
+      "needsTitle": "Something waits for you",
+      "needsLead": "Your work moves on as soon as you have looked at it.",
+      "needsAction": "See what waits",
+      "clearTitle": "You are all caught up",
+      "clearLead": "Nothing needs you now. We will tell you when it does.",
+      "places": "Your places"
+    },
+    "orders": {
+      "period": "Period",
+      "included": "Included",
+      "listLabel": "Your orders",
+      "invoiceLabel": "Your invoices",
+      "stage": {
+        "received": "Received",
+        "in-progress": "In progress",
+        "delivered": "Delivered",
+        "closed": "Closed"
+      },
+      "openJob": "See progress"
+    },
+    "account": {
+      "profile": "Your profile",
+      "role": {
+        "client-owner": "Owner",
+        "client-member": "Member"
+      },
+      "settings": "Settings",
+      "languageHint": "English and Arabic are always one tap away."
+    },
+    "job": {
+      "back": "Back to your orders",
+      "roundsNone": "You have not asked for a change yet.",
+      "approveLead": "Approve only once you have seen your site and like it.",
+      "hostingLead": "Tell us where your site will live, so we can connect it.",
+      "changesLead": "Write what should change, in your own words.",
+      "adjustLead": "Talk to your account manager about the build.",
+      "saving": "Working…",
+      "sections": "Your site, step by step"
+    },
+    "auth": {
+      "step": "Step {n} of {total}",
+      "otherEmail": "Use a different e-mail address",
+      "private": "Private space: only you and your account manager see it.",
+      "signUpLead": "New here? Make your account in three short steps.",
+      "haveAccount": "Already have an account?",
+      "needAccount": "New here?",
+      "goSignUp": "Make an account",
+      "goSignIn": "Sign in",
+      "choose": "Choose a person"
+    }
   }
 }

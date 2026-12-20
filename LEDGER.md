@@ -7787,3 +7787,7 @@ The owner's words are in
   what exactly the issue is. The site has a support page: FAQ and a
   form for complaints and related matters; each form entry is filed
   and handled by the senior agent for that matter (4rd).
+- **4rn** (2026-12-20) Owner: "they cant change the concept after 5
+  mins of approving one". Rule: for 5 minutes after the pick the client
+  may change it to another concept of the same set; after 5 minutes the
+  pick is locked (4rk) and no work starts on it before then.

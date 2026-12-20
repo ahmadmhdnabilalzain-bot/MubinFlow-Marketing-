@@ -30,3 +30,9 @@ Standard wording; nothing tells a client a native speaker read them.
 
 - `me.jobProgress.*` (stages, notes, private link, quality check):
   plain Modern Standard wording, no native reader yet.
+
+## Added by the client app restyle (app-u8), awaiting the gate
+
+- `app.*` (skip link, home status card, orders stage words, account
+  profile and roles, job page leads, sign-in and sign-up step lines):
+  plain Modern Standard wording, no native reader yet.

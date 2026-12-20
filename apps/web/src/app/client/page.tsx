@@ -1,8 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BarChart3, Bell, CircleHelp, ListChecks, Receipt, Tags,
-  Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BarChart3, Bell, CheckCircle2, CircleHelp,
+  ListChecks, Receipt, Tags } from "lucide-react";
 import { Refusal } from "../../components/refusal";
-import { Badge } from "../../components/ui/badge";
+import { Badge, Button, Card, Status, type Tone } from "../../components/app";
 import { Tile } from "../../components/client/tile";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
 import { home as homeOf, type Home } from "@payroll/marketing-client-api";
@@ -12,12 +13,13 @@ import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 
-const TONE = { ahead: "accent", "on-the-path": "accent", behind: "warn",
-  "not-read": "neutral" } as const;
+const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
+  behind: "warn", "not-read": "neutral" };
 
 export default async function ClientHome() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.home");
+  const a = await getTranslations("app.home");
   const pay = paymentsOn();
   const f = await getTranslations("me.figures");
   const raw = await getLocale();
@@ -28,14 +30,35 @@ export default async function ClientHome() {
   const done = r.value.setup.done;
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
-  return <div className="rise">
-    <p className="flex items-center gap-1.5 text-sm font-medium text-accent">
-      <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
-    <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-      {t("title")}</h1>
-    <p className="mt-1 text-ink-2">{waiting + open === 0
-      ? t("clear") : t("lead")}</p>
-    <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
+  const needs = waiting + open > 0;
+  return <div className="app-rise">
+    <p className="app-t-small">{t("hello", { name: first })}</p>
+    <h1 className="app-t-h1 mt-1">{t("title")}</h1>
+    <p className="app-t-lead mt-2 max-w-prose">{t("lead")}</p>
+    <Card className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center
+      sm:justify-between" data-testid="home-status"
+    data-state={needs ? "needs" : "clear"}>
+      <div className="flex min-w-0 items-start gap-3.5">
+        <span aria-hidden className={"grid size-10 shrink-0 place-items-center "
+          + "rounded-full " + (needs ? "bg-app-warn-wash text-app-warn"
+            : "bg-app-ok-wash text-app-ok")}>
+          {needs ? <Bell size={20} strokeWidth={1.75} />
+            : <CheckCircle2 size={20} strokeWidth={1.75} />}</span>
+        <div className="min-w-0">
+          <h2 className="app-t-h3">{needs ? a("needsTitle")
+            : a("clearTitle")}</h2>
+          <p className="app-t-small mt-0.5">{needs ? a("needsLead")
+            : a("clearLead")}</p>
+        </div>
+      </div>
+      {needs ? <Button asChild className="w-full shrink-0 sm:w-auto">
+        <Link href={waiting > 0 ? "/client/waiting" : "/client/setup"}>
+          {a("needsAction")}
+          <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
+      </Button> : null}
+    </Card>
+    <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
+    <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
         tone={waiting > 0 ? "alert" : "quiet"}
         badge={<Badge tone={waiting > 0 ? "warn" : "neutral"}
@@ -46,19 +69,20 @@ export default async function ClientHome() {
           data-testid="questions-count" className="figure">{n(open)}</Badge>}
       />
       <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
-        badge={<Badge tone={done === 6 ? "accent" : "warn"}
-          className="figure" dir="ltr">{n(done)} / {n(6)}</Badge>} />
+        badge={<Badge tone={done === 6 ? "ok" : "warn"}
+          className="figure" dir="ltr">{`${n(done)} / ${n(6)}`}</Badge>} />
       <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}>
         {targets.length > 0
-          ? <ul className="mt-3 grid gap-2 border-t border-line pt-3 text-sm">
+          ? <ul className="m-0 mt-3 grid list-none gap-2.5 p-0 pt-3
+            shadow-[0_-1px_0_var(--app-line)]">
             {targets.map((c) => {
               const m = marketingFigureOfMeasure(c.measure);
               return <li key={c.key}
                 className="flex items-center justify-between gap-2">
-                <span className="text-ink-2">{m && f.has(`measure.${m}`)
+                <span className="app-t-small">{m && f.has(`measure.${m}`)
                   ? f(`measure.${m}`) : c.measure}</span>
-                <Badge tone={TONE[c.standing as keyof typeof TONE]}>
-                  {f(`standing.${c.standing}` as never)}</Badge></li>;
+                <Status tone={TONE[c.standing] ?? "neutral"}>
+                  {f(`standing.${c.standing}` as never)}</Status></li>;
             })}</ul> : null}
       </Tile>
       <Tile href="/client/plan" Icon={Tags}
