@@ -192,9 +192,9 @@
   ]},
   {"file":
    "synthid.md",
-   "hash":"09f5681f75",
+   "hash":"3b1a7243b7",
    "tags":[
-   "marks","file","check","client","generated","made","records","cannot"
+   "marks","generated","file","check","client","made","records","cannot"
   ],"sections":[
    [1,1,"SynthID and watermarking"],
    [8,2,"What carries it"],
@@ -203,15 +203,15 @@
    [36,2,"What a \"not found\" does not mean"],
    [44,2,"Robustness, as stated"],
    [59,2,"Working rules for the product [judgment]"],
-   [79,2,"Measuring on the first real brief"],
-   [86,2,"Traps"],
-   [97,2,"Choosing"]
+   [80,2,"Measuring on the first real brief"],
+   [87,2,"Traps"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"86cf6d6c12",
+   "hash":"8bb74b9196",
    "tags":[
-   "client","google","content","generated","data","client's","read",
+   "client","generated","google","content","data","client's","read",
    "record"
   ],"sections":[
    [1,1,"Terms and rights"],

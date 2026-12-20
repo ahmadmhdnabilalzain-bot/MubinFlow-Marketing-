@@ -130,7 +130,7 @@
   ]},
   {"file":
    "dar-al-hilwa-sweets-film.md",
-   "hash":"2affe07b9f",
+   "hash":"7a47d2d642",
    "tags":[
    "generations","shots","free","pass","card","estimate","first","limit"
   ],"sections":[
@@ -519,9 +519,9 @@
   ]},
   {"file":
    "gulf-method-pictures.md",
-   "hash":"10b66345f9",
+   "hash":"4132a53cc5",
    "tags":[
-   "arabic","lines","areas","words","mirror","models","names","frame"
+   "arabic","areas","words","lines","mirror","models","frame","names"
   ],"sections":[
    [1,1,"Arabic in pictures and right-to-left layout"],
    [9,2,"The route: leave room, composite the words"],
@@ -533,7 +533,7 @@
    [95,2,"Film with Arabic"],
    [109,2,"Accept rows to reuse"],
    [123,2,"Choosing"],
-   [137,2,"Decision rule"]
+   [134,2,"Decision rule"]
   ]},
   {"file":
    "gulf-method-voice-calendar.md",

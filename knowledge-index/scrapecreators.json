@@ -2,17 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e74f3e5c7",
+   "hash":"98addcc8be",
    "tags":[
-   "reads","public","call","credit","endpoint","posts","comments","data"
+   "reads","public","credits","call","data","endpoint","paid","posts"
   ],"sections":[
-   [15,1,"ScrapeCreators"],
-   [17,2,"What this pack is for"],
-   [26,2,"What the agent can and cannot do"],
-   [34,2,"Operating principles"],
-   [52,2,"Definition of done"],
-   [60,2,"Acting alone"],
-   [76,2,"Router"]
+   [17,1,"ScrapeCreators"],
+   [19,2,"Held (4ic)"],
+   [26,2,"What this pack is for"],
+   [34,2,"What the agent can and cannot do"],
+   [42,2,"Operating principles"],
+   [60,2,"Definition of done"],
+   [68,2,"Acting alone"],
+   [84,2,"Router"]
   ]},
   {"file":
    "ad-libraries.md",
@@ -203,9 +204,10 @@
   ]},
   {"file":
    "recipes-community.md",
-   "hash":"d2c6ee0dc3",
+   "hash":"c2fc86b8ae",
    "tags":[
-   "comments","posts","reads","reply","recipe","question","client","page"
+   "comments","posts","reads","reply","recipe","arabic","question",
+   "client"
   ],"sections":[
    [1,1,"Community recipes"],
    [10,2,"What comments are available"],
@@ -347,9 +349,9 @@
   ]},
   {"file":
    "uae-use.md",
-   "hash":"c184f6eb73",
+   "hash":"facd165552",
    "tags":[
-   "read","region","time","country","library","arabic","meta","name"
+   "read","arabic","region","time","country","library","meta","name"
   ],"sections":[
    [1,1,"UAE and Gulf use"],
    [5,2,"Handles, scripts and languages"],

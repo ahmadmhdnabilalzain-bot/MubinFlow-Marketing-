@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7972cbd513",
+   "hash":"f622a65952",
    "tags":[
-   "playbooks","frameworks","film","shots","editing","read","checked",
+   "playbooks","frameworks","film","read","shots","editing","generated",
    "lock"
   ],"sections":[
    [18,1,"Film Editor"],
@@ -129,7 +129,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"49669564ff",
+   "hash":"5b4864150d",
    "tags":[
    "file","finished","grade","look","draft","edit","loudness","tools"
   ],"sections":[
@@ -146,9 +146,9 @@
    [96,2,"Probing and loudness"],
    [115,2,"Captions and titles"],
    [121,2,"Limits you carry"],
-   [126,2,"filmfinish (the host's finishing tool)"],
-   [143,2,"Choosing"],
-   [161,2,"Traps"]
+   [128,2,"filmfinish (the host's finishing tool)"],
+   [145,2,"Choosing"],
+   [163,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -185,9 +185,9 @@
   ]},
   {"file":
    "final-film-audit.md",
-   "hash":"ca876071f3",
+   "hash":"79ac6e4959",
    "tags":[
-   "evidence","check","pass","automated","read","word","faults","file"
+   "evidence","check","pass","read","word","automated","faults","file"
   ],"sections":[
    [1,1,"Checklist: final film audit"],
    [48,2,"Choosing"]
@@ -561,7 +561,7 @@
   ]},
   {"file":
    "generated-faults.md",
-   "hash":"1e1166882e",
+   "hash":"25359ab722",
    "tags":[
    "faults","shot","edit","shows","banding","clean","clips","frame"
   ],"sections":[
@@ -570,16 +570,16 @@
    [58,2,"What an edit exposes"],
    [64,2,"What an edit hides"],
    [71,2,"Nested rates"],
-   [120,2,"Texture across a merge"],
-   [130,2,"Evidence for a disputed fault"],
-   [145,2,"Real or synthetic"],
-   [161,2,"Return it or cut it"],
-   [172,2,"Traps"],
-   [180,2,"Choosing"]
+   [121,2,"Texture across a merge"],
+   [131,2,"Evidence for a disputed fault"],
+   [146,2,"Real or synthetic"],
+   [162,2,"Return it or cut it"],
+   [173,2,"Traps"],
+   [181,2,"Choosing"]
   ]},
   {"file":
    "nle-seats-and-routes.md",
-   "hash":"052f3c99c7",
+   "hash":"62ea361a57",
    "tags":[
    "file","person","version","final","premiere","resolve","seats",
    "project"
@@ -627,7 +627,7 @@
   ]},
   {"file":
    "picture-side-of-a-dub.md",
-   "hash":"04b4f12a91",
+   "hash":"38466ab4fb",
    "tags":[
    "frames","voice","mouth","arabic","starts","phrase","picture","line"
   ],"sections":[
@@ -892,13 +892,13 @@
   ]},
   {"file":
    "montage-and-match.md",
-   "hash":"234e949b1a",
+   "hash":"6bed56389a",
    "tags":[
    "shots","frames","line","match","film","beat","cutting","ideas"
   ],"sections":[
    [1,1,"Framework: montage, parallel cutting and the match-cut …"],
    [5,2,"When to use"],
-   [15,2,"What the theory gives an editor"],
+   [15,2,"What theory gives an editor"],
    [29,2,"Method 1: metric and rhythmic cutting to sound"],
    [47,2,"Method 2: parallel and cross-cutting"],
    [59,2,"Method 3: the match-cut catalogue"],
@@ -1278,11 +1278,11 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-assisted-post.md",
-   "hash":"f5b4ae2d6c",
+   "hash":"e2bfd7ad65",
    "tags":[
-   "fault","clips","tool","meaning","check","generated","word","frames"
+   "fault","generated","clips","tool","meaning","check","word","frames"
   ],"sections":[
-   [1,1,"Playbook: AI-assisted post, with judgment"],
+   [1,1,"Playbook: smart-assisted post, with judgment"],
    [5,2,"Trigger"],
    [16,2,"The rule"],
    [21,2,"Uses and the check each needs"],
@@ -1296,9 +1296,9 @@
   ]},
   {"file":
    "auto-captions.md",
-   "hash":"be8a5a7dd1",
+   "hash":"b8459ae752",
    "tags":[
-   "word","line","route","check","captions","times","arabic","reading"
+   "word","line","route","check","captions","arabic","times","reading"
   ],"sections":[
    [1,1,"Playbook: auto-captions, the speech-to-timed-words route"],
    [5,2,"Trigger"],
@@ -1367,20 +1367,20 @@
   ]},
   {"file":
    "change-after-lock.md",
-   "hash":"05f265dd73",
+   "hash":"a77872018b",
    "tags":[
-   "change","line","cost","shot","version","first","lock","cards"
+   "change","shot","version","line","lock","first","cards","re-run"
   ],"sections":[
    [1,1,"Playbook: change after lock"],
    [5,2,"Trigger"],
    [11,2,"Steps"],
-   [45,2,"Pricing a change"],
-   [88,2,"Worked example: call by call"],
-   [107,2,"Decision points"],
-   [119,2,"Quality gate"],
-   [123,2,"Failure modes"],
-   [130,2,"Effort"],
-   [134,2,"Choosing"]
+   [45,2,"Costing a change"],
+   [76,2,"Worked example: call by call"],
+   [89,2,"Decision points"],
+   [101,2,"Quality gate"],
+   [105,2,"Failure modes"],
+   [112,2,"Effort"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "choose-takes.md",
@@ -1416,7 +1416,7 @@
   ]},
   {"file":
    "close-out-and-archive.md",
-   "hash":"3d7a6fa917",
+   "hash":"4d2e94d7af",
    "tags":[
    "file","version","film","checks","archive","dates","done","frames"
   ],"sections":[
@@ -1481,24 +1481,24 @@
   ]},
   {"file":
    "cut-creator-style.md",
-   "hash":"5aea9a0dd4",
+   "hash":"e0d169db2e",
    "tags":[
-   "first","word","film","frames","captions","checked","files","read"
+   "first","word","film","frames","captions","read","checked","files"
   ],"sections":[
    [1,1,"Playbook: cut in the creator style"],
-   [12,2,"Trigger"],
-   [21,2,"Inputs"],
-   [29,2,"The look, as decisions"],
-   [86,2,"Steps"],
-   [113,2,"What must still be checked"],
-   [149,2,"Decision points"],
-   [170,2,"Quality gate"],
-   [178,2,"Output"],
-   [184,2,"Failure modes"],
-   [196,2,"When results are bad (what to check first)"],
-   [207,2,"Worked mini-example (fictional)"],
-   [230,2,"Effort"],
-   [235,2,"Choosing"]
+   [15,2,"Trigger"],
+   [24,2,"Inputs"],
+   [32,2,"The look, as decisions"],
+   [89,2,"Steps"],
+   [116,2,"What must still be checked"],
+   [152,2,"Decision points"],
+   [173,2,"Quality gate"],
+   [181,2,"Output"],
+   [187,2,"Failure modes"],
+   [199,2,"When results are bad (what to check first)"],
+   [210,2,"Worked mini-example (fictional)"],
+   [233,2,"Effort"],
+   [238,2,"Choosing"]
   ]},
   {"file":
    "cut-for-continuity.md",
@@ -1537,7 +1537,7 @@
   ]},
   {"file":
    "deliver-the-film.md",
-   "hash":"d84d851568",
+   "hash":"ab907a8475",
    "tags":[
    "checks","file","film","change","destinations","director","pass",
    "deliver"
@@ -1667,7 +1667,7 @@
   ]},
   {"file":
    "review-and-brief-another-editor.md",
-   "hash":"ec3aa4fd7a",
+   "hash":"93e9ca5c66",
    "tags":[
    "review","brief","holds","frame","frames","against","change","notes"
   ],"sections":[
@@ -1676,7 +1676,7 @@
    [16,2,"Who covers leadership"],
    [30,2,"Review a cut: steps"],
    [59,2,"Brief an editor: steps"],
-   [77,2,"Judging AI-assisted or generated rough cuts"],
+   [77,2,"Judging smart-assisted or generated rough cuts"],
    [84,2,"Fixture example"],
    [94,2,"Failure modes"],
    [101,2,"Effort"],
@@ -1684,18 +1684,18 @@
   ]},
   {"file":
    "review-claims-and-samples.md",
-   "hash":"437aada09d",
+   "hash":"6c615d9716",
    "tags":[
    "generated","clips","faults","real","shot","limits","every","claims"
   ],"sections":[
    [1,1,"Playbook: \"fully generated\" claims and limits from smal…"],
    [5,2,"Trigger"],
    [16,2,"Part A: what the film may be called"],
-   [64,2,"Part B: a limit written from a small sample"],
-   [103,2,"Quality gate"],
-   [108,2,"Failure modes"],
-   [115,2,"Effort"],
-   [119,2,"Choosing"]
+   [66,2,"Part B: a limit written from a small sample"],
+   [105,2,"Quality gate"],
+   [110,2,"Failure modes"],
+   [117,2,"Effort"],
+   [121,2,"Choosing"]
   ]},
   {"file":
    "sacred-script-in-frame.md",
@@ -1810,7 +1810,7 @@
   ]},
   {"file":
    "words-and-captions.md",
-   "hash":"6d25af72a3",
+   "hash":"5e5259b3b8",
    "tags":[
    "line","arabic","file","captions","digit","latin","every","render"
   ],"sections":[
@@ -1856,13 +1856,13 @@
   ]},
   {"file":
    "video-deliverable.md",
-   "hash":"4729671448",
+   "hash":"c632fbacb8",
    "tags":[
-   "files","items","name","yyyy-mm-dd","check","client","destination",
-   "frame"
+   "files","items","name","yyyy-mm-dd","check","piece","client",
+   "destination"
   ],"sections":[
    [1,1,"Template: video-deliverable"],
-   [122,2,"Choosing the depth of a deliverable"]
+   [125,2,"Choosing the depth of a deliverable"]
   ]}
  ]}
 ]}

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e20023361e",
+   "hash":"254ac2d8a0",
    "tags":[
    "reads","sound","voice","music","playbook","frameworks","film",
    "arabic"
@@ -13,7 +13,7 @@
    [59,2,"Definition of done"],
    [68,2,"Acting alone"],
    [82,2,"Escalate"],
-   [97,2,"Router"]
+   [95,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -176,9 +176,9 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"1c7564ad45",
+   "hash":"8a3e7220d3",
    "tags":[
-   "sound","arabic","music","cents","client","film","lines","voice"
+   "sound","arabic","music","cents","client","film","voice","lines"
   ],"sections":[
    [1,1,"The UAE angle"],
    [10,2,"Arabic is the first voice, not the dub"],
@@ -187,7 +187,7 @@
    [72,2,"Calendar and tone"],
    [87,2,"Where the sound is heard"],
    [98,2,"Rights in the UAE"],
-   [110,2,"What to ask a client"]
+   [110,2,"What the intake must cover"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -219,7 +219,7 @@
   ]},
   {"file":
    "voice-session-brief.md",
-   "hash":"da1160b07c",
+   "hash":"9db066382c",
    "tags":[
    "room","name","phone","records","take","agent","booth","line"
   ],"sections":[
@@ -271,7 +271,7 @@
   ]},
   {"file":
    "sound-pass-daleel-arabic.md",
-   "hash":"fd801b078c",
+   "hash":"9d5aa7e107",
    "tags":[
    "voice","music","assets","frame","lufs","right","c0207","check"
   ],"sections":[
@@ -286,7 +286,7 @@
   ]},
   {"file":
    "sound-pass-rimal-film.md",
-   "hash":"25caf77776",
+   "hash":"7a738d959d",
    "tags":[
    "voice","frame","right","frames","assets","music","lufs","c0142"
   ],"sections":[
@@ -390,31 +390,31 @@
   ]},
   {"file":
    "gulf-and-standard-arabic.md",
-   "hash":"ea61ceb1c7",
+   "hash":"85f3ed9c8c",
    "tags":[
-   "voice","arabic","read","gulf","line","judgment","names","words"
+   "arabic","voice","read","line","gulf","judgment","name","words"
   ],"sections":[
    [1,1,"Gulf and standard Arabic in a voice"],
-   [10,2,"The three registers"],
-   [23,2,"What a generated voice can do"],
-   [38,2,"Choosing the register for a piece"],
-   [50,2,"Writing for the ear"],
-   [78,2,"Failure modes"],
-   [87,2,"Mini-example"]
+   [10,2,"The registers"],
+   [19,2,"What a generated voice can do"],
+   [34,2,"Choosing the register for a piece"],
+   [46,2,"Writing for the ear"],
+   [74,2,"Failure modes"],
+   [83,2,"Mini-example"]
   ]},
   {"file":
    "gulf-voice-shortlist.md",
-   "hash":"1b546141b5",
+   "hash":"e993f9bba0",
    "tags":[
-   "voice","notice","list","emirati","gulf","test","verified","line"
+   "voice","notice","list","emirati","gulf","test","arabic","verified"
   ],"sections":[
    [1,1,"Gulf voice shortlist (dated)"],
    [10,2,"How the list was made"],
-   [23,2,"Candidates by job (read 2026-12-10)"],
-   [70,2,"Rules for using the list"],
-   [91,2,"Re-reading the list (monthly, or before each casting)"],
-   [100,2,"Choosing"],
-   [115,2,"Worked example"]
+   [21,2,"Candidates by job (read 2026-12-10)"],
+   [68,2,"Rules for using the list"],
+   [89,2,"Re-reading the list (monthly, or before each casting)"],
+   [98,2,"Choosing"],
+   [113,2,"Worked example"]
   ]},
   {"file":
    "immersive-iamf-and-adm.md",
@@ -529,7 +529,7 @@
   ]},
   {"file":
    "speech-models-and-settings.md",
-   "hash":"34db56e6d4",
+   "hash":"6768ae9e41",
    "tags":[
    "eleven","models","line","pages","read","text","voice","numbers"
   ],"sections":[
@@ -539,8 +539,7 @@
    [64,2,"Settings"],
    [85,2,"Direction inside the text"],
    [103,2,"Open-weight candidate (not ElevenLabs)"],
-   [114,2,"Gemini speech"],
-   [119,2,"Mini-example"]
+   [114,2,"Mini-example"]
   ]},
   {"file":
    "trailer-and-theatrical-sound.md",
@@ -580,7 +579,7 @@
  {"dir":"library/hearing-accessibility","files":[
   {"file":
    "accessibility-of-generated-media.md",
-   "hash":"612f46a498",
+   "hash":"154214a018",
    "tags":[
    "text","generated","picture","fits","captions","clips","flash",
    "screen"
@@ -647,15 +646,15 @@
   ]},
   {"file":
    "playbook-described-video.md",
-   "hash":"57cb63c650",
+   "hash":"4f1a70c152",
    "tags":[
    "description","done","file","film","captions","version","cues","plain"
   ],"sections":[
    [1,1,"Playbook: an accessible version of a film, brief to han…"],
    [13,2,"Steps"],
-   [38,2,"Quality gate"],
-   [48,2,"Worked example 1: clinic explainer (invented)"],
-   [58,2,"Worked example 2: product film with no dialogue (invent…"]
+   [39,2,"Quality gate"],
+   [49,2,"Worked example 1: clinic explainer (invented)"],
+   [59,2,"Worked example 2: product film with no dialogue (invent…"]
   ]}
  ]},
  {"dir":"library/sound-craft","files":[
@@ -945,7 +944,7 @@
   ]},
   {"file":
    "uae-rights-tariffs.md",
-   "hash":"43cb705690",
+   "hash":"8e91f08935",
    "tags":[
    "music","venue","line","s6910","tariff","fitness","range","licence"
   ],"sections":[
@@ -978,13 +977,13 @@
   ]},
   {"file":
    "broadcaster-spec-intake.md",
-   "hash":"a78c04ceae",
+   "hash":"a785fb8971",
    "tags":[
    "venue","master","rate","refresh","station","sheet","loudness","dbtp"
   ],"sections":[
    [1,1,"Broadcaster and radio spec intake"],
    [16,2,"Who asks whom"],
-   [23,2,"The sheet (send these questions)"],
+   [23,2,"The sheet: what the written spec must cover"],
    [51,2,"What is known (sources read 2026-12-10)"],
    [85,2,"Masters"],
    [94,2,"Worked example"],
@@ -995,16 +994,16 @@
   ]},
   {"file":
    "cast-a-brand-voice.md",
-   "hash":"1a29c51f72",
+   "hash":"654c116b94",
    "tags":[
    "voice","line","done","library","person","rights","consent","recorded"
   ],"sections":[
    [1,1,"Cast a brand voice"],
-   [18,2,"Steps"],
-   [52,2,"The client message"],
-   [77,2,"Choosing"],
-   [96,2,"Decision points"],
-   [110,2,"Failure modes"]
+   [16,2,"Steps"],
+   [50,2,"The client message"],
+   [75,2,"Choosing"],
+   [94,2,"Decision points"],
+   [108,2,"Failure modes"]
   ]},
   {"file":
    "cinema-trailer-sound.md",
@@ -1021,7 +1020,7 @@
   ]},
   {"file":
    "client-feedback-repair.md",
-   "hash":"95127baa79",
+   "hash":"46aaff88a5",
    "tags":[
    "voice","note","date","music","client","reply","versions","class"
   ],"sections":[
@@ -1052,7 +1051,7 @@
   ]},
   {"file":
    "dub-an-arabic-film.md",
-   "hash":"526d7520c1",
+   "hash":"ba3ce76c75",
    "tags":[
    "line","voice","source","arabic","film","timing","read","speaker"
   ],"sections":[
@@ -1081,10 +1080,10 @@
   ]},
   {"file":
    "final-listen.md",
-   "hash":"c41d2db317",
+   "hash":"81167378d8",
    "tags":[
    "checks","read-back","read","transcripts","numbers","exported",
-   "against","measured"
+   "against","gate"
   ],"sections":[
    [1,1,"Final read-back"],
    [12,2,"Steps"],
@@ -1186,7 +1185,7 @@
   ]},
   {"file":
    "music-for-the-piece.md",
-   "hash":"515255a082",
+   "hash":"b34c30350c",
    "tags":[
    "track","music","voice","client","done","length","right","tempo"
   ],"sections":[
@@ -1199,18 +1198,18 @@
   ]},
   {"file":
    "native-listener-test.md",
-   "hash":"06e2447ed1",
+   "hash":"e0d76a593f",
    "tags":[
-   "word","transcript","lines","reader","voice","scribe","accent","name"
+   "word","arabic","transcript","lines","voice","scribe","accent","name"
   ],"sections":[
    [1,1,"Automated listening check"],
    [21,2,"Who judges"],
-   [42,2,"Test lines (every time)"],
-   [51,2,"The sheet (floor: every row passes or says \"not verifie…"],
-   [67,2,"Decide"],
-   [83,2,"Cost and time"],
-   [89,2,"Choosing"],
-   [102,2,"Failure modes"]
+   [39,2,"Test lines (every time)"],
+   [48,2,"The sheet (floor: every row passes or says \"not verifie…"],
+   [63,2,"Decide"],
+   [79,2,"Cost and time"],
+   [85,2,"Choosing"],
+   [98,2,"Failure modes"]
   ]},
   {"file":
    "prompts-before-quote.md",
@@ -1227,7 +1226,7 @@
   ]},
   {"file":
    "radio-and-audio-spot.md",
-   "hash":"d1554c4677",
+   "hash":"d7742e71d1",
    "tags":[
    "voice","spot","read","loud","station","words","master","radio"
   ],"sections":[
@@ -1240,7 +1239,7 @@
   ]},
   {"file":
    "repair-dialogue.md",
-   "hash":"4a37a89dbd",
+   "hash":"4f981b7374",
    "tags":[
    "noise","repair","word","transcript","de-clip","file","check",
    "clipping"
@@ -1269,9 +1268,9 @@
   ]},
   {"file":
    "spoken-arabic.md",
-   "hash":"c7982da113",
+   "hash":"5719d6b611",
    "tags":[
-   "arabic","line","voice","gulf","read","film","register","names"
+   "arabic","line","voice","gulf","read","film","register","formal"
   ],"sections":[
    [1,1,"Spoken Arabic"],
    [12,2,"Steps"],
@@ -1321,9 +1320,9 @@
  {"dir":"templates","files":[
   {"file":
    "sound-pass.md",
-   "hash":"eb29d2f3de",
+   "hash":"deb91ba0a8",
    "tags":[
-   "voice","frame","music","stems","assets","checked","effects","line"
+   "voice","arabic","frame","music","stems","assets","checked","client"
   ],"sections":[
    [1,1,"Template: sound-pass"]
   ]}
