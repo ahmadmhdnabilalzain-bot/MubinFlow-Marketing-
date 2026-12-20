@@ -6,12 +6,14 @@
 // job's usage.jsonl with the model and the cost the command reports.
 //   node tools/claude-seat.mjs --model claude-opus-5-5 --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
-import { spawnClaude } from "./lib/claude-spawn.mjs";
+import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
+export { LEAN };
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
-import { seatCapUsd, seatCostProblem } from "./lib/seat-cost.mjs";
+import { callCapUsd, seatCapUsd, seatCostProblem } from
+  "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
@@ -35,23 +37,17 @@ export function parse(argv) {
   return a;
 }
 
-/** A lean call carries none of the host's skills, commands or tool
- * servers: a seat's reply needs only its rules and the message. On a
- * host with many plugins the rest was about 395,000 tokens a call. */
-export const LEAN = ["--disable-slash-commands", "--strict-mcp-config",
-  "--mcp-config", '{"mcpServers":{}}'];
-
 /** The command's arguments for one call. */
-export function claudeArgs(alias, system, lean = false) {
+export function claudeArgs(alias, system) {
   const args = ["-p", "--model", alias, "--output-format", "json",
-    "--tools", "", "--no-session-persistence", ...(lean ? LEAN : [])];
+    "--tools", "", "--no-session-persistence"];
   if (system) args.push("--system-prompt", system);
   return args;
 }
 
-function claude(alias, system, task, lean = false) {
+function claude(alias, system, task) {
   return new Promise((resolve, reject) => {
-    const args = claudeArgs(alias, system, lean);
+    const args = claudeArgs(alias, system);
     const p = spawnClaude(args);
     let out = ""; let err = "";
     p.stdout.on("data", (d) => (out += d));
@@ -81,10 +77,12 @@ export async function main(argv) {
     provider: "anthropic", model: a.model,
     estimateUsd: ESTIMATE_USD[alias] }, async (k) => {
     const full = withKnowledge(system, k);
-    // a seat's reply has a cap, held before the call is made (4td)
-    const over = a.work && seatCostProblem(alias, full, task);
+    // every call has a cap, held before it is made (4td): a seat's
+    // reply the small one, any other seat call the larger
+    const over = seatCostProblem(alias, full, task,
+      a.work ? seatCapUsd() : callCapUsd());
     if (over) throw new Error(`seat spend refused: ${over}`);
-    const j = JSON.parse(await claude(alias, full, task, !!a.work));
+    const j = JSON.parse(await claude(alias, full, task));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     if (!served.some((m) => m.startsWith(a.model.replace(/\[.*$/, "")))) {

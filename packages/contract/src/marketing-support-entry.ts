@@ -44,16 +44,25 @@ export type MarketingSupportEntry = z.infer<typeof MarketingSupportEntry>;
 /** One round of a seat on an entry (LEDGER 4rm, 4qp). Key: entry and
  * round. Written once. `answered`: the reply is queued for the client.
  * `escalated`: the seat could not settle it and the next one has it.
- * `held`: the last seat could not settle it; a holding line is queued. */
+ * `held`: the last seat could not settle it; a holding line is queued.
+ * `deferred`: the reply was refused over its spend cap (try later). */
 export const MarketingSupportReply = z.strictObject({
-  id: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}\/r[1-9]$/),
+  id: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}\/[rc][1-9]$/),
   entry: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}$/),
   client: MarketingClientId,
   round: z.number().int().min(1).max(9),
   seat: Seat,
-  outcome: z.enum(["answered", "escalated", "held"]),
+  outcome: z.enum(["answered", "escalated", "held", "deferred"]),
+  /** `deferred`: the reply was refused over its spend cap; not tried
+   * again before this instant. Its id ends in `/c<n>`, not `/r<n>`. */
+  until: Timestamp.optional(),
   /** The queued message, when one was queued. */
   message: text(1, 120).optional(),
   at: Timestamp,
+}).superRefine((r, ctx) => {
+  if ((r.outcome === "deferred") !== (r.until !== undefined)) {
+    ctx.addIssue({ code: "custom", path: ["until"],
+      message: "a deferred reply, and only that, names when it is retried" });
+  }
 });
 export type MarketingSupportReply = z.infer<typeof MarketingSupportReply>;

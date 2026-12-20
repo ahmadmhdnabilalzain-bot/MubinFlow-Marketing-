@@ -6,10 +6,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { main, claudeArgs, LEAN } from './claude-seat.mjs';
+import { fileURLToPath } from 'node:url';
+import { main } from './claude-seat.mjs';
+import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
 import {
   DEFAULT_SEAT_CAP_USD, estimateSeatUsd, seatCapUsd, seatCostProblem,
 } from './lib/seat-cost.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..');
 
 test('4td: the default cap is USD 0.25 and can be set', () => {
   assert.equal(DEFAULT_SEAT_CAP_USD, 0.25);
@@ -26,15 +31,54 @@ test('4td: the estimate grows with the packed input', () => {
   assert.ok(big > 0.25, `big ${big}`);
   assert.equal(seatCostProblem('sonnet', 'a'.repeat(20_000), 'hi'), null);
   assert.match(seatCostProblem('sonnet', 'a'.repeat(200_000), 'hi'),
-    /cap for a seat's reply is USD 0.25/);
+    /the cap is USD 0.25/);
 });
 
-test('4td: a lean call drops skills, commands and tool servers', () => {
-  const lean = claudeArgs('sonnet', 's', true);
-  for (const f of LEAN) assert.ok(lean.includes(f), f);
-  assert.ok(!claudeArgs('sonnet', 's', false)
-    .includes('--disable-slash-commands'));
+test('4td: every claude command is lean, unless it asks for the repo',
+  () => {
+    const seen = [];
+    const fake = (cmd, args) => { seen.push(args); return { on() {} }; };
+    spawnClaude(['-p', '--model', 'sonnet'], {}, fake);
+    spawnClaude(['-p', '--strict-mcp-config'], {}, fake);
+    spawnClaude(['-p'], { repo: true }, fake);
+    for (const f of LEAN) assert.ok(seen[0].includes(f), f);
+    assert.equal(seen[1].filter((x) => x === '--strict-mcp-config').length,
+      1);
+    assert.ok(seen[1].includes('--mcp-config'));
+    assert.ok(!seen[2].includes('--disable-slash-commands'));
+  });
+
+test('planted: no source starts claude except through spawnClaude', () => {
+  const bad = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (['node_modules', '.next', 'dist', 'lab', '.git']
+        .includes(e.name)) continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(mjs|ts|tsx)$/.test(e.name)
+        && !e.name.endsWith('.test.mjs')
+        && /\b(spawn|spawnSync|exec|execFile|execSync)\(\s*["'`]claude["'`]/
+          .test(fs.readFileSync(p, 'utf8'))
+        && !p.endsWith('claude-spawn.mjs')) bad.push(path.relative(ROOT, p));
+    }
+  };
+  for (const d of ['tools', 'packages', 'apps']) walk(path.join(ROOT, d));
+  assert.deepEqual(bad, []);
 });
+
+test('4td: a judge call over the call cap is refused before the model',
+  async () => {
+    const { dir, log } = world();
+    const { claudeAsk } = await import('./lib/claude-ask.mjs');
+    const { withUsage } = await import('./lib/usage.mjs');
+    await assert.rejects(() => withUsage({ job: 'INT-seat-cost',
+      step: 'judge-x', role: 'managing-director' }, () => claudeAsk({
+      model: 'claude-sonnet-5-5', task: 'x'.repeat(1_000_000) })),
+    /seat spend refused/);
+    assert.equal(fs.existsSync(log), false, 'the model was called');
+    assert.ok(dir);
+  });
 
 function world() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-cost-'));
