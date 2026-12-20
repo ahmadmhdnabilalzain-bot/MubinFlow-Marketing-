@@ -45,9 +45,14 @@ describe("Arabic mirrors the client screens", () => {
       for (const m of s.matchAll(/<(Arrow|Chevron)(Left|Right)\b[^>]*>/gs)) {
         const tag = m[0] + s.slice(m.index! + m[0].length, m.index!
           + m[0].length + 80);
-        expect(tag, `${f} ${m[0].slice(0, 30)}`).toMatch(/rtl:/);
+        expect(tag, `${f} ${m[0].slice(0, 30)}`).toMatch(/rtl:|app-dir/);
       }
     }
+  });
+  it("the app-dir class mirrors in a right-to-left page", () => {
+    const css = readFileSync(path.join(SRC, "styles/app-tokens.css"),
+      "utf8");
+    expect(css).toMatch(/html\[dir="rtl"\] \.app-dir\s*\{[^}]*scaleX\(-1\)/);
   });
   it("no class names a side", () => {
     const bad = /\b(ml|mr|pl|pr)-\d|\btext-(left|right)\b|\b(left|right)-\d/;

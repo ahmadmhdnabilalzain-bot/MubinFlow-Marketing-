@@ -7,6 +7,8 @@
 import { prerender } from "react-dom/static";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+afterEach(() => { vi.unstubAllEnvs(); }); // a failed test must not leak
+
 const hoisted = vi.hoisted(() => ({
   lang: { value: "en" as "en" | "ar" },
 }));
@@ -67,6 +69,17 @@ const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
 grossFils: 96_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 
+vi.mock("../src/server/api-call", async () => {
+  const { home, orders } = await import("@payroll/marketing-client-api");
+  return { readApi: async (run: unknown) => run === home
+    ? { ok: true as const, value: { firstName: "Noor", waiting: 1,
+      openQuestions: 1, setup: { done: 2, of: 6 }, targets: [] } }
+    : run === orders ? { ok: true as const, value: { orders: [{
+      id: "o-1", tier: "standard", period: { start: "2026-12-20",
+        end: "2027-02-02" }, state: "paid", stage: "in-progress",
+      job: "C-0042-J001" }] } }
+      : { ok: false as const, code: "refused", message: "x" } };
+});
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ok({ orders: [order],
     invoices: [{ number: "INV-2026-0001", issuedOn: "2026-12-01",
