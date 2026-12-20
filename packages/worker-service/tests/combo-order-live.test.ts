@@ -38,7 +38,7 @@ const journeys = async () => ({
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type World = any;
 
-const LIST = ["logo","business cards", "email signature", "stamp"];
+const LIST = ["logo", "business cards", "email signature", "stamp"];
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
   { field: "goal", value: "Win trust and look premium" },
