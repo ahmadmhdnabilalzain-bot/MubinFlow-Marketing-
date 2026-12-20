@@ -77,6 +77,7 @@ async function oneCall(a, { model, system, task, cap, step, base }) {
   const r = await withUsage({ job: a.job, step: step ?? a.step,
     role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
     provider: "anthropic", model, query: task,
+    stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
       task, 0, warmth(k)) }, async (k) => {

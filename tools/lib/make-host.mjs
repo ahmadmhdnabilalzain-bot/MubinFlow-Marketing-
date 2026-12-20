@@ -140,7 +140,8 @@ function metered(inner, spec, deps, lc) {
   async () => {
     const model = lc.modelFor(r.model);
     const got = await gatedCommand({ provider: 'anthropic', model,
-      estimateUsd: estimateUsdOf(limits) }, async (k) => {
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
+    async (k) => {
       const end = await inner.run({ ...r, model,
         system: withKnowledge(r.system, k) });
       return { costUsd: end.costMicros / 1e6, units: {},
