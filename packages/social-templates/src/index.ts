@@ -31,3 +31,9 @@ export { overlaySlide as marketingOverlaySlide, overlaySet as
   marketingOverlaySet, overlaySvg as marketingOverlaySvg, OVERLAY_LAYERS as
   MARKETING_OVERLAY_LAYERS, OVERLAY_ANCHORS as MARKETING_OVERLAY_ANCHORS }
   from "./overlay-set";
+export { renderTrend as marketingRenderTrend,
+  trendPageOf as marketingTrendPageOf, checkTrend as marketingCheckTrend,
+  realNameIn as marketingRealNameIn, FEED_CROP as MARKETING_FEED_CROP,
+  TREND_LIMITS as MARKETING_TREND_LIMITS }
+  from "./trend";
+export type { TrendInput as MarketingTrendInput } from "./trend";
