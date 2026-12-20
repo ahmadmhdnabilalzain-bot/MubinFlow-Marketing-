@@ -66,3 +66,8 @@
   .pk-a .pill{inline-size:100%}.rec{display:flex;align-items:center;gap:8px;color:var(--gold)}
 .bar2{padding:16px 20px}
 }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+:focus-visible{outline:1px solid rgba(247,201,72,.7);outline-offset:2px}

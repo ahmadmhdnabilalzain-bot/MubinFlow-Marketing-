@@ -5,6 +5,7 @@ window.MF = (function () {
   var manual = q.get('clock') === 'manual';
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     || q.get('motion') === 'reduced';
+  if (reduced) document.documentElement.dataset.motion = 'reduced';
   var subs = [], t = 0, last = null;
   function step(dt) {
     t += dt;

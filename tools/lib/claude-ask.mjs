@@ -14,7 +14,8 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
-import { callCapUsd, seatCostProblem } from "./seat-cost.mjs";
+import { callCapUsd, estimateSeatUsd, seatCostProblem } from
+  "./seat-cost.mjs";
 
 /** What one call is held at against the cap, by model (the first runs:
  * Opus 0.065, Sonnet 0.03 a call, doubled; pictures add to it). */
@@ -77,7 +78,8 @@ export async function claudeAsk({ model, system = "", task, files = [] }) {
   const alias = aliasOf(model);
   const content = contentOf(task, files);
   return gatedCommand({ provider: "anthropic", model,
-    estimateUsd: ESTIMATE_USD[alias] }, async (k) => {
+    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
+      task, files.length) }, async (k) => {
     const full = withKnowledge(system, k);
     // the cap of a call, held before it is made (LEDGER 4td)
     const over = seatCostProblem(alias, full, task, callCapUsd(),

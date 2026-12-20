@@ -10,8 +10,8 @@
   --gold-a:rgba(247,201,72,.14);--gold-b:rgba(247,201,72,.42);
   --bad:#e8a79b;
   --r1:12px;--r2:20px;--r3:32px;--rp:999px;
-  --f-en:"Inter Display","Inter",system-ui,sans-serif;
-  --f-txt:"Inter","Inter Display",system-ui,sans-serif;
+  --f-en:"Inter",system-ui,sans-serif;
+  --f-txt:"Inter",system-ui,sans-serif;
   --f-ar:"IBM Plex Sans Arabic",system-ui,sans-serif;
   --f:var(--f-txt);--f-d:var(--f-en);
   --gut:16px;--e:right;

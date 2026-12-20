@@ -1,0 +1,12 @@
+[live] chat handed over: {"started":true,"order":"demo-bakery-b890a8-2026-12-20-45d","site":"https://example.com/"}
+[live] signed payment verified; start unit: {"state":"done","result":{"started":"demo-bakery-b890a8-2026-12-20-45d"}}
+[live] steps done: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > handover
+[live] changes in the set: 16
+[live] approval by the seat: {"seat":"performance-lead","verdict":"approved","notes":["Grounded in the audit; the high items (single h1, http to https) are covered. Merge the duplicate h1 and canonical lines so each is fixed once.","Structured data and contact details must use only facts the client gave: legal name, address, phone, sameAs. Nothing invented, no compliance claims.","Arabic pages: UAE Arabic by the Arabic editor, client approval, self-canonical, lang=ar dir=rtl, bidirectional hreflang, Arabic metadata and Arabic URLs in the sitemap.","New robots.txt must not block OAI-SearchBot, PerplexityBot, Claude-SearchBot, Googlebot or Bingbot; the sitemap must hold only live canonical 200 pages.","The audit did not flag llms.txt, so add a curated, dated one while fixing robots and sitemap. Keep titles to 60 characters and descriptions to 155."],"at":"2026-12-07"}
+[live] returns 0; stuck: no; log: (clean)
+[live] model calls: 2; spent USD 0.0270 (cap 1.00)
+[live]   call: {"role":"performance-lead","model":"claude-sonnet-5-5","outcome":"pending","costUsd":"unknown"}
+[live]   call: {"role":"performance-lead","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.026964}
+ ✓ tests/journeys/seo-geo-live.test.ts > search order, live > runs from sign-up to the pack with the real doors 17851ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)

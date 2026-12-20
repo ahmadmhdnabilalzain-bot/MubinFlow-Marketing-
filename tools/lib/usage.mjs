@@ -21,13 +21,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
+import { assertPremake } from "./pre-make.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
 import {
-  capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
-  usd,
+  capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
+  readAnswer, readRequest, usd,
 } from "./usage-meter.mjs";
 
 export const USAGE_FILE = "usage.jsonl";
@@ -208,9 +209,31 @@ function capOf(c, dir) {
   return typeof n === "number" && n > 0 ? n : null;
 }
 
+/** A run's own budget: a caller that sets one (`budgetUsd` in
+ * `withUsage`, or MF_RUN_BUDGET_USD) asks the gateway to keep a live run
+ * inside it, for every provider, Claude too. It is the caller's choice
+ * for one run, not the owner's money cap (LEDGER 4nd, 4qb: none is set
+ * on Claude by default). The call is refused before it starts when what
+ * the job has spent, with this call's estimate, would cross it. */
+function budgetOf(c) {
+  const n = Number(c.budgetUsd ?? process.env.MF_RUN_BUDGET_USD);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function budgetReason(c, dir, next) {
+  const budget = budgetOf(c);
+  if (budget === null) return null;
+  const spent = spentUsd(readUsage(dir));
+  return spent + next > budget + 1e-9
+    ? `job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
+      + `USD ${spent.toFixed(4)} is spent and the run's budget is USD `
+      + `${budget.toFixed(4)}` : null;
+}
+
 /** The reason a paid call to `provider` of up to `next` USD is refused
  * by the cap, or null. Sends nothing, writes nothing. */
 function capReason(c, dir, provider, next) {
+  const run = budgetReason(c, dir, next);
+  if (run) return run;
   if (isUncapped(provider)) return null; // LEDGER 4nd: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
@@ -337,6 +360,13 @@ export function proxyProblem(provider, env = process.env,
     + "the tool again";
 }
 
+/** The prompt text of a picture or film request body. */
+function promptOf(j) {
+  if (typeof j?.prompt === "string") return j.prompt;
+  const parts = (j?.contents ?? []).flatMap((x) => x.parts ?? []);
+  return parts.map((p) => p.text ?? "").join("\n");
+}
+
 /** Providers whose calls are an agent's thinking: they pass the door. */
 const DOOR_PROVIDERS = new Set(["anthropic", "google"]);
 
@@ -366,6 +396,14 @@ export async function gatedFetch(url, init = {}) {
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
+  // the pre-make gate (4tp, 4tr): before any call, so nothing is spent
+  const kind = kindOf({ provider: r.provider,
+    model: meterModelOf(r) });
+  if (kind === "pictures" || kind === "video") {
+    assertPremake({ kind, madeBy: "gateway", inputs: [],
+      prompt: promptOf(r.json), checklist: c.checklist },
+    { config: c.premake });
+  }
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
@@ -417,7 +455,8 @@ export async function gatedHttp(r) {
 
 /** A paid call that is not an HTTP request of ours (the Claude command
  * line, which holds the credential itself): the same gateway as
- * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
+ * `gatedFetch`. `spec` is { provider, model, estimateUsd }, the
+ * estimate a number or a function of what the door packed; `run` makes
  * the call and returns { costUsd, units?, requestId? }. The cap is
  * checked on the estimate before `run`; a pending line is written
  * first (write-ahead, like `gatedFetch`), so a run that is stopped
@@ -425,10 +464,14 @@ export async function gatedHttp(r) {
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
   const c = usageContext();
+  if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
   const k = doorOf(c, dir);
+  // the estimate may depend on what the door packed into the call
+  const est = typeof spec.estimateUsd === "function"
+    ? spec.estimateUsd(k) : spec.estimateUsd;
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
-    micros: Math.round(spec.estimateUsd * 1e6) };
+    micros: Math.round(est * 1e6) };
   const r = { provider: spec.provider };
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);

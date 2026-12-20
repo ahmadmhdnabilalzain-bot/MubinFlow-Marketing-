@@ -1,5 +1,5 @@
 /* The deck: one large glass panel floating in space, and its dock. */
-.deck{width:min(1160px,100%);min-height:calc(100dvh - 48px);display:grid;
+.deck{width:min(1160px,100%);min-height:calc(100dvh - 150px);display:grid;
   grid-template-rows:auto 1fr;padding:20px var(--gut) 28px;
   transform-origin:50% 40%}
 .bar{display:flex;align-items:center;justify-content:space-between;

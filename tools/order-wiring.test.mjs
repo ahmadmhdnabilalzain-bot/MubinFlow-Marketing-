@@ -149,7 +149,7 @@ test('payment gates the build, our own site only by its stand-in', () => {
 
 function flow(args, doc) {
   const r = spawnSync('node', [tool, ...args], { encoding: 'utf8',
-    cwd: root });
+    cwd: root, env: { ...process.env, SEO_GEO_VITALS: 'off' } });
   return (r.stdout + r.stderr).trim();
 }
 

@@ -1,0 +1,38 @@
+W-F4 run, 2026-12-20T07:22:40Z
+== no-mark-paid (apps/web)
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+== tools: social-order-pay, logo-pay
+# tests 10
+# pass 10
+# fail 0
+== host-prod
+ Test Files  32 passed | 1 skipped (33)
+      Tests  127 passed | 1 skipped (128)
+== journeys
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  5 failed | 1 passed (6)
+      Tests  9 failed | 15 passed (24)
+== scenario: node --import tsx tools/w-e3-scenario.mjs (tail)
+rounds-no-approval: 29 reminder(s), 1 closing note(s), 1 issue note(s)
+worker stage notes handed on: 3
+messages in outbox: 94
+unpaid-silent: flow record closed = false
+paid-silent: flow record closed = true
+rounds-no-approval: flow record closed = true
+
+=== WHAT THE CLIENT APP READS (history of each job) ===
+unpaid-silent: stage = open (client app shows the new-order line when closed)
+paid-silent: stage = closed (client app shows the new-order line when closed)
+rounds-no-approval: stage = closed (client app shows the new-order line when closed)
+
+=== STEPS AFTER THE CLOSE ===
+order record unchanged by a later order-job pass: true
+
+=== ACTORS FILED ===
+4 x adjustment by system:scenario
+2 x closed by system:scheduler
+182 x follow-up by system:scheduler
+3 x opened by system:scenario
+no person actor was filed
+closed jobs: paid-silent=true, unpaid-silent=false

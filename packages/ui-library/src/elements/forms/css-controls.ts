@@ -23,6 +23,9 @@ inline-size .18s var(--mf-ease);}
 inset-inline-start:calc(100% - 1.625rem - 4px);background:var(--mf-paper);}
 .mfe-switch[aria-checked="true"]:is(:active,[data-force="pressed"])::after{
 inset-inline-start:calc(100% - 2.0625rem - 4px);}
+.mfe-switch:hover:not(:disabled)::before{background:var(--mfe-hover);}
+.mfe-switch[aria-checked="true"]:hover:not(:disabled)::before{
+background:color-mix(in oklch,var(--mf-accent) 82%,var(--mf-fg));}
 .mfe-switch:disabled{opacity:.45;cursor:not-allowed;}
 .mfe-switch:focus-visible{outline:3px solid var(--mf-focus);
 outline-offset:2px;border-radius:99px;}
@@ -34,6 +37,8 @@ border-radius:7px;background:var(--mf-card-bg);cursor:pointer;
 box-shadow:0 0 0 1.5px var(--mf-fg-2),var(--mf-shadow-1),var(--mf-hl);
 transition:background var(--mf-fast) var(--mf-ease),
 transform .12s var(--mf-ease);}
+.mfe-check input:hover:not(:checked):not(:indeterminate){
+box-shadow:0 0 0 2px var(--mfe-hover),var(--mf-shadow-1);}
 .mfe-check input:active{transform:scale(.88);}
 .mfe-check input:checked,.mfe-check input:indeterminate{
 background:var(--mf-accent);box-shadow:0 0 0 1.5px var(--mf-accent),
@@ -59,7 +64,9 @@ min-block-size:var(--mf-target);min-inline-size:var(--mf-target);
 padding-inline:18px;border-radius:var(--mf-r2);cursor:pointer;
 font-weight:620;font-size:.9375rem;color:var(--mf-fg-2);
 transition:color var(--mf-fast) var(--mf-ease);}
-.mfe-seg label:hover{color:var(--mf-fg);}
+.mfe-seg label:hover{color:var(--mf-fg);background:color-mix(in oklch,
+var(--mf-fg) 7%,transparent);}
+.mfe-seg label:has(input:checked):hover{background:transparent;}
 .mfe-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;}
 .mfe-seg label:has(input:checked){color:var(--mf-fg);}
 .mfe-seg label:has(input:focus-visible){outline:3px solid var(--mf-focus);

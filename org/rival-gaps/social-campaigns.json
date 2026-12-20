@@ -1,5 +1,10 @@
 {
- "note": "Rival gaps of social-campaigns (LEDGER 4sl, 4sn, 4so, 4sq).",
+ "note": [
+  "Rival gaps of social-campaigns (LEDGER 4sl, 4sn, 4so,",
+  "4sq), studied from org/social-rivals.json (public pages, 4nm) by",
+  "W-J2. Judging is held (4sm): no aspect row is closed. A row is",
+  "'building' when the code exists and is proven on fakes only."
+ ],
  "service": "social-campaigns",
  "rows": [
   {
@@ -8,13 +13,26 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "paid: ad creative (static and video); platforms:",
+     "Instagram, TikTok, Facebook, LinkedIn, YouTube,",
+     "Pinterest"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.feedbird.speed",
@@ -22,13 +40,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: full batch in about a week",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.feedbird.experience",
@@ -36,13 +61,23 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "approval: dashboard review, two revision rounds, then",
+     "publish"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.feedbird.arabic",
@@ -50,13 +85,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.feedbird.after-sale",
@@ -64,13 +107,21 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: monthly review call; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.feedbird.delivery",
@@ -78,13 +129,24 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "posts per month: 10 at entry; add-ons by service;",
+     "approval: dashboard review, two revision rounds, then",
+     "publish"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.feedbird.price",
@@ -92,12 +154,24 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Social posts from USD 99 a month for 10 posts; Short-",
+     "form video and email design from USD 149; Ad creative",
+     "and SEO blogs from USD 99; No contract; 14-day refund of",
+     "the first month"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -106,13 +180,25 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "paid: none stated; platforms: Facebook, Instagram, X,",
+     "LinkedIn, TikTok, YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.mixbloom.speed",
@@ -120,13 +206,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.mixbloom.experience",
@@ -134,13 +227,23 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "approval: white-label approval dashboard, unlimited",
+     "revisions"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.mixbloom.arabic",
@@ -148,13 +251,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.mixbloom.after-sale",
@@ -162,13 +273,21 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: white-label dashboard; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.mixbloom.delivery",
@@ -176,13 +295,23 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "posts per month: 8, 12 or 16 by plan; approval: white-",
+     "label approval dashboard, unlimited revisions"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.mixbloom.price",
@@ -190,12 +319,22 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Starter 8, mid 12, Scale 16 posts a month, per client;",
+     "Prices not in the page text read"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -204,13 +343,22 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: social advertising; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.lyfemarketing.speed",
@@ -218,13 +366,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.lyfemarketing.experience",
@@ -232,13 +387,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.lyfemarketing.arabic",
@@ -246,13 +408,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.lyfemarketing.after-sale",
@@ -260,13 +430,22 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field reporting,",
+     "community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.lyfemarketing.delivery",
@@ -274,13 +453,21 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field postsPerMonth,",
+     "approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.lyfemarketing.price",
@@ -288,12 +475,23 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Social media marketing USD 750 to 7,000 a month (their",
+     "guide); Social advertising USD 650 to 2,500 a month;",
+     "Short video management USD 1,350 to 1,500 a month"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -302,13 +500,26 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "paid: from USD 397 a month plus setup; platforms:",
+     "Instagram, Facebook, LinkedIn, X, Pinterest, TikTok,",
+     "YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.99dollarsocial.speed",
@@ -316,13 +527,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: first posts in 7 to 10 business days",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.99dollarsocial.experience",
@@ -330,13 +548,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: approve, edit or comment in one place",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.99dollarsocial.arabic",
@@ -344,13 +569,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.99dollarsocial.after-sale",
@@ -358,13 +591,22 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field reporting,",
+     "community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.99dollarsocial.delivery",
@@ -372,13 +614,24 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "posts per month: 10 to 30 by plan; approval: approve,",
+     "edit or comment in one place"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field postsPerMonth,",
+     "approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.99dollarsocial.price",
@@ -386,12 +639,24 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Plans from USD 99 a month for 10 posts; channels USD 10",
+     "each; Videos USD 99, 189, 269; stories USD 49, 89, 129;",
+     "Carousels USD 5 each; blogs from USD 49; emails from USD",
+     "149; Instagram growth add-on USD 129; 14-day money back"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -400,13 +665,25 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "paid: ad concepts, performance analytics; platforms: not",
+     "itemised"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.superside.speed",
@@ -414,13 +691,23 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "turnaround: live in days; fixed price per task shown",
+     "first"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.superside.experience",
@@ -428,13 +715,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: brief, create, review and measure in one app",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.superside.arabic",
@@ -442,13 +736,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.superside.after-sale",
@@ -456,13 +758,24 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "reporting: performance analytics in the app; community:",
+     "none stated"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.superside.delivery",
@@ -470,13 +783,23 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "posts per month: not stated; by task; approval: brief,",
+     "create, review and measure in one app"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.superside.price",
@@ -484,12 +807,23 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Pro from USD 499 a month, self-serve; Teams from USD",
+     "6,000 a month; Enterprise and fixed-scope projects on",
+     "quote"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -498,13 +832,25 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "paid: media planning and buying; platforms: social-",
+     "first, not itemised"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.vaynermedia.speed",
@@ -512,13 +858,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.vaynermedia.experience",
@@ -526,13 +879,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.vaynermedia.arabic",
@@ -540,13 +900,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.vaynermedia.after-sale",
@@ -554,13 +922,24 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "reporting: analytics beyond dashboards; community: none",
+     "stated"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.vaynermedia.delivery",
@@ -568,13 +947,20 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.vaynermedia.price",
@@ -582,12 +968,22 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Creative, media, strategy, integrated, consulting;",
+     "Commerce including live shopping; influencer and talent"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -596,13 +992,22 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: not stated; platforms: social-first",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.wearesocial.speed",
@@ -610,13 +1015,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.wearesocial.experience",
@@ -624,13 +1036,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.wearesocial.arabic",
@@ -638,13 +1057,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.wearesocial.after-sale",
@@ -652,13 +1079,21 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.wearesocial.delivery",
@@ -666,13 +1101,20 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.wearesocial.price",
@@ -680,12 +1122,19 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Socially-led creative and influencer marketing",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -694,13 +1143,25 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "paid: media with predictive plans and bidding;",
+     "platforms: not itemised"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.jellyfish.speed",
@@ -708,13 +1169,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: assets 55% faster (their figure)",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.jellyfish.experience",
@@ -722,13 +1190,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: preflight testing before launch",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.jellyfish.arabic",
@@ -736,13 +1211,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.jellyfish.after-sale",
@@ -750,13 +1233,24 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "reporting: data and platform tooling; community: none",
+     "stated"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.jellyfish.delivery",
@@ -764,13 +1258,23 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "posts per month: not stated; approval: preflight testing",
+     "before launch"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.jellyfish.price",
@@ -778,12 +1282,19 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "AI studios, preflight creative testing, media and data",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -792,13 +1303,22 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: media service line; platforms: social-first",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.monks.speed",
@@ -806,13 +1326,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.monks.experience",
@@ -820,13 +1347,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.monks.arabic",
@@ -834,13 +1368,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.monks.after-sale",
@@ -848,13 +1390,21 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: data service line; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.monks.delivery",
@@ -862,13 +1412,20 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.monks.price",
@@ -876,12 +1433,19 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Social end to end experiences; content studio; AI",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -890,13 +1454,22 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: not stated; platforms: TikTok and others",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.whalar.speed",
@@ -904,13 +1477,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.whalar.experience",
@@ -918,13 +1498,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.whalar.arabic",
@@ -932,13 +1519,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.whalar.after-sale",
@@ -946,13 +1541,24 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "reporting: measurement and analytics team; community:",
+     "community study"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.whalar.delivery",
@@ -960,13 +1566,20 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.whalar.price",
@@ -974,12 +1587,19 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Creator campaigns built on communities and culture",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -988,13 +1608,22 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: paid social; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.viralnation.speed",
@@ -1002,13 +1631,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.viralnation.experience",
@@ -1016,13 +1652,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.viralnation.arabic",
@@ -1030,13 +1673,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.viralnation.after-sale",
@@ -1044,13 +1695,24 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "reporting: measurement and attribution; community:",
+     "community management"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.viralnation.delivery",
@@ -1058,13 +1720,20 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.viralnation.price",
@@ -1072,12 +1741,23 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Nine service lines: influencer, creative, experiential,",
+     "community,; paid, measurement, AI discovery, consulting,",
+     "talent"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -1086,13 +1766,23 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: ad buying; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field paid,",
+     "platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.speed",
@@ -1100,13 +1790,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.experience",
@@ -1114,13 +1811,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.arabic",
@@ -1128,13 +1832,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.after-sale",
@@ -1142,13 +1854,25 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "reporting: custom reports and ROI; community: monitoring",
+     "and moderation"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field reporting,",
+     "community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.delivery",
@@ -1156,13 +1880,21 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field",
+     "postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.price",
@@ -1170,12 +1902,22 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Twelve service lines incl. crisis, promotions,",
+     "consulting"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -1184,13 +1926,22 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: not stated; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ogilvy.speed",
@@ -1198,13 +1949,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ogilvy.experience",
@@ -1212,13 +1970,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ogilvy.arabic",
@@ -1226,13 +1991,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ogilvy.after-sale",
@@ -1240,13 +2013,21 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ogilvy.delivery",
@@ -1254,13 +2035,20 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.ogilvy.price",
@@ -1268,12 +2056,22 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Global creative, PR and social; social commerce",
+     "experiences"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (ogilvy.com /",
+     "/ideas search): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   },
   {
@@ -1282,13 +2080,22 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "paid: not stated; platforms: not itemised",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field paid, platforms"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Posts and ad boosts go to the client's own accounts",
+    "only; a post needs approval; a boost needs the client's",
+    "signed-in budget and pauses at the approved total.",
+    "Proven on fakes: lab/w-j-campaigns/live-run.txt. No",
+    "blind side-by-side yet."
+   ],
+   "gap": "No blind comparison made: judging is held (4sm).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.edelman.speed",
@@ -1296,13 +2103,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "turnaround: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field turnaround"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The calendar is made the moment the accounts are linked",
+    "and paid; a post goes out at its slot. Silence approves",
+    "after 48 hours. Timings proven on fakes only."
+   ],
+   "gap": "Not measured against their figure on a real account.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.edelman.experience",
@@ -1310,13 +2124,20 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Client links accounts with one tap, approves in the app,",
+    "gets plain English and Arabic messages. The approval",
+    "screen belongs to the content unit (U7); not seen here."
+   ],
+   "gap": "Approval screen is another unit's; not walked here.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.edelman.arabic",
@@ -1324,13 +2145,21 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "no Arabic offer stated on the pages read",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field none stated"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Every client message is written in English and Arabic",
+    "(schedule-order-texts.ts, checked for plain words).",
+    "Arabic quality is not judged: the Arabic gate is held",
+    "(4sm)."
+   ],
+   "gap": "Arabic gate held (4sm); no rival states Arabic.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.edelman.after-sale",
@@ -1338,13 +2167,21 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "reporting: not stated; community: none stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field reporting, community"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A report of the chosen period with the change against",
+    "the period before the start; the client is warned at 80",
+    "per cent of a campaign and it stops at the total. No",
+    "call or chat in this unit."
+   ],
+   "gap": "Report has no ROI or attribution; no human call.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.edelman.delivery",
@@ -1352,13 +2189,20 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "posts per month: not stated; approval: not stated",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field postsPerMonth, approval"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "The post is scheduled on the client's own account and",
+    "the client is told when and where. A failed send is",
+    "retried, then the client is told."
+   ],
+   "gap": "Proven on fakes; real accounts wait for the owner.",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
   },
   {
    "id": "social-campaigns.edelman.price",
@@ -1366,12 +2210,1062 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Communications, trust research, case-led campaigns",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (edelman.com /",
+     "/expertise): field plans"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list is set yet (4ro); the service's own cost",
+    "is the connector's per-account fee. Cannot be compared",
+    "before it."
+   ],
+   "gap": "Price list not set (4ro): cannot compare.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.cap-multi-platform-scheduling",
+   "rival": "feedbird",
+   "capability": "cap-multi-platform-scheduling",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "posts to: Instagram, TikTok, Facebook, LinkedIn,",
+     "YouTube, Pinterest"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field platforms"
+    ]
+   },
+   "ours": [
+    "One path posts to Instagram, Facebook, TikTok, LinkedIn,",
+    "YouTube, Pinterest, X and Google Business, each to the",
+    "client's own account, by Zernio's own platform name.",
+    "Proven on a fake address; no real account has been",
+    "posted to (owner's call)."
+   ],
+   "gap": [
+    "Real platform acceptance is not proven; waits for the",
+    "owner."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.mixbloom.cap-multi-platform-scheduling",
+   "rival": "mixbloom",
+   "capability": "cap-multi-platform-scheduling",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "posts to: Facebook, Instagram, X, LinkedIn, TikTok,",
+     "YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field platforms"
+    ]
+   },
+   "ours": [
+    "One path posts to Instagram, Facebook, TikTok, LinkedIn,",
+    "YouTube, Pinterest, X and Google Business, each to the",
+    "client's own account, by Zernio's own platform name.",
+    "Proven on a fake address; no real account has been",
+    "posted to (owner's call)."
+   ],
+   "gap": [
+    "Real platform acceptance is not proven; waits for the",
+    "owner."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.cap-multi-platform-scheduling",
+   "rival": "99dollarsocial",
+   "capability": "cap-multi-platform-scheduling",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "posts to: Instagram, Facebook, LinkedIn, X, Pinterest,",
+     "TikTok, YouTube, Google Business"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field platforms"
+    ]
+   },
+   "ours": [
+    "One path posts to Instagram, Facebook, TikTok, LinkedIn,",
+    "YouTube, Pinterest, X and Google Business, each to the",
+    "client's own account, by Zernio's own platform name.",
+    "Proven on a fake address; no real account has been",
+    "posted to (owner's call)."
+   ],
+   "gap": [
+    "Real platform acceptance is not proven; waits for the",
+    "owner."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.feedbird.cap-approval-before-publish",
+   "rival": "feedbird",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "approval: dashboard review, two revision rounds, then",
+     "publish"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field approval"
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves a social piece",
+    "(never a regulated client's, never money). One reminder",
+    "at 24 hours. Proven by planted-fault tests and the live",
+    "run on fakes."
+   ],
+   "gap": "The approval screen itself is the content unit's (U7).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.mixbloom.cap-approval-before-publish",
+   "rival": "mixbloom",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": [
+     "approval: white-label approval dashboard, unlimited",
+     "revisions"
+    ],
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field approval"
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves a social piece",
+    "(never a regulated client's, never money). One reminder",
+    "at 24 hours. Proven by planted-fault tests and the live",
+    "run on fakes."
+   ],
+   "gap": "The approval screen itself is the content unit's (U7).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.cap-approval-before-publish",
+   "rival": "99dollarsocial",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "approval: approve, edit or comment in one place",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field approval"
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves a social piece",
+    "(never a regulated client's, never money). One reminder",
+    "at 24 hours. Proven by planted-fault tests and the live",
+    "run on fakes."
+   ],
+   "gap": "The approval screen itself is the content unit's (U7).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.superside.cap-approval-before-publish",
+   "rival": "superside",
+   "capability": "cap-approval-before-publish",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "approval: brief, create, review and measure in one app",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field approval"
+    ]
+   },
+   "ours": [
+    "No post goes out unapproved: the client signs in to",
+    "approve, or 48 hours of silence approves a social piece",
+    "(never a regulated client's, never money). One reminder",
+    "at 24 hours. Proven by planted-fault tests and the live",
+    "run on fakes."
+   ],
+   "gap": "The approval screen itself is the content unit's (U7).",
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.feedbird.cap-paid-campaigns",
+   "rival": "feedbird",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "paid: ad creative (static and video)",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.lyfemarketing.cap-paid-campaigns",
+   "rival": "lyfemarketing",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://lyfemarketing.com",
+    "what": "paid: social advertising",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(lyfemarketing.com / /pricing/): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.cap-paid-campaigns",
+   "rival": "99dollarsocial",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "paid: paid, from USD 397 a month plus setup",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.superside.cap-paid-campaigns",
+   "rival": "superside",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "paid: ad concepts, performance analytics",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-paid-campaigns",
+   "rival": "vaynermedia",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "paid: media planning and buying",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.jellyfish.cap-paid-campaigns",
+   "rival": "jellyfish",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "paid: media with predictive plans and bidding",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.monks.cap-paid-campaigns",
+   "rival": "monks",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://monks.com",
+    "what": "paid: media service line",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (monks.com /",
+     "/solutions/social): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-paid-campaigns",
+   "rival": "viralnation",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "paid: paid social",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-paid-campaigns",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-paid-campaigns",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "paid: ad buying",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field paid"
+    ]
+   },
+   "ours": [
+    "A boost runs in the client's own ad account on a budget",
+    "the client signed in to approve; silence never approves",
+    "it; it warns at 80 per cent and pauses at the approved",
+    "total. Proven on fakes (planted faults)."
+   ],
+   "gap": [
+    "Zernio's ads paths are not checked against the live",
+    "service; the ad creative is the content unit's."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.feedbird.cap-period-report",
+   "rival": "feedbird",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "reporting: monthly review call",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field reporting"
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period ends",
+    "(a plan is a period, 4nr): posts, reach, engagements,",
+    "and the change against the period before the start, in",
+    "English and Arabic. Live run: lab/w-j-campaigns/live-",
+    "run.txt"
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet. Tracked in the ROI row."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.mixbloom.cap-period-report",
+   "rival": "mixbloom",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "reporting: white-label dashboard",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field reporting"
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period ends",
+    "(a plan is a period, 4nr): posts, reach, engagements,",
+    "and the change against the period before the start, in",
+    "English and Arabic. Live run: lab/w-j-campaigns/live-",
+    "run.txt"
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet. Tracked in the ROI row."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.superside.cap-period-report",
+   "rival": "superside",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "reporting: performance analytics in the app",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field reporting"
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period ends",
+    "(a plan is a period, 4nr): posts, reach, engagements,",
+    "and the change against the period before the start, in",
+    "English and Arabic. Live run: lab/w-j-campaigns/live-",
+    "run.txt"
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet. Tracked in the ROI row."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-period-report",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "reporting: custom reports and ROI",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field reporting"
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period ends",
+    "(a plan is a period, 4nr): posts, reach, engagements,",
+    "and the change against the period before the start, in",
+    "English and Arabic. Live run: lab/w-j-campaigns/live-",
+    "run.txt"
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet. Tracked in the ROI row."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-period-report",
+   "rival": "viralnation",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "reporting: measurement and attribution",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field reporting"
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period ends",
+    "(a plan is a period, 4nr): posts, reach, engagements,",
+    "and the change against the period before the start, in",
+    "English and Arabic. Live run: lab/w-j-campaigns/live-",
+    "run.txt"
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet. Tracked in the ROI row."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.whalar.cap-period-report",
+   "rival": "whalar",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "reporting: measurement and analytics team",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field reporting"
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period ends",
+    "(a plan is a period, 4nr): posts, reach, engagements,",
+    "and the change against the period before the start, in",
+    "English and Arabic. Live run: lab/w-j-campaigns/live-",
+    "run.txt"
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet. Tracked in the ROI row."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-period-report",
+   "rival": "vaynermedia",
+   "capability": "cap-period-report",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "reporting: analytics beyond dashboards",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field reporting"
+    ]
+   },
+   "ours": [
+    "A report 48 hours after the client's chosen period ends",
+    "(a plan is a period, 4nr): posts, reach, engagements,",
+    "and the change against the period before the start, in",
+    "English and Arabic. Live run: lab/w-j-campaigns/live-",
+    "run.txt"
+   ],
+   "gap": [
+    "Their reports also state ROI or attribution; ours does",
+    "not yet. Tracked in the ROI row."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "building"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-roi-attribution",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-roi-attribution",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "custom reports and ROI",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field reporting"
+    ]
+   },
+   "ours": [
+    "Not built: the report shows reach and engagement, not",
+    "sales."
+   ],
+   "gap": "Needs the conversions package wired to this order.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-roi-attribution",
+   "rival": "viralnation",
+   "capability": "cap-roi-attribution",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "measurement and attribution",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field reporting"
+    ]
+   },
+   "ours": [
+    "Not built: the report shows reach and engagement, not",
+    "sales."
+   ],
+   "gap": "Needs the conversions package wired to this order.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.cap-roi-attribution",
+   "rival": "superside",
+   "capability": "cap-roi-attribution",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "performance analytics",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field reporting"
+    ]
+   },
+   "ours": [
+    "Not built: the report shows reach and engagement, not",
+    "sales."
+   ],
+   "gap": "Needs the conversions package wired to this order.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-community-management",
+   "rival": "viralnation",
+   "capability": "cap-community-management",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "community management",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field community"
+    ]
+   },
+   "ours": [
+    "Not built in this order: replies and comments are not",
+    "read."
+   ],
+   "gap": "Needs the comments and messages area and a reply seat.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-community-management",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-community-management",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "monitoring and moderation",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field community"
+    ]
+   },
+   "ours": [
+    "Not built in this order: replies and comments are not",
+    "read."
+   ],
+   "gap": "Needs the comments and messages area and a reply seat.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-social-listening",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "social listening",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field listening"
+    ]
+   },
+   "ours": [
+    "packages/listening exists but is not wired to this",
+    "order."
+   ],
+   "gap": "Wire it to the order and prove it on a case.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-social-listening",
+   "rival": "vaynermedia",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "analytics: sentiment and social signals",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field listening"
+    ]
+   },
+   "ours": [
+    "packages/listening exists but is not wired to this",
+    "order."
+   ],
+   "gap": "Wire it to the order and prove it on a case.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.whalar.cap-social-listening",
+   "rival": "whalar",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "culture and community listening",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field listening"
+    ]
+   },
+   "ours": [
+    "packages/listening exists but is not wired to this",
+    "order."
+   ],
+   "gap": "Wire it to the order and prove it on a case.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-social-listening",
+   "rival": "viralnation",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "SocialAI signals",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field listening"
+    ]
+   },
+   "ours": [
+    "packages/listening exists but is not wired to this",
+    "order."
+   ],
+   "gap": "Wire it to the order and prove it on a case.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.superside.cap-social-listening",
+   "rival": "superside",
+   "capability": "cap-social-listening",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": "competitor insights",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (superside.com /",
+     "/pricing): field listening"
+    ]
+   },
+   "ours": [
+    "packages/listening exists but is not wired to this",
+    "order."
+   ],
+   "gap": "Wire it to the order and prove it on a case.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.feedbird.cap-creators-influencers",
+   "rival": "feedbird",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": "UGC videos by vetted creators",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (feedbird.com /",
+     "/pricing/ /all-services/): field creators"
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-creators-influencers",
+   "rival": "vaynermedia",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "influencer and talent",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field creators"
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.wearesocial.cap-creators-influencers",
+   "rival": "wearesocial",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://wearesocial.com",
+    "what": "influencer marketing",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (wearesocial.com",
+     "/us/): field creators"
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.whalar.cap-creators-influencers",
+   "rival": "whalar",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://whalar.com",
+    "what": "creator partnerships and co-creation",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (whalar.com /",
+     "/what-we-do): field creators"
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.viralnation.cap-creators-influencers",
+   "rival": "viralnation",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://viralnation.com",
+    "what": "influencer marketing, talent",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (viralnation.com",
+     "/ /services): field creators"
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-creators-influencers",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-creators-influencers",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "influencer programmes",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field creators"
+    ]
+   },
+   "ours": "Not offered at launch.",
+   "gap": "Launches later (4rw).",
+   "unit": "W-J2 social-campaigns",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "ugc-shoots",
+    "why": [
+     "UGC, influencers and shoots launch only after talent is",
+     "registered (4so)."
+    ]
+   }
+  },
+  {
+   "id": "social-campaigns.ignitesocialmedia.cap-crisis-management",
+   "rival": "ignitesocialmedia",
+   "capability": "cap-crisis-management",
+   "theirBest": {
+    "url": "https://ignitesocialmedia.com",
+    "what": "crisis service line",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(ignitesocialmedia.com / /services/): field plans"
+    ]
+   },
+   "ours": "Not in this service.",
+   "gap": [
+    "Not an exception (4sn): to be built; unit to be named by",
+    "the lead."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.mixbloom.cap-white-label-dashboard",
+   "rival": "mixbloom",
+   "capability": "cap-white-label-dashboard",
+   "theirBest": {
+    "url": "https://mixbloom.com",
+    "what": "white-label approval dashboard, per client",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (mixbloom.com /",
+     "/pricing): field approval"
+    ]
+   },
+   "ours": [
+    "No white-label view: our clients are the businesses",
+    "themselves."
+   ],
+   "gap": [
+    "Not an exception (4sn): to be built; unit to be named by",
+    "the lead."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.cap-preflight-testing",
+   "rival": "jellyfish",
+   "capability": "cap-preflight-testing",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": "preflight testing before launch",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (jellyfish.com",
+     "/en-us/): field approval"
+    ]
+   },
+   "ours": [
+    "A rules gate before every send (approval, file",
+    "unchanged, own account, time ahead, no clash, AI label);",
+    "no predictive test."
+   ],
+   "gap": "No predictive creative test.",
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-social-commerce",
+   "rival": "vaynermedia",
+   "capability": "cap-social-commerce",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": "commerce including live shopping",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17 (vaynermedia.com",
+     "/): field plans"
+    ]
+   },
+   "ours": "Not built.",
+   "gap": [
+    "Not an exception (4sn): to be built; unit to be named by",
+    "the lead."
+   ],
+   "unit": "W-J2 social-campaigns",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.99dollarsocial.cap-growth-addon",
+   "rival": "99dollarsocial",
+   "capability": "cap-growth-addon",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": "Instagram growth add-on USD 129",
+    "evidence": [
+     "org/social-rivals.json, read 2026-12-17",
+     "(99dollarsocial.com / /pricing): field plans"
+    ]
+   },
+   "ours": "Not built; no follower-buying (never).",
+   "gap": "Needs a lawful growth method, decided with the owner.",
+   "unit": "W-J2 social-campaigns",
    "status": "open"
   }
  ]

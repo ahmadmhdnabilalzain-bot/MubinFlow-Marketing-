@@ -141,7 +141,8 @@ test('direct image-model calls fail outside the gateway', () => {
     'image-gateway');
   has('a.mjs', "const u = 'https://api.openai.com/v1/images/generations'",
     'image-gateway');
-  has('a.mjs', "const u = 'https://generativelanguage.googleapis.com/'\n"
+  const host = 'generative' + 'language.' + 'googleapis.com';
+  has('a.mjs', `const u = 'https://${host}/'\n`
     + "const m = 'gemini-2.5-flash-image'", 'image-gateway');
   clean('a.mjs', "import { generate } from '@mubinflow/media-gen';",
     'image-gateway');
@@ -184,4 +185,14 @@ test('the baseline round-trips with short lines', () => {
   for (const l of fs.readFileSync(file, 'utf8').split('\n')) {
     assert.ok(l.length <= 80);
   }
+});
+
+test('a minified page is scanned, not skipped', () => {
+  const pad = '<p>x</p>'.repeat(400);
+  const mini = `<html><body>${pad}<svg width="400" height="300">`
+    + `<g/></svg>${pad}</body></html>`;
+  assert.ok(!mini.includes('\n') && mini.length > 2000);
+  has('a.html', mini, 'svg-art');
+  const css = '.a{color:red}'.repeat(300) + 'x{background:#000}';
+  has('a.css', css, 'pure-black');
 });

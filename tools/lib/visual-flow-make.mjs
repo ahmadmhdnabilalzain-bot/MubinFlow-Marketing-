@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
+import { premake } from './pre-make.mjs';
 import { gateProblems } from './step-gates.mjs';
 import { doneProblems } from './step-loop.mjs';
 import {
@@ -254,6 +255,10 @@ function baseOf(order, opts, deps, artifact) {
 
 /** `make <order> <artifact> --job-number n [--name-ar a] [--model m]`. */
 export async function makeCommand(fileName, artifact, opts, deps) {
+  // the pre-make gate (4tp, 4tr): before the order is read or a model asked
+  const gate = premake({ kind: artifact, madeBy: 'agent-flow', inputs: [],
+    prompt: '' }, { config: deps.premake });
+  if (gate.length) return refuse(gate.map((r) => `${r.rule}: ${r.why}`));
   const order = deps.read(fileName);
   const life = lifeOf(artifact, order, deps);
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;

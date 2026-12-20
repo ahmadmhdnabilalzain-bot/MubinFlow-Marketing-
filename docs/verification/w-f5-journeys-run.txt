@@ -1,0 +1,27 @@
+ × tests/journeys/logo.test.ts > logo journey (en) > runs from sign-up on, or names the missing step 2022ms
+ × tests/journeys/logo.test.ts > logo journey (ar) > runs from sign-up on, or names the missing step 98ms
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (en) > makes cards and an e-mail signature in the language, checked 7665ms
+ ✓ tests/journeys/logo.test.ts > logo deliverables that exist (ar) > makes cards and an e-mail signature in the language, checked 7166ms
+ × tests/journeys/social-content.test.ts > social content journey (en) > runs from sign-up on, or names the missing step 1775ms
+ × tests/journeys/social-content.test.ts > social content journey (ar) > runs from sign-up on, or names the missing step 126ms
+ ✓ tests/journeys/social-content.test.ts > social content after sign-up (en) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 14ms
+ ✓ tests/journeys/social-content.test.ts > social content after sign-up (ar) > pays on a signed event, makes at once, previews, remembers, approves by silence, one free change, delivers 4ms
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (en) > runs from sign-up on, or names the missing step 1736ms
+ × tests/journeys/social-campaigns.test.ts > social-campaigns journey (ar) > runs from sign-up on, or names the missing step 104ms
+ ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > schedules a paid, approved piece at its Gulf time, and confirms 6ms
+ ✓ tests/journeys/social-campaigns.test.ts > scheduling that exists > refuses an unpaid period and an unapproved file 1ms
+ ✓ tests/journeys/website.test.ts > website journey (en) > runs from sign-up to the concepts, or names the missing step 1657ms
+ × tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step 118ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the first automatic step runs at once and the client is told 1ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (en) > the pick holds for five minutes, then joins the order 1ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the first automatic step runs at once and the client is told 0ms
+ ✓ tests/journeys/website.test.ts > website stretch after payment (ar) > the pick holds for five minutes, then joins the order 0ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo journey (en) > runs from sign-up to the hand-over pack 1837ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo journey (ar) > runs from sign-up to the hand-over pack 135ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (en) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 2ms
+ ✓ tests/journeys/seo-geo.test.ts > seo-geo after sign-up (ar) > pays on a signed event, audits, approves by the senior seat and hands over a pack with guides 1ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (en) > a signed paid event puts the payment on the order's file and the concept step runs, never before 1854ms
+ ✓ tests/journeys/website-concepts.test.ts > website concepts after payment (ar) > a signed paid event puts the payment on the order's file and the concept step runs, never before 142ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  4 failed | 2 passed | 1 skipped (7)
+      Tests  7 failed | 17 passed | 1 skipped (25)

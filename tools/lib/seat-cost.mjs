@@ -3,6 +3,8 @@
 // is held high on purpose: a call that comes in under it is a call
 // that was safe to make. Default USD 0.25 for each reply; the host
 // sets another with MF_SEAT_REPLY_CAP_USD.
+import { uncappedNow } from './claude-uncapped.mjs';
+
 export const DEFAULT_SEAT_CAP_USD = 0.25;
 /** USD per million input tokens written to the cache (measured on a
  * cold call of Sonnet: USD 0.0816 for 20,383 tokens = 4.0), and per
@@ -49,9 +51,13 @@ export function estimateSeatUsd(alias, system, task, pictures = 0) {
   return (tokens * p.write + OUT_TOKENS * p.out) / 1e6;
 }
 
-/** Why a seat draft may not be made, or null. */
+/** Why a seat draft may not be made, or null. These caps follow the
+ * owner's no-cap rule (LEDGER 4nd): while org/claude-uncapped.json says
+ * Claude runs uncapped they do not apply; a run's own budget (usage.mjs)
+ * does, either way. `opts.uncapped` overrides the file (tests). */
 export function seatCostProblem(alias, system, task, cap = seatCapUsd(),
-  pictures = 0) {
+  pictures = 0, opts = {}) {
+  if (opts.uncapped ?? uncappedNow()) return null;
   const e = estimateSeatUsd(alias, system, task, pictures);
   return e > cap + 1e-9
     ? `this call may cost up to USD ${e.toFixed(4)}; the cap is USD `

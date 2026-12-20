@@ -66,3 +66,7 @@ html[lang=ar] .tabbar a{font-size:var(--t2);line-height:var(--l1)}
   .page{padding-block:32px 64px}
   .steps{margin-inline:0;padding-inline:0}
 }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

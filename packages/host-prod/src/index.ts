@@ -40,6 +40,9 @@ export { claim as claimRunnerSlot, slotOf } from "./runner-lease";
 export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
   loadTools, websiteOrders, zipPath, type Deliver, type OrderDeps }
   from "./runner-orders";
-export { machinesOf, orderStarter, searchTick, type OrderMachine,
+export { machinesOf, orderStarter, type OrderMachine,
   type SearchWiring, type Started } from "./order-machines";
 export { allOrderWatch, socialWatch, searchWatch } from "./order-watch";
+export { searchDoors, searchWiring, verdictOf,
+  type Ask, type DoorOpts } from "./search-doors";
+export { askOf, searchRules } from "./runner-wiring";
