@@ -14,8 +14,8 @@ What ran
 - Clips: lab/cap-map/web-a/cap-text-presets/<preset>-<en|ar>.mp4
   (40 files); the same lines in results.txt there.
 
-Checks per clip, all 1080x1080 (ffprobe frame count, length against the piece, and a
-grey 64 by 64 sample of the first and last frame must differ)
+Checks per clip, all 1080x1080: ffprobe frame count, length against the
+piece, and a grey 64 by 64 sample of the first and last frame must differ
   PASS rise-in-en 76 frames 2.53 s start-to-end 8.64 start-to-mid 0.77
   PASS rise-in-ar 54 frames 1.80 s start-to-end 5.31 start-to-mid 2.37
   PASS rise-out-en 96 frames 3.20 s start-to-end 8.67 start-to-mid 1.21
