@@ -8150,7 +8150,8 @@ The owner's words are in
 - **4tb** (2026-12-20) Owner gave "for business cards: 100 THINGS
   TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN" in
   four groups (layout 1-25, typography 26-55, bilingual 56-75, colour
-  76-100). Full text in docs/briefs/w-n-card-bans-list.md, rulings in
+  76-100). Full text in
+  docs/briefs/attachments/w-n-card-bans-list.md, rulings in
   docs/briefs/w-n-card-bans.md, filed as docs/standards/card-bans.md.
   Rulings: client cards and every agent on them (4su); client palette
   leads, near-black never #000000, gold only an example; two faces,
