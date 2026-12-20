@@ -16,6 +16,7 @@ import {
   confirmSocialBrief, openSocialOrder, recordsPorts,
 } from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
+import { writeSocialForm } from "../src/social-form";
 import { recordSearchStep, startSearchOrder }
   from "@payroll/marketing-worker-service";
 import { CLIENT, freshDb, host } from "./kit";
@@ -247,6 +248,42 @@ describe("a signed paid event reaches each order machine", () => {
     expect(got).toEqual([OID]);
     await w.h.close();
   }, 60_000);
+  describe("social: the page study starts once the order is paid", () => {
+    const social = { orders: async () => [OID], facts: async () => ({
+      briefConfirmed: true, paid: true, regulated: false, count: 1,
+      business: "Demo" }),
+    makeSet: async () => ({ ok: true as const, pieces: [] }),
+    senior: async () => ({ ok: true as const }),
+    repair: async (_c: string, _o: string, p: never) => p,
+    revise: async (_c: string, _o: string, p: never) => p,
+    acts: async () => [], settle: async () => undefined,
+    deliver: async () => ({ ok: true as const, ref: "zips/x.zip",
+      sha256: "a".repeat(64) }) };
+    const studies = async (h: { db: { query(q: string): Promise<{
+      rows: Record<string, unknown>[] }> } }) =>
+      (await h.db.query("select unique_key as key from queue_units "
+        + "where kind = 'profile-study'")).rows.map((r) => String(r["key"]));
+    it("queues it at the payment when the form is filed", async () => {
+      const w = await paidOther("social", { env: {}, social },
+        async (h) => {
+          const r = await writeSocialForm(pgRecords(h.db, h.time.iso),
+            CLIENT, OID, { platforms: [{ platform: "instagram",
+              handle: "demo.bakes" }], goal: "orders", package: 1 });
+          expect(r.ok).toBe(true);
+        });
+      expect(await studies(w.h)).toEqual([]);
+      await w.round();
+      expect(await studies(w.h)).toEqual([`study:${OID}`]);
+      await w.h.close();
+    }, 60_000);
+    it("queues nothing at the payment while no form is filed",
+      async () => {
+        const w = await paidOther("social", { env: {}, social });
+        await w.round();
+        expect(await studies(w.h)).toEqual([]);
+        await w.h.close();
+      }, 60_000);
+  });
   it("social: an order never opened is not paid by a stray event",
     async () => {
       process.env["MARKETING_PAYMENTS"] = "1";

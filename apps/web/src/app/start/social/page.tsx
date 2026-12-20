@@ -4,7 +4,9 @@ import {
   Button, Card, CardHeader, Field, Input,
 } from "../../../components/app";
 import { POSTING, type Posting } from "../../../lib/platforms";
-import { filedForm, ordersOf } from "../../../server/data/social-form-write";
+import {
+  filedForm, orderPaid, ordersOf,
+} from "../../../server/data/social-form-write";
 import { requireSeat } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { startPayment } from "../../checkout/[client]/actions";
@@ -60,6 +62,8 @@ const W: Record<string, Record<L, string>> = {
   doneBody: { en: "We have your choices. The next step is a short chat "
     + "about your photos, music and voice.", ar: "وصلتنا اختياراتك. الخطوة "
     + "التالية محادثة قصيرة عن صورك وموسيقاك وصوتك." },
+  studyWaits: { en: "Your page study starts once payment is received.",
+    ar: "تبدأ دراسة صفحتك فور استلام الدفعة." },
   none: { en: "There is no order to set up yet.",
     ar: "لا يوجد طلب لإعداده بعد." },
   "missing-handle": { en: "Give the handle for",
@@ -97,6 +101,7 @@ export default async function SocialStart({ searchParams }:
   const order = q["order"] && orders.includes(q["order"]) ? q["order"]
     : orders[0];
   const filed = order ? await filedForm(seat, order) : null;
+  const paid = order ? await orderPaid(seat, order) : true;
   const done = q["r"] === "ok" || (filed?.ok && filed.value !== undefined);
   const world = await signupWorld();
   const cost = (n: number) => { const f = world.socialPrice(n);
@@ -124,7 +129,10 @@ export default async function SocialStart({ searchParams }:
           <input type="hidden" name="order" value={order} />
           <Button type="submit" size="lg" block>{w("pay")}</Button></form>
           : <p className="app-t-small mt-2" data-testid="pay-wait">
-            {w("payWait")}</p> : null}</Card>
+            {w("payWait")}</p>
+            : null}
+        {paid ? null : <p className="app-t-small mt-3"
+          data-testid="study-waits">{w("studyWaits")}</p>}</Card>
         : <Card className="mt-6"><form action={sendSocialForm}
           className="grid gap-6" data-testid="social-form">
           <input type="hidden" name="order" value={order} />

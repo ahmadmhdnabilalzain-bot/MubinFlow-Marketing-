@@ -31,6 +31,36 @@ describe("re-choosing a period after a payment page was made", () => {
     });
 });
 
+describe("a change of sum while a payment page is open", () => {
+  it("refuses a different tier, and keeps the open page", async () => {
+    const w = world();
+    await w.ready;
+    const { client, order } = await signedUp(w);
+    await w.flow.pay(client, order.id, URLS);
+    const before = (await w.book.order(client, order.id))!;
+    const r = await w.flow.choose(client, "lean", PERIOD);
+    expect(r).toMatchObject({ ok: false, code: "payment-page-open" });
+    const after = (await w.book.order(client, order.id))!;
+    expect(after.session).toBe(before.session);
+    expect(after.grossFils).toBe(before.grossFils);
+  });
+  it("lets the client choose again once the page has failed",
+    async () => {
+      const w = world();
+      await w.ready;
+      const { client, order } = await signedUp(w);
+      await w.flow.pay(client, order.id, URLS);
+      const open = (await w.book.order(client, order.id))!;
+      const c = w.pay.call({ id: "evt-x", kind: "failed",
+        session: open.session!, client, period: order.id,
+        amount: open.grossFils, currency: "AED" });
+      await handleCallback({ book: w.book, pay: w.pay.port,
+        supplier: w.supplier, now: w.now }, c.body, c.signature);
+      const r = await w.flow.choose(client, "lean", PERIOD);
+      expect(r.ok).toBe(true);
+    });
+});
+
 describe("an order of nothing", () => {
   it("a tier priced at 0.00 is not an order, so it is never paid free",
     async () => {

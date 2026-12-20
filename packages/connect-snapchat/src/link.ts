@@ -13,7 +13,7 @@ import { biz, isUuid, send, type Ans } from "./api";
 import { TOKEN_SECONDS, type SnapCtx } from "./ctx";
 import { capabilityRecords } from "./pages";
 import {
-  clockMs, forgetSecret, liveSession, noClock, nowMs, openSession,
+  clockMs, forgetSecret, liveSession, noClock, openSession,
   renewNow, sealSession, type Session,
 } from "./session";
 
@@ -21,7 +21,11 @@ type Links = Pick<MarketingConnector, "link" | "refresh" | "unlink"
   | "accountState" | "capabilities">;
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 const who = (client: string) => ({ client, platform: "snapchat" });
-const iso = async (ctx: SnapCtx) => new Date(await nowMs(ctx)).toISOString();
+/** The time as a stamp, or nothing when the clock gives none. */
+const iso = async (ctx: SnapCtx) => {
+  const ms = await clockMs(ctx);
+  return ms === undefined ? undefined : new Date(ms).toISOString();
+};
 
 async function whoIs(ctx: SnapCtx, client: string, token: string):
   Ans<{ id: string; name?: string; user?: string }> {
@@ -108,10 +112,12 @@ async function unlink(ctx: SnapCtx, client: string) {
   if (!c.ok) return marketingRefuse("not-linked", "no connection");
   const { secretRef, lapsesOn: _l, ...rest } = c.record;
   // Forget first: a failure leaves the link as it was, to retry.
+  const updatedAt = await iso(ctx);
+  if (updatedAt === undefined) return noClock();
   const gone = await forgetSecret(ctx, client, secretRef);
   if (!gone.ok) return gone;
   return keep(ctx)(client, { ...rest, state: "revoked" as const,
-    updatedAt: await iso(ctx) }, c.version);
+    updatedAt }, c.version);
 }
 
 async function refresh(ctx: SnapCtx, client: string) {
@@ -119,9 +125,11 @@ async function refresh(ctx: SnapCtx, client: string) {
   if (!o.ok) return o;
   const r = await renewNow(ctx, client, o);
   if (!r.ok) {
-    if (r.code === "token-lapsed") await ctx.o.store.replace(client,
-      "connection", { ...o.record, state: "lapsed",
-        updatedAt: await iso(ctx) }, o.version);
+    const updatedAt = await iso(ctx);
+    if (r.code === "token-lapsed" && updatedAt !== undefined) {
+      await ctx.o.store.replace(client, "connection", { ...o.record,
+        state: "lapsed", updatedAt }, o.version);
+    }
     return r;
   }
   return marketingOk({ connection: r.record as MarketingConnection });
@@ -142,12 +150,14 @@ export function snapLinks(ctx: SnapCtx): Links {
       if (platform !== "snapchat") return bad("platform");
       const live = await liveSession(ctx, client);
       if (!live.ok) return live;
+      const checkedAt = await iso(ctx);
+      if (checkedAt === undefined) return noClock();
       const me = await whoIs(ctx, client, live.session.access);
       // No page gives a payment method for a Public Profile: false
       // means none was read.
       return me.ok ? marketingOk({ state: { client, platform,
         paymentMethodPresent: false, restricted: false,
-        checkedAt: await iso(ctx) } }) : me;
+        checkedAt } }) : me;
     },
     capabilities: async (_c, platform) => marketingOk({ capabilities:
       platform === "snapchat" ? capabilityRecords() : [] }),

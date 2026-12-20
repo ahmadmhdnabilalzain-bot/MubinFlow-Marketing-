@@ -14,7 +14,7 @@ import { biz, isCursor, send, type Ans, type Json } from "./api";
 import type { SnapCtx } from "./ctx";
 import { dayBefore, daysBetween, isDay, minusDays } from "./days";
 import { PAGE, READ_ON } from "./pages";
-import { liveSession, nowMs } from "./session";
+import { clockMs, liveSession, noClock } from "./session";
 
 type Reads = Pick<MarketingConnector, "read" | "readResults">;
 export type NotRead = { what: string; why: string };
@@ -53,7 +53,9 @@ async function profileDays(ctx: SnapCtx, client: string, from: string,
   to: string): Ans<{ days: ReturnType<typeof daysOf>; notRead: NotRead[] }> {
   const live = await liveSession(ctx, client);
   if (!live.ok) return live;
-  const today = new Date(await nowMs(ctx)).toISOString().slice(0, 10);
+  const nowAt = await clockMs(ctx);
+  if (nowAt === undefined) return noClock();
+  const today = new Date(nowAt).toISOString().slice(0, 10);
   const end = new Date(Date.parse(to) + 86_400_000).toISOString()
     .slice(0, 10);
   const endAt = end > today ? today : end;
@@ -154,8 +156,10 @@ export function snapReads(ctx: SnapCtx): Reads {
       || !isDay(from) || !isDay(to)
       ? `days: ${MAX_SPAN} at most; Snapchat keeps stats 90 days` : "";
     if (span) return bad(span);
+    const nowAt = await clockMs(ctx);
+    if (nowAt === undefined) return noClock();
     const data: Record<string, unknown> = { platform: "snapchat",
-      readAt: new Date(await nowMs(ctx)).toISOString(), span: { from, to },
+      readAt: new Date(nowAt).toISOString(), span: { from, to },
       source: { page: PAGE.metrics, readOn: READ_ON } };
     const notRead: NotRead[] = [...STORY_NOT];
     const err = await gather(ctx, client, { from, to, parts, max },
@@ -176,7 +180,9 @@ export function snapReads(ctx: SnapCtx): Reads {
         return marketingRefuse("operation-not-offered",
           `the question "${v.question}" is not one this connector answers`);
       }
-      const to = v.to ?? dayBefore(new Date(await nowMs(ctx)).toISOString());
+      const nowAt = v.to === undefined ? await clockMs(ctx) : 0;
+      if (nowAt === undefined) return noClock();
+      const to = v.to ?? dayBefore(new Date(nowAt).toISOString());
       const from = v.from ?? minusDays(to, 27);
       const max = Math.min(100, Number(v.params?.maxPosts) || 25);
       return run(client, from, to, v.question === "audiences"

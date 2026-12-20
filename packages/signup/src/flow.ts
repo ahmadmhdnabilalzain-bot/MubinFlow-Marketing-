@@ -216,7 +216,16 @@ export function createFlow(d: FlowDeps) {
       // a payment page already made for the same sum stays this order's:
       // a payment on it must still find the order
       const owed = draft.grossFils - creditFils;
-      const open = had?.session && had.grossFils - had.creditFils === owed
+      const sameSum = had?.session
+        && had.grossFils - had.creditFils === owed;
+      // a page open for another sum would take a payment no order
+      // matches: the client cancels that page before changing the sum
+      if (had?.session && had.state === "awaiting-payment" && !sameSum) {
+        return refuse("payment-page-open", "A payment page is open for "
+          + "this period. Cancel it before you change the plan or the "
+          + "period.");
+      }
+      const open = had?.session && sameSum
         ? { session: had.session } : {};
       const order: Order = { ...draft, id, client, period, ...open,
         ...(picked ? { service: picked } : {}), creditFils,
