@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:19Z
+Updated: 2026-12-20T20:51Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -155,6 +155,20 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   FIX-GREEN's), journeys logo/seo/website-launch/ads-launch 22 pass,
   arabic 0 findings. Started W-SITE-BLOCKS. W-OWN-SITE-3 adds a flow
   `stand-in` command for own-site orders (4lm).
+- 2026-12-20T20:32Z NIGHT PLAN (owner asleep; 4vv, 4vw, 4vx):
+  1. Running: W-DOOR-SPLIT, FIX-EXAM-2, FIX-GREEN, W-ARABIC-GATE,
+     W-WIRE-SITE, W-SITE-BLOCKS; units rv-ads-dashboard, rv-ads-roi,
+     rv-combo-order, rv-model-upload, rv-sched-labels, rv-timing
+     (brief w-rv-unit.md); ROWS website, social-content,
+     social-campaigns, logo, workflow-gaps (brief w-rows-close.md).
+  2. When all are merged and checks green: lift the judging hold
+     (4vx, no cap; report spend each check), then judged units for
+     the rows held by 4sm (senior-bar seats, live judged runs).
+  3. Then a Fable session on the pool (4vn) and a Fable audit of the
+     whole code (4vw), no cap; workers apply its findings.
+  4. Held: own site (4vv), invoice design (4vt); prices (4ro) and
+     live ad accounts (4uo) wait for the owner.
+  Stamp this file every 30 min (4uw).
 - Running now (19:10), cloud: FIX-GREEN, FIX-SOCIAL-LAUNCH (SOC-L2..L5,
   L3 blocks every paid post), FIX-ADS-DECISIONS (review items a-h),
   FIX-EXAM-2 (trap matcher, service ids, six real sits), W-OWN-SITE-3
@@ -209,6 +223,21 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Merged 20:50Z: rows-social-campaigns (8 rows closed), rv-sched-labels,
+w-site-blocks, rv-model-upload, rv-ads-roi. Reviews running:
+claude/w-review-blocks-labels, claude/w-review-model-roi. W-ARABIC-GATE
+also gates client:social and the campaigns order texts (14+14 rows).
+Owner list: 14 social-campaigns human-call rows and 16 logo by-design
+rows need an owner ruling or a new exception kind.
+
+### Capability maps (LEDGER 4vy), launched 20:37Z
+Six W-CAP-MAP sessions (brief docs/briefs/w-cap-map.md), branches
+claude/cap-{web-a,web-b,web-c,video-a,video-b,social-static}. Each
+maps rival techniques, marks ours or MISSING, and specs build units.
+Next: merge their pending rows, fan out the build units, and only
+when all are merged and green lift judging (4vx). ROWS website and
+ROWS logo are archived (no change; logo by-design rows go to owner).
 
 ## State (lead, 20 December 2026, 08:37 UTC)
 

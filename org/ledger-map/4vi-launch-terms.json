@@ -142,5 +142,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "judging lifts once builds are merged and checks green"
+  },
+  {
+    "id": "4vy",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "capability maps per technique, then builds, then judging"
   }
 ]

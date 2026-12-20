@@ -1,0 +1,35 @@
+rv-model-upload: live proof, 20 December 2026
+Real files: Blender-exported glb files from lab/cap-blender (a bottle and a
+lantern); the proof client name is a stand-in.
+
+1. The checker on a real glb (asset-pipe optimise and measure):
+   bottle.raw.glb sent 529376 bytes, kept 131888 bytes, 27108 triangles, 4 draw
+calls,
+   steps: dedup/instance/prune/weld; textures webp; geometry meshopt; phone
+fits: true;
+   record: own true, client kestrel-bakery, job job-1, licence client-owned.
+   phone.raw.glb sent 191004 bytes, kept 64884 bytes, 7204 triangles, phone
+fits.
+   a .txt file (the 4qt run note) -> refused: Only a .glb or .gltf model can be
+used. Export your model as glb and send it again.
+
+2. A built scene: the kept bottle served as /model/job-1 and mounted with
+mountTurntable in headless Chromium (software WebGL):
+   scene: {"form":"full","reason":"full","frames":6,"canvas":1,"pageErrors":[]}
+
+3. The upload route (apps/web/src/app/client/model/[job]/route.ts), real
+lantern glb, signed-in client's seat (seat stood in):
+   UPLOAD lantern.raw.glb -> 200
+{"ok":true,"measure":{"triangles":21520,"drawCalls":6,"textureBytes":2796202,"fi
+leBytes":237268},"phoneFits":true,"scene":{"block":"turntable","glbUrl":"/client
+/model/job-1","maxBytes":3145728,"phoneMaxBytes":1258291.2}}
+   UPLOAD chair.obj -> 422 {"ok":false,"why":"Only a .glb or .gltf model can be
+used. Export your model as glb and send it again."}
+   UPLOAD broken.glb -> 422 {"ok":false,"why":"This is not a real .glb file.
+Export it again as glb and send that."}
+   KEPT ["model.glb","model.json"]
+   GET own -> 200 model/gltf-binary 237268 bytes
+   GET other client -> 404
+
+Not judged: the look of the scene is not called good (4tr); no price, no rival
+named.

@@ -15345,7 +15345,7 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 10,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "\"the client signed in to approve; silence never approves\", ",
@@ -18392,7 +18392,7 @@
   },
   {
    "id": "packages/connect-tiktok/src/publish.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// stopped part-way resumes and a repeat never starts a ",
@@ -30528,6 +30528,52 @@
    ]
   },
   {
+   "id": "packages/page-templates/src/needs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// made template: a site gets one only when its client ",
+    "needs it (4tj)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/site-data.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// passes the client's own data, or the block refuses to ",
+    "render (4tj). ⏎ /** What the client's brief says the site ",
+    "must do. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The client's own data for the site blocks; never a ",
+    "sample. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/pay-stripe/src/hold.ts",
    "rules": 1,
    "kinds": "all",
@@ -35009,10 +35055,20 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-report.test.ts",
-    [
-     "packages/worker-service/tests/review-ads-preview-report.",
-     "test.ts"
-    ]
+    "packages/worker-service/tests/ads-roi.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-roi.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// \"paid for\" are never written, and no return figure is ",
+    "ever given."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-roi.test.ts"
    ]
   },
   {

@@ -3835,3 +3835,19 @@ The owner's words are in
   "No cap". Rule: the hold lifts for every judged live run once the
   lead has seen all builds merged and the checks green; no spend cap
   is set, and the lead reports the spend at each check.
+- **4vy** (2026-12-20) Owner, on what closing a gap means: "there is
+  no single design of a website, for example, that Horizon X can do
+  and we can't ... They use whatever elements, whatever tools,
+  whatever 3D ... Still we can do that and even better ... The same
+  applies to the social media content ... there isn't a single type of
+  video that the biggest content creation agencies can do and we
+  can't ... AI, motion graphics, cinematic videos with AI characters,
+  animated movies ... the code builds is always first. So you make a
+  list and a map of the gaps and their strengths ... reverse engineer
+  what they do, how they do it, what tools they have ... then you
+  start building those and test them. And then only once you're done
+  and everything is merged and green, that's when you actually start
+  doing judgment." Rule: a gap is closed by capability, per technique:
+  map each rival's techniques and tools, build each one we lack, prove
+  it with a built output and a test; judging comes only after all of
+  that is merged and green. "Reels exist on both sides" closes nothing.

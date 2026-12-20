@@ -46,6 +46,8 @@ export interface MarketingBlockCtx {
   s: MarketingTemplateSettings;
   t: MarketingCopy;
   lang: MarketingLang;
+  /** The client's own data for the site blocks; never a sample. */
+  site?: import("./site-data").SiteData;
 }
 
 export interface MarketingBlock {

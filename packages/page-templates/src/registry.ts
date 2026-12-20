@@ -4,11 +4,12 @@ import { TOP_BLOCKS } from "./blocks-top";
 import { MID_BLOCKS } from "./blocks-mid";
 import { DASH_BLOCKS } from "./blocks-dash";
 import { SCREEN_BLOCKS } from "./blocks-screen";
+import { SITE_BLOCKS } from "./blocks-site";
 import { MARKETING_TEMPLATES } from "./templates";
 import { marketingControlsFor } from "./schema";
 
 export const MARKETING_BLOCKS: MarketingBlock[] = [...TOP_BLOCKS,
-  ...MID_BLOCKS, ...DASH_BLOCKS, ...SCREEN_BLOCKS];
+  ...MID_BLOCKS, ...DASH_BLOCKS, ...SCREEN_BLOCKS, ...SITE_BLOCKS];
 
 const BLOCK = new Map(MARKETING_BLOCKS.map((b) => [b.id, b]));
 const TEMPLATE = new Map(MARKETING_TEMPLATES.map((t) => [t.id, t]));

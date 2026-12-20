@@ -1665,5 +1665,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4vy",
+  "grade": "partial",
+  "unit": "W-CAP-MAP",
+  "plan": "technique maps per rival group, then build units per gap",
+  "files": [
+   "docs/plan/cap-map"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
