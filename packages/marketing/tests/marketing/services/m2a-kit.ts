@@ -149,6 +149,8 @@ function callsFor(t: MarketingTask, todo: Todo) {
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
       kind: todo.step === "approve" ? "approval" : "sign-off" } }];
+    case "release": return [{ tool: "signoff_decide" as const, input: {
+      client, ref, decision: "pass", openItems: [], kind: "release" } }];
     case "show": {
       const c = MARKETING_ACTION_CLASSES.find((k) => k.owner === t.agent
         && k.kind === "shown-to-client" && k.inProduct);
