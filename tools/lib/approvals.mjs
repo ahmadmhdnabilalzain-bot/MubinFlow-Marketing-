@@ -19,15 +19,37 @@ export function matterOf(matrix, artifact) {
     ([, m]) => m.artifacts.includes(artifact))?.[0];
 }
 
-/** The seat that approves `artifact`; throws when it has none. */
+/** The seat that approves `artifact` or a named decision (support-entry,
+ * issue-reply, concept-go, launch-live...); throws when it has none. */
 export function seatFor(matrix, artifact) {
-  const m = matterOf(matrix, artifact);
+  const m = matterOf(matrix, artifact) ?? matrix.decisions?.[artifact];
   if (!m) throw new Error(`approval: ${artifact} has no seat in the matrix`);
   return matrix.matters[m].seat;
 }
 
 /** The seat above `seat`, or null at the top (the final seat). */
 export const nextSeat = (matrix, seat) => matrix.escalation?.[seat] ?? null;
+
+/** The seat and every seat above it, lowest first. */
+export function chainOf(matrix, seat) {
+  const out = [];
+  for (let s = seat; s && !out.includes(s); s = nextSeat(matrix, s)) {
+    out.push(s);
+  }
+  return out;
+}
+
+/** Who decides an artefact after `returns` returns: its seat, then the
+ * seat above after each `maxReturns` more (the final seat stays). */
+export function deciderOf(matrix, artifact, returns) {
+  const chain = chainOf(matrix, seatFor(matrix, artifact));
+  const step = Math.floor(returns / matrix.maxReturns);
+  return chain[Math.min(step, chain.length - 1)];
+}
+
+/** Whether `seat` may decide `artifact`: its seat or one above it. */
+export const mayDecide = (matrix, artifact, seat) =>
+  chainOf(matrix, seatFor(matrix, artifact)).includes(seat);
 
 function seatProblems(at, seat, agents) {
   if (typeof seat !== 'string' || seat === '') return [`${at}: no seat`];
@@ -106,6 +128,10 @@ export function checkApprovals(matrix, arts, org) {
   }
   for (const [id, m] of Object.entries(matrix.matters ?? {})) {
     out.push(...matterProblems(id, m, agents, signOff));
+  }
+  for (const [d, m] of Object.entries(matrix.decisions ?? {})) {
+    if (!matrix.matters?.[m]) out.push(`decision ${d}: matter ${m} unknown`);
+    if (signOff.has(d)) out.push(`decision ${d}: is an artifact id`);
   }
   for (const id of matrix.noApproval ?? []) {
     if (!signOff.has(id)) out.push(`noApproval: ${id} is not an artifact`);

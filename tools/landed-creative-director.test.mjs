@@ -94,9 +94,9 @@ test('F6 inside the palette', () => {
   router(['reversed text', 'small type on a dark block'], p, 'Router');
 });
 
-test('F7 change order priced', () => {
+test('F7 refuse or route', () => {
   const p = 'frameworks/handling-client-notes.md';
-  has(p, 'change order priced', 'phrase');
+  has(p, 'refuse or route', 'phrase');
   has(p, 'revision log', 'log first');
   has(p, 'never test a founder', 'translation rule');
   has(p, 'silence is approval', '48 hours');

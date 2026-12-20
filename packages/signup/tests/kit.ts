@@ -10,7 +10,7 @@ import {
 import {
   AGENCY_VAT_BP, createFlow, handleCallback, loadTexts, scriptedPay,
   scriptedProof, storeBook, storeStudyFee, storeTiers, tierLinesFrom,
-  type Supplier,
+  type PriceTable, type Supplier,
 } from "../src";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -36,19 +36,28 @@ export const PERIOD_KEY = "2026-12-20-45d";
 export const keyOf = (o: { period: MarketingPlanPeriod }) =>
   marketingPeriodKey(o.period);
 
-export function world(opts: { fee?: string; strict?: boolean } = {}) {
+export function world(opts: { fee?: string; strict?: boolean;
+  /** LEDGER 4re: what a job order's payment waits on. */
+  brief?: { confirmed: boolean }; prices?: PriceTable;
+  paymentsOn?: boolean; vatBp?: number } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
   const proof = scriptedProof(() => t);
   const pay = scriptedPay();
+  const brief = { confirmed: opts.brief?.confirmed ?? false };
   const book = storeBook(host.ports.store, host.capabilities.billing);
   const texts = loadTexts(path.join(here, "..", "texts"));
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
-    supplier, texts, now, vatBp: AGENCY_VAT_BP,
+    supplier, texts, now, vatBp: opts.vatBp ?? AGENCY_VAT_BP,
     tiers: storeTiers(host.ports.store, now),
     studyFee: storeStudyFee(host.ports.store, supplier.issuer),
-    ...(opts.strict ? { strictJobs: true } : {}) });
+    ...(opts.strict ? { strictJobs: true } : {}),
+    // a job order is paid for only on a confirmed brief and a price
+    briefConfirmed: async () => brief.confirmed,
+    ...(opts.prices ? { prices: opts.prices } : {}),
+    ...(opts.paymentsOn === undefined ? {}
+      : { paymentsOn: () => opts.paymentsOn! }) });
   /** Sets the study fee the operator's record holds (none: unset). */
   const setFee = async (fee: string) => {
     const rec = marketingFixture("operator-settings-record");
@@ -57,23 +66,24 @@ export function world(opts: { fee?: string; strict?: boolean } = {}) {
         ...(rec.settings as object), studyFee: fee } });
     if (!r.ok) throw new Error(r.message);
   };
-  return { flow, book, proof, pay, texts, supplier, now, host, setFee,
+  return { flow, book, proof, pay, texts, supplier, now, host, setFee, brief,
     ready: opts.fee ? setFee(opts.fee) : Promise.resolve() };
 }
 
 /** A new client signed up and holding an order for its period. */
-export async function signedUp(w: ReturnType<typeof world>) {
+export async function signedUp(w: ReturnType<typeof world>,
+  service?: string) {
   const s = await w.flow.start("Owner@Example.test");
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
   const c = await w.flow.complete({
     mobile: "0500000001",
-    email: "owner@example.test",
+    email: "owner@example.test", proof: s.proof,
     business: "Rimal Cafe", terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
   await giveRecommendation(w, c.client);
-  const o = await w.flow.choose(c.client, "standard", PERIOD);
+  const o = await w.flow.choose(c.client, "standard", PERIOD, service);
   if (!o.ok) throw new Error(o.message);
   return { client: c.client, order: o.order };
 }

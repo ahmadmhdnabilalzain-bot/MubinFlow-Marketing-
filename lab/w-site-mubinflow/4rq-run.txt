@@ -1,0 +1,18 @@
+4rq live run: the amend path on a scratch copy of the order (the real jobs/ files are untouched), and the free gate on the real set.
+
+$ amend: concept-adjust council-3
+AMENDED /tmp/tmp.ZCP8SOb3YH/mubinflow-ae-site/order.json: amendment 2, 1 change(s)
+$ amend: concept-set (the second set)
+AMENDED /tmp/tmp.ZCP8SOb3YH/mubinflow-ae-site/order.json: amendment 3, 1 change(s)
+$ amend: concept-set again (a third set)
+REFUSED One more set of five concepts is made per order, and this order has had it. A second more set is not available: there is no third set. Say which one concept to adjust and what to change (LEDGER 4rq).
+
+last amendments of the scratch order: concept-adjust council-3 | concept-set another set of five
+
+$ node tools/concept-distinct.mjs --doc jobs/mubinflow-ae-site/docs/website-concept.json (free)
+distinctness of 5 approved concepts: FAIL (5)
+- concept council-1: no `distinct` record (idea, structure, visual world, hero device, palette family); five c
+- concept council-2: no `distinct` record (idea, structure, visual world, hero device, palette family); five c
+- concept council-3: no `distinct` record (idea, structure, visual world, hero device, palette family); five c
+- concept council-4: no `distinct` record (idea, structure, visual world, hero device, palette family); five c
+- concept council-5: no `distinct` record (idea, structure, visual world, hero device, palette family); five c

@@ -1,0 +1,150 @@
+// The website order in the runner (LEDGER 4rn, 4rp, 4qt, 4rx): the
+// order port over the flow's own functions and the order's file, with
+// the client's locked pick joined from the store; a verified payment
+// that moves the order within one tick; the zip, with its set-up guides,
+// when a site reaches delivery. The flow's functions are the repository's
+// own (tools/lib), loaded when the runner starts.
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { readBuildOf } from "@payroll/marketing-site-deploy";
+import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
+import type { SqlRunner } from "@payroll/marketing-host-pg";
+import type { ProdHost } from "./build";
+
+type Files = (client: string) => Record<string, string>;
+type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
+  dry: boolean, makers: object, picks: unknown) => WebsiteOrderPorts;
+  picks: (store: unknown, now: () => string) => unknown;
+  jobNumberOf: (file: string, id: string) => string;
+  flow: unknown };
+
+const repo = path.resolve(import.meta.dirname, "../../..");
+const load = async (f: string) => import(pathToFileURL(
+  path.join(repo, f)).href) as Promise<Record<string, unknown>>;
+
+/** The flow's functions from tools/lib, or null when they are not
+ * there (an image with no tools folder). */
+export async function loadTools(): Promise<Tools | null> {
+  if (!fs.existsSync(path.join(repo, "tools/lib/website-order-port.mjs"))) {
+    return null;
+  }
+  const p = await load("tools/lib/website-order-port.mjs");
+  const k = await load("tools/lib/pick-lock.mjs");
+  const f = await load("tools/visual-flow.mjs");
+  return { port: p.websiteOrderPort as Tools["port"],
+    jobNumberOf: p.jobNumberOf as Tools["jobNumberOf"],
+    picks: k.storePicks as Tools["picks"], flow: f };
+}
+
+/** One folder for each client: `<dir>/<client>/order.json`. */
+export const filesIn = (dir: string): Files => (c) => {
+  const f = path.resolve(dir, c, "order.json");
+  return fs.existsSync(f) ? { [c]: f } : {};
+};
+
+export type OrderDeps = { files: Files; tools: Tools; makers?: object;
+  flow?: unknown; dry?: boolean };
+
+/** The jobs table's website-order port, over every client's order file,
+ * with the client's own pick joined at its lock. */
+export function websiteOrders(h: ProdHost, d: OrderDeps):
+WebsiteOrderPorts {
+  const of = (c: string) => d.tools.port(c, d.files(c),
+    d.flow ?? d.tools.flow, d.dry ?? false, d.makers ?? {},
+    d.tools.picks(h.ports.store, h.time.iso));
+  return { orders: (c) => of(c).orders(c),
+    state: (c, id) => of(c).state(c, id),
+    maySpend: (c, id, step) => of(c).maySpend(c, id, step),
+    run: (c, id, step, at) => of(c).run(c, id, step, at) };
+}
+
+const area = "paid-events";
+
+/** The hook the payment work calls once it has verified a paid event
+ * from the payment provider (never before): the order is paid at its
+ * next tick. A second call for the same event changes nothing. */
+export async function recordVerifiedPayment(db: SqlRunner, e: {
+  client: string; order: string; event: string; at: string }):
+Promise<boolean> {
+  const r = await db.query("insert into host_kv values ($1, $2, $3, $4) "
+    + "on conflict (area, key) do nothing returning key", [area,
+    `${e.client}/${e.order}/${e.event}`, JSON.stringify(e), e.at]);
+  return r.rows.length > 0;
+}
+
+/** Puts every recorded payment on its order file; the clients whose
+ * order it moved. */
+export async function applyPayments(db: SqlRunner, files: Files):
+Promise<string[]> {
+  const rows = (await db.query("select key, value from host_kv where area "
+    + "= $1 order by updated_at", [area])).rows;
+  const touched = new Set<string>();
+  for (const r of rows) {
+    const e = JSON.parse(String(r.value)) as { client: string;
+      order: string; event: string; at: string };
+    const all = files(e.client);
+    const file = all[e.order] ?? Object.values(all).find((f) => {
+      try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId
+        === e.order; } catch { return false; }
+    });
+    if (file) {
+      const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
+        orderId?: string; payments?: { order: string; event?: string }[] };
+      const id = o.orderId ?? e.order;
+      const list = o.payments ?? [];
+      if (!list.some((p) => p.event === e.event)) {
+        fs.writeFileSync(file, JSON.stringify({ ...o, orderId: id,
+          payments: [...list, { order: id, paid: true, event: e.event,
+            at: e.at }] }, null, 2) + "\n");
+      }
+      touched.add(e.client);
+    }
+    await db.query("delete from host_kv where area = $1 and key = $2",
+      [area, String(r.key)]);
+  }
+  return [...touched];
+}
+
+/** A page's address as its place in a zip: `/` is `index.html`, `/a/`
+ * is `a/index.html`. */
+export const zipPath = (address: string) => {
+  const p = address.replace(/^\/+/, "");
+  return p === "" || p.endsWith("/") ? `${p}index.html` : p;
+};
+
+export type Deliver = (i: { client: string; job: string; version: number;
+  name: string; files: { path: string; bytes: Uint8Array }[] }) =>
+  Promise<{ ok: boolean }>;
+
+/** A built site of an approved order with no host yet is delivered as a
+ * zip (once for the job): the client gets it with the set-up guides. */
+export async function deliverDue(h: ProdHost, d: OrderDeps & {
+  deliver: Deliver; builds: string }): Promise<string[]> {
+  const out: string[] = [];
+  const all = await h.ports.store.operatorViewClientIds();
+  for (const c of all.ok ? all.clients : []) {
+    const port = websiteOrders(h, d);
+    for (const id of await port.orders(c)) {
+      if ((await port.state(c, id)).step !== "hosting") continue;
+      const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
+      let pages: ReturnType<typeof readBuildOf> = [];
+      try { pages = readBuildOf({ root: d.builds,
+        name: job.toLowerCase() }); } catch { /* no build yet */ }
+      if (pages.length === 0) continue;
+      const key = `deliver:${c}:${job}`;
+      const seen = await h.db.query("select 1 from host_kv where area = "
+        + "'runner-done' and key = $1", [key]);
+      if (seen.rows.length > 0) continue;
+      const r = await d.deliver({ client: c, job, version: 1,
+        name: `${c}-site`, files: pages.map((p) => ({ path: zipPath(p.path),
+          bytes: p.bytes })) });
+      if (!r.ok) continue;
+      await h.db.query("insert into host_kv values ('runner-done', $1, "
+        + "'1', $2) on conflict (area, key) do nothing",
+      [key, h.time.iso()]);
+      out.push(job);
+    }
+  }
+  return out;
+}

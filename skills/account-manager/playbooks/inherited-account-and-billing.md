@@ -38,7 +38,7 @@ by you), the contract, the old agency's hand-over note. Output: a signed
       for the route it allows [unverified].
 5. **Ask the client what happens to the month-end ads.** Run, pause or end
    is the client's choice, in writing. If we are asked to keep running
-   them, it is a `change-order`. We never pay for media or hold it.
+   them, it is a `request-routing`. We never pay for media or hold it.
 6. **Close the credential risk.** The client changes any password that was
    in a shared document, deletes the document, and turns on two-factor
    sign-in. Log the event without the credential.

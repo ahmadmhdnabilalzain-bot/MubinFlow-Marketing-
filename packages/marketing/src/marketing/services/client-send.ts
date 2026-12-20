@@ -13,7 +13,10 @@ import { marketingLogIn } from "./job";
 
 /** What a channel is handed: one message, in both languages. */
 export type MarketingOutgoing = { id: string; client: string;
-  to: string; subject: string; en: string; ar: string };
+  to: string; subject: string; en: string; ar: string;
+  /** Why the message exists (`delivery`, `ask-issue`, ...): lets a
+   * channel tell the client in another way as well. */
+  reason?: string };
 
 /** A channel sends one message. It must treat the same `id` twice as
  * one message, so a run that stopped between sending and filing it
@@ -56,11 +59,19 @@ export function marketingFolderChannel(folder: string):
 
 const SYSTEM = { kind: "system", id: "scheduler" } as const;
 const SUBJECT = "A note from your marketing team";
+/** The subject of the messages that are not a note to the client
+ * (LEDGER 4rm, 4rt): the owner's copy of a support entry, a reply. */
+const SUBJECTS: Record<string, string> = {
+  "support-forward": "A support entry",
+  "support-reply": "Your message to support",
+  "support-received": "Your message to support" };
 type A<T extends object> = Promise<MarketingAnswer<T, string>>;
 
 /** Hands every queued outgoing message of a client to the channel,
- * once. A message is done when its `<id>/sent` record exists. A client
- * with no e-mail yet keeps its messages queued for the next run. */
+ * once. A message is done when its `<id>/sent` record exists. It goes to
+ * the address it names (`to`: a visitor's reply, the owner's copy of a
+ * support entry), else to the client's own; with neither it stays
+ * queued for the next run. */
 export async function marketingSendQueued(env: MarketingJobEnv,
   client: string, channel: MarketingSendChannel,
   emailOf: (client: string) => Promise<string | null>):
@@ -73,9 +84,11 @@ export async function marketingSendQueued(env: MarketingJobEnv,
   for (const { record: m } of all.records) {
     if (m.direction !== "out" || m.state !== "queued"
       || have.has(`${m.id}/sent`)) continue;
-    if (to === null) { out.held.push(m.id); continue; }
-    const r = await channel.send({ id: m.id, client, to,
-      subject: SUBJECT, en: m.text.en, ar: m.text.ar });
+    const addr = m.to ?? to;
+    if (addr === null) { out.held.push(m.id); continue; }
+    const r = await channel.send({ id: m.id, client, to: addr,
+      subject: SUBJECTS[m.reason] ?? SUBJECT, en: m.text.en, ar: m.text.ar,
+      reason: m.reason });
     if (!r.ok) { out.held.push(m.id); continue; }
     const filed = await fileSent(env, m);
     if (!filed.ok) return filed;

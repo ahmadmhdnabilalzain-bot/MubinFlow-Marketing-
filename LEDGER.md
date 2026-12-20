@@ -7858,3 +7858,370 @@ The owner's words are in
   to host". Rule: we never sell, register or resell domains, and never
   host (4qt); our help with going live is guidance only: the zip guides
   (4rx) and answers in the chat.
+- **4sa** (2026-12-20) Owner, on the app design: "would 'meta' for
+  example accept this app by their standard of design? if not then
+  you didnt do the right thing. think of me like 'meta' 'apple'
+  'openAI'", and "i am expecting such design for the app or even
+  better 'Smooth 3D UI motion graphics animation, a translucent
+  frosted glass dashboard floating in dark space, glowing holographic
+  data rings smoothly rotating and expanding, subtle camera push-in,
+  iridescent light reflections gliding across metallic edges, 60fps,
+  ultra-clean big tech product reveal style, Octane render.'" Rule:
+  the pass mark for every app screen is that a big-tech design team
+  would ship it unchanged. The app's look is dark space, frosted
+  glass panels, live holographic rings for state, camera push-in on
+  transitions and light gliding on edges, at 60 fps, with a
+  reduced-motion fallback and full Arabic RTL. Owner: "the app
+  visuals and pictures you shared with me earlier are 100% rejected
+  and no where near my vision": every earlier app look and shot is
+  rejected, none is a base.
+- **4sb** (2026-12-20) Owner: "you can generate pictures using nano
+  banana using google api you have and animate them as well. and in
+  terms of my logo and brand identity you have to follow". Rule: app
+  imagery is made with Nano Banana through the Google API and
+  animated; the app follows the MubinFlow logo and brand identity as
+  filed in the mubinflow.ae order (wordmark, ink 10151C and 232B36,
+  slates, paper F4F6F8, never pure white, one yellow F7C948; calm,
+  ultra-luxury, minimal, never loud).
+- **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something
+  like this". Rule: those two are the minimum bar for the client app
+  (kept in the private references repo, ours/app-look-owner/): a dark
+  frosted glass panel floating in dark space, a warm amber rim light
+  and glow, a glowing gold node on the progress track, glass buttons,
+  cards and a glass pill language switch, a floating glass tab bar,
+  quiet light type. The 4sa vision goes further than them.
+- **4sd** (2026-12-20) Owner: "all our agents should have this as a
+  rule: BANNED UI/UX & VISUAL PATTERNS (STRICT ENFORCEMENT)", followed
+  by five lists: layout and containers, colour and lighting,
+  typography and bilingual, iconography, motion and interaction. Rule:
+  the full text is kept word for word in docs/standards/ui-bans.md.
+  Every agent that designs, builds, reviews or judges a screen, site,
+  app or visual works to it, for clients and for us, and every check
+  that can be made by code fails the work that breaks it.
+- **4se** (2026-12-20) Owner, on 4sd against older guidance: "which
+  2 contradicts, pick what is better"; "add more guidelines that would
+  prevent cheap and basic designs"; "anything that looks like it was
+  made with AI we also need to avoid it"; "no one should look at any
+  design we made and say 'it was made with ai in 2 minutes'; I want
+  them to have a premium feel of what we deliver". Rule: the lead's
+  ruling on each clash, the anti-cheap list and the machine-made list
+  are kept in docs/standards/ui-bans-2.md (text in
+  docs/briefs/w-k-ui-bans-2.md) and bind every agent like 4sd; every
+  picture and page faces a "would a viewer guess this was generated?"
+  judge, and a yes fails it.
+- **4sf** (2026-12-20) Owner: "ARTWORK, ILLUSTRATION & MEDIA RULES
+  (ZERO TOLERANCE)": no hand-coded SVG illustration (inline SVG only
+  for 16-24 px one-colour UI icons at 1.25 px), no flat geometric or
+  Corporate Memphis art, no wireframe-block previews, no flat
+  beige template cards; brand and content previews are studio-lit
+  editorial photographs or photoreal 3D renders, site previews are
+  live styled frames with real type and assets, ambient elements are
+  WebGL shaders, 3D scenes or soft light with film grain; a self-audit
+  before any UI ships deletes SVG over 28 px and solid decorative divs
+  and turns flat light card layouts into dark obsidian glass (08080A
+  void, heavy backdrop blur, 0.5 px hairlines). Full text in
+  docs/standards/ui-bans-2.md part E. Lead's reading: the obsidian
+  conversion binds our app and every in-app preview frame; a client's
+  own site keeps the palette of the concept the client chose, but
+  never flat template cards. 08080A is the deepest void; the brand
+  inks sit above it. Photographs from free libraries are allowed only
+  if editorial, licence-clear and free of the 4se stock cliches.
+- **4sg** (2026-12-20) Owner: "these guidelines i am sharing are not
+  for the sub sessions only. they are for the repo code. my agents
+  need to follow the guidelines fully." and "we always generate
+  pictures with nano banana 3 so we have no issues." Rule: 4sd, 4se
+  and 4sf are coded into the product: every MubinFlow agent that
+  designs, writes, reviews or judges carries them in its prompt and
+  its checks, and a test fails if one does not. Every picture is made
+  with Nano Banana 3 through our Google door; no stock or free-library
+  photographs anywhere (this replaces the free-library allowance in
+  4sf).
+- **4sh** (2026-12-20) Owner sent 200 banned patterns in ten groups
+  (layout, type, colour, artwork, icons, motion, forms and flows,
+  copy and bilingual craft, performance and engineering, brand
+  polish): "check these and add them as well to guidelines of the
+  agents ... verify" (not blindly). Rule: all 200 bind every MubinFlow
+  agent like 4sd to 4sg, in the prompts and the checks; the text and
+  the lead's rulings where they meet earlier rules (Arabic type,
+  WebGL budget, hero reveal, faces, UAE week and formats, the real
+  device gap) are in docs/standards/ui-bans-3.md, from
+  docs/briefs/w-k-ui-bans-3.md.
+- **4si** (2026-12-20) Owner: "i am assuming when i say add stuff
+  that in the future when i do any test, not a single mistake will
+  happen. so make sure this is the case." Rule: an owner rule is done
+  only when (1) it is in the prompt of every agent it binds, (2) a
+  code check or judge fails on a planted breach of it, (3) a live run
+  through the real agents on a realistic case shows it obeyed, and
+  (4) an owner-style acceptance run (the owner's own path, EN and AR,
+  phone and desktop) finds no breach. The lead reports a rule done to
+  the owner only after all four, with the run filed; anything short
+  of that is reported as not done, with the gap named.
+- **4sj** (2026-12-20) Owner, on testing on real phones (4sh item
+  180): "for phone test we will find a tool online later". Rule: no
+  paid device cloud for now; our checks run WebKit and mobile Chromium
+  with real device profiles, and every report names the real-phone
+  gap until the owner picks a tool.
+- **4sk** (2026-12-20) Owner: "you have to make sure the wiring in the
+  app is done correctly. so you wont tell me later that an agent made
+  a mistake because he couldn't access the knowledge or rules, or he
+  didnt use them or any excuse". Rule: every model call any agent
+  makes in the product goes through one door that assembles its
+  knowledge packs and the rules (4sd-4sh and every rule bound to its
+  role) and refuses the call if any is missing; each call records
+  which packs and rule versions it carried; a check fails if any call
+  site bypasses the door; each output is judged against the rules it
+  carried, and a breach sends it back before anyone sees it. "The
+  agent did not have or did not use the rule" is never an accepted
+  cause: if it happens, the wiring is the fault and is fixed with a
+  test.
+- **4sl** (2026-12-20) Owner: "you have seen the rivals i shared for
+  every service earlier? you understand that we have to beat them in
+  every aspect?" Rule: none of the five launch services (4rw) goes
+  live until it beats every rival filed for it (org/brand-rivals,
+  design-rivals with 4iq showcases and the Lovable, Figma and Wix bar
+  of 4ip, seo-rivals, social-rivals) on every aspect a client meets:
+  the work itself in a blind side-by-side on the same brief, speed to
+  first concepts, the app and ordering experience, Arabic as well as
+  English, revisions and support, delivery and hand-over, and price
+  once the price list is set (4ro). Each comparison is filed with its
+  sources; a single loss on any aspect blocks that service's launch
+  and is reported to the owner with the fix.
+- **4sm** (2026-12-20) Owner: "we will lift the judging once you
+  confirm that everything is built, tested, wiring is perfect, no
+  bugs, all test passed and merged". Rule: the judging hold (4oj,
+  4ok) stays until the lead reports all of that to the owner and the
+  owner lifts it. Until then every judge and comparison (machine-made
+  check, rival side-by-side 4sl, concept blind judge, Arabic gate) is
+  built and tested on fixtures to "ready to judge" and not run with a
+  paid model. The hold covers judging only: seats doing their work
+  (support replies, drafting, making) still run under 4kg caps.
+- **4sn** (2026-12-20) Owner, the most important part of 4sl: "there
+  isnt a thing that they can do and we cant". Rule: for each launch
+  service, every capability each filed rival offers (read from their
+  public pages, with the source) is listed and matched to ours; a
+  capability we lack blocks that service's launch until built and
+  proven, and is reported to the owner. Open with the owner: where a
+  rival's capability is one the owner has ruled out (selling domains
+  or hosting 4rz, UGC, photography and influencers later 4rw, markets
+  outside the UAE 4fq), the lead recommends those stay as owner
+  exceptions, listed by name.
+- **4so** (2026-12-20) Owner, on the exceptions to 4sn: "for domains
+  and market outside UAE i am fine as i have no plans for those. for
+  ugc and shoots, we will [need] time to register enough people thats
+  why i simply cant launch them at the same time". Rule: the only
+  exceptions to 4sn are selling domains or hosting (4rz), markets
+  outside the UAE (4fq), and UGC, influencer and photo or video
+  shoots until enough talent is registered (4rw). Everything else a
+  filed rival can do, each launch service must do too, and better.
+- **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we
+  serve all size. small, mid and big companies." Rule: MubinFlow's
+  audience is UAE businesses of every size, small, mid-sized and
+  large; no page, brief or pack for our own brand narrows it to small
+  or mid-sized. The site order takes this as amendment 3 through the
+  order's own amendment path, and the read-back is made again for the
+  owner's typed confirm.
+- **4sq** (2026-12-20) Owner, on 4sl and 4sn: "you see the quality
+  that horizonx.so can generate? we have to beat that. thats what i
+  meant. the same applies to everything else except what i confirmed
+  is excluded"; "for you not to miss a thing, you will need to
+  generate gaps list and start filling them otherwise you cant confirm
+  to me"; "you can raise the bar to 30 sub sessions". Rule: the bar
+  for each service is the best output of its strongest rival, studied
+  piece by piece (for websites, horizonx.so and the 4iq showcases).
+  A filed gap list (org/rival-gaps.json: rival, service, aspect or
+  capability, their best example with source, ours, gap, owner unit,
+  status) is kept and worked down; the lead cannot report "we beat
+  them" while any row is open. Up to 30 sub-sessions may run at once
+  (replaces 20 in 4fn).
+- **4sr** (2026-12-20) Owner, as client zero, on the mubinflow.ae
+  read-back with amendment 3: "its correct and feel free to upgrade
+  it". Rule: the read-back is confirmed with those words; our writers
+  and the concept council may raise the copy and ideas above the
+  summary, within its facts and every rule; no fact changes.
+- **4ss** (2026-12-20) Owner showed two designs (an app screen set and
+  a business-kit company profile) that broke 4sd-4sh and asked why.
+  Cause found by the lead: the rules reached the workers as briefs
+  before they reached the code; the rules module, the code checker
+  and the door binding for 4se-4sh were not yet merged, so nothing
+  stopped a breach, and the lead's own review did not catch them
+  first. Rule: no screen, page, document or picture is shown to the
+  owner or a client until the code checker passes on it, the agent
+  door shows it carried every bound rule, and the lead has reviewed
+  it against the full list; work made before a rule was added is
+  re-checked against it.
+- **4st** (2026-12-20) Owner, after the two failing designs: "i dont
+  want similar issues to pop up later. i said dont consider something
+  is done unless its proven". Rule: no unit, rule, screen, page,
+  document or picture is called done, accepted, merged as done or
+  shown, in HANDOVER, a report to the owner or any status file,
+  unless an acceptance record names its proofs and a code gate
+  passes on it: every check command with its filed output from the
+  same day, the live run output (4kg), the rules checker pass and
+  the door trace for anything visual (4ss), the lead's review line,
+  and every known gap listed. A record with an open gap reads
+  "not done". A worker's "done" is a claim until then. Work already
+  called done without such a record is re-proved or re-opened.
+- **4su** (2026-12-20) Owner: "its not just who makes the design.
+  everyone involved need to have the same guidelines and brief".
+  Rule: every agent that touches an order (intake, strategy, writing,
+  pictures, design, build, review, approval, judging, account and
+  support seats) carries the same full rule set (4sd-4st, the whole
+  standard, not a per-role slice) and the same signed brief with its
+  amendments. The agent door attaches both to every call on an order
+  and refuses the call if either is missing or stale; the trace logs
+  the rules version and the brief hash; a test fails if two calls on
+  one order show different rules versions or brief hashes.
+- **4sv** (2026-12-20) Owner, on the mubinflow.ae read-back: "summary
+  is fine, just make sure all apps are labeled this way: mubinflow -
+  insurance brookers, mubinflow - marketing, mubinflow - Event
+  Management, mubinflow - project Management ... and so on". Rule:
+  every product is named "MubinFlow - <Product>" in every client-
+  and public-facing text, in both languages (the name stays in Latin
+  letters in Arabic): MubinFlow - Insurance Brokers, MubinFlow -
+  Marketing, MubinFlow - Projects Management, MubinFlow - Legal,
+  MubinFlow - F&B, MubinFlow - Event Management, MubinFlow -
+  Facilities Management, MubinFlow - Factories. The lead keeps the
+  official wordmark case "MubinFlow", the spelling "Brokers" and the
+  names as filed in amendment 1. No other form ("MubinFlow for ...",
+  "MubinFlow Marketing") appears in such text; a check fails on one.
+  Filed on the mubinflow.ae order as an amendment; the owner's own
+  confirm of the corrected summary still comes through the client
+  path (4ss, the relay refusal).
+  Owner, on why: "because they all share the same logo. the
+  extension after the dash is difference". So every product uses the
+  one official MubinFlow logo; no product gets its own mark, colour
+  variant or icon in place of it. A product lockup is that logo with
+  " - <Product>" after it; only the suffix differs.
+- **4sw** (2026-12-20) Owner: "all those apps will be tailored
+  systems that will be sold for related companies. only the marketing
+  app is what lives on our website. the rest are directed to contact
+  page for demo booking or any inquiry". Rule: MubinFlow - Marketing
+  is the only product a visitor uses on our site (sign up and order
+  there once it launches; until launch its Start opens Contact with
+  Marketing preselected). Every other product (Insurance Brokers and
+  the six coming) is a tailored system sold to companies in its
+  sector: its page and card offer no sign-up, price or self-serve
+  start, only Contact for a demo booking or an inquiry, with the
+  product preselected. Filed on the mubinflow.ae order as an
+  amendment with 4sv.
+- **4sx** (2026-12-20) Owner: "marketing app should launch soon so
+  keep it "live" and its linked to the app you are building now".
+  Rule: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its
+  Start links to the MubinFlow - Marketing client app built in this
+  repo (sign-in and start), not to Contact. Replaces the "until
+  launch, Start opens Contact" part of 4sw and the read-back line
+  "The Marketing app is not live". A check fails if the site marks
+  Marketing as not live or points its Start anywhere but the app.
+- **4sy** (2026-12-20) Owner: "make sure the workflow has no gaps
+  cause i am expecting 0 bugs". Rule: every service's journey (sign-up,
+  service chat, brief and read-back, payment, concepts, pick, making,
+  approval, previews, revision, delivery, after-sale and support, and
+  the owner's dashboard) is mapped step by step in a filed workflow
+  gap list: each step names its code, its test, its live run and its
+  owner unit. One end-to-end journey test per launch service runs the
+  real flow from sign-up to delivery in EN and AR. The lead reports
+  "no gaps" only when the list has no open row, the full
+  `npm run check` and every package suite are green with zero
+  failures and zero unexplained skips, and the done gate passes.
+- **4sz** (2026-12-20) Owner, after the C2 sphere: "so again the
+  agents skip the guidelines." Cause found by the lead: the three app
+  design drafts (W-Xa, W-Xb, W-Xc) are made by worker sessions from
+  hand-written briefs, outside the coded flow and the agent door
+  (a side door, 4lc), and the code checker that would stop a breach
+  (check-ui-bans, W-K) is still not on keen, so each worker only
+  self-audits. Rule: no visual work proceeds until check-ui-bans is
+  on keen and wired into `npm run check` over lab/ and apps/; every
+  visual commit runs it; a visual made outside the flow is never a
+  deliverable, only an input the flow's own agents may use.
+- **4ta** (2026-12-20) Owner gave "for logos guidelines: 150 THINGS
+  TOP BRANDS NEVER DO IN LOGO DESIGN (FLAGSHIP BLACKLIST)" in five
+  groups (clichés 1-25, geometry 26-50, colour 51-75, wordmark and
+  bilingual craft 76-105, scale and production 106-150). The full
+  text and the lead's rulings are in docs/briefs/w-n-logo-bans.md,
+  filed as docs/standards/logo-bans.md. Rulings: they bind every logo
+  made for a client and every agent in a logo order (4su), not the
+  owner's own MubinFlow logo; library marks are starting geometry
+  only, every delivered mark gets a bespoke cut and none is ever
+  delivered twice; no image model draws a logo or letters (4mn);
+  test surfaces are #FFFFFF and our void #08080A; UAE meanings only
+  (4fq); the stricter rule wins where two overlap (4se). Every
+  machine-checkable item is a gate with a planted fault; the rest is
+  the held judges' rubric.
+- **4tb** (2026-12-20) Owner gave "for business cards: 100 THINGS
+  TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN" in
+  four groups (layout 1-25, typography 26-55, bilingual 56-75, colour
+  76-100). Full text in docs/briefs/w-n-card-bans-list.md, rulings in
+  docs/briefs/w-n-card-bans.md, filed as docs/standards/card-bans.md.
+  Rulings: client cards and every agent on them (4su); client palette
+  leads, near-black never #000000, gold only an example; two faces,
+  EN and AR; Arabic sizes never smaller than English; no free-mail;
+  print sizes, not screen rules; UAE only; stricter rule wins.
+- **4tc** (2026-12-20) Owner gave "100 THINGS TOP BRANDS NEVER DO IN
+  SEO & GEO (FLAGSHIP BLACKLIST)" in five groups. Full text in
+  docs/briefs/w-g-seo-geo/list.md (sources beside it), rulings in
+  docs/briefs/w-g-seo-geo/brief.md, filed as
+  docs/standards/seo-geo-bans.md. Rulings: binds client sites and
+  content and our own mubinflow.ae and every agent on them (4su);
+  UAE only; nothing posted off-site or anyone contacted without the
+  client's approval; no fake reviews or accounts; only verified
+  figures; prices only where released. Every checkable item is a
+  gate in the website makers' preflight and in `npm run check`.
+- **4td** (2026-12-20) Owner, on the lead's question whether support
+  seats may draft while judging is held (4sm): "yes allow them to
+  draft". The hold now covers judge calls only: seats may draft (for
+  example support replies) through the door; no judge verdict runs
+  and nothing a judge must pass is called good or shown until the
+  owner lifts the hold under 4sm.
+- **4te** (2026-12-20) Owner on the mubinflow.ae summary: "pages
+  should have products and all apps should be there except the
+  marketing since its treated differently. and within it there is a
+  detailed explanation that is written professionally about every
+  product. for content written, the agents should upgrade." Lead's
+  reading: the site gets a Products section listing the seven
+  tailored products (all but Marketing), each with its own detailed,
+  professionally written page reached from it; MubinFlow - Marketing
+  keeps its own treatment (Live, Start opens our client app). All
+  copy is rewritten and upgraded by the copy agents through the flow,
+  not carried over; Privacy and Terms keep their legal substance.
+  The order takes this as amendments 6 and 7 and a new brief version,
+  and the owner confirms the new read-back in the app.
+- **4tf** (2026-12-20) Owner, on whether Insurance Brokers is live:
+  "its live of course. this repo has it
+  https://github.com/ahmadmhdnabilalzain-bot/MubinFlow". MubinFlow -
+  Insurance Brokers shows Live; like the other tailored products it
+  leads to Contact or Book a demo, never to self-serve sign-up (4sw).
+  Its product page draws its facts only from that repository (public;
+  docs/broker, docs/marketing, docs/catalogue), never invented; any
+  figure or claim not found there is left out. No client names or
+  demo-company names on our site.
+- **4tg** (2026-12-20) Owner: "project management is half way
+  built: https://github.com/ahmadmhdnabilalzain-bot/project.management".
+  MubinFlow - Projects Management stays Coming soon (half built); its
+  product page draws its facts only from that repository and says
+  nothing it does not show; it leads to Contact for a demo or early
+  interest (4sw).
+- **4th** (2026-12-20) Owner: "factories almost buitl
+  https://github.com/ahmadmhdnabilalzain-bot/Manar-One". MubinFlow -
+  Factories stays Coming soon (almost built); its product page draws
+  its facts only from that repository; the repository's own name and
+  any company or client name in it never appear on our site; it
+  leads to Contact (4sw).
+- **4ti** (2026-12-20) Owner, on the rival plug-in apps: "figma is a
+  competitor for us. of course we wont connect to it. and no about
+  chat gpt of course". We build no Figma or ChatGPT app or plug-in
+  and connect to neither; those rival rows are exceptions, not gaps.
+  Also on 4tf-4th: products not finished are never shown as live;
+  their repositories are background for us, and pages may describe
+  them only as coming soon.
+- **4tj** (2026-12-20) Owner, on rival sector sites: "no ready made
+  sites. the whole point is that we tailor designs for our clients as
+  per their need. if we do ready templates then what is special
+  about us? there are many established companies who does that". We
+  sell no templates, theme packs or ready-made sector sites; every
+  design is made for its client from their brief. Rival rows for
+  templates or ready-made sites are exceptions, not gaps; a sector's
+  knowledge may inform a bespoke design but never ships as a layout.
+- **4tk** (2026-12-20) Owner: "skip game assets" and "skip
+  courses", then "newsletter and labs skipped also". We make no game
+  assets, sell no courses, and run no labs page or newsletter of our
+  own; those rival rows are exceptions, not gaps (as 4so).

@@ -1,0 +1,13 @@
+filed: 2026-12-20
+head: 59846f16
+cmd: pnpm --filter ./packages/worker-service exec vitest run tests/search-order.test.ts tests/search-set.test.ts
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/worker-service
+
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  05:59:19
+   Duration  3.41s (transform 77%, import 22%, tests 1%)
+
+exit: 0

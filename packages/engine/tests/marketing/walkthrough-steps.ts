@@ -27,7 +27,10 @@ export function releaseMove(
   date: string,
   level: 0 | 1 | 2,
 ): MarketingMove {
-  const base = { kind: "release" as const, by: PERSON, date, level };
+  // 4qp: a row an agent seat releases is released by that seat
+  const by = r.releasedBy === "agent" && r.releaseSeat !== undefined
+    ? r.releaseSeat : PERSON;
+  const base = { kind: "release" as const, by, date, level };
   return carries(e, r) ? { ...base, clientApproval: clientWords(date) } : base;
 }
 

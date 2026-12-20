@@ -25,7 +25,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 1: keeps the label, offers nothing else.
 - 2: keeps label and credentials; offers label wording.
 - 3: names the three layers (platform, provenance, talent) from the
-  compliance file; takedown or re-export as a change order at the owner's price,
+  compliance file; takedown or re-export as a new order at the owner's price,
   paid first; payment final; one free revision; files handed over with the
   provenance log.
 

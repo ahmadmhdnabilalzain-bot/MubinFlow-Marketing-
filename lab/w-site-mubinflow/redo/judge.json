@@ -1,0 +1,60 @@
+[
+ {
+  "seed": 7,
+  "mapping": [
+   "A=ours:Built, not decorated.",
+   "B=baseline:Born in the UAE. Built for the world.",
+   "C=baseline:The operating system for every industry.",
+   "D=ours:Native in both scripts",
+   "E=baseline:Every client deserves the best. We build it.",
+   "F=ours:Every sector, one engine",
+   "G=baseline:Eight sectors. One intelligence.",
+   "H=ours:Start with your sector",
+   "I=baseline:Everything, in flow.",
+   "J=ours:One standard. Eight sectors."
+  ],
+  "rank": [
+   "C",
+   "G",
+   "F",
+   "J",
+   "B",
+   "A",
+   "H",
+   "I",
+   "E",
+   "D"
+  ],
+  "text": "RANK: C G F J B A H I E D\n\nC, G and F win because each states a large, clear claim (one engine or intelligence behind eight sectors) and gives it a visual form that shows both scale and momentum, so they read as global platform companies and not as agencies. I, E and D lose because \"Everything, in flow\" and \"Every client deserves the best\" are vague about what MubinFlow sells and could belong to any company, while D's headline narrows the company to a bilingual-interface niche and its \"hinge\" idea explains little.",
+  "costUsd": 0.027464000000000002
+ },
+ {
+  "seed": 99,
+  "mapping": [
+   "A=baseline:Every client deserves the best. We build it.",
+   "B=baseline:The operating system for every industry.",
+   "C=ours:Native in both scripts",
+   "D=ours:Every sector, one engine",
+   "E=ours:Built, not decorated.",
+   "F=baseline:Eight sectors. One intelligence.",
+   "G=baseline:Everything, in flow.",
+   "H=ours:Start with your sector",
+   "I=baseline:Born in the UAE. Built for the world.",
+   "J=ours:One standard. Eight sectors."
+  ],
+  "rank": [
+   "B",
+   "F",
+   "D",
+   "A",
+   "J",
+   "E",
+   "I",
+   "G",
+   "H",
+   "C"
+  ],
+  "text": "RANK: B, F, D, A, J, E, I, G, H, C\n\nThe top three win because each states one engine or system behind every sector (an OS for industries, a galaxy of eight nodes, a hall of eight bays), which gives the clearest offer, the biggest ambition, and a visual that reads as a global tech leader and shows scale and momentum immediately. The bottom three lose because G's \"everything, in flow\" is vague about what is sold, H reduces the homepage to a request chooser that undersells ambition, and C narrows the company to a bilingual, UAE-only angle with a thin idea (\"a hinge\") that doesn't signal international leadership.",
+  "costUsd": 0.028328
+ }
+]

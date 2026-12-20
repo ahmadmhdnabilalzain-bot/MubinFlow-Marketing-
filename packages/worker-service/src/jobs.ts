@@ -3,7 +3,9 @@
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
 import { triage } from "./triage";
+import { socialOrderJobs } from "./social-order";
 import { orderJobs } from "./website-order";
+import { searchJobs } from "./search-jobs";
 import {
   dueSlot, JOBS, postReadyAt, yesterdayOf, type JobRow,
 } from "./jobs-table";
@@ -22,7 +24,8 @@ export type JobState = {
 
 /** What a pass over the jobs did, for the heartbeat. */
 export type JobRan = { job: string; slot: string;
-  state: JobState["state"] | "waiting-client" | "parked" };
+  state: JobState["state"] | "waiting-client" | "waiting-time" | "held"
+    | "parked" };
 
 export type JobEnv = {
   host: ServiceHost; ports: JobPorts; records: ServiceRecords;
@@ -157,7 +160,9 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   for (const row of JOBS) {
     if (row.every === "tick") continue;
     if (row.every === "order") {
-      out.push(...await orderJobs(e, row, client, at, zone));
+      const run = row.id === "search-order" ? searchJobs
+        : row.id === "social-order" ? socialOrderJobs : orderJobs;
+      out.push(...await run(e, row, client, at, zone));
       continue;
     }
     if (row.every === "after-post") {

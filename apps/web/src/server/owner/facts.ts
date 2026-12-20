@@ -9,23 +9,30 @@ import { listClients } from "../data/clients";
 import { firstShotOf } from "../data/first-shot";
 import { standingBoard } from "../data/standing";
 import { healthSource } from "../health-source";
-import { signupWorld } from "../signup";
-import type { Facts, HealthFact, OrderFact } from "../../owner/facts";
+import { emptyFacts, type Facts, type HealthFact }
+  from "../../owner/facts";
+import { costFact, KINDS, orderFact, runFact, supportFact, type Kind }
+  from "../../owner/records";
+import { fixtureRecords, fixtureStore, type FixtureStore }
+  from "./fixture";
 import { readAgents, readRules } from "./rules";
 
-const dayOf = (iso: string) => iso.slice(0, 10);
+type Rec = Record<string, unknown>;
+/** Reads the records of one kind for one client, from a source. */
+type Reader = (client: string, kind: Kind) => Promise<Rec[]>;
 
-async function ordersOf(): Promise<OrderFact[]> {
-  try {
-    const w = await signupWorld();
-    const all = await Promise.all((await w.book.clientIds())
-      .map((c) => w.book.orders(c)));
-    return all.flat().map((o) => ({ id: o.id, client: o.client,
-      tier: o.tier, service: o.service ?? null,
-      start: o.period.start, end: o.period.end, state: o.state,
-      paidAt: o.paidAt ?? null }));
-  } catch { return []; }
+async function liveReader(): Promise<Reader> {
+  const k = await kit();
+  return async (c, kind) => {
+    try {
+      const r = await k.ports.store.list(c, kind as never);
+      return r.ok ? r.records.map((x) => x.record as Rec) : [];
+    } catch { return []; }
+  };
 }
+
+const fixtureReader = (f: FixtureStore): Reader =>
+  async (c, kind) => fixtureRecords(f, c, kind);
 
 /** One look at health that raises and sends nothing: the source's own
  * read and its book of alerts as they stand. */
@@ -39,42 +46,50 @@ async function healthOf(): Promise<HealthFact | null> {
   } catch { return null; }
 }
 
+type Base = Pick<Facts, "clients" | "views" | "standing" | "firstShot"
+  | "health">;
+
+/** The facts of a business: the base readings, and every client's
+ * records of the four kinds, read the one way. */
+async function assemble(base: Base, read: Reader): Promise<Facts> {
+  const facts: Facts = { ...emptyFacts(new Date().toISOString()), ...base,
+    agents: readAgents(), rules: readRules() };
+  for (const c of base.clients.map((x) => x.client)) {
+    const v = base.views[c];
+    if (v) {
+      facts.tasks.push(...v.tasks.map((t) => ({ ...t, client: c,
+        stage: catalogue(t.artifact).stage })));
+    }
+    const [orders, runs, costs, support] = await Promise.all(
+      KINDS.map((kind) => read(c, kind)));
+    facts.orders.push(...orders!.map(orderFact));
+    facts.runs.push(...runs!.map((r) => runFact(c, r)));
+    facts.costs.push(...costs!.map((r) => costFact(c, r)));
+    facts.support.push(...support!.map((r) => supportFact(c, r)));
+  }
+  return facts;
+}
+
+async function fromFixture(f: FixtureStore): Promise<Facts> {
+  return assemble({ clients: f.clients, views: f.views,
+    standing: f.standing, firstShot: f.firstShot, health: f.health },
+  fixtureReader(f));
+}
+
 export async function loadFacts(seat: Seat): Promise<Result<Facts>> {
+  const fixture = fixtureStore();
+  if (fixture) return yes(await fromFixture(fixture));
   const k = await kit();
   const [list, board] = await Promise.all([listClients(seat),
     standingBoard(seat)]);
   if (!list.ok) return no(list.code, list.message);
   if (!board.ok) return no(board.code, board.message);
-  const ids = list.value.map((c) => c.client);
-  const views = await Promise.all(ids.map((c) => clientView(seat, c)));
-  const facts: Facts = { asOf: new Date().toISOString(),
-    clients: list.value, views: {}, tasks: [], orders: await ordersOf(),
-    runs: [], costs: [], standing: board.value, firstShot: null,
-    costTable: null, health: await healthOf(), agents: readAgents(),
-    rules: readRules() };
+  const views: Facts["views"] = {};
+  const got = await Promise.all(list.value.map((c) =>
+    clientView(seat, c.client)));
+  got.forEach((v, i) => { if (v.ok) views[list.value[i]!.client] = v.value; });
   const shot = await firstShotOf(k);
-  if (shot.ok) facts.firstShot = shot.value;
-  for (const [i, v] of views.entries()) {
-    const c = ids[i]!;
-    if (!v.ok) continue;
-    facts.views[c] = v.value;
-    facts.tasks.push(...v.value.tasks.map((t) => ({ ...t, client: c,
-      stage: catalogue(t.artifact).stage })));
-    const [runs, costs] = await Promise.all([
-      k.ports.store.list(c, "agent-run"),
-      k.ports.store.list(c, "cost-entry")]);
-    if (runs.ok) {
-      facts.runs.push(...runs.records.map((x) => x.record).map((r) => ({
-        id: r.id, client: c, task: r.task, agent: r.agent, model: r.model,
-        state: r.state, day: dayOf(r.startedAt),
-        costMicros: Number(r.actualCost), failed: r.state === "failed" })));
-    }
-    if (costs.ok) {
-      facts.costs.push(...costs.records.map((x) => x.record).map((e) => ({
-        client: c, order: e.order ?? null, kind: e.kind ?? null,
-        agent: e.agent ?? null, provider: e.provider,
-        day: dayOf(e.recordedAt), costMicros: Number(e.cost) })));
-    }
-  }
-  return yes(facts);
+  return yes(await assemble({ clients: list.value, views,
+    standing: board.value, firstShot: shot.ok ? shot.value : null,
+    health: await healthOf() }, await liveReader()));
 }

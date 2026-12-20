@@ -1,0 +1,14 @@
+[
+ {
+  "X": "ours",
+  "Y": "theirs",
+  "text": "X: 6\nY: 3\n\nX closest pair: 3 (\"One standard. Eight sectors.\") and 5 (\"Start with your sector\") are nearest, since both present the eight sectors as a single index/list-like structure that leads to a sector-specific request, differing mainly in the ruler metaphor versus giant-type chooser.\n\nY closest pair: 1 (\"The operating system for every industry\") and 4 (\"Everything, in flow\") are nearest, since both are one continuous glowing 3D/WebGL object that morphs into sector scenes as you scroll, telling the same \"single engine behind everything\" story.",
+  "costUsd": 0.022868
+ },
+ {
+  "X": "theirs",
+  "Y": "ours",
+  "text": "X: 4\nY: 6\n\n**X closest pair:** 1 and 4 tell the same \"one engine behind every sector\" story with the same device, a single luminous WebGL form that morphs into sector scenes as you scroll. Only the shape of that form (core or ribbon) differs.\n\n**Y closest pair:** 3 and 5 both set the eight sectors as one typographic index, in the form of a ruler or a list of giant type, and both end on a \"pick your sector, request in one step\" action.",
+  "costUsd": 0.029074000000000003
+ }
+]

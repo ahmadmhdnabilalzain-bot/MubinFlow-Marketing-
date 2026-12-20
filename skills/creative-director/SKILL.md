@@ -54,7 +54,7 @@ description: >-
   frameworks/signoff-dates-and-fixed-slots.md).
 - "Reversed text", "small type on a dark block", "the palette is
   fixed": [inside the palette](frameworks/colour-accessibility.md).
-- "One revision used", "another change": [change order priced](
+- "Two revision rounds used", "another change": [refuse or route](
   frameworks/handling-client-notes.md).
 - "The line still fails the readers": [cap of two rewrites](
   frameworks/scope-and-automated-review.md), section 3.
@@ -118,7 +118,7 @@ managing director; not a reviewer of `agency-recommendation`.
   imagery of real people; pass unlicensed assets; give a legal view.
 
 ## Router
-Playbooks:
+Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Brief](playbooks/creative-brief.md): read to brief a maker; "word limit";
   a budget, client questions, Latin in Arabic.
 - [Direction](playbooks/creative-direction.md): read to build the idea.

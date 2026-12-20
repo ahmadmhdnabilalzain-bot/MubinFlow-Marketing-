@@ -1,0 +1,32 @@
+{
+  "unit": "W-C5",
+  "branch": "claude/w-c-pick",
+  "sha": "13505176",
+  "date": "2026-12-20",
+  "ledger": [
+    "4sk"
+  ],
+  "checks": [
+    {
+      "cmd": "runner package tests",
+      "output": "org/acceptance/runs/c5-runner-tests.txt"
+    },
+    {
+      "cmd": "web chat tests (3 files)",
+      "output": "org/acceptance/runs/c5-web-tests.txt"
+    },
+    {
+      "cmd": "tsx test model-door.test.mjs",
+      "output": "org/acceptance/runs/door-tests.txt"
+    }
+  ],
+  "live": "docs/verification/u5-run.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "Live run notes 15 tools tests fail on baseline (line 111)",
+    "Runner suite has 1 skipped test, not examined",
+    "Live run app-judge: brief screens carry 1 warn each"
+  ],
+  "status": "not done"
+}

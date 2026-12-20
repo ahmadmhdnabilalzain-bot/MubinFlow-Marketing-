@@ -70,7 +70,7 @@ Topics: 66. Held: 58. Thin: 6. Missing: 2.
 - HELD: SOP writing (~playbooks/sop-writing.md, ~templates/sop.md)
 - HELD: Watch rules and alerting (~playbooks/watch-rules.md)
 - HELD: Scope and change orders (operational view)
-  (~playbooks/scope-and-change-orders.md, ~scripts/change-price.mjs)
+  (~playbooks/scope-and-new-orders.md, ~scripts/change-price.mjs)
 - HELD: Incident management: severity, comms, post-incident review
   (~playbooks/incident-response.md). Lacks: SRE-style blameless review and error
   budgets

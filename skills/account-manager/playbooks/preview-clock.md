@@ -26,7 +26,8 @@ rules, not examples.
 2. **Inside the window?** Compare the client's message time with the
    window's end. Done when both times are in the log.
 3. **Class of the answer.** Approve; clear workable change (a counted round);
-   rework or new direction (new order); reshoot (new order); unclear (questions
+   new direction after the pick (refused, locked); reshoot (refused); fact
+   correction (done, no round); unclear (questions
    back). One class per point.
 4. **Same class given earlier?** Look in the log. A point already
    used as the two rounds are not free again; a point that undoes an

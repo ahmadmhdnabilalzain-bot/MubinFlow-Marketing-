@@ -1,0 +1,59 @@
+{
+  "note": [
+    "The knowledge door (LEDGER 4sk). Every model call of an agent",
+    "names a role; the door resolves it to a roster agent, loads the",
+    "agent's packs (agents/<id>/agent.md 'skills') and the rule modules",
+    "bound to it, and refuses the call if any is missing or empty.",
+    "A module with 'check' also judges the agent's output before it is",
+    "'inline' modules are put into the call whole.",
+    "Every module goes to every agent (LEDGER 4su)."
+  ],
+  "version": 1,
+  "aliases": {
+    "arabic-seat": "arabic-editor",
+    "media-generation": "generation-specialist",
+    "intake": "client-onboarding",
+    "motion-notes": "film-editor",
+    "ai-visibility": "marketing-analyst"
+  },
+  "modules": [
+    {
+      "id": "mistakes-of-agents",
+      "files": [
+        "org/mistakes-of-agents.json"
+      ],
+      "roles": "*",
+      "inline": "all-mistakes"
+    },
+    {
+      "id": "ui-bans",
+      "files": [
+        "docs/standards/ui-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ambition-copy",
+      "files": [
+        "tools/lib/ambition-gate.mjs"
+      ],
+      "roles": "*",
+      "check": {
+        "file": "tools/lib/ambition-gate.mjs",
+        "fn": "copyAmbitionFaults"
+      },
+      "checkRoles": [
+        "copywriter",
+        "creative-director",
+        "marketing-strategist",
+        "social-media-manager"
+      ]
+    }
+  ],
+  "expectedStandards": [
+    "docs/standards/ui-bans.md",
+    "docs/standards/ui-bans-2.md",
+    "docs/standards/ui-bans-3.md"
+  ]
+}

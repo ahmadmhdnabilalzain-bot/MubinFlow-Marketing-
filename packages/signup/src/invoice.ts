@@ -78,13 +78,7 @@ export function invoiceRows(v: Invoice): Row[] {
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
   }
-  if (v.vat.rateBp > 0) {
-    rows.push({ en: "Net (AED)", ar: "الصافي بالدرهم",
-      value: fromFils(v.netFils) },
-    { en: `VAT ${v.vat.rateBp / 100}% (AED)`,
-      ar: "ضريبة القيمة المضافة بالدرهم",
-      value: fromFils(v.vat.amountFils) });
-  }
+  // LEDGER 4ru: no VAT line, rate or wording on an invoice
   rows.push({ en: "Total (AED)", ar: "الإجمالي بالدرهم",
     value: fromFils(v.grossFils) });
   if (v.creditFils > 0) {

@@ -70,3 +70,25 @@ avoid a duplicate live check, run it from one place at a time.
 
 Live run: `docs/verification/scheduler-run.txt`
 (`node --import tsx tools/scheduler-scenario.mjs`).
+
+## Order rules (4rg, 4rm)
+
+With `--orders <dir>` (`<dir>/<client>/order.json`, the flow's own order
+file) the scheduler reads each order through the real website-order
+flow: the step and when the order arrived at it (the order job's
+record), paid and the job from the order file, the revision rounds and
+the approval from the store.
+
+- A client step waits: one reminder every 24 hours, before and after
+  payment. The worker's order job sends no reminder and parks nothing.
+- 30 silent days after payment: the order's record is marked `closed`
+  (the order job runs no further step), the job is filed `closed` by
+  `{kind: "system"}` (the client's app then shows the order as closed
+  with the new-order line), no refund, one closing note.
+- 7 days after the second round with no approval: one note asks for the
+  issue, filed for the `account-director` seat.
+- The worker's own stage notes (`client-message` records) are handed to
+  the channel once each too.
+
+Live run: `docs/verification/w-e3-run.txt`
+(`node --import tsx tools/w-e3-scenario.mjs`).

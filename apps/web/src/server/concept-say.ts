@@ -1,0 +1,62 @@
+// The concept chat on the host (LEDGER 4rq): the client who hesitates
+// over the concepts, or asks for more, talks to the account manager,
+// who asks what is missing and files one adjustment of one concept
+// after the client's yes. There is no third set. Loaded by file address.
+import {
+  marketingConceptChat, type MarketingConceptAgent,
+  type MarketingConceptShown,
+} from "@payroll/marketing/marketing";
+import { withUsage } from "../../../../tools/lib/usage.mjs";
+import { loadServer } from "./load";
+import type { HostKit } from "./kit";
+import type { Seat } from "./seat";
+
+const slot = globalThis as unknown as { __mubinConcept?:
+  MarketingConceptAgent };
+
+/** The host sets who holds the concept chat. */
+export const setConceptAgent = (a: MarketingConceptAgent) => {
+  slot.__mubinConcept = a;
+};
+
+const noAgent: MarketingConceptAgent = async () => {
+  throw new Error("no concept agent is set on this host");
+};
+
+async function agentOf(): Promise<MarketingConceptAgent> {
+  if (slot.__mubinConcept) return slot.__mubinConcept;
+  const model = process.env["MARKETING_CHAT_MODEL"];
+  if (!model) return noAgent;
+  const m = await loadServer<typeof import("./chat-people")>(
+    "chat-people.ts");
+  return (slot.__mubinConcept = m.runnerConceptAgentOf(model));
+}
+
+type Body = { landingConcepts?: { id: string; headline: string;
+  centralIdea: string; status: string }[];
+  earlierSets?: { id: string; headline: string; centralIdea: string }[][] };
+
+/** The concepts the client has seen, and how many sets were made. */
+function shownIn(body: Body):
+{ concepts: MarketingConceptShown[]; setsMade: number } {
+  const now = (body.landingConcepts ?? []).filter((c) =>
+    c.status === "approved").map((c) => ({ id: c.id, headline: c.headline,
+    idea: c.centralIdea,
+    set: ((body.earlierSets?.length ?? 0) + 1) as 1 | 2 }));
+  const before = (body.earlierSets ?? []).flat().map((c) => ({ id: c.id,
+    headline: c.headline, idea: c.centralIdea, set: 1 as const }));
+  return { concepts: [...before, ...now],
+    setsMade: (body.earlierSets?.length ?? 0) + 1 };
+}
+
+/** The client says something in the concept chat. */
+export async function conceptSay(k: HostKit, seat: Seat, client: string,
+  job: string, words: string, body: Body, lockedTo?: string) {
+  const chat = marketingConceptChat({ ports: k.ports,
+    agent: await agentOf() });
+  // the call names its job, step and role: the door (4sk) needs them
+  return withUsage({ job, step: "concept-chat", role: "account-manager" },
+    () => chat.reply(client, job, words, { kind: "client",
+      id: seat.signer.userId }, { ...shownIn(body),
+      ...(lockedTo ? { lockedTo } : {}) }));
+}

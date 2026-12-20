@@ -193,4 +193,5 @@ in 4K (cost-sheet line AED 2,200 more). Reserve AED 9,000 of a
 
 - A quote that lists "usage included" with no media or term.
 - Contingency on contingency.
-- A reserve spent on a client change; a change is a change order.
+- A reserve spent on a client change; a client change beyond the two rounds is
+  refused plainly.

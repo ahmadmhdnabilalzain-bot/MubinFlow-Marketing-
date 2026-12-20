@@ -31,8 +31,12 @@ const NORM = (w: string) => w.replace(/[\u064B-\u0652\u0640]/g, "");
 const unquoted = (t: string) => t.replace(/«[^»]*»/gu,
   (q) => "_".repeat(q.length));
 
+/** `variety` is the Arabic the client asked for (LEDGER 4rh): only an
+ * asked-for dialect lets spoken words stand; the punctuation rules
+ * hold for every variety. */
 export function marketingArabicRules(
   lines: readonly MarketingArabicLine[],
+  variety: "msa" | "gulf" = "msa",
 ): MarketingArabicFinding[] {
   const out: MarketingArabicFinding[] = [];
   const spoken = new Set(MARKETING_ARABIC_SPOKEN.map(NORM));
@@ -46,7 +50,7 @@ export function marketingArabicRules(
           fix: fix(m[0].length === 1 ? m[0] : at) });
       }
     }
-    for (const w of text.split(/[\s.،؛؟!:«»"()]+/u)) {
+    for (const w of variety === "gulf" ? [] : text.split(/[\s.،؛؟!:«»"()]+/u)) {
       const k = NORM(w);
       if (spoken.has(k) || spoken.has(k.replace(/^[وف]/, ""))) {
         out.push({ source: "engine", line: l.id, excerpt: w,

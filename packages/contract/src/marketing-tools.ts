@@ -192,12 +192,16 @@ export type MarketingReviewRecordInput =
 export const MarketingSignoffDecideInput = z.strictObject({
   client,
   ref: MarketingRef,
-  kind: z.enum(["sign-off", "approval"]),
+  kind: z.enum(["sign-off", "approval", "release"]),
   decision: z.enum(["pass", "return"]),
   openItems: OpenItems,
 }).superRefine((v, ctx) => {
   if (v.decision === "return" && v.openItems.length === 0) {
     fail(ctx, ["openItems"], "a return lists at least one open item");
+  }
+  if (v.kind === "release" && v.decision !== "pass") {
+    fail(ctx, ["decision"], "a seat releases a document or leaves it; "
+      + "a return is a sign-off's");
   }
 });
 export type MarketingSignoffDecideInput =

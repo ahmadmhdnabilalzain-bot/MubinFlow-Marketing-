@@ -35,7 +35,7 @@ const HEADS = ["Rooms that feel settled | غرف تشعر فيها بالسكي�
 
 /** Files the previews of a job: five passed and one held. */
 export async function seedPreviews(kit: HostKit, job: string,
-  version = 40) {
+  version = 40, ids: readonly string[] = []) {
   const f = loadFixture("concept-preview");
   const base = f["envelope"] as Record<string, unknown>;
   const rows: unknown[] = [];
@@ -43,7 +43,7 @@ export async function seedPreviews(kit: HostKit, job: string,
     const put = await kit.ports.files.put(CLIENT, { purpose: "preview",
       bytes: pictureOf(i), extension: "png" });
     if (!put.ok) throw new Error(put.message);
-    rows.push({ concept: `idea-${i + 1}`, headline: head,
+    rows.push({ concept: ids[i] ?? `idea-${i + 1}`, headline: head,
       image: put.ref, prompt: "p", verdict: "v", outcome: "passed",
       reasons: [], rounds: 1, costUsd: 0.2 });
   }
@@ -67,5 +67,17 @@ export async function payOrder(kit: HostKit, order: string) {
   if (!g.ok) throw new Error(g.message);
   const r = await s.replace(CLIENT, "signup-order", { ...g.record,
     state: "paid", paidAt: new Date().toISOString() }, g.version);
+  if (!r.ok) throw new Error(r.message);
+}
+
+/** The signed-off concepts document of a job (a fictional roaster). */
+export async function seedConceptDoc(kit: HostKit, job: string,
+  version = 50) {
+  const f = loadFixture("website-concept");
+  const doc = { client: CLIENT, jobNumber: job, envelope: {
+    ...(f["envelope"] as object), client: CLIENT, version,
+    status: "signed-off" }, body: f["body"] };
+  const r = await kit.ports.store.create(CLIENT, "document",
+    doc as never);
   if (!r.ok) throw new Error(r.message);
 }

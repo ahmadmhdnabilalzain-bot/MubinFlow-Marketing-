@@ -1,23 +1,28 @@
-// The Claude Messages API (api.anthropic.com/v1/messages) in the usage
+// The Claude Messages API (route /v1/messages) in the usage
 // meter (LEDGER 4la, 4ro): what a call is held at before it is sent and
 // what the answer's own `usage` says it cost. Pure: no file, no network.
-// Prices come from the table the meter passes in; a call that used a
-// price the table has no row for (cache reads and writes, the search
-// and fetch tools) is "unknown", never guessed.
+// Prices come from the table the meter passes in (usage-prices.json):
+// tokens in and out, cache reads and writes, web search, and the Batch
+// API at half rate. A price with no row makes the cost "unknown",
+// never a guess.
 const MAX_OUT = 8192;
+export const BATCH_RESULTS = /^\/v1\/messages\/batches\/\w+\/results$/;
 
 const chars = (v) => typeof v === "string" ? v.length
   : Array.isArray(v) ? v.reduce((a, x) => a + chars(x), 0)
     : v && typeof v === "object" ? Object.values(v).reduce(
       (a, x) => a + chars(x), 0) : 0;
 
+const key = (m, part) => `anthropic/${m}:${part}`;
+
 /** What a request is held at: the prompt at 4 characters a token, and
- * the output at the request's own `max_tokens` (the worst case). */
+ * the output at the request's own `max_tokens` (the worst case). A
+ * batch's results are read, not sent: held at the provider fallback. */
 export function anthropicEstimate(r, model, priceRow) {
-  const inRow = `anthropic/${model}:in`;
-  const outRow = `anthropic/${model}:out`;
-  const pin = priceRow(inRow);
-  const pout = priceRow(outRow);
+  if (BATCH_RESULTS.test(r.path)) return { micros: null, units: {},
+    rows: [], basis: "no-row" };
+  const pin = priceRow(key(model, "in"));
+  const pout = priceRow(key(model, "out"));
   const tIn = Math.ceil(chars(r.json?.messages) / 4
     + chars(r.json?.system) / 4);
   const tOut = r.json?.max_tokens ?? MAX_OUT;
@@ -25,26 +30,80 @@ export function anthropicEstimate(r, model, priceRow) {
   if (!pin || !pout) return { micros: null, units, rows: [],
     basis: "no-row" };
   const micros = tIn * pin.micros + tOut * pout.micros;
-  return { micros, worstMicros: micros, units, rows: [inRow, outRow],
-    basis: "estimate" };
+  return { micros, worstMicros: micros, units,
+    rows: [key(model, "in"), key(model, "out")], basis: "estimate" };
 }
 
-/** The cost an answer reports: input and output tokens at their rows.
- * Cache tokens and server tools have no row: the cost is unknown. */
+/** The tokens and tools of one reply's `usage`, by price part. */
+function partsOf(u, batch) {
+  const w = u.cache_creation ?? {};
+  const w5 = w.ephemeral_5m_input_tokens
+    ?? (w.ephemeral_1h_input_tokens === undefined
+      ? u.cache_creation_input_tokens ?? 0 : 0);
+  const parts = [[batch ? "batch-in" : "in", u.input_tokens ?? 0],
+    [batch ? "batch-out" : "out", u.output_tokens ?? 0],
+    ["cache-write-5m", w5], ["cache-write-1h",
+      w.ephemeral_1h_input_tokens ?? 0],
+    ["cache-read", u.cache_read_input_tokens ?? 0]];
+  return parts.filter(([, n]) => n > 0);
+}
+
+/** USD micros of one reply, or null when a part has no price row. */
+function replyMicros(model, u, batch, priceRow) {
+  let micros = 0;
+  const rows = [];
+  for (const [part, n] of partsOf(u, batch)) {
+    const p = priceRow(key(model, part));
+    if (!p || (batch && /cache/.test(part))) return null;
+    micros += n * p.micros;
+    rows.push(key(model, part));
+  }
+  const searches = Number(u.server_tool_use?.web_search_requests) || 0;
+  if (searches) {
+    const p = priceRow("anthropic/web_search:request");
+    if (!p || batch) return null;
+    micros += searches * p.micros;
+    rows.push("anthropic/web_search:request");
+  }
+  return { micros, rows };
+}
+
+const unitsOf = (u) => ({ tokensIn: u.input_tokens ?? 0,
+  tokensOut: u.output_tokens ?? 0,
+  ...(u.cache_read_input_tokens || u.cache_creation_input_tokens
+    ? { cacheTokens: (u.cache_read_input_tokens ?? 0)
+      + (u.cache_creation_input_tokens ?? 0) } : {}),
+  ...(u.server_tool_use?.web_search_requests
+    ? { searches: u.server_tool_use.web_search_requests } : {}) });
+
+/** The cost an answer reports, from its own `usage`. */
 export function anthropicActual(e, j, priceRow) {
   const u = j?.usage;
   if (!u) return null;
-  const units = { tokensIn: u.input_tokens ?? 0,
-    tokensOut: u.output_tokens ?? 0 };
-  const cache = (u.cache_read_input_tokens ?? 0)
-    + (u.cache_creation_input_tokens ?? 0);
-  const tools = Object.values(u.server_tool_use ?? {})
-    .reduce((a, n) => a + (Number(n) || 0), 0);
-  if (cache) units.cacheTokens = cache;
-  if (tools) units.serverToolCalls = tools;
-  const pin = priceRow(`anthropic/${j.model ?? e.model}:in`);
-  const pout = priceRow(`anthropic/${j.model ?? e.model}:out`);
-  if (!pin || !pout || cache || tools) return { micros: null, units };
-  return { micros: units.tokensIn * pin.micros
-    + units.tokensOut * pout.micros, units, rows: e.rows };
+  const got = replyMicros(j.model ?? e.model, u, false, priceRow);
+  return { micros: got?.micros ?? null, units: unitsOf(u),
+    ...(got ? { rows: got.rows } : {}) };
+}
+
+/** The cost of a batch's results (JSON lines, one result a request),
+ * at the half-rate rows. A result that failed costs nothing; a result
+ * that used the cache or a tool has no batch row: unknown. */
+export function anthropicBatchActual(text, priceRow) {
+  let micros = 0;
+  let model = "batch";
+  const units = { tokensIn: 0, tokensOut: 0 };
+  const rows = new Set();
+  for (const line of String(text).split("\n").filter(Boolean)) {
+    let m;
+    try { m = JSON.parse(line)?.result?.message; } catch { m = null; }
+    if (!m?.usage) continue;
+    const got = replyMicros(m.model, m.usage, true, priceRow);
+    if (!got) return { micros: null, units, model: m.model ?? model };
+    model = m.model;
+    micros += got.micros;
+    got.rows.forEach((r) => rows.add(r));
+    units.tokensIn += m.usage.input_tokens ?? 0;
+    units.tokensOut += m.usage.output_tokens ?? 0;
+  }
+  return { micros, units, rows: [...rows], model };
 }

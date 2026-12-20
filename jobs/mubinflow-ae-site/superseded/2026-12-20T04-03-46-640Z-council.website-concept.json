@@ -1,0 +1,1372 @@
+{
+  "envelope": {
+    "artifact": "website-concept",
+    "client": "mubinflow-ae-site",
+    "version": 6,
+    "date": "2026-12-19",
+    "author": "creative-director",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 4
+      },
+      {
+        "artifact": "assessment-website",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Arabic editor approves the Arabic new in v5: council-1 headline and its Arabic marks and actions, and the MubinFlow Marketing note used in all five.",
+        "owner": "arabic-editor",
+        "due": "2026-12-24",
+        "point": "arabic-lines"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "After the owner's go on one concept: write EN and MSA copy for its headline, message, suite rows and actions; 'smart', never 'AI'; no prices, no promised result; every action label names its product."
+      },
+      {
+        "to": "graphic-designer",
+        "next": "After the owner's go: set type and colour of the chosen concept, each text colour on its named ground (AA 4.5:1), control borders and focus ring 3:1; Arabic display lh 1.3, tracking 0; Live mark on MubinFlow for Insurance Brokers only; yellow on the action only; check the 32px favicon."
+      },
+      {
+        "to": "generation-specialist",
+        "next": "After the owner's go: make the MubinFlow Marketing illustration (not an interface) and the chosen page picture from its prompt; leave each product frame empty for its named supplied screenshot file; no people."
+      },
+      {
+        "to": "web-developer",
+        "next": "After the owner's go: plan the chosen layout in EN and AR, full RTL, Contact preselecting the product from Start Marketing and Book a demo; place the named supplied screenshot files unaltered; reduced-motion stills; focus never hidden."
+      },
+      {
+        "to": "cro-specialist",
+        "next": "After the owner's go: check the chosen concept keeps one action close on phone, that nothing fixed hides focus, and that both actions reach Contact with the product preselected."
+      }
+    ]
+  },
+  "body": {
+    "brand": {
+      "logo": "mubinflow-wordmark-ink.svg",
+      "files": [
+        "mubinflow-wordmark-ink.svg",
+        "mubinflow-wordmark-paper.svg",
+        "favicon.svg",
+        "app-icon-180.png"
+      ],
+      "colours": [
+        "10151C",
+        "232B36",
+        "F4F6F8",
+        "434C59",
+        "5B6471",
+        "AEB7C4",
+        "F7C948"
+      ]
+    },
+    "conceptReview": {
+      "job": "agency-only",
+      "awaitingGo": true,
+      "bench": "jobs/mubinflow-ae-site/docs/website-concept-bench.json"
+    },
+    "business": {
+      "reactionWanted": "A UAE owner or manager sees in seconds that MubinFlow is a calm, premium suite for their sector, in Arabic and English, sees what is live today, and starts Marketing or books a demo of MubinFlow for Insurance Brokers in one action.",
+      "sector": "software",
+      "software": true
+    },
+    "theIdea": {
+      "bigIdea": "Five whole page designs for mubinflow.ae, each led by its own signed statement (S5, S2, S4, S6, S3), headline, supplied MubinFlow for Insurance Brokers screen and first screen. Held together by the whole suite shown honestly: a Live mark on MubinFlow for Insurance Brokers alone, Not live yet beside every early Start Marketing, Coming soon on the six named others; calm restraint on the client's colours; one action always near. They are not five pictures of one idea, nor a feature catalogue like the current home page.",
+      "swapTest": "Put another software maker's name on any of the five and it no longer holds. Each rests on MubinFlow's supplied broker demo screens, its eight named products and their honest status, the maker and DET licence line, and Arabic composed for UAE owners.",
+      "whyItFits": "The brief asks for ultra-luxury, minimal and calm, with the offer clear in seconds, in English and Arabic with full right-to-left layout. The assessment found a long HR and payroll page with no sector products, no Contact page and no product choice. Each concept puts the eight products and their true status on the landing page, and sends Start Marketing and Book a demo for MubinFlow for Insurance Brokers to Contact with the product preselected."
+    },
+    "lessonsShown": [
+      "A concept is a whole page (4lj)",
+      "Suite shown whole on landing (4lk)",
+      "Ideas first, build rules later",
+      "Five headlines, messages and screens"
+    ],
+    "sourcesRead": [
+      {
+        "source": "client-brief",
+        "cited": "The client brief signed off and client-confirmed on 2026-12-18 (Status: Confirmed, nothing open). Six pages; both actions to Contact preselected; footer as given, no TRN; kept colours; no prices; Marketing not live. 14 files, all read."
+      },
+      {
+        "source": "assessment-website",
+        "cited": "assessment-website v2: f1 the home page sells HR and payroll, not the sector products; f2 one long page; f3 /contact returns 404; f7 a dense single sans misses the calm feel; f9 no product choice."
+      },
+      {
+        "source": "product-screen-inventory",
+        "cited": "Eight supplied Insurance Brokers screenshots, fictional demo data. The council used six: broker-insurance, client-claims, client-home, company-fleet, client-cover, broker-home. company-overview leads cd-sector-chapters; company-medical stays for its page."
+      }
+    ],
+    "conceptComments": [
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Return on version 3: 'one product picture' was written, but the record has 14 files, eight of them Insurance Brokers screenshots.",
+        "status": "done",
+        "answer": "council-1, 2, 5 and 6 now say which supplied file leads the page, one of the eight screenshots, the rest kept for the Insurance Brokers page. sourcesRead gives the upload record."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Text colours were named without their ground.",
+        "status": "done",
+        "answer": "Every lookAndFeel and prompt names each text colour as #RRGGBB on #RRGGBB; all pairs meet 4.5:1 (lowest: #434C59 on #F4F6F8, about 8:1)."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Some prompts showed a bare 'Live mark' on a register row.",
+        "status": "done",
+        "answer": "Every Live mark reads 'Live · MubinFlow for Insurance Brokers' in all eight concepts."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-6",
+        "point": "council-6 named no type families, and its prompt stopped at the first screen.",
+        "status": "done",
+        "answer": "DM Serif Display with Markazi Text, Inter with IBM Plex Sans Arabic, IBM Plex Mono (design-foundations/fonts/pairings-tested.md); prompt runs header to footer."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Coming products in council-1 to council-6 were unnamed or 'named when ready', but the suite record names all six.",
+        "status": "done",
+        "answer": "All six named from the suite record, each showing Coming soon, in every concept."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-2",
+        "point": "Hero email fields (council-1, 2, 5) add a second form; the brief holds the Contact form only.",
+        "status": "done",
+        "answer": "Fields removed; Start Marketing and Book a demo for MubinFlow for Insurance Brokers open Contact with the product preselected."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-5",
+        "point": "The gold thread uses yellow as decoration, and 'Ask to be told' is an action the brief does not hold.",
+        "status": "done",
+        "answer": "Thread is a slate AEB7C4 hairline; coming products carry no action."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-3",
+        "point": "council-2, 3, 4 and 5 all set headline left and screen right in their first screen.",
+        "status": "done",
+        "answer": "council-3 a centred typographic first screen on ink; council-4 a large centred plate, headline beneath; council-5 a tall crop rising from an expanded dock that holds the headline (made in v5)."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-3",
+        "point": "'Approved. Then billed.' could read as a price claim.",
+        "status": "done",
+        "answer": "'Then billed' removed; headline 'Approved.'"
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Page pictures stopped early and asked for 'a real ... screen'.",
+        "status": "done",
+        "answer": "All prompts run header to footer, footer lines word for word, and leave an empty frame for the named supplied file, placed unaltered; no interface drawn."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "'Arabic comes first' demotes English and does not say what MubinFlow is.",
+        "status": "done",
+        "answer": "Headline 'Arabic first, English its equal'; the hero subline says MubinFlow is business systems for UAE companies."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Product names set in Arabic.",
+        "status": "done",
+        "answer": "Names stay Latin as recorded; Arabic forms only after the Arabic editor and the client approve them."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-2",
+        "point": "F4F6F8 called warm.",
+        "status": "done",
+        "answer": "Cool off-white #F4F6F8 throughout; idea kept."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-5",
+        "point": "Fixed dock may hide focus.",
+        "status": "done",
+        "answer": "Dock 72px desktop, 64px phone; scroll-padding-bottom is dock height plus 16px (WCAG 2.4.11)."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.1: in every first screen Start Marketing sits by a screen tagged Live, so Marketing can read as live.",
+        "status": "done",
+        "answer": "In all five, every Start Marketing before its own row (hero, council-5 dock) carries a note in both scripts: 'Not live yet · opens a request to our team' and its Arabic twin. Header button bare. Arabic editor approves."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.2: outlined Book a demo names no text or border colour; council-1, 3, 4, 5 name no focus ring.",
+        "status": "done",
+        "answer": "Dark: text #F4F6F8 on ground, 2px #AEB7C4 border (9:1 on #10151C, 7:1 on #232B36). council-2: #232B36 on #F4F6F8, 2px #232B36 border. Focus: 3px ring with 2px gap, 3:1 (design-foundations/interface/colour-roles-dark-focus.md)."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.3: the Arabic page set the Live mark, Book a demo and Not live yet in English only.",
+        "status": "done",
+        "answer": "Prompt sets them in Arabic with the Latin names as recorded; Arabic editor approves."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.4 and 2.4: the message was a claim about every page, and some text is not ours to vouch for (Privacy and Terms carried over, client product descriptions, client edits after launch).",
+        "status": "done",
+        "answer": "Message now reads: 'MubinFlow speaks to UAE owners and managers in Modern Standard Arabic, with English its equal.' No claim about every page. Idea kept."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.5: the Arabic headline carried only 'Arabic first'.",
+        "status": "done",
+        "answer": "Arabic line now carries the full sense, 'Arabic first, and English on equal footing', set in two lines; Arabic editor approves."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.6: layout set the maker and licence line 'in both scripts'.",
+        "status": "done",
+        "answer": "Dropped: the company lines are used as given on both pages. An Arabic version would need client approval."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.7: the scroll scrub read a supplied screen right to left.",
+        "status": "done",
+        "answer": "The scrub follows the screenshot's own reading direction, as captured; the screen is never mirrored."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-2",
+        "point": "Review 1.8: 12px caps labels turned product names into capitals.",
+        "status": "done",
+        "answer": "All labels 13px, sentence case, both scripts."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-3",
+        "point": "Review 1.9: the first screen did not say what MubinFlow is.",
+        "status": "done",
+        "answer": "Subline under 'Approved.': 'MubinFlow: business systems for UAE companies, in Arabic and English.'"
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-3",
+        "point": "Review 1.10: the ledger as mono rows with Approved marks under the live screen read as an app feature and mock interface.",
+        "status": "done",
+        "answer": "Ledger is plain typeset sentences, no marks, on its own band captioned 'How MubinFlow works with you', after the Marketing row, never adjoining a screen. Line-by-line idea kept."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-4",
+        "point": "Review 1.11: centralIdea closed on the fleet screen and one button.",
+        "status": "done",
+        "answer": "centralIdea now closes as drawn: only the two actions on empty ground."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-4",
+        "point": "Review 1.12: the line under 'Quiet by design.' was unnamed.",
+        "status": "done",
+        "answer": "Named: 'MubinFlow: business systems for UAE companies, in Arabic and English.'"
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-4",
+        "point": "Review 1.13: no Arabic edition stated.",
+        "status": "done",
+        "answer": "Stated: mirrored, lit from the right, Arabic headline composed, not translated; Arabic editor approves (open item)."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-5",
+        "point": "Review 1.14: the first screen still set headline left and screen right.",
+        "status": "done",
+        "answer": "Now a tall crop centred, rising from an expanded dock that holds the headline and subline."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-5",
+        "point": "Review 1.15: 'a short line' did not say what MubinFlow is.",
+        "status": "done",
+        "answer": "Subline named: 'MubinFlow: business systems for UAE companies, in Arabic and English.'"
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-5",
+        "point": "Review 1.16: scroll could overwrite the visitor's own selector choice (WCAG 3.2.2).",
+        "status": "done",
+        "answer": "Scroll sets the selector only until the visitor chooses; the choice then holds. Scroll label changes are not announced."
+      },
+      {
+        "by": "creative-director",
+        "concept": "council-1",
+        "point": "Review 1.17 and 2.17: sourcesRead and the business read named the brief by different version labels, with an unsupported counter note.",
+        "status": "done",
+        "answer": "sourcesRead now cites the brief by what the record proves: signed off and client-confirmed on 2026-12-18 (Status: Confirmed, nothing open). The counter note is dropped. The business read's Source line is outside this document; its owner updates it to the same wording."
+      }
+    ],
+    "landingConcepts": [
+      {
+        "id": "council-1",
+        "statement": "S5",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "232B36",
+          "434C59",
+          "AEB7C4",
+          "F4F6F8",
+          "F7C948",
+          "5B6471"
+        ],
+        "screenIds": [
+          "broker-insurance"
+        ],
+        "shows": "product",
+        "headline": "Arabic first, English its equal / بالعربية أولاً، وبالإنجليزية على قدم المساواة",
+        "centralIdea": "Mubin means clear. The page is composed right to left as the master. A huge Arabic headline sweeps in from the right edge across a dark, lit stage, and the real broker-insurance screen enters from the left, where an Arabic reader's eye ends. English is the mirrored edition, never the source.",
+        "message": "MubinFlow speaks to UAE owners and managers in Modern Standard Arabic, with English its equal.",
+        "leadBelief": "An owner who reads Arabic first should never feel served second.",
+        "lookAndFeel": "Night ink ground (10151C), grain, one warm key light from the upper right. Display #F4F6F8 on #10151C; each page's language leads. Small text #AEB7C4 on #10151C; tags #F4F6F8 on #232B36; 434C59 hairlines, no boxes. Yellow only on the action, #10151C on #F7C948. Outlined Book a demo: #F4F6F8 on #10151C, 2px #AEB7C4 border. Focus: 3px #F4F6F8 ring, 2px #10151C gap.",
+        "type": {
+          "families": "Arabic: Amiri display, IBM Plex Sans Arabic text; Latin: Instrument Serif display, IBM Plex Sans text",
+          "scale": "Arabic display clamp(4rem,11vw,11rem), tracking 0, lh 1.3; Latin display lh 1.05; page language leads, other script 0.6x; body 18px Arabic (lh 1.8), 17px Latin; label 13px"
+        },
+        "heroTreatment": "Arabic page: the two-line headline across the right two-thirds; subline: MubinFlow is business systems for UAE companies, in Arabic and English; the yellow Start Marketing with its note in both scripts, 'Not live yet · opens a request to our team'. The supplied broker-insurance screen slides in from the left, tagged 'Live · MubinFlow for Insurance Brokers' in Arabic. English mirrors it.",
+        "layout": [
+          "Header RTL: wordmark right; Insurance Brokers, About and Contact links",
+          "Header left: language switch and the yellow Start Marketing",
+          "Hero: Arabic headline; Start Marketing, Not live yet note; screen enters left",
+          "Maker, DET licence and copyright lines under the action, as given",
+          "Pinned stage: MubinFlow for Insurance Brokers, Live mark; Book a demo outlined",
+          "MubinFlow Marketing: made picture, Not live yet, Start Marketing",
+          "Six named rows, Latin names, Coming soon in both scripts",
+          "Control: you approve every piece of work and see what it cost",
+          "Closing RTL: Start Marketing; Book a demo, MubinFlow for Insurance Brokers",
+          "Footer: maker, licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "Latin names as recorded, status in both scripts. Each live product shows a Live mark: MubinFlow for Insurance Brokers, with Book a demo; no other does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "The supplied broker-insurance screen, as it is, leads; one of eight supplied screenshots, the rest kept for the Insurance Brokers page. Tagged Example data; a scroll scrub follows the screenshot's own reading direction, as captured, never mirrored. Marketing is a made picture, not an interface, captioned as an illustration. Proof: the maker and DET licence line. Nothing invented.",
+        "motion": "The Arabic headline appears word by word inside a mask, never letter by letter. The screen glides in on a spring from where the eye ends. The language switch is a View Transition that mirrors the layout with no reload. Built with Motion and CSS scroll-driven animation, no GSAP. Under reduced motion, the final text and a designed still show, and the switch is instant.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page, 1440 px, Arabic, right to left, header to footer. Ink #10151C, grain, warm light upper right; no pure white. Text #F4F6F8 on #10151C; small #AEB7C4 on #10151C; tags #F4F6F8 on #232B36; yellow buttons #10151C on #F7C948; outlined #F4F6F8 on #10151C, 2px #AEB7C4 border. Header: wordmark right; links Insurance Brokers, About, Contact; switch 'English'; yellow 'ابدأ مع MubinFlow Marketing' left. Hero, Arabic display, two lines, lh 1.3, tracking 0, dots unclipped: 'بالعربية أولاً، وبالإنجليزية على قدم المساواة'; smaller 'Arabic first, English its equal'; Arabic subline: MubinFlow business systems for UAE companies; yellow 'ابدأ مع MubinFlow Marketing' with small notes 'لم يُطلق بعد · يفتح طلباً إلى فريقنا' and 'Not live yet · opens a request to our team'; the three company lines as in the footer. Left edge: empty lit frame for supplied broker-insurance.webp, placed unaltered later; draw nothing inside, no interface; tags 'مباشر · MubinFlow for Insurance Brokers' (Live · MubinFlow for Insurance Brokers) and 'بيانات توضيحية'. Pinned band: outlined 'احجز عرضاً توضيحياً، MubinFlow for Insurance Brokers'. Row: 'MubinFlow Marketing', 'لم يُطلق بعد', slate-plane illustration, not an interface, captioned 'رسم توضيحي', yellow button. Six rows on #434C59 hairlines, each 'قريباً · Coming soon', no buttons: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. Arabic line: you approve every piece of work and see what it cost. Closing: the yellow and outlined buttons again. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. No cards, icons, people."
+        },
+        "corrections": [
+          {
+            "field": "layout",
+            "was": "Header: three links, Start Marketing left / Hero: field and Start / Maker and DET licence line, in both scripts / six more coming, named when ready",
+            "now": "Signed links, switch; no field; Start Marketing with Not live yet note; company lines as given; Live mark; six named rows; closing names both",
+            "rule": "Signed pages; contact form only; action names product; S2; S7 lines as given"
+          },
+          {
+            "field": "headline",
+            "was": "Arabic comes first / بالعربية أولاً",
+            "now": "Arabic first, English its equal / بالعربية أولاً، وبالإنجليزية على قدم المساواة",
+            "rule": "S5, S1: Arabic first without demoting English, in both halves"
+          },
+          {
+            "field": "message",
+            "was": "Every MubinFlow page is first composed in Modern Standard Arabic for UAE owners and managers. The English page follows the same story as its equal.",
+            "now": "MubinFlow speaks to UAE owners and managers in Modern Standard Arabic, with English its equal.",
+            "rule": "S4, S7: no claim about every page; Privacy and Terms carried over, client descriptions and client edits are not ours to vouch for"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Huge Arabic display type in F4F6F8, with Latin set smaller beside it as a quiet second voice. Hairline slate rules",
+            "now": "Page language leads; text on named grounds; outlined #F4F6F8, 2px #AEB7C4 border; focus 3px #F4F6F8 ring",
+            "rule": "WCAG AA 4.5:1; borders and focus 3:1 (design-foundations/interface/colour-roles-dark-focus.md)"
+          },
+          {
+            "field": "type.families",
+            "was": "Arabic: Alyamama display",
+            "now": "Arabic: Amiri display",
+            "rule": "Catalogue pair for Instrument Serif (design-foundations/fonts/catalogue-latin-serif-display.md)"
+          },
+          {
+            "field": "type.scale",
+            "was": "lh 1.25; Latin display at 0.6x",
+            "now": "Arabic lh 1.3, tracking 0; Latin lh 1.05; page language leads; Arabic body lh 1.8",
+            "rule": "S5 Arabic type (design-foundations/type/arabic-latin-pairing.md)"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "one-line headline; a labelled email field with Start Marketing; tagged Live and Example data; Arabic capture if supplied",
+            "now": "Two-line headline; subline names MubinFlow; Start Marketing with Not live yet note; supplied screen; named Live tag",
+            "rule": "Contact form only; supplied assets; S1; S2; S5"
+          },
+          {
+            "field": "suite.coming",
+            "was": "[] (named when ready)",
+            "now": "The six names from the suite record",
+            "rule": "Suite record; no unnamed rows (S2)"
+          },
+          {
+            "field": "suite.how",
+            "was": "RTL line, each name in Arabic and then English; six more named when ready",
+            "now": "Latin names as recorded, status in both scripts; Live mark on MubinFlow for Insurance Brokers only",
+            "rule": "Names exactly as the suite record; S2"
+          },
+          {
+            "field": "productAndWork",
+            "was": "The broker-insurance screen is the single product picture; a scroll scrub reads its rows right to left",
+            "now": "Supplied broker-insurance leads, one of eight; the scrub follows the screenshot's own direction; Marketing not an interface",
+            "rule": "Upload record; supplied screens shown honestly (S2)"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "Stops at the product rows; 'a real insurance-broker policy screen'; bare 'Live' tag; English-only marks; email field",
+            "now": "Header to footer, footer word for word; empty frame for broker-insurance.webp; Arabic marks and actions; Marketing note",
+            "rule": "Whole page (4lj); no invented screen; S5; S7; S2; WCAG AA"
+          }
+        ]
+      },
+      {
+        "id": "council-2",
+        "statement": "S2",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "logo": "mubinflow-wordmark-ink.svg",
+        "palette": [
+          "F4F6F8",
+          "AEB7C4",
+          "434C59",
+          "232B36",
+          "F7C948",
+          "10151C",
+          "5B6471"
+        ],
+        "screenIds": [
+          "client-claims"
+        ],
+        "shows": "product",
+        "headline": "Live means live",
+        "centralIdea": "The page is a signed inventory on cool paper. What exists is shown whole, and what does not is said plainly. The real Insurance Brokers claims screen fills the stage. Marketing is a made picture marked not live yet. The six coming products are named rows, Coming soon, never empty tiles.",
+        "message": "MubinFlow for Insurance Brokers is live and shown on its real screens. MubinFlow Marketing starts with a contact request. Six more products are plainly coming soon.",
+        "leadBelief": "A buyer trusts the maker who says plainly what is not ready yet.",
+        "lookAndFeel": "Light editorial: cool off-white paper (F4F6F8), grain, soft light top left, like a printed register. Headlines #232B36 on #F4F6F8; small text #434C59 on #F4F6F8; tags #F4F6F8 on #232B36; AEB7C4 for rules only. No cards. Yellow only on Start Marketing, #10151C on #F7C948. Outlined Book a demo: #232B36 on #F4F6F8, 2px #232B36 border. Focus: 3px #10151C ring, 2px #F4F6F8 gap.",
+        "type": {
+          "families": "Newsreader display, Inter text and labels; Arabic: Noto Naskh Arabic display, IBM Plex Sans Arabic text",
+          "scale": "Latin display clamp(3.5rem,9vw,9rem), -0.04em, lh 0.98; Arabic display lh 1.3, tracking 0; H2 2.5rem; body 18/17px, Arabic lh 1.8; all labels 13px, sentence case, both scripts"
+        },
+        "heroTreatment": "Left: 'Live means live'; subline: MubinFlow builds business systems for UAE companies, in Arabic and English; yellow Start Marketing with its note in both scripts, 'Not live yet · opens a request to our team'; the maker and licence line. Right, bleeding off: the supplied client-claims screen, frameless, tagged 'Live · MubinFlow for Insurance Brokers'. Arabic mirrors it, Noto Naskh Arabic, lh 1.3.",
+        "layout": [
+          "Header: wordmark, Insurance Brokers, About, Contact",
+          "Header right: language switch and the yellow Start Marketing",
+          "Hero left: headline, Start Marketing, Not live yet note; claims screen right",
+          "Maker and DET licence line beside the action as the proof",
+          "Register: MubinFlow for Insurance Brokers, Live mark, claim zoom, Book a demo",
+          "MubinFlow Marketing row: made picture, Not live yet, Start Marketing",
+          "Six named register rows, each marked Coming soon; no empty tiles",
+          "Control line: you approve each piece of work and see what it cost",
+          "Closing: Start Marketing; Book a demo, MubinFlow for Insurance Brokers",
+          "Footer: maker, DET licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "Typeset register, no tiles. Each live product shows a Live mark: MubinFlow for Insurance Brokers, with Book a demo; no other row does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "Only supplied facts. The supplied client-claims screen, as it is and tagged Example data, leads this page; it is one of the eight supplied Insurance Brokers screenshots, the rest kept for the Insurance Brokers page. Scroll moves into one claim's detail. Marketing is a made picture, not an interface, captioned as an illustration. No logos, quotes or counts invented.",
+        "motion": "One move per section. The hero sheet tilts to the pointer on a spring. Scroll pins the claims screen and slowly zooms to one claim row. Status tags set in once. Built with CSS scroll-driven animation and Motion, no GSAP. Under reduced motion, each section is a designed still with the screen flat and sharp.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page, 1440 px, English, light editorial, header to footer. Cool off-white #F4F6F8, paper grain, soft light top left; never pure white or cream. Headlines and names #232B36 on #F4F6F8; links, sublines, status, footer #434C59 on #F4F6F8; tags #F4F6F8 on #232B36, sentence case; yellow buttons #10151C on #F7C948; outlined #232B36 on #F4F6F8, 2px #232B36 border. Header: ink wordmark left; links Insurance Brokers, About, Contact; switch 'العربية'; yellow 'Start Marketing'. Hero left: huge serif 'Live means live'; subline: MubinFlow builds business systems for UAE companies, in Arabic and English; yellow 'Start Marketing' with small notes 'Not live yet · opens a request to our team' and 'لم يُطلق بعد · يفتح طلباً إلى فريقنا'; small maker and licence lines as in the footer. Right, bleeding off: an empty, slightly tilted frame lit like glass for supplied client-claims.webp, placed unaltered later; draw nothing inside, no interface; tags 'Live · MubinFlow for Insurance Brokers' and 'Example data'. Register on #AEB7C4 hairlines: 'Live · MubinFlow for Insurance Brokers', outlined 'Book a demo, MubinFlow for Insurance Brokers'. 'MubinFlow Marketing — Not live yet' beside an illustration of paper and slate planes, not an interface, captioned 'Illustration', with 'Start Marketing'. Six rows, each 'Coming soon', no buttons: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. 'You approve each piece of work and see what it cost.' Closing: 'Start Marketing'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. No cards, icons, people."
+        },
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "a signed inventory on warm paper ... said in one plain line ... The six coming products are one sentence, never empty tiles",
+            "now": "a signed inventory on cool paper ... said plainly ... named rows, Coming soon, never empty tiles",
+            "rule": "Kept colour F4F6F8 is cool; suite record names all six (S2); idea kept"
+          },
+          {
+            "field": "layout",
+            "was": "Header: Products, About, Contact, Start Marketing / Hero: field and Start / One sentence: six more coming / Closing band",
+            "now": "Signed links, switch; no field; Start Marketing with Not live yet note; Live mark; six named rows; closing names both",
+            "rule": "Signed pages; language switch; contact form only; action names product; S2"
+          },
+          {
+            "field": "message",
+            "was": "Insurance Brokers is live ... Marketing starts with a contact request.",
+            "now": "MubinFlow for Insurance Brokers is live ... MubinFlow Marketing starts with a contact request.",
+            "rule": "Names exactly as the suite record"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "warm off-white paper ... Slate ink type ... Yellow fills only the Start action and the focus ring",
+            "now": "cool off-white; text on named grounds; AEB7C4 rules only; outlined #232B36, 2px border; focus 3px #10151C ring",
+            "rule": "Kept colours; WCAG AA; borders and focus 3:1 (design-foundations/interface/icons-shadows-radii-borders.md)"
+          },
+          {
+            "field": "type.scale",
+            "was": "Display -0.04em, lh 0.98; label 12px caps 0.1em in Latin only",
+            "now": "Arabic display lh 1.3, tracking 0; Arabic body lh 1.8; all labels 13px sentence case",
+            "rule": "S5 Arabic type; product names exactly as the suite record"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "a labelled Work email field ... the real client-claims screen ... Tags read Live and Example data.",
+            "now": "No field; subline names MubinFlow; Start Marketing with Not live yet note; supplied screen; named Live tag; Arabic mirror",
+            "rule": "Contact form only; S1; S2; S5"
+          },
+          {
+            "field": "suite.coming",
+            "was": "[] (named when ready)",
+            "now": "The six names from the suite record",
+            "rule": "Suite record; S2"
+          },
+          {
+            "field": "suite.how",
+            "was": "Row one ... Then one sentence: six more products are coming, named when ready.",
+            "now": "Live mark on MubinFlow for Insurance Brokers only; MubinFlow Marketing Not live yet; six named rows Coming soon",
+            "rule": "S2; names exactly as the suite record"
+          },
+          {
+            "field": "productAndWork",
+            "was": "The client-claims screen ... is the one product picture ... Marketing is a finished made picture",
+            "now": "Supplied client-claims leads, one of eight screenshots; Marketing not an interface",
+            "rule": "Upload record; supplied screens only; S2"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "warm off-white; 'a real insurance claims list screen'; bare 'Live' tag; no control line, closing or footer",
+            "now": "Header to footer, footer word for word; empty frame for client-claims.webp; named Live marks; Marketing note",
+            "rule": "Whole page (4lj); no invented screen; S7; S2; WCAG AA"
+          }
+        ]
+      },
+      {
+        "id": "council-3",
+        "statement": "S4",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "232B36",
+          "F7C948",
+          "F4F6F8",
+          "434C59",
+          "5B6471",
+          "AEB7C4"
+        ],
+        "screenIds": [
+          "client-home"
+        ],
+        "shows": "product",
+        "headline": "Approved.",
+        "centralIdea": "The page is a ledger that signs itself line by line. Each scroll step shows one piece of work, its approval and its cost line, in plain words. The ledger grows on its own band; the MubinFlow for Insurance Brokers client screen sits apart. No promised result.",
+        "message": "MubinFlow shows you each piece of work, asks for your approval, and shows what it cost. Built for UAE companies, in Arabic and English.",
+        "leadBelief": "An owner trusts software that shows the work and its cost, and lets them approve every piece.",
+        "lookAndFeel": "Ink ground (10151C), grain, a lamp top left. Headline #F4F6F8 on #10151C; small text #AEB7C4 on #10151C. Ledger: typeset sentences #F4F6F8 on #232B36, own band, no marks, never by a screen. Tags #F4F6F8 on #232B36; 434C59 hairlines. Yellow on Start Marketing only, #10151C on #F7C948. Outlined Book a demo: #F4F6F8 on #10151C, 2px #AEB7C4 border. Focus: 3px #F4F6F8 ring, #10151C gap.",
+        "type": {
+          "families": "Display: Fraunces with Amiri for Arabic. Text: Manrope with Cairo, also for the ledger sentences. Mono: IBM Plex Mono for Latin labels only; Arabic labels in Cairo.",
+          "scale": "Latin headline 96/100; Arabic lh 1.3, tracking 0; subline, control line and ledger 28; body 18, Arabic lh 1.8; label 14 mono; Arabic alef matched to cap height"
+        },
+        "heroTreatment": "Centred on ink, no picture: 'Approved.'; 'MubinFlow: business systems for UAE companies, in Arabic and English.'; 'You approve every piece of work and see what it cost.'; yellow Start Marketing with its note in both scripts, 'Not live yet · opens a request to our team'; outlined Book a demo, MubinFlow for Insurance Brokers. The client-home screen opens the next band.",
+        "layout": [
+          "Header: wordmark, Insurance Brokers, About, Contact, language switch",
+          "Hero: centred 'Approved.', MubinFlow subline and control line",
+          "Hero action: Start Marketing with its Not live yet note",
+          "MubinFlow for Insurance Brokers: client-home band, Live mark, Book a demo",
+          "MubinFlow Marketing: made picture, Not live yet, yellow Start Marketing",
+          "Ledger band captioned How MubinFlow works with you, apart from any screen",
+          "Ledger scroll: one plain sentence set per step, no marks",
+          "Six named systems, a quiet typographic list, each marked Coming soon",
+          "About strip: Dubai maker, DET licence line as supplied",
+          "Closing: Start Marketing; Book a demo, MubinFlow for Insurance Brokers",
+          "Footer: maker, DET licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "A ledger roster. Each live product shows a Live mark: MubinFlow for Insurance Brokers, with Book a demo; no other line does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "The supplied client-home screen, as it is, frameless, tagged Example data, in its own MubinFlow for Insurance Brokers band. The ledger is not the product: typeset sentences of how MubinFlow works with the owner, on its own band after the MubinFlow Marketing row, never adjoining a screen; no figures, no prices.",
+        "motion": "One pinned scroll stage on the ledger band. Each step sets one sentence with a slow transform and opacity reveal; the lamp drifts a little. Lenis runs on this page only and is off under reduced motion, which uses native scroll and stills with every sentence shown. Nothing loops.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page, 1440 px, English, header to footer. Ink #10151C, film grain, warm lamp top left; no pure white. Text #F4F6F8 on #10151C; small, links, footer #AEB7C4 on #10151C; ledger #F4F6F8 on #232B36; tags #F4F6F8 on #232B36; yellow buttons #10151C on #F7C948; outlined #F4F6F8 on #10151C, 2px #AEB7C4 border. Header: light wordmark; links Insurance Brokers, About, Contact; switch 'العربية'. First screen, centred, no picture: huge serif 'Approved.'; 'MubinFlow: business systems for UAE companies, in Arabic and English.'; 'You approve every piece of work and see what it cost.'; yellow 'Start Marketing' with small notes 'Not live yet · opens a request to our team' and 'لم يُطلق بعد · يفتح طلباً إلى فريقنا'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Next: a full-width empty lit band for supplied client-home.webp, placed unaltered later; draw nothing inside, no interface; tags 'Live · MubinFlow for Insurance Brokers' and 'Example data'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Then 'MubinFlow Marketing — Not live yet' beside a slate-plane illustration, not an interface, captioned 'Illustration', with 'Start Marketing'. Then a separate #232B36 band captioned 'How MubinFlow works with you': three plain typeset sentences, no marks, no figures: 'You see each piece of work.' 'You approve it.' 'You see what it cost.' Then a quiet list, each 'Coming soon', no buttons: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. About strip: the company lines as in the footer. Closing: 'Start Marketing'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. #434C59 hairlines; no pills, cards, people."
+        },
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "Each scroll step shows one piece of work, an Approve mark, and its cost line. The Insurance Brokers client screen sits at the centre, and the ledger grows around it.",
+            "now": "one piece of work, its approval and its cost line, in plain words. The ledger grows on its own band; the screen sits apart.",
+            "rule": "S2, S4: no implied app feature or mock interface; idea kept"
+          },
+          {
+            "field": "headline",
+            "was": "Approved. Then billed.",
+            "now": "Approved.",
+            "rule": "S4, no prices: 'billed' states a billing model the brief lacks"
+          },
+          {
+            "field": "leadBelief",
+            "was": "... approve every piece before it happens.",
+            "now": "... approve every piece.",
+            "rule": "S4: the brief holds approval and cost, not a timing"
+          },
+          {
+            "field": "layout",
+            "was": "Header: four links, Book a demo in the bar / Hero: screen with ledger line beside it / Footer: maker, licence, Privacy, Terms",
+            "now": "Signed links; typographic hero, subline, Marketing note; screen in its own band; ledger band after the Marketing row; six named; full footer",
+            "rule": "Signed pages; S1; S2; S4; action names product; S7"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Ledger lines are set in a mono face on matt slate ... Yellow marks Start only.",
+            "now": "Ledger as typeset sentences, no marks; text on named grounds; outlined #F4F6F8, 2px #AEB7C4 border; focus 3px ring",
+            "rule": "S2, S4; WCAG AA; borders and focus 3:1"
+          },
+          {
+            "field": "type.families",
+            "was": "A high-contrast serif with a matched Arabic naskh face; a plain grotesque with a matched Arabic sans; mono for labels and cost lines",
+            "now": "Fraunces with Amiri; Manrope with Cairo, also for the ledger; IBM Plex Mono for Latin labels only",
+            "rule": "Fonts are ours to name (design-foundations/fonts/pairings-tested.md); no mock interface"
+          },
+          {
+            "field": "type.scale",
+            "was": "Headline 96/100 ... Arabic matched in size and weight",
+            "now": "Arabic lh 1.3, tracking 0; ledger 28; Arabic body lh 1.8",
+            "rule": "S5 Arabic type (design-foundations/type/arabic-latin-pairing.md)"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "The real client-home screen full-bleed on the right ... A single ledger line types in beside it.",
+            "now": "Centred typographic first screen: headline, MubinFlow subline, control line, Start Marketing with note, Book a demo; screen next",
+            "rule": "S1; S2; S4; five differ in first screen"
+          },
+          {
+            "field": "suite.coming",
+            "was": "[] (no names)",
+            "now": "The six names from the suite record",
+            "rule": "Suite record; S2"
+          },
+          {
+            "field": "suite.how",
+            "was": "Insurance Brokers a lit line; Marketing with Start and no status; six dim lines with no names",
+            "now": "Live mark on MubinFlow for Insurance Brokers only; MubinFlow Marketing Not live yet; six named, Coming soon",
+            "rule": "S2; names exactly as the suite record"
+          },
+          {
+            "field": "productAndWork",
+            "was": "shown full-bleed ... The approval trail is a drawn sample, plainly marked Example",
+            "now": "Screen in its own band; ledger as sentences on its own band, never adjoining a screen; no figures",
+            "rule": "S2, S4; no interface drawn"
+          },
+          {
+            "field": "motion",
+            "was": "Each step stamps one ledger line ... Lenis runs on this page only. Reduced motion shows stills",
+            "now": "Each step sets one sentence; Lenis off under reduced motion",
+            "rule": "Reduced motion; no mock interface"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "First screen only; 'Approved. Then billed.'; 'a real insurance client home screen'; ledger on the screen",
+            "now": "Header to footer, footer word for word; typographic first screen; empty band for client-home.webp; ledger on a separate band",
+            "rule": "Whole page (4lj); no invented screen; S1; S7; S2; S4; WCAG AA"
+          }
+        ]
+      },
+      {
+        "id": "council-4",
+        "statement": "S6",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "AEB7C4",
+          "5B6471",
+          "434C59",
+          "F7C948",
+          "232B36",
+          "F4F6F8"
+        ],
+        "screenIds": [
+          "company-fleet"
+        ],
+        "shows": "product",
+        "headline": "Quiet by design.",
+        "centralIdea": "The page is one dark room with one lit object. Each section removes something, and the last section shows only the two actions on empty ground. Restraint is the demonstration. The made Marketing picture sits beside real screens, never a screenshot.",
+        "message": "One calm system for UAE companies, in Arabic and English. MubinFlow for Insurance Brokers is live. MubinFlow Marketing is next. Six more are coming soon.",
+        "leadBelief": "Luxury is what is left when everything that does not help the buyer is taken away.",
+        "lookAndFeel": "A matt slate room (232B36), one light from the left. Space shaped by scale, offset columns and one close crop per section; no card rows; grain and a 434C59 hairline. Headlines #F4F6F8 on #232B36; small text #AEB7C4 on #232B36; tags #F4F6F8 on #10151C. Yellow only on the action, #10151C on #F7C948. Outlined Book a demo: #F4F6F8, 2px #AEB7C4 border. Focus: 3px #F4F6F8 ring, #10151C gap.",
+        "type": {
+          "families": "Display: Cormorant Garamond light with italic accents, with Amiri for Arabic. Text: Inter with Noto Sans Arabic.",
+          "scale": "Latin headline 112/108; Arabic lh 1.3, tracking 0; section 40; body 18, Arabic lh 1.8; caption 14 in Inter; Cormorant never under 24px"
+        },
+        "heroTreatment": "A large lit plate, centred, holds the company-fleet screen, vehicles crop, tagged 'Live · MubinFlow for Insurance Brokers'. Beneath: headline; 'MubinFlow: business systems for UAE companies, in Arabic and English.'; Start Marketing with bilingual Not live yet note; Book a demo, MubinFlow for Insurance Brokers. Arabic: mirrored, lit from right, headline composed, editor-approved.",
+        "layout": [
+          "Header: wordmark, Insurance Brokers, About, Contact links",
+          "Header end: language switch and one yellow Start Marketing",
+          "Hero: lit plate centred; headline, MubinFlow line, Start Marketing beneath",
+          "Hero Start Marketing carries its Not live yet note",
+          "Removal scroll: each step takes one element away, leaving space",
+          "MubinFlow for Insurance Brokers: fleet close-up, Live mark, Book a demo",
+          "MubinFlow Marketing: one made picture, Not live yet, Start Marketing",
+          "Coming soon: six named entries, one per line, each marked Coming soon",
+          "Control: you approve every piece of work and see what it cost",
+          "Why UAE: Arabic first-class, one sentence with a hairline rule",
+          "Closing: Start Marketing; Book a demo, MubinFlow for Insurance Brokers",
+          "Footer: maker, DET licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "By subtraction. Each live product shows a Live mark: MubinFlow for Insurance Brokers, the lit plate, with Book a demo; no other does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action, one per line: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "The supplied company-fleet screen is shown unaltered on the plate, cropped to its vehicles list so it reads, with no window chrome. The Marketing card is a made picture, not an interface, captioned as an illustration. Fleet data is the client's fictional demo data, marked Example data.",
+        "motion": "A lit WebGL plate after the headline, poster first, tilting a few degrees with the pointer. Scroll moves the camera slowly; each section removes one element by transform and opacity, until only the two actions remain. Reduced motion shows the poster stills. No loop, so no pause control is needed.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page, 1440 px, English, header to footer. A wide matt slate #232B36 room, grain, much empty space; no pure white. Text #F4F6F8 on #232B36; small, links, footer #AEB7C4 on #232B36; tags #F4F6F8 on #10151C; yellow buttons #10151C on #F7C948; outlined #F4F6F8 on #232B36, 2px #AEB7C4 border. Header: light wordmark; links Insurance Brokers, About, Contact; switch 'العربية'; small yellow 'Start Marketing'. Centre: one large slate plate, two-thirds wide, lit from the left, floating; on it an empty frame for supplied company-fleet.webp, placed unaltered later, cropped to its vehicles list; draw nothing inside, no interface; tags 'Live · MubinFlow for Insurance Brokers' and 'Example data'. Beneath, centred: huge light serif 'Quiet by design.'; 'MubinFlow: business systems for UAE companies, in Arabic and English.'; yellow 'Start Marketing' with small notes 'Not live yet · opens a request to our team' and 'لم يُطلق بعد · يفتح طلباً إلى فريقنا'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Removal scroll, each section holding less: 'Live · MubinFlow for Insurance Brokers' with outlined 'Book a demo, MubinFlow for Insurance Brokers'; 'MubinFlow Marketing — Not live yet' beside one lit slate form, not an interface, captioned 'Illustration', with 'Start Marketing'; six names one per line, each 'Coming soon', no buttons: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories; 'You approve every piece of work and see what it cost.'; one sentence on Arabic and English under a #434C59 hairline. Closing on empty ground, no picture: 'Start Marketing'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. No cards, pills, people."
+        },
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "the last section shows only the fleet screen and one button",
+            "now": "the last section shows only the two actions on empty ground",
+            "rule": "Agrees with the layout and prompt as drawn; both signed actions kept; idea kept"
+          },
+          {
+            "field": "layout",
+            "was": "Header: three links, Start, switch / Hero: one lit slate plate / six names withheld / no control line / Footer: maker, DET licence, Privacy, Terms",
+            "now": "Signed links; plate with headline, MubinFlow line, Start Marketing with note; six named; control line; Live mark; closing names both; full footer",
+            "rule": "Signed pages; S1; S2; S4; S7"
+          },
+          {
+            "field": "message",
+            "was": "Insurance Brokers is live. Marketing is next.",
+            "now": "MubinFlow for Insurance Brokers is live. MubinFlow Marketing is next.",
+            "rule": "Names exactly as the suite record"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "A matt slate room ... Yellow appears only on the action.",
+            "now": "Slate 232B36; text on named grounds; outlined #F4F6F8, 2px #AEB7C4 border; focus 3px #F4F6F8 ring",
+            "rule": "The five differ; WCAG AA; borders and focus 3:1"
+          },
+          {
+            "field": "type.families",
+            "was": "A refined light serif with a matched Arabic display face; a plain humanist sans with a matched Arabic sans",
+            "now": "Cormorant Garamond with Amiri; Inter with Noto Sans Arabic",
+            "rule": "Fonts are ours to name (design-foundations/fonts/pairings-tested.md)"
+          },
+          {
+            "field": "type.scale",
+            "was": "Headline 112/108 ... Arabic matched",
+            "now": "Arabic lh 1.3, tracking 0; Arabic body lh 1.8; Cormorant never under 24px",
+            "rule": "S5 Arabic type; phone floor (design-foundations/fonts/phone-sizes-latin.md)"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "A lit matt slate plate floats above the grain ... One short line and one Start button.",
+            "now": "Large centred plate; vehicles-list crop; named Live tag; line names MubinFlow; Start Marketing with note; Book a demo; Arabic edition",
+            "rule": "S1; S2; S5; five differ in first screen"
+          },
+          {
+            "field": "suite.coming",
+            "was": "[] (no names)",
+            "now": "The six names from the suite record",
+            "rule": "Suite record; S2"
+          },
+          {
+            "field": "suite.how",
+            "was": "The six others fade into a single line marked Coming soon, with no names",
+            "now": "Live mark on MubinFlow for Insurance Brokers only; six named, one per line, Coming soon",
+            "rule": "S2; brief deliverable 1"
+          },
+          {
+            "field": "productAndWork",
+            "was": "shown real and uncropped ... The Marketing card is a made picture.",
+            "now": "unaltered, cropped to its vehicles list; made picture, not an interface; marked Example data",
+            "rule": "S1; no Marketing screenshots (S2); brief assets"
+          },
+          {
+            "field": "motion",
+            "was": "A lit WebGL plate loaded after the headline, with a poster first.",
+            "now": "tilts with the pointer; removal ends on the two actions",
+            "rule": "Same behaviour, stated once; agrees with the layout"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "First screen only on ink #10151C; small plate with 'a real company fleet screen'; bare tags",
+            "now": "Header to footer on slate, footer word for word; empty frame for company-fleet.webp; MubinFlow line; Marketing note",
+            "rule": "Whole page (4lj); no invented screen; S1; S7; S2; WCAG AA"
+          }
+        ]
+      },
+      {
+        "id": "council-5",
+        "statement": "S3",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "232B36",
+          "10151C",
+          "F4F6F8",
+          "434C59",
+          "F7C948",
+          "AEB7C4",
+          "5B6471"
+        ],
+        "screenIds": [
+          "client-cover"
+        ],
+        "shows": "product",
+        "headline": "Start where you stand",
+        "centralIdea": "A fixed action dock follows the visitor down the page, holding a product selector and the one action. Each section changes the preselected product until the visitor chooses, then the choice holds, so Contact opens half-filled. Selector: the two products only; it sends nothing.",
+        "message": "Pick your product from anywhere on the page, and Contact opens with it already chosen for one short request. The MubinFlow team answers every one.",
+        "leadBelief": "A buyer decides faster when the next step is always one tap away and already knows which product they mean.",
+        "lookAndFeel": "Quiet, tactile: slate planes (232B36 over 10151C), soft depth, grain; a thin AEB7C4 hairline runs up from the dock. Headings #F4F6F8 on #232B36; small text #AEB7C4 on #232B36; dock text #F4F6F8 and #AEB7C4 on #10151C. Yellow only on the dock's action, #10151C on #F7C948. Outlined Book a demo and selector: 2px #AEB7C4 border. Focus: 3px #F4F6F8 ring, #10151C gap. No pure white.",
+        "type": {
+          "families": "Display: Space Grotesk with Noto Kufi Arabic. Text: Inter with IBM Plex Sans Arabic. Mono: IBM Plex Mono, Latin labels only.",
+          "scale": "Latin hero 64/68 inside the dock; Arabic lh 1.3, tracking 0; section heads 40; body 17, Arabic lh 1.8; dock label 14; labels 13"
+        },
+        "heroTreatment": "A tall client-cover crop stands centred, rising from the dock, tagged 'Live · MubinFlow for Insurance Brokers'. The 160px dock spans the foot: at its start, 'Start where you stand' and 'MubinFlow: business systems for UAE companies, in Arabic and English.'; at its end, the selector set to MubinFlow Marketing and Start Marketing with its bilingual Not live yet note.",
+        "layout": [
+          "Header: wordmark, Insurance Brokers, About, Contact, language switch",
+          "Hero: tall client-cover crop centred, rising from an expanded dock",
+          "Dock in hero: headline, subline, selector, Start Marketing, Not live yet note",
+          "Fixed dock: two-product selector, one yellow action; the visitor's choice holds",
+          "Section 1: MubinFlow for Insurance Brokers, Live mark; dock reads Book a demo",
+          "Section 2: MubinFlow Marketing, Not live yet; dock reads Start Marketing",
+          "Section 3: client approves each piece of work and sees its cost, in plain words",
+          "Section 4: six named systems, each marked Coming soon, no action",
+          "Contact page: the real form opens with the product already chosen",
+          "Closing: Start Marketing; Book a demo, MubinFlow for Insurance Brokers",
+          "Footer: maker, DET licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "Four sections, no rail. Each live product shows a Live mark: MubinFlow for Insurance Brokers, with Book a demo; no other does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action, not in the selector: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "The supplied client-cover screen, as it is, tagged Example data, leads as a tall crop; one of eight supplied screenshots, with a closer crop of the same file in section 1. Marketing is a made picture, not an interface. Proof is what the visitor can do now: choose a product and open Contact with it chosen. Nothing invented.",
+        "motion": "The dock eases from 160px to 72px (64px phone); scroll-padding-bottom is its height plus 16px, so focus is never hidden. Scroll sets the selector only until the visitor chooses; then their choice holds. Scroll label changes slide and are not announced; only the visitor's own choice is. The hairline draws down on scroll. Reduced motion: stills, dock at 72px. Any loop has a pause.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page, 1440 px, English, header to footer, layered matt slate #232B36 and #10151C, grain, soft light; no pure white. Text #F4F6F8 on #232B36; small, links, captions #AEB7C4 on #232B36; dock headline #F4F6F8 on #10151C; dock labels and footer #AEB7C4 on #10151C; tags #F4F6F8 on #10151C; yellow buttons #10151C on #F7C948; outlined #F4F6F8 on #232B36, 2px #AEB7C4 border. Header: light wordmark; links Insurance Brokers, About, Contact; switch 'العربية'. First screen: a tall narrow portrait empty frame, a third wide, centred, rising from the dock, for supplied client-cover.webp, placed unaltered later; draw nothing inside, no interface; tags 'Live · MubinFlow for Insurance Brokers' and 'Example data'. Across the foot a tall dock on #10151C: at left 'Start where you stand' in a clean grotesque and 'MubinFlow: business systems for UAE companies, in Arabic and English.'; at right a labelled selector reading 'MubinFlow Marketing', yellow 'Start Marketing' and small notes 'Not live yet · opens a request to our team' and 'لم يُطلق بعد · يفتح طلباً إلى فريقنا'; a thin #AEB7C4 hairline rises from it. Section 1: 'Live · MubinFlow for Insurance Brokers', a second empty frame for a closer crop of client-cover.webp; slim dock reads 'Book a demo, MubinFlow for Insurance Brokers'. Section 2: 'MubinFlow Marketing — Not live yet' beside a slate-plane illustration, not an interface, captioned 'Illustration'; dock reads 'Start Marketing'. Section 3: 'You approve each piece of work and see what it cost.' Section 4, each 'Coming soon', no buttons: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. Closing: 'Start Marketing'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. No people, cards."
+        },
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "It holds a product selector and one working Start field. Each section changes the preselected product, so the Contact form is already half-filled",
+            "now": "holding a product selector and the one action ... until the visitor chooses, then the choice holds ... the two products only; it sends nothing",
+            "rule": "Contact form only; S2; WCAG 3.2.2, the buyer is in control; idea kept"
+          },
+          {
+            "field": "layout",
+            "was": "Hero: screen right, short line left, dock below / Dock: selector, one field, gold action / Section 4: Ask to be told / Contact panel",
+            "now": "Tall crop centred rising from an expanded dock with headline, subline, selector, Start Marketing and note; choice holds; six named; full footer",
+            "rule": "Five differ; S1; S2; no action the brief lacks; S7"
+          },
+          {
+            "field": "message",
+            "was": "Pick your trade and send one short request from anywhere on the page.",
+            "now": "Pick your product from anywhere on the page, and Contact opens with it already chosen for one short request.",
+            "rule": "Brief: the one form is on Contact; Marketing is not a trade"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "A thin gold thread runs from the dock up the page.",
+            "now": "Slate AEB7C4 hairline; text on named grounds; outlined and selector 2px #AEB7C4 border; focus 3px #F4F6F8 ring",
+            "rule": "Yellow on the action only; WCAG AA; borders and focus 3:1"
+          },
+          {
+            "field": "type.families",
+            "was": "A geometric grotesque with a matched Arabic display face; a humanist sans; mono for labels",
+            "now": "Space Grotesk with Noto Kufi Arabic; Inter with IBM Plex Sans Arabic; IBM Plex Mono Latin labels",
+            "rule": "Fonts ours to name (design-foundations/fonts/choose-by-register.md)"
+          },
+          {
+            "field": "type.scale",
+            "was": "Hero 80/84, section heads 40, body 17",
+            "now": "Hero 64/68 inside the dock; Arabic lh 1.3, tracking 0; Arabic body lh 1.8",
+            "rule": "S5 Arabic type; headline set in the dock"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "The client-cover screen shown large ... short headline at the left ... dock under it with selector and gold Start",
+            "now": "Tall crop centred rising from an expanded dock holding headline, subline, selector and Start Marketing with note; named Live tag",
+            "rule": "Five differ in first screen; S1; S2"
+          },
+          {
+            "field": "suite.coming",
+            "was": "[] (no names)",
+            "now": "The six names from the suite record",
+            "rule": "Suite record; S2"
+          },
+          {
+            "field": "suite.how",
+            "was": "A horizontal rail of eight fixed-order entries ...",
+            "now": "Four sections, no rail; six named, no action, not in the selector",
+            "rule": "Agrees with the layout; S2"
+          },
+          {
+            "field": "productAndWork",
+            "was": "The client-cover demo screen leads the page and the Insurance Brokers crop follows.",
+            "now": "Supplied client-cover leads as a tall crop, one of eight; closer crop of the same file in section 1; Marketing not an interface",
+            "rule": "Upload record; each named screen file placed as supplied; S2"
+          },
+          {
+            "field": "motion",
+            "was": "The gold thread draws down as the page scrolls ... The rail swipes on phone.",
+            "now": "Hairline; dock 160 to 72/64px, scroll padding; selector set by scroll only until the visitor chooses; scroll labels not announced",
+            "rule": "Yellow on the action only; WCAG 2.4.11; WCAG 3.2.2"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "First screen only; 'a real insurance client cover screen'; gold thread; bare tags",
+            "now": "Header to footer, footer word for word; tall centred frame for client-cover.webp rising from the dock; subline; Marketing note",
+            "rule": "Whole page (4lj); no invented screen; S1; S7; S2; WCAG AA"
+          }
+        ]
+      },
+      {
+        "id": "council-6",
+        "statement": "S7",
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "The council did not put it among its five; the five differ more from one another.",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "232B36",
+          "F4F6F8",
+          "AEB7C4",
+          "F7C948",
+          "5B6471",
+          "434C59"
+        ],
+        "screenIds": [
+          "broker-home"
+        ],
+        "shows": "product",
+        "headline": "A Dubai maker, named",
+        "centralIdea": "The page is laid out like a signed letterhead. The real Insurance Brokers home screen fills the hero, and a quiet colophon strip names the maker and DET Dubai Trader Licence No. 1633275. The page then reads like folios on one signed sheet.",
+        "message": "MubinFlow is made by QuotesDone Technologies in Dubai. You can see who made it, under which trade licence, and what it does for your trade.",
+        "leadBelief": "A buyer trusts software more when its maker is named, licensed and visible on the first screen than when the page claims awards.",
+        "lookAndFeel": "Calm, ultra-luxury and quiet. Ink ground (10151C), fine grain, one soft light from the top left. Hairline 434C59 rules like letterhead ruling. Headline #F4F6F8 on a #10151C scrim; colophon and small text #AEB7C4 on #10151C; tags #F4F6F8 on #232B36. Yellow for the action only, text #10151C on #F7C948. No pure white.",
+        "type": {
+          "families": "Display: DM Serif Display with Markazi Text for Arabic. Text: Inter with IBM Plex Sans Arabic. Mono: IBM Plex Mono for Latin labels and the licence line.",
+          "scale": "Hero 88/92; Arabic lh 1.3, tracking 0; section heads 44; body 17, Arabic lh 1.8; labels 13 mono; five sizes."
+        },
+        "heroTreatment": "The supplied broker-home screen full-bleed, frameless, lit from one side with a slow drift, tagged 'Live · MubinFlow for Insurance Brokers' and 'Example data'. The headline sits over a soft scrim, the colophon strip under it; Book a demo for MubinFlow for Insurance Brokers is the one yellow action.",
+        "layout": [
+          "Header: wordmark, Insurance Brokers, About, Contact, language switch",
+          "Hero: broker-home screen full-bleed, headline top-left, colophon strip below",
+          "Colophon strip: maker, city, licence number, copyright, set in mono",
+          "Folio 1: MubinFlow for Insurance Brokers, Live mark, one crop of the screen",
+          "Folio 2: client approves every piece of work and sees its cost",
+          "Folio 3: MubinFlow Marketing, made picture, Not live yet, Start Marketing",
+          "Folio 4: six named systems, each plainly marked Coming soon",
+          "Full-bleed pinned stage: Arabic and English set side by side, true RTL",
+          "Closing: Book a demo, MubinFlow for Insurance Brokers; Start Marketing",
+          "Footer: maker, DET licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "A ledger list of eight rows. Each live product shows a Live mark: MubinFlow for Insurance Brokers, with Book a demo; no other row does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "The supplied broker-home screen, as it is and tagged Example data, leads full-bleed, with a closer crop of the same file in Folio 1; it is one of the eight supplied Insurance Brokers screenshots. Marketing is a made picture, not an interface; there are no Marketing screenshots. The licence line is the proof. No customer logos, counts or quotes invented.",
+        "motion": "Slow camera drift on the hero screen and a pin-and-reveal of the colophon as you scroll. Each folio sets in with a clip reveal. Hover and focus change shape and light. Reduced motion turns every piece into a still. A pause control sits on any loop.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full desktop page, 1440 px, English, header to footer, ink #10151C with fine film grain; no pure white. Text: large #F4F6F8 on #10151C; small, colophon and footer #AEB7C4 on #10151C; tags #F4F6F8 on #232B36; buttons #10151C on #F7C948. Header: small light wordmark; links Insurance Brokers, About, Contact; switch 'العربية'. Hero: a full-bleed empty frame lit softly from top left, where the supplied file broker-home.webp is placed unaltered later: draw nothing inside, no interface. Tags 'Live · MubinFlow for Insurance Brokers' and 'Example data'. Top left over a soft #10151C scrim: large serif 'A Dubai maker, named'. Under it a hairline letterhead strip in small mono: the three company lines as in the footer. Yellow button 'Book a demo, MubinFlow for Insurance Brokers'. Folio 1: mark 'Live · MubinFlow for Insurance Brokers', an empty frame for a closer crop of the same broker-home.webp. Folio 2: 'You approve every piece of work and see what it cost.' Folio 3: 'MubinFlow Marketing — Not live yet' beside an illustration of slate planes, not an interface, captioned 'Illustration', with outlined 'Start Marketing'. Folio 4, each 'Coming soon', no buttons: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. Pinned stage: an Arabic and an English line side by side, Arabic line height 1.3. Closing: 'Book a demo, MubinFlow for Insurance Brokers'; outlined 'Start Marketing'. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. Hairline #434C59 rules; no cards or people. Calm, premium."
+        },
+        "corrections": [
+          {
+            "field": "layout",
+            "was": "(no header) / Folio 1: what the Insurance Brokers app does / Folio 3: Marketing card, Start / Folio 4: six more systems / Closing band",
+            "now": "Header with signed links and switch; Live mark; Start Marketing; six named; closing names both; full footer",
+            "rule": "Language switch; action names product; S2; S7"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Matt slate ground ... Gold is for the action only.",
+            "now": "Ink ground; #F4F6F8 on #10151C headline; #AEB7C4 on #10151C small text; action #10151C on #F7C948",
+            "rule": "Kept colours; text on named ground, WCAG AA"
+          },
+          {
+            "field": "type.families",
+            "was": "Display: a high-contrast serif with an Arabic companion of matching weight. Text: a plain grotesque. Mono: labels and the licence line only.",
+            "now": "DM Serif Display with Markazi Text; Inter with IBM Plex Sans Arabic; IBM Plex Mono",
+            "rule": "Name the families, Latin and Arabic (design-foundations/fonts/pairings-tested.md)"
+          },
+          {
+            "field": "type.scale",
+            "was": "Hero 88/92, section heads 44, body 17, labels 13 mono; five sizes.",
+            "now": "Arabic lh 1.3, tracking 0; Arabic body lh 1.8",
+            "rule": "S5 Arabic type"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "The broker-home screen ... Book a demo is the one gold action.",
+            "now": "Supplied screen; named Live tag and Example data; Book a demo for MubinFlow for Insurance Brokers",
+            "rule": "S2; action names product"
+          },
+          {
+            "field": "suite.coming",
+            "was": "[] (no names)",
+            "now": "The six names from the suite record",
+            "rule": "Suite record (S2)"
+          },
+          {
+            "field": "suite.how",
+            "was": "six are coming soon with no names",
+            "now": "Live mark on MubinFlow for Insurance Brokers only; six named rows, Coming soon",
+            "rule": "S2; suite record names"
+          },
+          {
+            "field": "productAndWork",
+            "was": "Real broker-home screenshots from the client's demo appear in full crops.",
+            "now": "The supplied broker-home screen leads, with a closer crop of the same file; one of eight supplied screenshots; Marketing not an interface",
+            "rule": "Upload record: 14 files, eight screenshots; brief assets"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "First screen only; a real insurance brokers home screen; warm off-white; one gold button, Book a demo",
+            "now": "Header to footer, footer word for word; empty frames for broker-home.webp; named Live marks; text colours on grounds",
+            "rule": "Whole page (4lj); no invented screen; S2; S7; WCAG AA"
+          }
+        ]
+      },
+      {
+        "id": "cd-sector-chapters",
+        "statement": "S1",
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "The five do not need it: six full-screen chapters with nothing to show make the suite look bigger than what exists (an S2 risk) and push both actions many screens down. council-5's dock already lets an owner reach their product at once.",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "232B36",
+          "10151C",
+          "F4F6F8",
+          "AEB7C4",
+          "434C59",
+          "5B6471",
+          "F7C948"
+        ],
+        "screenIds": [
+          "company-overview"
+        ],
+        "shows": "product",
+        "headline": "One sector at a time",
+        "centralIdea": "The page is eight chapters, one per sector, each a full screen in suite order. MubinFlow for Insurance Brokers opens on its real company-overview screen, MubinFlow Marketing follows with a made picture, and each coming sector gets its own titled chapter marked Coming soon.",
+        "message": "MubinFlow builds one system for each UAE sector, one at a time. See which is ready today and which comes next.",
+        "leadBelief": "An owner wants to find their own trade before reading anything else.",
+        "lookAndFeel": "Deep slate chapters (232B36) with fine grain, each opened by a large chapter numeral #AEB7C4 on #232B36 and a hairline 434C59 rule. Titles #F4F6F8 on #232B36; small text #AEB7C4 on #232B36. One soft light per chapter. Yellow only on the action, text #10151C on #F7C948. No pure white.",
+        "type": {
+          "families": "Display: Playfair Display with Noto Naskh Arabic. Text: IBM Plex Sans and IBM Plex Sans Arabic.",
+          "scale": "Chapter title 96/100; Arabic lh 1.3, tracking 0; numeral 160; body 18, Arabic lh 1.8; label 13"
+        },
+        "heroTreatment": "An index of the eight product names runs down the left in suite order, each with its status word; MubinFlow for Insurance Brokers is lit and marked 'Live · MubinFlow for Insurance Brokers'. At the right, the supplied company-overview screen, as it is, frameless, tagged Example data. The yellow Start Marketing sits under the index.",
+        "layout": [
+          "Header: wordmark, Insurance Brokers, About, Contact, language switch",
+          "Hero: chapter index of eight names down the left, overview screen right",
+          "Chapter 1: MubinFlow for Insurance Brokers, Live mark, Book a demo",
+          "Chapter 2: MubinFlow Marketing, made picture, Not live yet, Start Marketing",
+          "Chapters 3 to 8: one named sector each, marked Coming soon, no action",
+          "Control: you approve each piece of work and see what it cost",
+          "Closing: Start Marketing; Book a demo, MubinFlow for Insurance Brokers",
+          "Footer: maker, DET licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "Eight chapters in suite order. Each live product shows a Live mark: MubinFlow for Insurance Brokers, with Book a demo; no other does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "The supplied company-overview demo screen, as it is and tagged Example data, carries the live chapter. Marketing is a made picture, not an interface. Coming chapters hold only their name and status. Nothing is invented.",
+        "motion": "Scroll snaps chapter by chapter; the index marks the current chapter with a hairline. Each title sets in with a clip reveal. Reduced motion: plain scroll with stills.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full desktop page, 1440 px, English, header to footer, deep slate #232B36, fine grain; no pure white. Text: large #F4F6F8 on #232B36; status, links and small #AEB7C4 on #232B36; footer #AEB7C4 on #10151C; tags #F4F6F8 on #10151C; buttons #10151C on #F7C948. Header: small light wordmark; links Insurance Brokers, About, Contact; switch 'العربية'. Hero left: an index of eight names in a serif with status: 'MubinFlow for Insurance Brokers' lit with mark 'Live · MubinFlow for Insurance Brokers'; 'MubinFlow Marketing — Not live yet'; then MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories, each 'Coming soon'. Under it yellow 'Start Marketing'. Hero right: a frameless, softly lit empty frame where the supplied file company-overview.webp is placed unaltered later: draw nothing inside, no interface; tag 'Example data'. Chapter 1: numeral, mark 'Live · MubinFlow for Insurance Brokers', outlined 'Book a demo, MubinFlow for Insurance Brokers'. Chapter 2: 'MubinFlow Marketing — Not live yet' beside an illustration of slate planes, not an interface, captioned 'Illustration', with 'Start Marketing'. Chapters 3 to 8: one coming name each, 'Coming soon', no buttons. Control line: 'You approve each piece of work and see what it cost.' Closing: 'Start Marketing'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. Hairline #434C59 rules, no cards, no people. Calm."
+        },
+        "corrections": [
+          {
+            "field": "lookAndFeel",
+            "was": "a large chapter numeral in AEB7C4 and a hairline rule",
+            "now": "numeral #AEB7C4 on #232B36; titles #F4F6F8 on #232B36; hairline 434C59 rule; action #10151C on #F7C948",
+            "rule": "Text on named ground, WCAG AA"
+          },
+          {
+            "field": "type.families",
+            "was": "Display: a condensed modern serif with a matched Arabic display face.",
+            "now": "Playfair Display with Noto Naskh Arabic",
+            "rule": "Fonts are ours to name (design-foundations/fonts/choose-by-register.md)"
+          },
+          {
+            "field": "type.scale",
+            "was": "Chapter title 96/100 ... Arabic matched, no tracking.",
+            "now": "Arabic lh 1.3, tracking 0; Arabic body lh 1.8",
+            "rule": "S5 Arabic type"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "the real company-overview screen; Insurance Brokers lit and tagged Live",
+            "now": "the supplied company-overview screen, as it is; mark 'Live · MubinFlow for Insurance Brokers'",
+            "rule": "Brief assets; a Live mark names its product"
+          },
+          {
+            "field": "productAndWork",
+            "was": "The real company-overview demo screen ... Marketing is a made picture.",
+            "now": "Supplied screen as it is; made picture, not an interface",
+            "rule": "Supplied screens; no Marketing screenshots (S2)"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "a real insurance company overview screen; bare 'Live' mark; first screen and footer only",
+            "now": "Header to footer, every chapter row; empty frame for company-overview.webp; named Live marks; text colours on grounds",
+            "rule": "Whole page (4lj); no invented screen; S2; S7; WCAG AA"
+          },
+          {
+            "field": "rejectedWhy",
+            "was": "council-5's rail already lets an owner find their trade.",
+            "now": "council-5's dock already lets an owner reach their product at once.",
+            "rule": "council-5 has no rail now"
+          }
+        ]
+      },
+      {
+        "id": "cd-two-scripts",
+        "statement": "S5",
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "The five do not need it: council-1 already makes Arabic first, and a page with no product picture throws away the supplied Insurance Brokers screens that a software maker should show.",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "F4F6F8",
+          "AEB7C4",
+          "5B6471",
+          "232B36",
+          "434C59",
+          "F7C948"
+        ],
+        "screenIds": [],
+        "shows": "none",
+        "headline": "Two scripts, one voice",
+        "centralIdea": "A purely typographic page: Arabic and English lines interleave as one composed text, each product line set in both scripts on one baseline, the names in Latin as recorded. No pictures; the type and its calm motion carry the luxury.",
+        "message": "One system for UAE companies, written for you in Arabic and English with equal care, and nothing else in the way.",
+        "leadBelief": "An owner reads respect in how their own language is set.",
+        "lookAndFeel": "Ink ground (10151C), no pictures, wide margins. Large Arabic and Latin display lines, #F4F6F8 on #10151C, share one baseline grid. Hairline 434C59 rules; small text #AEB7C4 on #10151C. Yellow only on the action, text #10151C on #F7C948.",
+        "type": {
+          "families": "Arabic: Noto Naskh Arabic display, IBM Plex Sans Arabic text; Latin: Newsreader display, IBM Plex Sans text.",
+          "scale": "Display 120 both scripts; Latin lh 1.1, Arabic lh 1.3, tracking 0; body 18, Arabic lh 1.8; label 13"
+        },
+        "heroTreatment": "Headline lines in Arabic and English interleave across the full width on ink, lit by one soft light. The yellow Start Marketing sits beneath, with no product picture.",
+        "layout": [
+          "Header: wordmark, Insurance Brokers, About, Contact, language switch",
+          "Hero: interleaved Arabic and English headline, Start Marketing beneath",
+          "Suite in type: eight Latin names, status marks in both scripts",
+          "MubinFlow for Insurance Brokers line: Live mark, Book a demo",
+          "MubinFlow Marketing line: Not live yet, Start Marketing",
+          "Control line: you approve each piece of work and see its cost",
+          "Closing: Start Marketing; Book a demo, MubinFlow for Insurance Brokers",
+          "Footer: maker, DET licence as given, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow for Insurance Brokers"
+          ],
+          "next": [
+            "MubinFlow Marketing"
+          ],
+          "coming": [
+            "MubinFlow - Projects Management",
+            "MubinFlow - Legal",
+            "MubinFlow - F&B",
+            "MubinFlow - Event Management",
+            "MubinFlow - Facilities Management",
+            "MubinFlow - Factories"
+          ],
+          "comingCount": 6,
+          "how": "Latin names as recorded, status in both scripts. Each live product shows a Live mark: MubinFlow for Insurance Brokers, with Book a demo; no other does. MubinFlow Marketing: Not live yet, Start Marketing. Coming soon, no action: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories."
+        },
+        "productAndWork": "No product picture: the type alone carries the page. The maker and DET licence line are the proof.",
+        "motion": "Lines rise word by word inside masks; the language switch mirrors the page with a View Transition. Reduced motion: final text, instant switch.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full desktop page, 1440 px, English, header to footer, ink #10151C, fine grain, one soft light; no pure white. Text: large #F4F6F8 on #10151C; status, links and footer #AEB7C4 on #10151C; buttons #10151C on #F7C948. Header: small light wordmark; links Insurance Brokers, About, Contact; switch 'العربية'. Hero: large interleaved headline lines in an elegant Arabic display face and an English serif on one baseline grid, Arabic line height 1.3, tracking 0, full dots and marks; beneath, yellow 'Start Marketing'. Suite in type on #434C59 hairlines, Latin names, status in both scripts: mark 'Live · MubinFlow for Insurance Brokers' with outlined 'Book a demo, MubinFlow for Insurance Brokers'; 'MubinFlow Marketing — Not live yet' with 'Start Marketing'; MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories, each 'Coming soon', no buttons. Control line: 'You approve each piece of work and see what it cost.' Closing: 'Start Marketing'; outlined 'Book a demo, MubinFlow for Insurance Brokers'. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. No pictures, cards or people. Calm."
+        },
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "each product name set in both scripts on one baseline",
+            "now": "each product line set in both scripts on one baseline, the names in Latin as recorded",
+            "rule": "Names exactly as the suite record"
+          },
+          {
+            "field": "layout",
+            "was": "Suite in type: eight names in both scripts with their status marks",
+            "now": "Suite in type: eight Latin names, status marks in both scripts",
+            "rule": "Names exactly as the suite record"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Hairline slate rules.",
+            "now": "#F4F6F8 on #10151C display; #AEB7C4 on #10151C small text; action #10151C on #F7C948; hairline 434C59 rules",
+            "rule": "Text on named ground, WCAG AA"
+          },
+          {
+            "field": "type.families",
+            "was": "Arabic: Alyamama display",
+            "now": "Arabic: Noto Naskh Arabic display",
+            "rule": "Catalogue pair with Newsreader (design-foundations/fonts/pairings-tested.md)"
+          },
+          {
+            "field": "type.scale",
+            "was": "Display 120/132 both scripts",
+            "now": "Latin lh 1.1, Arabic lh 1.3, tracking 0; Arabic body lh 1.8",
+            "rule": "S5 Arabic type"
+          },
+          {
+            "field": "suite.how",
+            "was": "Eight lines in both scripts.",
+            "now": "Latin names as recorded, status in both scripts",
+            "rule": "Names exactly as the suite record"
+          },
+          {
+            "field": "pagePicture.prompt",
+            "was": "eight product lines in both scripts; bare 'Live' mark; no control line or footer",
+            "now": "Header to footer, footer word for word; Latin names; named Live mark; text colours on grounds",
+            "rule": "Suite record names; S2; S7; WCAG AA"
+          },
+          {
+            "field": "rejectedWhy",
+            "was": "the real Insurance Brokers screens",
+            "now": "the supplied Insurance Brokers screens",
+            "rule": "Brief assets wording"
+          }
+        ]
+      }
+    ]
+  }
+}

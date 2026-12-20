@@ -37,7 +37,7 @@
       "cadence": "on-event",
       "clientApproval": "none",
       "release": false,
-      "feeds": ["proposal", "agency-recommendation", "change-order"]
+      "feeds": ["proposal", "agency-recommendation", "request-routing"]
     },
     "logo-brief": {
       "needs": [

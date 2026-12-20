@@ -1,0 +1,17 @@
+filed: 2026-12-20
+head: 59846f16
+cmd: pnpm --filter ./packages/runner test
+
+> @payroll/marketing-runner@0.0.0 test /home/user/MubinFlow-Marketing-/packages/runner
+> vitest run --passWithNoTests
+
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/runner
+
+
+ Test Files  23 passed (23)
+      Tests  248 passed | 1 skipped (249)
+   Start at  05:58:29
+   Duration  49.30s (tests 47%, import 36%, transform 17%)
+
+exit: 0

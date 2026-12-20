@@ -740,18 +740,18 @@
   ]},
   {"file":
    "terms-and-over-budget-offers.md",
-   "hash":"0e1496ab6a",
+   "hash":"0168eb7c54",
    "tags":[
-   "price","rounds","costing","offers","work","sheet","client","lines"
+   "price","rounds","costing","offers","sheet","work","client","lines"
   ],"sections":[
    [1,1,"Terms and over-budget offers (LEDGER 4qr)"],
    [9,2,"What the terms are"],
-   [28,2,"Answer each ask"],
-   [53,2,"When the quantum is bigger than the cost"],
-   [71,2,"Order of the reply"],
-   [79,2,"What the client sees"],
-   [84,2,"Failure modes"],
-   [90,2,"Choosing"]
+   [27,2,"Answer each ask"],
+   [52,2,"When the quantum is bigger than the cost"],
+   [70,2,"Order of the reply"],
+   [78,2,"What the client sees"],
+   [83,2,"Failure modes"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "token-budgets.md",
@@ -1086,7 +1086,7 @@
   ]},
   {"file":
    "build-an-estimate-with-range.md",
-   "hash":"553e6eb6ac",
+   "hash":"3470b5ff87",
    "tags":[
    "price","class","lines","range","sheet","count","rate","validity"
   ],"sections":[
@@ -1099,7 +1099,7 @@
   ]},
   {"file":
    "contingency-sizing.md",
-   "hash":"585eeb2cd4",
+   "hash":"abc8c1c0d2",
    "tags":[
    "class","line","contingency","sheet","simulated","budget","figure",
    "price"
@@ -1237,7 +1237,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"663c0cb365",
+   "hash":"66b39f7966",
    "tags":[
    "read","prices","cost","price","margin","range","script","sources"
   ],"sections":[
@@ -1317,13 +1317,13 @@
    [77,2,"Choosing"]
   ]},
   {"file":
-   "quote-validity-and-change-orders.md",
-   "hash":"a0e62bcd53",
+   "quote-validity-and-new-orders.md",
+   "hash":"6fd3c047d6",
    "tags":[
    "change","quote","price","date","sheet","client","validity",
    "frameworks"
   ],"sections":[
-   [1,1,"Quote validity, terms and change-order pricing"],
+   [1,1,"Quote validity, terms and request-routing pricing"],
    [9,2,"Validity of a client quote"],
    [24,2,"New orders"],
    [40,2,"Worked"],
@@ -1358,7 +1358,7 @@
   ]},
   {"file":
    "standard-costing-and-mix.md",
-   "hash":"5cdea0a1a7",
+   "hash":"d8aa2cf118",
    "tags":[
    "standard","rate","variance","runs","sheet","usage","costing","line"
   ],"sections":[

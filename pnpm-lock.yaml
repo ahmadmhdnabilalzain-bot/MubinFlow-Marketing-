@@ -62,6 +62,9 @@ importers:
       '@payroll/marketing-intake-reader':
         specifier: workspace:*
         version: link:../../packages/intake-reader
+      '@payroll/marketing-notify':
+        specifier: workspace:*
+        version: link:../../packages/notify
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../../packages/pay-stripe
@@ -141,6 +144,9 @@ importers:
       '@tailwindcss/postcss':
         specifier: 4.3.5
         version: 4.3.5
+      '@types/fontkit':
+        specifier: 2.0.9
+        version: 2.0.9
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -1089,12 +1095,12 @@ importers:
       '@payroll/marketing-media-studio':
         specifier: workspace:*
         version: link:../media-studio
+      '@payroll/marketing-notify':
+        specifier: workspace:*
+        version: link:../notify
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../pay-stripe
-      '@payroll/marketing-pay-telr':
-        specifier: workspace:*
-        version: link:../pay-telr
       '@payroll/marketing-public-provider':
         specifier: workspace:*
         version: link:../public-provider
@@ -1416,6 +1422,31 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/notify:
+    dependencies:
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-host-pg':
+        specifier: workspace:*
+        version: link:../host-pg
+      web-push:
+        specifier: 3.6.7
+        version: 3.6.7
+    devDependencies:
+      '@electric-sql/pglite':
+        specifier: 0.6.1
+        version: 0.6.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/web-push':
+        specifier: 3.6.4
+        version: 3.6.4
+
   packages/package-plan:
     devDependencies:
       '@types/node':
@@ -1450,19 +1481,6 @@ importers:
         version: 4.23.15
 
   packages/pay-stripe:
-    dependencies:
-      '@payroll/marketing':
-        specifier: workspace:*
-        version: link:../marketing
-      '@payroll/marketing-signup':
-        specifier: workspace:*
-        version: link:../signup
-    devDependencies:
-      '@types/node':
-        specifier: 22.20.7
-        version: 22.20.7
-
-  packages/pay-telr:
     dependencies:
       '@payroll/marketing':
         specifier: workspace:*

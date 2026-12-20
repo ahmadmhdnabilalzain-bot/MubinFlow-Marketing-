@@ -34,10 +34,9 @@ price; the terms of the order; the delivered items.
    that can be done, inside the signed brief. Done when every point
    passes.
 5. A vague point goes back to the client with a plain question and a
-   date. A new direction, a full rework or a change to the brief is
-   not a revision: write the new order (the costing analyst's
-   price is asked through the operations manager) and tell the
-   client it is paid before work starts.
+   date. A new direction after the pick is refused: the pick is locked (4rk). A
+   new page or an extra language is inside the order. Another service gets the
+   link to its own chat.
 6. Count the round only when it starts. One round is sold; a second
    is a new order.
 
