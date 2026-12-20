@@ -1,16 +1,4 @@
 {
  "note": "Existing breaches by file and rule. It may only shrink.",
- "files": {
-  "lab": {
-   "cap-layoutsys": {
-    "static": {
-     "assets": {
-      "index-g9CO-0Mr.js": {
-       "decorative-3d": 10
-      }
-     }
-    }
-   }
-  }
- }
+ "files": {}
 }
