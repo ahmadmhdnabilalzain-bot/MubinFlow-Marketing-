@@ -8,6 +8,7 @@ import { answerAll } from "../../pilot/tests/kit";
 import { memoryRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
 import { createService } from "../src/service";
+import { isFinalPreview } from "../src/silence";
 import {
   addClient, decisionsOf, fakeJobs, movingClock, open, tickUntilQuiet,
 } from "./kit";
@@ -92,6 +93,30 @@ describe("silence approves a piece", () => {
       await p.close();
     }, 300_000);
 
+  it("4ft: after a revision the final preview has 24 h, not 48",
+    async () => {
+      const { p, c } = await atThePieces(false);
+      const { s } = service(p);
+      const l = await p.ports.store.list(CLIENT, "document");
+      const docs = (l.ok ? l.records : []).filter((x) =>
+        marketingIsPieceDocument(x.record.envelope.artifact));
+      for (const d of docs) {
+        const r = await p.ports.store.create(CLIENT, "client-change", {
+          id: `rev-${d.record.key}`, client: CLIENT, by: "client",
+          about: { type: "piece", post: d.record.key, action: "x" },
+          revision: "minor", wordsData: "colour", at: NOW } as never);
+        expect(r.ok).toBe(true);
+      }
+      await s.tick();
+      c.hours(23);
+      expect((await s.tick()).silence).toEqual([]);
+      c.hours(2);
+      const r = await s.tick();
+      expect(r.silence.length).toBeGreaterThan(0);
+      expect(r.silence.every((x) => x.window === 24)).toBe(true);
+      await p.close();
+    }, 300_000);
+
   it("never for a client whose public pieces a person releases",
     async () => {
       const { p, c } = await atThePieces(true);
@@ -124,4 +149,18 @@ describe("silence approves a piece", () => {
       }
       await p.close();
     }, 240_000);
+});
+
+describe("4ft: which preview is the final one", () => {
+  const step = (version: number, key = "k1") => ({ artifact:
+    "design-deliverable", version, key, kind: "client-approve" }) as never;
+  const none = { posts: new Set<string>(), built: new Map<string, number>() };
+  it("a revised post, or a later version of what it was built from", () => {
+    expect(isFinalPreview(step(1), none)).toBe(false);
+    expect(isFinalPreview(step(1), { ...none,
+      posts: new Set(["k1"]) })).toBe(true);
+    const built = new Map([["design-deliverable", 1]]);
+    expect(isFinalPreview(step(1, "k2"), { ...none, built })).toBe(false);
+    expect(isFinalPreview(step(2, "k2"), { ...none, built })).toBe(true);
+  });
 });
