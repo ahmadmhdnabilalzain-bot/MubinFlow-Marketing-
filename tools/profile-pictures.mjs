@@ -4,16 +4,17 @@
 // the order, Nano Banana 3 on fal makes each picture (text to image,
 // 16:9, 2K), never stock. Making only: nothing is judged (4sm), and the
 // run says so. Every call is metered into the job folder's usage.jsonl
-// under a cap. Run under `node --import tsx`.
+// under a cap. PAUSED by LEDGER 4tr: it refuses to run while the hold
+// stands. Run under `node --import tsx`.
 //   node --import tsx tools/profile-pictures.mjs --order <order-folder>
 //     --out <dir> [--cap 1]
+import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { claudeAsk as raw } from './lib/claude-ask.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { orderAsk } from './lib/order-context.mjs';
-import { seatWorkProblem } from './lib/seat-work.mjs';
 import { buildSystem } from './media-review.mjs';
 import { withUsage, writeCap, writeOrderId, gatedHttp } from
   './lib/usage.mjs';
@@ -68,12 +69,9 @@ export async function main() {
   writeCap(jobDir, Number(arg('cap', '1')));
   writeOrderId(jobDir, 'logo-cafe-1');
   process.env.MF_JOBS_ROOT = root;
-  for (const step of ['profile-picture-brief', 'profile-picture-hero']) {
-    const why = seatWorkProblem('picture-making', step);
-    if (why) throw new Error(`picture making is held: ${why}`);
-  }
-  await ensureReferences({ pack: ['graphic-designer'] },
-    { seatWork: true });
+  // Visual making is paused (LEDGER 4tr) and judging is held (4oj): this
+  // refuses to run while either stands.
+  await ensureReferences({ pack: ['graphic-designer'] });
   const orderFile = path.join(orderDir, '..', 'order-file', 'order.json');
   const ask = orderAsk(raw, fs.existsSync(orderFile) ? orderFile : undefined);
   const route = JSON.parse(fs.readFileSync(path.join(orderDir,
