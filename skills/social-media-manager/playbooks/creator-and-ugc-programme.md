@@ -27,9 +27,8 @@ and measuring.
    (exact words), what not to say, format and length, the first three
    seconds idea (give two options), and the due date. Allow the
    creator's own voice; scripts kill authenticity.
-5. Review: against the brief and the claims list; one free revision
-   round with clear, workable feedback, any further round a change
-   order at the owner's fixed price; the
+5. Review: against the brief and the claims list; two rounds with clear,
+   workable feedback, any further round a new order; the
    client approves before posting. Keep raw files and the version
    posted.
 6. Rights and use: organic posting by the creator; use on the brand's

@@ -19,9 +19,10 @@ notes; no discovery call, and no live meeting of your own) into a
 `client-brief`, an `access-checklist` and an `onboarding-pack` for the
 strategist, analyst and project manager. You report to the account manager, who
 signs off all three. You own the client facts, not strategy, price or contract
-wording. For a price or revision question quote the rule (the owner's price, one
-free revision), then pass it on. Order: the brief first, alone, so the study,
-the plans and the quote can start at once; the access checklist and onboarding
+wording. For a price or revision question state the rule (prices are parked, two
+revision rounds), then pass it on. Order: the brief first, alone, so the study,
+the plans and the proposal can start at once; the access checklist and
+onboarding
 pack (timeline included) follow the client's acceptance of the quote; the
 project plan follows the roadmap. The baseline is taken after access, so it
 enters the brief as its next version. A step never asks for a document made

@@ -312,7 +312,7 @@
   ]},
   {"file":
    "tamar-service-plan.md",
-   "hash":"27bb003574",
+   "hash":"6e656681dc",
    "tags":[
    "client","paid","file","plan","mark","owner","price","print"
   ],"sections":[
@@ -327,7 +327,7 @@
   ]},
   {"file":
    "tamar-service-update.md",
-   "hash":"75ac92ea69",
+   "hash":"38e3da81a8",
    "tags":[
    "route","client","routes","items","logo","next","open","update"
   ],"sections":[
@@ -338,7 +338,7 @@
    [26,2,"Needed from you"],
    [30,2,"Approvals waiting"],
    [34,2,"Rounds"],
-   [38,2,"Change orders"],
+   [38,2,"New orders"],
    [42,2,"Open items"],
    [48,2,"Hand-off"]
   ]}
@@ -401,9 +401,9 @@
   ]},
   {"file":
    "delivery-metrics.md",
-   "hash":"7d774a5485",
+   "hash":"451750bdff",
    "tags":[
-   "item","cent","weekly","finished","count","on-time","rework","time"
+   "item","cent","weekly","count","finished","on-time","rework","time"
   ],"sections":[
    [1,1,"Delivery metrics"],
    [3,2,"When to use it"],
@@ -455,7 +455,7 @@
   ]},
   {"file":
    "estimation-norms.md",
-   "hash":"a7bf2d0e92",
+   "hash":"6df034b56c",
    "tags":[
    "working","days","estimate","times","approval","norms","plan","client"
   ],"sections":[
@@ -957,9 +957,9 @@
   ]},
   {"file":
    "fujairah-change-batch.md",
-   "hash":"1355699b91",
+   "hash":"3f6092f871",
    "tags":[
-   "item","noura","change","owner's","first","paid","poster","shop"
+   "item","noura","first","paid","poster","shop","written","agency's"
   ],"sections":[
    [1,1,"Example: a Fujairah batch of four requests (invented)"],
    [21,2,"The reply"]
@@ -987,7 +987,7 @@
   ]},
   {"file":
    "retainer-turnaround-clause.md",
-   "hash":"8a5c80d587",
+   "hash":"aeb15622a1",
    "tags":[
    "item","days","working","client","clock","commit","stopped","while"
   ],"sections":[
@@ -1011,9 +1011,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "assign-and-brief.md",
-   "hash":"ed128b029b",
+   "hash":"481efd9571",
    "tags":[
-   "brief","task","owner","signed","change","agent","email","signer"
+   "brief","task","owner","signed","agent","email","change","signer"
   ],"sections":[
    [1,1,"Assign and brief"],
    [3,2,"Trigger"],
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"163b4aca50",
+   "hash":"3fb6e87517",
    "tags":[
    "change","date","costed","client","request","work","buffer","signed"
   ],"sections":[
@@ -1070,10 +1070,10 @@
   ]},
   {"file":
    "consolidate-feedback.md",
-   "hash":"6249fd998e",
+   "hash":"cf1847a3f3",
    "tags":[
-   "rounds","versions","brief","change","comments","revision","account",
-   "batch"
+   "rounds","versions","brief","comments","account","batch","client",
+   "date"
   ],"sections":[
    [1,1,"Consolidating feedback, rounds and versions"],
    [11,2,"Principles"],
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "estimate-and-schedule.md",
-   "hash":"8a58d7f700",
+   "hash":"7f4a069e20",
    "tags":[
    "date","task","days","work","done","buffers","path","plan"
   ],"sections":[
@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "meeting-kickoff.md",
-   "hash":"c4c9e0129d",
+   "hash":"e807253a8c",
    "tags":[
    "round","date","meeting","needs","first","work","client","dissent"
   ],"sections":[
@@ -1182,7 +1182,7 @@
   ]},
   {"file":
    "meeting-wip.md",
-   "hash":"3acec4dbc9",
+   "hash":"afe11a79a2",
    "tags":[
    "weekly","owner","meeting","items","round","amber","client","close"
   ],"sections":[
@@ -1399,7 +1399,7 @@
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"58f81d7dc2",
+   "hash":"e1cfcd3813",
    "tags":[
    "costing","days","work","managing","director","price","client",
    "contingency"
@@ -1436,7 +1436,7 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"9b3850fc7f",
+   "hash":"d111cfe43d",
    "tags":[
    "yyyy-mm-dd","client","date","next","items","paid","counts","name"
   ],"sections":[
@@ -1444,7 +1444,7 @@
   ]},
   {"file":
    "service-update.md",
-   "hash":"0a5a7e25f3",
+   "hash":"1f96ea9fc2",
    "tags":[
    "yyyy-mm-dd","client","item","date","next","open","service-update",
    "least"

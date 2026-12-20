@@ -11,7 +11,7 @@ carousels, 8 films of 20 s. USD 260.68 (AED 957.34; price AED
 4,790): Claude 134.91, Seedance 160 / 0.9 x 0.6518 = 115.88,
 stills 7.84, voice, music, reads 1.18, research and share 0.88.
 Delivered: 10 pictures, 6 carousels, 7 films; the client dropped
-one film by message, no change order. The films were made at the
+one film by message, no new order. The films were made at the
 agency's class plan: two hero and two plate shots (2.5 takes).
 Flag level: 260.68 x 1.2 = 312.82.
 Method: one basis first, USD to USD, shared lines at their share.

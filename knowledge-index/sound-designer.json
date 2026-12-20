@@ -17,15 +17,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"fbdc77ad84",
+   "hash":"ce7b33f730",
    "tags":[
-   "client","round","hours","work","director","revision","change",
-   "refund"
+   "client","rounds","hours","director","work","never","refund","refused"
   ],"sections":[
    [1,1,"Owner terms for sound work"],
    [10,2,"The terms"],
-   [33,2,"For sound"],
-   [52,2,"Worked case (invented)"]
+   [35,2,"For sound"],
+   [53,2,"Worked case (invented)"]
   ]},
   {"file":
    "sources.md",
@@ -1022,9 +1021,9 @@
   ]},
   {"file":
    "client-feedback-repair.md",
-   "hash":"f71870a71d",
+   "hash":"31abea6092",
    "tags":[
-   "voice","note","date","music","versions","change","client","reply"
+   "voice","note","date","music","versions","client","reply","class"
   ],"sections":[
    [1,1,"Client feedback repair"],
    [18,2,"The five steps"],
@@ -1068,7 +1067,7 @@
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"bf8b08e5e1",
+   "hash":"1b86536e69",
    "tags":[
    "frame","sound","effects","first","joins","done","blurred","contact"
   ],"sections":[
@@ -1139,7 +1138,7 @@
   ]},
   {"file":
    "make-the-sound-pass.md",
-   "hash":"ae4f569c94",
+   "hash":"84afa1c0c6",
    "tags":[
    "line","peak","done","voice","stems","film","gain","music"
   ],"sections":[

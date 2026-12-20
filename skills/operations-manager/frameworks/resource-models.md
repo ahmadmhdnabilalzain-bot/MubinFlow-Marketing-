@@ -27,7 +27,7 @@ numbers from time entries and invoices after one quarter.
   manager read).
 - **Freelancer:** AED 100 to 250 an hour equivalent, usually paid per
   deliverable. Review added: 0.25 to 0.5 hours per item (check against
-  the brief, one revision round).
+  the brief, two revision rounds).
 - **AI agent:** AED 2 to 15 of model cost per accepted item for
   drafting and resizing tasks, less on cached or batched work (see
   cost-control). Review added: 0.25 to 0.5 hours per item for the client's

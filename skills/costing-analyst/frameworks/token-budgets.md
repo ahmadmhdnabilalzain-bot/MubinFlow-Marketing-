@@ -101,7 +101,8 @@ read method file; output = the film-review template. One read a film:
 
 ## Failure modes
 - A playbook changes size: re-count on the sheet date.
-- An extra round the client asks for is a change order, paid first,
+- A third round the client asks for is refused plainly (4qr); new work is a new
+  order, paid first,
   a separate line with its own count, never folded into these runs.
 - A new model in `org/runtime.json`: re-price every run. The
   stored per-package figure is in [agent work](average-agent-work.md).

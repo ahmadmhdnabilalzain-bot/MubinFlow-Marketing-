@@ -23,7 +23,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    nearest AED 10. Do not add or remove margin. Done when the figure
    and the sheet date sit in the internal note.
 4. **Write the package**: pieces by kind and count, approval
-   definition (one free revision, on the agency, never quoted as a
+   definition (two rounds, on the agency, never quoted as a
    line), lapse rule. Done when each piece type
    is counted and no model, provider or tool is named.
 5. **List apart** permits, third-party licences and printing, at cost
@@ -120,7 +120,7 @@ of "approved" [S15504].
 
 - Cutting the price to win: it leaves no margin for rework.
 - Pricing per draft: drafts cost the same as final pieces.
-- "Approved" undefined: define who approves, in what time, and what a
-  second round costs.
+- "Approved" undefined: define who approves, in what time, and that a third
+  round is refused plainly.
 - A bonus on a number the client controls (their own price cut).
 - An old sheet: re-run after any model or tool change.

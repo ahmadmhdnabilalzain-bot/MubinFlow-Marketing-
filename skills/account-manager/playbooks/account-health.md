@@ -64,7 +64,7 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   cash: payment is in advance, so hold new work until paid; keep the work
   that drives the client's results running to the paid end [judgment].
 - Over-serviced account (hours above the sheet for three months): move the
-  extras to change orders at the owner's price, with the data, before the
+  extras to new order, with the data, before the
   renewal.
 - Single-threaded relationship (only one contact): add a second relationship in
   30 days by inviting the next level to the review.

@@ -61,7 +61,7 @@ package around a fixed price:
   compares like for like.
 
 Does not fit: tiers whose top step needs a shoot the small client
-cannot use. Near alternative: one package plus change orders.
+cannot use. Near alternative: one package plus new orders.
 Chosen for a sole trader who knows the exact need
 ([ladder](../../frameworks/price-ladder-and-cuts.md)).
 

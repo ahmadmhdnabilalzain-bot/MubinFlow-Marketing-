@@ -34,8 +34,9 @@ framework.
    and dates, never described as a native or a person's check.
 7. Request `hand-over-logo-files` with `release_request`, naming the
    `ref` of the file set; the message lists what is in the folder,
-   what the one revision covered, and how to ask for more (change
-   order). Prepared, stopped: a person releases. Done when the
+   what the two revision rounds covered, and how to ask for more (new order).
+   Prepared,
+   stopped: a person releases. Done when the
    client confirms receipt and opens a file.
 8. Close the job record and send the `service-update` closing line.
    Done when the record shows delivered and the revision used.

@@ -1,5 +1,10 @@
 # Our fee: when a client offers a bonus or asks for a cut
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Opened from the `SKILL.md` section "Our fee". The price is the owner's fixed
 price (the campaigns service is paid ads management at AED 3,000 per period,
 LEDGER 4hq, 4ml); nothing here changes it.

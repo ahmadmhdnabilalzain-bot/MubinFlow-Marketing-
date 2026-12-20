@@ -71,7 +71,7 @@ content programme. One-off set-up AED 1,200; run AED 2,400.
 One period of the 12-period term costs 30.6% less than the 1-period
 one. That is the set-up cost spread, not a discount: the run line is
 the same AED 12,000 in every term. Each term is paid in advances, one
-for each period, with no cancellation (4ea), so the spread is safe.
+for each period, with no cancellation (4qr), so the spread is safe.
 
 Coherence checks (all must pass):
 
@@ -109,10 +109,10 @@ rule:
   about 1.85% of the amount (`term-cost --days 75 --rate 0.09`); 90
   days about 2.2%. Payment in advance stays final, so decline and offer
   an advance for each period, raised 30 days ahead.
-- **A second free revision round**: the cost of a round on the sheet; at
+- **A third round**: the cost of a round on the sheet; at
   a round of 20% of the sheet it is a 20% discount. One round is
-  included (4ea); more is a change order.
-- **Free change orders** ("small tweaks"): each is a discount of its own
+  included (4qr); more is a new order.
+- **Free new orders** ("small tweaks"): each is a discount of its own
   sheet; log and bill.
 - **Price lock for a year**: a lock on a sheet whose rates may rise
   (model prices, permits) is a call option given free. Decline; the

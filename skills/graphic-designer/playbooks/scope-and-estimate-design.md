@@ -1,5 +1,10 @@
 # Playbook: scope, estimate and phase design work
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-10
 
 ## Trigger
@@ -44,8 +49,8 @@ reviewers.
      layout; plus the attested-usage check.
    - No templates or tokens: plus 50 per cent on the first job.
    - Client with many reviewers: extra reviewers feed one
-     consolidated list in the one free revision; more rounds are
-     change orders, priced at the owner's price and paid first.
+     consolidated list in the two rounds; more rounds are
+     new orders, priced at the owner's price and paid first.
    - Regulated sector (healthcare, finance): plus the
      time for compliance review and waiting (1 to 3 working days).
    - Arabic meaning check: automated (read-back, shaping, reader
@@ -57,8 +62,8 @@ reviewers.
 5. Include review: the Creative Director's sign-off, the attested-usage check,
    `compliance`, the client; allow a full day each round unless they commit to
    less.
-6. Find the bottleneck: the longest chain of tasks that wait on a
-   person (copy, approval, photo, printer). Write it as the critical
+6. Find the bottleneck: the longest chain of tasks that wait on the client or a
+   supplier (copy, approval, photo, printer). Write it as the critical
    path. Done when the plan states who must deliver what by when.
 7. Phase the work so value lands early:
    - Phase 1 (minimum useful): direction, one hero asset, the template.
@@ -104,7 +109,7 @@ When the client says "can we do it in five days", "halve the fee" or
 "we need it cheaper" [judgment]:
 1. The floor = the checks that are never cut (contrast, rights,
    Arabic read, compliance flag) + one hero asset + the template +
-   the one free revision. Add its hours from the table: that number
+   the two rounds. Add its hours from the table: that number
    is the minimum scope, in hours.
 2. Cut in this order: extras, then variants, then contingency. The
    floor itself is never cut.

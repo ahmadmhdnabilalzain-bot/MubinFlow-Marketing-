@@ -46,7 +46,7 @@ fails and is re-made; a render is deterministic, and its failures
 - The voice, music, the read of the cut and the Claude runs for a
   rendered shot are priced as for any film, on delivered seconds.
 - A client revision that re-renders frames is a revision block or a
-  change order priced like the first render, never inside the total.
+  new order priced like the first render, never inside the total.
 - Two full re-renders for notes triple a render; the sheet sells one
   round, apart.
 

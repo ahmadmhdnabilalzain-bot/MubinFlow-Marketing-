@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"836401d83b",
+   "hash":"0d57c2df81",
    "tags":[
    "mark","reading","frameworks","logo","playbooks","file","arabic",
    "routes"
@@ -235,7 +235,7 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"54b4b9620b",
+   "hash":"9a88490fac",
    "tags":[
    "arabic","mark","sheet","fails","sizes","test","blurred","checked"
   ],"sections":[
@@ -251,9 +251,9 @@
  {"dir":"examples","files":[
   {"file":
    "hasad-challenge.md",
-   "hash":"105d478a6b",
+   "hash":"29dac134eb",
    "tags":[
-   "mark","record","idea","change","colour","letter","print","reply"
+   "mark","record","idea","colour","letter","print","reply","sheet"
   ],"sections":[
    [1,1,"Worked example: a delivered mark is challenged"],
    [14,2,"Reply tonight"],
@@ -265,7 +265,7 @@
   ]},
   {"file":
    "rimal-logo-routes.md",
-   "hash":"7916dda2a4",
+   "hash":"bdf4e7c31a",
    "tags":[
    "arabic","names","marks","grain","route","form","sheet","colour"
   ],"sections":[
@@ -299,7 +299,7 @@
   ]},
   {"file":
    "tamar-logo-routes.md",
-   "hash":"0b716176e2",
+   "hash":"90b21e7b09",
    "tags":[
    "read","stamp","built","colours","date","holds","pixels","loaf"
   ],"sections":[
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "tharwa-logo-routes.md",
-   "hash":"6385ff6fd5",
+   "hash":"58e1c593ce",
    "tags":[
    "arabic","marks","route","gold","monogram","revision","sharing",
    "tested"
@@ -450,7 +450,7 @@
   ]},
   {"file":
    "brand-architecture.md",
-   "hash":"c0becd94ba",
+   "hash":"fd95235a08",
    "tags":[
    "companies","mark","name","group","brand","group's","form","patterns"
   ],"sections":[
@@ -465,11 +465,11 @@
    [106,2,"What the sources add, read 14 Dec 2026"],
    [122,2,"Decision rule by the group"],
    [135,2,"Traps"],
-   [147,2,"Choosing"]
+   [146,2,"Choosing"]
   ]},
   {"file":
    "brief-and-routes-fields.md",
-   "hash":"37095709ee",
+   "hash":"2408bb70c0",
    "tags":[
    "three","marks","names","arabic","list","fields","line","route"
   ],"sections":[
@@ -722,16 +722,16 @@
   ]},
   {"file":
    "revision-rules.md",
-   "hash":"cbbe5f851b",
+   "hash":"479d8d9155",
    "tags":[
-   "note","change","revision","order","brief","names","route","rules"
+   "note","order","rounds","revision","brief","names","refused","route"
   ],"sections":[
-   [1,1,"Framework: the one revision"],
+   [1,1,"Framework: the two revision rounds"],
    [5,2,"When to use"],
    [12,2,"What counts as clear and workable"],
    [24,2,"How"],
    [38,2,"Rules of thumb [judgment]"],
-   [48,2,"Past the revision: the change order"],
+   [48,2,"Past the revision: the new order"],
    [65,2,"Worked mini-example"],
    [73,2,"Failure modes"],
    [80,2,"Choosing"],
@@ -756,7 +756,7 @@
   ]},
   {"file":
    "stakeholders-and-sponsors.md",
-   "hash":"76043f6fbc",
+   "hash":"c195babdda",
    "tags":[
    "approver","mark","sponsors","count","names","rule","signs","spelling"
   ],"sections":[
@@ -895,19 +895,19 @@
   ]},
   {"file":
    "fees.md",
-   "hash":"bdcf94f42d",
+   "hash":"00db2c4b04",
    "tags":[
    "price","scope","hourly","costing","fixed","right","agency","roll-out"
   ],"sections":[
    [1,1,"Framework: fee models, scope and value for a logo job"],
-   [5,2,"When to use"],
-   [15,2,"Rule"],
-   [21,2,"The models"],
-   [37,2,"Starting point"],
-   [53,2,"When to depart"],
-   [61,2,"Trap"],
-   [70,2,"Choosing"],
-   [81,2,"Worked example (invented)"]
+   [10,2,"When to use"],
+   [20,2,"Rule"],
+   [26,2,"The models"],
+   [42,2,"Starting point"],
+   [58,2,"When to depart"],
+   [66,2,"Trap"],
+   [75,2,"Choosing"],
+   [86,2,"Worked example (invented)"]
   ]},
   {"file":
    "index.md",
@@ -1378,9 +1378,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-and-build.md",
-   "hash":"644b89499d",
+   "hash":"a2dfbae8c1",
    "tags":[
-   "file","signed","done","client","matrix","build","change","fits"
+   "file","signed","done","client","matrix","build","fits","hash"
   ],"sections":[
    [1,1,"Playbook: accept and build"],
    [3,2,"Trigger"],
@@ -1417,7 +1417,7 @@
   ]},
   {"file":
    "hand-over.md",
-   "hash":"cb2397aef5",
+   "hash":"680d95b678",
    "tags":[
    "file","client","hand-over","mark","folder","logo","line","trade"
   ],"sections":[
@@ -1425,19 +1425,19 @@
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [14,2,"Steps"],
-   [43,2,"Logo package: after the client confirms the logo"],
-   [61,2,"Decision points"],
-   [68,2,"Quality gate"],
-   [74,2,"Output"],
-   [78,2,"Failure modes"],
-   [84,2,"Effort"],
-   [88,2,"Choosing"],
-   [100,2,"What the file lists add, read 14 Dec 2026"],
-   [110,2,"More traps"]
+   [44,2,"Logo package: after the client confirms the logo"],
+   [62,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [75,2,"Output"],
+   [79,2,"Failure modes"],
+   [85,2,"Effort"],
+   [89,2,"Choosing"],
+   [101,2,"What the file lists add, read 14 Dec 2026"],
+   [111,2,"More traps"]
   ]},
   {"file":
    "logo-method.md",
-   "hash":"18bae86283",
+   "hash":"325bbfee2b",
    "tags":[
    "marks","concepts","field","three","sheet","logo","build","list"
   ],"sections":[
@@ -1457,7 +1457,7 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"452a9d101b",
+   "hash":"3d33bf6c35",
    "tags":[
    "mark","client","name","client's","costing","brief","orders","price"
   ],"sections":[
@@ -1466,20 +1466,20 @@
    [9,2,"Inputs"],
    [15,2,"Steps"],
    [43,2,"Decision points"],
-   [64,2,"Scoping a change order"],
+   [64,2,"Scoping a new order"],
    [95,2,"Fee below cost"],
-   [131,2,"A generated picture from the client"],
-   [140,2,"Quality gate"],
-   [145,2,"Output"],
-   [151,2,"Failure modes"],
-   [158,2,"Effort"],
-   [162,2,"Choosing"],
-   [175,2,"What the standards add, read 14 Dec 2026"],
-   [186,2,"More traps"]
+   [130,2,"A generated picture from the client"],
+   [139,2,"Quality gate"],
+   [144,2,"Output"],
+   [150,2,"Failure modes"],
+   [157,2,"Effort"],
+   [161,2,"Choosing"],
+   [174,2,"What the standards add, read 14 Dec 2026"],
+   [185,2,"More traps"]
   ]},
   {"file":
    "present-the-routes.md",
-   "hash":"3b715741a6",
+   "hash":"3a7e4721ec",
    "tags":[
    "client","route","marks","show","done","sheets","recommendation",
    "fits"
@@ -1490,13 +1490,13 @@
    [15,2,"Why two, and why the recommendation leads"],
    [23,2,"Steps"],
    [54,2,"Decision points"],
-   [71,2,"Quality gate"],
-   [78,2,"Output"],
-   [82,2,"Failure modes"],
-   [91,2,"Effort"],
-   [95,2,"Choosing"],
-   [109,2,"What the vendors add, read 14 Dec 2026"],
-   [117,2,"More traps"]
+   [70,2,"Quality gate"],
+   [77,2,"Output"],
+   [81,2,"Failure modes"],
+   [90,2,"Effort"],
+   [94,2,"Choosing"],
+   [108,2,"What the vendors add, read 14 Dec 2026"],
+   [116,2,"More traps"]
   ]},
   {"file":
    "read-the-field.md",
@@ -1540,11 +1540,11 @@
   ]},
   {"file":
    "run-the-one-revision.md",
-   "hash":"b306cdadb6",
+   "hash":"b978f03cf6",
    "tags":[
-   "notes","revision","done","test","change","changed","route","approver"
+   "notes","revision","done","rounds","test","changed","route","approver"
   ],"sections":[
-   [1,1,"Playbook: run the one revision"],
+   [1,1,"Playbook: run the two revision rounds"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [13,2,"Steps"],
@@ -1600,9 +1600,9 @@
   ]},
   {"file":
    "when-a-mark-is-challenged.md",
-   "hash":"4a16b50b6a",
+   "hash":"1b24eca7cd",
    "tags":[
-   "mark","client","client's","date","record","change","signed","done"
+   "mark","client","client's","date","record","signed","done","idea"
   ],"sections":[
    [1,1,"Playbook: when a delivered mark is challenged"],
    [3,2,"Trigger"],
@@ -1622,7 +1622,7 @@
   ]},
   {"file":
    "when-a-step-fails.md",
-   "hash":"78495adef5",
+   "hash":"094ca08818",
    "tags":[
    "failure","fails","record","route","second","cause","client","done"
   ],"sections":[
@@ -1671,7 +1671,7 @@
   ]},
   {"file":
    "logo-routes.md",
-   "hash":"762debab13",
+   "hash":"ab0a4e91ce",
    "tags":[
    "yyyy-mm-dd","name","routes","built","check","client","next","items"
   ],"sections":[

@@ -1,5 +1,10 @@
 # Tools
 
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
+> held data, never quoted to a client; the amount is set later by the
+> owner, paid in full in advance with no deposit, and nobody sets or
+> adjusts a price by hand.
+
 Verified: 2026-12-14
 
 What the Producer-Director reads, what it plans around, and what each
@@ -72,7 +77,7 @@ records what a plan must know of each tool so a shot row is possible.
   aim each kept shot costs 18 / 0.9 = AED 20, so the line is
   10 x 20 = AED 200 on the sheet; the price is the owner's. No
   discount. If the client asks for a cheaper variant after paying the
-  first instalment: the payment is final, the variant is a change order
+  first instalment: the payment is final, the variant is a new order
   costed the same way (sheet / 0.9), priced by the owner and paid
   first. A shoot is the shooter's price + 20% (4gc): see "A shoot"
   below.
@@ -93,8 +98,8 @@ price lines, never from the cost sheet (4gc, 4fz).
 2. The agency price is that sum plus 20% (4gc). Never cost times a
    number (4ml): our own work is the owner's fixed price. Done when the quote
    shows the sum, the 20% and the price.
-3. A change order that adds hours adds the shooter's line plus 20%.
-   It is paid first, like any change order.
+3. A new order that adds hours adds the shooter's line plus 20%.
+   It is paid first, like any new order.
 4. Permits, location fees and licences are pass-through lines at what
    they cost, no margin (4ch). Ad spend is the client's own and is on
    no line.
@@ -120,7 +125,7 @@ two-session product shoot, a mall display fee and a generated end card.
 
 The shooter's own price lines add to 7,180; plus 20% is 8,616. The
 fee passes through at 1,200. The end card is sheet 60, at the owner's price 300.
-The total is 10,116. If the client later adds an hour, the change order is
+The total is 10,116. If the client later adds an hour, the new order is
 400 x 1.2 = 480, paid first. Marking 7,180 up by a multiple is wrong for a
 shoot.
 

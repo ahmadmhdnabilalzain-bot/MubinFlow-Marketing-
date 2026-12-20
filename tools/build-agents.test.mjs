@@ -137,10 +137,10 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Pack router') < at('## House habits'));
   assert.ok(at('## House habits') < at('## Owner rules'));
   assert.ok(at('## Owner rules') < at('## Your role'));
-  assert.match(body, /Price = the owner's fixed prices below/);
+  assert.match(body, /Pricing is parked: never quote/);
   assert.doesNotMatch(body, /cost sheet x 5/);
-  assert.match(body, /paid ads\s+management 3,000/);
-  assert.match(body, /\[4gg, 4ea, 4ml\]/);
+  assert.match(body, /Two revision rounds per order/);
+  assert.match(body, /\[4qr, 4qy\]/);
   assert.match(body, /\[4fq\]/);
   assert.match(body, /open the playbook for this task\s+type/);
   assert.ok(at('## Your role') < at('## Core protocol'));
@@ -677,9 +677,9 @@ test('the digest says work the reviewer asked to change goes back', () => {
   assert.match(body, /reviewed\s+and\s+asked\s+to\s+change\s+goes\s+back/);
 });
 
-const RULE_IDS = ['4ml', '4bh', '4de', '4gr', '4fz', '4gc', '4ga', '4gg',
-  '4ea', '4ft', '4gi', '4gh', '4gk', '4hb', '4gl', '4gm', '4gq', '4er',
-  '4cx', '4fq', '4hj', '4hq', '4hr', '4hs', '4ik'];
+const RULE_IDS = ['4qq', '4qy', '4qs', '4qx', '4qr', '4qt', '4qw',
+  '4qp', '4qz', '4gr', '4ft', '4gi', '4gh', '4gk', '4hb', '4gl', '4gm',
+  '4gq', '4fq', '4hq', '4hr', '4ik'];
 const realAgents = () => fs.readdirSync(path.join(ROOT, 'agents'))
   .map((d) => path.join(ROOT, 'agents', d, 'agent.md'))
   .filter((p) => fs.existsSync(p));
