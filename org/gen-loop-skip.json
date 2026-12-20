@@ -345,7 +345,8 @@
   {
    "why": "live prompt-cache cost proof, not a generation",
    "files": [
-    "tools/fixtures/door-cache-live.mjs"
+    "tools/fixtures/door-cache-live.mjs",
+    "tools/fixtures/w-cache-live.mjs"
    ]
   }
  ]
