@@ -918,5 +918,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4qt",
+  "grade": "missing",
+  "unit": "zip-and-crm",
+  "plan": "zip delivery when no host; client record with history",
+  "files": [
+   "packages/site-deploy/src"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

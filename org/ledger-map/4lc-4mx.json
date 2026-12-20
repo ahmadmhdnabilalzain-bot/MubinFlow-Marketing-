@@ -1317,5 +1317,12 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner: full payment in advance, no deposit; parked (4qq)"
+ },
+ {
+  "id": "4qt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no hosting; zip delivery; own CRM with follow-ups"
  }
 ]

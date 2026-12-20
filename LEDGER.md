@@ -7643,3 +7643,17 @@ The owner's words are in
   the actual costing." Rule: no deposit; the client pays the full
   price before work starts; the amount is set later by the owner
   (payment work stays parked under 4qq).
+- **4qt** (2026-12-20) Owner: "No, we don't host. In case someone
+  doesn't have a host ... We give them a zip file for the website and
+  everything. And we tell them this is the website. Once you get a
+  host, we will help you in the link up. But from our end, we will
+  deliver, because maybe they will not buy a host for some time ...
+  So we keep a notification in our system later on, because our
+  system should have sort of a CRM inside. So it knows every client,
+  his history, everything should be registered in there." Rule: we
+  never host client sites. A client with no host gets the finished
+  site as a zip with plain EN/AR instructions, and the order is
+  delivered and closed on our side; when they get a host, we help
+  connect it. Our system keeps its own client record (CRM): every
+  client, every order, its history and every message, with follow-up
+  reminders (e.g. "no host yet") raised from it automatically.
