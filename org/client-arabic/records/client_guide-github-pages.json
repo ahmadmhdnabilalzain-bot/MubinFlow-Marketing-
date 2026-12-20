@@ -139,9 +139,8 @@
    ]
   }
  ],
- "date": "2026-12-20T22:07:49.813Z",
- "verdict": "held",
- "heldBecause": "the languagetool checker did not run",
+ "date": "2026-12-20T22:21:22.646Z",
+ "verdict": "approved",
  "rounds": [
   {
    "n": 0,
@@ -153,8 +152,7 @@
    "tools": [
     {
      "tool": "languagetool",
-     "ran": false,
-     "why": "fetch failed",
+     "ran": true,
      "findings": []
     },
     {
@@ -179,7 +177,59 @@
      ]
     }
    ],
-   "reviews": []
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"أيقونة\" is the standard, widely used spelling of ",
+        "\"icon\", so the lexicon's إيقونة is not a fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"المتصفح\" (browser) is correct Modern Standard ",
+        "Arabic and only missing from the lexicon."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:20:34.114Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "this is the usual Modern Standard Arabic spelling, ",
+        "used in dictionaries, software and the press in the ",
+        "UAE. «إيقونة» is a variant the lexicon prefers, so ",
+        "this is a choice of spelling, not an error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "this is the standard Modern Standard Arabic word ",
+        "for a web browser and is spelled correctly. It is a ",
+        "gap in the lexicon, not an error in the text."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:21:22.646Z"
+    }
+   ]
   }
  ]
 }
