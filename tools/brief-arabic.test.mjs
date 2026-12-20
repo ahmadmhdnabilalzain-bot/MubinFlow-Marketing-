@@ -1,0 +1,100 @@
+// LEDGER 4te, 4sm: the brief has an Arabic version made by a named
+// step (the Arabic editor's seat), queued for the held Arabic gate and
+// shown as awaiting the check; the Arabic card never shows English as
+// final. Copy of the real order in a temp folder; a stub translator.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ownerView } from './lib/owner-sign.mjs';
+import {
+  BRIEF_ARABIC_SEAT, BRIEF_ARABIC_STATUS, arabicDraftProblems,
+  briefArabic, currentArabic, linesOfBody,
+} from './lib/brief-arabic.mjs';
+import { clientCommand } from './lib/client-flow-commands.mjs';
+
+const REAL = new URL('../jobs/mubinflow-ae-site/', import.meta.url)
+  .pathname;
+const NAMES = JSON.parse(fs.readFileSync(new URL(
+  '../org/product-names.json', import.meta.url), 'utf8'));
+
+function copyOrder() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'barab-'));
+  fs.cpSync(REAL, d, { recursive: true });
+  const f = path.join(d, 'order.json');
+  const o = JSON.parse(fs.readFileSync(f, 'utf8'));
+  o.awaiting = (o.awaiting ?? []).map((a) => ({ ...a, doc: a.doc
+    .replace(/^jobs\/mubinflow-ae-site\//, `${d}/`) }));
+  fs.writeFileSync(f, JSON.stringify(o, null, 2));
+  return f;
+}
+const MARK = '\u0645\u0644\u062e\u0635 ';
+// a stub seat: Arabic word first, the English line kept for names
+const ask = (seats) => async ({ seat, task }) => {
+  seats.push(seat);
+  return { text: JSON.stringify(JSON.parse(task).map((l) =>
+    `${MARK}${l}`)) };
+};
+
+test('the Arabic card has no Arabic until the step has run', () => {
+  const v = ownerView(copyOrder());
+  assert.equal(v.next, 'sign-brief');
+  assert.equal(v.brief.ar, null);
+});
+
+test('the step drafts through the Arabic seat and queues it', async () => {
+  const f = copyOrder();
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const wait = order.awaiting.find((a) => a.artifact === 'client-brief');
+  const lines = linesOfBody(JSON.parse(fs.readFileSync(wait.doc,
+    'utf8')).body);
+  const seats = [];
+  const r = await briefArabic(order, lines, wait.version,
+    { ask: ask(seats), names: NAMES });
+  assert.equal(r.problems, undefined, String(r.problems));
+  assert.ok(seats.length > 0 && seats.every((s) => s === BRIEF_ARABIC_SEAT));
+  assert.equal(r.briefArabic.status, BRIEF_ARABIC_STATUS);
+  assert.equal(r.order.arabicQueue.at(-1).kind, 'brief-arabic');
+  assert.equal(r.order.arabicQueue.at(-1).status, 'queued');
+  assert.ok(currentArabic(r.order, lines));
+  fs.writeFileSync(f, JSON.stringify(r.order, null, 2));
+  const v = ownerView(f);
+  assert.equal(v.brief.ar.status, 'awaiting-arabic-check');
+  assert.ok(/[\u0600-\u06FF]/.test(v.brief.ar.text));
+});
+
+test('an Arabic draft for an older English brief is not shown', async () => {
+  const f = copyOrder();
+  const o = JSON.parse(fs.readFileSync(f, 'utf8'));
+  o.briefArabic = { status: BRIEF_ARABIC_STATUS, sha: 'old', ar: 'x',
+    version: 1 };
+  fs.writeFileSync(f, JSON.stringify(o, null, 2));
+  assert.equal(ownerView(f).brief.ar, null);
+});
+
+test('planted: a short, English, renamed or AI draft is refused', () => {
+  const en = ['Scope: MubinFlow - Marketing is live', 'Next step'];
+  const ok = ['\u0627\u0644\u0646\u0637\u0627\u0642: MubinFlow - Marketing'
+    + ' \u0645\u0641\u0639\u0651\u0644', '\u0627\u0644\u062e\u0637\u0648'
+    + '\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629'];
+  assert.deepEqual(arabicDraftProblems(en, ok), []);
+  assert.equal(arabicDraftProblems(en, ok.slice(1)).length, 1);
+  assert.ok(arabicDraftProblems(en, ['Scope', ok[1]]).length > 0);
+  assert.ok(arabicDraftProblems(en, [ok[1], ok[1]]).some((p) =>
+    p.includes('changes the name')));
+  assert.ok(arabicDraftProblems(en, [ok[0] + ' AI', ok[1]]).some((p) =>
+    p.includes('AI')));
+});
+
+test('the command is in the flow and files the draft', async () => {
+  const f = copyOrder();
+  const writes = [];
+  const seats = [];
+  await clientCommand('brief-arabic', f, {}, {
+    ask: ask(seats), log: async () => {},
+    read: (p) => JSON.parse(fs.readFileSync(p, 'utf8')),
+    write: (p, o) => writes.push(o) });
+  assert.equal(writes.length, 1);
+  assert.equal(writes[0].briefArabic.status, BRIEF_ARABIC_STATUS);
+});
