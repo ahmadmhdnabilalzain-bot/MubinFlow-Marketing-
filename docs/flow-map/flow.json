@@ -1171,6 +1171,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/brand-source.mjs",
+            "tools/lib/concept-gates.mjs",
             "tools/lib/concept-show.mjs",
             "tools/lib/make-concept-run.mjs",
             "tools/lib/make-preview.mjs",
@@ -1178,6 +1179,7 @@
             "tools/lib/step-loop.mjs"
           ],
           "runners": [
+            "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
         }
