@@ -2,7 +2,8 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, makeRun, signInAs, startApp, type Server } from "./kit";
+import { chromium, mainText, makeRun, signInAs, startApp, type Server }
+  from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
 const SHOTS = process.env.FIGURES_SHOTS;
@@ -27,7 +28,7 @@ async function as(person: string, width = 390, lang = "en") {
   await signInAs(p, app.url, person);
   return { p, ctx };
 }
-const main = (p: import("playwright").Page) => p.locator("main").innerText();
+const main = mainText;
 async function shot(p: import("playwright").Page, name: string) {
   if (!SHOTS) return;
   mkdirSync(SHOTS, { recursive: true });
