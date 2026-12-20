@@ -20,6 +20,8 @@ import { memoryRecords } from
   "../../../packages/worker-service/src/records";
 import { queuedMessages } from
   "../../../packages/worker-service/src/client-messages";
+import type { JobRow } from
+  "../../../packages/worker-service/src/jobs-table";
 import { SERVICE_DEFAULTS } from
   "../../../packages/worker-service/src/settings";
 
@@ -64,7 +66,8 @@ const e = { records, settings: SERVICE_DEFAULTS, owner: "u5",
     store: { get: async () => ({ ok: false }),
       acquireRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } } as never;
-const row = { id: "website-order", every: "order", hour: 0, what: "" };
+const row: JobRow = { id: "website-order", every: "order", hour: 0,
+  what: "Take each website order forward" };
 const tick = (label: string) => orderJobs(e, row, CLIENT,
   new Date().toISOString(), "Asia/Dubai").then((r) => say(
   `TICK ${label}: ${JSON.stringify(r.map((x) => [x.slot, x.state]))} `
