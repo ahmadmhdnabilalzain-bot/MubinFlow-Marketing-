@@ -1799,6 +1799,8 @@
   "id": "4sq",
   "class": "rule",
   "grade": "missing",
+  "supersededBy": "4up",
+  "supersededPart": "the 30-session count (now 6 at once)",
   "evidence": [],
   "why": "owner: beat each rival's best output; gap list; 30 sessions"
  },

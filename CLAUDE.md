@@ -4,9 +4,10 @@ An AI marketing agency for UAE businesses: 31 agents, each with a
 senior-level knowledge pack, an org chart and a client workflow
 from onboarding to reporting. It will link into the MubinFlow
 platform as
-the "Social media and digital marketing" module group. Read
+the "Social media and digital marketing" module group. The lead reads
 `HANDOVER.md` first; owner decisions are in `LEDGER.md`; the plan is
-`docs/plan/phases.md`.
+`docs/plan/phases.md`. A worker reads its brief only, not `HANDOVER.md`
+or `LEDGER.md`.
 
 Find your role before anything else:
 
@@ -66,7 +67,7 @@ apply the tasks.
 3. **Delegate.** Every task goes to a worker: a sub-session running
    Sonnet 5.5 (a full session for a real unit of work, an in-session
    subagent for a small one), as many at once as the work needs
-   (`LEDGER.md` 4bd), up to 30 (4fn, 4sq). No sub-session runs Opus: every
+   (`LEDGER.md` 4bd), up to 6 (4up). No sub-session runs Opus: every
    worker, writer and candidate is Sonnet or Haiku; only the lead runs
    Opus (4ge). Never the fast mode.
    Prove the path with one unit before fanning out the rest.
@@ -74,9 +75,10 @@ apply the tasks.
    stands alone: goal and done-when, files in and out of scope,
    decisions made and why, checks to run, time limit, branch, and where
    to send the report.
-5. **Monitor.** While any worker runs, check every worker every 5
-   minutes: read its latest output, unblock or redirect it, stop it if
-   it has gone wrong. Schedule your own wake-up for each check.
+5. **Monitor.** While any worker runs, check every worker every 15
+   to 20 minutes (4up): read its latest output, unblock or redirect it,
+   stop it if it has gone wrong. Schedule your own wake-up for each
+   check.
 6. **Review.** A worker's "done" is a claim. A unit is accepted when
    you have read it, re-run its checks yourself and seen them pass.
 7. **Integrate.** Merge accepted worker branches into your own branch:
@@ -97,6 +99,8 @@ You apply one task, exactly as briefed.
 
 - Do the work yourself, in this session. Workers do not start
   sub-sessions.
+- Read your brief, not `HANDOVER.md` or `LEDGER.md`: the brief quotes
+  the rules you need (4up).
 - The brief is your only source of direction. When it is wrong,
   impossible, or silent on something that matters, stop and report that
   to the lead. The owner is never asked.

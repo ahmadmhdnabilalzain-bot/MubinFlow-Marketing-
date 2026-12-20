@@ -793,6 +793,8 @@
   "id": "4fn",
   "class": "rule",
   "grade": "enforced",
+  "supersededBy": "4up",
+  "supersededPart": "the session count (now 6 at once)",
   "evidence": [
    "tools/rules-u08.test.mjs: 4fn: no brief asks for the fast mode",
    "tools/claude-only.test.mjs"

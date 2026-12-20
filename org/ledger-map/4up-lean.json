@@ -1,0 +1,49 @@
+[
+  {
+    "id": "4up",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-4up.test.mjs",
+      "CLAUDE.md"
+    ],
+    "fix": "Replaces the counts of 4fn, 4sq and the 5 minutes of 4bz"
+  },
+  {
+    "id": "4uq",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-4up.test.mjs"
+    ],
+    "fix": "Briefs added from 2026-12-20 name lean-rules.md"
+  },
+  {
+    "id": "4ur",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner rule, built by unit FIX-MAP"
+  },
+  {
+    "id": "4us",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner rule, built by unit W-CACHE"
+  },
+  {
+    "id": "4ut",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner rule, built by unit FIX-MAP"
+  },
+  {
+    "id": "4uv",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner rule, built by unit W-INGEST"
+  }
+]

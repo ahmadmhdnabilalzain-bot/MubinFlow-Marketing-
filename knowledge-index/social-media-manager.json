@@ -863,21 +863,21 @@
   ]},
   {"file":
    "engagement-tactics.md",
-   "hash":"08bf3c4ad1",
+   "hash":"38e47afab5",
    "tags":[
-   "engagement","posts","limits","comments","replies","saves","content",
-   "question"
+   "posts","engagement","limits","comments","question","replies","saves",
+   "answer"
   ],"sections":[
    [1,1,"Engagement tactics and their honest limits"],
    [3,2,"When to use"],
    [9,2,"Tactics that work, with limits"],
-   [29,2,"Tactics that hurt"],
-   [45,2,"How to read engagement honestly"],
-   [55,2,"Worked mini-example"],
-   [62,2,"Failure modes"],
-   [67,2,"Advanced method: the reply-in-the-first-hour test"],
-   [75,2,"Traps"],
-   [84,2,"Choosing"]
+   [30,2,"Tactics that hurt"],
+   [46,2,"How to read engagement honestly"],
+   [56,2,"Worked mini-example"],
+   [63,2,"Failure modes"],
+   [68,2,"Advanced method: the reply-in-the-first-hour test"],
+   [76,2,"Traps"],
+   [85,2,"Choosing"]
   ]},
   {"file":
    "format-by-kpi.md",
@@ -2692,7 +2692,7 @@
   ]},
   {"file":
    "platform-x.md",
-   "hash":"6878410af4",
+   "hash":"d2bee2af91",
    "tags":[
    "post","reply","automation","service","account","reading","audience",
    "client"

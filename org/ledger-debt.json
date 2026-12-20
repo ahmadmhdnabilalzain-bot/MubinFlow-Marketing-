@@ -1478,5 +1478,49 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4ur",
+  "grade": "missing",
+  "unit": "FIX-MAP",
+  "plan": "owner rule on the pool; unit FIX-MAP",
+  "files": [
+   "docs/plan/phases.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4us",
+  "grade": "missing",
+  "unit": "W-CACHE",
+  "plan": "owner rule on the pool; unit W-CACHE",
+  "files": [
+   "docs/plan/phases.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ut",
+  "grade": "missing",
+  "unit": "FIX-MAP",
+  "plan": "owner rule on the pool; unit FIX-MAP",
+  "files": [
+   "docs/plan/phases.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4uv",
+  "grade": "missing",
+  "unit": "W-INGEST",
+  "plan": "owner rule on the pool; unit W-INGEST",
+  "files": [
+   "docs/plan/phases.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
