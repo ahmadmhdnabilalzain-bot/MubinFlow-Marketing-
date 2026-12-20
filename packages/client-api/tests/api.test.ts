@@ -9,6 +9,8 @@ const call = (id: string, seat: typeof A | null, input = {}) => {
 };
 const reads = ROUTES.filter((r) => r.auth === "seat" && r.run
   && r.method === "GET" && !r.path.includes("{"));
+const writes = ROUTES.filter((r) => r.auth === "seat" && r.run
+  && r.method === "POST" && !r.body);
 
 describe("every endpoint", () => {
   for (const r of reads) {
@@ -21,6 +23,13 @@ describe("every endpoint", () => {
       expect((await call(r.id, null)).status).toBe(401);
       const op = await call(r.id, seatOf(null, "operator"));
       expect(op.status).toBe(403);
+    });
+  }
+  for (const r of writes) {
+    it(`${r.id}: 401 with no seat, 403 for the operator`, async () => {
+      expect((await call(r.id, null)).status).toBe(401);
+      expect((await call(r.id, seatOf(null, "operator"))).status)
+        .toBe(403);
     });
   }
   it("order detail: 200, 404 for another client's order", async () => {
@@ -41,8 +50,56 @@ describe("every endpoint", () => {
     expect((await call("answer", A, { body: { answers: { "a b": "x" } } }))
       .status).toBe(400);
   });
-  it("messages and the brief word: 200, 400 when empty", async () => {
-    for (const id of ["say", "confirm"]) {
+  it("messages: one thread in time order, in both languages", async () => {
+    const o = await call("messages", A);
+    const b = o.body as { entries: { at: string; text: { en: string;
+      ar: string }; unread: boolean }[]; unread: number;
+      reply: { chat: string } | null };
+    expect(b.entries.map((e) => e.at)).toEqual(
+      b.entries.map((e) => e.at).sort());
+    expect(b.entries.every((e) => e.text.en && e.text.ar)).toBe(true);
+    expect(b.unread).toBe(2);
+    expect(b.reply).toEqual({ chat: "intake", job: null });
+    expect(JSON.stringify(b)).toContain("Hello a");
+    expect(JSON.stringify(b)).not.toContain("Hello b");
+  });
+  it("a reply goes to the chat that takes one; read marks read",
+    async () => {
+      const p = fakePorts();
+      const r = ROUTES.find((x) => x.id === "say")!;
+      expect((await r.run!(p, A, { body: { text: "Hi" } })).status)
+        .toBe(200);
+      expect((await r.run!(p, A, { body: { text: "Hi", chat: "adjust",
+        job: "J-a" } })).status).toBe(200);
+      expect(p.said).toEqual(["intake:Hi", "adjust:Hi"]);
+      expect((await r.run!(p, A, { body: { text: " " } })).status)
+        .toBe(400);
+      expect((await r.run!(p, A, { body: { text: "Hi", extra: 1 } }))
+        .status).toBe(400);
+      const rd = await call("read", A);
+      expect(rd).toMatchObject({ status: 200,
+        body: { ok: true, marked: 2 } });
+    });
+  it("a reply is refused where no chat takes one", async () => {
+    const p = fakePorts();
+    const none = { ...p, thread: async () => ({ ok: true as const,
+      value: { entries: [], unread: 0, reply: null, intake: null } }) };
+    const r = ROUTES.find((x) => x.id === "say")!;
+    expect((await r.run!(none, A, { body: { text: "Hi" } })).status)
+      .toBe(409);
+  });
+  it("a reply into another client's chat is refused", async () => {
+    const r = ROUTES.find((x) => x.id === "say")!;
+    const p = { ...fakePorts(), thread: async () => ({ ok: true as const,
+      value: { entries: [], unread: 0, intake: null,
+        reply: { chat: "intake" as const, job: null } } }),
+    reply: async () => ({ ok: false as const, code: "not-permitted",
+      message: "not your client" }) };
+    expect((await r.run!(p, B, { body: { text: "x" } })).status)
+      .toBe(409);
+  });
+  it("the brief word: 200, 400 when empty", async () => {
+    for (const id of ["confirm"]) {
       expect((await call(id, A, { body: { text: "yes" } })).status)
         .toBe(200);
       expect((await call(id, A, { body: { text: " " } })).status)

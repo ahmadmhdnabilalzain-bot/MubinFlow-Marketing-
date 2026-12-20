@@ -4,9 +4,9 @@ import type { z } from "zod";
 import * as h from "./handlers";
 import {
   Accounts, AnswerBody, Brief, CodeBody, CodeSent, Concepts, Devices, Done,
-  Home, Me, MessageBody, Messages, MoreBody, Notes, Notifications,
+  Home, Marked, Me, MessageBody, Messages, MoreBody, Notes, Notifications,
   OrderDetail, Orders, PickBody, PushBody, PushKey, PushSaved, Questions,
-  RefreshBody, Reports, TokenBody, Tokens,
+  RefreshBody, ReplyBody, Reports, TokenBody, Tokens,
 } from "./schemas";
 
 export type Route = {
@@ -47,11 +47,15 @@ export const ROUTES: Route[] = [
     summary: "My connected accounts", response: Accounts,
     run: h.accounts }),
   seat({ id: "messages", method: "GET", path: "/messages",
-    summary: "My chat with the agency", response: Messages,
-    run: h.messages }),
+    summary: "My message thread: chats, deliveries, reminders, notices",
+    response: Messages, run: h.messages }),
   seat({ id: "say", method: "POST", path: "/messages",
-    summary: "Send a message", body: MessageBody, response: Done,
-    statuses: [200, 400, 401, 403, 409], run: h.say("reply") }),
+    summary: "Reply in a chat that takes a reply", body: ReplyBody,
+    response: Done, statuses: [200, 400, 401, 403, 409],
+    run: h.reply }),
+  seat({ id: "read", method: "POST", path: "/messages/read",
+    summary: "Mark my notices and messages read", response: Marked,
+    run: h.read }),
   seat({ id: "confirm", method: "POST", path: "/brief/confirm",
     summary: "Confirm the brief with the confirming word",
     body: MessageBody, response: Done,

@@ -12,6 +12,8 @@ import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
 import { notifyApiPorts } from "./notify-api";
+import { markThreadRead, threadOf, threadSay }
+  from "./data/mine-thread";
 
 import type { ApiSeat } from "@payroll/marketing-client-api";
 import type { Seat } from "./seat";
@@ -49,6 +51,8 @@ export const apiPorts: ClientApiPorts = {
         message: "the agency's chat is not available just now" };
     }
   },
+  thread: w(threadOf), reply: w(threadSay),
+  markThreadRead: w(markThreadRead),
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
   moreConcepts: w(moreConcepts),
   brief: w(briefOf),
