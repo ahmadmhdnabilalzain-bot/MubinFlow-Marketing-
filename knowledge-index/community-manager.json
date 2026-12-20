@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"99d011258d",
+   "hash":"4586a30f97",
    "tags":[
    "frameworks","read","playbooks","replies","reviews","rules","examples",
    "comments"
@@ -21,6 +21,15 @@
    [219,2,"Examples"],
    [236,2,"Checklists"],
    [243,2,"Root files"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"92687e5598",
+   "tags":[
+   "round","terms","client","hours","never","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",

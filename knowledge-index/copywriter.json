@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"bea4143a72",
+   "hash":"e367c27f01",
    "tags":[
    "frameworks","playbooks","read","examples","copy","arabic","checks",
    "claims"
@@ -53,6 +53,15 @@
    [40,2,"Worked examples (invented clients)"],
    [46,2,"Script"],
    [52,2,"Which file for which brief"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"92687e5598",
+   "tags":[
+   "round","terms","client","hours","never","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",
