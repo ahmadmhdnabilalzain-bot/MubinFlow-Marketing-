@@ -1,0 +1,36 @@
+cm-vb-lottie-out live proof, 2026-12-20
+Unit: Lottie writer, packages/lottie-kit (closes capability t32)
+
+Run (real code, nothing recorded or faked):
+  node --import tsx packages/lottie-kit/live/run.ts
+  LOTTIE_JS=<lottie-web 5.13.0 lottie.min.js> \
+    node --import tsx packages/lottie-kit/live/play.ts
+  node --import tsx packages/lottie-kit/live/check.ts
+
+Written and validated by our own validator (outputs in
+lab/cap-map/video-b/cm-vb-lottie-out/):
+  loader: 1813 bytes, 30 fps, 60 frames, validates
+  tick:   1637 bytes, 30 fps, 45 frames, validates
+  word:  14928 bytes, 30 fps, 60 frames, validates
+    (Arabic "تم الدفع" outlined by vector-kit, Noto Kufi Arabic Bold,
+     OFL-1.1, written on with trim path then filled)
+
+Played and read back (frames/<name>/NNN.png, transparent PNG):
+  loader: 60 PNG 200x200; opaque px min 2229 max 2263 last 2231;
+          dark px min 277 max 910; 60 distinct frames
+  tick:   45 PNG 200x200; opaque px min 0 max 12052 last 9989;
+          dark px min 0 max 11770; 33 distinct frames
+  word:   60 PNG 400x160; opaque px min 0 max 13656 last 13656;
+          dark px min 0 max 12150; 49 distinct frames
+  Contact sheets: loader-sheet.png, tick-sheet.png, word-sheet.png.
+
+Player used: lottie-web 5.13.0 (SVG renderer) in headless Chromium, via
+live/play.ts. cm-vb-lottie-in was not merged when this ran, so its
+render-lottie was not available; live/play.ts is the stand-in and
+should be replaced by render-lottie once it merges. The files are not
+judged good here (4tr): the proof is the files made and the checks.
+
+Spend: USD 0. No fal call, no model call.
+Tests: packages/lottie-kit, 4 files, 37 tests; before the code existed
+4 files failed to load (no tests ran); after: 37 passed. tsc --noEmit
+clean. node tools/check-lines.mjs ok. node tools/pool.mjs ingest-check ok.
