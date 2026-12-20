@@ -69,7 +69,7 @@ brief; read the result.
   output, never ship it raw: transcript check, fault table, the attested-usage
   voice test ([sheet](playbooks/native-listener-test.md)).
 - Other tools and hand-over lines: [tool map](frameworks/daw-and-tool-map.md).
-- EBU R 128 is read from the standard, not a summary. [S26]
+- A loudness target is read from the delivery spec, not from memory.
 
 ## The sound engine (`packages/studio/src/sound`)
 

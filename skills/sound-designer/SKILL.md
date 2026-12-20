@@ -178,8 +178,8 @@ Frameworks:
   read for the numbers of the mix, "loudness tolerance", "QC", "LFE in
   the meter" and "BS.1770 revision".
 - [Broadcast loudness documents](frameworks/broadcast-loudness-documents.md):
-  read for EBU R 128 supplements, dialogue loudness, 73 dBC room
-  matching, dialnorm and the re-broadcast peak ceiling.
+  read for the delivery spec rule, channel weights, dialnorm and
+  the re-broadcast peak ceiling.
 - [Immersive files](frameworks/immersive-iamf-and-adm.md):
   read for IAMF profiles and fields, BW64, chna, ADM and the
   "cartesian" coordinate flag.

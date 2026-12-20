@@ -71,7 +71,7 @@ the client's own facts is free and never the change (4rl). Do this:
    - Regenerating a shot that was not kept: one line per kept shot, as in
      step 1.
 4. A gap in labour goes to the Creative Director, who takes it to the
-   `managing-director`, not to the client or the owners (4gi).
+   managing director, not to the client or the owners (4gi).
 
 ## Worked example: call by call
 

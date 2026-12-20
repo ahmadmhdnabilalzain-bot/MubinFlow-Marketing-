@@ -9,12 +9,12 @@ Verified: 2026-12-14
   `followingCount`, `heartCount`, `videoCount`). Metadata only, no
   videos. 1 credit. [S3]
 - Profile region `GET /v1/tiktok/profile/region`: the account's
-  region code, for example US or MX. [S3]
+  region code. [S3]
 - Audience `GET /v1/tiktok/user/audience`: follower countries,
   26 credits a request. [S3] See the rule below.
 - Profile videos `GET /v3/tiktok/profile/videos`: `handle`
   (`user_id` is faster), `sort_by` latest or popular, `region`
-  (default US), `include_pinned`, `trim`, `max_cursor`. Returns
+  (use AE), `include_pinned`, `trim`, `max_cursor`. Returns
   `aweme_list` with `statistics` (`play_count`, `digg_count`,
   `comment_count`, `share_count`, `collect_count`). Each page costs 1
   credit, empty pages included. [S3][S8]
@@ -94,9 +94,8 @@ language and region-tagged search, and say it is an inference.
 
 ## UAE notes
 
-- The feed's `region` defaults to US. For a UAE account that returns
-  nothing, try `AE`, then the creator's own country, keeping it
-  fixed through the cursor chain; success is not guaranteed. [S8]
+- Set the feed's `region` to `AE` and keep it fixed through the
+  cursor chain; success is not guaranteed. [S8]
 - Arabic captions arrive as UTF-8; do not strip or transliterate
   them; keep the original beside any English gloss.
 

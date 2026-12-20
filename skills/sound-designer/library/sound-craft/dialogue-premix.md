@@ -38,7 +38,7 @@ reasons for the cuts are in
 1. Edit: fades 5 to 20 ms at every cut; room tone under every gap so
    there is no digital silence. Digital silence is the tell that a cut
    was made.
-2. Clip gain: measure each line's loudness (EBU R128 meter; the 3 s
+2. Clip gain: measure each line's loudness (a BS.1770 meter; the 3 s
    short-term window, [S6902]); set each line's gain to the scene's
    target, within 1 LU of the others. Do not clip-gain across a
    breath so that it lifts.

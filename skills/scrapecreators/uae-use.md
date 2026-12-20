@@ -16,9 +16,8 @@ Verified: 2026-12-14
 
 ## Regions and parameters
 
-- `region` is a lookup country, not a filter. Defaults: US on TikTok
-  profile videos. Try `AE`, then `SA`, then the creator's own
-  country, one at a time. [S3][S8]
+- `region` is a lookup country, not a filter. Use `AE` on TikTok
+  profile videos. [S3][S8]
 - Meta ad searches take a two-letter `country`; use `AE` for UAE
   work; `ALL` mixes markets.
   [S3]

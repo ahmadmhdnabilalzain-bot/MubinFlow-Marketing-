@@ -69,8 +69,8 @@ words:".
 5. What to hand back: the project or interchange file, a render with burned
    timecode, the captions, the changelog, the licence rows for anything
    they added. No asset without a licence row enters the cut.
-6. Deadline and rounds: two revision rounds are included on clear feedback; a
-   third round is refused plainly (4qr, 4qy).
+6. Deadline and change: one free change per piece on clear feedback (4ry);
+   a second is a new order, refused plainly as a change (4qy).
 7. A test: ask for the first five seconds before the rest when the person is
    new, and judge those with the steps above.
 
@@ -89,7 +89,7 @@ against a plan of 480 (4 over, within half a second); the hook line holds
 (must fix, class C: trim 2 frames); the end card holds 18 frames, under
 the floor of 20 (must fix). Taste: the second shot sits 41 frames longer
 than the room needs (should fix). Praise: the cut on the spoken word at
-frame 96. Two revision rounds are included; a third is refused plainly.
+frame 96. One free change is included; a second is a new order.
 
 ## Failure modes
 

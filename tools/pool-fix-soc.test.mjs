@@ -52,6 +52,7 @@ export const STALE = [
   ['two rounds included', /Two rounds are included/],
   ['code drawn art', /drawn in code/],
   ['fee multiplier', /multiplies by 5/],
+  ['ebu target', /R ?128/],
 ];
 
 // Phrases that must appear in exactly one file of the unit.
@@ -147,6 +148,7 @@ test('a planted copy of every stale phrase fails', () => {
     'Two rounds are included in every order',
     'the source was drawn in code',
     'it multiplies by 5',
+    'mix to R 128 s1',
   ];
   assert.equal(planted.length, STALE.length);
   for (const [i, text] of planted.entries()) {

@@ -50,21 +50,9 @@ the account manager to the venue; the method for the answers is
 
 ## What is known (sources read 2026-12-10)
 
-- EBU R 128 s1, short-form content (adverts, promos): programme
-  loudness -23.0 LUFS, maximum short-term loudness -18.0 LUFS,
-  maximum true peak -1 dBTP, loudness range not applicable.
-  R 128 s1 b: "a tolerance of ±0.2 LU is allowed" for QC
-  measurement error; true peak ±0.3 dB. The V5 text of R 128 h gives
-  ±1.0 LU only where the target is not practically achievable; a ±0.5
-  LU tolerance is only in its history table, so take it from the
-  broadcaster's sheet, not from R 128 [S40203] [S38702]. Meter: BS.1770-5, LFE
-  not counted ([levels](../frameworks/levels-ducking-and-bands.md)).
-  Re-read today on the EBU pages: the same figures stand, and the
-  full R 128 (2023) adds the plus or minus 1.0 LU live allowance and
-  a lower target "on purpose" flagged. [S12800][S12801]
-  This is a European recommendation; a UAE station may use another
-  figure. Whether a given UAE broadcaster follows it is not
-  confirmed. [unverified]
+- A UAE broadcaster or platform: the delivery spec decides; measure
+  integrated loudness and true peak against it, and measure the
+  whole mix.
 - Spotify audio ads: -16 LUFS plus or minus 1.5, true peak -2 dBTP
   (see [radio and audio spot](radio-and-audio-spot.md)). Spotify's
   own music normalises to -14 LUFS in playback, which does not
@@ -76,9 +64,8 @@ the account manager to the venue; the method for the answers is
 - A UAE radio or television station: no public spec was found by
   the agency; take it from the traffic desk. [unverified]
 
-More EBU detail (radio and streaming ranges, dialogue loudness,
-dialnorm, re-encode peak) is in
-[broadcast loudness documents](../frameworks/broadcast-loudness-documents.md);
+Channel weights, dialnorm and the re-encode peak are in
+[broadcast loudness](../frameworks/broadcast-loudness-documents.md);
 a chain's sound-to-picture limits are in
 [beat grid and sync](../frameworks/beat-grid-and-sync.md).
 
