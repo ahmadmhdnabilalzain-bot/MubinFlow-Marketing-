@@ -104,7 +104,7 @@ Operations never re-prices; it reports the gap with the method.
    scope, who delivers, or exit) and the top (what makes it work).
    Done when each client under the test line has a cause: scope creep
    first (see
-   [scope and change orders](../playbooks/scope-and-change-orders.md)),
+   [scope and new orders](../playbooks/scope-and-change-orders.md)),
    then workflow waste, then price at renewal.
 4. **Roll up to the agency.** Fees, delivery margin, overhead, net
    margin, revenue per head (humans only, AI agents counted apart),
@@ -168,8 +168,8 @@ Illustrative numbers invented for this example; the client is a fixture.
   30,000 / (148 x 250) = 81.1 per cent. The 28 extra hours cost AED
   3,640 and are 12.1 points of margin; at the standard rate that is AED
   7,000 of work not billed.
-- Read it: the price is right and the scope leaked. The fix is a change
-  order for work outside the 120 hours, not a price rise. The account
+- Read it: the price is right and the scope leaked. The fix is a new order for
+  work outside the 120 hours, not a price rise. The account
   manager and Managing Director decide; operations brings the hours by
   task from the log.
 

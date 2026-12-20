@@ -4,12 +4,14 @@
 // plan, a budget, a recommendation, a regulated client's piece, or
 // anything a person must release; the engine says so, not this file.
 import {
-  marketingApplyMove, marketingIsSilenceProof, marketingSilenceProof,
+  marketingApplyMove, marketingIsPieceDocument,
+  marketingIsSilenceProof, marketingSilenceProof,
   marketingSilenceVerdict, type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
 import {
-  marketingKeyedId, marketingOk, marketingRefuse,
+  marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
 } from "@payroll/marketing/marketing";
+import { mailPiece } from "./piece-mail";
 import type { ServiceRecords } from "./records";
 import { CLIENT_RULES_DEFAULT, type ClientRules } from "./settings";
 import type { ServicePorts } from "./types";
@@ -125,11 +127,18 @@ export type Revised = { posts: Set<string>;
 
 /** The preview a piece waits on is the final one when the client has
  * asked a revision of it (LEDGER 4ft: 24 h, then silence approves). */
-export function isFinalPreview(s: MarketingStep, r: Revised): boolean {
-  if (s.key !== undefined && r.posts.has(s.key)) return true;
+export function isFinalPreview(s: MarketingStep, r: Revised,
+  ids: readonly string[] = s.key === undefined ? [] : [s.key]): boolean {
+  if (ids.some((id) => r.posts.has(id))) return true;
   const was = r.built.get(s.artifact);
   return was !== undefined && s.version > was;
 }
+
+/** The ids a client change may name for a piece: its slot's, its
+ * campaign's, or its own key (a request's id is its key). */
+const pieceIds = (client: string, key: string) => [key,
+  marketingPieceIdOf(client, key, "slot"),
+  marketingPieceIdOf(client, key, "campaign")];
 
 async function revisedPieces(ports: ServicePorts, client: string):
   Promise<Revised> {
@@ -165,6 +174,13 @@ export async function approveBySilence(ports: ServicePorts,
       && r.record.envelope.version === s.version) : undefined;
     if (!d) continue;
     const since = await shownAt(records, idOf(w.client, s), now);
+    if (marketingIsPieceDocument(s.artifact)) {
+      const waited = Math.max(0, (Date.parse(now) - Date.parse(since))
+        / 3_600_000);
+      await mailPiece(ports, records, w.client, s, now, waited,
+        typeof rules.silenceHours === "number"
+          ? Math.max(48, rules.silenceHours) : 48);
+    }
     const v = marketingSilenceVerdict({ artifact: s.artifact,
       step: s.kind as "client-approve" | "release",
       approvedBySilence: marketingIsSilenceProof(
@@ -172,7 +188,8 @@ export async function approveBySilence(ports: ServicePorts,
       shownAt: since, now, window: rules.silenceHours,
       regulated: w.view.regulated,
       planScreen: s.screen === "plan",
-      stage: (isFinalPreview(s, revised) ? "final" : "first") as Stage });
+      stage: (isFinalPreview(s, revised, pieceIds(w.client, s.key!))
+        ? "final" : "first") as Stage });
     if (!v.approved) continue;
     const proof = marketingSilenceProof(v.window, v.hoursWaited);
     if (!await move(ports, w, s, proof, w.view.today)) continue;

@@ -47,7 +47,7 @@ generator.
    result at or near its flag goes to a second reader of another
    model family before any decision; one reading is not a finding.
    A re-make after a failed agency check is the agency's cost, not a
-   change order. Also flag weak light or low resolution in a client's
+   new order. Also flag weak light or low resolution in a client's
    photograph before it is used as a reference. Done when two
    readers agree or the shot is changed.
 6. Check dress, setting and gesture against the Emirates frame

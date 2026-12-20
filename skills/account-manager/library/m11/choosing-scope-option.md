@@ -13,7 +13,7 @@ from "Decision record".
 
 ## Options
 
-1. Change order: the new work priced from the rate sheet as the pack
+1. New order: the new work priced from the rate sheet as the pack
    sets it (see negotiation and scope), with a date.
 2. Swap: the new work replaces agreed work of the same size, no
    change to the fee.
@@ -25,7 +25,7 @@ from "Decision record".
 
 ## Choosing
 
-- Change order: fits new work the client wants on top; does not fit a
+- New order: fits new work the client wants on top; does not fit a
   client who has no budget (offer swap or defer).
 - Swap: fits a fixed date and fee; does not fit work that cannot be
   dropped without harm.

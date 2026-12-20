@@ -15,6 +15,8 @@ import {
   good, keptOf, make, prepare, versioned,
 } from './lib/concept-flow-kit.mjs';
 import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
+import { judgeSet } from './lib/concept-distinct-judge.mjs';
+import { conceptFingerprint } from './lib/step-loop.mjs';
 
 register();
 const m = await import('../packages/marketing/src/marketing/index.ts');
@@ -83,6 +85,12 @@ test('a stored submission that breaks a gate is faulted, a good one '
   const log = path.join(w.dir, 'runs',
     'website-concept-creative-director-submit.jsonl');
   const clean = good(w, kept)();
+  // the judge's file is of the five as they stand (LEDGER 4rf)
+  const five = clean.document.body.landingConcepts.slice(0, 5);
+  const rec = await judgeSet(five, async () => ({ text: '{"difference":9}',
+    costUsd: 0.01 }));
+  fs.writeFileSync(path.join(w.dir, 'docs', 'website-concept-distinct.json'),
+    JSON.stringify({ ...rec, fingerprint: conceptFingerprint(five) }));
   fs.writeFileSync(log, `${JSON.stringify({ kind: 'tool', id: 1,
     name: 'artifact_submit', input: clean, accepted: true })}\n`);
   assert.deepEqual(await conceptFaults(w.file), []);

@@ -55,13 +55,15 @@ export async function judgeRetry(browser, job, tries = 3) {
 }
 
 /** One route, one size, one language: shots and findings. */
-export async function judgeOne(browser, { base, route, size, lang, out }) {
+export async function judgeOne(browser, { base, route, size, lang, out,
+  cookies = [] }) {
   const s = SIZES[size];
   const ctx = await browser.newContext({ viewport: { width: s.width,
     height: s.height }, deviceScaleFactor: s.deviceScaleFactor,
     locale: lang === 'ar' ? 'ar-AE' : 'en-GB', isMobile: s.phone,
     hasTouch: s.phone });
-  await ctx.addCookies([{ name: 'mf_locale', value: lang, url: base }]);
+  await ctx.addCookies([{ name: 'mf_locale', value: lang, url: base },
+    ...cookies.map(([name, value]) => ({ name, value, url: base }))]);
   await ctx.addInitScript(INIT);
   const page = await ctx.newPage();
   await page.goto(base + route, { waitUntil: 'domcontentloaded',

@@ -5,6 +5,7 @@
 // runs a model or writes a file.
 import fs from 'node:fs';
 import { AMBITION_NOTE } from './ambition-gate.mjs';
+import { DISTINCT_NOTE } from './concept-distinct.mjs';
 import { brandKept } from './brand-source.mjs';
 import {
   citeProblems, conceptLoopProblems, conceptProblems,
@@ -93,13 +94,14 @@ export function conceptsOf(m, run, brand, rule) {
     - spare.length) };
 }
 
-/** The concept review of our own site, awaiting the owner's go. */
-export const reviewOf = (bench) => ({ job: 'agency-only',
-  awaitingGo: true, bench });
+/** The concept review of our own site: the creative director signs it
+ * off (LEDGER 4qp); no person of ours sees or approves it. */
+export const reviewOf = (bench, distinct) => ({ job: 'agency-only',
+  bench, ...(distinct ? { distinct } : {}) });
 
 export { keptProblems };
 
-/** Every gate of the flow on a made document (awaiting the owner's go),
+/** Every gate of the flow on a made document (awaiting the sign-off),
  * as `step` would apply them. [] when it stands. */
 export function docProblems(body, order, suite) {
   const approved = list(body?.landingConcepts).filter((c) =>
@@ -158,7 +160,8 @@ const KEEP_NOTE = 'Website concept task. The council chose the five '
   + 'idea. List every correction on the concept in `corrections`, each '
   + '{field, was, now, rule}; code returns the document if a changed '
   + 'field is not listed or an idea is not the council\'s. '
-  + NAMES_NOTE + ' ' + SIGNED_NOTE + ' ' + DESIGN_NOTE;
+  + NAMES_NOTE + ' ' + SIGNED_NOTE + ' ' + DESIGN_NOTE + ' '
+  + DISTINCT_NOTE;
 
 /** What the task's few words (at most 2000 characters) point to. */
 export const CONCEPT_TODO = ' Write the website concept of our own site '
@@ -193,7 +196,9 @@ export function conceptShared(kept, extra, review, brand, screens) {
 const REVIEW_TASK = 'You are the creative director. Review the website '
   + 'concept document below, written for our own site. Judge whether the '
   + 'five approved concepts are whole page designs that differ from one '
-  + 'another, true to the signed facts and the suite record below (judge '
+  + 'another in big idea, story, structure and visual world (never only '
+  + 'in layout, font or colour; LEDGER 4rf), true to the signed facts '
+  + 'and the suite record below (judge '
   + 'every product name and status against them, not from memory), and '
   + 'whether each keeps the council\'s idea. Each concept lists the '
   + '`corrections` the maker made (field, was, now, rule): the maker may '
@@ -223,7 +228,8 @@ export function reviewTask(body, record, brand, tail = '', context = '',
 /** What the maker's start carries: the order's shared material, the
  * order context (brief, deliverables, website study, business read) and
  * the concept task. */
-export function makerShared(shared, order, kept, extra, bench0, screens) {
+export function makerShared(shared, order, kept, extra, bench0, screens,
+  distinct0) {
   return `${shared}\n\n${orderContext(order)}\n\n${conceptShared(kept,
-    extra, reviewOf(bench0), brandHeader(order), screens)}`;
+    extra, reviewOf(bench0, distinct0), brandHeader(order), screens)}`;
 }

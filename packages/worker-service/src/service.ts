@@ -28,6 +28,9 @@ export type ServiceOptions = {
   log?: (line: string) => void;
   /** The payment gate for walks; the store's own facts if unset. */
   maySpend?: WalkGate;
+  /** The clock's own work for one client (follow-up reminders, live
+   * checks, queued messages): the scheduler, run by the system. */
+  timed?: (client: string, at: string) => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -104,7 +107,9 @@ export function createService(o: ServiceOptions) {
     }
     report.ran += r.walk.ran.length;
     const why = r.walk.skipped ? "held by another process"
-      : r.walk.boundReached ? "more steps open: next turn" : "up to date";
+      : r.walk.boundReached ? "more steps open: next turn"
+        : r.walk.waiting.length > 0 ? "waiting for a person"
+          : "up to date";
     if (r.walk.skipped) report.waiting.push({ client: w.client, why });
     await keep.client(w.client, since, { state: r.walk.skipped ? "held"
       : "walked", why, open: r.walk.waiting.length });
@@ -169,9 +174,12 @@ export function createService(o: ServiceOptions) {
     const ran = await runJobs({ host, ports: jobs, records, settings,
       owner }, client, now.at);
     for (const j of ran) report.jobs.push({ ...j, client });
+    await o.timed?.(client, now.at).catch((x) => {
+      log(`${client}: timed work: ${String((x as Error)?.message ?? x)}`);
+    });
     if (r.work.agent.length === 0) {
       await keep.client(client, now.at, { state: "idle", why: r.work.waiting
-        .length > 0 ? "waiting for a person" : "nothing is open",
+        .length > 0 ? "waiting for the client" : "nothing is open",
       open: 0 });
       return undefined;
     }

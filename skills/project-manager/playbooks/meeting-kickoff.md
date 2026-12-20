@@ -11,7 +11,7 @@ you never contact the client.
 
 - The `roadmap-90d` is signed off and the `onboarding-pack` and
   `resource-confirmation` exist, before you build the `project-plan`.
-- A new phase or a large change order opens work that touches three
+- A new phase or a large new order opens work that touches three
   or more disciplines.
 - A project restarts after a pause longer than two weeks. [judgment]
 

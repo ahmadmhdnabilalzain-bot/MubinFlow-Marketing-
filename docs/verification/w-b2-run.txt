@@ -1,0 +1,39 @@
+
+## our own site (the client is the owner, as client zero): from paid to the build
+
+ 1. council-record             an agent seat
+ 2. website-concept            an agent seat
+ 3. concept-preview            an agent seat
+ 4. website-concept            an agent seat
+ 5. website-concept-pictures   an agent seat
+ 6. pick                       the client
+ 7. website-visuals            an agent seat
+ 8. website-design             an agent seat
+ 9. website-motion-choice      the client
+10. website-motion             an agent seat
+11. website-build              an agent seat
+
+## a client job: from paid to the build
+
+ 1. council-record             an agent seat
+ 2. website-concept            an agent seat
+ 3. website-concept            an agent seat
+ 4. concept-preview            an agent seat
+ 5. website-concept-pictures   an agent seat
+ 6. pick                       the client
+ 7. website-visuals            an agent seat
+ 8. website-design             an agent seat
+ 9. website-motion-choice      the client
+10. website-motion             an agent seat
+11. website-build              an agent seat
+
+## the gates on our own site (the real `refusals`)
+
+pictures before the creative director signs the concept:
+  website-concept-pictures: the signed chain lacks client-brief
+  website-concept-pictures: the signed chain lacks council-record
+  no picture call before the creative director has signed off the concept
+
+step names in the client tables: approve, concept-preview, council-record, floor-guidelines, hosting, intake, launch, logo-job, payment, pick, website-build, website-concept, website-concept-pictures, website-design, website-motion, website-motion-choice, website-visuals
+
+RESULT: no step of the order waits on a person of ours; every step is an agent seat or the client.

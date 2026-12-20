@@ -462,7 +462,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/web-read/tests/read.test.ts 4ef-c",
+      "packages/web-read/tests/read.test.ts",
+   "test: 4ef-c: %s is refused before any request",
       "tools/rules-u03.test.mjs"
     ],
     "fix": [
@@ -600,7 +601,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/web-capture/tests/capture.test.ts 4et",
+      "packages/web-capture/tests/capture.test.ts",
+   "test: 4et: a shut-out site is refused without opening a browser",
       "tools/rules-u03.test.mjs"
     ],
     "fix": "See 4ef-c: the same deny list is needed in web-capture/src."

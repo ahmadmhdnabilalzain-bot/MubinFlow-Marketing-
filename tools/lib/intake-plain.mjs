@@ -79,7 +79,7 @@ export function intakeProblems(rec) {
 
 /** The standing example must keep each marker of the rule. */
 export const EXAMPLE_MARKERS = [/assumed/, /Line sent:/, /because/,
-  /Source per piece/, /AI-made/, /reshoot is never in the free revision/,
+  /Source per piece/, /AI-made/, /reshoot is never in the two revision rounds/,
   /clear request/, /leaves out/];
 export function exampleMissing(text) {
   const flat = text.replace(/\s+/g, ' ');

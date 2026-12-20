@@ -85,7 +85,7 @@ target, date (YYYY-MM-DD), rung (1 to 4) on the auto-adjust ladder.
 Where an action answers a margin loss, add a memo block: finding with
 n; cause; effect in hours and AED; the one change (owner, date); check
 row (metric, baseline, read date); what we are not doing. Shape in
-[scope and change orders](../playbooks/scope-and-change-orders.md),
+[scope and new orders](../playbooks/scope-and-change-orders.md),
 "The memo to the Managing Director".
 
 ## Open items

@@ -28,7 +28,7 @@ when one is used, and an at-risk flag before the date.
 5. **Flag risk early.** When a step will pass its date, flag the job at
    risk on the day you know, with the new date and the cause.
 6. **Never close the job.** It stays open until delivered. A scope
-   change goes through a change order.
+   change goes through a new order.
 
 ## Second routes by failure
 

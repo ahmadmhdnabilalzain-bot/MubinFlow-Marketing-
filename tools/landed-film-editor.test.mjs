@@ -67,7 +67,7 @@ test('F3 change order is priced call by call', () => {
   has(f, 'managing director', 'where a labour gap goes');
   has(f, 'Worked example: call by call', 'the bakery example');
   routerLine('playbooks/change-after-lock.md',
-    ['call by call', 'pack', 'change order']);
+    ['call by call', 'pack', 'new order']);
 });
 
 test('F4 fit a budget', () => {
@@ -139,8 +139,8 @@ test('corrected lines say the new rule', () => {
   has('playbooks/split-a-two-language-brief.md',
     '`compliance` and the Creative Director', 'the two-language ask');
   has('playbooks/review-and-brief-another-editor.md',
-    'no revision line', 'the revision rule');
-  has('playbooks/change-after-lock.md', 'no revision line',
+    'two revision rounds are included', 'the revision rule');
+  has('playbooks/change-after-lock.md', 'Two rounds are included',
     'the revision rule');
   has('playbooks/versions-and-cover.md', 'safe form', 'the naming line');
 });

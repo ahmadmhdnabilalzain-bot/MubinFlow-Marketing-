@@ -266,7 +266,7 @@
  {"dir":"checklists","files":[
   {"file":
    "agency-vendor-contract.md",
-   "hash":"f03f383591",
+   "hash":"6318ec97ee",
    "tags":[
    "client's","data","client","platform","agency","accounts","media",
    "contracts"
@@ -729,10 +729,9 @@
   ]},
   {"file":
    "our-fee.md",
-   "hash":"7a832a1a44",
+   "hash":"a18291feb7",
    "tags":[
-   "advice","bonus","offers","price","asks","checklist","client",
-   "client's"
+   "price","advice","bonus","client","never","offers","asks","checklist"
   ],"sections":[
    [1,1,"Our fee: when a client offers a bonus or asks for a cut"]
   ]},
@@ -1758,15 +1757,15 @@
  {"dir":"worked","files":[
   {"file":
    "dental-clinic-fee-case.md",
-   "hash":"f8a029be19",
+   "hash":"b2ecd85ca0",
    "tags":[
-   "price","sheet","booked","costing","month","paid","bonus","buys"
+   "price","paid","sheet","booked","costing","month","bonus","buys"
   ],"sections":[
    [1,1,"Fee case: a dental clinic offers a bonus (fictional)"],
-   [7,2,"The request"],
-   [13,2,"Step 1: the price, from the sheet"],
-   [30,2,"Step 2: the answer, in four lines"],
-   [44,2,"What this case does not do"]
+   [12,2,"The request"],
+   [18,2,"Step 1: the price, from the sheet"],
+   [35,2,"Step 2: the answer, in four lines"],
+   [49,2,"What this case does not do"]
   ]},
   {"file":
    "sahaab-diagnosis.md",

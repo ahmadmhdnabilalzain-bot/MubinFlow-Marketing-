@@ -1,0 +1,19 @@
+{
+  "name": "@payroll/marketing-client-sdk",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "gen": "node --import tsx scripts/gen-routes.ts"
+  },
+  "devDependencies": {
+    "@payroll/marketing-client-api": "workspace:*",
+    "@types/node": "22.20.7",
+    "zod": "4.6.7"
+  }
+}

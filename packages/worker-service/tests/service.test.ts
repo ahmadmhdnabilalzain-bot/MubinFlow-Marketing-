@@ -105,7 +105,15 @@ describe("the service takes every client forward", () => {
     for (const c of CLIENTS) {
       const h = await held(p, c);
       expect(h.runs).toBe(h.tasks.length);
-      expect(h.tasks.every((x) => x.endsWith(" done"))).toBe(true);
+      // a stand-in agent cannot take a person's release: the step stays
+      // open after its one run, so the task is stopped as no-progress
+      // (never run again), the rest are done
+      const l = await p.ports.store.list(c, "task");
+      const open = (l.ok ? l.records : []).filter((x) =>
+        x.record.state !== "done");
+      expect(open.every((x) => x.record.state === "blocked"
+        && x.record.blockedReason === "no-progress"
+        && x.record.step === "release")).toBe(true);
     }
     const beats = await rec.list("heartbeat");
     expect(beats.length).toBe(2);

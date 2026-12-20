@@ -11,5 +11,6 @@ export default async function Start({ searchParams }:
   const q = await searchParams;
   const seat = await currentSeat();
   redirect(startTarget({ signedIn: seat !== null,
-    operator: seat?.reader === "operator", lang: q.lang, next: q.next }));
+    operator: seat?.reader === "operator", lang: q.lang ?? null,
+    next: q.next ?? null }));
 }

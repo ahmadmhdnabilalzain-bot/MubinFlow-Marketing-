@@ -75,8 +75,8 @@ Never say "you are wrong"; say "this serves your goal because...".
 ## Step 4: close the loop
 
 1. Log the decision: what changed, who decided, when, why.
-2. Rounds: one free revision with clear, workable feedback; anything
-   more is a change order at the owner's price, paid first.
+2. Rounds: two rounds with clear, workable feedback; anything
+   more is a new order, paid first.
 3. Final approval: one named person, in writing, for the exact file
    and version.
 4. After launch: report results against the brief, so the next

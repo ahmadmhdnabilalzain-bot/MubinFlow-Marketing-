@@ -22,8 +22,8 @@ than two weeks; use a single channel and a single recap.
 
 Agree these in writing at kickoff and repeat them in the first update.
 
-- **Email**: the formal record: scope, approvals, invoices, reports, change
-  orders, anything quoting AED.
+- **Email**: the formal record: scope, approvals, invoices, reports, new orders,
+  anything quoting AED.
 - **Project tool**: work status, files, comments on deliverables.
 - **WhatsApp or another messaging app**: quick questions, nudges, a heads-up
   call request, logistics. Often the client's default channel in the UAE; use

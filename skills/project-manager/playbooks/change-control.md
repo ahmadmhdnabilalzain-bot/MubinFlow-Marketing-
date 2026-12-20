@@ -66,11 +66,11 @@ was told.
 - Change inside an approved asset after sign-off: new version and a
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
-- Revisions: one free revision with clear, workable feedback; a
-  rework or a new direction is a change order at the owner's price, paid first
-  (4ea). Work that spends starts only after payment.
-- The second revision round on one asset: a change order at the owner's price,
-  paid first (4ea); one free revision is all the price includes.
+- Revisions: two rounds with clear, workable feedback; a
+  rework or a new direction is a new order, paid first
+  (4qr). Work that spends starts only after payment.
+- The second revision round on one asset: a new order,
+  paid first (4qr); two rounds are all the price includes.
 - Urgent client request on the critical path: do it only with the
   trade-off agreed; urgency does not remove cost.
 - "Small" changes that add up: three small changes to one deliverable
@@ -92,8 +92,8 @@ the supplier implements a change only once the buyer authorises it
   instruction. If the terms name no one, the Account Manager asks the
   client in writing who may, and holds work until answered.
 - **Which document wins.** Read the order-of-precedence clause in the
-  signed terms. With none, take this order [judgment]: a signed change
-  order, the signed proposal or contract, the brief the client signed,
+  signed terms. With none, take this order [judgment]: a signed new order, the
+  signed proposal or contract, the brief the client signed,
   minutes both sides accepted, a kick-off deck, then emails. A line
   such as "variants to be confirmed" is not a deliverable; it is a
   question for the Account Manager.
@@ -120,8 +120,8 @@ Work item by item:
    approver, in writing; the other items go on.
 3. Work the agency did wrongly is remade at the agency's cost.
 4. A first clear revision is free, on the agency, with no line on the
-   quote. A new direction or a second revision is a change order at
-   the owner's fixed price, paid first (4gg, 4ea).
+   quote. A new direction or a second revision is a new order, paid first (4gg,
+   4qr).
 5. Answer in one reply that lists each item and its treatment.
 
 Worked case: [Fujairah batch](
@@ -157,12 +157,12 @@ Pick the response to a change by what the client's reason needs
 [judgment].
 
 - **Inside one task, under half a day**: Accept and record. Why not the
-  others: A change order costs more than the change.
+  others: A new order costs more than the change.
 - **Moves a date inside the buffer**: Normal change, Operations decides. Why
   not the others: Telling the client early alarms them for nothing.
 - **Moves a committed date or spend**: Major: costed options to the client.
   Why not the others: Absorbing it silently spends the buffer.
-- **New direction on an approved asset**: Change order at the owner's price,
+- **New direction on an approved asset**: New order,
   paid first. Why not the others: Free rework teaches the client the price is
   soft.
 

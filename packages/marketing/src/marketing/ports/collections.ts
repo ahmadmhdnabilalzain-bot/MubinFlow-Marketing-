@@ -51,7 +51,9 @@ import {
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
-  MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
+  MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
+  MarketingConceptMore, marketingConceptMoreKey,
+  MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
@@ -59,7 +61,8 @@ import {
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
   marketingVisualKey,
-  MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
+  MarketingAdjustChat, MarketingConceptAdjustment, MarketingConceptChat,
+  marketingConceptAdjustKey, MarketingGuideDraft, MarketingGuideTask,
   MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
   MarketingFollowUp,
@@ -229,6 +232,11 @@ export const MARKETING_COLLECTIONS = {
   job: def(MarketingJob, (r) => r.number, true),
   "job-history": def(MarketingJobEvent, marketingJobEventKey, true),
   "step-record": def(MarketingStepRecord, marketingStepRecordKey),
+  // The client's own pick of a concept (LEDGER 4qp): one per job,
+  // changeable for five minutes after the first pick (4rn).
+  "concept-pick": def(MarketingConceptPick, marketingConceptPickKey),
+  // One more set of five, once for each job (LEDGER 4rf).
+  "concept-more": def(MarketingConceptMore, marketingConceptMoreKey, true),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),
   "order-file": def(MarketingOrderFile,
@@ -258,6 +266,11 @@ export const MARKETING_COLLECTIONS = {
   // 4lo, 4mb). The guides kept for the next client sit under the
   // operator's own client, one per provider, only once checked.
   "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
+  // The concept chat and the one-concept adjustments it files (LEDGER
+  // 4rq): an adjustment is written once.
+  "concept-chat": def(MarketingConceptChat, (r) => r.jobNumber),
+  "concept-adjustment": def(MarketingConceptAdjustment,
+    marketingConceptAdjustKey, true),
   "job-change-order": def(MarketingJobChangeOrder, marketingChangeOrderKey),
   "guide-task": def(MarketingGuideTask,
     (r) => `${r.jobNumber}/${r.providerId}`),

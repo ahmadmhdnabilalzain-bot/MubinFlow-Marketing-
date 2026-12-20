@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7f1fa130e3",
+   "hash":"d9a2ecceb1",
    "tags":[
    "frameworks","read","playbooks","builds","plans","tests","meta","lead"
   ],"sections":[
@@ -1728,7 +1728,7 @@
   ]},
   {"file":
    "google-settings-audit.md",
-   "hash":"d419bc7094",
+   "hash":"f347d61799",
    "tags":[
    "audit","account","settings","assets","campaign","client","hand-in",
    "lead"

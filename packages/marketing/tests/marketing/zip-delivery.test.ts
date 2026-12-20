@@ -3,6 +3,7 @@
 // yet" is raised, and our own client record holds the whole history.
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { marketingClientArabicShown } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   marketingAskAdjustment, marketingClientRecord, marketingDeliverZip,
@@ -32,8 +33,11 @@ describe("4qt: delivery to a client with no host", () => {
     const d = await deliver(w, kept);
     expect(d.ok ? "" : d.message).toBe("");
     const zip = readZip(kept.get("C-0042-J001-v1.zip") as Buffer);
-    expect([...zip.keys()]).toEqual(["index.html", "assets/app.css",
-      "assets/logo.svg", "README.txt"]);
+    // 4rx: the set-up guide is part of every website zip.
+    expect([...zip.keys()].filter((k) => !k.startsWith("guide/")))
+      .toEqual(["index.html", "assets/app.css", "assets/logo.svg",
+        "README.txt"]);
+    expect(zip.has("guide/index.html")).toBe(true);
     const r = await marketingClientRecord(w.store, C);
     if (!r.ok) throw new Error(r.message);
     const o = r.record.orders[0];
@@ -62,7 +66,9 @@ describe("4qt: delivery to a client with no host", () => {
       .get("README.txt") as string;
     expect(readme).toContain("This is your website. When you get a host, "
       + "tell us and we will connect it for you.");
-    expect(readme).toMatch(/هذا هو موقعك/);
+    // 4me: the Arabic half is written only once its group has a record.
+    expect(/[\u0600-\u06FF]/.test(readme)).toBe(
+      marketingClientArabicShown("zip"));
     expect(readme).toContain("What is inside:");
     expect(readme).toContain("assets/logo.svg");
     expect(readme).not.toMatch(/we host|our hosting/i);

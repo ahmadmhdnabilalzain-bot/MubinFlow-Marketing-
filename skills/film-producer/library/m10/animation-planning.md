@@ -11,7 +11,7 @@ price: costing is the `costing-analyst` pack's, from quotes.
 2. **Boards** drawn: a frame per beat (Storyboarder, a free tool, makes
    them [S10911]).
 3. **Animatic**: boards in time with the voice and music. **Lock the
-   animatic**: changes after this are change orders.
+   animatic**: changes after this are new orders.
 4. **Style frames**: the look on three to five key frames, approved.
 5. **Asset build**: characters, props, places, rigs.
 6. **Layout**: camera and staging per shot.

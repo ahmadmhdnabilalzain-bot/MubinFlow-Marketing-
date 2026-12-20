@@ -18,6 +18,7 @@ import { signedIntakeProblems } from './lib/intake-gate.mjs';
 import { amendProblems } from './lib/visual-flow-amend.mjs';
 import { councilInput } from './lib/visual-flow-council.mjs';
 import { withContext } from './floor-gate.mjs';
+import { seatAsk } from './lib/approval-seats.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -96,6 +97,23 @@ test('4px: maker, review, bench, floor judge and council packet all '
     assert.ok(t.includes(ctx), 'the same block, whole');
   }
 });
+
+test('4px: an approval seat call carries the order context (4rd)',
+  async () => {
+    const o = order();
+    let task = '';
+    const call = async (r) => {
+      task = r.task;
+      return { model: 'claude-opus-5-5', text: '{"verdict":"approve"}' };
+    };
+    const run = (order) => seatAsk({ root, docOf: () => 'doc', call,
+      order })({ kind: 'review', seat: 'creative-director',
+      artifact: 'A' });
+    await run(put('seat-order.json', o));
+    assert.ok(task.includes(orderContext(o)));
+    await run(undefined);
+    assert.ok(!task.includes('Home page deliverable'));
+  });
 
 test('4px: the council packet gets the order context, the study '
   + 'hidden on a rework', async () => {

@@ -9,6 +9,9 @@ import { CLIENT, jobWorld } from "./job-world";
 // LEDGER 4qu, 4qw: the client API. E-mailed code in, tokens out;
 // every read and act as a bearer; one client never sees another.
 process.env["MARKETING_AUTH"] = "scripted";
+// push is on for the run: the key route answers only with keys set
+Object.assign(process.env, { VAPID_PUBLIC_KEY: "BKEY-test",
+  VAPID_PRIVATE_KEY: "test", VAPID_SUBJECT: "https://x.test" });
 process.env["MARKETING_OPERATOR_EMAILS"] = "ops@agency.example";
 const OWNER = "owner@kestrel.example";
 const OTHER = "boss@olive.example";
@@ -89,6 +92,17 @@ describe("sign-in by e-mailed code only", () => {
     }
     expect(codes).toContain(429);
     expect(codes[0]).toBe(200);
+  });
+  it("says in a Retry-After header when to try again", async () => {
+    let last: Response | null = null;
+    for (let i = 0; i < 12 && last?.status !== 429; i++) {
+      last = await handleApi(new Request(`${URL0}/auth/code`, {
+        method: "POST", body: JSON.stringify({ email: "wait@x.example" }),
+        headers: { "content-type": "application/json",
+          "x-forwarded-for": "10.9.9.10" } }), ["auth", "code"]);
+    }
+    expect(last?.status).toBe(429);
+    expect(last?.headers.get("retry-after")).toBe("600");
   });
 });
 
@@ -234,6 +248,32 @@ describe("the token flow", () => {
     expect((await call("GET", "/me", { token: t.accessToken })).status)
       .toBe(401);
   });
+  it("never gives two pairs when a refresh token is sent twice at once",
+    async () => {
+      const t = (await login(OWNER, "10.0.3.6")).body;
+      const both = await Promise.all([1, 2].map(() => call("POST",
+        "/auth/refresh", { body: { refreshToken: t.refreshToken },
+          ip: "10.0.3.6" })));
+      // a token used twice is a copied one: never two live pairs, and
+      // the device ends
+      expect(both.filter((r) => r.status === 200).length)
+        .toBeLessThanOrEqual(1);
+      for (const r of both) {
+        if (r.status === 200) {
+          expect((await call("GET", "/me", { token: r.body.accessToken }))
+            .status).toBe(401);
+        }
+      }
+    });
+  it("counts tries by the proxy's address, not a written one", async () => {
+    const s = [] as number[];
+    for (let i = 0; i < 45; i++) {
+      s.push((await call("POST", "/auth/refresh", {
+        ip: `7.7.${i}.1, 10.7.7.7`,
+        body: { refreshToken: "mfr_not-a-real-token" } })).status);
+    }
+    expect(s).toContain(429);
+  });
   it("limits refresh tries", async () => {
     const s = [] as number[];
     for (let i = 0; i < 45; i++) {
@@ -244,6 +284,30 @@ describe("the token flow", () => {
   });
 });
 
+describe("limits answer 429 with a wait", () => {
+  it("says how long to wait, on codes and on writes", async () => {
+    const raw = (path: string, init: RequestInit) => handleApi(
+      new Request(`${URL0}${path}`, init), path.split("/").filter(Boolean));
+    let r!: Response;
+    for (let i = 0; i < 10; i++) {
+      r = await raw("/auth/code", { method: "POST", headers: {
+        "content-type": "application/json", "x-forwarded-for": "10.5.5.5" },
+      body: JSON.stringify({ email: "spam2@x.example" }) });
+    }
+    expect(r.status).toBe(429);
+    expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
+    const t = (await login(OWNER, "10.5.5.6")).body;
+    for (let i = 0; i < 40; i++) {
+      r = await raw("/messages", { method: "POST", headers: {
+        authorization: `Bearer ${t.accessToken}`,
+        "content-type": "application/json", "x-forwarded-for": "10.5.5.6" },
+      body: JSON.stringify({ text: "hello" }) });
+    }
+    expect(r.status).toBe(429);
+    expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
+  });
+});
+
 describe("the web cookie", () => {
   it("reads as the same person, and needs JSON to act", async () => {
     const k = w.owner.session;
@@ -251,6 +315,14 @@ describe("the web cookie", () => {
     expect((await call("GET", "/me", { headers: h })).status).toBe(200);
     const bare = await call("POST", "/messages", { headers: h });
     expect(bare.status).toBe(403);
+  });
+  it("refuses a form post that only has json in a parameter", async () => {
+    const h = { cookie: `mf_session=${w.owner.session}`,
+      "content-type": "text/plain;x=json" };
+    const r = await handleApi(new Request(`${URL0}/messages`, {
+      method: "POST", headers: h, body: JSON.stringify({ text: "hi" }) }),
+    ["messages"]);
+    expect(r.status).toBe(403);
   });
   it("answers 404 and 405 for what is not there", async () => {
     expect((await call("GET", "/nothing")).status).toBe(404);

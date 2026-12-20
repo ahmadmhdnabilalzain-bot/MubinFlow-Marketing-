@@ -16,15 +16,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"91654a330d",
+   "hash":"270c8bc912",
    "tags":[
-   "works","round","change","client","revision","order","refund",
-   "account"
+   "round","client","work","order","never","payment","price","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
-   [10,2,"The terms"],
-   [30,2,"For a reviewer"],
-   [38,2,"Worked case (fictional)"]
+   [11,2,"The terms"],
+   [32,2,"For a reviewer"],
+   [40,2,"Worked case (fictional)"]
   ]},
   {"file":
    "sources.md",
@@ -561,7 +560,7 @@
   ]},
   {"file":
    "rimal-logo-critique.md",
-   "hash":"dfab3735f6",
+   "hash":"323749d320",
    "tags":[
    "beans","route","arabic","latin","name","sheets","stroke","logo"
   ],"sections":[
@@ -657,7 +656,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"8c4cbdfca9",
+   "hash":"d9e716136d",
    "tags":[
    "rows","input","loudness","plan","number","page","pass","return"
   ],"sections":[
@@ -1589,7 +1588,7 @@
   ]},
   {"file":
    "audit-finished-film.md",
-   "hash":"8982ae5fd3",
+   "hash":"6d6ddad7a6",
    "tags":[
    "file","platform","film","flash","seconds","line","measured","test"
   ],"sections":[
@@ -1902,9 +1901,9 @@
   ]},
   {"file":
    "write-a-refusal.md",
-   "hash":"793bc63957",
+   "hash":"2f7e2a42d7",
    "tags":[
-   "change","attempt","fault","cause","fall-backs","refusal","shot",
+   "attempt","change","fault","cause","fall-backs","refusal","shot",
    "maker"
   ],"sections":[
    [1,1,"Playbook: write a refusal the maker can act on at once"],

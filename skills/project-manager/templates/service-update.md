@@ -36,7 +36,7 @@ never a cost, model or price.
 ## Rounds
 - Used and left, which together make the one round sold
 
-## Change orders
+## New orders
 - How many are open, a whole number
 ## Open items
 | Item | Owner | Due |

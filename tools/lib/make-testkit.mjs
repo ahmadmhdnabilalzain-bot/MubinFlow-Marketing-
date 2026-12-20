@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { init } from './visual-flow-init.mjs';
 import { EXISTING_BRAND, signedIntake } from './intake-testkit.mjs';
+import { confirmedReadBack } from './readback-testkit.mjs';
 
 export const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export const write = (p, v) => fs.writeFileSync(p,
@@ -57,6 +58,8 @@ export function openOrder(dir, change = {}, opts = {}) {
   const order = path.join(dir, 'order.json');
   init(order, { intake, job: 'client', client: 'demo-bakery',
     'order-id': 'demo-bakery-site', ...opts });
+  // the client confirms the read-back page, as the real flow does
+  confirmedReadBack(order);
   return order;
 }
 
@@ -141,7 +144,10 @@ export function signs(client, artifact, decision = 'pass', version = 1) {
 }
 
 /** The business read as a strategist's answer: `n` statements. */
-export const readText = (n = 5) => ['Category: bakery and gifting, '
+export const readText = (n = 5) => ['Ambition: the bakery Dubai asks '
+  + 'for first when a gift must impress, with a site that sells like a '
+  + 'flagship and looks like a gallery.',
+'Category: bakery and gifting, '
   + 'Dubai. Sold: custom cakes and pastry boxes for events and offices. '
   + 'To whom: families and office managers. Money: orders by WhatsApp. '
   + 'Leaders: three Dubai patisseries present photography first.',

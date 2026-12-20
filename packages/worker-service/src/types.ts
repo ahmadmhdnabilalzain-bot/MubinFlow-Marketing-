@@ -85,6 +85,9 @@ export type OrderState = {
   ahead?: string[];
   /** The order is finished. */
   done?: boolean;
+  /** The order waits for this time, not for the client (the five
+   * minutes in which a pick may be changed, LEDGER 4rn). */
+  until?: string;
 };
 
 /** The website flow's functions, as the job needs them. The real one

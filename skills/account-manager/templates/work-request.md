@@ -29,7 +29,7 @@ one message; call to action; mandatories (what must appear); exclusions.
 ## Scope check
 Result: in scope | in scope over volume | out of scope. Scope line: quoted.
 Source: document and section. Use by this request: the quantity it takes.
-Change order: the `change-order` id, or "none" when the result is in scope.
+New order: the `change-order` id, or "none" when the result is in scope.
 
 ## Constraints
 Delivery date, review date, live date (YYYY-MM-DD); hours; media budget (AED

@@ -945,22 +945,21 @@
   ]},
   {"file":
    "scope-under-a-cut.md",
-   "hash":"f88416c7c1",
+   "hash":"1ffd6b788c",
    "tags":[
-   "floor","pages","hours","indexing","revenue","cent","keeps",
-   "monitoring"
+   "floor","pages","hours","indexing","revenue","price","cent","client"
   ],"sections":[
    [1,1,"Framework: scope under a cut"],
-   [9,2,"Why a floor"],
-   [17,2,"Method"],
-   [43,2,"Output"],
-   [49,2,"Worked case (fictional)"],
-   [61,2,"Sizing the floor: a worked sum"],
-   [76,2,"Settings that fix the timing"],
-   [87,2,"Advanced methods"],
-   [103,2,"Choosing"],
-   [116,2,"More traps"],
-   [122,2,"Failure modes"]
+   [14,2,"Why a floor"],
+   [22,2,"Method"],
+   [48,2,"Output"],
+   [54,2,"Worked case (fictional)"],
+   [66,2,"Sizing the floor: a worked sum"],
+   [81,2,"Settings that fix the timing"],
+   [92,2,"Advanced methods"],
+   [108,2,"Choosing"],
+   [121,2,"More traps"],
+   [127,2,"Failure modes"]
   ]},
   {"file":
    "search-console-reports.md",

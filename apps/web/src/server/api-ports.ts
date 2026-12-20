@@ -4,10 +4,16 @@ import { asksOf } from "./data/mine-ask";
 import { saveAnswersOf } from "./data/mine-answers";
 import { figuresOf } from "./data/mine-figures";
 import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
+import { briefOf } from "./data/mine-brief";
+import { conceptsOf, moreConcepts, pickConcept } from
+  "./data/mine-concepts";
 import { moneyOf } from "./data/mine-money";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
+import { notifyApiPorts } from "./notify-api";
+import { markThreadRead, threadOf, threadSay }
+  from "./data/mine-thread";
 
 import type { ApiSeat } from "@payroll/marketing-client-api";
 import type { Seat } from "./seat";
@@ -38,11 +44,17 @@ export const apiPorts: ClientApiPorts = {
   chat: async (_s, c) => viewChat(c),
   say: async (_s, c, kind, text) => {
     try {
-      return await runChat({ kind, client: c, text });
+      return await runChat(kind === "approve"
+        ? { kind, client: c } : { kind, client: c, text });
     } catch {
       return { ok: false, code: "unavailable",
         message: "the agency's chat is not available just now" };
     }
   },
-  notes: w(notesOf),
+  thread: w(threadOf), reply: w(threadSay),
+  markThreadRead: w(markThreadRead),
+  notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
+  moreConcepts: w(moreConcepts),
+  brief: w(briefOf),
+  ...notifyApiPorts(),
 };

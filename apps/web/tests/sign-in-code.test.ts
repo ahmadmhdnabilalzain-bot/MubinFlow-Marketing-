@@ -2,7 +2,7 @@
 // one-time code; no link is ever sent and nothing is a password.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { authOf, scriptedCode, scriptedMail } from "../src/server/auth";
 import type { AppConfig } from "../src/server/config";
 
@@ -42,6 +42,17 @@ describe("the scripted sign-in sends a code, never a link", () => {
       expect((await p.verifyCode(ME, wrong)).ok).toBe(false);
     }
     expect((await p.verifyCode(ME, right)).ok).toBe(false);
+  });
+
+  it("lets a code lapse after ten minutes", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const p = provider();
+      await p.sendCode(ME);
+      const code = scriptedCode(ME)!;
+      vi.setSystemTime(Date.now() + 10 * 60_000 + 1000);
+      expect((await p.verifyCode(ME, code)).ok).toBe(false);
+    } finally { vi.useRealTimers(); }
   });
 
   it("holds a code for each address, apart", async () => {
