@@ -10,6 +10,10 @@ const ADV = "7001234567890123456", V13 = "/open_api/v1.3";
 const SPEC = "7d0a0000-0000-4000-8000-0000000000e1";
 const AUD = "7d0a0000-0000-4000-8000-000000000001";
 const CR1 = "7d0a0000-0000-4000-8000-0000000000c1";
+const AUD2 = "7d0a0000-0000-4000-8000-000000000002";
+const say = (l: string, r: any, n: number) => console
+  .log(`PROOF tiktok | ${l} | ok=${r.ok} code=${r.code ?? "-"} | ${
+    String(r.message ?? "").slice(0, 80)} | writes=${n}`);
 const KEY = (n: number) => `tt-grd-key-${String(n).padStart(8, "0")}`;
 const done = (data: object) => json(200, { code: 0, message: "OK", data });
 
@@ -32,15 +36,15 @@ function door(o: Opts = {}) {
   return { posts, handlers: [info, create("campaign", "campaign_id"),
     create("adgroup", "adgroup_id"), create("ad", "smart_plus_ad_id")] };
 }
-const aud = { id: AUD, client: CLIENT, platform: "tiktok",
+const aud = (id: string) => ({ id, client: CLIENT, platform: "tiktok",
   name: "Dubai bakery lovers", source: "targeting", settings: {},
   targeting: { locations: ["AE"], languages: ["ar"], interests: [],
-    ageMin: 21, ageMax: 40 } };
+    ageMin: 21, ageMax: 40 } });
 const spec = (common: object = {}): any => ({ id: SPEC, client: CLIENT,
   period: "2026-12-01-31d", statusAtCreation: "paused", common: {
     objective: "sales", budget: { amount: "50.00", per: "day" },
-    total: "350.00", schedule: { start: "2026-12-10T08:00:00.000Z",
-      end: "2026-12-17T08:00:00.000Z" }, audiences: [AUD],
+    total: "300.00", schedule: { start: "2026-12-10T08:00:00.000Z",
+      end: "2026-12-16T08:00:00.000Z" }, audiences: [AUD, AUD2],
     placements: ["feed"], bidding: { strategy: "lowest-cost" },
     creative: [CR1], tracking: { pixel: "CPIXEL001",
       conversion: "SHOPPING", utm: {} }, ...common },
@@ -53,7 +57,8 @@ async function ready(o: Opts = {}) {
   const d = door(o);
   const r = await rig([tokens().h, user(), ...d.handlers]);
   await signedIn(r);
-  await r.host.ports.store.create(CLIENT, "audience-spec", aud as never);
+  for (const id of [AUD, AUD2]) await r.host.ports.store.create(CLIENT,
+    "audience-spec", aud(id) as never);
   const w = r.host.capabilities.worker;
   const run = (n: number, s: unknown = spec()) => r.connector
     .createCampaign(w, CLIENT, { idempotencyKey: KEY(n), spec: s } as
@@ -65,16 +70,18 @@ describe("guard: money is the plan's, in dirhams", () => {
   it("an ad account in another currency is refused before a write",
     async () => {
       const x = await ready({ currency: "USD" });
-      expect(await x.run(1)).toMatchObject({ ok: false,
-        code: "invalid-input" });
+      const a = await x.run(1);
+      say("USD account", a, x.d.posts.length);
+      expect(a).toMatchObject({ ok: false, code: "invalid-input" });
       expect(x.d.posts).toHaveLength(0);
     });
   it("an audience listed twice is refused before any request",
     async () => {
       const x = await ready();
       const n = x.r.seen.length;
-      expect(await x.run(2, spec({ audiences: [AUD, AUD] })))
-        .toMatchObject({ ok: false, code: "invalid-input" });
+      const a = await x.run(2, spec({ audiences: [AUD, AUD] }));
+      say("doubled audience", a, x.d.posts.length);
+      expect(a).toMatchObject({ ok: false, code: "invalid-input" });
       expect(x.d.posts).toHaveLength(0);
       expect(x.r.seen).toHaveLength(n);
     });
@@ -90,6 +97,8 @@ describe("guard: a server error after a write is unknown", () => {
       expect(a.message).not.toMatch(/^TikTok said:/);
       const n = x.d.posts.length;
       const b = await x.run(3);
+      say("503 answer", a, n);
+      say("503 repeat", b, x.d.posts.length);
       expect(b.message).toContain("outcome unknown");
       expect(x.d.posts).toHaveLength(n);
     });

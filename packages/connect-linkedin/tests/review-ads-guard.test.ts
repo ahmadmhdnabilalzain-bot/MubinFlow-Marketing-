@@ -10,15 +10,19 @@ const ACCT = "512352200", GROUP = "635137195", GEO = "urn:li:geo:104305776";
 const SPEC = "7d0a0000-0000-4000-8000-0000000000e1";
 const AUD = "7d0a0000-0000-4000-8000-0000000000a1";
 const CR = "7d0a0000-0000-4000-8000-0000000000c1";
+const AUD2 = "7d0a0000-0000-4000-8000-0000000000a2";
+const say = (l: string, r: any, n: number) => console
+  .log(`PROOF linkedin | ${l} | ok=${r.ok} code=${r.code ?? "-"} | ${
+    String(r.message ?? "").slice(0, 80)} | writes=${n}`);
 const KEY = (n: number) => `grd-key-${String(n).padStart(8, "0")}`;
-const aud = { id: AUD, client: CLIENT, platform: "linkedin-ads",
+const aud = (id: string) => ({ id, client: CLIENT, platform: "linkedin-ads",
   name: "UAE", source: "targeting", settings: {}, targeting: {
-    locations: ["AE"], languages: [], interests: [] } };
+    locations: ["AE"], languages: [], interests: [] } });
 const spec = (geo = GEO): any => ({ id: SPEC, client: CLIENT,
   period: "2026-12-01-31d", statusAtCreation: "paused", common: {
     objective: "awareness", budget: { amount: "50.00", per: "day" },
     total: "300.00", schedule: { start: "2026-12-10T08:00:00.000Z",
-      end: "2026-12-17T08:00:00.000Z" }, audiences: [AUD],
+      end: "2026-12-17T08:00:00.000Z" }, audiences: [AUD, AUD2],
     placements: ["feed"], bidding: { strategy: "lowest-cost" },
     creative: [CR], tracking: { utm: {} } },
   platform: { platform: "linkedin-ads", settings: { adAccount: ACCT,
@@ -56,7 +60,8 @@ function li(o: Opts = {}) {
 async function ready(o: Opts = {}) {
   const s = li(o), r = rig(s.hs);
   await link(r);
-  await r.host.ports.store.create(CLIENT, "audience-spec", aud as never);
+  for (const id of [AUD, AUD2]) await r.host.ports.store.create(CLIENT,
+    "audience-spec", aud(id) as never);
   const run = (n: number, sp: unknown = spec()) => r.connector
     .createCampaign(r.host.capabilities.worker, CLIENT,
       { idempotencyKey: KEY(n), spec: sp } as never) as Promise<any>;
@@ -69,6 +74,7 @@ describe("guard: nothing goes live", () => {
     async () => {
       const x = await ready({ groupLive: true });
       const a = await x.run(1);
+      say("group ACTIVE", a, x.s.patches.length);
       expect(a).toMatchObject({ ok: false, code: "platform-error" });
       expect(a.message).toContain("not paused");
       expect(x.s.patches).toEqual([{ path: expect.stringContaining(
@@ -78,8 +84,9 @@ describe("guard: nothing goes live", () => {
   it("a campaign that reads back ACTIVE is paused at once, once",
     async () => {
       const x = await ready({ campaignLive: true });
-      expect(await x.run(2)).toMatchObject({ ok: false,
-        code: "platform-error" });
+      const c = await x.run(2);
+      say("campaign ACTIVE", c, x.s.patches.length);
+      expect(c).toMatchObject({ ok: false, code: "platform-error" });
       expect(x.s.patches).toHaveLength(1);
       expect(x.s.patches[0]!.path).toMatch(/\/adCampaigns\/\d+$/);
       expect(x.s.patches[0]!.body).toEqual(paused);
@@ -92,6 +99,7 @@ describe("guard: the UAE alone (4fq)", () => {
       const x = await ready();
       const n = x.r.seen.length;
       const a = await x.run(3, spec("urn:li:geo:103644278"));
+      say("non-UAE place", a, x.s.posts.length);
       expect(a).toMatchObject({ ok: false, code: "invalid-input" });
       expect(x.s.posts).toHaveLength(0);
       expect(x.r.seen).toHaveLength(n);

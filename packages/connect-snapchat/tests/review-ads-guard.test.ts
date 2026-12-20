@@ -13,15 +13,19 @@ const ACCT = randomUUID(), CAMP = randomUUID(), SQUAD = randomUUID();
 const SPEC = "7d0a0000-0000-4000-8000-0000000000e1";
 const AUD = "7d0a0000-0000-4000-8000-0000000000a1";
 const CR = "7d0a0000-0000-4000-8000-0000000000c1";
+const AUD2 = "7d0a0000-0000-4000-8000-0000000000a2";
+const say = (l: string, r: any, n: number) => console
+  .log(`PROOF snapchat | ${l} | ok=${r.ok} code=${r.code ?? "-"} | ${
+    String(r.message ?? "").slice(0, 80)} | writes=${n}`);
 const KEY = (n: number) => `grd-key-${String(n).padStart(8, "0")}`;
-const aud = { id: AUD, client: CLIENT, platform: "snapchat-ads",
+const aud = (id: string) => ({ id, client: CLIENT, platform: "snapchat-ads",
   name: "UAE", source: "targeting", settings: {}, targeting: {
-    locations: ["AE"], languages: ["en"], interests: [] } };
+    locations: ["AE"], languages: ["en"], interests: [] } });
 const spec = (): any => ({ id: SPEC, client: CLIENT,
   period: "2026-12-01-31d", statusAtCreation: "paused", common: {
     objective: "awareness", budget: { amount: "50.00", per: "day" },
     total: "300.00", schedule: { start: "2026-12-10T08:00:00.000Z",
-      end: "2026-12-17T08:00:00.000Z" }, audiences: [AUD],
+      end: "2026-12-17T08:00:00.000Z" }, audiences: [AUD, AUD2],
     placements: ["feed"], bidding: { strategy: "lowest-cost" },
     creative: [CR], tracking: { utm: {} } },
   platform: { platform: "snapchat-ads", settings: { adAccount: ACCT,
@@ -57,7 +61,8 @@ function snap(o: Opts = {}) {
 async function ready(o: Opts = {}) {
   const s = snap(o), r = rig(s.hs);
   await link(r);
-  await r.host.ports.store.create(CLIENT, "audience-spec", aud as never);
+  for (const id of [AUD, AUD2]) await r.host.ports.store.create(CLIENT,
+    "audience-spec", aud(id) as never);
   const run = (n: number) => r.connector.createCampaign(
     r.host.capabilities.worker, CLIENT, { idempotencyKey: KEY(n),
       spec: spec() } as never) as Promise<any>;
@@ -69,6 +74,7 @@ describe("guard: nothing goes live", () => {
     async () => {
       const x = await ready({ campaignLive: true });
       const a = await x.run(1);
+      say("campaign ACTIVE", a, x.s.puts.length);
       expect(a).toMatchObject({ ok: false, code: "platform-error" });
       expect(a.message).toContain("not paused");
       expect(x.s.puts).toHaveLength(1);
@@ -80,8 +86,9 @@ describe("guard: nothing goes live", () => {
   it("an ad squad that comes back ACTIVE is paused at once, once",
     async () => {
       const x = await ready({ squadLive: true });
-      expect(await x.run(2)).toMatchObject({ ok: false,
-        code: "platform-error" });
+      const a = await x.run(2);
+      say("ad squad ACTIVE", a, x.s.puts.length);
+      expect(a).toMatchObject({ ok: false, code: "platform-error" });
       expect(x.s.puts).toHaveLength(1);
       expect(x.s.puts[0]!.path).toBe(`/v1/campaigns/${CAMP}/adsquads`);
       expect(x.s.puts[0]!.body.adsquads[0]).toMatchObject({ id: SQUAD,

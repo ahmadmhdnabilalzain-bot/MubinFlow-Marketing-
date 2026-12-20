@@ -14,8 +14,11 @@ const group = (name: string) => ({ name, keywords: [{ text: "visa agent",
 const plan = (over: Partial<Plan> = {}): Plan => ({ customer: "1234567890",
   currency: "AED", campaign: { name: "Visa search", dailyBudget: 50,
     bidding: "MAXIMIZE_CONVERSIONS", locations: ["2784"],
-    languages: ["1000", "1019"] }, adGroups: [group("Visa")],
+    languages: ["1000", "1019"] }, adGroups: [group("Visa"), group("Visa 2")],
   negatives: [], ...over });
+const say = (l: string, r: any, n: number) => console
+  .log(`PROOF google | ${l} | ok=${r.ok} code=${r.code ?? "-"} | ${
+    String(r.message ?? "").slice(0, 80)} | writes=${n}`);
 const LIMIT = { dailyBudget: 150, currency: "AED" };
 const URL = "https://googleads.googleapis.com/v26/customers/1234567890"
   + "/googleAds:mutate";
@@ -39,6 +42,7 @@ describe("guard: money is the plan's, in dirhams", () => {
     const { w, x } = await rig();
     const r: any = await w.create(plan({ currency: "USD" }),
       { dailyBudget: 150, currency: "USD" }, "g1");
+    say("USD account", r, apiCalls(x.seen).length);
     expect(r).toMatchObject({ ok: false, code: "invalid-input" });
     expect(r.message).toContain("dirhams");
     expect(apiCalls(x.seen)).toHaveLength(0);
@@ -48,6 +52,7 @@ describe("guard: money is the plan's, in dirhams", () => {
       const { w, x } = await rig();
       const r: any = await w.create(plan({ adGroups: [group("Visa"),
         group("Visa")] }), LIMIT, "g2");
+      say("same-named ad groups", r, apiCalls(x.seen).length);
       expect(r).toMatchObject({ ok: false, code: "invalid-input" });
       expect(apiCalls(x.seen)).toHaveLength(0);
     });
@@ -61,6 +66,8 @@ describe("guard: a server error after a write is unknown", () => {
       expect(a).toMatchObject({ ok: false, code: "provider-error" });
       expect(a.message).toContain("answered, try again");
       const b: any = await w.create(plan(), LIMIT, "g3");
+      say("503 answer", a, 1);
+      say("503 repeat", b, apiCalls(x.seen).length);
       expect(b.message).toContain("outcome unknown");
       expect(apiCalls(x.seen)).toHaveLength(1);
     });
@@ -79,6 +86,7 @@ describe("guard: nothing goes live", () => {
     };
     const { w, x } = await rig(200, { build: live });
     const r: any = await w.create(plan(), LIMIT, "g4");
+    say("campaign built live", r, apiCalls(x.seen).length);
     expect(r).toMatchObject({ ok: false, code: "invalid-input" });
     expect(apiCalls(x.seen)).toHaveLength(0);
   });
