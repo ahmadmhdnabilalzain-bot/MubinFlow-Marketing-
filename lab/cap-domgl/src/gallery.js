@@ -2,6 +2,7 @@ import { createScroll } from './lib/scroll.js';
 import { readRects } from './lib/sync.js';
 import { makeTile, stepTile } from './lib/planes.js';
 import { createHero } from './lib/hero.js';
+import { pixelRatio, whenVisible } from './lib/support.js';
 
 const decode = (img) => (img.complete && img.naturalWidth
   ? Promise.resolve() : new Promise((ok, no) => {
@@ -16,7 +17,7 @@ export async function startGallery({ engine, canvas, root, heroEl }) {
   const size = { vw: innerWidth, vh: innerHeight };
   const fit = () => {
     size.vw = innerWidth; size.vh = innerHeight;
-    engine.resize(size.vw, size.vh, Math.min(devicePixelRatio, 2));
+    engine.resize(size.vw, size.vh, pixelRatio());
   };
   fit();
   addEventListener('resize', fit);
@@ -28,6 +29,7 @@ export async function startGallery({ engine, canvas, root, heroEl }) {
 
   const app = { engine, scroll, hero, tiles, size, lastRects: [] };
   let last = performance.now();
+  let raf = 0;
   const frame = (now) => {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
@@ -36,9 +38,16 @@ export async function startGallery({ engine, canvas, root, heroEl }) {
     app.lastRects = rects;
     tiles.forEach((t, i) => stepTile(t, rects[i], scroll.velocity, dt));
     engine.render(now);
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame);
+  // Frames stop while the canvas is off screen or the tab is hidden.
+  whenVisible(canvas, (on) => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (!on) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  });
   return app;
 }
 
