@@ -1,0 +1,103 @@
+cap-scene-events: live proof (T34)
+run 2026-12-20T22:37:29.806Z
+Tool: packages/scene-events (mountEvents, createHub), headless Chromium, a real mouse, wheel, resize, touch screen.
+Spend: USD 0 (no model, picture or voice call).
+Frames: lab/cap-map/web-a/cap-scene-events/
+
+## appear: plays when the panel comes into view
+appear-1-below-fold            opacity 0.00  scale 0.60  glow 0.00  turn 0.00  shiftX 0.00  shiftY 0.00  | progress 0.00  frame 0  85cc65284239
+appear-2-playing               opacity 0.44  scale 0.93  glow 0.35  turn 0.00  shiftX 0.00  shiftY 0.00  | progress 0.44  frame 0  d6ee145251ee
+appear-3-shown                 opacity 1.00  scale 1.00  glow 0.80  turn 0.00  shiftX 0.00  shiftY 0.00  | progress 1.00  frame 0  816abae548e6
+  PASS  held its first value while out of view
+  PASS  mid-play values lie between first and last
+  PASS  ended on the last value exactly
+appear-4-left-view             opacity 1.00  scale 1.00  glow 0.80  turn 0.00  shiftX 0.00  shiftY 0.00  | progress 1.00  frame 0  816abae548e6
+  PASS  stays shown after leaving view (once)
+
+## scroll in view: progress of the pass through the viewport
+scroll-in-view-1-entering      turn 0.00  glow 0.10  | progress 0.00  frame 0  8b6128f6f02e
+  PASS  1-entering: progress 0.000 matches the page geometry 0.000
+scroll-in-view-2-middle        turn 70.00  glow 0.41  | progress 0.39  frame 0  805672aeed8b
+  PASS  2-middle: progress 0.389 matches the page geometry 0.389
+scroll-in-view-3-passed        turn 180.00  glow 0.90  | progress 1.00  frame 0  7da172cda8a1
+  PASS  3-passed: progress 1.000 matches the page geometry 1.000
+
+## while scrolling: level follows scroll speed, then settles
+while-scrolling-1-rest         scale 1.00  glow 0.10  | level 0.00  frame 0  f0e478772cec
+while-scrolling-2-fast         scale 1.19  glow 0.97  | level 0.97  frame 0  ce0de9c98853
+while-scrolling-3-idle         scale 1.00  glow 0.10  | level 0.00  frame 0  f0e478772cec
+  PASS  at rest before scrolling
+  PASS  rises while scrolling fast
+  PASS  settles back to rest
+
+## hover: a real pointer enters and leaves
+hover-1-inside                 scale 1.20  glow 1.00  | progress 1.00 active true  frame 0  0cba6068e4f9
+hover-2-left                   scale 1.00  glow 0.10  | progress 0.00 active false  frame 0  2f3cbaa06787
+  PASS  inside: the hover values
+  PASS  outside: back to the first values
+
+## mouse move: parameters follow the pointer's place
+mouse-move-1-left              shiftX -49.00  shiftY 0.00  | x 0.01 y 0.50  frame 0  644d39db5156
+mouse-move-2-right             shiftX 49.00  shiftY 0.00  | x 0.99 y 0.50  frame 0  a726a345fd4c
+mouse-move-3-top               shiftX 0.00  shiftY -24.50  | x 0.50 y 0.01  frame 0  2aa08e5d1ff2
+mouse-move-4-left-element      shiftX 0.00  shiftY 0.00  | x 0.50 y 0.50  frame 0  cef8b76c63cb
+  PASS  left edge pulls it left
+  PASS  right edge pulls it right
+  PASS  top edge lifts it
+  PASS  leaving returns it to the centre
+
+## stages: a timeline of named stages
+stages-1-start                 opacity 0.00  scale 0.60  glow 0.00  turn -30.00  | time 0.00 playing true stage intro  frame 0  b707ec4da1ff
+stages-2-intro                 opacity 0.94  scale 0.98  glow 0.00  turn -1.87  | time 362.20 playing true stage intro  frame 0  2f96f5b6bc44
+stages-3-glow                  opacity 1.00  scale 1.00  glow 0.76  turn 0.00  | time 1078.80 playing true stage glow  frame 0  869c6b195194
+stages-4-outro                 opacity 0.22  scale 0.81  glow 1.00  turn 38.91  | time 1895.40 playing true stage outro  frame 0  93a418384aed
+stages-5-end                   opacity 0.20  scale 0.80  glow 1.00  turn 40.00  | time 1900.00 playing false stage outro  frame 0  b19246164bf8
+  PASS  stages named in order: intro, glow, outro
+  PASS  ends on the last stage and stops
+
+## breakpoints: a real resize picks the rules
+breakpoints-1-1100             scale 1.15  glow 0.90  | active desktop  frame 0  540f2dc2dd06
+breakpoints-2-700              scale 0.90  glow 0.50  | active tablet  frame 0  be61202908b0
+breakpoints-3-390              scale 0.70  glow 0.20  | active null  frame 0  ee6d0b73cced
+breakpoints-4-back-1100        scale 1.15  glow 0.90  | active desktop  frame 0  540f2dc2dd06
+  PASS  1100 wide: desktop rule
+  PASS  700 wide: tablet rule
+  PASS  390 wide: the base
+  PASS  back to 1100: same as before, same picture
+
+## scrub: a frame sequence driven by the pointer
+scrub-position-1-left            | index 0.00  frame 0  7657465a4af3
+scrub-position-2-middle          | index 6.00  frame 6  aaadd8f6f2bd
+scrub-position-3-right           | index 11.00  frame 11  0c7b8ad3050d
+  PASS  position mode picks frames 0, 6, 11 of 12
+scrub-trail-1-half               | index 6.00  frame 6  11a62c9b6b1b
+scrub-trail-2-wrapped            | index 0.00  frame 0  35942f2fa8c9
+  PASS  trail mode advances with travel: 6, 0
+
+## touch (390 wide, a real touch screen)
+touch-hover-1-tapped           scale 1.20  glow 1.00  | progress 1.00 active true  frame 0  0cba6068e4f9
+touch-hover-2-tapped-again     scale 1.00  glow 0.10  | progress 0.00 active false  frame 0  2f3cbaa06787
+  PASS  a tap shows the hover look
+  PASS  a second tap puts it away
+  PASS  the drag did reach the panel (4 touch pointermoves)
+touch-mouse-move-dragged       shiftX 0.00  shiftY 0.00  | x 0.50 y 0.50  frame 0  cef8b76c63cb
+  PASS  a finger drag does not steer mouse move
+touch-scrub-dragged              | index 0.00  frame 0  7657465a4af3
+  PASS  a finger drag does not scrub (it stays a page scroll)
+
+## reduced motion (the visitor's own setting)
+  PASS  the setting is read as reduced
+reduced-appear                 opacity 1.00  scale 1.00  glow 0.80  | progress 1.00  frame 0  816abae548e6
+reduced-scroll-in-view         turn 180.00  glow 0.90  | progress 0.00  frame 0  7da172cda8a1
+reduced-stages                 opacity 0.20  scale 0.80  glow 1.00  turn 40.00  | time 1900.00 playing false stage outro  frame 0  b19246164bf8
+  PASS  appear: end values at once
+  PASS  scroll in view: a fixed end value
+  PASS  stages: the last stage, not playing
+reduced-hover-40ms             scale 1.20  glow 1.00  | progress 1.00 active true  frame 0  0cba6068e4f9
+  PASS  hover: switched within one frame, no easing
+reduced-mouse-move             shiftX 0.00  shiftY 0.00  | x 0.50 y 0.50  frame 0  cef8b76c63cb
+  PASS  mouse move: stays at rest
+reduced-scrub                    | index 0.00  frame 0  7657465a4af3
+  PASS  scrub: holds the poster frame
+
+ALL CHECKS PASSED
