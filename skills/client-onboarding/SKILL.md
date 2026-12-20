@@ -22,9 +22,8 @@ signs off all three. You own the client facts, not strategy, price or contract
 wording. For a price or revision question state the rule (prices are parked, two
 revision rounds), then pass it on. Order: the brief first, alone, so the study,
 the plans and the proposal can start at once; the access checklist and
-onboarding
-pack (timeline included) follow the client's acceptance of the quote; the
-project plan follows the roadmap. The baseline is taken after access, so it
+onboarding pack (timeline included) follow the client's acceptance of the quote;
+the project plan follows the roadmap. The baseline is taken after access, so it
 enters the brief as its next version. A step never asks for a document made
 after it. Assessments follow the services in scope once the client's budget is
 entered: none is made for a service not bought, and a quote may name it only as

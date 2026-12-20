@@ -84,7 +84,7 @@ describe("the client's side", () => {
       await m.p.click("button:has-text('Send')");
       await m.p.waitForSelector("main [role=alert]");
       expect(await m.p.locator("main [role=alert]").innerText())
-        .toContain("wrong-role");
+        .toContain("Your account cannot do this.");
       await m.ctx.close();
       await ctx.close();
     }, 120_000);
@@ -95,7 +95,7 @@ describe("the client's side", () => {
     await m.p.click("button:has-text('Approve')");
     await m.p.waitForSelector("main [role=alert]");
     expect(await m.p.locator("main [role=alert]").innerText())
-      .toContain("wrong-role");
+      .toContain("Your account cannot do this.");
     await m.ctx.close();
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/piece/${PIECE2}`);
@@ -121,7 +121,7 @@ describe("the client's side", () => {
     await p.click("button:has-text('Save this step')");
     await p.waitForSelector("main [role=alert]");
     expect(await p.locator("main [role=alert]").innerText())
-      .toContain("card-number-refused");
+      .toContain("No card number here.");
     await ctx.close();
   }, 120_000);
 
@@ -131,7 +131,7 @@ describe("the client's side", () => {
     await p.click("button:has-text('Save this step')");
     await p.waitForSelector("main [role=alert]");
     expect(await p.locator("main [role=alert]").innerText())
-      .toContain("wrong-role");
+      .toContain("Your account cannot do this.");
     await ctx.close();
   }, 120_000);
 
