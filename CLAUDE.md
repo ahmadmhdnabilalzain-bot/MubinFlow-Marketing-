@@ -67,7 +67,7 @@ apply the tasks.
 3. **Delegate.** Every task goes to a worker: a sub-session running
    Sonnet 5.5 (a full session for a real unit of work, an in-session
    subagent for a small one), as many at once as the work needs
-   (`LEDGER.md` 4bd), up to 6 (4up). No sub-session runs Opus: every
+   (`LEDGER.md` 4bd), up to 20 (4uz). No sub-session runs Opus: every
    worker, writer and candidate is Sonnet or Haiku; only the lead runs
    Opus (4ge). Never the fast mode.
    Prove the path with one unit before fanning out the rest.
