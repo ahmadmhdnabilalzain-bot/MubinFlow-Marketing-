@@ -4,7 +4,12 @@
 import RAPIER from '@dimforge/rapier2d-compat';
 import { type BodySpec, type Pose, SCALE, hexPoints, spawn } from './bodies';
 
-await RAPIER.init();
+// No top-level await: the page bundle is an IIFE, which refuses it.
+// The solver starts loading when the module does; bake() needs it.
+let loaded = false;
+export const rapierReady: Promise<void> = RAPIER.init().then(() => {
+  loaded = true;
+});
 
 export interface BakeConfig {
   seed: number;
@@ -77,6 +82,7 @@ const pose = (b: RAPIER.RigidBody): Pose => ({
 
 /** The bake of `c`, run once and then served from the cache. */
 export function bake(c: BakeConfig): Bake {
+  if (!loaded) throw new Error('physics2d: the solver is still loading');
   const key = keyOf(c);
   const hit = cache.get(key);
   if (hit) return hit;

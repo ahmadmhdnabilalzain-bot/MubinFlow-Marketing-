@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0934e50c7a",
+   "hash":"fddc46ca48",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -25,7 +25,14 @@
    [389,3,"Write-on"],
    [395,3,"Path and shape morph"],
    [402,3,"Data race"],
-   [409,3,"Warped type"]
+   [409,3,"Warped type"],
+   [415,3,"Stylise"],
+   [429,3,"Map route and globe arcs"],
+   [436,3,"Particles"],
+   [443,3,"Filter-built transitions"],
+   [467,3,"Layered 2D character rig"],
+   [474,3,"Baked 2D physics"],
+   [480,3,"Flow diagram"]
   ]},
   {"file":
    "brand.md",
@@ -61,6 +68,15 @@
    [6,2,"data-bar-race"]
   ]},
   {"file":
+   "diagram.md",
+   "hash":"c2b5e7ae2f",
+   "tags":[
+   "default","colour","number","line","text","lang","whole","frames"
+  ],"sections":[
+   [1,1,"Studio catalogue: Flow diagram"],
+   [6,2,"flow-diagram"]
+  ]},
+  {"file":
    "finish-2.md",
    "hash":"5146a51e22",
    "tags":[
@@ -84,6 +100,16 @@
    [151,2,"halation (finish)"],
    [186,2,"optics (finish)"],
    [214,2,"light-sweep (finish)"]
+  ]},
+  {"file":
+   "geo.md",
+   "hash":"82b2d99ab5",
+   "tags":[
+   "default","number","city","dubai","route","safe","width","abu-dhabi"
+  ],"sections":[
+   [1,1,"Studio catalogue: Map route and globe arcs"],
+   [6,2,"geo-route"],
+   [54,2,"geo-globe"]
   ]},
   {"file":
    "graphics-2.md",
@@ -117,6 +143,19 @@
    [50,2,"shape-match (join)"]
   ]},
   {"file":
+   "joins-fx.md",
+   "hash":"fe2388ecdd",
+   "tags":[
+   "default","number","open","standard","join","clip-a","clip-b","ease"
+  ],"sections":[
+   [1,1,"Studio catalogue: Filter-built transitions"],
+   [6,2,"ripple (join)"],
+   [47,2,"liquid (join)"],
+   [90,2,"slices (join)"],
+   [131,2,"iris (join)"],
+   [179,2,"checker (join)"]
+  ]},
+  {"file":
    "joins.md",
    "hash":"18f3580740",
    "tags":[
@@ -132,6 +171,16 @@
    [219,2,"flash-and-leak (join)"]
   ]},
   {"file":
+   "particles.md",
+   "hash":"8f527f7f4d",
+   "tags":[
+   "default","number","confetti","frame","colour","dust","frames",
+   "particle"
+  ],"sections":[
+   [1,1,"Studio catalogue: Particles"],
+   [6,2,"particles"]
+  ]},
+  {"file":
    "path-morph.md",
    "hash":"9d5088e737",
    "tags":[
@@ -139,6 +188,15 @@
   ],"sections":[
    [1,1,"Studio catalogue: Path and shape morph"],
    [6,2,"path-morph"]
+  ]},
+  {"file":
+   "physics2d.md",
+   "hash":"7eec570961",
+   "tags":[
+   "default","number","icons","drop","frame","seed","bounce","canvas"
+  ],"sections":[
+   [1,1,"Studio catalogue: Baked 2D physics"],
+   [6,2,"physics2d"]
   ]},
   {"file":
    "picture-2.md",
@@ -165,6 +223,16 @@
    [159,2,"mask-reveal"]
   ]},
   {"file":
+   "puppet.md",
+   "hash":"c86beb4b1d",
+   "tags":[
+   "joints","layered","default","character","json","motion","number",
+   "safe"
+  ],"sections":[
+   [1,1,"Studio catalogue: Layered 2D character rig"],
+   [6,2,"puppet"]
+  ]},
+  {"file":
    "recipes-2.md",
    "hash":"4a29a26630",
    "tags":[
@@ -189,6 +257,18 @@
    [139,2,"recipe-list-reveal"],
    [180,2,"recipe-proof-figure"],
    [214,2,"recipe-key-word"]
+  ]},
+  {"file":
+   "stylise.md",
+   "hash":"4971bee897",
+   "tags":[
+   "default","colour","number","cells","look","strength","tones","finish"
+  ],"sections":[
+   [1,1,"Studio catalogue: Stylise"],
+   [6,2,"halftone (finish)"],
+   [44,2,"dither (finish)"],
+   [86,2,"posterise (finish)"],
+   [118,2,"ink-edge (finish)"]
   ]},
   {"file":
    "text-warp.md",

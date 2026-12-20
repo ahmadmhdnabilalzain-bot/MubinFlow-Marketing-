@@ -6,7 +6,7 @@ import { p } from '../../props';
 import { safeHeight, safeWidth } from '../../textkit';
 import { ellipse, toD } from '../graphics/pathkit';
 import { layer } from '../graphics/strokekit';
-import { CASES } from './cases';
+import { CASES, RIG } from './cases';
 import {
   anglesAt, missingFor, parseTracks, presetTracks, PRESETS, type Track,
 } from './pose';
@@ -79,7 +79,8 @@ export const puppet = defineComponent<Props>({
     notFor: 'Lip sync; a character the brand has not cleared; a figure '
       + 'whose layers were not cut apart cleanly.',
     languages: ['en', 'ar'],
-    example: { from: 0, to: 71, props: { motion: 'wave-nod' } },
+    example: { from: 0, to: 71,
+      props: { rig: RIG, motion: 'wave-nod' } },
   },
   props: [
     p.str('rig', 'Rig JSON: size, joints (id, parent, pivot, min, max, '
