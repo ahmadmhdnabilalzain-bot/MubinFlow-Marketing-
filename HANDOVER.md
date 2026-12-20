@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:19Z
+Updated: 2026-12-20T20:32Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -155,6 +155,20 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   FIX-GREEN's), journeys logo/seo/website-launch/ads-launch 22 pass,
   arabic 0 findings. Started W-SITE-BLOCKS. W-OWN-SITE-3 adds a flow
   `stand-in` command for own-site orders (4lm).
+- 2026-12-20T20:32Z NIGHT PLAN (owner asleep; 4vv, 4vw, 4vx):
+  1. Running: W-DOOR-SPLIT, FIX-EXAM-2, FIX-GREEN, W-ARABIC-GATE,
+     W-WIRE-SITE, W-SITE-BLOCKS; units rv-ads-dashboard, rv-ads-roi,
+     rv-combo-order, rv-model-upload, rv-sched-labels, rv-timing
+     (brief w-rv-unit.md); ROWS website, social-content,
+     social-campaigns, logo, workflow-gaps (brief w-rows-close.md).
+  2. When all are merged and checks green: lift the judging hold
+     (4vx, no cap; report spend each check), then judged units for
+     the rows held by 4sm (senior-bar seats, live judged runs).
+  3. Then a Fable session on the pool (4vn) and a Fable audit of the
+     whole code (4vw), no cap; workers apply its findings.
+  4. Held: own site (4vv), invoice design (4vt); prices (4ro) and
+     live ad accounts (4uo) wait for the owner.
+  Stamp this file every 30 min (4uw).
 - Running now (19:10), cloud: FIX-GREEN, FIX-SOCIAL-LAUNCH (SOC-L2..L5,
   L3 blocks every paid post), FIX-ADS-DECISIONS (review items a-h),
   FIX-EXAM-2 (trap matcher, service ids, six real sits), W-OWN-SITE-3
