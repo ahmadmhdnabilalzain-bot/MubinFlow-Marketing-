@@ -70,9 +70,12 @@ async function htmlChecks(id: Identity, name: string, html: string,
 /** The profile page of one edition, and the two page bilingual file
  *  when both editions are built. */
 export async function htmlProfiles(id: Identity, vs: View[],
-  held: string[], date: string, photo?: Buffer): Promise<Made[]> {
+  held: string[], date: string, photo?: Buffer,
+  detail?: Buffer): Promise<Made[]> {
   const t = tokensOf(id), fonts = fontsFor(t.body, t.heading);
-  const look = photo ? { hero: dataUri("image/jpeg", photo) } : {};
+  const look = {
+    ...(photo ? { hero: dataUri("image/jpeg", photo) } : {}),
+    ...(detail ? { detail: dataUri("image/jpeg", detail) } : {}) };
   const out: Made[] = [];
   for (const v of vs) {
     const stats: Justified = { lines: 0, bars: 0, short: 0 };

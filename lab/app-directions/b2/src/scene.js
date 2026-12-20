@@ -175,7 +175,7 @@ function init(canvas) {
     rings[i].material.uniforms.uProg.value = Math.max(0, v);
   }));
   sp.on = state.on.map((_, i) => MF.spring(1, (v) => {
-    rings[i].material.uniforms.uOn.value = Math.max(0, Math.min(1, v));
+    onVal[i] = v; applyOn(i);
   }));
   addEventListener('resize', () => { dirty = true; layout(); });
   new IntersectionObserver((e) => { hidden = !e[0].isIntersecting; },
@@ -191,8 +191,16 @@ function init(canvas) {
 }
 
 // Set what the rings show. Values 0..1 except rounds (0..3).
+let calmK = 1;
+const onVal = [];
+function applyOn(i) {
+  const v = onVal[i] == null ? 1 : onVal[i];
+  rings[i].material.uniforms.uOn.value =
+    Math.max(0, Math.min(1, v)) * calmK;
+}
 function set(s) {
   dirty = true;
+  if (s.calm != null) { calmK = s.calm; rings.forEach((_, i) => applyOn(i)); }
   const p = [s.stage / 5, s.concept / 5, s.rounds / 3, s.clock];
   p.forEach((v, i) => {
     if (v == null || isNaN(v)) return;

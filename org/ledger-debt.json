@@ -1364,5 +1364,49 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tu",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "segment map; orphan and entry tests",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tv",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "outside-map check; lead audit filed",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tw",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "service map; one-home and link tests",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tx",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "generated copies; drift test",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

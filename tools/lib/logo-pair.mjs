@@ -5,6 +5,7 @@
 // creative director's. The logo wins only when code, not the judge,
 // finds no point and no summary short of the rival's. Nothing here
 // calls a model: the judge is given in.
+import { clicheRubric } from './logo-ban-cliche.mjs';
 
 /** The points a still logo with a name can be judged on. */
 export const LOGO_POINTS = ['type', 'colour', 'layout', 'imagery'];
@@ -57,7 +58,8 @@ export function logoPairTask(files, kind = 'logo') {
     + 'beyond what is common). Judge only what you see, and use the whole '
     + 'scale: a good one is 7, an award-winning one 9. Reply with one JSON '
     + `object only: {"A": {${form}, "reason": "one or two sentences"}, `
-    + '"B": {...}, "verdict": "one sentence on which is better and why"}.']
+    + '"B": {...}, "verdict": "one sentence on which is better and why"}.',
+  ...(kind === 'logo' ? [clicheRubric()] : [])]
     .join('\n');
 }
 
