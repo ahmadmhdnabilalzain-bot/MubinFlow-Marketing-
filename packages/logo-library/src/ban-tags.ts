@@ -1,0 +1,36 @@
+// The cliché tags of the logo bans (LEDGER 4ta, owner items 1 to 25
+// and 44, vocabulary in org/logo-bans.json). A mark that shows one of
+// these motifs carries the tag; the gate (tools/lib/logo-ban-cliche.mjs)
+// refuses it unless the route's sector is the named exception. The
+// marks are starting geometry only: a delivered mark gets a bespoke cut
+// whatever its tags (ruling 4).
+export const BAN_TAGS: Record<string, string[]> = {
+  "north-star": ["sparkle"],
+  "compass-star": ["sparkle"],
+  "flash-cross": ["sparkle"],
+  "sparkle-ring": ["sparkle"],
+  "ringed-planet": ["orbit"],
+  "orbit-swept": ["orbit", "swoosh"],
+  "tilt-ring": ["orbit"],
+  "wing-pair": ["swoosh"],
+  "stripe-globe": ["globe"],
+  "infinity-fade": ["infinity"],
+  "seal-loop": ["infinity"],
+  "hex-cube": ["hex-cube"],
+  "leaf-turn": ["leaf"],
+  "sprout-ribs": ["leaf"],
+  "pixel-tree": ["leaf", "pixel-grid"],
+  "drop-arcs": ["drop"],
+  "chalice": ["crown"],
+  "quill": ["nib"],
+  "arrow-pair": ["arrow-up"],
+  "iris-six": ["lens"],
+  "starburst": ["splash"],
+  "fold-pair": ["ribbon-letter"],
+  "ribbon-tile": ["ribbon-letter"],
+  "ring-core": ["target"],
+  "pixel-plus": ["pixel-grid"],
+  "asterisk-hand": ["hand-drawn"],
+  "orange-loop": ["hand-drawn"],
+  "ink-dragon": ["hand-drawn"],
+};

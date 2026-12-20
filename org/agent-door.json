@@ -47,6 +47,27 @@
       "inline": "whole"
     },
     {
+      "id": "logo-bans",
+      "files": [
+        "docs/standards/logo-bans.md"
+      ],
+      "roles": [
+        "logo-designer",
+        "creative-director",
+        "graphic-designer",
+        "marketing-strategist",
+        "copywriter",
+        "quality-reviewer",
+        "colourist",
+        "business-kit-designer",
+        "arabic-editor",
+        "gulf-reader",
+        "generation-specialist",
+        "compositor"
+      ],
+      "inline": "whole"
+    },
+    {
       "id": "ambition-copy",
       "files": [
         "tools/lib/ambition-gate.mjs"

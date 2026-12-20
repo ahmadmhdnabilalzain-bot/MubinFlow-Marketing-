@@ -16,7 +16,8 @@ const roster = fs.readdirSync(path.join(REPO, "agents"));
 function plant(fn) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "door-"));
   for (const f of ["org/agent-door.json", "org/mistakes-of-agents.json",
-    "docs/standards/ui-bans.md", "tools/lib/ambition-gate.mjs"]) {
+    "docs/standards/ui-bans.md", "docs/standards/logo-bans.md",
+    "tools/lib/ambition-gate.mjs"]) {
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
     fs.copyFileSync(path.join(REPO, f), path.join(d, f));
   }

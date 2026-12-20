@@ -1,5 +1,6 @@
 // Every logo of the library, in one list, and the lookups over it.
 import { marketingLogoSvgOf } from "./build";
+import { BAN_TAGS } from "./ban-tags";
 import { MARKETING_LOGO_META } from "./meta";
 import { BRUSH } from "./marks-brush";
 import { NATURE } from "./marks-nature";
@@ -18,7 +19,8 @@ const MARKS = [...RADIAL, ...STROKE, ...TILE_A, ...TILE_B, ...SOLID,
 export const MARKETING_LOGOS: MarketingLogo[] = MARKS.map((m) => {
   const meta = MARKETING_LOGO_META[m.id];
   if (!meta) throw new Error(`logo ${m.id} has no row in meta.ts`);
-  return { ...m, ...meta };
+  return { ...m, ...meta,
+    tags: [...meta.tags, ...(BAN_TAGS[m.id] ?? [])] };
 });
 
 export const marketingLogo = (id: string): MarketingLogo => {
