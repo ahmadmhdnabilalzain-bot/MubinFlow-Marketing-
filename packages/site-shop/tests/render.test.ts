@@ -1,0 +1,57 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  addToCart, emptyCart, money, renderCart, renderCheckout, renderProduct,
+} from "../src";
+import { fresh } from "./kit";
+
+describe("pages", () => {
+  const f = fresh();
+  const p = f.catalog.products.get("dates-ajwa")!;
+  it("runs Arabic right to left and English left to right", () => {
+    expect(renderProduct(p, "ar")).toContain('lang="ar" dir="rtl"');
+    expect(renderProduct(p, "en")).toContain('lang="en" dir="ltr"');
+    expect(renderProduct(p, "ar")).toContain(p.name.ar);
+  });
+  it("shows the client's own amount", () => {
+    expect(money(4500, "en")).toBe("AED 45.00");
+    expect(money(4505, "ar")).toBe("45.05 د.إ");
+    expect(renderProduct(p, "en")).toContain("AED 45.00");
+  });
+  it("totals a cart without adding anything", () => {
+    const c = addToCart(emptyCart(), f.catalog, "dates-ajwa", 2);
+    if (!c.ok) throw new Error(c.reason);
+    expect(renderCart(c.value, f.catalog, "en")).toContain("AED 90.00");
+  });
+  it("has no card field and shows the client's refund rule", () => {
+    for (const lang of ["en", "ar"] as const) {
+      const html = renderCheckout(f.policy, 9000, lang);
+      expect(html).not.toMatch(/card|cvv|cvc|expiry/i);
+      expect(html).toContain(f.policy.refund.text[lang]);
+      expect(html).not.toContain("fujairah");
+    }
+  });
+  it("escapes what a client typed", () => {
+    const evil = { ...p, name: { en: "<b>x</b>", ar: "س" } };
+    expect(renderProduct(evil, "en")).not.toContain("<b>x</b>");
+  });
+});
+
+describe("the source holds no price or card store", () => {
+  const dir = join(__dirname, "..", "src");
+  const code = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, "")
+    .split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+  const src = readdirSync(dir)
+    .map((n) => code(readFileSync(join(dir, n), "utf8")));
+  it("makes no price of its own", () => {
+    const all = src.join("\n");
+    expect(all).not.toMatch(/(?:price|fils)\w*\s*[:=]\s*\d/i);
+    expect(all).not.toMatch(/discount|coupon|markup|default_?price/i);
+  });
+  it("names no currency but AED and no other country", () => {
+    const all = src.join("\n");
+    expect(all).not.toMatch(/\b(USD|EUR|GBP|SAR|INR|PKR)\b/);
+    expect(all).not.toMatch(/stripe|paypal|checkout\.com/i);
+  });
+});

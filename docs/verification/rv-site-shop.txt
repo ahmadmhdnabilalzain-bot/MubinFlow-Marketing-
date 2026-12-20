@@ -1,0 +1,56 @@
+LEDGER 4kg live run, rv-site-shop (2026-12-20): recorded payment door.
+Run: node --import tsx packages/site-shop/scripts/live-run.ts
+Real code path (catalogue, cart, checkout, door, orders, refund); the
+door is the recorded stand-in (4sm); no real merchant account (4uo).
+Rows closed: website lovable.cap25, wix.cap36.
+
+=== 1. the client's sheet ===
+kept: ["dates-ajwa"]
+refused: [{"id":"no-price","code":"price-missing","reason":"no-price: the client has not stated a price"}]
+=== 2. cart and checkout page (Arabic) ===
+cart: {"lines":[{"productId":"dates-ajwa","qty":2}]}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>ادفع في الصفحة الآمنة</title></head>
+<body>
+<h1>ادفع في الصفحة الآمنة</h1><p>المجموع: 90.00 د.إ</p><form method="post" action="/checkout"><label>الاسم الكامل <input name="name" autocomplete="name"></label><label>رقم الجوال الإماراتي <input name="phone" autocomplete="phone"></label><label>الإمارة <select name="emirate"><option value="dubai">دبي — التوصيل 15.00 د.إ</option></select></label><label>عنوان التوصيل <input name="address" autocomplete="address"></label><button>ادفع في الصفحة الآمنة</button></form><section><h2>سياسة الاسترداد</h2><p>الاسترداد خلال ٧ أيام من التسليم.</p></section>
+</body>
+</html>
+
+=== 3. a card typed into the form is refused ===
+result: card-data: the field address must stay empty
+=== 4. order, payment door, paid, delivered ===
+placed: {"state":"awaiting-payment","totalFils":10500}
+hosted page: https://pay.recorded.invalid/rec_1
+states: ["awaiting-payment","paid","fulfilled"]
+=== 5. what the door was told ===
+begin: {"call":"begin","req":{"orderId":"order-1","amountFils":10500,"currency":"AED","payee":"client-merchant-001","descriptor":"Sample Dates Trading","returnUrl":"https://shop.example/thanks"}}
+status: {"call":"status","ref":"rec_1"}
+payee is the client's account: true
+=== 6. refund by the client's rule ===
+day 9: client-window: past the client's refund window
+=== 7. the stored order ===
+{
+ "id": "order-1",
+ "lines": [
+  {
+   "productId": "dates-ajwa",
+   "qty": 2,
+   "unitFils": 4500
+  }
+ ],
+ "deliveryFils": 1500,
+ "totalFils": 10500,
+ "buyer": {
+  "name": "Sample Buyer",
+  "phone": "+971501234567",
+  "emirate": "dubai",
+  "address": "Villa 12, Al Wasl"
+ },
+ "merchantRef": "client-merchant-001",
+ "state": "fulfilled",
+ "placedAt": "2026-12-20T09:00:00Z",
+ "payRef": "rec_1",
+ "paidAt": "2026-12-20T09:00:00Z",
+ "deliveredAt": "2026-12-20T09:00:00Z"
+}
