@@ -58,7 +58,7 @@ export async function freshConcepts(input, d = {}) {
   });
   const { withUsage } = await import('./usage.mjs');
   const r = await withUsage({ job: input.job, step: 'bar-fresh',
-    service: input.service ?? 'website',
+    service: input.service,
     role: 'generation-specialist' }, () => ask({ model,
     system: FRESH_SYSTEM, task }));
   return { text: r.text, costUsd: r.costUsd ?? 0, model: r.model ?? model,

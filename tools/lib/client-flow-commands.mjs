@@ -26,7 +26,7 @@ export function liveAsk(job, service) {
     const { withUsage } = await import('./usage.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     return withUsage({ job, step: 'client-talk', role: seat,
-      service: service ?? 'website' }, () =>
+      service }, () =>
       claudeAsk({ model: 'claude-sonnet-5-5', system, task }));
   };
 }

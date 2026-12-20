@@ -189,3 +189,68 @@ export function unknownServices(root, check) {
   }
   return bad;
 }
+
+// ---- a call names its service; none is defaulted (W-DOOR, LEDGER 4tz) ----
+
+/** Scripts whose whole path is one service by rule, and may set it as
+ * their environment's default: file -> [service, why]. Any other file
+ * that defaults a service is a fault. */
+export const SERVICE_BY_PATH = {
+  "tools/template-art.mjs": ["website", "website design library, only website work"],
+  "tools/cd-judge.mjs": ["website", "judges website design pieces"],
+  "tools/mockup-beat.mjs": ["website", "website design library, only website work"],
+  "tools/effects-imagery.mjs": ["website", "website design library, only website work"],
+  "tools/pack-beat.mjs": ["website", "website design library, only website work"],
+  "tools/effects-beat.mjs": ["website", "website design library, only website work"],
+  "tools/floor-gate.mjs": ["website", "the website floor"],
+  "tools/media-review.mjs": ["website", "reviews website media"],
+  "tools/props-judge.mjs": ["website", "website design library, only website work"],
+  "tools/scenes-judge.mjs": ["website", "website design library, only website work"],
+  "tools/interface-beat.mjs": ["website", "website design library, only website work"],
+  "tools/templates-beat.mjs": ["website", "website design library, only website work"],
+  "tools/cursors-beat.mjs": ["website", "website design library, only website work"],
+  "tools/concept-bench.mjs": ["website", "website concepts"],
+  "tools/app-art.mjs": ["website", "website design library, only website work"],
+  "tools/shaders-beat.mjs": ["website", "website design library, only website work"],
+  "tools/floor-all.mjs": ["website", "the website floor"],
+  "tools/effects-imagery-judge.mjs": ["website", "website design library, only website work"],
+  "tools/scheduler-scenario.mjs": ["social-campaigns", "a social-campaigns script only"],
+  "tools/floor-social.mjs": ["social-content", "a social-content script only"],
+  "tools/logo-beat.mjs": ["logo-and-identity", "a logo-and-identity script only"],
+  "tools/logo-live-run.mjs": ["logo-and-identity", "a logo-and-identity script only"],
+  "tools/card-art.mjs": ["logo-and-identity", "a logo-and-identity script only"],
+  "tools/profile-pictures.mjs": ["social-content", "a social-content script only"],
+};
+/** Files whose default picks a stored record to open, and sends no
+ * model call: file -> why. */
+export const ROUTING_DEFAULT = {
+  "apps/web/src/server/chat-run.ts": [/\ba\.service\b|\bservice \?\?/,
+    "which stored chat key a page opens"],
+  "tools/lib/make-host.mjs": [/signed\?\.service/,
+    "which intake word set a signed brief uses"],
+};
+const DEFAULTED = /MF_USAGE_SERVICE\s*\?\?=\s*["'](\S+?)["']|\bservices?\s*\?\?\s*["'](\S+?)["']/g;
+
+/** The problems of a file that defaults a service instead of taking
+ * it from the order or the caller. */
+export function serviceDefaultProblems(name, text) {
+  const out = [];
+  for (const m of code(text).matchAll(DEFAULTED)) {
+    const svc = m[1] ?? m[2];
+    const line = code(text).split("\n").find((l) => l.includes(m[0]));
+    if (ROUTING_DEFAULT[name]?.[0].test(line ?? "")) continue;
+    const ok = SERVICE_BY_PATH[name];
+    if (!ok) out.push(`${name}: defaults the service to "${svc}"; a call `
+      + "names its own service (4tz)");
+    else if (ok[0] !== svc) out.push(`${name}: defaults "${svc}", listed `
+      + `as "${ok[0]}"`);
+  }
+  return out;
+}
+
+/** Every service default in the product's source. */
+export function scanServiceDefaults(root) {
+  return ["tools", "packages", "engines", "apps"].flatMap((d) =>
+    walk(path.join(root, d))).flatMap((f) => serviceDefaultProblems(
+    path.relative(root, f), fs.readFileSync(f, "utf8")));
+}

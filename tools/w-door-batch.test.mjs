@@ -157,3 +157,49 @@ test("planted: a service the map does not know is named", () => {
     'run({ service: "seo", task })'), ["seo"]);
   assert.throws(() => servicesOf("seo"), /not a service/);
 });
+
+// ---- item 4: no service is defaulted ----
+import { SERVICE_BY_PATH, scanServiceDefaults, serviceDefaultProblems }
+  from "./lib/door-scan.mjs";
+
+test("no model call defaults its service; path-only ones are listed", () => {
+  const root = path.join(path.dirname(new URL(import.meta.url).pathname),
+    "..");
+  assert.deepEqual(scanServiceDefaults(root), []);
+  for (const [f, [, why]] of Object.entries(SERVICE_BY_PATH)) {
+    assert.ok(why.length > 5, `${f} needs a reason`);
+    assert.ok(fs.existsSync(path.join(root, f)), `${f} is not a file`);
+  }
+});
+
+test("planted: a defaulted service is named", () => {
+  assert.equal(serviceDefaultProblems("tools/claude-seat.mjs",
+    "process.env.MF_USAGE_SERVICE ??= 'website';").length, 1);
+  assert.equal(serviceDefaultProblems("tools/lib/x.mjs",
+    "{ service: spec.service ?? 'website' }").length, 1);
+  assert.equal(serviceDefaultProblems("tools/cursors-beat.mjs",
+    "process.env.MF_USAGE_SERVICE ??= 'website';").length, 0);
+  assert.equal(serviceDefaultProblems("tools/cursors-beat.mjs",
+    "process.env.MF_USAGE_SERVICE ??= 'logo';").length, 1);
+});
+
+test("a seat call with no service is refused, never defaulted",
+  async () => {
+    const j = job(null);
+    const real = globalThis.fetch;
+    let sent = 0;
+    globalThis.fetch = async () => { sent += 1; return new Response("{}"); };
+    try {
+      await assert.rejects(j.run(() => gatedFetch(
+        "https://api.anthropic.com/v1/messages", { method: "POST",
+          body: JSON.stringify(params()) })), /names no service/);
+    } finally { globalThis.fetch = real; }
+    assert.equal(sent, 0);
+  });
+
+test("planted: make-host's step call may not default its service", () => {
+  assert.equal(serviceDefaultProblems("tools/lib/make-host.mjs",
+    "service: spec.service ?? 'website',").length, 1);
+  assert.equal(serviceDefaultProblems("tools/lib/make-host.mjs",
+    "marketingIntakeSet(signed?.service ?? 'website')").length, 0);
+});

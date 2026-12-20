@@ -45,7 +45,6 @@ export async function adjustSay(k: HostKit, seat: Seat, client: string,
   const chat = marketingAdjustChat({ ports: k.ports,
     agent: await agentOf() });
   // the call names its job, step and role: the door (4sk) needs them
-  return withUsage({ job, step: "adjust-chat", role: "account-manager",
-    service: "website" },
+  return withUsage({ job, step: "adjust-chat", role: "account-manager" },
     () => chat.reply(client, job, text(f, "words"), byClient(seat)));
 }
