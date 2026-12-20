@@ -9,11 +9,12 @@ import { plainProblems, queuedMessages } from "../src/client-messages";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import type { JobPorts } from "../src/types";
 import {
-  recordClientStep, searchJobs, startSearchOrder, type SearchJobPorts,
+  recordClientAct, recordClientStep, searchJobs, startSearchOrder,
+  type SearchJobPorts,
 } from "../src/search-jobs";
 import type { SearchOrder } from "../src/search-order";
 import {
-  folderStore, gateApprover, searchRules,
+  folderStore, folderZip, gateApprover, searchRules,
 } from "../src/search-adapters";
 import type { ChangeSet, FindingIn } from "../src/search-set";
 import { changeSetOf } from "../src/search-set";
@@ -40,7 +41,7 @@ function rig(over: Partial<SearchJobPorts> = {}) {
       n: unknown) => { notified.push(n); return { ok: true }; } },
     store: { get: async () => ({ ok: false }) } } } } as never;
   const row = JOBS.find((j) => j.id === "search-order")!;
-  return { records, e, row, notified,
+  return { records, e, row, notified, ports,
     tick: (at = "2026-12-20T08:00:00Z") =>
       searchJobs(e, row, "c1", at) };
 }
@@ -51,6 +52,11 @@ const pay = async (r: ReturnType<typeof rig>) => {
       .toBe(true);
   }
 };
+
+/** The client reads the preview and approves it (the app's door). */
+const approve = async (r: ReturnType<typeof rig>,
+  at = "2026-12-20T09:00:00Z") =>
+  recordClientAct(r.e, r.ports, "c1", "S1", at, { kind: "approve" });
 
 describe("the search order job", () => {
   it("is in the job table, run for each order", () => {
@@ -76,12 +82,49 @@ describe("the search order job", () => {
       false);
     await r.tick(); await pay(r);
     await r.tick();
+    // the change set waits for the client now (4sy)
+    const waiting = (await r.records.get<SearchOrder>("search-order",
+      "c1/S1"))!;
+    expect(waiting.done).toContain("preview");
+    expect(waiting.done).not.toContain("handover");
+    expect((await queuedMessages(r.records, "c1")).map((x) => x.kind))
+      .toContain("preview");
+    expect((await approve(r)).ok).toBe(true);
+    await r.tick();
     const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
     expect(o.done).toContain("handover");
     expect(o.set?.approval?.seat).toBe(rules.seat);
     const kinds = (await queuedMessages(r.records, "c1")).map((x) => x.key);
     expect(kinds).toContain("search/S1/msg.done");
     expect(await r.tick()).toEqual([]);
+  });
+  it("a revision goes through the job; the second is declined and said",
+    async () => {
+      const r = rig();
+      await startSearchOrder(r.records, "c1", "S1", "u", false);
+      await r.tick(); await pay(r); await r.tick();
+      const c = (t: string) => recordClientAct(r.e, r.ports, "c1", "S1",
+        "2026-12-20T10:00:00Z", { kind: "comment", text: t });
+      expect((await c("change the title wording")).ok).toBe(true);
+      await r.tick("2026-12-20T11:00:00Z");
+      expect((await c("one more change")).ok).toBe(false);
+      const keys = (await queuedMessages(r.records, "c1"))
+        .map((x) => x.key);
+      expect(keys.some((k) => /revising/.test(k))).toBe(true);
+      expect(keys.some((k) => /revision-used/.test(k))).toBe(true);
+    });
+  it("silence approves after 48 hours through the clock", async () => {
+    const r = rig();
+    await startSearchOrder(r.records, "c1", "S1", "u", false);
+    await r.tick(); await pay(r); await r.tick("2026-12-20T08:00:00Z");
+    await r.tick("2026-12-21T09:00:00Z");
+    const reminded = (await queuedMessages(r.records, "c1"))
+      .map((x) => x.kind);
+    expect(reminded).toContain("reminder");
+    await r.tick("2026-12-22T09:00:00Z");
+    const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
+    expect(o.approvedBy).toBe("silence");
+    expect(o.done).toContain("handover");
   });
   it("a started order is not started twice", async () => {
     const r = rig();
@@ -115,6 +158,7 @@ describe("the search order job", () => {
         } });
       await startSearchOrder(r.records, "c1", "S1", "u", false);
       await r.tick(); await pay(r); await r.tick();
+      await approve(r); await r.tick();
       const o = (await r.records.get<SearchOrder>("search-order",
         "c1/S1"))!;
       expect(notes).toEqual([["add geo"]]);
@@ -130,15 +174,17 @@ describe("the real adapters", () => {
     try {
       const r = rig({ audit: siteAuditPort({ allowLocal: true, gapMs: 0,
         maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") }),
-      store: folderStore(dir) });
+      store: folderStore(dir), storeZip: folderZip(dir) });
       await startSearchOrder(r.records, "c1", "S1", site.url, false);
       await r.tick(); await pay(r); await r.tick();
+      await approve(r); await r.tick();
       const o = (await r.records.get<SearchOrder>("search-order",
         "c1/S1"))!;
       expect(o.stuck).toBeUndefined();
       expect(o.set!.items.length).toBeGreaterThan(3);
       const files = readdirSync(path.join(dir, "c1", "S1")).sort();
       expect(files).toContain("change-set.ar.md");
+      expect(files).toContain("search-pack.zip");
       expect(site.hits.every((h) => ["GET", "HEAD"].includes(h.method)))
         .toBe(true);
     } finally { await site.close(); }

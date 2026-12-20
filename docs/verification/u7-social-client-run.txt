@@ -1,0 +1,50 @@
+U7 social content order, client side: live run through the knowledge
+door (LEDGER 4kg, 4sk, 4su), 2026-12-20, after the seat-count fix.
+Command: NODE_USE_ENV_PROXY=1 MARKETING_CHAT_MODEL=sonnet \
+  npx tsx apps/web/scripts/shoot-social.ts docs/screens/u7-social
+Why the seats were called 20 times in the earlier run (8b9a103d): the
+matrix's rework step did nothing, so a returned post was read again as
+the same text by the creative director twice and by the managing
+director twice, and every such round was repeated after the job's own
+repair; the writer was also never told what the seat checks (delivery
+promises, filler, an Arabic that follows the English). Fix: the matrix's
+rework step now sends the post back to the writer before it is read
+again, one seat reads it twice at most, and the writer's rules carry the
+seat's list. This run: 7 model calls (was 20), first set 120 s after
+payment (was 298 s).
+Model calls by step, from the usage trace:
+  social-write (copywriter): 1 calls, USD 0.106
+  social-picture (media-generation): 4 calls, USD 0.158
+  social-seat (creative-director): 4 calls, USD 0.172
+  social-repair (copywriter): 1 calls, USD 0.096
+  social-revise (copywriter): 1 calls, USD 0.018
+  total USD 0.551 (cap 3; this run's cap for the task: 1)
+Every call went through doorSession; tools/lib/order-consistency.mjs
+(traceFaults) reads the trace at the end. Pictures: Nano Banana 3 on
+fal, metered. Real: the web application and a browser as the client, in
+another process on the same folders; the job with the real agents.
+Fake: the job's clock after the first set; the Stripe event is signed
+locally (no call to Stripe).
+==================================================================
+[+0h] tick: brief not confirmed, nothing made
+[+0h] brief confirmed; tick: payment asked, nothing made
+signed Stripe test event: verified
+[+0h] paid; tick makes the first set with the real agents
+first set ready 120 s after the payment was seen (real model and pictures)
+messages queued: kestrel-bakery/social/o1/intake, kestrel-bakery/social/o1/making, kestrel-bakery/social/o1/p1/preview/first, kestrel-bakery/social/o1/p2/preview/first, kestrel-bakery/social/o1/p3/preview/first, kestrel-bakery/social/o1/payment
+thread: 3 post previews, unread "6 new"
+client approved p1 in the browser
+client asked one change to p2 in the browser
+[+0h] tick: p1 approved, p2 changed by the real writer
+p2 now: منشورك ليوم ⁨24‏/12‏/2026⁩بانتظاركالنص بالإنجليزيةWant bread from Kestrel Bakery? Send us your order on WhatsApp before 3 pm. We'd love to hear from you.النص بالعربيةيسعدنا أن نستقبل طلبكم من مخبز كيستريل على واتساب. راسلونا قبل الساعة الثالثة عصرًا، وسنكون بانتظار رسالتكم.اعتمد هذا المنشوراطلب تغيي
+client approved the changed p2
+[+0h] tick
+[+25h] tick +25h: p3 reminder
+[+51h] tick +51h: p3 approved by silence, package delivered
+owner downloaded o1-content.zip (5778450 bytes)
+not signed in: download -> 401
+FINAL p1:approved/client p2:approved/client p3:approved/silence done=true
+model cost: 0.393 USD in 7 calls
+door trace: 7 model calls; each carried rules version 67cba0fc46e1 and brief 5c7838bda34a
+order-consistency faults: 0
+

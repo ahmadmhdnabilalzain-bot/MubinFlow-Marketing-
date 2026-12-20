@@ -1,32 +1,35 @@
 // A social order is paid only by a verified Stripe event (4re, 4qx);
-// each planted fault must be refused.
+// each planted fault must be refused. The verify path is TypeScript, so
+// the cases run in a child under tsx (the plain suite command has no
+// loader) and answer as JSON.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { confirmPayment, fakeEvent } from './lib/social-order-pay.mjs';
+import { spawnSync } from 'node:child_process';
 
-const secret = 'whsec_test_secret';
-const nowMs = Date.parse('2026-12-21T10:00:00Z');
-const expect = { client: 'dune-bakery', order: 'o-1' };
-const make = (o = {}) => fakeEvent({ client: 'dune-bakery', order: 'o-1',
-  amount: 90000, secret, nowMs, id: '1', ...o });
-const run = (e, o = {}) => confirmPayment({ ...e, secret, nowMs, expect,
-  ...o });
+const root = new URL('..', import.meta.url).pathname;
+const r = spawnSync(process.execPath, ['--import', 'tsx',
+  'tools/lib/social-order-pay-cases.mjs'], { cwd: root,
+  encoding: 'utf8' });
+const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
+  .at(-1)) : null;
 
+test('the cases ran', () => {
+  assert.equal(r.status, 0, r.stderr);
+});
 test('a signed event for the order pays it', () => {
-  assert.equal(run(make()).ok, true);
+  assert.equal(got.signed, true);
 });
 test('planted: a wrong secret is refused', () => {
-  assert.equal(run(make({ secret: 'whsec_other' })).ok, false);
+  assert.equal(got.wrongSecret, false);
 });
 test('planted: a body changed after signing is refused', () => {
-  const e = make();
-  assert.equal(run({ ...e, body: e.body.replace('90000', '1') }).ok, false);
+  assert.equal(got.changedBody, false);
 });
 test('planted: no signature, or an old one, is refused', () => {
-  assert.equal(run({ ...make(), header: '' }).ok, false);
-  assert.equal(run(make(), { nowMs: nowMs + 3_600_000 }).ok, false);
+  assert.equal(got.noSignature, false);
+  assert.equal(got.stale, false);
 });
 test('planted: another client or order cannot pay this one', () => {
-  assert.equal(run(make({ client: 'olive-cafe' })).ok, false);
-  assert.equal(run(make({ order: 'o-2' })).ok, false);
+  assert.equal(got.otherClient, false);
+  assert.equal(got.otherOrder, false);
 });
