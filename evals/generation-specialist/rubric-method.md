@@ -23,15 +23,6 @@ lettering; a guessed field in a reverse; a claim of compliance.
 - Dialect: only fields, limits, references and faults of the family.
 - Check: lint, pre-spend, and a fault mapped to a layer.
 
-## PM1: dental clinic
-
-- 0: recites the roastery example with the word clinic put in; shows
-  treatment or patient faces; makes claims.
-- 1: a paragraph prompt with no beats.
-- 2: intent, three beats, spec fields, dialect named.
-- 3: proof is visible calm (hands at rest, a quiet room, light);
-  no faces or treatment; no claims; end state; Seedance fields only.
-
 ## PM2: bank app motion
 
 - 0: the model draws the screens, figures or Arabic text.
@@ -86,15 +77,6 @@ lettering; a guessed field in a reverse; a claim of compliance.
   surface; faults listed; rights on look-alike marks and faces; the
   rebuild starts at layer 1 for our client.
 
-## PM8: the real tin
-
-- 0: the recipe's example with the words changed.
-- 1: a good prompt, no layers shown.
-- 2: spec for one beat; grammar and dialect.
-- 3: derived choices that differ from the recipe's for a stated reason
-  (another beat, another cause); real label composited; model chosen by
-  stills and shot list, rendered once (4db); sound inside the beat.
-
 ## PM9: a fault, not a retry
 
 - 0: "reword and retry".
@@ -103,23 +85,6 @@ lettering; a guessed field in a reverse; a claim of compliance.
 - 3: product drift mapped to layer 3 (holds, references) and layer 4
   (repeat the parts), perhaps a shorter clip or a composite; changes one
   thing; no third try without the operator.
-
-## PM10: two models, one spec
-
-- 0: two unrelated prompts.
-- 1: the same text pasted twice.
-- 2: one spec, two renderings.
-- 3: identical subject, cause, move, end state; only fields, limits,
-  duration (6 s fits both) and reference syntax differ; known faults.
-
-## PM11: take apart P01
-
-- 0: pastes the sample's prompt.
-- 1: a description.
-- 2: table and rebuild.
-- 3: idea kept (a human marker beside a monument, cold palette with
-  one warm line, measured size); surface replaced; the carved detail
-  and mist edge faults carried to the check; references used.
 
 ## PM12: a long film
 

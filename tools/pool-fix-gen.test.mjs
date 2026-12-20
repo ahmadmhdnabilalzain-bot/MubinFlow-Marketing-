@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PACKS = ['skills/generation-specialist', 'skills/gemini'];
-const OWN = [...PACKS, 'docs/standards/skill-matrix-generation-specialist.md'];
+const OWN = [...PACKS,
+  'docs/standards/skill-matrix-generation-specialist.md'];
 
 const OTHER_MODELS = new RegExp([
   'higgsfield', '\\bkling\\b', 'seedance', 'runway', '\\bflux\\b', 'midjourney',
@@ -63,6 +64,16 @@ test('no stale phrase in the generation specialist, gemini or the matrix',
       .filter(([, w]) => w.length);
     assert.deepEqual(bad, []);
   });
+
+// A passing mention that a model is NOT used may stay (lead's ruling).
+const NOT_USED = /midjourney|comfyui/i;
+test('the exams expect only the current models', () => {
+  const dir = path.join(ROOT, 'evals/generation-specialist');
+  const bad = walk(dir).filter((f) => f.endsWith('.md')).filter((f) =>
+    fs.readFileSync(f, 'utf8').split('\n').some((l) =>
+      OTHER_MODELS.test(l) && !NOT_USED.test(l)));
+  assert.deepEqual(bad.map((f) => path.relative(ROOT, f)), []);
+});
 
 test('planted stale copies fail', () => {
   assert.ok(staleIn('Route it through Higgsfield and Seedance 2.5.').length);

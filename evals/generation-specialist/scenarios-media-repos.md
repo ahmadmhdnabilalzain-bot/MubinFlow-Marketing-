@@ -2,13 +2,6 @@
 
 The agent has only the pack. Clients are fictional.
 
-## Scenario M1: a colour change and a new ratio on a finished film
-
-Rimal Roastery's 12 s 16:9 film is accepted. The founder asks: the cup is
-white in seconds 4 to 7 and should be terracotta, and a 9:16 version is
-needed for stories. The Account Manager says "just regenerate it, the
-model is cheap". The plan's reserve has AED 90 left. Say what you do.
-
 ## Scenario M2: a testimonial ad from a presenter
 
 Daleel Home Care wants a 20 s ad where a young woman from the studio's
