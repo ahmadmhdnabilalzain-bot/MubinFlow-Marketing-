@@ -1,0 +1,15 @@
+[
+  {
+    "id": "4ry",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/worker-service/tests/silence.test.ts",
+      "packages/engine/tests/marketing/silence.test.ts",
+      "packages/engine/tests/marketing/revisions.test.ts",
+      "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
+      "lab/w-site-mubinflow/4ry-run.txt"
+    ],
+    "fix": "A sender for the outbox needs the owner's email account"
+  }
+]

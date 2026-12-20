@@ -8020,3 +8020,16 @@ The owner's words are in
   or mid-sized. The site order takes this as amendment 3 through the
   order's own amendment path, and the read-back is made again for the
   owner's typed confirm.
+- **4sq** (2026-12-20) Owner, on 4sl and 4sn: "you see the quality
+  that horizonx.so can generate? we have to beat that. thats what i
+  meant. the same applies to everything else except what i confirmed
+  is excluded"; "for you not to miss a thing, you will need to
+  generate gaps list and start filling them otherwise you cant confirm
+  to me"; "you can raise the bar to 30 sub sessions". Rule: the bar
+  for each service is the best output of its strongest rival, studied
+  piece by piece (for websites, horizonx.so and the 4iq showcases).
+  A filed gap list (org/rival-gaps.json: rival, service, aspect or
+  capability, their best example with source, ours, gap, owner unit,
+  status) is kept and worked down; the lead cannot report "we beat
+  them" while any row is open. Up to 30 sub-sessions may run at once
+  (replaces 20 in 4fn).

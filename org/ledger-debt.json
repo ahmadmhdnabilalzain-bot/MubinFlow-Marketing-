@@ -1059,5 +1059,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sq",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "org/rival-gaps.json with a test; launch gate reads open rows",
+  "files": [
+   "org/rival-gaps.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

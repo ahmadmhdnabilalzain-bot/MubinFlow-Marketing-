@@ -220,8 +220,17 @@ describe("signoff_decide", () => {
     expect(at(MarketingSignoffDecideInput, { ...good,
       decision: "return", openItems: [{ item: "x", owner: "Faisal" }] }))
       .toMatch(/^openItems\.0\.owner/);
-    expect(at(MarketingSignoffDecideInput, { ...good, kind: "release" }))
+    expect(at(MarketingSignoffDecideInput, { ...good, kind: "nonsense" }))
       .toBe("kind");
+  });
+  it("4qp: a seat releases with a pass, never with a return", () => {
+    expect(MarketingSignoffDecideInput.safeParse({ ...good,
+      kind: "release" }).success).toBe(true);
+    expect(at(MarketingSignoffDecideInput, { ...good, kind: "release",
+      decision: "return", openItems: [] })).toMatch(/^(decision|openItems)/);
+    const bad = MarketingSignoffDecideInput.safeParse({ ...good,
+      kind: "release", decision: "return", openItems: [] });
+    expect(bad.success).toBe(false);
   });
 });
 
