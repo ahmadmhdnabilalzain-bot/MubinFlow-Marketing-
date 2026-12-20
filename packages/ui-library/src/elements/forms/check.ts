@@ -42,6 +42,7 @@ async function open(b: Browser, file: string, v: View): Promise<Page> {
   await page.addInitScript("window.__name = (f) => f");
   await page.goto(`file://${file}?lang=${v.lang}&mode=${v.mode}`);
   await page.waitForSelector("[data-spec]");
+  if (!v.reduced) await page.waitForTimeout(500); // pop-in and shake end
   return page;
 }
 

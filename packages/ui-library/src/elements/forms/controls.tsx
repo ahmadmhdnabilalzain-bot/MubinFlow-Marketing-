@@ -1,4 +1,6 @@
 import { useId, useState, type CSSProperties } from "react";
+import { useMarketing } from "../../context";
+import { formatNumber } from "./format";
 
 /** An on and off switch: a real button with role switch. */
 export function ElSwitch(p: { label: string; defaultOn?: boolean;
@@ -58,11 +60,13 @@ export function ElRange(p: { label: string; name: string; min: number;
   max: number; defaultValue: number; step?: number; unit?: string }) {
   const [v, setV] = useState(p.defaultValue);
   const id = useId();
+  const { lang } = useMarketing();
   const pct = ((v - p.min) / (p.max - p.min)) * 100;
   return (
     <div className="mfe-range">
       <span className="mfe-range-top"><span className="mfe-label" id={id}>
-        {p.label}</span><output>{v}{p.unit ? ` ${p.unit}` : ""}</output>
+        {p.label}</span><output>{formatNumber(v, lang)}
+        {p.unit ? ` ${p.unit}` : ""}</output>
       </span>
       <input type="range" name={p.name} min={p.min} max={p.max}
         aria-labelledby={id}
@@ -77,12 +81,14 @@ export function ElRange(p: { label: string; name: string; min: number;
 export function ElStepper(p: { label: string; min: number; max: number;
   defaultValue: number; down: string; up: string }) {
   const [v, setV] = useState(p.defaultValue);
+  const { lang } = useMarketing();
   const go = (d: number) => setV(Math.min(p.max, Math.max(p.min, v + d)));
   return (
     <div role="group" aria-label={p.label} className="mfe-step">
       <button type="button" aria-label={p.down} disabled={v <= p.min}
         onClick={() => go(-1)}>−</button>
-      <output aria-live="polite"><span key={v}>{v}</span></output>
+      <output aria-live="polite"><span key={v}>{formatNumber(v, lang)}</span>
+      </output>
       <button type="button" aria-label={p.up} disabled={v >= p.max}
         onClick={() => go(1)}>+</button>
     </div>

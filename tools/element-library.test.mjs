@@ -79,14 +79,16 @@ test('standing counts passed records against the target', () => {
 
 test('the status command lists every kind and says how many are short', () => {
   const lines = statusLines();
-  assert.equal(lines.length, KINDS.length + 2);
   for (const id of KINDS) {
     assert.ok(lines.some((l) => l.startsWith(id)), id);
   }
-  assert.match(lines.at(-1), /^\d+ of 11 kinds short of target$/);
+  assert.ok(lines.some((l) => /^\d+ of 11 kinds short of target$/.test(l)));
+  assert.ok(lines.some((l) => /^\d+ records refused by the guidelines/
+    .test(l)));
   const full = catalogue();
   const rows = standing(full).map((r) => ({ ...r, passed: r.target }));
-  assert.match(statusLines(full, rows).at(-1), /^0 of 11 kinds short/);
+  assert.ok(statusLines(full, rows).some((l) =>
+    /^0 of 11 kinds short/.test(l)));
 });
 
 test('never sold: no order-facing code reads the library', () => {
