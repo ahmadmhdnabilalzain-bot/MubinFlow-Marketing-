@@ -1,5 +1,13 @@
 # Handover
 
+### Capability maps (LEDGER 4vy), launched 20:37Z
+Six W-CAP-MAP sessions (brief docs/briefs/w-cap-map.md), branches
+claude/cap-{web-a,web-b,web-c,video-a,video-b,social-static}. Each
+maps rival techniques, marks ours or MISSING, and specs build units.
+Next: merge their pending rows, fan out the build units, and only
+when all are merged and green lift judging (4vx). ROWS website and
+ROWS logo are archived (no change; logo by-design rows go to owner).
+
 ## START HERE (lead, 20 December 2026: new account)
 
 Updated: 2026-12-20T20:32Z
