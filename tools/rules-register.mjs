@@ -8,6 +8,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listRows, ownerRows } from './lib/rules-register-build.mjs';
 import { ledgerRows, mistakeRows } from './lib/rules-register-ledger.mjs';
+import { kindsOfTags, packKinds } from './lib/rules-kinds.mjs';
+import { sweep, testTexts } from './lib/rules-sweep.mjs';
+import { gradeLines, sweepLines } from './lib/rules-register-report.mjs';
 import { wasCode } from './lib/rules-register-before.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,8 +25,19 @@ const HEAD = { ledger: ['4tn', '4tp', '4ts'], note: [
 
 export function allRows(root = ROOT) {
   return [...listRows(root), ...ownerRows(root), ...ledgerRows(root),
-    ...mistakeRows(root)];
+    ...mistakeRows(root)].map((r) => ({ ...r,
+    kinds: packKinds(kindsOfTags(r.applies)) }));
 }
+
+export const SWEEP = { files: 'docs/rules-register/files.json',
+  lines: 'docs/rules-register/lines.json' };
+const SWEEP_NOTE = ['Rule lines of every tracked file in scope (never, must,',
+  'do not, ban, at most, ...): files.json one row per file, lines.json one',
+  'row per rule line for the rule-bearing paths. Built by',
+  'node tools/rules-register.mjs build; tools/rules-register-sweep.test',
+  '.mjs fails when a file with a rule line has no row.'];
+export const renderSweep = (rows) => `${JSON.stringify({ note: SWEEP_NOTE,
+  rows }, null, 1)}\n`;
 
 export const render = (rows) => `${JSON.stringify({ ...HEAD, rows }, null,
   1)}\n`;
@@ -44,8 +58,9 @@ export function statusLines(rows) {
     by[k][c] = (by[k][c] ?? 0) + 1;
   }
   const cols = ['items', 'code', 'code-planned', 'pre-make',
-    'pre-make-planned', 'review'];
-  const head = ['items', 'code', 'planned', 'premake', 'pm-plan', 'review'];
+    'pre-make-planned', 'review', 'n/a'];
+  const head = ['items', 'code', 'planned', 'premake', 'pm-plan', 'review',
+    'n/a'];
   const line = (k, v) => `${k.padEnd(14)}${cols.map((c) => String(v[c] ?? 0)
     .padStart(8)).join('')}`;
   const total = {};
@@ -91,13 +106,20 @@ function main(argv) {
   const [cmd = 'status'] = argv;
   if (cmd === 'build') {
     fs.writeFileSync(path.join(ROOT, FILE), render(allRows()));
-    console.log(`wrote ${FILE}`);
+    const s = sweep(ROOT, testTexts(ROOT));
+    fs.mkdirSync(path.join(ROOT, 'docs/rules-register'), { recursive: true });
+    for (const k of ['files', 'lines']) {
+      fs.writeFileSync(path.join(ROOT, SWEEP[k]), renderSweep(s[k]));
+    }
+    console.log(`wrote ${FILE}, ${SWEEP.files}, ${SWEEP.lines}`);
   } else if (cmd === 'check') {
     const same = fs.readFileSync(path.join(ROOT, FILE), 'utf8')
       === render(allRows());
     console.log(same ? 'register is current' : 'register is stale: run build');
     return same ? 0 : 1;
-  } else if (cmd === 'before') console.log(beforeLines(load()).join('\n'));
+  } else if (cmd === 'sweep') console.log(sweepLines(ROOT).join('\n'));
+  else if (cmd === 'gaps') console.log(gradeLines(ROOT).join('\n'));
+  else if (cmd === 'before') console.log(beforeLines(load()).join('\n'));
   else console.log(statusLines(load()).join('\n'));
   return 0;
 }

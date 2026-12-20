@@ -300,3 +300,71 @@ gates to its planted-fault table), website-makers.test.mjs (page fixture
 gets apple-touch-icon and og:image), rules-u08.test.mjs and org/gen-models
 .json (the register quotes ledger words), seo-geo fixture and standard
 (new gates), docs/standards/ui-bans-judge.md (regenerated).
+
+== 13. Whole-repository sweep (lead's wider scope; node tools/rules-register.mjs sweep)
+Scope: skills, agents, org, docs/standards, evals, packages/*/src and
+root *.md; not lab/, docs/briefs, docs/assessment, docs/benchmarks,
+docs/research (studies, W-POOL's), the ledger map and files already
+split per item (ui-bans*, seo-geo-bans, logo-bans, card-bans, LEDGER).
+A rule line says never/must/do not/ban/at most/at least/only when/refuses
+(code files: comment lines only). Rows: docs/rules-register/files.json
+(one per file) and lines.json (one per rule line, file and line, for
+agents, docs/standards, org/*.json, release-policy, taste library, judge-
+standards, */checklists). tools/rules-register-sweep.test.mjs fails when a
+file with a rule line has no row or a row's line has changed.
+                                      rows   rules    code  review
+skills/web-developer                   344    1988       0     344
+skills/generation-specialist           138     973       0     138
+skills/copywriter                      152     760       0     152
+skills/creative-director               152     750       0     152
+skills/seo-specialist                  119     719       0     119
+skills/ppc-specialist                  150     703       0     150
+skills/graphic-designer                146     691       0     146
+skills/compliance                       61     690       0      61
+docs/standards                         666     666     270     396
+skills/crm-email-specialist            103     614       0     103
+skills/quality-reviewer                130     597       0     130
+skills/social-media-manager            141     594       0     141
+skills/marketing-strategist            149     569       0     149
+skills/cro-specialist                  120     558       0     120
+skills/film-editor                     117     532       0     117
+skills/performance-lead                122     509       0     122
+skills/community-manager               104     482       0     104
+skills/motion-design                    73     482       0      73
+skills/business-kit-designer           110     480       0     110
+skills/account-manager                 114     451       0     114
+skills/managing-director               104     449       0     104
+skills/sound-designer                   76     446       0      76
+skills/arabic-editor                    94     445       0      94
+skills/marketing-analyst               101     445       0     101
+skills/logo-designer                    87     431       0      87
+other (363 dirs)                      6171   16386     548    5623
+TOTAL                                 9844   32410     818    9026
+check kinds in the sweep: code = a test names the org or standards file,
+or a test of the same package imports the source file; review = guidance
+to an agent (the door hands it over, reviewers judge) or a judging
+criterion (held judge, 4ts). Nothing in skills/ or agents/ is called code.
+
+== 14. Ledger rules by grade, named (node tools/rules-register.mjs gaps)
+text only (11): 3k 4t 4af 4ag 4bk 4co 4fg 4lr 4rc 4tq 4tr
+partial (53): 4c 4i 4v 4x 4ae 4aj 4ar 4bj 4bv 4by 4cc 4cg 4ev 4ez 4fe 4ft 4fy 4ga 4gc 4gt 4gx 4he 4hl 4kl 4mh 4nj 4nk 4nm 4nn 4nz 4oa 4qp 4qt 4qv 4qz 4re 4rf 4rg 4rl 4rn 4rp 4rs 4sd 4se 4sf 4sh 4ta 4tb 4tc 4tl 4tn 4tp 4ts
+missing (49): 4qh 4qm 4qn 4qo 4qu 4rd 4rj 4rk 4ro 4rr 4ru 4rv 4rw 4ry 4sa 4sb 4sc 4sg 4si 4sj 4sk 4sl 4sn 4so 4sp 4sq 4ss 4st 4su 4sv 4sw 4sx 4sy 4te 4tf 4tg 4th 4ti 4tk 4tm 4to 4tt 4tu 4tv 4tw 4tx 4ty 4tz 4ua
+n/a: 106 ledger rows (facts and superseded entries) are in the register
+with check n/a and their reason; see org/rules-register.json.
+
+== 15. kinds
+Every row in the three files has kinds: all, all-but:<service> or a list
+of W-POOL's six services (website, logo-and-identity, social-content,
+seo-geo, social-campaigns, ugc-photo-video); tools/lib/rules-kinds.mjs
+(expandKinds reads it back).
+
+== 16. broken-image fix
+A root-absolute address is also looked for under the folder's public/
+(lab/cap-a11y now gives 0); planted tests for served and truly missing.
+
+== 17. Full suite after the sweep (node --import tsx --test tools/*.test.mjs)
+keen 4243 tests / 8 fail; branch 4510 / 8 fail before the last fix, then
+no-carbon.test.mjs allows org/rules-register.json (its n/a rows quote
+superseded ledger entries). New against keen after that: only 'a dry maker
+plans from the concept and files no layout' (passes alone; order-dependent
+in the full run, same as before; please rerun).

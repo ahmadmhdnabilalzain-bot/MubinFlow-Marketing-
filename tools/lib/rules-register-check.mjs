@@ -5,7 +5,7 @@ import { PLANNED } from './rules-register-spec.mjs';
 
 const TAGS = new Set(['page', 'picture', '3D', 'logo', 'card', 'copy',
   'arabic', 'seo', 'flow', 'process']);
-const CHECKS = new Set(['code', 'pre-make', 'review']);
+const CHECKS = new Set(['code', 'pre-make', 'review', 'n/a']);
 
 function gateProblems(r, ctx) {
   const e = [];
@@ -40,7 +40,9 @@ function rowProblems(r, ctx) {
   if (!r.applies?.length || r.applies.some((t) => !TAGS.has(t))) {
     e.push(`${r.id}: applies-to ${JSON.stringify(r.applies)}`);
   }
-  if (r.check === 'review') {
+  if (r.check === 'n/a') {
+    if (joinPieces(r.reason ?? '').length < 5) e.push(`${r.id}: no reason`);
+  } else if (r.check === 'review') {
     if (joinPieces(r.reason ?? '').length < 30) e.push(`${r.id}: no reason`);
     for (const a of r.also ?? []) {
       if (!ctx.index.has(a) && !ctx.exists(a)) {

@@ -5,12 +5,14 @@ const R = (flags, ...parts) => new RegExp(parts.join(''), flags);
 
 /** One line of text as pieces of at most `width`, joined with nothing. */
 export function pieces(text, width = 58) {
-  const words = text.replace(/\s+/g, ' ').trim().split(' ');
+  const hard = (w) => (w.length > width ? w.match(new RegExp(
+    `.{1,${width}}`, 'g')) : [w]);
+  const words = text.replace(/\s+/g, ' ').trim().split(' ').flatMap(hard);
   const out = [];
   let cur = '';
   for (const w of words) {
     if (cur && (cur + w).length > width) { out.push(cur); cur = ''; }
-    cur += `${w} `;
+    cur += w.length === width ? w : `${w} `;
   }
   if (cur) out.push(cur.trimEnd());
   return out;

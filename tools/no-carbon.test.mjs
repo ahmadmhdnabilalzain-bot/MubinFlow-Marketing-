@@ -8,7 +8,7 @@ import path from 'node:path';
 const NAME = 'gemini-4-carbon';
 const ALLOWED = new Set(['tools/lib/usage-prices.json',
   'packages/media-gen/src/prices-google-text.ts',
-  'packages/viewer-av/src/source.ts']);
+  'packages/viewer-av/src/source.ts', 'org/rules-register.json']);
 const SKIP = new Set(['node_modules', '.cache', 'dist', '.git']);
 
 function walk(dir, out) {

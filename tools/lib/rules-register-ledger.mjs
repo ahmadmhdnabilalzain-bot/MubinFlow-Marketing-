@@ -67,7 +67,14 @@ export function ledgerRows(root) {
   const out = [];
   for (const [id, text] of ents) {
     const r = recs.get(id);
-    if (!r || r.class !== 'rule' || LISTED.has(id)) continue;
+    if (r && r.class !== 'rule') {
+      out.push({ id: `L-${id}`, source: { ledger: id, file: 'LEDGER.md' },
+        words: pieces(ownerWords(text)), applies: ['process'],
+        check: 'n/a', reasonKey: r.class, reason: pieces(
+          `${r.class} (ledger map): ${r.why ?? 'no reason filed'}`) });
+      continue;
+    }
+    if (!r || LISTED.has(id)) continue;
     const applies = appliesTo([], text);
     const base = { id: `L-${id}`, source: { ledger: id, file: 'LEDGER.md' },
       words: pieces(ownerWords(text)),

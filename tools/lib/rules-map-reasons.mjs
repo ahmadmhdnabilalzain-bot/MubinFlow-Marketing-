@@ -33,6 +33,10 @@ export const REASONS = {
     + 'optical fit are seen at size, not computed',
   'card-look': 'a reviewer must look at the card: balance, focal '
     + 'point and taste are seen on the printed face',
+  guidance: 'guidance to an agent: the door hands it over (tested), and '
+    + 'whether the work obeys it is judged by the reviewers',
+  judge: 'a judging criterion: a held judge scores it (judging hold, '
+    + '4ts), so it is read, not computed',
   legal: 'a person must verify a licence or a legal fact against its '
     + 'source; nothing in the files shows it',
 };
