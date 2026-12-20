@@ -37,7 +37,7 @@ const save = (c: Ctx) => c.e.records.put(COLLECTION,
   `${c.client}/${c.order}`, c.rec);
 const slots = (p: PieceState) => ({ day: p.day, platform: p.platform });
 const previewOf = (c: Ctx, p: PieceState) =>
-  `/client/messages?piece=${encodeURIComponent(`${c.order}/${p.id}`)}`;
+  `/client/chat?piece=${c.order}/${p.id}`;
 
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 async function show(c: Ctx, p: PieceState, line: "preview" | "revised") {
@@ -53,11 +53,11 @@ async function vetted(c: Ctx, piece: SocialPiece):
   let cur = piece;
   for (let tries = 0; tries < 2; tries++) {
     const a = await c.p.senior(c.client, c.order, cur);
-    if (a.ok) return cur;
+    if (a.ok) return a.piece ?? cur;
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
   }
   const last = await c.p.senior(c.client, c.order, cur);
-  return last.ok ? cur : null;
+  return last.ok ? last.piece ?? cur : null;
 }
 
 async function makeFirstSet(c: Ctx, count: number): Promise<JobResult> {
@@ -128,8 +128,11 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
   const r = await c.p.deliver(c.client, c.order, c.rec.pieces, c.at);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };
   c.rec.delivered = true; c.rec.done = true; c.rec.step = "done";
+  await c.e.records.put("social-delivery", `${c.client}/${c.order}`, {
+    client: c.client, order: c.order, name: `${c.order}-content.zip`,
+    ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at });
   await tell(c, "delivery", "stage", socialLine("delivery"),
-    "/client/messages");
+    `/client/messages/download/${encodeURIComponent(c.order)}/1`);
   await tell(c, "done", "stage", socialLine("done"));
   await save(c);
   return { ok: true };

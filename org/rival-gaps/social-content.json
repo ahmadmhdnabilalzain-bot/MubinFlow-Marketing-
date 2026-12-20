@@ -1,5 +1,10 @@
 {
- "note": "Rival gaps of social-content (LEDGER 4sl, 4sn, 4so, 4sq).",
+ "note": [
+  "Rival gaps of social-content (LEDGER 4sl, 4sn, 4so, 4sq).",
+  "Studied 2026-12-20 from each rival's home page (and pricing where the home",
+  "page holds it) with tools/web.mjs read. Nothing is closed: no blind",
+  "comparison may run before the judging hold lifts (4sm)."
+ ],
  "service": "social-content",
  "rows": [
   {
@@ -8,12 +13,34 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Portfolio of branded posts and carousels under the line 'Truly",
+     "great content, not AI slop'; status board of posts: awaiting,",
+     "approved, revision."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://feedbird.com",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -22,12 +49,28 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "'Receive full deliverables in about a week.'",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://feedbird.com",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -36,13 +79,32 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "One dashboard: review each post, approve or ask a revision,",
+     "then they publish; onboarding checklist; a plan built in about",
+     "30 seconds."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://feedbird.com",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.feedbird.arabic",
@@ -50,12 +112,28 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://feedbird.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -64,13 +142,31 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "14-day money-back: two revision rounds first, refund of the",
+     "first month if still not right; cancel anytime."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://feedbird.com",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.feedbird.delivery",
@@ -78,12 +174,30 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "They publish for you to one social set (one of each channel);",
+     "posts, short video, ads and design as add-ons."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://feedbird.com",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Creative subscription: full deliverables in about a week;",
+     "  review in dashboard then they publish; dedicated account",
+     "  manager, monthly review call; 20,000+ businesses. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -92,12 +206,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://feedbird.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "From $99 a month for 10 posts, billed after approval, in USD.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://feedbird.com",
+     "re-read 2026-12-20: https://feedbird.com/pricing/",
+     "  Social from $99 a month for 10 posts; video and email from",
+     "  $149; ads and SEO blogs from $99; managed ads $499. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -106,12 +229,33 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "White-label content: graphics, carousels, videos and captions",
+     "made per brand, with a strategy ahead of onboarding."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://mixbloom.com",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -120,12 +264,31 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "A full first month of content ready for review after",
+     "onboarding; no hours or days stated."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://mixbloom.com",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -134,13 +297,32 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "White-label dashboard where the agency or its client reviews,",
+     "asks changes and approves; a dedicated social media manager",
+     "for each account."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://mixbloom.com",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.mixbloom.arabic",
@@ -148,12 +330,28 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://mixbloom.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -162,13 +360,31 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "A dedicated agency contact, ongoing coordination and monthly",
+     "growth conversations."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://mixbloom.com",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.mixbloom.delivery",
@@ -176,12 +392,30 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Approved content is scheduled and published on supported",
+     "platforms by their team."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://mixbloom.com",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  White-label social for agencies, priced per client per",
+     "  month: Starter 8 posts, Scale 12; posts, reels, stories on 7",
+     "  platforms; English-written. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -190,12 +424,22 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://mixbloom.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://mixbloom.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://www.mixbloom.com/pricing",
+     "  Per client per month by post count; amounts not shown in the",
+     "  page text read. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -204,12 +448,33 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Case results shown as figures, for example +$108K revenue",
+     "added; content, daily activity and engagement monitoring."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://lyfemarketing.com",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -218,12 +483,29 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://lyfemarketing.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -232,13 +514,31 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Free proposal, then managed service across Facebook,",
+     "Instagram, X, LinkedIn and Pinterest."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://lyfemarketing.com",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.lyfemarketing.arabic",
@@ -246,12 +546,28 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://lyfemarketing.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -260,13 +576,31 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Account management of the networks on the client's behalf; no",
+     "terms stated on the page."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://lyfemarketing.com",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.lyfemarketing.delivery",
@@ -274,12 +608,30 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "They manage and post on the client's networks; also paid",
+     "social, email and SMS, PPC."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://lyfemarketing.com",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  Social management and marketing, social advertising, email",
+     "  and PPC services; award claim 2026. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -288,12 +640,23 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://lyfemarketing.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://lyfemarketing.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://lyfemarketing.com",
+     "  No price on the page read. UAE service: none stated on the",
+     "  page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -302,12 +665,35 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Real client posts shown by industry (real estate, beauty);",
+     "1.5M+ posts published since 2012; 'real humans, never AI",
+     "slop'."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://99dollarsocial.com",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -316,12 +702,30 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://99dollarsocial.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -330,13 +734,32 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Dashboard to approve, edit or request changes; posts scheduled",
+     "and published for you; content calendar visible ahead."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://99dollarsocial.com",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.99dollarsocial.arabic",
@@ -344,12 +767,29 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://99dollarsocial.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -358,13 +798,32 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "14-day money-back guarantee; no contracts, cancel anytime;",
+     "easy revisions from the dashboard."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://99dollarsocial.com",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.99dollarsocial.delivery",
@@ -372,12 +831,31 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "They write, design, schedule and publish 10 to 30 posts a",
+     "month on the channels you pick."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://99dollarsocial.com",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  Done-for-you social from $99 a month; channels add $10 a",
+     "  month; no contract, no setup fee; video from $99 for 4;",
+     "  email from $149 for 2; since 2012. UAE service: none stated",
+     "  on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -386,12 +864,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://99dollarsocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "From $99 a month; 14-day money-back guarantee.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://99dollarsocial.com",
+     "re-read 2026-12-20: https://www.99dollarsocial.com/pricing",
+     "  From $99 a month; 4 videos $99, 8 $189, 12 $269; 2 emails",
+     "  $149. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -400,12 +887,33 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "AI-native creative: one idea turned into hundreds of on-brand",
+     "variants across markets and formats; 400+ brands; success",
+     "stories by sector."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://superside.com",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -414,12 +922,30 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "'AI speed, human judgment': AI agents draft, creatives finish;",
+     "no hours or days stated."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://superside.com",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -428,13 +954,30 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "One platform to brief, create, review and measure with the",
+     "brand kit built in; self-serve or with experts."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://superside.com",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.superside.arabic",
@@ -442,12 +985,27 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://superside.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -456,13 +1014,30 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Projects rated 4 or 5 stars (share not readable on the page);",
+     "no support terms stated."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://superside.com",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.superside.delivery",
@@ -470,12 +1045,29 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Assets delivered in the app; ad performance connected from",
+     "Meta, TikTok, LinkedIn, Google, X and AppLovin."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://superside.com",
+     "re-read 2026-12-20: https://superside.com",
+     "  AI-native creative agency: platform to brief, create, review",
+     "  and measure; experts at a fixed price; self-serve or with",
+     "  experts. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -484,12 +1076,24 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://superside.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Fixed price per creative stated, amount not shown on the home",
+     "page."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://superside.com",
+     "re-read 2026-12-20: https://superside.com",
+     "  Fixed price per plan; no amount on the page read. UAE",
+     "  service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -498,12 +1102,34 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "'Content people actually want to watch': creative, media,",
+     "strategy and integrated; social-first storytelling as strong",
+     "as a big-screen ad."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://vaynermedia.com",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -512,12 +1138,28 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://vaynermedia.com; no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -526,13 +1168,28 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Agency of record model; no client app shown.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://vaynermedia.com",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.vaynermedia.arabic",
@@ -540,12 +1197,27 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://vaynermedia.com; no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -554,13 +1226,28 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://vaynermedia.com; no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.vaynermedia.delivery",
@@ -568,12 +1255,30 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Full-funnel media, commerce and creative combined; not",
+     "self-serve."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://vaynermedia.com",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Agency of record: full-funnel media, commerce, creative,",
+     "  strategy, analytics, influencer marketing, social at the",
+     "  centre. UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -582,12 +1287,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://vaynermedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://vaynermedia.com; no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://vaynermedia.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -595,13 +1309,34 @@
    "rival": "wearesocial",
    "aspect": "work",
    "theirBest": {
-    "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "url": "https://wearesocial.com/us/",
+    "what": [
+     "Case studies: Jeopardy! YouTube edition (Sony), Tripadvisor",
+     "from boomer paradise to Gen Z hotspot; 1200+ people."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://wearesocial.com/us/",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -609,13 +1344,30 @@
    "rival": "wearesocial",
    "aspect": "speed",
    "theirBest": {
-    "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "url": "https://wearesocial.com/us/",
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://wearesocial.com/us/; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -623,27 +1375,58 @@
    "rival": "wearesocial",
    "aspect": "experience",
    "theirBest": {
-    "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "url": "https://wearesocial.com/us/",
+    "what": "Agency contact form; no client app shown.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://wearesocial.com/us/",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.wearesocial.arabic",
    "rival": "wearesocial",
    "aspect": "arabic",
    "theirBest": {
-    "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "url": "https://wearesocial.com/us/",
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://wearesocial.com/us/; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -651,27 +1434,61 @@
    "rival": "wearesocial",
    "aspect": "after-sale",
    "theirBest": {
-    "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "url": "https://wearesocial.com/us/",
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://wearesocial.com/us/; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.wearesocial.delivery",
    "rival": "wearesocial",
    "aspect": "delivery",
    "theirBest": {
-    "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "url": "https://wearesocial.com/us/",
+    "what": [
+     "Socially-led ideas, influencer marketing and campaigns; not a",
+     "content subscription."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://wearesocial.com/us/",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Socially-led creative agency, New York and Los Angeles on",
+     "  the page read; 1,200+ people; influencer marketing. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -679,13 +1496,23 @@
    "rival": "wearesocial",
    "aspect": "price",
    "theirBest": {
-    "url": "https://wearesocial.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "url": "https://wearesocial.com/us/",
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://wearesocial.com/us/; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://wearesocial.com/us/",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -694,12 +1521,32 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "AI Studios: thousands of assets 55% faster on the Pencil",
+     "platform, trained on $2.65B of ad spend and 235,000 AI assets."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://jellyfish.com",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -708,12 +1555,27 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Claims 55% faster asset creation; no absolute time stated.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://jellyfish.com",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -722,13 +1584,31 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Integrated media, creative and data; tools such as Now Next",
+     "Soon and J+ Bidding for planning; no client app for content",
+     "approval shown."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://jellyfish.com",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.jellyfish.arabic",
@@ -736,12 +1616,27 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://jellyfish.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -750,13 +1645,28 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://jellyfish.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.jellyfish.delivery",
@@ -764,12 +1674,26 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Assets delivered inside integrated media programmes.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://jellyfish.com",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Integrated global digital marketing agency; AI media",
+     "  planning simulations and creative preflight testing named.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -778,12 +1702,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://jellyfish.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://jellyfish.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://jellyfish.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -792,12 +1725,32 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Reports and articles on machine learning, email engines and",
+     "experience centres; no social posts shown on the home page."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://monks.com",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -806,12 +1759,28 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://monks.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -820,13 +1789,27 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Thought leadership first; no client app shown.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://monks.com",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.monks.arabic",
@@ -834,12 +1817,27 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://monks.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -848,13 +1846,28 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://monks.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.monks.delivery",
@@ -862,12 +1875,29 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Digital marketing and technology programmes; not a content",
+     "subscription."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://monks.com",
+     "re-read 2026-12-20: https://monks.com",
+     "  Home page shows reports and articles only (machine learning",
+     "  for high-value users); services not listed on the page read.",
+     "  UAE service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -876,12 +1906,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://monks.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://monks.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://monks.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -890,12 +1929,32 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Creator-led social work; a Nielsen study reports Whalar",
+     "campaigns at $2.41 ROI; a network of creators."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://whalar.com",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -904,12 +1963,28 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://whalar.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -918,13 +1993,27 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Agency engagement with client quotes; no client app shown.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://whalar.com",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.whalar.arabic",
@@ -932,12 +2021,27 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://whalar.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -946,13 +2050,28 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://whalar.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.whalar.delivery",
@@ -960,12 +2079,26 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Creator campaigns: finding and managing creators for brands.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://whalar.com",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Creator and social agency: brands work with creators; global",
+     "  programmes cited by clients. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -974,12 +2107,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://whalar.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://whalar.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://whalar.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -988,12 +2130,33 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "e.l.f. community case: response rate from 30% to 99%,",
+     "always-on community intelligence tied to commerce."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://viralnation.com",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -1002,12 +2165,28 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://viralnation.com; no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -1016,13 +2195,28 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Agency engagement; no client app shown.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://viralnation.com",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.viralnation.arabic",
@@ -1030,12 +2224,27 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://viralnation.com; no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -1044,13 +2253,31 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Community moderation and response standards as an ongoing",
+     "service."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://viralnation.com",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.viralnation.delivery",
@@ -1058,12 +2285,30 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Community, sentiment, commerce tracking and influencer",
+     "programmes."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://viralnation.com",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Social media transformation, influencer marketing and",
+     "  commerce; community management case study shown. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -1072,12 +2317,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://viralnation.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://viralnation.com; no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://viralnation.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -1086,12 +2340,33 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Averages shown after taking over content: +170% click-through",
+     "rate, +40% engagement rate; in-house video studios."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://ignitesocialmedia.com",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -1100,12 +2375,29 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://ignitesocialmedia.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -1114,13 +2406,31 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Agency engagement; offices in Cary, North Carolina and",
+     "Birmingham, Michigan; no client app shown."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://ignitesocialmedia.com",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.ignitesocialmedia.arabic",
@@ -1128,12 +2438,28 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://ignitesocialmedia.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -1142,13 +2468,29 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://ignitesocialmedia.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.ignitesocialmedia.delivery",
@@ -1156,12 +2498,30 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Strategy, content, video production and measurement for large",
+     "brands."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://ignitesocialmedia.com",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Social-only agency in the USA since 2007; social media",
+     "  marketing and community. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -1170,12 +2530,22 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://ignitesocialmedia.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "https://ignitesocialmedia.com; no sentence on it covers this",
+     "aspect",
+     "re-read 2026-12-20: https://ignitesocialmedia.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -1184,12 +2554,32 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Campaign showcase: KFC, IKEA, Heinz, Coca-Cola, Cadbury;",
+     "includes Al-Futtaim IKEA and a Cadbury Celebrations campaign",
+     "for the region."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://ogilvy.com",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -1198,12 +2588,27 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://ogilvy.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -1212,13 +2617,26 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Showcase site; no client app shown.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://ogilvy.com",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.ogilvy.arabic",
@@ -1226,12 +2644,29 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Shows regional work (Al-Futtaim IKEA, Cadbury Celebrations",
+     "#ThisTakraarIsSweet); whether Arabic content is made in the",
+     "Gulf is not stated on the page."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://ogilvy.com",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -1240,13 +2675,27 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://ogilvy.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.ogilvy.delivery",
@@ -1254,12 +2703,25 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Large integrated campaigns; not a content subscription.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://ogilvy.com",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Global creative network; home page shows campaign work. UAE",
+     "  service: none stated on the page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -1268,12 +2730,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://ogilvy.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://ogilvy.com; no",
+     "sentence on it covers this aspect",
+     "re-read 2026-12-20: https://ogilvy.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   },
   {
@@ -1282,12 +2753,33 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Trust Barometer and B2B thought-leadership reports;",
+     "communications strategy; no social posts shown on the home",
+     "page."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://edelman.com",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A written, bilingual, picture-led set per order: pieces",
+    "written in EN and AR, pictures by Nano Banana 3 on fal, judged",
+    "by the senior seat before the client sees them",
+    "(packages/worker-service/src/social-order.ts,",
+    "tools/lib/social-pictures.mjs); live run in",
+    "docs/verification/u7-social-run.txt."
+   ],
+   "gap": [
+    "Not judged: the blind side-by-side on the same brief waits for",
+    "the judging hold to lift (4sm); nothing may be called a win",
+    "before it."
+   ],
+   "unit": "w-d-social after the judging hold (4sm)",
    "status": "open"
   },
   {
@@ -1296,12 +2788,28 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://edelman.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "The first set is made and previewed in the pass that sees the",
+    "verified payment (4rp); the live run made 3 pictures and 3",
+    "previews in one pass. The writer in that run was scripted, so",
+    "real time with the model writer is not measured."
+   ],
+   "gap": [
+    "Cannot be called a win until the first set is timed with the",
+    "real writer and seats; the scripted run proves the order of",
+    "steps only."
+   ],
+   "unit": "w-d-social: time the real writer",
    "status": "open"
   },
   {
@@ -1310,13 +2818,27 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Research and communications firm; no client app shown.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://edelman.com",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Messages tab with one thread, previews mailed at once with a",
+    "link, reminder at 24 h, silence approves at 48 h (4ry); there",
+    "is no screen yet where the client approves or comments on a",
+    "piece."
+   ],
+   "gap": [
+    "The client approve and comment screen is not built; the",
+    "order's acts have no screen to write them."
+   ],
+   "unit": "w-d-social",
+   "status": "building"
   },
   {
    "id": "social-content.edelman.arabic",
@@ -1324,12 +2846,27 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://edelman.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "EN and AR on every message, caption and the usage guide (4rs);",
+    "the Arabic lines are in org/social-client-lines.json and await",
+    "their gate record (4me)."
+   ],
+   "gap": [
+    "The Arabic gate record is missing (4me); no rival page read",
+    "states Arabic output, so our edge is unproven until the gate",
+    "and a blind read."
+   ],
+   "unit": "arabic gate (4me)",
    "status": "open"
   },
   {
@@ -1338,13 +2875,28 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://edelman.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "One free change per piece, a polite refusal that offers a new",
+    "piece (4ry), reminders; no support page yet (4rm, 4rt); no",
+    "refund or money-back (owner ruling 4no)."
+   ],
+   "gap": [
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
+   ],
+   "unit": "support page unit (4rm, 4rt)",
+   "status": "building"
   },
   {
    "id": "social-content.edelman.delivery",
@@ -1352,12 +2904,29 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "Strategic communications programmes; not a content",
+     "subscription."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://edelman.com",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Communications firm; 2027 Trust Barometer and B2B thought",
+     "  leadership report featured. UAE service: none stated on the",
+     "  page read."
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A zip with each post's folder, both captions, pictures,",
+    "schedule.csv and a bilingual usage guide, kept durably with",
+    "its sha256; we do not post (4gl)."
+   ],
+   "gap": [
+    "Rivals that publish for the client are matched by the separate",
+    "scheduling and campaigns service (U9); this service hands over",
+    "a package."
+   ],
+   "unit": "U9 scheduling and campaigns",
    "status": "open"
   },
   {
@@ -1366,12 +2935,21 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://edelman.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Nothing on the page read states this.",
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read https://edelman.com;",
+     "no sentence on it covers this aspect",
+     "re-read 2026-12-20: https://edelman.com",
+     "  Not public. UAE service: none stated on the page read.",
+     "  price open: needs the owner's prices"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "No price list yet: the owner has parked prices (4qq) and will",
+    "set them (4ro)."
+   ],
+   "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
+   "unit": "owner decision: price list (4ro)",
    "status": "open"
   }
  ]

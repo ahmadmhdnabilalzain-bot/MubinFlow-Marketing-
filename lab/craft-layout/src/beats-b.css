@@ -50,9 +50,9 @@
   font-size: clamp(34px, 34px + 36 * (100vw - 375px) / 1065, 70px);
   letter-spacing: -0.03em; text-wrap: balance; max-width: 17em; }
 :lang(ar) .b-quote blockquote p { font-style: normal; font-weight: 600;
-  line-height: 1.4; letter-spacing: 0; }
+  line-height: 1.6; letter-spacing: 0; }
 .b-quote footer { margin-top: 20px; font: 400 13px var(--f-mono); }
-:lang(ar) .b-quote footer { font-family: var(--f-ui); font-size: 15px; }
+:lang(ar) .b-quote footer { font-family: var(--f-ui); font-size: 16px; }
 .proof { list-style: none; padding: 0; margin: clamp(32px, 5vw, 64px) 0 0;
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: var(--gutter); border-top: 1px solid var(--line); }
@@ -68,7 +68,7 @@
 .wall b { color: var(--fg); font-weight: 600; }
 .wall b:nth-of-type(odd) { font-family: var(--f-serif); font-style: italic;
   font-weight: 400; color: var(--accent); }
-:lang(ar) .wall { line-height: 1.35; letter-spacing: 0; }
+:lang(ar) .wall { line-height: 1.6; letter-spacing: 0; }
 :lang(ar) .wall b:nth-of-type(odd) { font-style: normal; }
 
 /* Beat 9: closing CTA with a whole wordmark sized to the width */

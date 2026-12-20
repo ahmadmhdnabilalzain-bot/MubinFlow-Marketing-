@@ -17,7 +17,7 @@ for (const v of ['vt', 'taxi', 'astro', 'next']) {
     }
   }
   const p = await b.newPage({ viewport: { width: 1800, height: 700 } });
-  await p.setContent(`<style>body{margin:0;background:#000;display:flex;
+  await p.setContent(`<style>body{margin:0;background:#08080a;display:flex;
     flex-wrap:wrap;gap:4px}img.desk{width:356px}img.phone{height:300px}
     </style>${cells.join('')}`);
   await p.screenshot({ path: `${OUT}sheets/${v}.png`, fullPage: true });

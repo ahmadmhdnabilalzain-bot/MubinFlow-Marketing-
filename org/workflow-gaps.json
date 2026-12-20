@@ -162,9 +162,10 @@
       "unit": "w-website-flow",
       "status": "open",
       "gap": [
-        "held (4sm): judging is held by the owner: the journey",
-        "stops at \"ready to judge\" and cannot file a live making",
-        "run until the hold lifts"
+        "held (4sm, 4tr): judging is held, and visual making is",
+        "paused by the pre-make gate (premake: 4tr) until the lead",
+        "lifts it on the owner's word; the website-concepts journey",
+        "shows the gate refusing the concept step and nothing made"
       ]
     },
     {
@@ -338,9 +339,10 @@
       "unit": "W-F2",
       "status": "open",
       "gap": [
-        "the paid, jobs, delivery and order-rule steps run only",
-        "when MARKETING_ORDERS_DIR is set and the flow tools load;",
-        "without it no order ticks and no reminder or close runs"
+        "wiringOf joins the website machine only when",
+        "MARKETING_ORDERS_DIR is set; without it no website order",
+        "ticks and no reminder or close runs, and the host's",
+        "report does not say so (journey step fails on it)"
       ]
     },
     {
@@ -514,23 +516,18 @@
       "id": "SOC-10",
       "journey": "social-content",
       "step": "previews by email at once",
-      "code": "packages/worker-service/src/social-order.ts:previewOf",
-      "test": [
-        "packages/worker-service/tests/silence.test.ts:",
-        "4ry: one piece: mail at once, reminder at 24 h, ",
-        "approval after 48"
+      "code": [
+        "packages/worker-service/src/social-order.ts:",
+        "previewOf"
       ],
-      "live": null,
-      "unit": "W-F2",
-      "status": "open",
-      "gap": [
-        "BUG: the preview and delivery mails link to",
-        "/client/messages and /client/messages?piece=..., which are",
-        "no page of the app (messages has only a download route;",
-        "the piece page is /client/piece/[id] and reads store",
-        "posts, not the order's pieces), so a client cannot open a",
-        "preview to approve or comment; journey SOC-10 fails on it"
-      ]
+      "test": [
+        "tests/journeys/social-content.test.ts:every link of a preview ",
+        "and of the delivery is a route of the app"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "W-D2",
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SOC-11",
@@ -582,10 +579,10 @@
       "unit": "W-F2",
       "status": "open",
       "gap": [
-        "the zip is made with its guide, but the delivery mail",
-        "links to /client/messages, which is no page of the app,",
-        "and nothing hands the kept zip to the client; the same",
-        "link bug as SOC-10"
+        "the zip and its guide are made, and the delivery link",
+        "now opens a route of the app; nothing yet shows that the route",
+        "serves the social order's kept zip (it is the website job's",
+        "download route)"
       ]
     },
     {
@@ -758,18 +755,15 @@
       "id": "SEO-07",
       "journey": "seo-geo",
       "step": "order machine runs in production",
-      "code": "packages/worker-service/src/jobs-table.ts:JOBS",
-      "test": "packages/worker-service/tests/search-order.test.ts:",
-      "live": null,
+      "code": "packages/worker-service/src/search-order.ts:tick",
+      "test": [
+        "tests/journeys/seo-geo.test.ts:runs from sign-up ",
+        "to the hand-over pack"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-F2",
-      "status": "open",
-      "gap": [
-        "the search order machine is pure: it has no entry in the",
-        "jobs table and no production port, so no clock takes an",
-        "order forward",
-        "who writes the audit findings (site read, AI-answer",
-        "checks) for a paid order is not wired"
-      ]
+      "status": "proven",
+      "gap": []
     },
     {
       "id": "SEO-08",
@@ -1588,12 +1582,14 @@
       ],
       "test": "packages/worker-service/tests/support-answer.test.ts:",
       "live": null,
-      "unit": "w-s-support",
+      "unit": "W-F2 (mail sender) + owner (account)",
       "status": "open",
       "gap": [
-        "the answer is queued as an outbox message; the sender that",
-        "mails it needs the owner's e-mail account (4ry fix note);",
-        "the live send is not filed"
+        "no runner step or process sends the outbox: every client",
+        "e-mail (preview, reminder, 7-day question, support",
+        "answer, delivery, hand-over) is a row in host_kv area",
+        "outbox that no sender takes; needs a mail sender and the",
+        "owner's mail account (journey step fails on it)"
       ]
     },
     {

@@ -24,6 +24,8 @@ export function ensure(fg: string, bg: string, min: number,
   }
   return to;
 }
+/** The deep near-black the bans ask for in place of #000000 (ban 93). */
+export const NEAR_BLACK = "#0A0A0C";
 /** White or near-black, whichever reads better on bg. */
 export const onColour = (bg: string, dark = "#10151C"): string =>
   contrast("#FFFFFF", bg) >= contrast(dark, bg) ? "#FFFFFF" : dark;
@@ -33,7 +35,7 @@ export type Pal = Record<"bg" | "sf" | "tx" | "mu" | "br" | "bt" | "bx" |
 
 function lightPal(t: Tokens): Pal {
   const bg = t.paper, sf = mix(t.paper, "#FFFFFF", 0.7);
-  const tx = ensure(t.ink, sf, 7, "#000000");
+  const tx = ensure(t.ink, sf, 7, NEAR_BLACK);
   const mu = ensure(mix(tx, bg, 0.4), bg, 4.5, tx);
   const br = ensure(t.primary, sf, 4.5, tx);
   const ch = mix(br, sf, 0.88);

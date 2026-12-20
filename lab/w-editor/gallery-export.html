@@ -200,7 +200,7 @@ var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
 var t0=performance.now();
 el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
 tx=(e.clientX-b.left)/b.width;ty=1-(e.clientY-b.top)/b.height;});
-function size(){var d=Math.min(devicePixelRatio||1,C.maxDpr)*sc;
+function size(){var d=Math.min(devicePixelRatio||1,C.maxDpr,2)*sc;
 var w=Math.max(1,Math.round(el.clientWidth*d)),
 h=Math.max(1,Math.round(el.clientHeight*d));
 if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}

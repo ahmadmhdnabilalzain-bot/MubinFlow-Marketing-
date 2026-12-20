@@ -1,6 +1,7 @@
 // The engine over the bound steps (LEDGER 4lc, 4qp): order of steps,
 // waits on the client with a reminder, a paid step held without an
 // allowance, a re-tick that does nothing twice. Stubbed flow and maker.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

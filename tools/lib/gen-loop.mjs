@@ -1,0 +1,130 @@
+// The one generation loop (LEDGER 4ty): `generate(job, ports)`.
+//   1 pool    the job's service segments (LEDGER 4tt-4tx)
+//   2 draft   Sonnet writes; media: Sonnet writes the plan, the
+//             approved media model renders it (pre-make gate first)
+//   3 review  Opus reviews against the same segments: adjustments
+//   4 adjust  Sonnet applies every one (applied, or refused + reason)
+//   5 final   made from the adjusted draft or plan
+// While org/gen-loop.json holds the review (4ts) steps 1-2 run and the
+// record says "review held (4ts)"; nothing becomes final. Every call
+// goes through `ports.model`, which the call sites wire to the usage
+// gateway, so the Opus review shares the run budget with every seat.
+import { assertPremake } from "./pre-make.mjs";
+import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
+  reviewHeld } from "./gen-loop-config.mjs";
+import { openPool } from "./gen-loop-pool.mjs";
+import { assertDeliverable, parseAdjust, parseReview, sha, STEPS } from
+  "./gen-loop-record.mjs";
+
+export { assertDeliverable, LoopRefusal };
+export const HELD_NOTE = "review held (4ts)";
+
+const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
+  .join("\n\n");
+const FORM = {
+  draft: "Write the draft for the job below, carrying every rule of the "
+    + "segments.",
+  review: "Review against the same segments. Answer one JSON object: "
+    + '{"adjustments":[{"what","where","rule"}],"checked":[{"segment",'
+    + '"reason"}]}. An empty list needs a reason per segment.',
+  adjust: "Apply every adjustment. Answer one JSON object: "
+    + '{"outcomes":[{"index","status":"applied|refused","reason"}],'
+    + '"text":"the adjusted draft"}.',
+};
+
+async function ask(ctx, step, model, task, files = []) {
+  // the segments ride in the message, not the system argument: the
+  // command line's argument limit is already near the door's size
+  const seg = carried(ctx.pool.segments);
+  const system = FORM[step];
+  const want = step === "review" ? isOpus : isSonnet;
+  if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
+  const a = await ctx.ports.model({ step, model, system, carried: seg,
+    task: `${seg}\n\n--- job ---\n${task}`, files,
+    segments: ctx.pool.segments, job: ctx.job });
+  if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
+    + `served by ${a.model}`);
+  ctx.record.calls.push({ step, model: a.model ?? model,
+    segments: ctx.pool.segments.map((s) => s.sha) });
+  return a.text;
+}
+
+const mark = (r, name, status) => r.steps.push({ name, status });
+
+async function draftStep(ctx, media) {
+  const text = await ask(ctx, "draft", ctx.models.draft, ctx.job.task);
+  mark(ctx.record, "pool", "done");
+  mark(ctx.record, "draft", "done");
+  if (!media) return { text };
+  assertPremake({ kind: ctx.job.premakeKind ?? ctx.job.kind,
+    madeBy: ctx.job.madeBy, inputs: ctx.job.inputs ?? [], prompt: text },
+  { config: ctx.job.premakeConfig });
+  const render = await ctx.ports.render({ plan: text, stage: "draft",
+    job: ctx.job });
+  return { text, render };
+}
+
+async function reviewStep(ctx, draft) {
+  const task = `${ctx.job.task}\n\n--- draft ---\n${draft.text}`
+    + (draft.render ? `\n\n--- render ---\n${draft.render.note ?? ""}` : "");
+  const text = await ask(ctx, "review", ctx.models.review, task,
+    draft.render?.files ?? []);
+  mark(ctx.record, "review", "done");
+  return parseReview(text, ctx.pool.segments);
+}
+
+async function adjustStep(ctx, draft, review) {
+  if (review.adjustments.length === 0) {
+    mark(ctx.record, "adjust", "none-needed");
+    return draft.text;
+  }
+  const list = JSON.stringify(review.adjustments);
+  const text = await ask(ctx, "adjust", ctx.models.draft,
+    `${ctx.job.task}\n\n--- draft ---\n${draft.text}\n\n--- adjustments `
+    + `---\n${list}`);
+  const a = parseAdjust(text, review.adjustments.length);
+  ctx.record.adjustments = review.adjustments.map((x, i) => ({ ...x,
+    ...a.rows[i] }));
+  mark(ctx.record, "adjust", "done");
+  return a.text;
+}
+
+async function finalStep(ctx, adjusted, media) {
+  const content = media
+    ? (await ctx.ports.render({ plan: adjusted, stage: "final",
+      job: ctx.job })).content : adjusted;
+  mark(ctx.record, "final", "done");
+  ctx.record.finalHash = sha(content);
+  ctx.record.status = "final";
+  return content;
+}
+
+/** Runs the five steps of one job. `job`: { id, kind, service,
+ * segments, task, madeBy?, inputs?, premakeConfig? }. `ports`:
+ * { model(call), render?(call), pool?(job), config? }. Returns
+ * { content, record }; `content` is null while the review is held
+ * (the draft is then in `draft`, never final). */
+export async function generate(job, ports) {
+  const cfg = ports.config ?? loopConfig();
+  const models = loopModels(cfg);
+  const { media } = kindInfo(cfg, job.kind);
+  const pool = (ports.pool ?? ((j) => openPool(j, undefined, cfg)))(job);
+  const record = { version: 1, job: job.id, kind: job.kind,
+    service: pool.services.join(","), pool: { segments:
+      pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
+    draftModel: models.draft,
+    reviewModel: models.review, steps: [], calls: [], adjustments: [],
+    status: "open" };
+  const ctx = { job, ports, models, pool, record };
+  const draft = await draftStep(ctx, media);
+  if (reviewHeld(cfg)) {
+    record.status = "review-held";
+    record.note = HELD_NOTE;
+    for (const n of STEPS.slice(2)) mark(record, n, "held");
+    return { content: null, draft: draft.text, record };
+  }
+  const review = await reviewStep(ctx, draft);
+  const adjusted = await adjustStep(ctx, draft, review);
+  const content = await finalStep(ctx, adjusted, media);
+  return assertDeliverable({ content, record });
+}

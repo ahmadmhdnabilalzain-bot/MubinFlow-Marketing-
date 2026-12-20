@@ -1748,3 +1748,9 @@ Large site sets are gated per site, not per string.
 - `packages/ui-library/src/samples-ar.ts`: 296 strings
 - `packages/ui-library/src/samples.ts`: 1 strings
 - `packages/ui-library/src/strings.ts`: 31 strings
+
+### social order lines and guide (1 file)
+
+- `org/social-client-lines.json`: the lines of the social content
+  order (messages, usage guide, screen labels), English and Arabic.
+  Waiting for the gate; move into org/client-arabic/ when gated.
