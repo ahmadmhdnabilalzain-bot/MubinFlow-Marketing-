@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { marketingCloseStep, marketingStartJobStep }
   from "@payroll/marketing/marketing";
-import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
-import { connectCloudflare, runLiveCheck } from "../src/server/job-delivery";
+import { jobAct, jobOf } from "../src/server/data/mine-job";
+import { autoLiveCheck, connectCloudflare } from "../src/server/job-delivery";
 import { cfWorld } from "../../../packages/domain-connect/tests/cf-kit";
 import type { HostingDeps } from "@payroll/marketing-domain-connect";
 import { CLIENT, jobWorld } from "./job-world";
@@ -111,14 +111,10 @@ describe("hosting, changes, approval and the live check", () => {
     const first = await marketingCloseStep(env, k, agent, "approved");
     expect(first.ok ? "" : first.message).toContain("not approved");
   });
-  it("the live check is the operator's, and a client may not run it",
+  it("4qz: the live check is the system's, with no domain it waits",
     async () => {
-      const no = await jobLiveCheck(w.owner, CLIENT, w.job,
-        form({ build: "none" }));
-      expect(no.ok).toBe(false);
-      const bad = await runLiveCheck(w.kit, CLIENT, w.job,
-        form({ build: "../x" }));
-      expect(bad.ok).toBe(false);
+      const r = await autoLiveCheck(w.kit, CLIENT, w.job);
+      expect(r.ok).toBe(false);
     });
 });
 

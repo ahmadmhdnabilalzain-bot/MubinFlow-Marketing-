@@ -150,18 +150,6 @@
       "firstShot": "المحاولة الأولى",
       "changes": "التغييرات"
     },
-    "job": {
-      "title": "الفحص المباشر",
-      "domain": "النطاق",
-      "pointsAt": "العنوان الذي يشير إليه النطاق",
-      "build": "مجلد البناء",
-      "version": "نسخة البناء",
-      "run": "افحص الموقع المنشور",
-      "result": {
-        "passed": "نجح وتم تسجيله.",
-        "failed": "لم ينجح؛ تم تسجيله."
-      }
-    },
     "changeOrders": {
       "title": "أوامر التغيير",
       "lead": "ينتظر كل أمر تغيير سعرك، ثم دفع العميل.",
@@ -1130,7 +1118,6 @@
     "checkoutHostedSession": "صفحة الدفع",
     "clientOrders": "الطلبات والفواتير",
     "clientJob": "مهمة موقعك",
-    "operatorJob": "الفحص المباشر لموقع",
     "clientPlan": "خطتك",
     "clientConnectId": "الربط",
     "clientFigures": "أرقامي",

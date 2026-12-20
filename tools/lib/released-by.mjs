@@ -14,7 +14,7 @@ function agentProblems(at, id, row, arts) {
     return out;
   }
   const art = arts.find((a) => a.id === id);
-  if (art?.signOff !== undefined && art.signOff !== row.releaseSeat) {
+  if (typeof art?.signOff === 'string' && art.signOff !== row.releaseSeat) {
     out.push(`${at}: releaseSeat ${row.releaseSeat} is not the sign-off `
       + `seat ${art.signOff}`);
   }
