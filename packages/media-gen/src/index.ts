@@ -311,3 +311,8 @@ export {
   applyUploads, makeUpload, sniff, UPLOAD_CAPS, uploadRecords,
 } from "./fal-upload";
 export type { Upload, UploadKind, UploadRecord } from "./fal-upload";
+export {
+  dubAudio, dubThenRelip, planRelip, RELIP_PROMPT, relipFilmCheck,
+  relipLimits,
+} from "./dub-relip";
+export type { DubAudioArgs, DubRelipArgs, RelipArgs } from "./dub-relip";

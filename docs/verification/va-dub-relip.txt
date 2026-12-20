@@ -1,0 +1,21 @@
+va-dub-relip: proof of 2026-12-20 (not judged; no call made by ear)
+
+Built: packages/media-gen/src/dub-relip.ts (dubAudio, planRelip,
+dubThenRelip, relipFilmCheck, relipLimits, RELIP_PROMPT) and
+tests/dub-relip.test.ts (6 tests: before the change 6 fail, after 6 pass).
+Package: 49 files, 520 tests pass, 1 skipped; tsc --noEmit passes;
+check-lines and pool ingest-check pass.
+
+PARTIAL live proof. The dub half did NOT run: no ElevenLabs key is
+available to this session. The second call ran live through our real
+planRelip and runFalOp with shot1-speaks.mp4 as the film and, as the
+audio, the film's own extracted track (film-own-track.flac). That
+proves the plan, the two uploads and the Muse video-to-video call; it
+is not a dub and says nothing about a mouth following new words.
+
+Spend (fal, one call): 723200 millionths of a dollar by our table
+(meta/muse-video-2/video-to-video, 5 s out plus 4.04 s in).
+Files: lab/cap-map/video-a/va-dub-relip/ relip-second-call.mp4
+(1280x720, 24 fps, 5.0 s, AAC track; the length is the seconds
+rounded up), relip-proof.log.json, relip-facts.txt, relip-proof.mts.
+Not run: the English to Arabic dub, va-sync-check (not merged).
