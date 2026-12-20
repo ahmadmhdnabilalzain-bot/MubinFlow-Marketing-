@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:38Z
+Updated: 2026-12-20T20:51Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,13 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Merged 20:50Z: rows-social-campaigns (8 rows closed), rv-sched-labels,
+w-site-blocks, rv-model-upload, rv-ads-roi. Reviews running:
+claude/w-review-blocks-labels, claude/w-review-model-roi. W-ARABIC-GATE
+also gates client:social and the campaigns order texts (14+14 rows).
+Owner list: 14 social-campaigns human-call rows and 16 logo by-design
+rows need an owner ruling or a new exception kind.
 
 ### Capability maps (LEDGER 4vy), launched 20:37Z
 Six W-CAP-MAP sessions (brief docs/briefs/w-cap-map.md), branches
