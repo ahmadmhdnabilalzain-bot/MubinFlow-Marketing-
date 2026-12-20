@@ -36,7 +36,9 @@ in Jumeirah, Dubai, every day from 7am.">
 <a class="cta" href="#visit">Book a table</a>
 <section id="visit"><h2>Visit us</h2><p>Jumeirah Beach Road, Dubai.</p>
 </section></main></body></html>`;
-const CSS = `body{margin:0;font:18px/1.6 system-ui;background:#f6f1e9;
+const CSS = `@font-face{font-family:Inter;src:url(fonts/Inter-Regular.woff2)
+format("woff2");font-weight:100 900}
+body{margin:0;font:18px/1.6 Inter,system-ui;background:#f6f1e9;
 color:#2b2118}main{max-width:40rem;margin:0 auto;padding:2rem 1rem}
 .cta{display:inline-block;padding:.9rem 1.4rem;background:#8a4b1f;
 color:#fff;border-radius:.5rem;min-height:44px}`;
@@ -50,6 +52,10 @@ const files = [{ path: "index.html", bytes: enc(HTML) },
   { path: "assets/app.css", bytes: enc(CSS) },
   { path: "assets/logo.svg", bytes: enc(LOGO) },
   { path: "assets/hero.png", bytes: PNG },
+  // our own font: the real Inter file of the brand kit
+  { path: "assets/fonts/Inter-Regular.woff2", bytes: readFileSync(
+    path.join(import.meta.dirname, "../../../packages/brand-kit/fonts/web/"
+      + "inter-latin-wght.woff2")) },
   { path: "robots.txt", bytes: enc("User-agent: *\nAllow: /\n") }];
 
 const w = await world(17);
@@ -62,6 +68,11 @@ console.log("record client-supplied:", JSON.stringify(
   await marketingRecordAsset(w.store, { client: C, jobNumber: w.job,
     path: "assets/logo.svg", origin: "client-supplied",
     upload: "uploads/rimal-logo.svg", by: "owner", at: w.now() })));
+// asset 3: one of our fonts; its licence text comes from the repository
+console.log("record font:", JSON.stringify(await marketingRecordAsset(
+  w.store, { client: C, jobNumber: w.job,
+    path: "assets/fonts/Inter-Regular.woff2", origin: "our-font",
+    font: "Inter", at: w.now() })));
 // asset 2: a picture made by a model; the loop record names model and route
 console.log("record made:", JSON.stringify(await marketingRecordAsset(
   w.store, { client: C, jobNumber: w.job, path: "assets/hero.png",
@@ -83,6 +94,9 @@ const stored = path.join(process.env.MARKETING_ZIPS_DIR!, d.delivery.stored
   .replace(/^zips\//, ""));
 const zip = readZip(readFileSync(stored));
 console.log(execFileSync("unzip", ["-tq", stored]).toString().trim());
+const ofl = zip.get("assets/fonts/Inter-OFL.txt");
+console.log(`\nfont licence text beside the font: ${ofl ? "yes, "
+  + `${ofl.length} chars, first line: ${ofl.split("\n")[0]}` : "MISSING"}`);
 for (const p of ["reports/LICENCE.txt", "reports/scan-report.md",
   "reports/audit-ai-visibility-schema.md"]) {
   const t = zip.get(p) ?? "(MISSING)";
