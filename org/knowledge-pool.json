@@ -616,20 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2745,
-   "bytes": 14591234
+   "files": 2746,
+   "bytes": 14595311
   },
   "logo-and-identity/studies": {
-   "files": 2243,
-   "bytes": 11172228
+   "files": 2244,
+   "bytes": 11186889
   },
   "social-content/studies": {
-   "files": 2497,
-   "bytes": 12765444
+   "files": 2498,
+   "bytes": 12769521
   },
   "social-campaigns/studies": {
-   "files": 2670,
-   "bytes": 13722626
+   "files": 2671,
+   "bytes": 13726703
   },
   "website/order-steps": {
    "files": 49,
@@ -656,24 +656,24 @@
    "bytes": 307135
   },
   "website/craft": {
-   "files": 1653,
-   "bytes": 10869179
+   "files": 1665,
+   "bytes": 10918967
   },
   "logo-and-identity/craft": {
    "files": 886,
    "bytes": 6085879
   },
   "social-content/craft": {
-   "files": 1545,
-   "bytes": 10225182
+   "files": 1556,
+   "bytes": 10260309
   },
   "seo-geo/craft": {
    "files": 948,
    "bytes": 6588927
   },
   "social-campaigns/craft": {
-   "files": 1628,
-   "bytes": 10801992
+   "files": 1639,
+   "bytes": 10837119
   },
   "ugc-photo-video/craft": {
    "files": 1469,
@@ -10836,6 +10836,13 @@
      ]
     },
     "website": {
+     "cm-b-know.md": [
+      "Playbook: 3D and immersive website blocks (web-...",
+      "Use when a client's site order asks for somethi...",
+      "4ab47e2f0a0cabe9",
+      "studies",
+      14661
+     ],
      "rv-k-site-commerce.md": [
       "Playbook: booking, enquiries, a blog and sellin...",
       "Use when a small UAE business wants its own sit...",
@@ -40231,9 +40238,9 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "44170b8d7e391a35",
+     "d928c492a9f72218",
      "craft",
-     21484
+     26465
     ],
     "brand.md": [
      "Studio catalogue: Brand",
@@ -40249,6 +40256,20 @@
      "craft",
      8939
     ],
+    "data-race.md": [
+     "Studio catalogue: Data race",
+     "Generated from the families of packages/studio...",
+     "32af43c13b7f3499",
+     "craft",
+     2790
+    ],
+    "diagram.md": [
+     "Studio catalogue: Flow diagram",
+     "Generated from the families of packages/studio...",
+     "8c2e4987961685e5",
+     "craft",
+     2340
+    ],
     "finish-2.md": [
      "Studio catalogue: Finish (part 2)",
      "Generated from the families of packages/studio...",
@@ -40262,6 +40283,13 @@
      "2bb3ed9c068aca6d",
      "craft",
      7668
+    ],
+    "geo.md": [
+     "Studio catalogue: Map route and globe arcs",
+     "Generated from the families of packages/studio...",
+     "c748c2b999f50490",
+     "studies",
+     4077
     ],
     "graphics-2.md": [
      "Studio catalogue: Graphics and data (part 2)",
@@ -40284,12 +40312,40 @@
      "craft",
      3162
     ],
+    "joins-fx.md": [
+     "Studio catalogue: Filter-built transitions",
+     "Generated from the families of packages/studio...",
+     "e1f8d83b9857a9af",
+     "craft",
+     6729
+    ],
     "joins.md": [
      "Studio catalogue: Transitions and joins",
      "Generated from the families of packages/studio...",
      "052fbbd9def12a9a",
      "craft",
      8079
+    ],
+    "particles.md": [
+     "Studio catalogue: Particles",
+     "Generated from the families of packages/studio...",
+     "e59fb6cc23563f00",
+     "craft",
+     2929
+    ],
+    "path-morph.md": [
+     "Studio catalogue: Path and shape morph",
+     "Generated from the families of packages/studio...",
+     "9c3f0e9b0c65a03c",
+     "craft",
+     2308
+    ],
+    "physics2d.md": [
+     "Studio catalogue: Baked 2D physics",
+     "Generated from the families of packages/studio...",
+     "09f1d4bb8ca378dd",
+     "craft",
+     1251
     ],
     "picture-2.md": [
      "Studio catalogue: Picture (part 2)",
@@ -40305,6 +40361,13 @@
      "craft",
      8223
     ],
+    "puppet.md": [
+     "Studio catalogue: Layered 2D character rig",
+     "Generated from the families of packages/studio...",
+     "f85b4f5f56cfa76f",
+     "craft",
+     1514
+    ],
     "recipes-2.md": [
      "Studio catalogue: Recipes (part 2)",
      "Generated from the families of packages/studio...",
@@ -40318,6 +40381,27 @@
      "07c48286ecd2ce2a",
      "craft",
      5492
+    ],
+    "stylise.md": [
+     "Studio catalogue: Stylise",
+     "Generated from the families of packages/studio...",
+     "dd30e8134ed0935f",
+     "craft",
+     4581
+    ],
+    "text-warp.md": [
+     "Studio catalogue: Warped type",
+     "Generated from the families of packages/studio...",
+     "0de636018559ff18",
+     "craft",
+     1843
+    ],
+    "track-pin.md": [
+     "Studio catalogue: Track pin",
+     "Generated from the families of packages/studio...",
+     "881319b366f85f69",
+     "craft",
+     1718
     ],
     "type-in-motion-2.md": [
      "Studio catalogue: Type in motion (part 2)",
@@ -40346,6 +40430,13 @@
      "fe816ed48b91594f",
      "craft",
      8013
+    ],
+    "write-on.md": [
+     "Studio catalogue: Write-on",
+     "Generated from the families of packages/studio...",
+     "f825aee810ca4002",
+     "craft",
+     2143
     ]
    },
    "taste": {

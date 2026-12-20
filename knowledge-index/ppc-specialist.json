@@ -2589,23 +2589,24 @@
   ]},
   {"file":
    "small-budget.md",
-   "hash":"91b29f7405",
+   "hash":"90de4d97b3",
    "tags":[
    "enquiry","click","monthly","jobs","spend","conversion","cost",
-   "method"
+   "budget"
   ],"sections":[
    [1,1,"Playbook: a very small monthly budget"],
    [5,2,"Trigger"],
    [11,2,"1. One channel, a measured step"],
-   [19,2,"2. Spend and reserve"],
-   [26,2,"3. Build"],
-   [35,2,"4. Bid method"],
-   [45,2,"5. Arithmetic"],
-   [72,2,"6. What to refuse, in plain words"],
-   [82,2,"7. Read dates and rules"],
-   [91,2,"8. Needed before the first dirham"],
-   [97,2,"Traps"],
-   [104,2,"Choosing"]
+   [19,2,"The plan's first lines"],
+   [28,2,"2. Spend and reserve"],
+   [35,2,"3. Build"],
+   [45,2,"4. Bid method"],
+   [55,2,"5. Arithmetic"],
+   [82,2,"6. What to refuse, in plain words"],
+   [92,2,"7. Read dates and rules"],
+   [101,2,"8. Needed before the first dirham"],
+   [107,2,"Traps"],
+   [114,2,"Choosing"]
   ]},
   {"file":
    "snapchat-campaign-build.md",
@@ -2770,20 +2771,21 @@
   ]},
   {"file":
    "whatsapp-lead-forms.md",
-   "hash":"b762ca2444",
+   "hash":"8aeec18c23",
    "tags":[
-   "form","leads","reply","whatsapp","window","judgment","answers","chat"
+   "form","reply","leads","whatsapp","window","judgment","answers","chat"
   ],"sections":[
    [1,1,"Playbook: click-to-WhatsApp and lead-form campaigns"],
    [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [16,2,"Steps"],
-   [63,2,"Decision points"],
-   [82,2,"Quality gate"],
-   [87,2,"Output"],
-   [91,2,"Failure modes"],
-   [110,2,"Spend guardrail"],
-   [115,2,"Effort"]
+   [10,2,"Reply templates: Arabic and dialect"],
+   [20,2,"Inputs"],
+   [26,2,"Steps"],
+   [73,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [97,2,"Output"],
+   [101,2,"Failure modes"],
+   [120,2,"Spend guardrail"],
+   [125,2,"Effort"]
   ]}
  ]},
  {"dir":"templates","files":[

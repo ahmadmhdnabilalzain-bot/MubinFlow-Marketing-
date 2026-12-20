@@ -1918,21 +1918,21 @@
   ]},
   {"file":
    "forms-and-lead-flows.md",
-   "hash":"9fe52babdf",
+   "hash":"5777e49fe4",
    "tags":[
-   "forms","lead","field","whatsapp","call","first","frameworks","phone"
+   "forms","lead","field","whatsapp","first","call","frameworks","phone"
   ],"sections":[
    [1,1,"Playbook: optimise forms and lead flows"],
-   [17,2,"Inputs"],
-   [22,2,"Steps"],
-   [59,2,"Open-day and launch-event registration"],
-   [102,2,"Instant confirmation and response by channel"],
-   [110,2,"Decision points"],
-   [122,2,"Choosing"],
-   [134,2,"More traps"],
-   [145,2,"Failure modes"],
-   [151,2,"Form checklist: design-system rules"],
-   [158,2,"What to check first when completions are low"]
+   [25,2,"Inputs"],
+   [30,2,"Steps"],
+   [67,2,"Open-day and launch-event registration"],
+   [110,2,"Instant confirmation and response by channel"],
+   [118,2,"Decision points"],
+   [130,2,"Choosing"],
+   [142,2,"More traps"],
+   [153,2,"Failure modes"],
+   [159,2,"Form checklist: design-system rules"],
+   [166,2,"What to check first when completions are low"]
   ]},
   {"file":
    "funnel-analysis.md",
