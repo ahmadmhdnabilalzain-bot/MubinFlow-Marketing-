@@ -22,14 +22,20 @@ async function act(f: FormData, a: (plan: string) => AdsAct | null) {
   redirect(withoutBase(here) + (r.ok ? "?r=ok" : "?e=other"));
 }
 
-export const approveAd = (f: FormData) => act(f, () => ({
-  kind: "approve-creative", creative: text(f, "creative") }));
+export async function approveAd(f: FormData) {
+  return act(f, () => ({ kind: "approve-creative",
+    creative: text(f, "creative") }));
+}
 
-export const changeAd = (f: FormData) => act(f, () => {
-  const note = text(f, "note").slice(0, 1500);
-  return note ? { kind: "revise", creative: text(f, "creative"), note }
-    : null;
-});
+export async function changeAd(f: FormData) {
+  return act(f, () => {
+    const note = text(f, "note").slice(0, 1500);
+    return note ? { kind: "revise", creative: text(f, "creative"), note }
+      : null;
+  });
+}
 
-export const approveBudget = (f: FormData) => act(f, (plan) => ({
-  kind: "approve-money", plan, totalAed: Number(text(f, "total")) }));
+export async function approveBudget(f: FormData) {
+  return act(f, (plan) => ({ kind: "approve-money", plan,
+    totalAed: Number(text(f, "total")) }));
+}

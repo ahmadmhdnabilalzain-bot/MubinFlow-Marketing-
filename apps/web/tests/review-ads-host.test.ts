@@ -4,6 +4,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
+import { openOrder } from "./ads-kit";
 
 const OWN = vi.hoisted((): Record<string, string[]> => ({
   "kestrel-bakery": ["ord-1"], "other-florist": ["ord-9"] }));
@@ -44,6 +45,9 @@ describe("the ads form is filed only for the client's own order", () => {
     async () => {
       const h = await host(await freshDb());
       state.prod = h;
+      // the sign-up's own records: the action checks them as well
+      await openOrder(h, "kestrel-bakery", "ord-1");
+      await openOrder(h, "other-florist", "ord-9");
       const s = adsFormStore(h.db, h.time.iso);
       expect(await run(form("ord-9"))).toContain("error=not-yours");
       expect(await run(form("made-up"))).toContain("error=not-yours");

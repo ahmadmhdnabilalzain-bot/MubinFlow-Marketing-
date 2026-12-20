@@ -78,6 +78,6 @@ describe("a clock that gives no time", () => {
     w.off();
     refused(await w.r.connector.publish(w.r.host.capabilities.worker,
       CLIENT, { idempotencyKey: "key-1234567890",
-        post: post("short-video", ["demo-bakery/film.mp4"]) }));
+        post: post("short-video", ["demo-bakery/film.mp4"]) as never }));
   });
 });

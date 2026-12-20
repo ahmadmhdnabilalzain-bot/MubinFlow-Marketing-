@@ -79,7 +79,7 @@ export function rig(o: Opt = {}) {
     store: { get: async () => ({ ok: false }) } } } } as never;
   const tick = (at: string) => adsOrderJobs(e, ports, C, at);
   const pay = (at = START) => openAdsOrder(e, { client: C, order: ORDER,
-    at, event: "evt-1" });
+    at, event: { id: "evt-1" } });
   const act = (a: Partial<AdsAct> & { kind: AdsAct["kind"] }) =>
     st.acts.push({ id: `a${st.acts.length + 1}`, at: START, by: "Sara",
       signedInAs: C, ...a } as AdsAct);

@@ -29,6 +29,14 @@ const ALLOWED = new Set([
   // puts a payment the verified event recorded (recordVerifiedPayment,
   // called only after the signature check) on its order file
   "packages/host-prod/src/runner-orders.ts",
+  // the client's own shop order, marked paid only from the shop's pay
+  // door (`confirmPayment` asks the door; only the door's word counts)
+  "packages/site-shop/src/orders.ts",
+  // the ads order's own file: `openAdsOrder` takes the verified payment
+  // event as its proof, refuses without one and writes nothing (4qx);
+  // its only caller is the verified-payment starter (host-prod
+  // order-machines `adsMachine`)
+  "packages/worker-service/src/ads-order.ts",
 ]); // a provider charge that succeeded
 const WRITES = /state:\s*["']paid["']|markPaid|markedBy/;
 // `paid: true` writes only as a record built into a binding or handed
@@ -40,7 +48,7 @@ export const writesPaid = (src: string): boolean =>
 
 describe("4qx: no code path marks an order paid except the verified "
   + "Stripe event", () => {
-  it("no file outside the allowed four writes the paid state", () => {
+  it("no file outside the allowed list writes the paid state", () => {
     const hits = product.filter((f) => !ALLOWED.has(rel(f)))
       .filter((f) => !rel(f).startsWith("packages/delivery-profiles/"))
       .filter((f) => writesPaid(readFileSync(f, "utf8"))).map(rel);
@@ -58,6 +66,14 @@ describe("4qx: no code path marks an order paid except the verified "
     expect(writesPaid("out.push({ order, paid: true, waiting });"))
       .toBe(false);
   });
+  it("openAdsOrder is called only from the verified-payment starter",
+    () => {
+      const callers = product.filter((f) => /openAdsOrder\(/
+        .test(readFileSync(f, "utf8"))).map(rel).sort();
+      expect(callers).toEqual([
+        "packages/host-prod/src/order-machines.ts",
+        "packages/worker-service/src/ads-order.ts"]);
+    });
   it("the manual paths are gone", () => {
     expect(existsSync(join(ROOT,
       "apps/web/src/app/operator/orders/actions.ts"))).toBe(false);

@@ -11,7 +11,7 @@ import {
 import { adsPreviewOver } from "../src/ads-preview";
 import type { AdsCreative, AdsPlan } from "../src/ads-ports";
 import { queuedMessages } from "../src/client-messages";
-import { C, ORDER, own, rig, START } from "./ads-kit";
+import { C, FORM, ORDER, own, rig, START } from "./ads-kit";
 
 type ModelSession = Ask["session"];
 const limits = { maxTurns: 2, maxSeconds: 5, maxCostMicros: 1000 };
@@ -129,8 +129,8 @@ const PLAN: AdsPlan = { id: `${ORDER}-plan1`, monthlyAed: 3001,
     { platform: "meta", adAccountId: "meta-1", dailyAed: 50, days: 30,
       totalAed: 1500 }] };
 
-function door() {
-  const r = rig();
+function door(o: Parameters<typeof rig>[0] = {}) {
+  const r = rig(o);
   const s = recorded();
   let made = 0;
   const inner = async () => { made++; return [D, B, A]; };
@@ -161,10 +161,12 @@ describe("the door the order's preview step calls", () => {
     });
   it("runs through the order step: ranked before the client acts",
     async () => {
-      const d = door();
+      // The maker's ads are all for meta, so the order is meta only: the
+      // order step refuses a plan with a platform that has no ads.
+      const d = door({ form: { ...FORM, platforms: [FORM.platforms[0]!] } });
       d.r.ports.preview = d.preview;
       await d.r.pay();
-      d.r.st.linked = [own("meta"), own("tiktok")];
+      d.r.st.linked = [own("meta")];
       await d.r.tick(START);
       const run = await d.r.records.get<{ creatives: Record<string,
         { status: string }> }>("ads-order", `${C}/${ORDER}`);

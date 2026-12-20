@@ -94,7 +94,7 @@ OrderMachine {
   return { id: "ads", owns: (_c, _o, service) => service === "paid-social",
     async paid(p) {
       await openAdsOrder(env(), { client: p.client, order: p.order,
-        at: p.at, event: p.event.id });
+        at: p.at, event: p.event });
       const ran = await adsOrderJobs(env(), ports, p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0].slot } : {}) };
     } };

@@ -12,6 +12,14 @@ vi.mock("next/navigation", () => ({ redirect: (u: string) => {
   throw new Error(`REDIRECT ${u}`); } }));
 vi.mock("../src/server/seat", () => ({
   requireSeat: async () => state.seat }));
+// the client's own orders, read from the sign-up records of the host
+vi.mock("../src/server/data/mine-money", () => ({
+  moneyOf: async (_s: unknown, client: string) => {
+    const l = await (state.prod as Awaited<ReturnType<typeof host>>)
+      .ports.store.list(client, "signup-order");
+    return { ok: true, value: { orders: l.ok ? l.records.map((r) =>
+      ({ id: (r.record as { id: string }).id })) : [] } };
+  } }));
 vi.mock("../src/server/host", () => ({
   kit: async () => ({ prod: state.prod }) }));
 

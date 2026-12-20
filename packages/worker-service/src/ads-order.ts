@@ -24,15 +24,21 @@ const win = (r: AdsRun) => typeof r.cfg.silenceHours === "number"
   : marketingWindowFloor("first");
 
 /** The order opens when its payment is verified, once; no record, no
- * machine, so nothing starts before payment. */
+ * machine, so nothing starts before payment. The proof is the verified
+ * payment event (from the payment callback's signature check): a call
+ * without one is refused and writes nothing (LEDGER 4qx). */
 export async function openAdsOrder(e: JobEnv, p: { client: string;
-  order: string; at: string; event?: string }, joined = true):
-  Promise<AdsOrderRecord> {
+  order: string; at: string; event: { id: string; amountFils?: number } },
+joined = true): Promise<AdsOrderRecord> {
+  const id = (p.event as { id?: unknown } | null | undefined)?.id;
+  if (typeof id !== "string" || id === "") {
+    throw new Error("the order opens only on a verified payment event");
+  }
   const key = `${p.client}/${p.order}`;
   const was = await e.records.get<AdsOrderRecord>(ORDERS, key);
   if (was) return was;
-  const rec: AdsOrderRecord = { paid: true, paidAt: p.at,
-    ...(p.event ? { event: p.event } : {}) };
+  // The record is the order's own file, written on that proof only.
+  const rec: AdsOrderRecord = { paid: true, paidAt: p.at, event: id };
   await e.records.put(ORDERS, key, rec);
   if (joined) await queueClientMessage(e, { client: p.client, key:
     `ads/${p.order}/paid`, kind: "stage", at: p.at,
