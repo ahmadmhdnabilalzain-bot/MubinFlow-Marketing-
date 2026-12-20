@@ -63,8 +63,7 @@ adviser with a note; we do not draw it alone.
 - Seven-lens review: fits every route round and the final mark.
 - A shorter check (language, symbol, shape): fits a quick revision of a
   small detail; fails a new mark.
-- Outside reader panel: fits a mark for a wide public audience; needs
-  the client to supply the readers; we cannot recruit them.
+- Outside reader panel: not offered; no person is recruited.
 Why not the nearest alternative (4gx): the cliché list alone catches
 known traps and misses a new double reading.
 Guidance for marketers, not legal advice or religious rulings.

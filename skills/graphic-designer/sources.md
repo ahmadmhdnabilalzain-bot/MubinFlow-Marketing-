@@ -187,14 +187,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: UAE copyright law dates and status
-## S39
-- title: Adobe Firefly legal FAQs for enterprise customers
-- publisher: Adobe
-- url: https://www.adobe.com/cc-shared/assets/pdf/enterprise/firefly-legal-faqs-enterprise-customers-2024-06-11.pdf
-- published: 2024-06-11
-- retrieved: 2026-12-06
-- tier: P
-- supports: Firefly indemnity conditions and exclusions
 ## S42
 - title: UAE Media Council advertising guide (now the NMA)
 - publisher: National Media Council (now the NMA) via u.ae
@@ -203,14 +195,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: advertising content standards on religion, emblems, morality
-## S43
-- title: Adobe Stock additional terms
-- publisher: Adobe
-- url: https://wwwimages2.adobe.com/content/dam/cc/en/legal/servicetou/Stock-Additional-Terms_en_US_20240617.pdf
-- published: 2024-06-17
-- retrieved: 2026-12-06
-- tier: P
-- supports: Standard, Enhanced and Extended licence limits
 ## S45
 - title: Create design export job
 - publisher: Canva Developers
@@ -395,22 +379,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: TikTok reads C2PA and labels realistic AI content
-## S40
-- title: OpenAI Terms of Use
-- publisher: OpenAI
-- url: https://openai.com/policies/terms-of-use/
-- published: 2026-01-01
-- retrieved: 2026-12-06
-- tier: P
-- supports: output ownership, no user indemnity
-## S41
-- title: Stability AI licence
-- publisher: Stability AI
-- url: https://stability.ai/license
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: community licence revenue threshold
 ## S44
 - title: Create design autofill job
 - publisher: Canva Developers
@@ -483,14 +451,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: GIF encoding quality options
-## S60
-- title: Stable Image Ultra API reference
-- publisher: Stability AI
-- url: https://docs.stability.ai/api-reference/generate/stable-image-ultra.md
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Stability seed, aspect ratios, rate limit
 ## S62
 - title: Responsive display ad specifications
 - publisher: Google Ads Help
@@ -1556,15 +1516,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: one free app with Vector, Pixel and Layout; Canva account needed;
   AI tools need a paid plan
 
-## S10607
-- title: FLUX.1 [dev] Non-Commercial License
-- publisher: Black Forest Labs, Hugging Face
-- url: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: non-commercial scope, what is not non-commercial, outputs
-
 ## S10608
 - title: Advertising content guidelines launched
 - publisher: Dubai Municipality
@@ -1673,45 +1624,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: brand kits and premium content on the Premium plan, where it is
   included, PWA
-
-## S15805
-- title: Parameter List
-- publisher: Midjourney
-- url: https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: parameter names and placement rules
-
-## S15806
-- title: Style Reference
-- publisher: Midjourney
-- url: https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: sref images and codes, sw range and default, sv versions, best
-  practice
-
-## S15807
-- title: Version
-- publisher: Midjourney
-- url: https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: V9 default from 9 December 2026, 4K upscaler, tile x and y, aspect
-  limits
-
-## S15808
-- title: Terms of Service
-- publisher: Midjourney
-- url: https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: ownership, 1,000,000 USD revenue plan rule, stealth, licence to
-  Midjourney
 
 ## S15809
 - title: Understanding SC 1.4.3 Contrast (Minimum)

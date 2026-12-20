@@ -26,7 +26,7 @@ and a "Choosing" part: what each option fits, what it does not and why
 - [Refresh, evolve or replace](refresh-or-replace.md): five reasons,
   the audit, a UAE case.
 - [Co-brand and merger marks](co-brand-marks.md): lead, weight, order.
-- [Fees and scope](fees.md): models, scope line, VAT.
+- [Scope of an order](fees.md): the scope line, what is excluded.
 
 ## Systems (frameworks)
 
@@ -37,7 +37,7 @@ and a "Choosing" part: what each option fits, what it does not and why
 
 ## Playbooks
 
-- [Brief to three routes](choose-and-sketch-routes.md)
+- [Brief to five routes](choose-and-sketch-routes.md)
 - [Build a responsive family](build-a-responsive-family.md)
 - [Audit a mark](run-a-refresh-audit.md)
 

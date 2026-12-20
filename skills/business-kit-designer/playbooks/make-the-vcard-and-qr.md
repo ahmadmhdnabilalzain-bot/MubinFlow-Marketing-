@@ -33,8 +33,8 @@ confirmed, the item the code sits on.
    the continuation line. Count with a script (octets of each physical
    line, not characters) and save the count. Done when no line passes
    75 and a strict reader accepts the file.
-4. Decide the QR payload: the vCard itself, a link to the client's
-   contact page, or the web address. A link survives a changed phone
+4. Decide the QR payload: the vCard itself (never on a card), a link to the
+   client's contact page, or the web address. A link survives a changed phone
    number; a vCard works offline. Done when the choice and its reason are
    written on the sheet.
 5. Confirm the destination with the client. The client controls the link;
@@ -46,16 +46,17 @@ confirmed, the item the code sits on.
    generate the code at error correction level M or higher; M, 15 per
    cent, is the level most often chosen, and Q is 25 per cent [S4].
    Use Q where a logo or finish may damage it. Black on a light ground
-   with a contrast check; quiet zone four modules; 20 mm minimum on a
-   card [judgment]. Done when the code is written as SVG.
+   with a contrast check; quiet zone four modules; on a card at most
+   14 mm (card-bans 92), so a short link only
+   ([print arithmetic](../frameworks/print-arithmetic.md)) [judgment].
+   Done when the code is written as SVG.
 7. Scan-back gate: decode the written file in code and compare the text
    to the payload; then scan the printed proof on two phones. Done when
    both agree and the log shows the phones. A failing code returns to
    step 6; it never ships on a guess.
 8. Never recolour or round a code to match the brand without a scan test;
    a logo in the middle needs level Q or H and a fresh test.
-9. Tracking links in a code are the client's call and are disclosed to
-   them first.
+9. No tracking links in a code: the link goes to its plain address.
 
 10. Registry check: before the file ships, read each line against the
    [vCard registry](../library/m7/vcard-property-registry.md): every
@@ -184,7 +185,8 @@ An hour per person set; the scan test is the slow part.
 - Short link to a contact page: a card or roll-up needing a large
   margin of error. Misfit: a page that does not exist yet; never a
   placeholder.
-- Size by viewing distance: a roll-up. Misfit: the card rule of 20 mm.
+- Size by viewing distance: a roll-up. Misfit: the card limit of
+  14 mm.
 
 ## Sourced figures and traps
 

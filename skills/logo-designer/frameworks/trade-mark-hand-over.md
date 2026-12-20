@@ -73,22 +73,14 @@ rival files in 2026. The note says the five-year window under Art
 
 ## A fee total includes fines and late fees
 
-Rule: any total quoted in the note is the sum of the fees and every
-late fee or fine still due, never the fee table alone.
-Late fees on the ministry's service page [S38204]: publication paid
-more than 30 days after the acceptance decision, AED 100 a month,
-at most AED 1,000 a year; registration paid more than 30 days
-after the objection period ends, AED 1,000 a month, at most AED
-10,000 a year; any part of a month counts as a month. The page
-shows AED 750 + 750 + 5,000 = 6,500 per class, "last published
-figure": the 2025 Cabinet decision may have changed it (compliance
-pack). Steps: 1. List each fee step reached and its date. 2. Add
-the late months for each. 3. Add any fine. 4. Show the total as
-parts and sum, with the date read.
-
-Worked case: filing 750; publication paid two months late, 750 +
-200 = 950; registration paid one month late, 5,000 + 1,000 = 6,000.
-Total 750 + 950 + 6,000 = AED 7,700, against 6,500 on the table.
+Rule: any total in the note is the sum of the ministry's fees and
+every late fee or fine still due, never the fee table alone. The
+figures are read from the ministry's service page on the day
+[S38204] and carry that date; none is written from memory or kept in
+this pack, because the published table may have changed (compliance
+pack). Steps: 1. List each fee step reached and its date. 2. Add the
+late months for each. 3. Add any fine. 4. Show the total as parts and
+sum, with the date read.
 
 ## Choosing
 
@@ -118,7 +110,7 @@ A request about a mark outside the UAE (its register, its law, its
 agent) is outside the agency's scope. Say so in one line and pass it
 to the Account Manager; do not list countries or routes.
 
-## The note (copy the shape)
+## The note (copy the shape; this is the one source of the statement)
 
 - The mark, in both scripts, with the date.
 - The Nice classes that seem to fit the business, as a suggestion

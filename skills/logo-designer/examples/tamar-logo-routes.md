@@ -1,5 +1,7 @@
 # Logo routes (`logo-routes`)
 
+Shortened for length: two of the five routes are written out.
+
 - Client: Tamar Bakery (fictional)
 - Version: v1, 2027-02-01
 - Author: `logo-designer`
@@ -11,7 +13,7 @@
 ## Search before drawing
 
 Fifty bakery and dates marks were read before drawing; the category
-leans on wheat and crescent shapes, so all three built marks
+leans on wheat and crescent shapes, so all five built marks
 avoid them.
 
 ## Built and dropped

@@ -1,0 +1,344 @@
+FIX-LOGO live run, 2026-12-20 (LEDGER 4kg)
+
+What was run: one logo brief and route-plan draft for a realistic UAE bakery
+(fictional client "Sunday Crumb", Al Quoz, Dubai; Latin trade name only),
+through the real seat, the review hold on (4ts). No pictures.
+
+Command (the seat's own tool; the scratch job folder holds the usage lines):
+  MF_JOBS_ROOT=<scratch> node tools/claude-seat.mjs --model claude-sonnet-5-5 \
+    --system <short instruction> --task <order> --out <draft> \
+    --job INT-pool-fix-logo --step logo-brief-draft2 --work logo-making \
+    --role logo-designer
+
+Result: "review held (4ts)": the draft is not final. The loop record shows
+pool done, draft done, review held, adjust held, final held.
+
+Usage (tools/lib/usage.mjs lines for the job):
+  logo-brief-draft-draft: claude-sonnet-5-5 tokensIn 56755 tokensOut 5124 cost USD 0.2783
+  logo-brief-draft2-draft: claude-sonnet-5-5 tokensIn 56778 tokensOut 6676 cost USD 0.2939
+  total USD 0.5721
+
+Rules the draft states (read against the changed rules):
+  - Latin trade name kept in Latin letters; no Arabic lockup invented (4pu).
+  - No AED figure, fee or quote anywhere (R2).
+  - Card details: one direct phone, email on the client's own domain, website;
+    an address only because it is a shop; no photo, tagline or social row.
+  - Free-mail rule and "we do not sell domains" stated (card-bans ruling 6).
+  - The kit's five file names named (logo-dark.svg, logo-light.svg,
+    mark-only.svg, favicon.svg, og-image.png).
+  - Signatures keep two colours and two weights, no border or icon row.
+  - Image models never draw the logo; mock-ups composite the finished vector.
+  - Library marks are starting geometry only; no mark delivered twice (4ta).
+  - Trade licence asked for the stamp.
+
+================ DRAFT (role logo-designer) ================
+
+SUNDAY CRUMB: LOGO ORDER, DRAFT
+
+PART 1. LOGO-BRIEF
+
+Source: the client order only. Anything the order does not state is marked
+"asked, no answer".
+
+Client trade name: Sunday Crumb (Latin only).
+Legal entity name as on the trade licence: asked, no answer.
+Arabic name: none. The trade licence shows no Arabic name. No Arabic wordmark is
+invented. See the open question in Part 2.
+Approver: Mariam K., owner. She is the only person whose route choice and
+sign-off count.
+Package and payment: logo package paid in full. Client brief signed.
+Existing mark: none. The client has no old mark, so there is nothing to keep or
+retire.
+Sector: neighbourhood bakery. No sector exception to the logo bans is claimed
+(security, eco hardware, artisanal craft). Hand-drawn wobble stays banned.
+What is sold: sourdough, date-and-cardamom loaves, a small coffee corner.
+Size: twelve staff, a single shop.
+Location: Al Quoz, Dubai.
+Growth: a second branch is planned in Jumeirah. Date: asked, no answer.
+Market: the UAE.
+Customers: neighbourhood customers. Ages, languages and spending: asked, no
+answer.
+Language of the brand: English only on the licence. Whether the client wants
+Arabic on cards and signage: asked, no answer.
+Tone and personality words: asked, no answer.
+Colours the client likes or must avoid: asked, no answer.
+Competitors and marks the client admires: asked, no answer.
+Domain and social handles: asked, no answer. The name is checked as a lowercase
+address and handle once these are given.
+Where the logo will be used first (shopfront, packaging, bags, menus, app,
+website): asked, no answer.
+Which staff need cards and signatures: asked, no answer.
+Deadline: asked, no answer.
+Meaning check (items 68 and 133): "Sunday" is a plain day name. "Crumb" is a
+bread word, and "crummy" in English can mean poor quality. The Arabic and
+English readers confirm the name carries no unintended meaning as used in the
+UAE. The name is the client's and is not changed.
+
+PART 2. ROUTE PLAN DRAFT
+
+2.1 The cliché list for UAE bakeries (all banned or avoided)
+- A wheat ear, alone or in a wreath (laurel, item 15).
+- A croissant, baguette or loaf silhouette in a circle.
+- A chef's hat, rolling pin or whisk (items 16 and 19: one object per service).
+- A steaming cup or coffee beans for the coffee corner (item 19: not every
+  service in one mark).
+- A date palm, crescent or dallah to say "Emirati". This is clipart, and the
+  date-and-cardamom loaf does not need it.
+- A crown, or "since" and "artisan" seals (item 15).
+- A city skyline or Burj outline (item 22).
+- Script or hand-lettered wobble with a sun or heart (item 44 exception not
+  claimed).
+- Novelty "Arabic-style" English lettering (item 90).
+- A circle, shield or badge around initials (item 23).
+- A leaf for "natural" (item 14).
+
+2.2 The default mark
+This is what a designer produces without thinking, and every route has to beat
+it. It is a wheat ear inside a circle, with "Sunday Crumb" in a free script font
+beneath and "Bakery · Al Quoz" as a tagline. It fails items 15, 23, 76, 82 and
+145. It also fails the squint test, because it looks like every other bakery.
+
+2.3 Routes delivered (three, draft count). The recommendation comes first.
+
+Route A (recommended): The Scored Boule
+- Idea: a single round form with one curved score cut, the way a baker scores
+  sourdough before baking. The wordmark is custom-set and kerned by hand.
+- Name: "Sunday Crumb" in sentence case, no punctuation, no tagline. It is one
+  line in the horizontal lockup and two lines in the stacked lockup. The
+  standalone mark is the symbol only.
+- Weakest point: a circle with a straight diagonal line reads as a "prohibited"
+  sign (item 123). The cut must be a curved, off-centre score that runs through
+  the edge, and the squint test at 16 px must confirm it still reads as bread.
+
+Route B: The Cut Wordmark
+- Idea: type only. A bespoke cut in the "C" of Crumb is the signature, and the
+  standalone mark is "SC" joined into a true ligature.
+- Name: both words in a licensed typeface, redrawn and kerned. "Sunday" is set
+  lighter and "Crumb" heavier, within one family.
+- Weakest point: the ligature may be misread, or may fall into the generic
+  monogram trap (items 101 and 103). It is also the least distinctive on a
+  shopfront at distance.
+
+Route C: The Bread Tag
+- Idea: the square clip that closes a bread bag, turned into a bold geometric
+  tag. A single notch makes it ownable (item 143).
+- Name: the full name sits beside the tag in the horizontal lockup and under it
+  in the stacked one. The tag alone is the standalone mark.
+- Weakest point: a frame or container that cannot be removed (item 49), and a
+  look close to a generic square monogram (item 23). The notch must carry the
+  idea.
+
+All routes follow these rules:
+- Vector only, two colours at most, flat.
+- Tested in pure monochrome and on #FFFFFF and #08080A.
+- Tested at 16 and 32 px.
+- No image model draws the mark or any letters (item 25 and ruling 5).
+- No place name in the mark, because the Jumeirah branch will share it.
+- No library mark is delivered as it is. Every route carries at least one
+  bespoke cut.
+- No near copy is ever delivered to two clients.
+
+Open question on Arabic: the licence has no Arabic name. An Arabic
+transliteration would be a new public form of the name. It is offered to Mariam
+K. as a choice. If she wants it, the Arabic editor writes it and signs it with a
+dated line, and the Arabic lockup is built to equal visual weight (items 86 to
+89 and 142). If she declines, the kit is Latin-only and the cards and signatures
+are planned that way.
+
+2.4 What the client receives after the signed route
+- Master artwork as outlined SVG, kept with an editable master on our side, with
+  no raster, style tags or metadata.
+- Horizontal, stacked and standalone-mark lockups.
+- Dark, light, one-colour and monochrome versions. The standard names are
+  logo-dark.svg, logo-light.svg, mark-only.svg and favicon.svg, plus an
+  og-image.png.
+- The palette with HEX, RGB, CMYK and Pantone values.
+- A guide with clear space, minimum sizes, and do's and don'ts.
+- Proof of the 16 and 32 px tests, and of the tests on light and dark grounds.
+- A rights line listing every font and element used with its licence. Mock-up
+  scenes are rendered around the finished vector.
+- If the Arabic transliteration is approved: the matching Arabic lockups.
+
+2.5 What the client must give for the cards, signatures and stamp
+Business cards, for each cardholder:
+- Name and one title.
+- One direct phone number in +971 format.
+- An email on the brand domain. If the client has only a free-mail address, the
+  card carries the phone and website and we explain why. We do not sell domains.
+- The website domain.
+- The street address for the Al Quoz shop. A shop is the case where an address
+  is allowed.
+- Arabic name and title for each person, but only if the Arabic face is wanted
+  and the Arabic name is decided.
+- Optional QR destination.
+- Printer and stock: asked, no answer. The guide tells the client what we need
+  from the printer.
+
+Email signatures: the same person details as the cards, plus which email app the
+staff use. Signatures stay two colours and two weights, with no border or icon
+row.
+
+Stamp:
+- The legal entity name exactly as on the trade licence. This is asked, no
+  answer.
+- The licence number and any wording the licensing authority requires on stamps.
+- The client confirms what the authority requires. We claim no compliance.
+
+Nothing is invented for any of these.
+
+2.6 Feedback and revision rounds
+- The three routes go to Mariam K. in the app only after our judges pass them.
+  Nothing that fails is shown.
+- She picks one route and confirms the pick. A short change window follows. The
+  window length is set by the app, and the pick locks when it closes.
+- Feedback is written in the app on the chosen route. A change inside the route
+  (a cut, weight, proportion, colour) is a revision round.
+- A change of idea (another symbol, or a new direction) is a new route and is
+  not a round.
+- The number of rounds included in the paid package is not in the facts given:
+  asked, no answer. It is filled from the package record before the first send.
+- After sign-off the route is final. The kit, the cards, the signatures and the
+  stamp are built from it.
+
+================ FIRST RUN (default seat role) ================
+
+SUNDAY CRUMB: LOGO ORDER
+
+PART 1. LOGO-BRIEF
+
+Business trade name: Sunday Crumb
+Name form: Latin only. The trade licence shows no Arabic name. No Arabic name or
+transliteration is to be invented.
+Legal entity name as on the trade licence: asked, no answer
+Trade licence number: asked, no answer
+Sector: neighbourhood bakery
+What it offers: sourdough, date-and-cardamom loaves, a small coffee corner
+Where: one shop in Al Quoz, Dubai. A second branch is planned in Jumeirah, so
+the mark must not carry a place name or a branch number.
+Size: twelve staff
+Market: UAE
+Approver: Mariam K. (sole approver)
+Order status: logo package paid in full; client-brief signed
+Existing mark: none
+Languages of the mark: Latin wordmark. Whether the client wants an Arabic
+version of the name later: asked, no answer
+Target customers: asked, no answer
+Competitors and bakeries to stay clear of: asked, no answer
+Voice and feeling the client wants: asked, no answer
+Colours the client likes or must avoid: asked, no answer
+Places the mark will appear first (shopfront, bags, boxes, packaging, menu,
+website, social): asked, no answer
+Domain and social handles: asked, no answer
+Tagline to appear with the mark: asked, no answer. By our rules no tagline is
+locked under the mark in any case.
+Sector exceptions to the logo bans (security, eco hardware, artisanal craft):
+none recorded for a bakery. The artisanal-craft exception for hand-drawn wobble
+is not claimed unless the client asks and the route says so.
+Deadline: asked, no answer
+Deliverables bought: the logo package. Whether cards, email signatures and the
+stamp are in this package or a later order: asked, no answer. Section 4 below
+states what each needs from the client.
+
+PART 2. ROUTE PLAN DRAFT
+
+1. Cliché list for UAE bakeries (none of these is used)
+- Wheat ear or sheaf, in any form. Item 14 also bans leaf silhouettes.
+- Chef's hat, rolling pin, whisk, and a loaf or croissant silhouette.
+- A steaming cup for the coffee corner.
+- A sun with rays for "Sunday". Item 20 bans a literal pun, and the sun is the
+  obvious one.
+- A crumb drawn as scattered dots. Items 32 and 140 ban floating fragments and
+  orphan dots.
+- Date palm, dallah, crescent or arch motifs used as local colour.
+- Crown, laurel or "Est." seal badges (items 15 and 23).
+- Swash or swoosh underlines and ribbon script (items 4 and 81).
+- A skyline or Dubai landmark silhouette (item 22).
+- A heart, a speech bubble, or a circle with the initials "SC" (item 101).
+
+2. The default mark
+A wordmark: "Sunday Crumb" in a custom-cut letterform set, drawn as vector,
+kerned by hand pair by pair. One bespoke optical cut or proportion makes it
+ownable (items 143, 4 ruling). It is never delivered as a library mark as is,
+and never repeated for another client. No image model draws the logo, the
+letters or any Arabic. Image models only render mock-up scenes around the
+finished vector. Two colours at most, flat, no gradient or shadow. It must read
+in pure black on white and pure white on black.
+
+3. Routes (recommendation first)
+
+Route A, recommended: "One Bite"
+Idea: the wordmark in a warm, sturdy serif-based cut, with a single clean notch
+taken from the last letter of "Crumb", like a bite out of a loaf.
+Name: set in full, "Sunday Crumb", two words on one line, sentence case, with no
+punctuation and no descriptor. A stacked version splits it into two lines for
+square avatars.
+Weakest point: the notch can read as a drawing fault or close up at 16 px (items
+27, 112). It must be wide enough to hold at 16 and 32 px and on embroidery or
+debossing, and it is tested before the route is shown.
+
+Route B: "Pulled Ligature"
+Idea: a standalone mark made from the S and C joined in one stroke, as a true
+ligature, for the app icon, favicon, bag stamp and shop sign. It sits beside the
+same wordmark as in Route A, without the notch.
+Name: wordmark in full beside the ligature. The ligature never replaces the name
+on its own until the client's shop is known by it.
+Weakest point: a two-letter monogram is the likeliest to look generic (items
+101, 143). The cut has to be genuinely distinctive and not sit inside a circle
+or square.
+
+Route C: "Two-Line Block"
+Idea: a stacked, tightly set uppercase block, SUNDAY over CRUMB, with positive
+tracking and a shifted baseline on the second line as its one signature cut.
+Name: two lines, the name in full, no icon.
+Weakest point: uppercase blocks feel cold and fashion-like for a neighbourhood
+bakery, and the tracking must be balanced by hand (items 28, 91).
+
+All routes: tested at 16 px, 32 px, in grayscale, on #FFFFFF and on #08080A, and
+inside a rounded-square app mask with the mark at 60 to 70 per cent of the icon
+canvas (items 106 to 109). The name is checked for double meanings in English
+and in Arabic as used in the UAE (items 68, 133). Colours for each route are not
+stated, because the client gave no wishes. We propose them with the routes.
+
+4. After the signed route, the client receives
+- A kit of vector files in the same naming each time: logo-light.svg,
+  logo-dark.svg, mark-only.svg, favicon.svg and og-image.png. The SVGs are
+  clean, with no embedded raster, no style tags, no editor metadata, and a tight
+  viewBox.
+- Horizontal, stacked and standalone-icon lockups; a one-colour version for
+  stamps, packaging and embroidery; and a version for dark and light grounds.
+- The colour palette with HEX, RGB, CMYK and Pantone values.
+- A short guide with clear space, minimum sizes, and do's and don'ts.
+- Outlined type for printers, with the editable master kept by us.
+
+What the client must give for the next items
+Business cards:
+- The name and job title of each person, as they want them printed.
+- One direct phone number.
+- The website and an email on the business's own domain. Free-mail addresses are
+  not printed, and if the client has only one, the card carries the phone and
+  website and we explain why. We do not sell domains.
+- Whether an Arabic back is wanted. If so, the Arabic spelling of each person's
+  name and title, written or confirmed by the client. We do not invent it.
+- No photos, no social icon rows, no tagline.
+Email signatures:
+- Name, title, phone, and the business email and website.
+- No icon rows or banner.
+Stamp:
+- The exact trade name and legal name as on the trade licence, the licence
+  number if it is to appear, and the address.
+- The client confirms which wording the authorities require, because we do not
+  state regulator requirements.
+
+5. Feedback and revision rounds
+- Mariam K. is the only approver. She sees the routes in the app, with the
+  recommendation first, and picks one with a clear confirmation. A 5-minute
+  change window follows, then the pick locks.
+- Feedback is written, against the route and the specific point it concerns, in
+  one consolidated message from her. Any further change request after the lock
+  is handled as a new revision round.
+- A revision round improves the chosen route: spacing, cut, weights, colours and
+  the small-size tests. A different idea is a new route, not a revision.
+- Each revised version is checked again against the logo bans and the same tests
+  before she sees it.
+- The number of revision rounds included in the paid package: asked, no answer.
+  It is confirmed with the client before the first round starts.

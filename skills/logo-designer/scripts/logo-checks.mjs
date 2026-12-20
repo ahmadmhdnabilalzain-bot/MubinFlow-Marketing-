@@ -1,6 +1,7 @@
 // Logo checks a senior runs by hand: which form of a responsive family
 // fits a width, contrast of a variant on its ground, the adaptive-icon
-// safe zone, and a fee quote with VAT. Pure functions; CLI at the end.
+// safe zone, and the arithmetic of an estimate. Pure functions; CLI at
+// the end.
 const FORMS = [
   { name: 'optical-small', max: 32 },
   { name: 'symbol', max: 64 },
@@ -41,7 +42,7 @@ export function safezone(logoDp) {
     clipped: !inside };
 }
 
-export function fee({ hours, rate, expenses = 0, vat = 0.05, deposit = 0.5 }) {
+export function fee({ hours, rate, expenses = 0, vat = 0, deposit = 0 }) {
   if (!(hours > 0) || !(rate > 0)) throw new Error('hours and rate > 0');
   const net = Math.round((hours * rate + expenses) * 100) / 100;
   const tax = Math.round(net * vat * 100) / 100;

@@ -14,28 +14,15 @@ Fill one line in the `design-deliverable` rights table: asset, source,
 licence type, account holder, date, limits, expiry, proof link or file.
 Done when every image, font, icon, music or template has a line.
 
-## Stock images
+## Pictures
 
-- Adobe Stock has three tiers. Standard: perpetual, worldwide, up to
-  500,000 reproductions or viewers per use category, with no merchandise
-  and no templates for sale; the limits do not apply to websites,
-  social media and mobile apps. Enhanced removes the 500,000 limit but
-  keeps the merchandise and template limits. Extended allows
-  merchandise and templates for sale or distribution [S43].
-- Decision rule: social and web use is Standard; print runs over
-  500,000, or any product, packaging for sale, template for resale or
-  print-on-demand is Extended [S43] [judgment on reading the tiers].
-- Shutterstock tiers differ by print run and merchandise; terms were
-  not confirmed for this pack, so read the licence page before use
-  [unverified].
-- The licence belongs to the account that bought it. The agency
-  account holds client-use licences only with the client's knowledge;
-  record who owns it, because a client leaving the agency may need a
-  fresh licence [judgment].
+- No stock or free-library photograph is used anywhere (4sg). A
+  picture is the client's own photograph, with its release
+  ([photo release](photo-release.md)), or a Nano Banana 3 picture made
+  through fal (4ud, 4pc, 4qi), with the generation log.
+- The vendor's terms say who may use the output and for what; they
+  change, so keep the page and its date with the log.
 - Editorial-only images never appear in ads.
-- People in stock images: model release required for commercial use;
-  sensitive uses (healthcare conditions, finance difficulty) need a
-  licence that allows them. Check "sensitive use" terms.
 
 ## Fonts
 
@@ -67,13 +54,8 @@ placement cannot show it, choose another. Music and footage go through
 
 ## AI output
 
-- Terms differ by vendor: OpenAI says the user owns output as between
-  the parties but gives no IP indemnity to users [S40]; Adobe offers
-  indemnity only to customers on the right entitlement, and excludes
-  modified outputs and combination with other material [S39];
-  Stability's community licence is free for commercial use only under a
-  revenue ceiling it states; read the figure on the day [S41]; check
-  each vendor's tier before use.
+- Pictures are Nano Banana 3 through fal only (4ud, 4pc, 4qi); read
+  its terms on the day for who owns the output and any indemnity.
 - Copyright: UAE copyright law is Federal Decree-Law 38 of 2021, in force
   from 2 January 2022 [S38]; no UAE statement on AI-generated works was
   found [unverified]. Treat AI output as possibly unprotectable: do not
@@ -84,10 +66,9 @@ placement cannot show it, choose another. Music and footage go through
 
 ## Worked mini-example
 
-Rimal Ramadan carousel: photo of dates and coffee from Adobe Stock,
-Standard licence, agency account, licence file saved; Latin face
-Inter and Arabic face IBM Plex Sans Arabic, both from Google Fonts
-under OFL; one AI background texture generated in Firefly with
+Rimal Ramadan carousel: a picture of dates and coffee made with Nano
+Banana 3 through fal, generation log saved; Latin face Inter and
+Arabic face IBM Plex Sans Arabic, both from Google Fonts under OFL;
 Content Credentials kept; the logo is hand-built, not AI.
 
 ## Failure modes

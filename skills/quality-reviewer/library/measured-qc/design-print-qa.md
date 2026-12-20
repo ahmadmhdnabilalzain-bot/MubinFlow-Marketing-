@@ -145,7 +145,9 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
   pure K for small type [judgment].
 - Transparency and overprint: flattening on a PDF/X-1a file; PDF/X-4 keeps
   live transparency [judgment]. Name the target standard in the order.
-- Safety: text at least 3 mm inside the trim.
+- Safety: text at least 3 mm inside the trim, the sheet floor. On a
+  business card keep text, icons and logo 6 to 8 mm inside the trim
+  (card-bans 2).
 
 Choosing: a digital print shop's business cards: boxes, fonts, CMYK and
 300 ppi, and send the shop's own preflight result with the file. A

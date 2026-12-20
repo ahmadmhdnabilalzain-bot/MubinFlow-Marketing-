@@ -38,12 +38,12 @@ test('safezone: exactly 66 fits; zero refused', () => {
   assert.throws(() => safezone(0));
 });
 
-test('fee: 40 h at 300 plus 200 expenses, VAT 5 per cent', () => {
+test('fee: no VAT and no deposit by default (4ru, 4qs)', () => {
   const r = fee({ hours: 40, rate: 300, expenses: 200 });
   assert.equal(r.net, 12200);
-  assert.equal(r.vat, 610);
-  assert.equal(r.gross, 12810);
-  assert.equal(r.deposit, 6405);
+  assert.equal(r.vat, 0);
+  assert.equal(r.gross, 12200);
+  assert.equal(r.deposit, 0);
 });
 
 test('fee: zero hours refused; run dispatches and refuses unknown', () => {

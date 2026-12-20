@@ -5,11 +5,15 @@ Verified: 2026-12-14
 ## Trigger
 
 A campaign or identity job needs something small that is handed
-over and kept: a business card for a new mark, a voucher, a loyalty
+over and kept: a voucher, a loyalty
 card, a swing tag, an invitation, a menu card, a thank-you slip.
 
-A full business kit sold alone is not this playbook: it goes to the
-`business-kit-designer`, who lays it out from the signed data sheet.
+A business card, and any kit item, is not this playbook: it goes to
+the `business-kit-designer`, who owns business cards and lays them out
+from the signed data sheet (see its
+[business card playbook][bk-card]).
+
+[bk-card]: ../../business-kit-designer/playbooks/make-the-business-card.md
 
 ## Inputs
 
@@ -37,17 +41,17 @@ specification where one is chosen.
    one finish goes. Done when at least two routes would need no
    special finish at all.
 6. Build three at print size, both sides, with the real name and
-   facts. Print them on any office printer, cut them out and hold
-   them. Done when three paper dummies exist; a card judged only on
-   a screen has not been judged.
+   facts, rendered at 1:1. Done when three renders at actual size
+   exist; a piece judged only fit-to-screen has not been judged.
 7. Choose. Ask in order: which has an idea; which gives each side
    one job; which spends on one place; which holds up with the
    Arabic; which is furthest from the weak version. Done when a
    pick and a runner-up are named with the reason.
-8. Set the two scripts: one per side where there are two sides, an
-   equal-weight lock-up where there is one. Arabic is never
-   stretched or letter-spaced to fit. Done when both scripts were
-   looked at on the dummy at arm's length.
+8. Set the two scripts: two faces by default, English on one and
+   Arabic on the other (4tb); one face only when the client asks,
+   with an equal-weight lock-up. Arabic is never stretched or
+   letter-spaced to fit. Done when both scripts were looked at on
+   the 1:1 render.
 9. Cost the finish before showing it: stock, one special process,
    quantity. Done when the note says what the pick costs to print
    against a plain version, from the printer's quote or "not
@@ -74,9 +78,9 @@ specification where one is chosen.
 
 ## Quality gate
 
-The paper dummy, held in a hand, in ordinary room light: the idea
-is clear, each side does one job, the line that must be read can be
-read. Then the measured checks, once.
+The 1:1 render, at actual size: the idea is clear, each side does one
+job, the line that must be read can be read. Then the measured
+checks, once.
 
 ## Output
 
@@ -127,8 +131,8 @@ scripts: a further 1 to 2 hours, plus the printer's proof.
 
 ## More traps
 
-- A screen-only review: a card judged only on a monitor has not been
-  judged; print the dummy.
+- A fit-to-screen review: a piece judged only on a monitor has not
+  been judged; render it at 1:1.
 - Arabic side letter-spaced to fit the English side's grid.
 - A finish that hides the QR or text under foil; keep it clear of
   reading areas (see print basics).

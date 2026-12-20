@@ -111,9 +111,9 @@ Not applicable: no test; one concept, one control.
 - Photos, data and own material: slide 2 photo, source client shoot; licence
   client-owned; holder Rimal Roastery; limits own channels and paid
   use; date 2026-11-18; proof barista consent form in 01-brief.
-- Stock images: slide 3 photo, source Adobe Stock; licence Standard;
-  holder agency account; limits no merchandise or resale templates
-  [S43]; date 2026-11-25; proof licence file in 02-source.
+- Generated pictures: slide 3 picture, source Nano Banana 3 through
+  fal; licence per the vendor's terms; holder agency account; limits
+  own channels; date 2026-11-25; proof generation log in 02-source.
 - Fonts: Inter and IBM Plex Sans Arabic, source Google Fonts; licence
   open licence; holder open to all users; limits none for commercial
   use [S25]; date 2026-12-06; proof the Google Fonts licence page.

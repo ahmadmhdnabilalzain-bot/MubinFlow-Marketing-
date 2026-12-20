@@ -1,8 +1,9 @@
 # Logo routes (`logo-routes`)
 
-Fictional client, made-up marks: Rimal Roastery. A logo sold alone, paid
-in advance, two revision rounds. Arabic below is a draft until its
+Fictional client, made-up marks: Rimal Roastery. The logo package,
+paid in advance, two revision rounds. Arabic below is a draft until its
 attested-usage sheet is attached. Rival marks named here are invented.
+Shortened for length: two of the five routes are written out.
 
 - Client: Rimal Roastery (fictional)
 - Version: v2, 2027-01-20

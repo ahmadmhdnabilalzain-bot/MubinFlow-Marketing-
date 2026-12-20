@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 Health and wellness (HEA), education and training (EDU), hospitality and
 events (HOS). Read the [library index](brochure-library.md) first for
-the codes. Every Arabic line is `[AU pending]` (ledger 4cx). Health
+the codes. Every Arabic line goes through the Arabic gate (4me). Health
 pieces follow [sector: health](sector-health.md): no outcome claim, no
 before and after, a clinician's photograph only with consent, a licence
 line only as the client shows it after the confirm gate, and no line that
@@ -208,5 +208,5 @@ says an authority approves the client.
 - Copying a pattern as a design; the library shows the average.
 - Treating a production figure as a printer's quote; confirm with the
   printer's own sheet for the stock and quantity.
-- Arabic lines marked pending are not final copy; a native reader
-  settles them.
+- Arabic lines go through the Arabic gate (4me) before they are
+  final copy.

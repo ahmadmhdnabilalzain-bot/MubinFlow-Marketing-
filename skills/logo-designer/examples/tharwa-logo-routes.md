@@ -2,7 +2,8 @@
 
 Fictional client, made-up marks: Tharwa Advisory. A restrained bilingual
 mark, two revision rounds used. Arabic below is a draft until its
-attested-usage sheet is attached.
+attested-usage sheet is attached. Shortened for length: two of the five
+routes are written out.
 
 - Client: Tharwa Advisory (fictional)
 - Version: v2, 2027-02-10

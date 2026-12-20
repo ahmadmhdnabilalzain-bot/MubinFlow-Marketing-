@@ -24,11 +24,11 @@ Each item passes or fails on evidence. Record the evidence beside it.
 
 ## The routes
 
-- [ ] Exactly two routes, each a different idea; the recommended
-      one is first; each states its weakest point.
+- [ ] Five routes, each a different idea; the recommended one is
+      first; each states its weakest point.
 - [ ] Each has a test sheet (16, 24, 32, 80 px, one colour,
       reversed, blurred, shelf) with a written line on each view.
-- [ ] Neither route is on the cliché list, or the sheet says why
+- [ ] No route is on the cliché list, or the sheet says why
       the idea needs it.
 - [ ] Arabic and Latin were drawn together; both lockup orders exist.
 - [ ] Every text and ground pair is at AA or better, ratio stated.
@@ -37,7 +37,8 @@ Each item passes or fails on evidence. Record the evidence beside it.
 ## Words and rights
 
 - [ ] The attested-usage sheet is attached for each Arabic word in or
-      beside the mark; no line says a native speaker or a person checked it.
+      beside the mark; the wording follows
+      automated review (`docs/standards/automated-review.md`).
 - [ ] The machine Arabic check read every Arabic word back at 16,
       24, 32 and 64 px and the reader panel passed.
 - [ ] The machine stranger test passed: name read by 4 of 5 viewers

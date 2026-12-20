@@ -1,7 +1,7 @@
 # Template: record of a mark's test sheet
 
-The note you keep beside each test sheet picture: for the three
-built marks, the two shown routes, and the signed mark. It is
+The note you keep beside each test sheet picture: for the five
+built marks, and the signed mark. It is
 evidence for the Creative Director's sign-off, not a document of
 the catalogue.
 

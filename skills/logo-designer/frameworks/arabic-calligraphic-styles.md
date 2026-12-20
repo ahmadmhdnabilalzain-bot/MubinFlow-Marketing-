@@ -7,8 +7,8 @@ Verified: 2026-12-14
 Use it to choose the hand behind an Arabic name or mark, and to say
 what each hand costs at small size. The page names styles and their
 traits for a designer's choice; it does not teach a calligrapher's
-craft, and we have no calligrapher on staff. Never say a route is
-"calligrapher approved" or checked by a native reader.
+craft. Never say a route is "calligrapher approved"; see
+automated review (`docs/standards/automated-review.md`).
 
 ## The five hands
 

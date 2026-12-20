@@ -8,7 +8,7 @@ Use it to write or review the two documents of the logo route. Do
 not use it for a full identity: that is the twelve-heading
 `brand-guidelines`. The five phases of an identity job (research,
 strategy, design, touchpoints, assets) come from the standard text on
-the subject [S1]; this route cuts them to what a logo sold alone
+the subject [S1]; this route cuts them to what the logo package
 needs [judgment].
 
 ## `logo-brief`
@@ -40,8 +40,8 @@ One approver signs it. Fields:
 
 "Search before drawing" carries the cliché list, the default that
 was named and why it was left, and a line on the concepts written
-and the three built. Then "Built and dropped": the three marks
-built by name, the one dropped, and why. Then exactly two routes,
+and the five built. Then "Built and dropped": the five marks
+built by name, any dropped, and why. Then the five routes,
 recommended first. Each route:
 
 - Idea in one sentence: what the mark is, what it says, and where
@@ -71,8 +71,8 @@ test as the mark alone, and B needs the small form to survive.
 
 ## Numbers
 
-Twelve to fifteen marks read; 8 to 12 concepts; three built; two
-routes shown; two revision rounds (`LEDGER.md` 4qr).
+Twelve to fifteen marks read; 8 to 12 concepts; five built and
+shown; two revision rounds (`LEDGER.md` 4hm, 4qr).
 
 ## Failure modes
 
@@ -93,7 +93,7 @@ routes shown; two revision rounds (`LEDGER.md` 4qr).
   icon) quote the vendor pages of the day [S15200][S15206].
 - Arabic section: required for any Arabic name; the attested-usage
   sheet is attached.
-- `logo-routes` with two routes: every sale (4qr). Three: not offered.
+- `logo-routes` with five routes: every order (4hm).
 
 ## Traps
 

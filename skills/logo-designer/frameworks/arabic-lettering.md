@@ -7,10 +7,10 @@ Verified: 2026-12-14
 Use it when the Arabic name of a mark is to be drawn as lettering
 for the brand, after the style choice in the calligraphic styles
 framework and before the matching to the Latin. A typeset name is the
-lowest route; a drawn name is a design. We have no calligrapher and no
-native reader: say "drawn letterforms in the manner of" a style, never
-"calligraphy by" or "checked by a native reader" (`LEDGER.md` 4cx).
-The attested-usage check on the wording still runs.
+lowest route; a drawn name is a design. Say "drawn letterforms in the
+manner of" a style, never "calligraphy by" (see
+automated review (`docs/standards/automated-review.md`)). The
+Arabic gate (4me) on the wording still runs.
 
 ## What the sources read support
 
@@ -164,5 +164,3 @@ an offset near 0.
   Not for a brand that wants display drama.
 - Thuluth or Diwani inspired: fits a display lockup; draw a separate
   small form or do not use it small.
-- Hire a calligrapher: needs the owner's money decision and a source
-  we do not have; say so and offer the drawn route instead.

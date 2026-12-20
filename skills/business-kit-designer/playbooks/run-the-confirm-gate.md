@@ -42,7 +42,8 @@ destination; Hijri dates. Who confirms each is in
 
 ## Logo package: card and stamp
 
-- Stamp: no trade licence copy, no stamp. Trade name (English and
+- Stamp: the licence is taken for the invoice only (4gh); the stamp is
+  the exception (4hw): no trade licence copy, no stamp. Trade name (English and
   Arabic), licence number and emirate come from the licence copy and
   are `to confirm` until the client says yes against it.
 - Card QR link: `to confirm` until the client gives it; the code is
