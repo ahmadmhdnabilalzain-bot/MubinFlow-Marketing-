@@ -146,6 +146,7 @@ export * from "./marketing-floor-aspects";
 export * from "./marketing-floor-guidelines";
 export * from "./marketing-floor-verdict";
 export * from "./marketing-help-ticket";
+export * from "./marketing-support-entry";
 export * from "./marketing-hidden-names";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";

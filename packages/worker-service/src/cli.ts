@@ -6,6 +6,8 @@ import { openPilot } from "@payroll/marketing-pilot";
 import { fileRecords } from "./records";
 import { createService } from "./service";
 import { pilotHost } from "./pilot-host";
+import { claudeSeatDrafter } from "./support-draft";
+import { marketingAnswerSupport } from "@payroll/marketing/marketing";
 
 const folder = process.argv[2] ?? process.env["MARKETING_SERVICE_FOLDER"];
 if (!folder) {
@@ -21,8 +23,12 @@ if (!o.ok) {
   console.error(o.message);
   process.exit(2);
 }
-const s = createService({ host: pilotHost(o.pilot),
+const host = pilotHost(o.pilot);
+const draft = claudeSeatDrafter(root, path.join(folder, "jobs"));
+const s = createService({ host,
   records: fileRecords(path.join(folder, "service")),
+  support: (at) => marketingAnswerSupport({ store: host.ports.store,
+    now: () => at }, draft),
   log: (l) => console.log(l) });
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {

@@ -1293,7 +1293,8 @@
     "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
-    "clientAccount": "Your account"
+    "clientAccount": "Your account",
+    "support": "Support"
   },
   "firstShot": {
     "title": "First shot",
@@ -1478,5 +1479,125 @@
     "pending": "We said back one change. Say yes if it is right.",
     "say": "Your message",
     "send": "Send"
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Common questions, and a form for a complaint or related matter.",
+    "back": "Back",
+    "faqTitle": "Common questions",
+    "startOther": "Start another service:",
+    "formTitle": "Write to us",
+    "formLead": "Tell us what happened. We reply by email.",
+    "topic": "What is it about?",
+    "topicPick": "Choose one",
+    "topics": {
+      "complaint": "A complaint",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "account": "My account",
+      "other": "Something else"
+    },
+    "order": "Which order? (optional)",
+    "orderNone": "Not about one order",
+    "email": "Your email",
+    "emailHint": "We reply to this address.",
+    "emailSaved": "This is the email you signed in with.",
+    "message": "Your message",
+    "messageHint": "Say what happened and what you would like us to do.",
+    "send": "Send",
+    "sentTitle": "We have your message",
+    "sentBody": "We will reply by email. No need to send it again.",
+    "error": {
+      "bad-input": "Choose a topic and write your message, then try again.",
+      "bad-email": "Give an email address we can reply to.",
+      "too-many": "Too many messages just now. Please try again soon.",
+      "other": "We could not send that. Please try again."
+    },
+    "faq": {
+      "pay": {
+        "q": "When do I pay?",
+        "a1": "You pay first: once, in full, in advance.",
+        "a2": "It comes after we have all we need from you,",
+        "a3": "and before we make any concept. We use Stripe only."
+      },
+      "concepts": {
+        "q": "What do I get to choose from?",
+        "a1": "Five concepts that truly differ in idea, story,",
+        "a2": "structure and look, not only in colour or font.",
+        "a3": "They arrive within minutes of your payment.",
+        "a4": "If none fits, we make one more set of five."
+      },
+      "third": {
+        "q": "What if I like none of the second set?",
+        "a1": "There is no third set. Instead, we work with you",
+        "a2": "in the chat to adjust one of the concepts."
+      },
+      "locked": {
+        "q": "Can I change the concept after I pick it?",
+        "a1": "Yes, within five minutes of picking, to another",
+        "a2": "concept of the same set. After that it is locked,",
+        "a3": "and the work goes on in that direction."
+      },
+      "rounds": {
+        "q": "How many rounds of changes do I get?",
+        "a1": "Two rounds of changes, to refine the work",
+        "a2": "in the direction you picked."
+      },
+      "facts": {
+        "q": "Can I correct my own details?",
+        "a1": "Yes, at any time. A new phone number, address,",
+        "a2": "staff name, price or opening hours is updated",
+        "a3": "on request, and never counts as a round."
+      },
+      "inside": {
+        "q": "Can I add pages or another language?",
+        "a1": "Yes. New pages and extra languages are in your order.",
+        "a2": "A logo, social posts or any other service",
+        "a3": "has its own chat. You can start it from the links below."
+      },
+      "languages": {
+        "q": "Will my website be in Arabic too?",
+        "a1": "Yes. Every website comes in English and Arabic.",
+        "a2": "A third language counts as an extra language."
+      },
+      "delivery": {
+        "q": "Where will my website live?",
+        "a1": "We deliver a zip file with plain instructions",
+        "a2": "and set-up guides for common domain registrars",
+        "a3": "and hosts. We do not sell domains or host your site.",
+        "a4": "When you have a host, we help you link it up."
+      },
+      "posts": {
+        "q": "When is a social post approved?",
+        "a1": "We email you a preview link when it is ready.",
+        "a2": "Sign in to approve it or comment: one free revision.",
+        "a3": "With no reply, it is approved after forty-eight hours.",
+        "a4": "A website is never approved by silence."
+      },
+      "reminders": {
+        "q": "Will you remind me?",
+        "a1": "Yes. When we are waiting for you, we send one",
+        "a2": "reminder by email every day, to the address",
+        "a3": "you signed up with."
+      },
+      "silence": {
+        "q": "What if I go quiet after paying?",
+        "a1": "After thirty days without a reply, the order is closed.",
+        "a2": "There is no refund. You start a new order",
+        "a3": "if you still want the work."
+      },
+      "signin": {
+        "q": "How do I sign in?",
+        "a1": "With a one-time code that we send to your email.",
+        "a2": "There are no passwords."
+      }
+    },
+    "services": {
+      "website": "Website",
+      "logo": "Logo",
+      "social-content": "Social content",
+      "seo-geo": "Search and answer-engine visibility",
+      "social-campaigns": "Social campaigns"
+    }
   }
 }

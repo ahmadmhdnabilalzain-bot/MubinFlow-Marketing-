@@ -1,0 +1,9 @@
+day 0: both rounds of changes are used; the client is silent
+day 3: scheduler ran; issue emails so far: 0
+day 6: scheduler ran; issue emails so far: 0
+day 8: scheduler ran three times; issue emails: 1
+to: owner@demobakery.example  id: demo-bakery-o1/issue  subject: A note from your marketing team
+EN: You have used both rounds of changes and we have not received your approval. What exactly is the issue? Please reply and tell us. A senior member of our team will read your answer. You can also write to us here: https://www.mubinflow.ae/marketing/support
+AR: لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار العاملين في فريقنا. ويمكنك أيضًا مراسلتنا من هنا: https://www.mubinflow.ae/marketing/support
+approvals filed by the system: 0
+senior queue: {"client":"demo-bakery","order":"demo-bakery-o1","seat":"account-manager","kind":"issue-reply","status":"open","at":"2026-12-08T09:00:23.000Z","by":{"kind":"system","id":"scheduler"}}
