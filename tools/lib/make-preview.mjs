@@ -26,6 +26,7 @@ import { conceptFingerprint } from './step-loop.mjs';
 import { preflightOne, seatFaults } from './preview-preflight.mjs';
 import { wordmarkFile } from './preview-image.mjs';
 import { costLine, estimate, readPrices } from './preview-cost.mjs';
+import { runPool, sizeOf } from './preview-pool.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -149,9 +150,14 @@ export async function makePreview(w, fileName, order, life, deps) {
   console.log(costLine(costOf(five, i)));
   const started = uae(Date.now());
   const rows = [];
-  try { for (const c of five) rows.push(await safely(c, i, d, one)); } finally {
-    fs.rmSync(i.tmp, { recursive: true, force: true });
-  }
+  // The concepts run side by side (default 5); one ledger holds what
+  // they have spent together, for the order's spend rule.
+  const size = sizeOf(deps.concurrency ?? opts.concurrency);
+  const run = { ...i, ledger: { cost: 0 } };
+  try {
+    rows.push(...await runPool(five, size, (c) => safely(c, run, d, one),
+      progress));
+  } finally { fs.rmSync(i.tmp, { recursive: true, force: true }); }
   const cost = runCost(rows, i, started);
   const docFile = path.join(i.docs, `${PREVIEW}.json`);
   const doc = { artifact: PREVIEW, body: { fingerprint:
@@ -160,6 +166,12 @@ export async function makePreview(w, fileName, order, life, deps) {
   const rec = recordOf(order, rows, docFile, model, started, cost);
   return fileIt(w, fileName, order, life, { rec, doc, docFile, rows, cost },
     deps);
+}
+
+/** One line as each concept finishes, so a long run shows progress. */
+function progress(r, _at, finished, total) {
+  console.log(`  [${finished}/${total}] ${r.concept}: ${r.outcome} `
+    + `(USD ${r.costUsd})`);
 }
 
 /** Files the document and the record through the flow's own gates. */
