@@ -182,6 +182,10 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   if (cfg.closed) return null;
   const key = `${client}/${order}`;
   if (cfg.noForm) return noForm(e, job, key, at);
+  const hold = await e.records.get<{ why: string; since: string;
+    cleared?: string }>(HOLDS, key);
+  if (hold && !hold.cleared) await e.records.put(HOLDS, key,
+    { ...hold, cleared: at });
   const s = await e.records.get<ScheduleState>(COLL, key) ?? fresh(at);
   s.shown ??= {};
   const r: Run = { e, p, client, order, at, cfg, s };

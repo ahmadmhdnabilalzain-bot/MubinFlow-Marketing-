@@ -115,6 +115,23 @@ describe("the per-client console and the grants list", () => {
   it("lists the connection grants on the health view", () => {
     expect(tbl(ds("health"), "grants").rows).toHaveLength(2);
   });
+  it("planted: a held scheduling order is a row of 'Held orders and why'",
+    () => {
+      const h = facts.health!;
+      const held = { ...facts, health: { ...h, snapshot: { ...h.snapshot,
+        runs: { ...h.snapshot.runs, held: 1 }, heldOrders: [{ client:
+          "harbour-loaf", unit: "schedule-order:o1", why:
+          "no social form on the order", since: "2026-12-20T09:00:00Z" }] } } };
+      const d = datasetFor(held, "health", {})!;
+      const t = tbl(d, "held-orders");
+      expect(t.title.en).toBe("Held orders and why");
+      expect(t.title.ar).toMatch(/[\u0600-\u06FF]/);
+      expect(t.rows).toHaveLength(1);
+      expect(JSON.stringify(t.rows[0])).toContain(
+        "no social form on the order");
+      expect(d.kpis.find((k) => k.id === "held")!.value).toBe(1);
+      expect(tbl(ds("health"), "held-orders").rows).toHaveLength(0);
+    });
 });
 
 describe("no VAT wording anywhere (LEDGER 4ru)", () => {

@@ -2,7 +2,9 @@
 // the key from the vault only, nothing sent while `live` is off, the
 // handler on the queue, the order on the clock, the spend rule real.
 import { describe, expect, it } from "vitest";
-import { SCHEDULE_ORDERS } from "@payroll/marketing-worker-service";
+import {
+  SCHEDULE_ORDERS, scheduleOrderJobs,
+} from "@payroll/marketing-worker-service";
 import { registerSchedule, scheduleWiringOf } from "../src";
 import { jobsEnv } from "../src/runner-steps";
 import type { RunnerWiring } from "../src";
@@ -273,4 +275,37 @@ describe("the content order's files on the host", () => {
       expect([...fake.uploads.values()][0]!.bytes).toBe(32);
       expect(fake.posts.size).toBe(1);
     }, 60_000);
+});
+
+describe("a held scheduling order on the owner's Health view", () => {
+  it("planted: no form is a held job, counted in runs.held, with its "
+    + "why, and cleared once the form is filed", async () => {
+    const h = await host(await freshDb(), WITH_KEY, ON);
+    const ports = (await registerSchedule(h))!;
+    const rec = pgRecords(h.db, h.time.iso);
+    await rec.put(SCHEDULE_ORDERS, "demo-bakery/o1", { profileId: "p1",
+      platforms: ["instagram"], campaign: false, periodStart: "2026-12-01",
+      periodDays: 30, contentOrder: "s1" });
+    const env = jobsEnv(h, { env: {}, schedule: ports } as never, "t");
+    const at = h.time.iso();
+    const ran = await scheduleOrderJobs(env, ports, "demo-bakery", at);
+    expect(ran).toEqual([{ job: "schedule-order:o1", slot:
+      "no social form on the order", state: "held" }]);
+    const read = async () => {
+      const r = await h.alerts.port.read(h.time.iso());
+      if (!r.ok) throw new Error("health unreadable");
+      return r.snapshot;
+    };
+    const s = await read();
+    expect(s.runs.held).toBe(1);
+    expect(s.heldOrders).toEqual([{ client: "demo-bakery", unit:
+      "schedule-order:o1", why: "no social form on the order", since: at }]);
+    await rec.put("social-form", "demo-bakery/s1", { platforms: [{
+      platform: "instagram", handle: "" }], goal: "g", package: 1,
+    answers: {} });
+    await scheduleOrderJobs(env, ports, "demo-bakery", at);
+    const t = await read();
+    expect(t.runs.held).toBe(0);
+    expect(t.heldOrders).toEqual([]);
+  });
 });
