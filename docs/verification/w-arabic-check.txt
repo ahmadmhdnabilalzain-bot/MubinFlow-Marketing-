@@ -1,0 +1,38 @@
+W-ARABIC-CHECK scan, 2026-12-20 (LEDGER 4vi)
+tool: node tools/arabic-check.mjs; Hunspell with the ar_AE dictionary
+(Ayaspell, apt hunspell-ar), then our own rules
+
+== BEFORE (the strings as on origin/claude/magical-wright-yhgtbn, allow list off)
+1911 Arabic client lines, 107 findings (spelling layer ran: true)
+  hunspell/spelling: 75
+  rules/brand-in-arabic: 32
+
+== AFTER the fixes, allow list off (raw)
+1884 Arabic client lines, 46 findings (spelling layer ran: true)
+  hunspell/spelling: 46
+
+== AFTER the fixes, allow list on (what npm run arabic runs)
+1884 Arabic client lines, 0 findings (spelling layer ran: true)
+
+== npm run arabic
+1884 Arabic lines, 0 findings; spelling layer ran
+exit 0
+
+== What the raw findings were (read line by line)
+- True, fixed in the strings: WhatsApp (3), and platform or software
+  names spelt in Arabic letters (Instagram, YouTube, X, LinkedIn,
+  Snapchat, Pinterest, TikTok, Google, Facebook, Windows, Mac,
+  Reels); a brand is kept in Latin (4pu). The dictionary did not know
+  most of them either.
+- Not a fault, rule changed: the agreed Arabic app name «مبين فلو -
+  التسويق» (4du; apps/web/tests/brand.test.ts pins it). The first
+  version of the brand rule flagged it; it now allows that one form
+  and flags any other Arabic spelling of the brand.
+- False, in tools/arabic-check-allow.json with a reason each: 46
+  correct Arabic words the dictionary lacks (plurals such as نطاقات
+  and أذونات, verbs with an object suffix, hamza on waw, loanwords
+  such as كاروسيل).
+- While tuning, three of our own rules gave false alarms and were
+  fixed in the rules, not in the text: a masked placeholder counted as
+  a double space or a repeated word (now masked with underscores), and
+  a distributive pair (بنداً بنداً) is Arabic, not a slip.
