@@ -37,7 +37,7 @@ one-line choice; the media source per piece; the costing desk's lines
 ## Decision points
 - Client wants a redo of shot work: separate an edit or retouch (inside
   a counted round) from a reshoot (a new order).
-- Reshoot: write the [new order](../templates/change-order.md):
+- Reshoot: write the [new order](../templates/request-routing.md):
   the request, the change (new day, new look, new items), the price
   from the costing desk's field-work line, options, and the date.
   Work starts after payment.

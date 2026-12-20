@@ -139,7 +139,7 @@ File: frameworks/estimate-and-phase.md
 ### D32-Q19 (selection)
 A small request inside the scope spirit?
 
-Expected: Absorb once and log; two in a row becomes a change order.
+Expected: Absorb once and log; two in a row becomes a new order.
 
 File: playbooks/scope-change.md
 

@@ -80,3 +80,9 @@ Formal Modern Standard Arabic (4rh), no native reader yet. In
 الصفحة. The client console (`build-core.ts`): الطلبات وكلفة كل منها;
 مراجعات مستنداته; طلبات المساعدة والشكاوى; الكلمات; الحكم; الملاحظة.
 The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنتهي.
+
+## Added by W-S, awaiting the attested-usage check (4cx)
+
+- `support.*` (the support page: title, lead, the ten FAQ answers, the
+  form's words and its errors): plain Modern Standard Arabic (4rh),
+  no record yet. Stripe stays in Latin letters.

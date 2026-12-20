@@ -628,7 +628,7 @@
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: X
-- supports: fixed-fee creep hits margin; log every request; change orders
+- supports: fixed-fee creep hits margin; log every request; new orders
 ## S83
 - title: What is a service level agreement (SLA)
 - publisher: Atlassian

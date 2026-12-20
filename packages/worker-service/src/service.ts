@@ -31,6 +31,9 @@ export type ServiceOptions = {
   /** The clock's own work for one client (follow-up reminders, live
    * checks, queued messages): the scheduler, run by the system. */
   timed?: (client: string, at: string) => Promise<unknown>;
+  /** The seats' answers to open support entries (LEDGER 4rm): once a
+   * tick, over every client; absent: none are answered here. */
+  support?: (at: string) => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -217,6 +220,7 @@ export function createService(o: ServiceOptions) {
     }
     await pool(work, report, now);
     await dueActions(now.at);
+    await supportAnswers(now.at);
     keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
     await keep.beat(new Date().toISOString(), { state: "idle" });
     return report;
@@ -229,6 +233,17 @@ export function createService(o: ServiceOptions) {
     await records.put("job-state", "-/actions-due", { job: "actions-due",
       client: "-", slot: at, failures: 0, lastRunAt: at,
       ...(r.ok ? { lastOk: at, state: "done" }
+        : { lastError: r.message, state: "retrying" }) });
+  }
+
+  async function supportAnswers(at: string) {
+    if (!o.support) return;
+    const r = await o.support(at).then((v) => ({ ok: true as const, v }),
+      (x) => ({ ok: false as const, message: String(
+        (x as Error)?.message ?? x).slice(0, 300) }));
+    await records.put("job-state", "-/support-answer", {
+      job: "support-answer", client: "-", slot: at, failures: 0,
+      lastRunAt: at, ...(r.ok ? { lastOk: at, state: "done" }
         : { lastError: r.message, state: "retrying" }) });
   }
 

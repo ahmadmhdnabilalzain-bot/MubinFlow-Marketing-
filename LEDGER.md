@@ -8071,3 +8071,65 @@ The owner's words are in
   and refuses the call if either is missing or stale; the trace logs
   the rules version and the brief hash; a test fails if two calls on
   one order show different rules versions or brief hashes.
+- **4sv** (2026-12-20) Owner, on the mubinflow.ae read-back: "summary
+  is fine, just make sure all apps are labeled this way: mubinflow -
+  insurance brookers, mubinflow - marketing, mubinflow - Event
+  Management, mubinflow - project Management ... and so on". Rule:
+  every product is named "MubinFlow - <Product>" in every client-
+  and public-facing text, in both languages (the name stays in Latin
+  letters in Arabic): MubinFlow - Insurance Brokers, MubinFlow -
+  Marketing, MubinFlow - Projects Management, MubinFlow - Legal,
+  MubinFlow - F&B, MubinFlow - Event Management, MubinFlow -
+  Facilities Management, MubinFlow - Factories. The lead keeps the
+  official wordmark case "MubinFlow", the spelling "Brokers" and the
+  names as filed in amendment 1. No other form ("MubinFlow for ...",
+  "MubinFlow Marketing") appears in such text; a check fails on one.
+  Filed on the mubinflow.ae order as an amendment; the owner's own
+  confirm of the corrected summary still comes through the client
+  path (4ss, the relay refusal).
+  Owner, on why: "because they all share the same logo. the
+  extension after the dash is difference". So every product uses the
+  one official MubinFlow logo; no product gets its own mark, colour
+  variant or icon in place of it. A product lockup is that logo with
+  " - <Product>" after it; only the suffix differs.
+- **4sw** (2026-12-20) Owner: "all those apps will be tailored
+  systems that will be sold for related companies. only the marketing
+  app is what lives on our website. the rest are directed to contact
+  page for demo booking or any inquiry". Rule: MubinFlow - Marketing
+  is the only product a visitor uses on our site (sign up and order
+  there once it launches; until launch its Start opens Contact with
+  Marketing preselected). Every other product (Insurance Brokers and
+  the six coming) is a tailored system sold to companies in its
+  sector: its page and card offer no sign-up, price or self-serve
+  start, only Contact for a demo booking or an inquiry, with the
+  product preselected. Filed on the mubinflow.ae order as an
+  amendment with 4sv.
+- **4sx** (2026-12-20) Owner: "marketing app should launch soon so
+  keep it "live" and its linked to the app you are building now".
+  Rule: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its
+  Start links to the MubinFlow - Marketing client app built in this
+  repo (sign-in and start), not to Contact. Replaces the "until
+  launch, Start opens Contact" part of 4sw and the read-back line
+  "The Marketing app is not live". A check fails if the site marks
+  Marketing as not live or points its Start anywhere but the app.
+- **4sy** (2026-12-20) Owner: "make sure the workflow has no gaps
+  cause i am expecting 0 bugs". Rule: every service's journey (sign-up,
+  service chat, brief and read-back, payment, concepts, pick, making,
+  approval, previews, revision, delivery, after-sale and support, and
+  the owner's dashboard) is mapped step by step in a filed workflow
+  gap list: each step names its code, its test, its live run and its
+  owner unit. One end-to-end journey test per launch service runs the
+  real flow from sign-up to delivery in EN and AR. The lead reports
+  "no gaps" only when the list has no open row, the full
+  `npm run check` and every package suite are green with zero
+  failures and zero unexplained skips, and the done gate passes.
+- **4sz** (2026-12-20) Owner, after the C2 sphere: "so again the
+  agents skip the guidelines." Cause found by the lead: the three app
+  design drafts (W-Xa, W-Xb, W-Xc) are made by worker sessions from
+  hand-written briefs, outside the coded flow and the agent door
+  (a side door, 4lc), and the code checker that would stop a breach
+  (check-ui-bans, W-K) is still not on keen, so each worker only
+  self-audits. Rule: no visual work proceeds until check-ui-bans is
+  on keen and wired into `npm run check` over lab/ and apps/; every
+  visual commit runs it; a visual made outside the flow is never a
+  deliverable, only an input the flow's own agents may use.

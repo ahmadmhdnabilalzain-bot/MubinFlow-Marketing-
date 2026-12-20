@@ -49,7 +49,7 @@ export const MARKETING_SERVICES = [
       "status-report",
       "task-log",
       "work-request",
-      "change-order",
+      "request-routing",
       "brand-guidelines",
       "creative-direction",
       "creative-brief",
@@ -612,7 +612,7 @@ export const MARKETING_SCREENS = {
     person: "client",
     verb: "approve",
     gesture: "Approve a change to scope, price or dates.",
-    documents: [{ artifact: "change-order", when: "always" }],
+    documents: [{ artifact: "request-routing", when: "always" }],
   },
   library: {
     person: "client",

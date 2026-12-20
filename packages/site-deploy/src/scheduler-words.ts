@@ -17,10 +17,13 @@ export const NOTES = {
   ar: "تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من تاريخ الدفع. "
     + "وكما تنص الشروط، لا يوجد استرداد للمبلغ. للمتابعة، يرجى تقديم "
     + "طلب جديد." } as Note,
-  issue: { en: "You have used both rounds of changes and we have not "
-    + "received your approval. What exactly is the issue? Please reply "
-    + "and tell us. A senior member of our team will read your answer.",
-  ar: "لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة "
-    + "بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار "
-    + "العاملين في فريقنا." } as Note,
+  issue: (link?: string): Note => ({
+    en: "You have used both rounds of changes and we have not received "
+      + "your approval. What exactly is the issue? Please reply and tell "
+      + "us. A senior member of our team will read your answer."
+      + (link ? ` You can also write to us here: ${link}` : ""),
+    ar: "لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة "
+      + "بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار "
+      + "العاملين في فريقنا."
+      + (link ? ` ويمكنك أيضًا مراسلتنا من هنا: ${link}` : "") }),
 };

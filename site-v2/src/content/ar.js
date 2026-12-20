@@ -44,11 +44,11 @@ export const ar = {
   tour: [
     { id: "marketing", count: "التسويق", h: "التسويق، بموافقتك",
       line: MARKETING_LINE, action: S.sectors.marketing.action,
-      alt: "صفحة العمل في MubinFlow التسويق" },
+      alt: "صفحة العمل في MubinFlow - Marketing" },
     { id: "insurance", count: "وسطاء التأمين",
       h: "الوسطاء في نظام واحد", line: S.sectors.insurance.line,
       action: S.sectors.insurance.action,
-      alt: "مكتب التجديدات في MubinFlow وسطاء التأمين" },
+      alt: "مكتب التجديدات في MubinFlow - Insurance Brokers" },
     { id: "soon", count: "قريباً", h: "ستة أنظمة قادمة",
       line: "كل نظام لقطاع واحد. لا مواعيد بعد.",
       action: null, alt: "" },
@@ -63,7 +63,7 @@ export const ar = {
         "رخصتها التجارية مطبوعة في أسفل هذه الصفحة.",
       ].join("")],
       ["اسم واحد", [
-        "كل منتج يحمل اسم MubinFlow وقطاعه، مثل MubinFlow - التسويق، ",
+        "كل منتج يحمل اسم MubinFlow وقطاعه، مثل MubinFlow - Marketing، ",
         "فلا يختلط منتجان.",
       ].join("")],
       ["صُنع للإمارات", [
@@ -81,7 +81,7 @@ export const ar = {
         "وقطاعه.",
       ].join("")],
       ["أي المنتجات أستخدمه اليوم؟", [
-        "MubinFlow - التسويق وMubinFlow - وسطاء التأمين. وستة منتجات ",
+        "MubinFlow - Marketing وMubinFlow - Insurance Brokers. وستة منتجات ",
         "قادمة قريباً، بلا مواعيد بعد.",
       ].join("")],
       ["كيف يجري العرض التوضيحي؟", [
@@ -95,7 +95,7 @@ export const ar = {
   close: {
     h: "شاهده يعمل",
     line: "اذكر قطاعك، وسنردّ عليك بالبريد الإلكتروني لترتيب العرض.",
-    second: "ابدأ التسويق",
+    second: "ابدأ مع MubinFlow - Marketing",
   },
   footer: S.footer,
   social: SOURCE.social,

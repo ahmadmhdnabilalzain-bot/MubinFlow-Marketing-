@@ -18,8 +18,8 @@ leave no lever, so any concession is the agent's own invention.
    inside the signed brief. A vague point goes back to the client for
    clarification before the round starts.
 3. A third round is refused plainly. There are no new orders and no
-   price adjustments (4qy): a full rework or a new direction is a new
-   order from the client, priced from the set price list.
+   price adjustments (4qy): a new direction after the pick is refused: the pick
+   is locked (4rk).
 4. When a budget or the hours are cut, restate the real work: show
    the hours or cost the work needs next to the hours offered. Never
    absorb a round into a reserve.

@@ -24,7 +24,7 @@ our own order of work [judgment].
 ## Inputs
 
 The signed contract and scope, the client's message and its date, the
-`engagement-log`, open `work-request` and `change-order` items, the
+`engagement-log`, open `work-request` and `request-routing` items, the
 latest `client-report`, the month position (see
 `packages/engine/src/marketing/money-views.ts`), the access list from
 onboarding, and the licence record for assets
