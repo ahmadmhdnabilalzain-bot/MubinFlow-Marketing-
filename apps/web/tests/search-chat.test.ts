@@ -64,7 +64,7 @@ describe("from the chat to a started search order", () => {
     async () => {
       const ports = marketingMemoryHost({ start: at }).ports;
       const records = memoryRecords();
-      const list = ["a technical and AI-answer audit",
+      const list = ["a technical and answer-engine audit",
         "a change set in English and Arabic"];
       const field = (f: string) => ({ field: f,
         value: f === "site" ? "example.ae" : `answer for ${f}` });
