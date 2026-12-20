@@ -23,15 +23,31 @@ const NEG = new Set(["no", "not", "without", "never", "except",
 const OPPOSITE = { latin: ["arabic"], arabic: ["latin", "english"],
   english: ["arabic"], organic: ["paid"], paid: ["organic"] };
 
+// words a task uses for what the pool calls something else, so a
+// request for "Egyptian slang" reaches the dialect rules (4rh, 4uy)
+const SAME = { slang: ["dialect", "register"], colloquial: ["dialect",
+  "register"], egyptian: ["dialect"], levantine: ["dialect"],
+  khaleeji: ["dialect"], emirati: ["dialect"] };
+
+/** A word without its plural, so "leads" finds "lead flows". */
+const stem = (w) => w.length < 5 ? w : w.endsWith("ies")
+  ? `${w.slice(0, -3)}y` : /(ss|us|is)$/.test(w) ? w
+    : w.endsWith("s") ? w.slice(0, -1) : w;
+
 /** The words of a task to search for, commonest first, and the words it
  * rules out: a word after "no", "not", "without"... is excluded, and
  * "<word> only" excludes its opposite and is not searched for. */
 export function queryOf(text, max = 24) {
-  const ws = String(text).toLowerCase().match(/[a-z][a-z-]*|[,;.:]/g) ?? [];
+  const raw = String(text).match(/[A-Za-z][A-Za-z-]*|[,;.:]/g) ?? [];
+  // an upper-case acronym (GEO, AEO, KPI) is a term though it is short
+  const acro = new Set(raw.filter((w) => /^[A-Z]{3,}$/.test(w))
+    .map((w) => w.toLowerCase()));
+  const ws = raw.map((w) => w.toLowerCase());
   const n = new Map(), out = new Set();
   const negated = new Set();
   ws.forEach((w, i) => {
-    if (!NEG.has(w)) return;
+    // "when not to composite" names the work; it does not rule it out
+    if (!NEG.has(w) || ws[i + 1] === "to") return;
     // the first content word after a negator, within three words
     for (let j = i + 1; j < Math.min(ws.length, i + 4); j++) {
       if (/^[,;.:]$/.test(ws[j])) break;
@@ -49,8 +65,9 @@ export function queryOf(text, max = 24) {
       OPPOSITE[w].forEach((o) => out.add(o));
       return;
     }
-    if (w.length > 3 && !STOP.has(w) && !NEG.has(w)) {
+    if ((w.length > 3 || acro.has(w)) && !STOP.has(w) && !NEG.has(w)) {
       n.set(w, (n.get(w) ?? 0) + 1);
+      for (const x of SAME[w] ?? []) if (!n.has(x)) n.set(x, 1);
     }
   });
   const terms = [...n].filter(([w]) => !out.has(w))
@@ -85,21 +102,62 @@ const hits = (hay, w) => hay.split(w).length - 1;
 
 const packOf = (p) => /^skills\/([\w-]+)\//.exec(p)?.[1];
 
-/** A file's score: its words, its step directory, and where it
- * belongs: the role's own pack first, then a pack of this service
- * alone, then a pack shared by a few, then the common ones (4tz). */
-function fileScore(f, q, own, kind) {
-  const lo = `${f.path} ${f.title} ${f.summary}`.toLowerCase();
+const HEADS = new Map();
+/** What a file says about itself: its path, title and summary and the
+ * opening of its text, past the "Verified:" line (the indexed summary
+ * is often only that date), lower case, kept for the process. */
+function selfOf(root, f, size = 1600) {
+  const key = `${f.path}@${f.sha}`;
+  if (!HEADS.has(key)) {
+    let t = "";
+    try {
+      t = fs.readFileSync(path.join(root, f.path), "utf8");
+    } catch { /* a missing file has no head */ }
+    t = t.replace(/^#.*\n/, "").replace(/^\s*Verified:.*$/m, "");
+    HEADS.set(key, { meta: `${f.path} ${f.title} ${f.summary}`
+      .toLowerCase(), head: t.slice(0, size).toLowerCase() });
+  }
+  return HEADS.get(key);
+}
+
+/** How telling each task word is: a word in few files of the pool
+ * (licence, composite) weighs more than one in most (owner, dubai).
+ * From 0.1 (everywhere) to 2 (one file). */
+function weights(files, q, root) {
+  const df = new Map(q.terms.map((w) => [w, 0]));
+  for (const f of files) {
+    const t = selfOf(root, f);
+    for (const w of q.terms) {
+      if (t.meta.includes(w) || t.head.includes(w)) df.set(w, df.get(w) + 1);
+    }
+  }
+  const n = files.length + 1;
+  return new Map(q.terms.map((w) => [w, Math.min(2, Math.max(0.1,
+    2 * Math.log(n / (df.get(w) + 1)) / Math.log(n)))]));
+}
+
+/** A file's score: its words (each by how telling it is), its step
+ * directory, and where it belongs: the role's own pack first, then a
+ * pack of this service alone, then a pack shared by a few, then the
+ * common ones (4tz). */
+function fileScore(f, q, own, kind, wt, root) {
+  const t = selfOf(root, f);
   let n = 0;
-  for (const w of q.terms) n += 3 * Math.min(hits(lo, w), 2);
+  for (const w of q.terms) {
+    n += wt.get(w) * (3 * Math.min(hits(t.meta, w), 2)
+      + 1.5 * Math.min(hits(t.head, w), 2));
+  }
   // the role's own pack is always read: its titles may not say it
   if (n === 0 && !own.has(packOf(f.path))) return 0;
   if (q.excluded.some((w) => hits(f.path.toLowerCase(), w))) return 0;
-  if (own.has(packOf(f.path))) n += 14;
+  return n + bonusOf(f, own, kind);
+}
+
+/** What a file's place adds, whatever the task says. */
+function bonusOf(f, own, kind) {
   const k = f.services?.length ?? 6;
-  n += k <= 1 ? 5 : k <= 3 ? 3 : 0;
-  if (DIRS[kind]?.test(f.path)) n += 2;
-  return n;
+  return (own.has(packOf(f.path)) ? 14 : 0) + (k <= 1 ? 5 : k <= 3 ? 3 : 0)
+    + (DIRS[kind]?.test(f.path) ? 6 : 0);
 }
 
 function ownedPacks(root, role) {
@@ -116,42 +174,66 @@ export function retrieve(o) {
   const root = o.root ?? REPO, kind = o.kind ?? "make";
   const segs = loadMap(root)?.retrieve?.[kind];
   if (!segs) throw new PoolRefusal(`unknown step kind "${kind}"`);
-  const q = queryOf(o.query ?? "");
-  if (q.terms.length === 0) return [];
+  const q0 = queryOf(o.query ?? "");
+  if (q0.terms.length === 0) return [];
+  // matched by stem, so "leads" finds "lead flows"
+  const q = { ...q0, terms: [...new Set(q0.terms.map(stem))],
+    excluded: [...new Set(q0.excluded.map(stem))] };
   const own = ownedPacks(root, o.role);
   const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
     open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))));
-  const ranked = files.map((f) => ({ f, s: fileScore(f, q, own, kind) }))
+  const wt = weights(files, q, root);
+  const ranked = files.map((f) => ({ f,
+    s: fileScore(f, q, own, kind, wt, root) }))
     .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 24);
   const need = q.terms.length > 2 ? 2 : 1;
   const all = ranked.flatMap(({ f, s }) => passagesOf(fs.readFileSync(
     path.join(root, f.path), "utf8")).map((p) => scorePassage(p, f, s, q,
-    need))).filter(Boolean).sort((a, b) => b.score - a.score);
-  const floor = (all[0]?.score ?? 0) / 3;
-  return pick(all.filter((p) => p.score >= floor), o.limit ?? 6,
-    o.maxChars ?? 24000);
+    need, wt, bonusOf(f, own, kind)))).filter(Boolean)
+    .sort((a, b) => b.score - a.score);
+  // the floor judges what the task's words found, not where the file sits
+  const floor = Math.max(...all.map((p) => p.ev), 0) / 3;
+  return pick(all.filter((p) => p.ev >= floor), o.limit ?? 12,
+    o.maxChars ?? 24000, ranked.slice(0, 6).map((x) => x.f.path));
 }
 
-function scorePassage(p, f, base, q, need) {
+function scorePassage(p, f, base, q, need, wt, bonus) {
   const lo = p.text.toLowerCase();
   const found = q.terms.filter((w) => hits(lo, w) > 0).length;
   if (found < need) return null;
   const off = q.excluded.reduce((n, w) => n + hits(lo, w), 0);
-  const score = base + q.terms.reduce((n, w) => n + 2 * Math.min(hits(lo,
-    w), 3), 0) - 3 * Math.min(off, 4);
-  return { ...p, f, score };
+  const score = base + q.terms.reduce((n, w) => n + 2 * wt.get(w)
+    * Math.min(hits(lo, w), 3), 0) - 3 * Math.min(off, 4);
+  return { ...p, f, score, ev: score - bonus };
 }
 
-function pick(scored, limit, maxChars) {
-  const out = [];
+/** The passages to carry. The best passage of each best-ranked file
+ * (`lead`) comes first, so a top file is not crowded out by the many
+ * passages of another; at most `per` come from one file; and `spare`
+ * places are kept for packs not yet seen, so another pack's rule for
+ * the same task (a platform's Arabic register next to the editor's) is
+ * not shut out by the role's own pack (4uy). */
+function pick(scored, limit, maxChars, lead = [], per = 2, spare = 3) {
+  const out = [], from = new Map(), seen = new Set();
   let chars = 0;
-  for (const p of scored) {
-    if (out.length >= limit || chars + p.text.length > maxChars) continue;
+  const take = (p) => {
+    if (out.length >= limit || out.includes(p)) return;
+    if (chars + p.text.length > maxChars) return;
+    if ((from.get(p.f.path) ?? 0) >= per) return;
+    from.set(p.f.path, (from.get(p.f.path) ?? 0) + 1);
+    seen.add(packOf(p.f.path));
     chars += p.text.length;
-    out.push({ id: `${p.f.path}#L${p.from}-${p.to}`, sha: sha16(p.text),
-      path: p.f.path, segment: p.f.seg, text: p.text, score: p.score });
-  }
-  return out;
+    out.push(p);
+  };
+  const first = lead.map((f) => scored.find((p) => p.f.path === f))
+    .filter(Boolean);
+  const main = limit - spare;
+  for (const p of [...first, ...scored]) if (out.length < main) take(p);
+  for (const p of scored) if (!seen.has(packOf(p.f.path))) take(p);
+  for (const p of scored) take(p);
+  return out.map((p) => ({ id: `${p.f.path}#L${p.from}-${p.to}`,
+    sha: sha16(p.text), path: p.f.path, segment: p.f.seg, text: p.text,
+    score: p.score, ev: p.ev }));
 }
 
 /** The block of passages a call carries after its packs. */

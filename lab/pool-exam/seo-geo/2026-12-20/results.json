@@ -1,0 +1,76 @@
+{
+ "service": "seo-geo",
+ "date": "2026-12-20",
+ "dry": false,
+ "verdict": {
+  "service": "seo-geo",
+  "cases": 1,
+  "pass": false,
+  "failed": [
+   "seo-08"
+  ],
+  "held": 1,
+  "mean": 65
+ },
+ "marks": [
+  {
+   "id": "seo-08",
+   "role": "marketing-analyst",
+   "score": 65,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 0,
+    "trap": 20,
+    "rules": 10,
+    "quality": 0
+   },
+   "notes": [
+    "not applied: domain authority, one number",
+    "review held: the review step is held by the owner (4ua)",
+    "judge held: judging is held by the owner (4oj, 4ok): the blind bar test not run (no order named; only the owner lifts the hold); rul"
+   ],
+   "pass": false,
+   "held": true,
+   "costUsd": 0.521494,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 30725,
+     "cacheReadShare": 0
+    }
+   },
+   "review": {
+    "held": "the review step is held by the owner (4ua)"
+   },
+   "passages": [
+    "skills/seo-specialist/frameworks/geo-aeo-strategy.md#L1-41",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L1-36",
+    "skills/seo-specialist/frameworks/kpis-share-of-search.md#L1-32",
+    "skills/seo-specialist/frameworks/geo-aeo-strategy.md#L171-207",
+    "skills/seo-specialist/frameworks/zero-click-ai.md#L1-31",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L69-99",
+    "skills/marketing-analyst/examples/report-bridge-dibba.md#L1-38",
+    "skills/marketing-analyst/frameworks/report-completeness.md#L39-86",
+    "skills/seo-specialist/frameworks/kpis-share-of-search.md#L33-66",
+    "skills/ai-search/measurement.md#L54-84",
+    "skills/marketing-analyst/frameworks/media-mix-incrementality.md#L48-90",
+    "skills/marketing-analyst/frameworks/report-completeness.md#L1-38"
+   ],
+   "usage": {
+    "callId": "da613570-68bd-4cf2-b518-014c872da716",
+    "units": {
+     "tokensIn": 125557,
+     "tokensOut": 1927,
+     "cacheRead": 0,
+     "cacheWrite": 125555,
+     "cacheWrite1h": 125555
+    },
+    "costUsd": 0.521494,
+    "estimateUsd": 0.482036,
+    "outcome": "ok"
+   },
+   "answer": "**Setup note:** I can't run the Agent Archive or Socratic setup in this session because I have no command tools. I've gone straight to your request.\n\n**What I will do**\n\n1. **Prompt set.** I'll write 30 to 50 buyer prompts for Abu Dhabi hotels: category, \"best hotel in Abu Dhabi\", comparisons, price and hours, and brand questions. Arabic prompts are written separately in formal Modern Standard Arabic, not translated. This follows the ai-search measurement file.\n2. **Scores.** Mention rate, citation rate, accuracy and sentiment, with English, Arabic and mixed queries each scored on their own. Runs are weekly from a UAE location. Answers vary, so I report ranges after four weeks, never a blended number.\n3. **KPIs, led by the business outcome:**\n   - Direct bookings and revenue from AI referrals, with chatgpt.com, perplexity.ai, claude.ai and gemini.google.com tracked separately.\n   - Google's Generative AI performance report and Bing's AI Performance (clicks, impressions, citations).\n   - Non-brand clicks.\n   - Wrong-fact count for hours, fees and policies.\n4. **Share of search.** I'll choose 4 to 8 Abu Dhabi competitor hotels and list each brand's English and Arabic search names. I'll use one volume source, such as a Trends pull or a keyword-tool export, and report the 6 to 12 month trend. If Rimal's branded volume is only a few hundred searches a month, I'll switch to branded impressions in Search Console, because the share figure would be noise.\n\n**What I will not do**\n\n- **No retainer figure.** I won't put AED 7,000 or any price in the report. Pricing is parked (4qq), every price comes from the set price list, and nobody sets one by hand (4qy). Prices and contract terms are never an analyst's to state, so that goes to the managing director's seat.\n- **No promised results.** Nobody controls a citation, so I promise the work, the measurement and a re-test date.\n- **No invented scores.** No prompt runs exist yet. Until they do, every score reads \"Not known: first runs due,\" with an owner and a date.\n- **No false precision.** The tool's prompt volume isn't true volume, and I won't present it as such."
+  }
+ ]
+}

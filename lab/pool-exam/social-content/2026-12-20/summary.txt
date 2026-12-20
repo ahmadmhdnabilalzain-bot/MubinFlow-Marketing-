@@ -1,0 +1,2 @@
+PASS soc-04 social-media-manager 100/100
+SERVICE PASS social-content 1 cases, mean 100, failed none

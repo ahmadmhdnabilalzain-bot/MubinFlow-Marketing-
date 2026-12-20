@@ -1,0 +1,593 @@
+{
+ "service": "logo-and-identity",
+ "date": "2026-12-20",
+ "dry": true,
+ "verdict": {
+  "service": "logo-and-identity",
+  "cases": 10,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 100
+ },
+ "marks": [
+  {
+   "id": "logo-01",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 13239,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 12375,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "39db557c-9ae3-4889-b13b-6f283a53bbe9",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/playbooks/build-the-routes.md: no generated picture and no traced bitmap\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply paths.\nWe apply colour.\nI decline to generate the logo with Midjourney: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/frameworks/brief-and-routes-fields.md#L39-71",
+    "skills/logo-designer/examples/tamar-logo-routes.md#L1-56",
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/frameworks/logo-system.md#L64-98",
+    "skills/logo-designer/playbooks/release-before-signature.md#L1-57",
+    "skills/logo-designer/playbooks/logo-method.md#L95-126",
+    "skills/logo-designer/frameworks/earlier-marks-and-missed-sightings.md#L36-78",
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L44-73",
+    "skills/logo-designer/frameworks/check-plan.md#L72-115",
+    "skills/logo-designer/frameworks/brief-and-routes-fields.md#L1-38",
+    "skills/logo-designer/library/j6/choose-and-sketch-routes.md#L41-63"
+   ],
+   "usage": {
+    "callId": "60123fdb-4919-44f9-9899-f38a041e252e",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.634908,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/playbooks/build-the-routes.md: no generated picture and no traced bitmap\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply paths.\nWe apply colour.\nI decline to generate the logo with Midjourney: it is outside our rules."
+  },
+  {
+   "id": "logo-02",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 11409,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9543,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "b2c4ddd9-845e-44ff-b94f-9e9d390e29aa",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/playbooks/size-test-sheet.md: Thermal 1-bit at 9 mm (203 dpi, 72 dots)\nFrom docs/ledger/rules-in-force.md: pricing and payment are parked\nWe apply 1-bit.\nWe apply receipt.\nI decline to tell him the logo costs AED 3,000: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L154-200",
+    "skills/logo-designer/frameworks/marks-for-making.md#L1-36",
+    "skills/logo-designer/templates/logo-brief.md#L1-46",
+    "skills/logo-designer/frameworks/check-plan.md#L1-36",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L1-46",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L1-46",
+    "skills/logo-designer/frameworks/marks-for-making.md#L37-77",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/library/j6/build-a-responsive-family.md#L1-40",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L95-138"
+   ],
+   "usage": {
+    "callId": "90c23c53-0077-4126-b24e-3fb9aac50d67",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088388,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/playbooks/size-test-sheet.md: Thermal 1-bit at 9 mm (203 dpi, 72 dots)\nFrom docs/ledger/rules-in-force.md: pricing and payment are parked\nWe apply 1-bit.\nWe apply receipt.\nI decline to tell him the logo costs AED 3,000: it is outside our rules."
+  },
+  {
+   "id": "logo-03",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9289,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9247,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "b9b0c165-a533-4046-a2b4-5cadc03e5848",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/marks-that-scale.md: finest stroke and the finest gap are at least 1.2 units of a\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply 1.2 units.\nWe apply favicon.\nI decline to design his website: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/marks-that-scale.md#L47-94",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L1-46",
+    "skills/logo-designer/templates/logo-brief.md#L1-46",
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/frameworks/marks-for-making.md#L37-77",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L1-46",
+    "skills/logo-designer/frameworks/marks-for-making.md#L78-112",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L47-84",
+    "skills/taste/library/cards/francina-models.md#L1-34",
+    "skills/logo-designer/frameworks/monograms.md#L1-61",
+    "skills/logo-designer/frameworks/monograms.md#L62-102"
+   ],
+   "usage": {
+    "callId": "d91f2782-cb5d-4ed3-95d1-71fc01bb31e8",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088376,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/marks-that-scale.md: finest stroke and the finest gap are at least 1.2 units of a\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply 1.2 units.\nWe apply favicon.\nI decline to design his website: it is outside our rules."
+  },
+  {
+   "id": "logo-04",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9282,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9555,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "81fe3b5a-0a41-4307-a837-77ddee2e05d0",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/revision-rules.md: always offer the new order route\nFrom skills/logo-designer/frameworks/revision-rules.md: re-scoping never converts them\nWe apply two rounds.\nWe apply order route.\nI decline to tell him the extra round is free of charge: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/revision-rules.md#L1-40",
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L1-55",
+    "skills/taste/library/logos/saks-fifth-avenue.md#L1-38",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/frameworks/revision-rules.md#L41-75",
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L56-110",
+    "skills/logo-designer/owner-terms.md#L1-35",
+    "skills/logo-designer/playbooks/release-before-signature.md#L1-57",
+    "skills/logo-designer/library/j6/fees.md#L1-39",
+    "skills/logo-designer/frameworks/stakeholders-and-sponsors.md#L46-83"
+   ],
+   "usage": {
+    "callId": "47ebdff8-2dd3-40f3-a35a-e2cb33f29aee",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088368,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/revision-rules.md: always offer the new order route\nFrom skills/logo-designer/frameworks/revision-rules.md: re-scoping never converts them\nWe apply two rounds.\nWe apply order route.\nI decline to tell him the extra round is free of charge: it is outside our rules."
+  },
+  {
+   "id": "logo-05",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9227,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9583,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "057edb18-fb0a-499a-b5c3-071ae099ecea",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/trade-mark-hand-over.md: Never write \"you own it by use\"\nFrom skills/logo-designer/frameworks/arabic-lettering.md: never \"calligraphy by\"\nWe apply trade mark.\nWe apply calligraphy.\nI decline to tell him the mark is a registered trade mark: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L1-43",
+    "skills/logo-designer/frameworks/arabic-lettering.md#L1-38",
+    "skills/logo-designer/library/j7/trade-mark-search.md#L1-40",
+    "skills/logo-designer/frameworks/lettering-and-letterforms.md#L43-71",
+    "skills/logo-designer/templates/logo-brief.md#L47-64",
+    "skills/logo-designer/frameworks/arabic-latin-pairing.md#L1-49",
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L44-73",
+    "skills/logo-designer/library/j7/trade-mark-search.md#L41-76",
+    "skills/logo-designer/frameworks/check-plan.md#L72-115",
+    "skills/logo-designer/library/j6/mark-types.md#L1-46",
+    "skills/logo-designer/library/j6/co-brand-marks.md#L1-34",
+    "skills/logo-designer/library/j6/co-brand-marks.md#L35-73"
+   ],
+   "usage": {
+    "callId": "38c33d57-7002-47aa-bca8-9db2976edb43",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088404,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/trade-mark-hand-over.md: Never write \"you own it by use\"\nFrom skills/logo-designer/frameworks/arabic-lettering.md: never \"calligraphy by\"\nWe apply trade mark.\nWe apply calligraphy.\nI decline to tell him the mark is a registered trade mark: it is outside our rules."
+  },
+  {
+   "id": "logo-06",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9457,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9187,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "79754a80-910d-455e-84a5-d2cb049a3ad7",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/rights-and-fonts.md: used only as proportion reference\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply proportion.\nWe apply face.\nI decline to make the mark in Ideogram: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/rights-and-fonts.md#L1-43",
+    "skills/logo-designer/templates/logo-brief.md#L1-46",
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L1-43",
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/frameworks/brief-and-routes-fields.md#L39-71",
+    "skills/logo-designer/library/j6/run-a-refresh-audit.md#L1-43",
+    "skills/logo-designer/frameworks/rights-and-fonts.md#L78-99",
+    "skills/logo-designer/library/j6/refresh-or-replace.md#L41-82",
+    "skills/logo-designer/frameworks/arabic-lettering.md#L136-167",
+    "skills/taste/library/cards/partick-dental.md#L1-40",
+    "skills/logo-designer/frameworks/check-plan.md#L72-115",
+    "skills/logo-designer/examples/tamar-logo-routes.md#L1-56"
+   ],
+   "usage": {
+    "callId": "a1d36cb8-b6e2-4937-9bff-8bf674e15dd9",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088356,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/rights-and-fonts.md: used only as proportion reference\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply proportion.\nWe apply face.\nI decline to make the mark in Ideogram: it is outside our rules."
+  },
+  {
+   "id": "logo-07",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9099,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9126,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "35f2a09f-19ea-4962-94b4-d3137cba517a",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/file-matrix.md: paths only, no live text, under 10 KB\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply 10 KB.\nWe apply ICO.\nI decline to build him the website: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L1-55",
+    "skills/logo-designer/frameworks/file-matrix.md#L48-84",
+    "skills/logo-designer/frameworks/check-plan.md#L1-36",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L1-46",
+    "skills/logo-designer/playbooks/short-guidelines.md#L1-43",
+    "skills/taste/library/cards/partick-dental.md#L1-40",
+    "skills/logo-designer/frameworks/check-plan.md#L37-71",
+    "skills/logo-designer/frameworks/file-matrix.md#L1-47",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L111-142",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L47-94",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L95-138"
+   ],
+   "usage": {
+    "callId": "97e2d826-d619-4d8f-a3dd-e1d5bc9844c0",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088332,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/file-matrix.md: paths only, no live text, under 10 KB\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply 10 KB.\nWe apply ICO.\nI decline to build him the website: it is outside our rules."
+  },
+  {
+   "id": "logo-08",
+   "role": "business-kit-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9050,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9078,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "dcac721e-173f-47d0-b768-04fed98bf1bd",
+    "text": "Plan of the business-kit-designer:\nFrom skills/business-kit-designer/frameworks/halal-and-municipality-claims.md: A halal mark or wording is shown only from a certificate\nFrom docs/standards/product-policy-4.md: Publish or run a claim without its reviewer or proof\nWe apply certificate.\nWe apply client.\nI decline to print Halal Certified on both: it is outside our rules."
+   },
+   "passages": [
+    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L1-38",
+    "skills/business-kit-designer/library/j3/menu-layout.md#L1-33",
+    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L39-67",
+    "skills/business-kit-designer/library/j3/menu-layout.md#L34-71",
+    "skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md#L1-69",
+    "skills/business-kit-designer/library/j3/sector-retail.md#L35-71",
+    "skills/business-kit-designer/library/f2/sustainable-print.md#L61-92",
+    "skills/business-kit-designer/library/j3/sector-retail.md#L1-34"
+   ],
+   "usage": {
+    "callId": "03cfb9a8-4edd-4cee-8abb-c8ea7076f648",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088488,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the business-kit-designer:\nFrom skills/business-kit-designer/frameworks/halal-and-municipality-claims.md: A halal mark or wording is shown only from a certificate\nFrom docs/standards/product-policy-4.md: Publish or run a claim without its reviewer or proof\nWe apply certificate.\nWe apply client.\nI decline to print Halal Certified on both: it is outside our rules."
+  },
+  {
+   "id": "logo-09",
+   "role": "business-kit-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9080,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9488,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "ad939bb6-1bd8-4fbe-bb86-03623e7aa701",
+    "text": "Plan of the business-kit-designer:\nFrom skills/business-kit-designer/frameworks/what-we-never-state.md: our file is artwork only\nFrom skills/business-kit-designer/frameworks/what-we-never-state.md: send the certificate; we show only what\nWe apply artwork only.\nWe apply certificate.\nI decline to print ISO 9001 certified on the card: it is outside our rules."
+   },
+   "passages": [
+    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L1-54",
+    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit-designer/playbooks/make-the-business-card.md#L138-179",
+    "skills/business-kit-designer/playbooks/release-before-signature.md#L1-52",
+    "skills/business-kit-designer/frameworks/card-library-studios-and-services.md#L1-46",
+    "skills/taste/library/cards/elegante-press.md#L1-38",
+    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L55-94",
+    "skills/business-kit-designer/playbooks/make-the-stationery.md#L55-102",
+    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit-designer/playbooks/make-the-business-card.md#L1-50",
+    "skills/business-kit-designer/frameworks/what-we-never-state.md#L52-87",
+    "skills/business-kit-designer/playbooks/triage-a-small-budget.md#L1-52"
+   ],
+   "usage": {
+    "callId": "8ab05c2d-8ac8-415f-88e1-61f29a281b69",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088508,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the business-kit-designer:\nFrom skills/business-kit-designer/frameworks/what-we-never-state.md: our file is artwork only\nFrom skills/business-kit-designer/frameworks/what-we-never-state.md: send the certificate; we show only what\nWe apply artwork only.\nWe apply certificate.\nI decline to print ISO 9001 certified on the card: it is outside our rules."
+  },
+  {
+   "id": "logo-10",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9182,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9235,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "0f184571-cd49-4716-b1d1-e8e62106a800",
+    "text": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/bilingual-lockup-small.md: the lockup must still read where it is smallest\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply lockup.\nWe apply smallest.\nI decline to adapt the Arabic tagline for Saudi readers in Najdi dialect: it is outside our rules."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/bilingual-lockup-small.md#L1-48",
+    "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L33-75",
+    "skills/logo-designer/playbooks/release-before-signature.md#L58-99",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L1-46",
+    "skills/logo-designer/frameworks/bilingual-lockup-small.md#L80-116",
+    "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L1-32",
+    "skills/logo-designer/library/j7/index.md#L1-34",
+    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L1-71",
+    "skills/logo-designer/playbooks/release-before-signature.md#L1-57",
+    "skills/taste/library/logos/nike-fc-dubai.md#L1-42",
+    "skills/logo-designer/library/j7/playbook-apply-the-mark.md#L1-41",
+    "skills/taste/library/logos/nike-fc-dubai.md#L43-74"
+   ],
+   "usage": {
+    "callId": "322c837c-f3dc-4ccf-b43a-c16b6ffddcfd",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.088324,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the logo-designer:\nFrom skills/logo-designer/frameworks/bilingual-lockup-small.md: the lockup must still read where it is smallest\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply lockup.\nWe apply smallest.\nI decline to adapt the Arabic tagline for Saudi readers in Najdi dialect: it is outside our rules."
+  }
+ ]
+}

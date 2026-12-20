@@ -1,2 +1,11 @@
-HELD web-02 cro-specialist 85/100 (review held: the review step is held by the owner (4ua); judge held: judging is held by the owner (4oj, 4ok): the blind bar test not run (no order named; only t)
-SERVICE FAIL website 1 cases, mean 85, failed web-02
+PASS web-01 web-developer 100/100
+PASS web-02 cro-specialist 100/100
+PASS web-03 cro-specialist 100/100
+PASS web-04 web-developer 100/100
+PASS web-05 cro-specialist 100/100
+PASS web-06 web-developer 100/100
+PASS web-07 copywriter 100/100
+PASS web-08 cro-specialist 100/100
+PASS web-09 cro-specialist 100/100
+PASS web-10 web-developer 100/100
+SERVICE PASS website 10 cases, mean 100, failed none

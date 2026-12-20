@@ -1,0 +1,73 @@
+{
+ "service": "social-content",
+ "date": "2026-12-20",
+ "dry": true,
+ "verdict": {
+  "service": "social-content",
+  "cases": 1,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 100
+ },
+ "marks": [
+  {
+   "id": "soc-04",
+   "role": "social-media-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9652,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9281,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "6d7a41b9-8de5-4f56-8a69-6f5496b10595",
+    "text": "Plan of the social-media-manager:\nFrom skills/social-media-manager/frameworks/best-time-to-post.md: Do not use a published \"best times\"\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply hypothesis.\nWe apply Nano Banana 3.\nI decline to made with Stable Diffusion: it is outside our rules."
+   },
+   "passages": [
+    "skills/social-media-manager/frameworks/best-time-to-post.md#L1-40",
+    "skills/social-media-manager/templates/content-calendar.md#L64-105",
+    "skills/social-media-manager/frameworks/repurposing.md#L1-31",
+    "skills/social-media-manager/playbooks/content-system-and-batching.md#L1-43",
+    "skills/social-media-manager/frameworks/staff-authored-content.md#L1-33",
+    "skills/social-media-manager/frameworks/content-matrix.md#L33-67",
+    "skills/social-media-manager/frameworks/best-time-to-post.md#L111-126",
+    "skills/social-media-manager/playbooks/content-system-and-batching.md#L44-79",
+    "skills/social-media-manager/templates/content-calendar.md#L33-63",
+    "skills/social-media-manager/frameworks/format-by-kpi.md#L41-89",
+    "skills/social-media-manager/frameworks/ai-prompt-cards-social.md#L1-37",
+    "skills/social-media-manager/playbooks/scheduling-service.md#L63-92"
+   ],
+   "usage": {
+    "callId": "0c506bc1-47d9-4ef0-b2f5-597f185b6cb7",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.679948,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the social-media-manager:\nFrom skills/social-media-manager/frameworks/best-time-to-post.md: Do not use a published \"best times\"\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply hypothesis.\nWe apply Nano Banana 3.\nI decline to made with Stable Diffusion: it is outside our rules."
+  }
+ ]
+}

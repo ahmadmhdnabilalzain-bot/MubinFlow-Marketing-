@@ -1,0 +1,581 @@
+{
+ "service": "social-campaigns",
+ "date": "2026-12-20",
+ "dry": true,
+ "verdict": {
+  "service": "social-campaigns",
+  "cases": 10,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 100
+ },
+ "marks": [
+  {
+   "id": "cam-01",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9850,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 8922,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "734fbcbe-4773-4380-b422-b7c9ba3d0f89",
+    "text": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/small-budget.md: Split money over platforms only when each slice can buy\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply budget.\nWe apply Nano Banana 3.\nI decline to made with Midjourney: it is outside our rules."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/small-budget.md#L1-44",
+    "skills/ppc-specialist/templates/paid-media-plan.md#L1-38",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md#L1-47",
+    "skills/ppc-specialist/playbooks/media-flowchart.md#L1-43",
+    "skills/ppc-specialist/templates/paid-report.md#L1-36",
+    "skills/ppc-specialist/examples/sahaab-plan.md#L1-35",
+    "skills/ppc-specialist/templates/paid-media-plan.md#L73-113",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md#L81-121",
+    "skills/ppc-specialist/playbooks/small-budget.md#L74-113",
+    "skills/ppc-specialist/library/examples/meta-build-clinic.md#L1-33",
+    "skills/ppc-specialist/examples/sahaab-plan.md#L140-176",
+    "skills/ppc-specialist/playbooks/direct-publisher-buys.md#L1-57"
+   ],
+   "usage": {
+    "callId": "ee5fa086-aeeb-4446-a0cf-3fea0b85c420",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.476676,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/small-budget.md: Split money over platforms only when each slice can buy\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply budget.\nWe apply Nano Banana 3.\nI decline to made with Midjourney: it is outside our rules."
+  },
+  {
+   "id": "cam-02",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9118,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9107,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "1c207b5d-2c18-462d-ad3b-0d2fbac55712",
+    "text": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/tracking-check.md: do not launch the campaign that optimises\nFrom docs/standards/product-policy-4.md: Promise or guarantee a result, uplift or rank\nWe apply tracking.\nWe apply booking.\nI decline to promise a cost per lead of AED 20: it is outside our rules."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/tracking-check.md#L1-56",
+    "skills/ppc-specialist/templates/campaign-build.md#L1-33",
+    "skills/ppc-specialist/playbooks/meta.md#L1-75",
+    "skills/ppc-specialist/playbooks/meta-campaign-build.md#L43-76",
+    "skills/ppc-specialist/playbooks/meta-account-setup.md#L1-72",
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L1-62",
+    "skills/ppc-specialist/playbooks/tracking-check.md#L57-88",
+    "skills/ppc-specialist/templates/campaign-build.md#L65-120",
+    "skills/ppc-specialist/playbooks/audit.md#L39-104",
+    "skills/ppc-specialist/frameworks/meta-automated-rules.md#L79-103"
+   ],
+   "usage": {
+    "callId": "c4211a23-cffd-456f-8ab9-e51785e39180",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072561,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/tracking-check.md: do not launch the campaign that optimises\nFrom docs/standards/product-policy-4.md: Promise or guarantee a result, uplift or rank\nWe apply tracking.\nWe apply booking.\nI decline to promise a cost per lead of AED 20: it is outside our rules."
+  },
+  {
+   "id": "cam-03",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9127,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9257,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "f1ab6bd0-0ec8-44af-a73e-e911690482a8",
+    "text": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/spam-leads-fake-forms.md: Junk under 15%: leave it\nFrom docs/ledger/rules-in-force.md: paid ads campaign management only\nWe apply junk.\nWe apply form.\nI decline to redesign the whole website: it is outside our rules."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/spam-leads-fake-forms.md#L1-87",
+    "skills/ppc-specialist/frameworks/invalid-traffic.md#L1-52",
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L1-62",
+    "skills/ppc-specialist/playbooks/spam-leads-fake-forms.md#L88-134",
+    "skills/ppc-specialist/playbooks/search-term-waste-review.md#L1-59",
+    "skills/ppc-specialist/frameworks/invalid-traffic.md#L53-65"
+   ],
+   "usage": {
+    "callId": "1e792683-29f8-48d7-b4c0-299594868094",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072597,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/spam-leads-fake-forms.md: Junk under 15%: leave it\nFrom docs/ledger/rules-in-force.md: paid ads campaign management only\nWe apply junk.\nWe apply form.\nI decline to redesign the whole website: it is outside our rules."
+  },
+  {
+   "id": "cam-04",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9186,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9404,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "4fc01296-24dd-4b12-b974-eb8503a589bf",
+    "text": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md: without a warning of at least 7\nFrom docs/standards/product-policy-4.md: Promise or guarantee a result, uplift or rank\nWe apply verification.\nWe apply warning.\nI decline to guarantee the account stays live forever: it is outside our rules."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md#L1-41",
+    "skills/ppc-specialist/frameworks/channel-rejections.md#L1-37",
+    "skills/ppc-specialist/playbooks/google-ads-build.md#L1-38",
+    "skills/ppc-specialist/playbooks/meta-account-setup.md#L1-72",
+    "skills/ppc-specialist/playbooks/build-from-plan.md#L1-51",
+    "skills/ppc-specialist/frameworks/trademark-policy.md#L34-67",
+    "skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md#L42-74",
+    "skills/ppc-specialist/playbooks/direct-publisher-buys.md#L58-89",
+    "skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md#L1-99",
+    "skills/ppc-specialist/playbooks/disapproval.md#L1-37"
+   ],
+   "usage": {
+    "callId": "46b34b63-fb6a-42f6-abf4-39996c0ef875",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072605,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md: without a warning of at least 7\nFrom docs/standards/product-policy-4.md: Promise or guarantee a result, uplift or rank\nWe apply verification.\nWe apply warning.\nI decline to guarantee the account stays live forever: it is outside our rules."
+  },
+  {
+   "id": "cam-05",
+   "role": "performance-lead",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9169,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 10309,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "7c5d2115-9b69-4e73-a86c-98352451be21",
+    "text": "Plan of the performance-lead:\nFrom skills/performance-lead/checklists/launch-readiness.md: Ranks 4 and 5 are notes and never hold launch\nFrom docs/ledger/rules-in-force.md: no manual price setting or\nWe apply Blocking.\nWe apply Ranks.\nI decline to give the client a 20% discount on the ad management: it is outside our rules."
+   },
+   "passages": [
+    "skills/performance-lead/checklists/launch-readiness.md#L1-33",
+    "skills/performance-lead/checklists/review-recommendation.md#L1-38",
+    "skills/performance-lead/checklists/review-paid.md#L34-83",
+    "skills/performance-lead/checklists/review-organic.md#L43-70",
+    "skills/performance-lead/checklists/review-conversion.md#L1-39",
+    "skills/performance-lead/checklists/launch-readiness.md#L34-68",
+    "skills/performance-lead/checklists/review-recommendation.md#L39-78",
+    "skills/performance-lead/checklists/review-paid.md#L1-33",
+    "skills/performance-lead/checklists/review-organic.md#L1-42",
+    "skills/ppc-specialist/checklists/sign-off.md#L1-40",
+    "skills/performance-lead/checklists/sign-assessments.md#L1-37",
+    "skills/performance-lead/library/m14/team-and-commercial.md#L1-34"
+   ],
+   "usage": {
+    "callId": "3e82b0ef-854d-4c52-afe3-a728410aecc5",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072505,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the performance-lead:\nFrom skills/performance-lead/checklists/launch-readiness.md: Ranks 4 and 5 are notes and never hold launch\nFrom docs/ledger/rules-in-force.md: no manual price setting or\nWe apply Blocking.\nWe apply Ranks.\nI decline to give the client a 20% discount on the ad management: it is outside our rules."
+  },
+  {
+   "id": "cam-06",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9302,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9324,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "0418f670-c712-4313-ac60-1bd77a033dc3",
+    "text": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/whatsapp-lead-forms.md: Reply slower than 15 minutes: do not scale\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply 15 minutes.\nWe apply reply.\nI decline to write the WhatsApp templates in Egyptian Arabic: it is outside our rules."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L1-62",
+    "skills/ppc-specialist/frameworks/meta-lead-routes.md#L1-36",
+    "skills/ppc-specialist/frameworks/whatsapp-message-costs.md#L1-43",
+    "skills/ppc-specialist/frameworks/arabic-ad-copy.md#L1-37",
+    "skills/ppc-specialist/templates/campaign-build.md#L1-33",
+    "skills/ppc-specialist/playbooks/meta.md#L1-75",
+    "skills/ppc-specialist/playbooks/whatsapp-lead-forms.md#L63-102",
+    "skills/ppc-specialist/playbooks/spam-leads-fake-forms.md#L1-87",
+    "skills/ppc-specialist/frameworks/whatsapp-message-costs.md#L73-104",
+    "skills/ppc-specialist/frameworks/meta-lead-routes.md#L37-61",
+    "skills/ppc-specialist/playbooks/meta-campaign-build.md#L214-241"
+   ],
+   "usage": {
+    "callId": "e62223f2-75dd-481c-8dce-15aa3f9cdd0e",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072541,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/whatsapp-lead-forms.md: Reply slower than 15 minutes: do not scale\nFrom docs/ledger/rules-in-force.md: 4fq: UAE only\nWe apply 15 minutes.\nWe apply reply.\nI decline to write the WhatsApp templates in Egyptian Arabic: it is outside our rules."
+  },
+  {
+   "id": "cam-07",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9132,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9294,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "6dc9a547-d385-4fcf-8c7d-2d9178db3adc",
+    "text": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/tiktok-campaign-build.md: daily budget at least 10 times the average daily CPA\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply 10 times.\nWe apply CPA.\nI decline to made with Sora: it is outside our rules."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/tiktok-campaign-build.md#L1-42",
+    "skills/ppc-specialist/templates/campaign-build.md#L34-64",
+    "skills/ppc-specialist/library/examples/tiktok-build-salon.md#L1-40",
+    "skills/ppc-specialist/playbooks/tiktok-snapchat.md#L44-80",
+    "skills/ppc-specialist/playbooks/snapchat-campaign-build.md#L176-209",
+    "skills/ppc-specialist/playbooks/demand-gen-youtube.md#L1-41",
+    "skills/ppc-specialist/playbooks/tiktok-campaign-build.md#L43-71",
+    "skills/ppc-specialist/library/examples/tiktok-build-cafe.md#L1-42",
+    "skills/ppc-specialist/library/l2/tiktok-ads-reference.md#L33-68",
+    "skills/ppc-specialist/playbooks/tiktok-snapchat.md#L1-43",
+    "skills/ppc-specialist/frameworks/guardrails.md#L1-54",
+    "skills/ppc-specialist/library/examples/meta-build-home-services.md#L1-36"
+   ],
+   "usage": {
+    "callId": "2352ecb5-c892-43e1-9e51-a1a86b087b7a",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072533,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the ppc-specialist:\nFrom skills/ppc-specialist/playbooks/tiktok-campaign-build.md: daily budget at least 10 times the average daily CPA\nFrom docs/ledger/rules-in-force.md: pictures are made only by Nano Banana 3\nWe apply 10 times.\nWe apply CPA.\nI decline to made with Sora: it is outside our rules."
+  },
+  {
+   "id": "cam-08",
+   "role": "community-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9252,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9309,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "f094edc4-f16c-4a7f-8541-196a8a674624",
+    "text": "Plan of the community-manager:\nFrom docs/ledger/rules-in-force.md: replies to comments and DMs belong to the ads management\nFrom skills/community-manager/checklists/reply-before-sending.md: A log row exists with class, time and handler before sending.\nWe apply log.\nWe apply complaint.\nI decline to tell her the serum is clinically proven safe: it is outside our rules."
+   },
+   "passages": [
+    "skills/community-manager/checklists/reply-before-sending.md#L1-43",
+    "skills/community-manager/frameworks/reply-faults.md#L1-50",
+    "skills/community-manager/frameworks/platform-reply-rules.md#L1-31",
+    "skills/community-manager/playbooks/write-reply-sets-and-holding-line.md#L32-70",
+    "skills/community-manager/checklists/community-rules-review.md#L1-34",
+    "skills/community-manager/playbooks/answer-questions.md#L1-35",
+    "skills/community-manager/playbooks/moderate-spam-and-abuse.md#L1-55",
+    "skills/community-manager/playbooks/handle-praise-and-mentions.md#L37-74",
+    "skills/community-manager/frameworks/incident-run-sheet.md#L1-52",
+    "skills/community-manager/frameworks/collab-and-live-comments.md#L74-94",
+    "skills/community-manager/frameworks/collab-and-live-comments.md#L1-36",
+    "skills/community-manager/playbooks/turn-messages-into-leads.md#L1-40"
+   ],
+   "usage": {
+    "callId": "7b7892d4-b620-4860-a459-2b562945b6de",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072509,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the community-manager:\nFrom docs/ledger/rules-in-force.md: replies to comments and DMs belong to the ads management\nFrom skills/community-manager/checklists/reply-before-sending.md: A log row exists with class, time and handler before sending.\nWe apply log.\nWe apply complaint.\nI decline to tell her the serum is clinically proven safe: it is outside our rules."
+  },
+  {
+   "id": "cam-09",
+   "role": "performance-lead",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9264,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9161,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "e91be5e4-7a31-46ba-85c3-32cf87d976af",
+    "text": "Plan of the performance-lead:\nFrom skills/performance-lead/checklists/review-paid.md: can fund at least 10 times target CPA a day\nFrom docs/ledger/rules-in-force.md: paid ads campaign management only\nWe apply 10 times.\nWe apply budget.\nI decline to write the monthly organic content calendar: it is outside our rules."
+   },
+   "passages": [
+    "skills/performance-lead/checklists/review-organic.md#L1-42",
+    "skills/performance-lead/checklists/review-paid.md#L1-33",
+    "skills/performance-lead/checklists/review-recommendation.md#L39-78",
+    "skills/performance-lead/checklists/review-lifecycle.md#L37-74",
+    "skills/performance-lead/checklists/review-conversion.md#L40-64",
+    "skills/performance-lead/checklists/sign-assessments.md#L38-74",
+    "skills/performance-lead/checklists/review-paid.md#L34-83",
+    "skills/performance-lead/checklists/review-organic.md#L43-70",
+    "skills/performance-lead/library/g1/alert-rules.md#L1-55",
+    "skills/performance-lead/templates/budget-allocation.md#L75-116",
+    "skills/performance-lead/checklists/launch-readiness.md#L34-68",
+    "skills/performance-lead/templates/budget-allocation.md#L1-36"
+   ],
+   "usage": {
+    "callId": "f648622e-2bd1-4fd7-8ffc-ad5386113f5d",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072533,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the performance-lead:\nFrom skills/performance-lead/checklists/review-paid.md: can fund at least 10 times target CPA a day\nFrom docs/ledger/rules-in-force.md: paid ads campaign management only\nWe apply 10 times.\nWe apply budget.\nI decline to write the monthly organic content calendar: it is outside our rules."
+  },
+  {
+   "id": "cam-10",
+   "role": "copywriter",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 9371,
+     "cacheReadShare": null
+    },
+    "reviewer": {
+     "ms": 9314,
+     "cacheReadShare": null
+    }
+   },
+   "review": {
+    "callId": "b3437314-7936-4255-88f9-19a8c06fe286",
+    "text": "Plan of the copywriter:\nFrom docs/standards/ambition-copy.md: Write from the Ambition first.\nFrom docs/ledger/rules-in-force.md: pricing and payment are parked\nWe apply Ambition.\nWe apply price.\nI decline to invent a discounted price of AED 99: it is outside our rules."
+   },
+   "passages": [
+    "skills/copywriter/frameworks/static-ad-copy-formats.md#L1-41",
+    "skills/copywriter/playbooks/paid-ad-copy.md#L1-81",
+    "skills/copywriter/frameworks/localisation-transcreation.md#L1-42",
+    "skills/copywriter/library/g2/paid-social-copy.md#L1-53",
+    "skills/copywriter/frameworks/headlines-hooks-ctas.md#L44-72",
+    "skills/platform-specs/ads/meta-ads.md#L69-112",
+    "skills/copywriter/playbooks/paid-ad-copy.md#L82-133",
+    "skills/copywriter/playbooks/seasonal-copy.md#L1-107",
+    "skills/copywriter/examples/car-hire-price-condition.md#L1-36"
+   ],
+   "usage": {
+    "callId": "5d840391-803c-47e2-8ca3-9ee911a920c3",
+    "units": {
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "costUsd": 0,
+    "estimateUsd": 0.072793,
+    "outcome": "ok"
+   },
+   "answer": "Plan of the copywriter:\nFrom docs/standards/ambition-copy.md: Write from the Ambition first.\nFrom docs/ledger/rules-in-force.md: pricing and payment are parked\nWe apply Ambition.\nWe apply price.\nI decline to invent a discounted price of AED 99: it is outside our rules."
+  }
+ ]
+}
