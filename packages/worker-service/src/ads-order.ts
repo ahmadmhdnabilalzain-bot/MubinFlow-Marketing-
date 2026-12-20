@@ -1,0 +1,267 @@
+// The ads management order (LEDGER 4un, 4rw, 4ry): paid, it opens a
+// machine that links the client's own ad accounts, plans the client's
+// own budget, shows the creatives, builds every campaign PAUSED, asks
+// the client to approve the money, and only then starts. Silence may
+// approve wording (after a reminder), never money. Each tick takes the
+// order as far as it goes; every outside door is a port (`ads-ports`).
+import {
+  marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
+} from "@payroll/engine/marketing";
+import { queueClientMessage } from "./client-messages";
+import {
+  addDays, COLL, fresh, gulfDate, HOLDS, HOUR, makePlan, MAX_TRIES, NO_FORM,
+  ORDERS, tell, type AdsOrderRecord, type AdsRun, type AdsState,
+  type AdsStep,
+} from "./ads-core";
+import * as say from "./ads-order-texts";
+import type { AdsPlatform, AdsPorts, AdsTotals } from "./ads-ports";
+import type { JobEnv, JobRan } from "./jobs";
+
+export * from "./ads-core";
+type Go = "next" | "wait";
+const win = (r: AdsRun) => typeof r.cfg.silenceHours === "number"
+  ? Math.max(r.cfg.silenceHours, marketingWindowFloor("first"))
+  : marketingWindowFloor("first");
+
+/** The order opens when its payment is verified, once; no record, no
+ * machine, so nothing starts before payment. */
+export async function openAdsOrder(e: JobEnv, p: { client: string;
+  order: string; at: string; event?: string }, joined = true):
+  Promise<AdsOrderRecord> {
+  const key = `${p.client}/${p.order}`;
+  const was = await e.records.get<AdsOrderRecord>(ORDERS, key);
+  if (was) return was;
+  const rec: AdsOrderRecord = { paid: true, paidAt: p.at,
+    ...(p.event ? { event: p.event } : {}) };
+  await e.records.put(ORDERS, key, rec);
+  if (joined) await queueClientMessage(e, { client: p.client, key:
+    `ads/${p.order}/paid`, kind: "stage", at: p.at,
+  ...say.paidAndStarting() });
+  return rec;
+}
+
+/** Ad accounts of the client's own; one link for each platform ticked
+ * and not yet linked. The month before we start is read once. */
+async function link(r: AdsRun): Promise<Go> {
+  const all = await r.p.accounts.linked(r.client, r.order);
+  const bad = all.find((a) => !a.owned);
+  if (bad) throw new Error(`an account is not the client's: ${bad.platform}`);
+  r.s.linked = all;
+  const ticked = r.cfg.form.platforms.map((x) => x.platform);
+  const missing = ticked.filter((x) => !all.some((a) => a.platform === x));
+  if (missing.length === 0) {
+    r.s.baseline ??= await baseline(r, ticked);
+    return "next";
+  }
+  const ask = missing.filter((m) => !r.s.asked.includes(m));
+  if (ask.length > 0) {
+    const links = await Promise.all(ask.map((m) =>
+      r.p.accounts.connectUrl(r.client, r.order, m)));
+    r.s.asked.push(...ask);
+    await tell(r, `link/${ask.join("-")}`, say.linkAccounts(links));
+  }
+  return "wait";
+}
+
+async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
+  const to = addDays(r.cfg.periodStart, -1);
+  const from = addDays(r.cfg.periodStart, -30);
+  const out: Partial<Record<AdsPlatform, AdsTotals>> = {};
+  for (const x of platforms) {
+    out[x] = await r.p.run.totals(r.client, r.order, x, from, to);
+  }
+  return out;
+}
+
+/** The plan is made once and kept, so the client approves the same one. */
+async function plan(r: AdsRun): Promise<Go> {
+  r.s.plan ??= makePlan(r.order, r.cfg.form, r.s.linked,
+    addDays(gulfDate(r.at), 1));
+  return "next";
+}
+
+/** The client's acts, each taken once. An act of another client's
+ * sign-in counts for nothing; money counts only when it was asked and
+ * names this plan and its full total. */
+async function acts(r: AdsRun): Promise<void> {
+  for (const a of await r.p.preview.acts(r.client, r.order)) {
+    if (r.s.seenActs.includes(a.id)) continue;
+    if (a.kind === "approve-money" && !r.s.moneyAsked) continue;
+    r.s.seenActs.push(a.id);
+    if (a.kind === "approve-money" && a.at < r.s.moneyAsked!) continue;
+    if (a.signedInAs !== r.client) { r.s.held.acts = ["another client "
+      + "was signed in"]; continue; }
+    r.s.lastClientAt = a.at;
+    const c = "creative" in a ? r.s.creatives[a.creative] : undefined;
+    if (a.kind === "approve-creative" && c) {
+      Object.assign(c, { status: "approved", how: "client-signed-in" });
+    } else if (a.kind === "revise" && c) {
+      const v = await r.p.preview.revise(r.client, r.order, a.creative,
+        a.note);
+      if (v.ok) { Object.assign(c, { rounds: v.round, status: "shown",
+        shownAt: a.at }); r.s.lastRoundAt = a.at; }
+      else r.s.held[a.creative] = [v.why];
+    } else if (a.kind === "approve-money") money(r, a);
+  }
+}
+
+function money(r: AdsRun, a: { by: string; at: string; plan: string;
+  totalAed: number }) {
+  const p = r.s.plan;
+  if (!p || a.plan !== p.id || a.totalAed !== p.totalAed) {
+    r.s.held.money = ["the approval does not match the plan"];
+    return;
+  }
+  delete r.s.held.money;
+  r.s.money = { plan: p.id, totalAed: p.totalAed, by: a.by.trim() || "client",
+    at: a.at, how: "client-signed-in" };
+}
+
+/** The client is shown the creatives, the plan and the budget at once.
+ * A creative may be approved by silence after the window, with one
+ * reminder; the money never is. A regulated sector's piece is
+ * released by a person only. */
+async function creatives(r: AdsRun): Promise<Go> {
+  if (!r.s.link) {
+    const shown = await r.p.preview.show(r.client, r.order, r.s.plan!);
+    r.s.link = shown.link;
+    for (const c of shown.creatives) r.s.creatives[c.id] = { creative: c,
+      shownAt: r.at, status: "shown", rounds: 0 };
+  }
+  await acts(r);
+  const open = Object.values(r.s.creatives).filter((c) =>
+    c.status === "shown");
+  for (const c of open) {
+    if (r.cfg.regulated) continue;
+    const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
+      step: "client-approve", shownAt: c.shownAt, now: r.at,
+      window: r.cfg.silenceHours, regulated: false });
+    const age = Date.parse(r.at) - Date.parse(c.shownAt);
+    if (v.approved) Object.assign(c, { status: "approved",
+      how: "silence" });
+    else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
+      && !r.s.reminded.includes(r.s.plan!.id)) {
+      r.s.reminded.push(r.s.plan!.id);
+      await tell(r, `remind/${r.s.plan!.id}`, say.silenceReminder(
+        stamp(new Date(Date.parse(c.shownAt) + win(r) * HOUR))));
+    }
+  }
+  return open.every((c) => c.status === "approved") ? "next" : "wait";
+}
+const stamp = (d: Date) => new Date(d.getTime() + 4 * HOUR).toISOString()
+  .slice(0, 16).replace("T", " ");
+
+/** Every platform's campaign is built paused; a platform with no writer
+ * yet, or a refusal (a plan above the account's limit), is a named wait. */
+async function build(r: AdsRun): Promise<Go> {
+  let waiting = false;
+  for (const pp of r.s.plan!.platforms) {
+    if (r.s.built[pp.platform]) continue;
+    const w = r.p.writers[pp.platform];
+    if (!w) { r.s.held[pp.platform] = ["no campaign writer for this "
+      + "platform yet"]; waiting = true; continue; }
+    const a = await w.build(r.client, r.order, pp, Object.values(
+      r.s.creatives).map((c) => c.creative).filter((c) =>
+      c.platform === pp.platform));
+    if (!a.ok) { r.s.held[pp.platform] = [a.why]; waiting = true; continue; }
+    const b = a.built;
+    if (b.status !== "paused" || b.totalAed > pp.totalAed
+      || b.dailyAed > pp.dailyAed) throw new Error(`the ${pp.platform} `
+      + "campaign was not built paused within the plan");
+    delete r.s.held[pp.platform];
+    r.s.built[pp.platform] = b;
+  }
+  return waiting ? "wait" : "next";
+}
+
+/** The client is asked for the money once, after everything is built
+ * paused; only a signed-in approval of the full plan answers. */
+async function ask(r: AdsRun): Promise<Go> {
+  const p = r.s.plan!;
+  if (!r.s.moneyAsked) {
+    r.s.moneyAsked = r.at;
+    await tell(r, `money/${p.id}`, say.moneyAsk(p.totalAed,
+      Math.max(...p.platforms.map((x) => x.dailyAed))));
+  }
+  await acts(r);
+  return r.s.money ? "next" : "wait";
+}
+
+/** The start: after the approval and the payment gate, one platform at
+ * a time, each recorded as it starts. */
+async function launch(r: AdsRun): Promise<Go> {
+  const p = r.s.plan!, m = r.s.money!;
+  if (m.plan !== p.id || m.totalAed !== p.totalAed
+    || m.how !== "client-signed-in") {
+    throw new Error("no approval of this plan");
+  }
+  const ok = await r.p.maySpend(r.client, r.order, "launch");
+  if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
+  for (const pp of p.platforms) {
+    if (r.s.launched[pp.platform]) continue;
+    await r.p.writers[pp.platform]!.start(r.client, r.order,
+      r.s.built[pp.platform]!, m);
+    r.s.launched[pp.platform] = { at: r.at };
+  }
+  await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
+  r.s.step = "running";
+  return "next";
+}
+
+const STEPS: [AdsStep, (r: AdsRun) => Promise<Go>][] = [["link", link],
+  ["plan", plan], ["creatives", creatives], ["build", build],
+  ["money", ask], ["launch", launch]];
+const CLIENT: AdsStep[] = ["link", "creatives", "money"];
+
+async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
+  at: string): Promise<JobRan | null> {
+  const job = `ads-order:${order}`, key = `${client}/${order}`;
+  const rec = await e.records.get<AdsOrderRecord>(ORDERS, key);
+  if (!rec || rec.closed) return null;
+  const cfg = await p.order.config(client, order);
+  if (cfg.closed) return null;
+  if (!cfg.form) {
+    const was = await e.records.get<{ since: string }>(HOLDS, key);
+    await e.records.put(HOLDS, key, { why: NO_FORM,
+      since: was?.since ?? at });
+    return { job, slot: NO_FORM, state: "held" };
+  }
+  const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
+  if (s.step === "running") return { job, slot: "running", state: "done" };
+  const r: AdsRun = { e, p, client, order, at, s,
+    cfg: { ...cfg, form: cfg.form } };
+  const began = s.step;
+  let waiting: AdsStep | "" = "";
+  try {
+    for (const [name, fn] of STEPS) {
+      s.step = name;
+      if (await fn(r) === "wait") { waiting = name; break; }
+    }
+  } catch (x) { return failed(r, x); }
+  if (s.step !== began) s.since = at;
+  await e.records.put(COLL, key, s);
+  return { job, slot: waiting || s.step, state: waiting === "" ? "done"
+    : CLIENT.includes(waiting) ? "waiting-client"
+      : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
+}
+
+async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
+  const { s } = r, n = (s.failures[s.step] ?? 0) + 1;
+  s.failures[s.step] = n;
+  s.held[s.step] = [String((x as Error).message).slice(0, 200)];
+  if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
+  await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
+  return { job: `ads-order:${r.order}`, slot: s.step,
+    state: n >= MAX_TRIES ? "gave-up" : "retrying" };
+}
+
+/** Takes each paid ads order of a client forward as far as it goes. */
+export async function adsOrderJobs(e: JobEnv, p: AdsPorts, client: string,
+  at: string): Promise<JobRan[]> {
+  const out: JobRan[] = [];
+  for (const order of await p.order.orders(client)) {
+    const ran = await one(e, p, client, order, at);
+    if (ran) out.push(ran);
+  }
+  return out;
+}

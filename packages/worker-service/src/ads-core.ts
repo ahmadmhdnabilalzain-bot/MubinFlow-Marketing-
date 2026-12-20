@@ -1,0 +1,129 @@
+// What the ads order's steps share: the record written at payment, the
+// state each tick keeps, the plan made from the client's own budget,
+// and the small helpers. The collections named here are the contract
+// with the units that read them (the daily run, the month's report, the
+// replies): `ads-order` holds the state, `ads-order-config` the record.
+import type { MarketingAdsForm } from "@payroll/contract";
+import { queueClientMessage } from "./client-messages";
+import type { JobEnv } from "./jobs";
+import type { ServiceRecords } from "./records";
+import type {
+  AdsBuilt, AdsConfig, AdsCreative, AdsLinked, AdsMoneyApproval, AdsPlan,
+  AdsPlatform, AdsPorts, AdsTotals,
+} from "./ads-ports";
+import * as say from "./ads-order-texts";
+
+export const ORDERS = "ads-order-config";
+export const COLL = "ads-order";
+export const HOLDS = "ads-hold";
+export const NO_FORM = "no ads form on the order";
+export const HOUR = 3_600_000;
+export const MAX_TRIES = 3;
+/** Spreading the month: the days a plan covers at most. */
+export const PLAN_DAYS = 30;
+
+/** Written once, when the order is paid; nothing exists before. */
+export type AdsOrderRecord = { paid: true; paidAt: string;
+  event?: string; closed?: boolean };
+
+export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
+  | "launch" | "running";
+export type CreativeState = { creative: AdsCreative; shownAt: string;
+  status: "shown" | "approved"; how?: "client-signed-in" | "silence";
+  rounds: number };
+
+export type AdsState = { step: AdsStep; since: string;
+  /** The client's last act, for the scheduler's rules. */
+  lastClientAt?: string; lastRoundAt?: string;
+  linked: AdsLinked[]; asked: AdsPlatform[];
+  baseline?: Partial<Record<AdsPlatform, AdsTotals>>;
+  plan?: AdsPlan; link?: string;
+  creatives: Record<string, CreativeState>; reminded: string[];
+  built: Partial<Record<AdsPlatform, AdsBuilt>>;
+  /** When the money was asked; only an act after it counts. */
+  moneyAsked?: string; money?: AdsMoneyApproval;
+  launched: Partial<Record<AdsPlatform, { at: string }>>;
+  seenActs: string[]; failures: Record<string, number>;
+  held: Record<string, string[]> };
+
+export const fresh = (at: string): AdsState => ({ step: "link", since: at,
+  linked: [], asked: [], creatives: {}, reminded: [], built: {},
+  launched: {}, seenActs: [], failures: {}, held: {} });
+
+export type AdsRun = { e: JobEnv; p: AdsPorts; client: string;
+  order: string; at: string; cfg: AdsConfig & { form: MarketingAdsForm };
+  s: AdsState };
+
+export const tell = (r: AdsRun, key: string, w: say.Words) =>
+  queueClientMessage(r.e, { client: r.client, key:
+    `ads/${r.order}/${key}`, kind: "stage", at: r.at, ...w });
+
+/** The Gulf day (UTC+4) of an instant, and a day moved by whole days. */
+export const gulfDate = (iso: string) => new Date(Date.parse(iso)
+  + 4 * HOUR).toISOString().slice(0, 10);
+export const addDays = (day: string, n: number) => new Date(Date.parse(
+  `${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** The plan from the client's own monthly budget: split evenly over the
+ * ticked platforms (the first takes the odd dirhams), spread over at
+ * most 30 days, the total of each never above its share. The plan holds
+ * no fee: the client's budget is paid to the platforms alone. */
+export function makePlan(order: string, form: MarketingAdsForm,
+  linked: AdsLinked[], startDate: string): AdsPlan {
+  const n = form.platforms.length;
+  const share = Math.floor(form.adBudget.monthlyAed / n);
+  const platforms = form.platforms.map((t, i) => {
+    const mine = share + (i === 0 ? form.adBudget.monthlyAed - share * n : 0);
+    const days = Math.min(PLAN_DAYS, mine);
+    const dailyAed = Math.max(1, Math.floor(mine / PLAN_DAYS));
+    const acc = linked.find((a) => a.platform === t.platform);
+    return { platform: t.platform, adAccountId: acc?.accountId ?? "",
+      dailyAed, days, totalAed: Math.min(dailyAed * days, mine) };
+  });
+  return { id: `${order}-plan1`, monthlyAed: form.adBudget.monthlyAed,
+    totalAed: platforms.reduce((t, x) => t + x.totalAed, 0),
+    startDate, platforms };
+}
+
+/** What the scheduler's order rules read of an ads order (the shape of
+ * `OrderFacts`): it waits on the client at the link, creatives and money
+ * steps; `since` is when the present step began. The reminder every 24
+ * hours, the 7-day question and the 30-day close follow from these facts
+ * once the host joins this watch with `combineWatches`. */
+export function adsOrderWatch(records: ServiceRecords,
+  orders: (client: string) => Promise<string[]>) {
+  const OWES: Record<string, say.Words> = {
+    link: { en: "link your own ad accounts",
+      ar: "ربط حساباتكم الإعلانية الخاصة" },
+    creatives: { en: "approve your ads or tell us what to change",
+      ar: "الموافقة على إعلاناتكم أو إخبارنا بما نغيّره" },
+    money: { en: "approve your ad budget", ar: "الموافقة على ميزانية "
+      + "إعلاناتكم" } };
+  return {
+    async facts(client: string) {
+      const out = [];
+      for (const order of await orders(client)) {
+        const key = `${client}/${order}`;
+        const rec = await records.get<AdsOrderRecord>(ORDERS, key);
+        if (!rec || rec.closed) continue;
+        const s = await records.get<AdsState>(COLL, key);
+        const step = s?.step ?? "link", since = s?.since ?? rec.paidAt;
+        const waits = step === "link" || step === "creatives"
+          || step === "money";
+        out.push({ order, paid: true, waiting: waits,
+          ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
+          lastClientActionAt: s?.lastClientAt ?? since,
+          approved: step === "running",
+          ...(s?.lastRoundAt ? { lastRoundAt: s.lastRoundAt } : {}),
+          roundsUsed: Object.values(s?.creatives ?? {}).reduce(
+            (n, c) => n + c.rounds, 0) });
+      }
+      return out;
+    },
+    async close(client: string, order: string, _at: string) {
+      const key = `${client}/${order}`;
+      const rec = await records.get<AdsOrderRecord>(ORDERS, key);
+      if (rec) await records.put(ORDERS, key, { ...rec, closed: true });
+    },
+  };
+}
