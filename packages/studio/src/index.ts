@@ -37,3 +37,4 @@ export {
   geoGlobe as marketingStudioGeoGlobe,
   geoRoute as marketingStudioGeoRoute,
 } from './families/geo';
+export { family as MARKETING_STUDIO_JOINS_FX } from './families/joins-fx';
