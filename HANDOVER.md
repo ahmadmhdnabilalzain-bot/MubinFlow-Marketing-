@@ -1,5 +1,41 @@
 # Handover
 
+## START HERE (lead, 20 December 2026, 15:10 UTC: new account)
+
+The owner moved to this account after the old one hit its weekly limit.
+Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
+of `claude/keen-hawking-l3f8cw`). Older state is in
+`docs/history/handover-archive.md`.
+
+- Why the limit went: product agent calls run on the session (no API
+  key, 4us) and carried about 150k tokens of pool each with no cache
+  hit; 6,753 such calls from 17 to 20 Dec logged 1.05 billion input
+  tokens. Plus up to 30 sessions checked every 5 minutes.
+- Owner rules today: 4up (at most 6 sessions, checks every 15 to 20
+  minutes, workers read their brief only), 4uq (lean working; every
+  brief carries `docs/briefs/lean-rules.md`), 4ur and 4ut (pool
+  perfect: audit at zero per service, caching at 90 per cent), 4us (no
+  API key until go-live), 4uv (gaps after the pool; clean injection).
+- Plan: `docs/briefs/pool-plan.md` (stages 1 to 8). The owner asked to
+  be told when the pool is green.
+- Pool audit: `node tools/pool.mjs audit --full` (item lists in the
+  git-ignored `lab/private/pool-audit/`). At 15:00: checks 1, 5, 6 at
+  0; 2, 3, 4, 7 open, owned by FIX-MAP and FIX-GEN-PRICE.
+- Caching (W-CACHE) is on the integration branch: pool before a
+  boundary, 1-hour cache; live hit rate 87.6 to 96.3 per cent a call,
+  90 to 92 per cent an order (`docs/verification/w-cache-run.txt`).
+  Lead's call: the order brief stays after the boundary so all orders
+  of a service share the cached pool; first call of a new role in an
+  order reads 87.6 to 90.5 per cent.
+- Running (in-session subagents, worktrees): FIX-MAP, FIX-GEN-PRICE,
+  W-TIDY. Next: W-INGEST (stage 7, after FIX-MAP), W-SPEND-LOG (every
+  paid call recorded in the repo; about USD 8.50 of fal spend has no
+  record), pool exams per service (stage 5).
+- fal: key saved on this account's Default environment; the fal
+  balance is empty (owner's to top up; not needed for the pool).
+- Not on GitHub from the old account: three pool-exam sessions
+  (web, shared, logo) pushed nothing; they re-run at stage 5.
+
 ## State (lead, 20 December 2026, 08:37 UTC)
 
 - Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
