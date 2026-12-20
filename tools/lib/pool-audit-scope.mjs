@@ -5,11 +5,14 @@
 //  - the map's own words for a service, against 4un and 4uo;
 //  - ledger rules a service's rules segment carries that do not
 //    govern it;
-//  - craft files whose path names another service's work only.
+//  - craft files whose path names another service's work only;
+// and a fifth: an allow-list entry (org/pool-scope-allow.json) whose
+// text is gone. Allow-listed lines only mention the other service.
 import fs from "node:fs";
 import path from "node:path";
 import { ledgerList, ruleRecords, governs, isLeadRule, servicesNamed }
   from "./pool-audit-ledger.mjs";
+import { allowEntries, isAllowed, staleItems } from "./pool-scope-allow.mjs";
 
 const LEDGERS = new Set(["LEDGER.md", "docs/ledger/rules-in-force.md"]);
 const REPLY = new RegExp("repl(y|ies|ying) to (the |your |a |client )?"
@@ -71,7 +74,7 @@ function cutLines(text, cuts, svc) {
   return gone;
 }
 
-function lineItems(ctx) {
+function lineItems(ctx, allow) {
   const by = new Map();
   for (const e of ctx.entries) {
     if (LEDGERS.has(e.source) || !/\.(md|txt)$/.test(e.source)
@@ -90,7 +93,8 @@ function lineItems(ctx) {
       for (const [kind, test, allowed] of KINDS) {
         if (!test(line)) continue;
         const in_ = [...svc].filter((s) => !gone.get(s).has(i + 1)
-          && (allowed ? !allowed.includes(s) : s === "logo-and-identity"));
+          && (allowed ? !allowed.includes(s) : s === "logo-and-identity")
+          && !isAllowed(allow, src, line, s));
         if (in_.length) out.push(`${src}:${i + 1} [${in_.join(",")}] `
           + `${kind}: ${line.trim().slice(0, 90)}`);
       }
@@ -151,5 +155,8 @@ function craftItems(ctx) {
   return out;
 }
 
-export const scopeItems = (ctx) => [...lineItems(ctx), ...mapItems(ctx),
-  ...ledgerItems(ctx), ...craftItems(ctx)];
+export function scopeItems(ctx) {
+  const allow = allowEntries(ctx.root);
+  return [...lineItems(ctx, allow), ...mapItems(ctx),
+    ...ledgerItems(ctx), ...craftItems(ctx), ...staleItems(ctx.root, allow)];
+}

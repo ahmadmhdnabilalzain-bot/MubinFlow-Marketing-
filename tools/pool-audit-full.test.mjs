@@ -82,6 +82,43 @@ test("planted: ads-only matter in a service that is not ads fails 3", () => {
   assert.match(x.items[0], /^docs\/standards\/r\.md:3 \[website\]/);
 });
 
+const REPLY_LINE = "# R\n\nOur team will reply to comments and DMs "
+  + "within a day.\n";
+const allow = (r, e) => put(r, "org/pool-scope-allow.json",
+  JSON.stringify({ allow: [{ dir: "docs/standards", file: "r.md",
+    services: "all", reason: "test", ...e }] }));
+
+test("planted: an allow-listed mention passes check 3", () => {
+  const r = root({ "docs/standards/r.md": REPLY_LINE });
+  allow(r, { text: ["reply to comments and DMs"] });
+  assert.equal(get(r, 3).items.length, 0);
+});
+
+test("planted: teaching in the wrong service still fails 3 beside "
+  + "an allowed mention", () => {
+  const r = root({ "docs/standards/r.md": REPLY_LINE
+    + "Reply to comments and DMs like this, step by step.\n" });
+  allow(r, { text: ["within a day"] });
+  const x = get(r, 3);
+  assert.equal(x.pass, false);
+  assert.match(x.items[0], /^docs\/standards\/r\.md:4 \[website\]/);
+});
+
+test("planted: an allow entry for a service it does not name fails 3",
+  () => {
+    const r = root({ "docs/standards/r.md": REPLY_LINE });
+    allow(r, { text: ["reply to comments"], services: ["seo-geo"] });
+    assert.equal(get(r, 3).pass, false);
+  });
+
+test("planted: an allow entry whose text is gone fails check 3", () => {
+  const r = root({ "docs/standards/r.md": REPLY_LINE });
+  allow(r, { text: ["reply to comments and DMs", "a line that is gone"] });
+  const x = get(r, 3);
+  assert.equal(x.pass, false);
+  assert.match(x.items.join("\n"), /allowed text is gone: "a line that/);
+});
+
 test("planted: a map entry that gives scheduling to the ads "
   + "service fails 3", () => {
   const r = root();

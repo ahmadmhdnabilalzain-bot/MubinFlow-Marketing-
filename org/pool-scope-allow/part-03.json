@@ -1,0 +1,279 @@
+{
+  "allow": [
+    {
+      "dir": "skills/marketing-strategist/frameworks",
+      "file": "crisis-and-complaint-response.md",
+      "text": [
+        "client contact on the phone, all scheduled p",
+        "1. Pause every scheduled post and every live",
+        "type, stop scheduled posts, hold paid ads on"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/marketing-strategist/playbooks",
+      "file": "roadmap-90d.md",
+      "text": [
+        "craft, and replies to comments only if the c"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/out-of-home",
+      "file": "daypart-and-weather.md",
+      "text": [
+        "- When the owner cannot show a working feed:",
+        "- Roadside Dubai face: scheduled versions (2"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "unrelated: feed, playlist, code or calendar schedule"
+    },
+    {
+      "dir": "skills/out-of-home",
+      "file": "worked-examples.md",
+      "text": [
+        "have the owner switch by schedule and feed [",
+        "Decision shown: scheduled versions replace a"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "unrelated: feed, playlist, code or calendar schedule"
+    },
+    {
+      "dir": "skills/platform-specs",
+      "file": "api-limits.md",
+      "text": [
+        "- Google Business Profile posts can be sched"
+      ],
+      "services": ["social-campaigns","ugc-photo-video"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/platform-specs/organic",
+      "file": "google-business-profile.md",
+      "text": [
+        "- Posts can be scheduled and repeated weekly",
+        "- Weekly offer: Offer post with title, dates"
+      ],
+      "services": ["social-campaigns","ugc-photo-video"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/platform-specs/organic",
+      "file": "instagram.md",
+      "text": [
+        "\"Captions on stories published through the C",
+        "- A scheduler that sends PNG fails the feed",
+        "bytes go there, not to the media endpoint. A"
+      ],
+      "services": ["social-campaigns","ugc-photo-video"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/platform-specs/organic",
+      "file": "linkedin.md",
+      "text": [
+        "and posts can be scheduled from the composer"
+      ],
+      "services": ["social-campaigns","ugc-photo-video"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/platform-specs/organic",
+      "file": "pinterest-threads.md",
+      "text": [
+        "- Daily scheduling: Threads cap is 250 posts"
+      ],
+      "services": ["social-campaigns","ugc-photo-video"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/platform-specs/organic",
+      "file": "tiktok.md",
+      "text": [
+        "- The scheduler says \"posted\" while the post",
+        "hand. Not worth promising scheduled public p"
+      ],
+      "services": ["social-campaigns","ugc-photo-video"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/platform-specs",
+      "file": "SKILL.md",
+      "text": [
+        "publish, schedule or upload by API, or for f"
+      ],
+      "services": ["social-campaigns","ugc-photo-video"],
+      "reason": "platform feature fact, not a how-to"
+    },
+    {
+      "dir": "skills/ppc-specialist/frameworks",
+      "file": "pause-and-start.md",
+      "text": [
+        "2. Pausing a campaign but not its scheduled"
+      ],
+      "services": ["seo-geo","social-campaigns"],
+      "reason": "stop rule: hold scheduled posts in a crisis"
+    },
+    {
+      "dir": "skills/ppc-specialist/playbooks",
+      "file": "meta.md",
+      "text": [
+        "client chose at intake. Answer comments and"
+      ],
+      "services": ["seo-geo"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/project-manager/checklists",
+      "file": "go-live.md",
+      "text": [
+        "- [ ] Ads and posts approved by the platform"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "checklist or gate item, not a how-to"
+    },
+    {
+      "dir": "skills/project-manager/frameworks",
+      "file": "documentation-standards.md",
+      "text": [
+        "2027-02-15` is approved; the client asks to"
+      ],
+      "services": ["logo-and-identity"],
+      "reason": "hero image or film of a print, ad or creative piece"
+    },
+    {
+      "dir": "skills/scrapecreators",
+      "file": "recipes-community.md",
+      "text": [
+        "For the community manager. Public comments o",
+        "community manager's queue. Prefer the platfo"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/scrapecreators",
+      "file": "x-twitter.md",
+      "text": [
+        "client, route the complaints to the communit",
+        "- A complaint on X that needs an answer: the"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-listening",
+      "file": "crisis-thresholds.md",
+      "text": [
+        "community manager's crisis playbook; this fi",
+        "claim). Tell the community manager and the a",
+        "community manager pauses scheduled posts, th"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-listening",
+      "file": "privacy-and-terms.md",
+      "text": [
+        "community manager; do not publish them in a"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-listening",
+      "file": "SKILL.md",
+      "text": [
+        "- A crisis threshold is crossed: to the comm"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/frameworks",
+      "file": "format-by-kpi.md",
+      "text": [
+        "return; in-feed video ranked first for comme",
+        "reach and shares; video for comments and DMs"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/frameworks",
+      "file": "launch-sequence.md",
+      "text": [
+        "- Seats: the lead (you), a community manager"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "boost-handoff.md",
+      "text": [
+        "3. Check technical fit: scheduled LinkedIn P"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "inbox-and-dms.md",
+      "text": [
+        "Owner rule (4uo): comment and DM replies bel"
+      ],
+      "services": ["social-content"],
+      "reason": "states the 4uo split: replies are the ads service's"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "listening-to-ideas.md",
+      "text": [
+        "`engagement-log` with topic tags, DM and com",
+        "- Comments and DMs are logged by the communi"
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "live-and-event-coverage.md",
+      "text": [
+        "- Community manager's extra evening hours ="
+      ],
+      "services": ["social-content"],
+      "reason": "hand-off to another role, no how-to taught"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "monthly-calendar.md",
+      "text": [
+        "comments and DMs belong to the ads managemen"
+      ],
+      "services": ["social-content"],
+      "reason": "states the 4uo split: replies are the ads service's"
+    }
+  ]
+}
