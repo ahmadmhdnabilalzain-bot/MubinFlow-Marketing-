@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:51Z
+Updated: 2026-12-20T21:14Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,21 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 21:15Z. Merged: fix-green, w-wire-site, rows-workflow-gaps
+(3 rows), rv-ads-dashboard, rv-timing, cap maps social-static and
+video-a, w-arabic-gate (17 groups gated). Known red on the branch:
+host-prod test typecheck (paid() event) and 12 ar.json adsFigures
+names: FIX-INTEG-1 owns them, plus WL-17 (lead ruling: page-level SEO
+and GEO gates at build, site-level at delivery) and full-suite runs.
+Running: 4 cap maps (web-a, web-b, web-c, video-b; branch prefix now
+claude/w-cap-), W-CAP-INTAKE (pending rows into gap lists), 16
+cap units (cm-ss-* x9, va-* x7; va-speech-shot waits on
+va-char-voice), W-DOOR-SPLIT (s03, cap USD 17), W-ARABIC-GATE (cap USD
+45; guides, search, logo, social, campaigns), FIX-EXAM-2,
+rv-combo-order, three reviews. Spend caps raised under 4vx "No cap".
+Owner morning list: video-a T06/T25/T26 need models outside 4pa/4pc;
+14 human-call and 16 by-design rows; ads-conversions has no writer.
 
 Merged 20:50Z: rows-social-campaigns (8 rows closed), rv-sched-labels,
 w-site-blocks, rv-model-upload, rv-ads-roi. Reviews running:
