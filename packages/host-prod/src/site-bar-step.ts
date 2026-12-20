@@ -27,15 +27,22 @@ export type BarPorts = {
     | { ok: false; why: string }>;
 };
 
-/** Serves a built folder on this machine for the length of one call. */
-async function served<T>(dir: string, use: (url: string) => Promise<T>) {
+/** Serves a built folder on this machine for the length of one call.
+ * A bad address, a folder or a path outside the build is a 404: the
+ * handler never throws (a throw there would end the process). */
+export async function served<T>(dir: string,
+  use: (url: string) => Promise<T>) {
+  const root = path.resolve(dir);
   const srv = http.createServer((req, res) => {
-    const rel = decodeURIComponent((req.url ?? "/").split("?")[0]!);
-    const f = path.join(dir, rel.endsWith("/") ? `${rel}index.html` : rel);
-    if (!f.startsWith(dir) || !fs.existsSync(f)) {
-      res.statusCode = 404; res.end("not found"); return;
-    }
-    res.end(fs.readFileSync(f));
+    try {
+      const rel = decodeURIComponent((req.url ?? "/").split("?")[0]!);
+      const f = path.join(root, rel.endsWith("/") ? `${rel}index.html`
+        : rel);
+      if (!f.startsWith(root + path.sep) || !fs.statSync(f).isFile()) {
+        throw new Error("not a file of the build");
+      }
+      res.end(fs.readFileSync(f));
+    } catch { res.statusCode = 404; res.end("not found"); }
   });
   await new Promise<void>((ok) => srv.listen(0, "127.0.0.1", ok));
   try {

@@ -38,6 +38,9 @@ export function boundPoints(shot: Shot, id: string): V3[] {
   } else if (m.kind === "box") {
     local = ring(Math.hypot(m.size[0], m.size[2]) / 2,
       [-m.size[1] / 2, m.size[1] / 2]);
+  } else if (m.kind === "glb") {
+    // Fitted to `size`, base on the floor: a ring that holds any turn.
+    local = ring(m.size * Math.SQRT1_2, [0, m.size]);
   } else local = ring(m.length / 2, [-m.length / 2, m.length / 2]);
   const at = o.position ?? o.scatter?.center ?? [0, 0, 0];
   return local.map((p): V3 => [p[0] + at[0], p[1] + at[1], p[2] + at[2]]);

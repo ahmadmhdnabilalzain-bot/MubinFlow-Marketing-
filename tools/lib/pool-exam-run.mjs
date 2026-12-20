@@ -222,6 +222,7 @@ const usageOf = (l) => l ? { callId: l.callId, units: l.units,
  * Returns how many it added. */
 export function fileSpend(ctx) {
   const dir = jobDir(ctx.root, ctx.job);
+  if (!dir) return 0; // no job folder: no usage line to file
   const source = path.relative(ctx.repo ?? REPO, path.join(dir,
     "usage.jsonl"));
   return importLines(readUsageRaw(dir).map((line) => ({ line, source })));

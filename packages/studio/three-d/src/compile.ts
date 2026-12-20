@@ -8,6 +8,7 @@ import { cameraPath, lightPath } from "./camera";
 import { backdropFor, surfaceMaterial, type Backdrop } from "./backdrop";
 import { panelParts } from "./panel";
 import { rigFor } from "./rigs";
+import { GlbRefused, resolveGlb, type GlbSpec } from "./model-glb";
 import type { Material } from "./schema";
 
 type V3 = [number, number, number];
@@ -44,6 +45,13 @@ export interface Compiled {
   /** Per-part materials of models that carry their own (panels). */
   parts: Record<string, { material: Material; texture?: string;
     glow?: number }[]>;
+  /** Supplied GLB models by object id (see model-glb.ts). */
+  glbs?: Record<string, GlbSpec>;
+}
+
+export interface CompileOptions {
+  /** Where a supplied model's `file` is looked up; default the cwd. */
+  assetDir?: string | undefined;
 }
 
 
@@ -176,13 +184,25 @@ function expand(input: Shot): Shot {
   return s;
 }
 
-export function compileShot(input: Shot): Compiled {
+export function compileShot(input: Shot, opt: CompileOptions = {}):
+Compiled {
   const shot = expand(input);
   const r = rng(shot.seed);
   const frames = Math.round(shot.canvas.seconds * shot.canvas.fps);
   const meshes: Compiled["meshes"] = {};
   const parts: Compiled["parts"] = {};
+  const glbs: Record<string, GlbSpec> = {};
   for (const o of shot.objects) {
+    if (o.model.kind === "glb") {
+      if (o.count > 1) {
+        throw new GlbRefused(`objects.${o.id}: a supplied model is placed `
+          + "once; give one object for each copy");
+      }
+      const g = resolveGlb(o.model, opt.assetDir ?? process.cwd());
+      meshes[o.id] = { mesh: g.mesh, hull: g.hull };
+      glbs[o.id] = g.spec;
+      continue;
+    }
     meshes[o.id] = { mesh: meshFor(o.model), hull: hullPoints(o.model) };
     if (o.model.kind === "panel") {
       parts[o.id] = panelParts(o.model, o.material);
@@ -194,6 +214,7 @@ export function compileShot(input: Shot): Compiled {
   const backdrop = shot.render.transparent ? undefined
     : backdropFor(set, set && "y" in set ? set.y : 0);
   return { shot, frames, meshes, instances, parts,
+    ...(Object.keys(glbs).length ? { glbs } : {}),
     kinematic: kinematic(shot, instances, frames),
     environment: environmentFor(input), ...(backdrop ? { backdrop } : {}),
     cameraPosition: cam.position, cameraLookAt: cam.lookAt,

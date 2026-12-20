@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -15493,52 +15493,6 @@
    ]
   },
   {
-   "id": "org/rival-gaps/pending/video-a.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"The catalogue rows do not list multi-shot or ",
-    "motion-transfer\", ⏎ \"Refused on purpose in ",
-    "packages/edit/src/refuse.ts and no\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/rival-gaps/pending/video-b.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"MISSING: gfx-chart holds at most 6 marks and never ",
-    "reorders.\" ⏎ \"MISSING: text-range refuses Arabic by ",
-    "letter; no outline write-\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/rival-gaps/pending/web-a.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"to 2160, 60 fps at most, 15 s at most)\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/rival-gaps/seo-geo.json",
    "rules": 2,
    "kinds": "seo-geo",
@@ -15571,7 +15525,7 @@
   },
   {
    "id": "org/rival-gaps/social-content.json",
-   "rules": 15,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",
@@ -15584,7 +15538,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 35,
+   "rules": 36,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -24792,6 +24746,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/review-wire-green.test.ts",
     "packages/host-prod/tests/website-wire.test.ts"
    ]
   },
@@ -24886,13 +24841,15 @@
   },
   {
    "id": "packages/host-prod/src/site-bar-step.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "// job waits, it is never killed."
+    "// job waits, it is never killed. ⏎ * handler never throws ",
+    "(a throw there would end the process). */"
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/review-wire-green.test.ts",
     "packages/host-prod/tests/website-wire.test.ts"
    ]
   },
@@ -25220,6 +25177,64 @@
    "kinds": "all",
    "words": [
     "/** Why an SVG must not be read, or null if it may be. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/effect.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Full-canvas passes this effect takes; default 1, at ",
+    "most 8. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/mount.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// breaks a limit. Never throws for a missing GPU."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/renderer.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// loop WebGL refuses even for an unused sampler)"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/still.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Paints the stack once on `canvas` (which must be unset ",
+    "or 2D). */"
    ],
    "check": "review",
    "reasonKey": "guidance",

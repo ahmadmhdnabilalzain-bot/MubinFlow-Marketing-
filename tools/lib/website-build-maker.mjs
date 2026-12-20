@@ -69,7 +69,11 @@ export function pageFaults(html) {
   if (!/<title>[^<]{2,}<\/title>/i.test(html)) out.push('no title');
   if ((html.match(/<h1[\s>]/gi) ?? []).length !== 1) out.push('not one h1');
   if (!/<\/html>\s*$/i.test(html)) out.push('not complete');
-  if (/lorem ipsum|placeholder|todo/i.test(html)) out.push('placeholder');
+  // a form field's placeholder attribute is markup, not placeholder text
+  const text = html.replace(/\splaceholder\s*=\s*("[^"]*"|'[^']*')/gi, '');
+  if (/lorem ipsum|placeholder|\btodo\b/i.test(text)) {
+    out.push('placeholder');
+  }
   if (CLAIM_WORD.test(html)) out.push('a claim of compliance');
   if (/\b(?:CRM|ERP)\b/.test(html)) out.push('4tm: the products are '
     + 'all-in-one systems, never described as CRM or ERP');
