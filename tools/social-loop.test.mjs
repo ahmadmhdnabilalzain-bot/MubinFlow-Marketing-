@@ -43,3 +43,20 @@ test('planted: with the hold off the five steps run', async () => {
 test('a draft with no list of posts is refused', () => {
   assert.throws(() => parsePieces('no posts here'), /no list/);
 });
+test('planted: the loop writer refuses a caption that breaks an owner '
+  + 'term (post-copy gate)', async () => {
+  const bad = { ...post, caption: { en: 'Posts by MubinFlow today.',
+    ar: post.caption.ar } };
+  const badAsk = async (c) => ({ text: JSON.stringify([bad]),
+    model: c.model });
+  const write = loopWriter(badAsk, { config: { ...held,
+    reviewHold: { held: true, rule: '4ts' } } });
+  // held: stops at the draft before the gate (no text is made)
+  await assert.rejects(write({ business: 'K' }, ['2026-12-28'], 'ig'),
+    ReviewHeld);
+  const reviewAsk = async (c) => c.step === 'review' ? ask(c)
+    : badAsk(c);
+  const open2 = loopWriter(reviewAsk, { config: open });
+  await assert.rejects(open2({ business: 'K' }, ['2026-12-28'], 'ig'),
+    /4sv/);
+});

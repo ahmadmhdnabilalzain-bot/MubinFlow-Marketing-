@@ -22,6 +22,20 @@
    "ledger": "4rr",
    "pool": ["social-content"],
    "why": "the copywriter's draft of a client's social posts"
+  },
+  {
+   "work": "website-copy",
+   "stepPrefix": "web-copy-",
+   "ledger": "4td",
+   "pool": ["website"],
+   "why": "the copywriter's draft of a client's website text"
+  },
+  {
+   "work": "caption",
+   "stepPrefix": "caption-",
+   "ledger": "4td",
+   "pool": ["social-content"],
+   "why": "the draft of a caption (never a judge of one)"
   }
  ]
 }
