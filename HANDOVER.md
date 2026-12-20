@@ -1,5 +1,28 @@
 # Handover
 
+## State (lead, 20 December 2026, 07:10 UTC)
+
+- Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
+  Owner rules this session: 4tb to 4tm in `LEDGER.md`, each mapped
+  in `org/ledger-map/` with a debt row naming its unit.
+- Merged today: model door (lean claude spawn, pre-call caps,
+  cacheable rules prefix), support seats (settle or pass up,
+  back-off), five-service sign-up and chat, payment by order id,
+  website maker runs the ui-bans gates, element library catalogue
+  (LIB-0), order materials from the product repositories, brief v6.
+- Owner sign-off: brief v7 (4tm) is being made; the owner signs it on
+  a new owner page (`/owner/orders/[id]`, W-I5). Nobody types his
+  word for him. Read-back waits for that signature.
+- Held (4sm): every judge, the Arabic gate, rival side by side. Gaps
+  stay "ready to judge": WEB-AR, picture judge, element quality.
+- Open owner decisions: "AI" or "smart" on product pages (4tm);
+  Stripe live, email provider, VAPID keys, phone tool, prices (4ro).
+- Named gaps: project.management and factories materials not filed
+  (worker clone refused); floor live run; phone fps; field web
+  vitals; worker-service vitest hang (W-A2).
+- Workers and units: see the lead's 5-minute check prompt; briefs in
+  `docs/briefs/` (element library: `w-lib-units.md`).
+
 ## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
 
 - Matrix: `org/approvals.json`. 10 matters (creative, copy, arabic,
@@ -793,7 +816,8 @@ Reuse these; change only the round id, the pin and the agents.
   each cause as a generic topic, the source to read, the evals
   files, a time limit (120 minutes), the branch, the report.
 - One worker session per unit (Sonnet; never Opus, never fast mode;
-  up to 20 at once). Check every worker every 5 minutes with a
+  up to 30 at once, 4fn and 4sq). Check every worker every 5
+  minutes with a
   scheduled wake-up.
 - Accept a unit only after you read it and the checks below pass.
   Merge: `git fetch origin <branch>; git merge --no-edit FETCH_HEAD`.

@@ -49,7 +49,7 @@ describe("seats answer entries", () => {
     await marketingAnswerSupport(w.env, settles);
     const again = await marketingAnswerSupport(w.env, settles);
     expect(again).toEqual({ answered: 0, escalated: 0, held: 0,
-      failed: 0 });
+      failed: 0, deferred: 0 });
     expect((await out(w)).filter((m) => m.reason === "support-reply"))
       .toHaveLength(1);
   });
@@ -89,4 +89,59 @@ describe("seats answer entries", () => {
       const good = await marketingAnswerSupport(w.env, settles);
       expect(good.answered).toBe(1);
     });
+
+  describe("a reply refused over its cap", () => {
+    const capped: MarketingSupportDrafter = async () => ({ ok: false,
+      message: "seat spend refused", code: "over-cap" });
+    const later = (w: Awaited<ReturnType<typeof world>>, ms: number) => {
+      let t = Date.parse("2026-12-20T09:00:00.000Z");
+      return { store: w.store, now: () => new Date(t += ms).toISOString() };
+    };
+    it("waits, tells the operations queue once, and is not retried each "
+      + "tick", async () => {
+      const w = await world();
+      const told: string[] = [];
+      const notify = { put: async (_c: string, i: { refersTo: string[];
+        idempotencyKey?: string }) => { told.push(i.idempotencyKey ?? "");
+        return { ok: true as const, duplicate: false, item: {} as never }; },
+      } as never;
+      let calls = 0;
+      const draft: MarketingSupportDrafter = async (a) => {
+        calls += 1; return capped(a);
+      };
+      const clock = { t: Date.parse("2026-12-20T09:00:00.000Z") };
+      const env = { store: w.store, notify,
+        now: () => new Date(clock.t).toISOString() };
+      expect((await marketingAnswerSupport(env, draft)).deferred).toBe(1);
+      clock.t += 10 * 60_000;
+      expect((await marketingAnswerSupport(env, draft)).deferred).toBe(0);
+      expect(calls).toBe(1);
+      clock.t += 2 * 3_600_000;
+      expect((await marketingAnswerSupport(env, draft)).deferred).toBe(1);
+      expect(told).toEqual([`support-capped-${w.id}`]);
+      const r = await w.store.list("operator-own", "support-reply");
+      expect(r.ok && r.records.map((x) => [x.record.id.split("/")[1],
+        x.record.outcome])).toEqual([["c1", "deferred"],
+        ["c2", "deferred"]]);
+    });
+    it("is answered once the cost fits, as round one", async () => {
+      const w = await world();
+      const e = later(w, 3_600_000 * 3);
+      await marketingAnswerSupport(e, capped);
+      const r = await marketingAnswerSupport(e, settles);
+      expect(r.answered).toBe(1);
+    });
+    it("is held with the plain line after the last wait", async () => {
+      const w = await world();
+      const e = later(w, 3_600_000 * 30);
+      let held = 0, deferred = 0;
+      for (let i = 0; i < 7; i += 1) {
+        const r = await marketingAnswerSupport(e, capped);
+        held += r.held; deferred += r.deferred;
+      }
+      expect([deferred, held]).toEqual([4, 1]);
+      const m = (await out(w)).find((x) => x.reason === "support-reply");
+      expect(m?.text.en).toContain("looking into");
+    });
+  });
 });
