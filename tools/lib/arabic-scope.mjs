@@ -32,7 +32,7 @@ export const RULES = [
   S('tools/lib/site-fixture.mjs', 'fixture builder'),
   S(/^tools\/lib\/seo-geo-(fixture|faults)/, 'fixture and planted faults'),
   M(/^tools\/lib\/seo-geo-(g-|util|page)/, 'SEO and GEO gate detectors'),
-  M(['tools/lib/owner-terms-gate.mjs',
+  M(['tools/lib/owner-terms-gate.mjs', 'tools/lib/client-ai-word.mjs',
     'packages/marketing/src/marketing/owner-terms-gate.ts',
     'packages/marketing/src/marketing/owner-terms-table.ts'],
   'owner-terms gate detectors'),

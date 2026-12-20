@@ -94,14 +94,14 @@ Extra work is raised in writing by `account-manager`, quoted as a
 new order from a new sheet (the owner's price), approved by Arjun, business
 development, and paid first, before it starts.
 
-## Governance and AI use
+## Governance and smart-tool use
 Contacts: `account-manager`, account lead for the agency; Hessa,
 managing partner, and Arjun, business development, for the client.
 Meeting rhythm: `account-manager`, Hessa and Arjun; 45 minutes; once a
 month, after the report.
 Report date and escalation: fifth working day; escalation to
 `managing-director` after two missed deadlines.
-AI use: AI agents draft posts, emails and reports; automated
+Smart-tool use: smart agents draft posts, emails and reports; automated
 readers check every item before it goes out and Hessa, the client,
 approves every tax statement. Release level 0 for 30 days, then 1.
 No person in the loop; the client may hold any item before release.

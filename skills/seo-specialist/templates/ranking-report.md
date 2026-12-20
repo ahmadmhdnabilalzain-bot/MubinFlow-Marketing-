@@ -56,7 +56,7 @@ assistants), AEO (the direct answer: snippets, people-also-ask, voice),
 AIO (included in a search engine's own generated answer) and SXO (the
 page a searcher lands on). One measure each: for example non-brand
 clicks; share of prompts naming the client, as a range; pages holding a
-snippet; Search Console generative AI clicks; conversions per organic
+snippet; Search Console generative-answer clicks; conversions per organic
 visit. Cells are numbers or percentages in their own unit, or "Not
 known:" and how it will be found. Reading: one line, the cause or "cause
 not established"; no rank, citation or inclusion is promised.
