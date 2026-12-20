@@ -190,6 +190,7 @@ export async function supersede(w, fileName, order, artifact, docFile) {
   order.records = order.records.filter((r) => r.artifact !== artifact);
   order.awaiting = (order.awaiting ?? []).filter((a) =>
     a.artifact !== artifact);
+  order.signed = (order.signed ?? []).filter((a) => a !== artifact);
   order.remakes = [...(order.remakes ?? []), { at, artifact,
     version: wait?.version ?? 1, doc: rel(`${stem}.doc.json`),
     records: rel(`${stem}.records.json`) }];
