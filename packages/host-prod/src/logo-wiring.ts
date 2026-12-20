@@ -13,6 +13,7 @@ import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { OrderMachine } from "./order-machines";
+import { keepLogoZip } from "./logo-zip";
 import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
 
@@ -26,7 +27,7 @@ export function logoWiring(h: ProdHost, w: () => RunnerWiring,
   owner: string): LogoWiring {
   const records = pgRecords(h.db, h.time.iso);
   const ev = logoEvents(records);
-  const makers = standInMakers(records, ev.list);
+  const makers = standInMakers(records, ev.list, keepLogoZip);
   const run = async (client: string, at: string) => (await runJobs(
     jobsEnv(h, w(), owner), client, at)).map((x) => x.slot);
   const machine: OrderMachine = { id: "logo",
