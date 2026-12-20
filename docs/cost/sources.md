@@ -36,10 +36,16 @@ from a real order; the per-order report is `tools/cost-report.mjs`.
    or covered by a subscription: that is a question for the account,
    not for the code.
 2. https://platform.claude.com/docs/en/about-claude/pricing, read
-   2026-12-14 (Sonnet 5.5 USD 2 in, 10 out; Opus 5.5 USD 4 in, 20 out;
-   Haiku 5.5 USD 0.10 in, 0.50 out, per million tokens). Cache reads and
-   writes, the search and fetch tools and the batch discount have no row
-   here: a call that uses one is "unknown".
+   2026-12-14 and again 2026-12-20, the figures unchanged. Per million
+   tokens: Sonnet 5.5 USD 2 in, 10 out; Opus 5.5 USD 4 in, 20 out;
+   Haiku 5.5 USD 0.10 in, 0.50 out (up to 100,000 prompt tokens). Read
+   2026-12-20: cache write 5 minutes USD 2.50, 1 hour USD 4 (Sonnet);
+   USD 5 and 8 (Opus); USD 0.125 and 0.20 (Haiku). Cache read: Haiku
+   USD 0.01; the page leaves the Sonnet and Opus cell blank and says
+   "all other models use the standard 0.1x multiplier", so USD 0.20 and
+   0.40. The Batch API is half rate: Sonnet USD 1 in, 5 out; Opus USD 2
+   and 10; Haiku USD 0.05 and 0.25. Web search USD 10 per 1,000
+   searches on top of tokens; web fetch has no extra charge.
 3. https://aistudio.google.com/docs/pricing, read 2026-12-16 (paid
    tier, standard rate). Gemini 3.8 Flash is at half price to
    2026-12-31 and doubles on 2027-01-01: the row holds the dearer.
@@ -59,33 +65,62 @@ from a real order; the per-order report is `tools/cost-report.mjs`.
    second per https://docs.runpod.io/serverless/pricing. The page does
    not say flex or active rate.
 
-## Metered since this task
+## Metered since the first cost task
 
-The Claude Messages API (`api.anthropic.com/v1/messages`) was called by
-three seams outside the gateway: `packages/package-plan/src/live.ts`,
-`packages/rival-find/src/live-search.ts` and the default seam of
-`packages/queue/src/metered-session.ts`. They now call `gatedFetch`, and
-`tools/lib/usage-anthropic.mjs` prices the call from the answer's own
-`usage` fields at the rows of note 2. Like every paid call, each needs a
-job number and a step.
+The Claude Messages API was called by three seams outside the gateway:
+`packages/package-plan/src/live.ts`,
+`packages/rival-find/src/live-search.ts` and the default seams of
+`packages/queue/src/metered-session.ts`. They call `gatedFetch`, and
+`tools/lib/usage-anthropic.mjs` prices a call from the answer's own
+`usage`: input, output, cache reads and writes, and web search, at the
+rows of note 2. The Batch API path is metered when its results are
+read: the usage of each result, at the half-rate rows (a result that
+used the cache or a tool has no batch row, so its cost is "unknown").
+Like every paid call, each needs a job number and a step.
 
-## Paid, not metered: price unknown
+## Priced, read 2026-12-20, not metered
 
-Listed by file and line in the report's gap section. None has a price row.
+These calls are not yet counted per order. Each has price rows in
+`tools/lib/usage-prices.json`, so a count of calls gives a cost. The
+report lists their files and lines as gaps.
 
-| Service | Unit | Price source |
-|---|---|---|
-| Claude Message Batches API | token, batch rate | unknown, not read |
-| Higgsfield (`api.higgsfield.ai`) | per request | unknown, no row |
-| ScrapeCreators (public figures) | per call | unknown, not read |
-| Mailgun (email sending) | per email | unknown, not read |
-| WhatsApp business messages | per message | unknown, not read |
-| X API | per use | unknown, not read |
-| Zernio (publishing) | plan or call | unknown, not read |
-| Stripe card fee | share of sale | unknown, not read |
-| Telr card fee | share of sale | unknown, not read |
-| Hosting and DNS (Cloudflare, GoDaddy) | plan | unknown, not read |
-| Object storage (S3 compatible) | GB, request | unknown, not read |
+- **Mailgun**, per email at full use of a plan: Basic 0.0015 (USD 15
+  for 10,000), Foundation 0.0007 (USD 35 for 50,000), Scale 0.0009
+  (USD 90 for 100,000); the page gives no overage price.
+  https://www.mailgun.com/pricing/
+- **WhatsApp Business, UAE**, per message, rates effective 2026-10-01:
+  marketing 0.0576, utility 0.0157, authentication 0.0157,
+  authentication-international 0.051, service 0.0157 (as the sheet
+  lists it). From the "USD list rates" sheet on
+  https://developers.facebook.com/documentation/business-messaging/
+  whatsapp/pricing
+- **X API**: post read 0.005; post created 0.015, with a URL 0.200;
+  direct message created 0.015.
+  https://docs.x.com/x-api/getting-started/pricing
+- **Zernio** (not in the price table: LEDGER 4lh keeps Zernio spend out of
+  it), a connected account a month: first 2 free, 3 to 10 USD 6,
+  11 to 100 USD 3, from the 101st USD 1; messages past 10,000 a month
+  USD 1 per 10,000. https://zernio.com/pricing
+- **Stripe UAE**: domestic cards 2.9% plus AED 1.00 a successful
+  transaction; international cards not read.
+  https://stripe.com/en-ae/pricing
+- **ScrapeCreators**, per request (1 credit): 0.00188 at the 25,000
+  pack, 0.00099 at the 500,000 pack; empty results are billed.
+  https://scrapecreators.com/pricing
+- **Object storage in host-pg** (S3 compatible): Standard 0.023 a GB a
+  month (first 50 TB), 0.005 per 1,000 put, copy, post or list, 0.0004
+  per 1,000 get. The page's default region; data transfer out was not
+  read. https://aws.amazon.com/s3/pricing/
+
+## Unknown, not priced
+
+- **Higgsfield** (`higgsfield-ai/soul/v2/standard`, used by the
+  image-effects run): https://open.higgsfield.ai/pricing, read
+  2026-12-20, lists 10 of 41 models and Soul v2 is not among them.
+- **Hosting and DNS** (Cloudflare, GoDaddy; `packages/site-deploy`): no
+  plan chosen, no page read.
+
+Telr is left out: it is being removed (LEDGER 4rj).
 
 No price was read for the other connectors (Google figures, Meta,
 Pinterest, Threads, TikTok, Snapchat, LinkedIn, WordPress, Shopify, CRM

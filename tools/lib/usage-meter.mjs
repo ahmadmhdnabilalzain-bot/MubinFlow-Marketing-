@@ -7,7 +7,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOOGLE_HOSTS } from "./gemini-door.mjs";
-import { anthropicActual, anthropicEstimate } from "./usage-anthropic.mjs";
+import {
+  anthropicActual, anthropicBatchActual, anthropicEstimate, BATCH_RESULTS,
+} from "./usage-anthropic.mjs";
 import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
@@ -74,13 +76,16 @@ export function readRequest(url, method, body) {
 
 /** Whether the request spends money, by the provider's own routes. */
 export function isPaid(r) {
+  if (r.provider === "anthropic") {
+    return r.method === "POST" ? r.path === "/v1/messages"
+      : r.method === "GET" && BATCH_RESULTS.test(r.path);
+  }
   if (r.method !== "POST") return false;
   switch (r.provider) {
     case "google": return isInteractionsCreate(r)
       || (GOOGLE_PAID.test(r.path) && !/\/upload\//.test(r.path));
     case "elevenlabs": return ELEVEN_PAID.test(r.path);
     case "higgsfield": return !/\/(cancel|estimate)\b/.test(r.path);
-    case "anthropic": return /^\/v1\/messages$/.test(r.path);
     case "runpod": return r.path.includes("graphql")
       ? JSON.stringify(r.json ?? "").includes("mutation")
       : !RUNPOD_FREE.test(r.path);
@@ -90,7 +95,9 @@ export function isPaid(r) {
 
 /** The model a request names. */
 export function modelOf(r) {
-  if (r.provider === "anthropic") return r.json?.model ?? "unknown";
+  if (r.provider === "anthropic") {
+    return BATCH_RESULTS.test(r.path) ? "batch" : r.json?.model ?? "unknown";
+  }
   if (r.provider === "google") {
     if (isInteractionsCreate(r)) return interactionModel(r);
     return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
@@ -340,8 +347,10 @@ export function readAnswer(r, e, status, headers, body) {
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "anthropic") {
-    return { ...(anthropicActual(e, j, priceRow) ?? { micros: null,
-      units: e.units }), requestId };
+    const a = BATCH_RESULTS.test(r.path)
+      ? anthropicBatchActual(Buffer.from(body).toString("utf8"), priceRow)
+      : anthropicActual(e, j, priceRow);
+    return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {
     const secs = j?.audio_duration_secs;
