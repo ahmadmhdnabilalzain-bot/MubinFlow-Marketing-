@@ -17,7 +17,10 @@ const OLD_OTHER = new Set(['site-states', 'site-pure-colour',
   'no-gemini-arabic', 'dialect-markers', 'copy-gate', 'judging-hold',
   'mistakes-register']);
 
-const old = (g) => OLD_UI.has(g) || OLD_OTHER.has(g) || g.startsWith('seo:');
+const NEW_SEO = new Set(['bing-verify', 'keyword-stuffing', 'thin-pages',
+  'brand-hub', 'faq-present', 'glossary']);
+const old = (g) => OLD_UI.has(g) || OLD_OTHER.has(g)
+  || (g.startsWith('seo:') && !NEW_SEO.has(g.slice(4)));
 
 /** True when the row was held by code before the register. */
 export function wasCode(r) {

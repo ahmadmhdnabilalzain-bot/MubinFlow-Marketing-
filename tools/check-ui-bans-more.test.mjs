@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scanText } from './check-ui-bans.mjs';
 import { GATES } from './lib/ui-bans.mjs';
+import { ACTIVE_GATES } from './lib/rules-gates-ui.mjs';
 
 // gate id -> [file, a breach, a clean sample]
 const CASES = {
@@ -56,6 +57,11 @@ const CASES = {
   'gradient-text': ['a.css', 'h1{-webkit-background-clip:text}',
     'h1{color:#fff}'],
 };
+// LEDGER 4tn: the register's gates bring their own planted faults.
+for (const g of ACTIVE_GATES) {
+  CASES[g.id] ??= [g.fault.rel ?? `a${g.fault.ext}`, g.fault.text,
+    g.clean.text];
+}
 
 const hit = (id, file, text) => scanText(file, text)
   .some((f) => f.rule === id);

@@ -139,6 +139,10 @@
  ],
  "exemptions": [
   {
+   "path": "org/rules-register.json",
+   "reason": "quotes the owner's ledger words, which name models"
+  },
+  {
    "path": "packages/contract/src/marketing-hidden-names.ts",
    "reason": "names a client must never read; keeps removed ones"
   },

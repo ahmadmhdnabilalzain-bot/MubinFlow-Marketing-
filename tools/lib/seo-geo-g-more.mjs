@@ -10,14 +10,16 @@ const HOME = /^\/(?:(?:en|ar)\/)?(?:index\.html?)?$/;
 const LEGAL = /privacy|terms|contact|thank|cookie|legal|404|login|sign-?in/i;
 
 export const bingVerified = (site) => {
-  if (site.config?.bingVerified) return [];
-  const home = site.pages.find((pg) => HOME.test(pg.path) && !pg.p.redirect)
-    ?? site.pages[0];
-  const meta = home && /name=["']msvalidate\.01["']/i.test(home.html);
-  const file = site.assets?.has('/BingSiteAuth.xml');
-  return meta || file ? [] : [msg(home?.url ?? site.origin,
-    'no Bing Webmaster verification (msvalidate.01 meta or '
-    + 'BingSiteAuth.xml): ChatGPT Search leans on Bing\'s index')];
+  if (site.config?.bingVerified || site.assets?.has('/BingSiteAuth.xml')) {
+    return [];
+  }
+  const homes = site.pages.filter((pg) => HOME.test(pg.path)
+    && !pg.p.redirect);
+  const bare = homes.filter((pg) => !/name=["']msvalidate\.01["']/i
+    .test(pg.html));
+  return (homes.length ? bare : [{ url: site.origin }]).map((pg) => msg(
+    pg.url, 'no Bing Webmaster verification (msvalidate.01 meta or '
+    + 'BingSiteAuth.xml): ChatGPT Search leans on Bing\'s index'));
 };
 
 function topGram(text) {
@@ -69,8 +71,7 @@ export const brandHub = (site) => {
 
 const SERVICE = /\/(services?|products?|solutions?)\/[^/]+\/?$/;
 export const faqPresent = (site) => indexable(site)
-  .filter((pg) => SERVICE.test(pg.path)).filter((pg) => !pg.p.faq?.length
-    && !/FAQPage|frequently asked|الأسئلة الشائعة/i.test(pg.html))
+  .filter((pg) => SERVICE.test(pg.path)).filter((pg) => !pg.p.faq?.length)
   .map((pg) => msg(pg.url, 'a service or product page has no FAQ: Q and '
     + 'A pairs mirror the way people ask an AI'));
 
@@ -84,11 +85,12 @@ export const glossary = (site) => {
 };
 
 export const MORE = [
-  ['bing-verify', 'Bing Webmaster verification is in place', bingVerified],
-  ['keyword-stuffing', 'no phrase repeated to game a ranking',
+  ['bing-verify', 14, 'Bing Webmaster verification is in place',
+    bingVerified],
+  ['keyword-stuffing', 29, 'no phrase repeated to game a ranking',
     keywordStuffing],
-  ['thin-pages', 'no 200-word stub pages', thinPages],
-  ['brand-hub', 'a fact-dense About page', brandHub],
-  ['faq-present', 'an FAQ on every service page', faqPresent],
-  ['glossary', 'a glossary or definitions section', glossary],
-].map(([id, title, run]) => ({ id, title, run }));
+  ['thin-pages', 30, 'no 200-word stub pages', thinPages],
+  ['brand-hub', 32, 'a fact-dense About page', brandHub],
+  ['faq-present', 33, 'an FAQ on every service page', faqPresent],
+  ['glossary', 39, 'a glossary or definitions section', glossary],
+].map(([id, item, title, run]) => ({ id, item, title, run }));

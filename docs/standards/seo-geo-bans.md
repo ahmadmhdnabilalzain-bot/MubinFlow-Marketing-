@@ -324,7 +324,7 @@ the part it can see.
 | 11 | gate `hash-routes` |
 | 12 | gate `click-depth` |
 | 13 | gate `sitemap-clean` |
-| 14 | rubric |
+| 14 | gate `bing-verify` |
 | 15 | gate `snippets-open` |
 | 16 | gate `no-login-wall` |
 | 17 | gate `slugs` |
@@ -339,17 +339,17 @@ the part it can see.
 | 26 | rubric (the offer markup is item 49) |
 | 27 | rubric |
 | 28 | gate `html-tables` |
-| 29 | rubric |
-| 30 | rubric |
+| 29 | gate `keyword-stuffing` |
+| 30 | gate `thin-pages` |
 | 31 | rubric |
-| 32 | rubric |
-| 33 | rubric |
+| 32 | gate `brand-hub` |
+| 33 | gate `faq-present` |
 | 34 | gate `faq-short` |
 | 35 | gate `article-dates` |
 | 36 | rubric |
 | 37 | rubric |
 | 38 | gate `duplicate-copy` |
-| 39 | rubric |
+| 39 | gate `glossary` |
 | 40 | gate `stale-stats` |
 | 41 | rubric |
 | 42 | gate `footprint` |

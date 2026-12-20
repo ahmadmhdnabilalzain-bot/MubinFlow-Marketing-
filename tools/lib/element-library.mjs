@@ -1,7 +1,6 @@
 // The element library of ours (LEDGER 4tl, 4tj): kinds, their counts
 // and targets, and the records of elements that passed every check.
 // Never sold: nothing order-facing reads it as a download.
-import { madeByProblems } from './made-by-paths.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathProblems, usageLine, usageProblems } from './element-paths.mjs';
@@ -57,7 +56,6 @@ export function recordProblems(r, kind, ctx = null) {
     if (!text(r[k])) p.push(`${at}: ${k} is empty`);
   }
   if (r.kind !== kind) p.push(`${at}: kind is not ${kind}`);
-  p.push(...madeByProblems(r, kind));
   if (r.licence !== 'ours-never-sold') {
     p.push(`${at}: licence must be ours-never-sold (4tj)`);
   }

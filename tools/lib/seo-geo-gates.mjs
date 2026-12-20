@@ -11,6 +11,7 @@ import * as schema2 from './seo-geo-g-schema2.mjs';
 import * as intl from './seo-geo-g-intl.mjs';
 import * as links from './seo-geo-g-links.mjs';
 import * as extra from './seo-geo-g-extra.mjs';
+import { MORE } from './seo-geo-g-more.mjs';
 import { loadDir } from './seo-geo-site.mjs';
 import { loadUrl } from './seo-geo-url.mjs';
 
@@ -105,6 +106,8 @@ export const GATES = [
     extra.keyTakeaways),
   g('public-content', [99], 'more than a thin landing page',
     reach.publicContent),
+  // LEDGER 4tc 14, 29, 30, 32, 33, 39 (tools/lib/seo-geo-g-more.mjs)
+  ...MORE.map((m) => g(m.id, [m.item], m.title, m.run)),
 ];
 
 /** Every item number a gate covers. */

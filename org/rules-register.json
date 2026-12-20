@@ -934,7 +934,7 @@
    ],
    "check": "code",
    "gate": [
-    "button-copy"
+    "vague-buttons"
    ]
   },
   {
@@ -1441,7 +1441,7 @@
    ],
    "check": "code",
    "gate": [
-    "arabic-stock"
+    "arabic-stock-phrases"
    ]
   },
   {
@@ -1577,7 +1577,7 @@
     "copy"
    ],
    "check": "pre-make",
-   "planned": "made-by"
+   "planned": "nb3-route"
   },
   {
    "id": "ui2-E06",
@@ -4553,7 +4553,7 @@
    ],
    "check": "code",
    "gate": [
-    "button-copy"
+    "vague-buttons"
    ]
   },
   {
@@ -5948,7 +5948,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-002",
@@ -5966,7 +5968,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-003",
@@ -5984,7 +5988,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-004",
@@ -6002,7 +6008,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-005",
@@ -6020,7 +6028,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-006",
@@ -6038,7 +6048,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-007",
@@ -6056,7 +6068,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-008",
@@ -6074,7 +6088,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-009",
@@ -6092,7 +6108,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-010",
@@ -6110,7 +6128,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-011",
@@ -6127,7 +6147,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-012",
@@ -6145,7 +6167,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-013",
@@ -6163,7 +6187,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-014",
@@ -6181,7 +6207,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-015",
@@ -6199,7 +6227,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-016",
@@ -6217,7 +6247,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-017",
@@ -6235,7 +6267,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:reuse"
+   ]
   },
   {
    "id": "logo-018",
@@ -6253,11 +6287,9 @@
     "logo",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "brand",
-   "reason": [
-    "a reviewer must hold it against the client's own brand and ",
-    "competitors: sameness and fit are not measurable"
+   "check": "code",
+   "gate": [
+    "logo:reuse"
    ]
   },
   {
@@ -6343,7 +6375,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-023",
@@ -6383,7 +6417,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-tags"
+   "gate": [
+    "logo:cliche"
+   ]
   },
   {
    "id": "logo-025",
@@ -6570,7 +6606,9 @@
     "card"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:stroke"
+   ]
   },
   {
    "id": "logo-034",
@@ -6807,11 +6845,9 @@
    "applies": [
     "logo"
    ],
-   "check": "review",
-   "reasonKey": "logo-look",
-   "reason": [
-    "a reviewer must look at the mark: shape, balance and ",
-    "optical fit are seen at size, not computed"
+   "check": "code",
+   "gate": [
+    "logo:cliche"
    ]
   },
   {
@@ -6938,7 +6974,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-051",
@@ -6957,7 +6995,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:colour"
+   ]
   },
   {
    "id": "logo-052",
@@ -7100,7 +7140,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:colour"
+   ]
   },
   {
    "id": "logo-059",
@@ -7141,7 +7183,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:surface"
+   ]
   },
   {
    "id": "logo-061",
@@ -7160,7 +7204,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:colour"
+   ]
   },
   {
    "id": "logo-062",
@@ -7179,7 +7225,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:colour"
+   ]
   },
   {
    "id": "logo-063",
@@ -7279,7 +7327,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:colour"
+   ]
   },
   {
    "id": "logo-068",
@@ -7432,7 +7482,9 @@
     "copy"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:colour"
+   ]
   },
   {
    "id": "logo-075",
@@ -7450,7 +7502,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:surface"
+   ]
   },
   {
    "id": "logo-076",
@@ -7560,7 +7614,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:stroke"
+   ]
   },
   {
    "id": "logo-081",
@@ -7993,7 +8049,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:size"
+   ]
   },
   {
    "id": "logo-100",
@@ -8124,7 +8182,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:lockup"
+   ]
   },
   {
    "id": "logo-106",
@@ -8142,7 +8202,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:size"
+   ]
   },
   {
    "id": "logo-107",
@@ -8182,7 +8244,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:lockup"
+   ]
   },
   {
    "id": "logo-109",
@@ -8200,7 +8264,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:lockup"
+   ]
   },
   {
    "id": "logo-110",
@@ -8220,7 +8286,9 @@
     "picture"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-111",
@@ -8239,7 +8307,9 @@
     "picture"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-112",
@@ -8305,7 +8375,9 @@
     "picture"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-115",
@@ -8324,7 +8396,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:lockup"
+   ]
   },
   {
    "id": "logo-116",
@@ -8342,7 +8416,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-117",
@@ -8404,7 +8480,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:guide"
+   ]
   },
   {
    "id": "logo-120",
@@ -8445,7 +8523,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:size"
+   ]
   },
   {
    "id": "logo-122",
@@ -8510,7 +8590,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-125",
@@ -8528,7 +8610,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-126",
@@ -8636,7 +8720,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:colour"
+   ]
   },
   {
    "id": "logo-131",
@@ -8767,7 +8853,9 @@
     "picture"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-137",
@@ -8785,7 +8873,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:svg"
+   ]
   },
   {
    "id": "logo-138",
@@ -8890,7 +8980,9 @@
     "arabic"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:lockup"
+   ]
   },
   {
    "id": "logo-143",
@@ -8909,7 +9001,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:reuse"
+   ]
   },
   {
    "id": "logo-144",
@@ -8927,7 +9021,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:size"
+   ]
   },
   {
    "id": "logo-145",
@@ -8945,7 +9041,9 @@
     "logo"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:reuse"
+   ]
   },
   {
    "id": "logo-146",
@@ -8965,7 +9063,9 @@
     "picture"
    ],
    "check": "code",
-   "planned": "logo-gates"
+   "gate": [
+    "logo:kit"
+   ]
   },
   {
    "id": "logo-147",
@@ -9058,7 +9158,7 @@
    "id": "card-001",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 1,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9077,7 +9177,7 @@
    "id": "card-002",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 2,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9096,7 +9196,7 @@
    "id": "card-003",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 3,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9114,7 +9214,7 @@
    "id": "card-004",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 4,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9136,7 +9236,7 @@
    "id": "card-005",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 5,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9158,7 +9258,7 @@
    "id": "card-006",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 6,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9177,7 +9277,7 @@
    "id": "card-007",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 7,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9195,7 +9295,7 @@
    "id": "card-008",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 8,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9218,7 +9318,7 @@
    "id": "card-009",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 9,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9238,7 +9338,7 @@
    "id": "card-010",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 10,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9261,7 +9361,7 @@
    "id": "card-011",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 11,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9280,7 +9380,7 @@
    "id": "card-012",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 12,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9298,7 +9398,7 @@
    "id": "card-013",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 13,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9317,7 +9417,7 @@
    "id": "card-014",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 14,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9339,7 +9439,7 @@
    "id": "card-015",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 15,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9358,7 +9458,7 @@
    "id": "card-016",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 16,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9377,7 +9477,7 @@
    "id": "card-017",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 17,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9396,7 +9496,7 @@
    "id": "card-018",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 18,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9418,7 +9518,7 @@
    "id": "card-019",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 19,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9440,7 +9540,7 @@
    "id": "card-020",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 20,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9462,7 +9562,7 @@
    "id": "card-021",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 21,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9486,7 +9586,7 @@
    "id": "card-022",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 22,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9504,7 +9604,7 @@
    "id": "card-023",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 23,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9526,7 +9626,7 @@
    "id": "card-024",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 24,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9548,7 +9648,7 @@
    "id": "card-025",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 25,
     "group": "Layout, Grids & Negative Space"
    },
@@ -9570,7 +9670,7 @@
    "id": "card-026",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 26,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9589,7 +9689,7 @@
    "id": "card-027",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 27,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9607,7 +9707,7 @@
    "id": "card-028",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 28,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9630,7 +9730,7 @@
    "id": "card-029",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 29,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9649,7 +9749,7 @@
    "id": "card-030",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 30,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9671,7 +9771,7 @@
    "id": "card-031",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 31,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9693,7 +9793,7 @@
    "id": "card-032",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 32,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9716,7 +9816,7 @@
    "id": "card-033",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 33,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9734,7 +9834,7 @@
    "id": "card-034",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 34,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9753,7 +9853,7 @@
    "id": "card-035",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 35,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9770,7 +9870,7 @@
    "id": "card-036",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 36,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9789,7 +9889,7 @@
    "id": "card-037",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 37,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9808,7 +9908,7 @@
    "id": "card-038",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 38,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9832,7 +9932,7 @@
    "id": "card-039",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 39,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9855,7 +9955,7 @@
    "id": "card-040",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 40,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9878,7 +9978,7 @@
    "id": "card-041",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 41,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9897,7 +9997,7 @@
    "id": "card-042",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 42,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9915,7 +10015,7 @@
    "id": "card-043",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 43,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9937,7 +10037,7 @@
    "id": "card-044",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 44,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9959,7 +10059,7 @@
    "id": "card-045",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 45,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -9982,7 +10082,7 @@
    "id": "card-046",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 46,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10004,7 +10104,7 @@
    "id": "card-047",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 47,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10026,7 +10126,7 @@
    "id": "card-048",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 48,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10048,7 +10148,7 @@
    "id": "card-049",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 49,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10066,7 +10166,7 @@
    "id": "card-050",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 50,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10084,7 +10184,7 @@
    "id": "card-051",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 51,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10102,7 +10202,7 @@
    "id": "card-052",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 52,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10120,7 +10220,7 @@
    "id": "card-053",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 53,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10138,7 +10238,7 @@
    "id": "card-054",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 54,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10160,7 +10260,7 @@
    "id": "card-055",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 55,
     "group": "Typography & Micro-Hierarchy"
    },
@@ -10182,7 +10282,7 @@
    "id": "card-056",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 56,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10204,7 +10304,7 @@
    "id": "card-057",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 57,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10229,7 +10329,7 @@
    "id": "card-058",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 58,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10250,7 +10350,7 @@
    "id": "card-059",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 59,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10273,7 +10373,7 @@
    "id": "card-060",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 60,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10292,7 +10392,7 @@
    "id": "card-061",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 61,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10316,7 +10416,7 @@
    "id": "card-062",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 62,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10336,7 +10436,7 @@
    "id": "card-063",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 63,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10356,7 +10456,7 @@
    "id": "card-064",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 64,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10379,7 +10479,7 @@
    "id": "card-065",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 65,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10402,7 +10502,7 @@
    "id": "card-066",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 66,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10426,7 +10526,7 @@
    "id": "card-067",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 67,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10449,7 +10549,7 @@
    "id": "card-068",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 68,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10470,7 +10570,7 @@
    "id": "card-069",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 69,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10489,7 +10589,7 @@
    "id": "card-070",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 70,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10512,7 +10612,7 @@
    "id": "card-071",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 71,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10535,7 +10635,7 @@
    "id": "card-072",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 72,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10555,7 +10655,7 @@
    "id": "card-073",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 73,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10579,7 +10679,7 @@
    "id": "card-074",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 74,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10598,7 +10698,7 @@
    "id": "card-075",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 75,
     "group": "Bilingual Arabic & English Composition"
    },
@@ -10622,7 +10722,7 @@
    "id": "card-076",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 76,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10642,7 +10742,7 @@
    "id": "card-077",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 77,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10664,7 +10764,7 @@
    "id": "card-078",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 78,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10687,7 +10787,7 @@
    "id": "card-079",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 79,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10705,7 +10805,7 @@
    "id": "card-080",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 80,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10723,7 +10823,7 @@
    "id": "card-081",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 81,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10746,7 +10846,7 @@
    "id": "card-082",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 82,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10770,7 +10870,7 @@
    "id": "card-083",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 83,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10792,7 +10892,7 @@
    "id": "card-084",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 84,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10814,7 +10914,7 @@
    "id": "card-085",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 85,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10837,7 +10937,7 @@
    "id": "card-086",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 86,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10859,7 +10959,7 @@
    "id": "card-087",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 87,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10877,7 +10977,7 @@
    "id": "card-088",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 88,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10895,7 +10995,7 @@
    "id": "card-089",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 89,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10917,7 +11017,7 @@
    "id": "card-090",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 90,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10939,7 +11039,7 @@
    "id": "card-091",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 91,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10959,7 +11059,7 @@
    "id": "card-092",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 92,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10979,7 +11079,7 @@
    "id": "card-093",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 93,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -10998,7 +11098,7 @@
    "id": "card-094",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 94,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -11021,7 +11121,7 @@
    "id": "card-095",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 95,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -11044,7 +11144,7 @@
    "id": "card-096",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 96,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -11064,7 +11164,7 @@
    "id": "card-097",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 97,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -11083,7 +11183,7 @@
    "id": "card-098",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 98,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -11102,7 +11202,7 @@
    "id": "card-099",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 99,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -11124,7 +11224,7 @@
    "id": "card-100",
    "source": {
     "ledger": "4tb",
-    "file": "docs/briefs/w-n-card-bans-list.md",
+    "file": "docs/briefs/attachments/w-n-card-bans-list.md",
     "n": 100,
     "group": "Color, Contrast & Brand Cohesion"
    },
@@ -11440,7 +11540,7 @@
    ],
    "check": "code",
    "gate": [
-    "seo-more:bing-verify"
+    "seo:bing-verify"
    ]
   },
   {
@@ -11780,7 +11880,7 @@
    ],
    "check": "code",
    "gate": [
-    "seo-more:keyword-stuffing"
+    "seo:keyword-stuffing"
    ]
   },
   {
@@ -11801,7 +11901,7 @@
    ],
    "check": "code",
    "gate": [
-    "seo-more:thin-pages"
+    "seo:thin-pages"
    ]
   },
   {
@@ -11850,7 +11950,7 @@
    ],
    "check": "code",
    "gate": [
-    "seo-more:brand-hub"
+    "seo:brand-hub"
    ]
   },
   {
@@ -11871,7 +11971,7 @@
    ],
    "check": "code",
    "gate": [
-    "seo-more:faq-present"
+    "seo:faq-present"
    ]
   },
   {
@@ -12001,7 +12101,7 @@
    ],
    "check": "code",
    "gate": [
-    "seo-more:glossary"
+    "seo:glossary"
    ]
   },
   {
@@ -13427,7 +13527,7 @@
     "picture"
    ],
    "check": "pre-make",
-   "planned": "made-by"
+   "planned": "nb3-route"
   },
   {
    "id": "own-4sg-b",
@@ -13646,9 +13746,9 @@
     "3D",
     "picture"
    ],
-   "check": "code",
+   "check": "pre-make",
    "gate": [
-    "made-by-path"
+    "pre-make"
    ]
   },
   {
@@ -13725,7 +13825,9 @@
     "picture"
    ],
    "check": "pre-make",
-   "planned": "made-by"
+   "gate": [
+    "pre-make"
+   ]
   },
   {
    "id": "own-4tp-b",
@@ -13743,7 +13845,9 @@
     "picture"
    ],
    "check": "pre-make",
-   "planned": "made-by"
+   "gate": [
+    "pre-make"
+   ]
   },
   {
    "id": "own-4tp-c",
@@ -13780,7 +13884,9 @@
     "flow"
    ],
    "check": "pre-make",
-   "planned": "made-by"
+   "gate": [
+    "pre-make"
+   ]
   },
   {
    "id": "own-4tq-a",
@@ -22283,11 +22389,12 @@
     "arabic",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "owner-only read-only dashboard; reports PDF/XLSX/CSV"
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/owner-readonly.test.ts",
+    "apps/web/tests/owner-write-areas.test.ts",
+    "apps/web/tests/owner-access.test.ts",
+    "apps/web/tests/owner-export.test.ts"
    ]
   },
   {
@@ -23360,6 +23467,181 @@
    "check": "code",
    "evidence": [
     "tools/element-library.test.mjs"
+   ]
+  },
+  {
+   "id": "L-4tt",
+   "source": {
+    "ledger": "4tt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"what if you combine all the knowledge we have for ",
+    "everything and kept it somewhere that its accesable by all ",
+    "agents. like a knowledge pool\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "pool index, search, rules by kind; tests green"
+   ]
+  },
+  {
+   "id": "L-4tu",
+   "source": {
+    "ledger": "4tu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"that pool has to be splitted into segments depending the ",
+    "sections it cover. it should feel like an organized map ",
+    "where any agent can access what is needed only instead of ",
+    "reading the whole pool\""
+   ],
+   "applies": [
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "segment map; orphan and entry tests"
+   ]
+  },
+  {
+   "id": "L-4tv",
+   "source": {
+    "ledger": "4tv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"from now one anything that is related to the pool will be ",
+    "injected directly there. once the pool is fully done, you ",
+    "are going to audit it fully for conflicts and upgrades. ",
+    "and once its done, you will give me a confirmation that is ",
+    "perfect\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "outside-map check; lead audit filed"
+   ]
+  },
+  {
+   "id": "L-4tw",
+   "source": {
+    "ledger": "4tw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"no i dont want this way. split the pool as per our ",
+    "services breakdown\""
+   ],
+   "applies": [
+    "picture",
+    "logo",
+    "card",
+    "seo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "service map; one-home and link tests"
+   ]
+  },
+  {
+   "id": "L-4tx",
+   "source": {
+    "ledger": "4tx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"and if the same thing applies on multiples services then ",
+    "you duplicate it\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "generated copies; drift test"
+   ]
+  },
+  {
+   "id": "L-4ty",
+   "source": {
+    "ledger": "4ty",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"1- prior any generation, the agent will go the related ",
+    "part of pool 2- generate on sonnet 3- review by opus 4- ",
+    "apply adjustment 5- final version generated. this applies ",
+    "to every type of generation wether it was media or text or ",
+    "whatever\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "one loop in code; skip refused"
+   ]
+  },
+  {
+   "id": "L-4tz",
+   "source": {
+    "ledger": "4tz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so every agent has to refer to the pool prior doing any ",
+    "action\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "service on every seat call; refusal and scan"
+   ]
+  },
+  {
+   "id": "L-4ua",
+   "source": {
+    "ledger": "4ua",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea the review step remains on hold till we build ",
+    "everything pending and you confirm 0 bugs\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "review held switch; held test"
    ]
   },
   {

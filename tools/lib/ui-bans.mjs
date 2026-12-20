@@ -8,7 +8,7 @@ import {
 import {
   arabicBody, arabicTracking, bannedFonts,
 } from './ui-bans-type.mjs';
-import { RULE_GATES } from './rules-gates-ui.mjs';
+import { ACTIVE_GATES } from './rules-gates-ui.mjs';
 import {
   decorative3d, directImageCalls, emojiIcons, stockHosts, webglBudget,
 } from './ui-bans-media.mjs';
@@ -63,9 +63,6 @@ export const GATES = [
   { id: 'image-gateway', items: [], ledger: '4sg', exts: CODE,
     text: 'No direct image-model calls outside the usage gateway.',
     detect: directImageCalls },
-  // LEDGER 4tn: the register's gates, each with its planted fault in
-  // tools/rules-gates-ui.test.mjs.
-  ...RULE_GATES,
 ];
 
 // Gates from the 200 (ui-bans-more) and the copy gates (ui-bans-words).
@@ -82,6 +79,10 @@ GATES.push(...MORE.map((g) => ({ ledger: '4sh', ...g })),
     detect: vagueButton },
   { id: 'gradient-text', items: [], ledger: '4se-C', exts: STYLE_EXTS,
     text: 'No gradient text on headline words.', detect: gradientText });
+
+// LEDGER 4tn: the register's gates, each with its planted fault in
+// tools/rules-gates-ui.test.mjs (ids W-K5 already uses are left out).
+GATES.push(...ACTIVE_GATES);
 
 export const RULES = GATES.map(({ id, ledger, text }) => (
   { id, ledger, text, enforced: 'code' }));

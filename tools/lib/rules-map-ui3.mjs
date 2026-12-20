@@ -47,7 +47,7 @@ export const UI3 = {
   125: 'r:behaviour', 126: 'c:form-fields', 127: 'r:strategy',
   128: 'r:copy|dark-pattern', 129: 'r:behaviour', 130: 'r:behaviour',
   131: 'c:target-blank', 132: 'c:div-click', 133: 'c:tap-target',
-  134: 'r:taste', 135: 'r:behaviour', 136: 'c:button-copy',
+  134: 'r:taste', 135: 'r:behaviour', 136: 'c:vague-buttons',
   137: 'r:behaviour', 138: 'c:infinite-scroll', 139: 'c:form-columns',
   140: 'r:behaviour', 141: 'c:lorem', 142: 'c:machine-words',
   143: 'c:exclamations', 144: 'c:long-paragraph', 145: 'r:arabic',

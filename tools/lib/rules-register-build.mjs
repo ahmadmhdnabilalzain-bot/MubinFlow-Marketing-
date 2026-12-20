@@ -13,6 +13,7 @@ import { CARD } from './rules-map-card.mjs';
 import { SEO_EXTRA } from './rules-map-seo.mjs';
 import { OWNER } from './rules-map-owner.mjs';
 import { GATES as SEO_GATES } from './seo-geo-gates.mjs';
+import { GATES as LOGO_GATES } from './logo-bans.mjs';
 
 const read = (root, f) => fs.readFileSync(path.join(root, f), 'utf8');
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -39,11 +40,19 @@ function seoSpec(n, table) {
     : `c:${gates}`;
 }
 
+/** A logo item a real gate of logo-bans.mjs enforces is code; the rest
+ * keeps the map's own word (planned, review or one of ours). */
+function logoSpec(n) {
+  const hit = Object.entries(LOGO_GATES).filter(([, v]) => v.includes(n))
+    .map(([k]) => `logo:${k}`);
+  return hit.length ? `c:${hit}` : LOGO[n];
+}
+
 const MAPS = {
   'ui-bans': (i) => UI1[pad2(i.n)],
   'ui-bans-2': (i) => UI2[i.id.slice(4)],
   'ui-bans-3': (i) => UI3[i.n],
-  logo: (i) => LOGO[i.n], card: (i) => CARD[i.n],
+  logo: (i) => logoSpec(i.n), card: (i) => CARD[i.n],
 };
 
 /** One row per item of each numbered or bulleted owner list. */

@@ -97,7 +97,7 @@ test('planted: a changed word is not verbatim', () => {
 
 test('planted: a planted row whose gate now exists fails', () => {
   const out = registerProblems([{ ...sample(), check: 'code',
-    planned: 'made-by' }], { ...ctx(), listDir: () => ['pre-make.mjs'],
+    planned: 'nb3-route' }], { ...ctx(), listDir: () => ['nb3-route.mjs'],
     expectedIds: [], expectedLedger: [] });
   assert.match(out[0], /now exists/);
 });

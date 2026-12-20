@@ -150,3 +150,151 @@ card: 48 rows name W-N4's gates. 4sg, 4tp, ui2-E05: 5 rows name the
 - tools/lib/element-library.mjs: recordProblems calls madeByProblems.
 - tools/lib/no-gemini-arabic.mjs: the pack scan skips org/rules-
   register.json (it lists test names that hold 'gemini' and 'arabic').
+
+== 10. After merging keen (2026-12-20, second round)
+Merged origin/claude/keen-hawking-l3f8cw. Changes: logo rows now name the
+real gates of tools/lib/logo-bans.mjs (logo:svg, colour, stroke, size,
+lockup, surface, kit, guide, cliche, reuse); pre-make rows name
+tools/lib/pre-make.mjs; 7 logo rows with no gate stay planned, card
+(48) stays planned until W-N4 lands; seo-geo-g-more.mjs MORE is in
+GATES (items 14, 29, 30, 32, 33, 39) with planted faults in
+tools/lib/seo-geo-faults-c.mjs and the fixture site made to pass them;
+12 of my UI gates had the same id as W-K5's, so W-K5's run and mine
+stay tested but are not run twice (SHADOWED in rules-gates-ui.mjs).
+promptFaults is exported and not wired into pre-make.mjs (W-T7's).
+
+-- counts now (status, then before/after)
+                 items    code planned premake pm-plan  review
+ui1                 21      16       0       2       0       3
+ui2                 51      21       0       6       1      23
+ui3                200     115       0       5       0      80
+logo               150      64       7       1       0      78
+card               100       0      48       0       0      52
+seo                100      68       0       0       0      32
+owner-clauses       25      13       0       4       1       7
+ledger             445     359       0       0       0      86
+mistakes            37      36       0       0       0       1
+TOTAL             1129     692      55      18       2     362
+review: 362 (86 open ledger rules with no code check yet, 276 a person must see or read)
+                  items   before     code  planned  premake   review
+ui1                  21        1       16        0        2        3
+ui2                  51        4       21        1        6       23
+ui3                 200       12      115        0        5       80
+logo                150        0       64        7        1       78
+card                100        0        0       48        0       52
+seo                 100       62       68        0        0       32
+owner-clauses        25        9       13        1        4        7
+ledger              445      354      359        0        0       86
+mistakes             37       36       36        0        0        1
+TOTAL              1129      478      692       57       18      362
+
+-- check-ui-bans, keen against this branch (node tools/check-ui-bans.mjs)
+keen:   ui-bans: 1157 files, 327 breaches, 1 new, 0 stale
+branch: ui-bans: 1157 files, 1201 breaches (after --update), same 1 new
+The one new breach is on keen too: lab/w-t7/dry-run.mjs [image-gateway]
+(W-T7's file). Baselined new-detected breaches are a ratchet (may only
+shrink): 874 more than keen, all from this register's gates.
+
+-- breaches by rule and folder (top 5 folders each; fix-down list)
+spacing-scale         264  lab/app-directions 65, lab/w-motion-email-visual 36, lab/craft-layout 29, lab/cap-shaders 22, lab/w-brand-beat 16
+scroll-hijack         105  lab/cap-layoutsys 30, lab/cap-scrollseq 12, lab/cap-transitions 12, lab/cap-camera 11, lab/cap-domgl 10
+share-meta            102  lab/craft-3d 18, lab/app-directions 14, lab/craft-layout 8, lab/cap-kinetic 7, lab/cap-physics 7
+webgl-budget           81  lab/cap-depth 13, lab/craft-3d 11, lab/cap-gpgpu 8, lab/cap-perf 8, lab/cap-a11y 5
+img-size               50  lab/w-gap-props 22, lab/cap-camera 10, lab/w-motion-email-visual 10, lab/craft-layout 4, lab/cap-blender 2
+img-dims               49  lab/w-gap-props 22, lab/cap-camera 10, lab/w-motion-email-visual 10, lab/craft-layout 4, lab/cap-blender 2
+logical-css            45  lab/w-motion-email-visual 22, lab/cap-shaders 7, lab/cap-depth 5, lab/cap-physics 4, lab/craft-3d 3
+decorative-3d          42  lab/cap-layoutsys 10, lab/craft-3d 8, lab/cap-scrollseq 7, lab/cap-physics 5, lab/cap-a11y 4
+heading-wrap           37  lab/cap-physics 4, lab/w-brand-beat 4, lab/cap-shaders 3, lab/craft-3d 3, lab/w-editor 3
+banned-fonts           37  lab/w-motion-email-visual 36, lab/cap-kinetic 1
+physical-direction     36  lab/w-motion-email-visual 18, lab/cap-depth 5, lab/cap-shaders 5, lab/cap-physics 2, lab/craft-3d 2
+selection-style        23  lab/app-directions 3, lab/cap-kinetic 2, lab/cap-layoutsys 2, lab/craft-layout 2, apps/web 1
+hover-state            22  apps/web 8, lab/app-directions 8, lab/cap-a11y 2, lab/cap-domgl 1, lab/cap-physics 1
+flat-gradient          19  lab/app-directions 9, lab/cap-aiux 2, lab/cap-blender 2, lab/cap-shaders 2, lab/craft-layout 2
+slow-ui                19  lab/craft-layout 4, lab/cap-a11y 3, lab/cap-camera 2, lab/cap-perf 2, lab/cap-shaders 2
+svg-art                17  lab/w-brand-beat 8, lab/cap-kinetic 2, lab/cap-aiux 1, lab/cap-physics 1, lab/cap-shaders 1
+safe-area              16  lab/cap-depth 2, lab/cap-kinetic 2, lab/cap-physics 2, lab/cap-a11y 1, lab/cap-blender 1
+viewport-unit          15  lab/w-brand-beat 4, lab/cap-shaders 2, lab/craft-3d 2, lab/craft-layout 2, lab/cap-a11y 1
+arabic-body            15  lab/w-brand-beat 8, lab/craft-layout 3, lab/cap-layoutsys 2, lab/cap-aiux 1, lab/cap-kinetic 1
+viewport-100vh         13  lab/w-brand-beat 4, lab/cap-shaders 2, lab/craft-3d 2, lab/cap-a11y 1, lab/cap-domgl 1
+bidi-isolate           11  lab/w-domain-connect 8, lab/craft-layout 2, apps/web 1
+caps-tracking          11  lab/cap-kinetic 7, lab/craft-layout 3, lab/w-gap-shaders 1
+nested-cards           10  lab/cap-domgl 8, lab/app-directions 2
+select-arrow            9  apps/web 6, lab/cap-a11y 1, lab/w-component-library 1, lab/w-gap-props 1
+blob-bg                 9  lab/w-gap-shaders 6, apps/web 3
+mixed-greys             8  apps/web 2, lab/w-gap-props 2, lab/app-directions 1, lab/cap-aiux 1, lab/w-gap-mockups 1
+off-band-void           8  lab/w-motion-email-visual 6, lab/cap-gpgpu 1, lab/craft-3d 1
+easing                  7  lab/app-directions 4, apps/web 2, lab/cap-a11y 1
+glass-edge              7  lab/app-directions 2, lab/cap-layoutsys 2, apps/web 1, lab/craft-layout 1, lab/w-gap-shaders 1
+radius-scale            7  lab/cap-shaders 2, lab/app-directions 1, lab/cap-a11y 1, lab/craft-3d 1, lab/craft-layout 1
+body-leading            7  lab/cap-blender 1, lab/cap-camera 1, lab/cap-gpgpu 1, lab/cap-kinetic 1, lab/cap-perf 1
+image-gateway           7  lab/claude 2, lab/claude-w-social-templates 1, lab/w-card-redesign 1, lab/w-motion-email-visual 1, lab/w-order-pay 1
+accent-count            6  lab/w-editor 2, apps/web 1, lab/cap-aiux 1, lab/cap-kinetic 1, lab/w-gap-shaders 1
+font-synthesis          6  lab/app-directions 4, lab/cap-kinetic 1, lab/cap-layoutsys 1
+tap-target              6  lab/app-directions 2, lab/craft-layout 2, lab/cap-gpgpu 1, lab/w-gap-shaders 1
+no-reduced-motion       6  lab/craft-layout 2, lab/cap-a11y 1, lab/cap-kinetic 1, lab/cap-physics 1, lab/craft-3d 1
+reduced-motion          6  lab/craft-layout 2, lab/cap-a11y 1, lab/cap-kinetic 1, lab/cap-physics 1, lab/craft-3d 1
+black-shadow            6  lab/craft-layout 5, lab/craft-3d 1
+tabular-nums            4  lab/app-directions 2, lab/cap-kinetic 1, lab/w-site-mubinflow 1
+parallax                4  lab/cap-kinetic 3, lab/cap-depth 1
+modal-transition        3  apps/web 2, lab/w-gap-props 1
+scroll-lock             3  apps/web 2, lab/cap-domgl 1
+heavy-shadow            3  apps/web 1, lab/app-directions 1, lab/craft-3d 1
+gimmick-libs            3  lab/cap-gpgpu 3
+low-contrast            3  lab/cap-shaders 1, lab/craft-3d 1, lab/craft-layout 1
+bounce                  2  apps/web 1, lab/app-directions 1
+sparkle                 2  apps/web 2
+font-weights            2  lab/app-directions 1, lab/cap-layoutsys 1
+icon-stroke             2  lab/cap-shaders 1, lab/craft-3d 1
+pure-black              2  lab/cap-transitions 1, lab/w-effects-lift 1
+machine-words           2  lab/w-component-library 1, lab/w-gap-shaders 1
+text-underline          2  lab/w-component-library 2
+phone-format            2  lab/w-gap-mockups 2
+outline-none            2  lab/w-motion-email-visual 2
+frontend-secrets        1  apps/web 1
+form-fields             1  apps/web 1
+placeholder-label       1  apps/web 1
+elevation-levels        1  apps/web 1
+sticky-bars             1  lab/app-directions 1
+fixed-width             1  lab/app-directions 1
+escape-key              1  lab/cap-domgl 1
+fonts-max-two           1  lab/cap-kinetic 1
+font-families           1  lab/cap-kinetic 1
+gradient-text           1  lab/cap-kinetic 1
+neon-glow               1  lab/cap-physics 1
+blue-glow               1  lab/cap-physics 1
+currency-code           1  lab/w-component-library 1
+raw-markup              1  lab/w-component-library 1
+console-log             1  lab/w-gap-mockups 1
+crm-only                1  lab/w-site-mubinflow 1
+
+== 11. Ledger map
+org/ledger-map/4lc-4mx.json: 4rh, 4sm, 4sz, 4tj enforced (evidence: the
+tests above) and out of org/ledger-debt.json; 4sd, 4se, 4sf, 4sh, 4ta,
+4tb, 4tc, 4tn, 4tp, 4ts partial and 4tq, 4tr text only, each with
+'register: N of M items are code with a planted fault'. 4tl stays partial
+(no element has passed every check). tools/rules-register.mjs lists the
+rows; the ledger-map test is green.
+
+== 12. Full suite (pnpm install --frozen-lockfile, then
+node --import tsx --test tools/*.test.mjs)
+keen (origin/claude/keen-hawking-l3f8cw): 4243 tests, 8 fail
+branch:                                   4502 tests, 8 fail
+keen failures that stay failing on both (6):
+  4ic: no TikTok data purchase or Meta set-up step in the org
+  4me: no client-facing Arabic in code bypasses the gate
+  4me: the queued list is the one the queue document names
+  4td: the list holds only drafting, each with a ledger and why
+  4tr: every visual step is refused by the pre-make gate while making is paused, before any spend
+  planted: only claude-seat and ensure-references know seatWork
+fixed here by the merge or by my edits (2): 4nd: with the flag true the
+  seat caps do not apply; a reply under the cap is made, lean.
+new on the full run, then fixed and passing in isolation (2): 'a dry maker
+  plans from the concept and files no layout' (passes alone; it can be
+  order-dependent in the full run, rerun to confirm) and 'the repository
+  check passes with its named gaps only' (fixed: site-v2 named gaps for
+  bing-verify and brand-hub, which need the owner's Bing code and facts).
+Edits to others' files this round: check-ui-bans-more.test.mjs (adds my
+gates to its planted-fault table), website-makers.test.mjs (page fixture
+gets apple-touch-icon and og:image), rules-u08.test.mjs and org/gen-models
+.json (the register quotes ledger words), seo-geo fixture and standard
+(new gates), docs/standards/ui-bans-judge.md (regenerated).
