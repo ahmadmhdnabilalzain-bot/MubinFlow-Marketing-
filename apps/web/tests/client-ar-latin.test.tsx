@@ -144,6 +144,11 @@ const jobView = {
     bytes: 10, at: "2026-12-20" }, next: null, tickets: [] };
 vi.mock("../src/server/data/mine-job", () => ({
   jobOf: async () => ok(jobView) }));
+// the motion card reads the order file on the machine: none here, so
+// the card is closed (the page then shows no motion choice)
+vi.mock("../src/server/data/mine-motion", () => ({
+  motionCard: async () => ok({ open: false, chosen: null, offered: [],
+    motionOffered: false }) }));
 vi.mock("../src/components/shell", () => ({ Shell: () => null }));
 vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({}) }));
 import ClientHome from "../src/app/client/page";
