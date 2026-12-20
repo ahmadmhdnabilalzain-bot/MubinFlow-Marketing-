@@ -1,0 +1,46 @@
+cm-vb-physics2d: baked 2D physics (video-b map, closes t26)
+Date: 2026-12-20. Branch claude/w-cm-vb-physics2d.
+
+Built: packages/studio/src/families/physics2d/ (index, bake, bodies,
+cases) and packages/studio/tests/families/physics2d/bake.test.ts. One
+export line added to packages/studio/src/index.ts. Dependency: the map
+said the lead had added rapier2d-compat; it was not in the repo, so on
+the lead's word I added @dimforge/rapier2d-compat 0.21.0 to
+packages/studio/package.json and pnpm-lock.yaml (lead re-resolves).
+
+How it works: the solver (Rapier 2D, 4 substeps a frame, CCD on) runs
+once per config, frame by frame, and keeps every pose. The component
+reads the table, so a frame does not depend on earlier frames.
+
+Tests (7)
+- before: the file cannot import the module, 1 file failed, 0 tests.
+- after: 7 passed: seeded (same seed same poses, other seed other
+  poses); cached (one solver run per config, same object back); bodies
+  stay inside the bin and above the floor on all 90 frames; they start
+  above the frame and land; ten icons pile in more than one layer;
+  replay equals the bake frame for frame (90 frames, one solver run);
+  an out-of-order frame draws the same nodes.
+
+Checks (run today)
+- tsc --noEmit (both configs): pass. check-lines: pass. pool
+  ingest-check: pass.
+- Studio package, all files: 919 passed, 1 failed, 519 skipped. The one
+  failure is tests/families.test.ts "are the eight folders": the new
+  folder is not listed in src/families/index.ts (barred to a worker) and
+  the test hard-codes the names. The lead registers physics2d there.
+
+Live proof (real component)
+- Script lab/cap-map/video-b/cm-vb-physics2d/prove.ts (tsx): ten icons
+  (circles, rounded boxes, hexagons, seed 7, bin 30 per cent of the
+  canvas wide) drop and stack, 90 frames, through the component's own
+  render, rasterised by packages/vector-kit renderPng.
+- Outputs: bake.json (every pose), frames/ (90 PNG), drop.mp4 (90
+  frames, 30 fps, 304 x 540).
+- Result: one solver run; ten bodies; lowest rest y 1666, highest 1503
+  (three layers); movement over the last five frames 0.06 px (at rest).
+- Not run through the full renderer: the family is not registered yet.
+
+Spend: USD 0. No fal call, no model step.
+Rows closed (for the lead): t26.
+Left open: icons are plain shapes, not supplied icon art; no picture is
+judged.
