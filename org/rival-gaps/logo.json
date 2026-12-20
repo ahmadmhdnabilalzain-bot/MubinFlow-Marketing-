@@ -41,8 +41,17 @@
     "ready social post layouts (we make no templates, 4tj, and a",
     "post is the social service's work)."
    ],
-   "unit": "U6",
-   "status": "open"
+   "unit": "met:kit-files",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": [
+     "We make no templates (4tj): ready social post layouts are",
+     "not sold. The rest is met: EPS, profile pictures and covers",
+     "(packages/brand-kit/src/eps.ts, social.ts, covers.ts)."
+    ]
+   }
   },
   {
    "id": "logo.looka.com.speed",
@@ -68,7 +77,7 @@
     "They are instant, we take minutes. The time from payment to",
     "the five routes is not yet measured and filed as a figure."
    ],
-   "unit": "U6",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -99,7 +108,7 @@
     "rounds and free fact corrections (4rl). No self-serve",
     "editor, by design."
    ],
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -152,7 +161,7 @@
     "They allow unlimited changes; we cap taste rounds at two",
     "(4rl, owner rule)."
    ],
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -203,7 +212,7 @@
     "deposit."
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -241,8 +250,17 @@
     "ready social post layouts (we make no templates, 4tj, and a",
     "post is the social service's work)."
    ],
-   "unit": "U6",
-   "status": "open"
+   "unit": "met:kit-files",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": [
+     "We make no templates (4tj): ready social post layouts are",
+     "not sold. The rest is met: EPS, profile pictures and covers",
+     "(packages/brand-kit/src/eps.ts, social.ts, covers.ts)."
+    ]
+   }
   },
   {
    "id": "logo.brandmark.io.speed",
@@ -269,7 +287,7 @@
     "They are instant, we take minutes. The time from payment to",
     "the five routes is not yet measured and filed as a figure."
    ],
-   "unit": "U6",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -301,7 +319,7 @@
     "rounds and free fact corrections (4rl). No self-serve",
     "editor, by design."
    ],
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -356,7 +374,7 @@
     "They allow unlimited changes; we cap taste rounds at two",
     "(4rl, owner rule)."
    ],
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -407,7 +425,7 @@
     "deposit."
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -445,8 +463,17 @@
     "ready social post layouts (we make no templates, 4tj, and a",
     "post is the social service's work)."
    ],
-   "unit": "U6",
-   "status": "open"
+   "unit": "met:kit-files",
+   "status": "exception",
+   "exception": {
+    "ledger": "4tj",
+    "kind": "templates",
+    "why": [
+     "We make no templates (4tj): ready social post layouts are",
+     "not sold. The rest is met: EPS, profile pictures and covers",
+     "(packages/brand-kit/src/eps.ts, social.ts, covers.ts)."
+    ]
+   }
   },
   {
    "id": "logo.brandcrowd.com.speed",
@@ -473,7 +500,7 @@
     "They are instant, we take minutes. The time from payment to",
     "the five routes is not yet measured and filed as a figure."
    ],
-   "unit": "U6",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -505,7 +532,7 @@
     "rounds and free fact corrections (4rl). No self-serve",
     "editor, by design."
    ],
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -560,7 +587,7 @@
     "They allow unlimited changes; we cap taste rounds at two",
     "(4rl, owner rule)."
    ],
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -612,7 +639,7 @@
     "deposit."
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -646,7 +673,7 @@
     "platform, not a logo order; wallet passes and a team page",
     "are the nearest we could add."
    ],
-   "unit": "U6",
+   "unit": "owner:4so",
    "status": "open"
   },
   {
@@ -667,7 +694,7 @@
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
-   "unit": "U6",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -745,7 +772,7 @@
    },
    "ours": "Free corrections of the client's facts at any time (4rl).",
    "gap": "They edit live; we remake the file on request.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -788,7 +815,7 @@
    },
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until the owner sets prices.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -822,7 +849,7 @@
     "platform, not a logo order; wallet passes and a team page",
     "are the nearest we could add."
    ],
-   "unit": "U6",
+   "unit": "owner:4so",
    "status": "open"
   },
   {
@@ -843,7 +870,7 @@
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
-   "unit": "U6",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -921,7 +948,7 @@
    },
    "ours": "Free corrections of the client's facts at any time (4rl).",
    "gap": "They edit live; we remake the file on request.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -963,7 +990,7 @@
    },
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until the owner sets prices.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -998,7 +1025,7 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "U6",
+   "unit": "owner:4so",
    "status": "open"
   },
   {
@@ -1045,7 +1072,7 @@
     "minute window, feedback adjusting one route."
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1092,7 +1119,7 @@
     "30-day close."
    ],
    "gap": "We cannot compare: their terms are not public.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1133,7 +1160,7 @@
    },
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1170,7 +1197,7 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "U6",
+   "unit": "owner:4so",
    "status": "open"
   },
   {
@@ -1219,7 +1246,7 @@
     "minute window, feedback adjusting one route."
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1268,7 +1295,7 @@
     "30-day close."
    ],
    "gap": "We cannot compare: their terms are not public.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1311,7 +1338,7 @@
    },
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1347,7 +1374,7 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "U6",
+   "unit": "owner:4so",
    "status": "open"
   },
   {
@@ -1396,7 +1423,7 @@
     "minute window, feedback adjusting one route."
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1445,7 +1472,7 @@
     "30-day close."
    ],
    "gap": "We cannot compare: their terms are not public.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1488,7 +1515,7 @@
    },
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1521,7 +1548,7 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "U6",
+   "unit": "owner:4so",
    "status": "open"
   },
   {
@@ -1570,7 +1597,7 @@
     "minute window, feedback adjusting one route."
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1619,7 +1646,7 @@
     "30-day close."
    ],
    "gap": "We cannot compare: their terms are not public.",
-   "unit": "U6",
+   "unit": "owner:by-design",
    "status": "open"
   },
   {
@@ -1662,7 +1689,7 @@
    },
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
-   "unit": "owner",
+   "unit": "owner:4ro",
    "status": "open"
   }
  ]

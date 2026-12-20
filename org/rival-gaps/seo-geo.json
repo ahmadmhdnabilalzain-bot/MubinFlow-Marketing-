@@ -34,7 +34,7 @@
     "Blind side-by-side on the same brief is not run: judging is held",
     "(4sm)."
    ],
-   "unit": "W-B3: blind side-by-side, held with the judging (4sm)",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -63,7 +63,7 @@
     "Live asks of ChatGPT, Gemini and Perplexity are not run (paid,",
     "held 4sm); matrix row ai-engines-live is open."
    ],
-   "unit": "W-B3: live engine asks, paid and held (4sm)",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -119,7 +119,7 @@
     "We guide the fixes and do not implement them; brand-mention",
     "tracking needs live asks."
    ],
-   "unit": "W-B3: implement fixes through access the client grants",
+   "unit": "rv-seo-fixes",
    "status": "building"
   },
   {
@@ -150,7 +150,7 @@
     "Blind side-by-side not run (4sm); placements on trusted sites need",
     "a real run."
    ],
-   "unit": "W-B3: blind side-by-side, held with the judging (4sm)",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -311,8 +311,9 @@
     "(search-order.ts); not yet in the service chat."
    ],
    "gap": "The order is not yet started from the chat and the job table.",
-   "unit": "W-B3: order in the service chat and the job table",
-   "status": "building"
+   "unit": "met:search-chat",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-f5-search-run.txt"
   },
   {
    "id": "seo-geo.ayrank.experience",
@@ -334,8 +335,9 @@
     "(search-order.ts); not yet in the service chat."
    ],
    "gap": "The order is not yet started from the chat and the job table.",
-   "unit": "W-B3: order in the service chat and the job table",
-   "status": "building"
+   "unit": "met:search-chat",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-f5-search-run.txt"
   },
   {
    "id": "seo-geo.digitalgravity.experience",
@@ -357,8 +359,9 @@
     "(search-order.ts); not yet in the service chat."
    ],
    "gap": "The order is not yet started from the chat and the job table.",
-   "unit": "W-B3: order in the service chat and the job table",
-   "status": "building"
+   "unit": "met:search-chat",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-f5-search-run.txt"
   },
   {
    "id": "seo-geo.seotechexperts.experience",
@@ -383,8 +386,9 @@
     "(search-order.ts); not yet in the service chat."
    ],
    "gap": "The order is not yet started from the chat and the job table.",
-   "unit": "W-B3: order in the service chat and the job table",
-   "status": "building"
+   "unit": "met:search-chat",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-f5-search-run.txt"
   },
   {
    "id": "seo-geo.mutant.experience",
@@ -408,8 +412,9 @@
     "(search-order.ts); not yet in the service chat."
    ],
    "gap": "The order is not yet started from the chat and the job table.",
-   "unit": "W-B3: order in the service chat and the job table",
-   "status": "building"
+   "unit": "met:search-chat",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-f5-search-run.txt"
   },
   {
    "id": "seo-geo.seosherpa.arabic",
@@ -435,7 +440,7 @@
     "Arabic shows English until the store group has a gate record",
     "(4me); Gulf reader not run."
    ],
-   "unit": "W-B3: Arabic gate record for the search group (4me)",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -458,7 +463,7 @@
     "the client store; both languages in the pack."
    ],
    "gap": "Same Arabic gate (4me).",
-   "unit": "W-B3: Arabic gate record for the search group (4me)",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -505,7 +510,7 @@
     "the client store; both languages in the pack."
    ],
    "gap": "Arabic gate (4me) and the Gulf reader panel are not run.",
-   "unit": "W-B3: Arabic gate record for the search group (4me)",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -530,7 +535,7 @@
     "the client store; both languages in the pack."
    ],
    "gap": "Arabic gate (4me); native-reader review not run.",
-   "unit": "W-B3: Arabic gate record for the search group (4me)",
+   "unit": "owner:4me",
    "status": "building"
   },
   {
@@ -554,7 +559,7 @@
     "two returns; monthly report when sold (search-order.ts)."
    ],
    "gap": "Report adapter and the revise step are not yet run live.",
-   "unit": "W-B3: order in the service chat and the job table",
+   "unit": "rv-seo-walk",
    "status": "building"
   },
   {
@@ -577,7 +582,7 @@
     "two returns; monthly report when sold (search-order.ts)."
    ],
    "gap": "Re-run needs live engine asks (held 4sm).",
-   "unit": "W-B3: live engine asks, paid and held (4sm)",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -600,7 +605,7 @@
     "two returns; monthly report when sold (search-order.ts)."
    ],
    "gap": "Report adapter not yet run live.",
-   "unit": "W-B3: order in the service chat and the job table",
+   "unit": "rv-seo-walk",
    "status": "building"
   },
   {
@@ -623,7 +628,7 @@
     "two returns; monthly report when sold (search-order.ts)."
    ],
    "gap": "Mention tracking needs live asks (held 4sm).",
-   "unit": "W-B3: live engine asks, paid and held (4sm)",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -648,7 +653,7 @@
     "two returns; monthly report when sold (search-order.ts)."
    ],
    "gap": "Report adapter not yet run live.",
-   "unit": "W-B3: order in the service chat and the job table",
+   "unit": "rv-seo-walk",
    "status": "building"
   },
   {
@@ -672,7 +677,7 @@
     "README; we guide, we do not host (4rz)."
    ],
    "gap": "Sprint cadence is the monthly report; not proven live.",
-   "unit": "W-B3: order in the service chat and the job table",
+   "unit": "rv-seo-walk",
    "status": "building"
   },
   {
@@ -695,7 +700,7 @@
     "README; we guide, we do not host (4rz)."
    ],
    "gap": "A log of fixes the client applied is not built.",
-   "unit": "W-B3: order in the service chat and the job table",
+   "unit": "rv-seo-fixes",
    "status": "building"
   },
   {
@@ -748,7 +753,7 @@
     "Implementing fixes on the client's site is not built; it needs",
     "access the client grants."
    ],
-   "unit": "W-B3: implement fixes through access the client grants",
+   "unit": "rv-seo-fixes",
    "status": "open"
   },
   {
@@ -773,7 +778,7 @@
     "README; we guide, we do not host (4rz)."
    ],
    "gap": "None found; placements and listings are guided.",
-   "unit": "W-B3: order in the service chat and the job table",
+   "unit": "owner:4so",
    "status": "building"
   },
   {
@@ -793,7 +798,7 @@
    },
    "ours": "Price is set by the price list (4ro), which is not set yet.",
    "gap": "Compared once the price list is set (4sl).",
-   "unit": "price list (4ro)",
+   "unit": "owner:4ro",
    "status": "building"
   },
   {
@@ -813,7 +818,7 @@
    },
    "ours": "Price is set by the price list (4ro), which is not set yet.",
    "gap": "Compared once the price list is set (4sl).",
-   "unit": "price list (4ro)",
+   "unit": "owner:4ro",
    "status": "building"
   },
   {
@@ -832,7 +837,7 @@
    },
    "ours": "Price is set by the price list (4ro), which is not set yet.",
    "gap": "Compared once the price list is set (4sl).",
-   "unit": "price list (4ro)",
+   "unit": "owner:4ro",
    "status": "building"
   },
   {
@@ -851,7 +856,7 @@
    },
    "ours": "Price is set by the price list (4ro), which is not set yet.",
    "gap": "Compared once the price list is set (4sl).",
-   "unit": "price list (4ro)",
+   "unit": "owner:4ro",
    "status": "building"
   },
   {
@@ -875,7 +880,7 @@
    },
    "ours": "Price is set by the price list (4ro), which is not set yet.",
    "gap": "Compared once the price list is set (4sl).",
-   "unit": "price list (4ro)",
+   "unit": "owner:4ro",
    "status": "building"
   }
  ]

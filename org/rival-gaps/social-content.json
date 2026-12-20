@@ -41,7 +41,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -71,7 +71,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -104,7 +104,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -134,7 +134,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -166,8 +166,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.feedbird.delivery",
@@ -198,8 +199,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.feedbird.price",
@@ -221,7 +223,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -256,7 +258,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -289,7 +291,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -322,7 +324,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -352,7 +354,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -384,8 +386,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.mixbloom.delivery",
@@ -416,8 +419,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.mixbloom.price",
@@ -440,7 +444,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -475,7 +479,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -506,7 +510,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -538,7 +542,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -568,7 +572,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -600,8 +604,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.lyfemarketing.delivery",
@@ -632,8 +637,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.lyfemarketing.price",
@@ -657,7 +663,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -694,7 +700,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -726,7 +732,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -759,7 +765,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -790,7 +796,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -823,8 +829,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.99dollarsocial.delivery",
@@ -856,8 +863,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.99dollarsocial.price",
@@ -879,7 +887,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -914,7 +922,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -946,7 +954,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -977,7 +985,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1006,7 +1014,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -1037,8 +1045,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.superside.delivery",
@@ -1068,8 +1077,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.superside.price",
@@ -1094,7 +1104,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1130,7 +1140,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1160,7 +1170,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1189,7 +1199,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1218,7 +1228,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -1247,8 +1257,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.vaynermedia.delivery",
@@ -1279,8 +1290,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.vaynermedia.price",
@@ -1302,7 +1314,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1337,7 +1349,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1368,7 +1380,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1397,7 +1409,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1427,7 +1439,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -1457,8 +1469,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.wearesocial.delivery",
@@ -1489,8 +1502,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.wearesocial.price",
@@ -1513,7 +1527,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1547,7 +1561,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1576,7 +1590,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1608,7 +1622,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1637,7 +1651,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -1666,8 +1680,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.jellyfish.delivery",
@@ -1694,8 +1709,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.jellyfish.price",
@@ -1717,7 +1733,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1751,7 +1767,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1781,7 +1797,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1809,7 +1825,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -1838,7 +1854,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -1867,8 +1883,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.monks.delivery",
@@ -1898,8 +1915,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.monks.price",
@@ -1921,7 +1939,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -1955,7 +1973,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -1985,7 +2003,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2013,7 +2031,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2042,7 +2060,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -2071,8 +2089,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.whalar.delivery",
@@ -2099,8 +2118,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.whalar.price",
@@ -2122,7 +2142,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2157,7 +2177,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2187,7 +2207,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2216,7 +2236,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2245,7 +2265,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -2277,8 +2297,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.viralnation.delivery",
@@ -2309,8 +2330,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.viralnation.price",
@@ -2332,7 +2354,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2367,7 +2389,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2398,7 +2420,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2430,7 +2452,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2460,7 +2482,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -2490,8 +2512,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.ignitesocialmedia.delivery",
@@ -2522,8 +2545,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.ignitesocialmedia.price",
@@ -2546,7 +2570,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2580,7 +2604,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2609,7 +2633,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2636,7 +2660,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2667,7 +2691,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -2695,8 +2719,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.ogilvy.delivery",
@@ -2722,8 +2747,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.ogilvy.price",
@@ -2745,7 +2771,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2780,7 +2806,7 @@
     "the judging hold to lift (4sm); nothing may be called a win",
     "before it."
    ],
-   "unit": "w-d-social after the judging hold (4sm)",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2810,7 +2836,7 @@
     "real writer and seats; the scripted run proves the order of",
     "steps only."
    ],
-   "unit": "w-d-social: time the real writer",
+   "unit": "owner:4sm",
    "status": "open"
   },
   {
@@ -2838,7 +2864,7 @@
     "The client approve and comment screen is not built; the",
     "order's acts have no screen to write them."
    ],
-   "unit": "w-d-social",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -2867,7 +2893,7 @@
     "states Arabic output, so our edge is unproven until the gate",
     "and a blind read."
    ],
-   "unit": "arabic gate (4me)",
+   "unit": "owner:4me",
    "status": "open"
   },
   {
@@ -2896,8 +2922,9 @@
     "(apps/web/src/app/support; 4rm, 4rt, 4no). Our two revision rounds",
     "match the two rounds rivals offer (4qr)."
    ],
-   "unit": "support page unit (4rm, 4rt)",
-   "status": "building"
+   "unit": "met:support",
+   "status": "closed-with-proof",
+   "proof": "apps/web/tests/support-page.test.tsx"
   },
   {
    "id": "social-content.edelman.delivery",
@@ -2927,8 +2954,9 @@
     "scheduling and campaigns service (U9); this service hands over",
     "a package."
    ],
-   "unit": "U9 scheduling and campaigns",
-   "status": "open"
+   "unit": "met:scheduling",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gu-soc-wire.txt"
   },
   {
    "id": "social-content.edelman.price",
@@ -2950,7 +2978,7 @@
     "set them (4ro)."
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
-   "unit": "owner decision: price list (4ro)",
+   "unit": "owner:4ro",
    "status": "open"
   },
   {
@@ -2985,7 +3013,7 @@
     "Real platform acceptance is untried (owner's call);",
     "TikTok and YouTube label field names are unverified."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -3020,7 +3048,7 @@
     "Real platform acceptance is untried (owner's call);",
     "TikTok and YouTube label field names are unverified."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -3055,7 +3083,7 @@
     "Real platform acceptance is untried (owner's call);",
     "TikTok and YouTube label field names are unverified."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "owner:4uo",
    "status": "building"
   },
   {
@@ -3089,7 +3117,7 @@
     "The approval screen is the content front's, not walked",
     "here."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -3123,7 +3151,7 @@
     "The approval screen is the content front's, not walked",
     "here."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -3154,7 +3182,7 @@
     "The approval screen is the content front's, not walked",
     "here."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -3184,7 +3212,7 @@
     "The approval screen is the content front's, not walked",
     "here."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-front-walk",
    "status": "building"
   },
   {
@@ -3213,7 +3241,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-roi-content",
    "status": "building"
   },
   {
@@ -3242,7 +3270,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-roi-content",
    "status": "building"
   },
   {
@@ -3270,7 +3298,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-roi-content",
    "status": "building"
   },
   {
@@ -3298,7 +3326,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-roi-content",
    "status": "building"
   },
   {
@@ -3326,7 +3354,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-roi-content",
    "status": "building"
   },
   {
@@ -3354,7 +3382,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-roi-content",
    "status": "building"
   },
   {
@@ -3382,7 +3410,7 @@
     "Their reports also state ROI or attribution; ours does",
     "not yet."
    ],
-   "unit": "content service: scheduling (4ul, 4un)",
+   "unit": "rv-roi-content",
    "status": "building"
   }
  ]
