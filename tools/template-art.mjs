@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Our own pictures for packages/page-templates (LEDGER 4oa, 4nt): Nano
 // Banana 3 through the metered gateway (job INT-template-art, a
 // runaway guard). Subjects are in org/template-art.json, each tagged

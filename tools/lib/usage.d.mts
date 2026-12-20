@@ -4,6 +4,12 @@ export type UsageCaller = {
   job?: string | undefined; step?: string | undefined;
   role?: string | undefined; root?: string | undefined;
   dir?: string | undefined; order?: string | undefined;
+  /** The service(s) of the call: the door refuses a call with none
+   * (LEDGER 4tz). */
+  service?: string | readonly string[] | undefined;
+  services?: readonly string[] | undefined;
+  /** The kind of step (the loop's record). */
+  kind?: string | undefined;
   /** The call makes the brief, so it may go without one (4su). */
   preBrief?: boolean | undefined;
   /** The guideline files the plan lists answers for (4tn, 4tp). */
@@ -21,6 +27,8 @@ export type UsageLine = {
   estimateUsd: number; basis: string;
   outcome: "ok" | "error" | "timeout" | "unknown";
   status: number | null; requestId: string;
+  /** What the door's pool carried: services and rules segments. */
+  pool?: { services: string[]; segments: { id: string; sha: string }[] };
 };
 export const USAGE_FILE: string;
 export const CAP_FILE: string;

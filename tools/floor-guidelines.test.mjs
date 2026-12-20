@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The floor-guidelines step through its tool (LEDGER 4mj, 4lc): scripted
 // seats stand in for the two models; the tool must write the page and
 // its twin only for an accepted set, and hold a set the checker keeps

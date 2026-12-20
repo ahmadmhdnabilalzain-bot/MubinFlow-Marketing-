@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Reintake (LEDGER 4pr): a client who confirmed the list may change it
 // before work starts; the order takes the new signed intake, keeps the
 // old one as superseded and logs it; after a step it is refused.

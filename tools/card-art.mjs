@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // The card pictures of the demo atlas (LEDGER 4ng, 4nv): twelve original
 // editorial pictures from Nano Banana 3 through the metered gateway
 // (job INT-card-art, a runaway guard only, no budget). Files go to

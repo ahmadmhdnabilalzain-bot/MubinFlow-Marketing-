@@ -22,7 +22,8 @@ const say = (s: string) => { log.push(s); console.log(s); };
 const rows: { n: number; tokens: number; cost: number }[] = [];
 for (const n of [0, 1, 2, 4]) {
   const r = await withUsage({ job: "INT-measure", step: `measure-${n}`,
-    role: "managing-director" }, () => (claudeAsk as (o: unknown) =>
+    service: "website", role: "managing-director" },
+  () => (claudeAsk as (o: unknown) =>
     Promise<{ costUsd: number; units: { tokensIn: number } }>)({
     model: "claude-sonnet-5-5", system: "Answer with one word.",
     task: "Reply with the single word OK. Do not describe anything.",

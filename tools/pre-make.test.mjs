@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // LEDGER 4tp, 4tr: guidelines are checked before making; nothing is spent
 // on a plan that would be refused.
 import test from "node:test";

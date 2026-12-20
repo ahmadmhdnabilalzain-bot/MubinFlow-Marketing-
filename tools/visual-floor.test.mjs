@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The floor of the whole reference list (LEDGER 4nt, 4lc): the flow
 // tools hold the contract's rule, the owner sees nothing without a
 // passing verdict, and each rule fails when it is broken (a missing

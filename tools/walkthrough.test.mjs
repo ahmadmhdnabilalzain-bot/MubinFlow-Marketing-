@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';

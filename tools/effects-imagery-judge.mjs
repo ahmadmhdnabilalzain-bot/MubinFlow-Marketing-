@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Re-judges the effects that lost the beat check after their imagery
 // was lifted (LEDGER 4ns, 4nt): ours is shot from the demo page, the
 // rival's pictures are the held ones of the earlier round, and the

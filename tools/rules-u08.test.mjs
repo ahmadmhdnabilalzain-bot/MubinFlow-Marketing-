@@ -207,7 +207,8 @@ function countryCounts() {
   const names = execFileSync('git', ['ls-files', 'skills', 'agents', 'org'],
     { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n')
     .filter((f) => /\.(md|json|mjs)$/.test(f)
-      && !/sources\.md$|templates\/|ledger-|taste\/library\/logos/.test(f));
+      && !/sources\.md$|templates\/|ledger-|taste\/library\/logos/
+        .test(f) && !/knowledge-pool/.test(f));
   const out = {};
   for (const n of names) {
     const c = (read(n).match(OTHER) || []).length;

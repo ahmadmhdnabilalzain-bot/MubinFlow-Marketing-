@@ -44,7 +44,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 async function ask(deps, step, job, task, system) {
   const call = deps.ask ?? claudeAsk;
   return withUsage({ job, step, role: 'creative-director',
-    root: deps.jobsRoot }, () => call({ model: MODEL, system, task }));
+    service: 'website', root: deps.jobsRoot }, () => call({
+    model: MODEL, system, task }));
 }
 
 /** The blind bench of the five against the owner's five, filed; the
@@ -87,7 +88,7 @@ async function distinctJudge(job, order, body, deps, file) {
   const call = deps.ask ?? claudeAsk;
   const rec = await judgeSet(five, (q) => withUsage({ job,
     step: 'concept-distinct', role: 'marketing-strategist',
-    root: deps.jobsRoot }, () => call(q)));
+    service: 'website', root: deps.jobsRoot }, () => call(q)));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
 }

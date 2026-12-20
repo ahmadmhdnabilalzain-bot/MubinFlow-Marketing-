@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The blind bench (LEDGER 4lk): our five approved concepts and the owner's
 // five (docs/references/owner-concepts/gemini-five.md), shuffled with the
 // labels removed, scored by the creative director's seat (Claude Opus,

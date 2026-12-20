@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // The creative director's rubric on one piece (LEDGER 4oh): the hook,
 // the story, the brand, the copy, the proof and the restraint, scored by
 // the creative director's seat (Claude, org/runtime.json, metered

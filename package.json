@@ -8,6 +8,8 @@
   "scripts": {
     "lines": "node tools/check-lines.mjs",
     "names": "node tools/check-product-names.mjs",
+    "pool": "node tools/build-pool.mjs --if-missing && npm run pool:chk",
+    "pool:chk": "node tools/build-pool.mjs --check",
     "validate": "node tools/validate-pack.mjs --all --strict",
     "test:tools": "node --test tools/*.test.mjs",
     "test:packs": "node --test skills/*/scripts/*.test.mjs",
@@ -50,7 +52,7 @@
     "check:a": "npm run check:n && npm run org && npm run ext && npm run seo",
     "check:a2": "npm run check:a && npm run check:v",
     "check:v": "npm run visual && npm run gate && npm run gaps",
-    "check:b": "npm test && npm run validate",
+    "check:b": "npm run pool && npm test && npm run validate",
     "check:ts": "npm run gen:check && npm run typecheck && npm run test:ts",
     "assets": "node tools/ensure-assets.mjs",
     "skips": "node tools/skip-line.mjs",

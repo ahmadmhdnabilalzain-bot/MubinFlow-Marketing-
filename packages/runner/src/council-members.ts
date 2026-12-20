@@ -15,7 +15,9 @@ import { marketingCheckCouncilSeats } from "./council-seats";
 import { marketingClaudeCouncilMember } from "./council-member";
 import { marketingMeteredSeat } from "./floor-seats";
 
-export type MarketingCouncilSeatsConfig = { root: string; dir?: string };
+/** `service`: the council's service (LEDGER 4tz); the website's by default. */
+export type MarketingCouncilSeatsConfig = { root: string; dir?: string;
+  service?: string };
 
 /** The creative director's model, as org/runtime.json gives it. */
 function directorModel(root: string): string {
@@ -53,9 +55,10 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
 }
 
 /** The seat, every ask of it through the usage gateway. */
-function metered(job: string, agent: string, m: MarketingCouncilMember):
-  MarketingCouncilMember {
+function metered(job: string, agent: string, m: MarketingCouncilMember,
+  service: string): MarketingCouncilMember {
   return marketingMeteredSeat(m, { job, step: "council", role: agent,
+    service,
     estimateUsd: 0.35, estimateOf: (a) => m.worstAskUsd?.(a.phase as never, 0)
       ?? 0.35 });
 }
@@ -78,7 +81,8 @@ export function marketingCouncilMembers(job: string,
     ...(dir === undefined ? {} : { onEvent: (m, e) => fs.appendFileSync(
       path.join(dir, "agent-events", `${m}.jsonl`), `${JSON.stringify(
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
-          + "the agent file]" } : e)}\n`) }) }));
+          + "the agent file]" } : e)}\n`) }) }),
+    c.service ?? "website");
   const seats = [
     claude("claude-opus-creative-director", "creative-director",
       directorModel(c.root)),

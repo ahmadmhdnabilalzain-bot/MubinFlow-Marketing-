@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // 4me: no client-facing Arabic in code bypasses the gate. Every file
 // that holds Arabic letters must be a gated source, a matcher, a
 // sample, or on the queued list (docs/verification/arabic-gate-queue.md)

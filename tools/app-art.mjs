@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // Sample pictures for the client app's demo screens (LEDGER 4nt):
 // our own pictures from Nano Banana 3 through the metered gateway
 // (job INT-app-art, a runaway guard only). Files go to

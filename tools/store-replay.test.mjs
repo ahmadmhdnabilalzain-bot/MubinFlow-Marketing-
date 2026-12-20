@@ -1,3 +1,4 @@
+process.env.MF_USAGE_SERVICE ??= 'website';
 // A rule tightened today must never break a record signed earlier.
 // Every order store committed in this repository (jobs/*/order.json.store
 // and every fixture or lab store) is opened and replayed under the

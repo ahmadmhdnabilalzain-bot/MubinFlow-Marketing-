@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+// The knowledge pool for any seat (LEDGER 4tt-4tz). A map, not a pile:
+//   node tools/pool.mjs map                 the services
+//   node tools/pool.mjs map <service>       its six segments
+//   node tools/pool.mjs open <service>/<segment>   files, summaries
+//   node tools/pool.mjs read <file>         one file, whole
+//   node tools/pool.mjs search <words> [--service s] [--limit n]
+//   node tools/pool.mjs audit [--limit n]   candidates for the lead
+import { search, read, open, mapAt } from "./lib/knowledge-pool.mjs";
+
+const [cmd, ...rest] = process.argv.slice(2);
+const flag = (n) => {
+  const i = rest.indexOf(`--${n}`);
+  return i < 0 ? undefined : rest.splice(i, 2)[1];
+};
+const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
+
+function show(rows) {
+  for (const r of rows) {
+    if (r.segments !== undefined) {
+      console.log(`${r.id}${r.held ? " (held)" : ""}: ${r.holds}`);
+    } else if (r.holds) {
+      console.log(`${r.id} - ${r.files} files, ${kb(r.bytes)}`);
+      console.log(`  holds: ${r.holds}\n  open: ${r.when}`);
+    } else {
+      console.log(`${r.path} (${kb(r.size)})`);
+      console.log(`  ${r.title} - ${r.summary}`);
+    }
+  }
+}
+
+async function run() {
+  if (cmd === "map") show(mapAt(rest[0] ?? ""));
+  else if (cmd === "open" && rest[0]) {
+    const [s, g] = rest[0].includes("/") ? rest[0].split("/") : rest;
+    show(open(s, g).files);
+  } else if (cmd === "read" && rest[0]) {
+    process.stdout.write(read(rest[0]));
+  } else if (cmd === "search") {
+    const service = flag("service"), limit = Number(flag("limit") ?? 20);
+    for (const h of search(rest, { service, limit })) {
+      console.log(`${h.path}  [${h.services.join(",")}] ${h.segment}`);
+      console.log(`  ${h.title} - ${h.summary}`);
+    }
+  } else if (cmd === "audit") {
+    const { audit, format } = await import("./lib/pool-audit.mjs");
+    console.log(format(audit({ limit: Number(flag("limit") ?? 40) })));
+  } else {
+    console.error("usage: pool.mjs map [path] | open <service>/<segment>"
+      + " | read <file> | search <words> | audit");
+    process.exit(2);
+  }
+}
+run().catch((e) => { console.error(e.message); process.exit(1); });

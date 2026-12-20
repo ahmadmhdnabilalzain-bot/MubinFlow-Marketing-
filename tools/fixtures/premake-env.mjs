@@ -14,7 +14,8 @@ globalThis.fetch = async () => { network++; return new Response("{}"); };
 let outcome = "went ahead";
 try {
   await withUsage({ job: "INT-env", step: "s", role: "generation-"
-    + "specialist", root }, () => gatedFetch("https://queue.fal.run/google/"
+    + "specialist", service: "website",
+    root }, () => gatedFetch("https://queue.fal.run/google/"
     + "nano-banana-3", { method: "POST", body: JSON.stringify({ prompt:
       "a vase" }) }));
 } catch (e) { outcome = e.constructor.name; }

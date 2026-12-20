@@ -26,12 +26,15 @@ export type MarketingFloorSeatsConfig = { root: string;
  * usage.jsonl, so one cap covers the writer and the checker. */
 export function marketingMeteredSeat(inner: MarketingCouncilMember,
   c: { job: string; step: string; role: string; estimateUsd: number;
+    /** The service(s) of the job: the door (4tz) refuses a call with none. */
+    service?: string | readonly string[];
     /** What an ask may cost at most, when it is not one figure. */
     estimateOf?: (a: Parameters<MarketingCouncilMember["ask"]>[0]) =>
       number }):
   MarketingCouncilMember {
   return { ...inner, async ask(a) {
-    const r = await withUsage({ job: c.job, step: c.step, role: c.role },
+    const r = await withUsage({ job: c.job, step: c.step, role: c.role,
+      service: c.service },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
           ?? c.estimateUsd }, async (k) => {
@@ -62,9 +65,9 @@ export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
   const bad = marketingFloorSeatsRefusal(writer, checker);
   if (bad !== null) throw new Error(`floor seats: ${bad}`);
   return { writer: marketingMeteredSeat(writer, { job,
-    step: "floor-write", role: "creative-director",
+    step: "floor-write", role: "creative-director", service: "website",
     estimateUsd: c.writerCallUsd }),
   checker: marketingMeteredSeat(checker, { job,
-    step: "floor-check", role: "web-developer",
+    step: "floor-check", role: "web-developer", service: "website",
     estimateUsd: c.checkerCallUsd }) };
 }

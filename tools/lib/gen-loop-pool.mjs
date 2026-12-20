@@ -1,15 +1,15 @@
-// Step 1 of the loop: the job's service segments of the knowledge
-// pool. W-POOL owns the real opener (tools/lib/knowledge-pool.mjs,
-// and its door record, LEDGER 4tz). Until it lands this is a stub with
-// the same shape: a job names its segments, each a list of files that
-// exist in the repository; the stub hashes them. TODO: when
-// knowledge-pool.mjs exists, call its opener here and delete the stub
-// (tools/gen-loop.test.mjs turns red the day the module appears).
+// Step 1 of the loop: the job's service segments of the knowledge pool
+// (tools/lib/knowledge-pool.mjs, LEDGER 4tt-4tz). Without a stub the
+// job's services open their rules segments whole (every ban and must,
+// as the door carries them); the rest of the pool is one `pool.mjs
+// open` away. A job may still name `segments`, or a test `cfg.stubPool`,
+// each a list of files that exist in the repository.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LoopRefusal } from "./gen-loop-config.mjs";
+import { segmentsFor, sha16 } from "./knowledge-pool.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
@@ -23,6 +23,9 @@ export function openPool(job, root = ROOT, cfg = {}) {
   if (services.length === 0) throw new LoopRefusal(`job ${job.id} names `
     + "no service, so it opens no pool segment");
   const own = (v) => cfg.stubPool?.[v] ?? cfg.stubPool?.default ?? [];
+  if (job.segments === undefined && !services.some((v) => own(v).length)) {
+    return openReal(services, root);
+  }
   const segs = job.segments ?? services.flatMap((v) => own(v).map((x) =>
     ({ ...x, id: `${v}/${x.id}` })));
   if (segs.length === 0) throw new LoopRefusal(`job ${job.id} opened `
@@ -54,4 +57,14 @@ export function poolBlock(services, cfg = {}, root = ROOT) {
   return { segments: p.segments.map((s) => ({ id: s.id, sha: s.sha })),
     text: p.segments.map((s) => `## segment ${s.id}\n${s.text}`)
       .join("\n\n") };
+}
+
+/** The real pool: the rules segment of each named service, whole. */
+function openReal(services, root) {
+  const segments = services.flatMap((svc) => segmentsFor(svc, "all",
+    { root }).map((g) => ({ id: g.segment,
+    sha: sha16(g.files.map((f) => f.sha).join("")),
+    text: g.files.filter((f) => f.text !== undefined).map((f) =>
+      `\n[${f.path}]\n${f.text}`).join("") })));
+  return { services, segments };
 }

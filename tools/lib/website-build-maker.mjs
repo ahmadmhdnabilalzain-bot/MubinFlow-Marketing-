@@ -108,7 +108,8 @@ export function buildMaker(deps = {}) {
     // every call of the five-step loop (4ty) passes the gateway under
     // the job, the step named by the loop's step
     const asked = (c) => withUsage({ job: ctx.jobNumber,
-      step: `website-build-${c.step}`, role: ROLE, root: deps.jobsRoot,
+      step: `website-build-${c.step}`, role: ROLE, service: 'website',
+      root: deps.jobsRoot,
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
       system: `${SYSTEM}\n\n${c.system}` }));
     let n = 0;
