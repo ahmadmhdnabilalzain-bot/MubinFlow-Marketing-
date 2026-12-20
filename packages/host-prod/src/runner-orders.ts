@@ -131,8 +131,10 @@ Promise<string[]> {
       order: string; event: VerifiedEvent; at: string };
     const file = fileOfOrder(files(e.client), e.order);
     if (file) {
-      const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
-        orderId?: string; payments?: { event?: { id?: string } }[] };
+      let o: { orderId?: string; payments?: { event?: { id?: string } }[] };
+      // an unreadable file keeps its payment and holds back no other's
+      try { o = JSON.parse(fs.readFileSync(file, "utf8")); }
+      catch { continue; }
       const id = o.orderId ?? e.order;
       const list = o.payments ?? [];
       if (!list.some((p) => p.event?.id === e.event.id)) {
