@@ -7626,3 +7626,10 @@ The owner's words are in
   reminders. Money, public-brand and outreach terms the owner sets
   (prices, included rounds, deposits) are data the flow reads, not a
   person it waits for.
+- **4qq** (2026-12-20) Owner: "Yeah, the prices, I didn't set them up
+  because I didn't know the actual cost till now, so I couldn't set
+  the pricing. So don't worry about the pricing and anything related
+  to payment now." Rule: pricing and payment are parked: no work on
+  prices, payment, deposits, receipts, change-order pricing or
+  billing until the owner reopens them; the flow must not block on
+  them meanwhile.

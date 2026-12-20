@@ -1296,5 +1296,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no person from our side in any order step"
+ },
+ {
+  "id": "4qq",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner parked pricing and payment work; nothing to enforce"
  }
 ]
