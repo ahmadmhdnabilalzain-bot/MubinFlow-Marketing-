@@ -394,8 +394,8 @@
    "file": "agents/account-manager/agent.md",
    "line": 759,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -470,12 +470,12 @@
    ]
   },
   {
-   "id": "agents/account-manager/agent.md:781",
+   "id": "agents/account-manager/agent.md:772",
    "file": "agents/account-manager/agent.md",
-   "line": 781,
+   "line": 772,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -1346,8 +1346,8 @@
    "file": "agents/arabic-editor/agent.md",
    "line": 756,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -1422,12 +1422,12 @@
    ]
   },
   {
-   "id": "agents/arabic-editor/agent.md:778",
+   "id": "agents/arabic-editor/agent.md:769",
    "file": "agents/arabic-editor/agent.md",
-   "line": 778,
+   "line": 769,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -2173,8 +2173,8 @@
    "file": "agents/business-kit-designer/agent.md",
    "line": 762,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -2249,12 +2249,12 @@
    ]
   },
   {
-   "id": "agents/business-kit-designer/agent.md:784",
+   "id": "agents/business-kit-designer/agent.md:775",
    "file": "agents/business-kit-designer/agent.md",
-   "line": 784,
+   "line": 775,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -3018,8 +3018,8 @@
    "file": "agents/client-onboarding/agent.md",
    "line": 756,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -3094,12 +3094,12 @@
    ]
   },
   {
-   "id": "agents/client-onboarding/agent.md:778",
+   "id": "agents/client-onboarding/agent.md:769",
    "file": "agents/client-onboarding/agent.md",
-   "line": 778,
+   "line": 769,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -3924,8 +3924,8 @@
    "file": "agents/colourist/agent.md",
    "line": 764,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -4000,12 +4000,12 @@
    ]
   },
   {
-   "id": "agents/colourist/agent.md:786",
+   "id": "agents/colourist/agent.md:777",
    "file": "agents/colourist/agent.md",
-   "line": 786,
+   "line": 777,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -4767,8 +4767,8 @@
    "file": "agents/community-manager/agent.md",
    "line": 757,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "social-content social-campaigns",
    "check": "review",
@@ -4843,12 +4843,12 @@
    ]
   },
   {
-   "id": "agents/community-manager/agent.md:779",
+   "id": "agents/community-manager/agent.md:770",
    "file": "agents/community-manager/agent.md",
-   "line": 779,
+   "line": 770,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "social-content social-campaigns",
    "check": "review",
@@ -5643,8 +5643,8 @@
    "file": "agents/compositor/agent.md",
    "line": 773,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -5719,12 +5719,12 @@
    ]
   },
   {
-   "id": "agents/compositor/agent.md:795",
+   "id": "agents/compositor/agent.md:786",
    "file": "agents/compositor/agent.md",
-   "line": 795,
+   "line": 786,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -6470,8 +6470,8 @@
    "file": "agents/copywriter/agent.md",
    "line": 766,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "website social-content seo-geo",
    "check": "review",
@@ -6546,12 +6546,12 @@
    ]
   },
   {
-   "id": "agents/copywriter/agent.md:788",
+   "id": "agents/copywriter/agent.md:779",
    "file": "agents/copywriter/agent.md",
-   "line": 788,
+   "line": 779,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "website social-content seo-geo",
    "check": "review",
@@ -7392,8 +7392,8 @@
    "file": "agents/costing-analyst/agent.md",
    "line": 764,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -7468,12 +7468,12 @@
    ]
   },
   {
-   "id": "agents/costing-analyst/agent.md:786",
+   "id": "agents/costing-analyst/agent.md:777",
    "file": "agents/costing-analyst/agent.md",
-   "line": 786,
+   "line": 777,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -8235,8 +8235,8 @@
    "file": "agents/creative-director/agent.md",
    "line": 795,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -8311,12 +8311,12 @@
    ]
   },
   {
-   "id": "agents/creative-director/agent.md:817",
+   "id": "agents/creative-director/agent.md:808",
    "file": "agents/creative-director/agent.md",
-   "line": 817,
+   "line": 808,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -9156,8 +9156,8 @@
    "file": "agents/crm-email-specialist/agent.md",
    "line": 756,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -9232,12 +9232,12 @@
    ]
   },
   {
-   "id": "agents/crm-email-specialist/agent.md:778",
+   "id": "agents/crm-email-specialist/agent.md:769",
    "file": "agents/crm-email-specialist/agent.md",
-   "line": 778,
+   "line": 769,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -10078,8 +10078,8 @@
    "file": "agents/cro-specialist/agent.md",
    "line": 760,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "website",
    "check": "review",
@@ -10154,12 +10154,12 @@
    ]
   },
   {
-   "id": "agents/cro-specialist/agent.md:782",
+   "id": "agents/cro-specialist/agent.md:773",
    "file": "agents/cro-specialist/agent.md",
-   "line": 782,
+   "line": 773,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "website",
    "check": "review",
@@ -11015,8 +11015,8 @@
    "file": "agents/film-editor/agent.md",
    "line": 781,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -11091,12 +11091,12 @@
    ]
   },
   {
-   "id": "agents/film-editor/agent.md:803",
+   "id": "agents/film-editor/agent.md:794",
    "file": "agents/film-editor/agent.md",
-   "line": 803,
+   "line": 794,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -11842,8 +11842,8 @@
    "file": "agents/film-producer/agent.md",
    "line": 774,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -11918,12 +11918,12 @@
    ]
   },
   {
-   "id": "agents/film-producer/agent.md:796",
+   "id": "agents/film-producer/agent.md:787",
    "file": "agents/film-producer/agent.md",
-   "line": 796,
+   "line": 787,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -12669,8 +12669,8 @@
    "file": "agents/generation-specialist/agent.md",
    "line": 776,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "social-content ugc-photo-video",
    "check": "review",
@@ -12745,12 +12745,12 @@
    ]
   },
   {
-   "id": "agents/generation-specialist/agent.md:798",
+   "id": "agents/generation-specialist/agent.md:789",
    "file": "agents/generation-specialist/agent.md",
-   "line": 798,
+   "line": 789,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "social-content ugc-photo-video",
    "check": "review",
@@ -13541,8 +13541,8 @@
    "file": "agents/graphic-designer/agent.md",
    "line": 777,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -13617,12 +13617,12 @@
    ]
   },
   {
-   "id": "agents/graphic-designer/agent.md:799",
+   "id": "agents/graphic-designer/agent.md:790",
    "file": "agents/graphic-designer/agent.md",
-   "line": 799,
+   "line": 790,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -14432,8 +14432,8 @@
    "file": "agents/gulf-reader/agent.md",
    "line": 760,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -14508,12 +14508,12 @@
    ]
   },
   {
-   "id": "agents/gulf-reader/agent.md:782",
+   "id": "agents/gulf-reader/agent.md:773",
    "file": "agents/gulf-reader/agent.md",
-   "line": 782,
+   "line": 773,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -15260,8 +15260,8 @@
    "file": "agents/logo-designer/agent.md",
    "line": 761,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -15336,12 +15336,12 @@
    ]
   },
   {
-   "id": "agents/logo-designer/agent.md:783",
+   "id": "agents/logo-designer/agent.md:774",
    "file": "agents/logo-designer/agent.md",
-   "line": 783,
+   "line": 774,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -16088,8 +16088,8 @@
    "file": "agents/managing-director/agent.md",
    "line": 755,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -16164,12 +16164,12 @@
    ]
   },
   {
-   "id": "agents/managing-director/agent.md:777",
+   "id": "agents/managing-director/agent.md:768",
    "file": "agents/managing-director/agent.md",
-   "line": 777,
+   "line": 768,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -17053,8 +17053,8 @@
    "file": "agents/marketing-analyst/agent.md",
    "line": 762,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -17129,12 +17129,12 @@
    ]
   },
   {
-   "id": "agents/marketing-analyst/agent.md:784",
+   "id": "agents/marketing-analyst/agent.md:775",
    "file": "agents/marketing-analyst/agent.md",
-   "line": 784,
+   "line": 775,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -17988,8 +17988,8 @@
    "file": "agents/marketing-strategist/agent.md",
    "line": 764,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -18064,12 +18064,12 @@
    ]
   },
   {
-   "id": "agents/marketing-strategist/agent.md:786",
+   "id": "agents/marketing-strategist/agent.md:777",
    "file": "agents/marketing-strategist/agent.md",
-   "line": 786,
+   "line": 777,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -18970,8 +18970,8 @@
    "file": "agents/operations-manager/agent.md",
    "line": 759,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -19046,12 +19046,12 @@
    ]
   },
   {
-   "id": "agents/operations-manager/agent.md:781",
+   "id": "agents/operations-manager/agent.md:772",
    "file": "agents/operations-manager/agent.md",
-   "line": 781,
+   "line": 772,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -19966,8 +19966,8 @@
    "file": "agents/performance-lead/agent.md",
    "line": 760,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -20042,12 +20042,12 @@
    ]
   },
   {
-   "id": "agents/performance-lead/agent.md:782",
+   "id": "agents/performance-lead/agent.md:773",
    "file": "agents/performance-lead/agent.md",
-   "line": 782,
+   "line": 773,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -20857,8 +20857,8 @@
    "file": "agents/ppc-specialist/agent.md",
    "line": 758,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -20933,12 +20933,12 @@
    ]
   },
   {
-   "id": "agents/ppc-specialist/agent.md:780",
+   "id": "agents/ppc-specialist/agent.md:771",
    "file": "agents/ppc-specialist/agent.md",
-   "line": 780,
+   "line": 771,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -21764,8 +21764,8 @@
    "file": "agents/project-manager/agent.md",
    "line": 756,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -21840,12 +21840,12 @@
    ]
   },
   {
-   "id": "agents/project-manager/agent.md:778",
+   "id": "agents/project-manager/agent.md:769",
    "file": "agents/project-manager/agent.md",
-   "line": 778,
+   "line": 769,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -22698,8 +22698,8 @@
    "file": "agents/quality-reviewer/agent.md",
    "line": 787,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -22774,12 +22774,12 @@
    ]
   },
   {
-   "id": "agents/quality-reviewer/agent.md:809",
+   "id": "agents/quality-reviewer/agent.md:800",
    "file": "agents/quality-reviewer/agent.md",
-   "line": 809,
+   "line": 800,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -23573,8 +23573,8 @@
    "file": "agents/seo-specialist/agent.md",
    "line": 760,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "seo-geo",
    "check": "review",
@@ -23649,12 +23649,12 @@
    ]
   },
   {
-   "id": "agents/seo-specialist/agent.md:782",
+   "id": "agents/seo-specialist/agent.md:773",
    "file": "agents/seo-specialist/agent.md",
-   "line": 782,
+   "line": 773,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "seo-geo",
    "check": "review",
@@ -24477,8 +24477,8 @@
    "file": "agents/social-media-manager/agent.md",
    "line": 774,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "social-content",
    "check": "review",
@@ -24553,12 +24553,12 @@
    ]
   },
   {
-   "id": "agents/social-media-manager/agent.md:796",
+   "id": "agents/social-media-manager/agent.md:787",
    "file": "agents/social-media-manager/agent.md",
-   "line": 796,
+   "line": 787,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "social-content",
    "check": "review",
@@ -25381,8 +25381,8 @@
    "file": "agents/sound-designer/agent.md",
    "line": 765,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -25457,12 +25457,12 @@
    ]
   },
   {
-   "id": "agents/sound-designer/agent.md:787",
+   "id": "agents/sound-designer/agent.md:778",
    "file": "agents/sound-designer/agent.md",
-   "line": 787,
+   "line": 778,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -26208,8 +26208,8 @@
    "file": "agents/trend-analyst/agent.md",
    "line": 759,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "all",
    "check": "review",
@@ -26284,12 +26284,12 @@
    ]
   },
   {
-   "id": "agents/trend-analyst/agent.md:781",
+   "id": "agents/trend-analyst/agent.md:772",
    "file": "agents/trend-analyst/agent.md",
-   "line": 781,
+   "line": 772,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "all",
    "check": "review",
@@ -27051,8 +27051,8 @@
    "file": "agents/web-developer/agent.md",
    "line": 761,
    "words": [
-    "prices, hours) are fixed free, never a round or quote ",
-    "(4rl)."
+    "staff, prices, hours) are fixed free, never a round or ",
+    "quote (4rl)."
    ],
    "kinds": "website",
    "check": "review",
@@ -27127,12 +27127,12 @@
    ]
   },
   {
-   "id": "agents/web-developer/agent.md:783",
+   "id": "agents/web-developer/agent.md:774",
    "file": "agents/web-developer/agent.md",
-   "line": 783,
+   "line": 774,
    "words": [
-    "- The agency does not post: social is a content package, a ",
-    "zip; never offer to"
+    "- Comment and DM replies belong to the ads management ",
+    "service, never the content"
    ],
    "kinds": "website",
    "check": "review",

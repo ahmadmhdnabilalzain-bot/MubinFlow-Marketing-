@@ -56,9 +56,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"92687e5598",
+   "hash":"bd41474125",
    "tags":[
-   "round","terms","client","hours","never","owner","leave","payment"
+   "round","hours","terms","client","never","owner","leave","payment"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]

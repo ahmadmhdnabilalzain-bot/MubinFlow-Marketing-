@@ -8,7 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
-  ALLOWED, applyAllowed, labelFaults, scanText, scopeFiles, treeFaults,
+  ALLOWED, applyAllowed, labelFaults, SCOPE, scanText, scopeFiles,
+  treeFaults,
 } from './lib/socpack-4un.mjs';
 
 const rules = (text) => scanText('x.md', text).map((f) => f.rule);
@@ -71,6 +72,15 @@ test('planted: the ads service is priced or makes organic posts', () => {
     .includes('old-name'));
 });
 
+test('planted: the old revision and price terms', () => {
+  assert.ok(rules('Content gets one free change per piece (4ry).')
+    .includes('old-term'));
+  assert.ok(rules('Scheduling is the fixed AED 800 a period.')
+    .includes('old-term'));
+  assert.ok(rules('Paid ads management is one service at AED 3,000.')
+    .includes('ads-price'));
+});
+
 test('planted: community material without the ads label', () => {
   const bare = '# Playbook: answer questions\n\n## Trigger\n\nA comment.\n';
   const f = 'skills/community-manager/playbooks/answer-questions.md';
@@ -105,6 +115,11 @@ test('exceptions are listed by file and reason, and stay needed', () => {
     file: 'a.md', rule: 'billing', contains: 'zz', reason: 'r',
   }];
   assert.equal(applyAllowed([], stale).unused.length, 1);
+});
+
+test('the skipped files are the W-BRIEFING ones, with a reason', () => {
+  assert.equal(SCOPE.skip.length, 2);
+  assert.match(SCOPE.skipReason, /W-BRIEFING/);
 });
 
 test('the scan reads a tree and leaves the W-BRIEFING files alone', () => {

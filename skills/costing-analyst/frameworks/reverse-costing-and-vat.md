@@ -14,7 +14,7 @@ most the agency price may be.
    read as in [the Arabic line](arabic-client-line.md).
 2. Pick the items of the owner's table whose prices add to no more
    than the figure (social package 1 AED 5,000, package 2 AED 8,000,
-   SEO 1,500, scheduling 800, paid ads 3,000, logo 1,500, website
+   SEO 1,500, logo 1,500, website
    2,000). Nothing outside the table is priced: no price, the owner
    sets it.
 3. For each item show the margin and the half-price flag: our cost
@@ -25,7 +25,7 @@ most the agency price may be.
 
 Worked: AED 4,800 (VAT included or not). Nothing in the table sells
 at or under 4,800 except the services: website 2,000 and logo 1,500
-(3,500), or scheduling 800 and SEO 1,500. Social package 1 (5,000)
+(3,500), or SEO 1,500 and logo 1,500. Social package 1 (5,000)
 does not fit. State which items fit and their margins.
 
 Worked: AED 5,500. Social package 1 at AED 5,000 fits; the cost

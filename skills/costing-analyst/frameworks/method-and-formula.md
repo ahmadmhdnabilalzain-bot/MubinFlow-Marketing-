@@ -107,8 +107,8 @@ Guidance for the agency's pricing, not legal or tax advice.
 ## Choosing
 - Fits: a package of the agency's own API work. Does not fit: a
   shoot or a licence (the apart lines); a campaign (paid ads
-  management, AED 3,000, its own sheet); a bundle (one sheet per service, summed
-  prices).
+  management, price quoted, its own sheet); a bundle (one sheet per
+  service, summed prices).
 - Round once per sheet and sum sheets for months. Near alternative, a
   blended per-post price: quick; wrong for a mixed plan.
 - A line with no rate: price empty, tagged, the sheet incomplete. An

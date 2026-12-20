@@ -65,6 +65,9 @@ const MAKES = rx('\\b(makes?|schedules?|publishes?|posts?|creates?)\\b'
   + '[^.]{0,30}\\b(organic|posts?|reels?|stories)\\b');
 const adsOrganic = (s) => ADS.test(s) && MAKES.test(s) && !NEG.test(s);
 
+const freeChange = (s) => /\bone free (change|revision)\b/i.test(s)
+  || /\bscheduling\b[^.]{0,40}\bAED\s?800\b/i.test(s);
+
 const oldName = (s) => /\bcampaigns? package\b/i.test(s);
 
 export const RULES = [
@@ -75,6 +78,7 @@ export const RULES = [
   { id: 'ads-price', where: 'sentence', test: adsPrice },
   { id: 'ads-organic', where: 'sentence', test: adsOrganic },
   { id: 'old-name', where: 'sentence', test: oldName },
+  { id: 'old-term', where: 'sentence', test: freeChange },
 ];
 
 /** Exceptions: {file, rule, contains, reason}. */

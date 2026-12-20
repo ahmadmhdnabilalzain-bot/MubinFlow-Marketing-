@@ -364,14 +364,14 @@ test('4gm: packs pin the one-click Connect route', () => {
 
 // 4gl, replaced by 4ul and 4un in the packs: the content service posts
 // through the client's connected accounts; the zip is the fallback for an
-// item that cannot be connected. The agent text still follows 4gl.
+// item that cannot be connected. The agent text follows 4un.
 test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
   const play = rd('skills/social-media-manager/playbooks/'
     + 'content-package-handoff.md').replace(/\s+/g, ' ');
   assert.match(play, /connected accounts/);
   assert.match(play, /Zip it as one file and attach it to the client's/);
   assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
-    ' '), /The agency does not post: social is a content package, a zip/);
+    ' '), /Social is two services: content creation and scheduling/);
   const route = json('org/services.json').routes.find(
     (r) => r.id === 'content');
   assert.ok(route && !route.services.includes('paid'));
@@ -451,7 +451,7 @@ test('4je: a role pack names only tools its agent may call', () => {
 // for UGC and one for SEO alone cannot be added in owned files
 // (ROUTE_IDS and SERVICE_IDS are in tools/lib).
 const OWNER_LINES = [/Intake is a conversation/,
-  /\[4gi, 4qp, 4qz\]/, /\(4gh\)/, /\[4gk, 4hb\]/, /\[4gl, 4gm, 4gq\]/,
+  /\[4gi, 4qp, 4qz\]/, /\(4gh\)/, /\[4gk, 4hb\]/, /\[4uk, 4ul, 4un,\s4uo\]/,
   /Clinics, finance, food and education give one sector document/];
 export function ownerLineProblems(text) {
   const flat = text.replace(/\s+/g, ' ');

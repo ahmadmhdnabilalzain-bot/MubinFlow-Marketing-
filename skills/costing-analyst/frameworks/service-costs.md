@@ -237,8 +237,8 @@ when cost passes half the price, as 4hj does for the packages.
 | Service | Price | Cost, Fable | Margin, % | Cost, mix | Margin, % | Flag |
 |---|---|---|---|---|---|---|
 | SEO and GEO, a month | 1,500 | 554 | 946, 63.1 | 241 | 1,259, 83.9 | no |
-| Scheduling, a month | 800 | 183 | 617, 77.1 | 128 | 672, 84.0 | no |
-| Ads and replies, month | 3,000 | 892 | 2,108, 70.3 | 325 | 2,675, 89.2 | no |
+| Scheduling, inside the content package | none | 183 | n/a | 128 | n/a | no |
+| Ads and replies, month | quoted | 892 | n/a | 325 | n/a | no |
 | Logo package, once | 1,500 | 580 | 920, 61.3 | 325 | 1,175, 78.3 | no |
 | Website, once | 2,000 | 518 | 1,482, 74.1 | 136 | 1,864, 93.2 | no |
 | Hosting, a year (lean) | 500 | 220 | 280, 56.0 | 220 | 280, 56.0 | no |

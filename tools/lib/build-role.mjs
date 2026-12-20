@@ -250,7 +250,7 @@ const OWNER_RULES = [
     + ' [4gr, 4hn].',
   'Websites and logos: two rounds, counted, a route swap is one; no third set:'
     + ' ask what is wrong, adjust one concept (4qr, 4rq). Content, social too:'
-    + ' one free change per piece (4ry). The client\'s own facts (phone,'
+    + ' two revision rounds per piece (4qr). The client\'s own facts (phone,'
     + ' address, staff, prices, hours) are fixed free, never a round or quote'
     + ' (4rl).',
   'Websites: silence never approves; seven days after the last round with no'
@@ -267,9 +267,9 @@ const OWNER_RULES = [
   'The trade licence is for the invoice only, never a reason to decline (4gh);'
     + ' the company stamp needs it (4hw). Intake is a conversation: the agent'
     + ' decides what to ask, in set stages, no scripted list (4lq, 4rq, 4pj).',
-  'Automation answers comments and DMs only for clients with paid ads and'
-    + ' replies; complaints, refunds, health, legal, unconfirmed offers and'
-    + ' anger go to the client and account manager. [4hq, 4hr]',
+  'Comment and DM replies belong to the ads management service, never the'
+    + ' content service; complaints, refunds, health, legal, unconfirmed'
+    + ' offers and anger go to the client and account manager. [4uo, 4hq]',
   'Decide copy and design by best practice and log why; ask no owner. [4hw,'
     + ' 4ik]',
   'Property adverts are held until their permit number is on them. Clinics,'
@@ -279,9 +279,9 @@ const OWNER_RULES = [
     + ' (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly'
     + ' plans (4nr). A website concept pick locks after a 5-minute change'
     + ' window (4rn).',
-  'The agency does not post: social is a content package, a zip; never offer'
-    + ' to post. Scheduling and campaigns are the other packages; all in one is'
-    + ' the sum of its services. [4gl, 4gm, 4gq]',
+  'Social is two services: content creation and scheduling (4 or 7 pieces a'
+    + ' week, each also a story, published through connected accounts) and ads'
+    + ' management (no organic posts, price quoted). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'
     + ' competitor research uses public pages only (4ic). Name products'
@@ -314,7 +314,9 @@ const OWNER_TERMS = [
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
      + ' another logo route counts as one. Content pieces, social included,'
-     + ' get one free change per piece (4ry). Feedback must be specific and'
+     + ' get two revision rounds per piece (4qr); only the 48 hours of'
+     + ' silence stays from 4ry, with its regulated-client carve-out.'
+     + ' Feedback must be specific and'
      + ' workable, inside the signed brief; a vague point goes back for'
      + ' clarification before a round starts.'],
   ['No further round',

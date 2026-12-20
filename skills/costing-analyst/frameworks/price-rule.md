@@ -19,12 +19,15 @@ sets it", and nothing is guessed. There is no minimum package price
 (4cl). The costing analyst sets no margin of its own and adds no floor to
 a sheet. A small package prices small.
 
+Ads management has no fixed price: it is quoted, with the daily comment and
+DM replies included (ad spend apart, 4hn); scheduling is inside the content
+packages (4ul).
+
 The fixed table (owner, LEDGER 4hj, 4ho, 4hq, 4hs, 4hz), plain AED with
 no VAT: social package 1 AED 5,000 for the period and package 2 AED 8,000 a
 period (4hj); SEO (search engine optimisation) and GEO (generative engine
 optimisation, being named and cited in AI answers) 1,500 a period;
-scheduling 800 a period; paid ads management 3,000 a period with the
-daily comment and DM replies included (ad spend apart, 4hn); logo
+logo
 package (logo, three card drafts, company stamp) 1,500 once; website
 2,000 once; an extra business-card name AED 10 (4hz). There is no
 hosting line: we never host a client's site (4qt), so 4hs is
@@ -78,6 +81,6 @@ Guidance for the agency's pricing, not legal or tax advice.
 - Margin after the fact: read it at the monthly check on actual cost.
   Near alternative, a margin floor on the sheet: refused (4cl); a small
   package prices small.
-- Campaigns are paid ads management at AED 3,000 (4hq), costed on their
+- Campaigns are ads management, price quoted (4un), costed on their
   own sheet to show the margin, never as a discount or a premium on the
   others.

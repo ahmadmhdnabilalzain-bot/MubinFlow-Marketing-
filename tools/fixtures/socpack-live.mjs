@@ -9,10 +9,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "../lib/claude-ask.mjs";
 import { readUsageRaw, withUsage, writeCap } from "../lib/usage.mjs";
-import { CHECKS, QUESTIONS } from "./socpack-live-checks.mjs";
+import { CHECKS, CHECKS_2, QUESTIONS, QUESTIONS_2 } from
+  "./socpack-live-checks.mjs";
+
+// `--round2` asks the second set (revision rounds, the ads price).
+const ROUND2 = process.argv.includes("--round2");
+const ASKS = ROUND2 ? QUESTIONS_2 : QUESTIONS;
+const RULES = ROUND2 ? CHECKS_2 : CHECKS;
 
 const root = process.env.MF_JOBS_ROOT;
-const JOB = "INT-w-socpack-live";
+const JOB = ROUND2 ? "INT-w-socpack-live-2" : "INT-w-socpack-live";
 const dir = path.join(root, "internal", JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 1000);
@@ -29,12 +35,12 @@ const rows = [];
 let n = 0;
 for (const service of SERVICES) {
   for (const role of ROLES) {
-    for (const [i, q] of QUESTIONS.entries()) {
+    for (const [i, q] of ASKS.entries()) {
       n += 1;
       const r = await withUsage({ job: JOB, step: `ask-${n}`, role,
         service }, () => claudeAsk({ model: "claude-sonnet-5-5",
         system: system(role), task: q }));
-      const verdict = CHECKS[service][i](r.text);
+      const verdict = RULES[service][i](r.text);
       rows.push({ n, service, role, q, text: r.text, verdict });
     }
   }

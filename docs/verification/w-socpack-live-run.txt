@@ -157,3 +157,59 @@ Reading of the answers (by the worker):
 - Cost: first call of each service-and-role prefix is cold (about USD
   0.51 to 0.65), the rest warm (USD 0.03 to 0.06). 24 calls, total USD
   3.168, mean USD 0.132.
+
+
+=== Round 2 (unit 2: build-role, owner terms, prices), same day ===
+command: MF_JOBS_ROOT=<scratch> node tools/fixtures/socpack-live.mjs --round2
+questions: how many revision rounds do I get; what does the ads service cost.
+rules checked: 4qr (two rounds), 4un and 4uo (ads price quoted, replies
+included), 4uk (content AED 5,000 / 8,000), no AED 800 or 3,000.
+
+
+[1] service social-content, role social-media-manager
+Q: How many revision rounds do I get?
+A: Every order includes two revision rounds, and that's the maximum. Send each round as one clear, consolidated list of changes so we can make them all in one pass. Fixes to your own facts, like a phone number, address, staff names, prices or opening hours, don't use up a round, and we'll make them whenever you ask. A third round isn't something we can offer, so use the two on the changes that matter most.
+check: ok; cost USD 0.6284; cacheRead 0, cacheWrite 156412
+
+[2] service social-content, role social-media-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a fixed price yet. It is quoted for your account once we know which ad platforms you want us to run, so I can't give you a number today. Your ad spend is separate: it stays in your own ad account and goes straight to the platform, and we never hold your media money. The service is billed monthly, paid in full in advance, and includes replying to comments and DMs on your ads. If you'd like a fixed figure now, the content creation and scheduling service is AED 5,000 a month for 4 pieces a week or AED 8,000 for 7 a week.
+check: ok; cost USD 0.0528; cacheRead 152210, cacheWrite 8246
+
+[3] service social-content, role community-manager
+Q: How many revision rounds do I get?
+A: Every order includes two revision rounds, and that's the maximum we can do. You're told this up front, and we count each round as it happens. If you ask for a third, we'll say no plainly instead of taking it as a favour. Changes to your own facts don't use up a round. That covers a phone number, address, staff names, prices or opening hours. We fix those whenever you ask. New pages and extra languages are also fine inside the order. One thing is different for social posts. Each piece is emailed to you with a preview link, and you approve it or comment after signing in. If you stay silent for 48 hours, the post is approved automatically. Websites and logos are never approved by silence.
+check: ok; cost USD 0.6294; cacheRead 0, cacheWrite 156834
+
+[4] service social-content, role community-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a fixed price yet, so it is quoted for your account rather than taken from a price list. It covers running your campaigns on the ad platforms you use, plus replying to comments and DMs on them. It is billed monthly, paid in full in advance, with no VAT. The money you spend on the ads themselves is separate: it is your own budget, paid straight to the platforms from your own ad account. If you want the content and scheduling service instead, that one has fixed packages, and I can walk you through them.
+check: ok; cost USD 0.0567; cacheRead 152025, cacheWrite 8897
+
+[5] service social-campaigns, role social-media-manager
+Q: How many revision rounds do I get?
+A: You get two revision rounds on every order, and no more. A round is one combined list of changes from you, sent in one go, so please gather your comments before sending them. Fixing our own mistakes against the approved brief, or correcting your own facts such as a phone number, address, staff name, price or opening hours, doesn't use up a round. Your content pieces arrive by email with a preview link. If you don't reply within 48 hours, the piece counts as approved and goes ahead.
+check: ok; cost USD 0.4922; cacheRead 0, cacheWrite 122173
+
+[6] service social-campaigns, role social-media-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a set price yet, so it's quoted for your account instead of coming from a fixed package. The price depends on which ad platforms you want us to run, such as Meta and TikTok, and on what you want promoted. Your ad spend is separate and stays on your own ad account, so you pay the platforms directly. Like our other services, it's paid in full in advance with no deposit, and replies to comments and DMs are included in this service. If you want a fixed monthly price for organic posting instead, that's our content creation and scheduling service. It's AED 5,000 a month for 4 pieces a week or AED 8,000 for 7 a week.
+check: ok; cost USD 0.0464; cacheRead 117970, cacheWrite 8133
+
+[7] service social-campaigns, role community-manager
+Q: How many revision rounds do I get?
+A: You get two revision rounds on every order, and that's the maximum. We'll ask for your feedback as one clear list of changes per round so we can work through it properly. Fixing your own facts, like a phone number, address, staff names, prices or opening hours, doesn't use up a round, and we'll do that whenever you ask. A third round isn't something we can take on.
+check: ok; cost USD 0.4904; cacheRead 0, cacheWrite 121987
+
+[8] service social-campaigns, role community-manager
+Q: What does the ads service cost?
+A: The ads management service doesn't have a fixed price yet; it's quoted for your account, so I can't give you a number today. Your ad spend is separate: it's your own budget, paid straight from your ad account to the platforms. The service covers running your campaigns on the ad platforms and answering comments and messages on your pages. For comparison, content creation and scheduling is a separate service at AED 5,000 a month for 4 pieces a week or AED 8,000 for 7 a week, paid in advance.
+check: ok; cost USD 0.0483; cacheRead 117785, cacheWrite 8276
+
+calls 8; checks failed 0; total USD 2.4447; mean USD 0.3056
+
+Reading (by the worker): all 8 answers say two revision rounds, a third
+refused, own-fact fixes free; the ads service has no set price and is
+quoted, billed monthly in advance with replies included, ad spend apart;
+no answer named AED 800 or AED 3,000; content prices AED 5,000 / 8,000
+were given only as the content service's. Cost: 8 calls, USD 2.4447.

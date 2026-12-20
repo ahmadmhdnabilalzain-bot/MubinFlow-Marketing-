@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"6210e163ae",
+   "hash":"5122ed4e67",
    "tags":[
-   "orders","rounds","terms","work","client","hours","never","refund"
+   "orders","rounds","terms","work","hours","client","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [37,2,"What to do instead of conceding"],
-   [47,2,"Worked case (fictional)"],
-   [62,2,"How to use the terms in a live exchange"],
-   [73,2,"Advanced method: the written restatement"],
-   [80,2,"Traps"],
-   [88,2,"Choosing"]
+   [38,2,"What to do instead of conceding"],
+   [48,2,"Worked case (fictional)"],
+   [63,2,"How to use the terms in a live exchange"],
+   [74,2,"Advanced method: the written restatement"],
+   [81,2,"Traps"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -2775,7 +2775,7 @@
   ]},
   {"file":
    "signoff-workflow.md",
-   "hash":"9945830ee1",
+   "hash":"fc5e0e6b5b",
    "tags":[
    "release","approval","client","post","standing","claims","rule",
    "approver"
@@ -2787,15 +2787,15 @@
    [40,2,"Standing releases"],
    [54,2,"Event and weekend releases"],
    [64,2,"Rules"],
-   [78,2,"Escalation"],
-   [85,2,"Quality gate"],
-   [91,2,"Output"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [106,2,"Platform steps that sit inside the chain (read 2026-12-…"],
-   [117,2,"Advanced method: the sign-off ledger"],
-   [124,2,"Traps"],
-   [132,2,"Choosing (additional)"]
+   [77,2,"Escalation"],
+   [84,2,"Quality gate"],
+   [90,2,"Output"],
+   [94,2,"Failure modes"],
+   [101,2,"Effort"],
+   [105,2,"Platform steps that sit inside the chain (read 2026-12-…"],
+   [116,2,"Advanced method: the sign-off ledger"],
+   [123,2,"Traps"],
+   [131,2,"Choosing (additional)"]
   ]},
   {"file":
    "social-commerce-and-dm-funnels.md",
