@@ -99,7 +99,7 @@ export function visibilityMarkdown(files: readonly SiteFile[],
     html: text(f.bytes) }));
   const found = readiness({ robots, pages: ps });
   const s = marketingReadinessScore(found);
-  const lines = ["## AI visibility", "",
+  const lines = ["## Smart-answer visibility", "",
     `Readiness score: ${s.score} of 100 · ${s.fixes} to fix, `
     + `${s.checks} to check, ${s.notes} notes. ${READINESS_SCORE_NOTE}`, "",
     ...(found.length ? found.map((f) => `- [${f.level}] ${f.id}`
@@ -125,7 +125,7 @@ export function visibilityMarkdown(files: readonly SiteFile[],
 /** The audit report: site-audit, AI visibility and schema in one. */
 export function auditMarkdownFull(name: string, siteAudit: string,
   visibility: string): string {
-  return [`# Audit, AI-visibility and schema report: ${name}`, "",
+  return [`# Audit, smart-answer visibility and schema report: ${name}`, "",
     siteAudit, "", visibility].join("\n");
 }
 

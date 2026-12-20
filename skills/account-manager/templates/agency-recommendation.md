@@ -82,7 +82,7 @@ by the client: plain words. No result is guaranteed.
     and its own period price in AED, never inside the content sum.
     Fixed prices (LEDGER 4ho to 4hv), plain AED, no VAT: SEO (search
     engine optimisation) and GEO (generative engine optimisation,
-    being named and cited in AI answers) 1,500 a period; scheduling
+    being named and cited in smart answers) 1,500 a period; scheduling
     800; paid ads management 3,000 a period with daily replies to
     comments and direct messages on the client's yes (4hr), ad spend
     apart; logo package 1,500 once: the logo, three

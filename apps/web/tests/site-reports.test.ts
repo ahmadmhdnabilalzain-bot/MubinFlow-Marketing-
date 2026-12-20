@@ -43,9 +43,9 @@ describe("WU-6: the site reports", () => {
       expect(r.scan).toContain("# Scan report: Rimal Cafe");
       expect(r.scan).toContain("| voids | PASS |");
       expect(r.scan).toContain("fail 1");
-      expect(r.audit).toContain("# Audit, AI-visibility and schema "
+      expect(r.audit).toContain("# Audit, smart-answer visibility and schema "
         + "report: Rimal Cafe");
-      expect(r.audit).toContain("## AI visibility");
+      expect(r.audit).toContain("## Smart-answer visibility");
       expect(r.audit).toContain("Readiness score:");
       expect(r.audit).toContain("## Schema (JSON-LD)");
       expect(r.audit).toContain("block 1: ");

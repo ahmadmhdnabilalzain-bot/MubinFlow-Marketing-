@@ -112,7 +112,7 @@ Not applicable: one concept across sizes; no test in this set.
   supplied by the client.
 - Music and footage: Not applicable: no sound, GIF only.
 - Templates: Not applicable: no template used.
-- AI output: Not applicable: no AI imagery is used.
+- Smart-tool output: Not applicable: no AI imagery is used.
 
 ## Checks
 
