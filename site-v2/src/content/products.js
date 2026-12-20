@@ -5,9 +5,10 @@
 
 export const PRODUCTS = [
   { id: "marketing", live: true, kind: "site",
-    screen: "/products/marketing-work.webp", size: [780, 520] },
+    screen: "/products/mubinflow-marketing-work-page.webp", size: [780, 520] },
   { id: "insurance", live: true, kind: "contact",
-    screen: "/products/insurance-renewals.webp", size: [1440, 500] },
+    screen: "/products/mubinflow-insurance-brokers-renewals-desk.webp",
+    size: [1440, 500] },
   { id: "projects", live: false, kind: "contact" },
   { id: "legal", live: false, kind: "contact" },
   { id: "fnb", live: false, kind: "contact" },

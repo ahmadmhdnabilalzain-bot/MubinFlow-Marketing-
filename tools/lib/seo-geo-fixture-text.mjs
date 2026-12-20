@@ -40,7 +40,9 @@ export const PAGES = [
   { key: 'guide', slug: 'guides/uae-seo-guide/', article: true,
     en: ['A guide to SEO in the UAE', 'A guide to SEO in the UAE'],
     ar: ['دليل تحسين البحث في الإمارات', 'دليل تحسين البحث في الإمارات'],
-    h2: [['What should a UAE site do first?',
+    h2: [['Key takeaways', 'أبرز النقاط', 'The key points',
+      'النقاط المهمة'],
+      ['What should a UAE site do first?',
       'ماذا يفعل موقع إماراتي أولاً؟', 'The first step',
       'الخطوة الأولى']] },
 ];

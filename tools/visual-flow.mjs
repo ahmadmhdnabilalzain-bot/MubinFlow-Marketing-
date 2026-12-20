@@ -126,6 +126,7 @@ import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { seoGeoRefusals } from './lib/build-seo-gate.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems, nextStep,
   sourceShapeProblems,
@@ -248,7 +249,7 @@ function build(file, recFile) {
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
   const bad = [...startProblems('website-build', order.signed, needs),
-    ...payProblems(row, order)];
+    ...payProblems(row, order), ...seoGeoRefusals(rec, file)];
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;

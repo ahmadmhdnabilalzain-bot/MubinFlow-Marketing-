@@ -1,10 +1,29 @@
 // Planted faults, part 2 (LEDGER 4tc): structured data, bilingual,
 // media, links. See seo-geo-faults.mjs.
-import { A, AAR, GUIDE, SEO, clone, edit, every }
+import { A, AAR, GUIDE, HOME, SEO, clone, edit, every }
   from './seo-geo-faults.mjs';
 
 const inMain = (f, p, html) => edit(f, p, '</main>', `${html}</main>`);
 const ar = (f, from, to) => edit(f, AAR, from, to);
+
+const flag = (f, text) => inMain(f, A, `<p>${text}</p>`);
+
+export const FAULTS_C = {
+  'snippets-open': (f) => edit(f, A, '<meta charset="utf-8">',
+    '<meta charset="utf-8"><meta name="robots" content="nosnippet">'),
+  'stale-stats': (f) => flag(f, 'In 2022 a survey found 40% of firms '
+    + 'lost leads.'),
+  'footprint': (f) => { f[HOME] = f[HOME].replace(/UAE/g, 'region'); },
+  'no-claims': (f) => flag(f, 'We are ISO 27001 certified.'),
+  'uae-currency': (f) => flag(f, 'Plans start at USD 500 a month.'),
+  'redirects-301': (f) => { f._redirects = '/old /en/ 302\n'; },
+  'pdf-summary': (f) => { f['en/brief/index.html'] = '<!doctype html>'
+    + '<html lang="en"><head><title>Brief</title></head><body><main><h1>'
+    + 'Brief</h1><p><a href="/files/brief.pdf">Whitepaper</a></p></main>'
+    + '</body></html>'; },
+  'key-takeaways': (f) => edit(f, GUIDE, '<h2>Key takeaways</h2>',
+    '<h2>Background</h2>'),
+};
 
 export const FAULTS_B = {
   'jsonld-valid': (f) => edit(f, A, '{"@context"', '{"@context":,"x"'),

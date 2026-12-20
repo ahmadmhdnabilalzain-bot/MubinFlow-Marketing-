@@ -10,6 +10,7 @@ import * as schema from './seo-geo-g-schema.mjs';
 import * as schema2 from './seo-geo-g-schema2.mjs';
 import * as intl from './seo-geo-g-intl.mjs';
 import * as links from './seo-geo-g-links.mjs';
+import * as extra from './seo-geo-g-extra.mjs';
 import { loadDir } from './seo-geo-site.mjs';
 import { loadUrl } from './seo-geo-url.mjs';
 
@@ -88,6 +89,20 @@ export const GATES = [
   g('meta-lengths', [87], 'titles to 60, descriptions to 155',
     links.metaLengths),
   g('broken-links', [98], 'no broken links', links.brokenLinks),
+  g('snippets-open', [15], 'no opt-out of snippets or AI features',
+    extra.snippetsOpen),
+  g('stale-stats', [40], 'no 2022 or 2023 statistics left standing',
+    extra.staleStats),
+  g('footprint', [42], 'the UAE footprint is stated', extra.footprint),
+  g('no-claims', [45], 'no compliance or certification claims',
+    extra.noClaims),
+  g('uae-currency', [70], 'AED only, no other currency',
+    extra.uaeCurrency),
+  g('redirects-301', [88], 'moved addresses use 301', extra.redirects301),
+  g('pdf-summary', [89], 'a PDF comes with an HTML page',
+    extra.pdfSummary),
+  g('key-takeaways', [90], 'Key Takeaways open each article',
+    extra.keyTakeaways),
   g('public-content', [99], 'more than a thin landing page',
     reach.publicContent),
 ];
@@ -96,17 +111,36 @@ export const GATES = [
 export const COVERED = [...new Set(GATES.flatMap((x) => x.items)
   .concat([9]))].sort((a, b) => a - b);
 
+const NO_ORIGIN = (where) => ({ ok: false, gates: 0, gaps: [],
+  problems: [{ gate: 'load', items: [], where, message: 'no origin: pass '
+    + '--origin or give the pages a canonical link' }] });
+
+/** Runs every gate over a built folder, without any waiting. */
+export function checkSeoGeoDir(dir, opts = {}) {
+  const config = { ...(opts.config ?? {}) };
+  const site = loadDir(dir, { ...opts, config });
+  if (!site.origin) return NO_ORIGIN(dir);
+  return runGates(site, opts.lighthouse ?? config.lighthouse);
+}
+
 /** Runs every gate. `source`: a folder path or an http(s) address.
  * `opts`: { origin, config, lighthouse, fetchFn, limit }. */
 export async function checkSeoGeo(source, opts = {}) {
+  if (!/^https?:\/\//.test(source)) return checkSeoGeoDir(source, opts);
   const config = { ...(opts.config ?? {}) };
-  const site = /^https?:\/\//.test(source)
-    ? await loadUrl(source, { ...opts, config })
-    : loadDir(source, { ...opts, config });
-  if (!site.origin) return { ok: false, gates: 0, gaps: [], problems: [{
-    gate: 'load', items: [], where: source,
-    message: 'no origin: pass --origin or add a canonical link' }] };
+  const site = await loadUrl(source, { ...opts, config });
   return runGates(site, opts.lighthouse ?? config.lighthouse);
+}
+
+/** The deploy step's pre-launch check (item "seo-geo"): pass only when
+ * no gate fails; the evidence names the count and the first faults. */
+export function seoGeoPreLaunch(dir, opts = {}) {
+  const r = checkSeoGeoDir(dir, opts);
+  const first = r.problems.slice(0, 3).map((p) => `${p.gate}: ${p.message}`);
+  return { pass: r.ok, evidence: r.ok
+    ? `${r.gates} SEO and GEO gates passed, ${r.gaps.length} named gaps`
+    : `${r.problems.length} SEO and GEO problems; ${first.join('; ')}`,
+  report: r };
 }
 
 export function runGates(site, lighthouse) {

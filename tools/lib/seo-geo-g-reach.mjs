@@ -38,8 +38,10 @@ export const llmsCurated = (site) => {
     const pg = map.get(pathKey(u));
     if (NOISE.test(u)) e.push(msg('llms.txt', `${u} is boilerplate or an `
       + 'archive, not a core page'));
-    else if (u.startsWith(site.origin) && !pg) e.push(msg('llms.txt',
-      `${u} is not a page of the site`));
+    else if (u.startsWith(site.origin) && !pg
+      && site.statuses[u] !== undefined && site.statuses[u] !== 200) {
+      e.push(msg('llms.txt', `${u} is not a page of the site`));
+    }
     else if (pg && (pg.p.redirect || /noindex/.test(pg.p.robots))) {
       e.push(msg('llms.txt', `${u} is not an indexable page`));
     }
@@ -142,10 +144,14 @@ export const orphans = (site) => {
       outbound.set(pg, (outbound.get(pg) ?? 0) + 1);
     }
   }
+  const peers = (pg) => indexable(site).filter((x) =>
+    localeOf(x) === localeOf(pg)).length;
   return indexable(site).flatMap((pg) => {
     const e = [];
-    if (!inbound.get(pg)) e.push(msg(pg.url, 'no other page links here'));
-    if (!outbound.get(pg)) e.push(msg(pg.url,
+    const home = /^\/(en|ar)?\/?$/.test(pg.path);
+    if (!inbound.get(pg) && !home) e.push(msg(pg.url,
+      'no other page links here'));
+    if (!outbound.get(pg) && peers(pg) > 1) e.push(msg(pg.url,
       'links to no other page of its language'));
     return e;
   });

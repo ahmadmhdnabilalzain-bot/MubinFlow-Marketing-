@@ -8,6 +8,7 @@ import { AR_BLUF, EN_BLUF, FAQ, PAGES } from './seo-geo-fixture-text.mjs';
 
 export const ORIGIN = 'https://example.test';
 export const NOW = Date.parse('2026-12-20');
+export const today = () => new Date().toISOString().slice(0, 10);
 const IMG = '/img/example-studio-team-dubai.webp';
 const SAME = ['https://www.linkedin.com/company/example-studio',
   'https://www.instagram.com/examplestudio'];
@@ -77,7 +78,11 @@ function body(pg, loc, bluf) {
   const extra = pg.h2.map((h, n) => {
     const faq = pg.key === 'seo' && n === 1;
     const t = loc === 'en' ? EN_BLUF(h[2]) : AR_BLUF(h[3]);
-    return `<section><h2>${h[i]}</h2><p>${t}</p>${faq ? faqHtml(loc) : ''}`
+    const take = pg.article && n === 0 ? `<ul><li>${loc === 'en'
+      ? 'Serve real HTML' : 'قدّم صفحات كاملة'}</li><li>${loc === 'en'
+      ? 'Answer first' : 'ابدأ بالإجابة'}</li></ul>` : '';
+    return `<section><h2>${h[i]}</h2><p>${t}</p>${take}${faq ? faqHtml(loc)
+      : ''}`
       + `${pg.key === 'seo' && n === 0 ? tableHtml(loc) : ''}</section>`;
   }).join('\n');
   const pre = pg.article ? `<p><span>${loc === 'en' ? 'By' : 'بقلم'} `

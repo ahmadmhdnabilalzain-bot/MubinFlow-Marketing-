@@ -11,10 +11,10 @@ import { GATES, COVERED, checkSeoGeo, formatReport }
 import { NOW, ORIGIN, goodFiles, makeFetch, writeSite }
   from './lib/seo-geo-fixture.mjs';
 import { FAULTS_A } from './lib/seo-geo-faults.mjs';
-import { FAULTS_B } from './lib/seo-geo-faults-b.mjs';
+import { FAULTS_B, FAULTS_C } from './lib/seo-geo-faults-b.mjs';
 import { main } from './check-seo-geo.mjs';
 
-const FAULTS = { ...FAULTS_A, ...FAULTS_B };
+const FAULTS = { ...FAULTS_A, ...FAULTS_B, ...FAULTS_C };
 const run = (files, x = { config: {} }) => checkSeoGeo(writeSite(files),
   { origin: ORIGIN, lighthouse: x.lighthouse,
     config: { now: NOW, ...x.config } });
@@ -35,7 +35,7 @@ test('every gate has a planted fault', () => {
 });
 
 // The owner's machine-checkable items named in the brief (W-G3).
-const BRIEF = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 21,
+const BRIEF = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 18, 19, 21,
   28, 34, 35, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 61,
   62, 63, 64, 66, 68, 76, 77, 83, 84, 86, 87, 97, 98];
 test('every item the brief names is covered by a gate', () => {

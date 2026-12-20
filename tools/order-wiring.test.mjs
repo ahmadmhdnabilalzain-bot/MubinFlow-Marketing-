@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
+import { goodFiles, today, writeSite } from './lib/seo-geo-fixture.mjs';
 import { intakeProblems } from './lib/intake-gate.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, jobConditions,
@@ -156,8 +157,10 @@ test('the flow tool refuses the build until paid, then records it', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wiring-'));
   const order = path.join(tmp, 'order.json');
   const rec = path.join(tmp, 'rec.json');
-  fs.writeFileSync(rec, JSON.stringify({ role: 'web-developer',
-    kind: 'make' }));
+  const site = writeSite(goodFiles(today()));
+  const record = { role: 'web-developer', kind: 'make',
+    buildDir: path.relative(tmp, site), origin: 'https://example.test' };
+  fs.writeFileSync(rec, JSON.stringify(record));
   const signed = ['website-copy', 'website-visuals', 'website-design',
     'measurement-plan', 'website-brief', 'website-motion-choice'];
   const intake = path.join(tmp, 'intake.json');
@@ -172,6 +175,19 @@ test('the flow tool refuses the build until paid, then records it', () => {
   assert.match(flow(['build', order, rec]), /REFUSED website-build: order/,
     'another order paid does not release this build');
   receiveEvent(order);
+  // 4tc: a build that fails an SEO and GEO gate is refused, and so is
+  // a record that names no folder to check
+  const bad = writeSite({ ...goodFiles(today()), 'robots.txt':
+    'User-agent: *\nDisallow: /\n' });
+  fs.writeFileSync(rec, JSON.stringify({ ...record,
+    buildDir: path.relative(tmp, bad) }));
+  assert.match(flow(['build', order, rec]),
+    /REFUSED website-build: SEO and GEO gate robots-bots/);
+  fs.writeFileSync(rec, JSON.stringify({ role: 'web-developer',
+    kind: 'make' }));
+  assert.match(flow(['build', order, rec]),
+    /REFUSED website-build: the record names no buildDir/);
+  fs.writeFileSync(rec, JSON.stringify(record));
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
     'agency-only', '--stand-in', brief, '--sector', 'consultancy']);
