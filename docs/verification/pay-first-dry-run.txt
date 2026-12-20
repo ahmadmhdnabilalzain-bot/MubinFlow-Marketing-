@@ -1,0 +1,26 @@
+LEDGER 4re, 4rp, 4rs, 4rk, 4ru dry run, 2026-12-20. No paid call; the payment is the tool tests' stand-in for the verified event.
+Run: node --import tsx lab/w-q-pay-first/dry-run.ts
+
+order opened: /tmp/dry-HAIfuY/order.json
+--- 1. intake done, brief signed, not yet confirmed
+state: brief-confirm
+may a concept step spend?: {"ok":false,"reason":"unpaid-order: website-concept is concept work and starts only when the order demo-bakery-site is paid in full by the verified Stripe event (LEDGER 4re)"}
+
+--- 2. the client confirms the read-back page
+languages in the brief's facts: ["ar","en"]
+state (payment is asked now): payment
+
+--- 3. the verified payment arrives
+state at once (no waiting step): council-record
+may the concept run?: {"ok":true}
+
+--- 4. other services are answered with their chat (4rk)
+Please design our logo too: logo -> /client/chat?service=logo
+Add Instagram posts: social-content -> /client/chat?service=social-content
+We need SEO for Google: seo-geo -> /client/chat?service=seo-geo
+Run Meta ads for the launch: social-campaigns -> /client/chat?service=social-campaigns
+Add an About page: kept in this order (ordinary)
+Add Urdu as a third language: kept in this order (ordinary)
+
+--- 5. no VAT in any client-facing string (4ru)
+en.json and ar.json VAT mentions: []

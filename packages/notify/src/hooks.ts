@@ -1,0 +1,109 @@
+// What fires the notifications (LEDGER 4qu, 4rg, 4rm): the flow and
+// the scheduler, never a screen. Two hooks:
+//  - `pushChannel` wraps the scheduler's send channel: each queued
+//    message the scheduler hands on (delivery, a reminder, the
+//    7-day question, site live, ...) also tells the client's devices.
+//  - `watchClient` reads a client's records each run and tells of what
+//    is new in the flow: concepts ready, a question waiting.
+// Each is told once: a run that repeats tells nothing twice.
+import type { MarketingSendChannel } from "@payroll/marketing/marketing";
+import type { MarketingStoreOps } from "@payroll/marketing/marketing";
+import { marketingQuestionsView } from "@payroll/engine/marketing";
+import { kindOfReason, type NotifyKind } from "./words";
+import { notify, releaseHeld, type NotifyDeps } from "./port";
+
+/** The answers inside an intake's notes: the same `Answer <field>: `
+ * lines the client app writes (apps/web data/mine-notes; a test keeps
+ * the two the same). */
+export function answersIn(text: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const line of text.split("\n")) {
+    const a = /^Answer ([a-zA-Z0-9_.-]{1,120}): (.*)$/.exec(line);
+    if (a) out[a[1]!] = a[2] ?? "";
+  }
+  return out;
+}
+
+/** Tells a client of one thing, once for the key. */
+export type Tell = (client: string, kind: NotifyKind, key: string,
+  ref?: string) => Promise<boolean>;
+
+export const tellerOf = (d: NotifyDeps): Tell =>
+  async (client, kind, key, ref) => {
+    if (!await d.store.once(`${client}|${kind}|${key}`)) return false;
+    await notify(d, { client, kind, ...(ref ? { ref } : {}) });
+    return true;
+  };
+
+/** The scheduler's channel, with the devices told as well. A push
+ * that fails never fails the message: the e-mail is the record. */
+export function pushChannel(inner: MarketingSendChannel, tell: Tell):
+MarketingSendChannel {
+  return { async send(m) {
+    const r = await inner.send(m);
+    if (r.ok) {
+      try {
+        await tell(m.client, kindOfReason(m.reason ?? ""), `msg:${m.id}`,
+          m.id);
+      } catch { /* the bell and the push are a courtesy */ }
+    }
+    return r;
+  } };
+}
+
+type Doc = { jobNumber?: string; envelope: { artifact: string;
+  version: number; status: string }; body: Record<string, unknown> };
+
+async function conceptsReady(s: MarketingStoreOps, tell: Tell,
+  client: string) {
+  const l = await s.list(client, "document", (d) =>
+    d.envelope.artifact === "concept-preview");
+  if (!l.ok) return;
+  for (const { record } of l.records) {
+    const d = record as Doc;
+    const rows = d.body["previews"];
+    const passed = Array.isArray(rows) && rows.some((r) =>
+      (r as { outcome?: string }).outcome === "passed");
+    if (!d.jobNumber || !passed) continue;
+    await tell(client, "concepts-ready",
+      `concepts:${d.jobNumber}:v${d.envelope.version}`, d.jobNumber);
+  }
+}
+
+const SIGNED = ["signed-off", "released"];
+
+async function questionWaiting(s: MarketingStoreOps, tell: Tell,
+  client: string) {
+  const [docs, intake] = await Promise.all([s.list(client, "document",
+    (d) => d.envelope.artifact === "client-brief"
+      && SIGNED.includes(d.envelope.status)),
+  s.get(client, "intake", client)]);
+  const top = docs.ok ? docs.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0] : undefined;
+  if (!top) return;
+  const have = answersIn(intake.ok ? intake.record.notesData : "");
+  const open = marketingQuestionsView(top.body).flatMap((g) =>
+    g.questions).filter((q) => (have[q.field] ?? "") === "");
+  if (open.length > 0) await tell(client, "question-waiting",
+    `question:v${top.envelope.version}`);
+}
+
+/** Tells of what is new in the flow for one client. */
+export async function watchClient(s: MarketingStoreOps, tell: Tell,
+  client: string): Promise<void> {
+  await conceptsReady(s, tell, client);
+  await questionWaiting(s, tell, client);
+}
+
+/** One run for every client: what is new, then what was held. */
+export async function runNotifyWatch(d: NotifyDeps & {
+  ops: MarketingStoreOps; clients: () => Promise<string[]> }):
+Promise<{ told: number; released: number }> {
+  const tell = tellerOf(d);
+  let told = 0;
+  const counted: Tell = async (...a) => {
+    const r = await tell(...a); if (r) told++; return r;
+  };
+  for (const c of await d.clients()) await watchClient(d.ops, counted, c);
+  return { told, released: await releaseHeld(d) };
+}

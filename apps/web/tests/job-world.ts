@@ -16,11 +16,13 @@ import type { Seat } from "../src/server/seat";
 
 export const CLIENT = "kestrel-bakery";
 const OPERATOR = "operator-own";
-const NEEDS = ["website-copy", "website-visuals", "website-design",
+const NEEDS = ["client-brief", "website-copy", "website-visuals",
+  "website-design",
   "measurement-plan", "website-brief", "website-motion-choice",
   "website-motion"];
-const ASKED = ["website-brief", "website-motion-choice"];
-const SIGNER: Record<string, string> = { "website-copy": "creative-director",
+const ASKED = ["client-brief", "website-brief", "website-motion-choice"];
+const SIGNER: Record<string, string> = { "client-brief": "account-manager",
+  "website-copy": "creative-director",
   "website-visuals": "creative-director",
   "website-design": "creative-director",
   "measurement-plan": "account-manager",
@@ -40,27 +42,52 @@ async function seatOf(kit: HostKit, key: string): Promise<Seat> {
     reader: r.signer.role === "operator" ? "operator" : "client" };
 }
 
-/** Puts the signed-off documents a website build needs on the job. */
-export async function seedNeeds(kit: HostKit, job: string) {
+async function seedOne(kit: HostKit, job: string, a: string, i: number) {
+  const f = loadFixture(a);
+  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
+  const envelope = { ...base, client: CLIENT, version: 20 + i,
+    status: "signed-off", signOff: { by: SIGNER[a] ?? "operations-manager",
+      date: "2027-07-01" },
+    ...(ASKED.includes(a) ? { clientApproval: { name: "Noor Owner",
+      role: "client-owner", date: "2027-07-01", proof: "chat" } } : {}) };
+  const r = await kit.ports.store.create(CLIENT, "document", { client:
+    CLIENT, jobNumber: job, envelope, body: f["body"] } as never);
+  if (!r.ok) throw new Error(`${a}: ${r.message}`);
+}
+
+/** The client confirms the brief: the signed client-brief with the
+ * client's own approval is put on the job (LEDGER 4re). */
+export const seedBrief = (kit: HostKit, job: string) =>
+  seedOne(kit, job, "client-brief", 0);
+
+/** Puts the signed-off documents a website build needs on the job.
+ * With `brief: false` the client-brief is left out: the intake is not
+ * complete and the brief is not confirmed (LEDGER 4re). */
+export async function seedNeeds(kit: HostKit, job: string,
+  brief = true) {
   for (const [i, a] of NEEDS.entries()) {
-    const f = loadFixture(a);
-    const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-    const envelope = { ...base, client: CLIENT, version: 20 + i,
-      status: "signed-off", signOff: { by: SIGNER[a] ?? "operations-manager",
-        date: "2027-07-01" },
-      ...(ASKED.includes(a) ? { clientApproval: { name: "Noor Owner",
-        role: "client-owner", date: "2027-07-01", proof: "chat" } } : {}) };
-    const r = await kit.ports.store.create(CLIENT, "document", { client:
-      CLIENT, jobNumber: job, envelope, body: f["body"] } as never);
-    if (!r.ok) throw new Error(`${a}: ${r.message}`);
+    if (a === "client-brief" && !brief) continue;
+    await seedOne(kit, job, a, i);
   }
 }
 
-/** The world: the kit, the seats, the job and the sign-up order. */
-export async function jobWorld() {
+/** The owner's price table of a test world: a test sets the price the
+ * product leaves empty (LEDGER 4qq). `null` leaves it empty. */
+export const TEST_PRICE = "2500.00";
+
+/** The world: the kit, the seats, the job and the sign-up order. With
+ * `brief: false` the brief is unconfirmed; with `price: false` no price
+ * is set (LEDGER 4re, 4qq). */
+export async function jobWorld(o: { brief?: boolean;
+  price?: boolean } = {}) {
   process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
+  const prices = path.join(folder, "prices.json");
+  writeFileSync(prices, JSON.stringify(o.price === false ? {}
+    : { website: TEST_PRICE }));
+  process.env["MARKETING_PRICES_FILE"] = prices;
+  delete (globalThis as { __signup?: unknown }).__signup;
   writeFileSync(path.join(folder, "decisions.json"), JSON.stringify({
     client: CLIENT, people: {
       owner: person("u-owner-9", "Noor Owner", "client-owner"),
@@ -86,7 +113,7 @@ export async function jobWorld() {
   // the pick opened the job, named by the order (LEDGER 4lm step 1)
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
-  await seedNeeds(kit, j.job.number);
+  await seedNeeds(kit, j.job.number, o.brief !== false);
   return { kit, w, orderId, job: j.job.number,
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),
     operator: await seatOf(kit, "operator") };

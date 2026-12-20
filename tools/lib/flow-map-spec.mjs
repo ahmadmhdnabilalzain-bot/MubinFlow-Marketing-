@@ -10,6 +10,7 @@ const GATES = 'tools/lib/step-gates.mjs';
 const LIFE = 'tools/lib/lifecycle.mjs';
 const READ = 'tools/lib/business-read.mjs';
 const OW = 'tools/lib/order-wiring.mjs';
+const PF = 'tools/lib/pay-first.mjs';
 const INTAKE = 'tools/lib/intake-gate.mjs';
 const sl = (fn) => ({ file: LOOP, fn });
 const ow = (fn) => ({ file: OW, fn });
@@ -34,6 +35,11 @@ export const STEPS = [
       'brand-guidelines', 'creative-direction', 'website-brief'],
     clientSees: 'strategy and brand are shown for approval',
     gates: [chain, life] },
+  { id: 'payment', title: 'The brief is confirmed, then the client ' +
+    'pays in full, before any concept', artifacts: [], actors: ['client'],
+  clientSees: 'the brief read back; then the payment page and invoice',
+  gates: [{ file: PF, fn: 'askProblems' }, { file: PF, fn: 'payHolds' },
+    ow('payProblems')] },
   { id: 'council', title: 'A council of agents on different models ' +
     'brainstorms', artifacts: ['council-record'],
     clientSees: 'nothing', gates: [ow('councilProblems')] },
@@ -62,10 +68,6 @@ export const STEPS = [
   { id: 'motion-choice', title: 'Static, 3D or animated asked',
     artifacts: [], actors: ['client'], clientSees: 'the question',
     gates: [ow('motionChoiceProblems')] },
-  { id: 'payment', title: 'The client pays, then the build starts',
-    artifacts: [], actors: ['client'],
-    clientSees: 'the invoice and the payment page',
-    gates: [ow('payProblems'), sl('sendProblems')] },
   { id: 'details', title: 'Copy, visual set and design details',
     artifacts: ['website-copy', 'website-visuals', 'website-design'],
     clientSees: 'copy is approved by the client; the rest is not',

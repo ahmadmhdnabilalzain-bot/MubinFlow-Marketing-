@@ -1,6 +1,7 @@
 // A report's range and filters, read from the address and applied to
 // the facts before any dataset is made from them.
-import type { CostFact, Facts, OrderFact, RunFact, TaskFact }
+import type { CostFact, Facts, OrderFact, RunFact, SupportFact,
+  TaskFact }
   from "./facts";
 import type { Filters } from "./model";
 
@@ -47,7 +48,9 @@ export function scoped(x: Facts, f: Filters): Facts {
     && inRange(c.day, f) && (!f.agent || c.agent === f.agent));
   const tasks = x.tasks.filter((t: TaskFact) => mine(t.client)
     && inRange(t.createdAt, f) && (!f.agent || t.agent === f.agent));
-  return { ...x, orders, runs, costs, tasks,
+  const support = x.support.filter((s: SupportFact) => mine(s.client)
+    && inRange(s.at, f) && (!f.state || s.state === f.state));
+  return { ...x, orders, runs, costs, tasks, support,
     clients: x.clients.filter((c) => mine(c.client)),
     standing: x.standing.filter((s) => mine(s.client)) };
 }

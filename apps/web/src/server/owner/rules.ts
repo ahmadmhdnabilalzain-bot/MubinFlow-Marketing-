@@ -19,6 +19,11 @@ export function repoRoot(from = process.cwd()): string | null {
   return null;
 }
 
+/** No VAT wording on any screen (LEDGER 4ru): a ledger row that
+ * still names it is shown without the word. */
+const noVat = (t: string) => t.replace(/\s*\bVAT\b(\s+and)?/gi, "")
+  .replace(/\s{2,}/g, " ");
+
 type Row = { id: string; title: string; class: string; grade: string;
   evidence?: string[] };
 
@@ -31,8 +36,8 @@ export function readRules(root = repoRoot()): RuleFact[] {
       const j = JSON.parse(readFileSync(path.join(dir, f), "utf8")) as
         { rows?: Row[] };
       for (const r of j.rows ?? []) {
-        out.push({ id: r.id, title: r.title, cls: r.class,
-          grade: r.grade, evidence: r.evidence ?? [] });
+        out.push({ id: r.id, title: noVat(r.title), cls: r.class,
+          grade: r.grade, evidence: (r.evidence ?? []).map(noVat) });
       }
     } catch { /* a file that is not a map is skipped */ }
   }

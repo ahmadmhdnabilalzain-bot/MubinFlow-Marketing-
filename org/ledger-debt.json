@@ -1070,5 +1070,40 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4ss",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "show gate: checker pass + door trace before any visual ships",
+  "files": [
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4st",
+  "grade": "missing",
+  "unit": "W-Y",
+  "plan": "acceptance register and done gate",
+  "files": [
+   "tools/lib/done-gate.mjs",
+   "org/acceptance/"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4su",
+  "grade": "missing",
+  "unit": "W-T3",
+  "plan": "door attaches full rules and order brief to every call",
+  "files": [
+   "tools/lib/agent-door.mjs",
+   "org/agent-door.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

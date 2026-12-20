@@ -12,6 +12,9 @@ import type { StandingRow } from "../server/data/standing";
 export type OrderFact = {
   id: string; client: string; tier: string; service: string | null;
   start: string; end: string; state: string; paidAt: string | null;
+  /** The stage its work has reached, when the record says; else the
+   * client's. */
+  stage?: string | null;
 };
 export type RunFact = {
   id: string; client: string; task: string; agent: string;
@@ -22,6 +25,10 @@ export type CostFact = {
   client: string; order: string | null; kind: string | null;
   agent: string | null; provider: string; day: string;
   costMicros: number;
+};
+export type SupportFact = {
+  id: string; client: string; kind: "stuck" | "complaint";
+  subject: string; state: string; at: string; channel: string | null;
 };
 export type TaskFact = TaskRow & { client: string; stage: string };
 export type RuleFact = { id: string; title: string; grade: string;
@@ -39,6 +46,8 @@ export type Facts = {
   orders: OrderFact[];
   runs: RunFact[];
   costs: CostFact[];
+  /** Support-form entries and complaints (LEDGER 4rt). */
+  support: SupportFact[];
   standing: StandingRow[];
   firstShot: FirstShotView | null;
   costTable: CostsView | null;
@@ -53,6 +62,6 @@ export const STAGES = ["onboarding", "strategy", "planning",
   "operations"] as const;
 
 export const emptyFacts = (asOf: string): Facts => ({ asOf, clients: [],
-  views: {}, tasks: [], orders: [], runs: [], costs: [], standing: [],
-  firstShot: null, costTable: null, health: null, agents: [],
+  views: {}, tasks: [], orders: [], runs: [], costs: [], support: [],
+  standing: [], firstShot: null, costTable: null, health: null, agents: [],
   rules: [] });

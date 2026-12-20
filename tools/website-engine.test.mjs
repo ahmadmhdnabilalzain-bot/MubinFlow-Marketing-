@@ -21,7 +21,9 @@ const { SERVICE_DEFAULTS } = await import(
 
 const base = { client: 'c', brand: { kind: 'existing' }, orderVersion: 1,
   signed: ['website-concept'], records: [{ artifact: 'council-record' },
-    { artifact: 'website-concept' }, { artifact: 'concept-preview' }] };
+    { artifact: 'website-concept' }, { artifact: 'concept-preview' }],
+  // LEDGER 4re: concept steps need the order paid
+  orderId: 'o-1', payments: [{ order: 'o-1', paid: true }] };
 
 /** A flow whose `step` files the record the maker made, as a pass. */
 function rig(extra) {
@@ -83,10 +85,13 @@ test('a re-tick files nothing twice and sends the reminders once',
 
 test('without an allowance the paid step is held and the client told',
   async () => {
-    const r = rig({});
+    const r = rig({ payments: [] });
     const out = await r.tick();
     assert.deepEqual(r.calls, []);
     assert.notEqual(out.at(-1)?.state, 'done');
     const keys = (await queuedMessages(r.records)).map((m) => m.key);
-    assert.ok(keys.some((k) => k.includes('/payment/')), keys.join());
+    // unpaid and the brief not yet confirmed: the client is asked to
+    // confirm the brief first (LEDGER 4re)
+    assert.ok(keys.some((k) => /\/(payment|brief-confirm)/.test(k)),
+      keys.join());
   });

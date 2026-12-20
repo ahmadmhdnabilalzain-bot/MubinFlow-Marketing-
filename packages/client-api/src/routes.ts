@@ -3,7 +3,8 @@
 import type { z } from "zod";
 import * as h from "./handlers";
 import {
-  Accounts, AnswerBody, Brief, CodeBody, CodeSent, Concepts, Devices, Done,
+  Accounts, AnswerBody, Brief, CodeBody, CodeSent, ConceptChat,
+  ConceptSaid, Concepts, Devices, Done,
   Home, Marked, Me, MessageBody, Messages, MoreBody, Notes, Notifications,
   OrderDetail, Orders, PickBody, PushBody, PushKey, PushSaved, Questions,
   RefreshBody, ReplyBody, Reports, TokenBody, Tokens,
@@ -73,6 +74,17 @@ export const ROUTES: Route[] = [
     summary: "None of these: ask for one more set of five (once)",
     body: MoreBody, response: Done,
     statuses: [200, 400, 401, 403, 404, 409], run: h.moreConcepts }),
+  seat({ id: "concepts-chat", method: "GET",
+    path: "/orders/{id}/concepts/chat",
+    summary: "The chat about my concepts so far",
+    response: ConceptChat, statuses: [200, 401, 403, 404],
+    run: h.conceptChat }),
+  seat({ id: "concepts-say", method: "POST",
+    path: "/orders/{id}/concepts/say",
+    summary: "Say something to the account manager about the concepts",
+    body: MessageBody, response: ConceptSaid,
+    statuses: [200, 400, 401, 403, 404, 409, 503],
+    run: h.sayConcepts }),
   seat({ id: "brief", method: "GET", path: "/brief",
     summary: "My confirmed brief, read back", response: Brief,
     run: h.brief }),

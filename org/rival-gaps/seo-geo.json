@@ -1,0 +1,496 @@
+{
+ "note": "Rival gaps of seo-geo (LEDGER 4sl, 4sn, 4so, 4sq).",
+ "service": "seo-geo",
+ "rows": [
+  {
+   "id": "seo-geo.seosherpa.work",
+   "rival": "seosherpa",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.speed",
+   "rival": "seosherpa",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.experience",
+   "rival": "seosherpa",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.arabic",
+   "rival": "seosherpa",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.after-sale",
+   "rival": "seosherpa",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.delivery",
+   "rival": "seosherpa",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.price",
+   "rival": "seosherpa",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.work",
+   "rival": "ayrank",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.speed",
+   "rival": "ayrank",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.experience",
+   "rival": "ayrank",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.arabic",
+   "rival": "ayrank",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.after-sale",
+   "rival": "ayrank",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.delivery",
+   "rival": "ayrank",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.price",
+   "rival": "ayrank",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.digitalgravity.work",
+   "rival": "digitalgravity",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://digitalgravity.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.digitalgravity.speed",
+   "rival": "digitalgravity",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://digitalgravity.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.digitalgravity.experience",
+   "rival": "digitalgravity",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://digitalgravity.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.digitalgravity.arabic",
+   "rival": "digitalgravity",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://digitalgravity.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.digitalgravity.after-sale",
+   "rival": "digitalgravity",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://digitalgravity.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.digitalgravity.delivery",
+   "rival": "digitalgravity",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://digitalgravity.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.digitalgravity.price",
+   "rival": "digitalgravity",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://digitalgravity.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seotechexperts.work",
+   "rival": "seotechexperts",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://seotechexperts.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seotechexperts.speed",
+   "rival": "seotechexperts",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://seotechexperts.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seotechexperts.experience",
+   "rival": "seotechexperts",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://seotechexperts.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seotechexperts.arabic",
+   "rival": "seotechexperts",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://seotechexperts.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seotechexperts.after-sale",
+   "rival": "seotechexperts",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://seotechexperts.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seotechexperts.delivery",
+   "rival": "seotechexperts",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://seotechexperts.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seotechexperts.price",
+   "rival": "seotechexperts",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://seotechexperts.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.mutant.work",
+   "rival": "mutant",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://mutant.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.mutant.speed",
+   "rival": "mutant",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://mutant.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.mutant.experience",
+   "rival": "mutant",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://mutant.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.mutant.arabic",
+   "rival": "mutant",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://mutant.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.mutant.after-sale",
+   "rival": "mutant",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://mutant.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.mutant.delivery",
+   "rival": "mutant",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://mutant.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.mutant.price",
+   "rival": "mutant",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://mutant.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  }
+ ]
+}

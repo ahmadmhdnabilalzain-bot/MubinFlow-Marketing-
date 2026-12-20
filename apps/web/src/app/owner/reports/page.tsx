@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
+import { Download } from "lucide-react";
 import { DatasetView } from "../../../components/owner/dataset";
-import { Card, SectionTitle } from "../../../components/ui/card";
+import { FIELD } from "../../../components/owner/filters";
+import { Button, Card, CardHeader, EmptyState }
+  from "../../../components/app";
 import { datasetFor } from "../../../owner/build";
 import { isSubject, NEEDS_ID, say, show, SUBJECTS, type Lang,
   type Subject } from "../../../owner/model";
@@ -11,8 +14,7 @@ import { loadFacts } from "../../../server/owner/facts";
 import { readJobs } from "../../../server/owner/jobs";
 import { screenLang, type Q } from "../../../server/owner/page";
 
-const box = "mt-1 block min-h-10 w-full rounded-xl border border-line "
-  + "bg-card px-3 text-sm";
+const lab = "app-t-label min-w-0";
 const first = (v: string | string[] | undefined) =>
   (Array.isArray(v) ? v[0] : v) ?? "";
 
@@ -33,87 +35,88 @@ export default async function Reports({ searchParams }:
   const w = (x: { en: string; ar: string }) => say(x, screen);
   const qs = `subject=${subject}&${queryOf(f)}&lang=${lang}`;
   const jobs = readJobs();
-  const link = "inline-flex min-h-10 items-center rounded-xl border "
-    + "border-line px-4 text-sm font-medium hover:bg-wash";
-  return <div className="rise">
-    <h1 className="text-2xl font-semibold tracking-tight">
-      {w({ en: "Reports", ar: "التقارير" })}</h1>
-    <Card className="mt-6"><form method="get" action="/owner/reports"
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+  return <div className="app-rise grid grid-cols-[minmax(0,1fr)] gap-8">
+    <h1 className="app-t-h1">{w({ en: "Reports", ar: "التقارير" })}</h1>
+    <Card><form method="get" action="/owner/reports"
+      className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4"
       data-testid="report-form">
-      <label className="text-xs text-ink-3">{w(UI.subject)}
-        <select name="subject" defaultValue={subject} className={box}>
+      <label className={lab}>{w(UI.subject)}
+        <select name="subject" defaultValue={subject} className={FIELD}>
           {SUBJECTS.map((x) => <option key={x} value={x}>
             {say(SUBJECT_L[x], screen)}</option>)}</select></label>
-      <label className="text-xs text-ink-3">{w(UI.language)}
-        <select name="lang" defaultValue={lang} className={box}>
+      <label className={lab}>{w(UI.language)}
+        <select name="lang" defaultValue={lang} className={FIELD}>
           <option value="en">{w(UI.english)}</option>
           <option value="ar">{w(UI.arabic)}</option></select></label>
-      <label className="text-xs text-ink-3">{w(UI.from)}
+      <label className={lab}>{w(UI.from)}
         <input type="date" name="from" defaultValue={f.from ?? ""}
-          className={box} /></label>
-      <label className="text-xs text-ink-3">{w(UI.to)}
+          className={FIELD} /></label>
+      <label className={lab}>{w(UI.to)}
         <input type="date" name="to" defaultValue={f.to ?? ""}
-          className={box} /></label>
-      <label className="text-xs text-ink-3">{w(UI.client)}
-        <select name="client" defaultValue={f.client ?? ""} className={box}>
+          className={FIELD} /></label>
+      <label className={lab}>{w(UI.client)}
+        <select name="client" defaultValue={f.client ?? ""}
+          className={FIELD}>
           <option value="">{w(UI.all)}</option>
           {facts.value.clients.map((c) => <option key={c.client}
             value={c.client}>{c.nameEn}</option>)}</select></label>
-      <label className="text-xs text-ink-3">{w(UI.agent)}
-        <select name="agent" defaultValue={f.agent ?? ""} className={box}>
+      <label className={lab}>{w(UI.agent)}
+        <select name="agent" defaultValue={f.agent ?? ""}
+          className={FIELD}>
           <option value="">{w(UI.all)}</option>
           {facts.value.agents.map((a) => <option key={a} value={a}>{a}
           </option>)}</select></label>
-      <label className="text-xs text-ink-3">{w(UI.idLabel)}
-        <input name="id" defaultValue={f.id ?? ""} className={box}
+      <label className={lab}>{w(UI.idLabel)}
+        <input name="id" defaultValue={f.id ?? ""} className={FIELD}
           maxLength={100} /></label>
-      <div className="flex items-end"><button type="submit" className={
-        "min-h-10 rounded-xl bg-accent px-4 text-sm font-medium "
-        + "text-accent-ink"}>{w(UI.preview)}</button></div>
+      <Button type="submit">{w(UI.preview)}</Button>
     </form></Card>
-    <SectionTitle>{w(UI.download)}</SectionTitle>
-    <div className="flex flex-wrap gap-2" data-testid="downloads">
-      {(["pdf", "xlsx", "csv"] as const).map((fmt) => <a key={fmt}
-        className={link} href={`/owner/reports/file?${qs}&format=${fmt}`}
-        data-format={fmt}>{fmt === "xlsx" ? "Excel (XLSX)"
-          : fmt.toUpperCase()}</a>)}
-    </div>
-    <SectionTitle hint={w(UI.scheduleLead)}>{w(UI.schedule)}
-    </SectionTitle>
+    <section><CardHeader level={2} title={w(UI.download)} />
+      <div className="flex flex-wrap gap-2" data-testid="downloads">
+        {(["pdf", "xlsx", "csv"] as const).map((fmt) => <Button key={fmt}
+          asChild variant="secondary"><a
+            href={`/owner/reports/file?${qs}&format=${fmt}`}
+            data-format={fmt}>
+            <Download size={16} strokeWidth={1.25} aria-hidden />
+            {fmt === "xlsx" ? "Excel (XLSX)" : fmt.toUpperCase()}</a>
+        </Button>)}
+      </div></section>
+    <section><CardHeader level={2} title={w(UI.schedule)}
+      hint={w(UI.scheduleLead)} />
     <Card><form method="post" action="/owner/reports/schedule"
       className="flex flex-wrap items-end gap-3" data-testid="schedule">
       <input type="hidden" name="subject" value={subject} />
       <input type="hidden" name="lang" value={lang} />
       {Object.entries(f).map(([k, v]) => <input key={k} type="hidden"
         name={k} value={v} />)}
-      <label className="text-xs text-ink-3">{w(UI.format)}
-        <select name="format" className={box}><option value="pdf">PDF
+      <label className={lab}>{w(UI.format)}
+        <select name="format" className={FIELD}><option value="pdf">PDF
         </option><option value="xlsx">XLSX</option><option value="csv">
           CSV</option></select></label>
-      <label className="text-xs text-ink-3">{w(UI.cadence)}
-        <select name="cadence" defaultValue="weekly" className={box}>
+      <label className={lab}>{w(UI.cadence)}
+        <select name="cadence" defaultValue="weekly" className={FIELD}>
           <option value="daily">{w(UI.daily)}</option>
           <option value="weekly">{w(UI.weekly)}</option>
           <option value="monthly">{w(UI.monthly)}</option></select></label>
-      <button type="submit" className={link}>{w(UI.schedule)}</button>
-      {first(q.queued) ? <p role="status" className="text-sm text-accent">
+      <Button type="submit" variant="secondary">{w(UI.schedule)}</Button>
+      {first(q.queued) ? <p role="status" className="app-t-small text-app-ok">
         {w(UI.queuedNote)}</p> : null}
-    </form></Card>
-    <SectionTitle>{w(UI.queuedJobs)}</SectionTitle>
-    {jobs.length === 0 ? <Card className="text-sm text-ink-2">
-      {w(UI.noJobs)}</Card> : <ul className="grid gap-2" data-testid="jobs">
-      {jobs.map((j) => <li key={j.id}><Card className="p-3 text-sm">
-        {say(SUBJECT_L[j.subject], screen)} · {j.format.toUpperCase()} ·{" "}
-        {j.lang} · {w(UI[j.cadence])} · {w(UI.queued)} ·{" "}
-        {show(screen, "date", j.createdAt)}</Card></li>)}</ul>}
-    <SectionTitle>{w(UI.preview)}</SectionTitle>
-    <div dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}
-      data-testid="preview">
-      {d ? <><h2 className="text-xl font-semibold">{say(d.title, lang)}
-      </h2><p className="mb-4 text-ink-2">{say(d.lead, lang)}</p>
-      <DatasetView d={d} lang={lang} /></>
-        : <Card className="text-sm text-ink-2">{w(UI.idNeeded)}</Card>}
-    </div>
+    </form></Card></section>
+    <section><CardHeader level={2} title={w(UI.queuedJobs)} />
+      {jobs.length === 0 ? <EmptyState title={w(UI.noJobs)} />
+        : <ul className="grid gap-2" data-testid="jobs">
+          {jobs.map((j) => <li key={j.id}><Card className="app-t-small p-3">
+            {say(SUBJECT_L[j.subject], screen)} · {j.format.toUpperCase()}
+            {" · "}{j.lang} · {w(UI[j.cadence])} · {w(UI.queued)} ·{" "}
+            {show(screen, "date", j.createdAt)}</Card></li>)}</ul>}
+    </section>
+    <section><CardHeader level={2} title={w(UI.preview)} />
+      <div dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}
+        data-testid="preview">
+        {d ? <><h2 className="app-t-h2">{say(d.title, lang)}</h2>
+          <p className="app-t-lead mb-4">{say(d.lead, lang)}</p>
+          <DatasetView d={d} lang={lang} /></>
+          : <EmptyState title={w(UI.idNeeded)} />}
+      </div></section>
   </div>;
 }

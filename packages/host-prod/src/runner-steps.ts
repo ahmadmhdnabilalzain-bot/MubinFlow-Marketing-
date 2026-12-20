@@ -1,0 +1,150 @@
+// What the runner ticks (LEDGER 4qp, 4rg, 4rm, 4qu): the scheduler
+// (reminders every 24 hours, the 30-day close, the 7-day issue mail, live
+// checks, the hand-over of client messages with a push beside each), the
+// worker-service jobs table (website orders now, the rest as they are
+// joined: no special case), and the flow watcher with the held pushes.
+// Anything else that wants the clock is a step handed in by its owner.
+import {
+  readBuildOf, runScheduler, systemResolver, type OrderWatch,
+} from "@payroll/marketing-site-deploy";
+import {
+  runNotifyWatch, offPort, pgNotifyStore, pushChannel, tellerOf,
+  vapidOf, webPushPort, type NotifyDeps, type PushPort,
+} from "@payroll/marketing-notify";
+import {
+  runJobs, serviceSettings, type JobPorts,
+} from "@payroll/marketing-worker-service";
+import type { ProdHost } from "./build";
+import {
+  applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
+  type OrderDeps,
+} from "./runner-orders";
+import { pgRecords } from "./kv";
+import { outboxChannel } from "./runner-outbox";
+import { serviceHost, serviceJobs } from "./service-host";
+
+const MIN = 60_000;
+
+export { loadTools };
+export type RunnerStep = { id: string; everyMs: number;
+  run(): Promise<unknown> };
+
+/** What the host that starts the runner adds: it is data, not code. */
+export type RunnerWiring = {
+  /** Where the built sites are, to compare a live site with. */
+  builds?: string; hostIp?: string;
+  /** The orders that wait on the client (4rg, 4rm). */
+  orders?: OrderWatch;
+  /** Parts of the jobs table the host has joined (website orders). */
+  jobs?: Partial<JobPorts>;
+  /** Steps that other work registers (a seat's replies, ...). */
+  steps?: RunnerStep[];
+  /** The order files and the flow behind the website order. */
+  order?: OrderDeps;
+  /** Delivers a built site as a zip (the app's `deliverSiteZip`). */
+  deliver?: Deliver;
+  /** The app's base path, for the links in a push. */
+  base?: string;
+  /** Replaces the keys' source (tests). */
+  env?: Record<string, string | undefined>;
+  /** Replaces the push sender (tests); else web push when keyed. */
+  port?: PushPort;
+};
+
+/** The notification deps of this host: keys from the environment (push
+ * is off without them), the host's database, the host's clock. */
+export function notifyDepsOf(h: ProdHost, w: RunnerWiring): NotifyDeps {
+  const v = vapidOf(w.env ?? process.env);
+  return { store: pgNotifyStore(h.db, h.time.iso),
+    port: w.port ?? (v ? webPushPort(v) : offPort),
+    now: () => new Date(h.time.ms()),
+    ...(w.base !== undefined ? { base: w.base } : {}) };
+}
+
+const clientsOf = (h: ProdHost) => async () => {
+  const r = await h.ports.store.operatorViewClientIds();
+  return r.ok ? r.clients : [];
+};
+
+function schedulerStep(h: ProdHost, w: RunnerWiring,
+  nd: NotifyDeps): RunnerStep {
+  const channel = pushChannel(outboxChannel(h.db, h.time.ms),
+    tellerOf(nd));
+  const builds = w.builds ?? process.env.MARKETING_BUILDS_DIR ?? "";
+  return { id: "scheduler", everyMs: 10 * MIN, run: () => runScheduler({
+    env: { store: h.ports.store, now: h.time.iso },
+    records: pgRecords(h.db, h.time.iso), channel,
+    emailOf: async (client) => {
+      const a = await h.ports.store.get(client, "signup-account", client);
+      return a.ok ? a.record.email : null;
+    },
+    clients: clientsOf(h),
+    liveInput: async (_c, job, domain) => {
+      if (builds === "") return null;
+      try {
+        const pages = readBuildOf({ root: builds, name: job.toLowerCase() });
+        return pages.length === 0 ? null : { jobNumber: job, domain,
+          version: 1, pages, pointsAt: { type: "A", content: w.hostIp
+            ?? "" } };
+      } catch { return null; }
+    },
+    http: async (r) => {
+      const res = await fetch(r.url, { redirect: "manual" });
+      return { status: res.status, headers: {},
+        body: new Uint8Array(await res.arrayBuffer()) };
+    },
+    resolver: systemResolver, ...(w.orders ? { orders: w.orders } : {}),
+  }) };
+}
+
+function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
+  const orders = w.order ? { websiteOrders: websiteOrders(h, w.order) }
+    : {};
+  return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
+    ports: { ...serviceJobs(h), ...orders, ...w.jobs } as JobPorts,
+    settings: serviceSettings(), owner };
+}
+
+function jobsStep(h: ProdHost, w: RunnerWiring, owner: string):
+RunnerStep {
+  return { id: "jobs", everyMs: 5 * MIN, run: async () => {
+    const env = jobsEnv(h, w, owner), out: unknown[] = [];
+    for (const c of await clientsOf(h)()) {
+      out.push(...await runJobs(env, c, h.time.iso()));
+    }
+    return out;
+  } };
+}
+
+/** A verified payment moves its order at once: the payment is put on the
+ * order and that client's jobs are taken up in the same tick. */
+function paidStep(h: ProdHost, w: RunnerWiring, owner: string):
+RunnerStep {
+  return { id: "paid", everyMs: MIN, run: async () => {
+    if (!w.order) return [];
+    const env = jobsEnv(h, w, owner), out: unknown[] = [];
+    for (const c of await applyPayments(h.db, w.order.files)) {
+      out.push(...await runJobs(env, c, h.time.iso()));
+    }
+    return out;
+  } };
+}
+
+function deliveryStep(h: ProdHost, w: RunnerWiring): RunnerStep {
+  return { id: "delivery", everyMs: 5 * MIN, run: async () => {
+    if (!w.order || !w.deliver) return [];
+    return deliverDue(h, { ...w.order, deliver: w.deliver,
+      builds: w.builds ?? process.env.MARKETING_BUILDS_DIR ?? "" });
+  } };
+}
+
+/** Every step of the runner for this host. */
+export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
+  owner = "runner"): RunnerStep[] {
+  const nd = notifyDepsOf(h, w);
+  return [schedulerStep(h, w, nd), paidStep(h, w, owner),
+    jobsStep(h, w, owner), deliveryStep(h, w),
+    { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
+      ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
+    ...(w.steps ?? [])];
+}

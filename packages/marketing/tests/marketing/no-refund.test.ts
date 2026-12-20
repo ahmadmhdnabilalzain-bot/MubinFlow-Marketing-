@@ -51,7 +51,7 @@ function sources(dir: string): string[] {
   });
 }
 const SCANNED = ["packages/marketing/src", "packages/engine/src/marketing",
-  "packages/contract/src", "packages/pay-telr/src", "packages/pay-stripe/src",
+  "packages/contract/src", "packages/pay-stripe/src",
   "packages/signup/src", "packages/host-prod/src", "packages/host-file/src",
   "apps/web/src"];
 // A definition or a call of something that gives money back.

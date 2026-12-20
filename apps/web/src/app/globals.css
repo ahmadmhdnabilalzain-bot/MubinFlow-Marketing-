@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/app-tokens.css";
+@import "../styles/owner-theme.css";
 
 /* One accent colour; everything else is ink and paper. */
 @theme {
