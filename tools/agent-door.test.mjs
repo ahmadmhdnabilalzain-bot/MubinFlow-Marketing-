@@ -284,3 +284,34 @@ test("a call that makes the brief may go without one, and says so", () => {
   assert.throws(() => assemble("client-onboarding", REPO, { order:
     "o-new", jobsRoot }), /has no client brief/);
 });
+
+import { rawHostProblems, scanRaw } from "./lib/door-scan.mjs";
+import { proxyProblem } from "./lib/usage.mjs";
+
+test("no file in the repository, lab and scripts included, calls a "
+  + "fal or model host outside the gateway", () => {
+  assert.deepEqual(scanRaw(REPO), []);
+});
+
+test("planted: a raw fal or Gemini call in lab or scripts is named", () => {
+  const fal = 'await fetch("https://queue.fal.run/fal-ai/x", { method: '
+    + '"POST" });';
+  assert.deepEqual(rawHostProblems("lab/w-x/run.mjs", fal), [
+    "lab/w-x/run.mjs: calls a fal or model host outside the usage "
+    + "gateway"]);
+  const g = 'fetch(`${R}/generativelanguage.googleapis.com/v1beta/m`)';
+  assert.equal(rawHostProblems("packages/p/scripts/s.ts", g).length, 1);
+  assert.deepEqual(rawHostProblems("lab/w-x/run.mjs", fal.replace(
+    "fetch(", "gatedFetch(")), []);
+});
+
+test("fal without NODE_USE_ENV_PROXY is refused with a clear message", () => {
+  const native = globalThis.fetch;
+  const msg = proxyProblem("fal", { HTTPS_PROXY: "http://p:1" }, native);
+  assert.match(msg, /NODE_USE_ENV_PROXY=1/);
+  assert.equal(proxyProblem("fal", { HTTPS_PROXY: "http://p:1",
+    NODE_USE_ENV_PROXY: "1" }, native), null);
+  assert.equal(proxyProblem("fal", {}, native), null);
+  assert.equal(proxyProblem("google", { HTTPS_PROXY: "x" }, native), null);
+  assert.equal(proxyProblem("fal", { HTTPS_PROXY: "x" }, () => 1), null);
+});

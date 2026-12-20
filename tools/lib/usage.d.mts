@@ -51,3 +51,4 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
 export type DoorKnowledge = { agent: string; text: string;
   packs: { id: string; sha256: string }[];
   rules: { version: string; modules: { id: string; sha256: string }[] } };
+export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;

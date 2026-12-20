@@ -321,6 +321,22 @@ function failed(err, e, r) {
   return { ...lost(e, r), outcome };
 }
 
+const PLATFORM_FETCH = globalThis.fetch;
+
+/** Why a fal call cannot work from here, or null. Node's fetch skips
+ * the proxy unless NODE_USE_ENV_PROXY=1, and the proxy is what adds the
+ * fal key: without it the call goes out with a dummy key and fails.
+ * A stubbed fetch (a test) is left alone. */
+export function proxyProblem(provider, env = process.env,
+  f = globalThis.fetch) {
+  const proxied = env.HTTPS_PROXY || env.https_proxy;
+  if (provider !== "fal" || !proxied || f !== PLATFORM_FETCH
+    || env.NODE_USE_ENV_PROXY === "1") return null;
+  return "fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use "
+    + "the proxy, so the proxy cannot add the fal key); set it and run "
+    + "the tool again";
+}
+
 /** Providers whose calls are an agent's thinking: they pass the door. */
 const DOOR_PROVIDERS = new Set(["anthropic", "google"]);
 
@@ -350,6 +366,8 @@ export async function gatedFetch(url, init = {}) {
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
+  const noProxy = proxyProblem(r.provider);
+  if (noProxy) fail(noProxy);
   const dir = folder(c);
   const k = DOOR_PROVIDERS.has(r.provider) ? doorOf(c, dir) : null;
   const put = k ? inject(r.provider, bodyOf(init), k)
