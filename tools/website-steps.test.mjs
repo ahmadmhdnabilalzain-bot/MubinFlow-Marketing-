@@ -1,5 +1,6 @@
 // The later steps of a website order as engine functions (LEDGER 4lc,
 // 4qp): stubbed makers, no money, a copy of an order in a temp folder.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

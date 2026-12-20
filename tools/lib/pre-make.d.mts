@@ -7,6 +7,8 @@ export type Refusal = { rule: string; why: string };
 export type GateConfig = Record<string, unknown>;
 export class PremakeRefusal extends Error { refusals: Refusal[]; }
 export function config(root?: string): GateConfig;
+export function injectGate(cfg: unknown): void;
+export function openGate(): GateConfig;
 export function premake(plan: Plan,
   o?: { config?: unknown; root?: string }): Refusal[];
 export function assertPremake(plan: Plan,

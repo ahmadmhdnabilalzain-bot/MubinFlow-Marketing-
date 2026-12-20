@@ -3,6 +3,7 @@
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
 import { plantBrief } from './brief-fixture.mjs';
+import './gate-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

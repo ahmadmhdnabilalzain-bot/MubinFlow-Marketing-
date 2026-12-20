@@ -1,20 +1,25 @@
 # Handover
 
-## State (lead, 20 December 2026, 07:52 UTC)
+## State (lead, 20 December 2026, 08:17 UTC)
 
 - Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
-  Owner rules this session: 4tb to 4ua in `LEDGER.md`, each mapped
+  Owner rules this session: 4tb to 4ub in `LEDGER.md`, each mapped
   in `org/ledger-map/` with a debt row naming its unit.
 - Visual making is paused (4tr) and judging is held (4ts, 4sm, 4ua):
   every unit is bugs, wiring and enforcement. The pre-make gate
-  (`org/pre-make.json`) refuses picture work in code.
-- Knowledge pool (4tt to 4tz, W-POOL, `docs/briefs/w-pool.md`): split
-  by the six 4rw services, six segments each, shared rules copied
-  into each service from one source with a sha header; every seat
-  call names its service and writes a pool record. First push
-  b45b886a was the old by-kind design: not merged, sent back to
-  rebuild to addenda 3 to 5. The lead audits the whole pool before
-  any confirmation to the owner.
+  (`org/pre-make.json`) refuses picture work in code; no env var
+  opens it (tests open it in code only).
+- Knowledge pool (4tt to 4tz, W-POOL, `docs/briefs/w-pool.md`): built
+  on `claude/w-pool` (six services, six segments, copies with source
+  sha, door requires a service, pool record on every call). Not yet
+  merged: copies move out of git (built locally), the judges' rubric
+  moves to review-bar, and cost per call is measured cold and warm.
+  Three read-only audit workers (W-AUD-1/2/3) look for rule
+  conflicts, duplicates, stale rules and gaps per service; the lead
+  confirms to the owner only after that audit and the checks.
+- Workers (4ub, about 28): W-UB-A/B lab ui-bans fix-down, W-LOGO-M
+  logo order machine, W-RIVAL rival re-read, W-CARD2 digital card and
+  signature gates, plus the running units.
 - Generation loop (4ty, W-LOOP, `docs/briefs/w-loop.md`): pool,
   Sonnet draft, Opus review, adjust, final. Review step held (4ua)
   until all pending units are built and zero bugs is confirmed.

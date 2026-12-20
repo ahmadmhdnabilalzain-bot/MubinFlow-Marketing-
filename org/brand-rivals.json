@@ -20,7 +20,9 @@
    "notes": [
     "Site is behind a bot check, so pages were not fetched by",
     "us; facts are from public search excerpts and a",
-    "third-party guide. Nothing was bypassed."
+    "third-party guide. Nothing was bypassed. Read again",
+    "2026-12-20: still behind a bot check; not seen, nothing",
+    "bypassed."
    ],
    "delivers": [
     "PNG, SVG, EPS and PDF logo files",
@@ -47,13 +49,18 @@
   {
    "id": "brandmark.io",
    "url": "https://brandmark.io",
-   "readOn": "2026-12-17",
+   "readOn": "2026-12-20",
    "kind": "logo maker",
    "pagesRead": [
     "brandmark.io/",
-    "brandmark.io/pricing/"
+    "brandmark.io/pricing/",
+    "brandmark.io re-read 2026-12-20"
    ],
-   "notes": "Pay once, tools for life.",
+   "notes": [
+    "Pay once, tools for life. Re-read 2026-12-20: Pay once;",
+    "unlimited revisions; logo files, brand guide, cards,",
+    "social, presentations; AI logo tool."
+   ],
    "delivers": [
     "PNG and vector logo files",
     "source files",
@@ -75,13 +82,18 @@
   {
    "id": "brandcrowd.com",
    "url": "https://www.brandcrowd.com",
-   "readOn": "2026-12-17",
+   "readOn": "2026-12-20",
    "kind": "logo maker and template market",
    "pagesRead": [
     "brandcrowd.com/ (home)",
-    "public search excerpts on pricing"
+    "public search excerpts on pricing",
+    "brandcrowd.com re-read 2026-12-20"
    ],
-   "notes": "/pricing returned 404; prices from public excerpts.",
+   "notes": [
+    "/pricing returned 404; prices from public excerpts.",
+    "Re-read 2026-12-20: Home page: business card, social and",
+    "letterhead makers; /pricing returned 404."
+   ],
    "delivers": [
     "logo templates in high resolution and vector",
     "business card maker",
@@ -102,15 +114,18 @@
   {
    "id": "blinq.me",
    "url": "https://blinq.me",
-   "readOn": "2026-12-17",
+   "readOn": "2026-12-20",
    "kind": "digital business card",
    "pagesRead": [
     "blinq.me/",
-    "blinq.me/pricing"
+    "blinq.me/pricing",
+    "blinq.me re-read 2026-12-20"
    ],
    "notes": [
     "Plan prices are in page scripts not shown to a plain",
-    "read."
+    "read. Re-read 2026-12-20: AI contacts platform: digital",
+    "cards, scan capture, CRM sync, email signatures; plan",
+    "amounts not in text read."
    ],
    "delivers": [
     "digital card shared by QR, tap, link or wallet",
@@ -136,13 +151,19 @@
   {
    "id": "hihello.com",
    "url": "https://www.hihello.com",
-   "readOn": "2026-12-17",
+   "readOn": "2026-12-20",
    "kind": "digital business card",
    "pagesRead": [
     "hihello.com/",
-    "hihello.com/pricing"
+    "hihello.com/pricing",
+    "hihello.com re-read 2026-12-20"
    ],
-   "notes": "Prices read from the public pricing page.",
+   "notes": [
+    "Prices read from the public pricing page. Re-read",
+    "2026-12-20: Free Personal plan with 2 cards;",
+    "organisation plans from $5 per user a month billed",
+    "yearly; demo for 100+ people."
+   ],
    "delivers": [
     "digital card by QR, widget, email, SMS, WhatsApp",
     "Apple and Google Wallet",
@@ -168,7 +189,9 @@
    ],
    "notes": [
     "Site is behind a bot check; facts from public search",
-    "excerpts only. Nothing was bypassed."
+    "excerpts only. Nothing was bypassed. Read again",
+    "2026-12-20: still behind a bot check; not seen, nothing",
+    "bypassed."
    ],
    "delivers": [
     "brand strategy and positioning",
@@ -186,15 +209,18 @@
   {
    "id": "marrow.red",
    "url": "https://www.marrow.red",
-   "readOn": "2026-12-17",
+   "readOn": "2026-12-20",
    "kind": "brand studio, Dubai",
    "pagesRead": [
     "marrow.red/",
-    "marrow.red/work/"
+    "marrow.red/work/",
+    "marrow.red re-read 2026-12-20"
    ],
    "notes": [
     "Agency; case studies are shown work, studied and not",
-    "copied."
+    "copied. Re-read 2026-12-20: Dubai branding agency,",
+    "trusted by 150+ brands; brand strategy, storytelling,",
+    "packaging, content, PR and events."
    ],
    "delivers": [
     "brand strategy and storytelling",
@@ -214,15 +240,18 @@
   {
    "id": "vowels.ae",
    "url": "https://vowels.ae",
-   "readOn": "2026-12-17",
+   "readOn": "2026-12-20",
    "kind": "brand studio, Dubai",
    "pagesRead": [
     "vowels.ae/",
-    "vowels.ae/services"
+    "vowels.ae/services",
+    "vowels.ae re-read 2026-12-20"
    ],
    "notes": [
     "Eight named services; real estate and consultancy work",
-    "shown."
+    "shown. Re-read 2026-12-20: Dubai branding agency; studio",
+    "in India; four-step process: brand story, identity,",
+    "guidelines, activation; /pricing 404."
    ],
    "delivers": [
     "logo design",
@@ -241,13 +270,19 @@
   {
    "id": "aimstyle.com",
    "url": "https://www.aimstyle.com",
-   "readOn": "2026-12-17",
+   "readOn": "2026-12-20",
    "kind": "brand studio, Dubai",
    "pagesRead": [
     "aimstyle.com/",
-    "aimstyle.com/services"
+    "aimstyle.com/services",
+    "aimstyle.com re-read 2026-12-20"
    ],
-   "notes": "Services page renders in a browser; home page text read.",
+   "notes": [
+    "Services page renders in a browser; home page text read.",
+    "Re-read 2026-12-20: Branding agency in Dubai and Jordan;",
+    "brand audit, identity, strategy, guidelines, management",
+    "services."
+   ],
    "delivers": [
     "branding strategy",
     "visual identity",

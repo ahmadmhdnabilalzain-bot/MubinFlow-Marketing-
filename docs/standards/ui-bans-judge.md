@@ -12,78 +12,18 @@ other standards; this file names only which judge carries which.
 
 ## Picture judge (17 items)
 
-b3-054 b3-058 b3-064 b3-070 b3-074 b3-075 b3-079 b3-080 b2-B-12 b2-B-13
-b2-C-16 b2-C-17 b2-C-18 b2-C-19 b2-C-20 b2-C-21 b2-C-22
+b3: 54 58 64 70 74-75 79-80; b2-B: 12-13; b2-C: 16-22;
 
-## Visual judge (412 items)
+## Visual judge (384 items)
 
-b3-001 b3-002 b3-003 b3-004 b3-005 b3-006 b3-007 b3-008 b3-009 b3-010 b3-011
-b3-012 b3-013 b3-014 b3-015 b3-016 b3-017 b3-018 b3-019 b3-020 b3-024 b3-027
-b3-029 b3-030 b3-032 b3-033 b3-034 b3-035 b3-039 b3-040 b3-043 b3-046 b3-047
-b3-049 b3-050 b3-051 b3-052 b3-053 b3-057 b3-059 b3-060 b3-066 b3-069 b3-071
-b3-078 b3-082 b3-083 b3-084 b3-085 b3-086 b3-087 b3-088 b3-089 b3-090 b3-091
-b3-092 b3-093 b3-094 b3-095 b3-096 b3-097 b3-098 b3-099 b3-100 b3-101 b3-102
-b3-103 b3-105 b3-106 b3-108 b3-109 b3-110 b3-111 b3-112 b3-113 b3-114 b3-115
-b3-116 b3-117 b3-118 b3-120 b3-133 b3-134 b3-161 b3-165 b3-166 b3-168 b3-169
-b3-170 b3-171 b3-172 b3-175 b3-176 b3-177 b3-179 b3-180 b3-181 b3-182 b3-184
-b3-185 b3-186 b3-187 b3-188 b3-189 b3-190 b3-191 b3-192 b3-193 b3-194 b3-195
-b3-196 b3-197 b3-198 b3-199 b3-200 b2-B-02 b2-B-03 b2-B-04 b2-B-05 b2-B-06
-b2-B-08 b2-B-09 b2-B-14 b2-B-15 b2-C-23 b2-C-26 b2-C-27 b2-C-28 b2-E-35
-b2-E-36 b2-E-37 b2-E-38 b2-E-39 b2-E-40 logo-001 logo-001 logo-002 logo-003
-logo-004 logo-005 logo-006 logo-007 logo-008 logo-009 logo-010 logo-011
-logo-012 logo-013 logo-014 logo-015 logo-016 logo-017 logo-018 logo-019
-logo-020 logo-021 logo-022 logo-023 logo-024 logo-025 logo-002 logo-026
-logo-027 logo-028 logo-029 logo-030 logo-031 logo-032 logo-033 logo-034
-logo-035 logo-036 logo-037 logo-038 logo-039 logo-040 logo-041 logo-042
-logo-043 logo-044 logo-045 logo-046 logo-047 logo-048 logo-049 logo-050
-logo-003 logo-051 logo-052 logo-053 logo-054 logo-055 logo-056 logo-057
-logo-058 logo-059 logo-060 logo-061 logo-062 logo-063 logo-064 logo-065
-logo-066 logo-067 logo-068 logo-069 logo-070 logo-071 logo-072 logo-073
-logo-074 logo-075 logo-004 logo-076 logo-077 logo-078 logo-079 logo-080
-logo-081 logo-082 logo-083 logo-084 logo-085 logo-086 logo-087 logo-088
-logo-089 logo-090 logo-091 logo-092 logo-093 logo-094 logo-095 logo-096
-logo-097 logo-098 logo-099 logo-100 logo-101 logo-102 logo-103 logo-104
-logo-105 logo-005 logo-106 logo-107 logo-108 logo-109 logo-110 logo-111
-logo-112 logo-113 logo-114 logo-115 logo-116 logo-117 logo-118 logo-119
-logo-120 logo-121 logo-122 logo-123 logo-124 logo-125 logo-126 logo-127
-logo-128 logo-129 logo-130 logo-131 logo-132 logo-133 logo-134 logo-135
-logo-136 logo-137 logo-138 logo-139 logo-140 logo-141 logo-142 logo-143
-logo-144 logo-145 logo-146 logo-147 logo-148 logo-149 logo-150 logo-001
-logo-002 logo-003 logo-004 logo-005 logo-006 logo-007 logo-008 logo-009
-logo-010 card-001 card-001 card-002 card-003 card-004 card-005 card-006
-card-007 card-008 card-009 card-010 card-011 card-012 card-013 card-014
-card-015 card-016 card-017 card-018 card-019 card-020 card-021 card-022
-card-023 card-024 card-025 card-002 card-026 card-027 card-028 card-029
-card-030 card-031 card-032 card-033 card-034 card-035 card-036 card-037
-card-038 card-039 card-040 card-041 card-042 card-043 card-044 card-045
-card-046 card-047 card-048 card-049 card-050 card-051 card-052 card-053
-card-054 card-055 card-003 card-056 card-057 card-058 card-059 card-060
-card-061 card-062 card-063 card-064 card-065 card-066 card-067 card-068
-card-069 card-070 card-071 card-072 card-073 card-074 card-075 card-004
-card-076 card-077 card-078 card-079 card-080 card-081 card-082 card-083
-card-084 card-085 card-086 card-087 card-088 card-089 card-090 card-091
-card-092 card-093 card-094 card-095 card-096 card-097 card-098 card-099
-card-100 card-001 card-002 card-003 card-004 card-005 card-006 card-007
-card-008 card-009
+b3: 1-20 24 27 29-30 32-35 39-40 43 46-47 49-53 57 59-60 66 69 71 78 82-103
+105-106 108-118 120 133-134 161 165-166 168-172 175-177 179-182 184-200; b2-B:
+2-6 8-9 14-15; b2-C: 23 26-28; b2-E: 35-40; logo: 1-150; card: 1-100;
 
 ## Copy judge (128 items)
 
-b3-144 b3-146 b3-147 b3-148 b3-149 b3-150 b3-151 b3-152 b3-153 b3-154 b3-155
-b3-156 b3-157 b3-158 b3-159 b3-160 b2-C-30 b2-C-31 b2-C-33 seo-001 seo-002
-seo-003 seo-004 seo-005 seo-006 seo-007 seo-008 seo-009 seo-010 seo-011
-seo-012 seo-013 seo-014 seo-015 seo-016 seo-017 seo-018 seo-019 seo-020
-seo-021 seo-022 seo-023 seo-024 seo-025 seo-026 seo-027 seo-028 seo-029
-seo-030 seo-031 seo-032 seo-033 seo-034 seo-035 seo-036 seo-037 seo-038
-seo-039 seo-040 seo-041 seo-042 seo-043 seo-044 seo-045 seo-046 seo-047
-seo-048 seo-049 seo-050 seo-051 seo-052 seo-053 seo-054 seo-055 seo-056
-seo-057 seo-058 seo-059 seo-060 seo-061 seo-062 seo-063 seo-064 seo-065
-seo-066 seo-067 seo-068 seo-069 seo-070 seo-071 seo-072 seo-073 seo-074
-seo-075 seo-076 seo-077 seo-078 seo-079 seo-080 seo-081 seo-082 seo-083
-seo-084 seo-085 seo-086 seo-087 seo-088 seo-089 seo-090 seo-091 seo-092
-seo-093 seo-094 seo-095 seo-096 seo-097 seo-098 seo-099 seo-100 seo-001
-seo-002 seo-003 seo-004 seo-005 seo-006 seo-007 seo-008 seo-009
+b3: 144 146-160; b2-C: 30-31 33; seo: 1-100; seo2: 1-9;
 
 ## Flow judge (15 items)
 
-b3-121 b3-122 b3-123 b3-124 b3-125 b3-126 b3-127 b3-128 b3-129 b3-130 b3-135
-b3-137 b3-138 b3-139 b3-140
+b3: 121-130 135 137-140;

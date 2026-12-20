@@ -20,6 +20,27 @@ function wrap(text) {
   return line ? [...out, line] : out;
 }
 
+// ids as ranges: "b3-054 b3-055 b3-056 seo-001" -> "b3: 54-56; seo: 1".
+export function ranges(ids) {
+  const by = new Map();
+  for (const id of ids) {
+    const parts = id.split('-');
+    const n = parts.pop();
+    const tag = parts.join('-');
+    by.set(tag, [...(by.get(tag) ?? []), +n]);
+  }
+  return [...by].map(([tag, ns]) => {
+    const out = [];
+    for (let i = 0; i < ns.length; i++) {
+      let j = i;
+      while (ns[j + 1] === ns[j] + 1) j++;
+      out.push(j > i ? `${ns[i]}-${ns[j]}` : `${ns[i]}`);
+      i = j;
+    }
+    return `${tag}: ${out.join(' ')};`;
+  }).join(' ');
+}
+
 export function build() {
   const items = allItems().filter((i) => i.enforced === 'judge');
   const out = ['# Judge criteria for the banned patterns (4se, 4sh)', '',
@@ -33,7 +54,7 @@ export function build() {
   for (const [kind, title] of KINDS) {
     const mine = items.filter((i) => i.judge === kind);
     out.push(`## ${title} (${mine.length} items)`, '');
-    out.push(...wrap(mine.map((i) => i.id).join(' ')), '');
+    out.push(...wrap(ranges(mine.map((i) => i.id))), '');
   }
   return out.join('\n');
 }

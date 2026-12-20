@@ -1,6 +1,7 @@
 // LEDGER 4re: the client pays in full once the intake is complete and
 // the brief confirmed, before any concept; no concept work starts on an
 // unpaid order. Each rule here has a planted violation that is caught.
+import './lib/gate-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,6 +28,8 @@ const run = (...a) => spawnSync('node', [tool, ...a],
   { encoding: 'utf8' });
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const UNPAID = /REFUSED .*unpaid-order/;
+// the CLI is a child process: the paused gate (4tr) refuses first
+const REFUSED = /REFUSED .*(unpaid-order|4tr)/;
 
 /** Every refusal of a concept step on this order, from each entry
  * point: the hold list, the record gate and the order port. */
@@ -58,7 +61,7 @@ test('4re: no concept work starts on an unpaid order', async () => {
   // and through the real command: make, council, next
   for (const a of ['website-concept', 'concept-preview']) {
     const r = run('make', file, a, '--job-number', 'J1');
-    assert.match(r.stdout, UNPAID, `${a}: ${r.stdout}`);
+    assert.match(r.stdout, REFUSED, `${a}: ${r.stdout}`);
     assert.notEqual(r.status, 0);
   }
   assert.match(run('council', file).stdout, UNPAID);
