@@ -1,0 +1,26 @@
+# W-CAP-INTAKE run, 2026-12-20
+
+## --check before the intake (two files waited: exit 1)
+pending rival-gap files wait: social-static.json, video-a.json
+
+## intake on today's pending files (exit 0)
+social-content: 22 rows added (social-static 11, video-a 11)
+files taken in: 2
+
+## second run: files taken in: 0, org/rival-gaps unchanged
+## --check after: exit 0
+## node tools/rival-gaps-index.mjs; --check: exit 0
+
+## rival-gaps.test.mjs + rival-gaps-intake.test.mjs
+# tests 38
+# pass 38
+# fail 0
+
+## line length: ok (max 80)
+
+## wider runs
+node --test tools/*.test.mjs: 4 failures, all also failing on the
+merged base without this work: arabic-bypass (2), arabic-dict,
+client-ai-word. None touches rival gaps.
+npm run check: ui-bans step ran over 10 minutes; stopped, not
+failed. The intake --check step ahead of it passed.

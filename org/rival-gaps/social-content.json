@@ -3458,6 +3458,571 @@
    "unit": "rv-roi-content",
    "status": "closed-with-proof",
    "proof": "docs/verification/rv-roi-content.txt"
+  },
+  {
+   "id": "social-static.ogilvy.cap-t10",
+   "rival": "ogilvy",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": [
+     "Picture treatments (halftone, riso, grain, linocut) on a feed",
+     "picture: high-contrast black and white poster work."
+    ],
+    "evidence": [
+     "Home page read 2026-12-20 (tools/web.mjs read): poster tile",
+     "with high-contrast black-and-white typography; whalar.com",
+     "morphing GIF."
+    ]
+   },
+   "ours": [
+    "packages/image-effects holds 80+ looks and renders them",
+    "(lab/cap-map/social-static/out/effect-*.png) but no social",
+    "order calls them."
+   ],
+   "gap": [
+    "No order path applies a look to a picture before layout."
+   ],
+   "unit": "cm-ss-picture-pipe",
+   "status": "open"
+  },
+  {
+   "id": "social-static.feedbird.cap-t11",
+   "rival": "feedbird",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "Headlines that mix script, thin and heavy faces, a marker bar",
+     "behind words and a glow on type inside one headline."
+    ],
+    "evidence": [
+     "Showcase pictures opened 2026-12-20: feat-lessbooze-mocktails,",
+     "feat-millynnial-selfaware, feat-spinsudz-springcleaning, feat-",
+     "thecups tile set."
+    ]
+   },
+   "ours": [
+    "SlideCopy.headline is a plain string (packages/social-",
+    "templates/src/types.ts); no run markup, marker or glow."
+   ],
+   "gap": [
+    "No inline emphasis runs in a headline, English or Arabic."
+   ],
+   "unit": "cm-ss-runs",
+   "status": "open"
+  },
+  {
+   "id": "social-static.feedbird.cap-t12",
+   "rival": "feedbird",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "Photo-card on warm paper with a caption block and soft shadow",
+     "(keepsake frame)."
+    ],
+    "evidence": [
+     "Showcase tile 're lumi / Slow Beauty' opened 2026-12-20 from",
+     "the feedbird.com portfolio."
+    ]
+   },
+   "ours": [
+    "families/atelier.ts has a hairline frame only."
+   ],
+   "gap": [
+    "No photo-card family."
+   ],
+   "unit": "cm-ss-families",
+   "status": "open"
+  },
+  {
+   "id": "social-static.feedbird.cap-t13",
+   "rival": "feedbird",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "Listing strip: badge pill, four-cell icon row, phone and web",
+     "footer, order pill."
+    ],
+    "evidence": [
+     "Showcase tiles 'Charming Home For Sale' and 'Spring Cleaning?'",
+     "opened 2026-12-20."
+    ]
+   },
+   "ours": [
+    "icons.ts holds 10 icons, none for property; no icon-row or",
+    "contact-footer layout."
+   ],
+   "gap": [
+    "No listing or contact-strip layout and no property icons."
+   ],
+   "unit": "cm-ss-families",
+   "status": "open"
+  },
+  {
+   "id": "social-static.wearesocial.cap-t14",
+   "rival": "wearesocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://wearesocial.com/us/",
+    "what": [
+     "Meme and trend-native caption formats for social-first brands."
+    ],
+    "evidence": [
+     "Case tile 'Four Seasons Fully Conscious Baby' and the",
+     "Tripadvisor Gen Z case, read 2026-12-20; the memes were not",
+     "opened."
+    ]
+   },
+   "ours": [
+    "No caption-over-image or reaction-grid layout in",
+    "packages/social-templates."
+   ],
+   "gap": [
+    "No trend-native format."
+   ],
+   "unit": "cm-ss-trend",
+   "status": "open"
+  },
+  {
+   "id": "social-static.99dollarsocial.cap-t15",
+   "rival": "99dollarsocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "People as the subject of a post, the same person across a set."
+    ],
+    "evidence": [
+     "Hero and gallery tiles (real estate, beauty, food) and",
+     "feedbird showcase tiles with a person as subject, opened",
+     "2026-12-20."
+    ]
+   },
+   "ours": [
+    "tools/lib/social-pictures.mjs adds 'no people's faces' to",
+    "every prompt; media-gen continuity.ts holds a character sheet",
+    "the social order does not use."
+   ],
+   "gap": [
+    "No people pictures and no character kept across a set."
+   ],
+   "unit": "cm-ss-picture-pipe",
+   "status": "open"
+  },
+  {
+   "id": "social-static.ogilvy.cap-t16",
+   "rival": "ogilvy",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": [
+     "Illustrated overlay art (drawn bills, boxes, icon-style",
+     "figure) over a photograph."
+    ],
+    "evidence": [
+     "Home page tiles read 2026-12-20; the drawn layer is seen from",
+     "the tile alt text and picture only."
+    ]
+   },
+   "ours": [
+    "families/crumb.ts has CSS tape and sticker boxes; no drawn",
+    "overlay set placed over a finished picture."
+   ],
+   "gap": [
+    "No overlay layer."
+   ],
+   "unit": "cm-ss-overlay",
+   "status": "open"
+  },
+  {
+   "id": "social-static.wearesocial.cap-t17",
+   "rival": "wearesocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://wearesocial.com/us/",
+    "what": [
+     "Animated post loops (phone GIF, brand-refresh GIF, morphing",
+     "balloon GIF)."
+    ],
+    "evidence": [
+     "wearesocial.com/us adidas-iphone-1.gif and Tripadvisor GIF;",
+     "whalar.com Balloon_Morph-V003.gif, read 2026-12-20."
+    ]
+   },
+   "ours": [
+    "packages/motion-html renders video only; no GIF or loop",
+    "output, no animated-still template."
+   ],
+   "gap": [
+    "No animated post loop."
+   ],
+   "unit": "cm-ss-loop",
+   "status": "open"
+  },
+  {
+   "id": "social-static.99dollarsocial.cap-t18",
+   "rival": "99dollarsocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "One plan delivered in each platform's native size (Facebook,",
+     "Instagram, LinkedIn, X, Pinterest, TikTok, Google)."
+    ],
+    "evidence": [
+     "Home and pricing pages read 2026-12-20; superside.com 'one",
+     "idea in, hundreds of variants out, across markets and",
+     "formats'."
+    ]
+   },
+   "ours": [
+    "MARKETING_SHAPES is 1:1, 4:5, 9:16 only; run.txt shows a",
+    "1.91:1 ad refused."
+   ],
+   "gap": [
+    "No platform-native size set from one design."
+   ],
+   "unit": "cm-ss-sizes",
+   "status": "open"
+  },
+  {
+   "id": "social-static.superside.cap-t19",
+   "rival": "superside",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "Variant matrix from one idea: hook, picture, call to action",
+     "and layout across formats."
+    ],
+    "evidence": [
+     "Home page read 2026-12-20; jellyfish.com and trypencil.com:",
+     "thousands of assets, 235,000 AI-generated assets."
+    ]
+   },
+   "ours": [
+    "packages/social-chain makes one set per brief; no matrix and",
+    "no trait labels."
+   ],
+   "gap": [
+    "No variant matrix."
+   ],
+   "unit": "cm-ss-variants",
+   "status": "open"
+  },
+  {
+   "id": "social-static.superside.cap-t20",
+   "rival": "superside",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "Performance data read per ad, winning traits named, next",
+     "concepts briefed from them."
+    ],
+    "evidence": [
+     "Home page 'Superside Performance' and 'Concept agent' read",
+     "2026-12-20; jellyfish.com Switchboard."
+    ]
+   },
+   "ours": [
+    "packages/ad-report joins campaign-day rows only; nothing reads",
+    "per-ad results or writes the next brief."
+   ],
+   "gap": [
+    "No winners step."
+   ],
+   "unit": "cm-ss-winners",
+   "status": "open"
+  },
+  {
+   "id": "video-a.higgsfield.last-frame",
+   "rival": "higgsfield",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://higgsfield.ai",
+    "what": [
+     "Extend a clip forward or back; chained shots start from the",
+     "last frame."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "No code makes the last frame of a clip, so a chained shot",
+    "cannot start from the one before (T09)."
+   ],
+   "unit": "va-lastframe",
+   "status": "open"
+  },
+  {
+   "id": "video-a.kling.voice-bound-character",
+   "rival": "kling",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://klingai.com",
+    "what": [
+     "A character element with a voice bound to it, so the same",
+     "person sounds the same in every shot."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "A character has no voice on the continuity sheet (T13)."
+   ],
+   "unit": "va-char-voice",
+   "status": "open"
+  },
+  {
+   "id": "video-a.kling.recorded-voice-performance",
+   "rival": "kling",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai/models/alibaba/happy-wan/reference-to-video",
+    "what": [
+     "Reference audio drives what a character says and how it",
+     "sounds."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "The ops take audio references but the storyboard batch has no",
+    "voice stage and no shot is fitted to a voice (T12)."
+   ],
+   "unit": "va-speech-shot",
+   "status": "open"
+  },
+  {
+   "id": "video-a.fal.lip-sync-measure",
+   "rival": "fal",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai/explore",
+    "what": [
+     "Models tagged lipsync; studios check the mouth against the",
+     "sound."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Nothing measures mouth against sound (T14)."
+   ],
+   "unit": "va-sync-check",
+   "status": "open"
+  },
+  {
+   "id": "video-a.asteria.dub-relip",
+   "rival": "asteria",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.layer3labs.io/guides/ai-native-film-studios",
+    "what": [
+     "Dubbed audio with the picture following it."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Dub audio exists but no flow re-times the mouth to it (T15)."
+   ],
+   "unit": "va-dub-relip",
+   "status": "open"
+  },
+  {
+   "id": "video-a.promise.animatic",
+   "rival": "promise",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://variety.com/vip",
+    "what": [
+     "Previs of the film before the costly shots are made."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "No animatic from a storyboard (T19)."
+   ],
+   "unit": "va-animatic",
+   "status": "open"
+  },
+  {
+   "id": "video-a.utopai.face-drift-measure",
+   "rival": "utopai",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.layer3labs.io/guides/ai-native-film-studios",
+    "what": [
+     "Script breakdown into characters and shots, with identity held",
+     "across them."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Face drift across shots is not measured by a machine (T21)."
+   ],
+   "unit": "va-face-hold",
+   "status": "open"
+  },
+  {
+   "id": "video-a.fal.catalogue-flags",
+   "rival": "fal",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai/models/alibaba/happy-wan/reference-to-video",
+    "what": [
+     "Multi-shot and motion-from-film are advertised capabilities of",
+     "the model."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "The catalogue rows do not list multi-shot or motion-transfer",
+    "(T07, T17)."
+   ],
+   "unit": "va-cat-flags",
+   "status": "open"
+  },
+  {
+   "id": "video-a.higgsfield.trained-character",
+   "rival": "higgsfield",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://higgsfield.ai",
+    "what": [
+     "A character trained once from 20 to 80 photos."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Needs a model outside 4pa and 4pc (T06). A lead decision."
+   ],
+   "unit": "owner:4pc",
+   "status": "open"
+  },
+  {
+   "id": "video-a.runway.enlarge-new-frames",
+   "rival": "runway",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://runway.com",
+    "what": [
+     "Finishing to cinema size and smoother motion."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Refused on purpose in packages/edit/src/refuse.ts and no",
+    "allowed model does it (T25). A lead decision."
+   ],
+   "unit": "owner:4pa",
+   "status": "open"
+  },
+  {
+   "id": "video-a.primordial-soup.relight-hybrid",
+   "rival": "primordial-soup",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.layer3labs.io/guides/ai-native-film-studios",
+    "what": [
+     "Relight and grade real footage blended with AI shots."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Relight is refused for want of an allowed model (T26). A lead",
+    "decision."
+   ],
+   "unit": "owner:4pa",
+   "status": "open"
   }
  ]
 }

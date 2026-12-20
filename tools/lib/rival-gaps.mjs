@@ -11,6 +11,10 @@ export const SERVICES = ['website', 'logo', 'social-content', 'seo-geo',
 /** What a client meets (4sl); every rival has a row for each. */
 export const ASPECTS = ['work', 'speed', 'experience', 'arabic',
   'after-sale', 'delivery', 'price'];
+/** A capability row from a cap map (W-CAP-INTAKE): the technique is in
+ * the row id, so it is not one of the seven every rival must cover, and
+ * its rival may be a tool outside the service's rival list. */
+export const CAPABILITY_ASPECT = 'capability';
 export const STATUSES = ['open', 'building', 'closed-with-proof',
   'exception'];
 /** The only exceptions to 4sn (4so). */
@@ -93,10 +97,16 @@ export function rowProblems(row, known) {
   for (const k of ['id', 'rival', 'ours', 'gap', 'unit']) {
     if (!str(row[k])) p.push(`${at}: ${k} is empty`);
   }
-  if (!known.has(row.rival)) p.push(`${at}: unknown rival ${row.rival}`);
+  const cap = row.aspect === CAPABILITY_ASPECT
+    && /^[a-z0-9][a-z0-9-]*$/.test(row.rival ?? '');
+  if (!known.has(row.rival) && !cap) {
+    p.push(`${at}: unknown rival ${row.rival}`);
+  }
   const a = row.aspect, c = row.capability;
   if (str(a) === str(c)) p.push(`${at}: give an aspect or a capability`);
-  if (str(a) && !ASPECTS.includes(a)) p.push(`${at}: aspect ${a}`);
+  if (str(a) && !ASPECTS.includes(a) && a !== CAPABILITY_ASPECT) {
+    p.push(`${at}: aspect ${a}`);
+  }
   if (JSON.stringify(row).includes('effects-verdicts')) {
     p.push(`${at}: cites org/effects-verdicts.json, which is void (4tl)`);
   }
