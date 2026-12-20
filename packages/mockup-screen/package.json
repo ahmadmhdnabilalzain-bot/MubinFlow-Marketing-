@@ -1,0 +1,23 @@
+{
+  "name": "@payroll/marketing-mockup-screen",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "live": "tsx live/run.ts"
+  },
+  "dependencies": {
+    "@payroll/marketing-mockup-studio": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.63.0",
+    "three": "0.187.0",
+    "tsx": "4.23.15"
+  }
+}
