@@ -2898,12 +2898,22 @@
     ]
    },
    "ours": [
-    "Not built: the report shows reach and engagement, not",
-    "sales."
+    "The month's report adds the client's own recorded sales and",
+    "enquiries and the places they met us, in the honest results",
+    "wording (packages/worker-service/src/ads-roi.ts): both counts",
+    "side by side and never added, an estimate with a range, and",
+    "\"not measurable yet\" where nothing is recorded."
    ],
-   "gap": "Needs the conversions package wired to this order.",
+   "gap": [
+    "Closed 2026-12-20: a month of recorded figures through the",
+    "jobs table (rv-ads-roi); test",
+    "packages/worker-service/tests/ads-roi.test.ts. The client's own",
+    "records are a recorded stand-in until the first live account",
+    "(4uo)."
+   ],
    "unit": "rv-ads-roi",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-roi.txt"
   },
   {
    "id": "social-campaigns.viralnation.cap-roi-attribution",
@@ -2922,12 +2932,22 @@
     ]
    },
    "ours": [
-    "Not built: the report shows reach and engagement, not",
-    "sales."
+    "The month's report adds the client's own recorded sales and",
+    "enquiries and the places they met us, in the honest results",
+    "wording (packages/worker-service/src/ads-roi.ts): both counts",
+    "side by side and never added, an estimate with a range, and",
+    "\"not measurable yet\" where nothing is recorded."
    ],
-   "gap": "Needs the conversions package wired to this order.",
+   "gap": [
+    "Closed 2026-12-20: a month of recorded figures through the",
+    "jobs table (rv-ads-roi); test",
+    "packages/worker-service/tests/ads-roi.test.ts. The client's own",
+    "records are a recorded stand-in until the first live account",
+    "(4uo)."
+   ],
    "unit": "rv-ads-roi",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-roi.txt"
   },
   {
    "id": "social-campaigns.superside.cap-roi-attribution",
@@ -2946,12 +2966,22 @@
     ]
    },
    "ours": [
-    "Not built: the report shows reach and engagement, not",
-    "sales."
+    "The month's report adds the client's own recorded sales and",
+    "enquiries and the places they met us, in the honest results",
+    "wording (packages/worker-service/src/ads-roi.ts): both counts",
+    "side by side and never added, an estimate with a range, and",
+    "\"not measurable yet\" where nothing is recorded."
    ],
-   "gap": "Needs the conversions package wired to this order.",
+   "gap": [
+    "Closed 2026-12-20: a month of recorded figures through the",
+    "jobs table (rv-ads-roi); test",
+    "packages/worker-service/tests/ads-roi.test.ts. The client's own",
+    "records are a recorded stand-in until the first live account",
+    "(4uo)."
+   ],
    "unit": "rv-ads-roi",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-roi.txt"
   },
   {
    "id": "social-campaigns.viralnation.cap-community-management",

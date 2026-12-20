@@ -2616,9 +2616,15 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-attribution':
+        specifier: workspace:*
+        version: link:../attribution
       '@payroll/marketing-connect-zernio':
         specifier: workspace:*
         version: link:../connect-zernio
+      '@payroll/marketing-conversions':
+        specifier: workspace:*
+        version: link:../conversions
       '@payroll/marketing-listening':
         specifier: workspace:*
         version: link:../listening
