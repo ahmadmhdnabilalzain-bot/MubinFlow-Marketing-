@@ -57,8 +57,17 @@ export type MarketingIntakeAgentTurn = {
 /** LEDGER 4me: a reply in Arabic passes the engine's checks before it
  * is sent; what it breaks goes back to the agent as the notice. */
 const arabicFaults = (say: string, v?: "msa" | "gulf") =>
-  marketingArabicChatFaults(say, v)
+  (arabicShare(say) < 0.5 ? [] : marketingArabicChatFaults(say, v))
   .map((f) => `Arabic in your reply: ${f}`);
+
+/** The share of a reply's letters that are Arabic: a reply in English
+ * that only quotes an Arabic name is not an Arabic reply, and its Latin
+ * commas are right. */
+export const arabicShare = (say: string): number => {
+  const letters = say.match(/\p{L}/gu)?.length ?? 0;
+  const arabic = say.match(/[\u0621-\u064A]/g)?.length ?? 0;
+  return letters === 0 ? 0 : arabic / letters;
+};
 
 const spoke = (st: MarketingIntakeChatState) =>
   st.turns.some((t) => t.from === "client");

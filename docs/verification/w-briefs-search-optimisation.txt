@@ -1,0 +1,99 @@
+W-BRIEFS search-optimisation filed run, 2026-12-20 (LEDGER 4kg, 4lc, 4ui, 4ua, 4fq, 4rz).
+Live: the real runChat (order, intake stages, pool opened by the door),
+Sonnet drafting through doorSession, scripted client. Held: the Opus
+review step (4ua) and judging (4sm); neither ran and none is counted as
+passed. The in-chat cold reviewer (account-manager, Sonnet) did run.
+COST: 8 calls, USD 1.290. Expected (W-POOL-2 estimate, seo-geo): cold
+opening about 0.42, warm 0.07 to 0.08. Actual: call 1: USD 0.468; call 8: USD 0.435.
+The cold call near the end is the reviewer: another role, another door
+prefix, so a fresh cache write. Turn costs rise from 0.05 to 0.09 as
+the transcript grows. Where the first call is warm, an earlier run of
+the same service had written the cache within the hour.
+==================================================================
+W-BRIEFS search-optimisation, 2026-12-20; cap none (4ui)
+SCRIPTED ANSWERS (tools/fixtures/w-briefs-answers.mjs):
+  opening: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. We want more cake orders by phone and WhatsApp: about 12 a month now, 35 within six months. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning with local dates. Our website is example.com.
+  when /name|number|reach|contact|approv/i: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example.
+  when /sell|buyer|offer|what do you/i: We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings.
+  when /competitor|choose you|different|why/i: Our rivals are Dune Ovens and Marina Crumb. People pick us because everything is baked the same morning in our own kitchen with local dates.
+  when /language|arabic/i: Arabic and English, Arabic first.
+  when /site|rank|cited|admire|like/i: I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites.
+  when /copy|case stud|reviews|photos|logo|written|made/i: We have photos and a logo. We need page copy and more reviews written.
+  when /route|lean on|direction|first\?/i: Local visibility first: maps, reviews and area pages.
+  when /priorit|pages|services|products|matter most/i: Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait.
+  when /branch|area|locat|profile/i: One kitchen in Sharjah serving Sharjah, Dubai and Ajman, with one Google Business Profile.
+  when /search console|analytics|editor|access/i: My nephew Omar holds Search Console, analytics and the website editor, and can add you.
+  when /who changes|developer|agency|redesign|move/i: Omar changes the site on WordPress; no redesign is planned.
+  when /date|begin|start|when/i: Please begin on Sunday 3 January 2027.
+  when /licen|permit/i: No licence number needs to show on pages.
+  when /yes|approve|deliver|list|confirm/i: Yes, that list is right. I approve it.
+
+START: {"ok":true}
+
+CLIENT 1: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. We want more cake orders by phone and WhatsApp: about 12 a month now, 35 within six months. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning with local dates. Our website is example.com.
+AGENT: Thank you, Noor, that's a clear start. I have you as Noor, Kestrel Bakery, on +971 50 000 0000 (WhatsApp) and owner@kestrel.example. Is that right? Next, a few questions on taste: 1. Name two or three sites that rank or get cited well in bakery and cake search, or that you admire, and say what you like about each. If none come to mind, say "show me three directions". 2. Do you already have page copy, reviews, photos of your cakes and a logo we can use, or should any of them be written or made?
+[ok=true ready=false spent=0.569]
+
+CLIENT 2: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. We have photos and a logo. We need page copy and more reviews written. Local visibility first: maps, reviews and area pages. Please begin on Sunday 3 January 2027.
+AGENT: Thank you, Noor. I have noted example.com/cakes (the clear layout and warm photos), local visibility first (maps, reviews and area pages), and a start on Sunday 3 January 2027. You already have photos and a logo. We will write the page copy and plan how to gather more reviews. Now the scope, in three questions: 1. Which cakes, pastries or pages matter most to rank first, and which can wait? 2. How many branches or areas do you serve, and does each have a Google Business Profile? 3. Should the work be in English, Arabic or both? Arabic is written in Modern Standard Arabic.
+[ok=true ready=false spent=0.628]
+
+CLIENT 3: Arabic and English, Arabic first. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. We have photos and a logo. We need page copy and more reviews written. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. One kitchen in Sharjah serving Sharjah, Dubai and Ajman, with one Google Business Profile. Please begin on Sunday 3 January 2027.
+AGENT: Thank you, Noor. I have noted: Arabic and English, with Arabic first. Celebration cakes and date-and-cardamom loaves come first, and catering boxes can wait. You have one kitchen in Sharjah serving Sharjah, Dubai and Ajman, with one Google Business Profile. Last stage, the technical side, in three questions: 1. Who can give us Search Console, analytics and website editor access? A name or role is enough. You share access yourself, and we never take or store passwords. 2. Who changes your website (an agency, a developer or you)? Are any redesigns or moves planned? 3. Does your food business need a licence or permit number shown on your pages, for example a trade licence or a municipality food permit? We only show what you give us and never claim compliance.
+[ok=true ready=false spent=0.690]
+
+CLIENT 4: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. One kitchen in Sharjah serving Sharjah, Dubai and Ajman, with one Google Business Profile. My nephew Omar holds Search Console, analytics and the website editor, and can add you. Omar changes the site on WordPress; no redesign is planned. Please begin on Sunday 3 January 2027. No licence number needs to show on pages.
+AGENT: Thank you, Noor, and thank you to Omar. I have it all. Omar holds Search Console, analytics and the WordPress editor, and he will add us. You share access yourselves and we never take or store passwords. Omar makes the site changes, no redesign is planned, and no licence number needs to show on your pages. Here is the exact list of what we will deliver, starting Sunday 3 January 2027: 1. A keyword map in Arabic and English: celebration cakes and date-and-cardamom loaves first, catering boxes later. 2. A Google Business Profile plan for the Sharjah kitchen, covering Sharjah, Dubai and Ajman, with one profile. 3. A plan for three area pages (Sharjah, Dubai, Ajman). 4. Page copy for the priority pages, written in Modern Standard Arabic first, then English. 5. A plan to gather more customer reviews. You send the requests, and we never write fake reviews. 6. A direct-answer paragraph and an FAQ with markup on each priority page, so search and AI assistants can quote you correctly. 7. A technical audit and a list of changes for Omar to apply on WordPress. We do not edit your live site ourselves. 8. A fixed set of Arabic and English test questions put to AI assistants, with a log of what they say about Kestrel Bakery. 9. A monthly report on calls and WhatsApp cake orders against your baseline of about 12 a month. We promise no rank or result. Please press Approve or say yes if this list is right. Tell me if you want any line changed.
+[ok=true ready=true spent=1.290]
+
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"search-order"}
+
+THE DOOR'S USAGE LINES (/tmp/claude-0/s/806851832365/scratchpad/jobs-search-optimisation-2/internal/INT-intake-kestrel-bakery)
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.46836,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.040573,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.059623,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.059143,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.062617,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.081406,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.08342,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.434548,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"a32bbc43ae7dbcd7"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}]}}
+
+model calls 8, total USD 1.290 (no cap, 4ui)
+OPUS REVIEW STEP: held (4ua); judging: held (4sm); not run, not counted as passed.
+
+THE BRIEF (state.brief of the signed chat):
+## Business
+Kestrel Bakery, Sharjah. Owner: Noor. Date-and-cardamom loaves, pastries and celebration cakes for families and small offices, baked the same morning with local dates.
+## Goal
+More cake orders by phone and WhatsApp: about 12 a month now, target 35 within six months.
+## Why us and rivals
+Baked the same morning with local dates. Rivals: Dune Ovens, Marina Crumb.
+## Site
+example.com
+## Reference
+example.com/cakes: clear layout and warm photos.
+## Route
+Local visibility first: maps, reviews and area pages.
+## Assets
+Client has photos and a logo. Page copy must be written; more reviews needed.
+## Start
+Sunday 3 January 2027.
+## Priorities
+Celebration cakes and date-and-cardamom loaves first; catering boxes later.
+## Locations
+One kitchen in Sharjah serving Sharjah, Dubai and Ajman; one Google Business Profile.
+## Language
+Arabic and English, Arabic first (Modern Standard Arabic).
+## Site and reference
+example.com. Reference: example.com/cakes, clear layout and warm photos.
+## Priorities and locations
+Celebration cakes and date-and-cardamom loaves first; catering boxes later. One kitchen in Sharjah serving Sharjah, Dubai and Ajman; one Google Business Profile.
+## Access and site changes
+Omar (client's nephew) holds Search Console, analytics and WordPress editor and will add us; client shares access, no passwords taken. Omar applies site changes; no redesign planned. Client checks the read-back now.
+## Licence
+No licence number needs to show on pages.
+
+GATE gateClientText(brief): pass (sections: ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok)
+QUESTION SET COMPLETENESS: missing=[] problems=[] ready=true review={"enough":true,"gaps":[],"later":["Audience is only implied in the business line (families and small offices); a short line on who orders cakes (gifts, birthdays, offices) and in which language they search would help the keyword map.","Brand voice, colours and any guidelines are not stated; only that a logo and photos are held. Ask for them before the page copy is written.","Review plan wording says 'You send the requests'; confirm who sends. Requests to real customers need the client's release.","Sharjah kitchen address and whether it is a storefront or a service-area profile are not given for the Business Profile.","The reference page example.com/cakes has no rival names or detail beyond layout and photos.","Who checks the read-back, and by when, is not dated."],"by":"account-manager","briefVersion":4,"scenario":"new","at":"2026-12-20T10:14:51.901Z"}
+

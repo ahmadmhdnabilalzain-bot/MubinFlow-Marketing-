@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 33 open, 73 proven.
+All journeys: 29 open, 77 proven.
 
 ## Website (website): 6 open, 13 proven
 
@@ -126,7 +126,7 @@ All journeys: 33 open, 73 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Logo, cards, signatures, stamps (logo): 3 open, 14 proven
+## Logo, cards, signatures, stamps (logo): 2 open, 15 proven
 
 - **LOGO-01** sign-up: proven, unit W-Z3
   - code:
@@ -139,13 +139,12 @@ All journeys: 33 open, 73 proven.
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **LOGO-03** brief: open, unit w-card-redesign
+- **LOGO-03** brief: proven, unit w-card-redesign
   - code:
-    packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: the question set "logo-identity" exists; no filed run shows a brief
-    written for it
+    packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
+    at
+  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
+  - live: docs/verification/w-briefs-logo-identity.txt
 - **LOGO-04** read-back and the client's confirm: proven, unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
   - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
@@ -221,7 +220,7 @@ All journeys: 33 open, 73 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 8 open, 9 proven
+## Social media content (social-content): 7 open, 10 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -234,13 +233,12 @@ All journeys: 33 open, 73 proven.
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **SOC-03** brief: open, unit w-social-beat
+- **SOC-03** brief: proven, unit w-social-beat
   - code:
-    packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: the question set "organic-social" exists, but nothing runs the chat
-    for it and no filed run shows a brief written for it
+    packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
+    at
+  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
+  - live: docs/verification/w-briefs-organic-social.txt
 - **SOC-04** read-back and the client's confirm: proven, unit w-j-readback
   - code: packages/worker-service/src/social-order.ts:socialOrderJobs
   - test: packages/worker-service/tests/social-order.test.ts:makes nothing
@@ -324,7 +322,7 @@ All journeys: 33 open, 73 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## SEO, GEO and related services (seo-geo): 3 open, 15 proven
+## SEO, GEO and related services (seo-geo): 2 open, 16 proven
 
 - **SEO-01** sign-up: proven, unit W-Z3
   - code:
@@ -337,13 +335,12 @@ All journeys: 33 open, 73 proven.
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **SEO-03** brief: open, unit w-seo-beat
+- **SEO-03** brief: proven, unit w-seo-beat
   - code:
-    packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: the question set "search-optimisation" exists; no filed run shows a
-    brief written for it
+    packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
+    at
+  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
+  - live: docs/verification/w-briefs-search-optimisation.txt
 - **SEO-04** read-back and the client's confirm: proven, unit w-j-readback
   - code: packages/worker-service/src/search-order.ts:clientStep
   - test: packages/worker-service/tests/search-order.test.ts:stops at the
@@ -422,7 +419,7 @@ All journeys: 33 open, 73 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social scheduling and campaigns (social-campaigns): 10 open, 6 proven
+## Social scheduling and campaigns (social-campaigns): 9 open, 7 proven
 
 - **CAM-01** sign-up: proven, unit W-Z3
   - code:
@@ -435,13 +432,12 @@ All journeys: 33 open, 73 proven.
   - test: apps/web/tests/service-chats.test.ts:starts for the service named,
     not only the website
   - live: docs/verification/w-z-journeys.txt
-- **CAM-03** brief: open, unit unowned
+- **CAM-03** brief: proven, unit unowned
   - code:
-    packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: the question set "paid-social" exists; no filed run shows a brief
-    written for it
+    packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeCh
+    at
+  - test: tools/w-briefs.test.mjs:brief passes the owner-terms gate
+  - live: docs/verification/w-briefs-paid-social.txt
 - **CAM-04** read-back and the client's confirm: proven, unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
   - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
@@ -646,13 +642,10 @@ All journeys: 33 open, 73 proven.
 - W-M2: 6
 - w-senior-bar: 4
 - W-F2: 4
-- w-social-beat: 2
 - W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
 - owner (4ro): 1
-- w-seo-beat: 1
-- w-card-redesign: 1
-- unowned: 1
+- w-social-beat: 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1
