@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T22:41Z
+Updated: 2026-12-20T22:56Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,26 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-20T22:56Z. Merged since 22:41: cm-b-strands, ar,
+cap-shader-author, scene-events, scene-sequence, embed-targets,
+cm-vb-stylise, geo-motion, loop-check, liquid, particles, 3d-path,
+fx-joins, data-batch, puppet, physics2d (rapier2d-compat 0.21.0 added
+by the worker on the lead's ruling), alpha-out, lottie-out,
+dialogue-shot (USD 0.65 fal), cm-b-hls, cm-b-alpha, review cap-video
+(8 fixes), w-arabic-gate (seat tier done: 26 groups gated; search,
+social, ads-order, schedule-order held, FIX-ARABIC-HELD clears them,
+then the lead re-runs the seat tier for those four). Suites after
+merge: site-runtime 597, media-gen 572, video-tools 55, shader-library
+361, scene-sequence 38, embed-targets 44, studio 1076 with one known
+red (families folder list: FIX-STUDIO-FAMILIES, then
+FIX-STUDIO-FAMILIES-N registers stylise, geo, particles, joins-fx,
+puppet, physics2d and the rest). Running: va-cat-flags, cm-b-know,
+review cap-batch3, rive-play, lottie-in, track, diagram, FIX-INTEG-1,
+FIX-EXAM-3, FIX-FOLLOWUPS-2, review cap-social, cap-web-c map.
+Next, the reach step (4vy): packages are built but no order path
+imports web-a packages yet; one reach unit per group wires them into
+the maker's path and its knowledge, then rows close with that proof.
 
 Night state 2026-12-20T22:29Z. Merged 20 units: review-combo-arabic (7 bugs
 fixed), cm-vb-path-morph, cm-vb-bar-race, cm-vb-writeon, cm-b-fluid,
