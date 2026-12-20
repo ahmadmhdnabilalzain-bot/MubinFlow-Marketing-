@@ -1678,5 +1678,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: 200 banned patterns for every agent"
+ },
+ {
+  "id": "4si",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: a rule is done only after prompt, check, live and owner run"
  }
 ]

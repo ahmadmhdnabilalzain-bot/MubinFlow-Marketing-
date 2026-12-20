@@ -7946,3 +7946,13 @@ The owner's words are in
   WebGL budget, hero reveal, faces, UAE week and formats, the real
   device gap) are in docs/standards/ui-bans-3.md, from
   docs/briefs/w-k-ui-bans-3.md.
+- **4si** (2026-12-20) Owner: "i am assuming when i say add stuff
+  that in the future when i do any test, not a single mistake will
+  happen. so make sure this is the case." Rule: an owner rule is done
+  only when (1) it is in the prompt of every agent it binds, (2) a
+  code check or judge fails on a planted breach of it, (3) a live run
+  through the real agents on a realistic case shows it obeyed, and
+  (4) an owner-style acceptance run (the owner's own path, EN and AR,
+  phone and desktop) finds no breach. The lead reports a rule done to
+  the owner only after all four, with the run filed; anything short
+  of that is reported as not done, with the gap named.
