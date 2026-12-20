@@ -5,7 +5,10 @@ import type {
   MarketingAdjustmentRound, MarketingFinalApproval, MarketingJobBy,
   MarketingJobHosting, MarketingLiveCheck, MarketingSiteBar,
 } from "@payroll/contract";
-import { marketingRoundKey } from "@payroll/contract";
+import {
+  marketingRoundKey, MARKETING_REVISION_ROUNDS,
+  MARKETING_ROUNDS_USED_MESSAGE,
+} from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
@@ -44,13 +47,16 @@ export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
     if (!all.ok) return all;
     const round = all.records.reduce((m, x) =>
       Math.max(m, x.record.round), 0) + 1;
+    if (round > MARKETING_REVISION_ROUNDS) return marketingRefuse(
+      "rounds-used", MARKETING_ROUNDS_USED_MESSAGE);
     const rec: MarketingAdjustmentRound = { ...a, round,
-      askedAt: env.now(), done: false };
+      of: MARKETING_REVISION_ROUNDS, askedAt: env.now(), done: false };
     const put = await tx.create(a.client, "job-adjustment", rec);
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: a.client,
       job: a.jobNumber, by, kind: "adjustment", ref: `round ${round}`,
-      what: `Round ${round} asked: ${a.request}`.slice(0, 300) });
+      what: `Round ${round} of ${MARKETING_REVISION_ROUNDS} asked: `
+        + a.request.slice(0, 300) });
     return ev.ok ? marketingOk({ round }) : ev;
   });
 }

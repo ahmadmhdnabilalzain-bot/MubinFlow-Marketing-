@@ -140,17 +140,19 @@ describe("hosting, adjustments, approval, live check", () => {
     expect(rec.ok && rec.record.done).toBe(false);
     const again = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "And the address");
-    expect(again.ok).toBe(false);
+    expect(again.ok).toBe(false); // the first round is still open
     const done = await marketingDoneAdjustment(w.env, agent,
       { client: C, jobNumber: w.job, round: 1 }, "Larger phone number");
     expect(done.ok).toBe(true);
-    // one free revision (LEDGER 4ea): a second is a paid change order
+    // two rounds are included (LEDGER 4qr): the third is refused
     const next = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "And the address");
-    expect(!next.ok && next.code).toBe("rounds-used");
-    const more = await marketingAdjustmentAsked(w.env, C, w.job, client,
-      "And the address", 2);
-    expect(more.ok && more.round).toBe(2);
+    expect(next.ok && next.round).toBe(2);
+    await marketingDoneAdjustment(w.env, agent,
+      { client: C, jobNumber: w.job, round: 2 }, "Address added");
+    const third = await marketingAdjustmentAsked(w.env, C, w.job, client,
+      "And the hours");
+    expect(!third.ok && third.code).toBe("rounds-used");
   });
   it("only the client approves; an agent's approval is refused",
     async () => {

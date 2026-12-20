@@ -7,8 +7,9 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
-import { MarketingJobBy, MarketingJobNumber }
-  from "./marketing-product-job";
+import {
+  MARKETING_REVISION_ROUNDS, MarketingJobBy, MarketingJobNumber,
+} from "./marketing-product-job";
 
 /** Where the client says the site is hosted. */
 export const MARKETING_HOST_ANSWERS = ["cloudflare", "uae-registrar",
@@ -46,7 +47,11 @@ export type MarketingJobHosting = z.infer<typeof MarketingJobHosting>;
 export const MarketingAdjustmentRound = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
-  round: z.number().int().min(1),
+  /** At most the rounds the order includes (LEDGER 4qr): a third
+   * round cannot be stored. */
+  round: z.number().int().min(1).max(MARKETING_REVISION_ROUNDS),
+  /** The rounds included, written with the round. */
+  of: z.literal(MARKETING_REVISION_ROUNDS).optional(),
   request: text(1, 600),
   askedAt: Timestamp,
   /** The paid change order this round was opened by (LEDGER 4ea); a

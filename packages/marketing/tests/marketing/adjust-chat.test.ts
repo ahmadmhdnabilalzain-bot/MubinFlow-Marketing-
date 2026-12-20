@@ -15,6 +15,9 @@ import {
   MARKETING_BUILD_REVIEWER, type MarketingAdjustAgent,
   type MarketingAdjustAgentTurn, type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
+import {
+  MARKETING_REVISION_ROUNDS, MARKETING_ROUNDS_TEXT,
+} from "@payroll/contract";
 import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 
@@ -83,9 +86,11 @@ describe("chat text to a confirmed request, to the review step", () => {
       const c = chat(w, [ASK, YES]);
       const a = await c.reply(C, w.job, "the phone number is too small",
         me);
-      expect(a.ok && a.say).toBe(SAY);
+      expect(a.ok ? "" : a.message).toBe("");
+      expect(a.ok && a.say).toContain(SAY);
       expect(await count(w)).toBe(0);
       const b = await c.reply(C, w.job, "yes please", me);
+      expect(b.ok ? "" : b.message).toBe("");
       expect(b.ok && b.round).toBe(1);
       const r = await w.store.get(C, "job-adjustment", `${w.job}/001`);
       expect(r.ok && r.record.request).toBe("make the phone number larger");
@@ -209,13 +214,14 @@ describe("what the chat refuses", () => {
     const f = await marketingAdjustmentAsked(w.env, C, w.job, me, "x");
     expect(!f.ok && f.code).toBe("approved");
   });
-  it("the free round used: the form refuses, the chat routes to a "
-    + "change order", async () => {
+  it("4qr: two rounds are included and the third is refused as a "
+    + "round, in the form and in the chat, with no change order",
+  async () => {
     const w = await world();
     for (let i = 0; i < MARKETING_ADJUSTMENT_ROUNDS; i++) {
       const a = await marketingAdjustmentAsked(w.env, C, w.job, me,
         `change ${i + 1}`);
-      expect(a.ok).toBe(true);
+      expect(a.ok && a.round).toBe(i + 1);
       const k = { client: C, job: w.job, round: i + 1 };
       await marketingAdjustmentMade(w.env, k, maker, "done");
       await marketingAdjustmentReviewed(w.env, k, checker, "approved",
@@ -223,21 +229,67 @@ describe("what the chat refuses", () => {
     }
     const f = await marketingAdjustmentAsked(w.env, C, w.job, me, "x");
     expect(!f.ok && f.code).toBe("rounds-used");
-    const second = { say: "I will make the logo larger. Shall I?",
-      request: "make the logo larger", points: [{ target: "logo",
-        change: "make the logo larger" }] };
-    const c = chat(w, [second, YES]);
-    await c.reply(C, w.job, "now the logo", me);
-    const r = await c.reply(C, w.job, "yes", me);
-    expect(r.ok && r.changeOrder).toBe(1);
+    expect(!f.ok && f.message).toContain(MARKETING_ROUNDS_TEXT.used.en);
+    expect(!f.ok && f.message).toContain(MARKETING_ROUNDS_TEXT.used.ar);
+    const c = chat(w, []);
+    const r = await c.reply(C, w.job, "now the logo", me);
+    expect(r.ok && r.say).toContain(MARKETING_ROUNDS_TEXT.used.en);
+    expect(r.ok && r.say).toContain(MARKETING_ROUNDS_TEXT.used.ar);
+    expect(r.ok && r.changeOrder).toBeUndefined();
     expect(r.ok && r.round).toBeUndefined();
-    expect(await count(w)).toBe(MARKETING_ADJUSTMENT_ROUNDS);
-    const co = await w.store.get(C, "job-change-order", `${w.job}/001`);
-    expect(co.ok && [co.record.state, co.record.reason]).toEqual([
-      "awaiting-quote", "second-adjustment"]);
+    expect(await count(w)).toBe(2);
+    const co = await w.store.list(C, "job-change-order");
+    expect(co.ok && co.records.length).toBe(0);
   });
-  it("there is one free round by default (4ea)", () => {
-    expect(MARKETING_ADJUSTMENT_ROUNDS).toBe(1);
+  it("4qr: two rounds by default, a number on the job and on each round",
+    async () => {
+      expect(MARKETING_ADJUSTMENT_ROUNDS).toBe(2);
+      expect(MARKETING_REVISION_ROUNDS).toBe(2);
+      const w = await world();
+      const j = await w.store.get(C, "job", w.job);
+      expect(j.ok && j.record.revisionRounds).toBe(2);
+      await marketingAdjustmentAsked(w.env, C, w.job, me, "one");
+      const r = await w.store.get(C, "job-adjustment", `${w.job}/001`);
+      expect(r.ok && r.record.of).toBe(2);
+    });
+  it("4qr: the count is a number: a round 3 or a text count cannot "
+    + "be stored", async () => {
+    const w = await world();
+    const rec = { client: C, jobNumber: w.job, round: 3, of: 2,
+      request: "x", askedAt: w.now(), done: false };
+    const three = await w.store.create(C, "job-adjustment", rec as never);
+    expect(three.ok).toBe(false);
+    const text = await w.store.create(C, "job-adjustment",
+      { ...rec, round: 1, of: "two" } as never);
+    expect(text.ok).toBe(false);
+    const jobText = await w.store.replace(C, "job", { ...(await w.store
+      .get(C, "job", w.job) as { record: object }).record,
+    revisionRounds: "two" } as never, 1);
+    expect(jobText.ok).toBe(false);
+  });
+  it("4qr: the client is told up front and each round names itself",
+    async () => {
+      const w = await world();
+      const c = chat(w, [ASK, YES]);
+      const a = await c.reply(C, w.job, "the phone is small", me);
+      expect(a.ok && a.say).toContain(MARKETING_ROUNDS_TEXT.included.en);
+      expect(a.ok && a.say).toContain(MARKETING_ROUNDS_TEXT.included.ar);
+      const b = await c.reply(C, w.job, "yes", me);
+      expect(b.ok && b.say).toContain("Round 1 of 2");
+      expect(b.ok && b.say).toContain("الجولة 1 من 2");
+    });
+  it("4qr: a paid change order cannot open a third round", async () => {
+    const w = await world();
+    for (let i = 1; i <= 2; i++) {
+      await marketingAdjustmentAsked(w.env, C, w.job, me, `c${i}`);
+      const k = { client: C, job: w.job, round: i };
+      await marketingAdjustmentMade(w.env, k, maker, "done");
+      await marketingAdjustmentReviewed(w.env, k, checker, "approved",
+        "d");
+    }
+    const r = await marketingAdjustmentAsked(w.env, C, w.job, me, "x",
+      undefined, "change-order-1");
+    expect(!r.ok && r.code).toBe("rounds-used");
   });
   it("vague feedback is refused: the agent must ask the client",
     async () => {
@@ -438,7 +490,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
         w.job);
       expect(no2?.code).toBe("read-failed");
     });
-  it("a paid round does not use up the free one", async () => {
+  it("a paid round counts as one of the two", async () => {
     const { w, k } = await opened();
     const q = await marketingChangeOrderQuote(w.env, k, op,
       QUOTE);
@@ -450,7 +502,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
     await marketingAdjustmentMade(w.env, kk, maker, "done");
     await marketingAdjustmentReviewed(w.env, kk, checker, "approved", "d");
     const free = await marketingAdjustmentAsked(w.env, C, w.job, me,
-      "the free one");
+      "the second");
     expect(free.ok && free.round).toBe(2);
   });
 });
@@ -458,15 +510,16 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
 describe("the rounds an order includes", () => {
   it("the order's own rounds are the limit", async () => {
     const w = await world();
-    const c = chat(w, [ASK, YES, ASK], 1);
+    const c = chat(w, [ASK, YES], 1);
     await c.reply(C, w.job, "bigger phone", me);
     expect((await c.reply(C, w.job, "yes", me)).ok).toBe(true);
     const k = { client: C, job: w.job, round: 1 };
     await marketingAdjustmentMade(w.env, k, maker, "done");
     await marketingAdjustmentReviewed(w.env, k, checker, "approved", "d");
     const r = await c.reply(C, w.job, "another", me);
-    expect(r.ok).toBe(true);
+    expect(r.ok && r.say).toContain(MARKETING_ROUNDS_TEXT.used.en);
+    expect(await count(w)).toBe(1);
     const st = await w.store.get(C, "adjust-chat", w.job);
-    expect(st.ok && st.record.pending?.route).toBe("change-order");
+    expect(st.ok && st.record.pending).toBeUndefined();
   });
 });

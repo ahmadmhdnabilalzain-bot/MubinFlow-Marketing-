@@ -1,6 +1,7 @@
 // The adjustment chat and the change order, driven through the job
 // page's own route (LEDGER 4lo, 4ea, 4mm): chat text -> the free round
-// -> a second ask becomes a change order -> no owner price: it waits
+// -> a new direction becomes a change order (two rounds are included,
+// LEDGER 4qr) -> no owner price: it waits
 // -> the owner's price -> the order -> fake payment -> the paid round.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
@@ -88,17 +89,21 @@ describe("the adjustment chat on the job page", () => {
   });
 });
 
-describe("a second change is a paid change order", () => {
+describe("a change that is not a revision is a change order", () => {
   it("opens a change order, not a round, and waits for the owner's "
     + "price", async () => {
-    script([ASK("make the logo larger", "logo"), YES]);
-    await say("now the logo");
+    script([{ say: "I will start over with a new direction for the "
+      + "whole site. Shall I go ahead?", request: "start over with a "
+      + "new direction for the whole site", points: [{ target: "website",
+      change: "new direction for the whole site",
+      kind: "new-direction" }] }, YES]);
+    await say("I want a totally new look");
     expect((await say("yes")).ok).toBe(true);
     const v = await view();
     expect(v.rounds).toHaveLength(1);
     expect(v.changeOrders).toHaveLength(1);
     expect(v.changeOrders[0]).toMatchObject({ n: 1,
-      state: "awaiting-quote", reason: "second-adjustment" });
+      state: "awaiting-quote", reason: "not-a-revision" });
   });
   it("with no owner price the quote refuses and the job waits",
     async () => {

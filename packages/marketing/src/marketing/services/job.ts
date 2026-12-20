@@ -3,6 +3,7 @@
 // history, in order, with who did it. A write of a record and its
 // history entry is one transaction: both are kept or neither.
 import {
+  MARKETING_REVISION_ROUNDS,
   MarketingStoredDocument, marketingDocumentStorageKey,
   marketingJobNumberShown, marketingStepRecordKey,
   type MarketingCostEntry, type MarketingJob, type MarketingJobBy,
@@ -93,7 +94,8 @@ export async function marketingOpenJobIn(tx: MarketingStoreOps,
   const job: MarketingJob = { client: i.client,
     number: marketingJobNumberShown(file.record.number, n), n,
     kind: i.kind, title: i.title,
-    ...(i.order ? { order: i.order } : {}), openedBy: i.by,
+    ...(i.order ? { order: i.order } : {}),
+    revisionRounds: MARKETING_REVISION_ROUNDS, openedBy: i.by,
     openedAt: now() };
   const made = await tx.create(i.client, "job", job);
   if (!made.ok) return made;
