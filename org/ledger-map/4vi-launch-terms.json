@@ -74,11 +74,11 @@
   {
     "id": "4vq",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/arabic-check.test.mjs"
+      "packages/arabic-gate/tests/tools-record.test.ts"
     ],
-    "why": "tools tier built by W-ARABIC-GATE"
+    "why": "a tools-tier record passes only with all three tools run"
   },
   {
     "id": "4vr",
