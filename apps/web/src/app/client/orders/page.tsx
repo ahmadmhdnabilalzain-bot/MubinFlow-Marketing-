@@ -1,12 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { withBase } from "../../../lib/base-path";
 import Link from "next/link";
-import { FileText, ReceiptText } from "lucide-react";
+import { ArrowRight, FileText, ReceiptText } from "lucide-react";
 import { Refusal } from "../../../components/refusal";
 import { PricedLines } from "../../../components/client/priced";
-import { Badge } from "../../../components/ui/badge";
+import { Badge, Button, Card, Status, type Tone }
+  from "../../../components/app";
 import { Empty } from "../../../components/states/empty";
-import { Card } from "../../../components/ui/card";
 import { orders as ordersRoute, type Orders as ApiOrders }
   from "@payroll/marketing-client-api";
 import { readApi } from "../../../server/api-call";
@@ -19,11 +19,17 @@ import { pageTitle } from "../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientOrders");
 
+const PAY: Record<string, Tone> = { paid: "ok", "payment-failed": "bad",
+  "awaiting-payment": "warn" };
+const STAGE: Record<string, Tone> = { received: "info",
+  "in-progress": "mark", delivered: "ok", closed: "neutral" };
+
 /** The client's own orders and invoices: the seat's client, never one
  * named in the address. */
 export default async function Orders() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.orders");
+  const a = await getTranslations("app.orders");
   const s = await getTranslations("me.plan.orderState");
   const n = await getTranslations("me.tier.name");
   const raw = await getLocale();
@@ -40,54 +46,74 @@ export default async function Orders() {
   const pay = paymentsOn();
   const orders = listed.value.orders.flatMap((l) => {
     const priced = r.value.orders.find((o) => o.id === l.id);
-    return priced ? [{ ...priced, stage: l.stage }] : [];
+    return priced ? [{ ...priced, stage: l.stage, job: l.job }] : [];
   });
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
-  return <div className="rise">
-    <h1 className="text-3xl font-semibold tracking-tight">
-      {t(pay ? "title" : "titleFree")}</h1>
-    <p className="mt-1 text-ink-2">{t(pay ? "lead" : "leadFree")}</p>
-    <h2 className="mb-2 mt-5 text-lg font-semibold">{t("orders")}</h2>
+  return <div className="app-rise">
+    <h1 className="app-t-h1">{t(pay ? "title" : "titleFree")}</h1>
+    <p className="app-t-lead mt-2 max-w-prose">
+      {t(pay ? "lead" : "leadFree")}</p>
+    <h2 className="app-t-h2 mb-3 mt-8">{t("orders")}</h2>
     {orders.length === 0 ? <Empty Icon={ReceiptText} testId="no-orders"
       title={t("none")} lead={t("noneLead")}>
-      <Link href="/client/plan" className={
-        "inline-flex min-h-11 items-center rounded-xl bg-accent px-4 "
-        + "text-sm font-medium text-accent-ink"
-      }>{t("seePlan")}</Link></Empty> : <div className="grid gap-3">
-      {orders.map((o) => <Card key={o.id} data-testid="order">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-lg font-semibold">{name(o.tier)}</span>
-          <span className="text-sm text-ink-2" dir="ltr">
-            {day(locale, o.period.start)} → {day(locale, o.period.end)}</span>
-          {pay ? <Badge tone={o.state === "paid" ? "accent" : "warn"}>
-            {s(o.state as never)}</Badge> : null}</div>
-        {pay ? <details className="mt-2"><summary className={
-          "min-h-11 cursor-pointer py-2 text-sm font-medium"}>
-          {t("open")}</summary><PricedLines s={o} /></details> : null}
-        {pay && o.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
-          className="mt-2 flex min-h-11 items-center font-medium text-accent">
-          {t("pay")}</Link> : null}
-        {pay && o.cardInvoiceUrl ? <a href={o.cardInvoiceUrl}
-          rel="noopener noreferrer" target="_blank" data-testid="card-invoice"
-          className="mt-2 flex min-h-11 items-center font-medium text-accent">
-          {t("cardInvoice")}</a> : null}
-      </Card>)}</div>}
-    {pay ? <h2 className="mb-2 mt-6 text-lg font-semibold">
-      {t("invoices")}</h2> : null}
+      <Button asChild><Link href="/client/plan">{t("seePlan")}
+        <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
+      </Button></Empty> : <ul aria-label={a("listLabel")}
+      className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+      {orders.map((o) => <li key={o.id} className="flex">
+        <Card data-testid="order"
+          className="flex w-full flex-col gap-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="app-t-h3">{name(o.tier)}</h3>
+              <p className="app-t-small mt-0.5"><span className="sr-only">
+                {a("period")}: </span><bdi dir="ltr">
+                {day(locale, o.period.start)} → {day(locale, o.period.end)}
+              </bdi></p>
+            </div>
+            <Status tone={STAGE[o.stage] ?? "neutral"}
+              live={o.stage === "in-progress"}>
+              {a(`stage.${o.stage}` as never)}</Status>
+          </div>
+          {pay ? <p className="m-0"><Badge tone={PAY[o.state] ?? "neutral"}>
+            {s(o.state as never)}</Badge></p> : null}
+          {pay ? <details className="group">
+            <summary className={"app-focus flex min-h-11 cursor-pointer "
+              + "items-center app-t-label"}>{t("open")}</summary>
+            <PricedLines s={o} /></details> : null}
+          {pay && o.state !== "paid" ? <Button asChild>
+            <Link href={`/checkout/${seat.client}`}>{t("pay")}</Link>
+          </Button> : null}
+          {pay && o.cardInvoiceUrl ? <a href={o.cardInvoiceUrl}
+            rel="noopener noreferrer" target="_blank"
+            data-testid="card-invoice" className={"app-focus app-t-label "
+              + "flex min-h-11 items-center underline "
+              + "underline-offset-4"}>{t("cardInvoice")}</a> : null}
+          {o.job ? <Button asChild variant="secondary"
+            className="mt-auto w-full sm:w-auto sm:self-start">
+            <Link href={`/client/job/${o.job}`}>{a("openJob")}
+              <ArrowRight size={16} aria-hidden className="app-dir" />
+            </Link></Button> : null}
+        </Card></li>)}</ul>}
+    {pay ? <h2 className="app-t-h2 mb-3 mt-10">{t("invoices")}</h2> : null}
     {!pay ? null : invoices.length === 0 ? <Empty Icon={FileText}
       testId="no-invoices"
       title={t("noInvoice")} lead={t("noInvoiceLead")} />
-      : <Card className="p-0"><ul>{invoices.map((i) => <li key={i.number}
-        data-testid="invoice" className={"flex flex-wrap items-center "
-          + "justify-between gap-2 border-b border-line p-3 last:border-0"}>
-        <span dir="ltr" className="text-sm">{i.number} ·{" "}
-          {day(locale, i.issuedOn)}</span>
-        <span className="flex items-center gap-3 text-sm">
-          <span dir="ltr" className="figure font-medium">
-            {aed(locale, i.grossFils / 100)}</span>
-          <a className="flex min-h-11 items-center gap-1 text-accent"
+      : <Card className="p-0"><ul aria-label={a("invoiceLabel")}
+        className="m-0 list-none p-0">{invoices.map((i, k) => <li
+          key={i.number} data-testid="invoice" className={
+            "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 "
+            + "px-5 py-3 " + (k > 0 ? "shadow-[0_-1px_0_var(--app-line)]"
+              : "")}>
+          <span className="app-t-small" dir="ltr">{i.number} ·{" "}
+            {day(locale, i.issuedOn)}</span>
+          <span className="flex items-center gap-4">
+            <span dir="ltr" className="figure app-t-label">
+              {aed(locale, i.grossFils / 100)}</span>
+            <a className={"app-focus app-t-label flex min-h-11 items-center "
+              + "gap-1.5 underline underline-offset-4"}
             href={withBase(`/invoices/${seat.client}/${i.number}`)}>
-            <FileText size={16} aria-hidden />{t("pdf")}</a></span>
-      </li>)}</ul></Card>}
+              <FileText size={16} aria-hidden />{t("pdf")}</a></span>
+        </li>)}</ul></Card>}
   </div>;
 }

@@ -1,10 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { BarChart3, Bell, ChevronRight, ListChecks, LogOut }
   from "lucide-react";
 import { signOut } from "../../auth-actions";
-import { LangSwitch } from "../../../components/lang-switch";
-import { Card } from "../../../components/ui/card";
+import { Avatar, Badge, Button, Card, LanguageSwitch }
+  from "../../../components/app";
 import { requireClientPerson } from "../../../server/seat";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -21,30 +21,61 @@ const PLACES = [
 export default async function Account() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.account");
+  const a = await getTranslations("app.account");
   const tabs = await getTranslations("me.tabs");
-  const link = "flex min-h-14 items-center gap-3 px-4 hover:bg-wash";
-  return <div className="flex flex-col gap-6">
+  const locale = (await getLocale()) === "ar" ? "ar" as const : "en" as const;
+  const role = seat.signer.role;
+  return <div className="app-rise flex flex-col gap-8">
     <header>
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      <p className="text-ink-2">{t("who", { name: seat.signer.name })}</p>
+      <h1 className="app-t-h1">{t("title")}</h1>
+      <p className="app-t-lead mt-2">{t("lead")}</p>
     </header>
-    <section aria-label={t("places")}>
-      <Card className="divide-y divide-line p-0">
-        {PLACES.map(({ href, key, Icon }) => <Link key={href} href={href}
-          className={link}>
-          <Icon size={20} aria-hidden className="text-ink-3" />
-          <span className="flex-1">{tabs(key)}</span>
-          <ChevronRight size={18} aria-hidden
-            className="text-ink-3 rtl:rotate-180" />
-        </Link>)}
+    <section aria-label={a("profile")}>
+      <Card className="flex items-center gap-4" data-testid="profile">
+        <Avatar name={seat.signer.name} size="lg" />
+        <div className="min-w-0 flex-1">
+          <p className="app-t-small">{t("who", { name: "" }).trim()}</p>
+          <p className="app-t-h3 break-words">{seat.signer.name}</p>
+        </div>
+        {a.has(`role.${role}` as never)
+          ? <Badge>{a(`role.${role}` as never)}</Badge> : null}
       </Card>
     </section>
-    <section aria-label={t("language")} className="flex items-center
-      justify-between"><span>{t("language")}</span><LangSwitch /></section>
+    <section aria-labelledby="places">
+      <h2 id="places" className="app-t-h2 mb-3">{t("places")}</h2>
+      <Card className="p-0">
+        <ul className="m-0 list-none p-0">
+          {PLACES.map(({ href, key, Icon }, i) => <li key={href}
+            className={i > 0 ? "shadow-[0_-1px_0_var(--app-line)]" : ""}>
+            <Link href={href} className={
+              "app-focus group flex min-h-14 items-center gap-3 px-5 "
+              + "transition-colors duration-(--app-dur-fast) "
+              + "hover:bg-app-sunken"}>
+              <Icon size={20} aria-hidden strokeWidth={1.75}
+                className="text-app-text-2" />
+              <span className="app-t-body flex-1">{tabs(key)}</span>
+              <ChevronRight size={18} aria-hidden
+                className="app-dir text-app-text-3" />
+            </Link></li>)}
+        </ul>
+      </Card>
+    </section>
+    <section aria-labelledby="settings">
+      <h2 id="settings" className="app-t-h2 mb-3">{a("settings")}</h2>
+      <Card className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="app-t-h3">{t("language")}</h3>
+            <p className="app-t-small mt-0.5">{a("languageHint")}</p>
+          </div>
+          <LanguageSwitch locale={locale} label={t("language")} />
+        </div>
+      </Card>
+    </section>
     <form action={signOut}>
-      <button type="submit" className={"inline-flex min-h-11 items-center "
-        + "gap-2 rounded-xl px-3 text-ink-2 hover:bg-wash"}>
-        <LogOut size={18} aria-hidden />{t("signOut")}</button>
+      <Button type="submit" variant="secondary" block
+        className="md:w-auto"><LogOut size={18} aria-hidden
+          className="app-dir" />{t("signOut")}</Button>
     </form>
   </div>;
 }

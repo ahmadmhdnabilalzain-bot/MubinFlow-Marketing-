@@ -1,32 +1,31 @@
 import { getTranslations } from "next-intl/server";
-import { Card } from "../ui/card";
+import { Card } from "../app";
+import { Field as KitField, Input } from "../app";
 import { AuthFrame } from "../auth-frame";
 
 /** The page frame of the sign-up, checkout and invoice routes. */
-export async function Frame({ title, lead, children }: {
-  title: string; lead?: string; children: React.ReactNode }) {
+export async function Frame({ title, lead, children, step }: {
+  title: string; lead?: string; children: React.ReactNode;
+  step?: { n: number; total: number } }) {
   const t = await getTranslations("signup");
-  return <AuthFrame brand={t("brand")} title={title}
-    {...(lead ? { lead } : {})}>{children}</AuthFrame>;
+  return <AuthFrame brand={t("brand")} title={title} narrow
+    {...(lead ? { lead } : {})} {...(step ? { step } : {})}>
+    {children}</AuthFrame>;
 }
 
 /** A refusal's code made a sentence in the reader's language. */
 export async function Problem({ code }: { code: string }) {
   const t = await getTranslations("signup.error");
   return <p role="alert" dir="auto" className={
-    "rounded-xl bg-bad-wash px-4 py-3 text-sm text-bad"}>
+    "app-t-label m-0 rounded-app-control bg-app-bad-wash px-4 py-3 "
+    + "!text-app-bad shadow-app-ring"}>
     {t.has(code as never) ? t(code as never) : t("other")}</p>;
 }
 
 export function Field({ id, label, ...p }: { id: string; label: string }
   & React.InputHTMLAttributes<HTMLInputElement>) {
-  return <div className="flex flex-col gap-1.5">
-    <label htmlFor={id} className="text-sm font-medium">{label}</label>
-    <input id={id} name={id} {...p} className={"min-h-11 rounded-xl "
-      + "border border-line bg-card px-3 transition-shadow "
-      + "focus:border-accent focus:outline-none focus:ring-4 "
-      + "focus:ring-accent/15"} />
-  </div>;
+  return <KitField id={id} label={label}>
+    <Input name={id} {...p} /></KitField>;
 }
 
 export { Card };
