@@ -12,6 +12,10 @@ import {
   hostServices, loadTools, filesIn, machinesOf, orderStarter,
   type OrderMachine, type RunnerWiring,
 } from "../src";
+import {
+  confirmSocialBrief, openSocialOrder, recordsPorts,
+} from "@payroll/marketing-worker-service";
+import { pgRecords } from "../src/kv";
 import { CLIENT, freshDb, host } from "./kit";
 
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pr-")),
@@ -135,6 +139,48 @@ describe("a signed paid event reaches each order machine", () => {
     expect(made).toEqual(["o"]);
     await w.h.close();
   }, 60_000);
+  it("social: the verified payment pays the order in the host's records "
+    + "and the first set is made", async () => {
+    process.env["MARKETING_PAYMENTS"] = "1";
+    const h = await host(await freshDb());
+    const records = pgRecords(h.db, h.time.iso);
+    const made: string[] = [];
+    const piece = { id: "p1", kind: "post" as const, platform: "instagram",
+      day: "2026-12-21", caption: { en: "Hello", ar: "مرحبا" },
+      files: [], standIn: true };
+    const social = recordsPorts(records, {
+      makeSet: async (_c, o) => { made.push(o); return { ok: true as const,
+        pieces: [piece] }; },
+      senior: async () => ({ ok: true as const }),
+      repair: async (_c, _o, p) => p, revise: async (_c, _o, p) => p,
+      deliver: async () => ({ ok: true as const, ref: "zips/x.zip",
+        sha256: "a".repeat(64) }) });
+    await openSocialOrder(records, { client: CLIENT, order: "o",
+      business: "Demo", count: 1, regulated: false });
+    await confirmSocialBrief(records, CLIENT, "o", { business: "Demo",
+      sector: "food", goals: "orders", tone: "warm", days: [] });
+    h.useStartOrder(orderStarter(h, await machinesOf(h,
+      { env: {}, social }, "w")));
+    await h.queue.enqueue({ client: CLIENT, kind: "website-order-start",
+      key: "order:o", payload: { order: "o" } });
+    expect((await social.facts(CLIENT, "o")).paid).toBe(false);
+    await workRound({ db: h.db, now: h.time.ms, id: "w", slots: 1,
+      handlers: h.queue.handlers, settings: h.queue.settings });
+    const f = await social.facts(CLIENT, "o");
+    expect(f.paid).toBe(true);
+    expect(made).toEqual(["o"]);
+    await h.close();
+  }, 60_000);
+  it("social: an order never opened is not paid by a stray event",
+    async () => {
+      process.env["MARKETING_PAYMENTS"] = "1";
+      const h = await host(await freshDb());
+      const records = pgRecords(h.db, h.time.iso);
+      const m = (await machinesOf(h, { env: {}, social: recordsPorts(
+        records, {} as never) }, "w")).find((x) => x.id === "social")!;
+      expect(await m.owns(CLIENT, "ghost", "")).toBe(false);
+      await h.close();
+    }, 60_000);
   it("search: the payment is recorded and the first audit runs",
     async () => {
       const seen: string[] = [];

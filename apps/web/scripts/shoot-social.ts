@@ -32,22 +32,17 @@ async function main() {
   process.env["MF_JOBS_ROOT"] = path.join(folder, "jobs");
   await w.kit.close();
   const rec = fileRecords(path.join(folder, "service"));
-  const runner = ["../../../packages/runner/src/index", "ts"].join(".");
-  const { sdkSession, runnerSocialAgents } = await import(runner);
-  const { socialSeams } = await import(tools("lib/social-order-seams.mjs"));
+  const { socialOrderWiring } = await import(tools(
+    "lib/social-order-wiring.mjs"));
   const { confirmPayment, fakeEvent } = await import(
     tools("lib/social-order-pay.mjs"));
   const brief = { business: "Kestrel Bakery", sector: "bakery, Dubai",
     goals: "more orders through WhatsApp before 3 pm",
     tone: "warm and local" };
-  const agents = runnerSocialAgents({ root: path.resolve(
-    import.meta.dirname, "../../.."), session: sdkSession(),
-  model: process.env["MARKETING_CHAT_MODEL"] ?? "sonnet",
-  limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
-  const seams = socialSeams({ agents, briefOf: async () => brief,
-    base: folder, platform: "instagram", job: "INT-u7-live",
-    jobsRoot: process.env["MF_JOBS_ROOT"] });
-  const ports = recordsPorts(rec, seams);
+  const wired = await socialOrderWiring({ records: rec, model:
+    process.env["MARKETING_CHAT_MODEL"] ?? "sonnet", base: folder,
+  jobsRoot: process.env["MF_JOBS_ROOT"] });
+  const ports = wired.ports, agents = wired.agents;
   let now = Date.now();
   const tick = socialTick(rec, ports, CLIENT);
   const step = async (what: string) => {
@@ -152,6 +147,21 @@ async function main() {
       x.approvedBy}`).join(" ")} done=${st?.done}`);
     log(`model cost: ${(agents.stats.costMicros / 1e6).toFixed(3)} USD in `
       + `${agents.stats.calls} calls`);
+    const { traceFaults } = await import(tools(
+      "lib/order-consistency.mjs"));
+    const { readUsage } = await import(tools("lib/usage.mjs"));
+    const jdir = path.join(process.env["MF_JOBS_ROOT"] as string,
+      "internal", `INT-social-${ORDER}`);
+    const calls = readUsage(jdir).filter((l: { provider: string }) =>
+      l.provider === "anthropic");
+    log(`door trace: ${calls.length} model calls; each carried rules `
+      + `version ${[...new Set(calls.map((c: { rules?: { version: string };
+      }) => c.rules?.version))].join(",")} and brief ${[...new Set(
+      calls.map((c: { brief?: { sha256?: string } }) => c.brief?.sha256
+        ?.slice(0, 12)))].join(",")}`);
+    const faults = traceFaults(jdir, [], undefined);
+    log(`order-consistency faults: ${faults.length}${faults.length
+      ? ` ${JSON.stringify(faults)}` : ""}`);
   } finally { await browser.close(); app.stop(); }
 }
 void req;

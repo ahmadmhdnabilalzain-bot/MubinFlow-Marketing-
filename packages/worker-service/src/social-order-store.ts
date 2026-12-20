@@ -13,7 +13,8 @@ import type {
 
 export type FactsRecord = SocialFacts & { client: string; order: string;
   /** What the verified event said, kept as the proof of payment. */
-  payment?: { event: string; amount: number; currency: string; at: string };
+  payment?: { event: string; amount?: number; currency?: string;
+    at: string };
   /** The brief the client confirmed (read back to them first). */
   brief?: { business: string; sector: string; goals: string;
     tone: string; days: string[] };
@@ -46,6 +47,12 @@ export async function confirmSocialBrief(r: ServiceRecords, client: string,
   const f = await facts(r, client, order);
   await r.put("social-facts", key(client, order),
     { ...f, briefConfirmed: true, brief });
+}
+
+/** Whether the order was opened in these records. */
+export async function socialOrderOpen(r: ServiceRecords, client: string,
+  order: string) {
+  return (await r.get("social-facts", key(client, order))) !== undefined;
 }
 
 /** A verified payment event pays the order. Never called from a screen,

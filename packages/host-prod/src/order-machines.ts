@@ -11,6 +11,7 @@ import {
   newSearchOrder as newOrder, runJobs, tickSearchOrder as tick,
   type SearchRules as Rules, type SearchOrder, type SearchPorts,
   type ServiceRecords,
+  markSocialPaid, socialOrderOpen,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -101,6 +102,12 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
   if (w.social) out.push({ id: "social",
     owns: async (c, o) => (await w.social!.orders(c)).includes(o),
     async paid(p) {
+      // the verified payment pays the order (LEDGER 4qx), then the job
+      // runs at once: the first set is made in minutes (4rp)
+      if (await socialOrderOpen(records, p.client, p.order)) {
+        await markSocialPaid(records, p.client, p.order, { event: p.event,
+          at: p.at });
+      }
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });

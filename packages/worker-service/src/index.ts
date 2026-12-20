@@ -34,7 +34,7 @@ export {
 export { socialOrderJobs } from "./social-order";
 export {
   confirmSocialBrief, markSocialPaid, openSocialOrder, recordSocialAct,
-  recordsPorts, socialOrdersOf, socialPieces, socialPieceView,
+  recordsPorts, socialOrderOpen, socialOrdersOf, socialPieces, socialPieceView,
   type FactsRecord, type SocialSeams,
 } from "./social-order-store";
 export type {

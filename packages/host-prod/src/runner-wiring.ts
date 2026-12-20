@@ -42,6 +42,26 @@ async function deliverOf(h: ProdHost): Promise<RunnerWiring["deliver"]> {
     i as never);
 }
 
+/** The social content order's ports (LEDGER 4rr, 4sk): the job's own
+ * over the host's records, the agents through the knowledge door. Only
+ * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
+ * (`MARKETING_SOCIAL_DIR`) are set, and the wiring is there. */
+async function socialOf(h: ProdHost, env: Env):
+Promise<RunnerWiring["social"]> {
+  const model = env.MARKETING_SOCIAL_MODEL;
+  const base = env.MARKETING_SOCIAL_DIR;
+  if (!model || !base) return undefined;
+  const file = path.resolve(import.meta.dirname,
+    "../../../tools/lib/social-order-wiring.mjs");
+  if (!fs.existsSync(file)) return undefined;
+  const w = await import(pathToFileURL(file).href) as {
+    socialOrderWiring(o: { records: unknown; model: string; base: string;
+      jobsRoot: string }): Promise<{ ports: RunnerWiring["social"] }> };
+  const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
+  return (await w.socialOrderWiring({ records: pgRecords(h.db,
+    h.time.iso), model, base, jobsRoot })).ports;
+}
+
 export async function wiringOf(h: ProdHost, env: Env = process.env):
 Promise<RunnerWiring> {
   const orders = await ordersOf(h, env).catch(() => undefined);
@@ -49,10 +69,12 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const deliver = tools ? await deliverOf(h).catch(() => undefined)
     : undefined;
+  const social = await socialOf(h, env).catch(() => undefined);
   return { env,
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),
+    ...(social ? { social } : {}),
     ...(env.MARKETING_BUILDS_DIR ? { builds: env.MARKETING_BUILDS_DIR }
       : {}),
     ...(env.MARKETING_HOST_IP ? { hostIp: env.MARKETING_HOST_IP } : {}),

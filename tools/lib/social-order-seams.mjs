@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { approve } from './approval-run.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
+import { withUsage, writeCap } from './usage.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
 
@@ -29,8 +30,32 @@ export function postingDays(at, n) {
   return out;
 }
 
+/** The signed brief the knowledge door reads for an order (LEDGER 4sk,
+ * 4su): the brief the client confirmed after the read-back, as the
+ * signed-off document the door's briefOf accepts. Written once. */
+export function writeBrief(jobsRoot, order, brief, date) {
+  const file = path.join(jobsRoot, order, 'docs', 'client-brief.json');
+  if (fs.existsSync(file)) return;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ envelope: { status: 'signed-off',
+    version: 1, date, signOff: { by: 'account-manager', date },
+    clientApproval: { name: brief.business, role: 'client-owner', date,
+      proof: 'read-back confirmed' } }, body: brief }, null, 1));
+}
+
+/** The social order's seams. Every model call goes through the door:
+ * it is made under the order's job, step, role and order id, so the
+ * usage line records the rules and the brief it carried. */
 export function socialSeams({ agents, briefOf, base, platform, job,
   jobsRoot }) {
+  const jobOf = typeof job === 'function' ? job : () => job;
+  const door = async (step, role, c, o, fn) => {
+    writeCap(jobDir(jobsRoot, jobOf(o)), 3);
+    writeBrief(jobsRoot, o, await briefOf(c, o),
+      new Date().toISOString().slice(0, 10));
+    return withUsage({ job: jobOf(o), step, role, order: o,
+      root: jobsRoot }, fn);
+  };
   const matrix = loadApprovals(root);
   const org = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'));
   const names = org.agents.map((a) => a.id);
@@ -40,7 +65,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     sidecar(c, o, id), 'utf8'));
   const picture = async (c, o, id, w) => {
     const r = await pictureOrStandIn({ prompt: w.picture, ratio: '4:5',
-      job, dir: jobDir(jobsRoot, job) });
+      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)) });
     fs.writeFileSync(path.join(dir(c, o), `${id}.png`), r.bytes);
     return r;
   };
@@ -54,8 +79,9 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   return {
     async makeSet(c, o, n, at) {
       try {
-        const ws = await agents.write(await briefOf(c, o), postingDays(at,
-          n), platform);
+        const ws = await door('social-write', 'copywriter', c, o,
+          async () => agents.write(await briefOf(c, o), postingDays(at,
+            n), platform));
         const pieces = [];
         for (const [i, w] of ws.entries()) {
           const id = `p${i + 1}`;
@@ -72,7 +98,8 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
-        const a = await agents.seat(b, cur, i.seat);
+        const a = await door('social-seat', i.seat, c, o,
+          () => agents.seat(b, cur, i.seat));
         if (!a.ok) reasons = a.reasons;
         return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
           : { verdict: 'return', reasons: a.reasons };
@@ -83,15 +110,17 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         : { ok: false, reasons };
     },
     async repair(c, o, p, reasons) {
-      const w = await agents.repair(await briefOf(c, o), {
-        ...written(c, o, p.id), caption: p.caption }, reasons);
+      const w = await door('social-repair', 'copywriter', c, o,
+        async () => agents.repair(await briefOf(c, o), {
+          ...written(c, o, p.id), caption: p.caption }, reasons));
       keep(c, o, p.id, w);
       return { ...p, caption: w.caption };
     },
     async revise(c, o, p, request) {
       const old = written(c, o, p.id);
-      const w = await agents.revise(await briefOf(c, o),
-        { ...old, caption: p.caption }, request);
+      const w = await door('social-revise', 'copywriter', c, o,
+        async () => agents.revise(await briefOf(c, o),
+          { ...old, caption: p.caption }, request));
       keep(c, o, p.id, w);
       const again = w.picture !== old.picture
         ? await picture(c, o, p.id, w) : { standIn: p.standIn };
