@@ -102,3 +102,18 @@ export function assertDeliverable(art) {
     ?? "?"} not delivered: ${bad.join("; ")}`);
   return art;
 }
+
+/** The asset record of a made picture (the contract's
+ * MarketingAssetRecord, origin "made"), from its loop record: the model
+ * and route that rendered it and the id of the loop record. The caller
+ * that holds the store files it with `marketingRecordAsset`. Refused
+ * unless the record is whole and names its render. */
+export function assetRecordOf(art, where) {
+  assertDeliverable(art);
+  const r = art.record;
+  if (!r.render?.model || !r.render?.route) throw new LoopRefusal(
+    `artefact ${r.job} has no render model and route to record`);
+  return { client: where.client, jobNumber: where.jobNumber,
+    path: where.path, origin: "made", model: r.render.model,
+    route: r.render.route, loop: r.job, at: where.at };
+}
