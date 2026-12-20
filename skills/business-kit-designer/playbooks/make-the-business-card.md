@@ -196,9 +196,9 @@ person: minutes after the sheet.
 
 ## What the client must give
 
-The confirmed logo, the answers above, each person's details (name,
-title, one direct phone, email, website; an address only for a shop
-or clinic), the QR link if chosen, and the printer's sheet if they
+The confirmed logo, the answers above, each person's five details
+(name, title, one direct phone, email, website; an address only for a
+shop or clinic), the QR link if chosen, and the printer's sheet if they
 have a printer.
 
 ## Sourced figures and traps

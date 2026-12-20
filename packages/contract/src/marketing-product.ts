@@ -221,7 +221,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "standalone",
-    name: "One service sold alone",
+    name: "One service ordered on its own",
     available: false,
     artifacts: ["service-plan", "service-update"],
   },
@@ -657,7 +657,7 @@ export const MARKETING_SCREENS = {
   concepts: {
     person: "client",
     verb: "choose",
-    gesture: "Choose a logo route; one free revision.",
+    gesture: "Choose a logo route; two revision rounds.",
     documents: [{ artifact: "logo-routes", when: "in-scope" }],
   },
   handover: {

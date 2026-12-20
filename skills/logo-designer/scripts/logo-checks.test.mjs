@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ladder, contrast, safezone, fee, run } from './logo-checks.mjs';
+import { ladder, contrast, safezone, run } from './logo-checks.mjs';
 
 test('ladder: 24 px is the optical small form, 300 px the primary', () => {
   assert.equal(ladder(24).form, 'optical-small');
@@ -38,16 +38,7 @@ test('safezone: exactly 66 fits; zero refused', () => {
   assert.throws(() => safezone(0));
 });
 
-test('fee: no VAT and no deposit by default (4ru, 4qs)', () => {
-  const r = fee({ hours: 40, rate: 300, expenses: 200 });
-  assert.equal(r.net, 12200);
-  assert.equal(r.vat, 0);
-  assert.equal(r.gross, 12200);
-  assert.equal(r.deposit, 0);
-});
-
-test('fee: zero hours refused; run dispatches and refuses unknown', () => {
-  assert.throws(() => fee({ hours: 0, rate: 100 }));
+test('run dispatches and refuses unknown', () => {
   assert.equal(run(['safezone', '60']).inside, true);
   assert.throws(() => run(['nope']));
 });

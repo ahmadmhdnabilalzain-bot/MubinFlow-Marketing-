@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkMaster } from '../skills/logo-designer/scripts/master-check.mjs';
-import { fee } from '../skills/logo-designer/scripts/logo-checks.mjs';
+import * as checks from '../skills/logo-designer/scripts/logo-checks.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -42,6 +42,7 @@ const RULES = [
     'Firefly applies'), ['graphic-designer']],
   ['one-face', re('one script per face, facts on both',
     'one language per face is the default'), BK],
+  ['shortened', re('Shortened for length: two of the five'), LG],
   ['commission', re('commission(ing)? (a|the) calligrapher'), null],
 ];
 
@@ -93,6 +94,8 @@ test('planted stale text fails every rule', () => {
     'other-generators': ['skills/graphic-designer/a.md', 'a Midjourney file'],
     'one-face': ['skills/business-kit-designer/a.md',
       'one language per face is the default'],
+    shortened: ['skills/logo-designer/a.md',
+      'Shortened for length: two of the five routes'],
     commission: ['skills/creative-director/a.md', 'commission a calligrapher'],
   };
   for (const [id, [file, text]] of Object.entries(planted)) {
@@ -142,7 +145,5 @@ test('code defaults follow the rulings', () => {
     + `${g('#333333')}</svg>`;
   const f = checkMaster(three).findings;
   assert.ok(f.some((x) => x.startsWith('3 colours')));
-  const r = fee({ hours: 10, rate: 100 });
-  assert.equal(r.vat, 0);
-  assert.equal(r.deposit, 0);
+  assert.equal(checks.fee, undefined, 'no fee function (R2)');
 });

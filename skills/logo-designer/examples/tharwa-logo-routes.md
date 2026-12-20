@@ -2,8 +2,7 @@
 
 Fictional client, made-up marks: Tharwa Advisory. A restrained bilingual
 mark, two revision rounds used. Arabic below is a draft until its
-attested-usage sheet is attached. Shortened for length: two of the five
-routes are written out.
+attested-usage sheet is attached.
 
 - Client: Tharwa Advisory (fictional)
 - Version: v2, 2027-02-10
@@ -29,7 +28,9 @@ back-translation and two dated UAE sources are on the sheet.
 
 ## Built and dropped
 
-- Built: the shared vertical, the plain monogram and a seal.
+- Built: the shared vertical, the plain monogram, the open ledger, the
+  balance line, the keystone and a seal (six built, one dropped, five
+  shown).
 - Dropped: the seal. It filled at 16 pixels and looked like every
   other advisory firm's.
 
@@ -54,8 +55,26 @@ back-translation and two dated UAE sources are on the sheet.
   shelf. Mock-ups: LinkedIn
   avatar, invoice head. Weakest point: the monogram in a square is
   the look of many firms in the search.
+- Route C, the open ledger: an open book of two facing pages, one
+  Latin, one Arabic. Construction: two rectangles on a plain grid.
+  Colours: navy on cream, mono and reverse tested. Size test: passes
+  at 24, 32 and 80; at 16 the page gap closes and the small form is
+  one page. Mock-ups: proposal cover, invoice head. Weakest point:
+  near the many book marks of schools and publishers.
+- Route D, the balance line: a level line with a short upright at its
+  centre, the Latin T and the Arabic ث both reading from it.
+  Colours: navy on cream. Size test: passes at 16, 24, 32 and 80.
+  Views: one colour and reversed hold. Mock-ups: email signature,
+  glass door vinyl. Weakest point: a line and a stem can read as a
+  plain cross.
+- Route E, the keystone: a trapezoid keystone holding the name in
+  both scripts. Colours: navy and gold for the rule only. Size test:
+  fails at 16 without a small form; the small form is the keystone
+  alone. Mock-ups: proposal cover. Weakest point: the shape is close
+  to many advisory and bank marks.
 - Recommendation: route A. It is the only route that is not a
-  monogram in a square, and it passes without a small form.
+  monogram in a square, and it passes without a small form. Routes C
+  to E are sound; each depends on a small form.
 
 ## Check plan
 - Revised mark at 16 px: test sheet against `tharwa-r2.svg`; the

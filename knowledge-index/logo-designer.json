@@ -263,18 +263,18 @@
   ]},
   {"file":
    "rimal-logo-routes.md",
-   "hash":"fe9a78858e",
+   "hash":"ddaf6d1e5f",
    "tags":[
-   "arabic","names","marks","grain","route","form","sheet","colour"
+   "arabic","names","colour","form","marks","grain","latin","sheet"
   ],"sections":[
    [1,1,"Logo routes (logo-routes)"],
-   [17,2,"Search before drawing"],
+   [16,2,"Search before drawing"],
    [65,2,"Built and dropped"],
-   [71,2,"Routes"],
-   [112,2,"Check plan"],
-   [122,2,"Choice"],
-   [130,2,"Open items"],
-   [137,2,"Hand-off"]
+   [72,2,"Routes"],
+   [135,2,"Check plan"],
+   [145,2,"Choice"],
+   [153,2,"Open items"],
+   [160,2,"Hand-off"]
   ]},
   {"file":
    "tamar-logo-brief.md",
@@ -297,34 +297,33 @@
   ]},
   {"file":
    "tamar-logo-routes.md",
-   "hash":"989c12f90a",
+   "hash":"459346615c",
    "tags":[
-   "read","stamp","built","colours","date","holds","pixels","loaf"
+   "colours","holds","date","read","pixels","loaf","built","mock-ups"
   ],"sections":[
    [1,1,"Logo routes (logo-routes)"],
-   [13,2,"Search before drawing"],
-   [19,2,"Built and dropped"],
-   [25,2,"Routes"],
-   [42,2,"Check plan"],
-   [48,2,"Choice"],
-   [52,2,"Open items"],
-   [58,2,"Hand-off"]
+   [11,2,"Search before drawing"],
+   [17,2,"Built and dropped"],
+   [24,2,"Routes"],
+   [57,2,"Check plan"],
+   [63,2,"Choice"],
+   [67,2,"Open items"],
+   [73,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-logo-routes.md",
-   "hash":"cdf4c7cb2b",
+   "hash":"285e9dcc7f",
    "tags":[
-   "arabic","marks","route","gold","monogram","revision","sharing",
-   "tested"
+   "arabic","route","tested","colours","marks","gold","holds","line"
   ],"sections":[
    [1,1,"Logo routes (logo-routes)"],
-   [17,2,"Search before drawing"],
-   [30,2,"Built and dropped"],
-   [36,2,"Routes"],
-   [60,2,"Check plan"],
-   [66,2,"Choice"],
-   [74,2,"Open items"],
-   [81,2,"Hand-off"]
+   [16,2,"Search before drawing"],
+   [29,2,"Built and dropped"],
+   [37,2,"Routes"],
+   [79,2,"Check plan"],
+   [85,2,"Choice"],
+   [93,2,"Open items"],
+   [100,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -909,7 +908,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1480193b8b",
+   "hash":"560a6262e2",
    "tags":[
    "five","mark","responsive","test","brief","contrast","frameworks",
    "icon"
@@ -1414,7 +1413,7 @@
   ]},
   {"file":
    "hand-over.md",
-   "hash":"333124aee7",
+   "hash":"c066089718",
    "tags":[
    "file","client","mark","folder","hand-over","licence","lists","font"
   ],"sections":[
@@ -1423,14 +1422,14 @@
    [8,2,"Inputs"],
    [14,2,"Steps"],
    [43,2,"Logo package: after the client confirms the logo"],
-   [69,2,"Decision points"],
-   [76,2,"Quality gate"],
-   [82,2,"Output"],
-   [86,2,"Failure modes"],
-   [92,2,"Effort"],
-   [96,2,"Choosing"],
-   [108,2,"What the file lists add, read 14 Dec 2026"],
-   [118,2,"More traps"]
+   [70,2,"Decision points"],
+   [77,2,"Quality gate"],
+   [83,2,"Output"],
+   [87,2,"Failure modes"],
+   [93,2,"Effort"],
+   [97,2,"Choosing"],
+   [109,2,"What the file lists add, read 14 Dec 2026"],
+   [119,2,"More traps"]
   ]},
   {"file":
    "logo-method.md",

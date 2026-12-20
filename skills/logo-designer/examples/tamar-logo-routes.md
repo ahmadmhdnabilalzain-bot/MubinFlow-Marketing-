@@ -1,7 +1,5 @@
 # Logo routes (`logo-routes`)
 
-Shortened for length: two of the five routes are written out.
-
 - Client: Tamar Bakery (fictional)
 - Version: v1, 2027-02-01
 - Author: `logo-designer`
@@ -18,7 +16,8 @@ avoid them.
 
 ## Built and dropped
 
-- Built: Date and loaf, Tamar stamp, Oven arch.
+- Built: Date and loaf, Tamar stamp, Split date, Scored top, Cardamom
+  pod, Oven arch (six built, one dropped, five shown).
 - Dropped: Oven arch. It read as a doorway at 16 pixels and lost on
   the shelf.
 
@@ -38,6 +37,22 @@ avoid them.
   with a smudge where the letter was; found in a second on the
   shelf. Mock-ups: bread stamp, app icon, shop sign. Weakest point:
   the ring is busy at 32 pixels.
+- Split date: a date cut in two halves with a gap that is also the
+  loaf's score. Square grid, one gap of 2 units. The Latin and Arabic
+  names sit side by side under it. Colour #5B3A1E. Reads at 16, 24,
+  32 and 80 pixels. One colour holds; blurred keeps two halves.
+  Mock-ups: bag, shop sign. Weakest point: the gap closes at 16
+  pixels; the small form widens it.
+- Scored top: a round loaf seen from above with one curved score.
+  Circle grid, one curve. Arabic leads on the right. Colours
+  #5B3A1E and #F4EBDD, contrast 9.2 to 1. One colour holds; reversed
+  holds. Mock-ups: box lid, app icon. Weakest point: near the field's
+  loaf marks; the single score is the only difference.
+- Cardamom pod: a pod opened to show a row of seeds, the spice in the
+  house date loaf. Square grid, three seeds. Latin below, Arabic
+  above. Colour #5B3A1E. One colour holds; reversed holds. Mock-ups:
+  label, cup sleeve. Weakest point: three seeds can read as dots on
+  a screen at 16 pixels.
 
 ## Check plan
 - Name reads at 24 px: test sheet against `tamar-a.svg`; 4 of 5 reads;

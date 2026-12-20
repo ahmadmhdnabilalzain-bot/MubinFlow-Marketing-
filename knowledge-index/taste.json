@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"acbc9e8d8e",
+   "hash":"fe97f29eb2",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
    [17,1,"Taste (shared pack)"],
    [26,2,"How to use it"],
    [36,2,"Operating principles"],
-   [56,2,"Definition of done"],
-   [65,2,"Router"],
-   [96,2,"Studied library"],
-   [114,2,"Routing from agents"]
+   [57,2,"Definition of done"],
+   [66,2,"Router"],
+   [97,2,"Studied library"],
+   [115,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -166,7 +166,7 @@
   ]},
   {"file":
    "routine.md",
-   "hash":"8e5591c137",
+   "hash":"fa5b8e4300",
    "tags":[
    "done","route","steps","benchmark","three","tells","idea","never"
   ],"sections":[
@@ -174,15 +174,15 @@
    [6,2,"0. Visual work: references first (LEDGER 4nt)"],
    [15,2,"1. Benchmark (15 minutes of work, not of prose)"],
    [22,2,"2. Many routes"],
-   [28,2,"3. Kill the first obvious route"],
-   [34,2,"4. Score each route against the benchmark"],
-   [40,2,"5. Push the best"],
-   [47,2,"6. Make it, then strip the slop"],
-   [52,2,"7. Cold re-read (never the author)"],
-   [59,2,"8. Score and hand off"],
-   [65,2,"When the routine is too heavy"],
-   [70,2,"Failure modes"],
-   [80,2,"Choosing"]
+   [30,2,"3. Kill the first obvious route"],
+   [36,2,"4. Score each route against the benchmark"],
+   [42,2,"5. Push the best"],
+   [49,2,"6. Make it, then strip the slop"],
+   [54,2,"7. Cold re-read (never the author)"],
+   [61,2,"8. Score and hand off"],
+   [67,2,"When the routine is too heavy"],
+   [72,2,"Failure modes"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "score-sheet.md",

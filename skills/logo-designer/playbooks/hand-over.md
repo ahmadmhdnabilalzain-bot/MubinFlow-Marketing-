@@ -58,7 +58,8 @@ message, with what the client must give next:
   taken for the invoice (4gh); the company stamp is the one thing
   that also needs it (4hw): no licence, no stamp.
 
-Printing and making the physical stamp are not included.
+The cards are three business card drafts, one chosen. Printing and
+making the physical stamp are not included.
 
 The files, each present once, are listed in the
 [file matrix](../frameworks/file-matrix.md); do not restate the list
