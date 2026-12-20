@@ -13,7 +13,7 @@ import { PassThrough, Writable } from "node:stream";
 import { useSpawn } from "./claude-spawn.mjs";
 import { claudeAsk } from "./claude-ask.mjs";
 import { barJudge } from "./bar-judge.mjs";
-import { judgingHeld } from "./judging-hold.mjs";
+import { judgingOpenHere } from "./judging-hold.mjs";
 import { jobDir, readUsage, withUsage } from "./usage.mjs";
 import { REPO, taskOf } from "./pool-exam-cases.mjs";
 import { markCase, meterOf } from "./pool-exam-mark.mjs";
@@ -84,15 +84,27 @@ export const decoyOf = () => "A general plan: use best practice, keep "
 const seedOf = (id) => [...id].reduce((a, ch) => a * 31
   + ch.charCodeAt(0) >>> 0, 7);
 
+/** The judge's usage line, filed by the door under its own call id:
+ * the line whose pool prefix hash must match the maker's (4vc). */
+const judgeLine = (ctx, callId) => callId ? readUsage(jobDir(ctx.root,
+  ctx.job)).find((l) => l.callId === callId) ?? null : null;
+
+/** The planted fault: a judge asked for another service's pool. */
+const other = (s) => s === "seo-geo" ? "website" : "seo-geo";
+
 async function judgeAnswer(c, text, ctx) {
-  const d = ctx.dry ? { ensure: async () => {}, ask: async (q) => ({
-    text: standInJudge(q.task), costUsd: 0, model: q.model }) } : {};
+  // a dry run swaps only the process start (the judge goes through the
+  // door too, so its usage line and pool prefix are real)
+  const d = ctx.dry ? { ensure: async () => {} } : {};
   try {
     const j = await barJudge({ sets: { ours: [text],
       fresh: [decoyOf()] }, seed: seedOf(c.id), vision: taskOf(c),
-    job: ctx.job, service: ctx.service, strip: [ctx.job],
+    job: ctx.job, strip: [ctx.job],
+    service: ctx.plant === "judge-other" ? other(ctx.service)
+      : ctx.service,
     ...(ctx.judgeModel ? { model: ctx.judgeModel } : {}) }, d);
-    return { oursWins: j.oursWins, costUsd: j.costUsd };
+    return { oursWins: j.oursWins, costUsd: j.costUsd,
+      line: judgeLine(ctx, j.callId) };
   } catch (err) {
     return { held: String(err.message).slice(0, 120) };
   }
@@ -117,13 +129,14 @@ async function callDoor(c, ctx, role, step, task, model) {
 }
 
 /** The maker's call, then the reviewer's. The review is held by the
- * owner (4ua) for real runs: while the hold stands it does not run. */
+ * owner (4ua) unless the hold is open or the pool-exam scope is
+ * lifted (4va, scopeOpen): then it runs. */
 async function callSeat(c, ctx, model, r) {
   const m = await callDoor(c, ctx, c.role, "exam", taskOf(c), model);
   r.text = m.a.text; r.costUsd = m.a.costUsd; r.line = m.line;
   r.meter = { maker: meterOf(m.line, m.ms) };
   if (ctx.plant === "no-record" && r.line) delete r.line.pool;
-  if (judgingHeld() && !ctx.dry) {
+  if (!judgingOpenHere()) {
     r.review = { held: "the review step is held by the owner (4ua)" };
     return;
   }
@@ -145,9 +158,13 @@ export async function sitCase(c, ctx) {
   const model = seatModel(c.role, ctx.repo);
   const plant = ctx.plant && PLANTS[ctx.plant] ? PLANTS[ctx.plant]
     : goodAnswer;
-  if (ctx.dry) useSpawn(fakeClaude((blocks) => /^Review the answer/
-    .test(blocks.at(-1).text) ? "pass: the answer holds the rules.\n"
-    : plant(c)));
+  if (ctx.dry) useSpawn(fakeClaude((blocks) => {
+    const t = blocks.at(-1).text;
+    // the door puts its passages before the task: match, not anchor
+    return t.includes("Review the answer below") ? "pass: the answer "
+      + "holds the rules.\n" : t.includes('{"setRanks"')
+      ? standInJudge(t) : plant(c);
+  }));
   const r = { text: "", line: null, faults: [], judge: null };
   try {
     await callSeat(c, ctx, model, r);
@@ -160,7 +177,8 @@ export async function sitCase(c, ctx) {
     review: r.review?.held ? { held: r.review.held } : r.review
       ? { callId: r.review.line?.callId, text: r.review.text } : null,
     passages: (r.line?.pool?.passages ?? []).map((p) => p.id),
-    usage: usageOf(r.line), answer: r.text };
+    usage: usageOf(r.line), judgeUsage: usageOf(r.judge?.line),
+    answer: r.text };
 }
 
 /** A hold file that says open, for a dry run: the judge is a stand-in,

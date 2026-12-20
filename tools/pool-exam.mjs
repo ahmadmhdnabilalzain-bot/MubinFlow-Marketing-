@@ -14,6 +14,7 @@ import { REPO, SERVICES, loadCases, serviceProblems }
   from "./lib/pool-exam-cases.mjs";
 import { lineOf, serviceVerdict } from "./lib/pool-exam-mark.mjs";
 import { openHoldFile, sitCase } from "./lib/pool-exam-run.mjs";
+import { withScope } from "./lib/judging-hold.mjs";
 
 export function parse(argv) {
   const a = { _: [] };
@@ -47,11 +48,15 @@ export async function sit(service, o = {}, repo = REPO) {
   if (o.dry) process.env.MF_JUDGING_HOLD_FILE = openHoldFile();
   const marks = [];
   try {
-    for (const c of cases) {
-      marks.push(await sitCase(c, { service, root: jobs, repo,
-        job: `INT-pool-exam-${service}`.slice(0, 60), dry: o.dry,
-        plant: o.plant, judgeModel: o["judge-model"] }));
-    }
+    // the owner's lift of the review and judge holds (4va) is for this
+    // run only: the scope is set here, by code, and nowhere else
+    await withScope("pool-exam", async () => {
+      for (const c of cases) {
+        marks.push(await sitCase(c, { service, root: jobs, repo,
+          job: `INT-pool-exam-${service}`.slice(0, 60), dry: o.dry,
+          plant: o.plant, judgeModel: o["judge-model"] }));
+      }
+    });
   } finally {
     for (const [k, v] of Object.entries(env)) {
       if (v === undefined) delete process.env[k]; else process.env[k] = v;

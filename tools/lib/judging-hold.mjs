@@ -9,9 +9,15 @@
 // lifted it: `liftedBy` names a LEDGER.md entry that quotes the owner.
 // A map grade alone never lifts it. Order lift: `allow` stays as an
 // override, with which the owner may lift it for one named order.
+// Scope lift (LEDGER 4va): `scopes` names a kind of run the owner
+// lifted the hold for (only `pool-exam` is known). A scope opens only
+// when its entry is valid AND its `ledger` item quotes the owner; the
+// scope of a run comes from `withScope`, called by code
+// (tools/pool-exam.mjs), never from a flag or a variable.
 // The order id comes from the run:
 // the order record of the job folder (order-file/order-id.json), never
 // from a flag or a variable naming an order.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -85,6 +91,42 @@ function allowed(order, root) {
   } catch { return false; }
 }
 
+/** The scopes the code may name: anything else opens nothing. */
+export const SCOPES = ['pool-exam'];
+const scoped = new AsyncLocalStorage();
+
+/** Runs `fn` as a run of `scope`; the scope is seen by every call
+ * made inside it, and by nothing outside it. */
+export const withScope = (scope, fn) => scoped.run(scope, fn);
+
+/** The scope of the running code, or undefined. */
+export const currentScope = () => scoped.getStore();
+
+/** A `scopes` entry that opens a scope: the owner's, dated, with its
+ * ledger id. Anything less opens nothing. */
+function validScope(e, scope) {
+  const str = (v) => typeof v === 'string' && v.trim() !== '';
+  return !!e && e.scope === scope && e.lifted_by === 'owner'
+    && str(e.date) && str(e.ledger);
+}
+
+/** True only for a known `scope` with a valid entry in the hold file
+ * whose ledger item quotes the owner. Any doubt is false. */
+export function scopeOpen(scope = currentScope(), root = ROOT) {
+  if (typeof scope !== 'string' || !SCOPES.includes(scope)) return false;
+  try {
+    const hold = JSON.parse(fs.readFileSync(holdFile(root), 'utf8'));
+    const e = Array.isArray(hold.scopes)
+      ? hold.scopes.find((x) => validScope(x, scope)) : null;
+    return !!e && liftRecorded({ liftedBy: e.ledger }, root);
+  } catch { return false; }
+}
+
+/** True when judging may run now: not held, or the scope of this run
+ * is lifted by the owner. The hold itself (judgingHeld) is unchanged. */
+export const judgingOpenHere = (root = ROOT) => !judgingHeld(root)
+  || scopeOpen(currentScope(), root);
+
 /** The order id the running job holds (its job folder's order record),
  * or null: no job, no folder, no record. */
 export function runOrderId() {
@@ -104,6 +146,7 @@ export function judgingHeld(root = ROOT) {
  * the order of this run (order lift); `what` names the run refused. */
 export function assertJudgingOpen(what, order = runOrderId()) {
   if (!judgingHeld()) return;
+  if (scopeOpen(currentScope(), ROOT)) return;
   if (allowed(order, ROOT)) return;
   const p = pending(ROOT);
   const more = p && p.length

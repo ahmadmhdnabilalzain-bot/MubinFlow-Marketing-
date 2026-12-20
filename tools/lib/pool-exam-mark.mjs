@@ -80,6 +80,19 @@ export function reachedFiles(c, line, service, root) {
     || whole.has(e.file)).map((e) => e.file);
 }
 
+/** The judge's call must carry the maker's pool prefix (4vc): a judge
+ * that ran with no usage line, no pool record or another prefix hash
+ * scores 0 for the pool record. A judge that did not run has none. */
+export function judgeProblems(maker, judge, service) {
+  if (!judge || judge.held || judge.oursWins === undefined) return [];
+  if (!judge.line) return ["judge: no usage line"];
+  const out = recordProblems(judge.line, service)
+    .map((x) => `judge: ${x}`);
+  if (prefixHash(maker) !== prefixHash(judge.line)) out.push("maker and "
+    + "judge carry different pool prefixes");
+  return out;
+}
+
 const share = (n, of) => of === 0 ? 1 : n / of;
 
 /** One case's marks. `r` is { line, text, faults, judge, error }:
@@ -102,7 +115,9 @@ export function markCase(c, r, service, root) {
   const reached = reachedFiles(c, r.line, service, root);
   const lo = r.text.toLowerCase();
   const used = c.applies.filter((t) => lo.includes(t.toLowerCase()));
-  const parts = { record: WEIGHTS.record,
+  const jp = judgeProblems(r.line, r.judge, service);
+  if (jp.length) notes.push(jp.join("; "));
+  const parts = { record: jp.length ? 0 : WEIGHTS.record,
     reached: Math.round(WEIGHTS.reached * share(reached.length,
       c.expect.length)),
     applied: Math.round(WEIGHTS.applied * share(used.length,
