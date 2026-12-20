@@ -1,3 +1,4 @@
+// 4ox-allowed: shows a still only; a film is refused before any cut.
 // The viewer: samples frames, shows them to a model with the fixed
 // questions, returns the contract's report. It cannot hear.
 import {
@@ -11,7 +12,8 @@ import type {
   ModelSession, RunLimits, SessionEnd, ToolReply,
 } from "@payroll/marketing-runner";
 import {
-  cutFrames, earlyFrames, frameReply, tmpWrite, type Cut, type Ref,
+  cutFrames, earlyFrames, frameReply, isStill, tmpWrite, type Cut,
+  type Ref,
 } from "./frames";
 import { firstMessage, SYSTEM, SYSTEM_STILL } from "./prompt";
 import { CANNOT_HEAR, QUESTIONS } from "./questions";
@@ -28,6 +30,9 @@ export type ViewerConfig = {
   limits?: RunLimits; ffmpeg?: string; ffprobe?: string;
 };
 
+/** Why a film is refused (LEDGER 4ox). */
+export const FILM_REFUSED = "a film is never shown to a model as "
+  + "frames (4ox); it is read through its motion note";
 const LIMITS: RunLimits = { maxTurns: 6, maxSeconds: 240,
   maxCostMicros: 1_000_000 };
 type Out = Awaited<ReturnType<MarketingViewer["watch"]>>;
@@ -101,6 +106,10 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
   async function watch(client: string, file: string): Promise<Out> {
     const f = await opened(client, file);
     if (!f.ok) return f;
+    // 4ox: a model is never given frames cut from a film; a film is
+    // read through its motion note (packages/viewer-av/src/notes.ts)
+    if (!isStill(f.bytes)) return marketingRefuse("invalid-input",
+      FILM_REFUSED);
     const cuts = await cutFrames(f.bytes, c.maxFrames ?? 8, bins);
     if (!cuts) return marketingRefuse("invalid-input",
       "the file could not be read as a video with a length or a picture");

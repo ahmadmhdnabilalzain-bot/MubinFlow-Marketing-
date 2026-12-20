@@ -1,3 +1,4 @@
+// 4ox-allowed: cuts a still; the viewer refuses a film (viewer.ts).
 // Sampling: the frames of the first two seconds (0, 1 and 2 seconds
 // where the film is that long), the first and the last, and an even
 // spread between, a bounded number, cut from the file with FFmpeg. A
