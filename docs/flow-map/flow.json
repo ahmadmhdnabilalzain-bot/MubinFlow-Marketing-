@@ -481,6 +481,7 @@
           "fn": "intakeProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/intake-plain.mjs",
             "tools/lib/visual-flow-init.mjs"
           ],
           "runners": [
@@ -1116,6 +1117,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1131,6 +1133,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1144,6 +1147,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1157,6 +1161,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -7413,7 +7418,7 @@
       "rules": {
         "checklists": 7,
         "frameworks": 34,
-        "playbooks": 24,
+        "playbooks": 25,
         "named": {
           "count": 1,
           "files": [
@@ -7430,7 +7435,7 @@
       "rules": {
         "checklists": 6,
         "frameworks": 50,
-        "playbooks": 18,
+        "playbooks": 19,
         "named": {
           "count": 0,
           "files": []
@@ -7774,7 +7779,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 49,
-        "playbooks": 24,
+        "playbooks": 25,
         "named": {
           "count": 0,
           "files": []
@@ -8039,7 +8044,7 @@
       "rules": {
         "checklists": 11,
         "frameworks": 50,
-        "playbooks": 37,
+        "playbooks": 38,
         "named": {
           "count": 2,
           "files": [
