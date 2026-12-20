@@ -70,5 +70,14 @@
       "tools/pre-make.test.mjs"
     ],
     "why": "the real pre-make file holds making open; workers never judge"
+  },
+  {
+    "id": "4vq",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/arabic-check.test.mjs"
+    ],
+    "why": "tools tier built by W-ARABIC-GATE"
   }
 ]

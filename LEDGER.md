@@ -3782,3 +3782,10 @@ The owner's words are in
   pause in org/pre-make.json is lifted for making. 4tr's other half
   stands: a worker never calls a visual good; the creative director
   and the owner do.
+- **4vq** (2026-12-20) Lead, under 4vi ("find a solution with a tool
+  from GitHub ... There will never be an Arabic reviewer or reader")
+  and the judging hold (4oj, 4ok, 4sm, which only the owner lifts):
+  an Arabic client group may pass on a tools tier, the open-source
+  checkers (hunspell, LanguageTool, CAMeL Tools) all at 0 findings,
+  recorded with versions and a text hash. The model seat tier waits
+  for the owner's lift; asked once.

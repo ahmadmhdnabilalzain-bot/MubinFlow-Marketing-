@@ -26664,14 +26664,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "issuer filled, no tax line, invoice-issuer test merged"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/invoice-issuer.test.ts"
    ],
    "kinds": "all"
   },
@@ -26789,6 +26784,31 @@
     "tools/pre-make.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vq",
+   "source": {
+    "ledger": "4vq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"find a solution with a tool from GitHub ... There will ",
+    "never be an Arabic reviewer or reader\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "tools tier records for every client group, a text-hash ",
+    "test"
+   ],
+   "also": [
+    "tools/arabic-check.test.mjs"
+   ],
+   "kinds": "all"
   },
   {
    "id": "am-1",
