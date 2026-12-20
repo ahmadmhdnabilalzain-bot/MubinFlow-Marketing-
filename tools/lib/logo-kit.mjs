@@ -8,6 +8,7 @@ import './logo-tsx.mjs';
 import { shapesOf } from './logo-svg.mjs';
 import { LIB } from './logo-lib.mjs';
 import { stampFiles } from './logo-stamp.mjs';
+import { extraFiles } from './logo-extras.mjs';
 import { cardBansGate, surfaceBansGate } from './card-bans.mjs';
 
 const BKK = await import(new URL(
@@ -110,7 +111,7 @@ export async function makeKit(route, sheet, pictures = {}) {
   const logo = BKK.buildKit(BKK.parseIdentity(identity)).files.map((f) =>
     ({ path: `logo/${f.path}`, bytes: Buffer.from(f.bytes) }));
   const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
-    ...stamps, ...logo,
+    ...stamps, ...logo, ...extraFiles(identity),
     { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) }];
   // the card bans (LEDGER 4tb): every face of every card, every fault
   // ... and the digital card pages and email signatures (ruling 1)
