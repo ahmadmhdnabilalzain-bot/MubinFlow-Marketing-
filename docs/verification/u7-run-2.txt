@@ -1,0 +1,9 @@
+U7 live run 2, 2026-12-20T04:28:31.249Z
+service worker /sw.js registered and ready (the PWA's own)
+opted in; POST /api/v1/devices/push -> 200
+event: a delivery message queued; the scheduler's hand-over ran -> {"queued":true,"handed":{"ok":true,"sent":["live-1797740910126"],"held":[]},"mailed":1}
+push service received a POST: content-encoding aes128gcm, ttl 86400, authorization vapid t=eyJ0..., 312 encrypted bytes
+browser decrypts it: {"title":"Your website is ready to download","body":"It comes as a zip with simple steps to put it online.","url":"/client/orders","tag":"site-delivered:live-1797740910126","kind":"site-delivered","lang":"en"}
+sw.js push event reached the worker; it called showNotification with: [{"title":"Your website is ready to download","body":"It comes as a zip with simple steps to put it online.","tag":"site-delivered:live-1797740910126","lang":"en","dir":"ltr","url":"http://localhost:3177/client/orders"}]
+bell unread count: 1
+LIMITS: this sandbox cannot reach a browser vendor's push service, so a local https stand-in took its place and pushManager.subscribe answered with a made subscription (a real P-256 key). The decrypted payload was handed to the worker through the browser's own test hook; headless Chromium draws no banner, so the worker's showNotification call is what was seen.

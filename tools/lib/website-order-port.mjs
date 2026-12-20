@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
 import { allowance, BOUND, runBound } from './website-steps.mjs';
+import { takeLockedPick } from './pick-lock.mjs';
 
 export { stateOf };
 /** The job number a model call is metered under: the order's own, else
@@ -31,10 +32,22 @@ const ARGV = {
 
 /** The port over one order file per id (`files`: id -> path). */
 export function websiteOrderPort(client, files, flow, dry = false,
-  makers = {}) {
+  makers = {}, picks = null) {
+  /** The client's pick joins the order at its lock, never before
+   * (LEDGER 4rn): the time it locks while it waits, else null. */
+  const lockPick = async (c, id) => {
+    if (!picks) return null;
+    const rec = await picks.read(c, jobNumberOf(files[id], id));
+    const r = takeLockedPick(files[id], rec, picks.now());
+    return r.status === 'waiting' ? r.until : null;
+  };
   return {
     orders: async () => Object.keys(files),
-    state: async (c, id) => stateOf(readJson(files[id])),
+    state: async (c, id) => {
+      const waiting = await lockPick(c, id);
+      return waiting ? { step: 'pick-lock', until: waiting }
+        : stateOf(readJson(files[id]));
+    },
     maySpend: async (c, id) => allowance(readJson(files[id])),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };

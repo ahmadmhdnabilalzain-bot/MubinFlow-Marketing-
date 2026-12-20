@@ -1,7 +1,8 @@
 // The concept preview in the coded flow (LEDGER 4qf, 4qg, 4qh): `make
-// concept-preview` through the real command, then `show` and `go`. The
-// writer, the image call and the judge are fakes; the order, the gates
-// of the flow, the sheet and the go are the real ones.
+// concept-preview` through the real command, then the creative
+// director's sign-off gate (no person of ours gives a go, LEDGER 4qp).
+// The writer, the image call and the judge are fakes; the order and the
+// gates of the flow are the real ones.
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { nextStep } from './lib/brand-source.mjs';
-import { goCommand, showCommand } from './lib/concept-show.mjs';
+import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 import { inOrder, read, write } from './lib/make-testkit.mjs';
 import {
@@ -180,16 +181,13 @@ test('speed: the spend rule counts every concept together and stops '
     /spend rule/.test(x))));
 });
 
+const bodyOf = (file) => read(read(file).records.findLast((r) =>
+  r.artifact === 'website-concept').files[0]).body;
+
 test('4qf: one concept the judge fails twice is held and the other '
-  + 'four pass; show lists the PNGs, the English headlines and the '
-  + 'Arabic as text; go refuses the held one', async () => {
+  + 'four pass; the next step is the director\'s sign-off, never a '
+  + 'person\'s go', async () => {
   const f = await filed('previews-held');
-  const doc0 = read(read(f.w.file).records.findLast((r) => r.artifact
-    === 'website-concept').files[0]);
-  const rec0 = read(f.w.file).records.findLast((r) => r.artifact
-    === 'website-concept').files[0];
-  doc0.body.landingConcepts.find((c) => c.id === f.ids[1]).message = AR_MSG;
-  write(rec0, doc0);
   const held = f.ids[0];
   const k = fakes(f.ids, { [held]: 'fail' });
   const pv = await realMake(f, k);
@@ -197,54 +195,13 @@ test('4qf: one concept the judge fails twice is held and the other '
   assert.match(pv.out, /4 of 5 passed/);
   assert.equal(k.seen.image, 7, 'two remakes of the held concept');
   const order = read(f.w.file);
-  assert.equal(nextStep(order, true, (x) => read(x)).step, 'owner-go');
-  const sheet = quiet(() => showCommand(f.w.file, deps));
-  assert.equal(sheet.code, 0, sheet.out);
-  assert.match(sheet.out, /Previews that passed the floor gate/);
-  assert.match(sheet.out, new RegExp(`${f.ids[1]}: .*\\n {4}image: docs/`
-    + `concept-preview/${f.ids[1]}/preview\\.png\\n {4}Arabic headlines: `
-    + AR_MSG));
-  assert.match(sheet.out, /Held, not shown:/);
-  assert.doesNotMatch(sheet.out, new RegExp(`${held}/preview`));
-  assert.match(quiet(() => goCommand(f.w.file, said, deps)).out,
-    /not every preview passed/);
-  assert.match(quiet(() => goCommand(f.w.file, { ...said, concept: held },
-    deps)).out, new RegExp(`preview of ${held} did not pass`));
+  assert.equal(nextStep(order, true, (x) => read(x)).step,
+    'website-concept');
+  assert.deepEqual(signoffPreviewProblems(order, bodyOf(f.w.file)), []);
 });
 
-test('4qh: go records the chosen concept, its preview image, its '
-  + 'fingerprint and its last prompt in the order', async () => {
-  const f = await filed('previews-go');
-  const k = fakes(f.ids);
-  assert.equal((await realMake(f, k)).code, 0);
-  assert.equal(quiet(() => showCommand(f.w.file, deps)).code, 0);
-  const lost = read(f.w.file).records.findLast((r) => r.artifact
-    === 'concept-preview').files[0];
-  const gone = path.join(path.dirname(lost), 'concept-preview', f.ids[3],
-    'prompt.txt');
-  const kept = fs.readFileSync(gone);
-  fs.rmSync(gone);
-  assert.match(quiet(() => goCommand(f.w.file, { ...said, concept:
-    f.ids[3] }, deps)).out, /prompt file of .* is not on disk/);
-  fs.writeFileSync(gone, kept);
-  const pick = quiet(() => goCommand(f.w.file, { ...said, concept: f.ids[2] },
-    deps));
-  assert.equal(pick.code, 0, pick.out);
-  const order = read(f.w.file);
-  assert.equal(order.ownerGo.chosen.length, 1);
-  const [one] = order.ownerGo.chosen;
-  assert.equal(one.concept, f.ids[2]);
-  assert.equal(one.image, `docs/concept-preview/${f.ids[2]}/preview.png`);
-  assert.match(one.fingerprint, /^[0-9a-f]{10,16}$/);
-  assert.match(one.prompt, /^A 16:9 desktop shot/);
-  assert.doesNotMatch(one.prompt, /===/);
-  const go = read(order.records.at(-1).files[0]).body.conceptReview.ownerGo;
-  assert.deepEqual(go.chosen, [f.ids[2]]);
-  assert.deepEqual(go.previews, order.ownerGo.chosen);
-});
-
-test('4qf: no preview, no owner-go; every concept held still files '
-  + 'the record but nothing is signed or chosen', async () => {
+test('4qf: no preview, no sign-off; every concept held still files '
+  + 'the record but nothing is signed', async () => {
   const w = await prepare('previews-none');
   const kept = await keptOf();
   const ids = kept.filter((c) => c.status === 'approved').map((c) => c.id);
@@ -253,17 +210,15 @@ test('4qf: no preview, no owner-go; every concept held still files '
   assert.equal(made.code, 0, made.out);
   assert.equal(nextStep(read(w.file), true, (x) => read(x)).step,
     'concept-preview');
-  assert.match(quiet(() => showCommand(w.file, deps)).out,
-    /no concept preview stands/);
-  assert.match(quiet(() => goCommand(w.file, said, deps)).out,
+  assert.match(signoffPreviewProblems(read(w.file), bodyOf(w.file))[0],
     /no concept preview stands/);
   const pv = await previewed(w, Object.fromEntries(ids.map((i) => [i,
     'held'])));
   assert.equal(pv.code, 0, pv.out);
   assert.match(pv.out, /0 of 5 passed/);
   assert.ok(!read(w.file).signed.includes('concept-preview'));
-  assert.match(quiet(() => goCommand(w.file, { ...said, concept: ids[0] },
-    deps)).out, /did not pass/);
+  assert.match(signoffPreviewProblems(read(w.file), bodyOf(w.file))[0],
+    /no preview passed/);
 });
 
 test('4qf: make concept-preview refuses before the concept is filed',

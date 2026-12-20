@@ -7858,3 +7858,131 @@ The owner's words are in
   to host". Rule: we never sell, register or resell domains, and never
   host (4qt); our help with going live is guidance only: the zip guides
   (4rx) and answers in the chat.
+- **4sa** (2026-12-20) Owner, on the app design: "would 'meta' for
+  example accept this app by their standard of design? if not then
+  you didnt do the right thing. think of me like 'meta' 'apple'
+  'openAI'", and "i am expecting such design for the app or even
+  better 'Smooth 3D UI motion graphics animation, a translucent
+  frosted glass dashboard floating in dark space, glowing holographic
+  data rings smoothly rotating and expanding, subtle camera push-in,
+  iridescent light reflections gliding across metallic edges, 60fps,
+  ultra-clean big tech product reveal style, Octane render.'" Rule:
+  the pass mark for every app screen is that a big-tech design team
+  would ship it unchanged. The app's look is dark space, frosted
+  glass panels, live holographic rings for state, camera push-in on
+  transitions and light gliding on edges, at 60 fps, with a
+  reduced-motion fallback and full Arabic RTL. Owner: "the app
+  visuals and pictures you shared with me earlier are 100% rejected
+  and no where near my vision": every earlier app look and shot is
+  rejected, none is a base.
+- **4sb** (2026-12-20) Owner: "you can generate pictures using nano
+  banana using google api you have and animate them as well. and in
+  terms of my logo and brand identity you have to follow". Rule: app
+  imagery is made with Nano Banana through the Google API and
+  animated; the app follows the MubinFlow logo and brand identity as
+  filed in the mubinflow.ae order (wordmark, ink 10151C and 232B36,
+  slates, paper F4F6F8, never pure white, one yellow F7C948; calm,
+  ultra-luxury, minimal, never loud).
+- **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something
+  like this". Rule: those two are the minimum bar for the client app
+  (kept in the private references repo, ours/app-look-owner/): a dark
+  frosted glass panel floating in dark space, a warm amber rim light
+  and glow, a glowing gold node on the progress track, glass buttons,
+  cards and a glass pill language switch, a floating glass tab bar,
+  quiet light type. The 4sa vision goes further than them.
+- **4sd** (2026-12-20) Owner: "all our agents should have this as a
+  rule: BANNED UI/UX & VISUAL PATTERNS (STRICT ENFORCEMENT)", followed
+  by five lists: layout and containers, colour and lighting,
+  typography and bilingual, iconography, motion and interaction. Rule:
+  the full text is kept word for word in docs/standards/ui-bans.md.
+  Every agent that designs, builds, reviews or judges a screen, site,
+  app or visual works to it, for clients and for us, and every check
+  that can be made by code fails the work that breaks it.
+- **4se** (2026-12-20) Owner, on 4sd against older guidance: "which
+  2 contradicts, pick what is better"; "add more guidelines that would
+  prevent cheap and basic designs"; "anything that looks like it was
+  made with AI we also need to avoid it"; "no one should look at any
+  design we made and say 'it was made with ai in 2 minutes'; I want
+  them to have a premium feel of what we deliver". Rule: the lead's
+  ruling on each clash, the anti-cheap list and the machine-made list
+  are kept in docs/standards/ui-bans-2.md (text in
+  docs/briefs/w-k-ui-bans-2.md) and bind every agent like 4sd; every
+  picture and page faces a "would a viewer guess this was generated?"
+  judge, and a yes fails it.
+- **4sf** (2026-12-20) Owner: "ARTWORK, ILLUSTRATION & MEDIA RULES
+  (ZERO TOLERANCE)": no hand-coded SVG illustration (inline SVG only
+  for 16-24 px one-colour UI icons at 1.25 px), no flat geometric or
+  Corporate Memphis art, no wireframe-block previews, no flat
+  beige template cards; brand and content previews are studio-lit
+  editorial photographs or photoreal 3D renders, site previews are
+  live styled frames with real type and assets, ambient elements are
+  WebGL shaders, 3D scenes or soft light with film grain; a self-audit
+  before any UI ships deletes SVG over 28 px and solid decorative divs
+  and turns flat light card layouts into dark obsidian glass (08080A
+  void, heavy backdrop blur, 0.5 px hairlines). Full text in
+  docs/standards/ui-bans-2.md part E. Lead's reading: the obsidian
+  conversion binds our app and every in-app preview frame; a client's
+  own site keeps the palette of the concept the client chose, but
+  never flat template cards. 08080A is the deepest void; the brand
+  inks sit above it. Photographs from free libraries are allowed only
+  if editorial, licence-clear and free of the 4se stock cliches.
+- **4sg** (2026-12-20) Owner: "these guidelines i am sharing are not
+  for the sub sessions only. they are for the repo code. my agents
+  need to follow the guidelines fully." and "we always generate
+  pictures with nano banana 3 so we have no issues." Rule: 4sd, 4se
+  and 4sf are coded into the product: every MubinFlow agent that
+  designs, writes, reviews or judges carries them in its prompt and
+  its checks, and a test fails if one does not. Every picture is made
+  with Nano Banana 3 through our Google door; no stock or free-library
+  photographs anywhere (this replaces the free-library allowance in
+  4sf).
+- **4sh** (2026-12-20) Owner sent 200 banned patterns in ten groups
+  (layout, type, colour, artwork, icons, motion, forms and flows,
+  copy and bilingual craft, performance and engineering, brand
+  polish): "check these and add them as well to guidelines of the
+  agents ... verify" (not blindly). Rule: all 200 bind every MubinFlow
+  agent like 4sd to 4sg, in the prompts and the checks; the text and
+  the lead's rulings where they meet earlier rules (Arabic type,
+  WebGL budget, hero reveal, faces, UAE week and formats, the real
+  device gap) are in docs/standards/ui-bans-3.md, from
+  docs/briefs/w-k-ui-bans-3.md.
+- **4si** (2026-12-20) Owner: "i am assuming when i say add stuff
+  that in the future when i do any test, not a single mistake will
+  happen. so make sure this is the case." Rule: an owner rule is done
+  only when (1) it is in the prompt of every agent it binds, (2) a
+  code check or judge fails on a planted breach of it, (3) a live run
+  through the real agents on a realistic case shows it obeyed, and
+  (4) an owner-style acceptance run (the owner's own path, EN and AR,
+  phone and desktop) finds no breach. The lead reports a rule done to
+  the owner only after all four, with the run filed; anything short
+  of that is reported as not done, with the gap named.
+- **4sj** (2026-12-20) Owner, on testing on real phones (4sh item
+  180): "for phone test we will find a tool online later". Rule: no
+  paid device cloud for now; our checks run WebKit and mobile Chromium
+  with real device profiles, and every report names the real-phone
+  gap until the owner picks a tool.
+- **4sk** (2026-12-20) Owner: "you have to make sure the wiring in the
+  app is done correctly. so you wont tell me later that an agent made
+  a mistake because he couldn't access the knowledge or rules, or he
+  didnt use them or any excuse". Rule: every model call any agent
+  makes in the product goes through one door that assembles its
+  knowledge packs and the rules (4sd-4sh and every rule bound to its
+  role) and refuses the call if any is missing; each call records
+  which packs and rule versions it carried; a check fails if any call
+  site bypasses the door; each output is judged against the rules it
+  carried, and a breach sends it back before anyone sees it. "The
+  agent did not have or did not use the rule" is never an accepted
+  cause: if it happens, the wiring is the fault and is fixed with a
+  test.
+- **4sl** (2026-12-20) Owner: "you have seen the rivals i shared for
+  every service earlier? you understand that we have to beat them in
+  every aspect?" Rule: none of the five launch services (4rw) goes
+  live until it beats every rival filed for it (org/brand-rivals,
+  design-rivals with 4iq showcases and the Lovable, Figma and Wix bar
+  of 4ip, seo-rivals, social-rivals) on every aspect a client meets:
+  the work itself in a blind side-by-side on the same brief, speed to
+  first concepts, the app and ordering experience, Arabic as well as
+  English, revisions and support, delivery and hand-over, and price
+  once the price list is set (4ro). Each comparison is filed with its
+  sources; a single loss on any aspect blocks that service's launch
+  and is reported to the owner with the fix.

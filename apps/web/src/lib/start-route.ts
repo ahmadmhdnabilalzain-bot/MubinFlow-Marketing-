@@ -24,7 +24,7 @@ export function startTarget(o: { signedIn: boolean; operator?: boolean;
   const lang = startLang(o.lang);
   const service = serviceOf(o.service);
   if (o.signedIn) {
-    const home = o.operator ? "/operator" : safePath(o.next, CLIENT_HOME);
+    const home = o.operator ? "/owner" : safePath(o.next, CLIENT_HOME);
     const q = [lang && `lang=${lang}`, service && `service=${service}`]
       .filter(Boolean).join("&");
     return q ? `${home}${home.includes("?") ? "&" : "?"}${q}` : home;

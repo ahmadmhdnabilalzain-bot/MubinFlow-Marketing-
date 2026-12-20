@@ -35,6 +35,10 @@ export function webPushPort(v: Vapid): PushPort {
   } };
 }
 
+/** No keys, no push: nothing is sent, nothing is forgotten, and the
+ * bell still fills. */
+export const offPort: PushPort = { send: async () => "failed" };
+
 /** The test double: remembers what it was asked and sends nothing. */
 export function doublePort(gone: string[] = []):
 PushPort & { sent: { to: string; payload: Payload }[] } {

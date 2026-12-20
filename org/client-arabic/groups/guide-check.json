@@ -1,0 +1,80 @@
+{
+  "en": {
+    "title": "Check that your website is live",
+    "intro": [
+      "When the DNS records have had time to spread, check that your ",
+      "domain name opens your website, that it is secure, and that every ",
+      "page works."
+    ],
+    "s1": [
+      "Wait for the time your registrar gave. It is often under an hour ",
+      "and can be up to 48 hours."
+    ],
+    "s2": [
+      "Open `https://yourdomain.ae` and `https://www.yourdomain.ae` in a ",
+      "private browser window. Both should open your website."
+    ],
+    "s3": [
+      "Look for the padlock beside the address. If the browser warns ",
+      "about the connection, read the HTTPS page."
+    ],
+    "s4": [
+      "Test on your phone using mobile data instead of your Wi-Fi. Your ",
+      "own network may still remember the old address."
+    ],
+    "s5": [
+      "Optional: in a command window run `nslookup yourdomain.ae`. The ",
+      "answer should show the address from your host."
+    ],
+    "s6": [
+      "Open every page. Check the pictures, the menu links, any forms ",
+      "and both the English and Arabic versions."
+    ],
+    "s7": "If something is wrong, note the page and what you see, and tell us.",
+    "n1": [
+      "Your browser may keep an old copy. Press `Ctrl+F5` on Windows or ",
+      "`Cmd+Shift+R` on a Mac to load the page again."
+    ],
+    "n2": [
+      "Do not worry if it does not work at once. Waiting is normal after ",
+      "a DNS change."
+    ]
+  },
+  "ar": {
+    "title": "تحقّق من أن موقعك يعمل",
+    "intro": [
+      "بعد أن تأخذ سجلات DNS وقتها في الانتشار، تحقّق من أن اسم نطاقك ",
+      "يفتح موقعك، وأنه آمن، وأن كل صفحة تعمل."
+    ],
+    "s1": [
+      "انتظر المدة التي ذكرتها شركة التسجيل؛ فهي غالباً أقل من ساعة وقد ",
+      "تصل إلى 48 ساعة."
+    ],
+    "s2": [
+      "افتح `https://yourdomain.ae` و`https://www.yourdomain.ae` في ",
+      "نافذة متصفح خاصة. ينبغي أن يفتح كلاهما موقعك."
+    ],
+    "s3": [
+      "ابحث عن القفل بجانب العنوان. وإذا حذّر المتصفح من الاتصال فاقرأ ",
+      "صفحة HTTPS."
+    ],
+    "s4": [
+      "جرّب على هاتفك باستخدام بيانات الجوال بدلاً من شبكة الواي فاي؛ ",
+      "فقد تتذكر شبكتك الخاصة العنوان القديم."
+    ],
+    "s5": [
+      "اختياري: في نافذة أوامر شغّل `nslookup yourdomain.ae`. ينبغي أن ",
+      "تُظهر الإجابة العنوان الذي زوّدتك به جهة الاستضافة."
+    ],
+    "s6": [
+      "افتح كل صفحة. وتحقق من الصور وروابط القائمة وأي نماذج، ومن ",
+      "النسختين الإنجليزية والعربية."
+    ],
+    "s7": "إذا وجدت خللاً فدوّن الصفحة وما تراه، وأخبرنا به.",
+    "n1": [
+      "قد يحتفظ متصفحك بنسخة قديمة. اضغط `Ctrl+F5` في ويندوز أو ",
+      "`Cmd+Shift+R` في ماك لتحميل الصفحة من جديد."
+    ],
+    "n2": "لا تقلق إن لم يعمل الموقع فوراً؛ فالانتظار أمر طبيعي بعد تغيير DNS."
+  }
+}

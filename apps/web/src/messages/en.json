@@ -77,104 +77,6 @@
     "exists": "This is already there.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
-  "operator": {
-    "clients": "Clients",
-    "clientsLead": "Every client, what waits and for whom.",
-    "noClients": "No client has records yet.",
-    "noStage": "Not started",
-    "stage": {
-      "onboarding": "Onboarding",
-      "strategy": "Strategy",
-      "planning": "Planning",
-      "production": "Production",
-      "execution": "Execution",
-      "reporting": "Reporting",
-      "optimisation": "Optimisation",
-      "operations": "Operations"
-    },
-    "waitingClient": "For the client: {n}",
-    "waitingOperator": "For you: {n}",
-    "lastAct": "{who}: {kind}, {at}",
-    "noAct": "No act yet",
-    "kind": {
-      "move": "moved a document",
-      "release": "released",
-      "action": "acted",
-      "charge": "charged",
-      "link": "linked an account",
-      "switch": "changed a switch",
-      "setting": "changed a setting",
-      "secret": "stored a secret",
-      "arabic-confirmation": "confirmed Arabic",
-      "arabic-check": "checked Arabic"
-    },
-    "waitingNow": "What waits now",
-    "waitingHint": "Each item says who it waits for and why.",
-    "nothingWaits": "Nothing waits for anyone.",
-    "forClient": "For the client",
-    "forOperator": "For you",
-    "documents": "Documents",
-    "docsHint": "In the order of work, each with its state and who said what.",
-    "noDocs": "No document is on record.",
-    "madeBy": "Made by {who} on {at}",
-    "noReview": "No review is recorded.",
-    "agreed": "agreed",
-    "asked": "asked for a change",
-    "signedBy": "Signed off by {who} on {at}",
-    "notSigned": "Not signed off",
-    "clientApproved": "Approved by {who} on {at}",
-    "released": "Released",
-    "status": {
-      "draft": "Draft",
-      "in-review": "In review",
-      "signed-off": "Signed off",
-      "released": "Released"
-    },
-    "runs": "What each agent did",
-    "runsHint": "In order; steps that ran at the same time name each other.",
-    "noRuns": "No agent has run yet.",
-    "refusedCalls": "{n} refused",
-    "calls": "{n} tool calls",
-    "beside": "beside {list}",
-    "attempt": "Attempt {n}",
-    "turns": "turns",
-    "looks": "Looks at sites",
-    "looksHint": "What the viewer saw. A rival's page is yours only.",
-    "noLooks": "No page was looked at.",
-    "ownSite": "The client's own page",
-    "noPictures": "No picture was kept.",
-    "lookAlt": "A look at {address}",
-    "cost": "Cost so far",
-    "runsCost": "Agent runs",
-    "entriesCost": "Recorded costs",
-    "entries": "{n} entries",
-    "byAgent": "By agent",
-    "versions": "Versions",
-    "changes": "What the client asked to change",
-    "changesHint": "A no with a comment, sent back to its maker.",
-    "noChanges": "Nothing sent back.",
-    "changesAsked": "Sent back",
-    "nav": {
-      "label": "Operator pages",
-      "clients": "Clients",
-      "standing": "Standing",
-      "health": "Health",
-      "costs": "Costs",
-      "firstShot": "First shot",
-      "changes": "Changes"
-    },
-    "changeOrders": {
-      "title": "Change orders",
-      "lead": "Each waits for your price, then the client's payment.",
-      "none": "No change order is waiting.",
-      "state": {
-        "awaiting-quote": "Waiting for your price",
-        "quoted": "Quoted: waiting for the client's payment"
-      },
-      "price": "Price in AED",
-      "set": "Set the price"
-    }
-  },
   "docKeys": {
     "summary": "Summary",
     "tiers": "Tiers",
@@ -1110,6 +1012,7 @@
       "wrong-code": "That code is not right.",
       "expired": "The code has expired. Ask for a new one.",
       "too-many-tries": "Too many tries. Ask for a new code.",
+      "too-many": "Too many tries. Please wait a few minutes.",
       "unknown-proof": "No such proof.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This package is paid.",
@@ -1281,13 +1184,6 @@
     "off": "This cannot be done right now. Please try again later."
   },
   "titles": {
-    "operator": "Clients",
-    "operatorOrders": "Orders",
-    "operatorCosts": "Costs",
-    "operatorStanding": "Standing",
-    "operatorStandingClient": "Client figures",
-    "operatorHealth": "Health",
-    "operatorHealthClient": "Health of a client",
     "invoicesClient": "Invoices",
     "signUp": "Sign up",
     "unsubscribeId": "Unsubscribe",
@@ -1303,8 +1199,6 @@
     "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
-    "operatorFirstShot": "First shot",
-    "operatorChanges": "Orders for change",
     "clientAccount": "Your account",
     "support": "Support"
   },
@@ -1421,7 +1315,8 @@
         "delivered": "Delivered",
         "closed": "Closed"
       },
-      "openJob": "See progress"
+      "openJob": "See progress",
+      "closedNew": "Closed: no reply for 30 days. Please place a new order."
     },
     "account": {
       "profile": "Your profile",
@@ -1465,6 +1360,10 @@
       "goSignIn": "Sign in",
       "choose": "Choose a person"
     }
+  },
+  "appServiceChat": {
+    "soonTitle": "Not open to order yet",
+    "soon": "{name} is not open to order yet. We will tell you when it is."
   },
   "support": {
     "title": "Support",

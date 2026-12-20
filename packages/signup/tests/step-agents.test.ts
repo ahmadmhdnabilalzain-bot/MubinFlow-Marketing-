@@ -10,7 +10,7 @@ describe("the agent on sign-up and payment", () => {
     if (!s.ok) throw new Error(s.message);
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
     const c = await w.flow.complete({ mobile: "0500000001",
-      email: "owner@example.test", business: "Rimal Cafe",
+      email: "owner@example.test", proof: s.proof, business: "Rimal Cafe",
       terms: w.texts.terms.version, privacy: w.texts.privacy.version });
     expect(c.ok && c.receivedBy).toMatchObject({ kind: "agent",
       id: "account-manager", step: "sign-up", verb: "receives" });

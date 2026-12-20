@@ -30,9 +30,9 @@ describe("/start sends each person the right way", () => {
         .toBe("/sign-up?next=%2Fclient");
     }
   });
-  it("sends the operator to their own side", () => {
+  it("sends our own staff to the owner's side", () => {
     expect(startTarget({ signedIn: true, operator: true }))
-      .toBe("/operator");
+      .toBe("/owner");
   });
 });
 

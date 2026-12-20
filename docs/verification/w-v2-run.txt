@@ -1,0 +1,47 @@
+w-v2 run, 2026-12-20
+
+1. Arabic gate on the 16 guide groups: NOT RUN, held by the owner.
+   Local checkers were installed and answered (LanguageTool 6.6 on
+   127.0.0.1:8081, CAMeL Tools 1.6.0 with the MSA data). One gate run
+   was tried on client:guide-check, job INT-w-arabic, cap USD 4 in a
+   scratch jobs folder. It stopped before any paid call:
+
+   client:guide-check: HELD, 1 round(s), 0 line(s) changed by the writer
+     held: the arabic-editor seat did not answer: seat exited 1: judging
+     is held by the owner (4oj, 4ok): ensureReferences not run (no order
+     named; only the owner lifts the hold); rules still unproven: (no
+     owner lift: liftedBy)
+
+   Spend: USD 0 (no seat call was made). The hold lifts only through an
+   owner entry in LEDGER.md named in org/judging-hold.json (`liftedBy`).
+   LEDGER 4kg (live tests) is not that lift, so the hold file was left
+   alone and no gate run was forced. The held record was removed, the
+   gated list is unchanged, and the AR guide pages still show English
+   with a notice. To finish: the owner lifts the hold, then
+   `node --import tsx tools/arabic-gate.mjs run client:guide-<id>
+   --job INT-w-arabic --jobs-root <dir>` for each of the 16 groups
+   (ARABIC_TOOLS_PYTHON=/opt/arabic-tools/venv/bin/python,
+   CAMELTOOLS_DATA=/opt/arabic-tools/camel_data, LanguageTool server on
+   port 8081; setup as in lab/w-arabic/setup.md; camel-tools needs
+   cython and pdm-backend installed first, then editdistance and
+   camel-tools with --no-build-isolation).
+
+2. TDRA page: read with node tools/render-text.mjs. The UAE list shows
+   du, Etisalat, BUZINESSWARE, Gate Hills, Host Arabia, AEserver, last
+   updated 20/08/2025, with tabs for brand protectors and international
+   registrars. The .ae guide page (EN and AR) now cites it.
+
+3. delivery-cli: "none yet" printed the zip steps, but the test still
+   expected "Pick a registrar" (we never register or sell: 4rz). The
+   steps now point to guide/index.html (hosting.link-up in the client
+   store); the CLI prints GUIDE guide/<page>.html for the chosen
+   provider. node --test tools/delivery-cli.test.mjs: 4 pass.
+
+4. org/ledger-map/4lc-4mx.json: 4rx and 4rz enforced; debt rows removed.
+   node --test tools/ledger-map.test.mjs: 12 pass.
+
+Checks: zip-guide tests 18 pass; domain-connect 240 pass; arabic-gate
+66 pass; check-lines ok. node --test tools/*.test.mjs against keen: the
+same failures as keen minus the delivery-cli one (no new failures).
+Open conflict for the lead: zip.line (README and delivery message) still
+says "tell us and we will connect it for you"; 4rz says guidance only.

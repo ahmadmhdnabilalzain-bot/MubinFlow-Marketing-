@@ -4547,6 +4547,16 @@
           },
           "429": {
             "description": "Too many tries",
+            "headers": {
+              "Retry-After": {
+                "required": true,
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -4797,6 +4807,16 @@
           },
           "429": {
             "description": "Too many tries",
+            "headers": {
+              "Retry-After": {
+                "required": true,
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -5005,6 +5025,16 @@
           },
           "429": {
             "description": "Too many tries",
+            "headers": {
+              "Retry-After": {
+                "required": true,
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -5123,6 +5153,16 @@
           },
           "429": {
             "description": "Too many tries",
+            "headers": {
+              "Retry-After": {
+                "required": true,
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {

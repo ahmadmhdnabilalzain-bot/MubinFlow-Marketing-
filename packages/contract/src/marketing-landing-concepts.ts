@@ -308,10 +308,12 @@ export const MarketingOwnerGo = z.strictObject({
 });
 export type MarketingOwnerGo = z.infer<typeof MarketingOwnerGo>;
 
-/** Who sees the five concepts (LEDGER 4ld). Our own site: the owner sees
- * them and gives a go. A client job: the client never sees or approves a
- * concept; the creative director's approval is final and generation
- * follows it. The client sees the pictures afterwards. */
+/** Who sees the five concepts (LEDGER 4ld, 4qp). Our own site and a
+ * client job alike: no person of ours sees or approves a concept; the
+ * creative director's sign-off is final and generation follows it. The
+ * client sees the pictures afterwards. `awaitingGo` and `ownerGo` are
+ * kept so files written before 4qp still read; nothing requires or
+ * reads them. */
 export const MarketingConceptReview = z.discriminatedUnion("job", [
   z.strictObject({ job: z.literal("agency-only"),
     awaitingGo: z.boolean().optional(),
@@ -324,28 +326,3 @@ export const MarketingConceptReview = z.discriminatedUnion("job", [
     distinct: text(1, 200).optional() }),
 ]);
 export type MarketingConceptReview = z.infer<typeof MarketingConceptReview>;
-
-/** On our own site the go is on the five approved and on no other set,
- * and no concept changed after it; a signed concept has the go before any
- * picture. A client job needs no go and shows no concept to the client. */
-export function checkConceptReview(list: MarketingWrittenConcept[],
-  review: MarketingConceptReview, signed: boolean, at: Path, ctx: Ctx) {
-  if (review.job === "client") return;
-  const go = review.ownerGo;
-  if (go === undefined) {
-    if (signed) {
-      fail(ctx, at, "no picture call before the owner's go on the five");
-    }
-    return;
-  }
-  const ids = list.filter((c) => c.status === "approved").map((c) => c.id)
-    .sort();
-  if (ids.join() !== [...go.set].sort().join()) {
-    fail(ctx, [...at, "ownerGo", "set"], "the go is on the five approved "
-      + "concepts and on no other set");
-  }
-  if (go.fingerprint !== marketingConceptFingerprint(list)) {
-    fail(ctx, [...at, "ownerGo", "fingerprint"], "a concept changed after "
-      + "the go: the owner sees the set again and gives a new go");
-  }
-}

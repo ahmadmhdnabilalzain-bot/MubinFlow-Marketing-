@@ -415,8 +415,7 @@
     "concept found its brief unsigned."
    ],
    "fix": [
-    "tools/lib/make-host.mjs",
-    "tools/lib/concept-show.mjs"
+    "tools/lib/make-host.mjs"
    ],
    "test": {
     "file": "tools/midnight-uae.test.mjs",

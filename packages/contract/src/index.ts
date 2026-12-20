@@ -178,6 +178,7 @@ export * from "./marketing-product-campaign";
 export * from "./marketing-product-card";
 export * from "./marketing-product-class-payloads";
 export * from "./marketing-product-client";
+export * from "./marketing-product-concept-chat";
 export * from "./marketing-product-connection";
 export * from "./marketing-product-cost";
 export * from "./marketing-product-crm";

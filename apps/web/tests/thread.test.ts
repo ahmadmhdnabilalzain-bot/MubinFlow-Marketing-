@@ -84,6 +84,28 @@ describe("the thread", () => {
   });
 });
 
+describe("the scheduler's own notes", () => {
+  const note = (id: string, reason: string, at: string) => ({ id,
+    job: "C-0012-J001", reason, at, direction: "out" as const,
+    read: false, text: { en: `en ${reason}`, ar: `ar ${reason}` } });
+  it("a site-live or site-waiting note is a notice of its own", () => {
+    const th = buildThread({ ...INPUT, messages: [
+      note("j/live", "site-live", T(3)),
+      note("j/waiting", "site-waiting", T(4)),
+      note("j/nudge-1", "order nudge", T(5))] });
+    const kinds = th.filter((e) => e.id.startsWith("message:"))
+      .map((e) => e.kind);
+    expect(kinds).toEqual(["site-live", "site-waiting", "reminder"]);
+  });
+  it("shows a message once, not with the sender's /sent copy", () => {
+    const th = buildThread({ ...INPUT, messages: [
+      note("j/live", "site-live", T(3)),
+      note("j/live/sent", "site-live", T(4))] });
+    expect(th.filter((e) => e.id.startsWith("message:")))
+      .toHaveLength(1);
+  });
+});
+
 describe("no message promises a person from our side (LEDGER 4qp)", () => {
   const PERSON = new RegExp("\\b(team member|someone|a person|"
     + "our staff|our team|human|operator|manager will|will call you|"

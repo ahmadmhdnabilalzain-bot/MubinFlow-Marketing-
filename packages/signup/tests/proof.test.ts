@@ -99,7 +99,7 @@ describe("sign-up to open work, on the scripted provider", () => {
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
     const c = await w.flow.complete({
       mobile: "0500000001",
-      email: "two@example.test",
+      email: "two@example.test", proof: s.proof,
       business: "Dune Studio", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();

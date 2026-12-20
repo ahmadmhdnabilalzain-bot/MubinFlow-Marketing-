@@ -22,9 +22,11 @@ export default async function SignUp({ searchParams }:
   const t = await getTranslations("signup");
   const a = await getTranslations("app.auth");
   const step = q.step === "code" && q.proof ? "code"
-    : q.step === "business" && q.email ? "business" : "email";
+    : q.step === "business" && q.email && q.proof ? "business" : "email";
   const { terms, privacy } = w.texts;
-  const scripted = w.proof.sent.find((s) => s.proof === q.proof);
+  // the scripted code is shown in development only, never live
+  const scripted = process.env.NODE_ENV === "production" ? undefined
+    : w.proof.sent.find((s) => s.proof === q.proof);
   const n = step === "email" ? 1 : step === "code" ? 2 : 3;
   return <Frame title={t("email.title")} lead={t("email.lead")}
     step={{ n, total: 3 }}>
@@ -56,6 +58,7 @@ export default async function SignUp({ searchParams }:
     {step === "business" ? <Card>
       <form action={finish} className="flex flex-col gap-4">
         <input type="hidden" name="email" value={q.email} />
+        <input type="hidden" name="proof" value={q.proof} />
         <input type="hidden" name="terms" value={terms.version} />
         <input type="hidden" name="privacy" value={privacy.version} />
         <Field id="business" label={t("business.field")} required />
