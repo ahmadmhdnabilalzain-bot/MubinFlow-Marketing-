@@ -74,6 +74,8 @@ export interface JobPorts {
   Promise<JobResult | null>;
   /** The website orders of a client; absent: none are run. */
   websiteOrders?: WebsiteOrderPorts;
+  /** The social content orders of a client; absent: none are run. */
+  socialOrders?: import("./social-order-types").SocialOrderPorts;
 }
 
 /** Where a website order stands, as the order's own records say. */
