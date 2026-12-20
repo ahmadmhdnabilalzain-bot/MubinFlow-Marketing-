@@ -1,0 +1,63 @@
+// What the handlers need from the application, said as plain shapes.
+// The web app wires each to the loader the pages already use
+// (server/data/mine-*): the handlers hold no logic of their own about
+// where a record lives, so a page and the API cannot read differently.
+export type ApiSeat = {
+  session: string;
+  signer: { userId: string; name: string; role: string };
+  client: string | null; reader: "client" | "operator";
+};
+
+export type Res<T> =
+  | { ok: true; value: T }
+  | { ok: false; code: string; message: string };
+
+type Rd<T> = Promise<Res<T>>;
+
+export type OrderRow = { id: string; tier: string; state: string;
+  period: { start: string; end: string } };
+export type JobRow = { number: string; order?: string | undefined;
+  title: string; openedAt: string };
+export type HistoryRow = { at: string; kind: string };
+
+export type ClientApiPorts = {
+  account(seat: ApiSeat, client: string): Rd<{ business: string;
+    email: string; mobile?: string | undefined } | null>;
+  setup(seat: ApiSeat, client: string): Rd<{
+    steps: Record<string, boolean>;
+    connections: { platform: string; state: string; label: string;
+      lapsesOn?: string | undefined }[];
+    links: { platform: string; url: string }[] }>;
+  asks(seat: ApiSeat, client: string): Rd<unknown[]>;
+  questions(seat: ApiSeat, client: string): Rd<{ version: number;
+    unanswered: number; groups: { group: string; questions: {
+      field: string; ask: string; why: string; answer: string;
+      waits: string[] }[] }[] } | null>;
+  saveAnswers(seat: ApiSeat, client: string,
+    answers: Record<string, string>): Rd<true>;
+  figures(seat: ApiSeat, client: string, span: 30 | 90): Rd<{
+    today: string; span: 30 | 90;
+    targets: { key: string; platform: string; measure: string;
+      unit: string; standing: string; actual: number | null;
+      pathLow: number | null; pathHigh: number | null; reason: string;
+      series: { day: string; low: number | null; high: number | null;
+        actual: number | null }[] }[];
+    posts: { post: string; title: string; platform: string;
+      kind: string; postedAt: string }[];
+    alarms: { kind: string; subject: string; raisedAt: string;
+      words: string; open: boolean }[];
+    note?: { week: string; findings: { label: string; says: string;
+      direction: string }[] } | undefined }>;
+  orders(seat: ApiSeat, client: string): Rd<OrderRow[]>;
+  jobs(seat: ApiSeat, client: string): Rd<JobRow[]>;
+  history(seat: ApiSeat, client: string, job: string): Rd<HistoryRow[]>;
+  chat(seat: ApiSeat, client: string): Promise<{ status: string;
+    ready: boolean; notice: string | null;
+    turns: { from: string; text: string }[] } | null>;
+  /** Sends one word of the chat: a reply, or the confirming word. */
+  say(seat: ApiSeat, client: string, kind: "reply" | "confirm",
+    text: string): Promise<{ ok: boolean; code?: string | undefined;
+    message?: string | undefined }>;
+  notes(seat: ApiSeat, client: string): Rd<{ where: string;
+    notes: string }>;
+};

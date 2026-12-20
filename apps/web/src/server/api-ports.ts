@@ -1,0 +1,48 @@
+// Wires the client API's ports to the loaders the pages already use.
+import type { ClientApiPorts } from "@payroll/marketing-client-api";
+import { asksOf } from "./data/mine-ask";
+import { saveAnswersOf } from "./data/mine-answers";
+import { figuresOf } from "./data/mine-figures";
+import { accountOf, historyOf, jobsOf, notesOf } from "./data/mine-api";
+import { moneyOf } from "./data/mine-money";
+import { questionsOf } from "./data/mine-questions";
+import { setupOf } from "./data/mine-setup";
+import { runChat, viewChat } from "./chat";
+
+import type { ApiSeat } from "@payroll/marketing-client-api";
+import type { Seat } from "./seat";
+
+/** The API's seat is the application's seat, seen through fewer
+ * fields: the loaders get the seat as it came. */
+const w = <A extends unknown[], R>(f: (s: Seat, ...a: A) => R) =>
+  (s: ApiSeat, ...a: A): R => f(s as Seat, ...a);
+
+const orderRows = async (s: Seat, c: string) => {
+  const r = await moneyOf(s, c);
+  return r.ok ? { ok: true as const, value: r.value.orders.map((o) => ({
+    id: o.id, tier: o.tier, state: o.state, period: o.period })) } : r;
+};
+
+/** The ports of the client API over this process's host. */
+export const apiPorts: ClientApiPorts = {
+  account: w(accountOf), setup: w(setupOf), asks: w(asksOf),
+  questions: w(questionsOf),
+  saveAnswers: w(async (s, c, a: Record<string, string>) => {
+    const r = await saveAnswersOf(s, c, a);
+    return r.ok ? { ok: true as const, value: true as const }
+      : { ok: false as const, code: r.code ?? "refused",
+        message: r.message ?? "not saved" };
+  }),
+  figures: w(figuresOf), orders: w(orderRows),
+  jobs: w(jobsOf), history: w(historyOf),
+  chat: async (_s, c) => viewChat(c),
+  say: async (_s, c, kind, text) => {
+    try {
+      return await runChat({ kind, client: c, text });
+    } catch {
+      return { ok: false, code: "unavailable",
+        message: "the agency's chat is not available just now" };
+    }
+  },
+  notes: w(notesOf),
+};

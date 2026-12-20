@@ -47,6 +47,9 @@ importers:
       '@payroll/marketing-arabic-gate':
         specifier: workspace:*
         version: link:../../packages/arabic-gate
+      '@payroll/marketing-client-api':
+        specifier: workspace:*
+        version: link:../../packages/client-api
       '@payroll/marketing-domain-connect':
         specifier: workspace:*
         version: link:../../packages/domain-connect
@@ -384,6 +387,16 @@ importers:
         version: 4.23.15
 
   packages/captions:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
+  packages/client-api:
     dependencies:
       zod:
         specifier: 4.6.7

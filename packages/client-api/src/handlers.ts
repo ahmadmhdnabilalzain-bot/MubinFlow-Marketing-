@@ -1,0 +1,177 @@
+// The client API's reads and acts: pure functions of a seat and the
+// ports. The route files only turn a request into these calls, and
+// the web pages call the same ones (LEDGER 4qu).
+import type { z } from "zod";
+import {
+  Accounts, AnswerBody, Done, Home, Me, MessageBody, Messages, Notes,
+  OrderDetail, Orders, Questions, Reports,
+} from "./schemas";
+import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
+
+export type Out = { status: number; body: unknown };
+const out = (status: number, body: unknown): Out => ({ status, body });
+const fail = (status: number, code: string, message: string): Out =>
+  out(status, { error: { code, message } });
+
+const STATUS: Record<string, number> = { "wrong-role": 403,
+  "not-permitted": 403, "not-found": 404, "no-job": 404,
+  "bad-input": 400 };
+const refuse = (r: { code: string; message: string }): Out =>
+  fail(STATUS[r.code] ?? 403, r.code, r.message);
+
+/** The seat's own client: the operator, and a seat without one, are
+ * refused here: the operator's routes are not part of this API. */
+export function clientOf(seat: ApiSeat | null): string | Out {
+  if (!seat) return fail(401, "unauthenticated", "sign in first");
+  if (seat.reader !== "client" || seat.client === null) {
+    return fail(403, "wrong-role", "this API is for a client's people");
+  }
+  return seat.client;
+}
+
+export type In = { id?: string; body?: unknown; span?: string };
+export type RunFor = (p: ClientApiPorts, seat: ApiSeat | null,
+  input: In) => Promise<Out>;
+type H = RunFor;
+
+/** Runs `f` for the seat's client, or says why not. */
+async function asClient(p: ClientApiPorts, seat: ApiSeat | null,
+  f: (seat: ApiSeat, client: string) => Promise<Out>): Promise<Out> {
+  const c = clientOf(seat);
+  return typeof c === "string" ? f(seat!, c) : c;
+}
+
+const give = <T>(s: z.ZodType<T>, v: unknown, status = 200): Out =>
+  out(status, s.parse(v));
+
+export const me: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const a = await p.account(s, c);
+  if (!a.ok) return refuse(a);
+  return give(Me, { client: c, name: s.signer.name,
+    role: s.signer.role, business: a.value?.business ?? "",
+    email: a.value?.email ?? "", phone: a.value?.mobile ?? null });
+});
+
+export const home: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const [setup, asks, qs, fig] = await Promise.all([p.setup(s, c),
+    p.asks(s, c), p.questions(s, c), p.figures(s, c, 30)]);
+  if (!setup.ok) return refuse(setup);
+  const steps = Object.values(setup.value.steps);
+  return give(Home, {
+    firstName: s.signer.name.split(" ")[0] ?? s.signer.name,
+    waiting: asks.ok ? asks.value.length : 0,
+    openQuestions: qs.ok && qs.value ? qs.value.unanswered : 0,
+    setup: { done: steps.filter(Boolean).length, of: steps.length },
+    targets: fig.ok ? fig.value.targets.map((t) => ({ key: t.key,
+      measure: t.measure, standing: t.standing })) : [] });
+});
+
+const LABEL: Record<string, string> = { opened: "Work started",
+  "step-started": "A step began", "step-closed": "A step finished",
+  "client-approval": "You approved", delivered: "Delivered",
+  "hosting-recorded": "Hosting noted", adjustment: "A change was made",
+  "live-check": "Checked live", closed: "Closed" };
+
+/** Where an order stands, from what its job has done. */
+function stageOf(job: string | null, h: HistoryRow[]) {
+  const kinds = new Set(h.map((x) => x.kind));
+  if (kinds.has("closed")) return "closed" as const;
+  if (kinds.has("delivered")) return "delivered" as const;
+  return job ? "in-progress" as const : "received" as const;
+}
+
+async function ordersWith(p: ClientApiPorts, s: ApiSeat, c: string) {
+  const [o, j] = await Promise.all([p.orders(s, c), p.jobs(s, c)]);
+  if (!o.ok) return o;
+  if (!j.ok) return j;
+  return { ok: true as const, orders: o.value, jobs: j.value };
+}
+
+async function rowOf(p: ClientApiPorts, s: ApiSeat, c: string,
+  o: { id: string; tier: string; state: string;
+    period: { start: string; end: string } },
+  job: { number: string; title: string; openedAt: string } | undefined) {
+  const h: Res<HistoryRow[]> = job ? await p.history(s, c, job.number)
+    : { ok: true, value: [] };
+  const rows = h.ok ? h.value : [];
+  return { row: { id: o.id, tier: o.tier, period: { start:
+    o.period.start, end: o.period.end }, state: o.state,
+  stage: stageOf(job?.number ?? null, rows), job: job?.number ?? null },
+  rows };
+}
+
+export const orders: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const w = await ordersWith(p, s, c);
+  if (!w.ok) return refuse(w);
+  const rows = await Promise.all(w.orders.map((o) => rowOf(p, s, c, o,
+    w.jobs.find((j) => j.order === o.id))));
+  return give(Orders, { orders: rows.map((r) => r.row) });
+});
+
+export const orderDetail: H =
+  (p, seat, input) => asClient(p, seat, async (s, c) => {
+    const w = await ordersWith(p, s, c);
+    if (!w.ok) return refuse(w);
+    const o = w.orders.find((x) => x.id === input.id);
+    if (!o) return fail(404, "not-found", "no such order");
+    const job = w.jobs.find((j) => j.order === o.id);
+    const { row, rows } = await rowOf(p, s, c, o, job);
+    return give(OrderDetail, { ...row, title: job?.title ?? null,
+      openedAt: job?.openedAt ?? null,
+      timeline: rows.filter((r) => r.kind in LABEL).map((r) => ({
+        at: r.at, kind: r.kind, label: LABEL[r.kind]! })) });
+  });
+
+export const questions: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.questions(s, c);
+    if (!r.ok) return refuse(r);
+    return give(Questions, { brief: r.value });
+  });
+
+export const answer: H = (p, seat, input) =>
+  asClient(p, seat, async (s, c) => {
+    const b = AnswerBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "answers are wrong");
+    const r = await p.saveAnswers(s, c, b.data.answers);
+    return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+export const reports: H =
+  (p, seat, input) => asClient(p, seat, async (s, c) => {
+    const span = input.span === "90" ? 90 : 30;
+    const r = await p.figures(s, c, span);
+    if (!r.ok) return refuse(r);
+    const v = r.value;
+    return give(Reports, { today: v.today, span: v.span,
+      targets: v.targets, posts: v.posts, alarms: v.alarms,
+      learning: v.note ? { week: v.note.week, findings:
+        v.note.findings } : null });
+  });
+
+export const accounts: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.setup(s, c);
+    if (!r.ok) return refuse(r);
+    return give(Accounts, { accounts: r.value.connections.map((a) => ({
+      platform: a.platform, state: a.state, label: a.label,
+      lapsesOn: a.lapsesOn ?? null })), links: r.value.links });
+  });
+
+export const messages: H = (p, seat) => asClient(p, seat,
+  async (s, c) => give(Messages, { chat: await p.chat(s, c) }));
+
+/** One word to the chat: the same act the chat page's action runs. */
+export const say = (kind: "reply" | "confirm"): H =>
+  (p, seat, input) => asClient(p, seat, async (s, c) => {
+    const b = MessageBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "say something");
+    const r = await p.say(s, c, kind, b.data.text);
+    return r.ok ? give(Done, { ok: true }) : fail(409,
+      r.code ?? "refused", r.message ?? "that was not accepted");
+  });
+
+export const notes: H = (p, seat) => asClient(p, seat, async (s, c) => {
+  const r = await p.notes(s, c);
+  return r.ok ? give(Notes, r.value) : refuse(r);
+});
