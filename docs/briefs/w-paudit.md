@@ -75,7 +75,7 @@ Out: every pack, the map, the door, `LEDGER.md`, `HANDOVER.md`,
 
 ## Rules you need
 
-- Copy and follow `docs/briefs/lean-rules.md` (read it first).
+- Copy and follow `docs/briefs/attachments/lean-rules.md` (read it first).
 - Lines at most 80 characters; files under about 300 lines, functions
   under about 30; British spelling; public repository (no client
   names, figures or secrets; no weakness lists in pushed files).

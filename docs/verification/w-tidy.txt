@@ -1,0 +1,14 @@
+w-tidy live proof (4kg): runner suite run twice in parallel
+cause: first import of @payroll/contract and @payroll/marketing is slow (tsx), not prompt-cache
+fix: packages/runner/vitest.config.ts testTimeout 30 s
+run /tmp/a.txt
+ Test Files  24 passed (24)
+      Tests  260 passed | 1 skipped (261)
+   Duration  93.85s (tests 49%, import 31%, transform 20%)
+run /tmp/b.txt
+ Test Files  24 passed (24)
+      Tests  260 passed | 1 skipped (261)
+   Duration  94.83s (tests 51%, import 30%, transform 20%)
+node tests (u01 u08 4up ledger-map):
+# pass 48
+# fail 0

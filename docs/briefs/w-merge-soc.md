@@ -38,7 +38,7 @@ failure is `tools/ledger-map.test.mjs` reporting "no record: 4up" or
 
 ## Rules you need
 
-Copy and follow `docs/briefs/lean-rules.md`. Lines at most 80
+Copy and follow `docs/briefs/attachments/lean-rules.md`. Lines at most 80
 characters. Public repository.
 
 ## Branch and report

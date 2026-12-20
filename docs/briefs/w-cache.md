@@ -86,7 +86,7 @@ merging them).
 
 ## Rules you need
 
-- Copy and follow `docs/briefs/lean-rules.md`.
+- Copy and follow `docs/briefs/attachments/lean-rules.md`.
 - Lines at most 80 characters; files under about 300 lines; functions
   under about 30; British spelling; public repository.
 - The door stays the only way to a model (4tz): no call path around it.

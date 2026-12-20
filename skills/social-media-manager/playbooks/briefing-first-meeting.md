@@ -267,10 +267,9 @@ may want different music for different pieces: write that down.
 ### 22. Voiceover
 
 Know: wanted or not; male or female; language; and, only when he
-wants an Arabic voice, which dialect (4um): any he names, Emirati,
-Egyptian, Lebanese, Syrian, Jordanian, Saudi, Iraqi, Sudanese,
-Moroccan, Palestinian, Yemeni, or formal Arabic; the voice's age and
-mood; one voice for every reel or varied.
+wants an Arabic voice, which one (4um): Emirati Arabic or Modern
+Standard Arabic (or English); a man's or a woman's voice; the voice's
+age and mood; one voice for every reel or varied.
 Why: the voice is the brand's face on a reel; a wrong dialect sounds
 like a stranger.
 Ask: "Do you want a voice on the reels? If so, a man or a woman, and in

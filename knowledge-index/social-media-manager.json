@@ -2117,9 +2117,9 @@
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"cae3cf2e05",
+   "hash":"b6ab9ca37e",
    "tags":[
-   "knows","posts","wants","looked","never","arabic","answers","client"
+   "knows","posts","wants","arabic","looked","never","voice","answers"
   ],"sections":[
    [1,1,"Briefing: the first meeting, as a coverage map"],
    [10,2,"What this is"],
@@ -2148,12 +2148,12 @@
    [246,3,"20. Sensitive moments"],
    [257,3,"21. Music"],
    [267,3,"22. Voiceover"],
-   [282,3,"23. Video style: motion graphics, realistic generated v…"],
-   [296,3,"24. Stories, and anything else"]
+   [281,3,"23. Video style: motion graphics, realistic generated v…"],
+   [295,3,"24. Stories, and anything else"]
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"ed77d369b3",
+   "hash":"081cd9207e",
    "tags":[
    "offer","voice","never","price","client","first","asks","claim"
   ],"sections":[

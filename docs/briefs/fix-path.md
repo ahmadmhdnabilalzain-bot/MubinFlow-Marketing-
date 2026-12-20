@@ -26,7 +26,7 @@ needed, their tests, `docs/verification/fix-path.txt`. Out: the door,
 
 ## Rules you need
 
-Copy and follow `docs/briefs/lean-rules.md`. Lines at most 80
+Copy and follow `docs/briefs/attachments/lean-rules.md`. Lines at most 80
 characters; functions under about 30; public repository; no model call
 outside the door.
 
