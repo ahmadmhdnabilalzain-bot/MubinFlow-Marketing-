@@ -105,7 +105,7 @@ function route(relayout) {
   const head = view.bare
     ? null
     : h(`<header class="head">
-    <img src="brand/mubinflow-wordmark-paper.svg" alt="MubinFlow" height="14"
+    <img src="brand/mubinflow-wordmark-paper.png" alt="MubinFlow" height="14"
       style="height:14px;width:auto">
     <span class="av" aria-label="${t("ui.account")}">${t("ui.initial")}</span>
     </header>`);
