@@ -15037,6 +15037,35 @@
    ]
   },
   {
+   "id": "org/client-arabic/records/client_ads.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"the rewrite changed a word that must not differ: A \", ⏎ ",
+    "\"word that must not differ differs: ايام الايام.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_delay.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"rule 5) refuses this pattern. \\\"قصير\\\" also matches \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/records/client_guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -15051,7 +15080,24 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-cloudflare-pages.json",
+   "id": "org/client-arabic/records/client_guide-check.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do not worry if it does not work at once. Waiting \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_guide-cloudflare-pages.",
+    "tools.json"
+   ],
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15065,7 +15111,7 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-cpanel.json",
+   "id": "org/client-arabic/records/client_guide-cpanel.tools.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15079,7 +15125,7 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-github-pages.json",
+   "id": "org/client-arabic/records/client_guide-github-pages.tools.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15093,7 +15139,7 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-https.json",
+   "id": "org/client-arabic/records/client_guide-https.tools.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15113,6 +15159,64 @@
    "words": [
     "\"en\": \"1. I do not have a domain name yet\" ⏎ \"help pages. ",
     "We do not endorse any provider named \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-start.tools.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"1. I do not have a domain name yet\" ⏎ \"help pages. ",
+    "We do not endorse any provider named \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-vercel.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"wrongly turn the line into an order: \\\"do not be \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_refusal.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"which the ambition rule (4rb) refuses in Arabic \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_search.tools.json",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "\"Break the loop: each old address must end at one \", ⏎ ",
+    "\"Each version must list itself and all others, with \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15320,6 +15424,22 @@
    "words": [
     "\"We do not reply to comments or DMs in this service ",
     "(4uo).\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/rival-gaps/pending/video-a.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"The catalogue rows do not list multi-shot or ",
+    "motion-transfer\", ⏎ \"Refused on purpose in ",
+    "packages/edit/src/refuse.ts and no\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24551,11 +24671,9 @@
     "id), else the ⏎ * client's one file that names no order ",
     "yet. Never another's. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/website-wire.test.ts"
    ]
   },
   {
@@ -24648,6 +24766,18 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/site-bar-step.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// job waits, it is never killed."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/website-wire.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/social-form.ts",
    "rules": 5,
    "kinds": "all",
@@ -24705,6 +24835,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/study.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and the read names the gap (WL-3); it is never \"not ",
+    "connected\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/terms.ts",
    "rules": 1,
    "kinds": "all",
@@ -24726,6 +24871,21 @@
    "words": [
     "// made only when it is switched on and its secret is ",
     "stored; each says"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/website-makers.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// no batch route). The motion maker is joined only when ",
+    "the owner sets"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34896,8 +35056,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-order.test.ts",
-    "packages/worker-service/tests/ads-report.test.ts"
+    "packages/worker-service/tests/ads-order-proof.test.ts",
+    "packages/worker-service/tests/ads-order.test.ts"
    ]
   },
   {
@@ -34967,7 +35127,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-kit.ts"
+    "packages/worker-service/tests/ads-kit.ts",
+    "packages/worker-service/tests/ads-order-proof.test.ts"
    ]
   },
   {

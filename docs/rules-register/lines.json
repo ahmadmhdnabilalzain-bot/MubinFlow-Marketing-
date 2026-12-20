@@ -41327,9 +41327,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:427",
+   "id": "org/workflow-gaps.json:420",
    "file": "org/workflow-gaps.json",
-   "line": 427,
+   "line": 420,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses while ",
     "th\","
@@ -41341,9 +41341,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:993",
+   "id": "org/workflow-gaps.json:979",
    "file": "org/workflow-gaps.json",
-   "line": 993,
+   "line": 979,
    "words": [
     "\"step\": \"the content service never replies to comments or ",
     "messages (4uo)\","
@@ -41355,9 +41355,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1272",
+   "id": "org/workflow-gaps.json:1258",
    "file": "org/workflow-gaps.json",
-   "line": 1272,
+   "line": 1258,
    "words": [
     "\"runs the monthly report only when it was sold\""
    ],
@@ -41368,11 +41368,38 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1351",
+   "id": "org/workflow-gaps.json:1337",
    "file": "org/workflow-gaps.json",
-   "line": 1351,
+   "line": 1337,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses \","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "org/workflow-gaps.json:1413",
+   "file": "org/workflow-gaps.json",
+   "line": 1413,
+   "words": [
+    "\" signed-in client, never another's\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "org/workflow-gaps.json:1423",
+   "file": "org/workflow-gaps.json",
+   "line": 1423,
+   "words": [
+    "\"step\": \"silence never approves spend; 48 h reminder for ",
+    "creatives only\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41385,21 +41412,7 @@
    "file": "org/workflow-gaps.json",
    "line": 1427,
    "words": [
-    "\" signed-in client, never another's\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:1437",
-   "file": "org/workflow-gaps.json",
-   "line": 1437,
-   "words": [
-    "\"step\": \"silence never approves spend; 48 h reminder for ",
-    "creatives only\","
+    "\" never approves the money\""
    ],
    "kinds": "all",
    "check": "code",
@@ -41412,19 +41425,6 @@
    "file": "org/workflow-gaps.json",
    "line": 1441,
    "words": [
-    "\" never approves the money\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:1455",
-   "file": "org/workflow-gaps.json",
-   "line": 1455,
-   "words": [
     "\"s and refuses the third, politely\""
    ],
    "kinds": "all",
@@ -41434,9 +41434,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1661",
+   "id": "org/workflow-gaps.json:1640",
    "file": "org/workflow-gaps.json",
-   "line": 1661,
+   "line": 1640,
    "words": [
     "\"manager and must be tagged to the ads service, and ",
     "scheduling\","
@@ -41448,9 +41448,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1844",
+   "id": "org/workflow-gaps.json:1822",
    "file": "org/workflow-gaps.json",
-   "line": 1844,
+   "line": 1822,
    "words": [
     "\"step\": \"owner sign-in only, never shown to clients\","
    ],
