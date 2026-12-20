@@ -12,6 +12,7 @@ import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
 import { withKnowledge, withPassages } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
+import { runUnits } from './prompt-cache.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { lifecycleOf } from './gen-loop-lifecycle.mjs';
@@ -153,10 +154,7 @@ function metered(inner, spec, deps, lc) {
 }
 
 /** What a run's usage line records, with the cache figures. */
-const unitsOf = (end) => ({ tokensIn: (end.usage?.inputTokens ?? 0)
-  + (end.usage?.cachedTokens ?? 0), tokensOut: end.usage?.outputTokens ?? 0,
-cacheRead: end.usage?.cachedTokens ?? 0,
-cacheWrite: end.usage?.cacheWriteTokens ?? 0 });
+const unitsOf = (end) => runUnits(end.usage);
 
 /** Runs one agent step: `spec` { agent, kind ('start'|'sign-off'|
  * 'submit'), artifact, version, name, todo, builtFrom, period, shared,

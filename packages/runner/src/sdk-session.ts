@@ -10,6 +10,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   CallToolRequestSchema, ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import { CACHE_ENV, sdkSystem } from "../../../tools/lib/prompt-cache.mjs";
 import { cleanEnv } from "./env";
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
@@ -72,7 +73,7 @@ function options(r: SessionRequest, seen: string[]): Options {
   const ctl = new AbortController();
   r.signal.addEventListener("abort", () => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
-  return { model: r.model, systemPrompt: r.system, cwd: mkdtempSync(
+  return { model: r.model, systemPrompt: sdkSystem(r.system), cwd: mkdtempSync(
     path.join(tmpdir(), "runner-")), tools: nat,
   mcpServers: { [SERVER]: server }, strictMcpConfig: true,
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],
@@ -185,7 +186,7 @@ export function sdkSession(exe?: string,
     const f = new Follow(r, seen);
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
-      CLAUDE_CONFIG_DIR: home, ...extraEnv });
+      CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv });
     const q = query({ prompt: r.first, options: {
       ...options(r, seen), env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });

@@ -6,6 +6,7 @@
 // council seat's.
 import { randomUUID } from "node:crypto";
 import { gatedCommand, withUsage } from "../../../tools/lib/usage.mjs";
+import { claudeUnits } from "../../../tools/lib/prompt-cache.mjs";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import {
   MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
@@ -42,8 +43,8 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
         // the door's knowledge and rules go into the seat's system
         const answer = await inner.ask({ ...a,
           system: knowledgeSystem(a.system, k) });
-        return { costUsd: answer.costUsd, units: {},
-          requestId: randomUUID(), answer };
+        return { costUsd: answer.costUsd, requestId: randomUUID(), answer,
+          units: (answer as { units?: object }).units ?? claudeUnits({}) };
       }));
     return r.answer;
   } };
