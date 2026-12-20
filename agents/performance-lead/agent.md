@@ -819,7 +819,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: `performance-report`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `optimisation-plan`: Weekly optimisation decisions across channels
   - stage optimisation; cadence weekly
   - reviewed by: none

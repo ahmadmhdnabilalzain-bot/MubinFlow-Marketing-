@@ -42,7 +42,7 @@ async function openJob(m, env, order, at) {
   const o = await m.marketingOpenJob(env, { client, kind: 'website',
     title: `${client} website`, ...(order.orderId
       ? { order: order.orderId } : {}),
-    by: { kind: 'person', id: 'lead' } });
+    by: { kind: 'system', id: 'order-open' } });
   if (!o.ok) throw new Error(o.message);
   return o.job.number;
 }

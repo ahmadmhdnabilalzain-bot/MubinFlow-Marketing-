@@ -34,9 +34,11 @@ export function marketingJobNumberParse(shown: string):
   return m ? { client: m[1] as string, n: Number(m[2]) } : null;
 }
 
-/** Who did something: an agent, a person of the agency, or the client. */
+/** Who did something: an agent, the system (code with no seat), or the
+ * client. `person` is kept only so old records still read: nothing of
+ * ours files one for an order step (LEDGER 4qp). */
 export const MarketingJobBy = z.strictObject({
-  kind: z.enum(["agent", "person", "client"]),
+  kind: z.enum(["agent", "system", "person", "client"]),
   id: text(1, 80),
 });
 export type MarketingJobBy = z.infer<typeof MarketingJobBy>;

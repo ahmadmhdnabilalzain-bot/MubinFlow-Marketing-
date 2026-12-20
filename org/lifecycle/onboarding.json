@@ -49,28 +49,28 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "proposal": {
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "security-questionnaire-answers": {
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "client-brief": {
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "needsWhen": [
         {
           "artifact": "proposal",
@@ -91,7 +91,8 @@
       "cadence": "once",
       "clientApproval": "none",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager"
     },
     "onboarding-pack": {
       "needs": [
@@ -107,7 +108,8 @@
       "cadence": "once",
       "clientApproval": "none",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager"
     },
     "resource-confirmation": {
       "needs": [
@@ -270,7 +272,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "needsWhen": [
         {
           "artifact": "win-plan",

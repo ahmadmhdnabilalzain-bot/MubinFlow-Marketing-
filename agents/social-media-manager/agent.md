@@ -844,7 +844,7 @@ For every task:
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: `social-report`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `video-brief`: Short-form video brief: script and shot list
   - stage production; cadence per-campaign
   - reviewed by: `arabic-editor`

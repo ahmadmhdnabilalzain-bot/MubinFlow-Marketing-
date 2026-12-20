@@ -161,18 +161,6 @@
       "firstShot": "First shot",
       "changes": "Changes"
     },
-    "job": {
-      "title": "Live check",
-      "domain": "Domain",
-      "pointsAt": "Address the domain points at",
-      "build": "Build folder",
-      "version": "Version of the build",
-      "run": "Check the live site",
-      "result": {
-        "passed": "Passed and filed.",
-        "failed": "Did not pass; filed."
-      }
-    },
     "changeOrders": {
       "title": "Change orders",
       "lead": "Each waits for your price, then the client's payment.",
@@ -1193,7 +1181,6 @@
     "checkoutHostedSession": "Payment page",
     "clientOrders": "Orders and invoices",
     "clientJob": "Your website job",
-    "operatorJob": "Live check of a site",
     "clientPlan": "Your plan",
     "clientConnectId": "Connect",
     "clientFigures": "My figures",

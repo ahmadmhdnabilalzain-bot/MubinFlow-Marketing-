@@ -836,7 +836,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `work-request`: Client request turned into an internal brief
   - stage planning; cadence on-event
   - reviewed by: none
@@ -862,7 +862,7 @@ For every task:
     (one Hand-off row for each, and no other; the signer and reviewers are
     reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `website-brief`: Website brief: goals, pages, audience, proof, limits
   - stage strategy; cadence once
   - reviewed by: `marketing-strategist`
@@ -875,7 +875,7 @@ For every task:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `website-motion-choice`: Website motion choice: static, 3D or animated
   - stage production; cadence once
   - reviewed by: `creative-director`
@@ -886,7 +886,7 @@ For every task:
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: `website-motion`, `website-build`
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `client-update`: Weekly client update and meeting notes
   - stage reporting; cadence weekly
   - reviewed by: none

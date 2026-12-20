@@ -4,8 +4,11 @@
 // calls it before any model call. The only override is
 // MF_JUDGING_HOLD_FILE, a different file to read, for tests; nothing
 // lets a real run skip the hold. Only the owner lifts it.
-// Order lift: while held, the owner may lift it for one named order
-// through `allow` in the hold file. The order id comes from the run:
+// Rule lift (LEDGER 4qp): the hold opens for every order by itself
+// once each id in `needs` is graded enforced in the ledger map; no
+// person of ours is waited for. Order lift: `allow` stays as an
+// override, with which the owner may lift it for one named order.
+// The order id comes from the run:
 // the order record of the job folder (order-file/order-id.json), never
 // from a flag or a variable naming an order.
 import fs from 'node:fs';
@@ -40,7 +43,9 @@ function holdFile(root) {
 function pending(root) {
   try {
     const hold = JSON.parse(fs.readFileSync(holdFile(root), 'utf8'));
-    if (hold.held !== false) return null;
+    if (hold.held !== false && hold.held !== true) return null;
+    if (!Array.isArray(hold.needs)) return null;
+    if (hold.held === true && hold.needs.length === 0) return null;
     return unproven(hold.needs, root);
   } catch { return null; }
 }
@@ -71,8 +76,8 @@ export function runOrderId() {
   try { return dir ? readOrderId(dir) : null; } catch { return null; }
 }
 
-/** True when the hold file says held, or says open while a rule it
- * needs is not enforced; a missing or unreadable file is held. */
+/** True unless every rule the hold file needs is enforced in the map
+ * (for any order, 4qp); a missing or unreadable file is held. */
 export function judgingHeld(root = ROOT) {
   const p = pending(root);
   return p === null || p.length > 0;

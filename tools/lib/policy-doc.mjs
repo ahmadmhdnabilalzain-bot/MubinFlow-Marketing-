@@ -161,6 +161,11 @@ function approvalText(row) {
     : row.clientApproval;
 }
 
+function releaser(row) {
+  return row.releaseSeat ? `${row.releasedBy} (${row.releaseSeat})`
+    : row.releasedBy;
+}
+
 function lifeBlocks(d) {
   const out = [];
   for (const s of d.services) {
@@ -170,7 +175,7 @@ function lifeBlocks(d) {
       out.push([`#### ${code(id)}`,
         `Service: ${s.id}. Cadence: ${row.cadence}.`,
         ...wrap(`Client approval: ${approvalText(row)}. Release: `
-          + `${row.release ? `yes, by ${row.releasedBy}` : 'no'}.`),
+          + `${row.release ? `yes, by ${releaser(row)}` : 'no'}.`),
         ...wrap(`Screen: ${whereBlock(id, row, d, s.id)}.`),
         ...wrap(`Needs: ${needsLine(row)}.`)]);
     }

@@ -833,7 +833,7 @@ For every task:
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `campaign-build`: Campaign build sheet ready to upload
   - stage execution; cadence per-campaign
   - reviewed by: `marketing-analyst`
@@ -849,7 +849,8 @@ For every task:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the `performance-lead` seat; no person of ours is waited
+    for
 - `paid-report`: Paid media return report
   - stage reporting; cadence weekly
   - reviewed by: `marketing-analyst`

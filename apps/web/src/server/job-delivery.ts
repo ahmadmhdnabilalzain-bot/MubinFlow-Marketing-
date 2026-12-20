@@ -12,8 +12,9 @@ import {
   type MarketingHostChoice, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
-  fetchHttp, marketingCheckLiveAndFile, readBuildOf, systemResolver,
-  withTimeout, type Http, type HostingAnswer,
+  fetchHttp, liveRetryIn, readBuildOf, runAutoLiveCheck, systemResolver,
+  withTimeout, type AutoLiveDeps, type Http, type HostingAnswer,
+  type LiveNotice,
 } from "@payroll/marketing-site-deploy";
 import {
   marketingCfDeleteAdvice, marketingConnectCloudflare,
@@ -231,28 +232,36 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
     proof: "the approve button on the job page" });
 }
 
-type LiveDeps = Parameters<typeof marketingCheckLiveAndFile>[3];
+type LiveDeps = Pick<AutoLiveDeps, "http" | "resolver">;
 const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
   resolver: systemResolver };
 
-/** The agency's live check of the deployed site, filed on the job. The
- * built files are read from a named folder under the builds root. */
-export async function runLiveCheck(k: HostKit, client: string, job: string,
-  f: FormData, deps: LiveDeps = REAL) {
-  const name = text(f, "build") || buildName(job);
-  if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(name)) return { ok: false as const,
-    code: "bad-build", message: "name the build folder" };
-  const root = buildsRoot();
-  const pages = readBuildOf({ root, name });
-  const type = text(f, "type") === "CNAME" ? "CNAME" as const : "A" as const;
-  const r = await marketingCheckLiveAndFile(envOf(k), client,
-    { kind: "person", id: "operator" },
-    deps, { jobNumber: job, domain: text(f, "domain"),
-      pointsAt: { type, content: text(f, "points-at") },
-      version: Number(text(f, "version")) || 1, pages });
-  return r.filed.ok ? { ok: true as const, passed: r.result.passed,
-    problems: r.result.problems }
-    : { ok: false as const, code: r.filed.code, message: r.filed.message };
+/** The live check (LEDGER 4qz): no person runs it and no screen
+ * confirms it. It reads the domain the client named and the build
+ * delivered, checks the site live and files the result as the
+ * system's own; the client is told once, in both languages, when the
+ * site is live. A site not yet live returns the wait before the next
+ * run, for the scheduler (`liveRetryIn`). */
+export async function autoLiveCheck(k: HostKit, client: string,
+  job: string, attempt = 0, deps: LiveDeps = REAL) {
+  const h = await k.ports.store.get(client, "job-hosting", job);
+  const host = hostingDeps(job, "en");
+  if (!h.ok || !h.record.domain) return { ok: false as const,
+    code: "no-hosting", message: "the domain is not named yet",
+    retryInMs: liveRetryIn(attempt) };
+  const pages = readBuildOf({ root: buildsRoot(), name: buildName(job) });
+  const sw = await k.ports.store.get(client, "switch", client);
+  const owner = sw.ok ? sw.record.changedBy.userId : "";
+  const tell = async (n: LiveNotice) => {
+    if (owner === "") return;
+    await k.ports.notify.put(client, { to: { kind: "user", userId: owner,
+      role: "client-owner" }, kind: "to-read",
+    refersTo: [`site-${n.kind}`, job.toLowerCase()] });
+  };
+  return runAutoLiveCheck(envOf(k), client, { jobNumber: job,
+    domain: h.record.domain, pages, version: 1,
+    pointsAt: { type: "A", content: host?.records.ip ?? "" } },
+  { ...deps, tell }, attempt);
 }
 
 export { MARKETING_HOST_CHOICES };

@@ -22,7 +22,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "measurement-plan": {
       "needs": [
@@ -106,7 +106,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "arabic-brand-sheet": {
       "needs": [
@@ -137,7 +137,7 @@
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person"
+      "releasedBy": "client"
     },
     "budget-allocation": {
       "needs": [
@@ -151,7 +151,7 @@
       "cadence": "monthly",
       "clientApproval": "always",
       "release": true,
-      "releasedBy": "person",
+      "releasedBy": "client",
       "feeds": ["performance-report"]
     },
     "roadmap-90d": {

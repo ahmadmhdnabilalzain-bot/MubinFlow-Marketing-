@@ -35,7 +35,7 @@ test('4y: a video deliverable always needs the client, no standing waiver',
     assert.equal(v.clientApproval, 'always');
     assert.equal(v.waivedBy, undefined);
     assert.equal(v.release, true);
-    assert.equal(v.releasedBy, 'person');
+    assert.equal(v.releasedBy, 'client');
   });
 
 test('4y: only a document with a waivedBy list may be unless-standing', () => {
@@ -50,7 +50,7 @@ test('4ib: the launch needs the build, the check, the usage report, and the '
   const l = life['website-launch'];
   assert.equal(l.clientApproval, 'always');
   assert.equal(l.release, true);
-  assert.equal(l.releasedBy, 'person');
+  assert.equal(l.releasedBy, 'client');
   const needs = l.needs.map((n) => n.artifact);
   for (const n of ['website-build', 'qa-report', 'usage-report']) {
     assert.ok(needs.includes(n), `launch needs ${n}`);
@@ -151,5 +151,5 @@ test('4jq: the build needs the website brief the client approved', () => {
   assert.ok(n, 'website-build needs the website brief');
   assert.equal(n.clientApproved, true);
   assert.equal(life['website-brief'].clientApproval, 'always');
-  assert.equal(life['website-brief'].releasedBy, 'person');
+  assert.equal(life['website-brief'].releasedBy, 'client');
 });

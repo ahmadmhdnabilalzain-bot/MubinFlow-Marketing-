@@ -866,7 +866,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - released: yes, a person releases this kind of document
+  - released: yes, by the client's own release
 - `roadmap-90d`: 90-day roadmap
   - stage strategy; cadence quarterly
   - reviewed by: none

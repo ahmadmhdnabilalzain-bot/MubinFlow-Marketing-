@@ -51,7 +51,7 @@ const data = (classes = [cls('draft')]) => ({
   life: { artifacts: { plan: { needsWhen: [{ artifact: 'copy',
     status: 'draft', when: 'it has copy', whenId: 'has-copy',
     holdsWhen: 'agent' }], cadence: 'monthly', clientApproval: 'always',
-    release: true, releasedBy: 'person' } } },
+    release: true, releasedBy: 'client' } } },
 });
 
 test('wrap keeps lines within 80 characters', () => {

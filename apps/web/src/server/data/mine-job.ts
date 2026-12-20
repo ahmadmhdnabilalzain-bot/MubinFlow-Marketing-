@@ -85,11 +85,3 @@ export async function jobAct(seat: Seat, client: string, job: string,
         : await d[act](s.value, seat, client, job, f);
   return r.ok ? { ok: true } : r;
 }
-
-/** The agency's live check of the deployed site (operator only). */
-export async function jobLiveCheck(seat: Seat, client: string, job: string,
-  f: FormData): Promise<Done & { passed?: boolean }> {
-  const s = await seatFor(seat, client, ["operator"]);
-  if (!s.ok) return s;
-  return (await delivery()).runLiveCheck(s.value, client, job, f);
-}
