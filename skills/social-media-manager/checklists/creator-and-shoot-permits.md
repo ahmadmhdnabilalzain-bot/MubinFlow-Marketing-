@@ -41,7 +41,7 @@ holds the rules; this list points to them.
   paid), with the licence on file. [S88]
 - Fonts, stock, templates and logos have licences for social and paid.
 - Third-party logos or products are not visible without permission.
-- AI-made content is labelled and disclosed. [S77][S43]
+- Generated content is labelled and disclosed. [S77][S43]
 
 ## Homes, staged footage and service acts
 

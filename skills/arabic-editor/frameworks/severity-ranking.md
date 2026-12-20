@@ -8,11 +8,10 @@ levels.
 
 ## The levels
 
-1. **Offence**: religious, cultural, political or personal offence; a
-   sacred phrase misspelt or used to sell; anything the audience would
-   call disrespectful. Blocks release; the automated reader panel and the
-   attested-usage sheet see it; the Creative Director is told the same
-   day. [judgment]
+1. **Offence**: religious, cultural, political or personal offence; a sacred
+   phrase misspelt or used to sell; anything the audience would call
+   disrespectful. Blocks release; the Arabic gate (4me) and the Arabic gate
+   (4me) see it; the Creative Director is told the same day. [judgment]
 2. **Wrong meaning**: the Arabic says something other than the brief or
    the English, or states a claim the brief does not hold (a cure, a
    guarantee, a superlative with no proof). Blocks release; the piece
@@ -50,14 +49,14 @@ agrees.
   remain, and the author may decline them.
 - **Pass with fixes**: no level 1 to 3, and at most two level 4. The
   author fixes and the editor checks the changed lines only. One
-  exception: a level 3 that only the attested-usage check can confirm (a
+  exception: a level 3 that only the Arabic gate (4me) can confirm (a
   handle's spelling) does not stop the set if nothing has run yet.
 - **Return**: any level 2 or 3, or three or more level 4, or a piece
   that reads as translated (see that framework). Re-review in full.
   If any part has already run (a title tag, a live ad), the call is
   "return" and the live line is fixed first.
 - **Escalate**: any level 1; a level 2 or 3 the author disputes (see the
-  disagreement playbook); a matter only the client or the attested-usage check
+  disagreement playbook); a matter only the client or the Arabic gate (4me)
   can settle.
 
 A piece that is correct passes as it is: write "pass, no changes" and
@@ -76,7 +75,7 @@ One finding per issue, in this shape:
 - What is wrong: one sentence, with the rule or sheet entry.
 - Fix: the corrected Arabic, with a gloss.
 - Evidence: the sheet entry, the English line, or the reference.
-- Who settles it, if not the author: "attested-usage check" or "automated
+- Who settles it, if not the author: "Arabic gate (4me)" or "automated
   check".
 
 ## Unsourced figures

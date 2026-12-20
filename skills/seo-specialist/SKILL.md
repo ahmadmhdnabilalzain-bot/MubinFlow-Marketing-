@@ -144,6 +144,7 @@ The client's switch sets the level (1 by default, 2 when off).
   PageSpeed, structured data tests, Bing Webmaster Tools.
 - [Tooling cases](library/examples/index.md): worked plans by business.
 - [Blacklist](checklists/seo-geo-rubric.md): the owner's 100 SEO and GEO items.
+- [The bar to beat](frameworks/the-bar-to-beat.md): the five rivals (4nj).
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
 - [Site audit](playbooks/read-site-audit.md): read when `audit.json` comes.
 - [Site moves](playbooks/site-move-redirects.md): any URL move, mapper.
@@ -201,8 +202,7 @@ The client's switch sets the level (1 by default, 2 when off).
   script that totals Search Console files: "combine the exports", "append
   this month's file", "weekly pull", "numbers do not match the console".
 - [Scope under a cut](frameworks/scope-under-a-cut.md): read when the
-  budget falls: "half the budget", "cut the package", "same results for
-  less".
+  budget falls: "half the budget", "cut the package", "same for less".
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
 - [Test designs](frameworks/seo-test-designs.md): read for split tests.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read for
@@ -224,13 +224,13 @@ The client's switch sets the level (1 by default, 2 when off).
 - [seo-audit](templates/seo-audit.md): the audit artifact.
 - [keyword-map](templates/keyword-map.md): clusters mapped to pages.
 - [seo-change-set](templates/seo-change-set.md): changes to implement.
-- [ranking-report](templates/ranking-report.md): the monthly report.
+- [ranking-report](templates/ranking-report.md): the report for an order.
 - [assessment-search](templates/assessment-search.md): the outside look.
 ### Examples
 - [Sahaab keyword map](examples/sahaab-keyword-map.md): bilingual clinic.
 - [Daleel audit](examples/daleel-seo-audit.md): multi-city service site.
 - [Rimal change set](examples/rimal-change-set.md): store on-page changes.
-- [Tharwa ranking report](examples/tharwa-ranking-report.md): monthly.
+- [Tharwa ranking report](examples/tharwa-ranking-report.md): one report.
 - [Tharwa assessment](examples/tharwa-assessment-search.md): no site access.
 ### Checklists
 - [Pre-handoff](checklists/pre-handoff.md): run before any hand-off.
@@ -239,8 +239,7 @@ The client's switch sets the level (1 by default, 2 when off).
   reviews, pagination, Arabic URLs, edge, crawl set-up.
 - [Research depth](library/s3/index.md): read for demand forecasts, Trends,
   question mining, scaled-content rules, Python, BigQuery, log tools.
-- [Depth additions](library/d21/index.md): read for the log-analysis run
-  and the Choosing part of the log playbook.
+- [Depth additions](library/d21/index.md): read for log-analysis runs.
 ### Reference
 - [UAE](uae.md): Arabic, local; dates: [uae-market](../uae-market/SKILL.md).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.

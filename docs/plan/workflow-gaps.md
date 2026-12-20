@@ -3,9 +3,9 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 49 open, 57 proven.
+All journeys: 33 open, 73 proven.
 
-## Website (website): 7 open, 12 proven
+## Website (website): 6 open, 13 proven
 
 - **WEB-01** sign-up: proven, unit w-order-pay
   - code: packages/signup/src/flow.ts:createFlow
@@ -54,8 +54,10 @@ All journeys: 49 open, 57 proven.
 - **WEB-08** making: open, unit w-website-flow
   - code: tools/lib/website-steps.mjs:runBound
   - test: tools/website-steps.test.mjs:a filed step is not run again
-  - gap: held (4sm): judging is held by the owner: the journey stops at
-    "ready to judge" and cannot file a live making run until the hold lifts
+  - gap: held (4sm, 4tr): judging is held, and visual making is paused by
+    the pre-make gate (premake: 4tr) until the lead lifts it on the owner's
+    word; the website-concepts journey shows the gate refusing the concept
+    step and nothing made
 - **WEB-09** senior approval: open, unit w-senior-bar
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
@@ -110,13 +112,11 @@ All journeys: 49 open, 57 proven.
     price
   - gap: the price table is empty by the owner's rule (4ro): every payment
     waits at "no price" until the owner sets prices
-- **WEB-18** runner wiring in the deployed host: open, unit W-F2
+- **WEB-18** runner wiring in the deployed host: proven, unit W-F2
   - code: packages/host-prod/src/runner-wiring.ts:wiringOf
-  - test: packages/host-prod/tests/runner-orders.test.ts:is put on the order
-    once, however often it is told
-  - gap: the paid, jobs, delivery and order-rule steps run only when
-    MARKETING_ORDERS_DIR is set and the flow tools load; without it no order
-    ticks and no reminder or close runs
+  - test: packages/host-prod/tests/runner-mail.test.ts:names a missing
+    MARKETING_ORDERS_DIR in the report
+  - live: docs/verification/w-mail-run.txt
 - **WEB-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -126,7 +126,7 @@ All journeys: 49 open, 57 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Logo, cards, signatures, stamps (logo): 11 open, 6 proven
+## Logo, cards, signatures, stamps (logo): 3 open, 14 proven
 
 - **LOGO-01** sign-up: proven, unit W-Z3
   - code:
@@ -156,18 +156,16 @@ All journeys: 49 open, 57 proven.
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
   - live: docs/verification/w-z-journeys.txt
-- **LOGO-06** concepts at once after payment: open, unit W-N2
-  - code: org/logo-package.json:steps
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: no order machine exists for the logo service: nothing takes a paid
-    order to a first set of concepts org/logo-package.json lists steps (logo,
-    business-cards, signature, stamp) with no code that runs them as an order
-- **LOGO-07** the 5-minute pick lock: open, unit W-N2
-  - code: tools/lib/pick-lock.mjs:takeLockedPick
-  - test: tools/pick-lock.test.mjs:the order waits for the lock; then the
-    pick joins it
-  - gap: the lock is built for website concepts; no logo pick uses it
+- **LOGO-06** concepts at once after payment: proven, unit W-LOGO-M
+  - code: packages/host-prod/src/logo-wiring.ts:logoWiring
+  - test: tests/journeys/order-steps.test.ts:a machine takes the paid order
+    to its first 
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-07** the 5-minute pick lock: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-acts.ts:logoAct
+  - test: tests/journeys/order-steps.test.ts:the client may change the pick
+    for 5 minutes
+  - live: docs/verification/w-logo-m-run.txt
 - **LOGO-08** making: logo, cards, signatures: proven, unit w-card-redesign
   - code: packages/business-kit/src/index.ts:buildBusinessKit
   - test: packages/business-kit/tests/kit.test.ts:makes every item in both
@@ -179,27 +177,26 @@ All journeys: 49 open, 57 proven.
     reasons, then approves
   - gap: held (4sm): no logo step asks the senior seat; the approval matrix
     names the seat, nothing calls it for a logo
-- **LOGO-10** previews by email: open, unit W-N2
-  - code: packages/worker-service/src/client-messages.ts:queueClientMessage
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no step mails logo concepts or card drafts with a preview link
-- **LOGO-11** 48 h reminder and auto-approval: open, unit W-N2
-  - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no logo piece waits for approval in any machine
-- **LOGO-12** one free revision: open, unit W-N2
-  - code: packages/engine/src/marketing/revisions.ts:decideRevision
-  - test: packages/engine/tests/marketing/revisions.test.ts:4ry: one free
-    revision per piece
-  - gap: the rule exists for pieces; no logo step applies it
-- **LOGO-13** delivery and the zip with guides: open, unit W-N2
-  - code: packages/business-kit/src/index.ts:writeBusinessKit
-  - test: packages/business-kit/tests/kit-writers.test.ts:
-  - gap: the kit builder writes cards and signatures, but nothing zips them
-    for the client with the guides the stamp (org/logo-package.json) has no
-    builder: the business kit makes no stamp file
+- **LOGO-10** previews by email: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-client.ts:logoClientSteps
+  - test: tests/journeys/order-steps.test.ts:a preview is mailed at once,
+    its link opens 
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-11** 48 h reminder and auto-approval: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-client.ts:watchReview
+  - test: tests/journeys/order-steps.test.ts:LOGO-11: one reminder at 24 h,
+    silence approves at 48 h
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-12** one free revision: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-acts.ts:logoAct
+  - test: tests/journeys/order-steps.test.ts:LOGO-12: one free change for
+    each piece, by decideRevision
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-13** delivery and the zip with guides: proven, unit W-LOGO-M
+  - code: packages/worker-service/src/logo-standin.ts:deliveryZip
+  - test: packages/worker-service/tests/logo-standin.test.ts:labels every
+    concept and file as a stand-in and zips the guides
+  - live: docs/verification/w-logo-m-run.txt
 - **LOGO-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -207,20 +204,14 @@ All journeys: 49 open, 57 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **LOGO-15** 7-day silence: ask the exact issue: open, unit W-N2
-  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
-  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
-    the last round with no approval
-  - gap: the rules read every watch joined through RunnerWiring.watches
-    (tested); this service has no machine yet, so it adds its watch when the
-    machine lands
-- **LOGO-16** 24-hour reminders and the 30-day close: open, unit W-N2
-  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
-  - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
-    social and a search order, and the website's
-  - gap: the rules read every watch joined through RunnerWiring.watches
-    (tested); this service has no machine yet, so it adds its watch when the
-    machine lands
+- **LOGO-15** 7-day silence: ask the exact issue: proven, unit W-LOGO-M
+  - code: packages/host-prod/src/order-watch.ts:logoWatch
+  - test: tests/journeys/order-steps.test.ts:the scheduler's order 
+  - live: docs/verification/w-logo-m-run.txt
+- **LOGO-16** 24-hour reminders and the 30-day close: proven, unit W-LOGO-M
+  - code: packages/host-prod/src/order-watch.ts:logoWatch
+  - test: tests/journeys/order-steps.test.ts:the scheduler's order 
+  - live: docs/verification/w-logo-m-run.txt
 - **LOGO-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -230,7 +221,7 @@ All journeys: 49 open, 57 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social media content (social-content): 9 open, 8 proven
+## Social media content (social-content): 8 open, 9 proven
 
 - **SOC-01** sign-up: proven, unit W-Z3
   - code:
@@ -282,15 +273,11 @@ All journeys: 49 open, 57 proven.
     reasons, then approves
   - gap: held (4sm): the senior seat's judgement is a model call, stood in
     by a rule in the journey
-- **SOC-10** previews by email at once: open, unit W-F2
+- **SOC-10** previews by email at once: proven, unit W-D2
   - code: packages/worker-service/src/social-order.ts:previewOf
-  - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
-    at once, reminder at 24 h, approval after 48
-  - gap: BUG: the preview and delivery mails link to /client/messages and
-    /client/messages?piece=..., which are no page of the app (messages has
-    only a download route; the piece page is /client/piece/[id] and reads
-    store posts, not the order's pieces), so a client cannot open a preview to
-    approve or comment; journey SOC-10 fails on it
+  - test: tests/journeys/social-content.test.ts:every link of a preview and
+    of the delivery is a route of the app
+  - live: docs/verification/w-z-journeys.txt
 - **SOC-11** 48 h reminder and auto-approval: open, unit W-F2
   - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
   - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
@@ -308,9 +295,9 @@ All journeys: 49 open, 57 proven.
 - **SOC-13** delivery and the zip with guides: open, unit W-F2
   - code: apps/web/src/server/content-zip.ts:contentZip
   - test: apps/web/tests/content-zip.test.ts:
-  - gap: the zip is made with its guide, but the delivery mail links to
-    /client/messages, which is no page of the app, and nothing hands the kept
-    zip to the client; the same link bug as SOC-10
+  - gap: the zip and its guide are made, and the delivery link now opens a
+    route of the app; nothing yet shows that the route serves the social
+    order's kept zip (it is the website job's download route)
 - **SOC-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -337,7 +324,7 @@ All journeys: 49 open, 57 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## SEO, GEO and related services (seo-geo): 8 open, 10 proven
+## SEO, GEO and related services (seo-geo): 3 open, 15 proven
 
 - **SEO-01** sign-up: proven, unit W-Z3
   - code:
@@ -372,12 +359,11 @@ All journeys: 49 open, 57 proven.
   - test: packages/worker-service/tests/search-order.test.ts:runs from
     payment to the hand-over with no one else
   - live: docs/verification/w-z-journeys.txt
-- **SEO-07** order machine runs in production: open, unit W-F2
-  - code: packages/worker-service/src/jobs-table.ts:JOBS
-  - test: packages/worker-service/tests/search-order.test.ts:
-  - gap: the search order machine is pure: it has no entry in the jobs table
-    and no production port, so no clock takes an order forward who writes the
-    audit findings (site read, AI-answer checks) for a paid order is not wired
+- **SEO-07** order machine runs in production: proven, unit W-F2
+  - code: packages/worker-service/src/search-order.ts:tick
+  - test: tests/journeys/seo-geo.test.ts:runs from sign-up to the hand-over
+    pack
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-08** making: audit, change set, hand-over pack: proven, unit w-seo-beat
   - code: packages/worker-service/src/search-set.ts:packFiles
   - test: packages/worker-service/tests/search-set.test.ts:
@@ -388,32 +374,23 @@ All journeys: 49 open, 57 proven.
     payment to the hand-over with no one else
   - gap: held (4sm): the approving seat is a stand-in port in the journey;
     the seat and escalation are checked, the model call is not run
-- **SEO-10** previews by email: open, unit w-seo-beat
-  - code: packages/worker-service/src/client-messages.ts:queueClientMessage
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no step mails the change set or the audit to the client with a
-    preview link; the pack is stored at hand-over only (4ry asks for a preview
-    mail of every content piece)
-- **SEO-11** 48 h reminder and auto-approval: open, unit w-seo-beat
-  - code: packages/worker-service/src/search-order.ts:approve
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no client approval step exists: the senior seat approves, the
-    client is never asked, so no reminder or silence rule applies; confirm
-    with the owner if the client should approve (4ry)
-- **SEO-12** one free revision: open, unit w-seo-beat
-  - code: packages/worker-service/src/search-order.ts:approve
-  - test: packages/signup/tests/parts.test.ts:finishes only with the proof
-    that proved the address
-  - gap: no client revision step exists for a change set
-- **SEO-13** delivery and the zip with guides: open, unit w-seo-beat
-  - code: packages/worker-service/src/search-set.ts:packFiles
-  - test: packages/worker-service/tests/search-order.test.ts:runs from
-    payment to the hand-over with no one else
-  - gap: the pack (change set, guide, summary) is made in EN and AR but is
-    stored by a port only; no step puts it in front of the client or zips it
-    with the registrar and host guides (4rx)
+- **SEO-10** previews by email: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:show
+  - test: tests/journeys/seo-geo.test.ts:SEO-10: a preview link is mailed
+  - live: docs/verification/w-g5-seo-client-steps.txt
+- **SEO-11** 48 h reminder and auto-approval: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:watchSilence
+  - test: tests/journeys/seo-geo.test.ts:SEO-11: one reminder at 24 h
+  - live: docs/verification/w-g5-seo-client-steps.txt
+- **SEO-12** one free revision: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:clientComment
+  - test: tests/journeys/seo-geo.test.ts:SEO-12: one free revision
+  - live: docs/verification/w-g5-seo-client-steps.txt
+- **SEO-13** delivery and the zip with guides: proven, unit W-G5
+  - code: packages/worker-service/src/search-client.ts:deliveryZip
+  - test: tests/journeys/seo-geo.test.ts:SEO-13: delivery is a zip with the
+    set-up guides
+  - live: docs/verification/w-g5-seo-client-steps.txt
 - **SEO-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -546,7 +523,7 @@ All journeys: 49 open, 57 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Support (support): 3 open, 4 proven
+## Support (support): 2 open, 5 proven
 
 - **SUP-01** the support page: FAQ and form: proven, unit w-s-support
   - code: apps/web/src/app/support/page.tsx:
@@ -570,12 +547,11 @@ All journeys: 49 open, 57 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SUP-05** the answer reaches the client by e-mail: open, unit w-s-support
-  - code: packages/worker-service/src/client-messages.ts:queueClientMessage
-  - test: packages/worker-service/tests/support-answer.test.ts:
-  - gap: the answer is queued as an outbox message; the sender that mails it
-    needs the owner's e-mail account (4ry fix note); the live send is not
-    filed
+- **SUP-05** the answer reaches the client by e-mail: proven, unit w-s-support
+  - code: packages/host-prod/src/runner-mail.ts:drainOutbox
+  - test: packages/host-prod/tests/runner-mail.test.ts:sends one mail for
+    each id under two concurrent ticks
+  - live: docs/verification/w-mail-run.txt
 - **SUP-06** an answer written by the model: open, unit s-support (held 4sm)
   - code: packages/worker-service/src/support-draft.ts:
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
@@ -666,19 +642,17 @@ All journeys: 49 open, 57 proven.
 
 ## Open rows by owning unit
 
-- W-N2: 8
 - W-J2: 8
-- W-F2: 7
 - W-M2: 6
-- w-seo-beat: 5
 - w-senior-bar: 4
+- W-F2: 4
 - w-social-beat: 2
 - W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
 - owner (4ro): 1
+- w-seo-beat: 1
 - w-card-redesign: 1
 - unowned: 1
-- w-s-support: 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1

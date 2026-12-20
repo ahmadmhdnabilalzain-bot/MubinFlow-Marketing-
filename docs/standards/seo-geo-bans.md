@@ -282,7 +282,9 @@ instruction.
 2. Sample names "Mubeen Flow", "mubeenflow.com" and "yourdomain.com"
    read as the client's own; ours is "MubinFlow - Marketing" (4sv).
 3. UAE only (4fq): "GCC" and "MENA" in items 42, 65 and 70 read as
-   UAE; Arabic copy is UAE Arabic.
+   UAE; no page names another country as a target. Arabic copy is
+   formal Modern Standard Arabic (4ke, 4rh); a dialect only when the
+   client asks.
 4. Off-site items (71-82, 92): agents draft and plan; nothing is
    posted, sent or listed on a third-party site, nor a real person
    contacted, without the client's approval in the app. Never fake
@@ -291,12 +293,27 @@ instruction.
    we measured; no compliance, certification or regulator claims.
 6. Pricing (26, 49): show the pricing model; figures appear only
    where the client (or, for our site, the owner) has released them.
+   Our own prices are parked (4qq): no figure of ours appears.
 7. Item 15 reads: never opt pages out of search or AI features with
    nosnippet or similar unless the client asks.
-8. Item 9 thresholds are the budget on the lab run; field data is a
-   named gap until a real-user source exists.
+8. Item 9 thresholds are Google's floor and the gate's budget on the
+   lab run. Our own bar is LCP within 1 s unthrottled and pages under
+   2 MB (judge floor); field data is a named gap until a real-user
+   source exists.
 9. The stricter rule wins where two overlap (4se).
 
+## Further rulings (LEDGER 4tc)
+
+- llms.txt and llms-full.txt are made for every site and dated (items 4 to
+  6); content is chunked into self-contained passages (item 23); every FAQ
+  carries FAQPage JSON-LD (items 33, 48). Where a pack says otherwise,
+  this list wins.
+- Titles are 55 to 60 characters and meta descriptions 150 to 155
+  (item 87); pixel width is a second check only.
+- A real team photo (item 96) is a photo the client supplied; we make no
+  portrait of a real person (4sg).
+- Hosting: we give guidance and a zip only (4qt, 4rz, 4rx); we never take,
+  store or use a client password and never edit DNS.
 
 ## How each item is held
 

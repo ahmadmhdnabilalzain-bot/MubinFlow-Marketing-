@@ -20,7 +20,7 @@
 .callout { position: absolute; display: grid; gap: 2px; padding: 12px 16px;
   background: var(--ink); color: var(--paper); border-radius: 12px;
   font-size: 14px; line-height: 1.35; max-width: 250px;
-  box-shadow: 0 16px 30px -14px rgb(0 0 0 / 0.5); }
+  box-shadow: 0 16px 30px -14px rgb(10 21 18 / 0.5); }
 .callout span { color: #b9c4bc; }
 .c1 { left: 67%; top: 36%; } .c2 { left: 38.5%; top: 53%; }
 @media (max-width: 719px) {

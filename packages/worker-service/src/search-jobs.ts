@@ -8,6 +8,8 @@ import { queueClientMessage } from "./client-messages";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
+import { clientApprove, clientComment, type CommentAnswer }
+  from "./search-client";
 import {
   clientStep, newOrder, nextStep, tick, type Rules, type SearchOrder,
   type SearchPorts,
@@ -43,6 +45,30 @@ export async function recordClientStep(records: ServiceRecords,
   return r;
 }
 
+/** The outbox as the machine's `tell` door. */
+const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
+  o, key, kind, line, at, link) => {
+  await queueClientMessage(e, { client: o.client, key, kind, at, ...line,
+    ...(link ? { link } : {}) });
+};
+
+/** The client's act on the preview: approve it, or send comments (the
+ * client app calls this; one free revision, then a new set is offered). */
+export async function recordClientAct(e: JobEnv,
+  client: string, id: string, at: string, act: { kind: "approve" }
+    | { kind: "comment"; text: string }):
+  Promise<{ ok: true } | { ok: false; message: string }> {
+  const o = await e.records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+  if (!o) return { ok: false, message: "no such order" };
+  const ports = { tell: outbox(e) };
+  let r: { ok: true } | CommentAnswer | { ok: false; why: string };
+  if (act.kind === "approve") r = clientApprove(o);
+  else r = await clientComment(o, ports, act.text, at);
+  await e.records.put(COLLECTION, keyOf(client, id), o);
+  if (r.ok) return { ok: true };
+  return { ok: false, message: "message" in r ? r.message : r.why };
+}
+
 const words = (id: string) => marketingClientLine(`search.${id}`);
 
 async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
@@ -54,10 +80,13 @@ async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
 async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string, out: JobRan[]) {
   const was = o.done.length;
-  const r = await tick(o, p, at.slice(0, 10), p.rules);
+  const r = await tick(o, { ...p, tell: outbox(e) }, at, p.rules);
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
-  if (r.waitingFor) await say(e, o, `msg.${r.waitingFor}`, at);
+  // the preview mail already tells the client what to do
+  if (r.waitingFor && r.waitingFor !== "client-approval") {
+    await say(e, o, `msg.${r.waitingFor}`, at);
+  }
   else if (o.done.length > was) await say(e, o, "msg.working", at);
   if (!nextStep(o)) await say(e, o, "msg.done", at);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);

@@ -23,7 +23,7 @@ cast, timing table, lip-sync grade per line, mix, rights line.
 2. Get the approved Arabic script with a timing budget per line:
    source line duration, plus the room before and after it. Arabic
    often runs 10 to 25 percent longer than English for the same
-   idea, and shorter than some European languages. [judgment] Done
+   idea. [judgment] Done
    when no line is over budget by more than 10 percent; lines over go
    back to the copywriter, never squeezed by speed alone.
 3. Cast by the brand's voice, then by the speaker. A dub keeps the

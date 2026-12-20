@@ -44,7 +44,7 @@ studied pieces avoid.
    the cost of the technique. If the idea does not survive the phone
    form and the still form, pick a lighter technique.
 5. Build with open tools only: Three.js, React Three Fiber, Motion,
-   Lenis, OGL, CSS scroll-driven animations, View Transitions, Web
+   OGL, CSS scroll-driven animations, View Transitions, Web
    Audio. No GSAP. Every effect has a reduced-motion form, a phone
    form, a no-WebGL form and a right-to-left form.
 6. One concept and at most two supporting techniques per page
@@ -116,7 +116,7 @@ Scroll:
 - `scroll-horizontal`: vertical scroll drives sideways travel
 - `scroll-sequence`: scroll scrubs an image or video sequence
 - `scroll-scrub`: scroll position drives an animation timeline
-- `smooth-scroll`: inertia scrolling (Lenis)
+- `smooth-scroll`: inertia scrolling, studied only; we keep native scroll
 - `parallax`: layers move at different rates
 - `scroll-snap`: sections lock into place
 
@@ -214,7 +214,8 @@ Layout and system:
   for View Transitions, CSS scroll-driven motion and bilingual builds
   [S10].
 - [Open source: the open tools](open-motion-libraries.md): read for
-  Motion, Lenis and Open Props [S10].
+  Motion and Open Props [S10]; the smooth-scroll entries are studied
+  only (native scroll, 4sh item 103).
 - [Open source: slideshows and smooth scroll](open-motion-more.md):
   read for slideshows and persistent elements [S7].
 

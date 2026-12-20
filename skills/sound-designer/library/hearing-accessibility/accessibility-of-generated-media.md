@@ -36,7 +36,7 @@ client's name. Verified: 2026-12-14. Tags: [S#] source; [judgment];
    the prompt: the prompt describes what was asked, not what came out.
 4. A generated voice is labelled as the agency labels a synthetic voice;
    the label is in the caption or the credits as well as in the file
-   metadata ([provenance and labels](../../../gemini/synthid.md)).
+   metadata.
 5. Keep the written script and the prompt in the hand-over so a
    description writer or a captioner starts from text, not from the audio.
 

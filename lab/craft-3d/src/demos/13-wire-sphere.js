@@ -4,7 +4,7 @@ import {
   BufferAttribute, BufferGeometry, Color, LineSegments, PerspectiveCamera,
   Scene, ShaderMaterial, WebGLRenderer, SRGBColorSpace,
 } from 'three';
-import { detectTier, pickDpr } from '../lib/tier.js';
+import { detectTier, pickDpr, watchVisible } from '../lib/tier.js';
 import { note } from '../lib/run.js';
 
 const tier = detectTier();
@@ -64,8 +64,9 @@ line.rotation.z = 0.35;
 scene.add(line);
 
 function fit() {
-  renderer.setPixelRatio(Math.max(pickDpr(tier, innerWidth, innerHeight),
-    Math.min(2, devicePixelRatio)));
+  const dpr = Math.max(pickDpr(tier, innerWidth, innerHeight),
+    Math.min(2, devicePixelRatio));
+  renderer.setPixelRatio(Math.min(dpr, 2));
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   const wide = camera.aspect > 1.1;
@@ -79,11 +80,18 @@ function fit() {
 addEventListener('resize', fit);
 fit();
 let n = 0;
+// Off screen or in a hidden tab nothing is drawn; reduced motion draws a
+// few still frames and stops.
+const reducedMotion = tier.reduce;
+let on = !document.hidden;
+watchVisible(canvas, (visible) => { on = visible; });
 renderer.setAnimationLoop((now) => {
-  const t = now / 1000;
+  if (!on) return;
+  const t = reducedMotion ? 0 : now / 1000;
   mat.uniforms.t.value = t;
   line.rotation.y = t * 0.12;
   renderer.render(scene, camera);
   if (++n === 3) window.__ready = true;
+  if (reducedMotion && n >= 3) renderer.setAnimationLoop(null);
   note(`${pts.length / 6} edges | ${tier.name}`);
 });

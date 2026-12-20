@@ -12,7 +12,7 @@ the [cut-point rule](../../frameworks/cut-point-rule.md); read those
 for the single join. References are ideas, not standards (4gx): each
 method says which briefs it fits and which it does not.
 
-## What the theory gives an editor
+## What theory gives an editor
 
 - Two shots side by side make a third meaning that neither holds. The
   Kuleshov effect is the demonstration: the same neutral face beside

@@ -1,39 +1,54 @@
 # Handover
 
-## State (lead, 20 December 2026, 07:52 UTC)
+## State (lead, 20 December 2026, 08:37 UTC)
 
 - Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
-  Owner rules this session: 4tb to 4ua in `LEDGER.md`, each mapped
-  in `org/ledger-map/` with a debt row naming its unit.
+  Owner rules this session: 4tb to 4ue in `LEDGER.md`, each mapped
+  in `org/ledger-map/` with a debt row naming its unit. New: 4uc
+  (one pass mark, 90), 4ud (pictures Nano Banana 3 via fal; Gemini
+  Flash watches video), 4ue (four rival rows are owner exceptions).
 - Visual making is paused (4tr) and judging is held (4ts, 4sm, 4ua):
   every unit is bugs, wiring and enforcement. The pre-make gate
   (`org/pre-make.json`) refuses picture work in code.
-- Knowledge pool (4tt to 4tz, W-POOL, `docs/briefs/w-pool.md`): split
-  by the six 4rw services, six segments each, shared rules copied
-  into each service from one source with a sha header; every seat
-  call names its service and writes a pool record. First push
-  b45b886a was the old by-kind design: not merged, sent back to
-  rebuild to addenda 3 to 5. The lead audits the whole pool before
-  any confirmation to the owner.
-- Generation loop (4ty, W-LOOP, `docs/briefs/w-loop.md`): pool,
-  Sonnet draft, Opus review, adjust, final. Review step held (4ua)
-  until all pending units are built and zero bugs is confirmed.
-- W-R builds the rules register over the whole repository.
-- On keen as code, units still open: W-N logo U6 (17d2208f2; its
-  two pictures made in the pause do not count), W-F notify and search
-  doors, W-S support, W-C pick and signed-in pages, W-H engine, W-K5
-  review bar, W-T7 pre-make gate with brief checklist, W-Xa lab
-  ui-bans fixes.
-- Waiting: W-I5 brief v8 (Arabic brief on the card, queued for the
-  held Arabic gate), W-D2, W-M2 re-merges. Owner signs v8 at
-  `/sign/orders/mubinflow-ae-site`; nobody types his word. Open
-  owner decisions: private preview host; Stripe live, email, VAPID,
-  phone tool, prices.
-- Tools suite (with tsx loader): 20 failures, each assigned (W-Xa:
-  scanner self-flags, PDFs, brief attachments, lab ui-bans,
-  test:tools gets `--import tsx`; W-M2 Arabic and queued list; W-Xc
-  flow-map and router; W-P4 4ic and gen:check; W-G rubric 4fq; W-I
-  apps/web seat word and 4qt).
+- Knowledge pool (4tt to 4tz, W-POOL, `docs/briefs/w-pool.md`): on
+  `claude/w-pool`, on its branch (copies move out of git, judges'
+  rubric to review-bar, cost cold and warm). Read-only audits of
+  every service are in. The lead's rulings are in
+  `docs/briefs/pool-fixes-rulings.md`; fix units, each on its own
+  files: FIX-SOC, FIX-WEB (W-AUD-1), FIX-LOGO (W-AUD-2), FIX-ROLE
+  (W-Xb), FIX-GEN (W-Xa), FIX-CD (W-T), FIX-AR (W-M). FIX-STD
+  (ui-bans, judge standards, rubric to 90) waits for W-POOL.
+- Generation loop (4ty) is on keen: `tools/lib/gen-loop.mjs`, review
+  held in `org/gen-loop.json`. W-LOOP builds loopSession for runner
+  steps; 17 sites open, ratchet in `org/gen-loop-sites.json`.
+- UI bans: the lab baseline is at 0 breaches (W-UB-A/B, fixtures
+  list `org/ui-bans-fixtures.json`).
+- Mail: no sender drained the outbox; W-MAIL builds it (no real mail
+  until the owner picks a provider).
+- Tools suite (tsx loader): 5 failures at 7b0d5e7ef, each assigned
+  (4me: W-I; 4dd, 4td, seatWork: W-N).
+- Waiting on the owner: private preview host; Stripe live, email
+  provider, VAPID, phone tool, prices. Brief v8 is signed by the
+  owner at `/sign/orders/mubinflow-ae-site`; nobody types his word.
+
+## Logo order machine (W-LOGO-M, 20 December 2026, `claude/w-logo-m`)
+
+- Joined through `RunnerWiring.logo` (`packages/host-prod/src/
+  logo-wiring.ts`); the verified payment alone pays it (`markLogoPaid`
+  over `paymentRecord`). Events and files are service records
+  (`logo-store.ts`); client moves go through `logoAct` (pick with its
+  5-minute lock, more, feedback, one free change per piece by
+  `decideRevision`, accept). Mails, 24 h reminder, 48 h silence (never
+  for a regulated client) and delivery are `logo-client.ts`.
+- Makers are labelled stand-ins (`logo-standin.ts`): no picture, no
+  model call, USD 0; the approval seat says "ready to judge". The zip
+  carries the registrar and host guides and the stamp files
+  (`logo-stamp.ts`). Live run: `docs/verification/w-logo-m-run.txt`.
+- Gaps: nothing writes `client-regulated` yet (absent means regulated,
+  so silence never approves); the app's download page reads
+  `social-delivery`, not `logo-delivery`; the real makers
+  (`tools/lib/logo-run.mjs`) replace the stand-ins when the pause lifts;
+  LOGO-09 (judging held) and LOGO-AR (gate) stay open.
 
 ## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
 

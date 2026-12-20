@@ -34,7 +34,7 @@
 - prompt: the concept picture the creative director chose, glass-smile,
   taken as it is: a glass tooth sculpture floating above pale oak, soft
   daylight, wide framing with calm ground on the right for the headline
-- model: GPT Image 2.6, high quality
+- model: Nano Banana 3
 - size: 16:9, 2400 px long edge
 - format: WebP, 180 KB budget
 - alt: A glass tooth sculpture floating above pale oak in soft light
@@ -54,7 +54,7 @@
 - prompt: from home-hero, keep the tooth, the oak and the light as they
   are; show only the thin ring of light around the tooth, on a
   transparent ground
-- model: GPT Image 2.6, edit
+- model: Nano Banana 3, edit
 - size: 16:9, 2400 px long edge, same frame as home-hero
 - format: WebP with alpha
 - alt: Not applicable: decorative
@@ -73,7 +73,7 @@
 - edit of: home-hero
 - prompt: from home-hero, keep everything as it is; show only the three
   floating cards beside the tooth, blank, on a transparent ground
-- model: GPT Image 2.6, edit
+- model: Nano Banana 3, edit
 - size: 16:9, 2400 px long edge, same frame as home-hero
 - format: WebP with alpha
 - alt: Not applicable: decorative
@@ -92,7 +92,7 @@
 - edit of: home-hero
 - prompt: from home-hero, re-frame to 4:5 with the tooth centred and calm
   ground above it; keep the object, the light and the colours
-- model: GPT Image 2.6, edit
+- model: Nano Banana 3, edit
 - size: 4:5, 1600 px long edge
 - format: WebP, 90 KB budget
 - alt: A glass tooth sculpture floating above pale oak in soft light
@@ -111,7 +111,7 @@
 - edit of: home-hero
 - prompt: from home-hero, move the calm ground to the left for the Arabic
   headline; keep the object, the light and the colours; do not mirror
-- model: GPT Image 2.6, edit
+- model: Nano Banana 3, edit
 - size: 16:9, 2400 px long edge
 - format: WebP, 180 KB budget
 - alt: A glass tooth sculpture floating above pale oak in soft light
@@ -138,7 +138,7 @@
 - checks:
   - the box matches the client's own box in shape and label
   - GLB under 1.5 MB and the poster under 120 KB
-- licence: modelled from the client's box; no stock model used
+- licence: modelled from the client's box; modelled from the client's box only
 
 ### Asset services-icons
 - id: services-icons

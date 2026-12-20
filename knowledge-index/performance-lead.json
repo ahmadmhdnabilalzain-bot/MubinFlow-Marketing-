@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"83fb1e3cb6",
+   "hash":"27971ce502",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -13,8 +13,8 @@
    [50,2,"Definition of done"],
    [56,2,"Acting alone"],
    [79,2,"Our fee"],
-   [92,2,"Escalate"],
-   [98,2,"Router"]
+   [91,2,"Escalate"],
+   [97,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -246,7 +246,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"142d0bf7ce",
+   "hash":"26e19f5bb6",
    "tags":[
    "report","platform","whatsapp","lead","order","weekly","call","count"
   ],"sections":[
@@ -254,19 +254,19 @@
    [11,2,"Leads arrive by WhatsApp and phone: count them"],
    [31,2,"Lead spam and junk"],
    [40,2,"Campaign structure across languages"],
-   [56,2,"Cost swings around Ramadan and the big sales"],
-   [70,2,"Cash on delivery distorts reported return"],
-   [86,2,"Currency, VAT and time zone in every platform"],
-   [109,2,"Creators, consent and price claims"],
-   [128,2,"Choosing"],
-   [140,2,"Reading the breakdowns for the UAE"],
-   [150,2,"Buying behaviour that changes decisions"]
+   [57,2,"Cost swings around Ramadan and the big sales"],
+   [71,2,"Cash on delivery distorts reported return"],
+   [87,2,"Currency, VAT and time zone in every platform"],
+   [110,2,"Creators, consent and price claims"],
+   [129,2,"Choosing"],
+   [141,2,"Reading the breakdowns for the UAE"],
+   [151,2,"Buying behaviour that changes decisions"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "agency-vendor-contract.md",
-   "hash":"6318ec97ee",
+   "hash":"7d6dbd8c85",
    "tags":[
    "client's","data","client","platform","agency","accounts","media",
    "contracts"
@@ -299,7 +299,7 @@
   ]},
   {"file":
    "launch-readiness.md",
-   "hash":"d0d1744036",
+   "hash":"f18229ac68",
    "tags":[
    "event","launch","pass","rank","budget","conversion","date","policy"
   ],"sections":[
@@ -309,8 +309,8 @@
    [51,2,"Budgets and limits"],
    [62,2,"Policy and claims (must pass)"],
    [69,2,"Creative and languages"],
-   [78,2,"Landing page and follow-up (must pass)"],
-   [88,2,"Launch plan"]
+   [77,2,"Landing page and follow-up (must pass)"],
+   [87,2,"Launch plan"]
   ]},
   {"file":
    "review-conversion.md",
@@ -341,9 +341,10 @@
   ]},
   {"file":
    "review-organic.md",
-   "hash":"f7b61b3478",
+   "hash":"b03174dd49",
    "tags":[
-   "date","keyword","page","ranked","change","changes","document","marks"
+   "date","keyword","page","ranked","change","arabic","changes",
+   "document"
   ],"sections":[
    [1,1,"Checklist: review organic work"],
    [13,2,"Fit with the business"],
@@ -355,7 +356,7 @@
   ]},
   {"file":
    "review-paid.md",
-   "hash":"0ebb841238",
+   "hash":"34855c84cd",
    "tags":[
    "plan","report","campaign","matches","result","target","automated",
    "budget"
@@ -729,9 +730,9 @@
   ]},
   {"file":
    "our-fee.md",
-   "hash":"a18291feb7",
+   "hash":"f7625635da",
    "tags":[
-   "price","advice","bonus","client","never","offers","asks","checklist"
+   "advice","bonus","price","client","leave","offers","asks","checklist"
   ],"sections":[
    [1,1,"Our fee: when a client offers a bonus or asks for a cut"]
   ]},
@@ -1193,7 +1194,7 @@
   ]},
   {"file":
    "creative-testing-at-volume.md",
-   "hash":"42a399c0b9",
+   "hash":"abd2400fc9",
    "tags":[
    "concept","testing","creative","cost","rule","first","hooks",
    "learning"
@@ -1371,7 +1372,7 @@
   ]},
   {"file":
    "board-and-cmo-reporting.md",
-   "hash":"f1cfe9d75c",
+   "hash":"6a5775383d",
    "tags":[
    "decision","order","pages","answer","numbers","owner","pack",
    "platform"
@@ -1592,7 +1593,7 @@
   ]},
   {"file":
    "platform-negotiation-brief.md",
-   "hash":"6577559668",
+   "hash":"eaa055ba08",
    "tags":[
    "credits","spend","test","terms","written","lift","meets","person"
   ],"sections":[
@@ -1602,9 +1603,9 @@
    [84,2,"Thresholds and rules"],
    [96,2,"Worked example: Rimal Roastery and a TikTok rep"],
    [113,2,"Worked case: a client offers a bonus for a target"],
-   [131,2,"Vendor and ad-tech meetings"],
-   [141,2,"Failure modes"],
-   [149,2,"Effort"]
+   [130,2,"Vendor and ad-tech meetings"],
+   [140,2,"Failure modes"],
+   [148,2,"Effort"]
   ]},
   {"file":
    "qualified-lead-ranking.md",
@@ -1757,15 +1758,15 @@
  {"dir":"worked","files":[
   {"file":
    "dental-clinic-fee-case.md",
-   "hash":"b2ecd85ca0",
+   "hash":"3e8a013622",
    "tags":[
-   "price","paid","sheet","booked","costing","month","bonus","buys"
+   "price","booked","paid","bonus","buys","case","parked","account"
   ],"sections":[
    [1,1,"Fee case: a dental clinic offers a bonus (fictional)"],
-   [12,2,"The request"],
-   [18,2,"Step 1: the price, from the sheet"],
-   [35,2,"Step 2: the answer, in four lines"],
-   [49,2,"What this case does not do"]
+   [10,2,"The request"],
+   [16,2,"Step 1: the price"],
+   [21,2,"Step 2: the answer, in four lines"],
+   [35,2,"What this case does not do"]
   ]},
   {"file":
    "sahaab-diagnosis.md",

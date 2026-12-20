@@ -1,14 +1,11 @@
-// Lenis scroll progress, driven from our own render loop (no autoRaf).
-import Lenis from 'lenis';
-
+// Native scroll progress, read from our own render loop. The page keeps
+// its own scroll; tools drive it with scrollTo.
 export function makeScroll() {
-  const lenis = new Lenis({ lerp: 0.1, autoRaf: false });
-  window.__lenis = lenis; // tools drive scroll through it
-  return { lenis,
-    progress(now) {
-      lenis.raf(now);
-      if (!lenis.limit) return 0;
-      return Math.min(1, Math.max(0, lenis.scroll / lenis.limit));
+  return {
+    progress() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (max <= 0) return 0;
+      return Math.min(1, Math.max(0, scrollY / max));
     } };
 }
 

@@ -1,6 +1,6 @@
 # Playbook: read the tool's minimums and defaults first
 
-Verified: 2026-12-14 [S33205] [S33200]
+Verified: 2026-12-14 [S33205] [judgment]
 
 ## Trigger
 
@@ -14,7 +14,7 @@ a join, a fade, a loudness pass, an extension, a render, a re-run.
    what you get when you say nothing; a plan that relies on it names it.
 2. Extension and edit minimums: an extend or edit takes only an input
    within the model's length row
-   ([reference limits](../frameworks/runway-failures.md)).
+   ([reference limits](../frameworks/model-facts.md)).
    A clip under its minimum is rejected; do not pad it.
 3. Crossfade: `acrossfade` lasts `nb_samples` 44100 by default (one second
    at 44.1 kHz, about 0.92 s at 48 kHz), and `overlap` is on, so the two
@@ -35,7 +35,7 @@ a join, a fade, a loudness pass, an extension, a render, a re-run.
 7. Write the figures in the plan row, not in the head: the next reader
    cannot see what you read.
 
-Worked case (fictional): two 5 s Seedance clips are joined with
+Worked case (fictional): two 5 s film clips are joined with
 `xfade` and no `d`. The default 1 s fade is applied, the joined film is 9 s
 not 10, and the audio, joined by `acrossfade` defaults, is 9.08 s at 48
 kHz: about 80 ms of drift at the end. Check 3 would have caught both: set

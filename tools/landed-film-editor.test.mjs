@@ -59,15 +59,14 @@ test('F2 safe names, frame-rate loop choice, weak shot line', () => {
     ['file names', 'frame rate', 'loop', 'screen']);
 });
 
-test('F3 new order is priced call by call', () => {
+test('F3 new order is listed call by call', () => {
   const f = 'playbooks/change-after-lock.md';
   has(f, 'call by call', 'the F3 steps');
-  has(f, 'new-order-cost.mjs', 'the script');
-  has(f, 'singles and as the pack', 'the pack rule');
+  has(f, 'no figure', 'no price line');
   has(f, 'managing director', 'where a labour gap goes');
   has(f, 'Worked example: call by call', 'the bakery example');
   routerLine('playbooks/change-after-lock.md',
-    ['call by call', 'pack', 'new order']);
+    ['call by call', 'new order']);
 });
 
 test('F4 fit a budget', () => {
@@ -139,8 +138,8 @@ test('corrected lines say the new rule', () => {
   has('playbooks/split-a-two-language-brief.md',
     '`compliance` and the Creative Director', 'the two-language ask');
   has('playbooks/review-and-brief-another-editor.md',
-    'two revision rounds are included', 'the revision rule');
-  has('playbooks/change-after-lock.md', 'Two rounds are included',
+    'one free change per piece', 'the revision rule');
+  has('playbooks/change-after-lock.md', 'one free change',
     'the revision rule');
   has('playbooks/versions-and-cover.md', 'safe form', 'the naming line');
 });
@@ -148,7 +147,6 @@ test('corrected lines say the new rule', () => {
 const S = '../skills/film-editor/scripts/';
 const caption = await import(`${S}caption-digits.mjs`);
 const names = await import(`${S}safe-names.mjs`);
-const order = await import(`${S}new-order-cost.mjs`);
 const fitter = await import(`${S}archive-fit.mjs`);
 
 test('caption-digits: mixed file fails, clean file passes', () => {
@@ -182,36 +180,6 @@ test('safe-names: Arabic letters, long names and clashes', () => {
   assert.ok(rows[0].why.some((w) => /same name/.test(w)));
   assert.equal(rows[2].delivered.length, 100);
   assert.ok(rows[2].delivered.endsWith('.mov'));
-});
-
-test('request-routing: the owner\'s price, 1/0.9 on generation cost, '
-  + 'pass-through at cost', () => {
-  const r = order.order({ due: '2026-12-24', today: '2026-12-14',
-    prepDays: 3, price: 120, lines: [
-      { name: 'gen', kind: 'generation', unit: 0.9, qty: 4 },
-      { name: 'edit', kind: 'cost', unit: 10, qty: 2 },
-      { name: 'licence', kind: 'passthrough', unit: 50, qty: 1 }] });
-  assert.equal(r.lines[0].cost, 4);
-  assert.equal(r.lines[0].price, 0);
-  assert.equal(r.lines[1].price, 0);
-  assert.equal(r.lines[2].price, 50);
-  assert.equal(r.price, 120);
-  assert.equal(r.total, 170);
-  assert.throws(() => order.order({ due: '2026-12-24', today: '2026-12-14',
-    lines: [] }), /no price: the owner sets it/);
-  assert.equal(r.date.latest, '2026-12-19');
-  assert.equal(r.date.met, true);
-});
-
-test('request-routing: pack beats singles only when cheaper; late date', () => {
-  const l = (qty) => order.priceLine({ name: 's', unit: 2, qty,
-    packs: [{ size: 10, price: 17 }] });
-  assert.equal(l(8).how, '8 singles', 'a bigger pack is no saving');
-  assert.equal(l(9).how, '1 x pack of 10');
-  const d = order.previewDate('2026-12-20', '2026-12-18', 2);
-  assert.equal(d.met, false);
-  assert.equal(d.latest, '2026-12-15');
-  assert.equal(d.earliest, '2026-12-20');
 });
 
 test('archive-fit: unit conversion and the safest plan that fits', () => {

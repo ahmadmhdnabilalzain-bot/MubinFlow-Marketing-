@@ -1,13 +1,12 @@
-Producer: arabic-editor. Checked by: reader-panel. Readers: every consumer in
-the Hand-off table. The client confirms how each name and term is written; the
-Arabic wording passes the gulf-reader's attested-usage check
-(`../../gulf-reader/frameworks/attested-usage.md`). The agent cannot hear or
-look the client up. A field that is not yet confirmed says "Not known:" and how
-it will be found. Write each Arabic entry as the client or its documents write
-it, and vowel a name only where it can be read two ways. One block per channel
-and one block per entry; Arabic lines carry an English gloss in brackets. Risks
-and questions are rows of Open items. The sheet names words and rules only: it
-holds no copy of any piece.
+Producer: arabic-editor. Checked by: the Arabic gate (4me). Readers: every
+consumer in the Hand-off table. The client confirms how each name and term is
+written; the Arabic wording passes the Arabic gate (4me). The agent cannot hear
+or look the client up. A field that is not yet confirmed says "Not known:" and
+how it will be found. Write each Arabic entry as the client or its documents
+write it, and vowel a name only where it can be read two ways. One block per
+channel and one block per entry; Arabic lines carry an English gloss in
+brackets. Risks and questions are rows of Open items. The sheet names words and
+rules only: it holds no copy of any piece.
 
 ```
 # Arabic brand sheet (`arabic-brand-sheet`)
@@ -19,7 +18,7 @@ holds no copy of any piece.
   released | superseded
 - Built from: `client-brief` v<n>, and the client's own Arabic material,
   named in words
-- Reader panel: passed (editor, Gulf, back-translation), <YYYY-MM-DD>,
+- Arabic gate (4me): passed, <YYYY-MM-DD>,
   rewrites <0 to 2>
 - Sign-off: `creative-director`, <YYYY-MM-DD>, after the panel passed
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
@@ -31,7 +30,7 @@ holds no copy of any piece.
 One block per channel the client uses (site, social, paid, email,
 WhatsApp, voice-over, print), each with:
 - Channel.
-- Register: one of msa | white-dialect | gulf | emirati.
+- Register: msa by default; gulf or emirati only if the client asked (4rh).
 - Where and why: who reads or hears it there, and why this register.
 - Sample line: one Arabic line in that register, with gloss.
 Then:
@@ -86,7 +85,7 @@ One block per word or phrase:
 - Confirmed by: the client (name and role), or "Not known:" and how it will be
   found.
 - Method: how each entry was confirmed (call, message, document).
-- Only the client or the attested-usage check can settle: the entries and
+- Only the client or the Arabic gate (4me) can settle: the entries and
   questions the agent cannot close, one line each.
 
 ## Open items

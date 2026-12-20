@@ -70,7 +70,7 @@ this file was synthesised. The IPA below is a starting point [judgment]:
 | `عبدالله` | `ʕabdulˈlaːh` | `ع` is not a glottal stop |
 | `عمر` | `ˈʕumar` | `عمرو` is `ˈʕamr`, one letter more |
 
-Confirm each with a native listener; the pack's Gulf reader checks fit.
+Confirm each through the Arabic gate (4me); the pack's Gulf reader checks fit.
 
 ## Arabic traps
 
@@ -98,7 +98,7 @@ Confirm each with a native listener; the pack's Gulf reader checks fit.
 4. Record the hint, the engine and the date in the term base.
 
 Trap: treating a clean transcript as proof of a good accent. Recognition
-accepts readings a listener would reject; a native listener decides
+accepts readings a listener would reject; the Arabic gate (4me) decides
 accent ([voice script review](../../playbooks/review-voice-script.md)).
 
 ## Choosing: which rung

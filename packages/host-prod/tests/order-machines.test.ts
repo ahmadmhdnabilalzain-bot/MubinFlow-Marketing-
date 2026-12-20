@@ -12,6 +12,9 @@ import {
   hostServices, loadTools, filesIn, machinesOf, orderStarter,
   type OrderMachine, type RunnerWiring,
 } from "../src";
+import {
+  confirmSocialBrief, openSocialOrder, recordsPorts,
+} from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
 import { recordSearchStep, startSearchOrder }
   from "@payroll/marketing-worker-service";
@@ -241,6 +244,16 @@ describe("a signed paid event reaches each order machine", () => {
     expect(got).toEqual([OID]);
     await w.h.close();
   }, 60_000);
+  it("social: an order never opened is not paid by a stray event",
+    async () => {
+      process.env["MARKETING_PAYMENTS"] = "1";
+      const h = await host(await freshDb());
+      const records = pgRecords(h.db, h.time.iso);
+      const m = (await machinesOf(h, { env: {}, social: recordsPorts(
+        records, {} as never) }, "w")).find((x) => x.id === "social")!;
+      expect(await m.owns(CLIENT, "ghost", "")).toBe(false);
+      await h.close();
+    }, 60_000);
   it("logo: a hook is named; with none joined the unit ends as not "
     + "connected, and a joined machine is called", async () => {
     const got: string[] = [];
@@ -258,5 +271,27 @@ describe("a signed paid event reaches each order machine", () => {
     await w.round();
     expect(got).toEqual([OID]);
     await w.h.close();
+  }, 60_000);
+  it("logo: with none wired, the host's own machine takes the payment "
+    + "onto the order and says making waits (LEDGER 4tr)", async () => {
+    process.env["MARKETING_PAYMENTS"] = "1";
+    const h = await host(await freshDb());
+    const ms = await machinesOf(h, { env: {} }, "w");
+    const m = ms.find((x) => x.id === "logo")!;
+    expect(await m.owns(CLIENT, OID, "logo-identity")).toBe(true);
+    expect(await m.owns(CLIENT, OID, "website")).toBe(false);
+    const p = { client: CLIENT, order: OID, at: new Date().toISOString(),
+      event: { id: "evt-l1", amountFils: 100 } };
+    const r = await m.paid(p);
+    expect(r.ok).toBe(true);
+    expect(r.message).toContain("making waits");
+    const records = pgRecords(h.db, h.time.iso);
+    expect(await records.get("logo-order-events", `${CLIENT}/${OID}`))
+      .toEqual([{ kind: "intake" }, { kind: "brief-confirmed" },
+        { kind: "paid" }]);
+    await m.paid(p);
+    expect((await records.get<unknown[]>("logo-order-events",
+      `${CLIENT}/${OID}`))!.length).toBe(3);
+    await h.close();
   }, 60_000);
 });

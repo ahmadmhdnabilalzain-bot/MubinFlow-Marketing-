@@ -16,5 +16,5 @@ motion. Seed it, then add media and copy:
 5. Match the page ground (`--bg` in `src/style.css`) to the frame
    background colour so frame edges vanish.
 
-No GSAP. Smooth scroll is Lenis; the loop in `src/main.js` reads
+No GSAP. Scroll is native; the loop in `src/main.js` reads
 progress and paints.

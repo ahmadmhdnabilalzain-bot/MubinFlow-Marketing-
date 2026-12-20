@@ -58,7 +58,7 @@ thumb zone; the top 100 px is the hardest corner to reach. [judgment]
 
 Built and run (390 by 844, touch emulation, console clean): a link and
 a button with `min-block-size: 44px` measured 44 px high (83 and 64 px
-wide).
+wide). [judgment]
 
 ## Spacing
 

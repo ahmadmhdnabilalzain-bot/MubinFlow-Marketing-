@@ -131,15 +131,6 @@ aistudio.google.com.
 - tier: P
 - supports: error codes, HTTP statuses, blocked and generation codes, SSE errors
 
-## S15
-- title: Gemini deprecations
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/deprecations
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: shutdown and routing dates, release dates, replacements
-
 ## S16
 - title: Structured outputs
 - publisher: Google AI Studio (Gemini API docs)
@@ -157,15 +148,6 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: P
 - supports: prohibited uses, impersonation, provenance, update date
-
-## S19
-- title: Flex inference
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/flex-inference
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: flex tier price, latency, retries, supported models
 
 ## S17
 - title: Creating an interaction (API reference)
@@ -194,15 +176,6 @@ aistudio.google.com.
 - tier: P
 - supports: Hydrogen capabilities, limits, price
 
-## S22
-- title: Gemini Nano Banana 3 model page
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/models/gemini-nano-banana-3
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: NB3 features, limits, tasks, supported options
-
 ## S23
 - title: Understand and count tokens
 - publisher: Google AI Studio (Gemini API docs)
@@ -211,15 +184,6 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: P
 - supports: token counting, video and audio tokens, context window
-
-## S24
-- title: Priority inference
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/priority-inference
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: priority tier price, downgrade, limits
 
 ## S25
 - title: Available regions
@@ -248,15 +212,6 @@ aistudio.google.com.
 - tier: P
 - supports: background runs, states, async errors, cancel, delete
 
-## S28
-- title: Batch API
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/batch-api
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: batch price, turnaround, expiry, generateContent only
-
 ## S29
 - title: Choosing a model
 - publisher: Google AI Studio (Gemini API docs)
@@ -275,51 +230,6 @@ aistudio.google.com.
 - tier: P
 - supports: implicit caching floor, discount, files limits
 
-## S31
-- title: Live API overview
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/live-api
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Live API uses, inputs, outputs, protocol, languages
-
-## S32
-- title: Live API capabilities guide
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/live-api/capabilities
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: model comparison, thinking, voices, VAD, languages, transcription
-
-## S33
-- title: Session management with Live API
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/live-api/session-management
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: session limits, inactivity timeout, compression, resumption
-
-## S34
-- title: Live API best practices
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/live-api/best-practices
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: chunk sizes, interruption, token rate, telephony
-
-## S35
-- title: Ephemeral tokens in Live API
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/live-api/ephemeral-tokens
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: client-side token lifetimes and locking
-
 ## S36
 - title: Gemini 4 Live model page
 - publisher: Google AI Studio (Gemini API docs)
@@ -328,15 +238,6 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Live model limits, supported features, voices
-
-## S37
-- title: Text-to-speech generation
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/speech-generation
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: TTS models, request shape, formats, voices, languages, limits
 
 ## S38
 - title: Voice replication
@@ -355,15 +256,6 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Lyria models, length, formats, inputs, limits, watermark
-
-## S40
-- title: Lyria prompt guide
-- publisher: Google AI Studio (Gemini API docs)
-- url: https://aistudio.google.com/docs/lyria-prompt-guide
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: music prompt structure, lyrics, vocals, tempo
 
 ## S41
 - title: Audio understanding
@@ -419,24 +311,6 @@ aistudio.google.com.
 - tier: S
 - supports: SynthID Text limits on rewriting, translation, factual text
 
-## S14611
-- title: Generate and edit videos with Gemini Omni Flash
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/omni
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: omni durations, references, edit, extend, uri delivery, limits
-
-## S14615
-- title: Audio transcription (Gemini Transcribe 1)
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/transcribe
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: modes, diarisation, word times, vocabulary, voice editing
-
 ## S14621
 - title: API troubleshooting guide
 - publisher: Google AI Studio
@@ -445,24 +319,6 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: sampling parameters ignored, free-tier checks, retry advice
-
-## S14622
-- title: Gemini API pricing
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/pricing
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Omni, Carbon, Transcribe prices, Argon routing, free tier
-
-## S14623
-- title: Image generation (Nano Banana 3)
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/image-generation
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: best-performance languages, sizes, thinking, references
 
 ## S17410
 - title: Files API (re-read)
@@ -481,24 +337,6 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: thinking levels, output caps, 1M context
-
-## S17412
-- title: Music generation (re-read)
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/music-generation
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Lyria models, limits, deprecation
-
-## S17413
-- title: Speech generation (re-read)
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/speech-generation
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: TTS formats, voices, limits
 
 ## S17414
 - title: Interactions API overview (re-read)
@@ -536,24 +374,6 @@ aistudio.google.com.
 - tier: P
 - supports: paid-tier prices, batch, grounding
 
-## S17418
-- title: Gemini Omni (re-read)
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/omni
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: durations, references, extension limits
-
-## S17419
-- title: Image generation (re-read)
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/image-generation
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Nano Banana sizes, references, limits
-
 ## S17420
 - title: Rate limits (re-read)
 - publisher: Google AI Studio
@@ -562,12 +382,3 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: per-project limits, spend limits
-
-## S17421
-- title: Live API (re-read)
-- publisher: Google AI Studio
-- url: https://aistudio.google.com/docs/live-api
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Live session overview

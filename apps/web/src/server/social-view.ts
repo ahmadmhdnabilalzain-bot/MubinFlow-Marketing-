@@ -1,0 +1,75 @@
+// The client's side of a social content order (LEDGER 4re, 4ry): the
+// pieces waiting for them, the pictures, their approve or comment, and
+// the messages the order's job queued. The job and this process meet
+// in the service's records folder (MARKETING_SERVICE_FOLDER, or the run
+// folder); each read and act is for the seat's own client only.
+//
+// What touches the worker service is in social-view-node.ts, loaded as
+// Node loads it (never bundled): the service reaches queue and database
+// folders the bundler cannot follow, and a page that imported it would
+// fail to build. The seat checks stay here, in the bundle's own host.
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { PieceState } from "@payroll/marketing-worker-service";
+import { loadServer } from "./load";
+import type * as Node from "./social-view-node";
+import type { Seat } from "./seat";
+import { no, seatFor, yes, type Result } from "./data/common";
+
+export type { DeliveryRow, ServiceMessage } from "./social-view-node";
+
+const OWN = ["client-owner", "client-member"] as const;
+const FILE = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
+const node = () => loadServer<typeof Node>("social-view-node.ts");
+
+export const serviceMessages = async (client: string) =>
+  (await node()).serviceMessages(client);
+export const socialDelivery = async (client: string, order: string) =>
+  (await node()).socialDelivery(client, order);
+export const socialDeliveries = async (client: string) =>
+  (await node()).socialDeliveries(client);
+
+/** One piece of an order of the seat's own client. */
+export async function pieceOf(seat: Seat, client: string, order: string,
+  piece: string): Promise<Result<PieceState>> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return s;
+  const p = (await (await node()).piecesOf(client, order))
+    .find((x) => x.id === piece);
+  return p ? yes(p) : no("not-found", "there is no such post");
+}
+
+/** The picture of a piece, for the client it was made for. */
+export async function pictureOf(seat: Seat, client: string, order: string,
+  piece: string): Promise<Result<Uint8Array>> {
+  const p = await pieceOf(seat, client, order, piece);
+  if (!p.ok) return p;
+  const f = p.value.files[0];
+  if (!f || !FILE.test(f) || !FILE.test(order) || !FILE.test(client)) {
+    return no("not-found", "there is no picture");
+  }
+  try {
+    return yes(new Uint8Array(readFileSync(path.join(
+      (await node()).serviceFolder()!, "pieces", client, order, f))));
+  } catch { return no("not-found", "there is no picture"); }
+}
+
+/** The client's answer on a waiting piece: approve, or one comment. */
+export async function actOn(seat: Seat, client: string, order: string,
+  piece: string, a: { kind: "approve" } | { kind: "comment";
+    text: string }): Promise<Result<true>> {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok) return s;
+  const p = await pieceOf(seat, client, order, piece);
+  if (!p.ok) return p;
+  if (p.value.status !== "waiting") return no("not-waiting",
+    "this post is not waiting for you now");
+  if (a.kind === "comment" && a.text.trim().length === 0) {
+    return no("empty", "say what to change");
+  }
+  await (await node()).fileAct(client, order,
+    a.kind === "approve" ? { piece, kind: "approve" }
+      : { piece, kind: "comment", text: a.text.trim().slice(0, 600) },
+    new Date().toISOString());
+  return yes(true);
+}

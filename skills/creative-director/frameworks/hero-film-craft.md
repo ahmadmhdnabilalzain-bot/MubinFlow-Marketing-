@@ -96,7 +96,7 @@ the real plate is too narrow. Must not: the hero watch shot, a dial,
 an engraving, a real person's likeness. Every use is logged (tool,
 version, date, prompt, seed, edits, signer), inspected at 200 per cent
 and read by the automated readers before the client sees it. See
-[AI assets](ai-asset-direction.md) for the fault gate: count markers,
+[smart assets](ai-asset-direction.md) for the fault gate: count markers,
 read the hand time, read the Arabic letter by letter.
 
 ## Worked table: Veyra Solstice, 60 s (fictional house)

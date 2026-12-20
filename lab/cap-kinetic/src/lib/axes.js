@@ -1,7 +1,8 @@
 // Variable-font axes are driven through CSS custom properties, so one
-// style write per element moves every axis at once.
+// style write per element moves every axis at once. Noto Sans Arabic
+// (Latin subset) has weight and width; it has no optical-size axis.
 export const AXES = {
-  wght: [100, 1000], wdth: [25, 151], opsz: [8, 144],
+  wght: [100, 900], wdth: [62.5, 100],
 };
 
 export function setAxes(el, v) {

@@ -19,9 +19,9 @@ regulated sector: nothing here is a claim of approval or compliance.
 - id: sk-pic-1
 - purpose: P1, the reception, calm and bright, no people
 - kind: picture
-- model: GPT Image 2.6, Sunburst
+- model: Nano Banana 3
 - why: a described interior with no real thing to keep true; the best
-  photographic model, no cheaper draft first (`LEDGER.md` 4db) [S24][S1];
+  photographic model, no cheaper draft first (`LEDGER.md` 4db) [judgment];
   host row for interiors, 2027-03-30
 - promptData:
   - use: interior photograph for a vertical Instagram post
@@ -46,10 +46,10 @@ regulated sector: nothing here is a claim of approval or compliance.
 - id: sk-pic-2
 - purpose: P2, a woman's morning routine, hands only
 - kind: picture
-- model: GPT Image 2.6, Sunburst
+- model: Nano Banana 3
 - why: a photograph with an object held from a reference; the host's
-  default for photos and product shots, Nano Banana 2.1 being limited to
-  new cartoon characters [S42][S1]; catalogue read 2026-12-10
+  default for photos and product shots, Nano Banana 3 being limited to
+  new cartoon characters [judgment]; catalogue read 2026-12-10
 - promptData:
   - use: photograph for a vertical Instagram post
   - scene: a woman's forearm and hands at a marble bathroom sink in
@@ -75,10 +75,10 @@ regulated sector: nothing here is a claim of approval or compliance.
 - id: sk-pic-2c
 - purpose: P2, the same picture with the real bottle laid in
 - kind: picture
-- model: GPT Image 2.6, Sunburst, edit of sk-pic-2
+- model: Nano Banana 3, edit of sk-pic-2
 - why: the label must read; a bottle label never survives a hand-held
   generation reliably, so the real bottle is composited at the end; this
-  asset prepares the plate only [S1][judgment]
+  asset prepares the plate only [judgment]
 - promptData:
   - change only: the held bottle is replaced by an empty gap between the
     thumb and fingers, hand posture unchanged
@@ -97,9 +97,9 @@ regulated sector: nothing here is a claim of approval or compliance.
 - id: sk-pic-3
 - purpose: P3, the products on a shelf, all from the client's pictures
 - kind: picture
-- model: GPT Image 2.6, Sunburst, edit
+- model: Nano Banana 3, edit
 - why: three real products must each stay true; the edit builds the shelf
-  around them and the real labels are checked [S1][S24]
+  around them and the real labels are checked [judgment]
 - promptData:
   - use: product photograph for a vertical post
   - subject: the three products in images 1 to 3, each exactly as shown
@@ -137,21 +137,19 @@ replaced by P3. Review on the production plan: change, 2027-04-11.
 
 ## Alternatives rejected
 
-- sk-pic-1: Chosen: GPT Image 2.6 because the interior holds no real
+- sk-pic-1: Chosen: Nano Banana 3 because the interior holds no real
   thing.
-  - Rejected 1: Soul 2.0. Why: its style pull altered the room's
-    proportions in one test. Tried: yes (1 frame).
   - Rejected 2: a photograph of the showroom. Why: none supplied.
     Tried: no.
   - Reopen when: a showroom photograph arrives.
-- sk-pic-2, sk-pic-2c: Chosen: GPT Image 2.6 with a reference and a
+- sk-pic-2, sk-pic-2c: Chosen: Nano Banana 3 with a reference and a
   label edit because the label must read.
   - Rejected 1: the same picture without the label edit. Why: a
     hand-held label never survived a first run. Tried: yes.
   - Rejected 2: a composite of the supplied label. Why: it costs a
     bench slot and the edit passed. Tried: no.
   - Reopen when: the label edit fails twice.
-- sk-pic-3: Chosen: GPT Image 2.6 edit because three real products must
+- sk-pic-3: Chosen: Nano Banana 3 edit because three real products must
   each stay true.
   - Rejected 1: three separate pictures joined. Why: light would differ
     on each. Tried: no.

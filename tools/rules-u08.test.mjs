@@ -188,7 +188,6 @@ const LEGACY = {
   'skills/costing-analyst/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
   'skills/creative-director/frameworks/scope-and-automated-review.md': 2,
-  'skills/creative-director/library/j9/partnership-ideas.md': 1,
   'skills/film-producer/SKILL.md': 3, 'skills/film-producer/uae.md': 1,
   'skills/generation-specialist/SKILL.md': 1,
   'skills/gulf-reader/SKILL.md': 1,
@@ -198,8 +197,6 @@ const LEGACY = {
   'skills/marketing-strategist/uae.md': 1, 'skills/ppc-specialist/SKILL.md': 2,
   'skills/trend-analyst/SKILL.md': 2, 'skills/uae-market/SKILL.md': 6,
   'skills/uae-market/scope.md': 1,
-  'skills/web-developer/library/floor/construction.md': 1,
-  'skills/web-developer/playbooks/domains-dns-hosting.md': 1,
 };
 export function countryGrowth(counts, legacy) {
   return Object.entries(counts).filter(([f, n]) => n > (legacy[f] ?? 0))

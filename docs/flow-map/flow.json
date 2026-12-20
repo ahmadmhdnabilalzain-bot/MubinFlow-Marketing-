@@ -7238,7 +7238,6 @@
         "elevenlabs",
         "ffmpeg",
         "gemini",
-        "higgsfield",
         "industry-playbooks",
         "judge-standards",
         "measurement",
@@ -7512,7 +7511,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 9,
-        "frameworks": 22,
+        "frameworks": 23,
         "playbooks": 20,
         "named": {
           "count": 1,
@@ -7902,10 +7901,8 @@
         "frameworks": 0,
         "playbooks": 0,
         "named": {
-          "count": 1,
-          "files": [
-            "nano-banana.md"
-          ]
+          "count": 0,
+          "files": []
         }
       }
     },
@@ -7916,8 +7913,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 64,
-        "playbooks": 40,
+        "frameworks": 35,
+        "playbooks": 38,
         "named": {
           "count": 1,
           "files": [
@@ -8185,7 +8182,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 3,
-        "frameworks": 33,
+        "frameworks": 34,
         "playbooks": 34,
         "named": {
           "count": 0,

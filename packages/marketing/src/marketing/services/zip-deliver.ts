@@ -17,6 +17,13 @@ import { marketingLaunchProblems } from "./job-launch-gate";
 import {
   marketingGuideFiles, marketingGuideMissing, type GuideOptions,
 } from "./zip-guide";
+import {
+  marketingAssetLines, type AssetRightsContext,
+} from "./asset-rights";
+import {
+  marketingFontTextsMissing, marketingReportFiles, marketingReportProblems,
+  marketingReportsMissing, type ZipReports,
+} from "./zip-reports";
 import { marketingZip, type ZipEntry } from "./zip-write";
 import { marketingDeliveryText, marketingZipReadme }
   from "./zip-delivery-text";
@@ -27,14 +34,22 @@ type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
  * (`keep` writes it and answers the place it was kept at). */
 export type MarketingZipInput = { client: string; job: string;
   version: number; name: string; files: readonly ZipEntry[];
+  /** The two reports of the finished site (rival rows WU-6); the
+   * licence lines are read from the asset records, never given. A zip
+   * goes without neither. */
+  reports: { scan: string; audit: string };
+  /** The config and font licence files the licence lines are read with. */
+  rights: AssetRightsContext;
   keep: (fileName: string, bytes: Buffer) => string };
 
 /** The zip of a built site: its files, the set-up guide every website
- * zip carries (LEDGER 4rx) and the README. A README or a guide folder
- * of the site's own is not overwritten: it is refused. `guide` is for
- * tests that write the Arabic pages whatever the gate says. */
+ * zip carries (LEDGER 4rx), the reports when given, and the README. A
+ * README, guide or reports folder of the site's own is not overwritten:
+ * it is refused. `guide` is for tests that write the Arabic pages
+ * whatever the gate says. */
 export function marketingBuildZip(name: string,
-  files: readonly ZipEntry[], guide: GuideOptions = {}): { bytes: Buffer;
+  files: readonly ZipEntry[], guide: GuideOptions = {},
+  reports?: ZipReports): { bytes: Buffer;
     listing: { path: string; bytes: number }[] } {
   if (files.some((f) => f.path === "README.txt")) {
     throw new Error("the site holds a README.txt of its own");
@@ -42,13 +57,18 @@ export function marketingBuildZip(name: string,
   if (files.some((f) => f.path.split("/")[0] === "guide")) {
     throw new Error("the site holds a guide folder of its own");
   }
+  if (files.some((f) => f.path.split("/")[0] === "reports")) {
+    throw new Error("the site holds a reports folder of its own");
+  }
   const size = (f: ZipEntry) => ({ path: f.path, bytes: f.bytes.length });
   const guideFiles = marketingGuideFiles(guide);
+  const reportFiles = reports
+    ? marketingReportFiles(name, files, reports) : [];
   const readme = Buffer.from(marketingZipReadme(name,
-    files.map(size)), "utf8");
-  const all = [...files, ...guideFiles, { path: "README.txt",
-    bytes: readme }];
-  const list = [...files, ...guideFiles].map(size);
+    [...files, ...reportFiles].map(size)), "utf8");
+  const all = [...files, ...guideFiles, ...reportFiles,
+    { path: "README.txt", bytes: readme }];
+  const list = [...files, ...guideFiles, ...reportFiles].map(size);
   return { bytes: marketingZip(all), listing: [...list,
     { path: "README.txt", bytes: readme.length }] };
 }
@@ -76,11 +96,36 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
     MarketingJobDelivery; message: MarketingClientMessage }> {
   const ok = await mayDeliver(env, i);
   if (!ok.ok) return ok;
-  const { bytes, listing } = marketingBuildZip(i.name, i.files);
-  const lacks = marketingGuideMissing(listing.map((f) => f.path));
+  const got = await marketingAssetLines(env.store, i.client, i.job,
+    i.files, i.rights);
+  if (got.problems.length) {
+    return marketingRefuse("asset-unrecorded", "an asset has no usable "
+      + `record, so no licence line: ${got.problems.join("; ")}`);
+  }
+  const reports: ZipReports = { licences: got.lines, ...i.reports,
+    licenceTexts: got.texts };
+  const bad = marketingReportProblems(i.files, reports);
+  if (bad.length) {
+    return marketingRefuse("reports-missing", "the zip is not sent "
+      + `without its reports: ${bad.join("; ")}`);
+  }
+  const { bytes, listing } = marketingBuildZip(i.name, i.files, {},
+    reports);
+  const paths = listing.map((f) => f.path);
+  const lacks = marketingGuideMissing(paths);
   if (lacks.length) {
     return marketingRefuse("guide-missing", "the zip lacks the set-up "
       + `guide pages: ${lacks.join(", ")}`);
+  }
+  const noText = marketingFontTextsMissing(paths, got.fonts);
+  if (noText.length) {
+    return marketingRefuse("licence-text-missing", "a font ships with "
+      + `no licence text beside it: ${noText.join(", ")}`);
+  }
+  const noReport = marketingReportsMissing(paths);
+  if (noReport.length) {
+    return marketingRefuse("reports-missing", "the zip lacks its "
+      + `reports: ${noReport.join(", ")}`);
   }
   const fileName = `${i.job}-v${i.version}.zip`;
   const at = env.now();

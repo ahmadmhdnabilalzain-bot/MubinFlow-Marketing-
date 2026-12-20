@@ -6,7 +6,7 @@ Use when: a brief says "something moving", "a 3D feel" or "like that
 award site" and you must pick the cheapest technique that does the job.
 Whether the effect is justified at all:
 `../../frameworks/open-motion-stack.md`. Default tools are open
-(Motion, Lenis; LEDGER 4dx); GSAP only under the client's licence.
+(Motion; LEDGER 4dx, 4sh); GSAP only under the client's licence.
 A brand or sales site starts at the top rung: LEDGER 4in,
 `../../frameworks/premium-brand-sites.md`.
 
@@ -25,8 +25,8 @@ traps from "Traps".
      `../../frameworks/media-and-fonts.md`.
   2. CSS: transitions, `@starting-style`, scroll-driven animation,
      view transitions: `../w2/css-scroll-vt.md`.
-  3. Motion library for sequences and gestures; Lenis for smooth
-     scroll: `../w2/smooth-scroll.md`, `../w2/scroll-recipes.md`.
+  3. Motion library for sequences and gestures; native
+     scroll read: `../w2/smooth-scroll.md`, `../w2/scroll-recipes.md`.
   4. Video loop or frame sequence: `../w2/scroll-sequence.md`,
      `../../frameworks/video-led-pages.md`.
   5. Lottie or Rive for icon and UI animation: `../w2/rive-lottie.md`.

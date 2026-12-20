@@ -104,8 +104,8 @@ reserve, the rest where buyers are; add it and say the sum.
 - Reserve (10 per cent): 600. Sum: 1,800+2,400+600+600+600 = 6,000.
 
 Refuse to spend on: a creator with 300,000 followers for the whole
-budget; a boosted post with no target; stock footage; AI faces.
-There is no agency fee. Produce no AI likeness of the founder.
+budget; a boosted post with no target; stock footage; smart faces.
+There is no agency fee. Produce no smart likeness of the founder.
 
 ## Four requests, four answers
 

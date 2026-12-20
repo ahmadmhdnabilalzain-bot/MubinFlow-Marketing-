@@ -7,7 +7,7 @@ Verified: 2026-12-10
 A character that is not a person, a mascot, cartoon, animal or product
 character, must be the same across clips, versions and languages. Gap
 G18; route file `docs/benchmarks/routes/g18-*.md`. Built on
-[AI characters](ai-characters-across-shots.md) and
+[Generated characters](ai-characters-across-shots.md) and
 [make a full film](make-a-full-film.md).
 
 ## Inputs
@@ -29,13 +29,9 @@ signs it before work. If the artwork is a person's likeness, see
    views at least. Done when the six agree on silhouette and colour
    and the client has approved the sheet in writing.
 3. Choose how identity is held, by what the mascot needs:
-   - Higgsfield Element (a trained identity saved once and typed into
-     each shot) when the mascot recurs in many clips and the model
-     takes Elements; Soul ID is built for people, so test it on a
-     mascot before relying on it.
-   - A LoRA on RunPod when the model on the route cannot take an
-     Element or a cost point favours it; the dataset is the sheet views
-     plus approved frames, varied in angle and light.
+   - The sheet references repeated in every request, with the accepted
+     still of the scene as the start; for a mascot that recurs in many
+     clips, reset from the sheet every third clip.
    - Sheet references only, for one or two clips.
    Done when the identity id or the reference list is on the sheet and
    three test stills agree with the sheet.
@@ -84,13 +80,9 @@ signs it before work. If the artwork is a person's likeness, see
 
 - Sheet references only: fits one or two clips; does not fit a
   campaign, where the drift table fails by the fourth clip.
-- Higgsfield Element: fits a mascot in many clips on a model that takes
-  Elements; does not fit a route whose model cannot take one, and Soul
-  ID is built for people, so test it first.
-- LoRA on RunPod: fits a model with no Element route or a volume that
-  repays the setup; does not fit a short job, since training and
-  hosting cost more than the clips (the open-models file gives the
-  formula).
+- Sheet references reset every third clip: fits a mascot in many clips;
+  does not fit a flat mascot that must turn, where the drift table
+  fails at once.
 - Near alternative: a composite of the artwork (see [composite or
   generate](composite-or-generate.md)); right when the mascot is flat
   and the move is a slide, wrong when it turns.

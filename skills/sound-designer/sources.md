@@ -282,16 +282,6 @@ figures stay from S17 and S18.
   -18.0 LUFS maximum short-term, -1 dBTP, no loudness range;
   tolerances 0.2 LU and 0.3 dB (PDF read in full)
 
-## S26
-- title: EBU R 128, loudness normalisation and maximum level
-- publisher: European Broadcasting Union
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2023
-- retrieved: 2026-12-10
-- tier: P
-- supports: -23.0 LUFS target, tolerance 1.0 LU for live, -1 dBTP,
-  BS.1770 meter, whole mix measured (PDF read)
-
 ## S27
 - title: Loudness normalization on Spotify
 - publisher: Spotify for Artists
@@ -914,27 +904,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: an axml chunk is defined as a supplement to the Broadcast Wave
   Format specification; its contents were not read in detail
-## S12800
-- title: EBU R 128-2023, audio loudness normalisation and permitted maximum
-  level
-- publisher: European Broadcasting Union
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2023
-- retrieved: 2026-12-14
-- tier: P
-- supports: programme loudness target -23.0 LUFS, plus or minus 1.0 LU for
-  live programmes, 0.2 LU quality-control tolerance, true peak at most -1
-  dBTP with 0.3 dB meter tolerance, a lower target on purpose must be
-  flagged; a technical standard, not a UAE rule
-## S12801
-- title: EBU R 128 s1, loudness parameters for short-form content
-- publisher: European Broadcasting Union
-- url: https://tech.ebu.ch/docs/r/r128s1.pdf
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: -23.0 LUFS, maximum short-term loudness -18.0 LUFS (+5 LU),
-  maximum true peak -1 dBTP; no loudness-range limit for short spots
 ## S12802
 - title: Loudness normalization (Spotify for Artists)
 - publisher: Spotify
@@ -975,50 +944,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: near-field mix -27 LKFS plus or minus 2 LU dialogue-gated, true
   peak -2 dB, ITU-R BS.1770-1, 48 kHz 24-bit LPCM; rendered in a browser
-## S35000
-- title: EBU R 128, Loudness normalisation and permitted maximum level
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2023
-- retrieved: 2026-12-14
-- tier: P
-- supports: -23.0 LUFS target, plus or minus 0.5 LU general and 1.0 LU
-  live tolerance, 0.2 LU measurement tolerance, -1 dBTP with 0.3 dB
-## S35001
-- title: EBU R 128 s1, Loudness parameters for short-form content
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128s1.pdf
-- published: 2020-08
-- retrieved: 2026-12-14
-- tier: P
-- supports: short-term maximum -18.0 LUFS with +0.2 LU tolerance, no
-  loudness range for short form, -1 dBTP, whole-mix measurement
-## S35002
-- title: EBU R 128 s2, Loudness in streaming
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128s2.pdf
-- published: 2023-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: stream unchanged at -23.0 LUFS, interim -20.0 to -16.0
-## S35003
-- title: EBU R 128 s3, Loudness in radio
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128s3.pdf
-- published: 2023-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: production -23.0 LUFS and -1 dBTP, distribution level
-  range -20.0 to -16.0 LUFS, return to -23.0, Tech 3344 peaks
-## S35004
-- title: EBU R 128 s4, Loudness normalisation of cinematic content
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128s4.pdf
-- published: 2023-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: dialogue loudness, LDR at most 5 LU, centre channel or
-  full stereo mix as the dialogue basis, anchor normalisation
 ## S35005
 - title: EBU Tech 3343, Guidelines for production per R 128
 - publisher: EBU
@@ -1092,15 +1017,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: audioFormatExtended version, absent means BS.2076-0;
   profile attributes; cartesian flag; chna link rules
-## S38702
-- title: EBU R 128 (2023, V5), Loudness normalisation and maximum level
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2023-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: recommends h to j, plus or minus 0.5 LU since V3, 1.0 LU
-  not practical, QC 0.2 LU
 ## S38703
 - title: EBU Tech 3306 v2, RF64 (June 2018)
 - publisher: EBU
@@ -1110,18 +1026,6 @@ figures stay from S17 and S18.
 - tier: P
 - supports: RF64 withdrawn in favour of BS.2088; 18-position channel
   mask removed in BW64; BS.2088-0 published October 2015
-
-## S40203
-- title: EBU R 128 (2023, V5) and R 128 s1 (short form), read in full
-- publisher: EBU
-- url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2023-11
-- retrieved: 2026-12-14
-- tier: P
-- supports: loudness QC tolerance. Verbatim R 128 i: "a tolerance of
-  ±0.2 LU is allowed in order to take account of measurement errors";
-  h: "a tolerance of ±1.0 LU is permitted"; history V3: "tolerance
-  changed to ± 0.5 LU (except Live-programmes)"; s1 b as i
 
 ## S40204
 - title: ITU-R BS.1770, status page

@@ -23,8 +23,8 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
    three-quarter still, accepted. For a style: 3 to 6 accepted pictures.
    Done when the set is listed as assets with ids.
 2. Make the anchor an asset of the plan, not a loose file: identity and look
-   are held by anchor assets and references, not by a number; Higgsfield
-   offers no seed on most models [S23]. Done when each later asset names
+   are held by anchor assets and references, not by a number [judgment]. Done
+   when each later asset names
    the anchor in `references` and `after`.
 3. Give every reference its role and its exclusions (see the roles file).
    Done when no reference is attached without a line in the prompt.
@@ -35,27 +35,27 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
    named variable.
 5. Choose the reference route by shot:
    - The product is still: hold the real photograph, or image to video from
-     it [S11].
+     it [judgment].
    - The product moves (is poured, held, opened): reference to video, with
-     the views as separate images and a line that there is only one [S7].
+     the views as separate images and a line that there is only one [judgment].
    - The product's label must read: composite it after ([composite or
      generate](composite-or-generate.md)).
 6. Check each accepted asset against the anchor before the next is made
    (shape, colour, label, face, dress). Done when the reviewer's accept row
    names the anchor and passes.
 7. Cap the reference load: 1 to 8 subjects in images and 5 to 10 seconds of
-   subject video are the stable range; beyond it stability falls [S7].
+   subject video are the stable range; beyond it stability falls [judgment].
 
 ## Decision points
 
 - Drift appears at the third shot: the anchor is the cause, not the
   prompt. Re-anchor from the last accepted still instead of extending the
   extension; extend once or twice, then start afresh from an accepted
-  frame [S23].
+  frame [judgment].
 - A series where each picture is edited from the last: small changes
   (a prop, a colour) may chain; a new room or pose is edited from the
   anchor, not from the previous picture, because each pass can shift
-  colour and softness and the shifts add up [S23][judgment]. Audit each
+  colour and softness and the shifts add up [judgment]. Audit each
   edit at full zoom before the next one starts.
 - Two models in one piece (a still from one, motion from another): the
   still is the anchor; test that the second model keeps the product.
@@ -67,7 +67,7 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
   detail [judgment]. While it is held, the plate (the scene with an empty
   place for the product) can proceed.
 - A character whose likeness is a real person's: consent first, and a
-  trained character (Soul ID) is a likeness [S23]; see [people and
+  repeated character reference is a likeness [judgment]; see [people and
   consent](people-and-consent.md).
 
 ## Choosing
@@ -93,7 +93,7 @@ Source: `docs/research/ai-film-1.md`; route in
 One sheet per film, in the `generation-plan`, before any shot. Blocks:
 
 - Characters: sheet id, six face markers, skin value, dress, hands,
-  reference ids, identity id (Soul ID or Element, or LoRA name).
+  reference ids.
 - Products: the client's own pictures (ids, source address), shape,
   label, colour values, size against the hand.
 - Places: the establishing wide (id), light direction, hour, three or
@@ -111,15 +111,13 @@ One sheet per film, in the `generation-plan`, before any shot. Blocks:
 Done when every shot row's entities are on the sheet. Each reference
 carries its role ([reference roles](../frameworks/reference-roles.md)).
 
-### Trained identity
+### Held identity
 
-Higgsfield Soul ID and Elements, or a LoRA on RunPod, are set out in
-[AI characters](ai-characters-across-shots.md). Rule: a trained identity
-and an approved still are used together; the identity says who, the still
-says pose, light and frame. An Element can also hold a place or a prop,
-made from one image, and is added to a prompt by its tag; one
-generation may take many references, but the stable range is the cap in
-step 7 above, so use the fewest that cover the shot.
+See [Generated characters](ai-characters-across-shots.md). Rule: the sheet
+references and an approved still are used together; the references say
+who, the still says pose, light and frame. One generation may take many
+references, but the stable range is the cap in step 7 above, so use the
+fewest that cover the shot.
 
 ### First and last frame chaining
 
@@ -181,9 +179,9 @@ identical across assets; each asset's accept row names its anchor.
 - Describing the product again in words: the words and the picture disagree
   and the model averages them. Reference it; describe only the setting.
 - A reference with a background that comes back into the picture: say not
-  to use it [S7].
+  to use it [judgment].
 - Different lens, light or time of day between shots of one scene.
-- A collage of views as one reference [S7].
+- A collage of views as one reference [judgment].
 
 ## Effort
 

@@ -80,7 +80,7 @@ Steps for any line meant to be funny:
 3. For wordplay, write it with no marks, in the font the piece will
    use. A pun that depends on a mark or a dot is lost: `غ` and `ع`, or
    `ب` and `ن`, can collapse in a small size.
-4. For a dialect word, run the attested-usage check.
+4. For a dialect word, run the Arabic gate (4me).
 5. Ask who is the target of the laugh: the brand, a situation, or a
    group. A group is a finding.
 6. Check religion, family honour, nationality, tribe, disability, age

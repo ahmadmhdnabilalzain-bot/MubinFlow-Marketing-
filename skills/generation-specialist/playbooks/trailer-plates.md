@@ -23,11 +23,12 @@ the client's approved stills, the film's frame rate and ratio.
    (2 s in all) unless the editor writes otherwise: 36.0 s usable in 14
    plates is 36.0 + 28.0 = 64.0 s made. Done when each plate row shows
    cut, handles and made length.
-2. Price it in made seconds, not usable ones. At USD 0.20 a second
-   [provisional] one full pass is 64.0 x 0.20 = 12.80. Add the repairs
-   (the plates the first look already failed, each at made length) and
-   the worst case: every plate twice, 25.60. The worst case plus the
-   15 per cent hold must sit inside the reserve. Done when the table
+2. Estimate it in made seconds, not usable ones: one full pass is 64.0
+   made seconds at the code's estimate per second. Add the repairs (the
+   plates the first look already failed, each at made length) and the
+   worst case: each plate at its planned attempts, two at most. The
+   worst case plus the 15 per cent hold must sit inside the reserve. Done when
+   the table
    shows first pass, repairs, worst case, hold, reserve.
 3. Order by risk, hardest first. Faces that turn, particles, crowds,
    falls and rolls go first and take the free generations; an easy
@@ -57,7 +58,7 @@ the client's approved stills, the film's frame rate and ratio.
    the handles, the `served_model` of each render and the plates made
    to be replaced if a payoff cannot be shown.
 8. Anyone who must look like a real star: written consent that names
-   AI generation, or an invented person. A contract for live action
+   generation by a model, or an invented person. A contract for live action
    does not cover it; stop and tell the Director ([people and
    consent](people-and-consent.md)).
 
@@ -66,18 +67,16 @@ the client's approved stills, the film's frame rate and ratio.
 - One plate per shot, priced in made seconds, hardest first.
 - Plates with no sound and neutral light for the editor to grade.
 - Words in frame: never made by a model; set by the designer.
-- Near alternative: stock plates; fit generic atmosphere, not a plate
-  that must match a named star or location.
+- Near alternative: the client's own earlier footage; fits generic
+  atmosphere, not a plate that must match a named star or location.
 
 ## Decision points
 
-- One long pass for a climax is refused: a 45 s pass costs USD 9.00 a
-  throw, a fault rate of two to three a clip makes a redo the norm and
+- One long pass for a climax is refused: a fault rate of two to three a clip
+  makes a redo the norm and
   one fault costs the whole climax; the editor needs plates. A short
   multi-shot pass is allowed for a quick-cut montage, after a one-shot
   proof passes.
-- Prime or the standard model: use the standard model that has proof
-  here; read `served_model` on every render.
 - Hard physics (falls, rolls, crowds): plan the implied version at once
   ([hard subjects](crowd-people-and-contact.md)).
 

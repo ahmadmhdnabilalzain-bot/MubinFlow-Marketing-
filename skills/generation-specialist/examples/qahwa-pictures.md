@@ -29,7 +29,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 - prompt: one roasted bean on a dark concrete floor, a thin thread of
   warm light running from it towards a cup in the far distance, deep
   copper and cream, wide framing with calm ground on the left, no words
-- model: GPT Image 2.6, high quality
+- model: Nano Banana 3
 - file: `concepts/bean-path.png`
 - preview file: `previews/bean-path.jpg`
 - size: 16:9, 2400 px long edge
@@ -42,7 +42,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 - prompt: a roasting drum cut open to show a glowing bed of beans, sparks
   of heat, deep copper glass, dark room, one small brass plate on the
   drum reading "BATCH 07", wide framing with calm ground on the left
-- model: GPT Image 2.6, high quality
+- model: Nano Banana 3
 - file: `concepts/drum-glow.png`
 - preview file: `previews/drum-glow.jpg`
 - size: 16:9, 2400 px long edge
@@ -55,7 +55,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 - prompt: one white cup on a dark table, slim rings of light and small
   floating cards of tasting notes orbiting it, soft copper rim light, no
   words, wide framing with calm ground on the left
-- model: GPT Image 2.6, high quality
+- model: Nano Banana 3
 - file: `concepts/cup-layers.png`
 - preview file: `previews/cup-layers.jpg`
 - size: 16:9, 2400 px long edge
@@ -68,7 +68,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 - prompt: a floating map of a Dubai district at dusk made of glass tiles,
   small glowing pins for batches, a faint skyline, copper and indigo, no
   words, wide framing with calm ground on the left
-- model: GPT Image 2.6, high quality
+- model: Nano Banana 3
 - file: `concepts/quoz-map.png`
 - preview file: `previews/quoz-map.jpg`
 - size: 16:9, 2400 px long edge

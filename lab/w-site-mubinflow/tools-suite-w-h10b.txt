@@ -1,0 +1,17 @@
+# node --test tools/*.test.mjs on keen f4f2c463f, 2026-12-20T07:54:07Z: 4199 tests, 4182 pass, 16 fail
+4me: no client-facing Arabic in code bypasses the gate
+4me: the queued list is the one the queue document names
+tools/logo-bans-routes.test.mjs
+tools/logo-kit-marks.test.mjs
+tools/logo-kit.test.mjs
+tools/logo-live-run.test.mjs
+tools/logo-pay.test.mjs
+tools/logo-routes.test.mjs
+tools/logo-stamp.test.mjs
+4aw: no platform scraper tool, library or live use
+4ic: no TikTok data purchase or Meta set-up step in the org
+a reply under the cap is made, lean
+4nd: with the flag true the seat caps do not apply
+4td: the list holds only drafting, each with a ledger and why
+planted: only claude-seat and ensure-references know seatWork
+tools/social-order-pay.test.mjs

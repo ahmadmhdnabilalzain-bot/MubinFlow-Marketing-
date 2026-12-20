@@ -60,7 +60,7 @@ scripts/shots.ts ../../lab/w-card-redesign/shots` then `python3 compose.py`.
   resized copies in `packages/business-kit/tests/assets/`. Job record:
   `jobs/internal/INT-card-samples/usage.jsonl` (cap 100, runaway guard).
   Model gemini-nano-banana-3 through the metered gateway,
-  `gen-images.mjs`. One earlier call (cafe portrait) went to the
+  a script since removed. One earlier call (cafe portrait) went to the
   `/interactions` route, which the gateway does not meter; it is not in
   usage.jsonl (about one picture, under USD 0.06).
 - All card text is set in the kit's faces, embedded unmodified as data

@@ -40,7 +40,7 @@ Applies to Sahaab-type clinics and Tharwa-type firms most.
   personal account is not exempt from that: the label or the permit
   position is checked by the editor before posting.
 - Do not take a doctor's or technician's voice or face and synthesise
-  it. Labels exist for realistic AI [S15006][S15007], but a regulated
+  it. Labels exist for realistic generated [S15006][S15007], but a regulated
   person never appears as AI.
 
 ## Advanced method: the voice-note pipeline

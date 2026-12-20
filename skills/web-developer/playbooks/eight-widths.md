@@ -66,7 +66,7 @@ The eight are where you look, not where you switch.
    line breaks, the calligraphic or emphasised word, numerals, the
    direction of arrows, sliders and progress, and the header order.
    Joined letters are never spaced or split. Done when the OCR
-   read-back, the shaping check and the three-reader panel pass are
+   read-back, the shaping check and the Arabic gate (4me) pass are
    all on file for the Arabic pictures.
 5. **Check the two things that must be measured.** Sideways scroll at
    any width, and text clipped or overlapped by its box. Both are

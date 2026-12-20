@@ -40,8 +40,6 @@ KIT=<written brand kit folder> node --import tsx \
   lab/w-motion-email-visual/make-emails.mjs <out>
 node lab/w-motion-email-visual/shoot-emails.mjs <out> <shots>
 node --import tsx lab/w-motion-email-visual/make-motion.mjs <out> looks
-MF_JOBS_ROOT=lab/w-motion-email-visual/jobs NODE_USE_ENV_PROXY=1 \
-  node lab/w-motion-email-visual/make-images.mjs
 ```
 Email rendering is tested in Chromium (Playwright), the renderer the
 repo uses for pictures; no mail client was run, so Outlook desktop

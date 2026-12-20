@@ -9,15 +9,21 @@ const out = process.argv[2] || 'out';
 mkdirSync(out, { recursive: true });
 const ARGS = (process.env.GPU_ARGS || '--use-gl=angle --use-angle=vulkan '
   + '--enable-gpu --ignore-gpu-blocklist').split(/\s+/);
+// Frame times are only honest on a visible tab, at the shipped ratio cap
+// of 2, and REDUCED=1 measures the reduced-motion path instead.
+const dpr = Number(process.env.DPR) || 2;
+const reducedMotion = process.env.REDUCED ? 'reduce' : 'no-preference';
 const q = (a, p) => a[Math.min(a.length - 1, Math.floor(a.length * p))];
 
 async function run(b, path, vp) {
-  const p = await b.newPage({ viewport: vp, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: vp,
+    deviceScaleFactor: Math.min(dpr, 2), reducedMotion });
   await p.goto(`${BASE}${path}`);
   await p.waitForFunction('window.__ready === true', null,
     { timeout: 180000 });
   await p.waitForTimeout(1500);
   const r = await p.evaluate(async () => {
+    if (document.hidden) throw new Error('tab hidden: frames throttled');
     const dts = []; let last = performance.now();
     const span = document.body.scrollHeight - innerHeight;
     const t0 = last;

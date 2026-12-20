@@ -96,8 +96,8 @@ average AED 30,000 a year; margin 52 per cent. One qualified lead is
 worth 0.22 x 30,000 = AED 6,600 first-year revenue, AED 3,432
 contribution. If organic adds 5 qualified leads a month in the base
 scenario, that is about AED 33,000 revenue and AED 17,160 contribution
-for each month's cohort, in the first year. Payback is the agreed monthly SEO
-cost divided by that contribution; the fixture states no SEO cost, so the
+for each month's cohort, in the first year. Payback is the SEO cost of the order
+divided by that contribution; the fixture states no SEO cost, so the
 example stops at contribution. The low scenario of 2 leads gives 0.44 clients,
 about AED 6,864 contribution for each cohort. The report shows both scenarios
 and the leading indicators that would tell which one is happening.

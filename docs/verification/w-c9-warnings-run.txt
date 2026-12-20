@@ -1,0 +1,27 @@
+W-C9 part 3, 2026-12-20: the named warnings fixed in code, 40 runs again
+Same method as w-c9-signed-in-run.txt (apps/web/scripts/w-c9-signed-in.ts:
+10 signed-in pages x phone, desktop x EN, AR). No pictures, no redesign.
+
+Fixed in code:
+ - h1 to h3 skip: EmptyState's title is now an h2 (it sits under the page
+   h1); the brief page's CardHeaders take level 2.
+ - Arabic line height: src/styles/app-tokens.css, html[lang="ar"]: headings
+   h1-h4 at 1.5 (the lead asked 1.4 at least; the judge warns under 1.5);
+   running text (p, li, dt, dd, summary, label, span, small, time,
+   figcaption, td, th, legend, button, a) at 1.6.
+ - Arabic 11-12 px: the plain size classes .text-xs and .text-sm are 16 px
+   in Arabic (ui-bans arabic-body gate: body Arabic at least 16 px; 14 px
+   was flagged by the gate itself); the 11 px classes in the setup steps
+   and the figures table moved to text-xs.
+ - Found by the re-run: that 16 px made the chat page's file input wider
+   than its card on a 360 px phone in Arabic (3 overflow fails); the input
+   now has w-full min-w-0.
+Result: 40 runs, 0 fail. Warnings left, named:
+      26 - warn tap input.size-6: 24x24px, 44 is the app standard
+       1 - warn perf page: LCP 4436ms over 2500ms (dev server, indicative)
+ - the tick boxes are 24 px for the judge, which counts the input; the
+   44 px row around each is the touch target the client uses.
+ - LCP on a dev server is indicative only.
+Checks: ui-bans on apps/web 0 breaches; web unit suite (no e2e) 4 fail,
+all earlier ones (client-visual arrows, flags-off x3); the four files that
+could not load a new workspace package pass after pnpm install (21/21).
