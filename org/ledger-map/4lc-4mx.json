@@ -1381,5 +1381,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: private read-only dashboard with reports"
+ },
+ {
+  "id": "4rb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: big ambitious vision for every client; no lower bar"
  }
 ]

@@ -7707,3 +7707,11 @@ The owner's words are in
   alarms; and it generates reports on any of these in every needed
   format (on screen, PDF, spreadsheet, CSV), EN and AR. Nothing in it
   lets anyone change an order.
+- **4rb** (2026-12-20) Owner: "the vision should be always really big
+  and ambition. every client would like to have the best thing. we
+  can treat small business like they are weak and doesnt deserve a
+  professional top notch quality" (read as "can't"). Rule: every
+  order's vision is written big and ambitious, whatever the client's
+  size; no read, brief, concept or copy frames a client as small,
+  modest or limited, or lowers the bar for it. Every client gets the
+  same top-tier standard; size changes scope, never quality.
