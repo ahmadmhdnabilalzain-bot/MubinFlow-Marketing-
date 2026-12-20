@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LoopRefusal } from "./gen-loop-config.mjs";
-import { poolRecord } from "./knowledge-pool.mjs";
+import { poolRecord, resolveServices } from "./knowledge-pool.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
@@ -24,7 +24,7 @@ export function openPool(job, root = ROOT, cfg = {}) {
     + "no service, so it opens no pool segment");
   const own = (v) => cfg.stubPool?.[v] ?? cfg.stubPool?.default ?? [];
   if (job.segments === undefined && !services.some((v) => own(v).length)) {
-    return openReal(services, root);
+    return openReal(resolveServices(services, root), root);
   }
   const segs = job.segments ?? services.flatMap((v) => own(v).map((x) =>
     ({ ...x, id: `${v}/${x.id}` })));

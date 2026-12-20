@@ -140,16 +140,28 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         agent = { ...agent, packs: packsInScope(cfg.root, agent.id,
           agent.packs, services) };
       } catch (e) {
-        return marketingRefuse("unavailable", "the job's services do not "
+        // a service the job names but the map does not know is a failed
+        // run with its reason, not a unit retried every minute for ever
+        // (LEDGER 4tz); a job that names none waits, as it always did
+        return marketingRefuse(services.length ? "pool-refused"
+          : "unavailable", "the job's services do not "
           + `give the agent its packs: ${e instanceof Error ? e.message
             : "failed"}`);
       }
       // the lifecycle form of the loop (LEDGER 4ty): the pool segments
       // join the shared block, a maker runs on Sonnet, a signer on Opus,
       // and while the owner's hold (4ua) stands no sign-off runs
-      const lc = lifecycleOf({ kind: t.step, artifact: t.artifact,
-        agent: t.agent, jobNumber: t.jobNumber ?? t.id },
-      { loop: cfg.loop }, [...services]);
+      let lc: ReturnType<typeof lifecycleOf>;
+      try {
+        lc = lifecycleOf({ kind: t.step, artifact: t.artifact,
+          agent: t.agent, jobNumber: t.jobNumber ?? t.id },
+        { loop: cfg.loop }, [...services]);
+      } catch (e) {
+        // not "unavailable": the unit would be retried every minute for
+        // ever; a refused pool is a failed run, with its reason (4tz)
+        return marketingRefuse("pool-refused", e instanceof Error
+          ? e.message : "the pool refused the job");
+      }
       if (lc.held) {
         return marketingRefuse("unavailable", "review held (4ua): the "
           + "document waits for its review, nothing is signed off");

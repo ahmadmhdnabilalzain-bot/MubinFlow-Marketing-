@@ -190,11 +190,27 @@ export function segmentsFor(service, kind = "make", opts = {}) {
     ...opts, text: opts.text || TEXT_SEGMENTS.includes(seg) })));
 }
 
+/** The services a call names, as roster ids: an alias becomes its
+ * service, a name the map lists under `ignore` (a pack scope such as
+ * "always") is dropped, a name the map does not know refuses loudly, and
+ * a call left with none refuses too (LEDGER 4tz). */
+export function resolveServices(raw, root = REPO) {
+  const map = need(root);
+  const out = [];
+  for (const x of [].concat(raw ?? []).filter(Boolean)) {
+    if (map.ignore?.includes(x)) continue;
+    const id = map.aliases?.[x] ?? x;
+    if (!map.services[id]) throw new PoolRefusal(`no service "${x}"`);
+    if (!out.includes(id)) out.push(id);
+  }
+  if (out.length === 0) throw new PoolRefusal("a call names no service");
+  return out;
+}
+
 /** What a call of these services carries whole, as a record: the rules
  * and the order-steps segments, each with its sha (LEDGER 4tz). */
 export function poolRecord(services, opts = {}) {
-  const list = [].concat(services ?? []);
-  if (list.length === 0) throw new PoolRefusal("a call names no service");
+  const list = resolveServices(services, opts.root ?? REPO);
   const segments = ["rules", "order-steps"].flatMap((seg) => list.map(
     (s) => {
       const g = open(s, seg, opts);
