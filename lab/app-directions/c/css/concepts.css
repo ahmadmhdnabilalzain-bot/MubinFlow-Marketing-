@@ -1,0 +1,76 @@
+.head{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:end;
+  margin-bottom:var(--s4)}
+.lead{font-size:16px;max-width:52ch}
+.thumbs{display:flex;gap:var(--s4);overflow-x:auto;padding:6px 4px 14px;
+  margin-bottom:var(--s4);scroll-snap-type:x mandatory;scrollbar-width:none}
+.thumb{flex:none;width:132px;scroll-snap-align:start;display:grid;gap:8px;
+  justify-items:center;text-align:center;font-size:13px;opacity:.78;
+  transition:opacity var(--t-fast),transform var(--t-mid) var(--ease)}
+.thumb .arch{width:104px;height:132px;border-radius:var(--r-arch);
+  overflow:hidden;position:relative;border:2px solid transparent;
+  box-shadow:0 10px 24px -12px rgba(40,28,8,.5);background:#fff;
+  transition:border-color var(--t-fast),box-shadow var(--t-mid)}
+.thumb .arch .art{transform:scale(.104);pointer-events:none}
+.thumb[aria-selected=true]{opacity:1;transform:translateY(-6px)}
+.thumb[aria-selected=true] .arch{border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(201,146,47,.25),0 18px 30px -12px rgba(40,28,8,.6)}
+.thumb b{font-weight:600}
+.thumb .n{font-family:var(--f-display);font-size:15px;color:var(--gold-deep)}
+.stage2{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--s5);
+  align-items:start}
+.frame{padding:0;overflow:hidden;border-radius:var(--r-lg)}
+.chrome{display:flex;align-items:center;gap:7px;padding:12px 16px;
+  background:rgba(21,18,14,.92);color:#BDB19A}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#5b5242}
+.chrome .url{flex:1;margin-inline:12px;padding:4px 14px;border-radius:99px;
+  background:rgba(255,255,255,.08);font-size:12.5px;text-align:center}
+.viewport{height:min(660px,calc(100vh - 430px));min-height:440px;
+  overflow-y:auto;position:relative;background:var(--sand-200);
+  scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.sizer{position:relative;width:100%}
+.viewport.swap .sizer{animation:swap .6s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+.panel{display:grid;gap:var(--s4);position:sticky;top:var(--s5)}
+.panel .top{display:flex;align-items:center;justify-content:space-between;
+  min-height:30px}
+.panel .num{font-size:54px;line-height:1;color:var(--gold-soft);opacity:.9}
+.panel .h-l{font-size:clamp(34px,3.2vw,46px)}
+.moods{display:flex;gap:8px;flex-wrap:wrap}
+.note{display:flex;gap:12px;padding:var(--s4);border-radius:var(--r-md);
+  background:var(--glass-dark);border:1px solid var(--glass-dark-line)}
+.note p{margin-top:6px;font-size:15px}
+.note b{display:block}
+.dots{display:flex;gap:10px}
+.dots i{width:30px;height:30px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.25)}
+.sheet{position:fixed;z-index:60;inset-inline:0;margin-inline:auto;
+  top:50%;transform:translateY(-50%);width:min(480px,calc(100% - 32px));
+  display:grid;gap:var(--s4);background:var(--sand-50);
+  animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(-40%)}}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(14,12,9,.6);
+  backdrop-filter:blur(6px)}
+.row2{display:grid;gap:10px}
+.sealed{position:fixed;inset:0;z-index:70;display:grid;place-content:center;
+  justify-items:center;gap:var(--s4);text-align:center;padding:var(--s5);
+  background:radial-gradient(70% 60% at 50% 40%,#2b2417,var(--ink-950));
+  animation:fadein .6s var(--ease)}
+@keyframes fadein{from{opacity:0}}
+.sealed .h-l{justify-items:center}
+.sealed>svg{width:180px;height:180px;stroke:var(--gold);stroke-width:2}
+.sealed .r1,.sealed .r2,.sealed .tk{stroke-dasharray:600;
+  stroke-dashoffset:600;animation:draw 1.4s var(--ease) forwards}
+.sealed .r2{animation-delay:.3s;stroke-opacity:.6}
+.sealed .tk{animation-delay:.9s;stroke:var(--gold-soft);stroke-width:4}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pickdock{display:none}
+@media(max-width:1100px){.stage2{grid-template-columns:1fr}
+  .panel{position:static}}
+@media(max-width:900px){
+  .head{grid-template-columns:1fr;gap:var(--s3)}.lead{font-size:16px}
+  .viewport{height:420px;min-height:0}
+  .thumb{width:112px}.thumb .arch{width:88px;height:112px}
+  .thumb .arch .art{transform:scale(.088)}
+  .panel .num{font-size:44px}
+  .panel .btn-gold{position:sticky;bottom:96px;z-index:5}
+}

@@ -1,0 +1,26 @@
+window.I18N = window.I18N || { en: {}, ar: {} };
+Object.assign(I18N.en, {
+  'app.title': 'MubinFlow',
+  'page.signin': 'Sign in', 'page.home': 'Home', 'page.concepts': 'Direction',
+  'page.job': 'Your website', 'page.messages': 'Messages',
+  'nav.home': 'Home', 'nav.direction': 'Direction', 'nav.job': 'Website',
+  'nav.messages': 'Messages', 'order.ref': 'Noor Atelier · Order MF-2412',
+  'live.team': 'Your creative director and four specialists are on your order',
+  'live.cd': 'Your creative director is reviewing concept 3',
+  'live.copy': 'Your senior copywriter is polishing the Arabic headline',
+  'live.dev': 'Your front-end lead is preparing the build',
+  'live.strat': 'Your strategist is checking all five concepts against your brief',
+  'live.cdjob': 'Your creative director is reviewing the latest build',
+  'live.cdon': 'Your creative director is online',
+  'live.devjob': 'Your front-end lead is checking the page on every screen',
+  'sg.product': 'Marketing', 'sg.h': 'A presence worthy of your ambition.',
+  'sg.eyebrow': 'Client studio', 'sg.title': 'Sign in',
+  'sg.sub': 'Enter your email and we will send you a six-digit code. There is no password to remember.',
+  'sg.email': 'Email address', 'sg.send': 'Send my code',
+  'sg.eyebrow2': 'Check your inbox', 'sg.title2': 'Enter your code',
+  'sg.sent': 'We sent it to ', 'sg.codeLabel': 'Six-digit code',
+  'sg.demo': 'Prototype: any six digits will open the studio.',
+  'sg.other': 'Use another email', 'sg.resend': 'Send a new code',
+  'sg.resent': 'A new code is on its way.',
+  'sg.ok': 'Welcome back, Maryam', 'sg.okSub': 'Your team has been working. Opening your studio.'
+});

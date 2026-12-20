@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MubinFlow</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/art.css">
+<link rel="stylesheet" href="css/job.css">
+</head>
+<body data-page="job">
+<div class="shell">
+<aside class="rail" id="rail"></aside>
+<main class="main">
+  <header class="topbar" id="topbar"></header>
+  <section class="head">
+    <div>
+      <p class="eyebrow"><span data-t="jo.dir"></span>
+        <b id="dirn"></b></p>
+      <h1 class="display h-l duo"><span data-t="jo.h"></span>
+        <span class="alt" data-alt="jo.h"></span></h1>
+    </div>
+    <div class="live" data-live><span class="dot"></span>
+      <span class="line"></span></div>
+  </section>
+  <div class="cols">
+    <section class="preview" aria-labelledby="pvh">
+      <div class="bar">
+        <h2 id="pvh" class="display h-s" data-t="jo.v1"></h2>
+        <div class="seg" role="group" data-aria="jo.device">
+          <button id="dd" aria-pressed="true" data-t="jo.desk"></button>
+          <button id="dp" aria-pressed="false" data-t="jo.phone"></button>
+        </div>
+      </div>
+      <div class="device card" id="device">
+        <div class="chrome"><i></i><i></i><i></i>
+          <span class="url" dir="ltr">noor-atelier.example</span></div>
+        <div class="viewport" id="vp" tabindex="0" data-aria="jo.frame">
+          <div class="sizer" id="sizer"></div></div>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="card ink stage" aria-labelledby="sth">
+        <h2 id="sth" class="display h-s" data-t="jo.stage"></h2>
+        <ol class="trail" id="trail"></ol>
+      </section>
+      <section class="card" id="chg" aria-labelledby="chh">
+        <div class="rowh"><h2 id="chh" class="display h-s"
+          data-t="jo.changes"></h2>
+          <span class="chip gold" id="rl"></span></div>
+        <div class="rounds" id="rounds" aria-hidden="true"></div>
+        <div class="areas" id="areas"></div>
+        <label class="sr" for="req" data-t="jo.reqL"></label>
+        <textarea class="input" id="req" data-ph="jo.reqPh"></textarea>
+        <button class="btn btn-ink" id="send"><span id="sl"></span>
+          <span class="flip" data-icon="send"></span></button>
+        <p class="t-xs muted" id="sent" hidden></p>
+      </section>
+      <section class="card" id="appr" aria-labelledby="aph">
+        <h2 id="aph" class="display h-s" data-t="jo.appr"></h2>
+        <p class="muted t-s" data-t="jo.apprP"></p>
+        <button class="hold btn btn-gold" id="hold">
+          <span class="fill" id="fill"></span>
+          <span class="lbl" id="hl"></span></button>
+        <p class="t-xs muted" id="hh" data-t="jo.holdHint"></p>
+      </section>
+    </aside>
+  </div>
+</main>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/i18n-en.js"></script><script src="js/i18n-ar.js"></script>
+<script src="js/i18n-en2.js"></script><script src="js/i18n-ar2.js"></script>
+<script src="js/i18n-en3.js"></script><script src="js/i18n-ar3.js"></script>
+<script src="js/i18n-en4.js"></script><script src="js/i18n-ar4.js"></script>
+<script src="js/core.js"></script><script src="js/art.js"></script>
+<script src="js/job.js"></script>
+</body></html>

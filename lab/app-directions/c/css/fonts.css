@@ -1,0 +1,34 @@
+/* Free fonts, all SIL OFL 1.1, bundled so the prototype opens offline. */
+@font-face{font-family:"Display";font-weight:500;font-style:normal;
+  font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2)
+  format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"Display";font-weight:600;font-style:normal;
+  font-display:swap;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2)
+  format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"Display";font-weight:500;font-style:italic;
+  font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2)
+  format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Display";font-weight:400 600;font-style:normal;
+  font-display:swap;src:url(../fonts/amiri-arabic-400-normal.woff2)
+  format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Display";font-weight:700;font-style:normal;
+  font-display:swap;src:url(../fonts/amiri-arabic-700-normal.woff2)
+  format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Ui";font-weight:400;font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-latin-400-normal.woff2)format("woff2");
+  unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"Ui";font-weight:500;font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-latin-500-normal.woff2)format("woff2");
+  unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"Ui";font-weight:600;font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-latin-600-normal.woff2)format("woff2");
+  unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"Ui";font-weight:400;font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)format("woff2");
+  unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Ui";font-weight:500;font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2)format("woff2");
+  unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Ui";font-weight:600;font-display:swap;
+  src:url(../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2)format("woff2");
+  unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
