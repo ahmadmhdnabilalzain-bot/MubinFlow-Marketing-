@@ -1245,5 +1245,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tj",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "template rival rows marked exception; no template output test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
