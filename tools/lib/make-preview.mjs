@@ -27,6 +27,8 @@ import { preflightOne, seatFaults } from './preview-preflight.mjs';
 import { wordmarkFile } from './preview-image.mjs';
 import { costLine, estimate, readPrices } from './preview-cost.mjs';
 import { runPool, sizeOf } from './preview-pool.mjs';
+import { previewFactsOf } from './preview-facts.mjs';
+import { summaryLines, summaryOf, writeSummary } from './preview-summary.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -76,6 +78,7 @@ async function factsOf(w, order, opts, deps, model) {
     docs: path.join(dirOf(deps.file), 'docs'),
     system: buildSystem(WRITER).text, shared: sharedOf(order, text),
     context: orderContext(order), suite: suiteRecordOf(order),
+    pf: previewFactsOf(order, suiteRecordOf(order)),
     limits: deps.limits ?? limitsOf(order), tmp: tmpDir(),
     limit: deps.limit ?? limits.LIMITS['nano-banana'].hardChars,
     ...(deps.wordmark ? { wordmark: deps.wordmark }
@@ -148,18 +151,25 @@ export async function makePreview(w, fileName, order, life, deps) {
   }
   const bad = seatFaults(root);
   if (bad.length > 0) return refuse(bad.map((b) => `make-preview: ${b}`));
-  console.log(costLine(costOf(five, i)));
+  const est = costOf(five, i);
+  console.log(costLine(est));
   const started = uae(Date.now());
   const rows = [];
   // The concepts run side by side (default 5); one ledger holds what
   // they have spent together, for the order's spend rule.
   const size = sizeOf(deps.concurrency ?? opts.concurrency);
-  const run = { ...i, ledger: { cost: 0 } };
+  // Even with no spend cap the run stops at three times its estimate.
+  const run = { ...i, ledger: { cost: 0 },
+    hardStopMicros: Math.round(3 * est.base * 1e6) };
   try {
     rows.push(...await runPool(five, size, (c) => safely(c, run, d, one),
       progress));
   } finally { fs.rmSync(i.tmp, { recursive: true, force: true }); }
   const cost = runCost(rows, i, started);
+  const sum = summaryOf(rows, cost, { estimateUsd: est.base,
+    hardStopUsd: run.hardStopMicros / 1e6 });
+  writeSummary(i.docs, sum);
+  for (const l of summaryLines(sum)) console.log(l);
   const docFile = path.join(i.docs, `${PREVIEW}.json`);
   const doc = { artifact: PREVIEW, body: { fingerprint:
     conceptFingerprint(list(body.landingConcepts)), previews: rows,

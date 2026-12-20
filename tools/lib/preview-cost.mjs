@@ -38,7 +38,8 @@ export function estimate(table, { writer, judge, n = 5, writerChars }) {
   const j = usd(rows, `anthropic/${judge}:in`, ALLOW.judge.in)
     + usd(rows, `anthropic/${judge}:out`, ALLOW.judge.out);
   const perConcept = 2 * (2 * w + img + j);
-  return { writer: w, image: img, judge: j, perConcept,
+  const base = n * (w + img + j);
+  return { writer: w, image: img, judge: j, perConcept, base,
     worst: n * perConcept, n };
 }
 

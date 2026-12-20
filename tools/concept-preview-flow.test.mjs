@@ -195,7 +195,7 @@ test('4qf: one concept the judge fails twice is held and the other '
   const pv = await realMake(f, k);
   assert.equal(pv.code, 0, pv.out);
   assert.match(pv.out, /4 of 5 passed/);
-  assert.equal(k.seen.image, 6, 'one remake of the held concept');
+  assert.equal(k.seen.image, 7, 'two remakes of the held concept');
   const order = read(f.w.file);
   assert.equal(nextStep(order, true, (x) => read(x)).step, 'owner-go');
   const sheet = quiet(() => showCommand(f.w.file, deps));

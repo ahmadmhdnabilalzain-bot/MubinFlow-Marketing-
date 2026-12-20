@@ -1116,6 +1116,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1131,6 +1132,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1144,6 +1146,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
@@ -1157,6 +1160,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/create-pass.mjs",
             "tools/visual-flow.mjs"
           ]
         },
