@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T16:00Z
+Updated: 2026-12-20T16:09Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -33,21 +33,23 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   Lead's call: the order brief stays after the boundary so all orders
   of a service share the cached pool; first call of a new role in an
   order reads 87.6 to 90.5 per cent.
-- Running now (in-session Sonnet subagents in worktrees, each on its
-  own branch; brief in `docs/briefs/`): FIX-MAP (`claude/fix-map`),
-  FIX-GEN-PRICE (`claude/fix-gen-price`), W-SPEND-LOG
-  (`claude/w-spend-log`), W-INGEST (`claude/w-ingest`), W-POOL-EXAM
-  (`claude/w-pool-exam`, builds exams; sitting waits for audit 0),
-  W-CI-GREEN (`claude/w-ci-green`, cloud sub-session: 19 quick-check
-  failures on PR #66 plus missing acceptance records), and
-  W-GAPS-PLAN (`claude/w-gaps-plan`, cloud: gaps list brought up to
-  4uk-4uo, buildable units planned). 4uy is the pool's one
-  definition of done; 4uz allows up to 20 workers (W-RULES-20 on
-  the integration branch at 16:00; its test pins 20).
-  W-FRESH merged: `npm run handover:fresh` (4uw, run before every
-  push) and `npm run pick-host` (4ux, run before every launch).
-  Merged today: W-PAUD, W-CONTRA, W-STUDY, W-PAUDIT, W-MERGE-SOC,
-  FIX-SCOPE-TEXT, W-CACHE, W-LEAN, W-TIDY. FIX-PATH closed, no change.
+- Running now (16:10): FIX-GEN-PRICE (in-session, `claude/fix-gen-price`,
+  check 4); cloud sub-sessions W-CI-GREEN (`claude/w-ci-green`, 19
+  quick-check fails, acceptance records), W-GAPS-PLAN
+  (`claude/w-gaps-plan`, gaps list to 4uk-4uo, units), FIX-REACH
+  (`claude/fix-reach`, door misses 7 exam files), FIX-PACK-TEXT
+  (`claude/fix-pack-text`, check 3's ~112 mixed pack lines), FIX-4FQ
+  (`claude/fix-4fq`, briefing playbooks name other countries).
+  On the integration branch at 16:08: FIX-MAP (checks 2 and 7 to 0,
+  check 3 2872 to 112; A/B inconclusive within noise, the exam is the
+  quality gate), W-INGEST (`pool.mjs ingest`, `ingest-check`;
+  baseline taken when the audit is 0), W-POOL-EXAM (60 cases,
+  `pool-exam.mjs sit|check|reach`; Opus review held by 4ua),
+  W-SPEND-LOG (`spend/`, `tools/spend.mjs report`), W-RULES-20,
+  W-FRESH. Earlier: W-PAUD, W-CONTRA, W-STUDY, W-PAUDIT, W-MERGE-SOC,
+  FIX-SCOPE-TEXT, W-CACHE, W-LEAN, W-TIDY.
+- Owner decision open: lift the review and judge hold for the pool
+  exams only (asked 15:58).
 - If this account stops: in a new session, fetch the five branches
   above, review each against its brief, merge what passes, re-run the
   audit; a branch with no push means re-run that brief.
