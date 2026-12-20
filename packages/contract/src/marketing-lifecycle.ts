@@ -1918,6 +1918,12 @@ export const MARKETING_PIECE_LANGUAGES = {
   en: [],
 } as const;
 
+/** Documents that are not a slot's piece but that the client approves
+ * by the same preview, reminder and silence rule (LEDGER 4ry, 4sy): the
+ * search order's change set. They start no slot and key to no calendar. */
+export const MARKETING_SILENCE_DOCUMENTS: readonly string[] =
+  ["seo-change-set"];
+
 /** The documents a slot of each kind starts, in order of work. */
 export const MARKETING_PIECE_DOCUMENTS = {
   picture: [
