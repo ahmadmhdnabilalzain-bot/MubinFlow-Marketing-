@@ -623,27 +623,27 @@
  "segments": {
   "website/rules": {
    "files": 27,
-   "bytes": 667053
+   "bytes": 416766
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 671138
+   "bytes": 420851
   },
   "social-content/rules": {
    "files": 25,
-   "bytes": 639678
+   "bytes": 389391
   },
   "seo-geo/rules": {
    "files": 23,
-   "bytes": 627306
+   "bytes": 377019
   },
   "social-campaigns/rules": {
    "files": 25,
-   "bytes": 640145
+   "bytes": 389858
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 639678
+   "bytes": 389391
   },
   "website/studies": {
    "files": 2380,
@@ -769,10 +769,10 @@
  "tree": {
   "LEDGER.md": [
    "Project Ledger",
-   "The record of the owner's decisions, standing i...",
-   "e9f290d64bf2697c",
+   "The owner's decisions and standing instructions...",
+   "a6aff306a536e04e",
    "rules",
-   428763
+   178476
   ],
   "docs": {
    "benchmarks": {
@@ -15123,7 +15123,7 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "f26b0bec26faa92c",
+     "c3bac113d8a42723",
      "craft",
      13424
     ],
@@ -30604,7 +30604,7 @@
     "SKILL.md": [
      "Marketing Strategist",
      "You are the Strategy Agent and report to the Ac...",
-     "133c6c6809be99f2",
+     "275f9cbc6d837fcd",
      "order-steps",
      15745
     ],

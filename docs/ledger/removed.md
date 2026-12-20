@@ -81,3 +81,28 @@ is an owner decision, and tools/ledger-current.test.mjs reads it.
   cut: Photographs from free libraries are allowed only if editoria
 - 4sw | 2026-12-20 | part | 4sx | Marketing is live; Start opens the app
   cut: ; until launch its Start opens Contact with Marketing presel
+- 4es | 2026-12-11 | whole | 4hg | Fable for client work; Sonnet, Opus prompts
+- 4ew | 2026-12-11 | whole | 4hg | Fable only for visual work; Sonnet
+- 4am | 2026-12-06 | whole | 4hg | graphic designer on Fable 5.2; Sonnet
+- 4em | 2026-12-11 | whole | 4ky | client zero waits; client zero opened
+- 4fp | 2026-12-13 | whole | 4gp | exam 2 waits for fixes; 4gp sets the order
+- 4jk | 2026-12-15 | whole | 4sg | picture models routed; Nano Banana 3 only
+- 4ch | 2026-12-10 | part | 4ml | price is five times API cost
+  cut: - **Owner's words**: "for pricing, their should be an agent
+- 4ab | 2026-12-06 | whole | 4ad | category leader bar; top five of the field
+- 4ac | 2026-12-06 | whole | 4ae | video toolbox note; render craft rule
+- 4av | 2026-12-06 | whole | 4bv | editing software; Blender on RunPod
+- 4g | 2026-12-06 | whole | 4bh | boosting and multiplier; platforms invoice
+- 4hd | 2026-12-14 | whole | 4hf | quote in minutes; no timers
+- 4hk | 2026-12-14 | whole | 4hj | quote on worst case; fixed prices
+- 4hx | 2026-12-14 | whole | 4hy | cards for three names; editable template
+- 4ia | 2026-12-14 | whole | 4ic | Meta set-up on hold
+- 4ie | 2026-12-14 | whole | 4ir | brand of sector products; eight products
+- 4ig | 2026-12-14 | whole | 4ih | upgrade in place; full rework
+- 4ij | 2026-12-14 | whole | 4ik | tagline and descriptions; agents decide
+- 4kn | 2026-12-16 | whole | 4ku | owner heroes the bar; bar for finish only
+- 4kt | 2026-12-16 | whole | 4ku | picture set; five concepts first
+- 4qe | 2026-12-19 | whole | 4qf | preview page; one image per concept
+- 4sb | 2026-12-20 | whole | 4ud | Nano Banana via Google API; via fal
+- 4ea | 2026-12-11 | part | 4qr | one free revision; two rounds
+  cut: - **Owner's words**: "There is no cancellations. He gets one
