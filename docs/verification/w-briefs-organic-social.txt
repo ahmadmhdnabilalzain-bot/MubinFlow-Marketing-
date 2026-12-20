@@ -1,0 +1,95 @@
+W-BRIEFS organic-social filed run, 2026-12-20 (LEDGER 4kg, 4lc, 4ui, 4ua, 4fq, 4rz).
+Live: the real runChat (order, intake stages, pool opened by the door),
+Sonnet drafting through doorSession, scripted client. Held: the Opus
+review step (4ua) and judging (4sm); neither ran and none is counted as
+passed. The in-chat cold reviewer (account-manager, Sonnet) did run.
+COST: 8 calls, USD 1.599. Expected (W-POOL-2 estimate, social-content): cold
+opening about 0.55, warm 0.07 to 0.08. Actual: call 1: USD 0.592; call 8: USD 0.565.
+The cold call near the end is the reviewer: another role, another door
+prefix, so a fresh cache write. Turn costs rise from 0.05 to 0.09 as
+the transcript grows. Where the first call is warm, an earlier run of
+the same service had written the cache within the hour.
+NOTE: the completeness line below was read before the confirm step
+(driver fixed afterwards): its one problem is the unconfirmed list;
+CONFIRM and HAND-OVER then returned ok.
+==================================================================
+W-BRIEFS organic-social, 2026-12-20; cap none (4ui)
+SCRIPTED ANSWERS (tools/fixtures/w-briefs-answers.mjs):
+  opening: Hello, I am Noor, owner of Kestrel Bakery in Sharjah. My number is +971 50 000 0000 (WhatsApp) and my email is owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes; our buyers are families and small offices ordering for gatherings. First I want more enquiries and cake orders from Instagram. We want to reach families in Sharjah, Dubai and Ajman, on Instagram and TikTok. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning in our own kitchen with local dates.
+  when /name|number|reach|contact|approv/i: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example.
+  when /sell|buyer|offer|what do you/i: We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings.
+  when /competitor|choose you|different|why/i: Our rivals are Dune Ovens and Marina Crumb. People pick us because everything is baked the same morning in our own kitchen with local dates.
+  when /language|arabic/i: Arabic and English, Arabic first.
+  when /account|love|reference|admire|like/i: I like @flourandfig for its warm, close photos and @cardamomclub for its calm grid and short captions.
+  when /feel|person|come across/i: Warm, welcoming and a little playful, like a friendly neighbour who bakes.
+  when /logo|colours|photos|videos|captions|assets|scratch/i: We have our logo and colours (cream and deep green). We have some photos but no videos or written captions; we need those.
+  when /platform|handle|channel/i: Instagram @kestrelbakery and TikTok @kestrelbakery.
+  when /posts a week|cadence|format|how many/i: Four posts a week: photos, two reels and stories.
+  when /comment|message|answer|hours|community/i: My sister Hessa answers comments and messages, 9am to 9pm daily.
+  when /admin|login|partner|access/i: I hold the admin login of both accounts and can add you as a partner. I will not share a password.
+  when /approve|approval|fast/i: I approve posts myself, usually within a day.
+  when /date|launch|when|go live|first posts/i: The first posts should go live on Sunday 3 January 2027.
+  when /licen|permit/i: No licence number needs to show on posts.
+  when /yes|approve|deliver|list|confirm/i: Yes, that list is right. I approve it.
+
+START: {"ok":true}
+
+CLIENT 1: Hello, I am Noor, owner of Kestrel Bakery in Sharjah. My number is +971 50 000 0000 (WhatsApp) and my email is owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes; our buyers are families and small offices ordering for gatherings. First I want more enquiries and cake orders from Instagram. We want to reach families in Sharjah, Dubai and Ajman, on Instagram and TikTok. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning in our own kitchen with local dates.
+AGENT: Thank you, Noor. I have your contact as +971 50 000 0000 (WhatsApp) and owner@kestrel.example. I also have the rest of that: Kestrel Bakery in Sharjah, Instagram enquiries and cake orders first, families in Sharjah, Dubai and Ajman, and your edge over Dune Ovens and Marina Crumb is the same-morning baking with local dates. Next is the look and feel of your feed. Do you have two or three accounts you love, and what do you like about each? If not, pick one of these three directions: 1. Polished premium feed: a calm grid, strong photography, few words. 2. Playful short-video first: reels, trends and fast cuts. 3. Warm community: people, behind the scenes and replies. Also, do you already have a logo, photos or videos, and written captions we can use? Or are we creating some or all of them from scratch?
+[ok=true ready=false spent=0.705]
+
+CLIENT 2: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings. I like @flourandfig for its warm, close photos and @cardamomclub for its calm grid and short captions. Warm, welcoming and a little playful, like a friendly neighbour who bakes. We have our logo and colours (cream and deep green). We have some photos but no videos or written captions; we need those. My sister Hessa answers comments and messages, 9am to 9pm daily. I approve posts myself, usually within a day. The first posts should go live on Sunday 3 January 2027.
+AGENT: Thank you, Noor. That helps a lot. I've noted three things: - You like @flourandfig for its warm, close photos and @cardamomclub for its calm grid and short captions. - Your feed should feel like a friendly neighbour who bakes: warm, welcoming and a little playful. - You have your logo, your colours (cream and deep green) and some photos. We'll write the captions and make the videos. Hessa will answer comments and messages from 9am to 9pm daily. You approve posts yourself, usually within a day. The first posts go live on Sunday 3 January 2027. A few things to settle next: 1. How many posts a week would you like, and in which formats: photos, carousels, reels, stories? 2. Should the work be in English, Arabic or both? Arabic is written in Modern Standard Arabic. 3. What are your Instagram and TikTok handles, and who holds the admin login for each? Can they add us as a partner?
+[ok=true ready=false spent=0.784]
+
+CLIENT 3: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. I like @flourandfig for its warm, close photos and @cardamomclub for its calm grid and short captions. Warm, welcoming and a little playful, like a friendly neighbour who bakes. We have our logo and colours (cream and deep green). We have some photos but no videos or written captions; we need those. Instagram @kestrelbakery and TikTok @kestrelbakery. Four posts a week: photos, two reels and stories. My sister Hessa answers comments and messages, 9am to 9pm daily. I hold the admin login of both accounts and can add you as a partner. I will not share a password. I approve posts myself, usually within a day. The first posts should go live on Sunday 3 January 2027. Yes, that list is right. I approve it.
+AGENT: Thank you, Noor. I've noted three things. The work will be in Arabic and English, Arabic first. You hold the admin login for both accounts and can add us as a partner, so we never need a password. Your handles are @kestrelbakery on Instagram and TikTok. I can't count your "yes" yet, because I haven't read you the delivery list. I'll do that next, and you can approve it then. Two quick things first: 1. For four posts a week, is this the split: one photo post, two reels and one more photo or carousel post, with stories on top? Or did you mean something else? 2. Does Kestrel Bakery show a trade licence or food permit number on its posts? We only show a number you give us, and we never claim compliance. If you want one shown, please send it.
+[ok=true ready=false spent=0.867]
+
+CLIENT 4: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Arabic and English, Arabic first. I like @flourandfig for its warm, close photos and @cardamomclub for its calm grid and short captions. Instagram @kestrelbakery and TikTok @kestrelbakery. Four posts a week: photos, two reels and stories. I hold the admin login of both accounts and can add you as a partner. I will not share a password. I approve posts myself, usually within a day. No licence number needs to show on posts. Yes, that list is right. I approve it.
+AGENT: Thank you, Noor. I've noted that no licence number needs to show on your posts. Here is the exact list of what we will deliver, line by line: 1. Four posts a week: two photo posts and two reels, with stories on top. The two photo posts can be single photos or carousels. 2. Reels made by us, using your photos, logo and colours (cream and deep green). 3. Captions written by us in Arabic and English, Arabic first, in Modern Standard Arabic. 4. A warm, welcoming, slightly playful feed with a calm grid and short captions, for Instagram @kestrelbakery and TikTok @kestrelbakery. 5. Every post sent to you for approval before it goes live. You approve, usually within a day. 6. Your first posts ready for Sunday 3 January 2027. 7. Access only as a partner on your accounts. You keep the admin login and never share a password. Please press Approve or say yes, if this is right. If you want the split of posts changed, tell me and I'll update the list.
+[ok=true ready=true spent=1.599]
+
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"social-order"}
+
+THE DOOR'S USAGE LINES (/tmp/claude-0/s/806851832365/scratchpad/jobs-organic-social-2/internal/INT-intake-kestrel-bakery)
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.591877,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.047937,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.065651,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.078755,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.082385,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.092116,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.07551,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.564976,"rulesVersion":"cc3236d76fa4","pool":{"services":["social-content"],"segments":[{"id":"social-content/rules","sha":"c7625fb75a68b8a0"},{"id":"social-content/order-steps","sha":"9b3b0f9b61fff80b"}]}}
+
+model calls 8, total USD 1.599 (no cap, 4ui)
+OPUS REVIEW STEP: held (4ua); judging: held (4sm); not run, not counted as passed.
+
+THE BRIEF (state.brief of the signed chat):
+## Business
+Kestrel Bakery, Sharjah. Owner: Noor. Date-and-cardamom loaves, pastries and celebration cakes, baked the same morning in their own kitchen. Buyers: families and small offices ordering for gatherings.
+## Goal
+More enquiries and cake orders from Instagram.
+## Audience and channels
+Families in Sharjah, Dubai and Ajman. Instagram @kestrelbakery and TikTok @kestrelbakery.
+## Why choose them
+Baked the same morning in their own kitchen with local dates. Rivals: Dune Ovens, Marina Crumb.
+## Look and feel
+Warm, welcoming and a little playful, like a friendly neighbour who bakes. References: @flourandfig (warm, close photos), @cardamomclub (calm grid, short captions).
+## Assets
+Client has logo, colours (cream and deep green) and some photos. Client lacks written captions and videos; we create them.
+## Community and approvals
+Hessa answers comments and messages 9am to 9pm daily. Noor approves posts, usually within a day.
+## Launch
+First posts live Sunday 3 January 2027.
+## Scope
+Four posts a week (photos, two reels, plus stories); split to confirm. Arabic and English, Arabic first, Modern Standard Arabic.
+## Access
+Noor holds admin login of both accounts and adds us as partner; no password shared.
+## Licence
+Open: whether a licence or permit number is shown on posts; only a number the client gives is shown.
+
+GATE gateClientText(brief): pass (sections: ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok)
+QUESTION SET COMPLETENESS: missing=[] problems=["the client has not typed the confirming word on the current deliverable list"] ready=true review={"enough":true,"gaps":[],"later":["Scope line says the post split is 'to confirm', while the deliverables fix it at two photo posts and two reels a week. Confirm with Noor and align the two.","Licence line is marked open, but the floor says no licence number needs to show. Record that as settled, or name who checks it and by when.","The brief says the client lacks videos, but the assets flag lists only copy as missing. Align them.","Add how many photos the client holds and whether they cover cakes, loaves and pastries, so the reels have enough material.","Say how TikTok is covered, since the cadence and reels are written around Instagram.","Add what Hessa does when a comment needs more than a reply, such as a complaint or an order. Replies are the client's own setting."],"by":"account-manager","briefVersion":4,"scenario":"new","at":"2026-12-20T10:12:54.738Z"}
+

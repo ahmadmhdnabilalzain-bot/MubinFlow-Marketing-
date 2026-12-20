@@ -8,13 +8,15 @@
 // Usage: MF_JOBS_ROOT=<dir> NODE_USE_ENV_PROXY=1 \
 //   tsx scripts/w-briefs-run.ts <service> [capUsd]
 import path from "node:path";
-import { doorSession, sdkSession } from "@payroll/marketing-runner";
+import {
+  chatSession, doorSession, newStats, runnerIntakeAgent,
+  runnerIntakeReviewer, sdkSession,
+} from "@payroll/marketing-runner";
 import {
   marketingChatMissing, marketingChatProblems,
 } from "@payroll/marketing/marketing";
 import { marketingChatKey } from "@payroll/contract";
 import { jobWorld, CLIENT } from "../tests/job-world";
-import { runnerChatPeople } from "../src/server/chat-people";
 import { runChat, setChatPeople, viewChat } from "../src/server/chat";
 import {
   readUsage, spentUsd, writeCap,
@@ -22,10 +24,9 @@ import {
 import { gateClientText } from "../../../tools/lib/owner-terms-gate.mjs";
 import { ANSWERS } from "../../../tools/fixtures/w-briefs-answers.mjs";
 
-void doorSession; void sdkSession;
 const say = (s: string) => console.log(s);
 const SERVICE = process.argv[2] ?? "";
-const CAP = Number(process.argv[3] ?? "0.40");
+const CAP = Number(process.argv[3] ?? "Infinity");
 const sheet = (ANSWERS as Record<string, { opening: string;
   facts: [RegExp, string][] }>)[SERVICE];
 if (!sheet) throw new Error(`no scripted answers for "${SERVICE}"`);
@@ -34,17 +35,25 @@ if (!root) throw new Error("set MF_JOBS_ROOT");
 const slug = String(CLIENT).toLowerCase().replace(/[^a-z0-9]+/g, "-")
   .replace(/^-|-$/g, "");
 const dir = path.join(root, "internal", `INT-intake-${slug}`);
-writeCap(dir, CAP);
-process.env["MF_RUN_BUDGET_USD"] = String(CAP);
+if (Number.isFinite(CAP)) writeCap(dir, CAP);
 const w = await jobWorld();
-setChatPeople(runnerChatPeople("claude-sonnet-5-5"));
+// no money limit on a Claude call (4ui): the run's own limits are
+// turns and seconds only
+const stats = newStats();
+const cfg = { root: path.resolve(process.cwd(), "..", ".."),
+  session: chatSession(doorSession(sdkSession(), { model:
+    "claude-sonnet-5-5", estimateUsd: 0.12 })), model: "claude-sonnet-5-5",
+  limits: { maxTurns: 12, maxSeconds: 240,
+    maxCostMicros: Number.POSITIVE_INFINITY } };
+setChatPeople({ agent: runnerIntakeAgent(cfg, stats),
+  reviewer: runnerIntakeReviewer(cfg, stats) });
 const r = await w.w.flow.choose(CLIENT, "lean",
   { start: "2027-01-03", days: 30 }, SERVICE);
 if (!r.ok) throw new Error(r.code);
 const act = (a: object) => runChat({ client: CLIENT, service: SERVICE,
   ...a } as never);
 say(`W-BRIEFS ${SERVICE}, ${new Date().toISOString().slice(0, 10)}; `
-  + `cap USD ${CAP}`);
+  + `cap ${Number.isFinite(CAP) ? CAP : "none (4ui)"}`);
 say("SCRIPTED ANSWERS (tools/fixtures/w-briefs-answers.mjs):");
 say("  opening: " + sheet.opening);
 for (const [re, t] of sheet.facts) say(`  when ${re}: ${t}`);
@@ -56,7 +65,8 @@ const reply = (said: string) => {
 };
 const spent = () => spentUsd(readUsage(dir));
 let said = "";
-for (let n = 0; n < 12 && spent() < CAP - 0.1; n++) {
+const more = () => !Number.isFinite(CAP) || spent() < CAP - 0.1;
+for (let n = 0; n < 12 && more(); n++) {
   const line = n === 0 ? sheet.opening : reply(said);
   const o = await act({ kind: "reply", text: line });
   const v = await viewChat(CLIENT, SERVICE);
@@ -67,14 +77,14 @@ for (let n = 0; n < 12 && spent() < CAP - 0.1; n++) {
   if (v?.ready) break;
 }
 const key = marketingChatKey(CLIENT, SERVICE as never);
-const g = await w.kit.ports.store.get(CLIENT, "intake-chat", key);
-const st = g.ok ? g.record : null;
 const v = await viewChat(CLIENT, SERVICE);
 if (v?.ready) {
   say("\nCONFIRM: " + JSON.stringify(await act({ kind: "confirm",
     text: "Confirmed" })));
   say("HAND-OVER: " + JSON.stringify(await act({ kind: "hand-over" })));
 }
+const g = await w.kit.ports.store.get(CLIENT, "intake-chat", key);
+const st = g.ok ? g.record : null;
 say("\nTHE DOOR'S USAGE LINES (" + dir + ")");
 for (const l of readUsage(dir) as Record<string, any>[]) {
   if (l.outcome === "pending") continue;

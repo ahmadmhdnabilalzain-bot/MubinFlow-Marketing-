@@ -96,9 +96,9 @@ export const ANSWERS = {
       + "and Marina Crumb; people choose us because everything is baked "
       + "the same morning in our own kitchen with local dates.",
     facts: [CONTACT, OFFER, WHY, LANG,
-      [/logo|brand|love|reference|admire/i, "I love the calm, simple "
-        + "wordmarks of Flour & Fig and Cardamom Club: round, friendly "
-        + "letters and one small symbol."],
+      [/logo|brand|love|reference|admire/i, "I love the logos of "
+        + "@flourandfig and @cardamomclub on Instagram: calm, simple "
+        + "wordmarks, round friendly letters and one small symbol."],
       [/feel|walked|room/i, "Warm and welcoming, a little proud, "
         + "never loud."],
       [/old mark|tagline|have|scratch|starting/i, "We have an old "
@@ -132,9 +132,10 @@ export const ANSWERS = {
       + "Dune Ovens and Marina Crumb; people choose us because "
       + "everything is baked the same morning with local dates.",
     facts: [CONTACT, OFFER, WHY, LANG,
-      [/ads you love|reference|admire|like/i, "I like the Flour & Fig "
-        + "ads: one big close photo of the cake and a single clear "
-        + "button; the Cardamom Club ads for their short, warm words."],
+      [/ads you love|reference|admire|like/i, "I like the ads of "
+        + "@flourandfig on Instagram: one big close photo of the cake "
+        + "and a single clear button; and @cardamomclub on Instagram "
+        + "for their short, warm words."],
       [/feel|feed/i, "Warm and appetising, clear and not shouty."],
       [/logo|colours|photos|videos|copy|assets|scratch/i, "We have "
         + "our logo, cream and deep green colours and cake photos. We "
