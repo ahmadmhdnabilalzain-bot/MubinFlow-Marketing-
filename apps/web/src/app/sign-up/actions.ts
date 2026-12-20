@@ -7,21 +7,27 @@ import { clientIp } from "../../server/rate-limit";
 import { signupWait } from "../../server/signup-limits";
 import { SESSION_COOKIE } from "../../server/seat";
 import { signupWorld } from "../../server/signup";
+import { signUpLanding } from "../../lib/start-route";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "");
 const back = (q: Record<string, string>) =>
   redirect(`/sign-up?${new URLSearchParams(q)}`);
+/** The service chat the sign-up was started for, kept on every step. */
+const keep = (form: FormData) => {
+  const n = signUpLanding(text(form, "next"));
+  return n ? { next: n } : {};
+};
 
 /** Step 1: send a code to the address. */
 export async function sendCode(form: FormData) {
   const w = await signupWorld();
   const email = text(form, "email");
   if (await signupWait("start", email, clientIp(await headers()))) {
-    return back({ error: "too-many" });
+    return back({ error: "too-many", ...keep(form) });
   }
   const r = await w.flow.start(email);
-  if (!r.ok) back({ error: r.code });
-  else back({ step: "code", proof: r.proof });
+  if (!r.ok) back({ error: r.code, ...keep(form) });
+  else back({ step: "code", proof: r.proof, ...keep(form) });
 }
 
 /** Step 2: read the code back. */
@@ -29,11 +35,12 @@ export async function checkCode(form: FormData) {
   const w = await signupWorld();
   const proof = text(form, "proof");
   if (await signupWait("check", proof, clientIp(await headers()))) {
-    return back({ step: "code", proof, error: "too-many" });
+    return back({ step: "code", proof, error: "too-many",
+      ...keep(form) });
   }
   const r = await w.flow.confirm(proof, text(form, "code"));
-  if (!r.ok) back({ step: "code", proof, error: r.code });
-  else back({ step: "business", email: r.email, proof });
+  if (!r.ok) back({ step: "code", proof, error: r.code, ...keep(form) });
+  else back({ step: "business", email: r.email, proof, ...keep(form) });
 }
 
 /** Step 3: the business, and the two acceptances. The client is made
@@ -47,7 +54,7 @@ export async function finish(form: FormData) {
     terms: ok ? text(form, "terms") : "",
     privacy: ok ? text(form, "privacy") : "" });
   if (!r.ok) return back({ step: "business", email,
-    proof: text(form, "proof"), error: r.code });
+    proof: text(form, "proof"), error: r.code, ...keep(form) });
   await w.flow.startStudy(r.client);
   const owner = { ...r.owner, role: "client-owner" as const };
   // a client is opened for the walk once it has a profile; this is
@@ -56,9 +63,9 @@ export async function finish(form: FormData) {
   const s = (await kit()).signIn({ key: r.owner.userId, client: r.client,
     signer: { ...r.owner, role: "client-owner" } });
   if (!s.ok) return back({ step: "business", email,
-    proof: text(form, "proof"), error: "other" });
+    proof: text(form, "proof"), error: "other", ...keep(form) });
   (await cookies()).set(SESSION_COOKIE, s.session, { httpOnly: true,
     sameSite: "lax", secure: process.env.NODE_ENV === "production",
     path: cookiePath(), maxAge: 60 * 60 * 12 });
-  redirect(`/checkout/${r.client}`);
+  redirect(signUpLanding(text(form, "next")) ?? `/checkout/${r.client}`);
 }
