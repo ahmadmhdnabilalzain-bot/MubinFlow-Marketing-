@@ -92,27 +92,36 @@ function rowOf(c, i, k, s) {
     rounds: Math.max(1, k.round), costUsd: Number(k.cost.toFixed(4)) };
 }
 
-/** Whether a run cost more than the order's spend rule lets it. */
-const over = (i, k) => k.cost * 1e6 > i.limits.maxCostMicros;
+/** Adds a cost to the concept and to the run's shared ledger. The
+ * additions are synchronous, so concurrent concepts never lose one. */
+function spend(i, k, usd) {
+  k.cost += usd;
+  if (i.ledger) i.ledger.cost += usd;
+}
+
+/** Whether a run cost more than the order's spend rule lets it: the
+ * total of all concepts running together, else this concept's own. */
+const over = (i, k) => (i.ledger ? i.ledger.cost : k.cost) * 1e6
+  > i.limits.maxCostMicros;
 
 /** One round: the prompt, the image, the judge. A result of `pass`,
  * `gate` or `floor` (what failed, with the reasons to write again), or
  * `stop`. */
 async function oneRound(c, i, d, k) {
   const w = await writePrompt(c, i, d, k);
-  k.cost += w.cost;
+  spend(i, k, w.cost);
   fs.writeFileSync(path.join(k.dir, 'prompt.txt'), k.log.join('\n'));
   if (over(i, k)) return { kind: 'stop', plain: ['the run cost more '
     + 'than the order\'s spend rule allows'] };
   if (w.faults) return { kind: 'gate', plain: w.faults };
   const img = await d.image({ prompt: w.prompt, refs: k.refs });
-  k.cost += img.costUsd ?? 0;
+  spend(i, k, img.costUsd ?? 0);
   const png = path.join(k.dir, 'preview.png');
   fs.writeFileSync(png, img.png);
   if (over(i, k)) return { kind: 'stop', plain: ['the run cost more '
     + 'than the order\'s spend rule allows'] };
   const j = await judge(c, i, d, k, png);
-  k.cost += j.cost;
+  spend(i, k, j.cost);
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
   if (j.verdict.outcome === 'pass') return { kind: 'pass' };

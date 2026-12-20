@@ -115,6 +115,71 @@ test('4qf: five concepts give five PNGs, five prompts and five '
   }
 });
 
+const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Fakes whose every seam takes `ms`; the image seam answers the later
+ * concepts sooner, so the concepts finish in reverse order. */
+function slow(ids, ms) {
+  const k = fakes(ids);
+  const { ask, floor } = k;
+  let n = 0;
+  k.ask = async (a) => { await nap(ms); return ask(a); };
+  k.image = async () => {
+    const at = n++;
+    await nap(ms + (ids.length - at) * 20);
+    return { png: PNG, costUsd: 0.07 };
+  };
+  k.floor = async (a) => { await nap(ms); return floor(a); };
+  return k;
+}
+
+test('speed: concepts run concurrently, finish in about one '
+  + 'concept\'s time, keep their rows in order and print progress',
+async () => {
+  const f = await filed('previews-speed');
+  const k = slow(f.ids, 300);
+  const t0 = Date.now();
+  const pv = await realMake(f, k);
+  const took = Date.now() - t0;
+  assert.equal(pv.code, 0, pv.out);
+  // One concept alone takes about 0.9 s here; five in turn took 4.5 s.
+  assert.ok(took < 2500, `took ${took} ms`);
+  assert.equal(pv.out.match(/\[\d\/5\] council-\d/g).length, 5);
+  assert.match(pv.out, /\[5\/5\]/);
+  const order = read(f.w.file);
+  const rec = order.records.findLast((r) => r.artifact === 'concept-preview');
+  assert.deepEqual(read(rec.files[0]).body.previews.map((r) => r.concept),
+    f.ids);
+  const done = [...pv.out.matchAll(/\[\d\/5\] (\S+):/g)].map((m) => m[1]);
+  assert.notDeepEqual(done, f.ids, 'they finished in another order');
+});
+
+test('speed: concurrency 1 runs the concepts one after another',
+async () => {
+  const f = await filed('previews-serial');
+  const k = slow(f.ids, 40);
+  const t0 = Date.now();
+  const pv = await realMake(f, k, { concurrency: 1 });
+  assert.equal(pv.code, 0, pv.out);
+  assert.ok(Date.now() - t0 >= 5 * 3 * 40, 'one at a time');
+});
+
+test('speed: the spend rule counts every concept together and stops '
+  + 'the run', async () => {
+  const f = await filed('previews-spend');
+  const k = slow(f.ids, 30);
+  const pv = await realMake(f, k, { limits: { maxCostMicros: 500_000 } });
+  assert.equal(pv.code, 0, pv.out);
+  // No concept alone costs 0.5; the five together do.
+  assert.ok(k.seen.floor < 5, `${k.seen.floor} judged`);
+  const order = read(f.w.file);
+  const rec = order.records.findLast((r) => r.artifact === 'concept-preview');
+  const rows = read(rec.files[0]).body.previews;
+  assert.equal(rows.length, 5);
+  assert.ok(rows.some((r) => r.outcome === 'held' && r.reasons.some((x) =>
+    /spend rule/.test(x))));
+});
+
 test('4qf: one concept the judge fails twice is held and the other '
   + 'four pass; show lists the PNGs, the English headlines and the '
   + 'Arabic as text; go refuses the held one', async () => {
