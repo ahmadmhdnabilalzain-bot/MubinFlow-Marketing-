@@ -82,7 +82,8 @@ describe("three days of the clock's work, by two runners", () => {
       const stepsB = runnerSteps(w.b, w.wiring(w.b), "b");
       const sched = (ss: RunnerStep[]) => ss.map((s) => s.id);
       expect(sched(stepsA)).toEqual(["scheduler", "paid", "jobs",
-        "delivery", "mail-outbox", "renewal-notice", "notify-watch"]);
+        "site-bar", "delivery", "mail-outbox", "renewal-notice",
+        "notify-watch"]);
       let liveAt = 0;
       for (let hour = 0; hour < 75; hour++) {
         if (hour === 14) { // 03:00 in the Gulf, night one

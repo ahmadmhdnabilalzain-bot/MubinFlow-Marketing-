@@ -8,24 +8,37 @@ import os from "node:os";
 import path from "node:path";
 import { vi } from "vitest";
 import {
-  marketingAdjustChat, marketingAdjustmentMade, marketingFileSiteBar,
+  marketingAdjustChat, marketingAdjustmentMade,
   marketingAdjustmentReviewed, marketingFinalApproval,
+  marketingRecordHosting,
   type MarketingAdjustAgentTurn,
 } from "../../packages/marketing/src/marketing";
-import { REQUIRED_CHECKS } from "../../packages/site-check/src/bar/index.mjs";
 import { runOrderRules } from "../../packages/site-deploy/src";
 import { allOrderWatch, runnerSteps } from "../../packages/host-prod/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { passFloor }
   from "../../packages/marketing/tests/marketing/floor-kit";
 import { readZip }
   from "../../packages/marketing/tests/marketing/zip-kit";
-import { readOrder, redate, writeOrder } from "./website-seats";
 import type { Ctx } from "./website-seats";
 import type { World } from "./world";
 
 const HOUR = 3_600_000;
+/** The version of the build the production door files (WL-11). */
+const BUILT = 1;
+
+/** The built folder as the runner's builds folder holds it: one folder
+ * for each job, named by its number. */
+function builds(w: World, orderFile: string) {
+  const w2 = w.wiring as { builds?: string };
+  if (w2.builds) return;
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-"));
+  const job = readJson(orderFile).jobNumber as string;
+  fs.cpSync(path.join(path.dirname(orderFile), "build"), path.join(base,
+    job.toLowerCase()), { recursive: true });
+  w2.builds = base;
+}
+const readJson = (f: string) => JSON.parse(fs.readFileSync(f, "utf8"));
 
 /** The client's acts and the door's answers after the build. `file`
  * names the order file of the walk. */
@@ -43,18 +56,6 @@ export function after(w: World, c: Ctx, file: () => string) {
         agent: async () => turns[Math.min(n++, 1)]! });
       const by = { kind: "client" as const, id: c.client };
       const early = await chat.reply(c.client, job, "bigger phone", by);
-      // the build the client reviews is filed in the store (stand-in
-      // for the missing filing, WL-11)
-      const f = loadFixture("website-build");
-      const { release: _r, ...base } = f["envelope"] as {
-        release?: unknown };
-      const put = await w.h.ports.store.create(c.client, "document", {
-        client: c.client, jobNumber: job, envelope: { ...redate(base,
-          w.h.time.iso().slice(0, 10)), client: c.client, version: 40,
-          status: "signed-off", signOff: { by: "operations-manager",
-            date: w.h.time.iso().slice(0, 10) } },
-        body: f["body"] } as never);
-      if (!put.ok) throw new Error(put.message);
       n = 0;
       const ask = await chat.reply(c.client, job,
         "make the phone number larger", by);
@@ -82,46 +83,49 @@ export function after(w: World, c: Ctx, file: () => string) {
     /** The client's final approval of the built site (4rl). */
     async approve(job: string) {
       const env = { store: w.h.ports.store, now: w.h.time.iso };
-      await passFloor(env as never, c.client, job, 40);
+      await passFloor(env as never, c.client, job, BUILT);
       const at = w.h.time.iso();
       const r = await marketingFinalApproval(env, { kind: "client",
-        id: "owner" }, { client: c.client, jobNumber: job, version: 40,
+        id: "owner" }, { client: c.client, jobNumber: job, version: BUILT,
         at, approvedBy: { name: "Noor", role: "founder" },
         proof: "chat" } as never);
       return r.ok;
     },
-    /** The site bar and the cold review of the approved version: the
-     * checks' recorded results stand in (nothing in the production
-     * door runs `site_check` on a client's build, WL-13). */
+    /** The runner's own `site-bar` step on the approved build (WL-13):
+     * site_check runs on it and the cold review (a judging seat, held
+     * and recorded) judges it; what it filed is what delivery reads. */
     async siteBar(job: string) {
-      const win = Array.from({ length: 21 }, (_, i) => [String(i + 1),
-        ["win", "tie", "win"]]);
-      const env = { store: w.h.ports.store, now: w.h.time.iso };
-      const r = await marketingFileSiteBar(env, { kind: "agent",
-        id: "operations-manager" }, { client: c.client, jobNumber: job,
-        version: 40, at: w.h.time.iso(), results: REQUIRED_CHECKS.map(
-          (id: string) => ({ id, status: "PASS", evidence: "measured" })),
-        cold: { sites: ["a", "b", "c"], scores: Object.fromEntries(
-          win) } } as never);
-      return r.ok;
+      builds(w, file());
+      const step = runnerSteps(w.h, w.wiring).find((x) =>
+        x.id === "site-bar")!;
+      const said = await step.run() as string[];
+      const l = await w.h.ports.store.list(c.client,
+        "job-site-bar" as never);
+      return { said, filed: l.ok ? l.records.length : 0, job };
     },
-    /** BREAK WL-10: the approval and the hosting details the client
-     * gives in the app reach the store only; they are put on the order
-     * file here, as the missing bridge would. */
-    bridgeApproval() {
-      const o = readOrder(file());
-      writeOrder(file(), { ...o, approved: { by: "Noor", at:
-        w.h.time.iso() }, hosting: o.hosting });
+    /** The client's hand-over choice on the job page: no host yet, so
+     * the site is handed over as a zip (WL-10). */
+    async chooseZip(job: string) {
+      const r = await marketingRecordHosting({ store: w.h.ports.store,
+        now: w.h.time.iso } as never, { client: c.client, jobNumber: job,
+        host: "none-yet", registrar: "not yet chosen", dnsHolder:
+        "unknown", at: w.h.time.iso(), by: { kind: "client",
+          id: "owner" } } as never);
+      return r.ok;
     },
     /** The delivery step of the runner: the built site as a zip with
      * its set-up guides, kept as a file (nothing is published). */
     async handOver() {
-      const base = fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-"));
-      fs.cpSync(path.join(path.dirname(file()), "build"), path.join(base,
-        c.job.toLowerCase()), { recursive: true });
+      builds(w, file());
       process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
         os.tmpdir(), "wl-zips-"));
-      (w.wiring as { builds?: string }).builds = base;
+      const was = w.wiring.deliver!;
+      w.wiring.deliver = async (i) => {
+        const r = await was(i);
+        if (process.env["WL_DEBUG"]) process.stdout.write(`\nDELIVER ${
+          JSON.stringify(r)}`);
+        return r;
+      };
       const step = runnerSteps(w.h, w.wiring).find((x) =>
         x.id === "delivery")!;
       // the app's zip delivery reads the machine clock: it is set to
@@ -166,11 +170,14 @@ export function after(w: World, c: Ctx, file: () => string) {
       w.clock.add(24 * HOUR);
       const d1 = await runOrderRules(env as never, c.client, watch,
         rec as never);
-      w.clock.add(30 * 24 * HOUR);
+      w.clock.add(6 * 24 * HOUR);
+      const d7 = await runOrderRules(env as never, c.client, watch,
+        rec as never);
+      w.clock.add(24 * 24 * HOUR);
       const d31 = await runOrderRules(env as never, c.client, watch,
         rec as never);
       const open = !d31.some((x) => /closed/.test(x));
-      return { d1, d31, open };
+      return { d1, d7, d31, open };
     }
   };
 }

@@ -7,7 +7,7 @@ import path from "node:path";
 import { workRound } from "../../packages/queue/src";
 import {
   adsDoorsOf, hostServices, machinesOf, orderStarter, scheduleWiringOf,
-  wiringOf, type AdsSeams,
+  wiringOf, type AdsSeams, type WiringSeams,
 } from "../../packages/host-prod/src";
 import { socialFiles } from "../../packages/host-prod/src/schedule-doors";
 import type { Http } from "../../packages/connect-zernio/src";
@@ -49,7 +49,10 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   /** The scheduling door on, its network edge this stand-in. */
   zernio?: Http;
   /** A new Stripe session id for each checkout (a second order). */
-  freshSessions?: boolean } = {}) {
+  freshSessions?: boolean;
+  /** The website makers' model and picture seams, and the bar's ports:
+   * the edges the website journey records (4sm). */
+  website?: object; bar?: WiringSeams["bar"] } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
@@ -71,7 +74,11 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   if (o.ads) await adsDoorsOf(h, o.ads);
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
-  const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir });
+  const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
+  const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
+    ...(o.website ? { MF_JOBS_ROOT: jobsRoot } : {}) },
+  { ...(o.website ? { website: o.website } : {}),
+    ...(o.bar ? { bar: o.bar } : {}) });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;
   if (social) wiring.social = social;
   if (z) {
@@ -86,7 +93,7 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   const round = () => workRound({ db, now: h.time.ms,
     handlers: h.queue.handlers, id: "w", slots: 1,
     settings: h.queue.settings });
-  return { db, h, s, round, ordersDir, wiring, clock };
+  return { db, h, s, round, ordersDir, jobsRoot, wiring, clock };
 }
 export type World = Awaited<ReturnType<typeof world>>;
 

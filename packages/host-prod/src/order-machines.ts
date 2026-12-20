@@ -19,6 +19,7 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
+import { openWebsiteOrder } from "./website-open";
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
@@ -111,8 +112,15 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
   if (w.order) out.push({ id: "website",
     owns: (_c, _o, v) => v.startsWith("web"),
     async paid(p) {
+      // the paid order's file is opened from its signed intake first
+      // (WL-1); the payment is kept either way (WL-2)
+      const dir = w.env?.MARKETING_ORDERS_DIR;
       await recordVerifiedPayment(h.db, p);
+      const open = dir ? await openWebsiteOrder(h, w.order!, dir, p)
+        : undefined;
       await applyPayments(h.db, w.order!.files);
+      if (open && !open.ok) return { ok: true,
+        message: `website: ${open.message}` };
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });

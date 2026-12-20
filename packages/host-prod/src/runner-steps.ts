@@ -28,6 +28,7 @@ import { serviceHost, serviceJobs } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
 import { renewalStep } from "./runner-renewal";
+import { siteBarStep, type BarPorts } from "./site-bar-step";
 
 const MIN = 60_000;
 
@@ -60,6 +61,8 @@ export type RunnerWiring = {
   /** The scheduling and campaigns order's machine: its hook, the
    * same as the logo's (joined when it lands). */
   campaigns?: OrderMachine;
+  /** site_check and the cold review of a client's build (WL-13). */
+  bar?: BarPorts;
   /** Delivers a built site as a zip (the app's `deliverSiteZip`). */
   deliver?: Deliver;
   /** The app's base path, for the links in a push. */
@@ -186,7 +189,8 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), deliveryStep(h, w), mailStep(h, w),
+    jobsStep(h, w, owner), siteBarStep(h, w), deliveryStep(h, w),
+    mailStep(h, w),
     renewalStep(h),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
