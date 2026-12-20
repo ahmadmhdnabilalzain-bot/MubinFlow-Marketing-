@@ -57,3 +57,16 @@ test('asset-dims fails on a low-DPI file and on a stretched one', () => {
   const good = site({ 'a.png': png(2000, 1000) }, img('a.png', 1000, 500));
   assert.deepEqual(run('asset-dims', good), []);
 });
+
+test('broken-image: a root-absolute path is served from public/', () => {
+  const d = site({}, img('/media/a.png', 10, 10));
+  fs.mkdirSync(path.join(d, 'public/media'), { recursive: true });
+  fs.writeFileSync(path.join(d, 'public/media/a.png'), png(20, 20));
+  assert.deepEqual(run('broken-image', d), []);
+});
+
+test('broken-image: a root-absolute path found nowhere still fails', () => {
+  const d = site({}, img('/media/a.png', 10, 10));
+  fs.mkdirSync(path.join(d, 'public'), { recursive: true });
+  assert.equal(run('broken-image', d).length, 1);
+});

@@ -44,6 +44,14 @@ function jpeg(b) {
   return null;
 }
 
+/** A root-absolute address is served from the folder itself or from its
+ * public/ folder (a lab or app project); the first that holds the file. */
+function servedAt(root, rel) {
+  const plain = path.join(root, rel);
+  const pub = path.join(root, 'public', rel);
+  return !fs.existsSync(plain) && fs.existsSync(pub) ? pub : plain;
+}
+
 const IMG = /<img\b[^>]*>/gi;
 const attr = (tag, n) => new RegExp(`\\b${n}\\s*=\\s*["']([^"']*)`, 'i')
   .exec(tag)?.[1];
@@ -70,8 +78,9 @@ export function localImages(root) {
     for (const m of text.matchAll(IMG)) {
       const src = attr(m[0], 'src');
       if (!src || /^(https?:|data:|\/\/)/.test(src)) continue;
-      const file = path.join(src.startsWith('/') ? root : path.dirname(f),
-        src.split(/[?#]/)[0]);
+      const rel = src.split(/[?#]/)[0];
+      const file = src.startsWith('/') ? servedAt(root, rel)
+        : path.join(path.dirname(f), rel);
       out.push({ page: path.relative(root, f), src, file,
         w: +attr(m[0], 'width') || 0, h: +attr(m[0], 'height') || 0 });
     }

@@ -45,7 +45,9 @@ ui-bans: 1116 files, 905 breaches, 0 new, 0 stale
 -- a real catch: the 4tm rule (never only a CRM or ERP) on a lab site:
 lab/w-site-mubinflow/engine-run5/index.html 161 a product described as only a CRM or an ERP | <p class="sub rise d3">MubinFlow builds the CRM and ERP systems that UAE companies of every size run
 -- picture file gates over a real folder (lab/cap-a11y):
-broken-image 4 /media/hero-1200.jpg is missing
+broken-image 4 /media/hero-1200.jpg is missing (FALSE finding, fixed: a
+root-absolute path is now also looked for under the folder's public/;
+the same folder now gives 0)
 asset-weight 0 
 asset-dims 0 
 -- picture prompt words over the 21 real prompts in lab/ and org/:
