@@ -72,6 +72,14 @@ suite checked: the roastery's products are shown as a band each.
 | cup-layers | Make the cup white | refused | Cream is the brand ground |
 | roast-clock | Show the beans too | open | Concept rejected |
 
+## Earlier sets
+
+One set was turned down; the new five differ from it.
+
+| Concept | Headline | Central idea | Differs |
+|---|---|---|---|
+| ember-pour | Pour it slow | A slow pour as the page | A plate, not a pour |
+
 ## Page map
 
 | Page | Purpose | Main sections | Languages | Visitor action |

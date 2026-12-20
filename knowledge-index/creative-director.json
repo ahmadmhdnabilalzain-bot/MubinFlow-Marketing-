@@ -395,9 +395,9 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"8d616b68d1",
+   "hash":"472db6ca4b",
    "tags":[
-   "bean","order","page","client","concept","approved","arabic","hero"
+   "bean","order","page","concept","client","approved","arabic","hero"
   ],"sections":[
    [1,1,"Website concept (website-concept)"],
    [15,2,"The idea"],
@@ -406,13 +406,14 @@
    [38,2,"Lessons shown"],
    [43,2,"Landing concepts"],
    [66,2,"Concept comments"],
-   [75,2,"Page map"],
-   [85,2,"Look and motion"],
-   [96,2,"Tone and Arabic"],
-   [104,2,"Visual and 3D direction"],
-   [114,2,"Concept review"],
-   [120,2,"Open items"],
-   [129,2,"Hand-off"]
+   [75,2,"Earlier sets"],
+   [83,2,"Page map"],
+   [93,2,"Look and motion"],
+   [104,2,"Tone and Arabic"],
+   [112,2,"Visual and 3D direction"],
+   [122,2,"Concept review"],
+   [128,2,"Open items"],
+   [137,2,"Hand-off"]
   ]},
   {"file":
    "rimal-brand-guidelines.md",
