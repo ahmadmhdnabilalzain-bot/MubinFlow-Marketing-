@@ -8,6 +8,7 @@
   "scripts": {
     "lines": "node tools/check-lines.mjs",
     "handover:fresh": "node tools/check-handover-fresh.mjs",
+    "pick-host": "node tools/pick-host.mjs",
     "names": "node tools/check-product-names.mjs",
     "pool": "node tools/build-pool.mjs --if-missing && npm run pool:chk",
     "pool:chk": "node tools/build-pool.mjs --check",
