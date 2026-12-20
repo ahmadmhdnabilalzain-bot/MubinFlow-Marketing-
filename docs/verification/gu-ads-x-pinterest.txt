@@ -1,0 +1,116 @@
+gu-ads-x-pinterest: live proof (LEDGER 4kg) for CAM-28
+
+What was run: the real writers (packages/connect-x/src/ads-write.ts and
+packages/connect-pinterest/src/ads-write.ts) through the real
+connectors, against a scripted HTTP door that plays the platform's
+answers (the way connect-meta/tests/ads.test.ts runs). No real ad
+account was touched and no credential was used (LEDGER 4uo). Each
+platform was read from its current public documentation first (Pinterest
+v5 reference and OpenAPI file; X Ads API reference), 2026-12-20.
+
+The proof is the script's own output, below, unedited: the tests clean,
+then each planted break made in the source, the tests failing, and the
+source put back (cmp checked), then both packages clean again.
+
+run at 2026-12-20T16:24Z
+
+=== connect-pinterest: the writer against its scripted HTTP door
+Tests  19 passed (19)
+
+=== connect-x: the writer against its scripted HTTP door
+Tests  22 passed (22)
+
+=== planted breaks, Pinterest (each must make tests fail)
+-- planted break: a campaign sent ACTIVE, not PAUSED
+Tests  11 failed | 8 passed (19)
+  failed: is made paused: campaign, ad group, two ads
+  failed: a lifetime budget is the platform's own total
+  failed: a repeat with the key touches nothing
+  failed: a lost answer resumes without a second campaign
+  failed: a lower budget and total are sent
+  failed: a higher budget or total is refused, nothing sent
+  failed: the kind of budget cannot change
+  failed: starting waits for phase 4; nothing is sent before
+  failed: starting takes the ads, the ad group, then the campaign
+  failed: pausing needs no phase and takes the campaign first
+  failed: an unknown campaign is not found, and nothing is sent
+  (source restored)
+-- planted break: an ad group sent ACTIVE
+Tests  11 failed | 8 passed (19)
+  failed: is made paused: campaign, ad group, two ads
+  failed: a lifetime budget is the platform's own total
+  failed: a repeat with the key touches nothing
+  failed: a lost answer resumes without a second campaign
+  failed: a lower budget and total are sent
+  failed: a higher budget or total is refused, nothing sent
+  failed: the kind of budget cannot change
+  failed: starting waits for phase 4; nothing is sent before
+  failed: starting takes the ads, the ad group, then the campaign
+  failed: pausing needs no phase and takes the campaign first
+  failed: an unknown campaign is not found, and nothing is sent
+  (source restored)
+-- planted break: the caller's limit not checked
+Tests  1 failed | 18 passed (19)
+  failed: a budget or total above the caller's limit
+  (source restored)
+-- planted break: an update that may raise
+Tests  1 failed | 18 passed (19)
+  failed: a higher budget or total is refused, nothing sent
+  (source restored)
+-- planted break: starting without the phase gate
+Tests  1 failed | 18 passed (19)
+  failed: starting waits for phase 4; nothing is sent before
+  (source restored)
+-- planted break: a live campaign left live
+Tests  1 failed | 18 passed (19)
+  failed: is paused again and refused
+  (source restored)
+
+=== planted breaks, X
+-- planted break: a campaign sent ACTIVE, not PAUSED
+Tests  11 failed | 11 passed (22)
+  failed: is made paused: campaign, line item, places, Posts
+  failed: a cap on a bid is sent in micro units
+  failed: a repeat with the key touches nothing
+  failed: a lost answer resumes without a second campaign
+  failed: a lower budget and total are sent
+  failed: a higher budget or total is refused, nothing sent
+  failed: the kind of budget cannot change
+  failed: starting waits for phase 4; nothing is sent before
+  failed: starting takes the line items, then the campaign
+  failed: pausing needs no phase and takes the campaign first
+  failed: an unknown campaign is not found, nothing sent
+  (source restored)
+-- planted break: a line item sent ACTIVE
+Tests  10 failed | 12 passed (22)
+  failed: is made paused: campaign, line item, places, Posts
+  failed: a repeat with the key touches nothing
+  failed: a lost answer resumes without a second campaign
+  failed: a lower budget and total are sent
+  failed: a higher budget or total is refused, nothing sent
+  failed: the kind of budget cannot change
+  failed: starting waits for phase 4; nothing is sent before
+  failed: starting takes the line items, then the campaign
+  failed: pausing needs no phase and takes the campaign first
+  failed: an unknown campaign is not found, nothing sent
+  (source restored)
+-- planted break: the caller's limit not checked
+Tests  1 failed | 21 passed (22)
+  failed: a budget or total above the caller's limit
+  (source restored)
+-- planted break: an update that may raise
+Tests  1 failed | 21 passed (22)
+  failed: a higher budget or total is refused, nothing sent
+  (source restored)
+-- planted break: starting without the phase gate
+Tests  1 failed | 21 passed (22)
+  failed: starting waits for phase 4; nothing is sent before
+  (source restored)
+-- planted break: a live campaign left live
+Tests  1 failed | 21 passed (22)
+  failed: is paused again and refused
+  (source restored)
+
+=== after the breaks: both packages clean again
+connect-pinterest: Tests  67 passed | 1 skipped (68)
+connect-x: Tests  59 passed | 1 skipped (60)
