@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 // The browser tests each start the application from this folder, and
 // Next allows one development server for a folder: files run in turn.
@@ -6,5 +6,7 @@ import { defineConfig } from "vitest/config";
 // setting is "preserve", which a test cannot parse).
 export default defineConfig({
   oxc: { jsx: { runtime: "automatic" } },
-  test: { fileParallelism: false },
+  test: {
+    exclude: [...configDefaults.exclude, ".claude/**"],
+    fileParallelism: false },
 });

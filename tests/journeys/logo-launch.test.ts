@@ -84,7 +84,7 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
 async function downloaded(w: World, client: string, order: string) {
   const rec = pgRecords(w.db, w.h.time.iso);
   const row = await rec.get<{ ref: string; sha256: string; name: string }>(
-    "social-delivery", `${client}/${order}`);
+    "logo-delivery", `${client}/${order}`);
   if (!row) return null;
   const bytes = readZip(client, row.ref);
   if (!bytes) return null;
@@ -133,6 +133,14 @@ const walk = (lang: Lang) => async () => {
   const unit = await payAndStart(w, t, { client, order, job });
   const kept = (await w.s.book.order(client, order.id))!;
   expect(kept.state).toBe("paid");
+  // the signed intake's answers reached the order's own file
+  const orderFile = await rec.get<{ intake?: Record<string, string> }>(
+    "logo-order-file", `${client}/${order.id}`);
+  expect(orderFile?.intake).toMatchObject({
+    name: signed.floor["names"]!.value, sector: "food-drink",
+    feelings: signed.floor["feel"]!.value,
+    uses: signed.floor["usages"]!.value,
+    direction: "refined-wordmark" });
   say(`order total before the payment ask: ${w.s.showAed(before)} on `
     + `${order.lines.length} lines (${order.lines.map((l) =>
       l.description).join("; ")})`);

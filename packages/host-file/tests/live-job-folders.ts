@@ -37,8 +37,8 @@ const agent = (id: string) => ({ kind: "agent", id }) as const;
 
 async function signUp(host: Awaited<ReturnType<typeof openHost>>) {
   const supplier = { issuer: "operator-own", tradeName: "Example Agency",
-    address: "Placeholder address", contact: "placeholder@example.test",
-    taxNumber: "100000000000003", placeholder: true };
+    address: "Dubai, United Arab Emirates",
+    contact: "billing@example.test", placeholder: true };
   const proof = scriptedProof(() => clock().getTime());
   const flow = createFlow({
     book: storeBook(host.ports.store, host.capabilities.billing),
