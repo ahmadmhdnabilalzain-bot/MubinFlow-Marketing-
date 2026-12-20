@@ -7,23 +7,21 @@ Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
-- lenis smooth scroll, scroll-linked counter: line 15
+- native scroll read, scroll-linked counter: line 15
 - sticky card stack, section colour shift: line 78
 - path draw on scroll, split panels open: line 137
 - scroll velocity skew, snap sections with dot index: line 199
 
-## 43. Lenis smooth scroll
+## 43. Native scroll, read
 
-- Looks: Wheel scroll glides with inertia instead of stepping.
+- Looks: The page scrolls as the browser does; a number follows it.
 - Fits: Story sites and portfolios that already scrub on scroll.
-- Not for: Content and shop sites; it fights native find and anchors.
-- Near alternative: native scroll, which is always the safest default.
-  [judgment]
+- Not for: A scroll takeover; none is used (4sh item 103).
+- Near alternative: none; native scroll is the only default. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S909]
-- Reduced motion: Do not start Lenis; native scroll. [S903][S904]
-- Phone cost: Touch stays native by default; only wheel is smoothed.
-  [judgment]
+- Reduced motion: Do not follow; native scroll, a still. [S903][S904]
+- Phone cost: Touch and wheel stay native. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
@@ -39,9 +37,8 @@ left:12px;font:700 40px system-ui}
 ```
 ```js
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-const l=new Lenis({lerp:.1});(function r(t){l.raf(t);
-requestAnimationFrame(r)})(0);window.__l=l;
-l.on('scroll',e=>ps.textContent=Math.round(e.scroll))}
+(function r(){ps.textContent=Math.round(scrollY);
+requestAnimationFrame(r)})()}
 ```
 
 ## 44. Scroll-linked counter

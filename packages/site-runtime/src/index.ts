@@ -60,9 +60,6 @@ export {
   type Direction, type PageTransitions,
 } from "./interact/page-transition";
 export {
-  mountPreloader, type Preloader, type PreloaderOptions,
-} from "./interact/preloader";
-export {
   TONES, mountSound, peakGain, soundSupported, type Sound, type SoundOptions,
   type Tone,
 } from "./interact/sound";

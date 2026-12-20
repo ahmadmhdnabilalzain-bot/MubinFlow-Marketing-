@@ -10,7 +10,8 @@ export { runChecks as baseChecks, resultsOf, extrasWidth, viewportOf, WIDTHS }
   from './run.mjs';
 export { parseArgs, formatText, formatJson, exitCode } from './report.mjs';
 
-const LCP_BUDGET = 2500;
+// Our bar: LCP within 1 s unthrottled, and no preloader curtain (4sh).
+const LCP_BUDGET = 1000;
 const scan = (page, fn, arg) => inPage(page, fn, C.SCAN_HELPERS, arg);
 
 async function visit(browser, opts, ctxOpts, wait) {
@@ -30,7 +31,7 @@ async function settle(page) {
   await page.waitForTimeout(1200);
 }
 
-// The page as a visitor sees it: cover at the LCP budget, canvas, colours.
+// The page as a visitor sees it: cover at the 1 s budget, canvas, colours.
 async function normalScans(browser, opts) {
   const vp = viewportOf(1440);
   const { ctx, page } = await visit(browser, opts, { viewport: vp }, 'commit');
