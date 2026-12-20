@@ -1421,5 +1421,28 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4ui",
+  "grade": "missing",
+  "unit": "W-NOCAP",
+  "plan": "remove call-stopping caps on Claude calls; log expected vs actual; flag over-expected with reason",
+  "files": [
+   "tools/claude-seat.mjs",
+   "tools/lib/seat-cost.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4uj",
+  "grade": "missing",
+  "unit": "lead",
+  "plan": "owner approves the social chat workflow; then a unit builds it with a journey test",
+  "files": [
+   "docs/plan/social-chat-workflow.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

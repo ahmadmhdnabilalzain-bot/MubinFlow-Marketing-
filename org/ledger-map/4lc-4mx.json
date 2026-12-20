@@ -2142,5 +2142,21 @@
   ],
   "why": "ledger keeps only rules in force; replaced entries removed",
   "fix": "None"
+ },
+ {
+  "id": "4ui",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "no spend cap stops a Claude call; cost logged and flagged",
+  "note": "test due: no cap aborts a Claude call; over-expected flagged"
+ },
+ {
+  "id": "4uj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "every service runs as a chat conversation",
+  "note": "social workflow awaits owner approval of the proposal"
  }
 ]
