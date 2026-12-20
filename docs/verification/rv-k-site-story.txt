@@ -1,0 +1,60 @@
+rv-k-site-story: live proof, 2026-12-20
+Unit: knowledge draft for website/craft, through ingest only (4uv).
+
+Note: check 2 reads FAIL 17530 before and PASS 0 after. The pool
+directory was stale on this checkout; the ingest rebuilds it, so
+the change is the rebuild's, not the new text's (no check rose).
+== 1. audit --full BEFORE (check lines) ==
+check 1 coverage: PASS 0
+check 2 duplication: FAIL 17530
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+
+== 2. ingest dry run ==
+cache: website prefix changes at byte 405599 (406272 -> 406272 bytes)
+cache: logo-and-identity prefix changes at byte 419274 (419674 -> 419674 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+dry run: accepted: docs/references/website/rv-k-site-story.md -> website/craft
+audit before: {"1":0,"2":17530,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+
+== 3. live ingest ==
+cache: website prefix changes at byte 405599 (406272 -> 406272 bytes)
+cache: logo-and-identity prefix changes at byte 419274 (419674 -> 419674 bytes)
+served: logo-and-identity, website
+cache kept for: social-content, seo-geo, social-campaigns, ugc-photo-video
+accepted: docs/references/website/rv-k-site-story.md -> website/craft
+audit before: {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+audit after:  {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0}
+recorded in org/pool-ingests.json
+
+== 4. audit --full AFTER (check lines) ==
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+
+== 5. ingest-check after ==
+LEDGER.md: changed outside an ingest
+1 pool file(s) changed outside an ingest: LEDGER.md (see 5)
+ic exit 1
+(the one finding, LEDGER.md, is identical before the ingest: it is
+ not this unit's; no new file is flagged)
+
+== 6. maker call: open the new file through the door ==
+$ node tools/pool.mjs open website/craft | grep -A1 rv-k-site-story
+1:docs/references/website/rv-k-site-story.md (10 KB)
+  Playbook: project story pages, a reel and index views
+
+== 7. checks ==
+node tools/check-lines.mjs: line length ok (max 80)
+pool, ingest and knowledge tool tests: 245 run, 244 pass, 1 fail:
+tools/gen-loop-chat-pool.test.mjs, ERR_MODULE_NOT_FOUND 'tsx' (not
+installed in this container; unrelated to the ingest; no tool changed).

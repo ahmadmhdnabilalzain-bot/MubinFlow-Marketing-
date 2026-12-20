@@ -4,5 +4,35 @@
   "where, when, and the audit counts before and after (LEDGER 4uv).",
   "Written by node tools/pool.mjs ingest."
  ],
- "ingests": []
+ "ingests": [
+  {
+   "file": "docs/references/website/rv-k-site-story.md",
+   "sha": "61db3bb1eac8562f",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-20",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity"
+   ]
+  }
+ ]
 }

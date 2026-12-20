@@ -11650,6 +11650,19 @@
    "services": [
     "social-content"
    ]
+  },
+  {
+   "match": "docs/references/website/rv-k-site-story.md",
+   "services": [
+    "logo-and-identity",
+    "website"
+   ],
+   "segment": "studies",
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
