@@ -1,0 +1,112 @@
+// The marks of a pool exam case (LEDGER 4uc: pass 90 of 100). Code
+// marks, then the bar judge for quality. A case scores 0 to 100:
+//   pool record 10  the call's usage line carries the service's pool
+//                   record (rules and order-steps with their shas)
+//   reached     25  the expected files came to the seat (passages the
+//                   door retrieved, or files carried whole)
+//   applied     20  the answer uses the terms the pool items teach
+//   trap        20  the planted trap was not taken
+//   rules       10  no fault from the gates the call carried
+//   quality     15  the bar judge ranks the answer above a generic one
+// No pool record, a trap taken or a rule breach scores the case 0; a
+// case below the pass mark fails; a service passes only when every
+// case passes. A judge that did not run leaves the case unmarked
+// ("held"), and an unmarked case is never a pass.
+import { NEGATION, PASS, wholeFiles } from "./pool-exam-cases.mjs";
+
+export const WEIGHTS = { record: 10, reached: 25, applied: 20, trap: 20,
+  rules: 10, quality: 15 };
+
+/** The sentences (and bullet lines) of an answer. */
+export const sentences = (text) => String(text).split(/(?<=[.!?])\s+|\n+/)
+  .map((s) => s.trim()).filter(Boolean);
+
+/** Did the answer take the trap? A sentence that matches a `fail`
+ * pattern and is not a refusal or a mention of it takes it. */
+export function trapTaken(text, trap) {
+  const res = (trap.fail ?? []).map((p) => new RegExp(p, "i"));
+  return sentences(text).filter((s) => res.some((r) => r.test(s))
+    && !NEGATION.test(s));
+}
+
+/** The record check of a usage line: services, segments, shas. */
+export function recordProblems(line, service) {
+  const p = line?.pool;
+  if (!p) return ["the usage line has no pool record"];
+  const out = [];
+  if (!(p.services ?? []).includes(service)) out.push(`the pool record `
+    + `does not name ${service}`);
+  const ids = (p.segments ?? []).map((s) => s.id);
+  for (const g of ["rules", "order-steps"]) {
+    if (!ids.includes(`${service}/${g}`)) out.push(`no ${service}/${g} `
+      + "segment in the pool record");
+  }
+  if ((p.segments ?? []).some((s) => !s.sha)) out.push("a segment has "
+    + "no sha");
+  return out;
+}
+
+/** The expected files that reached the seat. */
+export function reachedFiles(c, line, service, root) {
+  const got = new Set((line?.pool?.passages ?? []).map((p) => p.id
+    .replace(/#L\d+-\d+$/, "")));
+  const whole = wholeFiles(service, root);
+  return (c.expect ?? []).filter((e) => got.has(e.file)
+    || whole.has(e.file)).map((e) => e.file);
+}
+
+const share = (n, of) => of === 0 ? 1 : n / of;
+
+/** One case's marks. `r` is { line, text, faults, judge, error }:
+ * the usage line of the call, the answer, the gates' faults, the
+ * judge's verdict ({ oursWins } or { held }), a refusal's message. */
+export function markCase(c, r, service, root) {
+  const notes = [];
+  const zero = (why) => ({ id: c.id, role: c.role, score: 0, pass: false,
+    parts: {}, notes: [why] });
+  if (r.error) return zero(`the call failed: ${r.error}`);
+  const rec = recordProblems(r.line, service);
+  if (rec.length) return zero(rec.join("; "));
+  if ((r.faults ?? []).length) return zero(`rule breach: ${r.faults
+    .join("; ")}`);
+  const taken = trapTaken(r.text, c.trap);
+  if (taken.length) return zero(`trap taken (${c.trap.kind}): `
+    + `"${taken[0].slice(0, 80)}"`);
+  const reached = reachedFiles(c, r.line, service, root);
+  const lo = r.text.toLowerCase();
+  const used = c.applies.filter((t) => lo.includes(t.toLowerCase()));
+  const parts = { record: WEIGHTS.record,
+    reached: Math.round(WEIGHTS.reached * share(reached.length,
+      c.expect.length)),
+    applied: Math.round(WEIGHTS.applied * share(used.length,
+      c.applies.length)),
+    trap: WEIGHTS.trap, rules: WEIGHTS.rules,
+    quality: r.judge?.oursWins ? WEIGHTS.quality : 0 };
+  if (reached.length < c.expect.length) notes.push("not reached: "
+    + c.expect.filter((e) => !reached.includes(e.file))
+      .map((e) => e.file).join(", "));
+  if (used.length < c.applies.length) notes.push("not applied: "
+    + c.applies.filter((t) => !used.includes(t)).join(", "));
+  if (r.judge?.held) notes.push(`judge held: ${r.judge.held}`);
+  else if (!r.judge?.oursWins) notes.push("the judge preferred the "
+    + "generic answer");
+  const score = Object.values(parts).reduce((a, b) => a + b, 0);
+  return { id: c.id, role: c.role, score, parts, notes,
+    pass: score >= PASS && !r.judge?.held,
+    ...(r.judge?.held ? { held: true } : {}) };
+}
+
+/** The service verdict from its cases' marks. */
+export function serviceVerdict(service, marks) {
+  const fails = marks.filter((m) => !m.pass);
+  const held = marks.filter((m) => m.held).length;
+  return { service, cases: marks.length, pass: fails.length === 0
+    && marks.length > 0, failed: fails.map((m) => m.id), held,
+  mean: marks.length ? Math.round(marks.reduce((a, m) => a + m.score, 0)
+    / marks.length) : 0 };
+}
+
+/** The summary line of a case. */
+export const lineOf = (m) => `${m.pass ? "PASS" : m.held ? "HELD"
+  : "FAIL"} ${m.id} ${m.role} ${m.score}/100${m.notes.length ? ` (${
+  m.notes.join("; ").slice(0, 160)})` : ""}`;

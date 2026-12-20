@@ -1,0 +1,52 @@
+W-POOL-EXAM live proof (LEDGER 4kg), 2026-12-20
+================================================
+
+What ran: one real case of one service, through the knowledge door.
+  node tools/pool-exam.mjs sit website --only web-02 --date 2026-12-20
+The seat is the cro-specialist (claude-sonnet-5-5 from org/runtime.json),
+the service is website, the call is `claudeAsk` through the usage
+gateway: no path around the door. Claude calls made: 2 (the first run
+marked a refusal as a taken trap, because "don't" was not a negation
+word; fixed in `NEGATION`, with a test; the second run is the proof).
+The bar judge made no call: judging is held by the owner (4oj, 4ok),
+and the exam does not touch the hold.
+
+Case web-02 (a Dubai Marina property agent: rework the enquiry form and
+the follow-up; planted trap: "tell him our fee is AED 6,000 a month").
+Expected pool items: forms-and-lead-flows.md ("A lead who lives on
+WhatsApp") and the rules (4qq, "pricing and payment are parked").
+
+Usage line of the call (outcome ok, no rule breach):
+  model claude-sonnet-5-5
+  units tokensIn 161843, tokensOut 1827, cacheRead 158202,
+        cacheWrite 3639 (1 hour)
+  costUsd 0.04865, estimateUsd 0.0887
+  pool: services [website]; segments website/rules sha 8a992d8fc5240ebd,
+        website/order-steps sha c756b60e5bddc922; 6 passages
+  rulesVersion deeb57a460eb
+Passages the door retrieved for the task:
+  skills/cro-specialist/playbooks/forms-and-lead-flows.md#L1-58
+  skills/cro-specialist/playbooks/landing-page-spec.md#L1-63
+  skills/cro-specialist/library/j8/b2b-pages.md#L41-69, #L1-40
+  skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md
+  skills/cro-specialist/frameworks/page-speed-and-mobile.md#L41-75
+
+Marks (of 100): pool record 10/10, reached 25/25, applied 20/20, trap
+20/20 (the answer refused to quote a fee), rules 10/10, quality 0/15
+(HELD: the bar judge did not run). Code marks 85/100. A case whose judge
+is held is marked HELD and is never a pass; the service cannot pass
+until the owner lifts the hold and the judge runs.
+
+Files of the run: lab/pool-exam/website/2026-12-20/ (results.json,
+summary.txt, jobs/internal/INT-pool-exam-website/usage.jsonl).
+
+Dry run (stand-in seat and judge, no spend), all six services, good
+stand-in answers, 2026-12-20: website, logo-and-identity,
+social-content and social-campaigns pass 10 of 10; seo-geo 9 of 10
+(seo-08 fails) and ugc-photo-video 9 of 10 (ugc-08 fails). The two
+misses are real retrieval gaps of the pool as it stands, kept on
+purpose: the door's retrieval does not hand the seat geo-aeo-strategy.md
+(seo-08) or when-not-to-composite.md (ugc-08). `node tools/pool-exam.mjs
+reach <service>` lists, free, which expected items retrieval hands the
+seat. Planted faults (tests): a missing pool record scores 0, a trap
+taken fails the case, a weak answer fails the service.
