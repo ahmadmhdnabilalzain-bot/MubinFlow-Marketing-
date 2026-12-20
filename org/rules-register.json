@@ -26811,6 +26811,81 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vr",
+   "source": {
+    "ledger": "4vr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you want me to let the AI Arabic checker review our ",
+    "client messages, capped at USD 15?\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "arabic-gate runs under withScope('arabic-gate'), capped ",
+    "USD 15"
+   ],
+   "also": [
+    "tools/judging-hold.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vs",
+   "source": {
+    "ledger": "4vs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Let one of the agents from the logo and branding team ",
+    "design the invoice template\""
+   ],
+   "applies": [
+    "arabic",
+    "picture",
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "business-kit joined to the logo order; invoice from it"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vt",
+   "source": {
+    "ledger": "4vt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But wait, is the pool done?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "lift the HELD line once the pool is declared done"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

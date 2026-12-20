@@ -10,20 +10,14 @@ import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
   scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
-  storeTiers, studyProgress,
+  storeTiers, studyProgress, supplierOf,
   type Supplier,
 } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
+import { adsFormGate } from "./ads-checkout";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
-
-/** The issuer of invoices: placeholders until the operator supplies. */
-export const PLACEHOLDER_SUPPLIER: Supplier = { issuer: "operator-own",
-  tradeName: "Operator trade name (placeholder)",
-  address: "Operator address (placeholder)",
-  contact: "contact@operator.example (placeholder)",
-  taxNumber: "000000000000000", placeholder: true };
 
 export type SignupOptions = { supplier?: Supplier; textsDir?: string;
   now?: () => Date; payHook?: string; pricesFile?: string;
@@ -39,7 +33,7 @@ const paymentsOn = () => {
 
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
-  const supplier = o.supplier ?? PLACEHOLDER_SUPPLIER;
+  const supplier = o.supplier ?? supplierOf(process.env);
   const now = o.now ?? (() => new Date(h.time.ms()));
   const proof = scriptedProof(h.time.ms);
   const scripted = scriptedPay(o.payHook ?? "scripted-secret");
@@ -54,6 +48,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
     briefConfirmed: storeBriefConfirmed(h.ports.store),
+    ...adsFormGate(h),
     paymentsOn: o.paymentsOn ?? paymentsOn,
     tiers: storeTiers(h.ports.store, now) });
   // LEDGER 4rp: the verified payment puts a unit that starts the order

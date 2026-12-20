@@ -49,7 +49,8 @@ AdsFormStore {
         goal: i.goal, emirates: i.emirates, languages: i.languages,
         adBudget: { monthlyAed: i.monthlyAdBudgetAed,
           paidTo: "platforms" },
-        package: { tier: i.tier, price: null } });
+        package: { tier: i.tier, price: null },
+        ...(i.destination ? { destination: i.destination } : {}) });
       const body = JSON.stringify(record);
       // an order belongs to the client that opened it: the first save
       // claims it in one insert, so two clients cannot both open it

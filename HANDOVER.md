@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T19:31Z
+Updated: 2026-12-20T20:08Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,13 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 19:56: merged W-LAUNCH-SEO, FIX-ISSUER, rv-k-chain, W-ARABIC-GATE's
+  dictionary commit (CI's red came from the system ar.aff, now
+  vendored). Making pause lifted (4vp); judging lifted for scope
+  arabic-gate (4vr, USD 15); Arabic tools tier (4vq). Running:
+  W-DOOR-SPLIT, FIX-LOGO-LAUNCH, W-WIRE-ADS, W-ARABIC-GATE,
+  FIX-SEO-LAUNCH, W-OWN-SITE-3, FIX-EXAM-2, FIX-GREEN,
+  W-LAUNCH-WEBSITE. Queued: W-WIRE-SITE after W-LAUNCH-WEBSITE.
 - 19:30: Supabase project mubinflow-marketing (ref ewzgdmdjphatidwnmdna,
   eu-central-1, free; Pro at launch) is sign-in and database (4vn).
   Trade licence in git-ignored lab/private/owner (4vl, 4vm). Running
@@ -136,6 +143,11 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   sign-up mail provider, Supabase sign-in keys, Postgres, object store,
   Stripe keys and webhook, the invoice issuer's real details, model
   key at go-live (4us). Owner decisions.
+- 2026-12-20T20:08Z: merged W-LAUNCH-WEBSITE (walk passes; breaks WL-1..15
+  to W-WIRE-SITE, running) and W-WIRE-ADS (9 items; open: ads Arabic
+  gate, listen/commerce doors, instant-form picture hash). Invoice
+  design held until the pool is done (4vt). Upfluence read: ideas for
+  after launch (creator match, per-creator sales, result cards).
 - Running now (19:10), cloud: FIX-GREEN, FIX-SOCIAL-LAUNCH (SOC-L2..L5,
   L3 blocks every paid post), FIX-ADS-DECISIONS (review items a-h),
   FIX-EXAM-2 (trap matcher, service ids, six real sits), W-OWN-SITE-3

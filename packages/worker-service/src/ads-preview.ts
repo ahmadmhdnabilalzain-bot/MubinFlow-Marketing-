@@ -14,7 +14,7 @@ import type {
 import type { JobEnv } from "./jobs";
 
 export const SHOWN = "ads-shown", ACTS = "ads-act", ROUNDS = "ads-rounds",
-  PIECES = "ads-pieces";
+  PIECES = "ads-pieces", ACT_ROWS = "ads-act-row";
 
 /** Makes the creatives of a plan: one for each platform it holds. */
 export type CreativeMaker = (client: string, order: string,
@@ -37,24 +37,24 @@ export const adsPreviewLink = (order: string, plan: string) =>
   `/ads-preview/${encodeURIComponent(order)}/${encodeURIComponent(plan)}`;
 
 /** What the app's signed-in door writes when the client acts. An act
- * keeps its id: the same act written twice is one act. */
+ * keeps its id: the same act written twice is one act. Each act is a
+ * row of its own under its id, so two processes writing at once never
+ * undo each other (a list read and written whole would lose one). */
 export async function recordAdsAct(records: Env["records"],
   client: string, order: string, act: AdsAct): Promise<void> {
-  const key = `${client}/${order}`;
-  // Acts written together queue up: none is lost to another's write.
-  const before = QUEUE.get(key) ?? Promise.resolve();
-  const mine = before.then(async () => {
-    const now = await records.get<AdsAct[]>(ACTS, key) ?? [];
-    if (now.some((a) => a.id === act.id)) return;
-    await records.put(ACTS, key, [...now, act]);
-  });
-  const tail = mine.catch(() => undefined);
-  QUEUE.set(key, tail);
-  try { await mine; } finally {
-    if (QUEUE.get(key) === tail) QUEUE.delete(key);
-  }
+  await records.put(ACT_ROWS, `${client}/${order}/${act.id}`, act);
 }
-const QUEUE = new Map<string, Promise<void>>();
+
+/** The acts of an order: the rows, and any kept before as one list. */
+async function actsOf(records: Env["records"], client: string,
+  order: string): Promise<AdsAct[]> {
+  const key = `${client}/${order}`;
+  const old = await records.get<AdsAct[]>(ACTS, key) ?? [];
+  const rows = await records.list<AdsAct>(ACT_ROWS, `${key}/`);
+  const seen = new Set<string>();
+  return [...old, ...rows.map((r) => r.value)].filter((a) =>
+    !seen.has(a.id) && !!seen.add(a.id));
+}
 
 const NAMES: Record<AdsPlatform, { en: string; ar: string }> = {
   meta: { en: "Meta", ar: "ميتا" }, tiktok: { en: "TikTok", ar: "تيك توك" },
@@ -118,8 +118,7 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
       return shown;
     },
     async acts(client, order) {
-      const all = await e.records.get<AdsAct[]>(ACTS,
-        `${client}/${order}`) ?? [];
+      const all = await actsOf(e.records, client, order);
       // By the instant (an offset may differ); equal ones keep order.
       const t = (a: AdsAct) => Date.parse(a.at);
       return [...all].sort((a, b) => Number.isNaN(t(a) - t(b)) ? 0

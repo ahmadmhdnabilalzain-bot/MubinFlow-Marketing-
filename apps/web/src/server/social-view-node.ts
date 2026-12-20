@@ -38,6 +38,14 @@ export async function socialDelivery(client: string, order: string) {
     `${client}/${order}`);
 }
 
+/** The package of a logo order (its own area, `logo-delivery`) when
+ * a file was kept for it. */
+export async function logoDelivery(client: string, order: string) {
+  const d = await serviceRecords()?.get<Partial<DeliveryRow>>(
+    "logo-delivery", `${client}/${order}`);
+  return d?.ref ? d as DeliveryRow : undefined;
+}
+
 export async function socialDeliveries(client: string) {
   const r = serviceRecords();
   return r ? (await r.list<DeliveryRow>("social-delivery"))

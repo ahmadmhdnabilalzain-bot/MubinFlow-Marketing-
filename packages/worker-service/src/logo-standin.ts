@@ -142,16 +142,13 @@ export function standInMakers(r: ServiceRecords,
       if (!w.kit) return fail("no kit is made");
       const z = deliveryZip(w.kit);
       await keepWork(r, c, o, { ...w, zip: z });
-      await r.put(DELIVERY, key(c, o), { client: c, order: o, ...z });
-      // the client's download reads the order's delivery row and the
-      // kept file, the same door as the other orders' packages
-      if (keepZipFile) {
-        const at = (await events(c, o)).filter((e) =>
-          e.kind === "accepted").at(-1)?.at ?? "";
-        await r.put("social-delivery", key(c, o), { client: c, order: o,
-          name: z.name, ref: keepZipFile(c, Buffer.from(z.base64,
-            "base64")), sha256: z.sha256, bytes: z.bytes, at });
-      }
+      // the client's download reads this row of the logo-delivery area
+      // (the zip kept as a file when the host keeps files, 4tr)
+      const at = (await events(c, o)).filter((e) =>
+        e.kind === "accepted").at(-1)?.at ?? "";
+      await r.put(DELIVERY, key(c, o), { client: c, order: o, ...z,
+        ...(keepZipFile ? { ref: keepZipFile(c, Buffer.from(z.base64,
+          "base64")), at } : {}) });
       return ok;
     },
   };

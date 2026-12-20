@@ -17,7 +17,9 @@ import { marketingPayAsk } from "./pay-ask";
 import {
   dayPeriod, isMonthly, periodOfChoice, type PeriodChoice,
 } from "./period";
-import { MARKETING_PRICE_TABLE, type PriceTable } from "./prices";
+import {
+  MARKETING_PRICE_TABLE, marketingPriceOf, priceKeyOf, type PriceTable,
+} from "./prices";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
@@ -38,6 +40,15 @@ export type FlowDeps = {
   /** LEDGER 4re: whether the client of a job order has finished the
    * intake and confirmed the brief. Absent: not confirmed. */
   briefConfirmed?: (client: string, order: Order) => Promise<boolean>;
+  /** WLA-06: a reason the order cannot be paid yet (a form that is
+   * not filled), in plain words for the client; absent or undefined:
+   * nothing stands in the way. */
+  readyToPay?: (client: string, order: Order) =>
+  Promise<string | undefined>;
+  /** WLA-05: called once an order is saved, so the host may carry
+   * forward what an earlier order of the client already holds (the
+   * ads form, as the content package is carried). */
+  opened?: (client: string, order: Order) => Promise<void>;
   /** MARKETING_PAYMENTS (LEDGER 4qq). Absent: on. */
   paymentsOn?: () => boolean;
   /** The owner's price table (4qs, 4qy). Absent: empty. */
@@ -61,6 +72,16 @@ function serviceOf(s: string | undefined) {
   if (s === undefined) return undefined;
   const hit = MARKETING_SIGNUP_SERVICES.find((x) => x === s);
   return hit ?? "bad";
+}
+
+/** An order at a job's one full price (LEDGER 4re): one line, the
+ * credit held to the new total. */
+function atJobPrice(o: Order, netFils: number): Order {
+  const priced: Order = { ...o, lines: [{ kind: "service",
+    description: `Your ${o.service}, full price`, quantity: 1,
+    unitFils: netFils, netFils }], netFils, grossFils: netFils };
+  return { ...priced, creditFils: Math.min(o.creditFils,
+    priced.grossFils) };
 }
 
 /** The owner a new client gets; the host opens its session. */
@@ -92,17 +113,14 @@ export function createFlow(d: FlowDeps) {
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
     if (o.service === undefined) return { ok: true, order: o };
+    const wait = await d.readyToPay?.(o.client, o);
+    if (wait) return refuse("form-not-filled", wait);
     const ask = marketingPayAsk(o, {
       briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
       paymentsOn: d.paymentsOn?.() ?? true,
       prices: d.prices ?? MARKETING_PRICE_TABLE });
     if (!ask.ok) return ask;
-    const priced: Order = { ...o, lines: [{ kind: "service",
-      description: `Your ${o.service}, full price`, quantity: 1,
-      unitFils: ask.netFils, netFils: ask.netFils }],
-    netFils: ask.netFils, grossFils: ask.netFils };
-    return { ok: true, order: { ...priced,
-      creditFils: Math.min(o.creditFils, priced.grossFils) } };
+    return { ok: true, order: atJobPrice(o, ask.netFils) };
   }
   return {
     start: (email: string) => d.proof.start(email),
@@ -199,10 +217,18 @@ export function createFlow(d: FlowDeps) {
       const t = (await d.tiers.of(client)).find((x) => x.tier === tier);
       const services = t && await d.tiers.prices(client,
         marketingPeriodKey(period), t);
-      const draft = t && services
+      const tiered = t && services
         && buildOrder({ ...t, services }, period.days);
-      if (!draft) return refuse("bad-tier",
+      if (!tiered) return refuse("bad-tier",
         "That tier cannot be ordered.");
+      // a job is for its own price at every step, never the tier's
+      // lines (a content order is priced by its package, later)
+      const jobKey = priceKeyOf({ service: picked });
+      const jobNet = jobKey
+        && marketingPriceOf(d.prices ?? MARKETING_PRICE_TABLE, jobKey);
+      const draft = picked && jobNet
+        ? atJobPrice({ ...tiered, service: picked } as Order, jobNet)
+        : tiered;
       const id = marketingPeriodOrderId(client, period);
       const had = await d.book.order(client, id);
       if (had?.state === "paid") {
@@ -233,6 +259,7 @@ export function createFlow(d: FlowDeps) {
         state: "awaiting-payment", notices: [],
         createdAt: d.now().toISOString() };
       await d.book.saveOrder(order);
+      await d.opened?.(client, order);
       if (creditFils > 0 && study && study.creditedTo !== id) {
         await d.book.saveOrder({ ...study, creditedTo: id });
       }

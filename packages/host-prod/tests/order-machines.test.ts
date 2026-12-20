@@ -16,6 +16,7 @@ import {
   confirmSocialBrief, openSocialOrder, recordsPorts,
 } from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
+import { logoWiring } from "../src/logo-wiring";
 import { writeSocialForm } from "../src/social-form";
 import { recordSearchStep, startSearchOrder }
   from "@payroll/marketing-worker-service";
@@ -312,6 +313,31 @@ describe("a signed paid event reaches each order machine", () => {
     expect(got).toEqual([OID]);
     await w.h.close();
   }, 60_000);
+  it("logo: the signed intake's answers reach the order's file",
+    async () => {
+      process.env["MARKETING_PAYMENTS"] = "1";
+      const h = await host(await freshDb());
+      const at = new Date().toISOString();
+      const put = await h.ports.store.create(CLIENT, "intake-chat", {
+        client: CLIENT, service: "logo-identity", order: OID,
+        status: "handed-over", sector: "food-drink", scenario: null,
+        turns: [], brief: {}, briefVersion: 1, uploads: [],
+        study: null, ready: true, startedAt: at,
+        directionPicked: "refined-wordmark",
+        floor: { names: { value: "Demo Bakery", at },
+          feel: { value: "warm, friendly", at },
+          usages: { value: "Shop sign, boxes", at } } } as never);
+      expect(put.ok, JSON.stringify(put)).toBe(true);
+      const m = logoWiring(h, () => ({ env: {} }) as never, "w").machine;
+      await m.paid({ client: CLIENT, order: OID, at,
+        event: { id: "evt-l2", amountFils: 100 } });
+      const file = await pgRecords(h.db, h.time.iso).get<{
+        intake?: unknown }>("logo-order-file", `${CLIENT}/${OID}`);
+      expect(file?.intake).toEqual({ name: "Demo Bakery",
+        sector: "food-drink", feelings: "warm, friendly",
+        uses: "Shop sign, boxes", direction: "refined-wordmark" });
+      await h.close();
+    }, 60_000);
   it("logo: with none wired, the host's own machine takes the payment "
     + "onto the order and says making waits (LEDGER 4tr)", async () => {
     process.env["MARKETING_PAYMENTS"] = "1";

@@ -1636,3 +1636,10 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vq: Lead, under 4vi ("find a solution with a tool from GitHub ... There will
   never be an Arabic reviewer or reader") and the judging hold (4oj, 4ok, 4sm,
   which only the owner lifts): an Arabic client...
+- 4vr: "Yea fine", to the lead's question "Do you want me to let the AI Arabic
+  checker review our client messages, capped at USD 15?".
+- 4vs: "Let one of the agents from the logo and branding team design the invoice
+  template". The invoice template is made through the coded flow (4lc) as an
+  internal logo-and-identity order for our own...
+- 4vt: "But wait, is the pool done?" / "If not then dont proceed with invoice
+  template cause it will burn alot of tokens".

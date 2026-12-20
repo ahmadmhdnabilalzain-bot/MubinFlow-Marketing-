@@ -51,11 +51,11 @@ describe("the month's report", () => {
   it("sets the figures from before beside the figures of the month",
     async () => {
       const r = await seeded();
-      const ran = await r.jobs("2026-12-31T05:00:00.000Z");
+      const ran = await r.jobs("2027-01-02T05:00:00.000Z");
       expect(ran).toEqual([{ job: `ads-report:${ORDER}`,
-        slot: "2026-12-01", state: "done" }]);
-      expect(r.asked).toEqual(["meta 2026-12-01 2026-12-30",
-        "tiktok 2026-12-01 2026-12-30"]);
+        slot: "2026-12-02", state: "done" }]);
+      expect(r.asked).toEqual(["meta 2026-12-02 2026-12-31",
+        "tiktok 2026-12-02 2026-12-31"]);
       const rep = (await r.records.get<{ rows: { platform: string;
         before: AdsTotals; now: AdsTotals; change: Record<string, number> }[];
       spentAed: number; approvedAed: number }>(REPORT, KEY))!;
@@ -68,8 +68,8 @@ describe("the month's report", () => {
   it("is made once, and the client is told once, in both languages",
     async () => {
       const r = await seeded();
-      await r.jobs("2026-12-31T05:00:00.000Z");
-      expect(await r.jobs("2027-01-02T05:00:00.000Z")).toEqual([]);
+      await r.jobs("2027-01-02T05:00:00.000Z");
+      expect(await r.jobs("2027-01-04T05:00:00.000Z")).toEqual([]);
       const told = (await r.msgs()).filter((m) => m.en.includes("first month"));
       expect(told).toHaveLength(1);
       expect(told[0]!.en).toContain(
@@ -82,7 +82,7 @@ describe("the month's report", () => {
   it("shows no earlier figure where none was read, and invents none",
     async () => {
       const r = await seeded({ baseline: { meta: before.meta } });
-      await r.jobs("2026-12-31T05:00:00.000Z");
+      await r.jobs("2027-01-02T05:00:00.000Z");
       const m = (await r.msgs()).find((x) => x.en.includes("first month"))!;
       expect(m.en).toMatch(/TikTok: 3,000 people reached \(before -; new\)/);
       expect(m.en).toContain("Where earlier figures are missing");
@@ -91,7 +91,7 @@ describe("the month's report", () => {
     async () => {
       const r = await seeded({ baseline: { meta: T(0, 0, 0, 0),
         tiktok: before.tiktok } });
-      await r.jobs("2026-12-31T05:00:00.000Z");
+      await r.jobs("2027-01-02T05:00:00.000Z");
       const m = (await r.msgs()).find((x) => x.en.includes("first month"))!;
       expect(m.en).toContain("4,200 people reached (before 0; new)");
       expect(m.en).not.toMatch(/Infinity|NaN/);
@@ -100,11 +100,11 @@ describe("the month's report", () => {
     async () => {
       const r = await seeded();
       r.ports.run.totals = async () => { throw new Error("no answer"); };
-      expect((await r.jobs("2026-12-31T05:00:00.000Z"))[0]!.state)
+      expect((await r.jobs("2027-01-02T05:00:00.000Z"))[0]!.state)
         .toBe("retrying");
       expect(await r.records.get(REPORT, KEY)).toBeUndefined();
       r.ports.run.totals = async (_c, _o, x) => month[x]!;
-      expect((await r.jobs("2027-01-01T05:00:00.000Z"))[0]!.state)
+      expect((await r.jobs("2027-01-03T05:00:00.000Z"))[0]!.state)
         .toBe("done");
     });
   it("words a decline as a decline", () => {

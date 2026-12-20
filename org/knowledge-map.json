@@ -2638,6 +2638,14 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4vr:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -11688,6 +11696,52 @@
    "segment": "studies",
    "in": {
     "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/website/rv-k-site-commerce.md",
+   "services": [
+    "logo-and-identity",
+    "website"
+   ],
+   "segment": "studies",
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/seo-geo/rv-k-seo-fix.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "seo-geo"
+   ],
+   "segment": "studies",
+   "in": {
+    "seo-geo": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/common/rv-k-roi-wording.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "docs/references/social-content/rv-k-roi.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
      "segment": "craft"
     }
    }

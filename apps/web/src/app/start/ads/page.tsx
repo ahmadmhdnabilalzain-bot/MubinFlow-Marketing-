@@ -1,6 +1,7 @@
 import { getLocale } from "next-intl/server";
 import {
-  ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES, ADS_PLATFORMS, ADS_TIERS,
+  ADS_EMIRATES, ADS_GOALS, ADS_LANGUAGES, ADS_PLATFORMS, ADS_SALES_EVENTS,
+  ADS_TIERS,
 } from "@payroll/contract";
 import { Submit } from "../../../components/client/submit";
 import { Card, Frame } from "../../../components/signup/frame";
@@ -23,6 +24,16 @@ const en = {
   budget: "Monthly ad budget in AED (paid by you to the platforms)",
   budgetNote: "This is your own money, spent on the ad platforms. "
     + "We never take it.",
+  where: "For Facebook and Instagram ads, fill in the one that matches "
+    + "your goal (they are your own Page, pixel and app)",
+  leadPage: "Enquiries and bookings: your Facebook Page number",
+  leadForm: "Enquiries and bookings: your instant form number",
+  leadLink: "Enquiries and bookings: the page people go to (https://)",
+  pixel: "Sales: your pixel number",
+  pixelEvent: "Sales: the event to count",
+  appId: "App installs: your app number",
+  appStore: "App installs: the store",
+  appUrl: "App installs: the store page (https://)",
   tier: "Package",
   tierOpen: "Decide later",
   save: "Save my ads form",
@@ -53,6 +64,16 @@ const ar: typeof en = {
   language: "لغة الإعلان",
   budget: "ميزانية الإعلان الشهرية بالدرهم (تدفعها أنت للمنصات)",
   budgetNote: "هذا مالك الخاص ينفق على منصات الإعلان. لا نأخذه أبداً.",
+  where: "لإعلانات فيسبوك وإنستغرام، املأ ما يناسب هدفك (صفحتك "
+    + "وبكسل موقعك وتطبيقك أنت)",
+  leadPage: "استفسارات وحجوزات: رقم صفحتك على فيسبوك",
+  leadForm: "استفسارات وحجوزات: رقم نموذجك الفوري",
+  leadLink: "استفسارات وحجوزات: الصفحة التي يذهب إليها الناس (https://)",
+  pixel: "مبيعات: رقم البكسل",
+  pixelEvent: "مبيعات: الحدث المراد عدّه",
+  appId: "تثبيت التطبيق: رقم تطبيقك",
+  appStore: "تثبيت التطبيق: المتجر",
+  appUrl: "تثبيت التطبيق: صفحة المتجر (https://)",
   tier: "الباقة",
   tierOpen: "أقرر لاحقاً",
   save: "حفظ نموذج إعلاناتي",
@@ -115,6 +136,21 @@ export default async function AdsForm({ searchParams }:
         <input name="budget" inputMode="numeric" required dir="ltr"
           className={input} /></label>
       <p className="app-t-small m-0">{w.budgetNote}</p>
+      <fieldset className="grid gap-2"><legend>{w.where}</legend>
+        {([["lead-page", w.leadPage], ["lead-form", w.leadForm],
+          ["lead-link", w.leadLink], ["pixel-id", w.pixel],
+          ["app-id", w.appId], ["app-url", w.appUrl]] as const).map(
+          ([n, l]) => <label key={n} className="grid gap-1">{l}
+            <input name={n} dir="ltr" className={input} /></label>)}
+        <label className="grid gap-1">{w.pixelEvent}
+          <select name="pixel-event" className={input}>
+            {ADS_SALES_EVENTS.map((e) => <option key={e} value={e}>{e}
+            </option>)}</select></label>
+        <label className="grid gap-1">{w.appStore}
+          <select name="app-store" className={input}>
+            <option value="apple">App Store</option>
+            <option value="google">Google Play</option></select></label>
+      </fieldset>
       <label className="grid gap-1">{w.tier}
         <select name="tier" className={input}>
           <option value="">{w.tierOpen}</option>

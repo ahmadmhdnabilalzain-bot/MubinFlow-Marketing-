@@ -1,0 +1,163 @@
+W-LAUNCH-WEBSITE: one UAE website client, end to end, on the
+production door (host-prod machines, the real store on an in-process
+PostgreSQL, a signed Stripe event, the real order watch and
+runOrderRules). Stood in (4sm): the seats and makers that need a live
+model (council, concepts, previews, pictures, build page, motion, the
+judging), every one by a recorded output; the checks' recorded results
+for the site bar. No paid call, no real account, nothing published,
+nobody contacted.
+Run: npx vitest run --config vitest.journeys.config.ts
+  tests/journeys/website-launch.test.ts   (2 walks: en, ar)
+The test opens the pre-make gate in code, as the tool tests do (4tr);
+on the door the owner's pause stands, so the order stops at its first
+made step until the owner lifts it.
+
+READING THIS FILE. A line "[en] ..." is a step of the walk and what the
+client saw. "BREAK WL-n" is something the walk met; the walk goes on
+past it on the one fact named. "WL-9 fixed" is a break fixed here.
+
+THE WALK (printed by the test; each line is one step)
+[en] sign-up by e-mail code ok; website chosen; order demo-bakery-d6a2b5-2026-12-20-45d, job C-0001-J001
+[en] form (chat): pages "Home, shop, about, contact"; goal "Order a cake on WhatsApp"; language "English and Arabic"; sections "A home bakery selling custom cakes in Dubai. Hero, signature cakes, ho"
+[en] payment by a signed event; the production door: {"state":"done","result":{"started":"demo-bakery-d6a2b5-2026-12-20-45d"}}
+[en] BREAK WL-1 after the paid unit the order file exists: false
+[en] BREAK WL-2 the machine's own applyPayments ran before any file existed and deleted the verified payment: 0 recorded payments left
+[en] BREAK WL-4 the production door wires no makers: null; every bound step answers "no maker is connected"
+[en] order file opened from the signed intake through the flow's own init: demo-bakery-d6a2b5/order.json
+[en] client sees (en): "We are now working on the design direction. Expect it by 2026-12-26."
+[en] steps to the client's turn: website-concept > website-concept-pictures > pick
+[en] concepts: 5 shown to the client; client sees (en): "Your turn: please choose the website concept you like best. We carry on within a day of your reply, and expect"
+[en] pick: c3 joined the order at its lock: [{"pick":"c3","order":["c3","c1","c2","c4","c5"],"turnedDown":[],"comments":"Warmer colours, please","by":{"name":"Noor","role":"client"},"at":"2026-12-20T23:59:28.604Z"}]
+[en] steps after the pick: website-visuals > website-design > website-motion-choice
+[en] client sees (en): "Your turn: please choose how much movement the site has. We carry on within a day of your reply, and"
+[en] BREAK WL-6 the client's motion choice has no screen or bridge in the app; the flow's own move filed it: ok
+[en] steps after the motion choice: website-motion > approve
+[en] client sees (en): "Your turn: please check the site and give your final approval. We carry on within a day of your repl" link /client/job/C-0001-J001
+[en] WL-9 fixed: the approval message links the job's page: /client/job/C-0001-J001; the pick's links the concepts page: /client/job/C-0001-J001/concepts
+[en] order rules 25 hours on, the client owing the approval: []; reminders queued: 0
+[en] BREAK WL-11 the built site is on the order file only: the change chat answers "no-build" until a website-build document is in the store
+[en] revision round 1: asked, said back, confirmed true; made true; reviewed true; client lines: "I will make the phone number larger. Shall I go ahead? Two 
+[en] BREAK WL-10 the client's approval is in the store; the order file still stands at "approve"
+[en] BREAK WL-13 no step of the production door runs site_check and the cold review on the client's build; the delivery refuses until they are filed (stood in)
+[en] approval put on the order file (stand-in for the missing bridge); the order stands at "hosting"
+[en] BREAK WL-12 the line told at the hosting step is refused by the owner terms, and the tick throws: client message breaks an owner term: 4gl (the agency does not post: never offer to post or publish): "Your turn: please share your hosting details so we can pub
+[en] hand-over: zip delivered for C-0001-J001; zip holds 37 files: index.html, guide/index.html, guide/godaddy.html, guide/namecheap.html, guide/cloudflare.html, guide/squarespace.html, guide/hostinger.html, guide/porkbun.html, guide/ae.html, guide/netlify.html, guide/vercel.html, guide/cloudflare-pages.html, guide/github-pages.html, guide/cpanel.html, guide/dns.html, guide/https.html, guide/check.html, guide/ar/index.html, guide/ar/godaddy.html, guide/ar/namecheap.html, guide/ar/cloudflare.html, guide/ar/squarespace.html, guide/ar/hostinger.html, guide/ar/porkbun.html, guide/ar/ae.html, guide/ar/netlify.html, guide/ar/vercel.html, guide/ar/cloudflare-pages.html, guide/ar/github-pages.html, guide/ar/cpanel.html, guide/ar/dns.html, guide/ar/https.html, guide/ar/check.html, reports/LICENCE.txt, reports/scan-report.md, reports/audit-ai-visibility-schema.md, README.txt
+[en] client sees (en): "Your website demo-bakery-d6a2b5-site is finished. Download it from your order page. This is your web"
+[en] nothing published: no hosting record, no live check; the zip is the whole hand-over
+[en] BREAK WL-14 the order rules read the order as job "client" (the file's kind, not the job number C-0001-J001): approved false, rounds used 0 although the client approved and one round was made
+[en] support window: order rules at day 1 [], day 31 []; the order is open: true
+[en] BREAK WL-3 rivals study job: not-connected (not connected: vendor:google is not connected: the maps source needs its key)
+[en] client e-mails waiting in the outbox: 0; no mail provider is set, so none is sent (SUP-05)
+[en] BREAK WL-5 the flow's own filing of a maker's record refused it (the opened order holds no business read): REFUSED website-concept-pictures: no business read; no work | REFUSED website-concept-pictures: concept-preview is not signed off | REFUSED website-visuals: no business read; no work
+[en] BREAK WL-8 the flow's own build command threw, not refused: REFUSED (thrown) judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold); rules still unprov
+[en] BREAK WL-7 website-motion has no maker on the door (Gemini has no key): a static choice still waits for it; its record is stood in
+[en] HOLD 4sm judging: the director's approval of the concept and the pictures' judging are recorded stand-ins (judgedBy on the file): ["website-concept","website-concept-pictures","website-visuals","website-design","website-motion"]
+[ar] sign-up by e-mail code ok; website chosen; order demo-bakery-28a75e-2026-12-20-45d, job C-0001-J001
+[ar] form (chat): pages "Home, shop, about, contact"; goal "Order a cake on WhatsApp"; language "Arabic first, English second"; sections "A home bakery selling custom cakes in Dubai. Hero, signature cakes, ho"
+[ar] payment by a signed event; the production door: {"state":"done","result":{"started":"demo-bakery-28a75e-2026-12-20-45d"}}
+[ar] BREAK WL-1 after the paid unit the order file exists: false
+[ar] BREAK WL-2 the machine's own applyPayments ran before any file existed and deleted the verified payment: 0 recorded payments left
+[ar] BREAK WL-4 the production door wires no makers: null; every bound step answers "no maker is connected"
+[ar] order file opened from the signed intake through the flow's own init: demo-bakery-28a75e/order.json
+[ar] client sees (ar): "We are now working on the design direction. Expect it by 2026-12-26."
+[ar] steps to the client's turn: website-concept > website-concept-pictures > pick
+[ar] concepts: 5 shown to the client; client sees (ar): "Your turn: please choose the website concept you like best. We carry on within a day of your reply, and expect"
+[ar] pick: c3 joined the order at its lock: [{"pick":"c3","order":["c3","c1","c2","c4","c5"],"turnedDown":[],"comments":"Warmer colours, please","by":{"name":"Noor","role":"client"},"at":"2026-12-21T00:00:02.526Z"}]
+[ar] steps after the pick: website-visuals > website-design > website-motion-choice
+[ar] client sees (ar): "Your turn: please choose how much movement the site has. We carry on within a day of your reply, and"
+[ar] BREAK WL-6 the client's motion choice has no screen or bridge in the app; the flow's own move filed it: ok
+[ar] steps after the motion choice: website-motion > approve
+[ar] client sees (ar): "Your turn: please check the site and give your final approval. We carry on within a day of your repl" link /client/job/C-0001-J001
+[ar] WL-9 fixed: the approval message links the job's page: /client/job/C-0001-J001; the pick's links the concepts page: /client/job/C-0001-J001/concepts
+[ar] order rules 25 hours on, the client owing the approval: []; reminders queued: 0
+[ar] BREAK WL-11 the built site is on the order file only: the change chat answers "no-build" until a website-build document is in the store
+[ar] revision round 1: asked, said back, confirmed true; made true; reviewed true; client lines: "I will make the phone number larger. Shall I go ahead? Two 
+[ar] BREAK WL-10 the client's approval is in the store; the order file still stands at "approve"
+[ar] BREAK WL-13 no step of the production door runs site_check and the cold review on the client's build; the delivery refuses until they are filed (stood in)
+[ar] approval put on the order file (stand-in for the missing bridge); the order stands at "hosting"
+[ar] BREAK WL-12 the line told at the hosting step is refused by the owner terms, and the tick throws: client message breaks an owner term: 4gl (the agency does not post: never offer to post or publish): "Your turn: please share your hosting details so we can pub
+[ar] hand-over: zip delivered for C-0001-J001; zip holds 37 files: index.html, guide/index.html, guide/godaddy.html, guide/namecheap.html, guide/cloudflare.html, guide/squarespace.html, guide/hostinger.html, guide/porkbun.html, guide/ae.html, guide/netlify.html, guide/vercel.html, guide/cloudflare-pages.html, guide/github-pages.html, guide/cpanel.html, guide/dns.html, guide/https.html, guide/check.html, guide/ar/index.html, guide/ar/godaddy.html, guide/ar/namecheap.html, guide/ar/cloudflare.html, guide/ar/squarespace.html, guide/ar/hostinger.html, guide/ar/porkbun.html, guide/ar/ae.html, guide/ar/netlify.html, guide/ar/vercel.html, guide/ar/cloudflare-pages.html, guide/ar/github-pages.html, guide/ar/cpanel.html, guide/ar/dns.html, guide/ar/https.html, guide/ar/check.html, reports/LICENCE.txt, reports/scan-report.md, reports/audit-ai-visibility-schema.md, README.txt
+[ar] client sees (ar): "Your website demo-bakery-28a75e-site is finished. Download it from your order page. This is your web"
+[ar] nothing published: no hosting record, no live check; the zip is the whole hand-over
+[ar] BREAK WL-14 the order rules read the order as job "client" (the file's kind, not the job number C-0001-J001): approved false, rounds used 0 although the client approved and one round was made
+[ar] support window: order rules at day 1 [], day 31 []; the order is open: true
+[ar] BREAK WL-3 rivals study job: not-connected (not connected: vendor:google is not connected: the maps source needs its key)
+[ar] client e-mails waiting in the outbox: 0; no mail provider is set, so none is sent (SUP-05)
+[ar] BREAK WEB-AR (held, owner): 5 order lines were served in English to the Arabic reader
+[ar] BREAK WL-5 the flow's own filing of a maker's record refused it (the opened order holds no business read): REFUSED website-concept-pictures: no business read; no work | REFUSED website-concept-pictures: concept-preview is not signed off | REFUSED website-visuals: no business read; no work
+[ar] BREAK WL-8 the flow's own build command threw, not refused: REFUSED (thrown) judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold); rules still unprov
+[ar] BREAK WL-7 website-motion has no maker on the door (Gemini has no key): a static choice still waits for it; its record is stood in
+[ar] HOLD 4sm judging: the director's approval of the concept and the pictures' judging are recorded stand-ins (judgedBy on the file): ["website-concept","website-concept-pictures","website-visuals","website-design","website-motion"]
+
+THE FORM. No separate website form exists in the app (there is no
+apps/web/src/app/start/website). The brief's four facts, pages, goal,
+language and sections, are what the intake chat holds: pages, action
+(the goal) and language are floor answers of the website question set
+and the sections are the brief's headings; all are in the signed intake
+and the walk asserts them. The client's own page for the chat is the
+chat. Told to the lead as WL-0 (a decision, not a defect).
+
+TABLE OF BREAKS (file:line is where the cause is)
+id     step                  what happens                              where                                          state
+WL-0   website form          no form page; the chat holds the facts    apps/web/src/app/start/                        for the lead
+WL-1   paid, order file      the paid unit says "started" and no       packages/host-prod/src/order-machines.ts:110   FIXED in
+                             order.json exists: nothing ticks          (the website machine's paid())                 website-open.ts
+                                                                                                                      (new, tested); the
+                                                                                                                      call is the lead's
+WL-2   paid, payment lost    applyPayments deletes the verified        packages/host-prod/src/runner-orders.ts:124    for the lead:
+                             payment when no file holds the order,     (delete runs outside the `if (file)`)          `continue` when no
+                             so it is never on the file                                                               file; openWebsiteOrder
+                                                                                                                      records it again
+WL-3   rivals study          job rival-study: not-connected (maps      packages/host-prod/src/study.ts:49             needs the maps key
+                             vendor off, no profile)                   (refreshRivals)                                and a profile
+WL-4   makers                the door wires no makers: every bound     packages/host-prod/src/runner-wiring.ts:208    for the lead
+                             step says "no maker is connected"         (order: { files, tools } has no makers)
+WL-5   filing                the flow refuses a maker's record on an   tools/lib/visual-flow-make.mjs (business read) FIXED in part: the
+                             opened order: no business read, concept   and tools/lib/visual-flow-init.mjs `init`       signed chain is given
+                             preview not signed off                    (no --read)                                    (--signed client-
+                                                                                                                      brief); the business
+                                                                                                                      read has no maker
+WL-6   motion choice         the client is asked to choose; the app    apps/web/src/app/client (no screen); nothing   for the lead
+                             has no screen or bridge into the file     writes order.motion except the flow's CLI
+WL-7   motion maker          website-motion has no maker (no Gemini    tools/lib/website-makers.mjs:38                named gap; even a
+                             key): a static choice still waits for it                                                 static site waits
+WL-8   build                 flow.main("build") THROWS under the       tools/visual-flow.mjs:308 (build, pick,        for the lead: the job
+                             judging hold; the job gives up after 3    motion are not in the list that skips          gave up for good on
+                             and the order is dead at website-build    ensureReferences)                              the first run of the
+                                                                                                                      walk
+WL-9   pick/approve links    the client's turns carried no link        packages/worker-service/src/website-order.ts   FIXED: the pick links
+                                                                       (tell / announce)                              /client/job/<job>/
+                                                                                                                      concepts, the rest
+                                                                                                                      /client/job/<job>
+WL-10  approval, hosting     the client's final approval is in the     no code sets order.approved / order.hosting    for the lead
+                             store; the order file stays at "approve"  (read in tools/lib/website-state.mjs:47)
+WL-11  built site            the build is on the order file only: the  tools/lib/website-steps.mjs:118 (build is       for the lead
+                             change chat says "no-build"               filed without --doc)
+WL-12  hosting line          the line told at the hosting step breaks  org/client-arabic/en.json:115 (and its ar)    for the lead; Arabic
+                             owner terms 4gl and 4qt and the tick      "share your hosting details so we can          needs its gate. Suggest:
+                             THROWS: all of that client's jobs stop    publish"                                       "tell us where the
+                                                                                                                      site should go, so
+                                                                                                                      we can hand it over"
+WL-13  site bar              no step runs site_check and the cold      no wiring; delivery refuses (job-launch-       for the lead
+                             review on a client's build; delivery      gate.ts:94)
+                             refuses
+WL-14  order rules           the rules read the order as job "client"  tools/lib/scheduler-wiring.mjs:71 (job: o.job is  for the lead: use
+                             (its kind), not the job number: the       the kind)                                      o.jobNumber. Reminders,
+                             approval and the rounds are never seen,                                                  the 7-day question
+                             and the reminder owed after 25 hours is                                                  and the close all
+                             never queued                                                                             depend on it
+WL-15  order id              the port lists the order by the client's  tools/lib/website-order-port.mjs:orders         low; for the lead
+                             folder, so the rules key it client/client
+WEB-AR Arabic lines          every order line and the delivery         org/client-arabic/gated.json (empty); the      held (4me, 4oj, 4ok):
+                             message are served in English to the      Arabic gate needs a live run                   the gate is not run
+                             Arabic reader                                                                            here
+HOLD   judging (4sm)         the director's approval of the concept    org judging hold; recorded as `judgedBy` on    owner's hold; stood in
+                             and the picture judging have no seat      the file                                       and named
+                             on the door
+PRE    not mine, on the base: worker-service tests/ads-preflight.test.ts (1 failing); host-prod tests/ads-doors.test.ts
+       (1 failing); host-prod tsconfig.node.json
+       errors in tests/ads-accounts.test.ts:27 and tests/live-fix-social-order.test.ts:44; tests/journeys/
+       website-concepts.test.ts:34 (type). The first baseline failure of the brief, WEB-AR, is the held gate above.
+
+The walk fails when a break is fixed (WL-2, WL-8, WL-10, WL-12, WL-14
+are asserted as found): update the report then.

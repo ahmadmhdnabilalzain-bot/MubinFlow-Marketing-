@@ -24,7 +24,7 @@ export { operatorService, OPERATOR, type OperatorService, type PriceRow }
 export { buildEngines, INSTALL, type Finishing } from "./finishing";
 export { hostServices, type HostServices, type ServicesOptions }
   from "./services";
-export { signupOf, PLACEHOLDER_SUPPLIER, type SignupWorld }
+export { signupOf, type SignupWorld }
   from "./signup";
 export { signInWithRows, syncRows, resyncPlatform, withCapabilities, rowsFor,
   type LimitOf, type Quota } from "./capabilities";
@@ -50,13 +50,18 @@ export { machinesOf, orderStarter, type OrderMachine,
 export { allOrderWatch, socialWatch, searchWatch } from "./order-watch";
 export { searchDoors, searchWiring, verdictOf,
   type Ask, type DoorOpts } from "./search-doors";
+export { gscDoor, gscOf, GOOGLE_APP_SECRETS } from "./search-gsc";
+export { agreedQuestions, namedIn, reportFacts, siteNames,
+  type FactsOpts, type GscDoor } from "./search-facts";
 export { askOf, searchRules } from "./runner-wiring";
 export {
   registerSchedule, scheduleWiringOf, type ScheduleWiring,
 } from "./schedule-doors";
 export {
-  actAds, adsDoorsOf, adsOrderPort, adsViewOf, metaInputsOf,
+  actAds, adsDoorsOf, adsOrderPort, adsViewOf, liftAds, metaInputsOf,
   type AdsActInput, type AdsDoors, type AdsSeams,
 } from "./ads-doors";
 export { briefGated, replyFactsOf, repliesStep } from "./ads-replies-door";
 export { adsFormStore } from "./ads-form";
+export { adsFormGate, FILL_THE_FORM } from "./ads-checkout";
+export { adsMaker, creativesFrom, panelReadOver } from "./ads-maker";

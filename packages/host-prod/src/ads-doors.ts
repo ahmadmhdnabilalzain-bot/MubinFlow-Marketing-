@@ -7,7 +7,8 @@
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
 import { createHash } from "node:crypto";
-import type { MarketingAdsForm } from "@payroll/contract";
+import { ADS_GOAL_DESTINATION, type MarketingAdsForm }
+  from "@payroll/contract";
 import type { OrderWatch } from "@payroll/marketing-site-deploy";
 import {
   ADS_ORDER_STATE, ADS_ORDERS, adsOrderWatch, adsPreviewOver, adsReplies,
@@ -16,6 +17,8 @@ import {
   type AdsAct, type AdsConfig, type AdsOrderPort, type AdsPlatform,
   type AdsPorts, type AdsRunPort, type AdsState, type CreativeMaker,
   type JobEnv, type JobPorts, type ReplyDoor, type ReplyFacts, type ReplyModel,
+  type ListenDeps, type CrisisDeps, guardReplies, guardSpend,
+  type CrisisLift,
 } from "@payroll/marketing-worker-service";
 import type { Http } from "@payroll/marketing-connect-zernio";
 import type { ProdHost } from "./build";
@@ -25,8 +28,12 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
+import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
+import { askOf, readerOf } from "./model-ask";
+import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
+import { briefOfBook } from "./social-ports";
 
 /** What a host that joins a platform adds; none is set in production
  * before the owner opens the platforms (4uo, 4lh). */
@@ -35,10 +42,21 @@ export type AdsSeams = { http?: Http;
   /** Meta's connector, held by the order machine alone. */
   meta?: MetaAdsDeps; run?: AdsRunPort;
   doors?: Partial<Record<AdsPlatform, ReplyDoor>>; model?: ReplyModel;
-  creatives?: CreativeMaker; maySpend?: AdsPorts["maySpend"] };
+  creatives?: CreativeMaker; maySpend?: AdsPorts["maySpend"];
+  /** The model doors of the creative maker and its blind readers; none
+   * is a named hold (WLA-01), never canned text. */
+  ask?: Ask | null; read?: Ask | null;
+  /** The weekly listening digest, the catalogue ads and the comment
+   * crisis watch (WLA-03): each runs only with its door. */
+  listen?: ListenDeps; commerce?: JobPorts["adsCommerce"];
+  crisis?: CrisisDeps };
 
 export type AdsDoors = { ports: AdsPorts; watch: OrderWatch; step: Step;
-  env: () => JobEnv };
+  env: () => JobEnv;
+  /** The ads jobs' own doors, for the worker's and the runner's job
+   * ports: the order's, and each of the others that is joined. */
+  jobs: Pick<JobPorts, "adsOrders" | "adsListen" | "adsCommerce"
+    | "adsCrisis"> };
 
 const DAY = 864e5;
 const records = (h: ProdHost) => pgRecords(h.db, h.time.iso);
@@ -101,6 +119,32 @@ const GOAL = { enquiries: "LEAD_GENERATION", bookings: "LEAD_GENERATION",
 const LANG = { english: "en", "modern-standard-arabic": "ar",
   "emirati-arabic": "ar" } as const;
 
+/** The form's destination as Meta's own plan names it (pixel, instant
+ * form, store page). An instant form's ads are made from words and a
+ * stored picture, not from a post: each creative needs the picture's
+ * hash kept in `ads-images`; one without is a named hold. */
+function destinationOf(f: MarketingAdsForm, creatives: { id: string;
+  text: { en: string } }[], images: Record<string, string>):
+{ ok: true; destination?: Record<string, unknown> }
+  | { ok: false; why: string } {
+  const d = f.destination;
+  // only the goals that need a destination pass one on: another
+  // goal's ads are made from the client's own posts
+  if (!d || ADS_GOAL_DESTINATION[f.goal as keyof typeof
+    ADS_GOAL_DESTINATION] !== d.kind) return { ok: true };
+  if (d.kind === "pixel") return { ok: true, destination: {
+    kind: "website-sales", pixelId: d.pixelId, event: d.event } };
+  if (d.kind === "app") return { ok: true, destination: { kind: "app",
+    appId: d.appId, store: d.store, storeUrl: d.storeUrl } };
+  const none = creatives.find((c) => !images[c.id]);
+  if (none) return { ok: false, why: `the ad ${none.id} has no stored `
+    + "picture for the instant form to be made from" };
+  return { ok: true, destination: { kind: "instant-form",
+    pageId: d.pageId, link: d.link, form: { id: d.formId },
+    copy: Object.fromEntries(creatives.map((c) => [c.id, {
+      message: c.text.en.slice(0, 500), imageHash: images[c.id]! }])) } };
+}
+
 /** The start day kept with the order (its period), or undefined for
  * an order that was never opened. */
 async function storedStart(h: ProdHost, client: string, order: string):
@@ -126,6 +170,9 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     const none = creatives.find((c) => !posts[c.id]);
     if (none) return { ok: false, why: `the ad ${none.id} has no `
       + "Facebook post of the client's to be made from" };
+    const where = destinationOf(f, creatives, await rec.get<Record<string,
+      string>>("ads-images", `${client}/${order}`) ?? {});
+    if (!where.ok) return where;
     const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
     // The order's stored start, never the clock: a retry of the build
     // must carry the same key.
@@ -134,6 +181,7 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     return { ok: true, objective: OBJECTIVE[f.goal],
       start: `${day}T04:00:00.000Z`, posts, placements: ["feed"],
       optimizationGoal: GOAL[f.goal], billingEvent: "IMPRESSIONS",
+      ...(where.destination ? { destination: where.destination } : {}),
       audience: { id: uuid("audience", client, order), client,
         platform: "meta-ads", name: "UAE audience", source: "targeting",
         targeting: { locations: f.emirates, interests: [], languages: [
@@ -151,6 +199,53 @@ const offAccounts = (why: string): AdsPorts["accounts"] => ({
   linked: async () => [],
   connectUrl: async () => { throw new Error(`accounts: ${why}`); } });
 
+/** The creative maker of this host (WLA-01): a seam for a test, else
+ * the real one over the host's model door, with the ranked preflight in
+ * front of the client. With no door the maker throws and the order is
+ * held under that reason: canned text is never sent for a paid order. */
+async function makerOf(h: ProdHost, s: AdsSeams, e: JobEnv):
+Promise<CreativeMaker> {
+  if (s.creatives) return s.creatives;
+  const ask = s.ask !== undefined ? s.ask : await askOf(process.env, {
+    job: "INT-ads-creatives", capEnv: "MARKETING_ADS_CAP_USD",
+    service: "paid-social" }).catch(() => null);
+  const read = s.read !== undefined ? s.read : await readerOf(process.env,
+    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })
+    .catch(() => null);
+  const forms = adsFormStore(h.db, h.time.iso);
+  return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
+    form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
+  h.time.iso);
+}
+
+/** The client's signed-in lift of a comment alarm: written under the
+ * signed-in client's key, so no lift reaches another client's order. */
+export async function liftAds(h: ProdHost, seat: { client: string;
+  name: string }, order: string, alarm: string):
+Promise<{ ok: true } | { ok: false; why: string }> {
+  const rec = records(h);
+  if (!await rec.get(ADS_ORDERS, `${seat.client}/${order}`)) {
+    return { ok: false, why: "no such order" };
+  }
+  const at = h.time.iso();
+  await rec.put(LIFTS, `${seat.client}/${order}/${hex(alarm, at)
+    .slice(0, 24)}`, { id: hex(seat.client, order, alarm).slice(0, 24),
+    at, by: seat.name, signedInAs: seat.client, alarm } satisfies
+    CrisisLift);
+  return { ok: true };
+}
+const LIFTS = "ads-lift";
+
+/** The comment crisis watch on this host: its counts of comments are
+ * not held yet (so only a voice or a trigger word raises an alarm, never
+ * a volume), and a lift is the client's own signed-in act. */
+function crisisDoors(h: ProdHost): CrisisDeps {
+  const rec = records(h);
+  return { baseline: async () => undefined,
+    lifts: async (c, o) => (await rec.list<CrisisLift>(LIFTS,
+      `${c}/${o}/`)).map((x) => x.value) };
+}
+
 async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const rec = records(h);
   const env = (): JobEnv => ({ host: serviceHost(h), records: rec,
@@ -161,26 +256,32 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ? offAccounts(over.off) : over!);
   const gate = spendGates(h.ports.store, h.time.ms).unit;
   const facts = replyFactsOf(h);
-  const replies = briefGated(adsReplies({ doors: s.doors ?? {},
+  const replies = guardReplies(briefGated(adsReplies({ doors: s.doors ?? {},
     now: h.time.iso, model: s.model ?? recordedReplyModel,
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
-      ?? { approved: [], never: [], regulated: true } }), facts);
+      ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
   const ports: AdsPorts = { order, accounts: acc,
-    preview: adsPreviewOver(env(), s.creatives, h.time.iso),
+    preview: adsPreviewOver(env(), await makerOf(h, s, env()),
+      h.time.iso),
     writers: { ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
       ...s.writers }, run: s.run ?? noRun, replies,
-    maySpend: s.maySpend ?? (async (client) => {
+    // no new spend while a comment alarm is open (the crisis hold)
+    maySpend: guardSpend(s.maySpend ?? (async (client) => {
       const r = await gate({ client });
       return r.ok ? { ok: true } : { ok: false, reason: r.reason };
-    }) };
+    }), rec) };
   const base = adsOrderWatch(rec, order.orders);
   // a closed order's running ads are paused before it is marked closed
   const watch: OrderWatch = { facts: base.facts, close: async (c, o, at) => {
     await base.close(c, o, at);
     await pauseClosed(env(), ports, c, o, at);
   } };
-  return { ports, watch, env, step: repliesStep(h, ports) };
+  const jobs: AdsDoors["jobs"] = { adsOrders: ports,
+    ...(s.listen ? { adsListen: s.listen } : {}),
+    ...(s.commerce ? { adsCommerce: s.commerce } : {}),
+    adsCrisis: s.crisis ?? crisisDoors(h) };
+  return { ports, watch, env, step: repliesStep(h, ports), jobs };
 }
 
 const KEPT = new WeakMap<ProdHost, Promise<AdsDoors>>();

@@ -101,7 +101,10 @@ export function adsReplies(deps: RepliesDeps): AdsRepliesPort {
  * answer): shown to the operator, never sent again. */
 export type RepliesRun = { sent: number;
   held: { id: string; why: string }[]; skipped: number;
-  stuck?: { id: string; since: string }[] };
+  stuck?: { id: string; since: string }[];
+  /** The platforms whose inbox could not be read: their window stays
+   * open. Absent when every inbox was read. */
+  unread?: AdsPlatform[] };
 
 /** A refused send is tried this many times in all, with a backoff. */
 export const SEND_TRIES = 3;
@@ -147,7 +150,8 @@ export async function runReplies(port: AdsRepliesPort,
   const run: RepliesRun = { sent: 0, held: [], skipped: 0 };
   for (const platform of platforms) {
     const inbox = await port.inbox(client, order, platform, since)
-      .catch(() => [] as AdsInbound[]);
+      .catch(() => { (run.unread ??= []).push(platform);
+        return [] as AdsInbound[]; });
     for (const m of inbox) {
       const key = `${client}/${order}/${platform}/${m.id}`;
       const seen = await rec.get<Seen>("ads-reply", key);

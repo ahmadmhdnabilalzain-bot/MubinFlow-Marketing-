@@ -37,6 +37,8 @@ export type AdsState = { step: AdsStep; since: string;
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];
   baseline?: Partial<Record<AdsPlatform, AdsTotals>>;
+  /** The days the baseline was read over (inclusive). */
+  baselineRange?: { from: string; to: string };
   plan?: AdsPlan; link?: string;
   creatives: Record<string, CreativeState>; reminded: string[];
   built: Partial<Record<AdsPlatform, AdsBuilt>>;

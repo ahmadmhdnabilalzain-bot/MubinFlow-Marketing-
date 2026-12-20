@@ -3789,3 +3789,18 @@ The owner's words are in
   checkers (hunspell, LanguageTool, CAMeL Tools) all at 0 findings,
   recorded with versions and a text hash. The model seat tier waits
   for the owner's lift; asked once.
+- **4vr** (2026-12-20) Owner: "Yea fine", to the lead's question
+  "Do you want me to let the AI Arabic checker review our client
+  messages, capped at USD 15?". The judging hold is lifted for scope
+  `arabic-gate` (the gate's seats over org/client-arabic groups), cap
+  USD 15 on job INT-arabic-gate; every other judging stays held.
+- **4vs** (2026-12-20) Owner: "Let one of the agents from the logo and
+  branding team design the invoice template". The invoice template is
+  made through the coded flow (4lc) as an internal logo-and-identity
+  order for our own brand, by the business-kit designer with its pool,
+  reviewed by the creative director; the client invoice then renders
+  from that template, EN and AR. Workers never call it good (4tr).
+- **4vt** (2026-12-20) Owner: "But wait, is the pool done?" / "If not
+  then dont proceed with invoice template cause it will burn alot of
+  tokens". W-INVOICE-DESIGN (4vs) waits, not started, until the pool is
+  declared done: door split switched on after its A/B, audit green.

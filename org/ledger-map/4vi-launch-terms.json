@@ -79,5 +79,32 @@
       "tools/arabic-check.test.mjs"
     ],
     "why": "tools tier built by W-ARABIC-GATE"
+  },
+  {
+    "id": "4vr",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "scope arabic-gate lifted; code scope added by W-ARABIC-GATE"
+  },
+  {
+    "id": "4vs",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "invoice made by the business-kit designer, W-INVOICE-DESIGN"
+  },
+  {
+    "id": "4vt",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the invoice brief carries the HELD line until the pool is done"
   }
 ]
