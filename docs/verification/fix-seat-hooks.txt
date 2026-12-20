@@ -1,0 +1,25 @@
+fix-seat-hooks live proof (LEDGER 4kg), 2026-12-20
+Call: claudeAsk, model claude-haiku-5-5, service seo-geo, task: two
+sentences on GEO for a Dubai dental clinic, asked to begin with SETUP if
+any plugin, skill or hook text is in its context. Two calls in a row.
+Flags: --disable-slash-commands --strict-mcp-config --mcp-config {}
+plus new: --setting-sources local. --bare tested and refused: it reads
+no sign-in ("Authentication error"), so it cannot be used here.
+
+BEFORE (no --setting-sources):
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"call":1,"units":{"tokensIn":135812,"tokensOut":151,"cacheRead":132146,"cacheWrite":3664,"cacheWrite1h":3664},"startsWithSetup":true,
+{"call":2,"units":{"tokensIn":135811,"tokensOut":136,"cacheRead":132146,"cacheWrite":3663,"cacheWrite1h":3663},"startsWithSetup":true,
+ hook text: yes, both answers began with SETUP (Agent Archive, Socratic
+ plugin, superpowers text seen by the agent)
+AFTER (--setting-sources local):
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"call":1,"units":{"tokensIn":132817,"tokensOut":1073,"cacheRead":132146,"cacheWrite":669,"cacheWrite1h":669},"startsWithSetup":false,
+{"call":2,"units":{"tokensIn":132818,"tokensOut":793,"cacheRead":132146,"cacheWrite":670,"cacheWrite1h":670},"startsWithSetup":false,
+ hook text: none, neither answer began with SETUP
+
+Input tokens a call: 135,812 before, 132,817 after (-2,995). The 132,146
+of the pool prefix are cache reads in both; the hook text was extra
+cache writes: 3,664 before, 669 after. Repeat call within a minute:
+cacheRead 132,146 (above 0), so the prompt cache still reads.
+Plain-call probe (no pool, haiku): input about 6.5k before (4,180 written + 2,285 read), 3.5k after (3,472 read, 0 written).
