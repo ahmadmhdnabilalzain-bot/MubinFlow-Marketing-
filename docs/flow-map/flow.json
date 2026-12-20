@@ -8043,7 +8043,7 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 2,
+        "checklists": 3,
         "frameworks": 33,
         "playbooks": 34,
         "named": {
