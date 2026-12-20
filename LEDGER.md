@@ -7612,3 +7612,17 @@ The owner's words are in
   quality of the idea and the craft comes first and is measured
   against the best (leaders and a fresh model), and compliance rules
   check the work after it is made instead of shaping it.
+- **4qp** (2026-12-20) Owner: "audit the whole workflow ... This is a
+  fully automated company that there won't be any human interface in
+  terms of the operation or anything ... If there's anything that
+  doesn't make sense, or you can upgrade to make the customer
+  experience ... smoother and better, do it. I'm giving you green
+  light." Then: "Yea client interaction is definitely needed. But i
+  mean there is no human from the app side." Rule: no step of an
+  order waits on a person from our side (operator, owner, lead,
+  managing director): every such step is done by an agent or by the
+  code, with a fallback when it fails. The client still sees, answers,
+  picks, approves and pays; those steps stay the client's, with
+  reminders. Money, public-brand and outreach terms the owner sets
+  (prices, included rounds, deposits) are data the flow reads, not a
+  person it waits for.

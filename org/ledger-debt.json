@@ -895,5 +895,17 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4qp",
+  "grade": "missing",
+  "unit": "no-operator",
+  "plan": "no operator/person sink; client-only waits; test greps",
+  "files": [
+   "packages/worker-service/src/jobs.ts",
+   "org/lifecycle"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

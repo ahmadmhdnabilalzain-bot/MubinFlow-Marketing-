@@ -1289,5 +1289,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: quality first, measured against the best"
+ },
+ {
+  "id": "4qp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no person from our side in any order step"
  }
 ]
