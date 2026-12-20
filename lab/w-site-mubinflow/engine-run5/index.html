@@ -3,293 +3,243 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MubinFlow | Clear business systems for UAE companies</title>
-<meta name="description" content="MubinFlow is business systems for UAE companies, in Arabic and English. MubinFlow for Insurance Brokers is live. MubinFlow Marketing is not live yet.">
+<title>MubinFlow: a complete business system for every sector</title>
+<meta name="description" content="MubinFlow builds complete business systems for UAE companies of every size, in Arabic and English. Insurance Brokers is live. Marketing is next.">
 <style>
 :root{
+  --void:#08080A;
   --ink:#10151C;
-  --slate:#232B36;
+  --ink2:#232B36;
   --line:#434C59;
   --mute:#AEB7C4;
   --paper:#F4F6F8;
-  --key:#F7C948;
-  --dim:#5B6471;
-  --font:"Inter Display","SF Pro Display","Inter","Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --spring:cubic-bezier(.2,.9,.25,1.12);
+  --accent:#F7C948;
+  --font:"Inter Display","SF Pro Display","Inter","Segoe UI","Helvetica Neue",system-ui,sans-serif;
+  --hair:0.5px solid rgba(244,246,248,.14);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;
-  background-color:var(--ink);
-  color:var(--mute);
+  min-height:100vh;
   font-family:var(--font);
   font-size:1rem;
-  line-height:1.6;
-  min-height:100vh;
-  position:relative;
-  overflow-x:hidden;
-}
-/* warm key light from the upper left (the mirrored edition of the upper right) */
-body::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto 0;
-  height:900px;
-  pointer-events:none;
+  line-height:1.65;
+  color:var(--mute);
   background:
-    radial-gradient(ellipse 55% 60% at 12% 0%, rgba(247,201,72,.16), rgba(247,201,72,0) 70%),
-    radial-gradient(ellipse 70% 70% at 20% 5%, rgba(244,246,248,.07), rgba(244,246,248,0) 72%),
-    radial-gradient(ellipse 60% 50% at 90% 60%, rgba(91,100,113,.18), rgba(91,100,113,0) 70%);
-  z-index:0;
+    radial-gradient(70rem 42rem at 88% -8%, rgba(247,201,72,.10), rgba(247,201,72,0) 62%),
+    radial-gradient(50rem 36rem at 4% 38%, rgba(35,43,54,.85), rgba(35,43,54,0) 70%),
+    var(--ink);
+  background-repeat:no-repeat;
 }
-/* grain */
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.07;
-  z-index:0;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-header,main,footer{position:relative;z-index:1}
 a{color:inherit}
-.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
-
 :focus{outline:none}
-:focus-visible{outline:3px solid var(--paper);outline-offset:2px;border-radius:2px}
-
-.skip{position:absolute;inset-inline-start:1rem;inset-block-start:-4rem;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:10;font-weight:600}
-.skip:focus{inset-block-start:1rem}
+:focus-visible{
+  outline:3px solid var(--paper);
+  outline-offset:2px;
+  box-shadow:0 0 0 2px var(--ink);
+  border-radius:2px;
+}
+.wrap{width:100%;max-width:90rem;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,4.5rem)}
 
 /* header */
-.site-header{border-block-end:1px solid rgba(67,76,89,.5)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 2rem;padding-block:1.1rem}
+header.top{border-block-end:var(--hair)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding-block:1.25rem}
 .wordmark{
-  font-weight:700;font-size:1.35rem;letter-spacing:-.01em;color:var(--paper);
-  text-decoration:none;margin-inline-end:auto;
+  font-size:1.375rem;font-weight:600;letter-spacing:-.01em;
+  color:var(--paper);text-decoration:none;
 }
-.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem 1.75rem;flex-wrap:wrap}
-.nav a{color:var(--mute);text-decoration:none;font-size:.95rem;padding:.4rem 0;display:inline-block;transition:color .25s var(--spring)}
-.nav a:hover{color:var(--paper)}
-.tools{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.lang{
-  color:var(--paper);text-decoration:none;font-size:.95rem;padding:.45rem .8rem;
-  border-block-end:1px solid var(--line);
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;list-style:none;margin:0;padding:0;align-items:center}
+nav a{
+  display:inline-block;padding:.5rem 0;text-decoration:none;color:var(--mute);font-size:.9375rem;
+  transition:color .4s cubic-bezier(.2,.8,.2,1);
 }
-.lang:hover{border-block-end-color:var(--paper)}
+nav a:hover{color:var(--paper)}
+nav a.lang{color:var(--paper);font-family:"IBM Plex Sans Arabic","SF Arabic","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;font-size:1rem}
 
-/* buttons */
+/* actions */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
-  min-height:48px;padding:.7rem 1.5rem;
+  min-height:3rem;padding:.75rem 1.75rem;
   font:inherit;font-weight:600;font-size:1rem;line-height:1.2;
-  text-decoration:none;text-align:center;
-  border-radius:6px;cursor:pointer;
-  transition:transform .3s var(--spring),filter .2s ease;
+  text-decoration:none;border-radius:2px;
+  transition:filter .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);
 }
 .btn:hover{filter:brightness(1.08)}
-.btn:active{transform:scale(.985);filter:brightness(1.12)}
-.btn-key{background:var(--key);color:var(--ink);border:2px solid var(--key)}
-.btn-line{background:var(--ink);color:var(--paper);border:2px solid var(--mute)}
-.btn-sm{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem}
-
-/* status */
-.dot{display:inline-block;width:4px;height:4px;border-radius:50%;margin-inline-end:.6rem;vertical-align:middle;background:var(--key);box-shadow:0 0 6px 2px rgba(247,201,72,.55)}
-.dot.off{background:var(--mute);box-shadow:0 0 6px 2px rgba(174,183,196,.35)}
-.tag{
-  display:inline-block;background:var(--slate);color:var(--paper);
-  font-size:.85rem;line-height:1.4;padding:.35rem .8rem;border-radius:4px;
-}
-.note{color:var(--mute);font-size:.9rem;margin:.75rem 0 0}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--accent);color:var(--ink);border:1.5px solid var(--accent)}
+.btn-line{background:transparent;color:var(--paper);border:1.5px solid var(--mute)}
 
 /* hero */
-.hero{padding-block:clamp(2.5rem,7vw,6rem) clamp(3rem,7vw,6rem)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.15fr);gap:clamp(2rem,4vw,4rem);align-items:center}
+.hero{padding-block:clamp(4rem,11vw,9rem) clamp(3.5rem,8vw,6.5rem)}
+.eyebrow{
+  display:flex;align-items:center;gap:.65rem;margin:0 0 1.75rem;
+  font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--accent);flex:none}
 h1{
-  margin:0 0 1.5rem;color:var(--paper);
-  font-size:clamp(2.4rem,6.4vw,5.6rem);
-  line-height:1.04;letter-spacing:-.025em;font-weight:700;
+  margin:0;max-width:16ch;
+  font-size:clamp(2.5rem,8.4vw,6.75rem);
+  line-height:1.02;font-weight:600;letter-spacing:-.035em;
+  color:var(--paper);
 }
-h1 span{display:block}
-.subline{font-size:clamp(1.05rem,1.8vw,1.3rem);max-width:34rem;margin:0 0 2rem;color:var(--mute)}
-.actions{display:flex;flex-direction:column;align-items:flex-start}
-.screen{margin:0}
-.frame{
-  background:var(--slate);
-  border-radius:10px;
-  padding:10px;
-  border-block-start:1px solid rgba(244,246,248,.22);
-}
-.display{
-  background:var(--ink);border-radius:5px;aspect-ratio:16/10;
-  padding:6% 6%;display:flex;flex-direction:column;gap:6%;
-}
-.display i{display:block;height:7%;background:var(--line);border-radius:2px}
-.display i:nth-child(1){width:38%;background:var(--mute);opacity:.8}
-.display i:nth-child(2){width:100%}
-.display i:nth-child(3){width:86%}
-.display i:nth-child(4){width:92%}
-.display i:nth-child(5){width:64%}
-.display i:nth-child(6){width:28%;background:var(--key);opacity:.9;margin-block-start:auto}
-.screen figcaption{margin-block-start:1rem}
-
-/* entrance */
-@keyframes from-start{from{opacity:0;transform:translateX(-5rem)}to{opacity:1;transform:none}}
-@keyframes from-end{from{opacity:0;transform:translateX(6rem)}to{opacity:1;transform:none}}
-.hero h1{animation:from-start .9s var(--spring) both}
-.screen{animation:from-end 1s .15s var(--spring) both}
+.sub{max-width:40rem;margin:2rem 0 0;font-size:clamp(1.0625rem,2vw,1.3125rem);line-height:1.6;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:2.5rem}
+.note{margin:1rem 0 0;font-size:.9375rem;color:var(--mute);max-width:36rem}
+.rise{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.rise.d2{animation-delay:.12s}
+.rise.d3{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* sections */
-section{padding-block:clamp(3rem,7vw,6rem)}
-h2{margin:0 0 1rem;color:var(--paper);font-size:clamp(1.6rem,3.6vw,2.75rem);line-height:1.12;letter-spacing:-.02em;font-weight:700}
-h3{margin:0 0 .6rem;color:var(--paper);font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.2;font-weight:600}
+section.band{padding-block:clamp(3.5rem,8vw,6.5rem);border-block-start:var(--hair)}
+.grid{display:grid;gap:2rem clamp(2rem,6vw,6rem);grid-template-columns:1fr}
+@media (min-width:56rem){
+  .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .grid.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+}
+.tag{margin:0 0 1rem;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:.6rem}
+h2{margin:0;font-size:clamp(1.75rem,4.2vw,3.25rem);line-height:1.1;font-weight:600;letter-spacing:-.025em;color:var(--paper)}
+h3{margin:0;font-size:1.25rem;font-weight:600;color:var(--paper);line-height:1.3}
 p{margin:0 0 1rem}
-.label{color:var(--mute);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 1rem}
+.lead{font-size:1.125rem;max-width:36rem}
+.facts{list-style:none;margin:1.5rem 0 2rem;padding:0;max-width:36rem}
+.facts li{padding-block:.85rem;border-block-end:var(--hair);color:var(--paper)}
+.facts li:first-child{border-block-start:var(--hair)}
 
-.products{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
-.product{padding-block-start:1.5rem;border-block-start:1px solid rgba(67,76,89,.6)}
-.product .row{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.25rem}
-.product:nth-child(2){margin-block-start:clamp(0rem,6vw,5rem)}
-.soon{margin-block-start:clamp(2.5rem,5vw,4rem);border-block-start:1px solid rgba(67,76,89,.6);padding-block-start:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:baseline;justify-content:space-between}
-.soon p{margin:0;max-width:40rem}
-
-.control{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}
-.control p{font-size:1.1rem;max-width:36rem}
-
-.closing{text-align:start}
-.closing .inner{border-block-start:1px solid rgba(67,76,89,.6);padding-block-start:clamp(2rem,5vw,4rem)}
-.closing h2{font-size:clamp(1.9rem,4.6vw,3.6rem);max-width:20ch}
-.closing .row{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.5rem}
+.lineup{list-style:none;margin:0;padding:0}
+.lineup li{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1.5rem;
+  padding-block:1.15rem;border-block-end:var(--hair);
+}
+.lineup li:first-child{border-block-start:var(--hair)}
+.lineup .name{font-size:clamp(1.0625rem,2.2vw,1.375rem);color:var(--paper);font-weight:500}
+.lineup .state{font-size:.9375rem;color:var(--mute);display:flex;align-items:center;gap:.55rem}
+.lineup .next .state{color:var(--paper)}
+.lineup .go{flex-basis:100%}
+.lineup .go a{
+  display:inline-block;padding-block:.5rem;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px
+}
 
 /* footer */
-.site-footer{border-block-start:1px solid rgba(67,76,89,.5);padding-block:2rem 2.5rem;font-size:.9rem}
-.foot{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:center}
-.foot ul{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem}
-.foot a{color:var(--mute);display:inline-block;padding:.4rem 0}
-.foot a:hover{color:var(--paper)}
-.foot p{margin:0}
+footer{background:var(--void);border-block-start:var(--hair);padding-block:3rem}
+footer .wordmark{display:inline-block;margin-block-end:1rem}
+footer p{margin:0 0 .4rem;font-size:.9375rem}
+footer ul{list-style:none;margin:1.25rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
+footer ul a{display:inline-block;padding:.5rem 0;color:var(--paper)}
 
-@media (max-width:860px){
-  .hero-grid,.products,.control{grid-template-columns:minmax(0,1fr)}
-  .product:nth-child(2){margin-block-start:0}
-  .screen{max-width:560px}
-}
-@media (max-width:480px){
-  .bar{gap:.5rem 1rem}
-  .tools{width:100%;justify-content:space-between}
+@media (max-width:30rem){
   .btn{width:100%}
-  .product .row,.closing .row{flex-direction:column}
-  .actions{align-items:stretch}
+  nav ul{gap:.1rem 1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .hero h1,.screen{animation:none}
-  .btn{transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="top">
   <div class="wrap bar">
-    <a class="wordmark" href="#top" aria-label="MubinFlow, home">MubinFlow</a>
-    <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="/" aria-label="MubinFlow home">MubinFlow</a>
+    <nav aria-label="Main">
       <ul>
-        <li><a href="#insurance">Insurance Brokers</a></li>
-        <li><a href="#control">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#insurance-brokers">Insurance Brokers</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="lang" href="ar.html" hreflang="ar" lang="ar" dir="rtl">العربية</a></li>
       </ul>
     </nav>
-    <div class="tools">
-      <a class="lang" href="ar.html" hreflang="ar" lang="ar" dir="rtl" aria-label="Switch to Arabic">العربية</a>
-      <a class="btn btn-key btn-sm" href="#contact">Start Marketing</a>
-    </div>
   </div>
 </header>
 
 <main id="main">
-  <div id="top" class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1><span>Clear systems</span><span>for UAE business.</span></h1>
-        <p class="subline">MubinFlow is business systems for UAE companies, in Arabic and English.</p>
-        <div class="actions">
-          <a class="btn btn-key" href="#contact">Start Marketing</a>
-          <p class="note">Not live yet · opens a request to our team</p>
-        </div>
-      </div>
-      <figure class="screen">
-        <div class="frame">
-          <div class="display" role="img" aria-label="The MubinFlow for Insurance Brokers screen">
-            <i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-        <figcaption><span class="tag"><span class="dot" aria-hidden="true"></span>Live · MubinFlow for Insurance Brokers</span></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <section id="products" aria-labelledby="products-h">
+  <section class="hero" aria-labelledby="top-title">
     <div class="wrap">
-      <p class="label">The suite</p>
-      <h2 id="products-h">One live product. One on its way.</h2>
-      <div class="products">
-        <article class="product" id="insurance">
-          <h3>MubinFlow for Insurance Brokers</h3>
-          <p><span class="tag"><span class="dot" aria-hidden="true"></span>Live</span></p>
-          <p>The broker-insurance screen you see above is in use today, built for brokers working in Arabic and English.</p>
-          <div class="row"><a class="btn btn-line" href="#contact">Book a demo</a></div>
-        </article>
-        <article class="product">
-          <h3>MubinFlow Marketing</h3>
-          <p><span class="tag"><span class="dot off" aria-hidden="true"></span>Not live yet</span></p>
-          <p>Marketing work for UAE companies, in both languages. Today the button opens a request to our team.</p>
-          <div class="row"><a class="btn btn-key" href="#contact">Start Marketing</a></div>
-        </article>
+      <p class="eyebrow rise"><span class="dot" aria-hidden="true"></span>Business systems for every sector</p>
+      <h1 id="top-title" class="rise d2">One platform. A complete system for every sector.</h1>
+      <p class="sub rise d3">MubinFlow builds the CRM and ERP systems that UAE companies of every size run on, in Arabic and English, at one standard across eight products.</p>
+      <div class="actions rise d3">
+        <a class="btn btn-primary" href="contact.html?product=marketing">Start Marketing</a>
+        <a class="btn btn-line" href="contact.html?product=insurance-brokers">Book a demo of MubinFlow - Insurance Brokers</a>
       </div>
-      <div class="soon">
-        <h3>Six more sector products</h3>
-        <p><span class="tag"><span class="dot off" aria-hidden="true"></span>Coming soon</span> They are not live yet and are announced when they open.</p>
+      <p class="note rise d3">Marketing is not live yet. Start opens a request to our team with Marketing already chosen.</p>
+    </div>
+  </section>
+
+  <section class="band" id="insurance-brokers" aria-labelledby="ib-title">
+    <div class="wrap grid">
+      <div>
+        <p class="tag"><span class="dot" aria-hidden="true"></span>Live now</p>
+        <h2 id="ib-title">MubinFlow - Insurance Brokers</h2>
+      </div>
+      <div>
+        <p class="lead">The first system in the family, and the standard the others follow. One workspace for the broker, with a client portal for the companies and people they serve.</p>
+        <ul class="facts">
+          <li>Broker workspace for insurance and client records</li>
+          <li>Client portal for cover and claims</li>
+          <li>Fleet and medical cover in one place</li>
+        </ul>
+        <a class="btn btn-line" href="contact.html?product=insurance-brokers">Book a demo</a>
       </div>
     </div>
   </section>
 
-  <section id="control" aria-labelledby="control-h">
-    <div class="wrap control">
-      <h2 id="control-h">You stay in control.</h2>
+  <section class="band" id="line-up" aria-labelledby="lineup-title">
+    <div class="wrap grid flip">
       <div>
-        <p>You approve every piece of work and see what it cost.</p>
-        <p>Nothing goes out without your yes, and every piece of work comes with its cost beside it.</p>
+        <ul class="lineup">
+          <li class="next">
+            <span class="name">MubinFlow - Marketing</span>
+            <span class="state"><span class="dot" aria-hidden="true"></span>Next · not live yet</span>
+            <span class="go"><a href="contact.html?product=marketing">Start Marketing</a></span>
+          </li>
+          <li><span class="name">MubinFlow - Projects Management</span><span class="state">Coming soon</span></li>
+          <li><span class="name">MubinFlow - Legal</span><span class="state">Coming soon</span></li>
+          <li><span class="name">MubinFlow - F&amp;B</span><span class="state">Coming soon</span></li>
+          <li><span class="name">MubinFlow - Event Management</span><span class="state">Coming soon</span></li>
+          <li><span class="name">MubinFlow - Facilities Management</span><span class="state">Coming soon</span></li>
+          <li><span class="name">MubinFlow - Factories</span><span class="state">Coming soon</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="tag"><span class="dot" aria-hidden="true"></span>The line-up</p>
+        <h2 id="lineup-title">Eight systems. One standard.</h2>
+        <p class="lead" style="margin-block-start:1.5rem">Every product shares the MubinFlow name and logo. Only the sector after the dash changes. Insurance Brokers is live, Marketing comes next, and six more sectors follow.</p>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="closing" aria-labelledby="closing-h">
-    <div class="wrap">
-      <div class="inner">
-        <h2 id="closing-h">Start with something clear.</h2>
-        <p>MubinFlow for Insurance Brokers is live. Marketing opens as a request to our team.</p>
-        <div class="row">
-          <a class="btn btn-key" href="#contact">Start Marketing</a>
-          <a class="btn btn-line" href="#insurance">Book a demo</a>
+  <section class="band" id="control" aria-labelledby="control-title">
+    <div class="wrap grid">
+      <div>
+        <p class="tag"><span class="dot" aria-hidden="true"></span>How we work</p>
+        <h2 id="control-title">You approve every piece of work and see what it cost.</h2>
+      </div>
+      <div>
+        <p class="lead">Nothing goes live without your approval. Each step is shown to you first, along with what it cost, so the work stays clear from request to launch.</p>
+        <div class="actions" style="margin-block-start:1.5rem">
+          <a class="btn btn-primary" href="contact.html">Contact the team</a>
         </div>
-        <p class="note">MubinFlow for Insurance Brokers · Live</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap foot">
-    <p>© 2026 MubinFlow. All rights reserved.</p>
-    <ul>
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="terms.html">Terms</a></li>
-    </ul>
+<footer>
+  <div class="wrap">
+    <a class="wordmark" href="/">MubinFlow</a>
+    <p>MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.</p>
+    <p>DET Dubai Trader Licence No. 1633275</p>
+    <p>© 2026 QuotesDone Technologies</p>
+    <nav aria-label="Legal">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>
+
 </body>
 </html>
