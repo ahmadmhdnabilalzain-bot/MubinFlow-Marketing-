@@ -36,6 +36,13 @@
    "ledger": "4td",
    "pool": ["social-content"],
    "why": "the draft of a caption (never a judge of one)"
+  },
+  {
+   "work": "logo-brief",
+   "stepPrefix": "logo-brief-draft",
+   "ledger": "4tz",
+   "pool": ["logo-and-identity"],
+   "why": "the logo designer's brief and route plan: text, no picture"
   }
  ]
 }

@@ -55,3 +55,21 @@ export const STEPS = {
   study: ["rules", "studies"],
   all: ["rules"],
 };
+
+// A rule inside a shared file that binds one service only: the door
+// leaves its item out of every other service's prefix (LEDGER 4tz).
+export const SCOPED = [
+  { file: "docs/standards/ui-bans-3.md", item: "- 135 and 4rn:",
+    services: ["website"],
+    why: "the concept pick and its 5-minute window are the website's" },
+  { file: "docs/standards/ui-bans-3.md", item: "- 131 and 4rk:",
+    services: ["website"], why: "the link to another service's chat" },
+];
+
+/** The segments a step reads by retrieval (top passages), by kind. */
+export const RETRIEVE = {
+  make: ["craft", "taste", "studies"],
+  review: ["review-bar", "taste", "studies"],
+  plan: ["craft", "studies"],
+  study: ["studies", "taste"],
+};

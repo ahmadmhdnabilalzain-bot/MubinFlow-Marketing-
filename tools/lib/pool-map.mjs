@@ -49,13 +49,23 @@ export function walkKnowledge(root) {
 /** The rule of a source: the longest `match` that covers it. */
 export function ruleFor(sources, rel) {
   let best = null;
+  const rank = (r) => r.match.length * 2 + (r.pattern ? 1 : 0);
   for (const r of sources) {
-    const ok = rel === r.match || rel.startsWith(r.match.endsWith("/")
-      || !r.match.startsWith("skills/") ? r.match : `${r.match}/`);
-    if (ok && (!best || r.match.length > best.match.length)) best = r;
+    const under = r.match.endsWith("/") || !r.match.startsWith("skills/");
+    const ok = rel === r.match || (under ? rel.startsWith(r.match)
+      : rel.startsWith(`${r.match}/`) || rel.startsWith(`${r.match}.`));
+    if (ok && (!r.pattern || new RegExp([].concat(r.pattern).join(""))
+        .test(rel))
+      && (!best || rank(r) > rank(best))) best = r;
   }
   return best;
 }
+
+/** Whether a source is carried whole by every call of its services:
+ * the rules segment, and any file a rule names `inline: true` (the
+ * order steps). A rule may also say `inline: false` (listed only). */
+export const inlineOf = (rule, segment) =>
+  rule?.inline ?? segment === "rules";
 
 const BAN = /(^|[-_/])(bans?|slop|ai-tells|defaults|cliches)([-_.]|$)/;
 
@@ -126,7 +136,7 @@ export function plan(root, map) {
     const segment = segmentOf(rel, rule);
     const services = servicesOf(rule);
     entries.push({ source: rel, sha: sha16(text), size: text.length,
-      segment, services, inline: rule.inline !== false,
+      segment, services, inline: inlineOf(rule, segment),
       copies: services.map((s) => copyPath(s, segment, rel)) });
   }
   return { entries, orphans };

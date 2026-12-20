@@ -284,36 +284,68 @@
    "rules"
   ]
  },
+ "retrieve": {
+  "make": [
+   "craft",
+   "taste",
+   "studies"
+  ],
+  "review": [
+   "review-bar",
+   "taste",
+   "studies"
+  ],
+  "plan": [
+   "craft",
+   "studies"
+  ],
+  "study": [
+   "studies",
+   "taste"
+  ]
+ },
+ "scoped": [
+  {
+   "file": "docs/standards/ui-bans-3.md",
+   "item": "- 135 and 4rn:",
+   "services": [
+    "website"
+   ],
+   "why": "the concept pick and its 5-minute window are the website's"
+  },
+  {
+   "file": "docs/standards/ui-bans-3.md",
+   "item": "- 131 and 4rk:",
+   "services": [
+    "website"
+   ],
+   "why": "the link to another service's chat"
+  }
+ ],
  "sources": [
   {
    "match": "skills/account-manager",
-   "services": "all",
-   "segment": "order-steps"
+   "services": "all"
   },
   {
    "match": "skills/client-onboarding",
-   "services": "all",
-   "segment": "order-steps"
+   "services": "all"
   },
   {
    "match": "skills/project-manager",
-   "services": "all",
-   "segment": "order-steps"
+   "services": "all"
   },
   {
    "match": "skills/operations-manager",
-   "services": "all",
-   "segment": "order-steps"
+   "services": "all"
   },
   {
    "match": "skills/costing-analyst",
-   "services": "all",
-   "segment": "order-steps"
+   "services": "all"
   },
   {
    "match": "skills/managing-director",
-   "services": "all",
-   "segment": "order-steps"
+   "services": "all"
   },
   {
    "match": "skills/studio-catalogue",
@@ -373,6 +405,209 @@
    "match": "org/product-names.json",
    "services": "all",
    "segment": "rules"
+  },
+  {
+   "match": "skills/client-onboarding/frameworks/scope-and-rounds",
+   "services": "all",
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/logo-designer",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "logo-and-identity"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/business-kit-designer",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "logo-and-identity"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/web-developer",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "website"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/website-guide",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "website"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/seo-specialist",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "seo-geo",
+    "website"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/ai-search",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "seo-geo",
+    "website"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/social-media-manager",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/zernio",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "social-campaigns"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/marketing-strategist",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/video-production",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "social-content"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/film-producer",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "ugc-photo-video"
+   ],
+   "segment": "order-steps",
+   "inline": true
+  },
+  {
+   "match": "skills/film-editor",
+   "pattern": [
+    "(^|/)SKILL\\.md$|/playbooks/",
+    "[^/]*(open|kickoff|brief|present|",
+    "route|concept|field|round|revision|",
+    "hand-?over|accept|deliver|approv|",
+    "schedule|calendar|order|step|plan)",
+    "[^/]*\\.md$"
+   ],
+   "services": [
+    "ugc-photo-video"
+   ],
+   "segment": "order-steps",
+   "inline": true
   },
   {
    "match": "skills/taste",
@@ -783,7 +1018,8 @@
   {
    "match": "docs/standards/hand-offs",
    "services": "all",
-   "segment": "order-steps"
+   "segment": "order-steps",
+   "inline": true
   },
   {
    "match": "docs/standards/automated-review",

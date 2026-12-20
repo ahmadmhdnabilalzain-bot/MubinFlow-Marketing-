@@ -12,6 +12,9 @@ import { search, read, open, mapAt, mapFaults, segmentsFor, openPool,
 import { assemble, missingRules, poolNotice, DoorRefusal, registry,
   recordOf } from "./lib/model-door.mjs";
 import { loadMap, parseCopy } from "./lib/pool-map.mjs";
+import { retrieve, termsOf, passagesOf, passageBlock }
+  from "./lib/pool-retrieve.mjs";
+import { stripScoped } from "./lib/knowledge-pool.mjs";
 
 const put = (root, rel, text) => {
   fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
@@ -158,11 +161,13 @@ test("same service, same prefix, whatever the role", () => {
 
 test("a read-back carries the website rules; two services both", () => {
   const w = assemble("account-manager", REPO, { service: "website" });
-  assert.deepEqual(w.pool.segments.map((s) => s.id), ["website/rules"]);
+  assert.deepEqual(w.pool.segments.map((s) => s.id),
+    ["website/rules", "website/order-steps"]);
   const two = assemble("account-manager", REPO,
     { service: ["seo-geo", "logo-and-identity"] });
   assert.deepEqual(two.pool.segments.map((s) => s.id).sort(),
-    ["logo-and-identity/rules", "seo-geo/rules"]);
+    ["logo-and-identity/order-steps", "logo-and-identity/rules",
+      "seo-geo/order-steps", "seo-geo/rules"]);
   assert.ok(two.prefix.includes("docs/standards/logo-bans.md"));
   assert.ok(two.prefix.includes("docs/standards/seo-geo-bans.md"));
   assert.equal(recordOf(two).pool.services.length, 2);
@@ -170,7 +175,7 @@ test("a read-back carries the website rules; two services both", () => {
 
 test("a door never inlines a segment outside the call's rules", () => {
   const k = assemble("copywriter", REPO, { service: "seo-geo" });
-  const craft = open("seo-geo", "craft", { text: true }).files[0];
+  const craft = open("seo-geo", "craft", { text: "all" }).files[0];
   assert.ok(!k.prefix.includes(craft.text));
   assert.ok(!k.prefix.includes("### docs/standards/logo-bans.md"));
 });
@@ -279,4 +284,90 @@ test("the rules segment lists LEDGER and mistakes, inlines the rest", () => {
   assert.ok(rb.includes("docs/standards/ui-bans-judge.md"));
   assert.ok(open("logo-and-identity", "rules").files.some((f) =>
     f.path === "docs/standards/card-bans.md"));
+});
+
+// ---- LEDGER 4tz: order steps whole, scoped rules, retrieved passages ----
+
+test("a logo call carries the logo order steps whole: routes, rounds", () => {
+  const k = assemble("logo-designer", REPO, { service: "logo-and-identity" });
+  for (const f of ["skills/logo-designer/playbooks/build-the-routes.md",
+    "skills/logo-designer/playbooks/run-the-revision-rounds.md",
+    "skills/logo-designer/SKILL.md", "docs/standards/hand-offs.md"]) {
+    assert.ok(k.prefix.includes(`### ${f}`), f);
+    assert.ok(k.prefix.includes(fs.readFileSync(path.join(REPO, f),
+      "utf8")), f);
+  }
+  const seo = assemble("logo-designer", REPO, { service: "seo-geo" });
+  assert.ok(!seo.prefix.includes("### skills/logo-designer/"));
+  assert.ok(k.pool.segments.some((s) => s.id ===
+    "logo-and-identity/order-steps"));
+});
+
+test("only the files a rule names are carried; the rest are listed", () => {
+  const f = open("logo-and-identity", "order-steps").files;
+  assert.ok(f.some((x) => x.inline) && f.some((x) => !x.inline));
+  const k = assemble("logo-designer", REPO, { service: "logo-and-identity" });
+  for (const x of f.filter((y) => !y.inline).slice(0, 5)) {
+    assert.ok(!k.prefix.includes(`### ${x.path}`), x.path);
+  }
+});
+
+test("a website-only rule item stays out of every other service", () => {
+  const win = "the 5-minute change window is the undo";
+  const text = (svc) => assemble("copywriter", REPO, { service: svc }).prefix;
+  assert.ok(text("website").includes(win));
+  for (const s of SERVICES.filter((x) => x !== "website")) {
+    assert.ok(!text(s).includes(win), s);
+  }
+  assert.ok(text(["website", "logo-and-identity"]).includes(win));
+});
+
+test("planted: a scoped item is cut for other services, kept for its own",
+  () => {
+    const map = { scoped: [{ file: "a.md", item: "- 7 and x:",
+      services: ["website"] }] };
+    const t = "# A\n- 6 keep\n- 7 and x: only the site\n  more of it\n"
+      + "- 8 keep too\n";
+    assert.equal(stripScoped(t, "a.md", ["logo-and-identity"], map),
+      "# A\n- 6 keep\n- 8 keep too\n");
+    assert.equal(stripScoped(t, "a.md", ["website"], map), t);
+    assert.equal(stripScoped(t, "b.md", ["logo-and-identity"], map), t);
+  });
+
+test("terms and passages", () => {
+  assert.deepEqual(termsOf("Build five routes; routes for a bakery logo")
+    .slice(0, 2), ["routes", "build"]);
+  const ps = passagesOf("a\n\n" + "word ".repeat(400) + "\n\nlast\n");
+  assert.ok(ps.length >= 2 && ps.every((p) => p.from <= p.to));
+});
+
+test("retrieval: top passages of the service for the task, with ids", () => {
+  const got = retrieve({ services: ["logo-and-identity"], role:
+    "logo-designer", kind: "make", query: "five routes for a bakery logo "
+    + "wordmark, a sign and an avatar" });
+  assert.ok(got.length > 0 && got.length <= 6);
+  for (const p of got) {
+    assert.match(p.id, /^skills\/.+#L\d+-\d+$/);
+    assert.match(p.sha, /^[0-9a-f]{16}$/);
+    assert.match(p.segment, /^logo-and-identity\/(craft|taste|studies)$/);
+  }
+  assert.ok(got.some((p) => p.path.startsWith("skills/logo-designer/")));
+  assert.deepEqual(retrieve({ services: ["seo-geo"], role: "copywriter",
+    query: "" }), []);
+  assert.throws(() => retrieve({ services: ["seo-geo"], role: "x",
+    kind: "zz", query: "words here" }), /unknown step kind/);
+  assert.match(passageBlock(got), /### skills\//);
+});
+
+test("the passages ride the tail and the record, never the prefix", () => {
+  const base = assemble("logo-designer", REPO,
+    { service: "logo-and-identity" });
+  const k = assemble("logo-designer", REPO, { service: "logo-and-identity",
+    query: "five routes for a bakery logo wordmark sign avatar" });
+  assert.equal(k.prefix, base.prefix);
+  assert.ok(k.tail.includes("## Passages of your service's pool"));
+  assert.equal(k.pool.passages.length, k.passages.length);
+  assert.ok(k.pool.passages.every((p) => p.id && p.sha));
+  assert.equal(base.pool.passages, undefined);
+  assert.equal(recordOf(k).pool.passages.length, k.passages.length);
 });
