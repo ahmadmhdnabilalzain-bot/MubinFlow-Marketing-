@@ -1,5 +1,7 @@
 # Worked week: Hibr Notebooks, 20 items and 3 hours of cover
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Hibr Notebooks (fictional) is a stationery shop. Windows set in the
 rules: emergency 15 minutes; complaint 60; buying 60; question 120;
 praise 1,440; spam 240. Budget: 3 hours of added cover a week. Method:

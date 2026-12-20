@@ -171,28 +171,45 @@ Round 7 (W-J3, the lead's order after LEDGER 4un, 4uo):
   Journeys run: 21 pass, 4 parked (social-campaigns, social-content,
   order-steps).
 
+Round 8 (the lead's order: platforms from the form, Stories, rival rows):
+
+- **Platforms from the form**: `config` reads the content order's
+  `social-form` record (`platforms` with `handle`); the platforms asked for
+  are the ones the client ticked, and when a client has several accounts of
+  a platform the one whose username is the handle is used. `openScheduling`
+  writes the platforms from the form; with no form filed there are none
+  (no default list). Tests: ports tests (platforms and handles; the
+  account named by the handle among several).
+- **Every piece also a Story** (4ul): the connector lists the account
+  twice, the feed post and `contentType: "story"` with no caption, for
+  Instagram and Facebook, one media item (a carousel's Story carries its
+  first item), the AI label on both; none where there are no Stories (TikTok,
+  LinkedIn, ...), none without media. Tests: connect-zernio (4) and the
+  ports test (the post body lists the account twice); the fake run shows
+  both entries (live-run-ports.txt).
+- **Rival rows moved**: 14 scheduling capability rows are now in
+  `org/rival-gaps/social-content.json` (the three kinds: multi-platform
+  scheduling, approval before publishing, the period report), with their
+  text brought up to date; `social-campaigns.json` keeps the ads rows.
+
 ## Open gaps (so: not done)
 
-1. **Platforms are defaults** (Instagram, Facebook) until the content
-   intake names the client's own; no field carries them yet.
-2. **No screen calls `approveCampaign`** and the ads code (campaign,
-   monitor, report, the proposal) is parked: no form, no machine.
-3. **Replies to comments and DMs** are the ads service's (4uo): not built.
-4. **TikTok and YouTube label field names are unverified** against
-   Zernio's live reference; TikTok's creator-info is read as the pack
-   describes. YouTube title and thumbnail, Instagram Story and Reel
-   options (4ul: every piece also as a story) are not sent.
-5. **W-SOCPROD's store is not on origin**: if it moves the files or the
-   record, the door must follow.
-6. **Zernio ads paths are assumed.**
-7. **Nothing real was posted, uploaded or spent**; `live` is off by
-   default, and the guard covers POST, PUT and every write.
-8. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6
-   exceptions (judging held, 4sm); the scheduling rows should move to
-   `org/rival-gaps/social-content.json` (not my file).
-9. **Report is per period, not per month** (4nr).
-10. host-prod: 5 tests fail, all on keen's own tip too (order-machines x2,
-    order-watch, search-doors, walk); tsc errors are in other packages
-    (intake-reader, runner), none in this unit's files.
-11. No code checker or door trace was run: nothing here is a screen, page
+1. **No form (closed, round 9)**: a paid order with no social form is held
+   with the refusal "no social form on the order", filed in `schedule-hold`
+   and returned as a `held` job; nothing is linked, planned or posted. The
+   client is not told, and no owner screen reads `schedule-hold` yet.
+2. **The Story's `customMedia` shape is read from the pack's words** ("give
+   the Story entry its own customMedia"), not from a live call; a Facebook
+   Story takes no caption and its video limit (60 s) is not checked.
+3. **TikTok and YouTube label field names are unverified.**
+4. **No screen calls `approveCampaign`; the ads code is parked** (4un);
+   replies to comments and DMs are the ads service's (4uo).
+5. **Zernio ads paths are assumed.**
+6. **Nothing real was posted, uploaded or spent**; `live` is off by default.
+7. **Rival gaps:** no row is closed while judging is held (4sm).
+8. **Report is per period, not per month** (4nr).
+9. host-prod: tests that fail on keen's own tip (order-machines x2,
+   order-watch, search-doors, walk) and the knowledge-pool test fail here
+   too; tsc errors are in other packages only.
+10. No code checker or door trace was run: nothing here is a screen, page
     or picture (4ss).

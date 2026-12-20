@@ -123,7 +123,8 @@
   {
    "why": "the loop's session port and its types",
    "files": [
-    "tools/lib/gen-loop-session.mjs", "packages/runner/src/loop-session.ts"
+    "tools/lib/gen-loop-session.mjs",
+    "packages/runner/src/loop-session.ts"
    ]
   },
   {
@@ -147,7 +148,8 @@
   {
    "why": "builds the session; createRunner runs the loop",
    "files": [
-    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts"
+    "packages/host-prod/src/build.ts",
+    "packages/pilot/src/host.ts"
    ]
   },
   {
@@ -166,14 +168,25 @@
   {
    "why": "a judge or beat check: it scores a made piece, makes none",
    "files": [
-    "tools/cd-judge.mjs", "tools/concept-bench.mjs", "tools/cursors-beat.mjs",
-    "tools/effects-beat.mjs", "tools/effects-imagery-judge.mjs",
-    "tools/floor-all.mjs", "tools/floor-gate.mjs", "tools/floor-social.mjs",
-    "tools/interface-beat.mjs", "tools/logo-beat.mjs",
-    "tools/media-review.mjs", "tools/mockup-beat.mjs", "tools/pack-beat.mjs",
-    "tools/props-judge.mjs", "tools/scenes-judge.mjs",
-    "tools/shaders-beat.mjs", "tools/templates-beat.mjs",
-    "packages/image-effects/live/beat.mjs", "tools/lib/bar-judge.mjs",
+    "tools/cd-judge.mjs",
+    "tools/concept-bench.mjs",
+    "tools/cursors-beat.mjs",
+    "tools/effects-beat.mjs",
+    "tools/effects-imagery-judge.mjs",
+    "tools/floor-all.mjs",
+    "tools/floor-gate.mjs",
+    "tools/floor-social.mjs",
+    "tools/interface-beat.mjs",
+    "tools/logo-beat.mjs",
+    "tools/media-review.mjs",
+    "tools/mockup-beat.mjs",
+    "tools/pack-beat.mjs",
+    "tools/props-judge.mjs",
+    "tools/scenes-judge.mjs",
+    "tools/shaders-beat.mjs",
+    "tools/templates-beat.mjs",
+    "packages/image-effects/live/beat.mjs",
+    "tools/lib/bar-judge.mjs",
     "tools/lib/concept-distinct-paid.mjs"
    ]
   },
@@ -283,7 +296,8 @@
   {
    "why": "transport of a connector",
    "files": [
-    "packages/connect-email/src/http.ts", "packages/connect-x/src/http.ts"
+    "packages/connect-email/src/http.ts",
+    "packages/connect-x/src/http.ts"
    ]
   },
   {
@@ -320,6 +334,18 @@
    "why": "a live scenario script (fakes only)",
    "files": [
     "tools/fixtures/gen-loop-more-scenario.mjs"
+   ]
+  },
+  {
+   "why": "a live proof: asks the door six questions, makes no piece",
+   "files": [
+    "tools/fixtures/socpack-live.mjs"
+   ]
+  },
+  {
+   "why": "live prompt-cache cost proof, not a generation",
+   "files": [
+    "tools/fixtures/door-cache-live.mjs"
    ]
   }
  ]

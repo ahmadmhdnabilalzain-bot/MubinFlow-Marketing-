@@ -2605,9 +2605,9 @@ The owner's words are in
   creators.
 - **4nr** (2026-12-17) Owner, asked whether to answer the USD 99 a month social
   offers with a cheap entry plan: "we dont have monthly plans. its per job and
-  our packages". Meaning: we sell per job and as our packages; there is no
-  monthly plan, subscription or month-to-month contract, and no cheap entry
-  plan.
+  our packages". Meaning: we sell per job and as our packages, with no cheap
+  entry plan. A monthly package is one order per month, billed monthly and
+  paid in full in advance (4uo).
   Owner, also: "a monthly plan is one order per month"
   Owner, also: "we will decide those later once i get the actual cost of each
   service"

@@ -48,7 +48,8 @@ The row; the client's strategy and voice; the speed chain.
 
 - Handing over a wish: a ride pack with no by hour.
 - Skipping the re-screen: things change in a day.
-- Posting for the client: the analyst never posts; a person releases.
+- Posting for the client: the analyst never posts; the content service's
+  social media manager schedules it once it is released.
 
 ## Effort
 

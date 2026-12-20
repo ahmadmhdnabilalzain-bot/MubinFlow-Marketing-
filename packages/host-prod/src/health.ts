@@ -43,6 +43,21 @@ async function runs(tx: Q, now: number) {
   lastHour: { finished: n(h.rows[0]?.f), failed: n(h.rows[0]?.bad) } };
 }
 
+/** The scheduling orders held for a reason of their own (no social
+ * form): the service files one `schedule-hold` record for each, and
+ * clears it when the cause is gone. */
+async function heldOrders(tx: Q) {
+  const r = await tx.query("select key, value from host_kv where area = "
+    + "'svc/schedule-hold' order by key");
+  return r.rows.flatMap((x) => {
+    const v = JSON.parse(String(x.value)) as { why: string; since: string;
+      cleared?: string };
+    const [client, ...rest] = String(x.key).split("/");
+    return v.cleared ? [] : [{ client: client!, unit:
+      `schedule-order:${rest.join("/")}`, why: v.why, since: v.since }];
+  });
+}
+
 async function failures(tx: Q, now: number) {
   const r = await tx.query("select id, client, kind, finished_ms, "
     + "last_cause from queue_units where state = 'failed' and "
@@ -132,10 +147,12 @@ export function healthPort(db: SqlRunner, bounds: KindBounds,
     try {
       const snapshot = await run(async (tx): Promise<HealthSnapshot> => {
         const q = await runs(tx, now);
+        const ho = await heldOrders(tx);
+        q.runs.held += ho.length;
         const c = await costs(tx, now,
           o.fallbackMicros ?? 20_000_000);
         return { at, queue: await queueRows(tx, bounds), ...q,
-          failures: await failures(tx, now),
+          failures: await failures(tx, now), heldOrders: ho,
           vendors: await vendors(tx, now), costByClient: c.byClient,
           costByVendor: c.byVendor, grants: await grants(tx),
           reads: await reads(tx, now) };

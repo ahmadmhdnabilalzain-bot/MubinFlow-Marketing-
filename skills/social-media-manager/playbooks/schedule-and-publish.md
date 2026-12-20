@@ -2,13 +2,13 @@
 
 ## Trigger
 
-A signed-off post with final copy and visuals, inside a release. Only
-on a campaigns-package account, where the client connected its
-accounts. On the content package the agency does not post: use the
-[content package hand-off](content-package-handoff.md). A content
-client who asks for posting is offered the
-[scheduling service](scheduling-service.md), which posts at the best
-UAE times with posting rights only.
+A signed-off post with final copy and visuals, inside a release, on
+a content creation and scheduling account whose client connected its
+accounts (LEDGER 4ul). The agency publishes through that connection at
+the best UAE times ([scheduling](scheduling-service.md)); every piece
+also goes out as a story. An item that cannot go through a connection
+uses the [files hand-off](content-package-handoff.md). Posting is not
+part of the ads management service, which makes no organic posts (4un).
 Output: a live post and a `publishing-log` entry.
 
 ## Inputs

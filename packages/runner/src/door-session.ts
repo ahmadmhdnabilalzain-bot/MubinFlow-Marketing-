@@ -11,7 +11,7 @@ import type { ModelSession } from "./types";
  * rules first (so a call can cache them), the call's own system, then
  * the agent's pack list. */
 export const knowledgeSystem = (system: string,
-  k: { prefix: string; tail: string }): string =>
+  k: { prefix: string; tail: string; passageBlock?: string }): string =>
   `${k.prefix}\n\n${system}\n\n${k.tail}`;
 
 /** The call's own message with this call's passages in front: the only

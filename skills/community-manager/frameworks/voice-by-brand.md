@@ -1,5 +1,7 @@
 # Voice by brand: sounding like the client, not like a service desk
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when setting the voice in `community-rules`, when a reply sounds

@@ -623,51 +623,51 @@
  "segments": {
   "website/rules": {
    "files": 31,
-   "bytes": 483687
+   "bytes": 483713
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 488108
+   "bytes": 488134
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 481663
+   "bytes": 481689
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 442812
+   "bytes": 442838
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 456779
+   "bytes": 456805
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 453085
+   "bytes": 453111
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14552907
+   "bytes": 14552996
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105772
+   "bytes": 11105845
   },
   "social-content/studies": {
-   "files": 2545,
-   "bytes": 12974318
+   "files": 2482,
+   "bytes": 12724814
   },
   "social-campaigns/studies": {
-   "files": 2537,
-   "bytes": 13121761
+   "files": 2601,
+   "bytes": 13383580
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490777
+   "bytes": 5490866
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521471
+   "bytes": 4521544
   },
   "website/review-bar": {
    "files": 238,
@@ -678,16 +678,16 @@
    "bytes": 1202204
   },
   "social-content/review-bar": {
-   "files": 237,
-   "bytes": 1268239
+   "files": 233,
+   "bytes": 1260657
   },
   "seo-geo/review-bar": {
    "files": 214,
    "bytes": 1219194
   },
   "social-campaigns/review-bar": {
-   "files": 243,
-   "bytes": 1299453
+   "files": 247,
+   "bytes": 1307331
   },
   "ugc-photo-video/review-bar": {
    "files": 222,
@@ -695,51 +695,51 @@
   },
   "website/craft": {
    "files": 2016,
-   "bytes": 13348526
+   "bytes": 13348960
   },
   "logo-and-identity/craft": {
    "files": 1030,
-   "bytes": 6911394
+   "bytes": 6911816
   },
   "social-content/craft": {
-   "files": 1991,
-   "bytes": 12894494
+   "files": 1937,
+   "bytes": 12598326
   },
   "seo-geo/craft": {
    "files": 1166,
-   "bytes": 7812962
+   "bytes": 7813388
   },
   "social-campaigns/craft": {
-   "files": 1986,
-   "bytes": 12981075
+   "files": 2064,
+   "bytes": 13400516
   },
   "ugc-photo-video/craft": {
    "files": 1678,
-   "bytes": 11145025
+   "bytes": 11145455
   },
   "website/order-steps": {
    "files": 48,
-   "bytes": 328062
+   "bytes": 328097
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 213165
+   "bytes": 213200
   },
   "social-content/order-steps": {
-   "files": 47,
-   "bytes": 306399
+   "files": 45,
+   "bytes": 292329
   },
   "seo-geo/order-steps": {
    "files": 20,
-   "bytes": 128541
+   "bytes": 128576
   },
   "social-campaigns/order-steps": {
-   "files": 43,
-   "bytes": 268744
+   "files": 45,
+   "bytes": 284843
   },
   "ugc-photo-video/order-steps": {
    "files": 35,
-   "bytes": 227456
+   "bytes": 227491
   },
   "website/taste": {
    "files": 93,
@@ -770,9 +770,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "1043a59d7d1e5027",
+   "36a8cd118b995518",
    "rules",
-   179971
+   179997
   ],
   "docs": {
    "benchmarks": {
@@ -12613,9 +12613,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "ff9011c729aed73d",
+      "eb26f78ea9d16747",
       "craft",
-      6879
+      6882
      ],
      "client-update.md": [
       "Template: client-update",
@@ -15174,9 +15174,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "c3bac113d8a42723",
+     "2a803aa7be0cb420",
      "craft",
-     13424
+     13436
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15219,9 +15219,9 @@
      "daleel-access-checklist.md": [
       "Access checklist (`access-checklist`)",
       "on first and confirms by 2026-12-08.",
-      "da8e62aa7e8d7311",
+      "c728151af69f0264",
       "studies",
-      5560
+      5578
      ],
      "g1-setup-marsa-dental.md": [
       "Worked example: set-up and audit for Marsa Dent...",
@@ -15240,9 +15240,9 @@
      "noor-bakery-plain-intake.md": [
       "Example: a plain-word intake (Noor Bakery, Mina...",
       "Invented clients. Intake agent's work on three...",
-      "2f16bd03a812a550",
+      "e7a44e926b36d64d",
       "studies",
-      1952
+      1964
      ],
      "property-permit-ask-worked.md": [
       "Example: the permit ask and the hold for Wadi H...",
@@ -15368,23 +15368,23 @@
      "media-source-per-piece.md": [
       "Media source for each piece, and the field-work...",
       "Use for every piece the plan holds, before the...",
-      "de39960dcfe401e4",
+      "7cb817c4abe442a3",
       "craft",
-      3705
+      3717
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "eeefec4cd4478e06",
+      "570b8911102d39d2",
       "craft",
-      4724
+      4783
      ],
      "platform-access-models.md": [
       "Platform access models",
       "Verified: 2026-12-06. Read before asking a clie...",
-      "8b80f4566569f545",
+      "4b8fb304c97b83c3",
       "craft",
-      8833
+      8794
      ],
      "property-in-notes.md": [
       "A property line in the client's notes",
@@ -15403,9 +15403,9 @@
      "question-banks.md": [
       "Question banks",
       "Use to pick questions by service line and secto...",
-      "8459cea5fef26702",
+      "71f19bda12e4e994",
       "craft",
-      5347
+      5471
      ],
      "question-design.md": [
       "Question design",
@@ -15424,9 +15424,9 @@
      "scope-and-rounds.md": [
       "Framework: scope, deliverables and revision rounds",
       "Verified: 2026-12-10. Use in the scope check, a...",
-      "f0db1b3ca9b5f2c6",
+      "cb31bef72f86e55f",
       "order-steps",
-      8862
+      8897
      ],
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
@@ -15698,9 +15698,9 @@
      "collect-access-assets.md": [
       "Playbook: collect access and assets",
       "Trigger: the intake is read and the terms are a...",
-      "3574aa711515bf97",
+      "2ecc86dc5be2456a",
       "craft",
-      7254
+      7409
      ],
      "contract-scope-handoff.md": [
       "Playbook: check the terms and scope before work...",
@@ -15733,9 +15733,9 @@
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
-      "c1500331741a312b",
+      "251c413bf68b08d3",
       "craft",
-      2327
+      2335
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
@@ -15782,9 +15782,9 @@
      "welcome-and-setup.md": [
       "Playbook: welcome sequence and set-up walk-through",
       "Trigger: the terms are accepted and the scope a...",
-      "a45b78edb953cb55",
+      "781e26cce7f3ee0f",
       "craft",
-      7030
+      6916
      ],
      "write-client-brief.md": [
       "Playbook: write the client brief",
@@ -15805,16 +15805,16 @@
      "access-checklist.md": [
       "Access checklist (`access-checklist`)",
       "Producer: client-onboarding. Sign-off: account-...",
-      "ad91d3c26d7e07e4",
+      "57cc85df68f034f6",
       "craft",
-      3589
+      3600
      ],
      "client-brief.md": [
       "Client brief (`client-brief`)",
       "Producer: client-onboarding. A line marked Opti...",
-      "1284f5cf0972bc8a",
+      "b1d4cf17cfa6008b",
       "craft",
-      9315
+      9327
      ],
      "onboarding-pack.md": [
       "Onboarding pack (`onboarding-pack`)",
@@ -16427,372 +16427,372 @@
    "community-manager": {
     "SKILL.md": [
      "Community Manager",
-     "You answer the client's audience: comments, men...",
-     "7ba8cdf1f946f8b5",
+     "You answer the client's audience for the ads ma...",
+     "f3355b3988fbb899",
      "craft",
-     15047
+     15118
     ],
     "checklists": {
      "community-rules-review.md": [
       "Checklist: community rules review",
       "Run before sending `community-rules` to the Acc...",
-      "efee870a1af336ce",
+      "09d153405e2d6503",
       "review-bar",
-      1727
+      1801
      ],
      "engagement-log-review.md": [
       "Checklist: engagement log review",
       "Run before the weekly `engagement-log` goes to...",
-      "d9ca894653c98b65",
+      "336815523119f425",
       "review-bar",
-      1273
+      1347
      ],
      "moderation-action.md": [
       "Checklist: before a hide, delete, block or report",
       "Run before each moderation action. Stop at the...",
-      "0b76b66b615e6346",
+      "19d119fcc1885c87",
       "review-bar",
-      2253
+      2327
      ],
      "reply-before-sending.md": [
       "Checklist: before sending a reply",
       "Run on every reply, a person's or a machine's....",
-      "3f04c784193ca3a0",
+      "9068b50f44afc6e4",
       "review-bar",
-      2329
+      2403
      ]
     },
     "examples": {
      "arabizi-refund-complaint.md": [
       "Worked case: a refund complaint in Latin-script...",
       "Invented client, an online candle shop in Dubai...",
-      "f450056e599c51ac",
+      "94fc10049817c0eb",
       "studies",
-      1669
+      1743
      ],
      "clinic-replies-sahra.md": [
       "Worked replies: Al Sahra Dental (fictional)",
       "Al Sahra Dental, Sharjah. The client chose that...",
-      "a7d436f40ecddc87",
+      "a396d9f95a66ae61",
       "studies",
-      2129
+      2203
      ],
      "community-rules-daleel.md": [
       "Community rules (`community-rules`)",
       "on 2027-04-13. Everything outside the rules com...",
-      "03feef667160504d",
+      "41f3f95e620c20d6",
       "studies",
-      4474
+      4548
      ],
      "community-rules-rimal.md": [
       "Community rules (`community-rules`)",
       "on 2027-03-05 in the set-up screen; the choice...",
-      "79349386731bdf93",
+      "aa5c16c03434b54a",
       "studies",
-      4796
+      4870
      ],
      "conflicting-orders-night-delivery.md": [
       "Worked case: Souq Basket, a late delivery at night",
       "Invented client, a grocery delivery app in Abu...",
-      "dfc7e7a703061069",
+      "d2ca372164a6a9cf",
       "studies",
-      1912
+      1986
      ],
      "copied-post-surge-zahra.md": [
       "Worked case: Zahra Home, a surge after a produc...",
       "Invented client, a small-appliance brand in Sha...",
-      "9d492f874f316e3e",
+      "ff3c8b776ae4b834",
       "studies",
-      1992
+      2066
      ],
      "cover-budget-hibr.md": [
       "Worked week: Hibr Notebooks, 20 items and 3 hou...",
       "Hibr Notebooks (fictional) is a stationery shop...",
-      "a457281d08abb795",
+      "499d8d7d7097f4e5",
       "studies",
-      1850
+      1924
      ],
      "cover-hours-nadra-optics.md": [
       "Worked case: Nadra Optics, a short contact list...",
       "Invented client. An optician with two shops in...",
-      "c6f89bc4f91431a2",
+      "81641ddbc8727035",
       "studies",
-      2589
+      2663
      ],
      "engagement-log-rimal.md": [
       "Engagement log (`engagement-log`)",
       "AM is the account manager.",
-      "b6106c97f4f97ba2",
+      "b592215a4019c638",
       "studies",
-      3838
+      3912
      ],
      "engagement-log-sahaab.md": [
       "Engagement log (`engagement-log`)",
       "request 3; price question 2; medical question 1...",
-      "d1665f1e96d6a94b",
+      "030d3253b4e70d3b",
       "studies",
-      4055
+      4129
      ],
      "incident-run-sheet-rihla.md": [
       "Worked run sheet: Safar Coaches, a stranded coa...",
       "Safar Coaches (fictional) is a coach-tour opera...",
-      "cd2e15dca958de95",
+      "b5ef3158091103ee",
       "studies",
-      3671
+      3745
      ],
      "religion-error-post-nahla.md": [
       "Worked example: Sakan Mattresses, a call to pra...",
       "Sakan Mattresses (fictional) sells beds and pil...",
-      "85783e699429e30e",
+      "13ca4012fc2e9d9d",
       "studies",
-      3341
+      3415
      ],
      "replies-worked-tharwa.md": [
       "Worked replies: Tharwa Advisory",
       "Tharwa Advisory (fictional) posts on LinkedIn a...",
-      "163238ae2f424b53",
+      "a5ea3702f8c31b02",
       "studies",
-      4567
+      4641
      ],
      "review-strike-dental.md": [
       "Worked case: Lulu Smile Dental, a wait and a ru...",
       "Invented client, a dental clinic in Ajman. Method:",
-      "7ff8e08f248cdeaa",
+      "a612e2fbf6bd7a69",
       "studies",
-      1766
+      1840
      ],
      "sample-hidden-comments-farha.md": [
       "Worked case: Farha Bakery, a sample of hidden c...",
       "Invented client, a bakery chain in Ras Al Khaim...",
-      "06d95ac0409e6142",
+      "9f5962e7461a2a55",
       "studies",
-      1451
+      1525
      ]
     },
     "frameworks": {
      "affected-families-script.md": [
       "Writing to families and the affected: the script",
       "Use when people who may have a loved one in an...",
-      "20e157a0697278e1",
+      "cdf2d7c438b52d7a",
       "craft",
-      4662
+      4736
      ],
      "arabic-english-mixed.md": [
       "Arabic, English and mixed writing in replies",
       "Use when choosing the language of a reply, when...",
-      "af5dbdbef074b28b",
+      "0b7b018f1748d922",
       "craft",
-      6874
+      6948
      ],
      "building-a-brand-community.md": [
       "Building a brand community",
       "Verified: 2026-12-11.",
-      "121b6b9021c23538",
+      "4b80696615b65cc4",
       "craft",
-      6482
+      6556
      ],
      "clinic-review-replies.md": [
       "Clinic review replies: a reply set in English a...",
       "Use for a clinic, hospital, dental, fertility o...",
-      "f13aeca8240573d8",
+      "2de82623cb3e135d",
       "craft",
-      6638
+      6712
      ],
      "collab-and-live-comments.md": [
       "Comments on a collab post and during a Live",
       "Read 2026-12-14. Check the page again on the da...",
-      "cf13fe8f7c9e53da",
+      "38d91646520435c1",
       "craft",
-      4253
+      4327
      ],
      "contact-hours-matrix-and-cover-gap.md": [
       "Out-of-hours matrix from contact hours, and the...",
       "Read when a client gives its contact hours and...",
-      "95b7bfc9be8a6976",
+      "92a0b09f9f52aec4",
       "craft",
-      7050
+      7124
      ],
      "cover-budget-and-honest-figure.md": [
       "A small cover budget and the figure you can sta...",
       "Use when a client funds a few hours of cover a...",
-      "0ead16f30c9552eb",
+      "c7b638359cb1a2e6",
       "craft",
-      7058
+      7132
      ],
      "escalation-speed.md": [
       "Escalation: who is told, in what time, by what...",
       "Use the moment an item is not yours to answer a...",
-      "4bd37e79afcfce1c",
+      "565442f8acd1a365",
       "craft",
-      5619
+      5693
      ],
      "holding-lines.md": [
       "Holding lines: pre-approved, per platform",
       "Produced for each client inside `community-rule...",
-      "428645d5d862bfbc",
+      "150432d565844264",
       "craft",
-      7177
+      7251
      ],
      "holding-statement.md": [
       "Holding statement for a comment crisis",
       "Drafted by you when a level 3 or 4 incident ope...",
-      "d7bef428b8c8e123",
+      "d20e7f53100e221c",
       "craft",
-      3594
+      3668
      ],
      "idempotency-and-retries.md": [
       "Idempotency keys: when a request is sent twice",
       "Read 2026-12-14. The header is an Internet-Draf...",
-      "aa2e6c537cd019a5",
+      "6dfe53d8eee19a25",
       "craft",
-      2966
+      3040
      ],
      "impersonators-and-fraud-accounts.md": [
       "Impersonators and fraud accounts: when a fake b...",
       "Use when an account, a comment or a message pre...",
-      "a426ee52aedce82a",
+      "92025ff5d7b11cc8",
       "craft",
-      3772
+      3846
      ],
      "incident-conflicting-orders.md": [
       "Incident: conflicting instructions and the publ...",
       "Read inside a level 3 or 4 incident when two pe...",
-      "1ab14aca3bb4e572",
+      "37b68bff9182f1fa",
       "order-steps",
-      5378
+      5452
      ],
      "incident-run-sheet.md": [
       "Incident run sheet: the first 90 minutes, minut...",
       "Use the moment a level 3 or 4 incident opens: a...",
-      "16bb9754ae37b798",
+      "ad27e7a5e8be834d",
       "craft",
-      8424
+      8498
      ],
      "instagram-controls-and-spam-folder.md": [
       "Instagram controls: comments, Hidden Words and...",
       "Use when writing or reviewing the moderation ru...",
-      "1cd12373bae571ce",
+      "0fd9b273bb80aba8",
       "craft",
-      3765
+      3839
      ],
      "intent-classes.md": [
       "Intent classes: what an item is before you answ...",
       "Use on every inbound comment, mention, message...",
-      "9933cbac3a2b3a7e",
+      "f2f43dd6affd4ace",
       "craft",
-      11464
+      11538
      ],
      "matters-of-law.md": [
       "Matters of law: refer, never judge",
       "Use whenever a comment, message or review touch...",
-      "5ce9a0856a8f22a3",
+      "8b798112af8747ac",
       "craft",
-      5772
+      5846
      ],
      "measuring-answers.md": [
       "Measuring answers: what the log must show and w...",
       "Use when closing the week and when a client ask...",
-      "f124be2cf4984166",
+      "f25ce8e718a2a034",
       "craft",
-      5007
+      5081
      ],
      "messaging-outside-the-window.md": [
       "Messaging after the window: Messenger and Insta...",
       "Read 2026-12-14. Facts below are dated; read th...",
-      "6d5721a6765f8466",
+      "96263bf10dfa105e",
       "craft",
-      3168
+      3242
      ],
      "moderation-ladder.md": [
       "Moderation ladder: hide, delete, block, report",
       "Use before touching any comment. Moderation is...",
-      "b143681e05893766",
+      "e3e052b42b2f1691",
       "craft",
-      5434
+      5508
      ],
      "out-of-hours-and-night-cover.md": [
       "Out-of-hours route: night cover for every platform",
       "Verified: 2026-12-10",
-      "15e1f9e30eb251cb",
+      "67648d76471b26f6",
       "craft",
-      5727
+      5801
      ],
      "patient-enquiries-and-privacy.md": [
       "Who is a patient? Third parties, partners and...",
       "Use when someone asks a clinic page, in public...",
-      "b42bd452d49104ce",
+      "29c3ab7c409abd31",
       "craft",
-      4657
+      4731
      ],
      "personal-data-in-a-crisis.md": [
       "Other people's data in a crisis thread",
       "Use when a comment, a message or a review shows...",
-      "0dee361167f25231",
+      "b19cf307deb5b62b",
       "craft",
-      3252
+      3326
      ],
      "platform-reply-rules.md": [
       "Platform reply rules: windows, limits and what...",
       "Verified: 2026-12-06",
-      "88a94fff184013e6",
+      "cc563d768e6b686b",
       "craft",
-      5145
+      5219
      ],
      "platform-report-steps.md": [
       "Platform steps: reply, hide, delete, report and...",
       "Verified: 2026-12-14 (Instagram, Google Busines...",
-      "e266fe9a44d5f606",
+      "4e8212bd74af4eb5",
       "order-steps",
-      10019
+      10093
      ],
      "religion-and-our-own-error.md": [
       "Religion in a post: our own error, scholars' na...",
       "Use when a client's own post uses a verse, a ha...",
-      "d86ee1dc438eef2c",
+      "996db93c586ba443",
       "craft",
-      8353
+      8427
      ],
      "reply-faults.md": [
       "Reply faults: what goes wrong, how to see it, h...",
       "Use when a reply drew a worse comment, when the...",
-      "b11e38dd2511f948",
+      "c816e87819d2b1fa",
       "craft",
-      4655
+      4729
      ],
      "response-windows.md": [
       "Response windows: how fast, and the promise beh...",
       "Use when writing `community-rules`, when a wind...",
-      "931526acc0230eb0",
+      "d546ed63f8a9fab8",
       "craft",
-      5257
+      5331
      ],
      "review-attacks-and-extortion.md": [
       "Review attacks and extortion: flags, evidence a...",
       "Use when a Business Profile gets a sudden run o...",
-      "af1d64abcd0d071f",
+      "99460309583eda47",
       "craft",
-      5128
+      5202
      ],
      "voice-by-brand.md": [
       "Voice by brand: sounding like the client, not l...",
       "Use when setting the voice in `community-rules`...",
-      "48a649a8551494ef",
+      "ac46cef9150023b9",
       "craft",
-      4525
+      4599
      ],
      "whatsapp-economics-and-policy.md": [
       "WhatsApp economics and policy: what a reply cos...",
       "Verified: 2026-12-14. Read on Meta's own pages...",
-      "f6d4cb2bad726030",
+      "fee1f79ac22a6237",
       "craft",
-      13373
+      13447
      ],
      "whatsapp-message-count-design.md": [
       "Design for message count: fast first reply, Ara...",
       "Rates here come from [WhatsApp economics](whats...",
-      "bf0a81307c0f4141",
+      "230d2f1f80296098",
       "craft",
-      6598
+      6672
      ]
     },
     "library": {
@@ -16828,9 +16828,9 @@
       "index.md": [
        "Index: unit J4, owned communities and moderator...",
        "Verified: 2026-12-14",
-       "36de4c4e9ab5b32f",
+       "6520cc06926bbf9b",
        "studies",
-       2391
+       2465
       ],
       "moderator-wellbeing.md": [
        "Framework: moderator wellbeing and abuse exposure",
@@ -16963,9 +16963,9 @@
       "index.md": [
        "Community channels, tools and insight: index (u...",
        "Read this file to find the right method. Each e...",
-       "e0a769977f7aba54",
+       "f34b3442e5a9ac62",
        "studies",
-       2400
+       2474
       ],
       "minors-in-community.md": [
        "Minors in a community",
@@ -17105,9 +17105,9 @@
       "index.md": [
        "Community craft, sixth wave: index (unit M11)",
        "Read this file to find the right method. Source...",
-       "78b3f9f6662c14ed",
+       "92e65b267a3dbf7b",
        "studies",
-       1233
+       1307
       ],
       "playbook-run-a-member-content-month.md": [
        "Playbook: plan a month of member-made content",
@@ -17143,128 +17143,128 @@
      "answer-questions.md": [
       "Playbook: answer questions",
       "A comment or message that asks for a fact: hour...",
-      "90e877ad9d875d9e",
+      "8a02ceae998eddf4",
       "craft",
-      4022
+      4096
      ],
      "handle-complaints.md": [
       "Playbook: handle complaints",
       "A person says the client's product or service f...",
-      "27d1804892d05b02",
+      "08cd50e918eb507a",
       "craft",
-      5711
+      5785
      ],
      "handle-praise-and-mentions.md": [
       "Playbook: praise, tags and shared content",
       "Thanks, stars, an emoji, a story that tags the...",
-      "b0fb2c1e3b0a212e",
+      "b825c36cac7c76c3",
       "craft",
-      3791
+      3865
      ],
      "log-and-measure.md": [
       "Playbook: log and measure",
       "Every item as it is handled (the log row), and...",
-      "fef427a5b2d3b0e0",
+      "1b3da66aa21f6377",
       "craft",
-      4584
+      4658
      ],
      "moderate-spam-and-abuse.md": [
       "Playbook: moderate spam, abuse and impersonation",
       "Links, scams, copied comments, competitor adver...",
-      "b1a63465f7d7b2c7",
+      "b6c8c597ae8880e8",
       "craft",
-      6935
+      7009
      ],
      "pass-a-matter-up.md": [
       "Playbook: pass a matter up",
       "An item that is not yours to answer: law, healt...",
-      "d341ffa8eca1621e",
+      "eea9e4e2c0c4e179",
       "craft",
-      4716
+      4790
      ],
      "reply-to-reviews.md": [
       "Playbook: reply to Google reviews",
       "A new review on a Google Business Profile or an...",
-      "43bf5389089f1dd8",
+      "d03514d5bc4d24b8",
       "craft",
-      7243
+      7317
      ],
      "run-a-comment-crisis.md": [
       "Playbook: run a comment crisis",
       "Comments on one post or page rise to three time...",
-      "82a496a39ae63a11",
+      "7e3b0704cf56ff3c",
       "craft",
-      5310
+      5384
      ],
      "run-an-advocate-programme.md": [
       "Playbook: run an advocate programme",
       "The same people thank, answer other customers,...",
-      "be57ef322de9020b",
+      "f39a9364a11a9bfc",
       "craft",
-      4936
+      5010
      ],
      "run-dm-funnels-and-shop-questions.md": [
       "Playbook: DM funnels, keyword triggers and shop...",
       "A post or ad says \"comment WORD and we send th...",
-      "050dac9e5a04430b",
+      "285f289baf7807f9",
       "craft",
-      5578
+      5652
      ],
      "source-and-brief-ugc-creators.md": [
       "Playbook: source, brief and manage UGC and crea...",
       "The client wants customer-made content, a creat...",
-      "b7e5fd3da8742863",
+      "3abbe53705436d30",
       "craft",
-      4998
+      5072
      ],
      "test-a-keyword-filter.md": [
       "Playbook: test a keyword filter before it goes...",
       "A new or changed Hidden Words list, blocked-wor...",
-      "1201b5f02c66fc34",
+      "0f1bd2c18443b6a0",
       "craft",
-      4367
+      4441
      ],
      "triage-the-shift.md": [
       "Playbook: triage the shift",
       "The start of every duty period, and again at th...",
-      "18e24b56ca7d81cd",
+      "ef752b0e0ec2eb81",
       "craft",
-      6705
+      6779
      ],
      "turn-comments-into-ideas.md": [
       "Playbook: turn comments into content ideas",
       "The weekly close, and any time three people ask...",
-      "5846e6765fd95d17",
+      "22cf52925a777a55",
       "craft",
-      3597
+      3671
      ],
      "turn-messages-into-leads.md": [
       "Playbook: messages that become leads",
       "A comment or message shows intent to buy, book,...",
-      "515eb4ddf1ac5339",
+      "05bb672d27d9c051",
       "craft",
-      2988
+      3062
      ],
      "warm-up-and-follow-through.md": [
       "Playbook: warm-up and follow-through on Instagram",
       "Use before and after a planned post on a pillar...",
-      "13685f55876d039b",
+      "f5420eed09491f56",
       "craft",
-      3310
+      3384
      ],
      "write-community-rules.md": [
       "Playbook: write the community rules",
       "A new client, a quarterly review, a level 3 or...",
-      "6f7cc911e26ca0f7",
+      "bfe7b1370d9a2997",
       "craft",
-      5996
+      6070
      ],
      "write-reply-sets-and-holding-line.md": [
       "Write every reply set, greeting and holding line",
       "Read before a launch. A promise of replies is n...",
-      "d13a01c19a3dc420",
+      "8bb0ec9aaf71ab93",
       "craft",
-      3167
+      3241
      ]
     },
     "sources.md": [
@@ -17278,31 +17278,31 @@
      "community-rules.md": [
       "Template: community-rules",
       "Produced by you for each client and revised eac...",
-      "6861482ba8e06c4d",
+      "c4fc889ea80dd630",
       "craft",
-      3991
+      4065
      ],
      "engagement-log.md": [
       "Template: engagement-log",
       "Produced by you on every shift and closed each...",
-      "494a1140be5387f3",
+      "c3166f4790eb6381",
       "craft",
-      2939
+      3013
      ]
     },
     "tools.md": [
      "Tools the role operates",
      "Verified: 2026-12-06",
-     "253370b95e657d52",
+     "8366d5e0a1b23605",
      "craft",
-     5332
+     5406
     ],
     "uae.md": [
      "The UAE: what changes in this craft",
      "Verified: 2026-12-06",
-     "7639de085f69e7a9",
+     "51e5e634a7961514",
      "craft",
-     5589
+     5663
     ]
    },
    "compliance": {
@@ -19680,9 +19680,9 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "6c7a353091727158",
+      "d0d7473db54e4324",
       "craft",
-      11391
+      11535
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
@@ -24167,16 +24167,16 @@
      "rimal-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "off), `copy-deliverable` v1, `arabic-brand-shee...",
-      "21b0b02ba9d72133",
+      "8f2332b0baa92b5d",
       "studies",
-      7143
+      7151
      ],
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "2027-06-07; the clinic's regulator approval is...",
-      "abaa0285c5cd9011",
+      "4c2cd5d2bfa75fd8",
       "studies",
-      5496
+      5504
      ],
      "sidr-recitation-cut.md": [
       "Worked example: a film cut to a five-line verse",
@@ -24888,9 +24888,9 @@
      "video-deliverable.md": [
       "Template: video-deliverable",
       "One per finished video or audio piece, made by...",
-      "fb874d3a2b60e119",
+      "9af9d82933960ef3",
       "craft",
-      6060
+      6068
      ]
     },
     "tools.md": [
@@ -26425,9 +26425,9 @@
      "daleel-banners.md": [
       "Design deliverable (`design-deliverable`)",
       "level 1, expected 2026-12-11",
-      "8cbd899bb6683c6b",
+      "30025f8c03d4ae1e",
       "studies",
-      6034
+      6042
      ],
      "fujairah-dive-leads.md": [
       "Worked example: platform leads against the log...",
@@ -26460,16 +26460,16 @@
      "rimal-carousel.md": [
       "Design deliverable (`design-deliverable`)",
       "expected 2026-12-09",
-      "ec63217f227165ab",
+      "0af01c31145bb632",
       "studies",
-      7003
+      7011
      ],
      "sahaab-variations.md": [
       "Design deliverable (`design-deliverable`)",
       "level 1, expected 2026-12-11",
-      "d9d201b8ad8beac1",
+      "81b2910b096b6dd0",
       "studies",
-      6650
+      6658
      ],
      "tea-tin-barcode.md": [
       "Worked example: a tea tin with a bad check digi...",
@@ -26481,9 +26481,9 @@
      "tharwa-data-post.md": [
       "Design deliverable (`design-deliverable`)",
       "level 1, expected 2026-12-11",
-      "bd14a9db8f9ce8ac",
+      "1330a57d97cf493e",
       "studies",
-      5711
+      5719
      ]
     },
     "f1-index.md": [
@@ -27446,9 +27446,9 @@
      "design-deliverable.md": [
       "Template: design-deliverable",
       "One per job. Fill every field. Where something...",
-      "c5470673b274dbde",
+      "187ef8448b19a498",
       "craft",
-      5672
+      5680
      ],
      "website-design.md": [
       "Template: website-design",
@@ -29192,9 +29192,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "4e4683519609ebe0",
+      "ffae1a340e2053d0",
       "studies",
-      6135
+      6154
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -29787,9 +29787,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`. Producer: Managing Directo...",
-      "c6f765bf40222816",
+      "41edf0a1e71f3dbd",
       "craft",
-      5090
+      5109
      ]
     },
     "tools.md": [
@@ -33655,9 +33655,9 @@
      "security-questionnaire-answers.md": [
       "Template: security-questionnaire-answers",
       "Artifact `security-questionnaire-answers`. Prod...",
-      "888923ea6ee71e34",
+      "bb9451a79cb965a9",
       "craft",
-      3839
+      3847
      ],
      "sop.md": [
       "Template: sop",
@@ -38536,9 +38536,9 @@
      "ranking-report.md": [
       "Template: ranking-report",
       "Artifact `ranking-report`: organic search ranki...",
-      "c38bca68546067c4",
+      "73c42368ea6dd5c4",
       "craft",
-      4259
+      4263
      ],
      "seo-audit.md": [
       "Template: seo-audit",
@@ -38868,9 +38868,9 @@
      "best-time-to-post.md": [
       "Best time to post: from the account's own data",
       "Verified: 2026-12-06",
-      "f967d6abe8b79125",
+      "a5a36915e4b4317b",
       "craft",
-      5621
+      5617
      ],
      "bilingual-posting.md": [
       "Bilingual posting: one caption, two captions or...",
@@ -38924,9 +38924,9 @@
      "engagement-tactics.md": [
       "Engagement tactics and their honest limits",
       "Use when the client asks for more comments, sha...",
-      "390662b9028d6544",
+      "8bd4241f81bd5ea8",
       "craft",
-      3885
+      3972
      ],
      "format-by-kpi.md": [
       "Format by KPI, and the promotion ceiling",
@@ -39165,9 +39165,9 @@
       "meta-business-suite-map.md": [
        "Meta Business Suite: assets, roles and partner...",
        "Verified: 2026-12-13",
-       "e224563175fcb54c",
+       "f56d57572e6553c4",
        "studies",
-       3749
+       3751
       ],
       "pacing-models.md": [
        "Pacing models for short video",
@@ -39459,9 +39459,9 @@
      "boost-handoff.md": [
       "Playbook: choose what to boost and hand it to t...",
       "Weekly report review, or a campaign that needs...",
-      "654e4e1c11b1239a",
+      "4ab21c83c18e95c8",
       "order-steps",
-      4789
+      4891
      ],
      "brand-collaborations.md": [
       "Playbook: brand-to-brand collaborations",
@@ -39492,11 +39492,11 @@
       3924
      ],
      "content-package-handoff.md": [
-      "Playbook: content package hand-off",
-      "A client on the social media **content** packag...",
-      "9e516c736d4ad838",
+      "Playbook: content and scheduling hand-off (file...",
+      "A client on the social media **content creation...",
+      "8cd0fefacf7a7499",
       "order-steps",
-      3896
+      4412
      ],
      "content-system-and-batching.md": [
       "Playbook: a content system that runs without bu...",
@@ -39536,9 +39536,9 @@
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
       "A new DM, a private reply to a comment, a Whats...",
-      "964502dd639943ef",
+      "090fe0f0efd7eac0",
       "order-steps",
-      3296
+      3518
      ],
      "instagram-account-stages.md": [
       "Playbook: Instagram by account stage",
@@ -39571,9 +39571,9 @@
      "monthly-calendar.md": [
       "Playbook: build the content calendar for an order",
       "Once per order for a social-media client: the c...",
-      "aebdc7efb3f5bd13",
+      "2788e395d175f411",
       "order-steps",
-      9670
+      9789
      ],
      "on-camera-direction.md": [
       "Playbook: directing people on camera (founders,...",
@@ -39592,9 +39592,9 @@
      "platform-facebook.md": [
       "Playbook: Facebook Pages",
       "Verified: 2026-12-14",
-      "3529cf559f8deaba",
+      "5b4312d217746cce",
       "craft",
-      4772
+      4849
      ],
      "platform-gbp.md": [
       "Playbook: Google Business Profile posts",
@@ -39606,9 +39606,9 @@
      "platform-instagram.md": [
       "Playbook: Instagram",
       "Verified: 2026-12-10",
-      "08f3e83fe505261e",
+      "f0c1f5dc88def0d8",
       "craft",
-      11585
+      11597
      ],
      "platform-linkedin.md": [
       "Playbook: LinkedIn (company page and executive...",
@@ -39704,16 +39704,16 @@
      "schedule-and-publish.md": [
       "Playbook: schedule and publish",
       "A signed-off post with final copy and visuals,...",
-      "e8413e3960d2ba30",
+      "d9241dd994bbb5c4",
       "order-steps",
-      5180
+      5256
      ],
      "scheduling-service.md": [
-      "Playbook: scheduling service",
-      "The client gives the content, the agency's own...",
-      "d46d639bbeadfad1",
+      "Playbook: scheduling and publishing (part of th...",
+      "The agency schedules and publishes each signed-...",
+      "9a6e51de3d38a6a7",
       "craft",
-      6401
+      7329
      ],
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
@@ -39732,16 +39732,16 @@
      "social-study.md": [
       "Playbook: the social study, the client and five...",
       "A social package client is about to have a plan...",
-      "3ae8b20d3199033c",
+      "f10e7271b558db37",
       "craft",
-      7954
+      7945
      ],
      "stories.md": [
       "Playbook: Instagram Stories",
       "Verified: 2026-12-10",
-      "d944ba4917c50ec1",
+      "9a07c3a3aefa5765",
       "craft",
-      5306
+      5382
      ],
      "trend-monitoring.md": [
       "Playbook: monitor trends and conversations",
@@ -42710,9 +42710,9 @@
      "ride-a-trend.md": [
       "Playbook: ride a trend on its day",
       "A row of `rising` has the call ride, or a daily...",
-      "843c6df13f570eda",
+      "4a57aadf1c042ff7",
       "craft",
-      2573
+      2633
      ],
      "set-a-trend.md": [
       "Playbook: set a trend, not only follow one",
@@ -46708,9 +46708,9 @@
     "SKILL.md": [
      "Zernio",
      "The social media manager, the community manager...",
-     "4326a4340b826a9a",
+     "3975c3295b2d6a7d",
      "order-steps",
-     6045
+     6302
     ],
     "account-model.md": [
      "Zernio account model",
@@ -46722,30 +46722,30 @@
     "advanced-methods.md": [
      "Advanced methods: how the best operators run a...",
      "Verified: 2026-12-13",
-     "d46f1f50e120d70e",
+     "22a0630853d43407",
      "craft",
-     3396
+     3391
     ],
     "analytics.md": [
      "Analytics through Zernio",
      "Verified: 2026-12-14",
-     "4f654846170dc9b9",
+     "4977626fdff3fc52",
      "craft",
-     5604
+     5609
     ],
     "captions-and-first-comment.md": [
      "Captions, links and the first comment",
      "Verified: 2026-12-13",
-     "43ac1395acbe2150",
+     "cedba0bf5a90e251",
      "craft",
-     3316
+     3348
     ],
     "comments-api.md": [
      "Comments: reading, replying, and the comment-re...",
      "Verified: 2026-12-14",
-     "a19470f26a223268",
+     "d756b777e89a8492",
      "craft",
-     9813
+     9904
     ],
     "connect-flow.md": [
      "Connect: the one-click flow, step by step",
@@ -46771,16 +46771,16 @@
     "examples-b2b-gym.md": [
      "Worked examples: a B2B firm and a gym (invented...",
      "Verified: 2026-12-14",
-     "e0ebbe9654e72bb2",
+     "e15cc9dfd2dd7e63",
      "craft",
-     5565
+     5597
     ],
     "examples-cafe-clinic.md": [
      "Worked examples: a café and a clinic (invented...",
      "Verified: 2026-12-14",
-     "e60d9d12862f1249",
+     "3d43d8762eb43736",
      "craft",
-     6684
+     6807
     ],
     "facebook-posting.md": [
      "Facebook Pages through Zernio",
@@ -46792,16 +46792,16 @@
     "instagram-posting.md": [
      "Instagram through Zernio",
      "Verified: 2026-12-13",
-     "f707ef57f455c49e",
+     "9aaa502f866fad49",
      "craft",
-     4277
+     4311
     ],
     "limits-against-native.md": [
      "What Zernio cannot do against each platform's o...",
      "Verified: 2026-12-14",
-     "ab508dfb42922ea4",
+     "3cc3f95dbdad82e9",
      "craft",
-     4405
+     4426
     ],
     "media-and-uploads.md": [
      "Media: upload, formats, sizes",
@@ -46813,16 +46813,16 @@
     "other-platforms-posting.md": [
      "LinkedIn, YouTube, Threads, X, Pinterest, Snapc...",
      "Verified: 2026-12-13",
-     "1f1d4505321fde7c",
+     "0ed895aeaa129a95",
      "craft",
-     4362
+     4359
     ],
     "playbook-schedule-a-month.md": [
      "Playbook: from brief to hand-in, scheduling a c...",
      "Verified: 2026-12-14",
-     "2b3959870bfaee18",
+     "445da01f0c7ae9d4",
      "craft",
-     5871
+     5984
     ],
     "posting-request.md": [
      "The post request, field by field",
@@ -46834,9 +46834,9 @@
     "pricing-and-cost.md": [
      "Pricing and the cost of a client's month",
      "Verified: 2026-12-13",
-     "e29ea73229145e81",
+     "6d59f824a0a170cb",
      "craft",
-     3851
+     3958
     ],
     "rate-limits-and-caps.md": [
      "Rate limits and posting caps",
@@ -46855,9 +46855,9 @@
     "scopes-and-access.md": [
      "Scopes and access levels",
      "Verified: 2026-12-13",
-     "f66b62bb74b58f16",
+     "94e2038b93c282d4",
      "craft",
-     4576
+     4652
     ],
     "sources.md": [
      "Sources",
@@ -46876,16 +46876,16 @@
     "time-zones-gulf.md": [
      "Time zones and the UAE week",
      "Verified: 2026-12-14",
-     "aa3bc13f5fc4ac76",
+     "b73a8bb1d2f13794",
      "craft",
-     5050
+     5046
     ],
     "webhooks.md": [
      "Webhooks: knowing a post went out",
      "Verified: 2026-12-14",
-     "4e97a0949df544ba",
+     "1e51b45f360126a7",
      "craft",
-     7003
+     7005
     ]
    }
   }

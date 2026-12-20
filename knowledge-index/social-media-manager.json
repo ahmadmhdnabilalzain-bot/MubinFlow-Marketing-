@@ -716,7 +716,7 @@
   ]},
   {"file":
    "best-time-to-post.md",
-   "hash":"ff4d79ee6c",
+   "hash":"bd2c538aaa",
    "tags":[
    "post","slots","account","weeks","test","time","median","lift"
   ],"sections":[
@@ -726,7 +726,7 @@
    [21,2,"How"],
    [41,2,"UAE overlays [judgment]"],
    [48,2,"One more weak prior"],
-   [57,2,"Posting for a client's own content"],
+   [57,2,"Posting for a client"],
    [63,2,"How many posts a slot needs (run 2026-12-14)"],
    [88,2,"Alternating-slot experiment"],
    [98,2,"Choosing"],
@@ -863,21 +863,21 @@
   ]},
   {"file":
    "engagement-tactics.md",
-   "hash":"d58317af9d",
+   "hash":"08bf3c4ad1",
    "tags":[
-   "engagement","posts","limits","comments","replies","saves","question",
-   "stories"
+   "engagement","posts","limits","comments","replies","saves","content",
+   "question"
   ],"sections":[
    [1,1,"Engagement tactics and their honest limits"],
    [3,2,"When to use"],
    [9,2,"Tactics that work, with limits"],
-   [27,2,"Tactics that hurt"],
-   [43,2,"How to read engagement honestly"],
-   [53,2,"Worked mini-example"],
-   [60,2,"Failure modes"],
-   [65,2,"Advanced method: the reply-in-the-first-hour test"],
-   [73,2,"Traps"],
-   [82,2,"Choosing"]
+   [29,2,"Tactics that hurt"],
+   [45,2,"How to read engagement honestly"],
+   [55,2,"Worked mini-example"],
+   [62,2,"Failure modes"],
+   [67,2,"Advanced method: the reply-in-the-first-hour test"],
+   [75,2,"Traps"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "format-by-kpi.md",
@@ -1425,7 +1425,7 @@
   ]},
   {"file":
    "meta-business-suite-map.md",
-   "hash":"4c39d93c56",
+   "hash":"ec25d01789",
    "tags":[
    "access","business","agency","full","partner","account","portfolio",
    "tools"
@@ -2061,20 +2061,20 @@
   ]},
   {"file":
    "boost-handoff.md",
-   "hash":"63c0626b64",
+   "hash":"a99177bb44",
    "tags":[
-   "paid","boost","trigger","days","jobs","post","weekly","client"
+   "paid","boost","trigger","posts","days","jobs","weekly","client"
   ],"sections":[
    [1,1,"Playbook: choose what to boost and hand it to the PPC S…"],
    [3,2,"Trigger"],
-   [13,2,"Inputs"],
-   [18,2,"Steps"],
-   [39,2,"The demand throttle"],
-   [62,3,"When run-rate and lag are not known"],
-   [91,2,"Decision points"],
-   [98,2,"Quality gate"],
-   [102,2,"Failure modes"],
-   [107,2,"Effort"]
+   [14,2,"Inputs"],
+   [19,2,"Steps"],
+   [40,2,"The demand throttle"],
+   [63,3,"When run-rate and lag are not known"],
+   [92,2,"Decision points"],
+   [99,2,"Quality gate"],
+   [103,2,"Failure modes"],
+   [108,2,"Effort"]
   ]},
   {"file":
    "brand-collaborations.md",
@@ -2144,20 +2144,20 @@
   ]},
   {"file":
    "content-package-handoff.md",
-   "hash":"da0b27a7ea",
+   "hash":"704c7d189c",
    "tags":[
-   "file","posts","caption","client","done","agency","folder","reels"
+   "files","posted","client","caption","connected","done","item","packs"
   ],"sections":[
-   [1,1,"Playbook: content package hand-off"],
+   [1,1,"Playbook: content and scheduling hand-off (files for wh…"],
    [3,2,"Trigger"],
-   [12,2,"Inputs"],
-   [18,2,"Steps"],
-   [46,2,"Quality gate"],
-   [52,2,"Failure modes"],
-   [61,2,"Platform facts to put in the pack (read 2026-12-14)"],
-   [73,2,"Advanced method: the cold-read test"],
-   [79,2,"Traps"],
-   [87,2,"Choosing (additional)"]
+   [16,2,"Inputs"],
+   [22,2,"Steps"],
+   [50,2,"Quality gate"],
+   [56,2,"Failure modes"],
+   [67,2,"Platform facts to put in the pack (read 2026-12-14)"],
+   [79,2,"Advanced method: the cold-read test"],
+   [85,2,"Traps"],
+   [93,2,"Choosing (additional)"]
   ]},
   {"file":
    "content-system-and-batching.md",
@@ -2254,20 +2254,20 @@
   ]},
   {"file":
    "inbox-and-dms.md",
-   "hash":"b6e4dc40b7",
+   "hash":"f577dd4398",
    "tags":[
-   "reply","client's","booking","hours","message","person","price",
+   "reply","booking","client's","hours","message","person","price",
    "comment"
   ],"sections":[
    [1,1,"Playbook: direct messages: care and selling in the inbox"],
    [3,2,"Trigger"],
-   [18,2,"Inputs"],
-   [23,2,"Facts that shape the work"],
-   [38,2,"Steps"],
-   [57,2,"Decision points"],
-   [69,2,"Quality gate"],
-   [73,2,"Failure modes"],
-   [79,2,"Effort"]
+   [22,2,"Inputs"],
+   [27,2,"Facts that shape the work"],
+   [42,2,"Steps"],
+   [61,2,"Decision points"],
+   [73,2,"Quality gate"],
+   [77,2,"Failure modes"],
+   [83,2,"Effort"]
   ]},
   {"file":
    "instagram-account-stages.md",
@@ -2348,25 +2348,25 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"fc050d12e8",
+   "hash":"15615f89d1",
    "tags":[
-   "post","calendar","slot","weeks","frameworks","done","package","first"
+   "week","calendar","slot","post","frameworks","done","client","first"
   ],"sections":[
    [1,1,"Playbook: build the content calendar for an order"],
    [3,2,"Trigger"],
    [14,2,"Inputs"],
    [26,2,"Steps"],
-   [79,2,"The two packages: 16 and 24 pieces"],
-   [110,2,"Ramadan, Eid and launch months"],
-   [123,2,"Goal-backward planning"],
-   [135,2,"The first order"],
-   [147,2,"Decision points"],
-   [163,2,"Quality gate"],
-   [168,2,"Failure modes"],
-   [178,2,"Effort"],
-   [182,2,"Advanced method: the calendar stress read"],
-   [191,2,"Traps"],
-   [199,2,"Choosing (additional)"]
+   [79,2,"The two packages: 4 and 7 pieces a week"],
+   [111,2,"Ramadan, Eid and launch months"],
+   [124,2,"Goal-backward planning"],
+   [136,2,"The first order"],
+   [148,2,"Decision points"],
+   [164,2,"Quality gate"],
+   [169,2,"Failure modes"],
+   [179,2,"Effort"],
+   [183,2,"Advanced method: the calendar stress read"],
+   [192,2,"Traps"],
+   [200,2,"Choosing (additional)"]
   ]},
   {"file":
    "on-camera-direction.md",
@@ -2406,7 +2406,7 @@
   ]},
   {"file":
    "platform-facebook.md",
-   "hash":"86d926433e",
+   "hash":"a1bfaedcea",
    "tags":[
    "pages","post","reels","business","facebook","scheduling","access",
    "days"
@@ -2416,14 +2416,14 @@
    [11,2,"Inputs"],
    [15,2,"Facts to plan with"],
    [39,2,"Steps"],
-   [50,2,"Automation"],
-   [56,2,"Re-read 2026-12-14"],
-   [69,2,"Advanced methods"],
-   [79,2,"Choosing"],
-   [90,2,"Failure modes"],
-   [97,2,"Quality gate"],
-   [101,2,"Effort"],
-   [105,2,"Arabic and dialect: what the platform says (checked 202…"]
+   [51,2,"Automation"],
+   [57,2,"Re-read 2026-12-14"],
+   [70,2,"Advanced methods"],
+   [80,2,"Choosing"],
+   [91,2,"Failure modes"],
+   [98,2,"Quality gate"],
+   [102,2,"Effort"],
+   [106,2,"Arabic and dialect: what the platform says (checked 202…"]
   ]},
   {"file":
    "platform-gbp.md",
@@ -2449,7 +2449,7 @@
   ]},
   {"file":
    "platform-instagram.md",
-   "hash":"d1bc2a8554",
+   "hash":"49b084a79e",
    "tags":[
    "reels","post","accounts","reach","stories","comments","trial",
    "instagram"
@@ -2737,9 +2737,9 @@
   ]},
   {"file":
    "schedule-and-publish.md",
-   "hash":"07ecd47c66",
+   "hash":"dce8a7d58d",
    "tags":[
-   "post","times","tool","live","scheduling","check","publish","items"
+   "post","times","tool","live","scheduling","publish","check","item"
   ],"sections":[
    [1,1,"Playbook: schedule and publish"],
    [3,2,"Trigger"],
@@ -2756,22 +2756,22 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"8d0abdba0b",
+   "hash":"03662eb819",
    "tags":[
-   "posts","times","client","hours","accounts","check","month",
-   "platforms"
+   "post","times","hours","service","accounts","client","monthly","week"
   ],"sections":[
-   [1,1,"Playbook: scheduling service"],
-   [7,2,"Trigger"],
-   [15,2,"Inputs"],
-   [22,2,"Access: posting only"],
-   [31,2,"Steps"],
-   [59,2,"The peak-time method"],
-   [80,2,"Monthly check: posted against planned"],
-   [86,2,"Decision points"],
-   [99,2,"Quality gate"],
-   [105,2,"Failure modes"],
-   [113,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
+   [1,1,"Playbook: scheduling and publishing (part of the conten…"],
+   [11,2,"Trigger"],
+   [17,2,"Inputs"],
+   [24,2,"Access: posting and its own numbers"],
+   [33,2,"Steps"],
+   [63,2,"Terms that apply to this service"],
+   [72,2,"The peak-time method"],
+   [93,2,"Monthly check: posted against planned"],
+   [99,2,"Decision points"],
+   [112,2,"Quality gate"],
+   [118,2,"Failure modes"],
+   [127,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
   ]},
   {"file":
    "signoff-workflow.md",
@@ -2814,7 +2814,7 @@
   ]},
   {"file":
    "social-study.md",
-   "hash":"f371ac9556",
+   "hash":"6dc375b0c9",
    "tags":[
    "post","rivals","account","best","reads","client","client's","study"
   ],"sections":[
@@ -2840,7 +2840,7 @@
   ]},
   {"file":
    "stories.md",
-   "hash":"49e3dd6901",
+   "hash":"ac80a23476",
    "tags":[
    "stories","frame","sticker","poll","link","highlights","instagram",
    "questions"
@@ -2850,13 +2850,13 @@
    [12,2,"Inputs"],
    [17,2,"Facts that shape the plan"],
    [48,2,"Steps"],
-   [75,2,"Decision points"],
-   [85,2,"Quality gate"],
-   [89,2,"Failure modes"],
-   [96,2,"Effort"],
-   [100,2,"Advanced method: the frame-drop read"],
-   [108,2,"Traps"],
-   [118,2,"Choosing"]
+   [76,2,"Decision points"],
+   [86,2,"Quality gate"],
+   [90,2,"Failure modes"],
+   [97,2,"Effort"],
+   [101,2,"Advanced method: the frame-drop read"],
+   [109,2,"Traps"],
+   [119,2,"Choosing"]
   ]},
   {"file":
    "trend-monitoring.md",

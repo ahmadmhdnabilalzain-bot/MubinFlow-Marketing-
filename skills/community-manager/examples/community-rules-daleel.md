@@ -1,5 +1,7 @@
 # Community rules (`community-rules`)
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 - Client: Daleel Home Care (fictional)
 - Version: v2, 2027-04-10
 - Author: `community-manager`

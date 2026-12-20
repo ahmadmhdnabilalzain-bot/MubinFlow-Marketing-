@@ -1,5 +1,7 @@
 # Playbook: handle complaints
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 A person says the client's product or service failed them, in a comment,

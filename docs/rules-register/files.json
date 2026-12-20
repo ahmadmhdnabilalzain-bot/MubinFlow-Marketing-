@@ -1395,7 +1395,7 @@
   },
   {
    "id": "evals/client-onboarding/a22-questions.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "standard access. Why, and who must act? ⏎ rejected ",
@@ -14753,9 +14753,8 @@
    "rules": 8,
    "kinds": "social-campaigns",
    "words": [
-    "works, the comments routes and a first comment do not ",
-    "(LEDGER 4gj). ⏎ booking link. Private reply is a DM, ",
-    "breaks the \"never answer"
+    "comment do not work. ⏎ booking link. Private reply is a ",
+    "DM, breaks the \"never answer"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14766,12 +14765,11 @@
   },
   {
    "id": "evals/zernio/questions.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "social-campaigns",
    "words": [
     "Factual and technical questions an agent must answer from ",
-    "the pack ⏎ service asks for posting only, adding analytics ",
-    "only if the client"
+    "the pack ⏎ Which two flags must every TikTok post carry?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15173,12 +15171,12 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 14,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "\"(never a regulated client's, never money). One reminder\", ",
-    "⏎ \"(never a regulated client's, never money). One ",
-    "reminder\","
+    "\"the client signed in to approve; silence never approves\", ",
+    "⏎ \"the client signed in to approve; silence never ",
+    "approves\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15189,7 +15187,7 @@
   },
   {
    "id": "org/rival-gaps/social-content.json",
-   "rules": 15,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",
@@ -41352,7 +41350,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/question-banks.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "- What must we never say or show? ⏎ what you refuse to ",
@@ -41880,8 +41878,9 @@
    "rules": 11,
    "kinds": "all",
    "words": [
-    "The client is never asked to add a partner, invite an ",
-    "admin, open ⏎ line in scope maps to at least one asset."
+    "access checklist. The client is never asked to add a ",
+    "partner, invite ⏎ line in scope maps to at least one ",
+    "asset."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43314,8 +43313,8 @@
    "rules": 7,
    "kinds": "social-content social-campaigns",
    "words": [
-    "fast, matters of law that are referred and never judged, ",
-    "leads, content ⏎ 5. Law, health, money and safety are ",
+    "referred and never judged, leads, content ideas, the ",
+    "engagement log, the ⏎ 5. Law, health, money and safety are ",
     "referred, never judged: pass them up at"
    ],
    "check": "review",
@@ -49668,12 +49667,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "(LEDGER 4hn): never in the cost or the price. The ",
-    "reporting APIs of Meta, ⏎ agency replies to comments only ",
-    "if the client says yes, 4gj): a separate"
+    "reporting APIs of Meta, ⏎ English and Arabic; at least ",
+    "three client rounds; configuration; security;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87279,12 +87278,12 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/engagement-tactics.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content",
    "words": [
     "posts reach people who do not react. Do not treat ",
-    "engagement as the ⏎ - Auto-comment tools: banned or ",
-    "limited on several networks; see"
+    "engagement as the ⏎ the ads management service (4uo), ",
+    "never the content service"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88374,12 +88373,11 @@
     "skills/social-media-manager/playbooks/content-package-ha",
     "ndoff.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
-    "tool is named. Done when a person who has never seen the ",
-    "zip can ⏎ - Dates in the file names that do not match the ",
-    "calendar."
+    "connection: a platform that refuses one (a WhatsApp ",
+    "Channel, a ⏎ never seen the zip can post from it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88566,8 +88564,8 @@
    "kinds": "social-content",
    "words": [
     "the calendar and ask through the Account Manager, never ",
-    "guess a count. Set ⏎ Choose from the account's sizing; ",
-    "never plan more than it gives. A"
+    "guess a count. Set ⏎ fills it exactly. Choose from the ",
+    "account's sizing; never plan more"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88865,11 +88863,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/scheduling-service.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-content",
    "words": [
-    "the content package alone never posts. ⏎ slot only when ",
-    "the new window beats the old by 20% or more on at"
+    "slot only when the new window beats the old by 20% or more ",
+    "on at ⏎ - **Never** promise reach, a number of views or ",
+    "\"the best time\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99662,11 +99661,11 @@
   },
   {
    "id": "skills/zernio/SKILL.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
-    "1. Ask for posting rights only; add an area only when the ",
-    "client ⏎ never recreate a held or timed-out post."
+    "never recreate a held or timed-out post. ⏎ - [Connect ",
+    "flow](connect-flow.md): read when a client must connect an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99725,7 +99724,7 @@
   },
   {
    "id": "skills/zernio/captions-and-first-comment.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "first comment must be fitted to each. ⏎ Facebook feed ",
@@ -99740,12 +99739,12 @@
   },
   {
    "id": "skills/zernio/comments-api.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
-    "must show new comments or messages, or when a ",
-    "`comment.received` or ⏎ accounts the moment they arrive ",
-    "(LEDGER 4hr), only if the client said"
+    "DM replies (LEDGER 4uo), when a dashboard must show new ",
+    "comments or ⏎ Scopes `comments` and `messaging` must have ",
+    "been granted at connect;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99820,11 +99819,12 @@
   },
   {
    "id": "skills/zernio/examples-cafe-clinic.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "and one image only, so reels do not go there; offer cards ",
-    "do [S31]."
+    "do [S31]. ⏎ content service never asks for `comments` or ",
+    "`messaging`. Health"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99912,7 +99912,7 @@
   },
   {
    "id": "skills/zernio/playbook-schedule-a-month.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "do not retry; look by hand after 48 hours. ⏎ never post an ",
@@ -99943,12 +99943,12 @@
   },
   {
    "id": "skills/zernio/pricing-and-cost.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ - Profiles never count; they are free and ",
-    "unlimited [S5][S3]."
+    "- Profiles never count; they are free and unlimited ",
+    "[S5][S3]. ⏎ - Do not connect an ad account for a content ",
+    "service client; it adds a"
    ],
    "check": "review",
    "reasonKey": "guidance",

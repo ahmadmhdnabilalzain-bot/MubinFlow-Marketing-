@@ -1,5 +1,7 @@
 # Other people's data in a crisis thread
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when a comment, a message or a review shows personal data of someone

@@ -1,5 +1,7 @@
 # Idempotency keys: when a request is sent twice
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read 2026-12-14. The header is an Internet-Draft (draft 09, 2026-11-21),
 not yet a standard: a platform may use its own rule. [S32408]
 

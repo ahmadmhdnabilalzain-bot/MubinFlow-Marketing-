@@ -1,5 +1,7 @@
 # Playbook: turn comments into content ideas
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 The weekly close, and any time three people ask the same thing.

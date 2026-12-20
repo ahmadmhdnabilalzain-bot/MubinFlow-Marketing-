@@ -1171,9 +1171,9 @@
   ]},
   {"file":
    "ride-a-trend.md",
-   "hash":"dbb5cede7f",
+   "hash":"948909343b",
    "tags":[
-   "ride","posts","hour","done","screen","cleared","named","pack"
+   "ride","posts","hour","done","screen","cleared","manager","named"
   ],"sections":[
    [1,1,"Playbook: ride a trend on its day"],
    [3,2,"Trigger"],
@@ -1181,9 +1181,9 @@
    [13,2,"Steps"],
    [36,2,"Decision points"],
    [47,2,"Failure modes"],
-   [53,2,"Effort"],
-   [57,2,"Traps"],
-   [63,2,"Choosing"]
+   [54,2,"Effort"],
+   [58,2,"Traps"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "set-a-trend.md",

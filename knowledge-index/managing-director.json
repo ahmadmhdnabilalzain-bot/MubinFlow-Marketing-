@@ -406,7 +406,7 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"4803c89a35",
+   "hash":"80e8f6531d",
    "tags":[
    "month","client","leads","linkedin","work","emailed","days","hessa"
   ],"sections":[
@@ -419,7 +419,7 @@
    [71,2,"Timeline"],
    [79,2,"Fees and billing"],
    [92,2,"Change control"],
-   [97,2,"Governance and AI use"],
+   [97,2,"Governance and smart-tool use"],
    [109,2,"Terms"],
    [122,2,"Open items"],
    [129,2,"Hand-off"]
@@ -1639,7 +1639,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"5d5817071a",
+   "hash":"b4699e2d0a",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","costing","days","named"
   ],"sections":[

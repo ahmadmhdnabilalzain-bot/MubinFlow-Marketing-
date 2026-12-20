@@ -65,7 +65,8 @@ All go in `platformSpecificData` on the Instagram entry [S21]:
   Instagram does not return the label when reading the post back.
 - `commentsEnabled`: false turns comments off right after publishing
   (best effort). Default stays true; set false only if the client
-  asked in writing. Replies follow 4hr, not this flag.
+  asked in writing. Replies belong to the ads management service
+  (4uo), not this flag.
 - `locationId`: the numeric id of a Facebook Page with location data,
   not a place name; Zernio has no location search yet. A bad id
   fails the post at publish time. Stories reject it [S21].

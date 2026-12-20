@@ -54,6 +54,8 @@ await records.put(ORDERS, "demo-bakery/o1", { profileId: "p1", platforms:
   ["instagram"], campaign: true, periodStart: "2026-12-01", periodDays: 30,
 contentOrder: "s1", campaignBudget: { dailyAed: 50, days: 4, sendsTo:
   "https://bakery.example/menu", objective: "engagement" } });
+await records.put("social-form", "demo-bakery/s1", { platforms: [{
+  platform: "instagram", handle: "" }], goal: "g", package: 1, answers: {} });
 await records.put("social-order", "demo-bakery/s1", { step: "x", since: T0,
   pieces: [piece("reel-1", { status: "approved", approvedBy: "client" }),
     piece("post-2", { status: "approved", approvedBy: "silence",

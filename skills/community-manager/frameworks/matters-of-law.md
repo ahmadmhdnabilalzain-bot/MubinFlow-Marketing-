@@ -1,5 +1,7 @@
 # Matters of law: refer, never judge
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use whenever a comment, message or review touches law, a regulator, a

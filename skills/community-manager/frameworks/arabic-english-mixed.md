@@ -1,5 +1,7 @@
 # Arabic, English and mixed writing in replies
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use when choosing the language of a reply, when a comment mixes scripts,

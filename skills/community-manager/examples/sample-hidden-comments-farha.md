@@ -1,5 +1,7 @@
 # Worked case: Farha Bakery, a sample of hidden comments
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Invented client, a bakery chain in Ras Al Khaimah. The client hides
 comments with a filter and asks: "How many criticism comments did the
 filter hide yesterday? I read 40 and only 6 were complaints."

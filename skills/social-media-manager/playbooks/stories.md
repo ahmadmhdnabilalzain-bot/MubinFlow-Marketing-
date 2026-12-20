@@ -65,9 +65,10 @@ account's story insights.
    [best time](../frameworks/best-time-to-post.md)). The UAE weekend
    is Saturday and Sunday: test weekend mornings against weekday
    evenings in the first two weeks [judgment].
-6. Handle replies: a reply arrives as a DM. Answer the same day inside
-   the window in [inbox and DMs](inbox-and-dms.md); log the questions
-   as content ideas.
+6. Handle replies: a reply arrives as a DM. On the content service the
+   agency does not answer it (the ads management service does, 4uo,
+   inside the window in [inbox and DMs](inbox-and-dms.md)); log the
+   questions as content ideas.
 7. Refresh Highlights monthly: name by customer question (Prices,
    Booking, Results with consent, Team); retire stale ones; cover
    art in brand colours that survives the circle crop.

@@ -1,5 +1,7 @@
 # Worked case: a refund complaint in Latin-script Arabic, Wardah Candles
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Invented client, an online candle shop in Dubai. Method:
 [Arabic, English, mixed](../frameworks/arabic-english-mixed.md), rule 2
 and "Who reads the Arabic".

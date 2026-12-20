@@ -1,5 +1,7 @@
 # Tools the role operates
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-06
 
 Each entry says what you use it for, the settings and reports that

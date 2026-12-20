@@ -1,5 +1,7 @@
 # Playbook: source, brief and manage UGC and creators
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 > Held (4so): UGC, photo and video are held. A creator brief is not
 > sent and no creator is contacted. Read this as reference only.
 

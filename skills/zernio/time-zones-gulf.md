@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 Before any `scheduledFor`, and whenever a post went out at a time
 the client did not expect. This is the most common silent error in a
-scheduling service.
+scheduling run.
 
 ## Map
 

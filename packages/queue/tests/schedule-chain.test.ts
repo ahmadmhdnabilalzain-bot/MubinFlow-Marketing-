@@ -27,6 +27,9 @@ describe("the scheduling chain on the real queue", () => {
       await records.put(ORDERS, "demo-co/o1", { profileId: "p1",
         platforms: ["instagram"], campaign: false, periodStart:
         "2026-12-01", periodDays: 30, contentOrder: "s1" });
+      await records.put("social-form", "demo-co/s1", { platforms: [{
+        platform: "instagram", handle: "" }], goal: "g", package: 1,
+      answers: {} });
       await records.put("social-order", "demo-co/s1", { step: "x",
         since: NOW, pieces: [{ id: "a", kind: "post", platform: "instagram",
           day: "2026-12-23", caption: { en: "Fresh", ar: "طازج" },

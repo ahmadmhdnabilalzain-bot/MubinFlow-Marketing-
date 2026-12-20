@@ -60,8 +60,13 @@ export const auth = (key: string): Record<string, string> =>
 
 export type PostIn = { content: string; idempotencyKey: string;
   platforms: { platform: string; accountId: string;
-    customContent?: string;
+    customContent?: string; contentType?: "story";
+    customMedia?: { type: string; url: string }[];
     platformSpecificData?: Record<string, unknown> }[];
+  /** Also share it as a Story where the platform has Stories (LEDGER
+   * 4ul): the account is listed twice, once as a feed post and once with
+   * `contentType: "story"`, one media item, no caption. */
+  alsoStory?: boolean;
   /** The post is AI-made: each platform that takes a label is sent it. */
   aiGenerated?: boolean;
   /** Uploaded files, by their public address (media.ts). */
@@ -88,11 +93,20 @@ export function postFault(i: PostIn): string | null {
 export function postRequest(key: string, i: PostIn): Req {
   const bad = postFault(i);
   if (bad) throw new Error(`post refused: ${bad}`);
-  const { idempotencyKey, aiGenerated, ...rest } = i;
-  const body = { ...rest, platforms: i.platforms.map((p) => {
+  const { idempotencyKey, aiGenerated, alsoStory, ...rest } = i;
+  const one = (p: PostIn["platforms"][number]) => {
     const d = withLabel(p.platform, aiGenerated, p.platformSpecificData);
     return d ? { ...p, platformSpecificData: d } : p;
-  }) };
+  };
+  const items = i.mediaItems ?? [];
+  const story = (p: PostIn["platforms"][number]) => {
+    const { customContent: _c, ...bare } = p;
+    return one({ ...bare, contentType: "story", ...(items.length > 1
+      ? { customMedia: [items[0]!] } : {}) });
+  };
+  const body = { ...rest, platforms: i.platforms.flatMap((p) =>
+    alsoStory && items.length > 0 && takesStory(p.platform)
+      ? [one(p), story(p)] : [one(p)]) };
   return { method: "POST", url: `${ZERNIO_API}/posts`,
     headers: { ...auth(key), "content-type": "application/json",
       "idempotency-key": idempotencyKey },
@@ -130,6 +144,10 @@ export const LABEL_FIELDS: Readonly<Record<string, LabelField>> = {
 };
 
 /** Whether the connector sends the AI label to this platform. */
+/** The platforms that have Stories, by our name. */
+export const takesStory = (platform: string): boolean =>
+  platform === "instagram" || platform === "facebook";
+
 export const sendsAiLabel = (platform: string): boolean =>
   Object.hasOwn(LABEL_FIELDS, platform);
 

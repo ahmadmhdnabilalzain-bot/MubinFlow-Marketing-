@@ -1,5 +1,7 @@
 # The UAE: what changes in this craft
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-06
 
 General facts on people, culture, language and the calendar sit in the

@@ -4381,12 +4381,12 @@
    ]
   },
   {
-   "id": "agents/community-manager/agent.md:10",
+   "id": "agents/community-manager/agent.md:11",
    "file": "agents/community-manager/agent.md",
-   "line": 10,
+   "line": 11,
    "words": [
-    "a matter up and how fast, matters of law that are referred ",
-    "and never judged, \\"
+    "law that are referred and never judged, leads, content ",
+    "ideas, the engagement \\"
    ],
    "kinds": "social-content social-campaigns",
    "check": "review",
@@ -38765,9 +38765,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:187",
+   "id": "org/gen-loop-skip.json:200",
    "file": "org/gen-loop-skip.json",
-   "line": 187,
+   "line": 200,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -41822,10 +41822,10 @@
   {
    "id": [
     "skills/community-manager/checklists/community-rules-revi",
-    "ew.md:11"
+    "ew.md:13"
    ],
    "file": "skills/community-manager/checklists/community-rules-review.md",
-   "line": 11,
+   "line": 13,
    "words": [
     "are never a machine row."
    ],
@@ -41840,10 +41840,10 @@
   {
    "id": [
     "skills/community-manager/checklists/community-rules-revi",
-    "ew.md:25"
+    "ew.md:27"
    ],
    "file": "skills/community-manager/checklists/community-rules-review.md",
-   "line": 25,
+   "line": 27,
    "words": [
     "- [ ] The never list names argue, advice on health, law, ",
     "tax or money,"
@@ -41857,9 +41857,9 @@
    ]
   },
   {
-   "id": "skills/community-manager/checklists/reply-before-sending.md:17",
+   "id": "skills/community-manager/checklists/reply-before-sending.md:19",
    "file": "skills/community-manager/checklists/reply-before-sending.md",
-   "line": 17,
+   "line": 19,
    "words": [
     "ending, self-reference); else neutral plural; never the ",
     "handle."
@@ -41873,9 +41873,9 @@
    ]
   },
   {
-   "id": "skills/community-manager/checklists/reply-before-sending.md:26",
+   "id": "skills/community-manager/checklists/reply-before-sending.md:28",
    "file": "skills/community-manager/checklists/reply-before-sending.md",
-   "line": 26,
+   "line": 28,
    "words": [
     "- [ ] One emoji at most, none on a complaint; no ",
     "exclamation chain; no"

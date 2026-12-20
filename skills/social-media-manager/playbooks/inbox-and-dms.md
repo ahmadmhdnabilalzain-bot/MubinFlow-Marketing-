@@ -6,14 +6,18 @@ A new DM, a private reply to a comment, a WhatsApp message, or an ad
 that sends people to a chat. Output: `engagement-log` entries and
 hand-offs to the client's booking or sales system.
 
-Owner rule (4hr): on the client's yes the agency answers comments and
-DMs on the client's social accounts, within the reply sheet the client
-confirmed; WhatsApp stays out and goes to the client's own number.
+Owner rule (4uo): comment and DM replies belong to the ads management
+service, which has its own order form and workflow; the content
+creation and scheduling service does not reply. For an ads management
+client the agency answers comments and DMs on the client's social
+accounts, within the reply sheet the client confirmed; WhatsApp stays
+out and goes to the client's own number.
 Escalations (complaints, refunds, health, legal, anything angry, a
 price or offer not on the sheet) go to the client and the account
-manager. A general comment ("great video") needs no reply. Without
-the client's yes, it directs people to the client's booking link and
-the steps below are for the client's own team to follow.
+manager. A general comment ("great video") needs no reply. On the
+content service, or without a reply sheet, the agency sends none:
+people are directed to the client's booking link and the steps below
+are for the client's own team to follow.
 
 ## Inputs
 

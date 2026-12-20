@@ -1,0 +1,12 @@
+Round 10 (merge keen c6ce19a43), run 2026-12-20:
+connect-zernio 40 pass; watch 23 pass; queue 51 pass (2 skipped)
+marketing 2831 pass; host-prod 177 pass (3 skipped)
+worker-service 221 pass, 1 fail: search-set.test "sorts the four
+  sections in the pack" - fails identically on keen c6ce19a43 (checked
+  by detached checkout), not in my files
+apps/web tests/owner 56 pass
+tsc clean: worker-service, marketing, watch, queue, host-prod (incl.
+  tsconfig.node.json), apps/web
+check-lines ok; rules register rebuilt
+live runs (fakes, USD 0) re-run, exit 0: live-run.txt, live-run-ports.txt
+Not run: full tools suite, journeys.

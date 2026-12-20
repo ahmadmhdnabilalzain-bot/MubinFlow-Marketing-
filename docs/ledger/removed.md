@@ -108,3 +108,5 @@ is an owner decision, and tools/ledger-current.test.mjs reads it.
   cut: - **Owner's words**: "There is no cancellations. He gets one
 - 4gl | 2026-12-13 | part | 4un | content package now schedules
   cut: - **Owner**: social media is two packages. Content: the agen
+- 4nr | 2026-12-17 | part | 4uo | monthly billing, paid in advance
+  cut: there is no monthly plan, subscription or month-to-month contract

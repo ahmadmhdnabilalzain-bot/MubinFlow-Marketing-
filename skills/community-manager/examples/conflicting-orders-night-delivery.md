@@ -1,5 +1,7 @@
 # Worked case: Souq Basket, a late delivery at night
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Invented client, a grocery delivery app in Abu Dhabi. 23:10: a system
 fault delays the evening batch. Method:
 [conflicting orders](../frameworks/incident-conflicting-orders.md).

@@ -1,5 +1,7 @@
 # Escalation: who is told, in what time, by what route
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use the moment an item is not yours to answer alone, and when rating an
