@@ -1,5 +1,6 @@
 // The later steps of a website order as engine functions (LEDGER 4lc,
 // 4qp): stubbed makers, no money, a copy of an order in a temp folder.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -141,7 +142,8 @@ test('4tr: every visual step is refused by the pre-make gate while '
     const r = allow(order, step, { premake: paused });
     assert.equal(r.ok, false, step);
     assert.match(r.reason, /premake: 4tr/, step);
-    assert.equal(allow(order, step, { premake: lifted }).ok, true, step);
+    assert.equal(allow(order, step, { premake: lifted,
+      checklist: paused.requiredGuidelines }).ok, true, step);
   }
   const ran = [];
   const f = put(order);

@@ -43,16 +43,19 @@ export function approvedPaths(kind, cfg, root = ROOT) {
   return own ?? cfg.approvedPaths?.[kind] ?? null;
 }
 
-// A test runner's processes make with fakes: the pause does not apply
-// unless a test hands the gate its own config (4tr is about real spend).
-const inTests = () => Boolean(process.env.NODE_TEST_CONTEXT
-  || process.env.VITEST);
+// A test that has to make with fakes injects its own config IN CODE
+// (`injectGate`); nothing is read from the environment, so no variable
+// can lift the pause (LEDGER 4tr).
+let injected = null;
+export const injectGate = (cfg) => { injected = cfg; };
+export const openGate = () => ({ ...config(), visualMaking: { paused:
+  false }, requiredGuidelines: [] });
 
 const RULES = [
   function pause(plan, cfg, o) {
     const visual = cfg.visualKinds.includes(plan.kind);
     const on = cfg.visualMaking?.paused === true;
-    return visual && on && (o.config !== undefined || !inTests())
+    return visual && on
       ? [{ rule: "4tr", why: `visual making is paused (${plan.kind}); `
         + "the lead lifts it on the owner's word" }] : [];
   },
@@ -76,7 +79,6 @@ const RULES = [
   // has read (LEDGER 4tn); in a test run only when a test gives a config
   function checklist(plan, cfg, o) {
     if (!cfg.visualKinds.includes(plan.kind)) return [];
-    if (o.config === undefined && inTests()) return [];
     const have = new Set(plan.checklist ?? []);
     const miss = (cfg.requiredGuidelines ?? []).filter((f) => !have.has(f));
     return miss.length ? [{ rule: "checklist", why: `the plan lists no `
@@ -115,7 +117,7 @@ function promptFaults(plan, cfg) {
 /** The refusals for a plan: [] when it may go ahead. `o`: { config
  * (a test's own), root }. */
 export function premake(plan, o = {}) {
-  const cfg = o.config ?? config(o.root ?? ROOT);
+  const cfg = o.config ?? injected ?? config(o.root ?? ROOT);
   const out = RULES.flatMap((r) => r(plan ?? {}, cfg, o));
   refusal = out.length ? out : null;
   return out;

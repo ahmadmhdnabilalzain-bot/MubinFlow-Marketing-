@@ -45,7 +45,10 @@ export type SocialFacts = {
 export type ClientAct = { id: string; piece: string; at: string } & (
   | { kind: "approve" } | { kind: "comment"; text: string });
 
-export type SeniorAnswer = { ok: true } | { ok: false; reasons: string[] };
+/** The seat's answer: passed (with the piece as it was made good, when
+ * the seat had it fixed on the way), or returned with reasons. */
+export type SeniorAnswer = { ok: true; piece?: SocialPiece }
+  | { ok: false; reasons: string[] };
 
 export interface SocialOrderPorts {
   orders(client: string): Promise<string[]>;
@@ -68,6 +71,7 @@ export interface SocialOrderPorts {
   settle(client: string, order: string, act: string): Promise<void>;
   /** Builds and keeps the package: zip, guide, hash. */
   deliver(client: string, order: string, pieces: SocialPiece[],
-    at: string): Promise<{ ok: true; ref: string; sha256: string }
+    at: string): Promise<{ ok: true; ref: string; sha256: string;
+    bytes?: number }
     | { ok: false; message: string }>;
 }

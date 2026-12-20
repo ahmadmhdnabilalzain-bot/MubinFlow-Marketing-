@@ -2069,5 +2069,13 @@
   "evidence": [],
   "why": "gen-loop review switch held; nothing final while held.",
   "note": "Review step held until zero bugs."
+ },
+ {
+  "id": "4ub",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "Owner: use more sub sessions; lead's working pace.",
+  "note": "Process instruction to the lead; up to 30 workers."
  }
 ]
