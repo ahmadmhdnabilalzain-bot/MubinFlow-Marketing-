@@ -21,9 +21,8 @@ loses viewers. Write beats and capture the voice first.
    founder talking on the one point (a call, or a voice note they
    record), get a transcript, and write from the transcript, using
    their own words and order. Ten short messages are not a
-   substitute. Gulf founders often speak a
-   Khaleeji mix with English business words: do not write modern
-   standard Arabic for them to read; edit what they said
+   substitute. Keep the founder's own words and order; the Arabic
+   is formal MSA unless the client asked for a dialect (4rh)
    [judgment].
 2. **Three beats**: the point, the story behind it, what to do. One
    point only.
@@ -77,8 +76,8 @@ Beat 1, the point: "Most small firms file late because nobody owns
 the date." Beat 2, the story: the founder missed a date in the first
 year and what it cost, in their own words. Beat 3: book a calendar
 review. The hook is a confession. Claims: no figure unless the claims
-log holds it. Arabic: Khaleeji with English terms kept as spoken,
-marked for the attested-usage check.
+log holds it. Arabic: formal MSA with English terms kept in Latin letters,
+marked for the Arabic gate (4me).
 
 ## Quality gate
 

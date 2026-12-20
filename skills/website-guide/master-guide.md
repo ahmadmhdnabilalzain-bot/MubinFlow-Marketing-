@@ -61,11 +61,10 @@ How you check, with your own tools only:
   over images, glass (G47) and a difference-blend header (G48).
 
 ### G5. Three text tones
-- Do: three text tokens, set as tone levels, not contrast ratios:
-  primary (headings, body) 90 to 100 percent; secondary (subtitles,
-  labels) 65 to 75; muted (captions, placeholders) 45 to 55. Secondary
-  or muted text that carries meaning (labels, captions, placeholders,
-  metadata) still reaches 4.5 to 1, or 3 to 1 when it counts as large
+- Do: three text tokens, set as tone levels: primary (headings, body)
+  90 to 100 percent; secondary (subtitles, labels) 75 to 85; muted
+  (captions, placeholders, metadata) 65 to 75. Every tone reaches 4.5
+  to 1 on every surface it sits on, or 3 to 1 when it counts as large
   text. When a tone falls below that ratio, the ratio wins: raise it.
 - Check: three tokens exist, used by role; compute the ratio of each
   tone over each surface from the tokens; a placeholder at 3 to 1 fails.
@@ -137,7 +136,7 @@ How you check, with your own tools only:
 
 ### G14. Buttons
 - Do: horizontal padding about twice the vertical (16 by 32 px or 12 by
-  24 px on the scale; 14 by 28 px is the one allowed off-scale pair);
+  24 px on the scale, every value on the 4 and 8 px scale);
   at least 44 px high (L6).
 - Check: CSS: ratio 1.8 to 2.2; picture shows the action height.
 
@@ -164,7 +163,7 @@ How you check, with your own tools only:
 
 ### G18. Extreme scale contrast
 - Do: display headlines edge to edge, `clamp(3.5rem, 9vw, 10rem)` (a
-  range 3rem to 9rem to 10rem is fine); metadata 11 to 13 px, uppercase,
+  range 3rem to 9rem to 10rem is fine); metadata 12 to 13 px, uppercase,
   `letter-spacing` 0.08 to 0.15em. The display clamp is the one
   exception to the 2.5 times rule of fluid type
   (`skills/web-developer/library/m13/fluid-type-and-fonts.md`). Arabic: no

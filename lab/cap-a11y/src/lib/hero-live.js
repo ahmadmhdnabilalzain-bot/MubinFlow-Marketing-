@@ -1,6 +1,7 @@
 // Mounts the live scene on the canvas. Returns { stop }.
 import { buildScene, makeCamera, makeRenderer, applyEnv } from
   './hero-3d.js';
+import { pixelRatio, watchVisible } from './prefs.js';
 
 const BUDGET = { high: 1.8e6, low: 0.9e6 }; // device pixels per frame
 
@@ -9,8 +10,7 @@ export function tierFor(w) { return w < 700 ? 'low' : 'high'; }
 export function mountLive(canvas, stage) {
   const tier = tierFor(innerWidth);
   const rect = canvas.getBoundingClientRect();
-  const dpr = Math.max(1, Math.min(devicePixelRatio, 2,
-    Math.sqrt(BUDGET[tier] / Math.max(1, rect.width * rect.height))));
+  const dpr = pixelRatio(rect, BUDGET[tier]);
   const r = makeRenderer(canvas, { dpr, shadow: tier === 'high' ? 1024 : 0 });
   const { scene, world, lamp, ring, key } = buildScene();
   if (tier === 'high') key.shadow.mapSize.set(1024, 1024);
@@ -33,8 +33,7 @@ export function mountLive(canvas, stage) {
   const ro = new ResizeObserver(size);
   ro.observe(canvas);
   let visible = true, alive = true;
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-  io.observe(stage);
+  const unwatch = watchVisible(stage, (on) => { visible = on; });
   const t0 = performance.now();
   r.setAnimationLoop((now) => {
     if (!visible || document.hidden) return;
@@ -52,7 +51,7 @@ export function mountLive(canvas, stage) {
     if (!alive) return;
     alive = false;
     r.setAnimationLoop(null);
-    ro.disconnect(); io.disconnect();
+    ro.disconnect(); unwatch();
     removeEventListener('pointermove', onMove);
     delete stage.dataset.live;
     r.dispose(); r.forceContextLoss();

@@ -27,7 +27,7 @@ its limits and its pitfalls.
 - **signoff_decide**: not the editor's tool in practice. The creative
   director signs the brand sheet; the editor signs nothing it reviews.
 - **escalate**: raises a level 1 finding, a disputed level 2 or 3, or a question
-  only the client or the attested-usage check can settle, to the creative
+  only the client or the Arabic gate (4me) can settle, to the creative
   director or, for the client, through the account manager.
 - **task_update** and **release_request**: record progress; the
   sheet's release is requested under the release rules.
@@ -54,9 +54,8 @@ its limits and its pitfalls.
   sounds. It reads the script, the transcript and the viewer's report.
 - Seeing the shaping of letters on a platform: the machine Arabic
   check renders and shapes it (`docs/standards/automated-review.md`).
-- A native reader or any person: none is used. The gulf-reader's attested-usage
-  check (`../gulf-reader/frameworks/attested-usage.md`) and the blind
-  reader panel stand in.
+- A person reading the Arabic: none is used. The Arabic gate (4me) and
+  its Claude Opus second check (4mn) settle it.
 
 ## Pitfalls
 
@@ -96,7 +95,7 @@ its limits and its pitfalls.
   sign-in. A site that bars it in `robots.txt` is not read.
 - Arabic is never scored. It reports machine signs only; the machine Arabic
   check and the
-  reader panel read those pages.
+  Arabic gate (4me) read those pages.
 - Your share: findings with owner `arabic-editor` (Arabic missing, unlinked,
   digits, unread). It shows where to read, never how the Arabic reads.
 - Pitfall: a finding is a lead, not a verdict. A measure is one lab

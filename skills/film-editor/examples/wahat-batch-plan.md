@@ -55,8 +55,8 @@ first (the largest audience), then 1:1 and 4:5.
 
 None sampled. Frame count 432 and rate 24 fps; size 1080 x 1920, 1080 x
 1080 or 1080 x 1350; the price read back from the picture against the
-sheet; the safe zone per ratio; no flash; loudness at the pack's
-provisional EBU R 128 setting (-23 LUFS, -1 dBTP [S9]); a SHA-256 manifest
+sheet; the safe zone per ratio; no flash; loudness against the
+platform's delivery spec; a SHA-256 manifest
 and a report per file. A failed file is not shipped. Arabic lines are
 `automated check`, then the `arabic-editor` and `gulf-reader` routes.
 

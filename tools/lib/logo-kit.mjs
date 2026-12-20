@@ -4,10 +4,12 @@
 // email signatures, vcards and the rest from the client's signed data
 // sheet in both languages, with every one of its own checks; to these
 // the stamps are added. Nothing is paid for here.
+import './logo-tsx.mjs';
 import { shapesOf } from './logo-svg.mjs';
 import { LIB } from './logo-lib.mjs';
 import { stampFiles } from './logo-stamp.mjs';
-import { cardBansGate } from './card-bans.mjs';
+import { extraFiles } from './logo-extras.mjs';
+import { cardBansGate, surfaceBansGate } from './card-bans.mjs';
 
 const BKK = await import(new URL(
   '../../packages/brand-kit/src/index.ts', import.meta.url).href);
@@ -109,13 +111,17 @@ export async function makeKit(route, sheet, pictures = {}) {
   const logo = BKK.buildKit(BKK.parseIdentity(identity)).files.map((f) =>
     ({ path: `logo/${f.path}`, bytes: Buffer.from(f.bytes) }));
   const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
-    ...stamps, ...logo,
+    ...stamps, ...logo, ...extraFiles(identity),
     { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) }];
   // the card bans (LEDGER 4tb): every face of every card, every fault
-  const bans = cardBansGate(KIT.cardRecords(identity, KIT.parseSheet(sheet)));
+  // ... and the digital card pages and email signatures (ruling 1)
+  const ds = KIT.parseSheet(sheet), store = !!ds.store;
+  const bans = [cardBansGate(KIT.cardRecords(identity, ds), store),
+    surfaceBansGate(KIT.surfaceRecords(identity, ds), store)];
+  const faults = bans.flatMap((b) => b.faults);
   const ban = (f) => ({ name: `card bans: ${f}`, ok: false });
   const checks = [...kit.checks.map((c) => ({ name: c.name, ok: c.ok })),
-    ...(bans.faults.length ? bans.faults.map(ban)
-      : [{ name: 'card bans: every card face passes', ok: true }])];
+    ...(faults.length ? faults.map(ban) : [{ name: 'card bans: every '
+      + 'card face, card page and signature passes', ok: true }])];
   return { files, checks, manifest: kit.manifest };
 }

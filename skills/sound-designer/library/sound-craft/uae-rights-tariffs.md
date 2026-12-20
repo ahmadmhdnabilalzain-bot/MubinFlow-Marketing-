@@ -56,7 +56,7 @@ inside each range was not published in the summary.
   licence for a recording. Those come from the publisher and the label
   or a library, in writing ([music and licensing][music-and-licensing],
   [music clearance request](../../playbooks/music-clearance-request.md)).
-- Fully AI-generated music cannot be licensed through the framework
+- Fully generated music cannot be licensed through the framework
   according to the compliance pack; see its
   [music and broadcast rights][music-and-broadcast-rights].
 

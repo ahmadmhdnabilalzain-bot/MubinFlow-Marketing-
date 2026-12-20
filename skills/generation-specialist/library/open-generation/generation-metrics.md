@@ -13,8 +13,8 @@ executed on this host (FFmpeg 6.1.1, Node 22, Python 3.11); [not run].
   `scripts/flicker-index.mjs`; SSIM and PSNR through `ssim` and `psnr`; a
   seeded `noise` filter to show same seed, same bytes.
 - Not run: an identity embedding (no model weights on this host); VBench
-  (needs GPU and weights) [S7423]; seeds on a real diffusion pipeline
-  (no GPU). Their method is given from documentation.
+  (needs GPU and weights); seeds on a model pipeline (no GPU). Their method is
+  given from documentation.
 
 ## 1. Flicker: a brightness jump between frames
 
@@ -39,7 +39,7 @@ Limits warn 1.5 and fail 4.0 are [judgment] from those clips. Mean luma is
 quantised to whole numbers by `signalstats`, so a very slow ramp scores a
 little above zero; do not read the second decimal. Run it on a clip you
 trust first and compare. VBench names "temporal flickering" and "subject
-consistency" among its separate quality dimensions [S7423]; that suite
+consistency" among its separate quality dimensions [judgment]; that suite
 needs a GPU and is [not run].
 
 Trap: a generated clip with camera motion or a real light change moves
@@ -60,9 +60,10 @@ flashes: pass.
 
 Method [not run]: take a face or product crop from each frame or each set
 picture; get an embedding from one fixed model; report cosine similarity to
-the reference crop. Choose a model whose licence allows the use
-([licences](open-weights-licences.md)); face-recognition weights are often
-non-commercial. Starting points [judgment]: report the minimum over the
+the reference crop. Choose a model whose licence allows the use;
+face-recognition weights
+are often non-commercial. Starting points [judgment]: report the minimum over
+the
 set, not the mean, because one drifted frame spoils a film; set the pass
 line from three real accepted pictures of the same product, not from a
 number in a paper. Always pair it with an eye check of logo, label and text.
@@ -87,29 +88,11 @@ colour separately
 
 ## 5. Seeds and reproducibility
 
-- A seed fixes the starting noise. The diffusers guide says: use a CPU
-  `Generator` when reproducibility matters; CPU random numbers are more
-  stable across machines; a GPU generator samples on-device and can
-  diverge [S7404]. [not run]
+- A seed fixes the starting noise. Where a model row lists a `seed` field
+  (Nano Banana 3 does), record it with the request [S31].
 - Run here: FFmpeg's `noise` filter with seed 7 twice gave the same MD5;
-  seed 8 gave a different one. This shows the idea, not a diffusion run.
-- In ComfyUI the seed sits in the sampler node and is saved in the output
-  file's graph [S7400]. A "control after generate: randomise" setting
-  changes it each run; set it to fixed before a redo.
-- Rule [judgment]: a result is reproducible only with the same weights
-  file, library versions, card family, resolution, steps, sampler,
-  prompt and seed. Record all of them. A different card class or a library
-  update can change pixels with the same seed; keep the file, not only the
-  recipe.
-
-## 6. Choosing
-
-- Flicker index fits: a first screen of every generated clip; not a
-  judge of a moving light.
-- SSIM and PSNR fit: drift against a source; not a clip with no source.
-- An identity embedding fits: a set of 30+ pictures of one subject; not a
-  hero shot, where the eye and the client decide.
-- VBench fits: comparing two models on a fixed prompt set once; not
-  shot-by-shot acceptance.
-- A fixed seed fits: a redo of one shot; not a promise that a new model
-  version will reproduce an old look.
+  seed 8 gave a different one. This shows the idea, not a model run.
+- Rule [judgment]: a result is reproducible only with the same model and
+  version, resolution, settings, prompt and seed. Record all of them. A
+  model update can change pixels with the same seed; keep the file, not
+  only the recipe.

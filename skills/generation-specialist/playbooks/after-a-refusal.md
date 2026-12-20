@@ -30,7 +30,7 @@ rules for the second attempt:
 3. Decide, by the class:
    - Prompt, reference or settings: change exactly one thing and say why.
      The one change is the likeliest single cause; a prompt rewritten
-     wholesale teaches nothing and the attempt is spent [S23].
+     wholesale teaches nothing and the attempt is spent [judgment].
    - Shot: change the shot (split it, hide the weak part, composite). This
      is the right move whenever the same fault would recur: hands, text,
      fast action, crowds, a long take, an exact count.
@@ -104,12 +104,12 @@ refusal, not a content one.
 ## Decision points
 
 - The first result is almost right and fails one row: a targeted edit
-  (picture edit or Seedance video edit with the scope and the content to
+  (picture edit or video edit with the scope and the content to
   keep) may be cheaper than regenerating; it is an attempt and the plan must
-  have it as one [S13][S7].
+  have it as one [judgment].
 - The first result fails a row that was never in `accept` (the reviewer
   sees a new fault): fix and add the row to the next plan's template.
-- A moderated request is not charged [S16]: it is not a creative verdict;
+- A moderated request is not charged [judgment]: it is not a creative verdict;
   see [queues, refusals and limits](queues-and-limits.md).
 
 ## Quality gate

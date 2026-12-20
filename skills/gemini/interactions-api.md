@@ -20,15 +20,6 @@ and capabilities launch on Interactions first [S6].
 
 ## Request fields that matter
 
-- `generation_config`: `thinking_level` (`minimal`, `low`, `medium`,
-  `high`, `xhigh`), `thinking_summaries` (`auto`, `none`),
-  `max_output_tokens`, `seed` (decoding reproducibility), `stop_sequences`,
-  `tool_choice`, and `video_config.task` [S17]. Omni does not support
-  stop sequences or temperature; Gemini 4 ignores `temperature`, `top_p`
-  and `top_k` [S1][S10].
-- `system_instruction`: a string; it is interaction-scoped, so repeat it
-  on every turn [S17][S6]. (The product's viewer does not send one:
-  `adapters-today.md`.)
 - `response_format`: an object or list, one of text, image, audio or
   video formats. Text with `"mime_type":"application/json"` and a
   `schema` makes the answer follow a JSON Schema [S16][S17].
@@ -39,9 +30,6 @@ and capabilities launch on Interactions first [S6].
 - `background`: true runs asynchronously; poll status [S6][S4].
 - `stream`: true returns server-sent events; errors arrive as events
   with `event_type: "error"` [S14].
-- `service_tier`: `standard`, `flex`, `priority` [S17]. Whether a model
-  supports flex or priority is on its model page (Carbon: yes) [S9];
-  Omni lists neither [S3].
 - `cache_control`: request-level prefix caching control [S17].
 - Header `api-revision`: the product's image adapter sends a dated
   revision; the pages read here do not document it [unverified].
@@ -51,10 +39,6 @@ and capabilities launch on Interactions first [S6].
 - `id`, `status` (`in_progress`, `requires_action`, `completed`,
   `incomplete` for results cut short, and failed states), `model` (the
   model that answered), `steps`, `usage` [S17].
-- `usage`: `total_input_tokens`, `total_output_tokens`,
-  `total_thought_tokens`, `total_tool_use_tokens`, `total_cached_tokens`,
-  `total_tokens`, and `input_tokens_by_modality` [S17]. Cost from these
-  is truth; a table estimate is not (`prices-and-quotas.md`).
 - Step types seen: `user_input` (only on `get`), `thought`,
   `model_output`, `function_call`, `function_result`,
   `processing_call`, `processing_result` (agentic video) [S6][S4].
@@ -76,9 +60,6 @@ and capabilities launch on Interactions first [S6].
   `requires_action`, `completed`, `failed`, `cancelled`.
 - It needs `store: true`; with `store: false` the call is 400. A
   `previous_interaction_id` onto an in-progress interaction is 400.
-- Supported for Gemini 4, Gemini 3.8 Flash and managed agents; Omni is
-  not listed, and the Omni page tells you to set `background=false`
-  [S27][S1].
 - Quota and rate errors surface late: `create` can return 200 and the
   interaction then ends `failed` with `RESOURCE_EXHAUSTED` in `errors`.
   Always read `status` and `errors`, not only the HTTP code.
@@ -120,7 +101,6 @@ Re-read 2026-12-14 [S17414]: requests are stored by default
 (`store=true`); `previous_interaction_id` needs the store; stateless
 use sends the full history.
 
-- A multi-turn Omni edit: stateful with `previous_interaction_id`.
 - A client's confidential footage: `store=false`, and resend context;
   see [terms and rights](terms-and-rights.md).
 - Mixing models in one chain: the later model must accept the earlier

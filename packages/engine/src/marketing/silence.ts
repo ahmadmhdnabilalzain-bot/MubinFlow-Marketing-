@@ -5,6 +5,7 @@
 // never approved by silence: the agency's recommendation, a budget, the
 // plan, any document that is not a piece, and any piece of a client
 // whose public pieces a person must release.
+import { MARKETING_SILENCE_DOCUMENTS } from "@payroll/contract";
 import { marketingIsPieceDocument } from "./gates";
 
 /** The fixed windows of LEDGER 4ft (settled against 4hf by 4le): the
@@ -109,7 +110,8 @@ export function marketingSilenceVerdict(f: MarketingSilenceFacts):
 }
 
 function verdict(f: MarketingSilenceFacts): MarketingSilenceVerdict {
-  if (f.planScreen === true || !marketingIsPieceDocument(f.artifact)) {
+  if (f.planScreen === true || !(marketingIsPieceDocument(f.artifact)
+    || MARKETING_SILENCE_DOCUMENTS.includes(f.artifact))) {
     return no("not-a-piece");
   }
   if (f.regulated !== false) return no("person-releases");

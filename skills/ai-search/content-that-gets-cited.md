@@ -62,10 +62,14 @@ Google's guide lists these as not needed for Search or its AI
 features [S12201]. Do not bill the client for them as "AI SEO".
 
 - `llms.txt` and other special files or Markdown versions: Google
-  Search ignores them. Keeping one for another service neither helps
-  nor harms Google ranking [S12201].
+  Search ignores them [S12201]. We make `llms.txt` and `llms-full.txt`
+  for every site anyway (owner list, 4tc items 4 to 6) and claim no
+  Google gain.
 - "Chunking" a page into tiny pieces; rewriting only for AI; there is
-  no ideal length [S12201].
+  no ideal length [S12201]. Our own pages still hold self-contained
+  passages under clear headings, each opening with a 40 to 60 word
+  answer (4tc items 21 and 23); that is for readers and assistants,
+  not a Google lever.
 - Chasing every long-tail variant: the systems match meaning, not
   exact words. Writing a page for every fan-out query to steer
   results is scaled content abuse [S12201].
@@ -75,8 +79,9 @@ features [S12201]. Do not bill the client for them as "AI SEO".
   eligible, and the site must be included in the generative AI
   features setting in Search Console [S12201].
 
-Other products are separate: a client may still publish `llms.txt`
-for tools that read it, at low cost; claim no gain [judgment].
+Other products are separate: every site publishes `llms.txt` and
+`llms-full.txt`, curated and dated, for the tools that read them
+(4tc); claim no gain.
 
 ## Choosing
 

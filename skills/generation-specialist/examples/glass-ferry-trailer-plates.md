@@ -2,8 +2,8 @@
 
 Client Hayat Films, an invented harbour drama. Cut 1 min 40 s, 2.39:1,
 24 fps. The editor has locked 11 plates to make; the rest is live
-footage. Reserve USD 38.00. Happy Wan 1080p 0.20 a second, three free
-1080p generations. All figures [provisional] until the host quotes.
+footage. Reserve USD 38.00. Three free 1080p generations. All figures are
+invented placeholders until the code estimates.
 Method: [trailer plates](../playbooks/trailer-plates.md).
 
 ## Money table (made seconds; method: cut + 1 s handle each end)
@@ -19,7 +19,8 @@ Method: [trailer plates](../playbooks/trailer-plates.md).
 
 - First pass 52.0 x 0.20 = 10.40. The three free generations cover 15.0
   s, which is 3.00, so cash is 7.40 on a clean first pass.
-- Worst case, every plate twice: 20.80, less the 3.00 the free
+- Worst case, each plate at its planned attempts (two at most): 20.80, less the
+  3.00 the free
   generations cover: 17.80 cash.
 - Spend limit 38.00 / 1.15 = 33.04, hold 4.96. 17.80 is inside 33.04.
   Said plainly: 15.24 of the limit stays unspent.

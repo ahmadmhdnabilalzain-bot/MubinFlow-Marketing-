@@ -33,6 +33,11 @@ export function leanArgs(args) {
   return out;
 }
 
+let standIn = null;
+/** Replaces the process start for scenarios and tests (a fake model
+ * command in this process); `useSpawn(null)` restores it. */
+export function useSpawn(fn) { standIn = fn; }
+
 /** One argument may not pass the operating system's limit (128 KiB on
  * Linux; the whole list about 2 MiB): a longer system prompt would end
  * the call with E2BIG. Over this many bytes it goes in a file. */
@@ -62,7 +67,7 @@ export function fileArgs(args, limit = ARG_LIMIT) {
 
 /** `spawn("claude", args)` in a clean directory (removed on exit),
  * lean unless the call asks for the repository. */
-export function spawnClaude(args, opts = {}, start = spawn) {
+export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
   const { dir, temp } = claudeCwd(opts);
   const made = fileArgs(opts.repo ? args : leanArgs(args));
   const p = start("claude", made.args,

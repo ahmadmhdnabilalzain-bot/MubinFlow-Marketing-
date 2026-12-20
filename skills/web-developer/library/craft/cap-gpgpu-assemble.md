@@ -102,9 +102,9 @@ image is the content.
 
 ## Pitfalls hit
 
-- Lenis `raf` inside the render loop: the loop sleeps when the canvas
-  leaves the screen, which froze page scroll after the pinned
-  section. Give Lenis its own `requestAnimationFrame`
+- A scroll read inside the render loop: the loop sleeps when the canvas
+  leaves the screen, which froze the scroll state after the pinned
+  section. Give the scroll read its own `requestAnimationFrame`
   (test by wheeling to the page end in a browser check).
 - A left-to-right copy scrim darkened the picture's left half.
 - Initial positions all zero: the first frames showed an empty page;
@@ -114,7 +114,7 @@ image is the content.
 ## Test
 
 Force scroll progress to 0, 0.3, 0.6 and 0.9 and capture each at 375
-and 1440 with `site_look`; then scroll the real page through Lenis in
+and 1440 with `site_look`; then scroll the real page in
 six stops, and wheel to the page end to prove it does not freeze.
 Software GL only; real GPU timing not measured.
 

@@ -26,7 +26,7 @@ explainers) or wants search-driven discovery; or wants Shorts.
   Shorts does not inherently hurt a channel. [S137] It states no
   posting cadence; treat any cadence claim as [judgment].
 - Recommendation signals include watch and search history,
-  subscriptions, likes, dislikes, "not interested" and surveys; AI-made
+  subscriptions, likes, dislikes, "not interested" and surveys; generated
   video can be recommended as widely as other video. [S40]
 
 ## Settings reference (read 2026-12-14)
@@ -86,7 +86,7 @@ own videos of the same length. [S153]
    English as the audience searches it; a thumbnail with one idea and
    readable text at phone size. Done when both are signed off.
 3. Set the disclosures in YouTube Studio: paid promotion label for any
-   sponsorship [S44]; "AI use" for realistic AI-made or altered
+   sponsorship [S44]; "AI use" for realistic generated or altered
    content. [S43]
 4. Moderation: set comments to Basic or "hold all" for sensitive
    topics, add blocked words, hold links. Held comments stay in Studio
@@ -183,6 +183,5 @@ Long-form: 6 to 10 hours per video including editing; Short: 2 hours.
 - Which Arabic dialects are recognised: not found. Captions follow the
   video's default language, so set it to Arabic.
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).

@@ -1,21 +1,21 @@
-# Playbook: AI-assisted post, with judgment
+# Playbook: smart-assisted post, with judgment
 
 Verified: 2026-12-14
 
 ## Trigger
 
-An AI tool made or proposed part of the post: a rough cut assembled from a
+An smart tool made or proposed part of the post: a rough cut assembled from a
 transcript, captions, a voice, B-roll or a generated shot, a long source
 cut into short clips, or a clean-up. The agent's own work is mostly of
 this kind; this is the discipline that stops raw output reaching a
 client. Fault names are in [generated faults](
 ../frameworks/generated-faults.md); what to hide or expose is in [hide or
 expose a fault](hide-generated-faults.md). This adds the other uses, the
-review of AI work as a junior's work, and the record of provenance.
+review of smart work as a junior's work, and the record of provenance.
 
 ## The rule
 
-Nothing an AI made is shipped raw. Each AI piece is looked at, measured,
+Nothing an AI made is shipped raw. Each generated piece is looked at, measured,
 judged for fit and logged before it enters a cut or a file.
 
 ## Uses and the check each needs
@@ -38,8 +38,8 @@ judged for fit and logged before it enters a cut or a file.
 
 ## Steps
 
-1. List each AI step in the film: the tool, its version if known, the date,
-   the input, the output id. Done when no AI step is unnamed.
+1. List each smart step in the film: the tool, its version if known, the date,
+   the input, the output id. Done when no smart step is unnamed.
 2. Look: stills at the start, middle and end of each clip and at each join,
    up to 12 a call [S19]; for motion faults the agent cannot see, ask for
    a viewer's report (`viewer confirmed`) or write `held for machine check`.
@@ -55,10 +55,10 @@ judged for fit and logged before it enters a cut or a file.
    export that strips it is listed as an open item for the engine's owner,
    not hidden. The text of the specification was not read here [S26].
 5. Label per destination: the platform's own AI label and the UAE rule
-   come from [compliance](../../compliance/SKILL.md) (AI-generated
+   come from [compliance](../../compliance/SKILL.md) (generated
    content, platform ad policies); state which label each destination
    needs and who sets it. Not a ruling.
-6. Log: one row per AI piece in the `video-deliverable`'s provenance
+6. Log: one row per generated piece in the `video-deliverable`'s provenance
    section: asset, tool, prompt or input id, automated check, result, label.
 7. Test your own detection: on a batch, pick a clip that you passed and ask
    a viewer if any fault was missed; record the count. A pack with no
@@ -85,11 +85,11 @@ release first (people consent in media).
 
 ## Fixture example
 
-Daleel Home Care: an AI tool assembled a 20 s rough cut from a founder
+Daleel Home Care: an smart tool assembled a 20 s rough cut from a founder
 interview. You find: a join at frame 96 that drops the word "not" (a
 meaning flip: fail, back to the source), captions with one name wrong, two
 generated B-roll clips whose hands fuse in the last 6 frames (cut at the
-window). The label row says "AI-generated B-roll" for the destination
+window). The label row says "generated B-roll" for the destination
 that needs it; `compliance` rules on the wording.
 
 ## Failure modes
@@ -104,7 +104,7 @@ Thirty minutes a film plus the viewer's report.
 
 ## Choosing
 
-- **Use the AI piece** fits a piece that is looked at, measured, judged
+- **Use the generated piece** fits a piece that is looked at, measured, judged
   for fit and logged; raw shipping is never chosen.
 - **Rough cut from a transcript** fits an interview or a talk; it does not
   fit a film whose meaning sits in the picture, where a cut by words

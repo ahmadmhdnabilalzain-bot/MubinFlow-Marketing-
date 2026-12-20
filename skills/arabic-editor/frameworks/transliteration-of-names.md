@@ -43,15 +43,16 @@ Map: why names are risky, line 12; Arabic to Latin, 25; Latin to Arabic,
 
 ## Latin to Arabic
 
-1. A brand or product name stays in Latin letters unless the client
-   has an official Arabic form; then use it as written.
+1. **A Latin brand or product name stays Latin in Arabic copy** (4pu).
+   It is never transliterated or translated. The one exception is an
+   official Arabic form the client already uses; then use it as
+   written.
 2. A person's foreign name written in Arabic letters has several
    accepted forms (the English "Michael" is مايكل, "Mike" is مايك, and
    ميكائيل is the Arabic name of the archangel, a different given name):
    take the person's own form; otherwise ask. [judgment]
-3. Transliterating a brand that the audience knows in Latin (writing
-   an international brand in Arabic letters) is the sheet's decision,
-   and the Arabic spelling is then fixed once.
+3. An international brand the audience knows in Latin stays in Latin
+   letters too (4pu); the sheet records the name once.
 4. A translated brand name is a finding: "Sands Roastery" in Arabic
    for "Rimal Roastery" is not the brand. The sheet gives رمال and
    محمصة رمال.

@@ -129,7 +129,10 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
     expect(rec?.paid).toBe(true);
     expect(rec?.done).toEqual(expect.arrayContaining(["payment",
       "audit-technical", "audit-onpage", "audit-local", "audit-geo",
-      "change-set", "approval", "handover"]));
+      "change-set", "approval", "preview"]));
+    // the client steps follow the preview (SEO-10 to SEO-13): the
+    // hand-over waits for the client's approval, never before
+    expect(rec?.done).not.toContain("handover");
     t.did("making");
     site.close();
     t.end();

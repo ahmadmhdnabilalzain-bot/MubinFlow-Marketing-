@@ -103,3 +103,14 @@ test('the app judge packet rubric carries the visual criteria', () => {
   assert.match(src, /judgeText\(\['visual', 'flow'\]\)/);
   assert.equal(typeof buildPacket, 'function');
 });
+
+test('referenced standards: unique ids, group headings are not items', () => {
+  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+  const n = (tag) => items.filter((i) => i.id.startsWith(`${tag}-`)).length;
+  if (fs.existsSync(`${REPO}/docs/standards/logo-bans.md`)) {
+    assert.equal(n('logo'), 150);
+  }
+  if (fs.existsSync(`${REPO}/docs/standards/card-bans.md`)) {
+    assert.equal(n('card'), 100);
+  }
+});

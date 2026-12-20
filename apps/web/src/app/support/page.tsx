@@ -12,7 +12,7 @@ export const generateMetadata = pageTitle("support");
 
 const FAQ = ["pay", "concepts", "third", "locked", "rounds", "facts",
   "inside", "languages", "delivery", "posts", "reminders", "silence",
-  "signin"] as const;
+  "refund", "signin"] as const;
 const SERVICES = SERVICE_CHATS.filter((s) => s.launch && s.route);
 
 type T = Awaited<ReturnType<typeof getTranslations>>;

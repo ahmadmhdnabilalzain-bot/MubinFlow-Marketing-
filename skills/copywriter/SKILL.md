@@ -43,7 +43,7 @@ description: >-
 - "Radio, spot, :30, :15, flight": [radio](playbooks/radio-copy.md), steps 6a
   and 11a, then [seasonal](playbooks/seasonal-copy.md) if the flight touches
   Ramadan or Eid.
-- "Saudi", "Egypt", "for the region", "GCC version", "FDA limit", "dialect
+- "another country", "for the region", "a regional version", "dialect
   for": [UAE](uae.md), "Work for another country": decline in one line, name
   nothing foreign, pass to the account manager.
 

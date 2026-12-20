@@ -1,0 +1,49 @@
+{
+ "note": [
+  "Where the licence lines of a website zip come from (rival rows",
+  "WU-6). A licence line is built from an asset record, never typed.",
+  "'routes' names the vendor's terms page for each route a model is",
+  "reached through: a made asset's line points at that page and says",
+  "nothing of its own about what the terms allow. 'fontDirs' are the",
+  "folders of our own fonts, each with its <font>-OFL.txt beside it;",
+  "the font's licence name and copyright line are read from that",
+  "file. 'clientSupplied' is the line of a file the client gave us."
+ ],
+ "version": 1,
+ "routes": {
+  "fal": {
+   "vendor": "fal.ai",
+   "termsUrl": "https://fal.ai/terms",
+   "readAt": "2026-12-20"
+  },
+  "google": {
+   "vendor": "Google (Gemini API)",
+   "termsUrl": "https://ai.google.dev/gemini-api/terms",
+   "readAt": "2026-12-20"
+  },
+  "elevenlabs": {
+   "vendor": "ElevenLabs",
+   "termsUrl": "https://elevenlabs.io/terms",
+   "readAt": "2026-12-20"
+  },
+  "anthropic": {
+   "vendor": "Anthropic",
+   "termsUrl": "https://www.anthropic.com/legal/commercial-terms",
+   "readAt": "2026-12-20"
+  },
+  "runpod": {
+   "vendor": "RunPod",
+   "termsUrl": "https://www.runpod.io/legal/terms-of-service",
+   "readAt": "2026-12-20"
+  }
+ },
+ "fontDirs": [
+  "packages/logo-library/fonts",
+  "packages/brand-kit/fonts",
+  "packages/brand-kit/fonts/web"
+ ],
+ "clientSupplied": {
+  "licence": "Supplied by the client",
+  "holder": "the client"
+ }
+}

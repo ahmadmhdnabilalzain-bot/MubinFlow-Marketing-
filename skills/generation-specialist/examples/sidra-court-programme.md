@@ -1,8 +1,8 @@
 # Example: a bulk programme (invented client)
 
 Sidra Motors, a new three-brand showroom in Abu Dhabi, 6 weeks,
-reserve USD 9,000.00. Prices [provisional]: still 0.40, 8 s clip
-2.00, 10 s aerial 2.50. Walk-through clips priced as 8 s clips.
+reserve USD 9,000.00. Every figure is invented; the code gives the real
+estimate of each asset.
 Method: [bulk programme](../playbooks/bulk-programme.md).
 
 ## Count (method: count the list, not the number said)

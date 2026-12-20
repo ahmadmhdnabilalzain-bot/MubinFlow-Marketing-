@@ -4,7 +4,7 @@ import { loadRapier, Sim } from '../lib/physics.js';
 import { KINDS } from '../lib/items.js';
 
 const R = await loadRapier();
-const kinds = ['box', 'ball', 'pill', 'coin', 'ring'];
+const kinds = ['box', 'drum', 'bar', 'coin', 'band'];
 
 function pile(n) {
   const sim = new Sim({ gravity: -24 });

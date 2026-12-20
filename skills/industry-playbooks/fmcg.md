@@ -41,12 +41,6 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 
 ## Ramadan as the peak
 
-- NielsenIQ: Ramadan contributes nearly 19 per cent of annual FMCG
-  sales across MENA; in Ramadan 2025 FMCG value grew 20.2 per cent and
-  units 7.9 per cent; e-commerce grew 45.4 per cent, traditional trade
-  24.4 and modern trade 16.9; grocery, beverages, dairy and
-  confectionery were 75 per cent of Ramadan FMCG sales [S193]. Regional
-  figures; the UAE share was not given [S193].
 - UAE, Ramadan 2026 quarter, Worldpanel: spend up 6.4 per cent and
   volume up 4.1 per cent on the year, with larger baskets; food, dairy
   and home care led, personal care spend fell 2.8 per cent and beverage

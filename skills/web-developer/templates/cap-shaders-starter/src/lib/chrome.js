@@ -1,6 +1,4 @@
-import Lenis from 'lenis';
-
-// Page chrome shared by every demo: smooth scroll (Lenis), scroll
+// Page chrome shared by every demo: native scroll, scroll
 // state for shader uniforms, entrance choreography, magnetic buttons,
 // reveal-on-scroll. Only transform, opacity and clip-path animate.
 const Q = new URLSearchParams(location.search);
@@ -14,10 +12,7 @@ export function initChrome() {
     st.v = y - st.y; st.y = y;
     st.p = Q.has('s') ? parseFloat(Q.get('s')) : Math.min(1, y / max());
   };
-  if (reduce) {
-    addEventListener('scroll', () => read(scrollY), { passive: true });
-  }
-  else new Lenis({ autoRaf: true }).on('scroll', (l) => read(l.scroll));
+  addEventListener('scroll', () => read(scrollY), { passive: true });
   if (Q.has('s')) st.p = parseFloat(Q.get('s'));
   document.documentElement.classList.add('chrome');
   requestAnimationFrame(() => document.body.classList.add('in'));

@@ -29,7 +29,7 @@ From top to bottom, desktop first:
    header fits one line at 1280 px.
 2. **Eyebrow**: 3 to 6 words, small, above the headline. Names the
    category.
-3. **Headline**: 6 to 12 words, the largest type on the page, at most
+3. **Headline**: 4 to 7 words, the largest type on the page, at most
    three lines at 1280 px, 56 to 80 px on desktop [judgment].
 4. **Lead**: 20 to 35 words, one size down, a line length of 45 to 75
    characters.

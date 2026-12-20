@@ -1,7 +1,7 @@
 // Renderer, scene, camera and a DPR-capped resize. The canvas is sized
 // by CSS; the drawing buffer follows it, never above the tier budget.
 import { PerspectiveCamera, Scene, WebGLRenderer, MathUtils } from 'three';
-import { pickDpr } from './tier.js';
+import { pickDpr, watchVisible } from './tier.js';
 
 export function makeStage(canvas, tier, { bg = '#07090f', fov = 40 } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: false,
@@ -9,11 +9,15 @@ export function makeStage(canvas, tier, { bg = '#07090f', fov = 40 } = {}) {
   renderer.setClearColor(bg, 1);
   const scene = new Scene();
   const camera = new PerspectiveCamera(fov, 1, 0.1, 100);
-  const stage = { renderer, scene, camera, w: 1, h: 1, dpr: 1, hooks: [] };
+  const stage = { renderer, scene, camera, w: 1, h: 1, dpr: 1, hooks: [],
+    visible: !document.hidden, reducedMotion: tier.reduce };
+  // Demos check stage.visible before drawing; off screen costs nothing.
+  watchVisible(canvas, (on) => { stage.visible = on; });
   stage.resize = () => {
     const w = canvas.clientWidth || innerWidth;
     const h = canvas.clientHeight || innerHeight;
-    stage.dpr = pickDpr(tier, w, h);
+    const dpr = pickDpr(tier, w, h);
+    stage.dpr = Math.min(dpr, 2);
     renderer.setPixelRatio(stage.dpr);
     renderer.setSize(w, h, false);
     stage.w = w; stage.h = h;

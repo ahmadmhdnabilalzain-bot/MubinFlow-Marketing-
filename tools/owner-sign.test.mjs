@@ -30,7 +30,7 @@ function copyOrder() {
 test('the view shows the brief first, the read-back page not yet', () => {
   const v = ownerView(copyOrder());
   assert.equal(v.next, 'sign-brief');
-  assert.equal(v.brief.version, 7);
+  assert.equal(v.brief.version, 8);
 });
 
 test('a wrong word signs nothing', async () => {

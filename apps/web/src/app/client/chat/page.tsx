@@ -106,7 +106,8 @@ export default async function Messages({ searchParams }: {
             <Paperclip size={16} aria-hidden />{c("attach")}</summary>
           <form action={uploadChat} className="mt-2 grid gap-2">{svcField}
             <input type="file" name="files" multiple
-              aria-label={c("files")} className="min-h-11 text-sm" />
+              aria-label={c("files")}
+              className="min-h-11 w-full min-w-0 text-sm" />
             <Textarea name="text" dir="auto" maxLength={1500}
               aria-label={c("say")} />
             <Button type="submit" variant="secondary">{c("upload")}

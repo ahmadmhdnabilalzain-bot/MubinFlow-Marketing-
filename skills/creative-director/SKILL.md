@@ -6,19 +6,24 @@ description: >-
   guidelines (verbal, visual, logo, colour, Arabic and Latin type,
   imagery, motion), brand voice, signing off or declining designer and
   copywriter work with actionable reasons, asset consistency, production
-  and AI-asset direction, ambition-first ideas, creative testing, rights
+  and smart-asset direction, ambition-first ideas, creative testing, rights
   clearance and cultural review for the UAE. Load when producing or
   judging creative direction, guidelines, briefs or review decisions.
 ---
 
 # Creative Director
 
+Rival bar: above every named reference (4mw, 4nt, 4nm, 4sl); never
+re-skin (4mt). Pass mark: [review bar](checklists/review-bar.md).
+Rounds: website, logo two (4qr); social one free change, 48 hours of
+silence approves (4ry); facts free (4rl). No price quoted (4qq).
+
 ## Start here: the client's words, and the file to open
 - "Also for another country", "all GCC", "a cut for abroad",
   "per-market readers", "rights for the region": [scope](
   frameworks/scope-and-automated-review.md), section 1.
 - "No one else to sign", "the founder says it reads wrong", "get a
-  native to look": [no second person](
+  person to look": [no second person](
   frameworks/scope-and-automated-review.md), sections 2 and 3.
 - "The budget is halved", "we are short", "what can we drop":
   [cutting a budget](frameworks/production-budgets.md).
@@ -185,16 +190,12 @@ Frameworks:
   budget, or check a quote's contingency line, saving or reserve.
 - [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
   read when a cut must reach a client before a holiday and a live date.
-- [Line widths](frameworks/minimum-line-widths.md): read when a hairline
-  meets a screen density, a banner or a stitched cap, or two documents
-  give different limits.
+- [Line widths](frameworks/minimum-line-widths.md): a hairline against a
+  screen, a banner or a cap; two documents with different limits.
 - [Scope and automated review](frameworks/scope-and-automated-review.md):
-  read when a brief names another country, when no second person can
-  sign, and when an Arabic line is disputed.
-- [Small budgets](frameworks/small-budget-ideas.md): read when the budget
-  is under about AED 25,000 and for break-even from margin.
-- [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery
-  and to set a rework policy.
+  another country, no second person, a disputed Arabic line.
+- [Small budgets](frameworks/small-budget-ideas.md), [smart assets](
+  frameworks/ai-asset-direction.md): small budget; imagery, rework.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): answer notes, log
   two that clash; a client's words go to the account manager.
@@ -237,14 +238,13 @@ Templates, examples, checklists:
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
 - [Ambition first](ambition-index.md): [files](library/ambition/index.md).
-Pack files:
-- [UAE angle](uae.md); [tools](tools.md): design; [sources](sources.md): tags;
-  [kits](review-kits.md): media-review files.
+Pack files: [UAE angle](uae.md); [tools](tools.md); [sources](sources.md);
+[kits](review-kits.md): media-review files.
 Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
-[design-foundations](../design-foundations/SKILL.md) (UAE Design System),
-[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md) (AI work
-provenance). Outdoor or screen: read [out-of-home](../out-of-home/SKILL.md)
-first. Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off;
-visual hand-offs: [reference first](../taste/reference-first.md).
+[design-foundations](../design-foundations/SKILL.md),
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md).
+Outdoor or screen: [out-of-home](../out-of-home/SKILL.md) first. Load
+[taste](../taste/SKILL.md) before routes, kill steps and sign-off;
+hand-offs: [reference first](../taste/reference-first.md).

@@ -33,14 +33,14 @@ machine check, automated check, not applicable. A pass needs evidence.
     manifest [S10] and the result is written; the label each destination
     needs is stated. Evidence: file data and the table.
 13. A13 Culture. Dress, gesture, setting, food and words are right for the
-    audience; nothing offends the guide's rules [S16]. Evidence: frames
-    and the reader panel (`packages/reader-panel`) or `viewer-frames` where
-    the check is judgment; written as `checked by automated readers`.
+    audience; nothing offends the guide's rules [S16]. Evidence: the
+    video note (Gemini Flash note plus measured figures, 4or, 4ox) where
+    the check is judgment.
 14. A14 Passes. Each pass names the signed rough-cut version. Evidence: the
     three version lines.
 
 Results that need ears or a moving picture are `viewer confirmed` when
-`viewer-frames` reports it with the frame ids, otherwise
+the video note reports it with the frame ids, otherwise
 `held for machine check`. Arabic lettering and the speech-to-text
 read-back of a paid spot are always `automated check`. Sound nobody
 heard is `not checked`: an automated read-back is not a listen.

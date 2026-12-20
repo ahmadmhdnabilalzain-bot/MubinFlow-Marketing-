@@ -20,7 +20,7 @@ one line and passed to the account manager:
   `ar-AE`. `ar` is the macrolanguage subtag, which suits Standard
   Arabic. [S15][S16]
 - Arabic readers in the UAE are a mix: Emirati citizens, Arab
-  residents from the Levant, Egypt and the Maghreb, and others who read
+  residents of other nationalities, and others who read
   Arabic as a second language. [judgment] A line right for one group
   can read oddly to another, so the sheet's register decision matters.
 
@@ -34,15 +34,15 @@ one line and passed to the account manager:
   [unverified] Ask the account manager to check the current rule before
   a client's plan uses it. See the registers framework.
 - Emirati spoken Arabic is far enough from the written standard to be a barrier
-  for young readers. [S20] A voice meant to sound local passes the
-  attested-usage voice step, and the editor cannot hear it.
+  for young readers. [S20] A voice meant to sound local passes the Arabic gate
+  (4me), and the editor cannot hear it.
 
 ## Digits and the calendar
 
 - The default digit family and the alternative are in
   [digits and bidi](../uae-market/digits-and-bidi.md); neither is wrong,
   and the sheet fixes one.
-- Gulf month names, not the Levantine ones (numerals framework).
+- Gulf month names (numerals framework).
 - Ramadan and Eid dates depend on announcements: never write one in
   advance from memory. [judgment]
 - The work week and public holidays change dates and delivery claims

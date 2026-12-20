@@ -3,6 +3,7 @@
 // tools (vector-kit outlines in Noto Sans and Noto Sans Arabic, the
 // library's kit, the canvas renderer), then judged by every gate. Run
 // with `node --import tsx tools/logo-bans-run.mjs`.
+import './ts-load.mjs';
 import { createRequire } from 'node:module';
 import { sha } from './logo-ban-kit.mjs';
 import { GUIDE, COLOUR_ROWS, svg } from './logo-ban-fixture.mjs';

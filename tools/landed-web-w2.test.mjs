@@ -15,6 +15,9 @@ const METHODS = ['gsap-core', 'gsap-plugins', 'scroll-recipes',
   'scroll-sequence', 'open-twins', 'smooth-scroll', 'css-scroll-vt',
   'page-transitions', 'type-and-arabic', 'rive-lottie', 'cursor-micro',
   'timing-easing'].map((n) => `library/w2/${n}.md`);
+// smooth-scroll.md was rewritten on 2026-12-20 to native scroll only
+// (LEDGER 4sh item 103): it is a rule page, not a measured library.
+const MEASURED = METHODS.filter((f) => !f.endsWith('smooth-scroll.md'));
 const PLAYBOOKS = ['playbook-story-scroll', 'playbook-case-study']
   .map((n) => `library/w2/${n}.md`);
 const REPOS = 'library/w2/repos-w2.md';
@@ -37,12 +40,13 @@ test('each method has a decision rule, default, departure and trap', () => {
     for (const w of ['Decision rule', 'Default', 'Depart when', 'Trap']) {
       assert.ok(t.includes(w), `${f}: ${w}`);
     }
-    assert.match(t, /Verified: 2026-12-13/, f);
+    assert.match(t, MEASURED.includes(f) ? /Verified: 2026-12-13/
+      : /Verified: 2026-12-20/, f);
   }
 });
 
 test('each pattern file says it was built, run and measured', () => {
-  for (const f of METHODS) {
+  for (const f of MEASURED) {
     const t = flat(read(f));
     assert.match(t, /Chromium 158/, `${f}: browser`);
     assert.match(t, /Playwright/, `${f}: Playwright`);

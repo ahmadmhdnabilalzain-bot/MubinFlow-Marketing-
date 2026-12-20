@@ -1,0 +1,4 @@
+Support page no-refund FAQ (LEDGER 4no), 2026-12-20
+Run: cd apps/web && npx vitest run tests/support-page.test.tsx tests/support-file.test.ts
+ Test Files  2 passed (2)
+      Tests  20 passed (20)

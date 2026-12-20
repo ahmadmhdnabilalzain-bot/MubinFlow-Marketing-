@@ -6,8 +6,8 @@ import { CLIENT, falQueue } from "./kit";
 import { config } from "../../../tools/lib/pre-make.mjs";
 
 const CK: any = { check: { notes: [], sections: [] } };
-const paused = { ...config(), visualMaking: { paused: true } };
-const live = { ...config(), visualMaking: { paused: false } };
+const paused: any = { ...config(), visualMaking: { paused: true } };
+const live: any = { ...config(), visualMaking: { paused: false } };
 
 async function run(prompt: string, premake: unknown) {
   const s = falQueue("image");

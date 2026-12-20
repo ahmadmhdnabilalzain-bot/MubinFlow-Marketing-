@@ -28,8 +28,11 @@ How each item is checked:
 
 ### L2. Cookie-cutter hero
 - Rule: no centred headline, subline, two buttons over a static image.
+  The first screen follows the owner's shape (4qj): headline of at most
+  7 words, a lead of 20 to 35 words, two buttons, a proof line, over a
+  lit or live object that belongs to this client.
 - Why: it says nothing about this client and is read as a template.
-- Instead: the real object or product, lit or live; one action.
+- Instead: the real object or product, lit or live.
 - Checked: by eye: swap the logo; if the hero still works, it fails.
 
 ### L3. Alternating image and text rows

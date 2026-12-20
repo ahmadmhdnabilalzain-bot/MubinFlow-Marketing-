@@ -7,9 +7,11 @@ import { fail, failure, ok, type Result } from "./result";
 import { Session } from "./session";
 import { memoryStore, type TokenStore } from "./store";
 import type {
-  Accounts, AuthEvent, Brief, CodeAnswer, Concepts, Devices, Home, Inbox,
+  Accounts, AuthEvent, Brief, CodeAnswer, Concepts, ConceptsChat,
+  ConceptsSaid, Devices, Home, Inbox,
   Language, Marked, Me, Notes, Ok, OrderDetail, Orders, PushBody, PushKey,
-  PushSaved, Questions, Reports, SignedIn, Thread, Tokens,
+  PushSaved, Questions, Reports, SignedIn, SupportBody, SupportForm,
+  SupportSent, Thread, Tokens,
 } from "./types";
 
 export type ClientOptions = {
@@ -123,8 +125,18 @@ export function createClient(o: ClientOptions) {
     more: (order: string, why?: string) =>
       authed<Ok>("concepts-more", { id: order,
         body: why ? { why } : {} }),
+    conceptsChat: (order: string) =>
+      authed<ConceptsChat>("concepts-chat", { id: order }),
+    conceptsSay: (order: string, text: string) =>
+      authed<ConceptsSaid>("concepts-say", { id: order,
+        body: { text } }),
     brief: () => authed<Brief>("brief"),
     approveBrief: () => authed<Ok>("brief-approve", { body: {} }),
+
+    // — help from the team —
+    supportForm: () => authed<SupportForm>("support-form"),
+    support: (b: SupportBody) => authed<SupportSent>("support",
+      { body: b }),
 
     // — notifications and this phone —
     pushKey: () => authed<PushKey>("push-key"),
@@ -153,6 +165,8 @@ export const OPERATIONS: Record<RouteId, keyof Client> = {
   accounts: "accounts", messages: "thread", say: "reply",
   read: "markThreadRead", confirm: "confirmBrief",
   concepts: "concepts", pick: "pick", "concepts-more": "more",
+  "concepts-chat": "conceptsChat", "concepts-say": "conceptsSay",
+  "support-form": "supportForm", support: "support",
   brief: "brief", "brief-approve": "approveBrief", notes: "notes",
   "push-key": "pushKey", "push-save": "pushSave",
   "push-remove": "pushRemove", notifications: "inbox",

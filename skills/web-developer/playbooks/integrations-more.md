@@ -10,7 +10,11 @@ from "Maps, chat, reviews, search" and "More integrations".
 Each entry: what the visitor gets, what the client gives
 through the secure form, what only the client does, how to test.
 
-## Payment gateway: Telr first
+## Payment gateway: the client's own UAE provider
+
+Scope (4rj): our own billing is Stripe only. A client's shop may use the
+client's own UAE payment provider; the provider is the client's account
+and the client's fees. Telr is the worked example below.
 
 - **What**: a hosted payment page and API, with Tabby built in. Telr
   states it is licensed and regulated by the Central Bank of the UAE;

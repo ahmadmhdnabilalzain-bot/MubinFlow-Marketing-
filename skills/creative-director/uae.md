@@ -138,16 +138,16 @@ date read before acting.
 - Luxury brief: restraint and a regional maker; see the sector file
   [S67][S68].
 - Creator or influencer: the advertiser permit applies [S50][S56].
-- AI imagery of people or symbols: approval and disclosure [S30][S47].
+- smart imagery of people or symbols: approval and disclosure [S30][S47].
 - Bilingual identity: the Arabic and Latin drawn together; the logo
   designer's frameworks hold the method.
 
 ## Linked shared facts
 
 - Content provenance (C2PA manifests, IPTC digital source types) for
-  AI-made or edited assets: [compliance](../compliance/SKILL.md),
+  smart-made or edited assets: [compliance](../compliance/SKILL.md),
   topic content provenance; the creative side is in
-  [AI assets](frameworks/ai-asset-direction.md).
+  [smart assets](frameworks/ai-asset-direction.md).
 - The dirham sign: [uae-market](../uae-market/SKILL.md), topic
   money and the dirham sign. The UAE Design System (fonts, tokens,
   grid, dates, phone numbers):

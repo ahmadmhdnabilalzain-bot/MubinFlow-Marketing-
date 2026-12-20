@@ -80,10 +80,9 @@ page, and Google lists no special markup for its AI features. [S12203]
   gone from results from 7 May 2026; documentation removed 15 June
   2026 [S4001]. No site of any kind gets the result now.
 - What to tell a client who asks for FAQ markup: it will not produce
-  a rich result in Google on any site; do not pay for it as a
-  visibility tactic. Keep a visible on-page FAQ for readers if it
-  answers real questions. Whether other engines read the markup is
-  [unverified]; markup already live is not a Google risk [judgment].
+  a rich result in Google; it is not sold as a visibility tactic. Every
+  visible FAQ still carries FAQPage JSON-LD that matches the page
+  (owner list, 4tc items 33 and 48), for the engines that read it.
 - HowTo rich results were dropped in September 2023 on desktop and
   mobile and the guidance removed [S4001].
 - Course info, estimated salary, learning video, special announcement
@@ -109,7 +108,7 @@ types whose real page you have. There is no AI-specific type [S12203].
   without shown reviews: it breaks the guidelines [S14025].
 - Brief: clinic or service firm with one or more branches.
   LocalBusiness (or the exact subtype) per location page,
-  Organization once. Why not FAQ markup: no rich result now.
+  Organization once. FAQ markup on each visible FAQ (4tc item 48).
 - Brief: publisher or blog. Article with author and dates,
   Breadcrumb. Do not mark up thin posts to look credible.
 - Brief: job board. Job posting; the page must carry the real

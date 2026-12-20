@@ -105,7 +105,7 @@ instruction.
 `canvas` (a brand page needs a large WebGL canvas, 4in), `static
 fallback` (reduced motion stops the scene and a still stays, 4gv),
 `pure black or white` (opaque CSS fills, text and WebGL clear
-colours, 4jg), `preloader` (nothing covers the page at 2.5 s, 4jg)
+colours, 4jg), `preloader` (nothing covers the page, 4jg, 4sh)
 and `cursor` (the native pointer stays on touch and under reduced
 motion, 4jg).
 

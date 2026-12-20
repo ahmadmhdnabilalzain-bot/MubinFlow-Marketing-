@@ -99,7 +99,7 @@ these in the scene:
 - Layout, counts, sizes, positions and camera: the model will not count
   or align for you.
 - Every readable word and number: lock it in the scene; do not rely on
-  the model to keep it ([AI assets](ai-asset-direction.md)).
+  the model to keep it ([smart assets](ai-asset-direction.md)).
 - The product or interface itself: if it must be exact, it comes from
   the scene or a real capture, never from a prompt.
 - Light direction and the shape of shadows.

@@ -121,9 +121,8 @@ is above the allowable cost, so the lead's advice is to stop short.
 2. Maths: kept spend adds AED 9,000 for 60 leads worth AED 6,300
    of margin, a loss of AED 2,700 [judgment]; cut spend loses
    nothing the client keeps.
-3. Price: the owner's fixed price in AED (the campaigns service is
-   paid ads management, AED 3,000 a month, LEDGER 4hq, 4ml); ad
-   spend is the client's own and not priced. The bonus is neither
+3. Price: pricing is parked (4qq); state no price. Ad spend is the
+   client's own and not priced. The bonus is neither
    accepted nor countered.
 4. Pass the offer unchanged to the account manager; propose no other
    fee, bonus or concession.

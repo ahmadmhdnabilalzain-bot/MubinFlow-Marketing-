@@ -52,7 +52,7 @@ Aspects each kind of piece carries:
 - [ ] The asset delivers the brief's proposition; the one message can
   be restated in a sentence.
 - [ ] The source log lists every image, font, track, template and
-  AI-generated element with a licence line.
+  smart-made element with a licence line.
 - [ ] A signed consent form exists for every identifiable person.
 - [ ] No flag, emblem, ruler or religious imagery without written
   permission on file.
@@ -115,8 +115,8 @@ Aspects each kind of piece carries:
 - [ ] Each artifact id matches the template's name.
 - [ ] Every fact that can change carries a source tag or is marked as
   judgment.
-- [ ] Arabic text is checked by the Arabic checks of 4er (OCR read-back, shaping
-  check, three-reader panel), with an English gloss attached.
+- [ ] Arabic text goes through the Arabic gate (4me), with an English
+  gloss attached.
 - [ ] No Arabic or religious-subject asset ships without the Arabic
   editor's dated line (name, date, version, what was read). A missing
   or skipped line blocks release, in a rush too. The asset is also

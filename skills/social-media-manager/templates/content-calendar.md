@@ -80,7 +80,9 @@ Content type from: reel, carousel, static, story-set, text, video,
 short, live. Pillar: one pillar from `content-pillars`. Job: reach,
 trust or action. Series: a series named in the section above, or one-off
 (episode design: the Creative Director's story-structures file). Made: from the
-creative brief, `studio` (drawn in code, filmed or supplied) or
+creative brief, `studio` (type and motion in code over generated pictures,
+filmed or
+supplied; no code-drawn illustration) or
 `generated` (a model makes it).
 
 ## Post message

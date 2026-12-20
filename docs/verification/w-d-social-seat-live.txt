@@ -1,0 +1,8 @@
+(node:18162) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit 0
+wrote /tmp/soc-seat-AdUqWF/draft.md; review held (4ts); cost USD 0.2364
+loop: review-held (review held (4ts)); service social; steps pool:done draft:done review:held adjust:held final:held
+calls: draft@claude-sonnet-5-5
+usage: 1 call(s) done, cost USD 0.2364 of cap 0.30
+pictures: none (4tr)

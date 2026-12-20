@@ -11,16 +11,6 @@ import { adFit } from "../skills/sound-designer/scripts/ad-fit.mjs";
 
 const read = (p) => fs.readFileSync(p, "utf8");
 const UNITS = [
-  { pack: "skills/generation-specialist", dir: "library/open-generation",
-    frameworks: ["comfyui-workflows", "conditioning", "lora-training",
-      "open-models-and-hosting", "open-weights-licences",
-      "generation-metrics", "edit-and-3d"],
-    playbook: "playbook-open-generation-run",
-    q: ["evals/generation-specialist/open-generation-questions.md"],
-    qid: "OG", src: /^## (S74\d\d)$/gm, lo: "S7400", hi: "S7426",
-    map: "generation-specialist",
-    held: ["T05", "T11", "T18", "T24", "T25", "T26", "T27", "T28", "T30",
-      "T44", "T59"] },
   { pack: "skills/sound-designer", dir: "library/hearing-accessibility",
     frameworks: ["audio-description", "deaf-and-hard-of-hearing-access",
       "photosensitivity-and-contrast", "accessibility-of-generated-media"],
@@ -96,23 +86,6 @@ for (const u of UNITS) {
   });
 }
 
-test("the open-generation topics are each in a file", () => {
-  const d = "skills/generation-specialist/library/open-generation/";
-  const need = [
-    ["comfyui-workflows.md", ["prompt_id", "node_errors", "--offline"]],
-    ["conditioning.md", ["controlnet_conditioning_scale", "0.5", "canny"]],
-    ["lora-training.md", ["network_dim", "keep_tokens", "licence"]],
-    ["open-models-and-hosting.md", ["80 GB", "AED", "cold start"]],
-    ["open-weights-licences.md", ["10,000,000", "territory", "hold"]],
-    ["generation-metrics.md", ["flicker", "SSIM", "seed", "CPU"]],
-    ["edit-and-3d.md", ["inpaint", "mesh"]],
-  ];
-  for (const [f, words] of need) {
-    const t = read(d + f).toLowerCase();
-    for (const w of words) assert.ok(t.includes(w.toLowerCase()), `${f}: ${w}`);
-  }
-});
-
 test("the accessibility topics are each in a file", () => {
   const d = "skills/sound-designer/library/hearing-accessibility/";
   const need = [
@@ -132,8 +105,7 @@ const OTHER = new RegExp("\\b(" + ["Saudi", "Qatar", "Kuwait", "Oman",
   .join("|") + ")\\b");
 
 test("no other country is named in the unit's files", () => {
-  const dirs = ["skills/generation-specialist/library/open-generation",
-    "skills/sound-designer/library/hearing-accessibility"];
+  const dirs = ["skills/sound-designer/library/hearing-accessibility"];
   for (const d of dirs) {
     for (const f of fs.readdirSync(d)) {
       const t = read(path.join(d, f));

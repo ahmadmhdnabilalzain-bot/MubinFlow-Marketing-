@@ -137,7 +137,7 @@ finding ranked and fixed in Arabic with a gloss.
 ## Output
 
 A review note: result, verdict, the findings in order, and one line on what only
-the client or the attested-usage check can settle. A correct piece gets "pass,
+the client or the Arabic gate (4me) can settle. A correct piece gets "pass,
 no changes".
 
 ## Failure modes

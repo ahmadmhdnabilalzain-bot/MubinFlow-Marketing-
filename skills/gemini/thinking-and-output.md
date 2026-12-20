@@ -8,7 +8,7 @@ the settings the product's adapters should send. Reading films is in
 ## The two controls
 
 - `generation_config.thinking_level` sets how hard the model thinks.
-  Thinking tokens are real tokens, billed at the output price [S26][S3].
+  Thinking tokens are real tokens, billed as output [S26][S3].
 - `generation_config.max_output_tokens` is a hard cut-off on thinking
   and answer together. It does not make the model think less [S26][S42].
 - If the model reaches the cap while thinking, the interaction ends
@@ -25,10 +25,6 @@ the settings the product's adapters should send. Reading films is in
 - Carbon: default `medium`; low, medium, high.
 - Neon and Hydrogen: default `high`; low, medium, high, xhigh.
 - `minimal` is not supported on any Gemini 4 model.
-- Nano Banana 3: default `medium`; minimal, medium, high. A lite image
-  model: minimal or high.
-- `gemini-4-live`: its own scale (`minimal`, low, medium, high)
-  (`live-api.md`) [S36].
 - `xhigh` costs the most tokens and can overthink a simple extraction
   until it exhausts the cap [S26]. Never use it for viewing or
   extraction [judgment].
@@ -53,24 +49,14 @@ the settings the product's adapters should send. Reading films is in
 
 ## What it costs
 
-Output USD per million: Hydrogen 7.50, Neon 15.00, Carbon 20.00 [S3].
-
-- Worst case at the default cap: 65,536 tokens on Hydrogen is USD 0.49
-  (AED 1.80); on Carbon USD 1.31 (AED 4.81). That is the price of one
-  call that thinks to the limit [S3][judgment, arithmetic].
-- A cap of 16,384 limits output cost to USD 0.123 on Hydrogen, 0.328 on
-  Carbon [S3][judgment, arithmetic].
 - The platform gives no table of tokens used per level. Measure on
   the product's own questions: run the same 20 films at `low`, `medium`
   and `high`, record `total_thought_tokens`, and pick the cheapest level
   whose recall holds (`viewer-method.md`) [judgment].
-- Flex tier halves the price for work that can wait (`prices-and-quotas.md`).
 
 ## Settings the adapters should send [judgment]
 
-The viewer (`packages/viewer-av`) sends neither today
-(`adapters-today.md`). The code change belongs to a separate unit; these
-are the values to build to.
+These are the values the code should send.
 
 1. `thinking_level`: `medium` as the default for a whole-film review on
    Hydrogen. Use `low` for a single-fact check (a price, a phone number,
@@ -92,10 +78,6 @@ are the values to build to.
 6. Read `usage` (`total_input_tokens`, `total_output_tokens`,
    `total_thought_tokens`) and record cost "by usage", with the table
    estimate beside it. Flag a gap above 20 percent [S17].
-7. Pictures (`google-image.ts`): keep `thinking_level: minimal` only
-   where the model lists it; send no `max_output_tokens`.
-8. Film (Omni): send neither; no thinking control is listed for
-   Omni on the pages read (`omni-generate.md`).
 9. Long transcripts: split by 30 minutes. If one answer must exceed
    65,536 tokens, use `background: true` with a higher cap; this is
    not for ordinary viewing.
