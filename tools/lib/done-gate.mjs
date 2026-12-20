@@ -128,7 +128,7 @@ export function gateProblems(dir, fs = realFs()) {
   return out;
 }
 
-const UNIT = /\bW-[A-Z][0-9a-z]*\b/g;
+const UNIT = /\bW-[A-Z][0-9a-z-]*\b/gi;
 const CLAIM = /\b(done|accepted|merged)\b/i;
 
 export function handoverProblems(text, dir) {
