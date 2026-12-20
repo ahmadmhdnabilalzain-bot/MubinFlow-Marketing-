@@ -1,5 +1,16 @@
 # W-T2 door trace, 2026-12-20 (LEDGER 4sk)
 
+## Live run (real maker calls, LEDGER 4sm)
+
+`lab/w-t2-door/live.mjs` made two real Claude calls (cap USD 2) through
+the door: a website first screen by the creative-director and a social
+caption by the copywriter. `live-trace.jsonl` shows, per call, the agent,
+model, cost, pack ids with hashes and the rules version. No paid judge
+ran: the output judge step is held (4oj). The deterministic rule check
+(ambition) ran on both answers and passed.
+
+## Scripted trace
+
 `node lab/w-t2-door/run.mjs` sends three agent calls and one refused
 call through the real knowledge door and usage gateway. The model's
 answer is scripted: the owner's judging hold (4oj, 4ok) refuses a real
