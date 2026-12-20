@@ -26175,6 +26175,33 @@
    "kinds": "all"
   },
   {
+   "id": "L-4uo",
+   "source": {
+    "ledger": "4uo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"replying to comments and DMs, no, that will go with the ",
+    "other package, because that package will be about ads ... ",
+    "That will have a separate form as well, workflow for ",
+    "someone to start it. And yes, we bill them monthly and ",
+    "they pay the whole amount in advance. And about scrape ",
+    "creators, let's finish all the builds and everything ... ",
+    "what matters is actually the code is ready. Till now you ",
+    "didn't finish the pool ... Finish the pool first.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "ads service form and replies; monthly advance billing"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

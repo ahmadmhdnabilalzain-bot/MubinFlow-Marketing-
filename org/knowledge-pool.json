@@ -623,27 +623,27 @@
  "segments": {
   "website/rules": {
    "files": 27,
-   "bytes": 417437
+   "bytes": 418237
   },
   "logo-and-identity/rules": {
    "files": 26,
-   "bytes": 421522
+   "bytes": 422322
   },
   "social-content/rules": {
    "files": 25,
-   "bytes": 390062
+   "bytes": 390862
   },
   "seo-geo/rules": {
    "files": 23,
-   "bytes": 377690
+   "bytes": 378490
   },
   "social-campaigns/rules": {
    "files": 25,
-   "bytes": 390529
+   "bytes": 391329
   },
   "ugc-photo-video/rules": {
    "files": 25,
-   "bytes": 390062
+   "bytes": 390862
   },
   "website/studies": {
    "files": 2380,
@@ -770,9 +770,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "8d1db5ab8f2dcbf1",
+   "f187b809091c52a2",
    "rules",
-   179147
+   179947
   ],
   "docs": {
    "benchmarks": {

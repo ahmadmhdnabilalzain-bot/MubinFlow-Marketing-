@@ -3500,3 +3500,14 @@ The owner's words are in
   (2) paid ads campaign management only, on every ad platform (Meta,
   TikTok and the rest), with full access through official connections.
   Neither service is folded into the other.
+- **4uo** (2026-12-20) Owner, on 4un: "replying to comments and DMs, no,
+  that will go with the other package, because that package will be about
+  ads ... That will have a separate form as well, workflow for someone to
+  start it. And yes, we bill them monthly and they pay the whole amount in
+  advance. And about scrape creators, let's finish all the builds and
+  everything ... what matters is actually the code is ready. Till now you
+  didn't finish the pool ... Finish the pool first." Rule: replies to
+  comments and DMs belong to the ads management service, which has its own
+  order form and workflow; the content and scheduling service does not
+  reply; both bill monthly, paid in full in advance; ScrapeCreators and
+  account set-ups wait until the builds are done; the pool comes first.

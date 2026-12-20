@@ -2190,5 +2190,13 @@
   "evidence": [],
   "why": "social: content+scheduling apart from ads management",
   "note": "ads service on every platform; scheduling leaves campaigns"
+ },
+ {
+  "id": "4uo",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "replies with ads service; monthly, paid in advance",
+  "note": "ads order form due; content service never replies"
  }
 ]
