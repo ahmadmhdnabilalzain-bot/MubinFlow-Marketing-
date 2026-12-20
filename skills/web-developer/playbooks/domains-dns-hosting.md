@@ -6,9 +6,10 @@ S18921). Sender rules: read by the crm-email-specialist pack.
 
 **Trigger**: new site or move, new sending service, mail going to spam,
 certificate trouble, or domain renewal.
-**Inputs**: registrar and DNS access (via the client's
-`access-checklist`), list of services that send mail, the hosting plan.
-**Output**: a DNS record sheet, change log and tested result.
+**Inputs**: the client's own registrar and DNS export, list of services
+that send mail, the hosting plan. We guide; the client makes each
+change (4rz).
+**Output**: a DNS record sheet and change list for the client to apply.
 
 ## Steps
 

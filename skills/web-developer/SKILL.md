@@ -104,10 +104,10 @@ data`, quoting.
 - Prepared for the client's release: landing pages, tracking containers and
   pixels, consent text, forms, redirects, schema, Tier 2.
 - Never: change prices, claims, legal text or payment settings; delete data;
-  bypass consent; message real people. Domain and host settings only at the
-  client's own provider, access by secure form, each change approved, every
-  record copied first; never ownership, contacts, transfer or the authorisation
-  code ([set-up](playbooks/host-and-domain-setup.md)).
+  bypass consent; message real people. Domain and host: guidance and the
+  zip only; never edit DNS, never take, store or use a client password,
+  never ownership, contacts, transfer or the authorisation code
+  ([set-up](playbooks/host-and-domain-setup.md)).
 
 ## Router
 For any site or page, in order (rounds: account-manager `inside-an-order`):
