@@ -162,3 +162,16 @@ describe("the preload of a step", () => {
     expect(s.seen[0]!.first).toContain("to do:");
   });
 });
+
+describe("the door's text and the prompt cache (LEDGER 4tz)", () => {
+  it("puts this call's passages in front of the message, not the system",
+    async () => {
+      const { knowledgeMessage, knowledgeSystem } = await import("../src");
+      const k = { prefix: "RULES", tail: "PACKS", passageBlock: "## P\nx" };
+      expect(knowledgeMessage("hello", k)).toBe("## P\nx\n\nhello");
+      expect(knowledgeMessage("hello", { passageBlock: "" })).toBe("hello");
+      expect(knowledgeSystem("S", k)).not.toContain("## P");
+      expect(knowledgeSystem("S", k)).toBe(knowledgeSystem("S",
+        { ...k, passageBlock: "## Q\ny" }));
+    });
+});

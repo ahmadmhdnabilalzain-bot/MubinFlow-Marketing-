@@ -280,10 +280,13 @@ export function assemble(role, root = REPO, opts = {}) {
     kind: opts.stepKind, query: opts.query, root }) : [];
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
+  // the system text (prefix, the call's own system, this tail) must be
+  // the same bytes on every call of a role, or the API's cache misses
+  // all of it: the per-call passages go in the MESSAGE (`withPassages`)
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
-    `- ${p.id} (${p.sha256})`).join("\n"), "",
-  passageBlock(passages)].join("\n").trimEnd();
+    `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
   return { agent, packs, rules, pool, prefix, tail, passages,
+    passageBlock: passageBlock(passages),
     text: `${prefix}\n${tail}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
@@ -297,6 +300,12 @@ export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
   rules: k.rules, rulesVersion: k.rules.version, pool: k.pool,
   briefHash: k.brief?.sha256 ?? null,
   ...(k.brief ? { brief: k.brief } : {}) });
+
+/** The message with this call's passages in front of it. The passages
+ * are the only per-call part of the door's text, so they ride in the
+ * message, after the cached system (LEDGER 4tz). */
+export const withPassages = (text, k) => k.passageBlock
+  ? `${k.passageBlock}\n\n${text}` : text;
 
 /** The system prompt with the door's text appended. */
 export const withKnowledge = (system, k) => [k.prefix, "", system ?? "",
