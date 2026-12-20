@@ -210,6 +210,27 @@ describe.skipIf(!has)("moving pictures and text", () => {
       expect(lit).toBeLessThan(o.px.length / 4 / 2);
     }
   });
+  it("a very long line of text still shows (GPU texture limit)", async () => {
+    const o = await run(S([{ id: "t", source: { kind: "text",
+      text: "WWWW ".repeat(150), size: 96, colour: "#ffffff" },
+    sizing: { fit: "fill" } }], 256, 64));
+    expect(o.mode).toBe("webgl");
+    let lit = 0;
+    for (let i = 0; i < o.px.length; i += 4) lit += o.px[i]!;
+    expect(lit).toBeGreaterThan(2000);
+  });
+  it("Arabic text, right to left, is centred and inside its canvas",
+    async () => {
+      const o = await run(S([{ id: "t", source: { kind: "text",
+        text: "مرحبا بكم في دبي\nسوق الذهب", size: 40, dir: "rtl" },
+      sizing: { fit: "none" } }], 256, 128));
+      let lit = 0, minX = 999, maxX = -1;
+      for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++)
+        if (o.px[(y * 256 + x) * 4]! > 40) { lit++; minX = Math.min(minX, x);
+          maxX = Math.max(maxX, x); }
+      expect(lit).toBeGreaterThan(300);
+      expect(Math.abs((minX + maxX) / 2 - 128)).toBeLessThan(12);
+    });
   it("a video layer follows the video", async () => {
     expect(await live<boolean>("loadMovie")).toBe(true);
     const d = S([{ id: "v", source: { kind: "video", name: "movie" } }]);
@@ -261,6 +282,38 @@ describe.skipIf(!has)("still fallback and refusals", () => {
     expect(o.mode).toBe("still");
     expect(o.replaced).toBe(true);
     expect(o.px.length).toBe(64 * 64 * 4);
+  });
+  it("the replacing canvas keeps the old one's attributes", async () => {
+    const o = await live<{ id: string; cls: string; style: string;
+      label: string; lost: boolean }>("mountAfterGl", stack);
+    expect(o.id).toBe("hero");
+    expect(o.cls).toBe("banner wide");
+    expect(o.style).toContain("border");
+    expect(o.label).toBe("Dubai");
+  });
+  it("lets go of the WebGL context of the canvas it replaced", async () => {
+    const o = await live<{ lost: boolean }>("mountAfterGl", stack);
+    expect(o.lost).toBe(true);
+  });
+  it("a plugged-in effect that does not compile gives a still", async () => {
+    const o = await live<{ threw: string | null; mode: string;
+      reason: string; px: number[] }>("mountBroken", S([
+      { id: "a", source: solid("#ff0000"),
+        effects: [{ id: "page-broken" }] }], 8, 8));
+    expect(o.threw).toBeNull();
+    expect(o.mode).toBe("still");
+    expect(o.reason).toMatch(/WebGL2 failed: shader failed/);
+    expect(o.px.length).toBe(8 * 8 * 4);
+  });
+  it("dispose gives back every GL object it made, twice over", async () => {
+    const o = await live<{ mode: string; made: Record<string, number>;
+      gone: Record<string, number> }>("mountDispose", S([
+      { id: "a", source: pic("quad"), mask: { source: pic("half") },
+        effects: [{ id: "blur" }, { id: "invert" }] },
+      { id: "b", source: { kind: "text", text: "دبي" } }]));
+    expect(o.mode).toBe("webgl");
+    for (const k of ["Texture", "Program", "Framebuffer", "Shader"])
+      expect(o.gone[k], k).toBe(o.made[k]);
   });
   it("a stack over a limit is refused with a reason", async () => {
     const many = Array.from({ length: 17 }, (_, i) =>
