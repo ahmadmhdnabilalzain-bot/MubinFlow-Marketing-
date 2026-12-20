@@ -449,6 +449,32 @@
         "removed": "Taken down"
       }
     },
+    "adsFigures": {
+      "title": "Your ads figures",
+      "lead": "Spend against your limit, and results, for each platform.",
+      "none": "No month of ads has been reported yet",
+      "noneLead": "Your figures show here once the first month is complete.",
+      "month": "{from} to {to}",
+      "total": "Spent AED {spent} of the AED {limit} you approved.",
+      "platformCol": "Platform",
+      "spendCol": "Spent",
+      "resultsCol": "Results",
+      "of": "of AED {limit}",
+      "noLimit": "no limit recorded",
+      "before": "Before we started: {n}",
+      "noBefore": "No earlier figures: none shown",
+      "paused": "Paused at its limit",
+      "source": "The figures each platform reports. Read only.",
+      "platform": {
+        "meta": "Facebook and Instagram",
+        "tiktok": "TikTok",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "pinterest": "Pinterest"
+      }
+    },
     "figures": {
       "title": "My figures",
       "made": "Sample figures: the daily records are not connected yet.",
@@ -1367,6 +1393,7 @@
     "clientConnectId": "Connect",
     "adsPreview": "Your ads plan",
     "clientFigures": "My figures",
+    "clientAdsFigures": "Your ads figures",
     "clientWaiting": "What waits for me",
     "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
