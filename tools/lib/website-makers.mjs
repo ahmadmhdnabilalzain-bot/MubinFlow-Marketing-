@@ -102,7 +102,8 @@ export function makersFor(deps = {}) {
   for (const s of PICTURE_MAKERS) out[s] = pictureMaker(s, deps);
   out['website-build'] = buildMaker(deps);
   out['floor-guidelines'] = floorMaker({ live: deps.live,
-    capUsd: deps.floorCapUsd, ...(deps.floorRun ? { run: deps.floorRun }
+    capUsd: deps.floorCapUsd, extra: deps.floorArgs ?? [],
+    ...(deps.floorRun ? { run: deps.floorRun }
       : {}) });
   for (const [s, why] of Object.entries(GAPS)) {
     out[s] = async () => ({ ok: false, code: 'not-connected',
