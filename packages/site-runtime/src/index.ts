@@ -77,3 +77,5 @@ export * as scrollTimeline from "./scroll-timeline";
 export * as consent from "./consent";
 // web-b post
 export * as webBPost from "./web-b/post";
+// web-b loader
+export * as webBLoader from "./web-b/loader";
