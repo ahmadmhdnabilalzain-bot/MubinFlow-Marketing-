@@ -93,3 +93,33 @@ and after, with the failure count each time.
 Lines at most 80 characters, files under about 300 lines, functions
 under about 30. British spelling. Public repo: no client names,
 figures or secrets. UAE only.
+
+## Addendum (owner, LEDGER 4tu): the pool is a map, not a pile
+
+The owner: "that pool has to be splitted into segments depending the
+sections it cover. it should feel like an organized map where any
+agent can access what is needed only instead of reading the whole
+pool".
+
+- Shape: sections, then segments, at most three levels, e.g.
+  design > logo > {bans, craft, taste, studies, references,
+  review-bar}; website > {seo-geo, build, taste, ...}; copy >
+  {voice, arabic, product-names, ...}; market > uae; money; process.
+  Sources are everything: packs, standards, ban lists, the taste
+  library, studies, references, guidelines.
+- Every segment has a short entry (what it holds, when to open it,
+  its size) in the map file `org/knowledge-map.json`, generated with
+  the index. Every file sits in exactly one segment.
+- Access: `node tools/pool.mjs map` prints the sections; `map <path>`
+  prints one level down; `open <segment>` lists its files with their
+  summaries; `read <file>` reads one. A seat's call carries only the
+  top of the map plus the rules segments for its kind of work (whole,
+  as decided); it opens anything else on demand. Nothing loads the
+  whole pool.
+- Tests with planted faults: an orphan file (in no segment) fails; a
+  file in two segments fails; an empty segment fails; a segment with
+  no entry fails; a seat's door that inlines a segment outside its
+  kind's rules fails; the map's top level stays under a set size.
+- The live run shows a logo seat navigating map > design > logo >
+  bans and reading one file, with the door size compared to loading
+  the packs whole.
