@@ -7686,3 +7686,9 @@ The owner's words are in
   verified Stripe event, automatically; no screen, action or command
   lets anyone mark an order paid. (Prices themselves stay parked,
   4qq.)
+- **4qy** (2026-12-20) Owner: "Change orders as well is not
+  applicable, prices will be set and no manual adjustments". Rule:
+  there are no change orders and no manual price setting or
+  adjustment anywhere: every price comes from the set price list
+  (when the owner sets it, 4qq); no screen, action or command lets
+  anyone set or change a price on an order.

@@ -1354,5 +1354,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: paid only by verified Stripe event; no mark paid"
+ },
+ {
+  "id": "4qy",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no change orders, no manual price adjustment"
  }
 ]

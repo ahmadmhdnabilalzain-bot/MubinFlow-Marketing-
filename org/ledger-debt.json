@@ -711,5 +711,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4qy",
+  "grade": "missing",
+  "unit": "client-app",
+  "plan": "remove change orders and setPrice; test no manual price path",
+  "files": [
+   "packages/marketing/src/marketing/services/job-change-order.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
