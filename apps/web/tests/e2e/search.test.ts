@@ -95,4 +95,23 @@ describe("the search order's client doors", () => {
       expect(await main(p)).toMatch(/preparing|free revision is used/i);
       await ctx.close();
     }, 180_000);
+
+  it("has a Messages tab in the navigation, in English and in Arabic",
+    async () => {
+      for (const [width, lang, name] of [[390, "en", "Messages"],
+        [1280, "en", "Messages"], [390, "ar", "الرسائل"],
+        [1280, "ar", "الرسائل"]] as const) {
+        const { p, ctx } = await as("owner", width);
+        await p.goto(`${app.url}/client?lang=${lang}`);
+        const nav = p.locator("nav[aria-label]:visible");
+        await nav.locator(`a:has-text('${name}')`).first().click();
+        await p.waitForURL("**/client/messages**");
+        const cur = nav.locator("a[aria-current=page]");
+        expect(await cur.innerText()).toContain(name);
+        // the chat keeps its own tab, with its own name
+        expect(await nav.locator("a[href$='/client/chat']").count())
+          .toBe(1);
+        await ctx.close();
+      }
+    }, 240_000);
 });

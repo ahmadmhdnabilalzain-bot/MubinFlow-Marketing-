@@ -2,7 +2,7 @@
 // English and Arabic, at phone and desktop size (LEDGER 4sy). Starts the
 // app on a seeded run, signs in, hands the session cookie to
 // tools/app-judge.mjs and prints its answer. Pictures stay outside the
-// repository. Usage: tsx scripts/search-judge-run.ts [port]
+// repository. Usage: tsx scripts/search-judge-run.ts [port] [routes]
 import { spawnSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -25,7 +25,8 @@ try {
   await signInAs(page, app.url, "owner");
   const jar = await ctx.cookies();
   const args = ["tools/app-judge.mjs", "--base", app.url, "--routes",
-    "/client/messages,/client/messages?piece=search/S1", "--out",
+    process.argv[3] ?? "/client/messages,/client/messages?piece=search/S1",
+    "--out",
     mkdtempSync(path.join(tmpdir(), "judge-out-")),
     ...jar.flatMap((c) => ["--cookie", `${c.name}=${c.value}`])];
   const r = spawnSync("node", args, { cwd: path.join(WEB, "../.."),
