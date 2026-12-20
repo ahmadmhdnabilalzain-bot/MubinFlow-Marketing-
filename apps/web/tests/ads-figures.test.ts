@@ -154,7 +154,8 @@ describe("the client's ads figures", () => {
   it("carries no rival's name, in either language or on the page",
     async () => {
       const rivals = new Set<string>();
-      for (const f of readdirSync("../../org/rival-gaps")) {
+      for (const f of readdirSync("../../org/rival-gaps")
+        .filter((n) => n.endsWith(".json"))) {
         const rows = JSON.parse(readFileSync(path.join("../../org/rival-gaps",
           f), "utf8"));
         for (const x of (rows.rows ?? rows) as { rival?: string }[]) {

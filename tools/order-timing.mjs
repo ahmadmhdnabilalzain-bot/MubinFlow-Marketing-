@@ -18,7 +18,7 @@ export function firstDeliverable(events) {
   for (const e of events ?? []) {
     if (!DELIVERABLE_KINDS.includes(e?.kind)) continue;
     const t = stamp(e.at);
-    if (Number.isNaN(t)) return { bad: e.at };
+    if (Number.isNaN(t)) return { bad: String(e.at) };
     if (!best || t < best.t) best = { t, kind: e.kind, at: e.at };
   }
   return best;
