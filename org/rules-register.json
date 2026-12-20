@@ -26588,6 +26588,26 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vh",
+   "source": {
+    "ledger": "4vh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do for these websites if you wanna do some uae briefs\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/door-ab-scope.test.mjs",
+    "tools/door-ab.test.mjs",
+    "tools/lean-door.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "L-4vi",
    "source": {
     "ledger": "4vi",
@@ -26632,10 +26652,56 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: missing). ",
-    "invoice issuer details from the owner, then the issuer in ",
-    "signup-world.ts with a test"
+    "issuer details from the owner, then signup-world.ts with a ",
+    "test"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vk",
+   "source": {
+    "ledger": "4vk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i already mentioned we dont have vat before\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "issuer filled, no tax line, invoice-issuer test merged"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vl",
+   "source": {
+    "ledger": "4vl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Email is. Management@quotesdone.com\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Arabic trade name on invoices; contact env set on the host"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
   },
   {
    "id": "am-1",

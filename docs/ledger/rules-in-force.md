@@ -1615,3 +1615,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vj: "And for render you are connected" / "So you can create a project for
   that" / "Stripe you are already connected as well" / "The repo should have my
   trade license".
+- 4vk: "i already mentioned we dont have vat before". Correction to 4vj: no TRN
+  is asked or shown (4io, 4ru).
+- 4vl: "Email is. Management@quotesdone.com". Licence: DET Dubai Trader Licence
+  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا, expires
+  2027-06-24.

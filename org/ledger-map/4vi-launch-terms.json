@@ -19,10 +19,19 @@
   {
     "id": "4vk",
     "class": "rule",
-    "grade": "enforced",
+    "grade": "partial",
     "evidence": [
-      "apps/web/tests/invoice-issuer.test.ts"
+      "tools/ledger-map.test.mjs"
     ],
     "why": "issuer from the published footer; no VAT number"
+  },
+  {
+    "id": "4vl",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "licence kept private; contact set on the host"
   }
 ]

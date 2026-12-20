@@ -3745,3 +3745,13 @@ The owner's words are in
   DET Dubai Trader Licence No. 1633275. Only a contact e-mail for the
   invoice is still the owner's to give. No licence document is in the
   repository or in the connected Dropbox.
+- **4vl** (2026-12-20) Owner sent the trade licence and: "Email is.
+  Management@quotesdone.com". Licence: DET Dubai Trader Licence
+  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا,
+  expires 2027-06-24. The document holds personal data, so it stays in
+  git-ignored lab/private/owner, never in the public repo; the repo
+  keeps the facts invoices need. The invoice contact is that e-mail,
+  set as MARKETING_INVOICE_CONTACT on the host, not in pushed files.
+  Flagged to the owner, not decided: the licensed activities are
+  software design and portal, not advertising or marketing; renew
+  before 2027-06-24.

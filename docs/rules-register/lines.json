@@ -27754,7 +27754,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -27768,7 +27769,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -27782,7 +27784,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -27795,7 +27798,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -27809,7 +27813,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -27823,7 +27828,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -27837,7 +27843,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -27851,7 +27858,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/lean-door.test.mjs"
    ]
   },
   {
@@ -41373,9 +41381,22 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1456",
+   "id": "org/workflow-gaps.json:1427",
    "file": "org/workflow-gaps.json",
-   "line": 1456,
+   "line": 1427,
+   "words": [
+    "\" signed-in client, never another's\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "org/workflow-gaps.json:1437",
+   "file": "org/workflow-gaps.json",
+   "line": 1437,
    "words": [
     "\"step\": \"silence never approves spend; 48 h reminder for ",
     "creatives only\","
@@ -41387,9 +41408,22 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1478",
+   "id": "org/workflow-gaps.json:1441",
    "file": "org/workflow-gaps.json",
-   "line": 1478,
+   "line": 1441,
+   "words": [
+    "\" never approves the money\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "org/workflow-gaps.json:1455",
+   "file": "org/workflow-gaps.json",
+   "line": 1455,
    "words": [
     "\"s and refuses the third, politely\""
    ],
@@ -41400,9 +41434,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1732",
+   "id": "org/workflow-gaps.json:1661",
    "file": "org/workflow-gaps.json",
-   "line": 1732,
+   "line": 1661,
    "words": [
     "\"manager and must be tagged to the ads service, and ",
     "scheduling\","
@@ -41414,9 +41448,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1915",
+   "id": "org/workflow-gaps.json:1844",
    "file": "org/workflow-gaps.json",
-   "line": 1915,
+   "line": 1844,
    "words": [
     "\"step\": \"owner sign-in only, never shown to clients\","
    ],
