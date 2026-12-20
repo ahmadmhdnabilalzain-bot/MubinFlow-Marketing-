@@ -15942,6 +15942,34 @@
    ]
   },
   {
+   "id": "packages/asset-pipe/src/ktx2.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// roughness and metal) use ETC1S, linear. A missing ",
+    "encoder is never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/asset-pipe/src/msdf-atlas.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// begins; the joins inside a flattened curve never split ",
+    "a colour."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/asset-pipe/tests/msdf-atlas.test.ts"
+   ]
+  },
+  {
    "id": "packages/asset-pipe/src/paid.ts",
    "rules": 1,
    "kinds": "all",
@@ -21179,6 +21207,51 @@
    ]
   },
   {
+   "id": "packages/depth-relight/src/depth-fal.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Turns fal's picture file into numbers; 1 must mean ",
+    "near. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/depth-relight/src/depth.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// refuses a bad answer, scales it to 0..1 (1 near), fits ",
+    "it to the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/depth-relight/src/scene.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* map must have the photo's pixel size (estimateDepth fits ",
+    "it). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/domain-connect/src/assisted-connect.ts",
    "rules": 2,
    "kinds": "all",
@@ -21870,6 +21943,49 @@
    "check": "code",
    "evidence": [
     "packages/edit/tests/look.test.ts"
+   ]
+  },
+  {
+   "id": "packages/effects-stylise/src/grid.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Every cell is cut at least this many times. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/effects-stylise/src/index.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Runs one effect by id; an id we do not have is an ",
+    "error. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/effects-stylise/src/stretch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Luminance a pixel must pass to start a stretch. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26011,7 +26127,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/combo-chat.test.ts"
+    "packages/marketing/tests/marketing/combo-chat.test.ts",
+    "packages/marketing/tests/marketing/review-combo-chat.test.ts"
    ]
   },
   {
@@ -29395,7 +29512,7 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/film-chain.test.ts",
-    "packages/media-gen/tests/storyboard.test.ts"
+    "packages/media-gen/tests/film-voice-join.test.ts"
    ]
   },
   {
@@ -29421,6 +29538,21 @@
     "// character or product with no reference is refused, ",
     "never guessed. ⏎ /** What a subject adds: pictures first, ",
     "else refuse. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/film-voice-join.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* shot id. Refuses, free, a voice that is missing, off its ",
+    "script's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30118,6 +30250,21 @@
    "words": [
     "// failure fails the whole call and names the layer: never ",
     "a partial"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/storyboard-batch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* waits for it, and a speaker with no voice refuses the ",
+    "plan. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30907,6 +31054,30 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/particle-form/src/fill.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never lose a descender, a tip or a tail."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/particle-form/tests/fill.test.ts"
+   ]
+  },
+  {
+   "id": "packages/particle-form/src/text.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// line box, so a descender or a tail is never cut off."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/particle-form/tests/text.test.ts"
    ]
   },
   {
@@ -32077,6 +32248,37 @@
    "words": [
     "// editable source of the text. Refuses frames that do not ",
     "match their"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/sdf-solids/src/budget.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// are capped: at most PHONE_PIXELS rendered pixels (the ",
+    "canvas is ⏎ // scaled down on a dense screen) and at most ",
+    "PHONE_STEPS march steps a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/sdf-solids/src/shapes.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// distance that never overstates (the march steps by it), ",
+    "so the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33422,6 +33624,167 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/web-b/atmos/ribbons.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// built once and never touched again: the vertex shader ",
+    "bends every"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/clip/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// A clip never starts on load. Under reduced motion the ",
+    "model rests"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/clip/mixer.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// two never fight over the same bones and weights. A use ",
+    "count lets"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/clip/scrub.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// Scroll or click to clip time. The clip never plays by ",
+    "itself: its"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/fluid/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// section keeps the existing `fluid-gradient` shader, so ",
+    "a page never"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/ktx2/loader.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// only when a KTX2 file is really loaded."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/web-b-loader-entry.ts",
+    "packages/site-runtime/tests/web-b-loader.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/loader/index.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// of a manifest of files, the wait ends after at most six ",
+    "seconds ⏎ // from the first byte; this strip never hides ",
+    "it."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/loader/progress.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// bytes in a manifest, never a clock. A clock only ends ",
+    "the wait (the ⏎ // hard cap); it never moves the bar. The ",
+    "share never goes backward."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/loader/shell.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// screen with a bar, a percentage and a skip button. It ",
+    "never covers"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/msdf/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** The atlas image must be read raw: no colour transform, ",
+    "no flip. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/msdf/text.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// spaces only (a word is never split), and each line is ",
+    "put in visual"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/web-b/post/index.ts",
    "rules": 1,
    "kinds": "website",
@@ -34072,8 +34435,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/graphics/badge.test.ts",
-    "packages/studio/tests/families/graphics/callout.test.ts"
+    "packages/studio/tests/families/data-race/race.test.ts",
+    "packages/studio/tests/families/graphics/badge.test.ts"
    ]
   },
   {
@@ -34203,6 +34566,20 @@
    ]
   },
   {
+   "id": "packages/studio/src/families/data-race/racekit.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* of any step. Bars start at zero and the scale never ",
+    "moves. */ ⏎ /** The horizontal band of row slots: one slot ",
+    "a rank, never touching"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/families/data-race/race.test.ts"
+   ]
+  },
+  {
    "id": "packages/studio/src/families/graphics/badge.ts",
    "rules": 1,
    "kinds": "all",
@@ -34238,6 +34615,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/families/write-on/outline.test.ts",
     "packages/studio/tests/sound/doc.test.ts"
    ]
   },
@@ -34351,8 +34729,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/picture/matte.test.ts",
-    "packages/studio/tests/families/type-in-motion/effects.test.ts"
+    "packages/studio/tests/families/data-race/race.test.ts",
+    "packages/studio/tests/families/picture/matte.test.ts"
    ]
   },
   {
@@ -34709,6 +35087,35 @@
    ]
   },
   {
+   "id": "packages/text-presets/src/plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Joined scripts are cut at the word, never between ",
+    "letters. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/text-presets/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Words for joined scripts, never single letters. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/elements/forms/controls.tsx",
    "rules": 1,
    "kinds": "all",
@@ -34769,6 +35176,22 @@
    ]
   },
   {
+   "id": "packages/ui-motion/src/base.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// finished picture and never a half-drawn one. ⏎ /** A ",
+    "CSS colour is allowed only as a plain token, never as ",
+    "markup. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/vector-kit/src/measure.ts",
    "rules": 2,
    "kinds": "all",
@@ -34807,6 +35230,35 @@
    "check": "code",
    "evidence": [
     "packages/vectorise/tests/vectorise.test.ts"
+   ]
+  },
+  {
+   "id": "packages/video-fx/src/presets.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** How many frames the history must hold. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/video-fx/src/run.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// H.264. Frames stream through, so a long clip never sits ",
+    "in memory."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35585,6 +36037,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/combo-order-live.test.ts",
     "packages/worker-service/tests/combo-order.test.ts"
    ]
   },
@@ -35642,7 +36095,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/combo-order.test.ts",
+    "packages/worker-service/tests/combo-order-live.test.ts",
     "packages/worker-service/tests/logo-client.test.ts"
    ]
   },

@@ -19,6 +19,11 @@ export type Mounted = {
   /** Runs `draw` every frame until `stop`. */
   play: () => void;
   stop: () => void;
+  /** Stops, gives back the GPU buffers, programs and textures and
+   * lets go of the WebGL context; draws nothing after. The canvas
+   * cannot take another WebGL stack: mount on a new one. Safe to
+   * repeat. */
+  dispose: () => void;
 };
 
 export type MountOptions = {
@@ -29,20 +34,32 @@ export type MountOptions = {
 const STILL_NOTE = "; effects are not drawn in a still";
 const NO_GL = "WebGL2 is not available";
 
+const release = (gl: WebGL2RenderingContext | WebGLRenderingContext |
+  null): void => { gl?.getExtension("WEBGL_lose_context")?.loseContext(); };
+
 function tryGl(canvas: HTMLCanvasElement, spec: StackSpec):
-{ r: Renderer } | { why: string } {
+{ r: Renderer; gl: WebGL2RenderingContext } | { why: string } {
+  let gl: WebGL2RenderingContext | null = null;
   try {
-    const gl = canvas.getContext("webgl2", { premultipliedAlpha: false,
+    gl = canvas.getContext("webgl2", { premultipliedAlpha: false,
       preserveDrawingBuffer: true, antialias: false });
-    return gl ? { r: createRenderer(gl, spec) } : { why: NO_GL };
-  } catch (e) { return { why: `WebGL2 failed: ${(e as Error).message}` }; }
+    return gl ? { r: createRenderer(gl, spec), gl } : { why: NO_GL };
+  } catch (e) {
+    release(gl);
+    return { why: `WebGL2 failed: ${(e as Error).message}` };
+  }
 }
 
-/** A canvas that already went to WebGL cannot take a 2D context. */
+/** A canvas that already went to WebGL cannot take a 2D context: a
+ * new one takes its place, with its attributes (id, class, style),
+ * and the old context is let go. */
 function canvas2d(canvas: HTMLCanvasElement): HTMLCanvasElement {
   if (canvas.getContext("2d") !== null) return canvas;
   const next = document.createElement("canvas");
+  for (const a of Array.from(canvas.attributes))
+    next.setAttribute(a.name, a.value);
   canvas.replaceWith(next);
+  release(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
   return next;
 }
 
@@ -67,7 +84,8 @@ export function mountStack(canvas: HTMLCanvasElement, spec: StackSpec,
         raf = requestAnimationFrame(tick); };
       m.stop(); raf = requestAnimationFrame(tick);
     },
-    stop() { if (raf) cancelAnimationFrame(raf); raf = 0; } };
+    stop() { if (raf) cancelAnimationFrame(raf); raf = 0; },
+    dispose() { m.stop(); m.draw = () => {}; } };
   if (!verdict.ok) return { ...m, reason: verdict.reason };
   canvas.width = spec.width; canvas.height = spec.height;
   const got = o.forceStill ? { why: "WebGL2 was switched off" }
@@ -75,5 +93,8 @@ export function mountStack(canvas: HTMLCanvasElement, spec: StackSpec,
   if ("why" in got) return toStill(m, spec, got.why);
   m.mode = "webgl";
   m.draw = (t) => { last = got.r.draw(t); };
+  m.dispose = () => {
+    m.stop(); m.draw = () => {}; got.r.dispose(); release(got.gl);
+  };
   return m;
 }
