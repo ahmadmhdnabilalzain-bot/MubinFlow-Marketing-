@@ -45,6 +45,9 @@ export const MarketingClientMessage = z.strictObject({
   /** Why it exists: `delivery`, `reminder-30`, `reminder-90`, ... */
   reason: text(1, 60),
   text: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) }),
+  /** Where it goes when the client's own sign-up address is not the
+   * one (a visitor's e-mail, the owner's management address). */
+  to: z.email().max(200).optional(),
   /** The delivery record it carries a download for. */
   delivery: text(1, 120).optional(),
   at: Timestamp,

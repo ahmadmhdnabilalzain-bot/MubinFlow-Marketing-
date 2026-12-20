@@ -94,7 +94,8 @@
     "step.logo-job": "اعتمد شعارك",
     "step.pick": "اختر تصميم الموقع الذي يعجبك أكثر",
     "step.website-motion-choice": "اختر مقدار الحركة في الموقع",
-    "step.payment": "أكمل الدفع لنبدأ ببناء موقعك",
+    "step.brief-confirm": "اقرأ ملخص طلبك وأكّد صحته",
+    "step.payment": "أكمل الدفع كاملًا ليبدأ العمل على التصميم",
     "step.approve": "راجع الموقع واعتمده نهائيًا",
     "step.hosting": "شاركنا تفاصيل الاستضافة لننشر الموقع",
     "step.launch": "أكد موعد إطلاق الموقع",
@@ -136,5 +137,391 @@
       "تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ",
       "ملاحظاتك. بعد {hours} ساعة من الصمت نعتمدها."
     ]
+  },
+  "search": {
+    "title.home-unreachable": "تعذّر فتح الصفحة الرئيسية",
+    "fix.home-unreachable": [
+      "أعد الصفحة الرئيسية للعمل؛ لا يمكن تقييم أي ",
+      "شيء قبل أن تُفتح."
+    ],
+    "title.page-error": "صفحات تُرجع خطأً",
+    "fix.page-error": [
+      "أعد كل صفحة للعمل، أو حوّلها إلى الصفحة التي ",
+      "حلّت محلها."
+    ],
+    "title.broken-link": "روابط داخلية تؤدي إلى لا شيء",
+    "fix.broken-link": [
+      "أصلح كل رابط أو احذفه، أو حوّل العنوان ",
+      "القديم."
+    ],
+    "title.redirect-chain": "سلاسل تحويل من خطوتين أو أكثر",
+    "fix.redirect-chain": [
+      "اربط مباشرة بالعنوان النهائي، واجعل العناوين ",
+      "القديمة تتحوّل مرة واحدة."
+    ],
+    "title.redirect-loop": "تحويلات تدور بلا نهاية",
+    "fix.redirect-loop": [
+      "اكسر الحلقة: يجب أن ينتهي كل عنوان قديم عند ",
+      "صفحة واحدة حيّة."
+    ],
+    "title.redirect-temporary": "تحويلات مؤقتة (302 و303 و307)",
+    "fix.redirect-temporary": [
+      "استخدم 301 أو 308 حيث يكون الانتقال دائماً."
+    ],
+    "title.soft-404": "صفحات مفقودة تردّ بالرمز 200",
+    "fix.soft-404": [
+      "أرجع 404 أو 410 حقيقياً، أو أعد الصفحة أو ",
+      "حوّلها."
+    ],
+    "title.soft-404-probe": "أي عنوان يردّ بالرمز 200",
+    "fix.soft-404-probe": [
+      "اجعل العناوين المجهولة تُرجع 404؛ الخادم ",
+      "يُخفي كل الأخطاء."
+    ],
+    "title.orphan-page": [
+      "صفحات في خريطة الموقع لا تربط بها صفحة"
+    ],
+    "fix.orphan-page": [
+      "اربط بكل صفحة من صفحة مناسبة، أو احذفها من ",
+      "خريطة الموقع."
+    ],
+    "title.no-https-redirect": "عنوان http لا ينتقل إلى https",
+    "fix.no-https-redirect": [
+      "حوّل كل عنوان http إلى نظيره https بتحويل ",
+      "301."
+    ],
+    "title.robots-blocks-all": "ملف robots.txt يمنع كل الزواحف",
+    "fix.robots-blocks-all": [
+      "احذف المنع الشامل إلا إذا كان الموقع مقصوداً ",
+      "أن يكون مخفياً."
+    ],
+    "title.robots-unreachable": "تعذّرت قراءة robots.txt",
+    "fix.robots-unreachable": [
+      "اجعل /robots.txt يردّ بالرمز 200 أو 404؛ خطأ ",
+      "الخادم يمنع الزواحف."
+    ],
+    "title.robots-missing": "لا يوجد ملف robots.txt",
+    "fix.robots-missing": [
+      "أضف ملف robots.txt يذكر خريطة الموقع."
+    ],
+    "title.sitemap-missing": "لم نجد خريطة للموقع",
+    "fix.sitemap-missing": [
+      "انشر /sitemap.xml واذكرها في robots.txt."
+    ],
+    "title.sitemap-problems": "أخطاء في خريطة الموقع",
+    "fix.sitemap-problems": [
+      "أصلح الإدخالات المذكورة لتتبع الخريطة ",
+      "البروتوكول."
+    ],
+    "title.sitemap-bad-urls": "صفحات في الخريطة تفشل أو تنتقل",
+    "fix.sitemap-bad-urls": [
+      "اذكر في الخريطة العناوين الحيّة النهائية ",
+      "القابلة للفهرسة فقط."
+    ],
+    "title.title-missing": "صفحات بلا عنوان",
+    "fix.title-missing": [
+      "امنح كل صفحة عنواناً فريداً يسمّي ما هي."
+    ],
+    "title.title-length": "عناوين قصيرة جداً أو طويلة جداً",
+    "fix.title-length": [
+      "اجعل العناوين بين 20 و65 حرفاً تقريباً."
+    ],
+    "title.title-duplicate": "صفحات تتشارك العنوان نفسه",
+    "fix.title-duplicate": "اكتب عنواناً مختلفاً لكل صفحة.",
+    "title.desc-missing": "صفحات بلا وصف",
+    "fix.desc-missing": [
+      "اكتب وصفاً من 70 إلى 160 حرفاً تقريباً لكل ",
+      "صفحة."
+    ],
+    "title.desc-length": "أوصاف قصيرة جداً أو طويلة جداً",
+    "fix.desc-length": [
+      "اجعل الأوصاف بين 70 و160 حرفاً تقريباً."
+    ],
+    "title.desc-duplicate": "صفحات تتشارك الوصف نفسه",
+    "fix.desc-duplicate": "اكتب وصفاً مختلفاً لكل صفحة.",
+    "title.h1-missing": "صفحات بلا عنوان رئيسي h1",
+    "fix.h1-missing": [
+      "امنح كل صفحة h1 واحداً يذكر موضوعها."
+    ],
+    "title.h1-multiple": "صفحات فيها أكثر من h1",
+    "fix.h1-multiple": [
+      "أبقِ h1 واحداً في كل صفحة، واستخدم h2 وما ",
+      "دونه للباقي."
+    ],
+    "title.canonical-missing": "صفحات بلا رابط canonical",
+    "fix.canonical-missing": [
+      "أضف رابط canonical يشير إلى الصفحة نفسها."
+    ],
+    "title.canonical-offsite": "رابط canonical يشير إلى موقع آخر",
+    "fix.canonical-offsite": [
+      "وجّه canonical إلى هذا الموقع إلا إذا كانت ",
+      "الصفحة نسخة."
+    ],
+    "title.canonical-elsewhere": "رابط canonical يشير إلى صفحة أخرى",
+    "fix.canonical-elsewhere": [
+      "تأكد أن كل صفحة منها مقصود أن تُحيل إلى ",
+      "canonical."
+    ],
+    "title.noindex-home": [
+      "الصفحة الرئيسية تطلب من محركات البحث تجاهلها"
+    ],
+    "fix.noindex-home": "احذف noindex من الصفحة الرئيسية.",
+    "title.noindex": "صفحات تطلب من محركات البحث تجاهلها",
+    "fix.noindex": [
+      "احذف noindex من الصفحات التي يجب أن تُوجد في ",
+      "البحث."
+    ],
+    "title.no-structured-data": [
+      "لا بيانات مهيكلة في الصفحة الرئيسية"
+    ],
+    "fix.no-structured-data": [
+      "أضف JSON-LD (Organization أو LocalBusiness) ",
+      "إلى الصفحة الرئيسية."
+    ],
+    "title.jsonld-invalid": "بيانات مهيكلة لا يمكن قراءتها",
+    "fix.jsonld-invalid": [
+      "أصلح JSON ليصبح الجزء قابلاً للقراءة."
+    ],
+    "title.jsonld-issues": "بيانات مهيكلة ينقصها حقول مطلوبة",
+    "fix.jsonld-issues": "أضف الحقول المذكورة لكل نوع.",
+    "title.hreflang-missing": "صفحات عربية وإنجليزية غير مرتبطة",
+    "fix.hreflang-missing": [
+      "أضف روابط hreflang بين كل صفحة إنجليزية ",
+      "ونظيرتها العربية."
+    ],
+    "title.hreflang-faults": "روابط hreflang فيها أخطاء",
+    "fix.hreflang-faults": [
+      "يجب أن تذكر كل نسخة نفسها وكل النسخ الأخرى ",
+      "بعناوين كاملة."
+    ],
+    "title.hreflang-no-return": "hreflang بلا رابط عودة",
+    "fix.hreflang-no-return": [
+      "اجعل كل نسخة لغوية تربط بالصفحة التي تربط ",
+      "بها."
+    ],
+    "title.hreflang-language-code": "رموز hreflang خاطئة",
+    "fix.hreflang-language-code": [
+      "استخدم حرفين للغة ثم منطقة اختيارية: en أو ",
+      "ar-AE."
+    ],
+    "title.hreflang-no-x-default": "عربي وإنجليزي بلا x-default",
+    "fix.hreflang-no-x-default": [
+      "أضف x-default يسمّي الصفحة المخصصة لبقية ",
+      "الزوار."
+    ],
+    "title.hreflang-lang-mismatch": [
+      "hreflang يذكر لغة والصفحة بلغة أخرى"
+    ],
+    "fix.hreflang-lang-mismatch": [
+      "اجعل lang في html يطابق رمز hreflang."
+    ],
+    "title.viewport-missing": "صفحات بلا وسم viewport",
+    "fix.viewport-missing": [
+      "أضف وسم viewport بعرض الجهاز وتكبير أولي 1."
+    ],
+    "title.lang-missing": "صفحات بلا lang في عنصر html",
+    "fix.lang-missing": [
+      "اضبط lang في html (en أو ar) في كل صفحة."
+    ],
+    "title.mixed-content-active": "سكربتات أو أنماط تُحمَّل عبر http",
+    "fix.mixed-content-active": [
+      "حمّل كل سكربت وأنماط وإطار عبر https."
+    ],
+    "title.mixed-content": "صور أو وسائط تُحمَّل عبر http",
+    "fix.mixed-content": "حمّل كل صورة وملف وسائط عبر https.",
+    "title.image-alt-missing": "صور بلا نص بديل",
+    "fix.image-alt-missing": [
+      "صف كل صورة مهمة، واستخدم alt فارغاً للزينة ",
+      "فقط."
+    ],
+    "title.image-no-size": "صور بلا عرض وارتفاع",
+    "fix.image-no-size": [
+      "حدّد العرض والارتفاع حتى لا تقفز الصفحة أثناء ",
+      "التحميل."
+    ],
+    "title.image-heavy": "صور أكبر من 300 كيلوبايت",
+    "fix.image-heavy": [
+      "صغّر الحجم واضغط، وقدّم WebP أو AVIF."
+    ],
+    "title.image-broken": "صور لا تُحمَّل",
+    "fix.image-broken": "أصلح عنوان كل صورة أو احذفها.",
+    "title.no-contact-route": [
+      "لا طريقة للتواصل في الصفحة الرئيسية"
+    ],
+    "fix.no-contact-route": [
+      "ضع رقم هاتف أو رابط واتساب أو بريداً أو ",
+      "نموذجاً في الصفحة الرئيسية."
+    ],
+    "title.lcp-slow": "أكبر عنصر يظهر ببطء على الهاتف",
+    "fix.lcp-slow": [
+      "اعرف أكبر عنصر فوق الطيّة واجعله يُحمَّل ",
+      "أولاً."
+    ],
+    "title.cls-high": "اهتزاز في التخطيط أثناء التحميل",
+    "fix.cls-high": [
+      "احجز مساحة للصور والخطوط واللافتات قبل ",
+      "تحميلها."
+    ],
+    "title.inp-slow": "بطء الاستجابة للمس والنقر",
+    "fix.inp-slow": [
+      "قسّم السكربتات الطويلة وأجّل ما لا يلزم عند ",
+      "أول عرض."
+    ],
+    "title.page-heavy": "صفحات ثقيلة",
+    "fix.page-heavy": [
+      "قلّل ما يُحمَّل: الصور والسكربتات والخطوط ",
+      "والفيديو."
+    ],
+    "title.fps-low": "تمرير متقطع",
+    "fix.fps-low": [
+      "ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة."
+    ],
+    "title.console-errors": "أخطاء سكربت في وحدة التحكم",
+    "fix.console-errors": "أصلح الأخطاء المذكورة.",
+    "title.phone-overflow": "صفحة الهاتف تتمرر أفقياً",
+    "fix.phone-overflow": [
+      "ابحث عن العنصر الأعرض من الشاشة وقيّده."
+    ],
+    "title.browser-failed": "تعذّر قياس صفحة",
+    "fix.browser-failed": [
+      "تأكد أن الصفحة تُحمَّل للزائر مع تشغيل ",
+      "السكربتات."
+    ],
+    "title.arabic-missing": "لا صفحات عربية",
+    "fix.arabic-missing": [
+      "خطّط لصفحات عربية للمسارات الرئيسية، ودع ",
+      "كاتباً يكتبها."
+    ],
+    "title.arabic-unlinked": [
+      "صفحات عربية موجودة لكنها غير مرتبطة"
+    ],
+    "fix.arabic-unlinked": [
+      "أضف مبدّل لغة ظاهراً في كل صفحة إلى نظيرتها."
+    ],
+    "title.arabic-lang": "صفحات عربية بلا lang=ar",
+    "fix.arabic-lang": [
+      "اضبط lang=ar في عنصر html للصفحات العربية."
+    ],
+    "title.arabic-dir": [
+      "صفحات عربية ليست من اليمين إلى اليسار"
+    ],
+    "fix.arabic-dir": [
+      "اضبط dir=rtl في عنصر html للصفحات العربية."
+    ],
+    "title.arabic-mirror": "التخطيط العربي لا يبدو معكوساً",
+    "fix.arabic-mirror": [
+      "افحص التخطيط من اليمين إلى اليسار، وأصلح ",
+      "العناصر التي بقيت على اليسار."
+    ],
+    "title.arabic-digits": "صفحات عربية تخلط نوعين من الأرقام",
+    "fix.arabic-digits": [
+      "اختر نمط أرقام واحداً للصفحات العربية وطبّقه ",
+      "في كل مكان."
+    ],
+    "title.arabic-unread": "لم يقرأ قارئ آلي النص العربي",
+    "fix.arabic-unread": [
+      "شغّل فحص العربية ولجنة القراءة على هذه ",
+      "الصفحات."
+    ],
+    "title.ai-robots-unreachable": [
+      "تعذّرت قراءة robots.txt فتبقى زواحف الذكاء ",
+      "خارج الموقع"
+    ],
+    "fix.ai-robots-unreachable": [
+      "اجعل /robots.txt يردّ بالرمز 200 أو 404 ",
+      "ليتمكّن محركا الإجابة من قراءة الموقع."
+    ],
+    "title.ai-crawler-blocked": "زاحف بحث بالذكاء الاصطناعي محجوب",
+    "fix.ai-crawler-blocked": [
+      "اسمح للزواحف التي تجلب الصفحات للإجابات ",
+      "بقراءة الصفحات العامة."
+    ],
+    "title.ai-crawler-partly": [
+      "زاحف بحث بالذكاء الاصطناعي محجوب عن بعض ",
+      "الصفحات"
+    ],
+    "fix.ai-crawler-partly": [
+      "افتح الصفحات التي يجب الاقتباس منها أمام ",
+      "الزواحف التي تجلب للإجابات."
+    ],
+    "title.ai-h1": "صفحات ليس فيها h1 واحد فقط",
+    "fix.ai-h1": [
+      "امنح كل صفحة h1 واحداً يقول ما موضوعها."
+    ],
+    "title.ai-thin-html": [
+      "صفحات فيها نص قليل جداً في HTML المُقدَّم"
+    ],
+    "fix.ai-thin-html": [
+      "ضع النص الأساسي في HTML نفسه لا في السكربتات ",
+      "فقط."
+    ],
+    "title.ai-answer-first": "الفقرة الأولى أطول من أن تُقتبس",
+    "fix.ai-answer-first": [
+      "ابدأ بجواب مباشر قصير أقل من 70 كلمة."
+    ],
+    "title.ai-no-list": "لا قائمة ولا جدول في الصفحة",
+    "fix.ai-no-list": [
+      "اعرض الحقائق في قائمة أو جدول ليسهل اقتباسها."
+    ],
+    "title.ai-lang": "لم تُحدَّد لغة الصفحة",
+    "fix.ai-lang": "اضبط lang في عنصر html (en أو ar).",
+    "title.ai-dir": [
+      "صفحة عربية ليست من اليمين إلى اليسار"
+    ],
+    "fix.ai-dir": [
+      "اضبط dir=rtl في عنصر html للصفحات العربية."
+    ],
+    "title.ai-no-jsonld": "النشاط غير مذكور في بيانات مهيكلة",
+    "fix.ai-no-jsonld": [
+      "أضف JSON-LD يذكر النشاط وعنوانه وخدماته."
+    ],
+    "title.ai-canonical": "لا رابط canonical في الصفحة",
+    "fix.ai-canonical": "أضف رابط canonical إلى كل صفحة.",
+    "title.ai-no-date": "لا تاريخ في الصفحة",
+    "fix.ai-no-date": [
+      "أظهر تاريخ آخر تعديل للصفحة وضعه في وسم ",
+      "مهيكل."
+    ],
+    "sec.technical": "سلامة الموقع التقنية",
+    "sec.onpage": "البحث داخل الصفحات",
+    "sec.local": [
+      "البحث المحلي في الإمارات (بالإنجليزية ",
+      "والعربية)"
+    ],
+    "sec.geo": [
+      "الظهور في محركات الإجابة بالذكاء الاصطناعي"
+    ],
+    "level.high": "مرتفع",
+    "level.medium": "متوسط",
+    "level.low": "منخفض",
+    "owner.seo-specialist": "أخصائي البحث",
+    "owner.web-developer": "مطوّر الويب",
+    "owner.cro-specialist": "أخصائي التحويل",
+    "owner.arabic-editor": "محرّر العربية",
+    "set.title": [
+      "حزمة تغييرات البحث والظهور في الذكاء ",
+      "الاصطناعي"
+    ],
+    "set.lead": [
+      "كل تغيير أدناه مكتوب لموقعك ومرتّب حسب الأثر، ",
+      "مع موضع ظهوره."
+    ],
+    "guide.title": "كيف تطبّق التغييرات",
+    "guide.intro": [
+      "نحن نرشدك ولا نستضيف موقعك ولا نبيع النطاقات. ",
+      "أعطِ كل تغيير لمن يدير موقعك بهذا الترتيب."
+    ],
+    "guide.step": [
+      "طبّق التغيير ثم افتح الصفحة للتأكد منه."
+    ],
+    "guide.verify": [
+      "عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع ",
+      "من جديد."
+    ],
+    "report.title": [
+      "التقرير الشهري للبحث والظهور في الذكاء ",
+      "الاصطناعي"
+    ],
+    "pack.readme": "كل ما في هذه الحزمة وكيف تستخدمها."
   }
 }

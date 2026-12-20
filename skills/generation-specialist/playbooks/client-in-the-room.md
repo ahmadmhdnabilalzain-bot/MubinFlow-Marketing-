@@ -141,8 +141,8 @@ Manager says it.
    AED, paid first (`LEDGER.md` 4ch, 4qr). State the figure from the
    cost sheet; no revision line is added to the quote.
 5. Payment is final: no refund, no cancellation. Two rounds are
-   on the agency, with no revision line on the quote; a rework or a
-   new direction is a new order at the formula, paid first (4gg).
+   on the agency, with no revision line on the quote; a new direction after the
+   pick is refused: the pick is locked (4rk) at the formula, paid first (4gg).
 6. Hand over the files with the provenance log (tool and version, what
    the AI did, label applied and where, the client's approval).
 

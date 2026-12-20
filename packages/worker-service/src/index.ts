@@ -21,3 +21,12 @@ export type { FigureDeps } from "./figures-deps";
 export { gulfDay, spendGates, type SpendAnswer, type UnitGate,
   type WalkGate } from "./spend-gate";
 export { runJobs, type JobEnv, type JobRan } from "./jobs";
+export {
+  SEARCH_STEPS, clientStep as searchClientStep, newOrder as newSearchOrder,
+  nextStep as nextSearchStep, tick as tickSearchOrder,
+  type SearchOrder, type SearchPorts,
+} from "./search-order";
+export {
+  changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
+  type ChangeSet,
+} from "./search-set";

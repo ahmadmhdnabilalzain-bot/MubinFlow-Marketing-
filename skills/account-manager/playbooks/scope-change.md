@@ -45,13 +45,14 @@ account health score.
    next quarter. A third revision round is refused plainly. No goodwill
    absorption: free work breaks the cost rule. Done when you have a
    recommendation and a reason in the client's terms.
-4. **Write the `change-order`** ([template](../templates/change-order.md)),
+4. **Write the `request-routing`**
+   ([template](../templates/request-routing.md)),
    a scope and dates record with no price, for every option. Every version
    is signed off by the `managing-director` (the catalogue names no
    reviewer, so none reviews); an earlier signature never carries over.
    Done when the Sign-off line is filled.
-5. **Show the record, then send the signed one.** Showing the `change-order`
-   is the class `send-change-order-to-client`; the signed record that moves a
+5. **Show the record, then send the signed one.** Showing the `request-routing`
+   is the class `send-request-routing-to-client`; the signed record that moves a
    date or scope is its own class, `move-client-date-or-scope`: request it
    with `release_request`, naming the record's `ref`. Prepare the
    message to the client the same day for release, in the
@@ -97,7 +98,7 @@ monthly.
 
 ## Output
 
-`change-order` (template linked above, no price), signed off by the Managing
+`request-routing` (template linked above, no price), signed off by the Managing
 Director. It lives in the project tool.
 
 ## Failure modes

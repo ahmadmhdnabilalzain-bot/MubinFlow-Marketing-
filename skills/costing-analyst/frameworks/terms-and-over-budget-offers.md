@@ -16,9 +16,8 @@ the Account Manager can use.
   workable: specific points on the delivered work, within the signed
   brief. The Account Manager checks it and asks the client to clarify
   a vague point before the round starts.
-- A full rework, a new direction or a change to the brief is not a
-  revision. It is a new order (LEDGER 4ml), paid
-  before work starts.
+- A full rework, a new direction or a change to the brief is not a revision:
+  after the pick it is refused (4rk).
 - A route count is a scope: logo routes are three built and two shown
   ([route lines](service-route-lines.md)). More is a change of scope
   for the Managing Director, not a line the desk adds.

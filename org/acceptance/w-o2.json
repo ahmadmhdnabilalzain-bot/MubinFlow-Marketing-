@@ -1,0 +1,23 @@
+{
+  "unit": "W-O2",
+  "branch": "claude/w-o-security",
+  "sha": "15de5835",
+  "date": "2026-12-20",
+  "ledger": [
+    "4lc",
+    "4mx"
+  ],
+  "checks": [
+    {
+      "cmd": "web vitest limit-store, sign-in-security",
+      "output": "org/acceptance/runs/o2-tests.txt"
+    }
+  ],
+  "live": "docs/verification/live-security-2026-12-20.md",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "Live run does not name Postgres: shared store proved in memory only"
+  ],
+  "status": "not done"
+}

@@ -143,10 +143,13 @@ export * from "./client-send";
 export * from "./client-record";
 export * from "./step-agents";
 export * from "./job-adjust";
-export * from "./job-change-order";
+export * from "./job-request-routing";
 export * from "./adjust-chat";
 export * from "./concept-chat";
 export * from "./help-ticket";
+export * from "./support-entry";
+export * from "./support-answer";
+export * from "./support-seats";
 export * from "./job-launch-gate";
 export { marketingFloorGuidelines } from "./floor-guide";
 export type {

@@ -3,7 +3,7 @@
 Parked under 4qq and 4qy (pricing is parked; no new orders): this is a record of
 a cost method; its output is never shown to a client and never becomes a price.
 Invented client, invented figures. Read it with "Measure the change" in
-[scope and new orders](../playbooks/scope-and-change-orders.md).
+[scope and new orders](../playbooks/scope-and-new-orders.md).
 
 **Case.** A Sharjah homeware retailer buys social content: 12 posts a
 month, two revision rounds each. In November the log shows 96 hours. The

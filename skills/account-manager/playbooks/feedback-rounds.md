@@ -66,17 +66,17 @@ contact, the stakeholder map.
 Say this at kick-off and again in the first brief, in writing (4qr):
 1. Each piece has **two rounds**, on clear, workable feedback:
    wording, colour, order, a swap of an image, a correction.
-2. A **rework or a new direction** (a new idea, a new structure) is a
-   [new order](scope-change.md): price from the owner's price, paid
-   first, work starts after payment. A **reshoot** is never in a counted round:
-   it is a new order priced from the costing desk's
-   field-work line (shooter's price + 20%, not cost times a number), paid first
-   ([present the plan](present-the-plan-and-field-work.md)).
+2. A **new direction after the pick** (a new idea, a new structure) is refused:
+   the pick is locked 5 minutes after it is made (4rk, 4rn). A **reshoot** is
+   never in a counted round ([present the
+   plan](present-the-plan-and-field-work.md)). A third round is refused plainly;
+   fact corrections (phone, staff, hours) never use a round (4rl).
 3. Feedback that is not clear or workable is sent back with the questions
    that would make it so; it does not use a counted round.
 4. Keep a table of piece and revision used, and show it with every round.
 5. Say it kindly: "Your package covers two revision rounds for each piece. A new
-   direction is a new order; I will send it for your approval, and work
+   direction after the pick is refused: the pick is locked (4rk); I will send it
+   for your approval, and work
    starts when it is paid."
 
 ## Two ideas, one day

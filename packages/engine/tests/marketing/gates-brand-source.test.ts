@@ -13,9 +13,11 @@ const have = (...ids: MarketingArtifactId[]): MarketingHave[] =>
   ids.map((artifact) => ({ artifact, version: 1,
     status: "signed-off" as const, clientApproved: true,
     period: "2026-12-01-31d" }));
+// LEDGER 4re: concept work needs the job's own order paid first.
 const ask = (id: MarketingArtifactId, h: MarketingHave[], c: string[]) =>
   marketingCanStart(id, h, { scope: SCOPE, period: "2026-12-01-31d",
-    conditions: c });
+    conditions: c, order: "acme-job-1",
+    orders: [{ id: "acme-job-1", paid: true }] });
 const facts = (job: Parameters<typeof marketingClientFacts>[2]) =>
   marketingClientFacts([], undefined, job);
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>

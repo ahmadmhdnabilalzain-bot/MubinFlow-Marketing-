@@ -41,7 +41,11 @@ function tableActions(text) {
   return out;
 }
 
-const LANGS = [['english', /english/i], ['arabic', /arabic/i]];
+const LANGS = [['english', /english|^en$/i], ['arabic', /arabic|^ar$/i]];
+/** LEDGER 4rs: English and Arabic are always among the languages,
+ * whether the brief names them as words or as codes. */
+const inScope = (names) => [...names, ...LANGS.filter(([, re]) =>
+  !names.some((x) => re.test(String(x)))).map(([n]) => n)];
 const langsOf = (s) => LANGS.filter(([, re]) => re.test(String(s ?? '')))
   .map(([n]) => n);
 
@@ -57,7 +61,7 @@ export function signedFactsOf(order) {
     const pages = list(body.pages).map((p) => p.name).filter(Boolean);
     if (pages.length > 0) facts.pages = pages;
     const l = list(body.languages?.languages);
-    if (l.length > 0) facts.languages = l;
+    if (l.length > 0) facts.languages = inScope(l);
   }
   const file = order?.intake?.file;
   if (!file) return facts;
@@ -68,7 +72,9 @@ export function signedFactsOf(order) {
   if (rows.length > 0) facts.actions = rows;
   const spoken = langsOf(intake?.floor?.language?.value
     ?? intake?.floor?.language);
-  if (!facts.languages && spoken.length > 0) facts.languages = spoken;
+  if (!facts.languages && spoken.length > 0) {
+    facts.languages = inScope(spoken);
+  }
   return facts;
 }
 

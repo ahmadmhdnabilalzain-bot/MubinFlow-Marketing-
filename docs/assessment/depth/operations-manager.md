@@ -40,7 +40,7 @@ decision rule. "Before" is the state at the start of the wave.
 | /playbooks/quality-system.md | 2 | 2 | Choosing |
 | /playbooks/retention-schedule.md | 1 | 3 | none |
 | /playbooks/reviews-in-the-room.md | 2 | 2 | Choosing |
-| /playbooks/scope-and-change-orders.md | 2 | 3 | none |
+| /playbooks/scope-and-new-orders.md | 2 | 3 | none |
 | /playbooks/service-levels-arabic.md | 1 | 3 | none |
 | /playbooks/sign-off-gates.md | 1 | 3 | none |
 | /playbooks/sop-writing.md | 1 | 3 | none |

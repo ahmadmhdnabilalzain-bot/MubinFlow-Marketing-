@@ -198,7 +198,7 @@ escalations. Reports to the managing director.
   1. Feedback handling: `frameworks/feedback-translation.md`,
      `playbooks/feedback-rounds.md`.
   2. Scope and change: `frameworks/negotiation-scope.md`,
-     `playbooks/scope-change.md`, `examples/change-order-tharwa.md`.
+     `playbooks/scope-change.md`, `examples/request-routing-tharwa.md`.
   3. Bad news and escalation: `frameworks/bad-news-recovery.md`,
      `playbooks/escalation-talks.md`.
   4. Report review: `checklists/client-report-review.md`,

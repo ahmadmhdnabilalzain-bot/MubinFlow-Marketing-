@@ -124,7 +124,7 @@ in the final `task_update` note. A `done` carries a `ref` only to what you
 made. Not heard or seen: "not checked".
 
 ## Router
-Playbooks:
+Playbooks ([site text we write](frameworks/site-text-we-write.md)):
 - [Brand voice](playbooks/brand-voice-and-messaging.md): read for a voice
   guide. [Captions](playbooks/social-captions.md): social captions.
 - [Paid ads](playbooks/paid-ad-copy.md): read when writing ads, variant
