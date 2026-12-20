@@ -30,3 +30,4 @@ export {
   labelsOf as marketingStudioSoundLabels,
   renderMeaning as marketingStudioRenderMeaning,
 } from './sound/pack-sound';
+export { family as MARKETING_STUDIO_TEXT_WARP } from './families/text-warp';
