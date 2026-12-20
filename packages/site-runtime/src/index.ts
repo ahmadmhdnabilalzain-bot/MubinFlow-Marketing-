@@ -82,3 +82,5 @@ export * as webBFluid from "./web-b/fluid";
 // web-b clip
 export * as webBClip from "./web-b/clip";
 export * as webBKtx2 from "./web-b/ktx2";
+// web-b atmos
+export * as webBAtmos from "./web-b/atmos";
