@@ -47,7 +47,7 @@ function hsl([r, g, b]) {
 }
 
 /** Items 58, 52: at most two colours (white and black count). */
-export function paletteSizeFaults(svg) {
+export function inkCountFaults(svg) {
   const set = new Set(coloursOf(svg).map((c) => c.hex));
   return set.size > 2 ? [fault(58, 'too-many-colours', `${set.size} colours `
     + `(${[...set].join(' ')}); one dominant and one accent at most`)] : [];
@@ -64,7 +64,7 @@ export function alphaFaults(svg) {
 
 /** Items 62, 67: no neon that turns to mud in CMYK, no raw #ff0000 or
  * #00ff00 from the default picker. */
-export function pickerFaults(svg) {
+export function defaultInkFaults(svg) {
   const out = [];
   for (const { hex } of coloursOf(svg)) {
     if (hex === '#ff0000' || hex === '#00ff00') {
@@ -145,7 +145,7 @@ function cmykOf([r, g, b]) {
 /** Item 74: HEX, RGB, CMYK and Pantone written for every colour of
  * the master, and the four agree. `palette`: [{ hex, rgb, cmyk,
  * pantone }]. CMYK is read back with a 6 point tolerance. */
-export function paletteSpecFaults(svg, palette) {
+export function colourSpecFaults(svg, palette) {
   const out = [];
   const list = Array.isArray(palette) ? palette : [];
   const have = new Map(list.map((p) => [String(p.hex).toLowerCase(), p]));
@@ -171,7 +171,7 @@ export function paletteSpecFaults(svg, palette) {
 
 /** Every colour fault of a master and its palette. */
 export async function colourFaults(svg, palette) {
-  return [...paletteSizeFaults(svg), ...alphaFaults(svg),
-    ...pickerFaults(svg), ...await monoFaults(svg),
-    ...await gradientOnlyFaults(svg), ...paletteSpecFaults(svg, palette)];
+  return [...inkCountFaults(svg), ...alphaFaults(svg),
+    ...defaultInkFaults(svg), ...await monoFaults(svg),
+    ...await gradientOnlyFaults(svg), ...colourSpecFaults(svg, palette)];
 }

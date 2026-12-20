@@ -5,7 +5,7 @@
 // with `node --import tsx tools/logo-bans-run.mjs`.
 import { createRequire } from 'node:module';
 import { sha } from './logo-ban-kit.mjs';
-import { GUIDE, PALETTE, svg } from './logo-ban-fixture.mjs';
+import { GUIDE, COLOUR_ROWS, svg } from './logo-ban-fixture.mjs';
 
 const req = createRequire(new URL(
   '../../packages/logo-library/package.json', import.meta.url));
@@ -91,7 +91,7 @@ export async function rimalDelivery() {
   const names = ['logo-dark.svg', 'logo-light.svg', 'mark-only.svg',
     'favicon.svg', 'og-image.png'];
   return { master: light, wordmark: en, light, dark, files,
-    palette: PALETTE.slice(0, 1).map((p) => ({ ...p, hex: INK })),
+    palette: COLOUR_ROWS.slice(0, 1).map((p) => ({ ...p, hex: INK })),
     manifest: { version: '1.0.0', files: Object.fromEntries(names.map(
       (n) => [n, sha(files[n])])) }, guide: GUIDE,
     mark: { id: 'rimal-r', tags: [] }, route: { sector: 'general' },

@@ -23,7 +23,7 @@ export const WORD_AR = svg('0 0 200 40', block(0, 100) + block(120, 80));
 const lockup = (vb, x, y, w) => svg(vb, `<g transform="translate(${x} ${y}) `
   + `scale(0.5)">${ring(INK)}${dot(GOLD)}</g>`
   + `<path fill="${INK}" d="M${w} 30H${w + 120}V70H${w}Z"/>`);
-export const PALETTE = [
+export const COLOUR_ROWS = [
   { hex: INK, rgb: [11, 60, 93], cmyk: [88, 36, 0, 64],
     pantone: 'Pantone 7694 C' },
   { hex: GOLD, rgb: [154, 107, 0], cmyk: [0, 31, 100, 40],
@@ -69,7 +69,7 @@ export function cleanDelivery() {
     ['logo-dark.svg', 'logo-light.svg', 'mark-only.svg', 'favicon.svg',
       'og-image.png'].map((f) => [f, sha(files[f])])) };
   return { master: MARK, wordmark: WORD_EN, light: MARK, dark: MARK_DARK,
-    files, palette: PALETTE, manifest, guide: GUIDE,
+    files, palette: COLOUR_ROWS, manifest, guide: GUIDE,
     mark: { id: 'ring-bespoke', tags: [] }, route: { sector: 'general' },
     client: 'client-a', spec: { origin: 'drawn', weight: 700,
       cut: { kind: 'optical-cut', note: 'gold dot offset 1.5 units' } },

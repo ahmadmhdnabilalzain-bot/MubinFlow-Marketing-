@@ -150,13 +150,13 @@ PART D: the kit of the logo order (no model call): the route maker, then the kit
     ban-74 pantone x2: #566421: no Pantone reference
 
 TESTS
-command: node --test tools/agent-door.test.mjs tools/logo-bans.test.mjs tools/logo-bans-b.test.mjs
-# tests 52
-# pass 52
+command: node --import tsx --test tools/model-door.test.mjs tools/logo-bans.test.mjs tools/logo-bans-b.test.mjs tools/logo-bans-routes.test.mjs tools/option-keep.test.mjs
+# tests 85
+# pass 85
 # fail 0
-command: node --import tsx --test tools/logo-bans-routes.test.mjs tools/logo-routes.test.mjs tools/logo-kit.test.mjs tools/logo-zip.test.mjs tools/logo-live-run.test.mjs
-# tests 28
-# pass 28
+command: node --import tsx --test tools/logo-routes.test.mjs tools/logo-kit.test.mjs tools/logo-zip.test.mjs tools/logo-live-run.test.mjs
+# tests 23
+# pass 23
 # fail 0
 command: pnpm --filter @payroll/marketing-logo-library test
  Test Files  4 passed (4)
@@ -164,4 +164,4 @@ command: pnpm --filter @payroll/marketing-logo-library test
 command: node tools/check-lines.mjs
 line length ok (max 80)
 
-KNOWN: node --test tools/*.test.mjs fails 29 files and 2 arabic-bypass tests on the base commit c7666c62 too (not caused by this unit).
+FULL SUITE: node --import tsx --test tools/*.test.mjs: failures left that are not in W-N3 files: 4me Arabic bypass (2 tests, also on base), Gemini route scans, 4pa, pack index 6, 4qt, 4re, product-policy-5 generated doc, 1a brief headers (w-k-ui-bans-2.md, w-n-card-bans-list.md are the lead's files), 4dd tracked pdf, 4ic. 29 files fail on the base commit c7666c62 too when run without tsx.

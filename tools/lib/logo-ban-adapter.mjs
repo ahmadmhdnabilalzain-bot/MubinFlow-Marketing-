@@ -17,7 +17,7 @@ export const guideText = (html) => html && String(html)
 /** The palette rows the master uses: hex, rgb, and what the route
  * records of CMYK and Pantone (`route.spec`: { "#hex": { cmyk,
  * pantone } }); a colour with none is a fault of item 74. */
-export function paletteOf(route, master) {
+export function specRowsOf(route, master) {
   const hexes = [...new Set([...String(master).matchAll(
     /fill="(#[0-9a-fA-F]{6})"/g)].map((m) => m[1].toLowerCase()))];
   return hexes.map((hex) => ({ hex, rgb: [1, 3, 5].map((i) =>
@@ -47,7 +47,7 @@ export function kitDelivery(files, route, sheet, slug) {
   const master = named['mark-only.svg'];
   return { master, wordmark: named['wordmark-en.svg'],
     light: named['logo-light.svg'], dark: named['logo-dark.svg'],
-    files: present, palette: paletteOf(route, master ?? ''),
+    files: present, palette: specRowsOf(route, master ?? ''),
     manifest: by.get('logo/kit.json') ? JSON.parse(text(by.get(
       'logo/kit.json'))) : undefined,
     guide: { en: guideText(guidePage('en', sheet.tradeName.en)),
