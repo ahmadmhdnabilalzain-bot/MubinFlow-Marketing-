@@ -5,7 +5,8 @@
 import path from "node:path";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
-  newStats, runnerAdjustAgent, runnerIntakeAgent, runnerIntakeReviewer,
+  newStats, runnerAdjustAgent, runnerConceptAgent, runnerIntakeAgent,
+  runnerIntakeReviewer,
   sdkSession,
 } from "@payroll/marketing-runner";
 
@@ -24,5 +25,12 @@ export function runnerChatPeople(model: string,
 export function runnerAdjustAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerAdjustAgent({ root, session: sdkSession(), model,
+    limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
+}
+
+/** The account manager as the concept chat's agent (LEDGER 4rq). */
+export function runnerConceptAgentOf(model: string,
+  root = path.resolve(process.cwd(), "..", "..")) {
+  return runnerConceptAgent({ root, session: sdkSession(), model,
     limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
 }
