@@ -1610,3 +1610,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vh: "Do for these websites if you wanna do some uae briefs", giving four
   public UAE business websites, when asked whether to run the lean-door A/B (one
   comparison of today's door against a lean door...
+- 4vi: "we won't launch only one service. We will launch them all except UGC and
+  the photo video", answering the Wednesday terms.

@@ -633,27 +633,27 @@
   },
   "website/order-steps": {
    "files": 49,
-   "bytes": 405885
+   "bytes": 406017
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 287069
+   "bytes": 287201
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 408408
+   "bytes": 408540
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 206371
+   "bytes": 206503
   },
   "social-campaigns/order-steps": {
    "files": 44,
-   "bytes": 347586
+   "bytes": 347718
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 305279
+   "bytes": 305411
   },
   "website/craft": {
    "files": 1651,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e4c39c9f57d46b6f",
+   "fc09fc93277e4473",
    "rules",
-   193196
+   194188
   ],
   "docs": {
    "benchmarks": {
@@ -10784,9 +10784,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "361eeb748e9c1fdc",
+     "73671abc540fbecb",
      "order-steps",
-     77795
+     77927
     ]
    },
    "references": {

@@ -26588,6 +26588,35 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vi",
+   "source": {
+    "ledger": "4vi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"we won't launch only one service. We will launch them all ",
+    "except UGC and the photo video\""
+   ],
+   "applies": [
+    "arabic",
+    "picture",
+    "logo",
+    "seo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "an open-source Arabic checker as an automatic check, with ",
+    "a test"
+   ],
+   "also": [
+    "tools/launch-services.test.mjs"
+   ],
+   "kinds": "all-but:website"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

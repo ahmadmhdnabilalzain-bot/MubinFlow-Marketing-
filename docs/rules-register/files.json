@@ -18849,7 +18849,7 @@
   },
   {
    "id": "packages/connect-zernio/src/accounts.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// client's own profile, never through an account of ours. ",
@@ -24185,7 +24185,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-ports-meta.test.ts"
+    "packages/host-prod/tests/ads-ports-meta.test.ts",
+    "packages/host-prod/tests/review-ads-meta.test.ts"
    ]
   },
   {
@@ -34796,47 +34797,69 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/ads-replies.ts",
+   "id": "packages/worker-service/src/ads-preview.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* seen is never answered twice. */"
+    "// the round it already is, never another."
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-replies.test.ts"
+    "packages/worker-service/tests/ads-preflight.test.ts",
+    "packages/worker-service/tests/ads-preview.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-replies.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* seen is never answered twice: it is marked `sending` ",
+    "before the ⏎ * write, so a failure after the write never ",
+    "brings a second one. A"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-replies.test.ts",
+    "packages/worker-service/tests/review-ads-replies.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/ads-reply-rules.ts",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Words or topics the client never wants answered. */ ⏎ ",
-    "/** True when words must not go out: a claim of approval ",
-    "or a result, a"
+    "/** True when words must not go out: a claim of approval, ",
+    "licence or a"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-replies.test.ts"
+    "packages/worker-service/tests/ads-replies.test.ts",
+    "packages/worker-service/tests/review-ads-replies.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/ads-report.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// reports. A platform with no earlier figures shows none, ",
-    "never a guess."
+    "never a guess. ⏎ * has its own key, so telling again never ",
+    "sends a second). */"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-report.test.ts"
+    "packages/worker-service/tests/ads-report.test.ts",
+    [
+     "packages/worker-service/tests/review-ads-preview-report.",
+     "test.ts"
+    ]
    ]
   },
   {
    "id": "packages/worker-service/src/ads-run.ts",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// change it ever makes is a pause: it raises no limit, ",
@@ -34845,7 +34868,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-run.test.ts"
+    "packages/worker-service/tests/ads-run.test.ts",
+    "packages/worker-service/tests/review-ads-run.test.ts"
    ]
   },
   {
