@@ -41347,9 +41347,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1355",
+   "id": "org/workflow-gaps.json:1351",
    "file": "org/workflow-gaps.json",
-   "line": 1355,
+   "line": 1351,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses \","
    ],
@@ -41360,23 +41360,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1411",
+   "id": "org/workflow-gaps.json:1456",
    "file": "org/workflow-gaps.json",
-   "line": 1411,
-   "words": [
-    "\"Meta has the campaign writer (starts paused, never raises ",
-    "a\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:1461",
-   "file": "org/workflow-gaps.json",
-   "line": 1461,
+   "line": 1456,
    "words": [
     "\"step\": \"silence never approves spend; 48 h reminder for ",
     "creatives only\","
@@ -41388,9 +41374,22 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1722",
+   "id": "org/workflow-gaps.json:1478",
    "file": "org/workflow-gaps.json",
-   "line": 1722,
+   "line": 1478,
+   "words": [
+    "\"s and refuses the third, politely\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "org/workflow-gaps.json:1732",
+   "file": "org/workflow-gaps.json",
+   "line": 1732,
    "words": [
     "\"manager and must be tagged to the ads service, and ",
     "scheduling\","
@@ -41402,9 +41401,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1905",
+   "id": "org/workflow-gaps.json:1915",
    "file": "org/workflow-gaps.json",
-   "line": 1905,
+   "line": 1915,
    "words": [
     "\"step\": \"owner sign-in only, never shown to clients\","
    ],

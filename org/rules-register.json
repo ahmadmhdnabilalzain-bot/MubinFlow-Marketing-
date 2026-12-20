@@ -26437,6 +26437,69 @@
    "kinds": "all"
   },
   {
+   "id": "L-4va",
+   "source": {
+    "ledger": "4va",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Fine, activate it. I need, at least if you're asking me ",
+    "stuff to do it, give me results. Give me a fixed, ready ",
+    "code.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/judging-scope.test.mjs",
+    "tools/pool-exam.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vb",
+   "source": {
+    "ledger": "4vb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"and do more sub-sessions, and make sure that the prompt ",
+    "caching is always running how it's supposed to be, because ",
+    "it will save us a lot of tokens.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/cache-check.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4vc",
+   "source": {
+    "ledger": "4vc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"And make sure the judge review is having the same exact ",
+    "knowledge as the agent who is doing the design and whoever ",
+    "is involved, because otherwise it will be a review that is ",
+    "irrelevant.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/judging-service.test.mjs",
+    "tools/pool-exam.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "L-4vd",
    "source": {
     "ledger": "4vd",
@@ -26456,6 +26519,29 @@
    "check": "code",
    "evidence": [
     "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ve",
+   "source": {
+    "ledger": "4ve",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I don't mind if you send one Fable subsession that would ",
+    "actually analyze the code and review it deeply and tell ",
+    "you if this code, along with the coming upgrades, will let ",
+    "us reach that stage or not ... a very detailed plan of how ",
+    "to actually achieve it.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-4ve.test.mjs",
+    "tools/rules-u09.test.mjs"
    ],
    "kinds": "all"
   },
