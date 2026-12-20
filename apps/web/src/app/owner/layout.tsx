@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { Shell } from "../../components/shell";
+import { OwnerNav } from "../../components/owner/nav";
+import { requireOwner } from "../../server/owner/access";
+import { screenLang } from "../../server/owner/page";
+import { NAV, UI } from "../../owner/ui-words";
+import { say } from "../../owner/model";
+
+export const metadata: Metadata = { title: "Owner",
+  robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
+
+export default async function OwnerLayout({ children }:
+  { children: React.ReactNode }) {
+  const seat = await requireOwner();
+  const lang = await screenLang();
+  return <Shell seat={seat} home="/owner" wide>
+    <OwnerNav label={say(UI.nav, lang)} items={NAV.map(([href, , name]) =>
+      ({ href, label: say(name, lang) }))} />
+    {children}
+  </Shell>;
+}
