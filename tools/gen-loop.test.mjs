@@ -1,5 +1,6 @@
 // LEDGER 4ty: one five-step loop for every generation; planted faults.
 import test from "node:test";
+import { openGate } from "./lib/pre-make.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { assertDeliverable, generate, HELD_NOTE } from "./lib/gen-loop.mjs";
@@ -155,8 +156,7 @@ test("media: pre-make runs before any render, final renders the plan",
   async () => {
     const renders = [];
     const media = job({ kind: "picture", madeBy: "gateway",
-      premakeConfig: { ...JSON.parse(fs.readFileSync("org/pre-make.json",
-        "utf8")), visualMaking: { paused: false } } });
+      premakeConfig: openGate() });
     const a = await generate(media, { config: config(false),
       model: fakeModel(), render: fakeRender(renders) });
     assert.deepEqual(renders.map((r) => r.stage), ["draft", "final"]);

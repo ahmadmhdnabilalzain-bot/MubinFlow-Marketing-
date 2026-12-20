@@ -8,6 +8,7 @@
 // config only, all five steps run and the record is whole.
 //   node --import tsx tools/gen-loop-scenario.mjs
 import fs from "node:fs";
+import { openGate } from "./lib/pre-make.mjs";
 import os from "node:os";
 import path from "node:path";
 import { main } from "./claude-seat.mjs";
@@ -29,8 +30,7 @@ const say = (s = "") => console.log(s);
 const shipped = loopConfig();
 const flipped = { ...shipped, reviewHold: { held: false,
   rule: "4ts", note: "test config only" } };
-const unpaused = { ...JSON.parse(fs.readFileSync("org/pre-make.json",
-  "utf8")), visualMaking: { paused: false } };
+const unpaused = openGate();
 const renders = [];
 const render = async ({ prompt, stage }) => {
   renders.push(stage);

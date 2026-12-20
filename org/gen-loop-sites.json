@@ -151,6 +151,19 @@
    "files": [
     "tools/lib/preview-image.mjs"
    ]
+  },
+  {
+   "needs": "runner wiring: needs loopSession",
+   "files": [
+    "packages/host-prod/src/runner-wiring.ts",
+    "tools/lib/social-order-wiring.mjs"
+   ]
+  },
+  {
+   "needs": "3D from a picture: picture loop then image-to-3D render",
+   "files": [
+    "tools/lib/asset-3d/photo-model.mjs"
+   ]
   }
  ]
 }

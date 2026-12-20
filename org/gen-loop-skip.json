@@ -244,6 +244,12 @@
    "files": [
     "tools/asset-3d.mjs"
    ]
+  },
+  {
+   "why": "test fixture child process",
+   "files": [
+    "tools/fixtures/premake-env.mjs"
+   ]
   }
  ]
 }

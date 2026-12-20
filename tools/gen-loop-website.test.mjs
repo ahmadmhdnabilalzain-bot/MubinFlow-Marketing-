@@ -1,5 +1,6 @@
 // LEDGER 4ty: the website build maker runs the five-step loop.
 import test from "node:test";
+import { openGate } from "./lib/pre-make.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -16,8 +17,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-web-"));
 const order = { records: [{ artifact: "website-concept",
   files: ["c.json"] }], picks: [{ concept: "c1" }], spend: null };
 const ctx = { order, jobNumber: "J", file: path.join(dir, "order.json") };
-const premake = { ...JSON.parse(fs.readFileSync("org/pre-make.json",
-  "utf8")), visualMaking: { paused: false } };
+const premake = openGate();
 const BAD = "<html><h1>a</h1><h1>b</h1>";
 
 test("held (4ts): only the Sonnet draft is made, no page is kept",
