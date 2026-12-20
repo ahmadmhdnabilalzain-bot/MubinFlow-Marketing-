@@ -218,7 +218,7 @@ ScrollSmoother: a transform-based smooth scroller with `data-speed` and
 `data-lag` for parallax and lag. It needs a wrapper and a content div
 and moves the content by transform, so sticky, find-in-page and anchors
 behave differently; its docs list `normalizeScroll` for mobile address
-bars. [S656] Verdict: do not use; Lenis keeps native scroll
+bars. [S656] Verdict: do not use; native scroll stays
 ([smooth scroll](smooth-scroll.md)), and 4dx keeps GSAP out.
 [docs only, not run here]
 
@@ -235,5 +235,5 @@ default (LEDGER 4gx).
 ## Failure modes
 
 - A plugin registered but never used: its weight ships for nothing.
-- Two scroll engines (Lenis and ScrollSmoother). One.
+- Two scroll engines (ScrollSmoother and another). One: native.
 - Draw, morph or ride tweens that run with no reduced-motion branch.

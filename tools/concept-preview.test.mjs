@@ -4,6 +4,7 @@
 // the creative director's seat judges it against the reference list and
 // the concept. The writer, the image call and the judge are fakes:
 // nothing is paid and no network is reached.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

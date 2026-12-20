@@ -31,7 +31,7 @@ the plan's destinations; the rights and AI-use records; the cost.
    final check. Each item gets one of: pass, fail, not checked, viewer
    confirmed, held for machine check, automated check, not applicable, with
    its evidence. Done when no item is blank. A13 and any sensitive
-   sequence are read by the reader panel and `viewer-frames`.
+   sequence are read from the video note (4or, 4ox).
 4. Fix what failed in order of cost; re-run the items touched.
 5. Score as the maker on the scoring sheet of the
    [video-editing](../../video-editing/SKILL.md) pack; the recorded score is

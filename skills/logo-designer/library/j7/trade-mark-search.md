@@ -70,8 +70,9 @@ is common. Steps:
    (V, P or C), and a note. Three outcomes: drop a route, change a
    detail, or pass the hit to the client's agent with the evidence.
 6. Write the result in words that claim little: "In the sources named,
-   on this date, we saw these similar marks. We did not search the UAE
-   register. This is not legal advice."
+   on this date, we saw these similar marks." The closing statement
+   is in the
+   [trade mark hand-over](../../frameworks/trade-mark-hand-over.md).
 
 ## Choosing the depth
 

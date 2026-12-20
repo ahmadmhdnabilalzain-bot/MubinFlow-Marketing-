@@ -18,7 +18,8 @@ import { type Qr, qrCmds } from "./qr";
 import { type Anchor, type Item, setLine, wrap } from "./typeset";
 
 export const BLEED = 3, SAFE = 5;
-export const CARD: [number, number] = [85, 55];
+/** The UAE business card: 90 x 50 mm trim, 3 mm bleed, 5 mm safe. */
+export const CARD: [number, number] = [90, 50];
 export const A4MM: [number, number] = [210, 297];
 
 /** One line of type of a card face, in millimetres (y down; `baselineMm`
@@ -110,7 +111,7 @@ function contactLines(t: Tokens, v: View, i: number, x: number,
     .replace(/^www\./i, "").replace(/\/$/, "");
   const rows = [p.phone ?? v.phones[0]!, p.email ?? v.email, web];
   const out: Item[] = [];
-  let y = mm(38);
+  let y = mm(32.5);
   for (const r of rows.filter(Boolean)) {
     for (const ln of wrap(t.body, r, size, room)) {
       out.push(...put(rec, "detail", t.body, t.heading, ln, size, colour, x,
@@ -121,7 +122,7 @@ function contactLines(t: Tokens, v: View, i: number, x: number,
   return out;
 }
 
-/** One face of a card: 85 x 55 mm, trim coordinates in points. The
+/** One face of a card: 90 x 50 mm, trim coordinates in points. The
  * front is the main colour with the reversed lockup; the back is paper,
  * with the QR clear of the type. No band, rule, border or pattern is
  * drawn (the card bans, LEDGER 4tb), and the face records what it is
@@ -141,14 +142,14 @@ export function cardFace(id: Identity, v: View, i: number,
     lang: v.lang, trimMm: [tw, th], ground, lines: [], boxes: [],
     cmyk: {}, vector: true, alpha: false };
   const art: Item[] = [], plate: Item[] = [];
-  const lock = flushTo(lockupItems(id, v.lang, x, m, mm(9), fg, rtl,
+  const lock = flushTo(lockupItems(id, v.lang, x, mm(6), mm(7.5), fg, rtl,
     true).items, x, rtl);
   art.push(...lock);
   rec.boxes.push(boxOf("logo", inMm(lock)));
   art.push(...put(rec, "name", t.heading, t.heading, p.name, 12, fg, x,
-    mm(25), a, v.dir));
+    mm(21), a, v.dir));
   art.push(...put(rec, "title", t.body, t.heading, p.title, rtl ? 8 : 7.5,
-    fg, x, mm(30.5), a, v.dir));
+    fg, x, mm(26), a, v.dir));
   const room = mm(tw) - 2 * m - (o.qr ? mm(o.qrSideMm ?? 14) + mm(3) : 0);
   art.push(...contactLines(t, v, i, x, room, fg, rec));
   if (o.qr) {

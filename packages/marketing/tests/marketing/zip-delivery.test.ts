@@ -11,7 +11,7 @@ import {
   marketingHostingAnswered, marketingLogEvent, marketingRecordHosting,
 } from "../../src/marketing";
 import {
-  agent, C, client, ready, readZip, SITE, W, world,
+  agent, C, client, ready, readZip, reportsFor, RIGHTS, SITE, W, world,
 } from "./zip-kit";
 
 // 4rz: we guide; we never connect, host, sell or register for a client.
@@ -23,7 +23,8 @@ const keep = (store: Map<string, Buffer>) =>
     return `deliveries/${name}`; };
 const deliver = (w: W, kept = new Map<string, Buffer>()) =>
   marketingDeliverZip(w.env, agent, { client: C, job: w.job,
-    version: 1, name: "Rimal Cafe", files: SITE, keep: keep(kept) });
+    version: 1, name: "Rimal Cafe", files: SITE,
+    reports: reportsFor(), rights: RIGHTS, keep: keep(kept) });
 const none = (w: W) => marketingRecordHosting(w.env, { client: C,
   jobNumber: w.job, host: "none-yet", registrar: "not yet chosen",
   dnsHolder: "unknown", at: w.now(), by: client });
@@ -40,7 +41,8 @@ describe("4qt: delivery to a client with no host", () => {
     // 4rx: the set-up guide is part of every website zip.
     expect([...zip.keys()].filter((k) => !k.startsWith("guide/")))
       .toEqual(["index.html", "assets/app.css", "assets/logo.svg",
-        "README.txt"]);
+        "reports/LICENCE.txt", "reports/scan-report.md",
+        "reports/audit-ai-visibility-schema.md", "README.txt"]);
     expect(zip.has("guide/index.html")).toBe(true);
     const r = await marketingClientRecord(w.store, C);
     if (!r.ok) throw new Error(r.message);

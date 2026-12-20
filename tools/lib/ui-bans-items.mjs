@@ -80,10 +80,19 @@ export function referencedItems() {
   const out = [];
   for (const [tag, file] of REFERENCED) {
     if (!fs.existsSync(path.join(ROOT, file))) continue;
+    let part = 1;
+    let last = 0;
     for (const l of read(file).split('\n')) {
+      if (/^## Part 2/.test(l)) break;
       const m = /^(\d{1,3})\.\s+(.*)$/.exec(l);
-      if (m) out.push({ id: `${tag}-${String(m[1]).padStart(3, '0')}`,
-        text: m[2], group: tag, enforced: 'judge', gates: [],
+      // a group heading ends with its range, "(1-25)": not an item
+      if (!m || /\(\d+[\u2013-]\d+\)\s*$/.test(m[2])) continue;
+      // a list that starts again at 1 is a second part: tag2, tag3
+      if (+m[1] <= last) part++;
+      last = +m[1];
+      const t = part > 1 ? `${tag}${part}` : tag;
+      out.push({ id: `${t}-${String(m[1]).padStart(3, '0')}`,
+        text: m[2], group: t, enforced: 'judge', gates: [],
         judge: tag === 'seo' ? 'copy' : 'visual', source: file });
     }
   }

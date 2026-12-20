@@ -4,14 +4,14 @@ import { makeTokens, tokensCss } from "../src/tokens";
 
 interface Copy {
   lang: "en" | "ar"; dir: "ltr" | "rtl"; title: string; sound: string[];
-  btn: string; card: string; img: string; load: string;
+  btn: string; card: string; img: string;
 }
 const EN: Copy = { lang: "en", dir: "ltr", title: "Interaction demo",
   sound: ["Sound on", "Sound off"], btn: "Hover me", card: "A tilting card",
-  img: "A picture that ripples", load: "Loading" };
+  img: "A picture that ripples" };
 const AR: Copy = { lang: "ar", dir: "rtl", title: "عرض التفاعل",
   sound: ["الصوت يعمل", "الصوت متوقف"], btn: "مرر هنا",
-  card: "بطاقة تميل", img: "صورة تتموج", load: "جار التحميل" };
+  card: "بطاقة تميل", img: "صورة تتموج" };
 
 const POSTER = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">' +
@@ -21,9 +21,6 @@ const POSTER = "data:image/svg+xml," + encodeURIComponent(
 const CSS = `*{box-sizing:border-box}body{margin:0;background:var(--c-bg);
 color:var(--c-text);font:var(--text-m)/1.6 system-ui,sans-serif;
 padding:var(--space-5)}
-#pre{position:fixed;inset:0;display:grid;place-items:center;z-index:99;
-background:var(--c-bg);transition:opacity .4s}
-#pre[data-state=done]{opacity:0}
 .mag{display:inline-block;padding:var(--space-3) var(--space-5);
 background:var(--c-accent);color:var(--c-on-accent);border:0;
 border-radius:var(--radius-m);font:inherit;margin:var(--space-5)}
@@ -41,7 +38,6 @@ export function interactPage(c: Copy): string {
 <head><meta charset="utf-8"><title>${c.title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${tokensCss(t)}\n${CSS}</style></head><body>
-<div id="pre" aria-label="${c.load}"><p data-preloader-count>0%</p></div>
 <h1>${c.title}</h1>
 <button class="mag" data-magnetic id="mag">${c.btn}</button>
 <div class="card" id="card"><h2>${c.card}</h2></div>

@@ -1,9 +1,10 @@
-# Playbook: short guidelines for a logo-only sale
+# Playbook: the short guide of the logo package
 
 ## Trigger
 
-The mark is signed and the files are built. A logo-only client gets
-four to eight pages, not the twelve-heading identity document.
+The mark is signed and the files are built. The package carries the
+identity as fonts, colours and a short guide of four to eight pages
+(4hm).
 
 ## Inputs
 
@@ -25,24 +26,26 @@ lines, the file manifest.
    px, icon px) as drawn diagrams with values; add the signage rule:
    it must read in three seconds from 10 m [judgment].
 5. Write page 4: colour as hex and RGB for screen; CMYK as a start
-   for a printer's proof, named with its output condition; Pantone
-   and RAL as nearest reference to confirm on the printer's swatch
-   book (colour and print framework). Done when no match is claimed.
+   for a printer's proof, named with its output condition; for every
+   colour the nearest Pantone reference, labelled "confirm on the
+   swatch book" (colour and print framework). Done when no match is
+   claimed.
 6. Write page 5: type for Latin and Arabic with the licence line for
    each face, and the numerals choice recorded once.
 7. Write page 6: do and do not, each as a spec with a figure:
    stretching, recolouring, effects, busy grounds, cropping.
 8. Write page 7: the file index with names and hashes, and what each
    file is for. Page 8 only if the client's uses need it: the rights
-   line and the "not searched for trade mark" line.
+   line and the trade mark line (see the
+   [trade mark hand-over](../frameworks/trade-mark-hand-over.md)).
 9. Export to PDF through the kit and open it. Done when the page
    count is four to eight and every line fits.
 
 ## Decision points
 
-- The client later buys a full identity: the twelve-heading
-  `brand-guidelines` replaces these pages; the short set is its
-  seed.
+- The client asks for more pages than the short guide: the
+  twelve-heading `brand-guidelines` is a new order; the short set is
+  its seed.
 - A use the client named is missing (embroidery, vehicle wrap): add
   a line asking the maker for minimum line weights and record them.
 
@@ -68,11 +71,10 @@ Half a day.
 ## Choosing
 
 - Four-page set (mark, clear space, colour, do and do not): fits a
-  logo-only client with one designer or printer. Eight pages add the
+  client with one designer or printer. Eight pages add the
   small forms, the bilingual lockups and the licence lines: fits a
   client with an app, a sign and print.
-- Full twelve-heading guidelines: not this playbook; offer it as a
-  separate sale.
+- Full twelve-heading guidelines: not this playbook; a new order.
 - A web page of guidelines (guide.html from the kit): fits a client
   that shares by link; a PDF fits one that prints.
 - A usage example page: fits a client whose users are novices.

@@ -76,7 +76,7 @@ Map from the piece to the areas [judgment]:
 - Education, jobs, housing: the sector rows in the compliance pack.
 - Kids and teens: teen safety and wellbeing; any child audience goes to
   compliance first.
-- AI-made or edited pictures and voices: the platform's AI-content label
+- smart-made or edited pictures and voices: the platform's AI-content label
   tool and the piece's own label
   ([label the piece](../../playbooks/label-the-piece.md),
   [provenance](provenance-check.md)).

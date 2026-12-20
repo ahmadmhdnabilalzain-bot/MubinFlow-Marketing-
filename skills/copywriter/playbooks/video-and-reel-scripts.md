@@ -85,10 +85,9 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 9. **Claims and policy**: demonstration scenes are claims too (a "5
    minute fix" must take five minutes on camera). Run the
    [checklist](../checklists/claims-and-policy.md).
-10. **Arabic**: write the Arabic script in Arabic; choose dialect by the
-    character: MSA for a presenter or ad voice, Khaleeji for a local customer
-    character, always put through the attested-usage voice step ([Arabic
-    craft](../frameworks/arabic-craft.md)).
+10. **Arabic**: write the Arabic script in Arabic; write formal MSA for every
+    voice (4rh; a dialect only if the client asked), always put through the
+    Arabic gate (4me) ([Arabic craft](../frameworks/arabic-craft.md)).
 
 ## Sound-off test
 
@@ -106,7 +105,7 @@ the voice-over.
   captions.
 - **UGC style vs polished**: UGC style for stage 1 to 2 prospecting;
   polished for brand and stage 4 to 5 [judgment].
-- **Humour**: only if the voice guide permits and the attested-usage check
+- **Humour**: only if the voice guide permits and the Arabic gate (4me)
   confirms it travels across nationalities in the UAE audience.
 - **Trending audio**: leave to the Social Media Manager; licensing
   differs for ads.
@@ -168,8 +167,8 @@ so treat them as defaults and check the platform's own caption tool.
   from on-screen text; currency is never converted in a subtitle
   [S14105]. Keep AED as spoken.
 - Neither source gives an Arabic reading-speed figure on the pages
-  read today: set the Arabic line length from a phone proof and a
-  native reader, not from the English count `[unverified]`.
+  read today: set the Arabic line length from a phone proof and
+  the Arabic gate (4me), not from the English count `[unverified]`.
 
 ## Methods
 1. **Subtitle pass after the picture lock.** Write the on-screen
@@ -216,4 +215,4 @@ children's; the page also lists a 23 figure in another rule, so read
 the page for which applies) [S14112]. It sets numerals above 10 and
 MSA only for subtitles. This replaces the "unverified" note above for
 broadcast-style subtitles; on a 9:16 phone frame still proof the
-lines with a native reader.
+lines through the Arabic gate (4me).

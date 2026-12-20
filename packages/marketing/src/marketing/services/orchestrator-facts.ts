@@ -2,7 +2,10 @@
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
 import {
-  MarketingPlatform, marketingMayAdvertise, marketingMustReleasePublic,
+  MARKETING_ROUTES,
+  MarketingPlatform,
+  marketingMayAdvertise,
+  marketingMustReleasePublic,
   type MarketingServiceId,
   type MarketingStoredDocument,
 } from "@payroll/contract";
@@ -139,7 +142,12 @@ export async function marketingScopeOf(ops: MarketingStoreOps,
   // The purchase is the fact: a website order the client has paid for.
   const website = orders.records.some((r) => r.record.route === "website"
     && BOUGHT.includes(r.record.state));
+  const purchased = [...new Set(orders.records
+    .filter((r) => BOUGHT.includes(r.record.state))
+    .flatMap((r) => MARKETING_ROUTES.find((x) => x.id === r.record.route)
+      ?.services ?? []))];
   const s = marketingScope({ client, period, paidAdvertising, website,
+    purchased: purchased as never,
     ...(b.ok ? { budgets: b.record.budgets } : {}),
     ticked: connections.map((x) => x.platform), connections,
     capabilities: caps.records.map((r) => ({ platform: r.record.platform,

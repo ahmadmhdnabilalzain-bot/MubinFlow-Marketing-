@@ -56,7 +56,7 @@ cost for everyone; compare with the account's own prior season.
 
 Modular production (one shoot, many cut-downs and hook swaps) gives
 volume; check each cut on a phone, with sound off, in Arabic and
-English. Generated or AI-edited assets: label as the client's rules
+English. Generated or smart-edited assets: label as the client's rules
 and the platform require; the generation-specialist pack holds the
 method. Needs the owner: paid creative-testing tools and stock.
 

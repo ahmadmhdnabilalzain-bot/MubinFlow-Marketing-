@@ -5,7 +5,6 @@ import {
   MARKETING_LIFECYCLE,
   MARKETING_SCREENS,
   MarketingServiceId,
-  MARKETING_SERVICES,
   MarketingStatus,
 } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
@@ -231,18 +230,13 @@ function run(scope: MarketingNextFacts["scope"], last: boolean) {
   throw new Error("the walk did not finish");
 }
 
-/** The launch switch (4ri): services the product offers add to scope. */
-const OFFERED = (id: string) => MARKETING_SERVICES.some((x) =>
-  x.id === id && x.available);
-
 describe("a client with only organic social", () => {
   const scope = scopeOf({ budgets: { contentCreating: "1000.00",
     boostingAndOthers: "0.00" } });
-  it("is in scope for organic social and always only", () => {
+  it("is in scope for organic social, always and the launch services", () => {
     expect(scope).toEqual(["always", "organic-social",
-      ...(OFFERED("search-optimisation") ? ["search-optimisation",
-        "search-keywords"] : []),
-      ...(OFFERED("logo-identity") ? ["logo-identity"] : [])]);
+      "search-optimisation", "search-keywords", "logo-identity"]);
+    expect(scope).not.toContain("paid");
   });
   it.each([false, true])("reaches its monthly report (last: %s)", (last) => {
     const have = run(scope, last);

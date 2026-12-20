@@ -93,8 +93,7 @@ state for older devices, behind `@supports (animation-timeline:view())`.
 - 40 Marquee loop: CSS animation and transform: widely available [S17817]
 - 41 GSAP pin and scrub: ScrollTrigger; no-charge licence [S905][S907]
 - 42 GSAP batch reveal: ScrollTrigger.batch [S905]
-- 43 Lenis smooth scroll: Lenis README: defaults, 60 fps cap on Safari
-  [S909][S16008]
+- 43 Native scroll, read: scroll position read per frame [S909]
 - 44 Scroll-linked counter: @property: newly (Jul 2024); timeline as 28
   [S17816][S17806]
 - 45 Sticky card stack: position: sticky: widely available [S17811]

@@ -1,7 +1,7 @@
 // Pointer-lit desert: a lamp you move over a rendered scene, shaded with
 // a real normal map. Desktop follows the pointer; phone follows scroll.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { BudgetCanvas, useFrame, useThree } from './r3f';
 import { MathUtils, SRGBColorSpace, TextureLoader, Vector2 } from 'three';
 import type { ShaderMaterial } from 'three';
 import { fragment, vertex } from './relightShader';
@@ -59,11 +59,11 @@ function Scene({ section }: { section: string }) {
   const [touch] = useState(
     () => matchMedia('(hover: none)').matches);
   return (
-    <Canvas className="r3f-canvas" dpr={touch ? 1 : [1, 1.5]}
+    <BudgetCanvas className="r3f-canvas" dpr={touch ? 1 : [1, 1.5]}
       gl={{ antialias: false }}
       onCreated={() => { document.documentElement.dataset.webgl = 'ready'; }}>
       {maps && <Quad maps={maps} touch={touch} section={section} />}
-    </Canvas>
+    </BudgetCanvas>
   );
 }
 

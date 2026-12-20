@@ -1,17 +1,25 @@
-import Lenis from 'lenis';
-
-// One clock: Lenis is stepped by OUR loop (autoRaf false) so scroll,
-// rect reads and GL draws happen in the same frame. That is what keeps
-// the canvas locked to the DOM with no drift.
+// One clock: our loop reads native scroll each frame, so scroll, rect
+// reads and GL draws happen in the same frame. The page keeps its own
+// scroll; nothing takes it over.
 export function createScroll() {
-  const lenis = new Lenis({ lerp: 0.1, autoRaf: false });
-  const s = { lenis, velocity: 0 };
+  const s = { velocity: 0, locked: false };
+  let lastY = scrollY;
+  let lastT = 0;
   s.raf = (now) => {
-    lenis.raf(now);
-    const target = Math.max(-1, Math.min(1, lenis.velocity / 40));
+    const dt = Math.max(1, now - (lastT || now - 16.7));
+    const v = (scrollY - lastY) / dt * 16.7;
+    lastY = scrollY;
+    lastT = now;
+    const target = Math.max(-1, Math.min(1, v / 40));
     s.velocity += (target - s.velocity) * 0.15;
   };
-  s.lock = () => lenis.stop();
-  s.unlock = () => lenis.start();
+  s.lock = () => {
+    s.locked = true;
+    document.documentElement.style.overflow = 'hidden';
+  };
+  s.unlock = () => {
+    s.locked = false;
+    document.documentElement.style.overflow = '';
+  };
   return s;
 }

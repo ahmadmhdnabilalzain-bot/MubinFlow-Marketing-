@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_NO_BUDGET, marketingScope,
+  MARKETING_NOT_BOUGHT, MARKETING_NO_BUDGET, marketingScope,
 } from "../../src/marketing/scope";
 import { scopeInput } from "./e4-kit";
 
@@ -24,7 +24,7 @@ describe("a period with no budget entered", () => {
     const reasons = new Set(s.out.map((o) => o.reason));
     expect(reasons.has(MARKETING_NO_BUDGET)).toBe(true);
     for (const o of s.out) {
-      expect([MARKETING_NO_BUDGET,
+      expect([MARKETING_NO_BUDGET, MARKETING_NOT_BOUGHT,
         "The product does not offer this service yet.",
         "The agency's own work: no client has it."]).toContain(o.reason);
     }

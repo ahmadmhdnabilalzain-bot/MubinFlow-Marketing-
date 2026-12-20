@@ -11,7 +11,7 @@ const button = cva(
   + "duration-(--app-dur-fast) ease-app-out active:scale-[0.98] "
   + "disabled:pointer-events-none disabled:opacity-45 "
   + "aria-busy:pointer-events-none cursor-pointer "
-  + "[&_svg]:shrink-0 rtl:[&_svg.app-dir]:-scale-x-100 "
+  + "[&_svg]:shrink-0 "
   + "ar:text-[1.0625rem]",
   { variants: {
     variant: {

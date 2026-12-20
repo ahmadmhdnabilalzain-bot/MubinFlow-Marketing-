@@ -14,7 +14,10 @@ words; a shot list with a duration per shot that sums to the film
 length; the voice-over script with its word count and the rate that
 makes it fit; the on-screen text as written lines; the logo position;
 the end card with its start time. Model:
-[Sahaab brief](../examples/video-brief-sahaab.md).
+[Sahaab brief](../examples/video-brief-sahaab.md). The video sheet fields
+(sheet A motion graphics, sheet B live-action or cinematic; a mixed film
+gets both) live in `docs/standards/video-sheets.md`
+(4oy, 4oz) and are not copied here. UGC is held (4so).
 
 ```
 # Video brief (`video-brief`)
@@ -107,7 +110,7 @@ One row per shot.
 - Sector rule: the regulator's rule that applies, with its source tag,
   or "Not applicable:" and why.
 - Talent: names, release status, minors, creator permit if paid.
-- Disclosure: paid-partnership label, AI-generated content label.
+- Disclosure: paid-partnership label, generated content label.
 - Sensitive content checked: religion, nationality, dress, alcohol,
   pork, gambling, medical outcomes.
 

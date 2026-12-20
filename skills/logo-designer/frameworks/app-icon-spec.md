@@ -13,6 +13,7 @@ check is the numbered list after it. Apple's own sizes are in
 
 | Target | Canvas | Art inside | Source |
 |---|---|---|---|
+| App icon canvas | 1024 x 1024 px | 60% to 70% of the side | logo-bans 109 |
 | Maskable, any size | opaque square | circle, radius 40% | [S38200] |
 | Maskable 512 px | 512 x 512 px | circle 409.6 px across | [S38201] |
 | Maskable 192 px | 192 x 192 px | circle 153.6 px across | [S38201] |
@@ -20,6 +21,11 @@ check is the numbered list after it. Apple's own sizes are in
 | Android logo | at least 48 dp | at most 66 dp | [S38202] |
 | Android themed | one mono layer | alpha only | [S38202] |
 
+- Two separate outputs, never one file. The app icon canvas holds
+  the mark at 60% to 70% of the canvas (the owner's edge padding
+  rule, item 109). The maskable web icon is its own output and keeps
+  its safe zone, the circle of radius 40% below; it is not widened to
+  the 60% to 70% band.
 - The outer 10% of a maskable icon may be cropped [S38201]; the
   outer 18 dp on each side of an Android layer is for masking.
 

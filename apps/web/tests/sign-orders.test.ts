@@ -63,9 +63,12 @@ describe("the owner's page for signing", () => {
     const r = await ownerOrder(owner, ID);
     expect(r.ok && r.value.next).toBe("sign-brief");
     const b = r.ok ? r.value.brief : null;
-    expect(b?.version).toBe(7);
+    expect(b?.version).toBe(8);
     expect(b?.changes.length).toBeGreaterThanOrEqual(9);
-    expect(b?.changes.at(-1)?.said).toMatch(/all in one solution/);
+    expect(b?.changes.some((c) => /all in one solution/.test(c.said)))
+      .toBe(true);
+    expect(b?.text).toMatch(/all-in-one/);
+    expect(b?.text.length).toBeGreaterThan(5000);
   });
   it("planted: no word, a blank word or a wrong word signs nothing",
     async () => {
@@ -94,7 +97,7 @@ describe("the owner's page for signing", () => {
       "store", `${ID}.jsonl`), "utf8");
     expect(log).toMatch(/approved client-brief/);
     const b = door.briefOf(ID, root, REPO);
-    expect(b.version).toBe(7);
+    expect(b.version).toBe(8);
     const v = await ownerOrder(owner, ID);
     expect(v.ok && v.value.next).toBe("readback-pending");
   });

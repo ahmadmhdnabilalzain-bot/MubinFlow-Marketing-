@@ -11,7 +11,7 @@
   director signs off after review
 - Client approval: Not known: Layla, founder, requested with this
   deliverable; the reply is filed with the claims log
-- Release: Not known: a person releases after sign-off, at level 1
+- Release: Not known: after sign-off, at level 1; senior agent approves
 
 ## Brief
 - Job: WhatsApp copy, the two Business templates of the Ramadan and Eid
@@ -66,7 +66,7 @@
 - Placement: WhatsApp Business template, utility category; field limits in
   `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: "أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال."
 - Body:
   > أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال. تاريخ التحميص: {{3}}.
@@ -102,7 +102,7 @@
 - Placement: WhatsApp Business template, marketing category; field limits in
   `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: "عيدكم مبارك {{1}}. صناديق عيدية رمال أصبحت متاحة."
 - Body:
   > عيدكم مبارك {{1}}. صناديق عيدية رمال أصبحت متاحة: ثلاثة صناديق
@@ -121,7 +121,7 @@
 
 The case is in the `creative-brief`; each row adds the hook as written.
 
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `rim_flow_ramadan_wa1_en`, `rim_flow_ramadan_wa1_ar`
   - Case of: `creative-brief` v1.
@@ -161,13 +161,13 @@ Every Arabic hook below is `[AU pending]` (4cx).
   reads reply and opt-out rates after the first send.
 
 ## Self-check
-- Pre-handoff checklist: passed except the attested-usage check.
+- Pre-handoff checklist: passed except the Arabic gate (4me).
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
 | Confirm WhatsApp opt-in records | Layla, founder | 2026-12-13 |
-| Attested-usage check of both templates | `account-manager` | - |
+| Arabic gate of both templates | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

@@ -7,8 +7,8 @@ Verified: 2026-12-13
 Open it when a brief, a quote or a research result names another
 country or "all GCC"; when a piece needs a second signature and no
 second person exists; and when someone says an Arabic line reads wrong
-and wants a person to judge it. Owner rules 4fq (UAE only), 4cx and
-4er (no human reader) sit behind it. Scope in full:
+and wants a person to judge it. Owner rules 4fq (UAE only) and the
+Arabic gate (4me) sit behind it. Scope in full:
 [uae-market scope](../../uae-market/scope.md).
 
 ## Map
@@ -58,7 +58,8 @@ client says "all GCC", it is the same decline, not a smaller plan.
 
 ## 2 No second person
 
-The agency has no person in the loop (4cx, 4er). Nothing waits for one.
+No person is in the loop; the senior agent for the matter approves
+(4qp, 4rd). Nothing waits for one.
 
 a. **The second signature** on a piece that needs maker and signer
    separation is a logged automated check: the checks of

@@ -41,11 +41,8 @@ effects, music, mix with the target and the measure, stems);
 6. Sound: listen cannot be done by you; read the measure in the
    `sound-pass`: loudness and true peak against the platform's target
    (see the loudness file of the [video-editing](../../video-editing/SKILL.md)
-   pack). EBU R 128 s1 is a broadcast reference for adverts: −23 LUFS
-   programme loudness, short-term loudness at most −18 LUFS, true peak at
-   most −1 dBTP [S9]. A feed plays louder than that and no social
-   platform's figure is confirmed in this pack, so a film for a feed is
-   not mixed to −23 on the strength of R 128; take the figure from
+   pack). No target is assumed from memory: a film for a feed or a
+   station takes the figure from
    [platform-specs](../../platform-specs/SKILL.md), or write `not
    confirmed`. Measure again on the export. Done when both numbers
    agree.

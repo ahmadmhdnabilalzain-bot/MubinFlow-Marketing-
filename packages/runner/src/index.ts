@@ -31,6 +31,7 @@ export {
 export {
   marketingFloorSeats, type MarketingFloorSeatsConfig,
 } from "./floor-seats";
+export { loopSession, type LoopSessionOptions } from "./loop-session";
 export { runnerAdjustAgent } from "./adjust-agent";
 export { runnerConceptAgent } from "./concept-agent";
 export {
@@ -38,3 +39,6 @@ export {
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
+export {
+  runnerSocialAgents, type SeatAnswer, type SocialBrief, type WrittenPiece,
+} from "./social-agents";

@@ -13,8 +13,8 @@ const key = (k: string) => /^colour\d+$/.test(k) ? "colour"
   : k === "title" ? "titleText" : k;
 
 describe("schema derivation, every preset", () => {
-  it("covers the three backgrounds and the twelve effects", () => {
-    expect(MARKETING_EDITOR_PRESETS).toHaveLength(15);
+  it("covers the three backgrounds and the sixteen effects", () => {
+    expect(MARKETING_EDITOR_PRESETS).toHaveLength(19);
   });
   for (const n of MARKETING_EDITOR_PRESETS) {
     it(`${n}: colours, ranges and defaults agree with the shader`, () => {

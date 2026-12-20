@@ -67,7 +67,7 @@ test('4td: the list holds only drafting, each with a ledger and why', () => {
   for (const r of list) {
     assert.ok(r.work && r.stepPrefix && r.ledger && r.why);
     assert.equal(seatWorkProblem(r.work, `${r.stepPrefix}x`), null);
-    assert.match(r.stepPrefix, /^[a-z]+-$/);
+    assert.match(r.stepPrefix, /^[a-z]+(-[a-z]+)*-$/);
     assert.doesNotMatch(r.stepPrefix, /judg|score|rank|floor|pair|effects/);
   }
 });
@@ -89,4 +89,35 @@ test('planted: only claude-seat and ensure-references know seatWork', () => {
     .split(path.sep).join('/')).sort();
   assert.deepEqual(users, ['tools/claude-seat.mjs',
     'tools/lib/ensure-references.mjs', 'tools/seat-work.test.mjs']);
+});
+
+test('4td, 4rr: a social post draft passes; unnamed work is refused',
+  () => {
+    assert.equal(seatWorkProblem('social-post', 'social-write'), null);
+    assert.equal(seatWorkProblem('social-post', 'social-write-r2'), null);
+    // a judge step is held even under the social prefix
+    assert.notEqual(seatWorkProblem('social-post', 'social-judge'), null);
+    assert.notEqual(seatWorkProblem('social-post', 'social-score-1'),
+      null);
+    // a prefix that is not social's, and work nobody named
+    assert.notEqual(seatWorkProblem('social-post', 'support-x'), null);
+    assert.notEqual(seatWorkProblem('social-reel', 'social-write'), null);
+    assert.notEqual(seatWorkProblem('', 'social-write'), null);
+    const row = seatWorkList().find((r) => r.work === 'social-post');
+    assert.deepEqual(row.pool, ['social-content']);
+  });
+
+test('4td: website-copy and caption drafts pass; judges and strays '
+  + 'do not', () => {
+  assert.equal(seatWorkProblem('website-copy', 'web-copy-home'), null);
+  assert.equal(seatWorkProblem('caption', 'caption-p1'), null);
+  for (const [w, s] of [['website-copy', 'web-copy-judge'],
+    ['website-copy', 'caption-p1'], ['website-copy', 'web-build'],
+    ['caption', 'caption-score'], ['caption', 'web-copy-home'],
+    ['caption', 'social-write'], ['web-copy', 'web-copy-home']]) {
+    assert.notEqual(seatWorkProblem(w, s), null, `${w}/${s}`);
+  }
+  const by = (w) => seatWorkList().find((r) => r.work === w);
+  assert.deepEqual(by('website-copy').pool, ['website']);
+  assert.deepEqual(by('caption').pool, ['social-content']);
 });

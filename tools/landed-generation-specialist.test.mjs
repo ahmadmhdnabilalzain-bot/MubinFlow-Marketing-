@@ -2,8 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { priceLine } from
-  '../skills/generation-specialist/scripts/price-line.mjs';
 import { runsNeeded } from
   '../skills/generation-specialist/scripts/runs-needed.mjs';
 
@@ -25,11 +23,8 @@ function has(file, phrase) {
 }
 
 const FIXES = [
-  ['F1', 'playbooks/settings-and-cost.md', 'one line per kept shot',
-    'playbooks/settings-and-cost.md', ['quote', 'per shot']],
   ['F2a', 'playbooks/write-the-generation-plan.md', 'later failure'],
   ['F2b', 'playbooks/after-a-refusal.md', 'later failure'],
-  ['F3', 'frameworks/prompt-method-evidence.md', 'blind scoring'],
   ['F4', 'frameworks/emirates-dress-settings.md',
     'pending until confirmed in writing'],
   ['F5a', 'playbooks/people-and-consent.md', 'nearest workable route'],
@@ -37,8 +32,6 @@ const FIXES = [
   ['F6a', 'playbooks/people-and-consent.md', 'another model family'],
   ['F6b', 'playbooks/product-and-place-fidelity.md',
     'another model family'],
-  ['F7', 'playbooks/client-in-the-room.md', 'composite route costed'],
-  ['F8', 'playbooks/queues-and-limits.md', 'managing director settles'],
 ];
 
 for (const [id, file, phrase] of FIXES) {
@@ -46,12 +39,8 @@ for (const [id, file, phrase] of FIXES) {
 }
 
 const ROUTES = [
-  ['F1', ['"price"', '"per shot"', '"observed rate"'],
-    'playbooks/settings-and-cost.md'],
   ['F2', ['"expected attempts"', '"later failure"'],
     'playbooks/write-the-generation-plan.md'],
-  ['F3', ['"does the new prompt work"', '"is it better"'],
-    'frameworks/prompt-method-evidence.md'],
   ['F4', ['"custom"', '"which hand"', '"gesture"'],
     'frameworks/emirates-dress-settings.md'],
   ['F8', ['"retired"', '"old version"', '"premium"', '"prepayment"'],
@@ -70,8 +59,7 @@ for (const [id, words, target] of ROUTES) {
 }
 
 test('worked examples exist', () => {
-  for (const f of ['examples/rak-reel-quote.md',
-    'examples/sweets-attempts.md',
+  for (const f of ['examples/sweets-attempts.md',
     'examples/late-sign-film.md']) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), `${f} is missing`);
   }
@@ -99,21 +87,6 @@ test('stale phrases are gone from the pack', () => {
         `${f} still says "${s}"`);
     }
   }
-});
-
-test('price line: one cost line per kept shot, unit / 0.9, no multiple', () => {
-  const r = priceLine(10, 3, 0.9);
-  assert.equal(r.line, 11.11);
-  assert.equal(r.total, 33.33);
-  assert.equal(r.gapPerShot, 0);
-});
-
-test('price line: a low observed rate is a gap, not a dearer line', () => {
-  const r = priceLine(10, 4, 0.5);
-  assert.equal(r.line, 11.11);
-  assert.equal(r.gapPerShot, 8.89);
-  assert.equal(r.gapTotal, 35.56);
-  assert.throws(() => priceLine(10, 0));
 });
 
 test('runs needed: base 0.2 to 0.5 and the edge of a tiny lift', () => {

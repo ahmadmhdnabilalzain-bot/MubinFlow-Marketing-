@@ -28,3 +28,23 @@ export function glAllowed() {
 export const setGl = (on) => {
   document.documentElement.dataset.gl = on ? 'on' : 'off';
 };
+
+// Device pixel ratio, never above 2 (WebGL budget, 4sh 67).
+export const pixelRatio = () => Math.min(devicePixelRatio, 2);
+
+// Calls onChange(false) while the element is off screen or the tab is
+// hidden, and onChange(true) when it is back: frames nobody sees are
+// never drawn (WebGL budget, 4sh 67).
+export function whenVisible(el, onChange) {
+  let seen = true;
+  let shown = !document.hidden;
+  const emit = () => onChange(seen && shown);
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    emit();
+  }).observe(el);
+  document.addEventListener('visibilitychange', () => {
+    shown = !document.hidden;
+    emit();
+  });
+}

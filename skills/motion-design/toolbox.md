@@ -274,7 +274,7 @@ The decision rules above pick by capability; this picks by brief.
 - A designer's vector animation in a piece: Lottie in a page host with
   a recorded licence, or redraw it.
 - A page people scroll, not a video: not this table; use Motion and
-  Lenis ([tool-motion-libraries.md](tool-motion-libraries.md)).
+  native scroll ([tool-motion-libraries.md](tool-motion-libraries.md)).
 
 Traps: choosing by habit; combining three tools where one page tool
 would do; treating "rendered once" as proof the piece is good

@@ -7,15 +7,6 @@ and what it cannot prove. Rules on labelling and client records are in
 
 ## What carries it
 
-- Omni films: invisible, "detected programmatically" [S1].
-- Nano Banana pictures: every image [S13].
-- Lyria music and TTS speech, including replicated voices: an inaudible
-  audio watermark [S39][S38].
-- Google describes SynthID across images, video, audio and text from
-  Gemini, Imagen, Lyria and Veo, and over 10 billion pieces so far
-  [S44]. The text watermark covers text from the Gemini app and web
-  experience; the pages read do not say API text carries it [S43]
-  [unverified].
 - Partners can embed it too (NVIDIA, and others) [S44][S43].
 
 ## Who can check
@@ -24,7 +15,7 @@ and what it cannot prove. Rules on labelling and client records are in
   it says whether a SynthID watermark was found and highlights the
   likelier segments or areas. It reads Google's marks and those of named
   partners (OpenAI, NVIDIA, Kakao; Apple said to follow) [S43][S44].
-- Gemini, Search and Chrome: upload a file and ask whether Google AI
+- Gemini, Search and Chrome: upload a file and ask whether Google
   made or changed it [S43].
 - A programme cannot call a detector: no Gemini API page read offers one. A
   check is made only in the portal or the Gemini app [S43] [S1][judgment];
@@ -44,7 +35,7 @@ A marked file may have been edited; the mark stays [S43].
 
 ## What a "not found" does not mean
 
-- Not made by AI: any other tool, an unmarked model or a stripped file
+- Not made by a model: any other tool, an unmarked model or a stripped file
   gives no mark. "Not found" never proves a file is real [judgment].
 - Not made by Google: marks cover only some products and dates [S43].
 - Weak or damaged marks may fail even on Google output; no failure rate
@@ -62,7 +53,7 @@ A marked file may have been edited; the mark stays [S43].
   determined attackers, and that a watermark is one tool beside others,
   not a complete answer [S45][S46].
 - No page gives numbers for heavy grading, screen recording, re-shooting
-  a screen, AI upscaling or re-generation. Treat those as unknown and
+  a screen, upscaling by a model or re-generation. Treat those as unknown and
   keep the original [S43][judgment].
 
 ## Working rules for the product [judgment]
@@ -71,13 +62,14 @@ A marked file may have been edited; the mark stays [S43].
    generated asset as provenance. That is stronger than any later check.
 2. A film that mixes real footage and generated shots: the mark may sit
    only in the generated shots. Log which shots were generated.
-3. A client asking "prove it is AI" gets the interaction record plus a
+3. A client asking "prove it is generated" gets the interaction record plus a
    a note that the portal check is the client's to run, with the caveat
    above.
-4. A client asking "prove it is not AI" gets the shoot records. A
+4. A client asking "prove it is not generated" gets the shoot records. A
    detector cannot say that.
 5. Do not remove, hide or try to weaken a mark, and do not describe a
-   mark as a label. It is invisible; a visible AI label is a separate
+   mark as a label. It is invisible; a visible generated-content label is a
+   separate
    duty (`terms-and-rights.md`; UAE rules in `../compliance/SKILL.md`).
 6. Never state or imply that a mark makes content compliant, certified
    or approved by any regulator.
@@ -98,19 +90,20 @@ A marked file may have been edited; the mark stays [S43].
   invisible; a visible label is a separate duty.
 - Promising a detector result in the sheet: nothing here can run the
   portal, so the sheet says "not checkable by machine".
-- Running a "found" on a mixed film and calling the whole film AI:
+- Running a "found" on a mixed film and calling the whole film generated:
   the mark may sit only in generated shots.
 - Re-using generated speech as a voice sample: replication refuses
   input that already carries a mark.
 
 ## Choosing
 
-- The client asks "was this made with AI": answer from the interaction
+- The client asks "was this made by a model": answer from the interaction
   record, kept with the original; offer the portal check as theirs to
   run, with the caveat above.
 - The client asks "prove it is real": the shoot records and raw files;
   a detector cannot prove that.
-- A platform asks for an AI label: apply the platform's own label and
+- A platform asks for a generated-content label: apply the platform's own label
+  and
   the compliance pack's rule; the invisible mark does not satisfy it.
 - Whether to keep the original: always, with the interaction id; it is
   stronger than any later check.

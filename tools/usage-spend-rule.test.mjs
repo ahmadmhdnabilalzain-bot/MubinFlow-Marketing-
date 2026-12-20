@@ -1,6 +1,7 @@
 // The gateway and the owner's spend rule (LEDGER 4qb, am-31, am-32):
 // a no-cap rule lifts the cap test, a half-written one does not, and
 // the free `capRefusal` answers what the gateway would.
+import './lib/gate-testkit.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";

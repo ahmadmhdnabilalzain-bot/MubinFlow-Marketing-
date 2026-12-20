@@ -13,9 +13,10 @@ keyword research, briefs and pages. Structure and hreflang are in
    page agrees: alef with and without hamza, ta marbuta and ha, ya and
    alef maqsura, with or without diacritics, Arabic or Western digits.
    [judgment]
-3. Dialect: Gulf Arabic queries differ from Modern Standard Arabic;
-   check autocomplete, related searches and Search Console for the
-   spellings people use, per country. [judgment]
+3. Dialect: UAE searchers type both Modern Standard Arabic and spoken
+   forms; check autocomplete, related searches and Search Console for
+   the spellings people use in the UAE. Our own copy stays formal
+   Modern Standard Arabic unless the client asks (4rh). [judgment]
 4. Latin-letter Arabic (arabizi) and mixed queries (English term with an
    Arabic word) are separate lists; test each on the results page.
 5. Page type per query comes from the live results in that language;
@@ -70,8 +71,9 @@ least two sources and a note of which is a guess.
 1. Variant harvest. For each head term collect Arabic spellings from
    autocomplete, related searches, Search Console and WhatsApp
    messages; cluster them only if the results page agrees.
-2. Gulf check. Mark each phrase as MSA, Gulf or Levantine by the
-   attested-usage check; use Gulf phrasing where the buyer is local.
+2. Register check. Mark each phrase as MSA or spoken UAE usage by the
+   attested-usage check; write our copy in MSA unless the client asks
+   for the spoken form (4rh).
 3. Digits and diacritics test. Search each cluster with Arabic-Indic and
    Western digits and with and without diacritics; keep the form people
    use.

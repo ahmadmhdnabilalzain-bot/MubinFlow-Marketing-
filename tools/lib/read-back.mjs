@@ -154,6 +154,8 @@ export function taskOf(order) {
     + 'that every product is an all-in-one system for its sector (it '
     + 'covers every part of a company\'s work, smooths workflow and '
     + 'reporting, connects with smart tools; never only a CRM or ERP), '
+    + 'the word AI only where a sentence says a product integrates with '
+    + 'AI tools, otherwise "smart" (never AI for our own work), '
     + 'one line per filed product source ("Insurance Brokers: Live; '
     + 'facts from the MubinFlow product repository"; Coming soon for '
     + 'Projects Management and Factories; never the source\'s own name), '

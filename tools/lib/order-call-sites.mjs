@@ -27,6 +27,10 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(call, order)' },
   { file: 'tools/profile-pictures.mjs', call: 'picture art direction',
     needle: 'orderAsk(raw, fs.existsSync(orderFile)' },
+  { file: 'tools/lib/social-pictures.mjs', call: 'picture prompt writer',
+    needle: 'orderAsk(claudeAsk, d.order)' },
+  { file: 'tools/social-order-live.mjs', call: 'social copywriter (loop)',
+    needle: 'orderAsk(claudeAsk, orderFile)' },
   { file: 'tools/logo-live-run.mjs', call: 'logo order agents',
     needle: 'orderAsk(raw, orderFile)' },
   { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
@@ -39,6 +43,12 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/gen-loop-session.mjs',
+    why: 'the review is shown the run\'s own first message, which '
+      + 'carries the order context' },
+  { file: 'tools/lib/gen-loop-scan.mjs',
+    why: 'the loop\'s scan names the seat command in a pattern; it asks '
+      + 'nothing' },
   { file: 'tools/lib/client-flow-commands.mjs',
     why: 'the read-back seat sees only the signed brief and its '
       + 'amendments, never the order context, by design' },

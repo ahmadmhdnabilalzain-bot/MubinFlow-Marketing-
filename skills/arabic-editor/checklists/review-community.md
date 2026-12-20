@@ -1,10 +1,6 @@
 # Review check: replies and community text
 
-Marks: `[!]` is a line whose failure may block the document, but
-only on a ground the protocol names: a fault of fact, a broken rule, a
-figure with no basis, harm to the client, or your own department
-unable to deliver what the document commits it to. A failure of a
-line marked `[ ]` is a note: advice that never holds the document.
+Marks: see [checklist marks](../frameworks/checklist-marks.md).
 
 Run on reply templates and drafted replies.
 

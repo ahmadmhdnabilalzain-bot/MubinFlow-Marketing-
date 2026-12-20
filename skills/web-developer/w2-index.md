@@ -24,7 +24,7 @@ allowed and reduced). Each file says what was measured.
   [scroll-scrubbed image sequence](library/w2/scroll-sequence.md).
 - The same effects without GSAP, with Motion and a sticky pin:
   [open twins](library/w2/open-twins.md).
-- Smooth scroll, anchors, Lenis limits, reduced motion:
+- Scroll that stays native, anchors, reduced motion:
   [smooth scroll](library/w2/smooth-scroll.md).
 - CSS scroll timelines, view transitions on one page and between
   pages, direction-aware transitions:
@@ -65,9 +65,8 @@ allowed and reduced). Each file says what was measured.
 
 ## Corrections to earlier files (not made here)
 
-- The [open motion stack](frameworks/open-motion-stack.md) says Lenis
-  turning off under reduced motion is unverified. The 1.3.30 README
-  says it is on by default (`respectReducedMotion`).
+- The [open motion stack](frameworks/open-motion-stack.md) keeps native
+  scroll only; no smooth-scroll library is used.
 - The same file lists the support of CSS scroll-driven animations as
   Chrome 115, Firefox 159 and Safari 26. MDN now marks
   `animation-timeline` Baseline 2026, newly available.

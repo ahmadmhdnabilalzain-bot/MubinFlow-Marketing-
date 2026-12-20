@@ -165,7 +165,7 @@ the same text repeatedly, which can raise account risk
 ## Failure modes
 
 - Assuming organic posts are exempt.
-- Reusing copy from a US clinic: different rules.
+- Reusing copy from another country's clinic: different rules.
 - A "disclaimer" that contradicts the headline.
 
 Guidance for marketers, not legal advice; check the primary source and note the

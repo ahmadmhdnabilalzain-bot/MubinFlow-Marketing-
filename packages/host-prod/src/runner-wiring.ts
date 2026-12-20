@@ -8,6 +8,9 @@ import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
 import { searchWiring, type Ask } from "./search-doors";
 import type { RunnerWiring } from "./runner-steps";
+import { logoWiring } from "./logo-wiring";
+import { httpsMailTransport } from "./mail-transport";
+import { reportMail } from "./runner-mail";
 
 type Env = Record<string, string | undefined>;
 
@@ -61,6 +64,26 @@ export function withSupportLink<W extends object>(w: W, env: Env):
 W & { supportLink?: string } {
   const supportLink = supportLinkOf(env);
   return supportLink ? Object.assign(w, { supportLink }) : w;
+}
+
+/** The social content order's ports (LEDGER 4rr, 4sk): the job's own
+ * over the host's records, the agents through the knowledge door. Only
+ * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
+ * (`MARKETING_SOCIAL_DIR`) are set, and the wiring is there. */
+async function socialOf(h: ProdHost, env: Env):
+Promise<RunnerWiring["social"]> {
+  const model = env.MARKETING_SOCIAL_MODEL;
+  const base = env.MARKETING_SOCIAL_DIR;
+  if (!model || !base) return undefined;
+  const file = path.resolve(import.meta.dirname,
+    "../../../tools/lib/social-order-wiring.mjs");
+  if (!fs.existsSync(file)) return undefined;
+  const w = await import(pathToFileURL(file).href) as {
+    socialOrderWiring(o: { records: unknown; model: string; base: string;
+      jobsRoot: string }): Promise<{ ports: RunnerWiring["social"] }> };
+  const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
+  return (await w.socialOrderWiring({ records: pgRecords(h.db,
+    h.time.iso), model, base, jobsRoot })).ports;
 }
 
 const REPO = path.resolve(import.meta.dirname, "../../..");
@@ -125,6 +148,21 @@ function openSearch(h: ProdHost) {
   };
 }
 
+/** Names in the host's report what the environment leaves out: the
+ * order folder (no website order ticks without it) and the mail
+ * provider (nothing is mailed, the rows stay queued). */
+async function sayWhat(h: ProdHost, env: Env, tools: unknown,
+  mail: RunnerWiring["mail"]): Promise<void> {
+  const dir = env.MARKETING_ORDERS_DIR;
+  if (!dir) h.setPart("runner:orders", "not-connected", "MARKETING_ORDERS_DIR "
+    + "is not set: no website order ticks, and no reminder or close runs");
+  else if (!tools) h.setPart("runner:orders", "not-connected",
+    "MARKETING_ORDERS_DIR is set but the flow tools did not load: no "
+    + "website order ticks");
+  else h.setPart("runner:orders", "on", "MARKETING_ORDERS_DIR is set");
+  await reportMail(h, mail?.transport ?? null, mail?.why ?? "");
+}
+
 export async function wiringOf(h: ProdHost, env: Env = process.env):
 Promise<RunnerWiring> {
   const orders = await ordersOf(h, env).catch(() => undefined);
@@ -132,18 +170,27 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const deliver = tools ? await deliverOf(h).catch(() => undefined)
     : undefined;
+  const social = await socialOf(h, env).catch(() => undefined);
   const ask = env.MARKETING_SEARCH_OUT ? await askOf(env)
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
-  return { env, ...(search ? { search } : {}),
+  const mail = httpsMailTransport(env);
+  await sayWhat(h, env, tools, mail);
+  const self: { w?: RunnerWiring } = {};
+  const logo = logoWiring(h, () => self.w!, "runner");
+  const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
+    logo: logo.machine, jobs: logo.jobs,
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),
     ...(deliver ? { deliver } : {}),
+    ...(social ? { social } : {}),
     ...(env.MARKETING_BUILDS_DIR ? { builds: env.MARKETING_BUILDS_DIR }
       : {}),
     ...(env.MARKETING_HOST_IP ? { hostIp: env.MARKETING_HOST_IP } : {}),
     ...(env.MARKETING_BASE_PATH !== undefined ? { base:
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
+  self.w = wired;
+  return wired;
 }

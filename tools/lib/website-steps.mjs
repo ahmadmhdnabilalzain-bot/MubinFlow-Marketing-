@@ -49,7 +49,7 @@ export function allowance(order, step, o = {}) {
   const kind = VISUAL_KIND[step];
   const cfg = o.premake ?? premakeConfig();
   const refused = kind ? premake({ kind, madeBy: 'agent-flow', inputs: [],
-    prompt: '', checklist: guidelinesOf(cfg).files },
+    prompt: '', checklist: o.checklist ?? guidelinesOf(cfg).files },
   { config: o.premake }) : [];
   if (refused.length > 0) return { ok: false, reason: `premake: ${refused
     .map((r) => `${r.rule}: ${r.why}`).join('; ')}` };
@@ -85,7 +85,8 @@ export async function runBound(step, ctx) {
     `no flow function is bound to ${step}`);
   const order = readJson(file);
   if (filed(order, step)) return { ok: true, note: `${step} already filed` };
-  const may = allowance(order, step, { premake: ctx.premake });
+  const may = allowance(order, step, { premake: ctx.premake,
+    checklist: ctx.checklist });
   if (!may.ok) return fail('not-connected', may.reason);
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',

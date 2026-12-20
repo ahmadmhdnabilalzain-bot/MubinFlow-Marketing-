@@ -42,7 +42,7 @@ Verified: 2026-12-14
 - Short flow: 3 steps or fewer for booking an appointment; checkout
   about 5 steps in the average e-commerce site [S61] but fewer is better.
 - Guest checkout by default; account creation after the order.
-- Show total cost (including VAT, delivery, fees in AED) before the last
+- Show total cost (delivery and fees in AED) before the last
   step; surprise cost is a leading reason to abandon. [judgment]
 - Every step: a single primary action, a way back, progress shown.
 - Entry points: ads and social links land on the page for that offer,
@@ -90,8 +90,8 @@ Remove it where it costs, keep it where it protects.
 ## Traps
 
 - A nav built around internal teams ("Solutions", "Resources"): the
-  visitor looks for the task and leaves. Test labels with five people
-  who match the audience, not colleagues.
+  visitor looks for the task and leaves. Test labels with task walks by the
+  reviewer seats, written as the audience would search.
 - Search that returns nothing for a word in one language when the
   catalogue holds it in the other: index Arabic and English names for
   each item.
@@ -110,7 +110,7 @@ Remove it where it costs, keep it where it protects.
   with real task wording is enough.
 - Funnel numbers and recordings, then fix: fits a live flow with
   traffic. Does not fit a launch week with no data; use a task walk
-  with five people, and fix the stalls you see.
+  by the reviewer seats, and fix the stalls you see.
 - Prototype in HTML (the method above) against a click-through in a
   design tool: HTML tests real keyboards, phone widths and Arabic
   text; a click-through is faster for a first look at labels.

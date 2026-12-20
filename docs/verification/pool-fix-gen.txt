@@ -1,0 +1,51 @@
+FIX-GEN live run (4kg), 2026-12-20: one picture plan and prompt draft through the real seat
+Case: square weekend seafood-grill post for an invented family restaurant, Dubai Marina.
+Seat: tools/claude-seat.mjs, model claude-sonnet-5-5, --work picture-making, review hold on (4ts), pack = generation-specialist SKILL.md + prompt anatomy + Arabic-in-images + Nano Banana 3 maker file.
+Job INT-w-fixgen, cap USD 0.50. Cost of the seat: USD 0.2363 (draft step; review held). No picture or film call was made.
+
+== 1. Seat output (verbatim) ==
+Al Mina Grill: picture plan and prompt draft (held for review, nothing made)
+
+Aim: one appetising still of a weekend seafood grill that makes a family in Dubai Marina want to book a table. The picture carries the food only. The offer is told in the layout step.
+
+Before spend: a reference sheet of three to five named pieces from leading seafood and grill brands, made first, then judged side by side by a viewer who did not make the picture.
+
+Route: Nano Banana 3 through fal.
+
+Ratio and size: 1:1. Master 2048 x 2048, cut to 1080 x 1080 for Instagram, never upscaled.
+
+Prompt (English only):
+"Photorealistic overhead-angled editorial food photograph of a weekend seafood grill on a dark slate table: whole grilled sea bass, large prawns in the shell, calamari rings and half a charred lemon, with a small bowl of herbed butter and a few sprigs of fresh parsley. Visible grill marks, glistening juices, natural steam. One warm low-angle key light from the left, soft shadows falling right, matte natural colour grade, shallow but believable depth of field. The top third of the frame is dark, clean negative space. No people, no hands, no text, no lettering, no logo, no packaging, no glowing effects, no haze."
+
+What the renderer adds later: the Arabic headline and offer line (IBM Plex Sans Arabic, no letter-spacing, set right to left), the Al Mina Grill logo, a booking action button reading "Book your table", and a soft scrim for contrast. The copy sits in the top third and the lower margin.
+
+Attempts planned: two at most. The second changes only what the first failed on, and any rejects are logged with their cause.
+
+Check list:
+1. No letters, glyphs or fake signage anywhere in the picture.
+2. No people, hands or faces.
+3. Fish, prawns and cutlery look anatomically and physically correct.
+4. Dishes match what the restaurant actually serves, checked against the client's menu and photographs.
+5. One light direction and one grade; no teal-and-orange, bokeh or over-saturation.
+6. Top third is clear enough for the Arabic block at AA contrast.
+7. A viewer would not guess it was generated: no waxy surfaces, no melted edges.
+8. No price or offer claim appears in the picture.
+9. Prompt log and AI-use list are filled in and the file is named descriptively.
+
+== 2. node tools/check-picture-plan.mjs ==
+/tmp/claude-0/s/010447876830/scratchpad/run/plan.md: line 1: the plan must state a cap ("cap of N") and a total ("Total at most N")
+== 3. pre-make gate on the plan's prompt (kind pictures, made by nano-banana-3) ==
+[
+ {
+  "rule": "4tr",
+  "why": "visual making is paused (pictures); the lead lifts it on the owner's word"
+ },
+ {
+  "rule": "checklist",
+  "why": "the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+ }
+]
+Expected refusal: visual making is paused (4tr) and no guideline answers are listed. Nothing was rendered.
+
+== 4. Reading ==
+The prompt carries no Arabic, no lettering, no logo, no person; Arabic is left to the renderer; attempts planned at two. The plan lacks the cap and total lines the plan checker wants; that belongs to the order flow, not the pack.

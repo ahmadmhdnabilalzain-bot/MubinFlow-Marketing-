@@ -237,6 +237,5 @@ assets supplied.
   Reels: not found. Looked at Meta Business Help via search,
   2026-12-11; Instagram's Creators pages not reached.
 
-No platform gives dialect advice; the dialect choice is ours
-(`copywriter` dialect files). Search summaries only; re-read the
-official page before quoting. Arabic lines stay `[4cx pending]`.
+Arabic register and dialect: see
+[arabic register](../frameworks/arabic-register.md).

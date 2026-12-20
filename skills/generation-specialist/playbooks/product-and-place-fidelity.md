@@ -29,7 +29,7 @@ The client's product photographs and pack files, the venue references
    ([no photographs](stall-plan-no-photographs.md)).
 3. Real text is never generated: label copy, the logo and any Arabic on
    a surface are composited from the client's file, not drawn by a
-   model ([Arabic text test](arabic-text-model-test.md)).
+   model ([Arabic text test](../frameworks/arabic-in-images.md)).
 4. Place fidelity rule: a film that names a real place is shot there or
    built from references of it. A generated plate of the harbour, the
    skyline, the shop or the street is not the place. Done when each
@@ -116,7 +116,7 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
 
 ## Decision points
 
-- The client says "just have the AI make the box": the box is
+- The client says "just have the model make the box": the box is
   composited from the real pack file, or the shot waits for a photograph.
 - A model returns the right place with wrong signage: composite the real
   sign; do not reroll for luck.

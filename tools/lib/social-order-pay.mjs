@@ -4,9 +4,12 @@
 // tolerance, then the event's own fields). Nothing a person types and
 // no flag marks an order paid. `fakeEvent` makes a signed test-mode
 // event the way Stripe's signing does, for the live run's HTTP edge.
+import './ts-load.mjs';
 import { createHmac } from 'node:crypto';
-import { eventOf, signatureOk } from '../../packages/pay-stripe/src/index.ts';
-import { paymentRecord } from '../../packages/signup/src/callback.ts';
+const { eventOf, signatureOk } = await import(
+  '../../packages/pay-stripe/src/index.ts');
+const { paymentRecord } = await import(
+  '../../packages/signup/src/callback.ts');
 
 /** A signed `checkout.session.completed` body and its header. */
 export function fakeEvent({ client, order, amount, secret, nowMs, id }) {

@@ -48,11 +48,11 @@ is an idea: "a modern, clean wordmark" is a style and has none;
    wordmark ideas, two symbol ideas and one that starts from the
    Arabic. Say for each which script leads. Done when 8 to 12
    distinct lines exist.
-5. Pick three, and say why in one sentence each. Use
-   [judging between two marks](../frameworks/judging-a-mark.md):
+5. Pick five, and say why in one sentence each. Use
+   [judging between marks](../frameworks/judging-a-mark.md):
    prefer the found idea to the invented one, the idea that
    survives being one colour and 16 px in your head, the one a
-   member of staff could explain. The three must differ in kind of
+   member of staff could explain. The five must differ in kind of
    idea, not only in form. Done when each pick has its sentence
    and the studied piece it will be held against.
 6. Record the move. Beside the default write why you left it, in a
@@ -81,12 +81,12 @@ is an idea: "a modern, clean wordmark" is a style and has none;
 ## Quality gate
 
 The default is named and answered; 8 to 12 lines, each an idea;
-three picks with reasons and a studied piece each; nothing drawn
+five picks with reasons and a studied piece each; nothing drawn
 yet.
 
 ## Output
 
-The concept list: default, concepts, three picks with reasons, the
+The concept list: default, concepts, five picks with reasons, the
 log line. It is attached to `logo-routes` and summarised in its
 "Search before drawing" section.
 
@@ -94,7 +94,7 @@ log line. It is attached to `logo-routes` and summarised in its
 
 - Concepts that name a style, a font or a colour and no idea.
 - Twelve lines that are four ideas in three finishes.
-- Picking the three you can draw most easily.
+- Picking the five you can draw most easily.
 - Leaving the default for a reason that would fit any client.
 - Sketching "just to see" before the picks are written: the first
   drawing then wins by existing.
@@ -115,7 +115,7 @@ About an hour.
   Google's own type guidance has designers sketch and choose type
   alongside, and pull a logo apart into parts that can be reconfigured
   [S13407].
-- Keep the literal pick: fits at most one of the two shown routes
+- Keep the literal pick: fits at most one of the five routes
   (see beyond the literal).
 
 ## What the sources add, read 14 Dec 2026

@@ -66,8 +66,8 @@ Reviewer, YYYY-MM-DD and outcome.
 ## Release scorecard
 The scorecard of the quality bar, for a piece of media; or "Not
 applicable:" and why (a layout reviewed before an export exists).
-- Pass mark: 85 for a routine piece, 90 for the campaign's leading
-  piece.
+- Pass mark: see [review bar](../checklists/review-bar.md); it is not
+  restated here (R9, 4uc).
 - Areas: Markdown table, Area | Weight | Points. The ten areas in the
   bar's order, each with its fixed weight; Points is a number up to the
   weight, or "Not scored:" and the input missing.

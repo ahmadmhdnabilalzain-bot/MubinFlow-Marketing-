@@ -16,11 +16,8 @@ in [plugin chains](plugin-chains.md).
 
 - Loudness and peak are separate. Integrated loudness (LUFS) is the
   average over the programme; true peak (dBTP) is the highest value of
-  the reconstructed wave. The EBU target for programmes is -23.0 LUFS
-  with a true peak no higher than -1 dBTP [S6900]. The 2023 text read
-  on 2026-12-14 allows plus or minus 1.0 LU only where the target is
-  not practically reachable (live), and 0.2 LU for meter error
-  [S12800]; the earlier 0.5 LU reading is not in that text.
+  the reconstructed wave. The delivery spec sets the targets; measure
+  both against it.
   BS.1770-5 (11/2023), "In force", defines the measure; BS.1770-4 is
   superseded [S6901] [S40204].
 - Loudness range is the spread of short-term loudness: the 10th to the

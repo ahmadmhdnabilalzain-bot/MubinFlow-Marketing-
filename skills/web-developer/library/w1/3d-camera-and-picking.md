@@ -98,9 +98,9 @@ window.__report = { tris,
 window.__ready = true; window.__cam = () => cam.position.toArray();
 ```
 
-Scroll smoothing libraries (Lenis) are optional: use one when the
-camera must feel continuous with wheel steps, keep native scroll
-position, and switch it off for reduced motion
+No scroll smoothing library is used (4sh item 103): the camera reads
+the native scroll position and follows it with a damped value, which
+is off for reduced motion
 ([open motion stack](../../frameworks/open-motion-stack.md)).
 
 ## Selective rendering, from a studio write-up

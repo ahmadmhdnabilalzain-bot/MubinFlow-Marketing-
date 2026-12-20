@@ -144,7 +144,7 @@ reviews: "pour over coffee at home". Support: "how much coffee per cup".
   timing" in English; the Arabic post carries its own lead phrase,
   typed as searchers type it (no vowel marks), only if autocomplete
   returned it. «قهوة مقطّرة» may read as distilled, not poured, so the
-  Arabic Editor and the gulf reader choose the term `[AU pending]`.
+  Arabic Editor chooses the term and the Arabic gate (4me) settles it.
 - Tags: #roastedindubai #homebrew #قهوة_مختصة (each tested; none
   repeats the lead phrase joined together).
 - Deliverable row: lead phrase, source "customer review 14 Nov",

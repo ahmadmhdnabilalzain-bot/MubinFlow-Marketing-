@@ -27,6 +27,7 @@
 //   node tools/visual-flow.mjs answer <order.json> --id q1 --by <name>
 //     (--option <key> | --said "<words>")   remind <order.json>
 //     read-questions <order.json> (the read's open fields as questions)
+//     brief-arabic <order.json> (the Arabic seat drafts the brief)
 //     readback <order.json> (a second seat restates the signed brief;
 //     a fact mismatch holds the order)   readback-confirm <order.json>
 //     --typed <word> --by <name>   questions <order.json>
@@ -291,10 +292,16 @@ async function send(file, picture, opts) {
 }
 
 const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
-  'readback', 'readback-confirm', 'questions'];
+  'readback', 'readback-confirm', 'brief-arabic', 'questions'];
 
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
+  if ((cmd === 'make' || cmd === 'signoff') && !(file && rec)) {
+    console.log(`usage: node tools/visual-flow.mjs ${cmd} <order.json> `
+      + '<artifact> [--job-number <n>]');
+    process.exitCode = 1;
+    return;
+  }
   // make and signoff make and judge no picture: text products only
   // a maker's own record judges no picture (4sm): no references needed
   const makeRecord = cmd === 'step' && read(rec).kind === 'make';

@@ -29,7 +29,7 @@ text; for the client's reader."
    work, edition), copied from that source, never from memory. No
    source, no line. A diacritic differing from the source is a
    finding; a diacritic the editor would add is not.
-2. **Nabati or dialect verse** needs the attested-usage voice step
+2. **Nabati or dialect verse** needs the Arabic gate (4me)
    and the family's or poet's own written version. Until then it is
    "pending the client's reader". The editor offers no rewrite.
 3. **A claim about the verse** (its metre, its age, "original",

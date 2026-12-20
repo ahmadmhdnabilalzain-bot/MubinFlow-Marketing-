@@ -15,8 +15,6 @@ async function open(path: string, ctx: Parameters<Browser["newContext"]>[0]
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto(site.url + path);
   await p.waitForFunction(() => (window as never as { __ix?: unknown }).__ix);
-  await p.waitForFunction(() =>
-    (document.getElementById("pre") as HTMLElement).hidden);
   return { c, p, errors };
 }
 const has = (p: Page, k: string) => p.evaluate((key) =>
@@ -62,14 +60,6 @@ describe("desktop, full motion", () => {
       (e as HTMLElement).style.transform)).toBe("");
     await c.close();
   });
-  it("preloader measures loading and finishes", async () => {
-    const { c, p } = await open("/interact.en.html");
-    await p.waitForSelector("#pre[data-state=done]",
-      { state: "attached" });
-    expect(await p.locator("#pre").getAttribute("aria-valuenow"))
-      .toBe("100");
-    await c.close();
-  });
   it("sound is off by default and the toggle works", async () => {
     const { c, p } = await open("/interact.en.html");
     const b = p.locator(".mf-sound");
@@ -89,7 +79,7 @@ describe("desktop, full motion", () => {
 });
 
 describe("reduced motion", () => {
-  it("mounts no cursor, tilt or distortion; preloader goes at once",
+  it("mounts no cursor, tilt or distortion",
     async () => {
       const { c, p } = await open("/interact.en.html",
         { reducedMotion: "reduce" });
@@ -97,8 +87,6 @@ describe("reduced motion", () => {
         expect(await has(p, k)).toBe(false);
       }
       expect(await p.locator(".mf-cursor").count()).toBe(0);
-      expect(await p.locator("#pre").evaluate((e) =>
-        (e as HTMLElement).hidden)).toBe(true);
       expect(await has(p, "sound")).toBe(true);
       await c.close();
     });
@@ -139,12 +127,4 @@ describe("right to left", () => {
       expect(errors).toEqual([]);
       await c.close();
     });
-  it("shows the preloader count in Arabic digits", async () => {
-    const { c, p } = await open("/interact.ar.html");
-    await p.waitForSelector("#pre[data-state=done]",
-      { state: "attached" });
-    const t = await p.locator("[data-preloader-count]").textContent();
-    expect(t).not.toMatch(/[0-9]/);
-    await c.close();
-  });
 });

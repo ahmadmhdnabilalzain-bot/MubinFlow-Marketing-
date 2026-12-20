@@ -6,7 +6,7 @@ Read when a doubt about a word, a collocation or a spelling needs more
 than a dictionary: is this phrase attested, how common is this form,
 can a tool segment or tag this text. Names the free tools and
 corpora, what each can answer, what each cannot, and which need the
-owner. The attested-usage sample in the dialect framework stays the
+owner. The Arabic gate (4me) stays the
 agency's own test; this file feeds it.
 
 ## Map

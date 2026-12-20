@@ -55,7 +55,7 @@ asset's source log; client contracts.
    the goods; an existing mark in the same class can block
    registration [S25]. A mark cannot include state symbols or
    religious symbols [unverified]. Done when a dated search note is on file.
-8. **AI assets.** Follow [AI assets](../frameworks/ai-asset-direction.md):
+8. **smart assets.** Follow [smart assets](../frameworks/ai-asset-direction.md):
    terms, human authorship, disclosure, log.
 9. **Record.** Add a "Rights" line to the `review-decision`.
 

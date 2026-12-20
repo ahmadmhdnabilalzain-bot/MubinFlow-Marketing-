@@ -141,7 +141,8 @@ with no sideways overflow. The frame rate held at 60.
 - Flip: View Transitions for cross-page and same-page moves, or
   Motion `layout` in React. View transitions built in the CSS file;
   Motion `layout` [docs only, not run here].
-- Smooth scroll: Lenis, in [smooth scroll](smooth-scroll.md).
+- Smooth scroll: not used; native scroll, in
+  [smooth scroll](smooth-scroll.md).
 - Cursor followers: `pointermove` and a CSS transform, in
   [cursor and hover](cursor-micro.md).
 
@@ -165,7 +166,5 @@ default (LEDGER 4gx).
 
 - A scripted scroll listener that reads layout on every event. Use
   `scroll()` or a CSS timeline.
-- Both Lenis and a CSS `scroll()` timeline assumed to conflict: they
-  do not. Lenis writes the native scroll position, so CSS timelines
-  follow it (checked: bar scale rose 0.21 to 1.0 over five wheel
-  steps with Lenis running). [S608]
+- A CSS `scroll()` timeline assumed to need a scroll library: it does
+  not. It follows the native scroll position. [S608]

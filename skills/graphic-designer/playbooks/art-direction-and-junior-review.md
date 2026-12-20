@@ -40,7 +40,7 @@ Review in layers; do not comment on polish before the idea is right.
    `licensing.md`).
 6. Arabic and English beside each other (`bilingual.md`); the Arabic
    words by the automated chain: OCR read-back, shaping check,
-   three-reader panel, attested-usage sheet, back-translation. The
+   the Arabic gate (4me), attested-usage sheet, back-translation. The
    residual risk (dialect nuance) goes in the review note, never to
    a person.
 7. Details: kerning, orphans, edges, export, names (`pre-handoff.md`

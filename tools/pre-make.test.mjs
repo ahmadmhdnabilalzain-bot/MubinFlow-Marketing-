@@ -204,3 +204,53 @@ test("assertPremake names every refusal", () => {
     assert.ok(e.refusals.length >= 2);
   }
 });
+
+test("planted: no environment variable lifts the pause (4tr)", () => {
+  for (const env of [{ VITEST: "1" }, { NODE_TEST_CONTEXT: "child-v8" },
+    { VITEST: "1", NODE_TEST_CONTEXT: "child-v8", CI: "1" }]) {
+    const out = execFileSync("node", ["tools/fixtures/premake-env.mjs"],
+      { env: { ...process.env, ...env }, encoding: "utf8" });
+    assert.deepEqual(JSON.parse(out.trim().split("\n").at(-1)),
+      { outcome: "PremakeRefusal", network: 0 }, JSON.stringify(env));
+  }
+});
+
+test("an injected gate config lifts it, in code only", async () => {
+  const { injectGate, openGate } = await import("./lib/pre-make.mjs");
+  injectGate(openGate());
+  try {
+    assert.deepEqual(premake({ kind: "pictures", madeBy: "gateway" }), []);
+  } finally { injectGate(null); }
+  assert.ok(premake({ kind: "pictures", madeBy: "gateway" }).length > 0);
+});
+
+test("make with no arguments prints usage and exits 1", () => {
+  let out = "";
+  let code = 0;
+  try {
+    out = execFileSync("node", ["tools/visual-flow.mjs", "make"],
+      { encoding: "utf8" });
+  } catch (e) { code = e.status; out = String(e.stdout); }
+  assert.equal(code, 1);
+  assert.match(out, /usage: node tools\/visual-flow\.mjs make/);
+});
+
+test('planted: only tests open the gate in code (4tr)', () => {
+  const bad = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (['node_modules', '.git', 'jobs'].includes(e.name)) continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!/\.(mjs|ts|js)$/.test(e.name)) continue;
+      if (/\.test\.|gate-testkit|make-testkit|pre-make\./.test(p)) continue;
+      if (/\/tests?\//.test(p) || /fixtures/.test(p)) continue;
+      const t = fs.readFileSync(p, 'utf8');
+      if (/injectGate|openGate|gate-testkit/.test(t)) bad.push(p);
+    }
+  };
+  for (const d of ['tools', 'packages', 'apps', 'scripts', 'lab']) {
+    if (fs.existsSync(d)) walk(d);
+  }
+  assert.deepEqual(bad, []);
+});

@@ -13,8 +13,8 @@ returns the kit or throws `KitRefused` with every reason at once;
   its joins everywhere) and DOCX with real styles. Sections follow the
   sector (trade, contracting, professional services, hospitality,
   health).
-- Business card faces (85 x 55 mm) and A4 letterhead: print PDF with
-  3 mm bleed and trim marks through the brand kit's page writer. A
+- Business card faces (90 x 50 mm, 5 mm safe) and A4 letterhead: print
+  PDF with 3 mm bleed and trim marks through the brand kit's page writer. A
   CMYK file marked PDF/X-3 by Ghostscript is added when the host has
   Ghostscript and its profile; no validator has passed it.
 - Letterhead DOCX template, deck PPTX (slide master, named layouts,

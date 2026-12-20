@@ -156,7 +156,7 @@ line read last.
 
 ## Decision points
 
-- **Humour**: the voice guide allows it and the attested-usage check confirms
+- **Humour**: the voice guide allows it and the Arabic gate (4me) confirms
   that it travels across the station's listeners. A pun in one language rarely
   survives the other; drop it before transcreating.
 - **A music-led spot**: the words must work with the music off.
