@@ -91,10 +91,10 @@ No rule is quoted.
 
 ## Checkout and offer transparency
 
-- Show the final payable amount, with VAT and delivery, before the
+- Show the final payable amount, with delivery, before the
   last step; no fee appears for the first time at payment. See
   [UAE commerce](gulf-commerce.md).
-- Prices in AED; "excl. VAT" shown for business buyers.
+- Prices in AED.
 - Countdowns must be true; no "only 2 left" unless stock is that low;
   no pre-selected add-ons; one-click cancel as easy as sign-up.
 - Cash on delivery, return and delivery terms in plain words near the

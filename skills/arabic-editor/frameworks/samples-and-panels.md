@@ -143,7 +143,7 @@ Case: some colleagues were asked whether a line sounds natural.
    outweigh nine yeses.
 5. **Keep the limit:** a panel of colleagues does not settle dialect,
    register or religion; those stay "automated check" and go through
-   the attested-usage check ([dialect by placement](
+   the Arabic gate (4me) ([dialect by placement](
    gulf-dialect-by-placement.md)).
 
 Worked case (Daleel Home Care, fictional): 8 of 10 colleagues call a
@@ -204,11 +204,11 @@ n1 10, n2 10, m 9. Small-sample: 11 x 11 / 10 - 1 = 11.1; plain 11.1;
 found 11; left about 0. The figure is a floor under "nothing left",
 because m is swollen. Report: "at least 0 left by this method; not
 cleared". Read again with checks that do not share the blind spots:
-a script for code points, the attested-usage sheet for dialect
+a script for code points, the Arabic gate (4me) for dialect
 words, then a reader that is given no marks.
 
-No person reads anything (ledger 4cx, 4er): both readers are the
-automated reader panel or two runs of it, set apart.
+Arabic goes through the Arabic gate (4me): both readers are runs of
+it, set apart, and the second check is Claude Opus (4mn).
 
 ## What to write in the report
 

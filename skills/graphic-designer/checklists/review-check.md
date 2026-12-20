@@ -9,9 +9,9 @@ line marked `[ ]` is a note: advice that never holds the document.
 ## Protocol, step 1: the Arabic check
 
 Arabic check, always automated and never a person's wait: OCR
-read-back, shaping check (`packages/arabic-check`), three-reader panel
-(`packages/reader-panel`), attested-usage sheet, back-translation to
-English. Residual risk (model readers can miss dialect nuance) is
+read-back, shaping check (`packages/arabic-check`), attested-usage
+sheet, back-translation to English; Arabic goes through the Arabic
+gate (4me). Residual risk (model readers can miss dialect nuance) is
 written in the review note; it is never escalated to a person. An
 automated read-back is not a listen: what no reader saw or heard is
 written "not checked". Run it before any other comment; a failed
@@ -67,8 +67,8 @@ alone.
 ## Arabic
 
 - [ ] Arabic passes the OCR read-back, the shaping check
-      (`packages/arabic-check`) and the three-reader panel
-      (`packages/reader-panel`): order, joins and numerals; the
+      (`packages/arabic-check`) and the Arabic gate (4me): order,
+      joins and numerals; the
       attested-usage sheet and back-translation agree; the residual
       risk is in the review note.
 - [ ] Arabic carries the same brand feeling as the Latin.

@@ -8,7 +8,7 @@ holds placement, and the Gulf reader pack holds what reads Emirati and
 what shifts meaning. This file is the spelling and handling table:
 how each slang form is written, where it may appear, and what the
 editor does with user text. Slang ages fast; every entry is
-[judgment] and needs the attested-usage check on the day.
+[judgment] and needs the Arabic gate (4me) on the day.
 
 ## Map
 
@@ -21,7 +21,7 @@ editor does with user text. Slang ages fast; every entry is
 | --- | --- | --- |
 | `وايد` | very, a lot | Gulf |
 | `زين` | good, fine | Gulf |
-| `شو` | what | UAE, Levant |
+| `شو` | what | UAE |
 | `شخبارك` | how are you | Gulf |
 | `مب` | not | Emirati |
 | `عيل` | then, so | Emirati |
@@ -32,13 +32,12 @@ editor does with user text. Slang ages fast; every entry is
 Source: the Gulf reader pack's Emirati markers hold the readings;
 confirm a form there before the brand uses it. Reading by country is
 not the editor's call.
-
-Rule: a slang form goes only into a placement the sheet allows
-(white-dialect caption, reply, voice line), never into a notice, a
-price, a term or a claim. Starting point: table above plus the sheet's
-own list. Depart when the sample from the audience's own posts shows a
-different form. Trap: using a form the client's customers have moved
-past; test with posts from the last six months [judgment].
+ Rule: a slang form goes only into a placement the sheet allows (a caption,
+reply or voice line the client asked in dialect), never into a notice, a price,
+a term or a claim. Starting point: table above plus the sheet's own list. Depart
+when the sample from the audience's own posts shows a different form. Trap:
+using a form the client's customers have moved past; test with posts from the
+last six months [judgment].
 
 ## Writing rules
 

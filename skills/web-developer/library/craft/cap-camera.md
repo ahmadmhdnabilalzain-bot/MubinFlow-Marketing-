@@ -6,7 +6,7 @@ When you need X, read from the line of Y: path and Theatre setup under
 "Minimal code"; the phone rule under "Portrait: the void rule"; the
 no-motion version under "Reduced motion". Starter code:
 `skills/web-developer/templates/cap-camera-starter/` (seed it with
-`site_workspace`; Vite, three r187, @theatre/core 0.7.2, Lenis).
+`site_workspace`; Vite, three r187, @theatre/core 0.7.2).
 
 ## Technique
 
@@ -81,7 +81,7 @@ await project.ready;
 const seq = project.sheet('path').sequence;
 
 renderer.setAnimationLoop((now) => {
-  const p = scroll.progress(now);          // Lenis, autoRaf off
+  const p = scroll.progress(now);          // native scroll, read
   seq.position = p * LENGTH;               // scrub: no play()
   const v = obj.value;                     // all tracks, this frame
   camera.position.set(v.pos.x, v.pos.y, v.pos.z);
@@ -105,7 +105,7 @@ the weights sum to at least 1 and the copy never blanks mid-move.
 ## Tuned values
 
 - Sequence: hold 0.8, move 1.8, four chapters, length 8.6 s units.
-- Scroll wrapper 600svh; Lenis `lerp 0.1`, `autoRaf: false`.
+- Scroll wrapper 600svh; progress is read from native scroll.
 - Depth of field: bokeh 1.2 wide, 6 on the close-up; range 6 wide,
   1.3 close; resolutionScale 0.75; 4x multisampling on the composer.
 - Light per chapter: key colour cool, warm, cold, cream; power 2.2 to
@@ -197,7 +197,7 @@ The page around the canvas must pass the same list. Built in
 - Nav: square 46px links, a `scaleY` fill on hover and focus (never a
   colour fade alone), a visible focus ring; a cursor dot and magnetic
   links on fine pointers only.
-- Lenis drives the camera; no GSAP anywhere (T1).
+- Native scroll progress drives the camera; no GSAP anywhere (T1).
 - Not pills (D3), not tracked-caps labels (S4); a chapter counter, if used,
   is plain "1 / 4", never a label like "01 Buttons".
 

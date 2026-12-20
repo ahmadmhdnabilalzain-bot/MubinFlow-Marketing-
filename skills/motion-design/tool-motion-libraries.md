@@ -170,11 +170,12 @@ render here, so cost counts); method in the research note [S65].
 - **Frame pacing.** Seek-driven, so exact: the same time gives the same
   frame; a heavy scene costs time, not pacing.
 
-## Motion and Lenis for the live web, read 2026-12-14
+## Motion and native scroll for the live web, read 2026-12-14
 
 For a page people scroll (not a video render) the product's pair is
-Motion (the `motion` package) and Lenis, both MIT [S16006][S16008].
-GSAP stays out (LEDGER 4dx). Facts from their own references:
+Motion (the `motion` package, MIT [S16006]) with the browser's own
+scroll, which is read and never taken over (4sh item 103). GSAP stays
+out (LEDGER 4dx). Facts from their own references:
 
 - `animate()` comes in two sizes: mini (3.2 KB, native Web Animations
   only) and hybrid (22 KB, adds independent transforms, CSS variables,
@@ -194,16 +195,10 @@ GSAP stays out (LEDGER 4dx). Facts from their own references:
   the browser's `ScrollTimeline` where it exists); `inView` is
   scroll-triggered. Pin with `position: sticky`, not with script
   [S16007][S16003].
-- Lenis defaults: `duration` 1.2 s, `lerp` 0.1 (a set `lerp` makes
-  `duration` useless), `smoothWheel` true, `syncTouch` false,
-  `anchors` false (anchor links do nothing while it scrolls unless
-  enabled), `autoRaf` false (call `lenis.raf(time)` or set it)
-  [S16008]. Mark nested scrollers, modals and iframes with
-  `data-lenis-prevent`.
-- Lenis limits, stated by its authors: no CSS scroll-snap (use its snap
-  package), capped to 60 fps on Safari and 30 fps in low power mode,
-  smooth scroll stops over an iframe, fixed elements can lag on older
-  macOS Safari, `syncTouch` can misbehave on iOS [S16008].
+- Native scroll: the page scrolls itself. A scene reads `scrollY` once
+  per frame and may smooth that number; anchors, find-in-page, nested
+  scrollers and the keyboard stay the browser's. No smooth-scroll
+  library is used; the one the product once named stays out [S16008].
 
 ## Choosing
 
@@ -215,23 +210,18 @@ GSAP stays out (LEDGER 4dx). Facts from their own references:
   browsers, with a plain page where it is unsupported; Motion when the
   value feeds JavaScript (a counter, a canvas) or needs one code path
   everywhere [S16003].
-- Lenis against native scroll: Lenis fits a brand story page where the
-  motion is the product and the audience is on laptops and recent
-  phones. It does not fit a form, a booking flow, a checkout or a
-  page full of nested scrollers and iframes; there native scroll wins
-  on reliability, accessibility and speed. Never run Lenis for a
-  visitor with reduced motion set: skip it, as in
-  [reduced-motion-and-lottie-weight.md]
+- Native scroll, always: a scene that follows scroll reads the position
+  and never takes it over; with reduced motion set, skip the follow, as
+  in [reduced-motion-and-lottie-weight.md]
   (reduced-motion-and-lottie-weight.md) [S16001].
 - anime.js against Motion: anime.js for a HyperFrames render, where the
   host seeks time; Motion for the live page.
 - three, PixiJS or D3: three for real depth, PixiJS for a filtered
   2D scene with many sprites, D3 (or plain SVG) for a chart.
 
-Traps: smooth scroll plus `scroll-snap` fighting each other; a scroll
-animation that measures layout on every frame; Lenis loaded on every
-route including the booking page; a spring that overshoots a price or
-a legal line.
+Traps: smooth scroll plus `scroll-snap` fighting each other; a scroll animation
+that measures layout on every frame; a spring that overshoots a price or a legal
+line.
 
 ## Failure modes met
 

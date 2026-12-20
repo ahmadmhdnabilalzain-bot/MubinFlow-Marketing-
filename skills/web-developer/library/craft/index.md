@@ -86,8 +86,8 @@ media [S39218][S39219][S39220]. Decide live or baked first.
   spring books, a wire sphere, frosted panels or clay stills.
 - [Gaussian splats](3d-gaussian-splats.md): read for a captured
   property or showroom walk-through; budget, poster, file route.
-- [Licence traps](licence-traps.md): read before using any open-weight
-  model (FLUX.2, RMBG, SD 3.5, Hunyuan3D, LTX-2) on a paid job.
+- [Licence traps](licence-traps.md): read before using any tool,
+  library or starter on a paid job.
 
 ## Capabilities with starters
 

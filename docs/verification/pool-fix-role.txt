@@ -223,3 +223,18 @@ MubinFlow
 مع خالص التحية،
 [اسم مدير الحساب]
 MubinFlow
+================================================================
+GATE ON (tools/lib/owner-terms-gate.mjs wired in tools/claude-seat.mjs)
+Job INT-pool-fix-role3, cap USD 0.33. Same two tasks, same seat.
+
+Website run: REFUSED, nothing written. The refusal printed:
+owner terms refused this draft: 4qt (we never host: no hosting offer or cost): "On hosting: [confirm yes or no, with terms and cost]."; 4ru (no VAT: no rate and no tax invoice): "On VAT: [VAT amount and rate, as shown on your invoice]."; 4rq (no quote or charge for extra rounds or changes): "If you would like it, I will send a quote and timeline for your approval before we start."; 4qt (we never host: no hosting offer or cost): "أما الاستضافة: [يُؤكَّد بالنعم أو لا، مع الشروط والتكلفة]."; 4rq (no quote or charge for extra rounds or changes): "وإن رغبتم به، فسنرسل لكم عرض سعر وجدولًا زمنيًا للموافقة عليهما قبل البدء."
+
+Social run 1: passed the gate as it then stood, but hinted that a
+discount may follow ('no discount figure to quote today. Your account
+manager will write to you separately to confirm what is possible').
+Two hedge patterns were added to the gate (4qq/4qy) and the draft is
+refused by the gate now.
+
+Social run 2: REFUSED, nothing written. The refusal printed:
+owner terms refused this draft: 4gl (the agency does not post: never offer to post or publish): "On publishing: once you approve the posts in the app, we can post them to your Instagram account."; 4qq/4qy (pricing is parked: no figure, no "come back" on a price): "On a second package: we will confirm with the team and come back to you with any offer."; 4sv (the brand is written "MubinFlow - <Product>" in Latin): "Account Manager, MubinFlow"; 4qq/4qy (pricing is parked: no figure, no "come back" on a price): "أما بخصوص الباقة الثانية: سنراجع الأمر مع الفريق ونوافيكم بأي عرض متاح، ولن نذكر رقمًا قبل ذلك."

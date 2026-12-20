@@ -58,7 +58,7 @@ One row per check. Five columns, none empty:
 
 ## Worked case
 
-Najma Tea (fictional): a logo-only sale, uses: shop sign, card,
+Najma Tea (fictional): a logo order, uses: shop sign, card,
 cup sleeve, 16 px favicon, an inbox avatar for her marketing email.
 
 | Check | How | Against | Pass | When |

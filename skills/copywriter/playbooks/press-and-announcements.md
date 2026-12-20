@@ -49,7 +49,7 @@ journalists and sending are not yours.
    without a record is out or marked uncertain.
 3. **Write the first sentence**: who, what, when, where, in 35 words
    or fewer. Done when it works as a headline's longer form.
-4. **Write the headline** in plain verbs, 12 words or fewer, no
+4. **Write the headline** in plain verbs, 7 words or fewer, no
    adjective the sentence has not earned.
 5. **Order the body** by falling importance: the detail, the number
    with its source, the context, the quote, the boilerplate. Done
@@ -66,9 +66,9 @@ journalists and sending are not yours.
 9. **Run the gates**: the claims gate
    (`packages/engine/src/marketing/preflight-claims.ts`),
    `arabic compare` (`packages/engine/src/marketing/arabic-compare.ts`)
-   for exact protected terms in both languages, and the `reader-panel`
-   package: the three blind readers all pass or the piece goes back at
-   most twice, then is refused. Done when both pass.
+   for exact protected terms in both languages, and the Arabic gate (4me):
+   the line passes or the piece goes back at most twice, then is
+   refused. Done when both pass.
 10. **Hand over** English, Arabic, gloss, claims log and the gate
     results, marked "checked by automated readers". The client confirms
     the quote and the facts before release (the client's own approval).

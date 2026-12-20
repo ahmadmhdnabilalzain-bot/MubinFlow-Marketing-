@@ -8,7 +8,8 @@ The client is a creative studio, an advisory person, a
 field-service firm, a technology business or a sustainable brand. Read
 the [index](card-library.md) first. Techniques in our own words; stock
 and finish are [judgment] until the printer's sheet confirms them.
-Arabic lines carry `[AU pending]` (ledger 4cx).
+Arabic
+lines go through the Arabic gate (4me).
 
 Source key, all read 2026-12-11, links in [sources](../sources.md):
 V1 = S13, V2 = S14, V3 = S15, V4 = S16. No category gallery was
@@ -24,15 +25,6 @@ readable (S12).
 - Arabic: the sample is the client's own work with rights on file.
 - Print: sample images 300 dpi at size, CMYK.
 - Seen: V1 miniature artwork cards.
-
-### D2 Colour drench
-- Layout: one saturated colour or gradient fills both faces.
-- Type and colour: expressive display name, plain contacts.
-- Stock and finish: matt; coat both faces alike.
-- Says: confident, bold. Not for: a conservative buyer.
-- Arabic: pick a display Arabic face that exists; no faked slant.
-- Print: large flat colour needs a printer's solid-coverage check.
-- Seen: V1 creative fonts and colour-drenching; V2 colour rules.
 
 ### D3 Heavy cotton
 - Layout: very plain face, deep impression, little ink.
@@ -72,32 +64,14 @@ readable (S12).
 - Print: gold as foil or as a spot colour, never a gold tint.
 - Seen: V1 cheat sheet (consulting).
 
-### A2 Adviser headshot
-- Layout: portrait, name, licence line, direct line.
-- Type and colour: sans; brand colour block.
-- Stock and finish: 350 gsm matt.
-- Says: a named person. Not for: team-wide cards.
-- Arabic: the licence line shown as the licence shows it.
-- Print: portrait 300 dpi; licence line only after the confirm gate.
-- Seen: V1 headshot cards; V2 FAQ on headshots.
-
 ### A3 Two-tone with a bold back
 - Layout: white front; back a deep colour with one line.
 - Type and colour: sans; navy and white.
 - Stock and finish: matt.
 - Says: organised. Not for: a loud brand.
 - Arabic: the line on the back is the Arabic one.
-- Print: full-bleed back needs bleed; reversed text 8 pt up.
+- Print: full-bleed back needs bleed; reversed text at 7.5 pt or above.
 - Seen: V1 two-tone minimalism.
-
-### A4 Neighbourhood list back
-- Layout: back names the areas covered in a short list.
-- Type and colour: sans; one band.
-- Stock and finish: matt.
-- Says: local knowledge. Not for: a firm with no area focus.
-- Arabic: area names in the Arabic form residents use; confirm it.
-- Print: list 8 pt up.
-- Seen: V1 service coverage (service providers).
 
 ### A5 Digital companion
 - Layout: print card plus a QR to a live profile page.
@@ -117,7 +91,7 @@ readable (S12).
 - Says: call now. Not for: a design-led brand.
 - Arabic: Arabic line first when the buyer reads Arabic.
 - Print: number 12 pt up; digits checked against the sheet.
-- Seen: V1 focus on your tagline (24/7 example).
+- Seen: V1 focus on one line (24/7 example).
 
 ### M2 Magnet card
 - Layout: magnetic stock, number and service large.
@@ -127,15 +101,6 @@ readable (S12).
 - Arabic: both languages, stacked, large.
 - Print: magnetic stock is a special order; ask the printer.
 - Seen: V4 magnetic cards.
-
-### M3 Service list back
-- Layout: back lists services and emirates covered.
-- Type and colour: sans; one band.
-- Stock and finish: matt.
-- Says: useful reference. Not for: more than six services.
-- Arabic: services Arabic on one face.
-- Print: text 8 pt up.
-- Seen: V1 reverse-side service lists.
 
 ### M4 Kraft and trade colour
 - Layout: kraft stock, one dark ink, a trade icon.
@@ -193,15 +158,6 @@ readable (S12).
 - Print: QR 20 mm up.
 - Seen: V4 QR cards.
 
-### K5 Gradient and QR
-- Layout: gradient face; back QR and contacts.
-- Type and colour: bold name; light contacts.
-- Stock and finish: matt.
-- Says: energetic. Not for: formal clients.
-- Arabic: ensure contrast over the gradient.
-- Print: gradients band; ask for a proof.
-- Seen: V1 creative fonts and colour-drenching.
-
 ## Eco and sustainable brands
 
 ### E1 Recycled stock, one ink
@@ -231,15 +187,6 @@ readable (S12).
 - Print: stock sample first.
 - Seen: V1 kraft stock.
 
-### E4 Plain card, strong QR
-- Layout: bare face, a large QR to a story page.
-- Type and colour: black on cream.
-- Stock and finish: uncoated.
-- Says: transparent. Not for: no page.
-- Arabic: page in both languages.
-- Print: QR 20 mm up.
-- Seen: V2 phygital card.
-
 ### E5 Blind emboss on natural paper
 - Layout: mark embossed, no ink, contacts on the back.
 - Type and colour: one ink for contacts.
@@ -263,5 +210,5 @@ readable (S12).
 - Copying a pattern as a design; the library shows the average.
 - Treating a production figure as a printer's quote; confirm with the
   printer's own sheet for the stock and quantity.
-- Arabic lines marked pending are not final copy; a native reader
-  settles them.
+- Arabic lines go through the Arabic gate (4me) before they are
+  final copy.

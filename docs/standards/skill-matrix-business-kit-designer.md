@@ -116,9 +116,11 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   preflight on each file; then open the PDFs and read them.
 - Measured by: business-kit output tests and the brand-kit print
   preflight; the kit review sheet for the open-and-read.
-- Pass line: card 85 x 55 mm with 3 mm bleed and eight marks; zero
-  ink in the safe margin; letterhead writing area over 60 percent;
-  the reviewer scores the opened PDF 4 of 5 or more on craft.
+- Pass line: card 90 x 50 mm, the UAE standard, with 3 mm bleed and
+  eight marks; zero ink in the safe margin (6 to 8 mm from the trim on
+  a business card, card-bans 2; 3 mm is the sheet floor for other kit
+  items); letterhead writing area over 60 percent; the reviewer scores
+  the opened PDF 4 of 5 or more on craft.
 - State: partly built
 - Backed by: packages/business-kit/src/kit-print.ts,
   packages/business-kit/tests/outputs.test.ts,
@@ -128,9 +130,11 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   skills/business-kit-designer/playbooks/make-the-business-card.md,
   skills/business-kit-designer/frameworks/studied-cards.md,
   skills/business-kit-designer/frameworks/card-library.md
-- Gap: With Ghostscript present, the card (85 x 55 mm, 3 mm bleed, eight
-  marks), the letterhead writing area over 60 percent and the ink-in-margin
-  checks pass in tests (96 business-kit and 18 print tests). The 4 of 5 craft
+- Gap: The code still builds the card at 85 x 55 mm and must move to
+  90 x 50 mm with the 6 to 8 mm margin (open). With Ghostscript present,
+  the card (3 mm bleed, eight marks), the letterhead writing area over
+  60 percent and the ink-in-margin checks pass in tests (96 business-kit
+  and 18 print tests). The 4 of 5 craft
   score needs an automated reader (key, 4eg); no printer proof. Size M.
 
 ### K04. Company profile and brochure
@@ -223,18 +227,20 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Mastery: a signature that survives Outlook, Gmail and Apple Mail:
   table layout, inline style, alt text, small, Arabic block right to
   left.
-- Proof task: build the signature, run its checks, then paste it into
+- Proof task: build the signature, run its checks, then render it in
   three mail clients and send to a test inbox.
 - Measured by: business-kit signature checks; a render in each client
-  (by hand, recorded on the review sheet).
-- Pass line: zero script, tracking pixel or wide table; under 10 KB;
+  (automated, recorded on the review sheet).
+- Pass line: zero script, tracking pixel, tracked link or wide table;
+  under 10 KB;
   the three client renders match the sheet's reference screenshot.
 - State: partly built
 - Backed by: packages/business-kit/src/signature.ts,
   packages/business-kit/tests/outputs.test.ts,
   skills/business-kit-designer/playbooks/make-the-email-signature.md
-- Gap: The file checks pass in code (script, pixel, width, size, alt text). No
-  mail client render is recorded; the host has none. Size M.
+- Gap: The file checks pass in code (script, pixel, width, size, alt text);
+  no check for tracked links yet. No mail client render is recorded; the host
+  has none. Size M.
 
 ### K09. Editable sources
 
@@ -316,7 +322,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Mastery: Every Arabic line in every file is read back, shaped and read for
   meaning by the automated readers, before it is handed on.
 - Proof task: Render each Arabic file page, run arabic-check on it and the
-  reader panel on its lines; list refusals.
+  Arabic gate (4me) on its lines; list refusals.
 - Measured by: arabic-check and reader-panel on the written kit.
 - Pass line: Every Arabic page reads back at 90 percent or more at 32 px; all
   three readers pass each line; none is called checked by a person.

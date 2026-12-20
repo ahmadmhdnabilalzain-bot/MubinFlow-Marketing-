@@ -22,7 +22,7 @@ Tools named: **the engine checks** (`packages/engine`) and **the marketing
   connectors** (`packages/connect-*`), tested on fakes; **eval-run**
   (`packages/eval-run`), which judges a pack answer against its rubric and
   needs a live run. Also: **delivery-profiles**
-  (`packages/delivery-profiles`), **the reader panel**
+  (`packages/delivery-profiles`), **the Arabic gate (4me)**
   (`packages/reader-panel`, recorded answers only, a live run waits on
   the key, 4eg) and **arabic-check** (`packages/arabic-check`).
 

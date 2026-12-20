@@ -106,7 +106,7 @@ what is Firm, then what is Plausible and testable.
 
 ## Failure modes
 
-- Spending 20 per cent of the time on llms.txt and schema while
+- Spending 20 per cent of the time on the llms files and schema while
   access or facts are wrong.
 - No baseline, so nothing can be shown.
 - Content produced at scale that thins quality [S3].

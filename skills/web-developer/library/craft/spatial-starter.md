@@ -33,7 +33,7 @@ not build cards, pills, dashboards or browser mock-ups as the subject
    and `?lang=ar`: each must show a composed page.
 
 The project builds with Vite base `./`, so it runs from any folder.
-Versions are pinned and GSAP is banned (LEDGER 4dx): scroll is Lenis
+Versions are pinned and GSAP is banned (LEDGER 4dx): scroll is native
 read through a store, reveals are Motion, and the camera is a
 CatmullRom rail [S39611][S39612][S39604][S39605].
 
@@ -97,8 +97,8 @@ that fights the scroll because two clocks run.
 ## Phone version
 
 Same scene. The rail pulls the camera back on portrait screens
-(`portraitPullback`), the cursor follower is absent on touch, Lenis
-smooths wheel input only and touch scroll stays native, and the
+(`portraitPullback`), the cursor follower is absent on touch, scroll
+stays native, and the
 quality monitor drops the level on slow devices. Shots at 375 are part
 of the gate. Reduced motion and no-WebGL pages both show a composed
 still, never a blank screen [S39602][S39603].

@@ -13,7 +13,7 @@ Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
   MIT. [S212]
 - motion 15.0.2: MIT. animejs 4.5.0 (the last 4.x; 5.0.1 was published
   on 2026-12-08 and is not adopted until a build tests it): MIT. [S212]
-- lenis 1.3.30: MIT. @theatre/core 0.7.2: Apache-2.0. [S212]
+- @theatre/core 0.7.2: Apache-2.0. [S212]
 - @rive-app/canvas 2.59.0, lottie-web 5.13.0,
   @lottiefiles/dotlottie-web 0.83.2: MIT. [S212]
 - @gltf-transform/cli 4.5.1, meshoptimizer 1.3.0, detect-gpu 5.0.70:
@@ -47,16 +47,9 @@ Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
 4. **anime.js 4**: timelines, staggers, SVG path draw and morph,
    scroll observers, with no React need. Pick it for SVG-heavy story
    sections. [S212]
-5. **Lenis**: smooth scroll, only for a camera-led 3D page where the
-   scroll position drives the camera and the wheel steps would show.
-   It keeps the native scroll position, so find, anchors and the
-   keyboard work. Never on a plain content page: it adds weight and a
-   lag some users dislike. [S212] [judgment] Under reduced motion
-   Lenis 1.3.30 honours the setting by default (`respectReducedMotion`
-   is true): smoothing is disabled (the lerp is forced to 1),
-   programmatic scrolls are instant and Lenis keeps running, so it
-   does not switch itself off. [S8801] Still create it only in the
-   no-preference branch; see [smooth scroll](../library/w2/smooth-scroll.md).
+5. **Native scroll**: the page keeps its own scroll and a scene reads
+   the position (4sh item 103). No smooth-scroll library is used; see
+   [smooth scroll](../library/w2/smooth-scroll.md). [judgment]
 6. **three.js** for live 3D; **React Three Fiber** when the site is a
    React or Next.js app, plain three for one hero on a static page;
    **drei** for loaders, controls, environment and text helpers.
@@ -103,10 +96,8 @@ stills each with its words. No GSAP anywhere.
 - **Motion, or anime.js**: Motion for components, gestures, layout and
   springs (React or plain); anime.js for SVG path draw and morph in a
   story section with no React need.
-- **Lenis, or native scroll**: Lenis only where scroll position drives a
-  camera or a long story; native scroll on any page where people
-  compare, search and fill forms. Does not fit: product pages and
-  checkouts.
+- **Native scroll**: always; a scene that follows scroll reads the
+  position and never takes it over.
 - **Rive, Lottie or dotLottie, or CSS**: CSS for a spinner or hover;
   dotLottie for a flat designed loop; Rive when the artwork reacts to
   state.

@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it whenever a generative image tool touches a mark: a sketch, a
-shape, a lettering idea, a fill. The rule below is for us. The client's
+Use it when a client sends a generated picture as an idea; our own
+work uses no image model on a logo. The client's
 own decision to file or to rely on a mark is theirs and their agent's.
 
 ## What is known and what is not
@@ -25,28 +25,28 @@ own decision to file or to rely on a mark is theirs and their agent's.
 
 ## Rule
 
-Starting point: no generated image in the delivered drawing; a
-generative tool only as a first-round source of ideas. Depart to no
-tool at all when the client says so, or when the brand is heritage.
+Starting point: no image model touches a logo, not even as sketch
+input (4r, 4k, 4qg). The rule is stated once, in the
+[skill](../../SKILL.md). The mark we ship is drawn by us as vector
+shapes. Depart: never; no brief departs from this.
 
-The mark we ship is drawn by us. A generative tool is reference, like a
-mood board. Never deliver a generated image, or a trace of one, as the
-logo.
-1. Record the use: tool and version, the date, the prompt, which
-   outputs were looked at, what was taken as an idea, and the steps
-   drawn by hand. Done when a reader could see where each shape came
-   from.
-2. Rebuild by [construction][cg]: circles, grids and set curves. A trace
-   ([tools](tools-open-vector.md)) of generated pixels keeps its errors
-   and its source.
-3. Letters are redrawn. Generated Arabic is often malformed: joins
-   and dots wrong, letters from the wrong form. Redraw it
+If a client sends a generated picture, it is not a route and is never
+traced or refined; see "A generated picture from the client" in
+[open the job](../../playbooks/open-the-job.md).
+1. Record what the client sent: the tool and version if known, the
+   date, and the client's written confirmation that they hold the
+   rights. Done when a reader could see where the idea came from.
+2. Take the idea in a sentence and draw the mark by
+   [construction][cg]: circles, grids and set curves. A trace
+   ([tools](tools-open-vector.md)) of generated pixels keeps its
+   errors and its source.
+3. Letters are drawn fresh. Generated Arabic is often malformed: joins
+   and dots wrong, letters from the wrong form
    ([Arabic lettering][al]).
 4. Look-alike check on the final drawn mark, both by name and by
-   image ([trade mark search](trade-mark-search.md)): image models
-   reproduce common forms and sometimes a known mark.
-5. Keep the terms page, the record and the final construction file
-   together in the hand-over.
+   image ([trade mark search](trade-mark-search.md)).
+5. Keep the record and the final construction file together in the
+   hand-over.
 
 ## Traps
 
@@ -57,14 +57,11 @@ logo.
 
 ## Choosing
 
-- AI as a source of ideas: fits the first round of routes when time is
-  short; fails when the brief needs a hand-made, heritage feel.
-- AI to explore colour or texture: fits a pattern or an element; fails
-  a mark that must be vector and simple.
-- AI image used as the final mark: fits no brief we take; it has no
-  construction, no clear author and an unknown look-alike risk.
-- Hand-drawn throughout: fits every brief, including a client who
-  asks for "no AI"; costs more hours.
+- A generated image as sketch input: fits no brief we take.
+- A generated image used as the final mark: fits no brief we take; it
+  has no construction, no clear author and an unknown look-alike
+  risk.
+- Drawn as vector throughout: fits every brief.
 Why not the nearest alternative (4gx): tracing a generated shape looks
 like drawing and keeps all three risks.
 Run here: not run (no generative tool is available to this unit).

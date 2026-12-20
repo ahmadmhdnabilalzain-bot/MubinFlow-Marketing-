@@ -45,7 +45,7 @@ finding says "automated check". [judgment]
 8. **Commas mark the breath groups**: put ، where a pause belongs; a
    group longer than the limit below is a finding.
 9. **Register**: a Gulf voice reading an msa script sounds stiff; a Gulf script
-   is only for a voice that has passed the attested-usage voice step (registers
+   is only for a voice that has passed the Arabic gate (4me) (registers
    framework).
 
 ## Numbers as words: the case table

@@ -1,6 +1,6 @@
 // Checks an SVG logo master for what breaks at hand-over: live text,
 // raster, hidden layers, effects, too many colours, default names.
-// Usage: node master-check.mjs file.svg [--max-colours 4]
+// Usage: node master-check.mjs file.svg [--max-colours 2]
 import fs from 'node:fs';
 
 const HEX = /#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b/g;
@@ -33,7 +33,7 @@ function tally(svg) {
   };
 }
 
-export function checkMaster(svg, { maxColours = 4 } = {}) {
+export function checkMaster(svg, { maxColours = 2 } = {}) {
   if (!/<svg[\s>]/.test(svg)) throw new Error('not an SVG');
   const t = tally(svg);
   const cols = colours(svg);
@@ -55,7 +55,7 @@ export function checkMaster(svg, { maxColours = 4 } = {}) {
 const file = process.argv[2];
 if (process.argv[1].endsWith('master-check.mjs') && file) {
   const i = process.argv.indexOf('--max-colours');
-  const max = i > 0 ? Number(process.argv[i + 1]) : 4;
+  const max = i > 0 ? Number(process.argv[i + 1]) : 2;
   const r = checkMaster(fs.readFileSync(file, 'utf8'), { maxColours: max });
   console.log(JSON.stringify(r, null, 2));
   process.exitCode = r.ok ? 0 : 1;

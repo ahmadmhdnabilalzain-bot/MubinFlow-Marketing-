@@ -20,8 +20,9 @@ Ask what the picture must prove.
    photography. An invention cannot prove a real clinic or a real tin.
 2. Explain a process or an idea that has no photo: illustration or
    diagram.
-3. Mood or a scene that cannot be shot in budget: AI image, finished
-   by hand, with the brand's own product placed in as a true photo.
+3. Mood or a scene that cannot be shot in budget: a Nano Banana 3
+   picture, finished by hand, with the brand's own product placed in
+   as a true photo.
 4. Name, number or offer is the content: type-led, no picture.
 
 Starting point: real people and products photographed, everything
@@ -41,18 +42,15 @@ pack decides first.
   real thing.
 - Type-led for a product that must be seen: a shelf or app tile
   needs the thing itself.
-- Stock for a brand with a distinct look: it reads as anyone's.
 
 ## Cost and time (order of magnitude) [judgment]
 
-- Shoot: a day, a team, a licence for people; most certain. Get the
-  quote from the photographer.
+- Shoot: a day, a team, a licence for people; most certain. A shoot
+  is held for now (4so).
 - Illustration: days per piece; reusable as a set; the style is the
   asset.
-- AI: minutes to generate, hours to finish; the licence differs by
-  vendor and tier. FLUX.1 [dev] weights are licensed for non-commercial
-  use only; commercial use needs a separate licence from the vendor
-  [S10607]. Check each tool's terms for the tier in use.
+- AI: minutes to generate, hours to finish; Nano Banana 3 through fal
+  only (4ud); read its terms for the tier in use.
 - Type: the cheapest, and the hardest to do well.
 
 ## Test before you commit

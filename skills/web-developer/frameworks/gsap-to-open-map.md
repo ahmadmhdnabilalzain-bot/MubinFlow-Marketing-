@@ -34,7 +34,7 @@ Verified: 2026-12-11
 - ScrollTrigger pin: `position: sticky` in a tall wrapper, with a
   scroll timeline on the child.
 - ScrollTrigger snap: CSS `scroll-snap-type`, proximity first.
-- ScrollSmoother, smooth scroll: Lenis, only on camera-led 3D pages.
+- ScrollSmoother, smooth scroll: none; native scroll (4sh item 103).
 - SplitText (lines, words, characters): our Arabic-safe splitter
   (below).
 - Flip (layout move): View Transitions, or Motion `layout`.
@@ -96,11 +96,10 @@ position, so a letter moved on its own is drawn wrong. Rules:
 - **Leave a client's GSAP in place, or rebuild**: leave it until a
   rebuild is on the plan; never add new GSAP features. A rebuild moves
   the effects to the open tools in the map.
-- **Pick the open tool by the effect**: scroll-linked CSS timelines for
-  reveals and progress; Motion for sequences and springs; Lenis only
-  where smooth scroll is part of the idea; our splitter for Arabic-safe
-  text. If nothing in the map matches, the effect is probably not
-  worth its frame budget. [judgment]
+- **Pick the open tool by the effect**: scroll-linked CSS timelines for reveals
+  and progress; Motion for sequences and springs; our splitter for Arabic-safe
+  text. If nothing in the map matches, the effect is probably not worth its
+  frame budget. [judgment]
 - **Pin with `position: sticky`, or a library pin**: sticky for any
   single-section pin; a library pin only when a timeline must hold
   several sections, with a reduced-motion fallback.

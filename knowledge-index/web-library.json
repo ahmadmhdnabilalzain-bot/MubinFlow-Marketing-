@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8ae06882c2",
+   "hash":"e457bf473d",
    "tags":[
-   "read","open","source","scroll","brief","motion","idea","entry"
+   "read","open","scroll","source","brief","motion","idea","entry"
   ],"sections":[
    [13,1,"Web library"],
    [30,2,"How the web developer uses it"],
@@ -87,7 +87,7 @@
   ]},
   {"file":
    "open-3d-libs.md",
-   "hash":"eeb9967f5c",
+   "hash":"644b6fcdc0",
    "tags":[
    "code","github","https","idea","arabic","built","licence","phone"
   ],"sections":[
@@ -96,16 +96,16 @@
    [25,3,"Shader mixins (https://github.com/FarazzShaikh/THREE-Cu…"],
    [40,3,"GLSL noise library (https://github.com/FarazzShaikh/glN…"],
    [54,3,"Smooth scroll core (https://github.com/darkroomengineer…"],
-   [68,3,"Fast raycasting with BVH (https://github.com/gkjohnson/…"],
-   [82,3,"GPU path tracer (https://github.com/gkjohnson/three-gpu…"],
-   [96,3,"Device tier detection (https://github.com/pmndrs/detect…"],
-   [110,3,"Post effects library (https://github.com/pmndrs/postpro…"],
-   [123,3,"Math and easing helpers (https://github.com/pmndrs/maat…"],
-   [137,3,"Model viewer component (https://github.com/google/model…"],
-   [151,3,"glTF optimisation toolkit (https://github.com/donmccurd…"],
-   [166,3,"Globe data visualisation (https://github.com/vasturiano…"],
-   [180,3,"Text rendering for WebGL (https://github.com/protectwis…"],
-   [194,3,"App starter (https://github.com/marcofugaro/threejs-mod…"]
+   [70,3,"Fast raycasting with BVH (https://github.com/gkjohnson/…"],
+   [84,3,"GPU path tracer (https://github.com/gkjohnson/three-gpu…"],
+   [98,3,"Device tier detection (https://github.com/pmndrs/detect…"],
+   [112,3,"Post effects library (https://github.com/pmndrs/postpro…"],
+   [125,3,"Math and easing helpers (https://github.com/pmndrs/maat…"],
+   [139,3,"Model viewer component (https://github.com/google/model…"],
+   [153,3,"glTF optimisation toolkit (https://github.com/donmccurd…"],
+   [168,3,"Globe data visualisation (https://github.com/vasturiano…"],
+   [182,3,"Text rendering for WebGL (https://github.com/protectwis…"],
+   [196,3,"App starter (https://github.com/marcofugaro/threejs-mod…"]
   ]},
   {"file":
    "open-3d-sites.md",
@@ -295,17 +295,17 @@
   ]},
   {"file":
    "open-motion-libraries.md",
-   "hash":"d423a8da4a",
+   "hash":"27b80f6c5f",
    "tags":[
-   "ideas","github","scroll","animation","easing","source","adapted",
+   "ideas","scroll","github","animation","easing","source","adapted",
    "arabic"
   ],"sections":[
    [1,1,"Open source: how the open tools themselves work"],
    [8,3,"Scroll that picks the native timeline (github.com/motio…"],
    [27,3,"Stagger that understands grids (github.com/motiondivisi…"],
    [43,3,"Inertia scroll and its switches (github.com/darkroomeng…"],
-   [61,3,"Spring easing from a plain CSS function (github.com/arg…"],
-   [77,3,"Ready-made keyframe set (github.com/argyleink/open-prop…"]
+   [63,3,"Spring easing from a plain CSS function (github.com/arg…"],
+   [79,3,"Ready-made keyframe set (github.com/argyleink/open-prop…"]
   ]},
   {"file":
    "open-motion-more.md",

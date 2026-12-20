@@ -12,7 +12,7 @@
 - Client approval: Not known: Dr Reem, medical director, requested with
   this deliverable; her written approval and the regulator's
   advertising approval are filed with the claims log
-- Release: Not known: a person releases after sign-off, at level 1
+- Release: Not known: after sign-off, at level 1; senior agent approves
 
 ## Brief
 - Job: landing page copy, with the WhatsApp reminder template its
@@ -25,7 +25,7 @@
 - Language and address: English and Arabic, separate URLs; Arabic
   address is gender-neutral, built on nouns and impersonal forms ("حجز
   استشارة", "موعدك"), chosen once for Sahaab because a growing share
-  of laser patients are men. A women-only campaign may commission a
+  of laser patients are men. A women-only campaign may call for a
   feminine page, stated in its brief.
 - UTM: utm_source=google, utm_medium=cpc,
   utm_campaign=sah_dxb_lgn_goog_laser-hair_202701,
@@ -100,7 +100,7 @@
 - Asset id: `sah_c0305_doc_ar_v1`, the Arabic of the same concept.
 - Placement: landing page, own URL for Arabic, right to left.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: H1 "إزالة الشعر بالليزر في جميرا بخطة يضعها طبيب", "Laser hair
   removal in Jumeirah with a plan set by a doctor".
 - Body:
@@ -162,7 +162,7 @@
 - Asset id: `sah_trans_consult-reminder_ar`
 - Placement: WhatsApp Business template, utility category, as English.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: "أهلاً {{1}}، تم حجز استشارتك في عيادة سحاب."
 - Body:
   > أهلاً {{1}}، تم حجز استشارتك في عيادة سحاب يوم {{2}} الساعة
@@ -179,7 +179,7 @@
 
 The case is in the `creative-brief`; each row adds the hook as written.
 
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `sah_c0305_doc_en_v1`, `sah_c0305_doc_ar_v1`
   - Case of: `creative-brief` v1.
@@ -229,7 +229,7 @@ Every Arabic hook below is `[AU pending]` (4cx).
 
 ## Self-check
 - Pre-handoff checklist: passed except the licence number and doctor names to
-  insert from the client, and the attested-usage check.
+  insert from the client, and the Arabic gate (4me).
 
 ## Open items
 | Item | Owner | Due |
@@ -238,7 +238,7 @@ Every Arabic hook below is `[AU pending]` (4cx).
 | Confirm the regulator's ad approval | Faisal, operations | 2026-12-13 |
 | Confirm the 15-minute reply time | Faisal, operations | 2026-12-13 |
 | Does the male laser segment need its own page? | `creative-director` | - |
-| Attested-usage check of page and template | `account-manager` | - |
+| Arabic gate of page and template | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

@@ -63,7 +63,7 @@ loaf" is two things the bakery joins; "a loaf" is not.
   trade from across a road: let the wordmark carry one non-literal
   move and let the sign's plain words say the trade (`mobil.md`).
 
-Of the two routes shown, at most one is literal.
+Of the five routes shown, at most one is literal.
 
 ## Worked mini-example
 

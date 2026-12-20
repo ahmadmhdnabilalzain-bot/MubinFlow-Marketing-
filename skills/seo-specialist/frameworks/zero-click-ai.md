@@ -31,8 +31,9 @@ number. [judgment]
 
 - Quote none of these to a client without the method caveat.
 - Google states AI features rest on core ranking and quality systems,
-  that a page must be indexed and snippet-eligible, and that no special
-  markup, text file or `llms.txt` is needed. [S30][S36]
+  that a page must be indexed and snippet-eligible, and that Google
+  needs no special markup or text file. [S30][S36] We still make
+  `llms.txt` and `llms-full.txt` for every site (4tc).
 - Google also says that, from its perspective, answer-engine and
   generative-engine optimisation are still SEO. [S30]
 

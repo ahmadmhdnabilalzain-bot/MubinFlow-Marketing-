@@ -87,7 +87,8 @@ Plan one page per intent, in both languages (see [multilingual SEO](
 ## AI search for a software firm
 
 - Google AI features need a page that is indexed and eligible for a
-  snippet; Google says no special markup or `llms.txt` is needed. [S38928]
+  snippet; Google needs no special markup. [S38928] We still make
+  `llms.txt` and `llms-full.txt` (4tc).
 - A `nosnippet` or very low `max-snippet` rule takes a page out of that
   display; apply them to a page only on purpose. `data-nosnippet` hides
   parts. [S38928][S38929]

@@ -1,4 +1,4 @@
-# Scroll-driven scene: Lenis plus our own timeline
+# Scroll-driven scene: native scroll plus our own timeline
 
 Verified: 2026-12-14
 
@@ -7,8 +7,8 @@ code"; the test is under "Test".
 
 ## Technique
 
-One sticky stage holds a fixed canvas and the text panels. Lenis
-smooths scroll; our own loop reads progress, samples camera keyframes
+One sticky stage holds a fixed canvas and the text panels. The page
+keeps its native scroll; our own loop reads progress, samples camera keyframes
 and sets panel opacities. No GSAP: see
 [gsap-to-open-map.md](../../frameworks/gsap-to-open-map.md). Demo:
 `07-scroll`.
@@ -30,10 +30,9 @@ sticky element [S39218].
 ```
 
 ```js
-const lenis = new Lenis({ lerp: 0.1, autoRaf: false });
+const max = () => document.documentElement.scrollHeight - innerHeight;
 renderer.setAnimationLoop((now) => {
-  lenis.raf(now);                       // one clock for scroll + render
-  const p = lenis.scroll / lenis.limit; // 0..1
+  const p = Math.min(1, Math.max(0, scrollY / max())); // 0..1
   camera.position.copy(sample(posKeys, p));
   camera.lookAt(sample(aimKeys, p));
   panelWeights(n, p).forEach((w, i) => {
@@ -45,14 +44,13 @@ renderer.setAnimationLoop((now) => {
 
 `sample` eases between keyframes with smoothstep; `panelWeights`
 overlaps neighbours by 0.5 of a section so weights sum to 1 or more
-(`src/lib/timeline.js`) [S39215].
+(`src/lib/timeline.js`).
 
 ## Settings that matter
 
 - Wrapper 520svh for four sections; use `svh`, not `vh`, so phone
   toolbars do not shift the pin.
-- Lenis `lerp` 0.1; `autoRaf: false` and call `lenis.raf` in the
-  render loop [S39215].
+- Read `scrollY` in the render loop: one clock for scroll and render.
 - Panel overlap 0.5; first and last panels hold at weight 1 at the
   ends.
 - Never toggle `visibility`, `display` or unmount the canvas on
@@ -63,7 +61,7 @@ overlaps neighbours by 0.5 of a section so weights sum to 1 or more
 
 ## Test
 
-Check 41 scroll positions through `lenis.scrollTo` (immediate) at
+Check 41 scroll positions through `scrollTo` (instant) at
 1440 and 375 with `site_check`; fail if the panel weights sum under
 0.99. Expected: both widths pass, no blank position.
 
@@ -76,8 +74,8 @@ because scroll and render run on different clocks.
 ## Phone version
 
 Same timeline, farther camera, shadow res 256, no floor. Touch scroll
-stays native (Lenis `syncTouch` off by default) [S39215].
+stays native.
 
 ## Sources
 
-[S39215] Lenis README. [S39216] Lusion. [S39218] Siri.
+[S39216] Lusion. [S39218] Siri.

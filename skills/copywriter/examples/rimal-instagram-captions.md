@@ -11,7 +11,7 @@
   signs off after review
 - Client approval: Not known: Layla, founder, requested with this deliverable;
   the reply is filed with the claims log
-- Release: Not known: a person releases after sign-off, at level 1
+- Release: Not known: after sign-off, at level 1; senior agent approves
 
 ## Brief
 - Job: social captions, Instagram, four posts of the February calendar (rows 3,
@@ -67,7 +67,7 @@
 - Placement: Instagram feed carousel, post 1; the first 125 characters show
   [judgment]; limits in `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: "سرّ الفنجان المتوازن يبدأ من درجة الطحن." The secret of a balanced
   cup starts with the grind.
 - Body:
@@ -112,7 +112,7 @@
 - Placement: Instagram Reel caption, post 2; the first 125 characters show
   [judgment]; limits in `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: "نحمّص يوم الاثنين، وتصلك يوم الخميس." We roast on Monday and it
   reaches you on Thursday.
 - Body:
@@ -154,7 +154,7 @@
 - Placement: Instagram single image, post 3; the first 125 characters show
   [judgment]; limits in `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: "فنجان الصباح الأول: سادة أم بالحليب؟" The first cup of the morning:
   black or with milk?
 - Body:
@@ -192,7 +192,7 @@
 - Placement: Instagram feed post 4, for subscribers; the first 125 characters
   show [judgment]; limits in `platform-specs`.
 - Language: ar.
-- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
+- Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: "مشتركونا يختارون صناديق هدايا العيد أولاً." Our subscribers choose
   the Eid gift boxes first.
 - Body:
@@ -213,7 +213,7 @@
 
 The case is in the `creative-brief`; each row adds the hook as written.
 
-Every Arabic hook below is `[AU pending]` (4cx).
+Every Arabic hook below goes through the Arabic gate (4me).
 
 - `rim_c0501_car_4x5_en_v1`, `rim_c0501_car_4x5_ar_v1`
   - Case of: `creative-brief` v1.
@@ -271,7 +271,7 @@ Every Arabic hook below is `[AU pending]` (4cx).
   pack; the variable is the opening line (post 1 control, post 2 challenger).
 
 ## Self-check
-- Pre-handoff checklist: passed except the attested-usage check and the claims
+- Pre-handoff checklist: passed except the Arabic gate (4me) and the claims
   marked needs document. Open question for the Creative Director: may post 3 use
   Layla's name?
 
@@ -280,7 +280,7 @@ Every Arabic hook below is `[AU pending]` (4cx).
 |---|---|---|
 | Confirm five-day promise and bag date | Omar, operations | 2026-12-13 |
 | Confirm 48-hour access, cut-off, her name | Layla, founder | 2026-12-13 |
-| Attested-usage check of the four captions | `account-manager` | - |
+| Arabic gate of the four captions | `account-manager` | - |
 
 ## Hand-off
 | To | What they do next | By |

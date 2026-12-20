@@ -107,10 +107,10 @@ least in your control, and draw for that one first.
 from the logo's own geometry; `warner-bros.md` and
 `national-geographic.md` let the mark hold pictures;
 `the-public-theater.md` and `garde.md` fix one constant so the
-rest can change. Why: a logo sold alone still has to dress a bag,
-a van and a profile grid, and a mark that gives its own parts
-makes that cheap. For a logo-only sale this is a tie-breaker, not
-a deliverable: prefer the concept that would give a kit.
+rest can change. Why: a logo still has to dress a bag, a van and a
+profile grid, and a mark that gives its own parts makes that cheap.
+For the logo package this is a tie-breaker, not a deliverable: prefer
+the concept that would give a kit.
 
 ## How to use the nine
 

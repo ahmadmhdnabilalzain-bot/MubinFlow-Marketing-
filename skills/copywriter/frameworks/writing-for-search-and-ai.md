@@ -36,9 +36,9 @@ sit in [AI search](../../ai-search/SKILL.md).
 2. Name the intent in the deliverable: know, compare, do or go
    [judgment]. Match the format: a "how much" query needs a price
    range up top; a "how to" needs steps.
-3. Answer the main question in the first 40 to 60 words under the
-   heading that asks it, then expand. Assistants and snippets lift
-   direct answers; readers want them first [judgment].
+3. Answer the main question in the first paragraph under the
+   heading that asks it, then expand. The answer block rule is in
+   `docs/standards/seo-geo-answer-blocks.md`.
 4. Use the query's words in the title, h1, first paragraph and one
    or two subheadings, in natural sentences. Never repeat a phrase to
    hit a density; there is no density target worth chasing.
@@ -140,7 +140,8 @@ website for generative AI features on Google Search". It says:
    no such line is commodity; cut it or add the line.
 3. **Fact dating.** Put the date a fact was checked beside price,
    rule and hours; refresh on a calendar owned by a role.
-4. **Direct answer first**, 40 to 60 words `[judgment]`, then detail.
+4. **Direct answer first**, as the answer-block standard sets it
+   (`docs/standards/seo-geo-answer-blocks.md`).
 5. **Entities named with relationships**: authority, rule, date, place.
 
 ## Decision rules

@@ -42,7 +42,7 @@ choice from "Choosing".
   a cloud tool; read the font licence first (see
   [licensing](../../frameworks/licensing.md)).
 - Trap: Arabic text set in Express is not proofed here; the pack did
-  not test its shaping, so a native reader checks every Arabic
+  not test its shaping, so the Arabic gate (4me) checks every Arabic
   template before it goes to the client [judgment].
 
 ## Limits

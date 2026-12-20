@@ -34,8 +34,8 @@ Pick the lightest option that carries the idea. [judgment]
   Motion. Done when the hero is under 1 MB before the lazy scene.
 - **Exploded view.** R3F, named nodes in the glb, Motion values. Done
   when each part has a label in HTML text.
-- **A world you move through.** R3F, a Theatre.js camera path, Lenis
-  for scroll. Done when the keyboard and find-in-page still work.
+- **A world you move through.** R3F, a Theatre.js camera path, native
+  scroll read. Done when the keyboard and find-in-page still work.
 - **Portal or mask reveal.** CSS `clip-path` or a shader plane. Done
   when reduced motion shows the end state.
 - **Try it on a surface.** Canvas 2D or an R3F plane with a texture.
@@ -69,8 +69,8 @@ Pick the lightest option that carries the idea. [judgment]
   Done when an Arabic line animates without a broken join.
 - **Micro-motion** points at the next action only. Done when each
   small move has a purpose written beside it.
-- **Smooth scroll** (Lenis) only where the scroll drives a camera.
-  [S212] Done when it turns itself off under reduced motion.
+- **Scroll-driven camera**: the scene reads native scroll; no library
+  takes it over. Done when reduced motion shows stills.
 - **Cursor effects** only for `pointer: fine`. Done when a touch phone
   shows none.
 
@@ -78,7 +78,7 @@ Pick the lightest option that carries the idea. [judgment]
 
 - Timeline and stagger: Motion sequences or anime.js 4.
 - Scroll scrub and pin: CSS scroll timelines, `position: sticky`.
-- Smooth scroll: Lenis. Text split: our splitter.
+- Smooth scroll: not used (native). Text split: our splitter.
 - Path draw and morph: anime.js 4, or CSS `stroke-dashoffset`.
 - 3D: three.js, R3F and drei; sequencing with Theatre.js core.
 - Flat animation: dotLottie, Rive. [S212]

@@ -35,3 +35,12 @@ test('edge: no viewBox and five colours are both reported', () => {
   assert.ok(r.findings.some((x) => x.startsWith('no viewBox')));
   assert.ok(r.findings.some((x) => x.startsWith('5 colours')));
 });
+
+test('default allows at most two colours (card-bans 76)', () => {
+  const g = (c) => `<g fill="${c}"/>`;
+  const two = `<svg viewBox="0 0 1 1">${g('#111111')}${g('#222222')}</svg>`;
+  const three = `<svg viewBox="0 0 1 1">${g('#111111')}${g('#222222')}`
+    + `${g('#333333')}</svg>`;
+  assert.equal(checkMaster(two).ok, true);
+  assert.ok(checkMaster(three).findings.some((x) => x.startsWith('3 colours')));
+});

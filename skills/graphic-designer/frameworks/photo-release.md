@@ -42,10 +42,9 @@ HOLD in the file name and is not exported.
 
 ## Instead of a person
 
-Product pictures, hands without faces, backs, silhouettes at a
-distance that cannot identify, or a licensed stock photo with a model
-release recorded (`licensing.md`). Crop and tone fix noon light; do not
-fake the light.
+Product pictures, hands without faces, backs, or silhouettes at a
+distance that cannot identify. No stock or free-library photograph is
+used (4sg). Crop and tone fix noon light; do not fake the light.
 
 ## Failure modes
 
@@ -62,8 +61,6 @@ fake the light.
   Not an assumption from the job.
 - No release: hold the image out. Not a blur or crop, and not a
   generated person in their place.
-- Near alternative: a model-released stock image; it costs the real
-  look and carries the stock-look risk.
 
 ## Traps
 

@@ -41,7 +41,7 @@ empty until they arrive.
 "We laid out what you gave us. You are responsible for what it says and
 for what your licence allows. We have not checked it against any
 authority and make no claim that it is approved or compliant."
-`[AU pending]` on the Arabic.
+Arabic goes through the Arabic gate (4me).
 
 ## Worked mini-example
 

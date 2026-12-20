@@ -26,7 +26,7 @@ person who checked it.
 
 - [ ] Both editions exist where text shows; the choice of edition type
   is recorded.
-- [ ] Every Arabic line is `[AU pending]` or has its attested-usage result.
+- [ ] Every Arabic line has passed the Arabic gate (4me).
 - [ ] The `packages/arabic-check` read-back report is saved and passes
   for every Arabic page and card face at actual size.
 - [ ] No Arabic is tracked; no kashida sits in a name or a heading; the

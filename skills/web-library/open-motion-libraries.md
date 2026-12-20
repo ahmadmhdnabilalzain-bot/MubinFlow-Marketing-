@@ -41,6 +41,8 @@ Speed, Phone and Arabic lines are advice for our build.
 - Use for: grid reveals, menu and card entrances
 
 ### Inertia scroll and its switches (github.com/darkroomengineering/lenis)
+- Studied only: our builds keep native scroll and never use it (4sh
+  item 103).
 - Source: https://github.com/darkroomengineering/lenis, licence MIT
   (adapt with credit); packages/core lenis.ts
 - Sector: studio

@@ -37,7 +37,8 @@ export { runnerSteps, notifyDepsOf, type RunnerStep, type RunnerWiring }
 export { outboxChannel } from "./runner-outbox";
 export { drainOutbox, mailCounts, reportMail, hashOf, MAX_TRIES }
   from "./runner-mail";
-export { httpsMailTransport, recorderTransport, type MailTransport,
+export { httpsMailTransport, mailTransportOf, microsoftTransport,
+  recorderTransport, type MailTransport,
   type MailMessage, type MailResult } from "./mail-transport";
 export { wiringOf } from "./runner-wiring";
 export { claim as claimRunnerSlot, slotOf } from "./runner-lease";
