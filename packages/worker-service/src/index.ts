@@ -24,9 +24,18 @@ export { runJobs, type JobEnv, type JobRan } from "./jobs";
 export {
   SEARCH_STEPS, clientStep as searchClientStep, newOrder as newSearchOrder,
   nextStep as nextSearchStep, tick as tickSearchOrder,
-  type SearchOrder, type SearchPorts,
+  type Rules as SearchRules, type SearchOrder, type SearchPorts,
 } from "./search-order";
+export type { SocialOrderPorts } from "./social-order-types";
 export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
+export {
+  recordClientStep as recordSearchStep, searchJobs,
+  startSearchOrder,
+} from "./search-jobs";
+export type { SearchJobPorts } from "./search-jobs";
+export {
+  folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
+} from "./search-adapters";

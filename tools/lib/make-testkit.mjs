@@ -2,6 +2,7 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
+import { plantBrief } from './brief-fixture.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -38,6 +39,7 @@ export function workdir(name) {
   const jobs = path.join(dir, 'jobs');
   fs.mkdirSync(path.join(jobs, 'internal', 'INT-make-test'),
     { recursive: true });
+  plantBrief(jobs, 'demo-bakery-site');
   return { dir, jobs, job: 'INT-make-test' };
 }
 
