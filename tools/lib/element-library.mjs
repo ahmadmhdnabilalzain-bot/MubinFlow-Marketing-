@@ -57,7 +57,7 @@ export function recordProblems(r, kind, ctx = null) {
   return p;
 }
 
-function deepProblems(r, kind, ctx) {
+export function deepProblems(r, kind, ctx) {
   const k = ctx.cat.kinds.find((x) => x.id === kind);
   const p = [...pathProblems(r, k),
     ...usageProblems(r, ctx.cat.steps, ctx.usage ?? usageLine)];
@@ -70,7 +70,7 @@ function deepProblems(r, kind, ctx) {
 }
 
 /** Problems in the catalogue and its record files. */
-export function catalogueProblems(cat, read = records, ctx = {}) {
+export function catalogueProblems(cat, read = records) {
   const p = [], seen = new Set();
   for (const k of cat.kinds) {
     if (seen.has(k.id)) p.push(`duplicate kind ${k.id}`);
@@ -88,7 +88,7 @@ export function catalogueProblems(cat, read = records, ctx = {}) {
     for (const r of file.records) {
       if (ids.has(r.id)) p.push(`${k.id}: duplicate record ${r.id}`);
       ids.add(r.id);
-      p.push(...recordProblems(r, k.id, { cat, ...ctx }));
+      p.push(...recordProblems(r, k.id));
     }
   }
   for (const id of KINDS) {
@@ -97,10 +97,25 @@ export function catalogueProblems(cat, read = records, ctx = {}) {
   return p;
 }
 
-/** Where each kind stands: passed against target. */
-export function standing(cat, read = records) {
+/** Records the guidelines refuse (4tn): the wrong made-by path, no
+ * usage proof, a glb that floats or is a handful of primitives. They
+ * are named here and in `status`, never a failure of the suite, and a
+ * refused record does not count. */
+export function refusals(cat = catalogue(), read = records, ctx = {}) {
+  return cat.kinds.flatMap((k) => read(k.id).records.map((r) => ({
+    kind: k.id, id: r.id,
+    reasons: deepProblems(r, k.id, { cat, ...ctx }) })))
+    .filter((x) => x.reasons.length > 0);
+}
+
+/** Where each kind stands: passed against target. With `ctx` (even an
+ * empty one) refused records do not count. */
+export function standing(cat, read = records, ctx = null) {
+  const off = ctx ? new Set(refusals(cat, read, ctx).map((x) =>
+    `${x.kind}/${x.id}`)) : new Set();
   return cat.kinds.map((k) => ({ id: k.id, target: k.target,
-    theirs: k.theirs, passed: passedCount(read(k.id).records) }));
+    theirs: k.theirs, passed: passedCount(read(k.id).records.filter((r) =>
+      !off.has(`${k.id}/${r.id}`))) }));
 }
 
 /** What exists in code today, counted from the sources (not checked,
