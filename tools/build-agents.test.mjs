@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import {
-  generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS,
+  generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS, MAKERS,
 } from './build-agents.mjs';
 import { bodySchema, jsonText } from './lib/build-shapes.mjs';
 import { scalarLines } from './lib/build-yaml.mjs';
@@ -515,8 +515,9 @@ test('the real agents that hold motion-design get studio-catalogue', () => {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     const motion = text.includes('  - "../../skills/motion-design"\n');
+    const holds = motion || MAKERS.includes(id) || id === 'creative-director';
     assert.equal(
-      text.includes('  - "../../skills/studio-catalogue"\n'), motion, id);
+      text.includes('  - "../../skills/studio-catalogue"\n'), holds, id);
   }
 });
 
@@ -570,11 +571,11 @@ function realFile(id) {
   return { text, body: lines.slice(end + 1) };
 }
 
-// 105: the judge-standards pack (LEDGER 4ok) wraps the creative
-// director's router list by one more line.
-test('real files: the role is in the first 105 lines of the body', () => {
+// 125: the judge-standards pack (LEDGER 4ok) and the craft packs of the
+// makers (the reviewers hold them all) wrap the director's router list.
+test('real files: the role is in the first 125 lines of the body', () => {
   for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
-    const head = realFile(id).body.slice(0, 105).join('\n');
+    const head = realFile(id).body.slice(0, 125).join('\n');
     assert.match(head, /## Your role/, id);
     assert.match(head, /You report to:|a person is above you/, id);
     assert.match(head, /- You make: /, id);

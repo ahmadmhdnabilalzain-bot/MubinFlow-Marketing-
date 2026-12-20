@@ -2045,5 +2045,21 @@
   "evidence": [],
   "why": "Generated copies per service; copy-equals-source test.",
   "note": "Duplicate into each service."
+ },
+ {
+  "id": "4ty",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip.",
+  "note": "Five-step generation loop (W-LOOP)."
+ },
+ {
+  "id": "4tz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Every seat call names its service and carries its segments.",
+  "note": "Pool before every action."
  }
 ]
