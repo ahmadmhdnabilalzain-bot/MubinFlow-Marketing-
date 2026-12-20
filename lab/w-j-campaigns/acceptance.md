@@ -117,35 +117,56 @@ Round 5 (the lead's rows from the journeys' gap list, tests/journeys):
   order job and would have stopped the client's other jobs. It is now a
   "retrying" result, with a record of the fault.
 
+Round 6 (the lead's order: media attach and upload first):
+
+- **Media route** (`connect-zernio/src/media.ts`): presign, one PUT of the
+  bytes with no Authorization header, the public address attached as
+  `mediaItems`. Each platform's file limits are Zernio's table; a platform
+  that needs media (Instagram, TikTok, YouTube video, Pinterest) and a post
+  without it is refused before anything is sent. The same bytes are
+  uploaded once (`schedule-media.ts`, kept by the bytes' hash) and the
+  post's record names the uploads.
+- **Fingerprint by bytes** (`contentFingerprint`): the caption and every
+  file's bytes. The order keeps the fingerprint of each piece when it was
+  first seen and the gate compares it with the bytes read at send time, so
+  a file swapped under the same name is refused (`file-changed`).
+- **Files door** (`ScheduleDoors.files`): reads the content order's files
+  by name; absent or unreadable, or over a platform's limit, the piece is
+  held with the finding `media` and never queued.
+- **TikTok** (`tiktok.ts`): creator-info read, then a dry run, then the post
+  with `content_preview_confirmed`, `express_consent_given`, a public
+  privacy level, comments as the creator allows, duet and stitch off,
+  `brand_organic`. No public level: no post (`tiktok-settings`).
+- Proofs: `connect-zernio/tests/media.test.ts` (11), the media block of
+  `worker-service/tests/schedule-ports.test.ts`, the real-queue chain and
+  the host tests with a files door, live-run-ports.txt (one upload for two
+  posts, storage sent no key).
+
 ## Open gaps (so: not done)
 
-1. **CAM-10 not done**: no preview mail with a link to
-   `/client/chat?piece=` is made for this service (the previews belong to
-   the content order's pieces; nothing links them to this order).
-2. **CAM-08 not done**: the order has no step that calls create, pause or
-   the budget cap and `postPiece` and then tells the client of the
-   delivery (a message whose key ends `/delivery`). My order posts through
-   the connector and the queue; it does not use `piece-post`'s
-   `postPiece`, and no delivery message is written.
-3. **CAM-11 not done**: the pieces are not put in the store for the
-   silence rule (`marketingSilenceVerdict` is used on the social order's
-   own record instead).
-4. **CAM-12 not done**: the one free revision (`decideRevision`) is not
-   called by this order.
-5. **The platforms and the budget are defaults**: Instagram and Facebook,
-   30 days, no campaign, until the intake (U1) names the client's own.
-6. **Posts carry text only**: no picture or video is attached
-   (`mediaItems`); TikTok's required settings are not sent.
-7. **TikTok and YouTube label field names are unverified** against
-   Zernio's live reference.
-8. **Zernio ads paths are assumed.**
-9. **Nothing real was posted or spent**; `live` is off by default.
-10. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6
-    exceptions (judging held, 4sm).
-11. **Report is per period, not per month** (4nr).
-12. tsc errors: only `packages/runner/src/runner.ts(192)` (from keen) in
-    the packages that import it; `tsc -p tsconfig.node.json` in
-    worker-service also fails on `tests/silence.test.ts:115`; four
-    host-prod tests fail on keen too.
-13. No code checker or door trace was run: nothing here is a screen,
-    page or picture (4ss).
+1. **No real source of files on the host.** `scheduleWiringOf` takes a
+   `files` door as a seam; nothing on the host reads the social order's
+   files (the social order's own doors are not built on the host), so a
+   piece with files is held there ("media") until one is.
+2. **The paid machine's order record is written with defaults** (platforms,
+   30 days, no campaign) and no screen calls `approveCampaign`.
+3. **CAM-10, CAM-08, CAM-11, CAM-12 are not done** (preview mail, delivery
+   message and `postPiece`, pieces in the store, `decideRevision`).
+4. **TikTok and YouTube label names are unverified**; TikTok's creator-info
+   answer is read by the shape the pack describes, not by a live call;
+   YouTube's title and thumbnail, Instagram Story and Reel options and
+   carousel handling are not sent.
+5. **Zernio ads paths are assumed.**
+6. **Nothing real was posted, uploaded or spent**; `live` is off by default
+   (a POST and a PUT to storage go through the same guard).
+7. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6 exceptions
+   (judging held, 4sm).
+8. **Report is per period, not per month** (4nr).
+9. tsc errors: only `packages/runner/src/runner.ts(192)` (from keen) in the
+   packages that import it; `tsc -p tsconfig.node.json` in worker-service
+   also fails on `tests/silence.test.ts:115`; four host-prod tests fail on
+   keen too.
+10. `schedule-order.ts` is over 400 lines (guide: about 300); a split is
+    due.
+11. No code checker or door trace was run: nothing here is a screen, page
+    or picture (4ss).
