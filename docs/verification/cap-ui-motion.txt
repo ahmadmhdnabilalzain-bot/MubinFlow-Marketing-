@@ -1,0 +1,28 @@
+cap-ui-motion: live proof, 20 December 2026 (LEDGER 4vy, closes T15)
+
+Real code: packages/ui-motion (uiMotionPage and uiMotionPiece), run by
+packages/ui-motion/live/run.ts in headless Chromium (pre-installed).
+No model, picture, video or voice service was called. Spend: USD 0.
+
+Run: 8 pieces x 2 widths (390, 1024) x 2 languages (en, ar) = 32 runs.
+Each run: a 3 s video (lab/cap-map/web-a/cap-ui-motion/<piece>-<lang>-
+<width>.webm), a reduced-motion still (...-still.png), screenshot hashes
+at 0 s and 3 s, root size, and a sideways-scroll check.
+
+Result (lab/cap-map/web-a/cap-ui-motion/live-run.txt):
+- moves=true in 32 of 32 (picture at 0 s differs from picture at 3 s)
+- still_stable=true in 32 of 32 (reduced motion: picture does not change)
+- no_h_scroll=true in 32 of 32 (no sideways scroll at 390 or 1024)
+- Arabic runs set dir=rtl; the bar slide and ring spin flip (tested).
+
+Tests of the package: 75 pass (unit 47, Chromium 28), including every
+piece animating only transform and opacity, reduced motion and the
+`still` option giving no running animation, and escaped labels.
+A first run of the Chromium tests failed for orb and glow-card: the
+reduced-motion rule did not reach the root's own ::before and ::after.
+Fixed in src/base.ts; all pass after.
+
+Other checks: tsc --noEmit (package) clean; node tools/check-lines.mjs
+ok; node tools/pool.mjs ingest-check ok.
+Nothing here judges how the pieces look (4tr): the proof is the files made
+and the checks passed.

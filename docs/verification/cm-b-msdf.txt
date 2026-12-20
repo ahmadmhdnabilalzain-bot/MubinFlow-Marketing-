@@ -1,0 +1,88 @@
+cm-b-msdf: MSDF text and numbers in 3D (closes I04 of cap-map web-b)
+Run on 2026-12-20, branch claude/w-cm-b-msdf. Spend: fal USD 0 (no model
+step, no fal call).
+
+WHAT WAS BUILT
+- packages/asset-pipe/src/msdf-atlas.ts: reads a font file, shapes a
+  corpus with HarfBuzz (every Arabic letter in four positions, lam-alef,
+  both digit sets, Latin), keys glyphs by glyph id, makes a three-channel
+  distance field per glyph (corner-coloured edges, nearest edge per
+  channel chosen by true distance, pseudo-distance past segment ends,
+  sign from a winding test), packs a PNG atlas and a JSON table.
+- packages/site-runtime/src/web-b/msdf/text.ts: units (word or one-
+  direction run), a UAX 9 subset for levels, whole-word shaping through
+  an injected shaper, line breaks at spaces only, visual reorder, one
+  instance buffer (8 floats a glyph), table and recording shapers.
+- .../msdf/shader.ts: vertex and fragment source, median and coverage
+  written again in TypeScript so a test holds the GLSL to them.
+- .../msdf/index.ts: planMsdf (full, phone, still), mountMsdfText.
+- Font: Noto Sans Arabic Regular (SIL OFL, packages/brand-kit/fonts):
+  covers Latin, Arabic and both digit sets. A client font is passed the
+  same way.
+
+DEVIATIONS FROM THE MAP (for the lead)
+1. msdf-atlas-gen is not installed and has no npm build here; the
+   generator is written in TypeScript in msdf-atlas.ts (same method:
+   edge colouring, per-channel distance, median). No external binary.
+2. Two dependencies added to packages/asset-pipe/package.json:
+   harfbuzzjs 1.6.4 and opentype.js 2.0.1, both already in the lockfile
+   for other packages; pnpm-lock.yaml gains 6 importer lines.
+3. Extra exports in asset-pipe msdf-atlas.ts (hbShaper, decodeGrey) and
+   one export block in asset-pipe/src/index.ts; one line in
+   site-runtime/src/index.ts (webBMsdf).
+4. Tests are in two places because the real-font tests need the HarfBuzz
+   dependency that only asset-pipe declares: asset-pipe/tests/
+   msdf-atlas.test.ts (imports the runtime text.ts by relative path) and
+   site-runtime/tests/web-b-msdf.test.ts.
+
+TESTS
+Before (module removed): both new files fail to load,
+  "Cannot find module '../src/web-b/msdf'" and "'../src/msdf-atlas'".
+After: asset-pipe/tests/msdf-atlas.test.ts 7 passed;
+  site-runtime/tests/web-b-msdf.test.ts 13 passed.
+Whole packages: asset-pipe 3 files, 18 passed; site-runtime 23 files,
+  265 passed (includes the browser tests).
+pnpm typecheck (tsc --noEmit and tsconfig.node.json): clean in both.
+node tools/check-lines.mjs: line length ok (max 80).
+node tools/pool.mjs ingest-check: every source is at the baseline or
+  ingested.
+Map tests: Latin and Arabic strings (atlas keyed by id, Arabic joined
+  forms present in the atlas); Arabic shaped to joined runs before lookup
+  and a word never split (four words wrap to four lines, one word per
+  line); both digit sets (west and east ids differ, all in the atlas, an
+  Arabic-Indic number reads left to right inside Arabic text); a text
+  change updates one buffer, not a texture (buffer version +1, texture
+  version unchanged).
+
+LIVE PROOF (real tool, realistic UAE case)
+Command: cd packages/site-runtime && npx tsx scripts/proof-web-b-msdf.ts
+Texts: "Dubai Marina Residences 2026" and
+  "مرحبا بكم في دبي ٢٠٢٦"; text changed to
+  "Viewings open in Abu Dhabi 2027".
+Font shaped by HarfBuzz in Node; atlas built by msdf-atlas.ts; text
+drawn in a three scene in Chromium by the real mountMsdfText; the same
+text and font rendered in the DOM; both screenshots compared (DOM
+picture shifted by the ink-box offset, then pixel difference).
+Outputs: lab/cap-map/web-b/cm-b-msdf/ (atlas.png, atlas.json,
+  shaped.json, msdf-en.png, dom-en.png, msdf-ar.png, dom-ar.png,
+  msdf-en-changed.png, numbers.json).
+Numbers (numbers.json):
+  atlas: 165 glyphs, 512 by 512 px, PNG 170748 bytes; both lines full form.
+  English: ink width 913 vs 913 px, height 50 vs 50, vertical offset 1,
+    mean absolute difference 0.633 of 255, 0.063 per cent of pixels
+    differ by more than 64, ink overlap (IoU) 0.9758.
+  Arabic: ink width 594 vs 594, height 73 vs 73, vertical offset 1,
+    mean absolute difference 0.318, 0.037 per cent over 64, IoU 0.971.
+  Text change: texture version 2 before and after; instance buffer
+    version 1 to 2; 26 glyphs; none missing.
+No picture is judged here; the figures and files are the proof.
+
+LIMITS, OPEN
+- Mirrored brackets in right-to-left text are not swapped; no kerning
+  pairs beyond what HarfBuzz returns; one font face per atlas.
+- The generator has no overlap or artefact correction pass; thin
+  strokes under about 2 px of atlas range are not tuned.
+- Runtime shaping in the browser needs HarfBuzz's wasm; this unit bakes
+  shaped strings with the recording shaper and ships a table. Live
+  shaping in the page is left to a later unit if wanted.
+Rows closed: I04.

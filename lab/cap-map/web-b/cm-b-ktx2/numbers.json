@@ -1,0 +1,84 @@
+{
+  "ktx2": {
+    "via": "ktx2",
+    "url": "/block-ktx2.glb",
+    "reason": "the browser has a compressed format",
+    "formats": {
+      "astc": true,
+      "etc2": true,
+      "bptc": true,
+      "s3tc": true,
+      "pvrtc": false
+    },
+    "facts": [
+      {
+        "material": "concrete",
+        "slot": "map",
+        "compressed": true,
+        "format": 36492,
+        "formatName": "BPTC RGBA",
+        "mipmaps": 11,
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "material": "concrete",
+        "slot": "map",
+        "compressed": true,
+        "format": 36492,
+        "formatName": "BPTC RGBA",
+        "mipmaps": 11,
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "textures": 2,
+    "centre": [
+      19,
+      32,
+      45,
+      255
+    ]
+  },
+  "fallback": {
+    "via": "fallback",
+    "url": "/block-webp.glb",
+    "reason": "the browser has no compressed texture format",
+    "formats": {
+      "astc": false,
+      "etc2": false,
+      "bptc": false,
+      "s3tc": false,
+      "pvrtc": false
+    },
+    "facts": [
+      {
+        "material": "concrete",
+        "slot": "map",
+        "compressed": false,
+        "format": 1023,
+        "formatName": "RGBA8 (uncompressed)",
+        "mipmaps": 0,
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "material": "concrete",
+        "slot": "map",
+        "compressed": false,
+        "format": 1023,
+        "formatName": "RGBA8 (uncompressed)",
+        "mipmaps": 0,
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "textures": 2,
+    "centre": [
+      19,
+      32,
+      45,
+      255
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+va-speech-shot: a made voice drives the shot (map: video-a, T12)
+
+Date: 2026-12-20
+
+BUILT
+  packages/media-gen/src/film-voice-join.ts: joinVoices fits each
+    speaking shot to its measured voice (syncScenes), gates the fit
+    (gateNarration), splits a shot longer than the model's longest
+    take into chained takes (splitTakes) and gives every take the
+    slice of the voice file it speaks (voice: file, from, to).
+  packages/media-gen/src/storyboard-batch.ts: with `voice: true`,
+    batchPlan adds a `voice` job for each speaking shot (via
+    planVoices); that shot's video job waits for it; a speaker with
+    no voice refuses the plan, free. Without the option nothing
+    changes. A joined take's slice appears on its video job as
+    `audio`.
+  packages/media-gen/src/index.ts: one export line block at the end.
+
+TESTS (packages/media-gen/tests/film-voice-join.test.ts)
+  Before the change: 4 of 8 fail on the base batch file (the other 4
+    need only the new module, which is absent on the base).
+  After: 8 of 8 pass. Whole package: 541 passed, 1 skipped
+    (before this unit's tests: 533 passed). Named tests: a speaking
+    shot waits for its voice job; the shot is at least voice plus
+    padding; a shot over the model's limit is split, slices run
+    end to end and none is cut; a silent shot has no voice job.
+  tsc --noEmit, check-lines and pool ingest-check pass.
+
+FREE PROOF (run today, through the real storyboard and batch)
+  lab/cap-map/video-a/va-speech-shot/join-proof.mts, output in
+  join-proof.out.txt: the stall script gives two voice jobs in the
+  first wave, their videos wait for them; stand-in measured lengths
+  (the script's own speech time, NOT a made voice) fit the shots to
+  3 s and 5 s, receipt ok; the video jobs carry voice/<shot>.mp3
+  slices; planFalOp accepts a Happy Wan reference-to-video plan at
+  480p with the voice as reference_audio_urls. Nothing sent.
+
+LIVE PROOF: NOT RUN. BLOCKED.
+  The brief's live proof needs a voice made by the real adapter. This
+  host has no ElevenLabs key, and the fal voice route (FIX-PROOF-PATHS,
+  branch claude/fix-proof-paths: fal-speech.ts) is not merged into the
+  base. The fal render path also needs the plan call named by
+  tools/fal-proof.mjs, on the same unmerged branch. No spend. Open:
+  make the voice with the real adapter, measure the file, run
+  joinVoices, then runFalOp the Happy Wan plan at 480p.
+
+OPEN
+  A split cuts at the take length, not at a pause in the speech; a
+  pause-aware cut is not built. Rows closed: T12 (lead closes).

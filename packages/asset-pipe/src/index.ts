@@ -14,3 +14,8 @@ export { fetchPolyHavenHdri, fetchAmbientCgMaterial } from "./fetch";
 export type { Fetcher, FetchOptions } from "./fetch";
 export { readLedger } from "./licences";
 export { defaultCache } from "./cache";
+export * as ktx2 from "./ktx2";
+export {
+  buildMsdfAtlas, decodeGrey, defaultCorpus, hbShaper, shapeIds,
+  type AtlasJson, type MsdfAtlas,
+} from "./msdf-atlas";

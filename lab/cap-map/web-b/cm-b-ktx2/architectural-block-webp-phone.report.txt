@@ -1,0 +1,10 @@
+architectural-block-webp-phone (phone) within budget
+  ok   triangles            156 / 50000
+  ok   drawCalls              3 / 30
+  ok   textureBytes   5461.3 KB / 24576.0 KB
+  ok   fileBytes       366.1 KB / 1228.8 KB
+  - dedup, instance repeats, prune, weld
+  - textures: webp, at most 1024px
+  - geometry: meshopt
+  licences:
+  MIT procedural:made-in-code

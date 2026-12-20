@@ -33,6 +33,6 @@ test('4vr: the seat enters the scope for INT-arabic-gate only', () => {
   const src = fs.readFileSync(new URL('./claude-seat.mjs',
     import.meta.url), 'utf8');
   assert.match(src, /ARABIC_GATE_JOB = "INT-arabic-gate"/);
-  assert.match(src, new RegExp('a\\.job === ARABIC_GATE_JOB\\s*\\?'
+  assert.match(src, new RegExp('inGateScope\\(a\\)\\s*\\?'
     + '\\s*withScope\\("arabic-gate"'));
 });

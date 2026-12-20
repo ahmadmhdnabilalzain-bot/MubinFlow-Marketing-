@@ -1,0 +1,42 @@
+cm-b-fluid: fluid under the pointer, stable-fluids on the GPU (closes L10,
+part of I16)
+Run: 20 December 2026, headless Chromium (software GL), real three.js
+through our own createSolver and mountFluid. No model step, no fal call:
+spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/fluid/{index,solver,glsl}.ts
+Tests: tests/web-b-fluid.test.ts (7, node), tests/web-b-fluid.browser.
+test.ts (5, Chromium; page script tests/web-b-fluid-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-fluid/ (numbers.json and four pictures:
+live-0-still-dark, live-1-mid-drag, live-2-after, still, fallback-gradient).
+
+Before: both test files fail on the base (module ../src/web-b/fluid not
+found, 0 tests ran). After: 7 of 7 and 5 of 5 pass; whole package 24
+files, 264 tests pass; tsc --noEmit passes (both configs); check-lines
+and pool ingest-check pass.
+
+1. Steps on half-float (RGBA16F) targets, 64-cell grid, 40 Jacobi sweeps:
+   push splatted at the centre, largest |divergence| read back:
+   before the frame 15.25, after one frame (advect, divergence, pressure,
+   project) 3.76. The frame order is advect-velocity, divergence,
+   pressure, project, advect-dye (splats come from the pointer).
+2. Advection: ink splatted at x 0.25 with a rightward push, 40 frames:
+   ink centre x 0.250 -> 0.363; ink total 12.35 -> 9.33 (fades, never
+   grows).
+3. Live mount (mountFluid, plan mode live), a real mouse drag across a
+   640 x 360 section: frames drawn 114; picture before the drag, mid-drag
+   and 500 ms later all differ (PNG sizes 1456, 20062, 18410 bytes).
+4. Reduced motion: mode still; frames 1 at both 300 ms and 600 ms (no
+   loop, no pointer handler).
+5. Missing extension (EXT_color_buffer_* withheld): mode fallback, reason
+   "no half-float render target"; the section gets the existing
+   fluid-gradient shader (data-shader fluid-gradient, one canvas).
+6. Grid cap (node test): asking for sim 4096 and dye 8192 gives 192 and
+   768 on a desktop and 96 and 384 on a phone; phone also runs 12 sweeps
+   against 20.
+
+Rows closed: L10, and the fluid part of I16 (named for the lead to close;
+no row file edited).
+Left open: the smoke field for I16 inside cm-b-atmos; the projection
+leaves some divergence after one frame (a Jacobi sweep, not an exact
+solve); the display is one ink colour over a base, no per-ink hues.

@@ -9,6 +9,7 @@ import { addDubLanguage, createDub, dubEstimate, fetchDubFile, pollDub }
   from "./eleven-dub";
 import { FAL_ENDPOINTS, falEndpoint } from "./fal-ops";
 import { planFalOp, runFalOp, type FalOp } from "./fal-run";
+import { planFalDub, runFalDub } from "./fal-speech";
 import { makeUpload } from "./fal-upload";
 import type { NoteCheck } from "./copy-guard";
 import type { CallContext, Failure } from "./types";
@@ -61,12 +62,22 @@ export function planRelip(a: RelipArgs): FalOp | Failure {
 
 export type DubAudioArgs = { film: Uint8Array; seconds: number;
   language: string; sourceLanguage?: string; cloningStrength?: number;
-  polls?: number; everyMs?: number };
+  polls?: number; everyMs?: number;
+  /** "fal" dubs through fal's dubbing endpoint (no ElevenLabs key). */
+  via?: "elevenlabs" | "fal" };
 
 /** The first call: the dubbed sound of the film, as the provider's
  * lossless file, and the estimate of the dub in micros. */
 export async function dubAudio(c: CallContext, a: DubAudioArgs):
 Promise<{ ok: true; audio: Uint8Array; estimate: number } | Failure> {
+  if (a.via === "fal") {
+    const p = planFalDub({ film: a.film, seconds: a.seconds,
+      language: a.language,
+      ...(a.sourceLanguage ? { sourceLanguage: a.sourceLanguage } : {}) });
+    if (!("cost" in p)) return p;
+    const r = await runFalDub(c, p);
+    return r.ok ? { ok: true, audio: r.bytes, estimate: r.cost } : r;
+  }
   const made = await createDub(c, { seconds: a.seconds, source: {
     bytes: a.film, filename: "film.mp4", mime: "video/mp4" },
   ...(a.sourceLanguage ? { sourceLanguage: a.sourceLanguage } : {}) });
