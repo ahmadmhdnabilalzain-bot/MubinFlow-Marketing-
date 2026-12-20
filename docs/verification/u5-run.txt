@@ -165,3 +165,36 @@ client_brief-phone-en: 0 fail, 1 warn
 client_brief-phone-ar: 0 fail, 1 warn
 client_brief-desktop-en: 0 fail, 1 warn
 client_brief-desktop-ar: 0 fail, 1 warn
+
+W-C5 THE DOOR TRACE, 2026-12-20 (LEDGER 4sk): the same chat run with the production wiring: the host makes the agent (chat-people.ts), the session goes through the knowledge door (packages/runner door-session.ts), the call is metered under the job (cap USD 0.20). On this run the gate sent the agent's first change back (it must say the change word for word) and the later yes found nothing pending, so nothing was filed: the gates held; the earlier run above filed one.
+ORDER kestrel-bakery-2026-12-20-45d job C-0012-J001: five concepts of a fictional coffee roaster in Al Quoz, paid; cap USD 1
+
+CLIENT: None of these feels right to me. Can you do another set?
+AGENT: Thank you for telling me plainly. It helps more than a polite yes would. Before we change anything, I'd like to understand what you felt when you looked at them. Was something missing, or did something feel wrong? When you picture a customer arriving on your website for the first time, what do you want them to feel in the first few seconds? And was any one of the five even a little close, such as "From bean to cup", "Roasted in Al Quoz" or "Taste in layers"? If so, what would you keep from it? I'd like to get one of them exactly right for you.
+
+CLIENT: I like the roasting drum one, Roasted in Al Quoz, but it feels like a factory. Our customers come for the people and the smell of fresh beans, in the morning.
+[REFUSED agent-refused: say the change back to the client in `say`, word for word, with the concept's headline, and ask whether to go ahead]
+
+CLIENT: Yes, please go ahead with that.
+AGENT: Thank you, that helps a lot. You don't want a factory. You want a warm morning room where people meet and the smell of fresh beans greets you. Before I file anything, I'd like to check I have it right. I'd keep "Roasted in Al Quoz" and its glowing roasting drum. The change is this: "Keep the roasting drum as the warm light of the page, but show it as a morning scene with your people at its centre: the roasters and baristas greeting regulars, and fresh beans and their aroma shown as warmth, not machinery." Shall I go ahead with that change?
+
+FILED ADJUSTMENTS: []
+BRIDGE: []
+ORDER AMENDMENT: undefined
+adjusted ids []; revision rounds used 0
+
+-- the client picks a concept, and the five minutes pass --
+PICK: {"ok":true,"value":true}
+LOCKED: the chat now offers the picked concept alone
+
+CLIENT: Actually the map one, can it show our second branch too?
+AGENT: Thank you. That's a lovely thought, and it changes what I'd file. I'll set the roasting drum change aside. Your direction is "Find us in Al Quoz", the map you walk stop by stop, so we'll make that one exactly yours. Here is what I'd suggest. Both branches become stops on the walk. You'd also keep what you told me matters most, the people and the smell of fresh beans in the morning. The change is this: "Show your second branch as another stop on the map walk, next to the Al Quoz one, so a visitor can go from one branch to the other. At each stop, show your people greeting regulars and the warmth of fresh beans in the morning." Shall I go ahead with that change?
+
+CLIENT: And the roasting drum one, can it say since 1998?
+AGENT: Thank you. "Since 1998" is a lovely detail, and it tells me how long your people have been part of the neighbourhood. Your direction is "Find us in Al Quoz", the map you walk stop by stop, so I'd keep everything within that one. I can take what you liked in the roasting drum idea, and "since 1998", and make the map carry it. I haven't filed anything yet. I'm still holding the question about your second branch as another stop on the walk. Which matters more to you here: that "since 1998" is the first thing a visitor reads as they start the walk, or that it's the story behind the Al Quoz stop, where the roasting happens? Once I know, I'll put it into one clear change for you to confirm.
+TURNS KEPT: 9
+
+DOOR TRACE: 9 metered calls; the first carried {"agent":"account-manager","role":"account-manager","packs":["account-manager","compliance","document-shapes","ecommerce","industry-playbooks","judge-standards","measurement","out-of-home","platform-specs","taste","uae-market","website-guide","zernio"],"rules":"91f523ef151e","modules":["mistakes-of-agents"]}
+every call carried the door: true
+
+calls 9, cost USD 0.122 (cap 0.2)
