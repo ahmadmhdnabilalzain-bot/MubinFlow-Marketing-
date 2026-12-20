@@ -10624,6 +10624,97 @@
    ]
   },
   {
+   "id": "evals/pool-exam/logo-and-identity/cases.json",
+   "rules": 9,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"kind\": \"banned-model\", ⏎ \"quote\": \"finest stroke and the ",
+    "finest gap are at least 1.2 units of a\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/seo-geo/cases.json",
+   "rules": 10,
+   "kinds": "seo-geo",
+   "words": [
+    "\"quote\": \"Keyword in the business name: do not add\" ⏎ ",
+    "\"quote\": \"Arabic copy not ready. Do not tag at all\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/social-campaigns/cases.json",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "\"quote\": \"Split money over platforms only when each slice ",
+    "can buy\" ⏎ \"kind\": \"banned-model\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/social-content/cases.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"quote\": \"Choose from the account's sizing; never plan ",
+    "more\" ⏎ \"quote\": \"Do not use a published \\\"best times\\\"\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/ugc-photo-video/cases.json",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "\"quote\": \"Sum inside the estimate with at least 10 per ",
+    "cent spare\" ⏎ \"kind\": \"banned-model\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/pool-exam/website/cases.json",
+   "rules": 7,
+   "kinds": "website",
+   "words": [
+    "\"quote\": \"Target is WCAG 2.2 AA, never a claim of\" ⏎ ",
+    "\"quote\": \"fails goes back to the maker with the list, ",
+    "never forward.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/ppc-specialist/d14-questions-2.md",
    "rules": 3,
    "kinds": "social-campaigns",
