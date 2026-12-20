@@ -26,6 +26,7 @@ import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
+import { recordSpend } from "./spend.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
@@ -363,6 +364,7 @@ function append(dir, line) {
   }
   fs.appendFileSync(path.join(dir, USAGE_FILE),
     `${JSON.stringify(out)}\n`);
+  recordSpend(out, usageContext()); // the repository's spend ledger
 }
 
 /** The model a request names: in its path, or in its body. */

@@ -1,0 +1,22 @@
+W-SPEND-LOG live proof, 20 Dec 2026 (totals only)
+
+Live Claude call through the door (job INT-w-spend-log): its lines
+are in spend/2026-12-20.jsonl with session id, branch and cache units.
+
+Backfilled report 17 to 20 Dec (node tools/spend.mjs report --totals):
+by day:
+  2026-12-17                           1025 calls  USD   100.1564  held 7.2671
+  2026-12-18                           1569 calls  USD   361.2838  held 0.1200
+  2026-12-19                              8 calls  USD     3.5264  held 0.0000
+  2026-12-20                            149 calls  USD    27.7417  held 6.3000
+by provider:
+  anthropic                            2285 calls  USD   473.5902  held 6.4200
+  elevenlabs                              1 calls  USD     0.0000  held 0.0000
+  fal                                    48 calls  USD     1.4626  held 0.0000
+  google                                401 calls  USD    17.6108  held 7.2671
+  higgsfield                             16 calls  USD     0.0448  held 0.0000
+total: 2751 calls, USD 492.7084 (held for unknown cost: USD 13.6871)
+
+fal reconciliation: GET api.fal.ai/v1/models/usage exists (needs
+billing:usage:read; the proxy adds a key only for the queue host).
+fal usage: HTTP 401 API key authentication required (api.fal.ai needs a key with billing:usage:read; the proxy adds a key only for the queue host)
