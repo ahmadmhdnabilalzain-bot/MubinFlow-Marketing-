@@ -1308,13 +1308,9 @@
   "grade": "partial",
   "evidence": [
    "tools/no-person-waits.test.mjs",
-   "tools/released-by.test.mjs",
-   "test: 4qp planted violations are caught (the check can fail)"
+   "tools/released-by.test.mjs"
   ],
-  "why": "owner: no person from our side in any order step",
-  "fix": [
-   "Open: timed runner and some operator notices."
-  ]
+  "why": "owner: no person from our side in any order step"
  },
  {
   "id": "4qq",
@@ -1456,37 +1452,58 @@
  {
   "id": "4rd",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: nothing waits on a person; senior approvals"
+  "grade": "enforced",
+  "evidence": [
+   "tools/approvals.test.mjs",
+   "tools/approval-run.test.mjs",
+   "tools/approval-flow.test.mjs",
+   "test: 4rd: every approval in the lifecycle is made by the seat",
+   "test: 4rd: a planted artefact of a service with no matter is caught"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4re",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "apps/web/tests/concepts.test.ts",
+   "test: shows none, serves none and takes no pick while unpaid"
+  ],
   "why": "owner: client pays before concepts"
  },
  {
   "id": "4rf",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: another five distinct concepts"
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-4rf.test.mjs",
+   "tools/concept-gates.test.mjs",
+   "test: 4rf: a set whose concepts differ only in layout, font or"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4rg",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/site-deploy/tests/order-rules.test.ts",
+   "test: 4rg: one reminder every 24 hours while the client owes us",
+   "test: 4rg: thirty days of silence after payment closes the order"
+  ],
   "why": "owner: reminders when a paying client goes silent"
  },
  {
   "id": "4rh",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: formal Arabic unless the client says otherwise"
+  "grade": "enforced",
+  "evidence": [
+   "tools/arabic-dialect.test.mjs",
+   "packages/arabic-gate/tests/variety.test.ts",
+   "test: 4rh: a planted dialect word is caught in either store"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4rj",
@@ -1498,36 +1515,53 @@
  {
   "id": "4rk",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/launch-services.test.mjs",
+   "apps/web/tests/change-guard.test.ts",
+   "apps/web/tests/concepts.test.ts"
+  ],
   "why": "owner: what is inside an order; other services by link, concept lock"
  },
  {
   "id": "4rl",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: fact corrections outside the revision rounds"
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/change-guard.test.ts",
+   "packages/site-deploy/tests/order-rules.test.ts",
+   "test: puts a fact right at once and never uses a round",
+   "test: 4rl: a fact correction does not restart the seven days"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4ri",
-  "class": "fact",
-  "grade": "n/a",
-  "evidence": [],
-  "why": "owner: launch policy; nothing to enforce"
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/launch-services.test.mjs"
+  ]
  },
  {
   "id": "4rm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/site-deploy/tests/order-rules.test.ts",
+   "test: sends once, files it for the senior seat, never accepts"
+  ],
   "why": "owner: 7-day silence email; support page with FAQ and form"
  },
  {
   "id": "4rn",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "apps/web/tests/concepts.test.ts",
+   "test: lets the client change it inside five minutes (LEDGER 4rn)",
+   "test: accepts a change at 4:59 and refuses one at 5:01"
+  ],
   "why": "owner: concept pick can change for 5 minutes, then locks"
  },
  {
@@ -1547,8 +1581,11 @@
  {
   "id": "4rq",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4rq.test.mjs",
+   "test: 4rq: a third set is refused, and the refusal says what to do"
+  ],
   "why": "owner: no third concept set; chat agent adjusts one concept"
  },
  {
@@ -1582,15 +1619,19 @@
  {
   "id": "4rv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "text only",
+  "evidence": [
+   "CLAUDE.md"
+  ],
   "why": "owner: a unit is done only with every gap closed, all green"
  },
  {
   "id": "4rw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/launch-services.test.mjs"
+  ],
   "why": "owner: five services launch together, UGC later"
  },
  {

@@ -326,33 +326,33 @@
   ]},
   {"file":
    "engagement-log-rimal.md",
-   "hash":"d21e015fbc",
+   "hash":"93ec22c5f6",
    "tags":[
    "replied","instagram","items","escalated","report","question","client",
    "allergy"
   ],"sections":[
    [1,1,"Engagement log (engagement-log)"],
-   [9,2,"Items handled"],
-   [28,2,"Actions and responses"],
-   [47,2,"Escalations"],
-   [61,2,"Weekly summary"],
-   [78,2,"Open items"],
-   [86,2,"Hand-off"]
+   [11,2,"Items handled"],
+   [30,2,"Actions and responses"],
+   [49,2,"Escalations"],
+   [63,2,"Weekly summary"],
+   [80,2,"Open items"],
+   [88,2,"Hand-off"]
   ]},
   {"file":
    "engagement-log-sahaab.md",
-   "hash":"5bbde71fc4",
+   "hash":"3e28e375eb",
    "tags":[
    "replied","instagram","escalated","hours","items","machine","booking",
    "client"
   ],"sections":[
    [1,1,"Engagement log (engagement-log)"],
-   [9,2,"Items handled"],
-   [32,2,"Actions and responses"],
-   [55,2,"Escalations"],
-   [64,2,"Weekly summary"],
-   [83,2,"Open items"],
-   [91,2,"Hand-off"]
+   [11,2,"Items handled"],
+   [34,2,"Actions and responses"],
+   [57,2,"Escalations"],
+   [66,2,"Weekly summary"],
+   [85,2,"Open items"],
+   [93,2,"Hand-off"]
   ]},
   {"file":
    "incident-run-sheet-rihla.md",
@@ -2035,7 +2035,7 @@
   ]},
   {"file":
    "engagement-log.md",
-   "hash":"8fc69526f1",
+   "hash":"7fc7a8794a",
    "tags":[
    "time","items","count","escalated","minutes","rows","client","line"
   ],"sections":[

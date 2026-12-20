@@ -6,6 +6,8 @@
 - Status: in review
 - Built from: `publishing-log` v3, `engagement-log` v3,
   `content-calendar` v2
+- Sign-off: `performance-lead`, Not known: date, set when it
+  is signed off
 
 ## Verdict
 

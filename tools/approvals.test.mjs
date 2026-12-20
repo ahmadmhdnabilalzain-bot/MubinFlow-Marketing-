@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { checkApprovals, loadApprovals, seatFor, nextSeat }
+import { checkApprovals, loadApprovals, seatFor, nextSeat,
+  serviceCoverProblems }
   from './lib/approvals.mjs';
 import { approve } from './lib/approval-run.mjs';
 import { loadLifecycle } from './lib/split.mjs';
@@ -37,7 +38,7 @@ test('4rd: every approval in the lifecycle is made by the seat the '
     }
     n++;
   }
-  assert.equal(n, 77);
+  assert.equal(n, 80);
 });
 
 test('4rd: the matrix names no person and no seat above the chart', () => {
@@ -90,4 +91,27 @@ test('4rd: the engine refuses a person seat and a client seat', async () => {
   bad.matters.copy.seat = 'client';
   await assert.rejects(approve({ artifact: 'copy-deliverable',
     matrix: bad, ask: yes, agents }), /not an agent seat/);
+});
+
+const services = j('services.json').services;
+
+test('4rd: every artefact of a client service sits in a matter', () => {
+  assert.deepEqual(serviceCoverProblems(matrix, services), []);
+  for (const id of ['publishing-log', 'engagement-log']) {
+    assert.equal(seatFor(matrix, id), 'operations-manager', id);
+  }
+  assert.equal(seatFor(matrix, 'social-report'), 'performance-lead');
+});
+
+test('4rd: a planted artefact of a service with no matter is caught', () => {
+  const m = structuredClone(matrix);
+  m.matters.performance.artifacts =
+    m.matters.performance.artifacts.filter((a) => a !== 'social-report');
+  m.noApproval.push('social-report');
+  assert.match(serviceCoverProblems(m, services).join('\n'),
+    /service organic-social: artifact social-report is in no matter/);
+  const extra = [...services, { id: 'new-service',
+    artifacts: ['proposal'] }];
+  assert.match(serviceCoverProblems(matrix, extra).join('\n'),
+    /service new-service: artifact proposal/);
 });

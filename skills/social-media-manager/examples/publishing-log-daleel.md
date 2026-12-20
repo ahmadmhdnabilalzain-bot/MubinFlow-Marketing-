@@ -6,6 +6,8 @@
 - Status: draft
 - Built from: `content-calendar` v1, `copy-deliverable` v2,
   `design-deliverable` v2
+- Sign-off: `operations-manager`, Not known: date, set when it
+  is signed off
 
 ## Published posts
 

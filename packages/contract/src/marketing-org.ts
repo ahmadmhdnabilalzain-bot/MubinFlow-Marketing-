@@ -1131,7 +1131,7 @@ export const MARKETING_ARTIFACTS = [
     inProduct: true,
     consumers: ["marketing-analyst"],
     reviewers: [],
-    signOff: null,
+    signOff: "operations-manager",
     approval: null,
   },
   {
@@ -1142,7 +1142,7 @@ export const MARKETING_ARTIFACTS = [
     inProduct: true,
     consumers: ["account-manager", "marketing-analyst", "social-media-manager"],
     reviewers: [],
-    signOff: null,
+    signOff: "operations-manager",
     approval: null,
   },
   {
@@ -1557,7 +1557,7 @@ export const MARKETING_ARTIFACTS = [
     inProduct: true,
     consumers: ["marketing-analyst", "account-manager"],
     reviewers: [],
-    signOff: null,
+    signOff: "performance-lead",
     approval: null,
   },
   {

@@ -1,0 +1,183 @@
+W-G2 fault-planting runs (LEDGER 4rv). Each fault is planted in a
+copy of the real file, the named test run, then the file restored.
+
+RULE 4qp
+  planted: a lifecycle row released by a person
+  run: node --test tools/no-person-waits.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4qp: no org/lifecycle artefact is released by person or operator
+    | name: 'AssertionError'
+    | not ok 3 - 4qp: the release data itself reads client, agent or show
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4rh
+  planted: a Gulf dialect word planted into the Arabic store
+  run: node --test tools/arabic-dialect.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4rh: client-facing Arabic is formal unless the client asked for a dialect (org/client-arabic/ar.json)
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4rf
+  planted: conceptDistinctFaults made to return no fault
+  run: node --test tools/rules-4rf.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 2 - 4rf: a set whose concepts differ only in layout, font or colour is refused
+    | name: 'AssertionError'
+    | not ok 5 - 4rf: a pair the judge rates under the bar is sent back to be remade; a missing, stale or short record is refused
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4rb
+  planted: sizeFaults made to report no fault
+  run: node --test tools/rules-4rb.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4rb: a read that calls the client a small, simple system is caught
+    | name: 'AssertionError'
+    | not ok 2 - 4rb: lowering the bar is caught, buyer size is allowed
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4qr
+  planted: the included rounds raised from 2 to 3
+  run: npx vitest run tests/marketing/adjust-chat.test.ts
+  exit: 1 (FAILED as it must)
+    | × 4qr: two rounds are included and the third is refused as a round, in the form and in the chat, with no change order 11ms
+    | × 4qr: two rounds by default, a number on the job and on each round 1ms
+    | × 4qr: the client is told up front and each round names itself 3ms
+    | × 4qr: a paid change order cannot open a third round 5ms
+  reverted: yes
+
+RULE 4qw
+  planted: a phone sign-in word planted in the auth server code
+  run: npx vitest run tests/marketing/zip-delivery.test.ts
+  exit: 1 (FAILED as it must)
+    | × 4qw: the client record keeps the phone; no phone sign-in path exists 6ms
+    | FAIL  tests/marketing/zip-delivery.test.ts > 4qw: the phone is kept in the record only > 4qw: the client record keeps the phone; no phone sign-in path
+    | AssertionError: expected '// The sign-in provider this process …' not to match /sms|twilio|mobile|phone/i
+  reverted: yes
+
+RULE 4qx
+  planted: a file writing the paid state outside the allowed three
+  run: npx vitest run tests/no-mark-paid.test.ts
+  exit: 1 (FAILED as it must)
+    | × no file outside the allowed three writes the paid state 56ms
+    | FAIL  tests/no-mark-paid.test.ts > 4qx: no code path marks an order paid except the verified Stripe event > no file outside the allowed three writes t
+    | AssertionError: expected [ 'apps/web/src/server/plant-paid.ts' ] to deeply equal []
+  reverted: yes
+
+RULE 4qy
+  planted: quoteChange answers ok instead of refusing
+  run: npx vitest run tests/job-change.test.ts
+  exit: 1 (FAILED as it must)
+    | × 4qy: no screen, action or command sets or adjusts a price on an order 6ms
+    | FAIL  tests/job-change.test.ts > a third change is refused plainly (4qr, 4qy) > 4qy: no screen, action or command sets or adjusts a price on an order
+    | AssertionError: expected { ok: true } to match object { ok: false, …(2) }
+  reverted: yes
+
+RULE 4rg
+  planted: the reminder interval doubled to 48 hours
+  run: npx vitest run tests/order-rules.test.ts
+  exit: 1 (FAILED as it must)
+    | × before payment: none inside the first day, then one a day, never two in 24 hours 17ms
+    | × after payment too, and it stops when the client acts 3ms
+    | × silence before payment closes nothing: reminders go on for 60 days 43ms
+    | × the cap check flags two reminders inside 24 hours, and the real run is clean 2ms
+  reverted: yes
+
+RULE 4rg
+  planted: the silence close moved from 30 to 60 days
+  run: npx vitest run tests/order-rules.test.ts
+  exit: 1 (FAILED as it must)
+    | × files a system close record, no refund, one closing email 30ms
+    | FAIL  tests/order-rules.test.ts > 4rg: thirty days of silence after payment closes the order > files a system close record, no refund, one closing ema
+    | AssertionError: expected [] to deeply equal [ 'demo-bakery-o1/closed' ]
+  reverted: yes
+
+RULE 4rl
+  planted: a fact correction classified as an ordinary change (a round)
+  run: npx vitest run tests/change-guard.test.ts
+  exit: 1 (FAILED as it must)
+    | × tells concept, service and fact requests apart, EN and AR 8ms
+    | × puts a fact right at once and never uses a round 20ms
+    | FAIL  tests/change-guard.test.ts > what a change request is > tells concept, service and fact requests apart, EN and AR
+    | AssertionError: expected 'ordinary' to be 'fact' // Object.is equality
+  reverted: yes
+
+RULE 4px
+  planted: a new tool that asks Claude and is listed nowhere
+  run: node --test tools/order-context.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4px: every file that asks Claude is an order call site that builds its input from the order context, or says why not
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4px
+  planted: the review call of make-concept-run left out of the order context
+  run: node --test tools/order-context.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4px: every file that asks Claude is an order call site that builds its input from the order context, or says why not
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4py
+  planted: the amendments dropped from the shared order context
+  run: node --test tools/order-context.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 4 - 4px: the council packet gets the order context, the study hidden on a rework
+    | name: 'AssertionError'
+    | not ok 7 - 4py: what the client says is registered: the transcript is in the order context and an amendment keeps their words
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4ol
+  planted: the judge brief read differently from the maker brief
+  run: node --test tools/order-context.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 2 - 4px: maker, review, bench, floor judge and council packet all carry the one order context
+    | name: 'AssertionError'
+    | not ok 6 - 4ol: the judge's input carries the context the maker's does, and only the model differs
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4ol
+  planted: the judging hold lifted by map grades alone (liftedBy ignored)
+  run: node --test tools/judging-hold.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 2 - 4ok: with no override the real run is held
+    | name: 'AssertionError'
+    | not ok 12 - 4ol: every need enforced but no liftedBy stays held
+    | name: 'AssertionError'
+  reverted: yes
+
+RULE 4rd
+  planted: website-concept removed from every matter
+  run: node --test tools/approvals.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4rd: the matrix is clean against the catalogue and the org
+    | name: 'AssertionError'
+    | not ok 2 - 4rd: every approval in the lifecycle is made by the seat the matrix names for its matter
+    | code: 'ERR_TEST_FAILURE'
+  reverted: yes
+
+RULE 4rd
+  planted: social-report removed from its matter (a service artefact with no seat)
+  run: node --test tools/approvals.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4rd: the matrix is clean against the catalogue and the org
+    | name: 'AssertionError'
+    | not ok 2 - 4rd: every approval in the lifecycle is made by the seat the matrix names for its matter
+    | code: 'ERR_TEST_FAILURE'
+  reverted: yes
+
+RULE 4rd
+  planted: publishing-log listed under noApproval only
+  run: node --test tools/approvals.test.mjs
+  exit: 1 (FAILED as it must)
+    | not ok 1 - 4rd: the matrix is clean against the catalogue and the org
+    | name: 'AssertionError'
+    | not ok 2 - 4rd: every approval in the lifecycle is made by the seat the matrix names for its matter
+    | code: 'ERR_TEST_FAILURE'
+  reverted: yes
+

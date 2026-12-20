@@ -761,7 +761,7 @@
       "consumers": [
         "marketing-analyst"
       ],
-      "signOff": null
+      "signOff": "operations-manager"
     },
     {
       "id": "engagement-log",
@@ -774,7 +774,7 @@
         "marketing-analyst",
         "social-media-manager"
       ],
-      "signOff": null
+      "signOff": "operations-manager"
     },
     {
       "id": "seo-audit",
@@ -1227,7 +1227,7 @@
         "marketing-analyst",
         "account-manager"
       ],
-      "signOff": null
+      "signOff": "performance-lead"
     },
     {
       "id": "ranking-report",

@@ -542,20 +542,20 @@
   ]},
   {"file":
    "publishing-log-daleel.md",
-   "hash":"f90753614b",
+   "hash":"37737b7980",
    "tags":[
-   "publishing","approval","checks","client","dispatcher","instagram",
-   "line","link"
+   "publishing","sign-off","approval","checks","client","dispatcher",
+   "instagram","line"
   ],"sections":[
    [1,1,"Publishing log (publishing-log)"],
-   [10,2,"Published posts"],
-   [18,2,"Content as published"],
-   [25,2,"Tracking"],
-   [34,2,"Sign-off and release"],
-   [43,2,"Checks"],
-   [50,2,"Reading"],
-   [57,2,"Open items"],
-   [63,2,"Hand-off"]
+   [12,2,"Published posts"],
+   [20,2,"Content as published"],
+   [27,2,"Tracking"],
+   [36,2,"Sign-off and release"],
+   [45,2,"Checks"],
+   [52,2,"Reading"],
+   [59,2,"Open items"],
+   [65,2,"Hand-off"]
   ]},
   {"file":
    "ramadan-eid-pairs-habbat.md",
@@ -572,19 +572,19 @@
   ]},
   {"file":
    "social-report-daleel.md",
-   "hash":"64a15cce5e",
+   "hash":"630c2412d2",
    "tags":[
    "reach","reel","facebook","week","instagram","owner","posts","tiktok"
   ],"sections":[
    [1,1,"Social report (social-report)"],
-   [10,2,"Verdict"],
-   [16,2,"What happened"],
-   [37,2,"Numbers"],
-   [58,2,"Conversion path"],
-   [67,2,"Findings"],
-   [76,2,"Changes for next week"],
-   [86,2,"Open items"],
-   [94,2,"Hand-off"]
+   [12,2,"Verdict"],
+   [18,2,"What happened"],
+   [39,2,"Numbers"],
+   [60,2,"Conversion path"],
+   [69,2,"Findings"],
+   [78,2,"Changes for next week"],
+   [88,2,"Open items"],
+   [96,2,"Hand-off"]
   ]},
   {"file":
    "social-study-mahd.md",
@@ -2941,15 +2941,15 @@
   ]},
   {"file":
    "publishing-log.md",
-   "hash":"eda8e4f3e5",
+   "hash":"0484c36189",
    "tags":[
-   "publish","post","yyyy-mm-dd","bullet","file","name","reads","release"
+   "publish","yyyy-mm-dd","post","bullet","file","name","reads","release"
   ],"sections":[
    [1,1,"Template: publishing-log"]
   ]},
   {"file":
    "social-report.md",
-   "hash":"d04b58029d",
+   "hash":"5d14a5d808",
    "tags":[
    "date","weekly","client","metric","numbers","angle","names","owner"
   ],"sections":[

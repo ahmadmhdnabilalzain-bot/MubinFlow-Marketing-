@@ -5,6 +5,8 @@
 - Author: `community-manager`
 - Status: draft
 - Built from: `community-rules` v1
+- Sign-off: `operations-manager`, Not known: date, set when it
+  is signed off
 
 ## Items handled
 

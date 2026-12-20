@@ -853,7 +853,7 @@ For every task:
   `assessment-lifecycle`, `seo-audit`, `keyword-map`, `seo-change-set`,
   `paid-media-plan`, `campaign-build`, `cro-audit`, `experiment-plan`,
   `landing-page-spec`, `lifecycle-map`, `email-campaign`, `learning-log`,
-  `ranking-report`, `paid-report`, `lifecycle-report`.
+  `social-report`, `ranking-report`, `paid-report`, `lifecycle-report`.
 - You approve: none.
 
 ### Stages you work in
@@ -936,6 +936,8 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `email-campaign` (you sign): maker `crm-email-specialist`; signer
   `performance-lead`; signer's manager `managing-director`
 - `learning-log` (you sign): maker `marketing-analyst`; signer
+  `performance-lead`; signer's manager `managing-director`
+- `social-report` (you sign): maker `social-media-manager`; signer
   `performance-lead`; signer's manager `managing-director`
 - `ranking-report` (you sign): maker `seo-specialist`; signer
   `performance-lead`; signer's manager `managing-director`

@@ -864,7 +864,7 @@ For every task:
 - `publishing-log`: Log of published posts
   - stage execution; cadence on-event
   - reviewed by: none
-  - signed off by: none
+  - signed off by: `operations-manager`
   - client approval: none
   - needs first: `content-calendar` (signed-off); `copy-deliverable`
     (signed-off); `design-deliverable` (signed-off)
@@ -876,7 +876,7 @@ For every task:
 - `social-report`: Weekly social performance report
   - stage reporting; cadence weekly
   - reviewed by: none
-  - signed off by: none
+  - signed off by: `performance-lead`
   - client approval: none
   - needs first: `publishing-log` (draft); `measurement-plan` (signed-off)
   - needs first when the agency handles the replies: `engagement-log` (draft)

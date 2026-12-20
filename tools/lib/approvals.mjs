@@ -94,8 +94,31 @@ function chainProblems(matrix, orgAgents) {
   return out;
 }
 
+/** Services whose artefacts may be recorded with no approval: the
+ * records every order keeps, and the agency's own papers. */
+export const NO_MATTER_SERVICES = ['always', 'agency-only'];
+/** The one artefact of a client service with no matter: a count-only
+ * update the account manager shows, like the status records. */
+export const NO_MATTER_ARTIFACTS = ['service-update'];
+
+/** An artefact a client service makes must sit in a matter with a
+ * senior seat (LEDGER 4rd): none is listed under noApproval. */
+export function serviceCoverProblems(matrix, services) {
+  const out = [];
+  for (const s of services ?? []) {
+    if (NO_MATTER_SERVICES.includes(s.id)) continue;
+    for (const a of s.artifacts ?? []) {
+      if (!matterOf(matrix, a) && !NO_MATTER_ARTIFACTS.includes(a)) {
+        out.push(`service ${s.id}: artifact ${a} is in no matter of `
+          + 'org/approvals.json (4rd)');
+      }
+    }
+  }
+  return out;
+}
+
 /** Problems of org/approvals.json against the catalogue and the org. */
-export function checkApprovals(matrix, arts, org) {
+export function checkApprovals(matrix, arts, org, services) {
   const agents = new Set(org.agents.map((a) => a.id));
   const signOff = new Map(arts.map((a) => [a.id, a.signOff]));
   const out = [];
@@ -111,5 +134,6 @@ export function checkApprovals(matrix, arts, org) {
     if (!signOff.has(id)) out.push(`noApproval: ${id} is not an artifact`);
   }
   return [...out, ...coverProblems(matrix, arts),
+    ...serviceCoverProblems(matrix, services),
     ...chainProblems(matrix, org.agents)];
 }

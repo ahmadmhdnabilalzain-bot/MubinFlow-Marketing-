@@ -17,6 +17,7 @@ details in the client's system, never here.
 - Status: draft | in review | changes requested | signed off |
   released | superseded
 - Built from: `community-rules` v<n>
+- Sign-off: `operations-manager`, <YYYY-MM-DD>
 
 ## Items handled
 

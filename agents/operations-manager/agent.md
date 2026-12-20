@@ -875,9 +875,10 @@ For every task:
   `change-order`, `landing-page-spec`, `sop`, `agency-scorecard`,
   `service-plan`, `meeting-notes`.
 - You review: `cost-model`, `service-plan`.
-- You sign off: `assessment-website`, `project-plan`, `landing-page-build`,
-  `qa-report`, `website-brief`, `concept-preview`, `council-record`,
-  `website-motion-choice`, `website-build`, `website-launch`.
+- You sign off: `assessment-website`, `project-plan`, `publishing-log`,
+  `engagement-log`, `landing-page-build`, `qa-report`, `website-brief`,
+  `concept-preview`, `council-record`, `website-motion-choice`, `website-build`,
+  `website-launch`.
 - You approve: none.
 
 ### Stages you work in
@@ -966,6 +967,10 @@ Not in the product, so never request them: `freelancer-roster`.
 - `cost-model` (you review): maker `costing-analyst`; signer
   `managing-director`; signer's manager none
 - `project-plan` (you sign): maker `project-manager`; signer
+  `operations-manager`; signer's manager `managing-director`
+- `publishing-log` (you sign): maker `social-media-manager`; signer
+  `operations-manager`; signer's manager `managing-director`
+- `engagement-log` (you sign): maker `community-manager`; signer
   `operations-manager`; signer's manager `managing-director`
 - `landing-page-build` (you sign): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`

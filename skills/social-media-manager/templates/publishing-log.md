@@ -16,6 +16,7 @@ The Marketing Analyst reads Reading and Tracking.
   released | superseded
 - Built from (only sources used): `content-calendar` v<n>,
   `copy-deliverable` v<n>, `design-deliverable` v<n>
+- Sign-off: `operations-manager`, <YYYY-MM-DD>
 
 ## Published posts
 

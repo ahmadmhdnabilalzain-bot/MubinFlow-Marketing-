@@ -1,8 +1,9 @@
 # Template: social-report
 
-Produced by you weekly; no sign-off step. It goes to the Account
-Manager, who prepares any client version for release. Metric names
-and formulas come from the shared measurement pack; restate none.
+Produced by you weekly; the Performance Lead signs it off. It goes
+to the Account Manager, who prepares any client version for release.
+Metric names and formulas come from the shared measurement pack;
+restate none.
 Build it with the [weekly report playbook](../playbooks/weekly-report.md).
 The Marketing Analyst reads Numbers and Conversion path.
 
@@ -16,6 +17,7 @@ The Marketing Analyst reads Numbers and Conversion path.
   released | superseded
 - Built from (only sources used): `publishing-log` v<n>,
   `engagement-log` v<n>, `content-calendar` v<n>
+- Sign-off: `performance-lead`, <YYYY-MM-DD>
 
 ## Verdict
 

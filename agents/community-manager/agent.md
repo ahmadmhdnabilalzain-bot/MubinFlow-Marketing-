@@ -821,7 +821,7 @@ For every task:
 - `engagement-log`: Log of community replies and escalations
   - stage execution; cadence weekly
   - reviewed by: none
-  - signed off by: none
+  - signed off by: `operations-manager`
   - client approval: none
   - needs first: `community-rules` (signed-off)
   - hands off to: `account-manager`, `marketing-analyst`, `social-media-manager`

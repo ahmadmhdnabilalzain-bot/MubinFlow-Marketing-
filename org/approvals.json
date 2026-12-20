@@ -93,7 +93,8 @@
       "artifacts": [
         "assessment-website", "project-plan", "landing-page-build",
         "qa-report", "website-brief", "concept-preview", "council-record",
-        "website-motion-choice", "website-build", "website-launch"
+        "website-motion-choice", "website-build", "website-launch",
+        "publishing-log", "engagement-log"
       ]
     },
     "performance": {
@@ -108,7 +109,8 @@
         "seo-change-set", "paid-media-plan", "campaign-build",
         "cro-audit", "experiment-plan", "landing-page-spec",
         "lifecycle-map", "email-campaign", "learning-log",
-        "ranking-report", "paid-report", "lifecycle-report"
+        "ranking-report", "paid-report", "lifecycle-report",
+        "social-report"
       ]
     },
     "money-scope": {
@@ -138,8 +140,7 @@
         "proposal", "resource-confirmation", "status-report", "task-log",
         "work-request", "creative-brief", "review-decision",
         "disclosure-record", "grade-pass", "sound-pass", "composite-pass",
-        "publishing-log", "engagement-log", "optimisation-plan",
-        "performance-report", "social-report", "client-update",
+        "optimisation-plan", "performance-report", "client-update",
         "escalation", "agency-scorecard", "service-update",
         "meeting-notes"
       ]
