@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"020226ba0d",
+   "hash":"dd6042e473",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","dates",
    "levels"
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"4fcc9cb913",
+   "hash":"c659391b1a",
    "tags":[
    "supports","tier","https","published","publisher","retrieved","title",
    "google"
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"8b39a2abe7",
+   "hash":"666f2ac9e5",
    "tags":[
    "cost","hours","price","orders","scope","owner's","out-of-scope",
    "client"
@@ -375,7 +375,7 @@
   ]},
   {"file":
    "margin-memo-ajman.md",
-   "hash":"648bcadfdc",
+   "hash":"215dd86e69",
    "tags":[
    "line","orders","reels","memo","monthly","price","client","cost"
   ],"sections":[
@@ -383,7 +383,7 @@
    [12,2,"The model, by line and by client"],
    [25,2,"Step 7. Check row in the model"],
    [34,2,"Step 8. Dependency risk"],
-   [41,2,"Step 9. One change-order trigger"],
+   [41,2,"Step 9. One request-routing trigger"],
    [47,2,"Step 10. Order limit"],
    [57,2,"Memo to the Managing Director (summary)"]
   ]},
@@ -552,7 +552,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"4b432dc82e",
+   "hash":"3a2f5e9544",
    "tags":[
    "margin","hours","client","costing","fees","monthly","cent","delivery"
   ],"sections":[
@@ -1009,7 +1009,7 @@
   ]},
   {"file":
    "service-management.md",
-   "hash":"3d4aec314e",
+   "hash":"eb157c5230",
    "tags":[
    "review","requests","error","budget","catalogue","client","clock",
    "incident"
@@ -1133,7 +1133,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"b15584b490",
+   "hash":"359f6f9570",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1178,7 +1178,7 @@
   ]},
   {"file":
    "confirm-resources.md",
-   "hash":"faad3be38f",
+   "hash":"91785cefb8",
    "tags":[
    "client","date","confirm","manager","start","tool","done","client's"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"b5847519e4",
+   "hash":"927b05ac11",
    "tags":[
    "client","cost","model","spend","monthly","tool","cent","margin"
   ],"sections":[
@@ -1276,7 +1276,7 @@
   ]},
   {"file":
    "ops-review.md",
-   "hash":"80bb06e9cc",
+   "hash":"d2248d0000",
    "tags":[
    "metrics","done","line","client","review","changes","frameworks",
    "item"
@@ -1337,8 +1337,8 @@
    [150,2,"Failure modes"]
   ]},
   {"file":
-   "scope-and-change-orders.md",
-   "hash":"66a1353264",
+   "scope-and-new-orders.md",
+   "hash":"69af2c19b2",
    "tags":[
    "hours","client","rounds","orders","scope","work","change","price"
   ],"sections":[
@@ -1368,7 +1368,7 @@
   ]},
   {"file":
    "sign-off-gates.md",
-   "hash":"3197f4be73",
+   "hash":"c1671d8b89",
    "tags":[
    "checklist","checks","signs","sign-off","gates","dates","manager",
    "failed"
@@ -1493,7 +1493,7 @@
  {"dir":"templates","files":[
   {"file":
    "ops-review.md",
-   "hash":"c36fb28083",
+   "hash":"6ab4c1af11",
    "tags":[
    "table","days","metrics","review","time","date","items","lines"
   ],"sections":[

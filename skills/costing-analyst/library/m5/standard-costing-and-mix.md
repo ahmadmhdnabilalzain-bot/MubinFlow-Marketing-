@@ -29,7 +29,7 @@ Standard: 100 runs, 80 still runs at USD 2.00 and 20 film runs at USD
 as standard: 70 x 2 + 30 x 8 = USD 380. Rate variance 0; usage (total
 runs) 0; mix USD +60: (70 - 80) x 2 + (30 - 20) x 8 = -20 + 80 = 60.
 The client asked for more films. The right action is a
-[new order](quote-validity-and-change-orders.md) if outside the
+[new order](quote-validity-and-new-orders.md) if outside the
 signed mix, or a re-count if inside.
 
 ## When to update the standard

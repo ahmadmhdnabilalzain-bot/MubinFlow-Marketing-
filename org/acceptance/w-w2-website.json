@@ -1,0 +1,29 @@
+{
+  "unit": "W-W2-website",
+  "branch": "claude/w-w-readiness",
+  "sha": "334ac8d5",
+  "date": "2026-12-20",
+  "ledger": [
+    "4sl",
+    "4sn",
+    "4sq"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test rival-gaps.test.mjs",
+      "output": "org/acceptance/runs/w2web-tests.txt"
+    },
+    {
+      "cmd": "node tools/rival-gaps-index.mjs",
+      "output": "org/acceptance/runs/w2web-index.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/w2web-index.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "Live run is only the index tool over the data; no scenario run",
+    "Rival rows are study data: no filed check that they are true"
+  ],
+  "status": "not done"
+}

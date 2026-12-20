@@ -125,7 +125,7 @@ readers check; the owner's standing releases cover the rest.
 - Alone: read, analyse, draft, qualify enquiries, build the scorecard,
   review client reports (verdict on the Reviews line), sign off
   `budget-allocation`, `account-plan`, `ops-review`, `sop` (alone),
-  `change-order`; approve a major strategy (your own decision).
+  `request-routing`; approve a major strategy (your own decision).
 - Inside a standing release, level 2: invoice reminders on the chase
   ladder to day 15; the monthly scorecard filed and acted on.
 - Price: the owner's fixed price, never your own

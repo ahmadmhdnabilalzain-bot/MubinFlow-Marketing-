@@ -1,0 +1,1895 @@
+{
+  "note": [
+    "Workflow gap list, one row per step per journey (LEDGER 4sy).",
+    "Built by reading the code and the tests; proven needs a live run.",
+    "Regenerate the index: node tools/workflow-gaps.mjs --write"
+  ],
+  "journeys": [
+    {
+      "id": "website",
+      "name": "Website"
+    },
+    {
+      "id": "logo",
+      "name": "Logo, cards, signatures, stamps"
+    },
+    {
+      "id": "social-content",
+      "name": "Social media content"
+    },
+    {
+      "id": "seo-geo",
+      "name": "SEO, GEO and related services"
+    },
+    {
+      "id": "social-campaigns",
+      "name": "Social scheduling and campaigns"
+    },
+    {
+      "id": "support",
+      "name": "Support"
+    },
+    {
+      "id": "dashboard",
+      "name": "The owner's dashboard"
+    },
+    {
+      "id": "site",
+      "name": "mubinflow.ae"
+    }
+  ],
+  "rows": [
+    {
+      "id": "WEB-01",
+      "journey": "website",
+      "step": "sign-up",
+      "code": "packages/signup/src/flow.ts:createFlow",
+      "test": [
+        "packages/signup/tests/parts.test.ts:finishes only ",
+        "with the proof that proved the address"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-order-pay",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-02",
+      "journey": "website",
+      "step": "service chat",
+      "code": [
+        "packages/marketing/src/marketing/services/intake-chat.ts:",
+        "marketingIntakeChat"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/services/intake-chat-sc",
+        "enario.test.ts:is asked less, and approves with ",
+        "one click"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "held (4sm): the journey takes the intake agent's answers",
+        "as recorded stand-ins; no model-backed run of the real",
+        "chat is filed by this unit"
+      ]
+    },
+    {
+      "id": "WEB-03",
+      "journey": "website",
+      "step": "brief",
+      "code": [
+        "packages/marketing/src/marketing/services/intake-chat-appl",
+        "y.ts:marketingChatApply"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/services/intake-chat-sc",
+        "enario.test.ts:is asked less, and approves with ",
+        "one click"
+      ],
+      "live": null,
+      "unit": "w-intake-chat",
+      "status": "open",
+      "gap": [
+        "held (4sm): the draft brief is written by the agent; not",
+        "run live here"
+      ]
+    },
+    {
+      "id": "WEB-04",
+      "journey": "website",
+      "step": "read-back and the client's confirm",
+      "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
+      "test": [
+        "packages/signup/tests/pay-first.test.ts:refuses ",
+        "while the brief is not confirmed"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-j-readback",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-05",
+      "journey": "website",
+      "step": "payment (Stripe, verified event)",
+      "code": "packages/signup/src/callback.ts:handleCallback",
+      "test": [
+        "packages/signup/tests/pay-first.test.ts:an event ",
+        "with a wrong signature pays nothing"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-order-pay",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-06",
+      "journey": "website",
+      "step": "concepts at once after payment",
+      "code": "packages/host-prod/src/signup.ts:signupOf",
+      "test": [
+        "packages/host-prod/tests/order-start.test.ts:queues ",
+        "a start unit for a paid service order"
+      ],
+      "live": null,
+      "unit": "W-F2",
+      "status": "open",
+      "gap": [
+        "W-F2's orderStarter now runs the paid unit (started), but",
+        "the payment does not reach the order file: filesIn keys files by",
+        "client, while applyPayments looks up files(client)[order id]; a",
+        "real order id is never the client id, so order.json shows no",
+        "payment and the concept steps still wait (journey stops here)"
+      ]
+    },
+    {
+      "id": "WEB-07",
+      "journey": "website",
+      "step": "the 5-minute pick lock",
+      "code": "tools/lib/pick-lock.mjs:takeLockedPick",
+      "test": [
+        "tools/pick-lock.test.mjs:the order waits for the ",
+        "lock; then the pick joins it"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-order-wiring",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-08",
+      "journey": "website",
+      "step": "making",
+      "code": "tools/lib/website-steps.mjs:runBound",
+      "test": "tools/website-steps.test.mjs:a filed step is not run again",
+      "live": null,
+      "unit": "w-website-flow",
+      "status": "open",
+      "gap": [
+        "held (4sm): judging is held by the owner: the journey",
+        "stops at \"ready to judge\" and cannot file a live making",
+        "run until the hold lifts"
+      ]
+    },
+    {
+      "id": "WEB-09",
+      "journey": "website",
+      "step": "senior approval",
+      "code": "tools/lib/approval-run.mjs:approve",
+      "test": [
+        "tools/approval-run.test.mjs:4rd: a seat sends ",
+        "it back with reasons, then approves"
+      ],
+      "live": null,
+      "unit": "w-senior-bar",
+      "status": "open",
+      "gap": [
+        "held (4sm): the senior seat's judgement is a model call,",
+        "stood in by recorded answers; the matrix and the",
+        "escalation are unit-tested"
+      ]
+    },
+    {
+      "id": "WEB-10",
+      "journey": "website",
+      "step": "previews and messages by email",
+      "code": [
+        "packages/worker-service/src/client-messages.ts:",
+        "queueClientMessage"
+      ],
+      "test": [
+        "packages/worker-service/tests/website-order.test.ts:",
+        "queues one message per stage change, with the ",
+        "date to expect"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-concept-preview",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-11",
+      "journey": "website",
+      "step": "silence never approves a website",
+      "code": "packages/worker-service/src/silence.ts:approveBySilence",
+      "test": [
+        "packages/worker-service/tests/silence.test.ts:",
+        "silence never approves a website delivery"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-site-mubinflow",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-12",
+      "journey": "website",
+      "step": "two revision rounds, fact edits free",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:ROUNDS_INCLUD",
+        "ED"
+      ],
+      "test": "tools/site-rounds.test.mjs:",
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "no journey step drives a revision round on a website order",
+        "end to end; the rule is unit-tested only"
+      ]
+    },
+    {
+      "id": "WEB-13",
+      "journey": "website",
+      "step": "delivery, the zip with guides",
+      "code": [
+        "packages/marketing/src/marketing/services/zip-deliver.ts:",
+        "marketingDeliverZip"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/zip-guide-scenario.test",
+        ".ts:4rx: live scenario: the delivery zip of a ",
+        "no-host order holds the"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-wire-delivery",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-14",
+      "journey": "website",
+      "step": "after-sale and support",
+      "code": [
+        "packages/marketing/src/marketing/services/support-answer.t",
+        "s:marketingAnswerSupport"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-answer.test.ts:",
+        "gives the entry to its seat and queues the reply ",
+        "to the sender"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-15",
+      "journey": "website",
+      "step": "7-day silence: ask the exact issue",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "sends once, files it for the senior seat, never ",
+        "accepts"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-site-mubinflow",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-16",
+      "journey": "website",
+      "step": "24-hour reminders and the 30-day close",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "files a system close record, no refund, one closing ",
+        "email"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-site-mubinflow",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "WEB-17",
+      "journey": "website",
+      "step": "price list set by the owner",
+      "code": "packages/signup/src/prices.ts:loadPriceTable",
+      "test": [
+        "packages/signup/tests/pay-first.test.ts:waits ",
+        "at payment with no price"
+      ],
+      "live": null,
+      "unit": "owner (4ro)",
+      "status": "open",
+      "gap": [
+        "the price table is empty by the owner's rule (4ro): every",
+        "payment waits at \"no price\" until the owner sets prices"
+      ]
+    },
+    {
+      "id": "WEB-18",
+      "journey": "website",
+      "step": "runner wiring in the deployed host",
+      "code": "packages/host-prod/src/runner-wiring.ts:wiringOf",
+      "test": [
+        "packages/host-prod/tests/runner-orders.test.ts:",
+        "is put on the order once, however often it is ",
+        "told"
+      ],
+      "live": null,
+      "unit": "W-F2",
+      "status": "open",
+      "gap": [
+        "the paid, jobs, delivery and order-rule steps run only",
+        "when MARKETING_ORDERS_DIR is set and the flow tools load;",
+        "without it no order ticks and no reminder or close runs"
+      ]
+    },
+    {
+      "id": "WEB-AR",
+      "journey": "website",
+      "step": "client lines in Arabic",
+      "code": [
+        "packages/contract/src/marketing-client-arabic.ts:",
+        "marketingClientLine"
+      ],
+      "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
+      "live": null,
+      "unit": "W-M2",
+      "status": "open",
+      "gap": [
+        "held (4me): org/client-arabic/gated.json lists no group,",
+        "so every client line is served in English to an Arabic",
+        "reader; the journey AR run names each line it met. Needs",
+        "the Arabic gate run (live model) for each group"
+      ]
+    },
+    {
+      "id": "SOC-01",
+      "journey": "social-content",
+      "step": "sign-up",
+      "code": [
+        "packages/contract/src/marketing-intake-chat.ts:",
+        "MARKETING_SIGNUP_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "sign-up lists only \"website\"; \"social-content\" is refused",
+        "as bad-service, so a client cannot start this order",
+        "(journey: first missing step)"
+      ]
+    },
+    {
+      "id": "SOC-02",
+      "journey": "social-content",
+      "step": "service chat",
+      "code": "apps/web/src/app/client/chat/page.tsx:Messages",
+      "test": [
+        "apps/web/tests/service-chats.test.ts:lists the ",
+        "five that launch together, then those that come ",
+        "later"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "org/service-chats.json has open:false for this service, so",
+        "its chat route shows the coming-soon page",
+        "the chat page filters orders to \"website\" and posts",
+        "service \"website\""
+      ]
+    },
+    {
+      "id": "SOC-03",
+      "journey": "social-content",
+      "step": "brief",
+      "code": [
+        "packages/contract/src/marketing-intake-stages.ts:",
+        "MARKETING_INTAKE_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "w-social-beat",
+      "status": "open",
+      "gap": [
+        "the question set \"organic-social\" exists, but nothing runs",
+        "the chat for it and no filed run shows a brief written for",
+        "it"
+      ]
+    },
+    {
+      "id": "SOC-04",
+      "journey": "social-content",
+      "step": "read-back and the client's confirm",
+      "code": [
+        "packages/worker-service/src/social-order.ts:socialOrderJob",
+        "s"
+      ],
+      "test": [
+        "packages/worker-service/tests/social-order.test.ts:",
+        "makes nothing until the brief is confirmed and ",
+        "paid"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-j-readback",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-05",
+      "journey": "social-content",
+      "step": "payment (Stripe, verified event)",
+      "code": [
+        "packages/worker-service/src/social-order.ts:socialOrderJob",
+        "s"
+      ],
+      "test": [
+        "packages/worker-service/tests/social-order.test.ts:",
+        "makes nothing until the brief is confirmed and ",
+        "paid"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-order-pay",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-06",
+      "journey": "social-content",
+      "step": "first set made at once after payment",
+      "code": "packages/worker-service/src/social-order.ts:makeFirstSet",
+      "test": "packages/worker-service/tests/social-order.test.ts:",
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-social-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-07",
+      "journey": "social-content",
+      "step": "order machine runs in production",
+      "code": "packages/host-prod/src/service-host.ts:serviceJobs",
+      "test": "packages/worker-service/tests/social-order.test.ts:",
+      "live": null,
+      "unit": "W-F2",
+      "status": "open",
+      "gap": [
+        "serviceJobs gives the clock no socialOrders port:",
+        "SocialOrderPorts has no production implementation, so the",
+        "machine runs only in tests",
+        "facts() (brief confirmed, paid) must read the sign-up book",
+        "and the client-brief document; nothing does"
+      ]
+    },
+    {
+      "id": "SOC-08",
+      "journey": "social-content",
+      "step": "making",
+      "code": "packages/worker-service/src/social-order.ts:makeFirstSet",
+      "test": "packages/worker-service/tests/social-order.test.ts:",
+      "live": null,
+      "unit": "w-social-beat",
+      "status": "open",
+      "gap": [
+        "held (4sm): pictures and captions come from the model and",
+        "the picture tool; stood in by recorded answers in the",
+        "journey"
+      ]
+    },
+    {
+      "id": "SOC-09",
+      "journey": "social-content",
+      "step": "senior approval",
+      "code": "packages/worker-service/src/social-order.ts:vetted",
+      "test": [
+        "tools/approval-run.test.mjs:4rd: a seat sends ",
+        "it back with reasons, then approves"
+      ],
+      "live": null,
+      "unit": "w-senior-bar",
+      "status": "open",
+      "gap": [
+        "held (4sm): the senior seat's judgement is a model call,",
+        "stood in by a rule in the journey"
+      ]
+    },
+    {
+      "id": "SOC-10",
+      "journey": "social-content",
+      "step": "previews by email at once",
+      "code": "packages/worker-service/src/piece-mail.ts:mailPiece",
+      "test": [
+        "packages/worker-service/tests/silence.test.ts:",
+        "4ry: one piece: mail at once, reminder at 24 h, ",
+        "approval after 48"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-social-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-11",
+      "journey": "social-content",
+      "step": "48 h reminder and auto-approval",
+      "code": [
+        "packages/worker-service/src/social-order-rules.ts:",
+        "silenceApproves"
+      ],
+      "test": [
+        "packages/worker-service/tests/silence.test.ts:",
+        "4ry: one piece: mail at once, reminder at 24 h, ",
+        "approval after 48"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-social-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-12",
+      "journey": "social-content",
+      "step": "one free revision",
+      "code": "packages/engine/src/marketing/revisions.ts:decideRevision",
+      "test": [
+        "packages/engine/tests/marketing/revisions.test.ts:",
+        "4ry: one free revision per piece"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-social-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-13",
+      "journey": "social-content",
+      "step": "delivery and the zip with guides",
+      "code": "apps/web/src/server/content-zip.ts:contentZip",
+      "test": "apps/web/tests/content-zip.test.ts:",
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-social-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-14",
+      "journey": "social-content",
+      "step": "after-sale and support",
+      "code": [
+        "packages/marketing/src/marketing/services/support-answer.t",
+        "s:marketingAnswerSupport"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-answer.test.ts:",
+        "gives the entry to its seat and queues the reply ",
+        "to the sender"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SOC-15",
+      "journey": "social-content",
+      "step": "7-day silence: ask the exact issue",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "sends once, files it for the senior seat, never ",
+        "accepts"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the scheduler's order rules read website order files only",
+        "(tools/lib/scheduler-wiring.mjs flowWatch); a social order",
+        "is never seen by them"
+      ]
+    },
+    {
+      "id": "SOC-16",
+      "journey": "social-content",
+      "step": "24-hour reminders and the 30-day close",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "files a system close record, no refund, one closing ",
+        "email"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "social-order waits on the client with one message; the",
+        "daily reminder and the 30-day close are the scheduler's,",
+        "which does not read social orders, so a silent client is",
+        "never closed"
+      ]
+    },
+    {
+      "id": "SOC-AR",
+      "journey": "social-content",
+      "step": "client lines in Arabic",
+      "code": [
+        "packages/contract/src/marketing-client-arabic.ts:",
+        "marketingClientLine"
+      ],
+      "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
+      "live": null,
+      "unit": "W-M2",
+      "status": "open",
+      "gap": [
+        "held (4me): org/client-arabic/gated.json lists no group,",
+        "so every client line is served in English to an Arabic",
+        "reader; the journey AR run names each line it met. Needs",
+        "the Arabic gate run (live model) for each group"
+      ]
+    },
+    {
+      "id": "SEO-01",
+      "journey": "seo-geo",
+      "step": "sign-up",
+      "code": [
+        "packages/contract/src/marketing-intake-chat.ts:",
+        "MARKETING_SIGNUP_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "sign-up lists only \"website\"; \"seo-geo\" is refused as",
+        "bad-service (its intake id is \"search-optimisation\")",
+        "(journey: first missing step)"
+      ]
+    },
+    {
+      "id": "SEO-02",
+      "journey": "seo-geo",
+      "step": "service chat",
+      "code": "apps/web/src/app/client/chat/page.tsx:Messages",
+      "test": [
+        "apps/web/tests/service-chats.test.ts:lists the ",
+        "five that launch together, then those that come ",
+        "later"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "org/service-chats.json has open:false for this service",
+        "the chat page filters orders to \"website\" and posts",
+        "service \"website\""
+      ]
+    },
+    {
+      "id": "SEO-03",
+      "journey": "seo-geo",
+      "step": "brief",
+      "code": [
+        "packages/contract/src/marketing-intake-stages.ts:",
+        "MARKETING_INTAKE_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "w-seo-beat",
+      "status": "open",
+      "gap": [
+        "the question set \"search-optimisation\" exists; no filed",
+        "run shows a brief written for it"
+      ]
+    },
+    {
+      "id": "SEO-04",
+      "journey": "seo-geo",
+      "step": "read-back and the client's confirm",
+      "code": "packages/worker-service/src/search-order.ts:clientStep",
+      "test": [
+        "packages/worker-service/tests/search-order.test.ts:",
+        "stops at the client's steps"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-j-readback",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SEO-05",
+      "journey": "seo-geo",
+      "step": "payment (Stripe, verified event)",
+      "code": "packages/worker-service/src/search-order.ts:clientStep",
+      "test": [
+        "packages/worker-service/tests/search-order.test.ts:",
+        "no audit before payment (pay first)"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-order-pay",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SEO-06",
+      "journey": "seo-geo",
+      "step": "audits start at once after payment",
+      "code": "packages/worker-service/src/search-order.ts:tick",
+      "test": [
+        "packages/worker-service/tests/search-order.test.ts:",
+        "runs from payment to the hand-over with no one ",
+        "else"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-seo-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SEO-07",
+      "journey": "seo-geo",
+      "step": "order machine runs in production",
+      "code": "packages/worker-service/src/jobs-table.ts:JOBS",
+      "test": "packages/worker-service/tests/search-order.test.ts:",
+      "live": null,
+      "unit": "W-F2",
+      "status": "open",
+      "gap": [
+        "the search order machine is pure: it has no entry in the",
+        "jobs table and no production port, so no clock takes an",
+        "order forward",
+        "who writes the audit findings (site read, AI-answer",
+        "checks) for a paid order is not wired"
+      ]
+    },
+    {
+      "id": "SEO-08",
+      "journey": "seo-geo",
+      "step": "making: audit, change set, hand-over pack",
+      "code": "packages/worker-service/src/search-set.ts:packFiles",
+      "test": "packages/worker-service/tests/search-set.test.ts:",
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-seo-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SEO-09",
+      "journey": "seo-geo",
+      "step": "senior approval",
+      "code": "packages/worker-service/src/search-order.ts:tick",
+      "test": [
+        "packages/worker-service/tests/search-order.test.ts:",
+        "runs from payment to the hand-over with no one ",
+        "else"
+      ],
+      "live": null,
+      "unit": "w-senior-bar",
+      "status": "open",
+      "gap": [
+        "held (4sm): the approving seat is a stand-in port in the",
+        "journey; the seat and escalation are checked, the model",
+        "call is not run"
+      ]
+    },
+    {
+      "id": "SEO-10",
+      "journey": "seo-geo",
+      "step": "previews by email",
+      "code": [
+        "packages/worker-service/src/client-messages.ts:",
+        "queueClientMessage"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:finishes only ",
+        "with the proof that proved the address"
+      ],
+      "live": null,
+      "unit": "w-seo-beat",
+      "status": "open",
+      "gap": [
+        "no step mails the change set or the audit to the client",
+        "with a preview link; the pack is stored at hand-over only",
+        "(4ry asks for a preview mail of every content piece)"
+      ]
+    },
+    {
+      "id": "SEO-11",
+      "journey": "seo-geo",
+      "step": "48 h reminder and auto-approval",
+      "code": "packages/worker-service/src/search-order.ts:approve",
+      "test": [
+        "packages/signup/tests/parts.test.ts:finishes only ",
+        "with the proof that proved the address"
+      ],
+      "live": null,
+      "unit": "w-seo-beat",
+      "status": "open",
+      "gap": [
+        "no client approval step exists: the senior seat approves,",
+        "the client is never asked, so no reminder or silence rule",
+        "applies; confirm with the owner if the client should",
+        "approve (4ry)"
+      ]
+    },
+    {
+      "id": "SEO-12",
+      "journey": "seo-geo",
+      "step": "one free revision",
+      "code": "packages/worker-service/src/search-order.ts:approve",
+      "test": [
+        "packages/signup/tests/parts.test.ts:finishes only ",
+        "with the proof that proved the address"
+      ],
+      "live": null,
+      "unit": "w-seo-beat",
+      "status": "open",
+      "gap": [
+        "no client revision step exists for a change set"
+      ]
+    },
+    {
+      "id": "SEO-13",
+      "journey": "seo-geo",
+      "step": "delivery and the zip with guides",
+      "code": "packages/worker-service/src/search-set.ts:packFiles",
+      "test": [
+        "packages/worker-service/tests/search-order.test.ts:",
+        "runs from payment to the hand-over with no one ",
+        "else"
+      ],
+      "live": null,
+      "unit": "w-seo-beat",
+      "status": "open",
+      "gap": [
+        "the pack (change set, guide, summary) is made in EN and AR",
+        "but is stored by a port only; no step puts it in front of",
+        "the client or zips it with the registrar and host guides",
+        "(4rx)"
+      ]
+    },
+    {
+      "id": "SEO-14",
+      "journey": "seo-geo",
+      "step": "after-sale and support",
+      "code": [
+        "packages/marketing/src/marketing/services/support-answer.t",
+        "s:marketingAnswerSupport"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-answer.test.ts:",
+        "gives the entry to its seat and queues the reply ",
+        "to the sender"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SEO-15",
+      "journey": "seo-geo",
+      "step": "7-day silence: ask the exact issue",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "sends once, files it for the senior seat, never ",
+        "accepts"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the scheduler reads website order files only; a search",
+        "order is never seen by it"
+      ]
+    },
+    {
+      "id": "SEO-16",
+      "journey": "seo-geo",
+      "step": "24-hour reminders and the 30-day close",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "files a system close record, no refund, one closing ",
+        "email"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the scheduler reads website order files only; a silent",
+        "search client is never reminded or closed"
+      ]
+    },
+    {
+      "id": "SEO-17",
+      "journey": "seo-geo",
+      "step": "monthly report when sold",
+      "code": "packages/worker-service/src/search-order.ts:tick",
+      "test": [
+        "packages/worker-service/tests/search-order.test.ts:",
+        "runs the monthly report only when it was sold"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-seo-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SEO-AR",
+      "journey": "seo-geo",
+      "step": "client lines in Arabic",
+      "code": [
+        "packages/contract/src/marketing-client-arabic.ts:",
+        "marketingClientLine"
+      ],
+      "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
+      "live": null,
+      "unit": "W-M2",
+      "status": "open",
+      "gap": [
+        "held (4me): org/client-arabic/gated.json lists no group,",
+        "so every client line is served in English to an Arabic",
+        "reader; the journey AR run names each line it met. Needs",
+        "the Arabic gate run (live model) for each group"
+      ]
+    },
+    {
+      "id": "LOGO-01",
+      "journey": "logo",
+      "step": "sign-up",
+      "code": [
+        "packages/contract/src/marketing-intake-chat.ts:",
+        "MARKETING_SIGNUP_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "sign-up lists only \"website\"; \"logo\" is refused as",
+        "bad-service (its intake id is \"logo-identity\") (journey:",
+        "first missing step)"
+      ]
+    },
+    {
+      "id": "LOGO-02",
+      "journey": "logo",
+      "step": "service chat",
+      "code": "apps/web/src/app/client/chat/page.tsx:Messages",
+      "test": [
+        "apps/web/tests/service-chats.test.ts:lists the ",
+        "five that launch together, then those that come ",
+        "later"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "org/service-chats.json has open:false for this service",
+        "the chat page filters orders to \"website\" and posts",
+        "service \"website\""
+      ]
+    },
+    {
+      "id": "LOGO-03",
+      "journey": "logo",
+      "step": "brief",
+      "code": [
+        "packages/contract/src/marketing-intake-stages.ts:",
+        "MARKETING_INTAKE_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "w-card-redesign",
+      "status": "open",
+      "gap": [
+        "the question set \"logo-identity\" exists; no filed run",
+        "shows a brief written for it"
+      ]
+    },
+    {
+      "id": "LOGO-04",
+      "journey": "logo",
+      "step": "read-back and the client's confirm",
+      "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
+      "test": [
+        "packages/signup/tests/pay-first.test.ts:refuses ",
+        "while the brief is not confirmed"
+      ],
+      "live": null,
+      "unit": "w-j-readback",
+      "status": "open",
+      "gap": [
+        "the read-back gate is the website job's; the logo job has",
+        "no order that reaches it"
+      ]
+    },
+    {
+      "id": "LOGO-05",
+      "journey": "logo",
+      "step": "payment (Stripe, verified event)",
+      "code": "packages/signup/src/callback.ts:handleCallback",
+      "test": [
+        "packages/signup/tests/pay-first.test.ts:an event ",
+        "with a wrong signature pays nothing"
+      ],
+      "live": null,
+      "unit": "w-order-pay",
+      "status": "open",
+      "gap": [
+        "payment works for a signed-up order; a logo order cannot",
+        "be signed up, and no price exists for \"logo\" in the price",
+        "table"
+      ]
+    },
+    {
+      "id": "LOGO-06",
+      "journey": "logo",
+      "step": "concepts at once after payment",
+      "code": "org/logo-package.json:steps",
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "W-N2",
+      "status": "open",
+      "gap": [
+        "no order machine exists for the logo service: nothing",
+        "takes a paid order to a first set of concepts",
+        "org/logo-package.json lists steps (logo, business-cards,",
+        "signature, stamp) with no code that runs them as an order"
+      ]
+    },
+    {
+      "id": "LOGO-07",
+      "journey": "logo",
+      "step": "the 5-minute pick lock",
+      "code": "tools/lib/pick-lock.mjs:takeLockedPick",
+      "test": [
+        "tools/pick-lock.test.mjs:the order waits for the ",
+        "lock; then the pick joins it"
+      ],
+      "live": null,
+      "unit": "W-N2",
+      "status": "open",
+      "gap": [
+        "the lock is built for website concepts; no logo pick uses",
+        "it"
+      ]
+    },
+    {
+      "id": "LOGO-08",
+      "journey": "logo",
+      "step": "making: logo, cards, signatures",
+      "code": "packages/business-kit/src/index.ts:buildBusinessKit",
+      "test": [
+        "packages/business-kit/tests/kit.test.ts:makes ",
+        "every item in both editions"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-card-redesign",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "LOGO-09",
+      "journey": "logo",
+      "step": "senior approval",
+      "code": "tools/lib/approval-run.mjs:approve",
+      "test": [
+        "tools/approval-run.test.mjs:4rd: a seat sends ",
+        "it back with reasons, then approves"
+      ],
+      "live": null,
+      "unit": "w-senior-bar",
+      "status": "open",
+      "gap": [
+        "held (4sm): no logo step asks the senior seat; the",
+        "approval matrix names the seat, nothing calls it for a",
+        "logo"
+      ]
+    },
+    {
+      "id": "LOGO-10",
+      "journey": "logo",
+      "step": "previews by email",
+      "code": [
+        "packages/worker-service/src/client-messages.ts:",
+        "queueClientMessage"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:finishes only ",
+        "with the proof that proved the address"
+      ],
+      "live": null,
+      "unit": "W-N2",
+      "status": "open",
+      "gap": [
+        "no step mails logo concepts or card drafts with a preview",
+        "link"
+      ]
+    },
+    {
+      "id": "LOGO-11",
+      "journey": "logo",
+      "step": "48 h reminder and auto-approval",
+      "code": [
+        "packages/worker-service/src/social-order-rules.ts:",
+        "silenceApproves"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:finishes only ",
+        "with the proof that proved the address"
+      ],
+      "live": null,
+      "unit": "W-N2",
+      "status": "open",
+      "gap": [
+        "no logo piece waits for approval in any machine"
+      ]
+    },
+    {
+      "id": "LOGO-12",
+      "journey": "logo",
+      "step": "one free revision",
+      "code": "packages/engine/src/marketing/revisions.ts:decideRevision",
+      "test": [
+        "packages/engine/tests/marketing/revisions.test.ts:",
+        "4ry: one free revision per piece"
+      ],
+      "live": null,
+      "unit": "W-N2",
+      "status": "open",
+      "gap": [
+        "the rule exists for pieces; no logo step applies it"
+      ]
+    },
+    {
+      "id": "LOGO-13",
+      "journey": "logo",
+      "step": "delivery and the zip with guides",
+      "code": "packages/business-kit/src/index.ts:writeBusinessKit",
+      "test": "packages/business-kit/tests/kit-writers.test.ts:",
+      "live": null,
+      "unit": "W-N2",
+      "status": "open",
+      "gap": [
+        "the kit builder writes cards and signatures, but nothing",
+        "zips them for the client with the guides",
+        "the stamp (org/logo-package.json) has no builder: the",
+        "business kit makes no stamp file"
+      ]
+    },
+    {
+      "id": "LOGO-14",
+      "journey": "logo",
+      "step": "after-sale and support",
+      "code": [
+        "packages/marketing/src/marketing/services/support-answer.t",
+        "s:marketingAnswerSupport"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-answer.test.ts:",
+        "gives the entry to its seat and queues the reply ",
+        "to the sender"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "LOGO-15",
+      "journey": "logo",
+      "step": "7-day silence: ask the exact issue",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "sends once, files it for the senior seat, never ",
+        "accepts"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the scheduler reads website order files only"
+      ]
+    },
+    {
+      "id": "LOGO-16",
+      "journey": "logo",
+      "step": "24-hour reminders and the 30-day close",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "files a system close record, no refund, one closing ",
+        "email"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the scheduler reads website order files only"
+      ]
+    },
+    {
+      "id": "LOGO-AR",
+      "journey": "logo",
+      "step": "client lines in Arabic",
+      "code": [
+        "packages/contract/src/marketing-client-arabic.ts:",
+        "marketingClientLine"
+      ],
+      "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
+      "live": null,
+      "unit": "W-M2",
+      "status": "open",
+      "gap": [
+        "held (4me): org/client-arabic/gated.json lists no group,",
+        "so every client line is served in English to an Arabic",
+        "reader; the journey AR run names each line it met. Needs",
+        "the Arabic gate run (live model) for each group"
+      ]
+    },
+    {
+      "id": "CAM-01",
+      "journey": "social-campaigns",
+      "step": "sign-up",
+      "code": [
+        "packages/contract/src/marketing-intake-chat.ts:",
+        "MARKETING_SIGNUP_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "sign-up lists only \"website\"; \"social-campaigns\" is",
+        "refused as bad-service (its intake id is \"paid-social\")",
+        "(journey: first missing step)"
+      ]
+    },
+    {
+      "id": "CAM-02",
+      "journey": "social-campaigns",
+      "step": "service chat",
+      "code": "apps/web/src/app/client/chat/page.tsx:Messages",
+      "test": [
+        "apps/web/tests/service-chats.test.ts:lists the ",
+        "five that launch together, then those that come ",
+        "later"
+      ],
+      "live": null,
+      "unit": "W-C6",
+      "status": "open",
+      "gap": [
+        "org/service-chats.json has open:false for this service",
+        "the chat page filters orders to \"website\" and posts",
+        "service \"website\""
+      ]
+    },
+    {
+      "id": "CAM-03",
+      "journey": "social-campaigns",
+      "step": "brief",
+      "code": [
+        "packages/contract/src/marketing-intake-stages.ts:",
+        "MARKETING_INTAKE_SERVICES"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "unowned",
+      "status": "open",
+      "gap": [
+        "the question set \"paid-social\" exists; no filed run shows",
+        "a brief written for it"
+      ]
+    },
+    {
+      "id": "CAM-04",
+      "journey": "social-campaigns",
+      "step": "read-back and the client's confirm",
+      "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
+      "test": [
+        "packages/signup/tests/pay-first.test.ts:refuses ",
+        "while the brief is not confirmed"
+      ],
+      "live": null,
+      "unit": "unowned",
+      "status": "open",
+      "gap": [
+        "no campaign order reaches the read-back gate"
+      ]
+    },
+    {
+      "id": "CAM-05",
+      "journey": "social-campaigns",
+      "step": "payment (Stripe, verified event)",
+      "code": "packages/signup/src/callback.ts:handleCallback",
+      "test": [
+        "packages/signup/tests/pay-first.test.ts:an event ",
+        "with a wrong signature pays nothing"
+      ],
+      "live": null,
+      "unit": "w-order-pay",
+      "status": "open",
+      "gap": [
+        "no price exists for the service and it cannot be signed up"
+      ]
+    },
+    {
+      "id": "CAM-06",
+      "journey": "social-campaigns",
+      "step": "plan and calendar at once after payment",
+      "code": "packages/package-plan/src/plan.ts:planPackage",
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "W-J2",
+      "status": "open",
+      "gap": [
+        "no order machine exists for scheduling and campaign",
+        "management: nothing takes a paid order to a calendar and",
+        "previews"
+      ]
+    },
+    {
+      "id": "CAM-08",
+      "journey": "social-campaigns",
+      "step": "making: campaign build and posts",
+      "code": [
+        "packages/marketing/src/marketing/services/worker-campaign.",
+        "ts:MARKETING_PLATFORM_ID"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:refuses a ",
+        "service the agency does not offer"
+      ],
+      "live": null,
+      "unit": "W-J2",
+      "status": "open",
+      "gap": [
+        "platform campaign code exists (create, pause, budget cap)",
+        "but no order step calls it for a client's paid order"
+      ]
+    },
+    {
+      "id": "CAM-09",
+      "journey": "social-campaigns",
+      "step": "senior approval",
+      "code": "tools/lib/approval-run.mjs:approve",
+      "test": [
+        "tools/approval-run.test.mjs:4rd: a seat sends ",
+        "it back with reasons, then approves"
+      ],
+      "live": null,
+      "unit": "W-J2",
+      "status": "open",
+      "gap": [
+        "held (4sm): no campaign step asks the senior seat"
+      ]
+    },
+    {
+      "id": "CAM-10",
+      "journey": "social-campaigns",
+      "step": "previews by email",
+      "code": [
+        "packages/worker-service/src/client-messages.ts:",
+        "queueClientMessage"
+      ],
+      "test": [
+        "packages/signup/tests/parts.test.ts:finishes only ",
+        "with the proof that proved the address"
+      ],
+      "live": null,
+      "unit": "W-J2",
+      "status": "open",
+      "gap": [
+        "no step mails the calendar or a post with a preview link"
+      ]
+    },
+    {
+      "id": "CAM-11",
+      "journey": "social-campaigns",
+      "step": "48 h reminder and auto-approval",
+      "code": "packages/worker-service/src/silence.ts:approveBySilence",
+      "test": [
+        "packages/worker-service/tests/silence.test.ts:",
+        "4ry: one piece: mail at once, reminder at 24 h, ",
+        "approval after 48"
+      ],
+      "live": null,
+      "unit": "W-J2",
+      "status": "open",
+      "gap": [
+        "the silence rule works on pieces in the store; no campaign",
+        "order puts its pieces there"
+      ]
+    },
+    {
+      "id": "CAM-12",
+      "journey": "social-campaigns",
+      "step": "one free revision",
+      "code": "packages/engine/src/marketing/revisions.ts:decideRevision",
+      "test": [
+        "packages/engine/tests/marketing/revisions.test.ts:",
+        "4ry: one free revision per piece"
+      ],
+      "live": null,
+      "unit": "W-J2",
+      "status": "open",
+      "gap": [
+        "no campaign step applies the rule"
+      ]
+    },
+    {
+      "id": "CAM-13",
+      "journey": "social-campaigns",
+      "step": "scheduling and posting of approved pieces",
+      "code": "packages/piece-post/src/post.ts:postPiece",
+      "test": [
+        "packages/piece-post/tests/post.test.ts:schedules ",
+        "at the Gulf time and records the log"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-social-beat",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "CAM-14",
+      "journey": "social-campaigns",
+      "step": "after-sale and support",
+      "code": [
+        "packages/marketing/src/marketing/services/support-answer.t",
+        "s:marketingAnswerSupport"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-answer.test.ts:",
+        "gives the entry to its seat and queues the reply ",
+        "to the sender"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "CAM-15",
+      "journey": "social-campaigns",
+      "step": "7-day silence: ask the exact issue",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "sends once, files it for the senior seat, never ",
+        "accepts"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the scheduler reads website order files only"
+      ]
+    },
+    {
+      "id": "CAM-16",
+      "journey": "social-campaigns",
+      "step": "24-hour reminders and the 30-day close",
+      "code": [
+        "packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_M",
+        "S"
+      ],
+      "test": [
+        "packages/site-deploy/tests/order-rules.test.ts:",
+        "files a system close record, no refund, one closing ",
+        "email"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the scheduler reads website order files only"
+      ]
+    },
+    {
+      "id": "CAM-AR",
+      "journey": "social-campaigns",
+      "step": "client lines in Arabic",
+      "code": [
+        "packages/contract/src/marketing-client-arabic.ts:",
+        "marketingClientLine"
+      ],
+      "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
+      "live": null,
+      "unit": "W-M2",
+      "status": "open",
+      "gap": [
+        "held (4me): org/client-arabic/gated.json lists no group,",
+        "so every client line is served in English to an Arabic",
+        "reader; the journey AR run names each line it met. Needs",
+        "the Arabic gate run (live model) for each group"
+      ]
+    },
+    {
+      "id": "SUP-01",
+      "journey": "support",
+      "step": "the support page: FAQ and form",
+      "code": "apps/web/src/app/support/page.tsx:",
+      "test": [
+        "apps/web/tests/support-page.test.tsx:shows the ",
+        "FAQ and an empty form to a visitor"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SUP-02",
+      "journey": "support",
+      "step": "a form entry is filed with its seat",
+      "code": [
+        "packages/marketing/src/marketing/services/support-entry.ts",
+        ":"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-entry.test.ts:",
+        "files a signed-in entry under the client, with ",
+        "its seat"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SUP-03",
+      "journey": "support",
+      "step": "the entry is mailed to management",
+      "code": [
+        "packages/marketing/src/marketing/services/support-entry.ts",
+        ":"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-entry.test.ts:",
+        "queues a copy for the management address, from ",
+        "config only"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SUP-04",
+      "journey": "support",
+      "step": "the seat answers; escalation up the chart",
+      "code": [
+        "packages/marketing/src/marketing/services/support-answer.t",
+        "s:marketingAnswerSupport"
+      ],
+      "test": [
+        "packages/marketing/tests/marketing/support-answer.test.ts:",
+        "gives the entry to its seat and queues the reply ",
+        "to the sender"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-s-support",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SUP-05",
+      "journey": "support",
+      "step": "the answer reaches the client by e-mail",
+      "code": [
+        "packages/worker-service/src/client-messages.ts:",
+        "queueClientMessage"
+      ],
+      "test": "packages/worker-service/tests/support-answer.test.ts:",
+      "live": null,
+      "unit": "w-s-support",
+      "status": "open",
+      "gap": [
+        "the answer is queued as an outbox message; the sender that",
+        "mails it needs the owner's e-mail account (4ry fix note);",
+        "the live send is not filed"
+      ]
+    },
+    {
+      "id": "SUP-06",
+      "journey": "support",
+      "step": "an answer written by the model",
+      "code": "packages/worker-service/src/support-draft.ts:",
+      "test": [
+        "packages/marketing/tests/marketing/support-answer.test.ts:",
+        "gives the entry to its seat and queues the reply ",
+        "to the sender"
+      ],
+      "live": null,
+      "unit": "s-support (held 4sm)",
+      "status": "open",
+      "gap": [
+        "held (4sm): the drafter is a model call; its answers are",
+        "stood in"
+      ]
+    },
+    {
+      "id": "SUP-AR",
+      "journey": "support",
+      "step": "client lines in Arabic",
+      "code": [
+        "packages/contract/src/marketing-client-arabic.ts:",
+        "marketingClientLine"
+      ],
+      "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
+      "live": null,
+      "unit": "W-M2",
+      "status": "open",
+      "gap": [
+        "held (4me): org/client-arabic/gated.json lists no group,",
+        "so every client line is served in English to an Arabic",
+        "reader; the journey AR run names each line it met. Needs",
+        "the Arabic gate run (live model) for each group"
+      ]
+    },
+    {
+      "id": "DASH-01",
+      "journey": "dashboard",
+      "step": "owner sign-in only, never shown to clients",
+      "code": "apps/web/src/owner/scope.ts:",
+      "test": [
+        "apps/web/tests/owner-access.test.ts:opens for ",
+        "the owner's address only"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-owner-dashboard",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "DASH-02",
+      "journey": "dashboard",
+      "step": "read-only: nothing changes an order",
+      "code": "apps/web/src/owner/build.ts:",
+      "test": [
+        "apps/web/tests/owner-readonly.test.ts:4ra: the ",
+        "owner dashboard changes nothing"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-owner-dashboard",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "DASH-03",
+      "journey": "dashboard",
+      "step": "every view as CSV and XLSX",
+      "code": "apps/web/src/owner/export.ts:",
+      "test": [
+        "apps/web/tests/owner-export.test.ts:is a workbook:",
+        " a summary and a sheet for each table"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-owner-dashboard",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "DASH-04",
+      "journey": "dashboard",
+      "step": "every view as PDF, EN and AR",
+      "code": "apps/web/src/owner/pdf.ts:",
+      "test": [
+        "apps/web/tests/owner-export.test.ts:holds Arabic ",
+        "and keeps a formula from running"
+      ],
+      "live": null,
+      "unit": "w-owner-dashboard",
+      "status": "open",
+      "gap": [
+        "the test covers CSV Arabic; a PDF with shaped Arabic is",
+        "not proven by a filed run in this unit"
+      ]
+    },
+    {
+      "id": "DASH-05",
+      "journey": "dashboard",
+      "step": "the ledger map shows 4ra as missing",
+      "code": "org/ledger-map/4lc-4mx.json:",
+      "test": "tools/ledger-map.test.mjs:",
+      "live": null,
+      "unit": "lead (org/ledger-map)",
+      "status": "open",
+      "gap": [
+        "org/ledger-map/4lc-4mx.json grades 4ra \"missing\" although",
+        "the dashboard and its tests exist; out of scope here: the",
+        "lead owns org/ledger-*"
+      ]
+    },
+    {
+      "id": "SITE-01",
+      "journey": "site",
+      "step": "Marketing shows as Live (4sx)",
+      "code": "site-v2/src/content/products.js:PRODUCTS",
+      "test": [
+        "site-v2/tests/site.test.mjs:4ih/4ir: the eight ",
+        "products, live flags, no HR product"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-site-mubinflow",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SITE-02",
+      "journey": "site",
+      "step": "Start links to the client app, not Contact (4sx)",
+      "code": "site-v2/src/content/products.js:hrefFor",
+      "test": [
+        "site-v2/tests/site.test.mjs:4il/4is: Marketing ",
+        "leads to its home, others to contact"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "hrefFor sends Marketing to \"/marketing/\", a placeholder,",
+        "not to the app's sign-in and start",
+        "no check fails when the target is anything but the app",
+        "(4sx)"
+      ]
+    },
+    {
+      "id": "SITE-03",
+      "journey": "site",
+      "step": "other products offer Contact only (4sw)",
+      "code": "site-v2/src/content/products.js:hrefFor",
+      "test": [
+        "site-v2/tests/site.test.mjs:4is: a coming-soon ",
+        "card is name and mark only"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-site-mubinflow",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SITE-04",
+      "journey": "site",
+      "step": "no price or VAT on the page (4io)",
+      "code": "site-v2/src/render/family.js:",
+      "test": [
+        "site-v2/tests/site.test.mjs:4io: no VAT line and ",
+        "no price on the page"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-site-mubinflow",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SITE-05",
+      "journey": "site",
+      "step": "both languages on the home page",
+      "code": "site-v2/src/content/ar.js:",
+      "test": [
+        "site-v2/tests/site.test.mjs:4ih/4ir: the eight ",
+        "products, live flags, no HR product"
+      ],
+      "live": "docs/verification/w-z-journeys.txt",
+      "unit": "w-site-mubinflow",
+      "status": "proven",
+      "gap": []
+    },
+    {
+      "id": "SITE-07",
+      "journey": "site",
+      "step": "contact, terms and privacy pages exist in both languages",
+      "code": "site-v2/src/content/en.js:",
+      "test": [
+        "site-v2/tests/site.test.mjs:4kl: contact, terms, ",
+        "privacy pages exist in both languages"
+      ],
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "the test is marked TODO (LEDGER 4ky) and fails:",
+        "/en/contact/ is not built here; the pages are to come",
+        "through the site job",
+        "every other product sends its visitor to Contact (4sw), so",
+        "the demo-booking page must exist before launch"
+      ]
+    },
+    {
+      "id": "SITE-06",
+      "journey": "site",
+      "step": "the app's sign-up page reachable from the site",
+      "code": "apps/web/src/app/sign-up/page.tsx:",
+      "test": "apps/web/tests/start.test.ts:",
+      "live": null,
+      "unit": "w-site-mubinflow",
+      "status": "open",
+      "gap": [
+        "no journey test follows the site's Start link to the app's",
+        "sign-up; the link target is the 4sx gap above"
+      ]
+    }
+  ]
+}

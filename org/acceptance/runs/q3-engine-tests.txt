@@ -1,0 +1,330 @@
+filed: 2026-12-20
+head: edd16308
+cmd: node --import tsx --test tools/website-engine.test.mjs tools/website-steps.test.mjs tools/website-flow.test.mjs
+TAP version 13
+# Subtest: runs the picture step, then waits on the client for the pick
+ok 1 - runs the picture step, then waits on the client for the pick
+  ---
+  duration_ms: 5.734762
+  type: 'test'
+  ...
+# Subtest: a re-tick files nothing twice and sends the reminders once
+not ok 2 - a re-tick files nothing twice and sends the reminders once
+  ---
+  duration_ms: 4.703266
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/website-engine.test.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/MubinFlow-Marketing-/tools/website-engine.test.mjs:80:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: without an allowance the paid step is held and the client told
+ok 3 - without an allowance the paid step is held and the client told
+  ---
+  duration_ms: 0.850357
+  type: 'test'
+  ...
+# Subtest: the website service is available and holds every step
+ok 4 - the website service is available and holds every step
+  ---
+  duration_ms: 0.970263
+  type: 'test'
+  ...
+# Subtest: every website artifact names a producer and a sign-off
+ok 5 - every website artifact names a producer and a sign-off
+  ---
+  duration_ms: 0.188581
+  type: 'test'
+  ...
+# Subtest: the steps force the order: each needs the one before
+ok 6 - the steps force the order: each needs the one before
+  ---
+  duration_ms: 0.81094
+  type: 'test'
+  ...
+# Subtest: review roles follow the brief
+ok 7 - review roles follow the brief
+  ---
+  duration_ms: 0.227629
+  type: 'test'
+  ...
+# Subtest: the step record has every field and its steps are real
+ok 8 - the step record has every field and its steps are real
+  ---
+  duration_ms: 0.143154
+  type: 'test'
+  ...
+# Subtest: the Arabic rule is in the role notes and the playbook
+ok 9 - the Arabic rule is in the role notes and the playbook
+  ---
+  duration_ms: 0.481394
+  type: 'test'
+  ...
+# Subtest: the record defines the point and the loop
+ok 10 - the record defines the point and the loop
+  ---
+  duration_ms: 0.135745
+  type: 'test'
+  ...
+# Subtest: a step with an open blocking point cannot be done
+ok 11 - a step with an open blocking point cannot be done
+  ---
+  duration_ms: 0.583844
+  type: 'test'
+  ...
+# Subtest: a note never blocks; a closed point needs answer and reviewer
+ok 12 - a note never blocks; a closed point needs answer and reviewer
+  ---
+  duration_ms: 0.338051
+  type: 'test'
+  ...
+# Subtest: after two returns the signer, then the lead, then the owner
+ok 13 - after two returns the signer, then the lead, then the owner
+  ---
+  duration_ms: 0.346399
+  type: 'test'
+  ...
+# Subtest: a record without the order file version cannot be done
+ok 14 - a record without the order file version cannot be done
+  ---
+  duration_ms: 0.21726
+  type: 'test'
+  ...
+# Subtest: the order file holds the sections the owner named
+ok 15 - the order file holds the sections the owner named
+  ---
+  duration_ms: 0.15769
+  type: 'test'
+  ...
+# Subtest: the steps run concepts, pictures, motion, then the build
+ok 16 - the steps run concepts, pictures, motion, then the build
+  ---
+  duration_ms: 0.088072
+  type: 'test'
+  ...
+# Subtest: the creative director signs every picture step, the client none
+ok 17 - the creative director signs every picture step, the client none
+  ---
+  duration_ms: 0.087177
+  type: 'test'
+  ...
+# Subtest: no set before a chosen concept picture
+ok 18 - no set before a chosen concept picture
+  ---
+  duration_ms: 0.307059
+  type: 'test'
+  ...
+# Subtest: no motion before an approved set
+ok 19 - no motion before an approved set
+  ---
+  duration_ms: 0.097096
+  type: 'test'
+  ...
+# Subtest: no approval by anyone but the creative director
+ok 20 - no approval by anyone but the creative director
+  ---
+  duration_ms: 0.198136
+  type: 'test'
+  ...
+# Subtest: fewer than five concepts, or shared ones, are refused
+ok 21 - fewer than five concepts, or shared ones, are refused
+  ---
+  duration_ms: 1.522135
+  type: 'test'
+  ...
+# Subtest: the flow tool refuses a step out of sequence
+ok 22 - the flow tool refuses a step out of sequence
+  ---
+  duration_ms: 20.241029
+  type: 'test'
+  ...
+# Subtest: a sign-off by the producer of the same artifact is refused
+ok 23 - a sign-off by the producer of the same artifact is refused
+  ---
+  duration_ms: 3.849937
+  type: 'test'
+  ...
+# Subtest: no concept and no picture without the signed chain, ours too
+ok 24 - no concept and no picture without the signed chain, ours too
+  ---
+  duration_ms: 0.600423
+  type: 'test'
+  ...
+# Subtest: eight written, five approved, none with a comment open
+ok 25 - eight written, five approved, none with a comment open
+  ---
+  duration_ms: 2.46944
+  type: 'test'
+  ...
+# Subtest: a stored round may hold fewer than five approved (E)
+ok 26 - a stored round may hold fewer than five approved (E)
+  ---
+  duration_ms: 0.571472
+  type: 'test'
+  ...
+# Subtest: fit is needed; no sector check, no product floor (LEDGER 4ll)
+ok 27 - fit is needed; no sector check, no product floor (LEDGER 4ll)
+  ---
+  duration_ms: 1.140257
+  type: 'test'
+  ...
+# Subtest: a concept is a whole page design: each piece is required
+ok 28 - a concept is a whole page design: each piece is required
+  ---
+  duration_ms: 3.367379
+  type: 'test'
+  ...
+# Subtest: the idea stage checks the fixed facts only
+ok 29 - the idea stage checks the fixed facts only
+  ---
+  duration_ms: 0.586136
+  type: 'test'
+  ...
+# Subtest: our own site shows the suite as the site has it
+ok 30 - our own site shows the suite as the site has it
+  ---
+  duration_ms: 6.660009
+  type: 'test'
+  ...
+# Subtest: the concept cites each signed input, the screens too
+ok 31 - the concept cites each signed input, the screens too
+  ---
+  duration_ms: 0.241403
+  type: 'test'
+  ...
+# Subtest: a point of the creative director left unanswered blocks the next
+ok 32 - a point of the creative director left unanswered blocks the next
+  ---
+  duration_ms: 0.725844
+  type: 'test'
+  ...
+# Subtest: our own site: no person's go is asked of the concepts (4qp)
+ok 33 - our own site: no person's go is asked of the concepts (4qp)
+  ---
+  duration_ms: 0.671823
+  type: 'test'
+  ...
+# Subtest: a client job shows no concept to the client
+ok 34 - a client job shows no concept to the client
+  ---
+  duration_ms: 0.229479
+  type: 'test'
+  ...
+# Subtest: a client selection needs a client job and the five pictures
+ok 35 - a client selection needs a client job and the five pictures
+  ---
+  duration_ms: 0.159489
+  type: 'test'
+  ...
+# Subtest: no owner or client approves pictures; no go on concepts
+ok 36 - no owner or client approves pictures; no go on concepts
+  ---
+  duration_ms: 4.142902
+  type: 'test'
+  ...
+# Subtest: a website job with no job folder is refused (4ke)
+ok 37 - a website job with no job folder is refused (4ke)
+  ---
+  duration_ms: 0.977771
+  type: 'test'
+  ...
+# Subtest: no concept without the signed chain, for each kind of job (4ky)
+ok 38 - no concept without the signed chain, for each kind of job (4ky)
+  ---
+  duration_ms: 2.08669
+  type: 'test'
+  ...
+# Subtest: the selection of the pictures: client on a client job (4ld)
+ok 39 - the selection of the pictures: client on a client job (4ld)
+  ---
+  duration_ms: 0.128863
+  type: 'test'
+  ...
+# Subtest: the concept does not wait for creative direction (4ll)
+ok 40 - the concept does not wait for creative direction (4ll)
+  ---
+  duration_ms: 0.267017
+  type: 'test'
+  ...
+# Subtest: every later step is bound, in the flow's order
+ok 41 - every later step is bound, in the flow's order
+  ---
+  duration_ms: 1.193293
+  type: 'test'
+  ...
+# Subtest: ahead lists what follows, client moves included
+ok 42 - ahead lists what follows, client moves included
+  ---
+  duration_ms: 0.456873
+  type: 'test'
+  ...
+# Subtest: no spend allowance: a bound step refuses, its maker never runs
+ok 43 - no spend allowance: a bound step refuses, its maker never runs
+  ---
+  duration_ms: 0.648109
+  type: 'test'
+  ...
+# Subtest: with an allowance the maker runs and the flow files its records
+ok 44 - with an allowance the maker runs and the flow files its records
+  ---
+  duration_ms: 3.156885
+  type: 'test'
+  ...
+# Subtest: a step out of sequence is refused before any call
+ok 45 - a step out of sequence is refused before any call
+  ---
+  duration_ms: 0.527526
+  type: 'test'
+  ...
+# Subtest: the flow's refusal comes back as a failed step
+ok 46 - the flow's refusal comes back as a failed step
+  ---
+  duration_ms: 0.980668
+  type: 'test'
+  ...
+# Subtest: no maker connected: refused, not faked
+ok 47 - no maker connected: refused, not faked
+  ---
+  duration_ms: 0.354704
+  type: 'test'
+  ...
+# Subtest: a filed step is not run again (re-tick is idempotent)
+ok 48 - a filed step is not run again (re-tick is idempotent)
+  ---
+  duration_ms: 0.28542
+  type: 'test'
+  ...
+# Subtest: the build waits for payment: the port holds it unpaid
+ok 49 - the build waits for payment: the port holds it unpaid
+  ---
+  duration_ms: 0.631943
+  type: 'test'
+  ...
+# Subtest: dry mode runs nothing
+ok 50 - dry mode runs nothing
+  ---
+  duration_ms: 0.490581
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 49
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2561.358006
+exit: 1

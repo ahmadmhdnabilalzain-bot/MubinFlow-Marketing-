@@ -109,7 +109,7 @@ org/services.json, so web gates are held but not exercised live.
 - Agency P&L and margin ownership -> add to
   skills/operations-manager/frameworks/agency-financials.md
 - Scope control & change orders -> add to
-  skills/operations-manager/playbooks/scope-and-change-orders.md
+  skills/operations-manager/playbooks/scope-and-new-orders.md
 - Client SLAs & escalation design -> add to
   skills/operations-manager/playbooks/client-service-levels.md
 - Client onboarding & lifecycle operations -> add to

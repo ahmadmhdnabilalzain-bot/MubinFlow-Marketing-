@@ -1,0 +1,91 @@
+filed: 2026-12-20
+head: edd16308
+cmd: node --import tsx --test tools/pay-first.test.mjs tools/scope-rules.test.mjs
+TAP version 13
+# order opened: /tmp/pay-first-H8krA9/a-wFwcor/order.json
+# order opened: /tmp/pay-first-H8krA9/s-J0wb07/order.json
+# order opened: /tmp/pay-first-H8krA9/b-kgp8HJ/order.json
+# order opened: /tmp/pay-first-H8krA9/c-zSnt1K/order.json
+# order opened: /tmp/pay-first-H8krA9/d-rGb0il/order.json
+# Subtest: 4re: no concept work starts on an unpaid order
+ok 1 - 4re: no concept work starts on an unpaid order
+  ---
+  duration_ms: 4343.443455
+  type: 'test'
+  ...
+# Subtest: 4re: a spend rule on the order does not open concept work
+ok 2 - 4re: a spend rule on the order does not open concept work
+  ---
+  duration_ms: 3.413999
+  type: 'test'
+  ...
+# Subtest: 4re: the verified payment opens the same entry points
+ok 3 - 4re: the verified payment opens the same entry points
+  ---
+  duration_ms: 275.062208
+  type: 'test'
+  ...
+# Subtest: 4re planted: another order's payment, an unpaid record and a missing id do not open concept work
+ok 4 - 4re planted: another order's payment, an unpaid record and a missing id do not open concept work
+  ---
+  duration_ms: 5.718913
+  type: 'test'
+  ...
+# Subtest: 4re planted: an entry point without the pay hold is caught
+ok 5 - 4re planted: an entry point without the pay hold is caught
+  ---
+  duration_ms: 0.671852
+  type: 'test'
+  ...
+# Subtest: 4re: payment is asked only after the brief is confirmed
+ok 6 - 4re: payment is asked only after the brief is confirmed
+  ---
+  duration_ms: 1.772655
+  type: 'test'
+  ...
+# Subtest: 4re: the order's steps run intake, confirm, pay, then concepts
+ok 7 - 4re: the order's steps run intake, confirm, pay, then concepts
+  ---
+  duration_ms: 4.379721
+  type: 'test'
+  ...
+# Subtest: 4rs: English and Arabic are always in scope, a third is extra
+ok 8 - 4rs: English and Arabic are always in scope, a third is extra
+  ---
+  duration_ms: 1.23469
+  type: 'test'
+  ...
+# Subtest: 4rs: an amendment cannot take English or Arabic out
+ok 9 - 4rs: an amendment cannot take English or Arabic out
+  ---
+  duration_ms: 0.293662
+  type: 'test'
+  ...
+# Subtest: 4rs: the brief of an English-only request still has both
+ok 10 - 4rs: the brief of an English-only request still has both
+  ---
+  duration_ms: 0.68824
+  type: 'test'
+  ...
+# Subtest: 4rs: the concept is checked against both, whatever the brief says
+ok 11 - 4rs: the concept is checked against both, whatever the brief says
+  ---
+  duration_ms: 0.526828
+  type: 'test'
+  ...
+# Subtest: 4rs: the build profile names both languages
+ok 12 - 4rs: the build profile names both languages
+  ---
+  duration_ms: 0.338733
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7250.976575
+exit: 0

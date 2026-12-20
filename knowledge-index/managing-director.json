@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"96badd5205",
+   "hash":"33f0d78efb",
    "tags":[
    "frameworks","playbook","agency","read","checklist","pricing","client",
    "proposals"
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "proposal-checks.md",
-   "hash":"d68607e848",
+   "hash":"52d9130aeb",
    "tags":[
    "client","terms","checks","fixed","claim","date","payment","price"
   ],"sections":[
@@ -327,7 +327,7 @@
   ]},
   {"file":
    "strategy-approval-checks.md",
-   "hash":"bd8f667234",
+   "hash":"eee5cdae36",
    "tags":[
    "times","ceiling","contribution","media","units","cost","plan","sales"
   ],"sections":[
@@ -582,7 +582,7 @@
   ]},
   {"file":
    "collections-and-disputes.md",
-   "hash":"0ad00f86e4",
+   "hash":"8226d24920",
    "tags":[
    "s5804","court","payment","work","clause","days","interest","orders"
   ],"sections":[
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
-   "hash":"8e624da3ed",
+   "hash":"65af17d0c6",
    "tags":[
    "work","client","terms","month","price","agency","position",
    "fall-backs"
@@ -865,7 +865,7 @@
   ]},
   {"file":
    "quality-governance.md",
-   "hash":"43fbea508b",
+   "hash":"bb54310b62",
    "tags":[
    "gates","date","signs","changes","client","first","account","briefs"
   ],"sections":[
@@ -873,7 +873,7 @@
    [7,2,"Sign-off chain by artifact"],
    [23,2,"What counts as a major strategy"],
    [31,2,"Sign-off gate for sop and ops-review"],
-   [43,2,"Sign-off gate for change-order"],
+   [43,2,"Sign-off gate for request-routing"],
    [59,2,"Four gates"],
    [70,2,"How to review a major strategy fast"],
    [77,2,"Decline, return or approve"],
@@ -1376,7 +1376,7 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"88ede99a6a",
+   "hash":"97456e82f8",
    "tags":[
    "client","agency","account","card","record","date","runs","asset"
   ],"sections":[
@@ -1508,7 +1508,7 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"d73ea74739",
+   "hash":"515591bf3b",
    "tags":[
    "price","sheet","package","costing","periods","pricing","client",
    "fixed"
@@ -1518,7 +1518,7 @@
    [68,2,"Decision points"],
    [85,2,"Services and the two all-in-one packages (4gq, 4gr)"],
    [117,2,"Internal sheet"],
-   [124,2,"Sign off a change-order"],
+   [124,2,"Sign off a request-routing"],
    [135,2,"The small-client ladder"],
    [169,3,"Equity for fees"],
    [177,3,"Food and health claims at small scale"],
@@ -1579,7 +1579,7 @@
   ]},
   {"file":
    "strategy-approval.md",
-   "hash":"3251ae2f1d",
+   "hash":"5de8ff59a6",
    "tags":[
    "client","checks","approval","strategy","account","manager","sign-off",
    "approve"

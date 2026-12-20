@@ -1,0 +1,158 @@
+// The search and AI-visibility order (LEDGER 4rw, 4re, 4rr, 4qp): brief
+// and read-back, payment first, the audit of the client's site (technical,
+// on-page, local search in the UAE, and visibility in AI answer engines),
+// a change set written by us in English and Arabic, the senior seat's
+// approval, a hand-over pack with a guide (we guide, we do not host:
+// 4rz), and a monthly report when it was sold. Every step is the
+// client's or an agent seat's; none waits on a person of ours. The
+// machine is pure over its ports, so a test plants every fault.
+import {
+  changeSetOf, packFiles, setProblems, unwritten,
+  type Approval, type ChangeSet, type FindingIn,
+} from "./search-set";
+
+export type Who = "client" | "agent";
+export type Step = { id: string; who: Who; seat?: string };
+
+/** The steps in the order they run. `seat` is the agent seat that does
+ * the step; the approval seat is the matter's senior seat (4rd). */
+export const SEARCH_STEPS: readonly Step[] = [
+  { id: "brief", who: "client" }, { id: "readback", who: "client" },
+  { id: "payment", who: "client" },
+  { id: "audit-technical", who: "agent", seat: "seo-specialist" },
+  { id: "audit-onpage", who: "agent", seat: "seo-specialist" },
+  { id: "audit-local", who: "agent", seat: "arabic-editor" },
+  { id: "audit-geo", who: "agent", seat: "seo-specialist" },
+  { id: "change-set", who: "agent", seat: "seo-specialist" },
+  { id: "approval", who: "agent", seat: "performance-lead" },
+  { id: "handover", who: "agent", seat: "account-manager" },
+  { id: "monthly-report", who: "agent", seat: "marketing-analyst" },
+];
+
+const AFTER_PAYMENT = SEARCH_STEPS.filter((s) => s.who === "agent")
+  .map((s) => s.id);
+
+export type SearchOrder = {
+  id: string; client: string; site: string; monthly: boolean;
+  done: string[]; paid: boolean; findings: FindingIn[];
+  set?: ChangeSet; returns: number; pack?: Record<string, string>;
+  stuck?: string; attempts: Record<string, number>; log: string[];
+};
+
+export const newOrder = (id: string, client: string, site: string,
+  monthly: boolean): SearchOrder => ({ id, client, site, monthly,
+  done: [], paid: false, findings: [], returns: 0, attempts: {}, log: [] });
+
+/** The rules the approval follows, from org/approvals.json. */
+export type Rules = { seat: string; escalateTo: string;
+  maxReturns: number };
+
+/** What the machine calls. Each audit gives its findings. */
+export interface SearchPorts {
+  audit(step: string, site: string): Promise<FindingIn[]>;
+  approve(set: ChangeSet, seat: string): Promise<Approval>;
+  store(order: SearchOrder, files: Record<string, string>): Promise<void>;
+  /** Writes the set again from the seat's notes after a return; absent:
+   * the set is made again from the findings. */
+  revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
+  report?(order: SearchOrder): Promise<string>;
+}
+
+/** The step that runs next, or null when the order is whole. */
+export function nextStep(o: SearchOrder): Step | null {
+  return SEARCH_STEPS.find((s) => !o.done.includes(s.id)
+    && (s.id !== "monthly-report" || o.monthly)) ?? null;
+}
+
+/** The client takes a step of theirs. Payment comes only from the
+ * payment event; the read-back needs the client's own confirmation. */
+export function clientStep(o: SearchOrder, id: string, proof?: string) {
+  const s = SEARCH_STEPS.find((x) => x.id === id);
+  if (!s || s.who !== "client") return { ok: false as const,
+    why: `${id} is not a step of the client` };
+  const i = SEARCH_STEPS.indexOf(s);
+  const before = SEARCH_STEPS.slice(0, i).find((x) => !o.done.includes(
+    x.id));
+  if (before) return { ok: false as const, why: `${before.id} comes first` };
+  if (id === "readback" && !proof) return { ok: false as const,
+    why: "the read-back needs the client's confirmation" };
+  if (id === "payment" && !proof) return { ok: false as const,
+    why: "payment is recorded from the payment event only" };
+  o.done.push(id);
+  if (id === "payment") o.paid = true;
+  return { ok: true as const };
+}
+
+const need = (o: SearchOrder, id: string): string | null => {
+  if (AFTER_PAYMENT.includes(id) && !o.paid) return "pay first (4rr)";
+  if (id === "handover" && o.set?.approval?.verdict !== "approved") {
+    return "no hand-over before the change set is approved";
+  }
+  return null;
+};
+
+async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
+  r: Rules) {
+  const why = need(o, s.id);
+  if (why) throw new Error(why);
+  if (s.id.startsWith("audit-")) {
+    o.findings.push(...await p.audit(s.id, o.site));
+  } else if (s.id === "change-set") {
+    const lost = unwritten(o.findings);
+    if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
+    const back = o.set?.approval?.verdict === "returned" ? o.set : null;
+    o.set = back && p.revise ? await p.revise(back, back.approval!.notes)
+      : changeSetOf(o.site, at, o.findings);
+    const bad = setProblems(o.set);
+    if (bad.length > 0) throw new Error(bad.join("; "));
+  } else if (s.id === "approval") {
+    await approve(o, p, at, r);
+    if (o.set?.approval?.verdict !== "approved") return false;
+  } else if (s.id === "handover") {
+    o.pack = packFiles(o.set as ChangeSet);
+    await p.store(o, o.pack);
+  } else if (s.id === "monthly-report") {
+    if (!o.monthly || !p.report) throw new Error("no report sold");
+    o.log.push(await p.report(o));
+  }
+  return true;
+}
+
+/** The senior seat approves; a return sends the order back to the
+ * change set; after the allowed returns the escalation seat decides. */
+async function approve(o: SearchOrder, p: SearchPorts, at: string,
+  r: Rules) {
+  const set = o.set as ChangeSet;
+  const seat = o.returns >= r.maxReturns ? r.escalateTo : r.seat;
+  const a = await p.approve(set, seat);
+  if (a.seat !== seat) throw new Error(`approved by ${a.seat}, not ${seat}`);
+  if (a.seat === "seo-specialist") throw new Error("no self-approval");
+  set.approval = { ...a, at };
+  if (a.verdict === "approved") return;
+  o.returns += 1;
+  o.done = o.done.filter((x) => x !== "change-set");
+  if (seat === r.escalateTo) o.stuck = "the senior seat returned it";
+}
+
+/** One tick: runs agent steps until the order needs the client, is
+ * whole, or a step fails (retried next tick; stuck after three). */
+export async function tick(o: SearchOrder, p: SearchPorts, at: string,
+  r: Rules): Promise<{ ran: string[]; waitingFor: string | null }> {
+  const ran: string[] = [];
+  for (let n = 0; n < 20 && !o.stuck; n += 1) {
+    const s = nextStep(o);
+    if (!s) return { ran, waitingFor: null };
+    if (s.who === "client") return { ran, waitingFor: s.id };
+    try {
+      const kept = await run(o, s, p, at, r);
+      if (kept) o.done.push(s.id);
+      ran.push(s.id);
+    } catch (e) {
+      o.attempts[s.id] = (o.attempts[s.id] ?? 0) + 1;
+      o.log.push(`${s.id}: ${(e as Error).message}`);
+      if (o.attempts[s.id]! >= 3) o.stuck = `${s.id}: ${(e as Error).message}`;
+      break;
+    }
+  }
+  return { ran, waitingFor: null };
+}

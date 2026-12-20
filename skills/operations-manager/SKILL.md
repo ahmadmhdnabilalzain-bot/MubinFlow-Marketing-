@@ -133,10 +133,10 @@ utilisation-queues (which hours is the percentage of);
 "agent that changes budgets", "auto-adjust bids", "let the agent move
 money": ai-agent-operations, before an agent may change spend, and
 automation-management, before activation;
-"margin memo", "order limit", "approval limit": scope-and-change-orders,
+"margin memo", "order limit", "approval limit": scope-and-new-orders,
 the memo to the Managing Director (steps 7 to 10);
 scope change or "memo on margin loss", "memo", "why did margin fall",
-"explain the overrun to the MD": read scope-and-change-orders, the
+"explain the overrun to the MD": read scope-and-new-orders, the
 memo to the Managing Director; client leaving, read
 client-offboarding; money, read agency-financials; filing dates, read
 corporate-admin-calendar. Data, contract, freelancer or tool: read
@@ -159,7 +159,7 @@ read client assurance.
   [website order](../industry-playbooks/website-order.md).
 - [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers,
   probation, notice, gratuity, wages and visas.
-- [Scope and new orders](playbooks/scope-and-change-orders.md): read
+- [Scope and new orders](playbooks/scope-and-new-orders.md): read
   when hours pass hours sold or a request is outside scope.
 - [Client service levels](playbooks/client-service-levels.md): read to
   set response times, triage tiers, escalation and breach reports.

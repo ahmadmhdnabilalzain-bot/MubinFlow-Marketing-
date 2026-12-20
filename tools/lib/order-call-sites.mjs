@@ -25,6 +25,10 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(raw, a.order)' },
   { file: 'tools/lib/approval-seats.mjs', call: 'approval seats (4rd)',
     needle: 'orderAsk(call, order)' },
+  { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
+    needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];

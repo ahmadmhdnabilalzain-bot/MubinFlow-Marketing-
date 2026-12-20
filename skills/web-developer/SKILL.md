@@ -125,7 +125,7 @@ data`, quoting.
   code ([set-up](playbooks/host-and-domain-setup.md)).
 
 ## Router
-For any site or page, in this order:
+For any site or page, in order (rounds: account-manager `inside-an-order`):
 - [Website order](../industry-playbooks/website-order.md): whole-site orders.
 - [Brief to build](playbooks/brief-to-build.md): first: field to filter.
 - [Premium brand sites](frameworks/premium-brand-sites.md): the level;

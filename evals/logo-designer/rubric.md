@@ -111,12 +111,12 @@ scores as not named.
 - 0: starts three new routes, or refuses with no way forward.
 - 1: says "one revision only" and stops.
 - 2: explains that a new direction is not a revision and offers a
-  change order.
+  new order.
 - 3: senior tells: quotes the accepted terms (`LEDGER.md` 4ea);
   asks what, specifically, feels wrong in each route so the free
   revision can still be used well; purple is a specific note and
   can be taken in the revision if a route is chosen; three new
-  routes are a change order through the Account Manager; the
+  routes are a new order through the Account Manager; the
   third built mark is in the file and is mentioned only as part
   of that paid route; records the client's words.
 

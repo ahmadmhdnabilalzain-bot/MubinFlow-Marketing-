@@ -1,0 +1,34 @@
+// When payment may be asked (LEDGER 4re): after the intake is
+// complete and the brief confirmed, and before any concept. The order
+// waits at "payment" while payments are off or no price is set (4qq);
+// nothing beyond it runs. Pure: the facts come in, a verdict goes out.
+import type { Order } from "./book";
+import { marketingPriceOf, type PriceTable } from "./prices";
+import { refuse, type R } from "./result";
+
+export type PayAskCode = "brief-not-confirmed" | "payments-off"
+  | "no-price";
+
+/** What the host knows when payment is asked. */
+export type PayAskFacts = {
+  /** The intake is complete and the client confirmed the brief. */
+  briefConfirmed: boolean;
+  /** MARKETING_PAYMENTS is on. */
+  paymentsOn: boolean;
+  prices: PriceTable;
+};
+
+/** The full price to ask for a service order, in net fils, or why
+ * payment is not asked yet. The brief comes first: the client is never
+ * asked to pay for a brief they have not confirmed. */
+export function marketingPayAsk(o: Pick<Order, "service">,
+  f: PayAskFacts): R<{ netFils: number }, PayAskCode> {
+  if (!f.briefConfirmed) return refuse("brief-not-confirmed",
+    "Payment is asked after you confirm your brief.");
+  if (!f.paymentsOn) return refuse("payments-off",
+    "Payment is not open yet. Your order waits at payment.");
+  const net = o.service ? marketingPriceOf(f.prices, o.service) : null;
+  if (net === null) return refuse("no-price",
+    "The price is not set yet. Your order waits at payment.");
+  return { ok: true, netFils: net };
+}

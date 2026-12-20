@@ -100,8 +100,6 @@ export function scriptedHold(windowDays = 7) {
   return { port, states };
 }
 
-/** Days a hold lasts, by provider, from each provider's own pages. The
- * Telr pages read state no window: 7 days is the card-scheme norm for
- * an online authorisation (the Stripe page shows the same), and the
- * acquirer must confirm it before a request is posted live. */
-export const MARKETING_HOLD_WINDOW_DAYS = { stripe: 7, telr: 7 } as const;
+/** Days a hold lasts at the provider; Stripe is the only provider
+ * (LEDGER 4rj), and its page shows 7 days. */
+export const MARKETING_HOLD_WINDOW_DAYS = { stripe: 7 } as const;

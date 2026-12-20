@@ -7,7 +7,8 @@ import {
   ConceptSaid, Concepts, Devices, Done,
   Home, Marked, Me, MessageBody, Messages, MoreBody, Notes, Notifications,
   OrderDetail, Orders, PickBody, PushBody, PushKey, PushSaved, Questions,
-  RefreshBody, ReplyBody, Reports, TokenBody, Tokens,
+  RefreshBody, ReplyBody, Reports, SupportBody, SupportFiled, SupportForm,
+  TokenBody, Tokens,
 } from "./schemas";
 
 export type Route = {
@@ -91,6 +92,13 @@ export const ROUTES: Route[] = [
   seat({ id: "brief-approve", method: "POST", path: "/brief/approve",
     summary: "Approve the brief (one click)", response: Done,
     statuses: [200, 401, 403, 409], run: h.approveBrief }),
+  seat({ id: "support-form", method: "GET", path: "/support",
+    summary: "The support form, with my e-mail and orders",
+    response: SupportForm, run: h.supportForm }),
+  seat({ id: "support", method: "POST", path: "/support",
+    summary: "Send a complaint or a related matter",
+    body: SupportBody, response: SupportFiled,
+    statuses: [200, 400, 401, 403], run: h.supportFile }),
   seat({ id: "notes", method: "GET", path: "/notes",
     summary: "My notes and where I work", response: Notes,
     run: h.notes }),

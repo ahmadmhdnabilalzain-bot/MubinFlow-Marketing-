@@ -134,7 +134,7 @@ File: library/m11/choosing-report-format.md
 ### Q17 (selection)
 A client asks for a second language on all posts mid-month. Options?
 
-Expected: change order, swap, defer, narrow, decline; offer up to three
+Expected: new order, swap, defer, narrow, decline; offer up to three
 with a recommendation and record the rejected ones.
 
 File: library/m11/choosing-scope-option.md
