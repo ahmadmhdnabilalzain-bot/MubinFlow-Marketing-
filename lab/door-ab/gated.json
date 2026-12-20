@@ -1,0 +1,125 @@
+{
+ "note": "Rules a code gate enforces (checkOutput and the gates it calls) are named in one line in the lean door instead of carried whole (LEDGER 4vh). `leftOut` is what it does not carry.",
+ "services": {
+  "website": {
+   "gated": [
+    {
+     "id": "ambition-copy",
+     "files": [
+      "docs/standards/ambition-copy.md"
+     ],
+     "enforcedBy": "tools/lib/ambition-gate.mjs#copyAmbitionFaults",
+     "how": "copyAmbitionFaults flags size words that frame the client or work as small, basic or limited; the spirit of the rule (a big, ambitious vision) is judged, not gated"
+    },
+    {
+     "id": "seo-geo-answer-blocks",
+     "files": [
+      "docs/standards/seo-geo-answer-blocks.md"
+     ],
+     "enforcedBy": "tools/lib/answer-block-gate.mjs#answerBlockFaults",
+     "how": "answerBlockFaults counts the words of the answer paragraph under every H1 and H2 (40 to 60 words)"
+    }
+   ],
+   "leftOut": [
+    {
+     "segment": "website/order-steps",
+     "files": 49,
+     "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
+    }
+   ]
+  },
+  "logo-and-identity": {
+   "gated": [],
+   "leftOut": [
+    {
+     "segment": "logo-and-identity/order-steps",
+     "files": 34,
+     "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
+    }
+   ]
+  },
+  "social-content": {
+   "gated": [
+    {
+     "id": "ambition-copy",
+     "files": [
+      "docs/standards/ambition-copy.md"
+     ],
+     "enforcedBy": "tools/lib/ambition-gate.mjs#copyAmbitionFaults",
+     "how": "copyAmbitionFaults flags size words that frame the client or work as small, basic or limited; the spirit of the rule (a big, ambitious vision) is judged, not gated"
+    },
+    {
+     "id": "briefing-gate",
+     "files": [
+      "tools/lib/briefing-gate.mjs"
+     ],
+     "enforcedBy": "tools/lib/briefing-gate.mjs#briefingFaults",
+     "how": "briefingFaults refuses a password ask or a price figure, only for a call that names the briefing gate"
+    }
+   ],
+   "leftOut": [
+    {
+     "segment": "social-content/order-steps",
+     "files": 48,
+     "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
+    }
+   ]
+  },
+  "seo-geo": {
+   "gated": [
+    {
+     "id": "ambition-copy",
+     "files": [
+      "docs/standards/ambition-copy.md"
+     ],
+     "enforcedBy": "tools/lib/ambition-gate.mjs#copyAmbitionFaults",
+     "how": "copyAmbitionFaults flags size words that frame the client or work as small, basic or limited; the spirit of the rule (a big, ambitious vision) is judged, not gated"
+    },
+    {
+     "id": "seo-geo-answer-blocks",
+     "files": [
+      "docs/standards/seo-geo-answer-blocks.md"
+     ],
+     "enforcedBy": "tools/lib/answer-block-gate.mjs#answerBlockFaults",
+     "how": "answerBlockFaults counts the words of the answer paragraph under every H1 and H2 (40 to 60 words)"
+    }
+   ],
+   "leftOut": [
+    {
+     "segment": "seo-geo/order-steps",
+     "files": 21,
+     "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
+    }
+   ]
+  },
+  "social-campaigns": {
+   "gated": [
+    {
+     "id": "ambition-copy",
+     "files": [
+      "docs/standards/ambition-copy.md"
+     ],
+     "enforcedBy": "tools/lib/ambition-gate.mjs#copyAmbitionFaults",
+     "how": "copyAmbitionFaults flags size words that frame the client or work as small, basic or limited; the spirit of the rule (a big, ambitious vision) is judged, not gated"
+    }
+   ],
+   "leftOut": [
+    {
+     "segment": "social-campaigns/order-steps",
+     "files": 44,
+     "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
+    }
+   ]
+  },
+  "ugc-photo-video": {
+   "gated": [],
+   "leftOut": [
+    {
+     "segment": "ugc-photo-video/order-steps",
+     "files": 36,
+     "why": "order flow (routes, rounds, hand-offs, the ledger digest), not the content rules of one answer"
+    }
+   ]
+  }
+ }
+}

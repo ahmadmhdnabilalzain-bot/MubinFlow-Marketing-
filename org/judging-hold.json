@@ -30,6 +30,12 @@
    "lifted_by": "owner",
    "date": "2026-12-20",
    "ledger": "4va"
+  },
+  {
+   "scope": "door-ab",
+   "lifted_by": "owner",
+   "date": "2026-12-20",
+   "ledger": "4vh"
   }
  ],
  "since": "2026-12-18",

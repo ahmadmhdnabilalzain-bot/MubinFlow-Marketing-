@@ -1,0 +1,54 @@
+Door A/B (LEDGER 4vh): today's door (A) against the lean door (B), same Sonnet maker, blind Opus judge, seat calls only.
+Businesses are site A to D; no brief text is quoted.
+
+b01 site D website (web-developer) winner A
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 165223 (door text 407551 chars), cache read 0 write 165221, USD 0.69, 92.6 s
+  arm B: gate faults 0, judge-seen faults 3, prefix tokens 105696 (door text 245335 chars), cache read 0 write 105694, USD 0.47, 64.2 s
+
+b02 site C website (copywriter) winner B
+  arm A: gate faults 0, judge-seen faults 0, prefix tokens 165053 (door text 407469 chars), cache read 154050 write 11001, USD 0.09, 40.4 s
+  arm B: gate faults 0, judge-seen faults 2, prefix tokens 106472 (door text 248910 chars), cache read 0 write 106470, USD 0.46, 41.6 s
+
+b03 site A logo-and-identity (logo-designer) winner B
+  arm A: gate faults 0, judge-seen faults 2, prefix tokens 167004 (door text 420722 chars), cache read 0 write 167002, USD 0.70, 94.8 s
+  arm B: gate faults 0, judge-seen faults 0, prefix tokens 98166 (door text 231231 chars), cache read 0 write 98164, USD 0.42, 54.7 s
+
+b04 site B logo-and-identity (logo-designer) winner A
+  arm A: gate faults 0, judge-seen faults 5, prefix tokens 167980 (door text 420750 chars), cache read 156914 write 11064, USD 0.09, 41.7 s
+  arm B: gate faults 0, judge-seen faults 2, prefix tokens 99142 (door text 231259 chars), cache read 0 write 99140, USD 0.42, 42.4 s
+
+b05 site B social-content (social-media-manager) winner A
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 177681 (door text 448096 chars), cache read 0 write 177679, USD 0.74, 69 s
+  arm B: gate faults 0, judge-seen faults 2, prefix tokens 98281 (door text 229070 chars), cache read 0 write 98279, USD 0.42, 45.7 s
+
+b06 site A social-content (copywriter) winner A
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 178794 (door text 447970 chars), cache read 167329 write 11463, USD 0.10, 65.6 s
+  arm B: gate faults 1, judge-seen faults 4, prefix tokens 98722 (door text 226919 chars), cache read 0 write 98720, USD 0.42, 41.7 s
+
+b07 site D social-campaigns (ppc-specialist) winner A
+  arm A: gate faults 0, judge-seen faults 2, prefix tokens 132340 (door text 319288 chars), cache read 0 write 132338, USD 0.57, 63.6 s
+  arm B: gate faults 0, judge-seen faults 3, prefix tokens 92272 (door text 210355 chars), cache read 0 write 92270, USD 0.41, 54.4 s
+
+b08 site C social-campaigns (ppc-specialist) winner A
+  arm A: gate faults 0, judge-seen faults 1, prefix tokens 132652 (door text 319173 chars), cache read 120917 write 11733, USD 0.10, 47 s
+  arm B: gate faults 0, judge-seen faults 5, prefix tokens 89686 (door text 202512 chars), cache read 0 write 89684, USD 0.39, 43.2 s
+
+b09 site A seo-geo (seo-specialist) winner A
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 133650 (door text 323348 chars), cache read 0 write 133648, USD 0.59, 71 s
+  arm B: gate faults 0, judge-seen faults 3, prefix tokens 90308 (door text 205370 chars), cache read 0 write 90306, USD 0.41, 54.6 s
+
+b10 site A ugc-photo-video (social-media-manager) winner B
+  arm A: gate faults 0, judge-seen faults 2, prefix tokens 155310 (door text 385695 chars), cache read 0 write 155308, USD 0.64, 55.8 s
+  arm B: gate faults 0, judge-seen faults 0, prefix tokens 86525 (door text 197420 chars), cache read 0 write 86523, USD 0.38, 54 s
+
+TOTALS
+briefs 10, B wins 3 (30.00 %)
+arm A: gate faults 0, judge-seen faults 24, mean prefix tokens 157569, mean cost USD 0.43, mean 64.15 s
+arm B: gate faults 1, judge-seen faults 24, mean prefix tokens 96527, mean cost USD 0.42, mean 49.65 s
+judge calls USD 8.37; all calls USD 16.89
+
+NOTES
+Prefix tokens are what the call read in all (input, cache read, cache write), the command's own overhead included.
+Cost is confounded by the cache: arm A's second brief of a service read its warm prefix; arm B's prefix holds the role's own pack, so a different role of the same service starts cold.
+Arm B's usage lines carry today's door record: the gateway opens today's door for its record and gates; arm B's own text is what was sent, and its size is measured here.
+Gate faults are checkOutput's; judge-seen faults are the blind judge's own list, unchecked.
