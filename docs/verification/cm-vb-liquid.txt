@@ -1,0 +1,33 @@
+cm-vb-liquid: liquid shader looks (closes t17)
+Run: 2026-12-20, headless Chromium, software WebGL2, real renderer.
+
+Built: packages/shader-library/src/shaders/liquid.ts (four shaders:
+mercury-pool, oil-film, lava-lamp, ink-marble), one registration line
+in shaders/index.ts, tests/liquid.test.ts, catalogue.json regenerated
+(36 rows), four covers and four loop hashes added under
+lab/w-shader-library.
+
+Tests (packages/shader-library, vitest):
+  tests/liquid.test.ts before the change: 14 fail, 1 pass.
+  tests/liquid.test.ts after: 15 pass (loop, reduced motion, budget).
+  whole package before: 333 pass; after: 352 pass (6 files).
+  tsc --noEmit (both configs) ok; check-lines ok; pool ingest-check ok.
+
+Seamless 12 s loop: frame at 0 s and at 12 s differ by at most 3 per
+channel for all four. Seam step (frame 287 to 0) against an inside step,
+mean absolute error (ImageMagick compare, 800x450, 24 fps, 288 frames):
+  mercury-pool  seam 0.0173  inside 0.0125
+  oil-film      seam 0.0279  inside 0.0220
+  lava-lamp     seam 0.0110  inside 0.0099
+  ink-marble    seam 0.0649  inside 0.0650
+Reduced motion: each holds one still (early 1, late 1).
+Frame budget: each stays in shader mode under the default 24 ms budget
+at 320x180 and gains frames; a squeezed budget trips to the still.
+
+Proof files: lab/cap-map/video-b/cm-vb-liquid/ (four 5 s mp4 cut from
+the 12 s loops, four webp covers). Note: live/looks-video.ts renders rows
+of looks.json (the editor catalogue), not shader definitions, and the
+catalogue tests tie looks to catalogue rows one to one. So the proof uses
+the shader renderer path of live/run.ts, 24 fps, then a 5 s cut.
+Spend: none (no fal call). The proof file made and the checks passed;
+no look is called good.

@@ -1,0 +1,19 @@
+{
+ "fs": "#version 300 es\nprecision mediump float;\nuniform vec2 u_res; uniform float u_t; uniform vec2 u_m;\nuniform vec3 u_a; uniform vec3 u_b;\nout vec4 o;\nvoid main() {\n  vec2 q = gl_FragCoord.xy / u_res;\n  float w = sin(q.x * 7.0 + u_t) * 0.5 + 0.5;\n  w += sin(q.y * 5.0 - u_t * 2.0 + q.x * 3.0) * 0.25;\n  float d = length(q - u_m);\n  o = vec4(mix(u_a, u_b, clamp(w * 0.7 + 0.3 - d * 0.3, 0.0, 1.0)), 1.0);\n}",
+ "fallback": "linear-gradient(160deg, #e9d3a6, #1f7a7a)",
+ "loop": 8,
+ "speed": 1,
+ "still": 1.5,
+ "u": {
+  "u_a": [
+   0.91,
+   0.83,
+   0.65
+  ],
+  "u_b": [
+   0.12,
+   0.48,
+   0.48
+  ]
+ }
+}

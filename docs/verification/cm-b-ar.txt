@@ -1,0 +1,68 @@
+cm-b-ar: "see it in your space" AR block (closes A07, L18)
+Run: 20 December 2026, headless Chromium, the real mountAr through our
+own bundle, a local server, model-viewer 4.4.0 (Apache-2.0) fetched from
+the npm registry and served as a site would host it (not kept in the
+repository). No model step, no fal call: spend USD 0.00 (no spend
+lines to file).
+
+Code: packages/site-runtime/src/web-b/ar/{index,button}.ts (one export
+line added at the end of src/index.ts).
+Tests: tests/web-b-ar.test.ts (13, node), tests/web-b-ar.browser.test.ts
+(8, Chromium; page script tests/web-b-ar-entry.ts). Proof script:
+packages/site-runtime/scripts/proof-web-b-ar.ts.
+Outputs: lab/cap-map/web-b/cm-b-ar/ (numbers.json and six pictures:
+made files, not judged).
+
+Before: both test files fail on the base (module ../src/web-b/ar not
+found, 0 tests ran). After: 13 of 13 and 8 of 8 pass; whole package 35
+files (1 skipped, already on the base), 382 tests pass, 2 skipped; tsc
+--noEmit passes (both configs); check-lines and pool ingest-check pass.
+
+What the block does: the poster is a plain picture under the viewer, so
+the block is never empty; the viewer library is fetched when the block
+mounts, from a file the site hosts (default /vendor/model-viewer.min.js,
+an integrity hash can be passed). The `ar` attributes are only put on
+the element where the device has a path: iPhone and iPad need Safari's
+own answer to relList.supports("ar"); Android gets Scene Viewer, with
+WebXR first when the browser supports it; a headset gets WebXR alone;
+everything else gets no AR attribute at all. The button shows only when
+a path was planned and the viewer says it can start AR. Scale is fixed
+and placement floor unless the caller says otherwise.
+
+Runs in Chromium (state, planned modes, button, note):
+1. Desktop, English: viewer defined and loaded, poster attribute set,
+   no ar attribute, canActivateAR false, button hidden, note "Drag to
+   turn the model" (no AR word).
+2. Android user agent: planned [scene-viewer], ar-modes scene-viewer,
+   ar-scale fixed, canActivateAR true, button shown "View in your
+   space". The press was not made (no Scene Viewer app here).
+3. iPhone user agent with relList.supports("ar") made true by a test
+   script: planned [quick-look], ios-src set, button shown; one press
+   made the viewer click one anchor rel="ar" to the USDZ address with
+   the fixed-scale flag. The file is a stand-in; Quick Look did not run.
+4. iPhone user agent without that script (Chromium's real answer):
+   nothing planned, no ar or ios-src attribute, no button, no AR word.
+5. Arabic on Android: dir rtl, button "اعرضه في مساحتك" at the left
+   edge (inline end), note "اسحب لتدوير النموذج", Arabic alt text.
+6. Reduced motion: no viewer element; neither the library nor the GLB
+   was requested; only the poster. On an iPhone with a USDZ file the
+   poster is one anchor rel="ar" holding one image, and the button
+   presses it.
+7. Viewer address that 404s: state failed, no viewer element, poster
+   visible, note "The 3D view could not load", no AR word.
+
+Not done and not testable here: no real phone, so Quick Look, Scene
+Viewer and WebXR sessions were never started and no AR placement was
+seen. Runs 2 and 3 show the element's own button state under an
+emulated user agent, not a device. Safari was not run.
+
+A bug found by the proof and fixed: the button had its own click
+handler as well as the viewer's, so one press activated AR twice (two
+anchor clicks). The handler was removed; one press now gives one click.
+
+Rows closed: A07 (AR Quick Look usdz) and L18 (WebXR try-on: the
+WebXR path of the viewer; the page-side WebXR experience of the rival
+was not read, so the row is closed as a path, not a copy).
+Left open: the maker must ship the model-viewer file at the viewer
+address and a USDZ file for iPhone (or accept Quick Look's generated
+one); a package dependency or a vendored copy is the lead's call.

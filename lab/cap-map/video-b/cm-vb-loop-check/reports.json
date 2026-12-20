@@ -1,0 +1,62 @@
+[
+  {
+    "file": "lab/cap-map/video-b/shader-look.mp4",
+    "fps": 12,
+    "frames": 60,
+    "seamStep": 0.1,
+    "usualStep": 0.003,
+    "incoming": {
+      "dx": 0.0015866910674563169,
+      "dy": -0.05594879505613244
+    },
+    "outgoing": {
+      "dx": 0.008080895505932332,
+      "dy": -0.043076859672629
+    },
+    "seam": {
+      "verdict": "fail",
+      "findings": [
+        {
+          "frame": 59,
+          "endFrame": 0,
+          "seconds": 4.917,
+          "detail": "jump at the seam: frame 59 to frame 0 steps 10.05%; usual step 0.32%, limit 1.00%"
+        }
+      ]
+    },
+    "direction": {
+      "verdict": "pass",
+      "findings": []
+    }
+  },
+  {
+    "file": "lab/cap-map/video-b/type-proof.mp4",
+    "fps": 30,
+    "frames": 150,
+    "seamStep": 0.073,
+    "usualStep": 0.004,
+    "incoming": {
+      "dx": 0,
+      "dy": 0
+    },
+    "outgoing": {
+      "dx": -0.003246763571106009,
+      "dy": 0.0014194960852255713
+    },
+    "seam": {
+      "verdict": "fail",
+      "findings": [
+        {
+          "frame": 149,
+          "endFrame": 0,
+          "seconds": 4.967,
+          "detail": "jump at the seam: frame 149 to frame 0 steps 7.30%; usual step 0.38%, limit 1.00%"
+        }
+      ]
+    },
+    "direction": {
+      "verdict": "pass",
+      "findings": []
+    }
+  }
+]
