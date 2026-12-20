@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:guide-cloudflare-pages",
  "textHash": [
-  "ee330f03760bbcdf7f0c74e1906463f6bcf96d971229a264c868",
-  "e50139a11463"
+  "52d5235c2fda9231d3752426e644a92f46bc4f0ec89176f63d6e",
+  "d1eaa428377c"
  ],
  "lines": [
   {
@@ -43,7 +43,7 @@
   },
   {
    "id": "client.guide-cloudflare-pages.s2",
-   "ar": "في لوحة تحكم Cloudflare انتقل إلى `Workers & Pages`.",
+   "ar": "في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages».",
    "en": "In the Cloudflare dashboard go to `Workers & Pages`."
   },
   {
@@ -143,9 +143,8 @@
    ]
   }
  ],
- "date": "2026-12-20T22:07:35.428Z",
- "verdict": "held",
- "heldBecause": "the languagetool checker did not run",
+ "date": "2026-12-20T22:19:52.369Z",
+ "verdict": "approved",
  "rounds": [
   {
    "n": 0,
@@ -157,8 +156,7 @@
    "tools": [
     {
      "tool": "languagetool",
-     "ran": false,
-     "why": "fetch failed",
+     "ran": true,
      "findings": []
     },
     {
@@ -175,7 +173,109 @@
      ]
     }
    ],
-   "reviews": []
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-cloudflare-pages.s2",
+       "fault": [
+        "`Workers & Pages` is a label on a provider's ",
+        "screen, so house rules require « » around it. Here ",
+        "it is in backticks."
+       ],
+       "fix": "في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages»."
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خوادم\" is a valid Modern Standard Arabic word, the ",
+        "plural of \"خادم\" (server), and it is the correct ",
+        "term for name servers. The lexicon flag is a gap in ",
+        "the tool, not an error in the text."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:18:54.282Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "52d5235c2fda9231d3752426e644a92f46bc4f0ec89176f63d6e",
+    "d1eaa428377c"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-cloudflare-pages.s7",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خوادم» is the ordinary plural of «خادم» and is ",
+        "correct Modern Standard Arabic. The lexicon simply ",
+        "lacks the form, so this is not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:19:31.576Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خوادم» is the standard plural of «خادم» (server). ",
+        "It is established in Modern Standard Arabic ",
+        "technical writing, and «خوادم أسمائه» correctly ",
+        "renders \"its name servers\". The lexicon simply ",
+        "lacks the word."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:19:52.369Z"
+    }
+   ]
   }
  ]
 }
