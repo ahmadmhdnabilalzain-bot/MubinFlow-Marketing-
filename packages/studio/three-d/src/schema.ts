@@ -158,6 +158,15 @@ const lightSchema = z.object({
     .strict().optional(),
 }).strict();
 
+/** A spline through keys: the camera is at each key's position at its
+ * time (seconds) and looks at its point, or at the shot's lookAt. */
+const pathSchema = z.object({
+  keys: z.array(z.object({ at: z.number().min(0), position: vec3,
+    lookAt: z.union([vec3, z.string()]).optional() }).strict())
+    .min(2).max(32),
+  ends: z.enum(["eased", "constant"]).default("eased"),
+}).strict();
+
 const cameraSchema = z.object({
   position: vec3,
   lookAt: vec3,
@@ -167,6 +176,9 @@ const cameraSchema = z.object({
   orbit: z.object({ degrees: z.number(), easing: curveSchema.default("ease") })
     .strict().optional(),
   dof: z.object({ focus: vec3, aperture: pos }).strict().optional(),
+  /** Fly a spline through keyed positions; replaces push, orbit and
+   * frame, which it refuses to share a shot with. */
+  path: pathSchema.optional(),
   /** Hold named objects inside a safe zone at a share of it, solved
    * for every frame (distance and aim); position gives the direction. */
   frame: z.object({
