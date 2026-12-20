@@ -9,9 +9,9 @@ import path from 'node:path';
 /** Answers the read must carry, with the words a read line about it
  * would use (a line that says `Not known` and uses one is a fault). */
 const CARRIED = {
-  enquiries: /enquir|inbox|form|lead/i,
+  enquiries: /enquir|inbox|\bforms?\b|\bleads?\b/i,
   contact: /contact|phone|number|email|whatsapp/i,
-  launch: /launch|go-live|live date|deadline/i,
+  launch: /launch|(?:site|website|domain) go-live|(?<!go-)live date|deadline/i,
   domain: /domain/i,
   licence: /licen[cs]e|permit|trn/i,
 };
@@ -50,15 +50,18 @@ export function carriedFaults(order, text) {
   for (const line of String(text).split('\n')) {
     const at = line.search(/not known/i);
     if (at < 0) continue;
-    // only what follows "Not known" is said to be unknown
-    // (and a short label before it: "Contact: Not known")
+    // each "Not known" says only what follows it, to its sentence end
+    // (and a short label before the first: "Contact: Not known")
     const label = at <= 40 ? line.slice(0, at) : '';
-    const unknown = label + line.slice(at).split(/\.\s/)[0];
-    for (const [k, re] of Object.entries(CARRIED)) {
-      if (a[k] && re.test(unknown) && !addressOpen(a[k], unknown)) {
-        out.push(`the read says "Not known" of `
-        + `${k}, which the client answered: ${a[k].slice(0, 120)}; write `
-        + 'that answer on the line');
+    const clauses = line.slice(at).split(/not known/i).slice(1)
+      .map((c, i) => (i === 0 ? label : '') + c.split(/\.\s/)[0]);
+    for (const unknown of clauses) {
+      for (const [k, re] of Object.entries(CARRIED)) {
+        if (a[k] && re.test(unknown) && !addressOpen(a[k], unknown)) {
+          out.push(`the read says "Not known" of `
+          + `${k}, which the client answered: ${a[k].slice(0, 120)}; `
+          + 'write that answer on the line');
+        }
       }
     }
   }
