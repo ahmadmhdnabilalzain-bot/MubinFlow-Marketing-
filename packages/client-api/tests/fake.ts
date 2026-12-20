@@ -34,7 +34,8 @@ const pickRead = (p?: { concept: string; firstAt: number }) => p ? {
 export const fakePorts = (): ClientApiPorts & { said: string[];
   picks: { client: string; actor: string; concept: string;
     firstAt: number }[];
-  asked: string[]; support: { client: string; email: string;
+  asked: string[]; signed: string[];
+  support: { client: string; email: string;
     topic: string; order?: string | undefined }[];
   devices: { id: string; client: string; sub: unknown }[] } => {
   const said: string[] = [];
@@ -46,7 +47,36 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
   const devices: { id: string; client: string; sub: unknown }[] = [];
   const guard = <T>(f: (c: string) => T) =>
     async (seat: ApiSeat, c: string) => mine(seat, c) ? ok(f(c)) : deny;
-  return { said, picks, asked, devices, support,
+  const signed: string[] = [];
+  return { said, picks, asked, devices, support, signed,
+    confirmView: async (seat, c, order) => !mine(seat, c) ? deny
+      : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
+        message: "no such order" }
+        : ok({ order, next: signed.includes("brief")
+          ? "confirm-readback" as const : "sign-brief" as const,
+        brief: signed.includes("brief") ? null
+          : { version: 6, since: "2026-12-20T10:58:25+04:00" },
+        readBack: signed.includes("brief") ? { status: "awaiting-client",
+          lang: "en" as const, en: "page", ar: "صفحة" } : null }),
+    confirmSign: async (seat, c, order, step, word) => {
+      if (!mine(seat, c) || seat.signer.role !== "client-owner") {
+        return deny;
+      }
+      if (order !== `ord-${c}`) {
+        return { ok: false as const, code: "not-found",
+          message: "no such order" };
+      }
+      if (word !== "Confirmed") {
+        return { ok: false as const, code: "wrong-word",
+          message: "that is not the confirming word" };
+      }
+      if (step === "readback" && !signed.includes("brief")) {
+        return { ok: false as const, code: "not-ready",
+          message: "sign the brief first" };
+      }
+      signed.push(step);
+      return ok(true as const);
+    },
     fileSupport: async (seat, c, e) => !mine(seat, c) ? deny
       : (support.push({ client: c, email: e.email, topic: e.topic,
         order: e.order }), ok({ ref: `sp-${c}-0001` })),

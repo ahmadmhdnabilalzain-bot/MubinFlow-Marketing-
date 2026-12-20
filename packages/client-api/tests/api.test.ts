@@ -108,6 +108,49 @@ describe("every endpoint", () => {
   });
 });
 
+describe("the owner's two words on an order (LEDGER 4te)", () => {
+  const route = (id: string) => ROUTES.find((x) => x.id === id)!;
+  it("view: the brief first, then the page; 404 for another", async () => {
+    const ports = fakePorts();
+    const v = route("order-confirm");
+    const one = await v.run!(ports, A, { id: "ord-a" });
+    expect(one.body).toMatchObject({ next: "sign-brief",
+      readBack: null, brief: { version: 6 } });
+    expect((await v.run!(ports, A, { id: "ord-b" })).status).toBe(404);
+    expect((await v.run!(ports, null, { id: "ord-a" })).status).toBe(401);
+  });
+  it("sign: a wrong word is refused and signs nothing", async () => {
+    const ports = fakePorts();
+    const r = await route("order-confirm-brief").run!(ports, A,
+      { id: "ord-a", body: { word: "banana" } });
+    expect(r.status).toBe(409);
+    expect(ports.signed).toEqual([]);
+  });
+  it("sign: the page cannot be confirmed before the brief", async () => {
+    const ports = fakePorts();
+    const r = await route("order-confirm-readback").run!(ports, A,
+      { id: "ord-a", body: { word: "Confirmed" } });
+    expect(r.status).toBe(409);
+  });
+  it("sign: brief, then page; the view moves on", async () => {
+    const ports = fakePorts();
+    for (const id of ["order-confirm-brief", "order-confirm-readback"]) {
+      const r = await route(id).run!(ports, A,
+        { id: "ord-a", body: { word: "Confirmed" } });
+      expect(r.status).toBe(200);
+    }
+    expect(ports.signed).toEqual(["brief", "readback"]);
+  });
+  it("sign: an empty word is 400; another client's order is 404", async () => {
+    const ports = fakePorts();
+    const r = route("order-confirm-brief");
+    expect((await r.run!(ports, A, { id: "ord-a", body: { word: " " } }))
+      .status).toBe(400);
+    expect((await r.run!(ports, A, { id: "ord-b",
+      body: { word: "Confirmed" } })).status).toBe(404);
+  });
+});
+
 describe("concepts, pick and brief (LEDGER 4qp)", () => {
   it("concepts: 200 with five, 404 for another client's order", async () => {
     const o = await call("concepts", A, { id: "ord-a" });
