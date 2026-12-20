@@ -17,6 +17,7 @@ import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
+import { refusalOf } from "./lib/owner-terms-gate.mjs";
 import { generateWith, HELD_NOTE } from "./lib/gen-loop-ports.mjs";
 
 /** What one call is held at against the cap, by model: about twice the
@@ -112,6 +113,21 @@ async function generated(a, system, task, d = {}) {
   return r;
 }
 
+/** Why a seat's draft may not be shown, or null. A reply is client-
+ * facing: it must keep the owner terms (tools/lib/owner-terms-gate.mjs). */
+export const draftRefusal = (work, text) =>
+  work === "reply" ? refusalOf(text) : null;
+
+/** Writes a draft to `--out`; a refused draft is never written: the
+ * out file is removed and only the refusal is kept beside it. */
+export function showDraft(a, text) {
+  const why = draftRefusal(a.work, text);
+  if (!why) { fs.writeFileSync(a.out, text); return; }
+  fs.rmSync(a.out, { force: true });
+  fs.writeFileSync(`${a.out}.refused.txt`, `${why}\n`);
+  throw new Error(why);
+}
+
 export async function main(argv, d = {}) {
   const a = parse(argv);
   // `--work reply` names a seat's own drafting (LEDGER 4td), not
@@ -126,7 +142,7 @@ export async function main(argv, d = {}) {
   const task = fs.readFileSync(a.task, "utf8");
   if (a.work) {
     const r = await generated(a, system, task, d);
-    fs.writeFileSync(a.out, r.held ? r.draft : r.content);
+    showDraft(a, r.held ? r.draft : r.content);
     console.log(`wrote ${a.out}; ${r.held ? HELD_NOTE : "final"}; cost `
       + `USD ${r.costUsd.toFixed(4)}`);
     return;
