@@ -31,6 +31,8 @@ export {
   changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
   type ChangeSet,
 } from "./search-set";
+export { logoEventsOver, recordLogoPayment } from "./logo-events";
+export { logoJobs, logoOrderPorts } from "./logo-ports";
 export { socialOrderJobs } from "./social-order";
 export {
   confirmSocialBrief, markSocialPaid, openSocialOrder, recordSocialAct,
