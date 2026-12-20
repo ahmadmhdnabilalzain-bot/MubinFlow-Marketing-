@@ -1,5 +1,5 @@
-// The command line of the ingest (LEDGER 4uv): ingest, baseline and
-// ingest-check, called by tools/pool.mjs.
+// The command line of the ingest (LEDGER 4uv): ingest, baseline,
+// ingest-generated and ingest-check, called by tools/pool.mjs.
 import { REPO } from "./knowledge-pool.mjs";
 import { ingestFaults, writeBaseline, BASELINE } from
   "./pool-ingest-check.mjs";
@@ -35,6 +35,19 @@ async function runIngest(args) {
   process.exitCode = r.ok ? 0 : 1;
 }
 
+async function runGenerated(args) {
+  const { ingestGenerated } = await import("./pool-ingest-generated.mjs");
+  const dry = args.includes("--dry-run");
+  const r = await ingestGenerated({ root: REPO, dry });
+  for (const l of r.lines) console.log(l);
+  for (const c of r.records) console.log(`${dry ? "dry run: " : ""}`
+    + `${c.file} -> ${c.services.join(", ")}/${c.segment}`);
+  if (!r.ok) console.error("REFUSED and rolled back: fix the generator");
+  else if (r.records.length && !dry) console.log(`recorded ${
+    r.records.length} generated file(s) in org/pool-ingests.json`);
+  process.exitCode = r.ok ? 0 : 1;
+}
+
 function runCheck() {
   const faults = ingestFaults(REPO);
   if (faults === null) return console.log("no baseline: nothing to check");
@@ -50,6 +63,7 @@ function runCheck() {
 export async function run(cmd, args) {
   if (cmd === "ingest") return runIngest(args);
   if (cmd === "ingest-check") return runCheck();
+  if (cmd === "ingest-generated") return runGenerated(args);
   const n = writeBaseline(REPO, { force: args.includes("--force") });
   console.log(`wrote ${BASELINE}: ${n} source files`);
 }

@@ -12,7 +12,7 @@ import { auditItems, totals, rises, describeRise, realPrefixes,
   prefixChanges } from "./pool-ingest-audit.mjs";
 import { placeOf, withRow } from "./pool-ingest-place.mjs";
 import { MAP_FILE, loadMap, plan, sha16, SEGMENTS } from "./pool-map.mjs";
-import { addRecord } from "./pool-ingest-check.mjs";
+import { addRecord, generatedOf } from "./pool-ingest-check.mjs";
 
 const copiesOf = (entries, source) => entries.filter((e) =>
   e.source === source).flatMap((e) => e.copies.flatMap((c) => [c,
@@ -21,13 +21,14 @@ const copiesOf = (entries, source) => entries.filter((e) =>
 /** Rebuilds the map's files and the copies of `sources` (the index and
  * the digest included). `seen` keeps every copy path met, so a copy
  * that no longer belongs is removed. */
-function settle(root, j, ctx) {
+export function settle(root, j, ctx) {
   const { files, plan: p } = everything(root);
   const text = (f) => fs.existsSync(path.join(root, f)) ? fs.readFileSync(
     path.join(root, f), "utf8") : null;
   const changed = files.filter((f) => text(f.file) !== f.text);
   for (const f of changed) j.write(f.file, f.text);
-  const srcs = new Set([ctx.target, ...changed.map((f) => f.file)]);
+  const srcs = new Set([ctx.target, ...(ctx.more ?? []),
+    ...changed.map((f) => f.file)]);
   const now = new Set();
   for (const s of srcs) for (const c of copiesOf(p.entries, s)) now.add(c);
   for (const c of now) { j.save(c); ctx.seen.add(c); }
@@ -51,7 +52,7 @@ const need = (root, opts) => {
 };
 
 /** Measures the pool as it stands. */
-async function measure(root, ctx, opts) {
+export async function measure(root, ctx, opts) {
   const names = Object.keys(loadMap(root).services);
   const get = opts.prefixOf ?? realPrefixes;
   return { items: auditItems(root), prefix: await get(root, names) };
@@ -65,6 +66,9 @@ export async function ingest(opts) {
   need(root, opts);
   const incoming = fs.readFileSync(opts.file);
   const place = placeOf(root, opts.file, opts.service);
+  const gen = generatedOf(root, place.target);
+  if (gen) throw new Error(`${place.target} is generated: run `
+    + `${gen.command}, then node tools/pool.mjs ingest-generated`);
   const j = new Journal(root);
   const ctx = { target: place.target, seen: new Set(),
     services: new Set() };
@@ -107,7 +111,7 @@ async function apply(root, j, ctx, place, incoming, opts) {
 
 /** The refusal lines of a change, or none: audit counts that rose, and
  * prefixes that moved for services the file does not serve. */
-function judge(before, after, ctx, lines) {
+export function judge(before, after, ctx, lines) {
   const bad = rises(before.items, after.items);
   const moved = prefixChanges(before.prefix, after.prefix);
   const cold = moved.filter((m) => !ctx.services.has(m.service));

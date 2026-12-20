@@ -13,7 +13,7 @@ export const isKnowledge = (rel) => KNOWLEDGE_FILES.includes(rel)
   || (TEXT.test(rel) && KNOWLEDGE_DIRS.some((d) => rel.startsWith(`${d}/`)));
 
 /** The file as git has it at HEAD, or null (new or untracked). */
-function headOf(root, rel) {
+export function headOf(root, rel) {
   try {
     return execFileSync("git", ["show", `HEAD:${rel}`], { cwd: root,
       stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 });
