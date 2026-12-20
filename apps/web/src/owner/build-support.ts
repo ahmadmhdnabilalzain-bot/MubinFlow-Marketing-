@@ -6,6 +6,7 @@ import { col, l } from "./model";
 import type { Facts } from "./facts";
 import { kpi, table } from "./build-core";
 import { supportKindL, supportStateL } from "./words";
+import { queueKpis, queueTables } from "./build-queue";
 
 export function support(x: Facts): Dataset {
   const all = [...x.support].sort((a, b) => b.at.localeCompare(a.at));
@@ -18,19 +19,20 @@ export function support(x: Facts): Dataset {
   s.channel]);
   return { subject: "support", asOf: x.asOf,
     title: l("Support", "الدعم"),
-    lead: l("Help requests and complaints from the help widget, newest first.",
-      "طلبات المساعدة والشكاوى من أداة المساعدة، الأحدث أولًا."),
+    lead: l("Help requests, support entries, the owner's decisions and "
+      + "the operations inbox, newest first.", "طلبات المساعدة ورسائل "
+      + "الدعم وقرارات المالك وصندوق العمليات، الأحدث أولًا."),
     kpis: [kpi("all", "Entries", "الرسائل", all.length),
       kpi("open", "Not closed", "غير مغلقة", live.length, "int",
         live.length > 0 ? "warn" : "good"),
       kpi("complaints", "Complaints", "الشكاوى",
         all.filter((s) => s.kind === "complaint").length, "int",
         all.some((s) => s.kind === "complaint" && s.state !== "closed")
-          ? "bad" : "plain")],
+          ? "bad" : "plain"), ...queueKpis(x)],
     tables: [table("entries", "Entries", "الرسائل",
       [col("at", "Received", "وقت الاستلام", "date"),
         col("client", "Client", "العميل"),
         col("kind", "Kind", "النوع"), col("subject", "Subject", "الموضوع"),
         col("state", "State", "الحالة"),
-        col("channel", "Page", "الصفحة")], rows)] };
+        col("channel", "Page", "الصفحة")], rows), ...queueTables(x)] };
 }

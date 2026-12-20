@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in - MubinFlow Marketing</title>
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/stream.css">
+<link rel="stylesheet" href="css/signin.css">
+</head>
+<body>
+<main class="si" id="main">
+  <section class="si-card">
+    <header class="si-top">
+      <div class="brand"><span class="mark">M</span>
+        <span>MubinFlow <span class="dim" data-i="brand_sub"></span></span>
+      </div>
+      <span class="grow"></span><span id="tools"></span>
+    </header>
+    <div class="si-body">
+      <form id="f-mail" class="step in" novalidate>
+        <p class="t1 ac" data-i="si_k"></p>
+        <h1 class="page-h" data-i="si_h"></h1>
+        <p class="mute t3" data-i="si_p"></p>
+        <div class="field">
+          <label for="mail" data-i="si_label"></label>
+          <input class="input" id="mail" type="email" inputmode="email"
+            dir="ltr" autocomplete="email" data-ip="si_ph"
+            aria-describedby="mail-e">
+          <p class="err" id="mail-e" role="alert" hidden></p>
+        </div>
+        <button class="btn btn-p btn-b" type="submit" id="send">
+          <span data-i="si_send"></span></button>
+        <p class="help"><span data-i="si_fine"></span></p>
+      </form>
+      <form id="f-code" class="step" hidden novalidate>
+        <button type="button" class="btn btn-g btn-sm back" id="back"></button>
+        <p class="t1 ac" data-i="co_k"></p>
+        <h1 class="page-h" data-i="co_h"></h1>
+        <p class="mute t3"><span data-i="co_p"></span>
+          <b class="ltr w5 tx" id="who"></b></p>
+        <div class="otp" dir="ltr" id="otp" role="group"
+          data-ia="co_aria"></div>
+        <p class="err" id="code-e" role="alert" hidden data-i="co_err"></p>
+        <p class="help" id="resend"></p>
+      </form>
+      <div class="step" id="ok" hidden>
+        <span class="tile lg ac" id="ok-i"></span>
+        <h1 class="page-h" data-i="ok_h"></h1>
+        <p class="mute t3" data-i="ok_p"></p>
+      </div>
+    </div>
+  </section>
+  <section class="si-stage" aria-hidden="true">
+    <div class="demo card">
+      <div class="card-h"><span class="t2 w5" data-i="fl_k"></span>
+        <span class="chip ac"><i class="dot"></i>
+          <span data-i="fl_live"></span></span></div>
+      <ul class="stream" id="demo"></ul>
+    </div>
+    <p class="t2 mute cap" data-i="si_cap"></p>
+  </section>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/stream.js"></script>
+<script src="js/strings-home.js"></script>
+<script src="js/strings-signin.js"></script>
+<script src="js/signin.js"></script>
+</body>
+</html>

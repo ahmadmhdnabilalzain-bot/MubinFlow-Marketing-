@@ -95,14 +95,15 @@ describe("the flow watcher tells of what is new", () => {
       await seedPreviews(w.kit, w.job, 61);
       await watchClient(w.kit.ports.store, x.tell, CLIENT);
       await watchClient(w.kit.ports.store, x.tell, CLIENT);
-      const en = x.port.sent.filter((s) => s.to.endsWith("/1"));
+      const ready = () => x.port.sent.filter((s) => s.to.endsWith("/1")
+        && (s.payload as { kind?: string }).kind === "concepts-ready");
+      const en = ready();
       expect(en).toHaveLength(1);
       expect(en[0]!.payload).toMatchObject({ kind: "concepts-ready",
         url: `/marketing/client/job/${w.job}/concepts` });
       await seedPreviews(w.kit, w.job, 62); // a new set
       await watchClient(w.kit.ports.store, x.tell, CLIENT);
-      expect(x.port.sent.filter((s) => s.to.endsWith("/1")))
-        .toHaveLength(2);
+      expect(ready()).toHaveLength(2);
     });
   it("a question waiting, when a signed brief has an unanswered one",
     async () => {

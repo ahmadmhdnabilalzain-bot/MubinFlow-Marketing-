@@ -1,0 +1,195 @@
+STATUS (lead's decision, LEDGER 4oj/4ok/4sm): this run is MAKING proof
+only. Its judge steps are NOT judging proof and stand at "ready to judge":
+  - the creative director and managing director approval of the kit
+  - the name read-back of the stranger test
+The driver now refuses paid judge calls while the hold stands.
+
+LOGO ORDER, LIVE RUN (LEDGER 4kg), 2026-12-20
+Client: Zaytoon Cafe, a made-up Dubai cafe (licence, phones and
+addresses are invented). Command:
+  node --import tsx tools/logo-live-run.mjs --out <dir> --cap 3
+(run on the code of this branch before the judging-hold guard below.)
+
+What ran for real: the order job (packages/worker-service logoJobs) over
+the real makers: the logo designer's agent (Sonnet) for routes and the
+adjustment and the revision; the library's marks drawn as real lockups;
+the business kit (cards, signatures, vcards, profile, letterheads) and
+four vector stamps, in English and Arabic, with all 55 of its own
+checks; the stranger test (silhouette, confusion, name read back by a
+Haiku reader); the approval seats by matter (org/approvals.json); the
+zip with the usage guide. Simulated: the client's moves (scripted
+below) and the verified Stripe payment event (recorded as "paid").
+Not wired: the stranger test's blind viewers (recorded as not run).
+
+----- RUN OUTPUT -----
+
+== before payment (nothing may run): payment:waiting-client -> next: payment
+
+== after payment: five routes: L1:routes:done, pick:waiting-client -> next: pick
+routes: Four Tables (quarter-split); The Slow Pour (orange-loop); Her Handwriting (flourish); The Gathering Star (north-star); Weekend Note (swash)
+client asks for five more -> {"ok":false,"code":"no-marks","message":"the library has no more kit-ready marks: give feedback and one route is adjusted (4rq)"}
+
+== feedback: one route adjusted: L1:adjust:done, pick:waiting-client -> next: pick
+pick changed after 2 minutes: {"ok":true}
+
+== inside the five minutes: no work starts: pick:waiting-client -> next: pick
+a change at 6 minutes: {"ok":false,"code":"pick-locked","message":"the pick is locked after 5 minutes (4rn)"}
+
+== pick locked: kit, gates, approval: L1:kit:done, L1:kit-gates:done, L1:approval:done, review:waiting-client -> next: review
+rounds: {"ok":true}
+
+== revision and correction, kit rebuilt: L1:fix:done, L1:revise:done, L1:kit:done, L1:kit-gates:done, L1:approval:done, review:waiting-client -> next: review
+
+== accepted: delivery: L1:delivery:done -> next: done
+
+model calls: 17; cost USD 0.4414 (cap 3); models: claude-sonnet-5-5,claude-haiku-5-5
+LIVE RUN COMPLETE
+
+----- COST (node tools/cost-report.mjs --root <run>/jobs) -----
+# Cost report
+
+Read from `/tmp/claude-0/s/468785075782/scratchpad/live/run5/jobs`: 17 metered calls. Cost in USD.
+Reported: the provider's own figure. Estimated: tokens or
+seconds times a dated price row. A call with an unknown cost is
+counted in Calls and Unknown, and adds nothing to Cost.
+
+### All orders
+
+| Name | Calls | Cost USD | Reported | Estimated | Unknown |
+|---|---|---|---|---|---|
+| all | 17 | 0.4415 | 0.4415 | 0.0000 | 0 |
+
+----- GATES (stranger test) -----
+kit checks passed: 55
+silhouette passed - silhouette holds at 16, 24, 32, 64 px and under blur
+confusion passed - no generic mark within 10 bits
+read-back passed - "Zaytoon Cafe" reads back at every size
+
+----- APPROVAL RECORDS (agent seats, never a person) -----
+status signed-off by managing-director
+* return creative-director return
+   - Criterion failed: fit to the route. The route promises a mark that looks 'pen-drawn rather than printed' in deeper olive ink. The delivered flourish is filled with a light-to-dark olive gradient, which reads as a digital vector ef
+   - Thin tips: the strokes taper to hairlines at the inner curl and the baseline tail. These will break up on the four stamps, in small email signatures and in any one-colour print. Change wanted: set a minimum stroke width for the ti
+   - Lockup: the swirl sits a long way from the wordmark, so it reads as a separate ornament and not as the end of a signature. The story needs it to be the single expressive move tied to the name. Change wanted: bring the swirl closer
+* review creative-director doubt
+   - Fit to idea: the route promises ink that looks pen-drawn rather than printed, but the mark is a smooth olive gradient. A gradient reads as digital. Change wanted: a flat #566421 mark, with the swirl's thick and thin strokes carryi
+   - Production: a gradient cannot be reproduced on a rubber stamp, an embossed seal, one-colour print or embroidery. The kit has four stamps, so a flat one-colour version of the mark must exist and be shown. I cannot confirm from the 
+   - Small sizes: the trailing baseline stroke and the inner hook of the swirl are hairlines. They will thin out or disappear on vcard avatars, stamps and favicons. Change wanted: a stated minimum line width and a simplified small-size
+* escalation creative-director escalate
+   - doubt
+* approval managing-director approve
+   - The route is coherent. The olive flourish suits the name Zaytoon (olive), and the 'mother's handwriting on a recipe card' story matches the machboos idea and the headline in both English and Arabic.
+   - The mark and wordmark match the brief. The thick-and-thin flourish reads as a pen stroke, and the olive gradient on the spiral sits well with the dark brown #3A2F14 Poppins name. The single expressive move is the swirl, as the sto
+   - The palette is disciplined. Ink #3A2F14 on the ground #F8EDD3 has strong contrast. Primary #566421 is safe for the mark and large type. Secondary #C5C885 and accent #C98A2B are low contrast on the paper ground, so they should stay
+
+----- ZIP LISTING (the zip made again with `node tools/logo-remake.mjs`, no model call,
+      from the run's recorded route and sheet, so it carries today's kit code:
+      the logo set in English, Arabic, bilingual, stacked and mark-only) -----
+files: 125, sha256 235c6fb5b2108f560d38ce665c9a57d0318a345e67cebf39face572fbbc9921d
+    16002  profile/profile-en.docx
+    15208  letterhead/letterhead-en.docx
+   313353  deck/deck-en.pptx
+    16649  profile/profile-ar.docx
+    15676  letterhead/letterhead-ar.docx
+   313687  deck/deck-ar.pptx
+    37287  profile/profile-en.pdf
+    54472  profile/profile-ar.pdf
+    87782  profile/profile-bilingual.pdf
+    16240  print/letterhead-en.pdf
+    32098  print/letterhead-ar.pdf
+     2571  signature/email-signature-1.html
+   149451  card/1-en.html
+   376883  card/1-ar.html
+     1042  nfc/1.json
+      675  vcard/1.vcf
+      651  signature/install.txt
+     2495  qr/site.svg
+    33123  print/card-1-front-en.pdf
+    44615  print/card-1-back-ar.pdf
+     2107  data-sheet.json
+    18340  stamp/stamp-round-blue.svg
+    18340  stamp/stamp-round-black.svg
+    17761  stamp/stamp-rect-blue.svg
+    17761  stamp/stamp-rect-black.svg
+     3189  logo/svg/zaytoon-cafe-mark-colour.svg
+     3193  logo/svg/zaytoon-cafe-mark-one-colour.svg
+     3191  logo/svg/zaytoon-cafe-mark-reversed.svg
+     3188  logo/svg/zaytoon-cafe-mark-black.svg
+     7184  logo/svg/zaytoon-cafe-horizontal-colour.svg
+     7188  logo/svg/zaytoon-cafe-horizontal-one-colour.svg
+     7186  logo/svg/zaytoon-cafe-horizontal-reversed.svg
+     7183  logo/svg/zaytoon-cafe-horizontal-black.svg
+     7611  logo/svg/zaytoon-cafe-stacked-colour.svg
+     7615  logo/svg/zaytoon-cafe-stacked-one-colour.svg
+     7613  logo/svg/zaytoon-cafe-stacked-reversed.svg
+     7610  logo/svg/zaytoon-cafe-stacked-black.svg
+    10660  logo/svg/zaytoon-cafe-arabic-colour.svg
+    10664  logo/svg/zaytoon-cafe-arabic-one-colour.svg
+    10662  logo/svg/zaytoon-cafe-arabic-reversed.svg
+    10659  logo/svg/zaytoon-cafe-arabic-black.svg
+    15197  logo/svg/zaytoon-cafe-bilingual-colour.svg
+    15201  logo/svg/zaytoon-cafe-bilingual-one-colour.svg
+    15199  logo/svg/zaytoon-cafe-bilingual-reversed.svg
+    15196  logo/svg/zaytoon-cafe-bilingual-black.svg
+      520  logo/icons/favicon-16.png
+      967  logo/icons/favicon-32.png
+     1447  logo/icons/favicon-48.png
+     5001  logo/icons/apple-touch-icon-180.png
+     5631  logo/icons/icon-192.png
+    17731  logo/icons/icon-512.png
+    13980  logo/icons/icon-maskable-512.png
+     2988  logo/icons/favicon.ico
+     1532  logo/colours.json
+     4465  logo/type.json
+      411  logo/tokens.json
+      290  logo/tokens.css
+     1884  logo/licences/fonts.json
+  2366735  logo/guide.html
+     4380  logo/licences/Inter-OFL.txt
+     4382  logo/licences/NotoSansArabic-OFL.txt
+     7766  logo/route-lockup.svg
+     3244  guide/index.html
+     4345  guide/ar/index.html
+     5355  README.txt
+   (+ 40 files under logo/png/ and 20 under logo/pdf/: the same lockups)
+
+----- WHAT I OPENED AND CHECKED MYSELF -----
+unzip -t: no errors. Rendered with pdftoppm and looked at:
+- print/card-1-front-en.pdf: 85 x 55 mm trim with 3 mm bleed and crop
+  marks, olive card, white logo, name, title, phone, e-mail, web.
+- print/card-1-back-ar.pdf: right-to-left Arabic, name, title, phone
+  (the corrected number 9876 shows on the letterhead), QR code.
+- print/letterhead-ar.pdf: Arabic letterhead with logo, footer line
+  with licence number, the phone corrected by the free fact fix.
+- profile/profile-bilingual.pdf page 1: cover and contact column.
+- logo/png Arabic, bilingual and stacked-reversed lockups; the round
+  and rectangular stamps (Arabic joins correctly, outlines, no font).
+- guide/index.html and guide/ar/index.html open (the Arabic one is
+  right to left) with print specs, Gmail, Outlook, Apple Mail, stamps.
+
+----- WHAT THIS RUN DOES NOT SHOW (read before relying on it) -----
+1. Judging hold (LEDGER 4oj, 4ok). The creative director's approval
+   and the name read-back are paid judging calls. This run was made
+   before I added the hold's guard to the driver, so it did not stop.
+   The driver now calls ensureReferences, which refuses a paid run
+   while the hold stands; only a dry run (--dry, stand-in agents) can
+   be repeated. Cost of the run: USD 0.4414 (17 calls, 0.0077 of it
+   Haiku), plus about USD 0.65 on three earlier attempts that failed
+   inside the maker steps (a colour-gap rule, a gate at 16 pixels, a
+   dark-ground kit); all under the USD 3 cap, all metered.
+2. The creative director's seat RETURNED the kit once and then doubted;
+   the managing director's seat approved it with two notes. The
+   points raised (hairline tips of the flourish at stamp size; the
+   Arabic lockup was not in the picture the seat saw) are in the
+   record above; the Arabic lockups are now in the zip, the hairline
+   point is not addressed in the mark (the library's mark).
+3. The payment is a recorded "paid" event, not a Stripe event. The
+   client's moves are scripted. The reminders and the 30-day close
+   are proved in tests (logo-scheduler.test.ts), not in this run.
+4. The library holds 9 marks the kit can carry, so one set of five can
+   be made and a second set cannot: "none of these" is answered by
+   feedback and one adjusted route (4rq). 4rf's second set needs at
+   least 5 more kit-ready marks in the library.
+5. The stranger test's blind viewers are not wired (recorded unsure).
+6. The kit's own signature/install.txt still names email-signature.html
+   (the file is email-signature-1.html); the zip's guide is correct.

@@ -11,8 +11,10 @@ import { standingBoard } from "../data/standing";
 import { healthSource } from "../health-source";
 import { emptyFacts, type Facts, type HealthFact }
   from "../../owner/facts";
-import { costFact, KINDS, orderFact, runFact, supportFact, type Kind }
-  from "../../owner/records";
+import {
+  costFact, decisionFact, entryFact, KINDS, orderFact, runFact, supportFact,
+  type Kind,
+} from "../../owner/records";
 import { fixtureRecords, fixtureStore, type FixtureStore }
   from "./fixture";
 import { readAgents, readRules } from "./rules";
@@ -46,6 +48,18 @@ async function healthOf(): Promise<HealthFact | null> {
   } catch { return null; }
 }
 
+/** What the operator has been told about one client (the operations
+ * inbox): read only. Empty on a fixture or when the port fails. */
+async function inboxOf(client: string): Promise<Facts["inbox"]> {
+  if (fixtureStore()) return [];
+  try {
+    const r = await (await kit()).ports.notify.list(client,
+      { kind: "operator" });
+    return r.ok ? r.items.map((i) => ({ id: i.id, client, kind: i.kind,
+      refersTo: i.refersTo.join(", "), at: i.at, read: i.read })) : [];
+  } catch { return []; }
+}
+
 type Base = Pick<Facts, "clients" | "views" | "standing" | "firstShot"
   | "health">;
 
@@ -60,12 +74,16 @@ async function assemble(base: Base, read: Reader): Promise<Facts> {
       facts.tasks.push(...v.tasks.map((t) => ({ ...t, client: c,
         stage: catalogue(t.artifact).stage })));
     }
-    const [orders, runs, costs, support] = await Promise.all(
-      KINDS.map((kind) => read(c, kind)));
+    const [orders, runs, costs, support, entries, replies, decisions,
+      answers] = await Promise.all(KINDS.map((kind) => read(c, kind)));
     facts.orders.push(...orders!.map(orderFact));
     facts.runs.push(...runs!.map((r) => runFact(c, r)));
     facts.costs.push(...costs!.map((r) => costFact(c, r)));
     facts.support.push(...support!.map((r) => supportFact(c, r)));
+    facts.entries.push(...entries!.map((r) => entryFact(c, r, replies!)));
+    facts.decisions.push(...decisions!.map((r) =>
+      decisionFact(c, r, answers!)));
+    facts.inbox.push(...await inboxOf(c));
   }
   return facts;
 }

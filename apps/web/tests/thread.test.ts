@@ -7,6 +7,7 @@ import {
 } from "../src/lib/thread";
 import { marketingDeliveryText, marketingReminderText } from
   "@payroll/marketing/marketing";
+import { expectServedArabic } from "./ar-served";
 import en from "../src/messages/en.json";
 import ar from "../src/messages/ar.json";
 
@@ -48,8 +49,7 @@ describe("the thread", () => {
       expect(e.text.ar.length).toBeGreaterThan(0);
     }
     const d = th.find((e) => e.kind === "delivery")!;
-    // the flow's Arabic is shown only once its gate record passes (4me)
-    expect(d.text.ar.length).toBeGreaterThan(0);
+    expectServedArabic(d.text);
     expect(d.text.en).not.toMatch(/[\u0600-\u06FF]/);
     const live = th.find((e) => e.kind === "site-live")!;
     expect(live.text.en).toContain("kestrel.ae");

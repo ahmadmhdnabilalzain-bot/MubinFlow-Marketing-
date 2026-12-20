@@ -1,12 +1,14 @@
 // The product's own records, as the owner's facts read them. One
 // reading for every source (the live store, a test fixture store), so
 // that a fixture proves the same code the live screens run.
-import type { CostFact, OrderFact, RunFact, SupportFact }
-  from "./facts";
+import type {
+  CostFact, DecisionFact, EntryFact, OrderFact, RunFact, SupportFact,
+} from "./facts";
 
 /** The record kinds the owner's screens read. */
 export const KINDS = ["signup-order", "agent-run", "cost-entry",
-  "help-ticket"] as const;
+  "help-ticket", "support-entry", "support-reply", "owner-decision",
+  "owner-answer"] as const;
 export type Kind = (typeof KINDS)[number];
 
 type Rec = Record<string, unknown>;
@@ -47,3 +49,27 @@ export function supportFact(client: string, r: Rec): SupportFact {
   subject: words.length > 140 ? `${words.slice(0, 139)}…` : words,
   state: str(r.state) || "open", at: str(r.at), channel: strOr(r.page) };
 }
+
+const cut = (s: string) => s.length > 140 ? `${s.slice(0, 139)}…` : s;
+
+/** A support-form entry, with where it stands from the replies filed
+ * for it (an answer, or the owner's queue). */
+export function entryFact(client: string, r: Rec, replies: Rec[]):
+EntryFact {
+  const mine = replies.filter((x) => x["entry"] === r["id"])
+    .map((x) => str(x["outcome"]));
+  return { id: str(r["id"]), client, topic: str(r["topic"]),
+    at: str(r["at"]), seat: str(r["seat"]), forward: str(r["forward"]),
+    subject: cut(str(r["message"])),
+    stands: mine.includes("owner") ? "owner"
+      : mine.some((o) => o === "answered" || o === "held") ? "answered"
+        : "open" };
+}
+
+/** A decision of the owner's queue; decided once an answer is filed. */
+export const decisionFact = (client: string, r: Rec,
+  answers: Rec[] = []): DecisionFact =>
+  ({ id: str(r["id"]), client, topic: str(r["topic"]), at: str(r["at"]),
+    promisedDays: num(r["promisedDays"]), subject: cut(str(r["message"])),
+    state: answers.some((a) => a["decision"] === r["id"]) ? "decided"
+      : "open" });

@@ -11,7 +11,7 @@ import { confirmPublished, fingerprint, memoryLog, periodSlots,
   type Recorded, type Seams } from "../../packages/piece-post/src";
 import { serviceJobs } from "../../packages/host-prod/src";
 import { LANGS, Trail, wired, type Lang } from "./kit";
-import { signUp, world } from "./world";
+import { payAndStart, signUp, world } from "./world";
 
 const PERIOD = "2027-01-01-31d";
 const NOW = new Date("2026-12-20T08:00:00Z");
@@ -43,17 +43,19 @@ describe.each(LANGS)("social-campaigns journey (%s)", (lang: Lang) => {
   it("runs from sign-up on, or names the missing step", async () => {
     const t = new Trail("social-campaigns", lang, "CAM-AR");
     const w = await world();
-    const up = await signUp(w, "social-campaigns");
+    const up = await signUp(w, "paid-social");
     if (!up.order) {
       t.stop("sign-up", "CAM-01", `the order cannot be started: `
         + `${up.refused?.code} "${up.refused?.message}" (sign-up lists `
         + "only the website in MARKETING_SIGNUP_SERVICES)");
     }
     t.did("sign-up");
-    wired(t, serviceJobs(w.h), "campaignOrders", "making", "CAM-06",
-      "no order machine exists for scheduling and campaign management: "
-      + "nothing takes a paid order to a calendar, previews, approvals "
-      + "and posts");
+    const unit = await payAndStart(w, t, up as Required<typeof up>);
+    if (unit.includes("no order machine")) {
+      t.stop("making", "CAM-06", "the paid unit ended with no machine "
+        + `joined for the service (the campaigns-order hook is pending with W-J): ${unit.slice(0, 160)}`);
+    }
+    t.did("making");
     t.end();
   });
 });
