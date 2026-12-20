@@ -7854,3 +7854,7 @@ The owner's words are in
   in to approve it or comment. One free revision per piece. A reminder
   is sent, and 48 hours of silence approves the piece. Websites keep
   4rm: silence never approves a website.
+- **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how
+  to host". Rule: we never sell, register or resell domains, and never
+  host (4qt); our help with going live is guidance only: the zip guides
+  (4rx) and answers in the chat.

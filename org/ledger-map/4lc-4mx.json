@@ -1606,5 +1606,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: content preview email, 48 h, one free revision"
+ },
+ {
+  "id": "4rz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no domain sales, guidance only"
  }
 ]
