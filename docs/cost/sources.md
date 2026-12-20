@@ -78,11 +78,19 @@ read: the usage of each result, at the half-rate rows (a result that
 used the cache or a tool has no batch row, so its cost is "unknown").
 Like every paid call, each needs a job number and a step.
 
-## Priced, read 2026-12-20, not metered
+## Metered since 2026-12-20 (W-T2)
 
-These calls are not yet counted per order. Each has price rows in
-`tools/lib/usage-prices.json`, so a count of calls gives a cost. The
-report lists their files and lines as gaps.
+Mailgun (an email sent: `api.mailgun.net`, `api.eu.mailgun.net`), X
+(`api.x.com`: a read at the post-read row, a write at the post-create
+row) and ScrapeCreators (one credit a request) now go through the
+gateway (`tools/lib/usage-vendors.mjs`), so each call is a line in the
+order's usage file at the rows below. Each needs a job number and a step.
+
+## Priced, read 2026-12-20
+
+The rows below are in `tools/lib/usage-prices.json`. WhatsApp (a Meta
+host, LEDGER 4lh), Stripe (a share of each sale) and the object storage
+are priced but not metered; the report lists their files and lines.
 
 - **Mailgun**, per email at full use of a plan: Basic 0.0015 (USD 15
   for 10,000), Foundation 0.0007 (USD 35 for 50,000), Scale 0.0009

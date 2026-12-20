@@ -338,20 +338,51 @@ test('a document the signer returns is revised by its maker and '
     .envelope.version, 2);
 });
 
-test('a document returned past the run limit is not filed, and a '
-  + 'person decides', async () => {
-  const w = await withRead('limit');
-  const order = read(w.file);
+const returnsTo = (order, n) => {
   const steps = [];
-  for (let v = 1; v <= 3; v += 1) {
+  for (let v = 1; v <= n; v += 1) {
     steps.push(submits(briefInput(order, 'for-review', v,
       v > 1 ? [fixed(`s${v - 1}-1`)] : [])),
-      signs('demo-bakery', 'client-brief', 'return', v));
+    signs('demo-bakery', 'client-brief', 'return', v));
   }
+  return steps;
+};
+
+test('4rd: after two returns the seat above signs; no person is asked',
+  async () => {
+    const w = await withRead('escalate');
+    const order = read(w.file);
+    const steps = [...returnsTo(order, 2),
+      submits(briefInput(order, 'for-review', 3, [fixed('s2-1')])),
+      signs('demo-bakery', 'client-brief', 'pass', 3, ['s2-1'])];
+    const b = await run('make', w.file, 'client-brief', w.o,
+      inOrder(...steps));
+    assert.equal(b.code, 0, b.out);
+    const o = read(w.file);
+    const recs = o.records.filter((r) => r.artifact === 'client-brief'
+      && r.kind === 'sign-off');
+    assert.deepEqual(recs.map((r) => `${r.role}:${r.verdict}`), [
+      'account-manager:changes-asked', 'account-manager:changes-asked',
+      'managing-director:approved']);
+    assert.ok(recs.every((r) => r.decidedBy === r.role));
+    assert.deepEqual(o.approvals.map((e) => e.kind === 'escalation'
+      ? `escalation ${e.from}>${e.to}` : `${e.kind} ${e.seat}`),
+    ['escalation account-manager>managing-director',
+      'approval managing-director']);
+  });
+
+test('4rd: the final seat returning it holds the document, filed with '
+  + 'no record and no person asked', async () => {
+  const w = await withRead('limit');
+  const order = read(w.file);
+  const steps = [...returnsTo(order, 2),
+    submits(briefInput(order, 'for-review', 3, [fixed('s2-1')])),
+    signs('demo-bakery', 'client-brief', 'return', 3)];
   const b = await run('make', w.file, 'client-brief', w.o,
     inOrder(...steps));
   assert.equal(b.code, 1);
-  assert.match(b.out, /make-returned: account-manager returned /);
+  assert.match(b.out, /make-held: managing-director, the final seat/);
+  assert.doesNotMatch(b.out, /a person decides/);
   assert.deepEqual(read(w.file).records.filter((r) =>
     r.artifact === 'client-brief'), []);
 });

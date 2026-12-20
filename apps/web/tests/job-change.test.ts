@@ -114,7 +114,7 @@ describe("a third change is refused plainly (4qr, 4qy)", () => {
         .toContain(MARKETING_ROUNDS_TEXT.used.en);
       const v = await view();
       expect(v.rounds).toHaveLength(2);
-      expect(v.changeOrders).toEqual([]);
+      expect(v.requestRoutings).toEqual([]);
     });
   it("4qy: no screen, action or command sets or adjusts a price on an "
     + "order", async () => {
@@ -124,15 +124,16 @@ describe("a third change is refused plainly (4qr, 4qy)", () => {
       expect(r).toMatchObject({ ok: false, code: "outside-order",
         message: OUTSIDE_ORDER.en });
     }
-    expect((await view()).changeOrders).toEqual([]);
+    expect((await view()).requestRoutings).toEqual([]);
     for (const gone of ["src/app/operator/changes",
-      "src/server/data/change-orders.ts"]) {
+      "src/server/data/request-routings.ts"]) {
       expect(existsSync(gone), gone).toBe(false);
     }
     const src = [...walk("src"), ...walk("../../packages/marketing/src")]
       .filter((f) => /\.(ts|tsx)$/.test(f))
-      .filter((f) => new RegExp("setPrice|setChangePrice|ChangeOrderSetPrice|"
-        + "ChangeOrderQuote").test(readFileSync(f, "utf8")));
+      .filter((f) => new RegExp("setPrice|setChangePrice|"
+        + "RequestRoutingSetPrice|RequestRoutingQuote")
+        .test(readFileSync(f, "utf8")));
     expect(src).toEqual([]);
   });
 });

@@ -97,7 +97,7 @@ Topics: 74. Held: 74. Thin: 0. Missing: 0.
   (~frameworks/cost-to-serve.md)
 - HELD: Annual price rises and indexation (~frameworks/price-rises.md)
 - HELD: Quote validity, terms and change pricing
-  (~library/m5/quote-validity-and-change-orders.md)
+  (~library/m5/quote-validity-and-new-orders.md)
 
 ## 4 Pass-through, production and media costs
 

@@ -1,0 +1,24 @@
+run folder seeded; client kestrel-bakery; SUPPORT_FORWARD_TO=forward@placeholder.example
+visitor (Arabic) sent a delivery entry
+signed-in owner (English) sent a payment entry
+
+== filed entries ==
+sp-kestrel-bakery-0001 | filed under kestrel-bakery | signedIn=true | payment | en | owner@kestrel.example | order=kestrel-bakery-2026-12-20-45d | seat=managing-director | escalatesTo=null | open
+   message: I would like a refund because I changed my mind.
+   outbox: msg-sp-kestrel-bakery-0001 queued -> We have your message and will reply by e-mail.
+sp-operator-own-0001 | filed under operator-own | signedIn=false | delivery | ar | zaid@placeholder.example | order=- | seat=operations-manager | escalatesTo=managing-director | open
+   message: لم أتمكن من فتح الملف المضغوط. أرجو المساعدة.
+   outbox: msg-sp-operator-own-0001 queued -> We have your message and will reply by e-mail.
+
+== the seats answer (Sonnet, through the usage gateway) ==
+seat managing-director round 1 on payment: failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold); rules still unproven: 4ol
+
+seat operations-manager round 1 on delivery: failed: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold); rules still unproven: 4ol
+
+pass: {"answered":0,"escalated":0,"held":0,"failed":2}
+outbox fwd-sp-kestrel-bakery-0001 [support-forward] to=forward@placeholder.example queued
+   EN: Support entry sp-kestrel-bakery-0001: payment | owner@kestrel.example | client kestrel-bakery | order kestrel-bakery-2026-12-20-45d | seat managing-director | I would like a refund because I changed my mind.
+   AR: طلب دعم sp-kestrel-bakery-0001: payment | owner@kestrel.example | client kestrel-bakery | order kestrel-bakery-2026-12-20-45d | seat managing-director | I would like a refund because I changed my mind.
+outbox fwd-sp-operator-own-0001 [support-forward] to=forward@placeholder.example queued
+   EN: Support entry sp-operator-own-0001: delivery | zaid@placeholder.example | visitor | seat operations-manager | لم أتمكن من فتح الملف المضغوط. أرجو المساعدة.
+   AR: طلب دعم sp-operator-own-0001: delivery | zaid@placeholder.example | visitor | seat operations-manager | لم أتمكن من فتح الملف المضغوط. أرجو المساعدة.

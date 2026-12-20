@@ -12,7 +12,7 @@ const proposal = (rounds: unknown) => doc("proposal", 1, "signed-off", {},
   { assumptions: { approvals: { feedbackRounds: rounds } } });
 const piece = (returns: number, version = returns + 1) =>
   doc("copy-deliverable", version, "changes-requested", { returns });
-const order = (status = "signed-off") => doc("change-order", 1, status);
+const order = (status = "signed-off") => doc("request-routing", 1, status);
 const submit = { kind: "submit", artifact: "copy-deliverable", version: 3,
   by: "copywriter" } as Record<string, unknown>;
 const steps = (...s: Record<string, unknown>[]) => s as never;
@@ -40,7 +40,7 @@ describe("the rows", () => {
 });
 
 describe("a scope of two rounds", () => {
-  it("holds the third return's revision; a signed order releases it",
+  it("holds the third return's revision; no signed order releases it",
     () => {
       const held = (docs: unknown[]) => marketingRoundsHold(docs as never,
         steps(submit)).length === 0;
@@ -48,7 +48,9 @@ describe("a scope of two rounds", () => {
       expect(held([proposal(2), piece(2)])).toBe(false);
       expect(held([proposal(2), piece(3)])).toBe(true);
       expect(held([proposal(2), piece(3), order("draft")])).toBe(true);
-      expect(held([proposal(2), piece(3), order()])).toBe(false);
+      // planted fault: a signed order must never buy a round (4qr, 4qy)
+      expect(held([proposal(2), piece(3), order()])).toBe(true);
+      expect(held([proposal(2), piece(3), order(), order()])).toBe(true);
     });
   it("holds only the maker's step, and only that piece", () => {
     const other = { ...submit, artifact: "post-copy" };
@@ -79,7 +81,7 @@ function fake(docs: unknown[]) {
 }
 
 describe("the alarm on a return", () => {
-  it("raises at the second return of two, naming the change order",
+  it("raises at the second return of two, saying there is no third round",
     async () => {
       const f = fake([proposal(2), piece(1)]);
       expect(await f.raise(1)).toEqual([]);
@@ -88,8 +90,9 @@ describe("the alarm on a return", () => {
       const [a] = g.alarms;
       expect(a).toMatchObject({ owner: "account-manager",
         subject: "copy-deliverable" });
-      expect(String(a!.figures)).toMatch(/change-order/);
-      expect(String(a!.clientWords)).toMatch(/change order/);
+      expect(String(a!.figures)).toMatch(/no further round/);
+      expect(String(a!.figures)).not.toMatch(/signed|pays|paid/i);
+      expect(String(a!.clientWords)).toMatch(/no third round/);
     });
   it("raises at 80 per cent, and each kind only once", async () => {
     const f = fake([proposal(5), piece(4)]);

@@ -46,11 +46,11 @@ export const en = {
   tour: [
     { id: "marketing", count: "Marketing", h: "Marketing, approved by you",
       line: MARKETING_LINE, action: S.sectors.marketing.action,
-      alt: "The MubinFlow Marketing work page" },
+      alt: "The MubinFlow - Marketing work page" },
     { id: "insurance", count: "Insurance Brokers",
       h: "Brokers, in one system", line: S.sectors.insurance.line,
       action: "Book a demo",
-      alt: "The renewals desk of MubinFlow Insurance Brokers" },
+      alt: "The renewals desk of MubinFlow - Insurance Brokers" },
     { id: "soon", count: "Coming soon", h: "Six more are coming",
       line: "Each one is built for a single sector. No dates yet.",
       action: null, alt: "" },

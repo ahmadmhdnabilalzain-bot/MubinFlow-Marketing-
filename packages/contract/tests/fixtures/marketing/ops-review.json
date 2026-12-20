@@ -654,7 +654,7 @@
           "route": {
             "reason": {
               "$lines": [
-                "a goodwill gesture; a change-order is raised if repeated"
+                "a goodwill gesture; a request-routing is raised if repeated"
               ]
             }
           }

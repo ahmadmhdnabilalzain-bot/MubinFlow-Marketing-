@@ -212,7 +212,7 @@ describe("what the chat refuses", () => {
     expect(!f.ok && f.code).toBe("approved");
   });
   it("4qr: two rounds are included and the third is refused as a "
-    + "round, in the form and in the chat, with no change order",
+    + "round, in the form and in the chat, with no new order",
   async () => {
     const w = await world();
     for (let i = 0; i < MARKETING_ADJUSTMENT_ROUNDS; i++) {
@@ -232,10 +232,10 @@ describe("what the chat refuses", () => {
     const r = await c.reply(C, w.job, "now the logo", me);
     expect(r.ok && r.say).toContain(MARKETING_ROUNDS_TEXT.used.en);
     expect(r.ok && r.say).toContain(MARKETING_ROUNDS_TEXT.used.ar);
-    expect(r.ok && r.changeOrder).toBeUndefined();
+    expect(r.ok && r.requestRouting).toBeUndefined();
     expect(r.ok && r.round).toBeUndefined();
     expect(await count(w)).toBe(2);
-    const co = await w.store.list(C, "job-change-order");
+    const co = await w.store.list(C, "job-request-routing");
     expect(co.ok && co.records.length).toBe(0);
   });
   it("4qr: two rounds by default, a number on the job and on each round",
@@ -275,7 +275,7 @@ describe("what the chat refuses", () => {
       expect(b.ok && b.say).toContain("Round 1 of 2");
       expect(b.ok && b.say).toContain(marketingRoundLine(1).ar);
     });
-  it("4qr: a paid change order cannot open a third round", async () => {
+  it("4qr: a paid new order cannot open a third round", async () => {
     const w = await world();
     for (let i = 1; i <= 2; i++) {
       await marketingAdjustmentAsked(w.env, C, w.job, me, `c${i}`);
@@ -285,7 +285,7 @@ describe("what the chat refuses", () => {
         "d");
     }
     const r = await marketingAdjustmentAsked(w.env, C, w.job, me, "x",
-      undefined, "change-order-1");
+      undefined, "request-routing-1");
     expect(!r.ok && r.code).toBe("rounds-used");
   });
   it("vague feedback is refused: the agent must ask the client",
@@ -314,7 +314,7 @@ describe("what the chat refuses", () => {
     const r = await chat(w, [bare, bare, bare]).reply(C, w.job, "x", me);
     expect(r.ok).toBe(false);
   });
-  it("a full rework is routed to a change order, not a round",
+  it("a full rework is routed to a new order, not a round",
     async () => {
       const w = await world();
       const rework = { say: "I will start over with a new direction for "
@@ -325,9 +325,9 @@ describe("what the chat refuses", () => {
       const c = chat(w, [rework, YES]);
       await c.reply(C, w.job, "I want a totally new look", me);
       const r = await c.reply(C, w.job, "yes", me);
-      expect(r.ok && r.changeOrder).toBe(1);
+      expect(r.ok && r.requestRouting).toBe(1);
       expect(await count(w)).toBe(0);
-      const co = await w.store.get(C, "job-change-order", `${w.job}/001`);
+      const co = await w.store.get(C, "job-request-routing", `${w.job}/001`);
       expect(co.ok && co.record.reason).toBe("not-a-revision");
     });
 });

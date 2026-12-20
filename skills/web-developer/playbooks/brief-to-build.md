@@ -210,8 +210,8 @@ owner approves go-live; the client releases (release level, LEDGER 4a); then
 The price includes two revision rounds. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
 manager checks it before the round starts and asks for any vague
-point to be made exact. A new direction or a changed brief is a
-new order, paid before work starts. [judgment on the check; the
+point to be made exact. A new direction after the pick is refused: the pick is
+locked (4rk), paid before work starts. [judgment on the check; the
 terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)

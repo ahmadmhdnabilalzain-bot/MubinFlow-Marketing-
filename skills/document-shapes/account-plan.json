@@ -264,7 +264,7 @@
           "status-report",
           "task-log",
           "work-request",
-          "change-order",
+          "request-routing",
           "brand-guidelines",
           "creative-direction",
           "creative-brief",
@@ -745,7 +745,7 @@
           },
           "hoursAgainstSheet": {"type": "number", "minimum": 0},
           "extraHoursPerMonth": {"type": "number", "minimum": 0},
-          "pendingChangeOrders": {
+          "pendingRequestRoutings": {
             "type": "array",
             "items": {"type": "string", "minLength": 1, "maxLength": 40}
           }
@@ -756,7 +756,7 @@
           "overdueDays",
           "hoursAgainstSheet",
           "extraHoursPerMonth",
-          "pendingChangeOrders"
+          "pendingRequestRoutings"
         ],
         "additionalProperties": false
       },

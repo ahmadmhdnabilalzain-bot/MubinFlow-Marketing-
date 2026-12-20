@@ -49,7 +49,7 @@ quote with a stated price.
 - Depart: raise it when a quote has lapsed or a vendor price moved
   more than 10% in 30 days; the sheet's rate was then not current.
 - Trap: using contingency to cover the client's change. That is a
-  [new order](quote-validity-and-change-orders.md).
+  [new order](quote-validity-and-new-orders.md).
 
 ## Worked
 

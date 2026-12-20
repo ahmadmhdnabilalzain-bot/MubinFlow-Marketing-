@@ -162,23 +162,26 @@ defends nothing. [judgment]
 
 ## Control the number of rounds
 
-- State at the start: one free revision on clear, workable notes; a
-  second round, a rework or a new direction is a change order, paid
-  first.
+- State at the start: two rounds on clear, workable notes; a third round is
+  refused plainly; the picked concept is locked 5 minutes after the pick, so no
+  new direction follows it (4rn). New pages and extra languages are inside the
+  order; another service gets the link to its own chat (4rk); a fact correction
+  never uses a round (4rl).
 - Each round has one consolidated note and a date; a note after the
   date waits for the next round.
-- A change of direction after approval resets the scope with the
-  account manager (`change-order`).
+- A change of direction after the pick is refused: the pick is locked (4rk).
+  Inside the 5 minutes the client may pick another concept of the same set
+  (4rn).
 
-### A change order priced after the free revision
+### After the counted rounds
 
 1. **Check the revision log first.** Done when the log shows whether
-   the one free revision is spent.
-2. **If it is spent, price the change:** list the cost-sheet lines it
-   touches (the writing call, each automated reader, the OCR check,
-   at most two attempts per line, 4k), multiply the sum by 5, state it
-   in AED and have it paid first (4ea, 4ch). Done when the quote shows
-   each line and the total. No discount.
+   the two rounds are spent.
+2. **If it is spent, refuse or route:** a third round is refused
+   plainly (4qr); a new direction after the pick is refused (4rk); a
+   fact correction is done and uses no round (4rl); another service
+   gets the link to its own chat. No price and no change orders (4qq, 4qy).
+   Done when the reply says which of the four it is.
 3. **Write Arabic directly;** never test a founder's own translation
    unedited. Write the line, then run the checks on it. Done when the
    test line is ours.
@@ -225,7 +228,7 @@ Only after these, treat the client as difficult.
 - Protect the idea in three places: brief, direction and first
   preview; fits any idea at risk of dilution.
 - Weak notes ("make it pop"): ask what to change with two readings.
-- One included revision then a change order (4ea): say it as a rule.
+- Two included rounds, then a plain refusal (4qr): say it as a rule.
 
 ## What the sources add, read 14 Dec 2026
 

@@ -199,7 +199,7 @@ const QUICK_WORDS: Record<string, string> = {
   cut: "Change a cut." };
 
 /** Asks for a change to a piece: a minor change, or a full rework. The
- * rules count them; one past the allowance says a change order is
+ * rules count them; one past the allowance says a new order is
  * needed, and an unclear free text goes back with the two choices. */
 export async function askRevision(f: FormData) {
   const { seat, base } = await seatOf();

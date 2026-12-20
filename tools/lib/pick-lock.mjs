@@ -38,11 +38,17 @@ export function takeLockedPick(file, rec, now) {
   return { status: 'taken' };
 }
 
-/** The pick records of a store, for the order port: the job's own. */
+/** The pick and adjustment records of a store, for the order port:
+ * the job's own. */
 export const storePicks = (store, now) => ({
   now,
   read: async (client, jobNumber) => {
     const g = await store.get(client, 'concept-pick', jobNumber);
     return g.ok ? g.record : null;
+  },
+  adjustments: async (client, jobNumber) => {
+    const l = await store.list(client, 'concept-adjustment',
+      (r) => r.jobNumber === jobNumber);
+    return l.ok ? l.records.map((x) => x.record) : [];
   },
 });

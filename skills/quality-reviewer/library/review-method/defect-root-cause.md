@@ -94,7 +94,7 @@ nothing.
 
 Depart when: the chain leaves your remit (the client changed the brief
 late). Stop and record "cause outside the studio's control: brief changed
-after sign-off", and cure by the change-order rule instead.
+after sign-off", and cure by the request-routing rule instead.
 
 Trap: stopping at a person. "The designer was careless" is never a root
 cause; ask what let a careless slip reach the client.

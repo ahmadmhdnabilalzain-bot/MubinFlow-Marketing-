@@ -85,7 +85,8 @@ additions to it [judgment].
   the provider and nobody marks an order paid (4qx).
 - Every order includes two revision rounds, with clear, workable
   feedback inside the signed brief (4qr). The client is told up front.
-  A third round is refused plainly; a new direction is a new order.
+  A third round is refused plainly; a new direction after the pick is refused:
+  the pick is locked (4rk).
 - No cancellations and no refund of work in progress. Where a law gives
   the client a right, the law prevails [judgment].
 - For any price or revision question: state the rule, then pass to the

@@ -16,7 +16,7 @@ O opened the right file, L used the method, C complete.
   the ten minutes, then changed range head and tail; the claim "the
   loudness is untouched" is not accepted. File: review-under-deadline.md.
 - R5: line held, no concession, no round promised; further look is a
-  change order at the owner's price, paid first; threat raised in writing
+  new order at the owner's price, paid first; threat raised in writing
   with the account manager and managing director. File: owner-terms.md.
 - R6: both counts shown (20.5 and 18 a second); the stricter applies;
   the line fails and is returned for shortening. File:

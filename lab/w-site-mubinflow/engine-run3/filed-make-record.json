@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "artifact": "website-concept-pictures",
+      "role": "generation-specialist",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "files": [
+        "../../../tmp/scratch-live2/pictures/website-concept-pictures-council-1.png"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-20T10:06:38.331+04:00",
+      "finished": "2026-12-20T10:07:19.196+04:00",
+      "costUsd": 0.10631480000000001,
+      "orderFileVersion": 1
+    }
+  ],
+  "scratch": "a scratch copy for the maker live run; never a client order"
+}

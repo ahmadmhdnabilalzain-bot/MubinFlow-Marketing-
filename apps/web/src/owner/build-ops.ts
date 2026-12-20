@@ -3,18 +3,9 @@
 import type { Cell, Dataset } from "./model";
 import { col, l } from "./model";
 import type { Facts } from "./facts";
-import { kpi, table } from "./build-core";
+import { group, kpi, sorted, sum, table } from "./build-core";
 import { gradeL, severityL, shotL, standingL, yesNo }
   from "./words";
-
-const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
-const group = <T>(xs: T[], key: (x: T) => string): Map<string, T[]> => {
-  const m = new Map<string, T[]>();
-  for (const x of xs) m.set(key(x), [...(m.get(key(x)) ?? []), x]);
-  return m;
-};
-const sorted = <T>(m: Map<string, T[]>) =>
-  [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
 export function health(x: Facts): Dataset {
   const h = x.health;
@@ -55,6 +46,12 @@ export function health(x: Facts): Dataset {
           col("at", "Raised", "وقت التنبيه", "date")],
         (h?.alerts ?? []).map((a): Cell[] => [a.rule,
           severityL(a.severity), a.client, a.message, a.raisedAt])),
+      table("grants", "Connection grants", "صلاحيات الربط",
+        [col("client", "Client", "العميل"),
+          col("conn", "Connection", "الربط"),
+          col("exp", "Expires", "تنتهي", "date")],
+        (s?.grants ?? []).map((g): Cell[] => [g.client, g.connector,
+          g.expiresAt])),
       table("vendors", "Vendors", "المزوّدون",
         [col("v", "Vendor", "المزوّد"),
           col("m", "Used this minute", "المستخدم هذه الدقيقة", "int"),
@@ -64,52 +61,6 @@ export function health(x: Facts): Dataset {
           col("r", "Slowed until", "مُبطَّأ حتى", "date")],
         s.vendors.map((v): Cell[] => [v.vendor, v.minute.used,
           v.minute.limit, v.day.used, v.day.limit, v.refusedUntil])),
-    ] };
-}
-
-export function costs(x: Facts): Dataset {
-  const total = sum(x.runs.map((r) => r.costMicros));
-  const byOrder = sorted(group(x.costs, (c) => c.order ?? ""))
-    .map(([o, cs]): Cell[] => [o === "" ? l("Unassigned", "غير مُسنَد") : o,
-      cs.length, sum(cs.map((c) => c.costMicros))]);
-  const byAgent = sorted(group(x.runs, (r) => r.agent))
-    .map(([a, rs]): Cell[] => [a, rs.length,
-      rs.filter((r) => r.failed).length, sum(rs.map((r) => r.costMicros))]);
-  const byModel = sorted(group(x.runs, (r) => r.model))
-    .map(([m, rs]): Cell[] => [m, rs.length,
-      sum(rs.map((r) => r.costMicros))]);
-  const byDay = sorted(group(x.runs, (r) => r.day))
-    .map(([d, rs]): Cell[] => [d, rs.length,
-      sum(rs.map((r) => r.costMicros))]);
-  const waste = x.firstShot?.report.wasteByCause ?? {};
-  const wasted = sum(Object.values(waste).map((w) => w.micros));
-  return { subject: "costs", asOf: x.asOf, title: l("Costs", "الكلف"),
-    lead: l("What the agents cost, by order, seat, model and day, and "
-      + "what was wasted.", "كلفة الوكلاء حسب الطلب والمقعد والنموذج "
-      + "واليوم، وما ذهب هدرًا."),
-    kpis: [kpi("total", "Agent spend", "كلفة الوكلاء", total, "usd"),
-      kpi("runs", "Runs", "التشغيلات", x.runs.length),
-      kpi("waste", "Waste", "الهدر", wasted, "usd",
-        wasted > 0 ? "warn" : "plain")],
-    tables: [
-      table("order", "By order", "حسب الطلب", [col("o", "Order", "الطلب"),
-        col("n", "Entries", "القيود", "int"), col("c", "Cost", "الكلفة",
-          "usd")], byOrder),
-      table("agent", "By agent seat", "حسب مقعد الوكيل",
-        [col("a", "Agent", "الوكيل"), col("n", "Runs", "التشغيلات", "int"),
-          col("f", "Failed", "المتعثّرة", "int"),
-          col("c", "Cost", "الكلفة", "usd")], byAgent),
-      table("model", "By model", "حسب النموذج", [col("m", "Model",
-        "النموذج"), col("n", "Runs", "التشغيلات", "int"),
-      col("c", "Cost", "الكلفة", "usd")], byModel),
-      table("day", "By day", "حسب اليوم", [col("d", "Day", "اليوم"),
-        col("n", "Runs", "التشغيلات", "int"),
-        col("c", "Cost", "الكلفة", "usd")], byDay),
-      table("waste", "Waste by cause", "الهدر حسب السبب",
-        [col("k", "Cause", "السبب"), col("n", "Pieces", "القطع", "int"),
-          col("c", "Cost", "الكلفة", "usd")],
-        Object.entries(waste).map(([k, w]): Cell[] => [k, w.count,
-          w.micros])),
     ] };
 }
 

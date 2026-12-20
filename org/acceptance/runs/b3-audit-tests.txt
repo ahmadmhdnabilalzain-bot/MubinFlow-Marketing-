@@ -1,0 +1,13 @@
+filed: 2026-12-20
+head: 59846f16
+cmd: pnpm --filter ./packages/site-audit exec vitest run tests/sections.test.ts
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/site-audit
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:59:24
+   Duration  228ms (transform 72%, import 17%, tests 8%, worker 4%)
+
+exit: 0

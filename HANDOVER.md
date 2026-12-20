@@ -1,5 +1,39 @@
 # Handover
 
+## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
+
+- Matrix: `org/approvals.json`. 10 matters (creative, copy, arabic,
+  brand, strategy, client-comms, build-qa, performance, money-scope,
+  governance), each with its seat (the artefact's sign-off seat), the
+  seats it may consult, and `decisions` that are not artefacts
+  (concept-go, support-entry, issue-reply, delivery-ready, launch-live,
+  scope-change, refund-request). Escalation is the org chart's
+  `reportsTo`; the managing director is final. `check-org` checks it.
+- Engine: `tools/lib/approval-run.mjs` (return, consult, doubt,
+  escalate, two returns, disagreement goes up), `approval-flow.mjs`
+  (ready steps start side by side; a seat pulls a step back; a client's
+  approved step is not ours), `approval-seats.mjs` (one metered call at
+  the seat's model, with the order context), `approval-gate.mjs` (the
+  order's `approvals` list and the trail), `approve-command.mjs`
+  (`visual-flow.mjs approve <order> <artefact|decision> [--about ..]`).
+- In the real flow: the make loop (`visual-flow-make.mjs`) sends a
+  document the signer returned twice to the seat above (the store,
+  engine `status.ts` and the contract envelope accept it only after two
+  returns); the final seat's own returns hold it (`make-held`). "A
+  person decides" is gone. A sign-off record of a matrix artefact needs
+  the seat's approval on the order (`trailProblems`), so none is written
+  by hand; only the client's typed word stands without one.
+  `step-loop.mjs` `decider` and `approvalProblems` read the matrix.
+  The 7-day issue replies use the matrix seat (the invented
+  "account-director" is now `account-manager`).
+- Kept, on purpose: the owner's go on our own site's five concepts is
+  the client's own pick (the owner is the client there).
+- Live run: `node tools/approvals-live.mjs`, filed in
+  `docs/verification/approvals-orders-run.txt` (every matter, one
+  send-back, one escalation after a consult that disagrees).
+- Not mine, still red on the integration branch: `tools/ledger-map.test`
+  (no records for 4ro to 4rv in `org/ledger-map/`: the lead's file).
+
 ## Latest (20 December 2026, 00:50 UTC)
 
 - Paid preview run 2 (`lab/w-site-mubinflow/preview/run2.txt`, USD
@@ -131,7 +165,8 @@ the keys with every later account.
   tools/app-art.mjs is stale (imports deleted files).
 - Older items: 4ox, 4ei, 4po (prices later), am-19 gates, 4py(b), 4pu.
 - Branch state: keen-hawking holds everything, including the order's
-  job folder merged from claude/w-site-mubinflow. PR 65 to main.
+  job folder brought in from claude/w-site-mubinflow (not proven
+  under 4st). PR 65 to main.
 
 ## Latest state (18 December 2026, 06:30 UTC)
 
@@ -215,7 +250,7 @@ squash-merged only (rival pictures sit in branch history, 4mg).
 - Relay `mf-gemini-relay` PAID binding switched on (4nv).
 - 4mg breach fixed: rival pictures untracked, `lab/*/*.sha256` lists
   read by check-visual-evidence, `tools/rival-pictures.test.mjs`.
-- Merged this afternoon: w-plan-gap, w-visual-evidence (first
+- Brought in, not proven under 4st: w-plan-gap, w-visual-evidence (first
   pass), w-social-beat, w-visual-audit, w-senior-bar, w-no-refunds,
   w-effects-beat, w-leftovers (FROZEN_DEBT 47), w-assisted-connect.
 - Card redesign round 3 rejected by eye (placeholder services,
@@ -249,7 +284,7 @@ not override them. Integration branch: `claude/keen-hawking-l3f8cw`.
   the ledger), 4no (no credits or refunds, ever; one minor revision;
   the paid order chat is the proof).
 - Rules units U01-U11 all merged: FROZEN_DEBT 173 -> 56.
-- Merged today also: chart 49 of 49 proven (w-chart-partials),
+- Brought in, not proven under 4st: chart 49 of 49 (w-chart-partials),
   masked plain domain guides (w-guide-pdf; PDFs built by
   `node tools/domain-connect.mjs guide-pdf`, not tracked, 4dd). Three
   screens still missing (Cloudflare CNAME form, Tasjeel Domains menu,

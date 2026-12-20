@@ -1,0 +1,56 @@
+// LEDGER 4re: where payment is asked. The step tells the client that
+// payment opens the design work, shows the pay button only once the
+// brief is confirmed and a price is set, and says why it waits else.
+import { readFileSync } from "node:fs";
+import { prerender } from "react-dom/static";
+import { describe, expect, it, vi } from "vitest";
+import ar from "../src/messages/ar.json";
+import en from "../src/messages/en.json";
+
+let lang: "en" | "ar" = "en";
+vi.mock("next-intl/server", () => ({
+  getTranslations: async (ns: string) => {
+    const m = (lang === "en" ? en : ar) as unknown as
+      Record<string, Record<string, string>>;
+    const t = (k: string) => m[ns]![k]!;
+    t.has = (k: string) => k in m[ns]!;
+    return t;
+  } }));
+import { PayStep } from "../src/components/signup/pay-step";
+
+const html = async (waiting: string | null) => {
+  const el = await PayStep({ client: "c-1", order: "o-1", waiting,
+    action: async () => {} });
+  const { prelude } = await prerender(el);
+  return new Response(prelude).text();
+};
+
+describe("the payment step", () => {
+  it.each(["en", "ar"] as const)("%s: says payment opens the work, "
+    + "shows the button only when it may be asked", async (l) => {
+    lang = l;
+    const m = (l === "en" ? en : ar).payFirst;
+    const ready = await html(null);
+    expect(ready).toContain(m.title);
+    expect(ready).toContain(m.opens);
+    expect(ready).toContain("<button");
+    expect(ready).toContain(m.action);
+    for (const code of ["brief-not-confirmed", "payments-off",
+      "no-price"] as const) {
+      const waiting = await html(code);
+      expect(waiting, code).not.toContain("<button");
+      expect(waiting, code).not.toContain("<form");
+      expect(waiting, code).toContain(m[code]);
+      expect(waiting, code).toContain(m.waits);
+      expect(waiting, code).toContain(`data-code="${code}"`);
+    }
+  });
+  it("the checkout page asks only through the step, on the pay state",
+    () => {
+      const page = readFileSync("src/app/checkout/[client]/page.tsx",
+        "utf8");
+      expect(page).toContain("waiting={paying.ok ? null : paying.code}");
+      expect(page).toContain("w.flow.payState(client, order.id)");
+      expect(page).not.toMatch(/<form action=\{startPayment\}/);
+    });
+});

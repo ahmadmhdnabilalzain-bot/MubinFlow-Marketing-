@@ -59,7 +59,8 @@ approve it, and the rejected concept stays in the record.
 ## Landing concepts
 At least eight written once the set is whole, reviewed one by one, until
 five are approved (`LEDGER.md` 4kz). A stored round may hold fewer than
-five approved; five are needed to wait for the owner's go. Each concept
+five approved; five are needed before the set is shown to the client. Each
+concept
 is a whole page design: id; status (approved | rejected | dropped); the
 central idea; the message (what it says about the business); the
 headline; the lead belief; the strategy statement it carries (S1 ...);
@@ -84,6 +85,10 @@ Every point of `creative-director` on a concept, and the answer: done, or
 refused with a reason. An approved concept has no comment open.
 | Concept | Point | Status | Answer |
 |---------|-------|--------|--------|
+
+## Earlier sets
+The set the client turned down, when it asked for another; the new set
+must differ from it. Empty otherwise.
 
 ## Page map
 Written from the chosen concept, after it is chosen.

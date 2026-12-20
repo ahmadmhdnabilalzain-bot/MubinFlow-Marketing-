@@ -1,5 +1,5 @@
 // The agency charges no VAT (LEDGER 4io): a priced list shows the
-// plain total and no VAT line, until a VAT amount is set.
+// plain total and no VAT line, and never one (LEDGER 4ru).
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -33,7 +33,10 @@ describe("the agency's prices carry no VAT", () => {
     expect(out).not.toContain('data-testid="vat"');
     expect(out).toMatch(/data-testid="total"[^>]*>[^<]*100\.00/);
   });
-  it("renders the line only when a VAT amount is set", async () => {
-    expect(await html(500)).toContain('data-testid="vat"');
-  });
+  it("renders no VAT line even when a VAT amount is set (4ru)",
+    async () => {
+      const out = await html(500);
+      expect(out).not.toContain('data-testid="vat"');
+      expect(out).not.toMatch(/VAT/i);
+    });
 });

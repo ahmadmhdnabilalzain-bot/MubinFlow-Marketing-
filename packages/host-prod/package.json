@@ -14,7 +14,8 @@
     "test": "vitest run --passWithNoTests",
     "migrate": "tsx src/cli.ts migrate",
     "app": "tsx src/cli.ts app",
-    "worker": "tsx src/cli.ts worker"
+    "worker": "tsx src/cli.ts worker",
+    "runner": "tsx src/cli.ts runner"
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",
@@ -39,8 +40,8 @@
     "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-media-gen": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",
+    "@payroll/marketing-notify": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",
-    "@payroll/marketing-pay-telr": "workspace:*",
     "@payroll/marketing-public-provider": "workspace:*",
     "@payroll/marketing-queue": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",

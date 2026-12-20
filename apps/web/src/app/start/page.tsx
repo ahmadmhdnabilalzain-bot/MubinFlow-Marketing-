@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { currentSeat } from "../../server/seat";
 import { startTarget } from "../../lib/start-route";
 
-type Q = { lang?: string; next?: string };
+type Q = { lang?: string; next?: string; service?: string };
 
 /** The Start button of the main site lands here: signed in goes to
  * the client area, anyone else to sign-up (language and `next` kept). */

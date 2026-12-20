@@ -9,11 +9,14 @@ import {
 import {
   connectPg, objectBlobs, openPgHost, type PgHost, type SqlRunner,
 } from "@payroll/marketing-host-pg";
+import { pgSessionStore } from "./sessions";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKit, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { chooseSession } from "@payroll/marketing-queue";
-import { sdkSession, type ModelSession } from "@payroll/marketing-runner";
+import {
+  doorSession, sdkSession, type ModelSession,
+} from "@payroll/marketing-runner";
 import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
 } from "@payroll/marketing-watch";
@@ -86,6 +89,10 @@ export type ProdHost = Omit<PgHost, "close"> & {
   /** The sign-up service gives the applier of payment call-backs. */
   useCallback(fn: (body: string, signature: string) =>
     Promise<{ ok: boolean }>): void;
+  /** The order runner (LEDGER 4rp): takes a paid website order forward
+   * at once; the kind `website-order-start` calls it. */
+  useStartOrder(fn: (client: string, order: string) =>
+    Promise<{ ok: boolean; message?: string }>): void;
   /** Opens a client for the walk; sign-up's completion calls it. */
   openClient(client: string, by: unknown): ReturnType<typeof openClient>;
   brandKit: { build: typeof buildKit;
@@ -102,8 +109,7 @@ export type ProdHost = Omit<PgHost, "close"> & {
 
 const purposeOf = (c: HostConfig) => {
   const pay = new Set([c.vendors.stripe.keySecret,
-    c.vendors.stripe.webhookSecret, c.vendors.telr.storeSecret,
-    c.vendors.telr.authSecret, c.vendors.telr.webhookSecret]);
+    c.vendors.stripe.webhookSecret]);
   return (n: string) => pay.has(n) ? PAY : TOKEN;
 };
 
@@ -166,7 +172,7 @@ Promise<MarketingAnswer<{ host: ProdHost }, "unusable">> {
         : s3.keyIdSecret };
     } }) : undefined;
   const r = await openPgHost(db, { clock: time.port,
-    ...(blobs ? { blobs } : {}) });
+    sessions: pgSessionStore(db), ...(blobs ? { blobs } : {}) });
   if (!r.ok) return r;
   const limit = { fn: (async () => undefined) as LimitOf };
   const ctx = { ...d, time, limit };
@@ -218,7 +224,8 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
 /** The agents' model: metered when its key is stored. */
 async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
   parts: Parts) {
-  const m = await chooseSession(vendors.metered, d.session ?? sdkSession());
+  const m = await chooseSession(vendors.metered, d.session
+    ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
   else if (c.vendors.model.on) parts.notConnected("vendor:model", m.why);
   else parts.off("vendor:model", m.why);
@@ -261,6 +268,8 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   vendors: Vendors) {
   const cb: { fn?: (b: string, s: string) => Promise<{ ok: boolean }> } =
     { ...(d.callback ? { fn: d.callback } : {}) };
+  const so: { fn?: (c: string, o: string) =>
+    Promise<{ ok: boolean; message?: string }> } = {};
   const model = await modelOf(config, d, vendors, parts);
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
@@ -303,6 +312,9 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
+    startOrder: (c, o) => so.fn ? so.fn(c, o) : Promise.resolve({
+      ok: true, message: "no order runner is joined: the next tick "
+        + "takes the order" }),
     callback: (b, s) => cb.fn ? cb.fn(b, s) : Promise.resolve({
       ok: false, message: "no sign-up service applies call-backs" }) });
   await queue.init();
@@ -314,6 +326,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   return { finishing, operator, alerts, queue, terms, site,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
+    useStartOrder: (fn: NonNullable<typeof so.fn>) => { so.fn = fn; },
     brandKit: { build: buildKit, write: writeKit } };
 }
 
