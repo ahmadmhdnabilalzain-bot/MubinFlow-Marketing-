@@ -9,7 +9,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "gen": "node --import tsx scripts/gen-routes.ts"
+    "gen": "node --import tsx scripts/gen.ts"
   },
   "devDependencies": {
     "@payroll/marketing-client-api": "workspace:*",

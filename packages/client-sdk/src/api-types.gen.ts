@@ -220,6 +220,22 @@ export interface Responses {
   "concepts-more": {
     ok: true;
   };
+  "concepts-chat": {
+    turns: Array<{
+      from: string;
+      text: string;
+    }>;
+    pending: 
+      | {
+      concept: string;
+      change: string;
+    }
+      | null;
+  };
+  "concepts-say": {
+    say: string;
+    adjusted: boolean;
+  };
   "brief": {
     state: "none" | "drafting" | "ready" | "approved";
     make: Array<string>;
@@ -315,6 +331,9 @@ export interface Bodies {
   };
   "concepts-more": {
     why?: string;
+  };
+  "concepts-say": {
+    text: string;
   };
   "push-save": {
     kind: "web" | "mobile";
