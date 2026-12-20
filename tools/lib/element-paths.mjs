@@ -23,9 +23,9 @@ export function pathProblems(r, kind) {
   if (!Array.isArray(r.path) || r.path.length === 0) {
     return [`${at}: no made-by path (4tn)`];
   }
-  if (!kind.paths.some((p) => same(p, r.path))) {
+  if (!kind.approvedMadeBy.some((p) => same(p, r.path))) {
     return [`${at}: path ${r.path.join(' > ')} is not approved for `
-      + `${kind.id} (needs ${kind.paths.map((p) => p.join(' > '))
+      + `${kind.id} (needs ${kind.approvedMadeBy.map((p) => p.join(' > '))
         .join(' or ')})`];
   }
   return [];

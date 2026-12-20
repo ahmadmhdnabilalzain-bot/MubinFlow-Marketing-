@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FORM_ELEMENTS } from "./specs";
 import { plantedFaults } from "./check";
-import { notCopied, verdicts, type Verdicts } from "./verdicts";
+import { notCopied, recordOf, verdicts, type Verdicts }
+  from "./verdicts";
 
 const ROOT = join(new URL(".", import.meta.url).pathname, "../../../../..");
 let got: Awaited<ReturnType<typeof verdicts>>;
@@ -39,6 +40,26 @@ describe("form elements: the real checks", () => {
       expect(s.tune.length, s.id).toBeGreaterThan(0);
       for (const p of s.props) expect(p.split("|").length).toBe(3);
     }
+  });
+});
+
+describe("the record check is the library\'s own validation", () => {
+  it("refuses a record that follows another path or lacks proof", async () => {
+    const L = await import(join(ROOT, "tools/lib/element-library.mjs")) as
+      { catalogue: () => unknown; recordProblems: (r: unknown, k: string,
+        c: unknown) => string[] };
+    const ctx = { cat: L.catalogue() };
+    const ok = recordOf("x", "inputs", { "ui-bans": "pass" });
+    const held = { ...ok, checks: Object.fromEntries(["ui-bans", "record",
+      "not-copied", "responsive", "arabic", "quality"].map((c) =>
+      [c, "held"])) };
+    expect(L.recordProblems(held, "ui-elements", ctx)).toEqual([]);
+    const bad = { ...held, path: ["code:three-procedural"] };
+    expect(L.recordProblems(bad, "ui-elements", ctx).join()).toMatch(
+      /not approved/);
+    const none = { ...held, licence: "sold" };
+    expect(L.recordProblems(none, "ui-elements", ctx).join()).toMatch(
+      /never-sold/);
   });
 });
 

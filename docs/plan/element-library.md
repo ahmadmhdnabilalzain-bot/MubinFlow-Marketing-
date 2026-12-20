@@ -199,10 +199,11 @@ lead sets. Judging stays held (4sm).
 
 A guideline is enforced before anything it governs is made.
 
-- Approved made-by path per kind: `paths` in `org/element-library.json`
-  (`tools/lib/element-paths.mjs`). A record's `path` must be one of
-  them. 3D models: gateway picture, image-to-3D through the gateway,
-  Blender clean-up; code-drawn shapes are refused.
+- Approved made-by path per kind: `approvedMadeBy` in
+  `org/element-library.json` (`tools/lib/element-paths.mjs`, read by
+  the pre-make gate). A record's `path` must be one of them. 3D
+  models: gateway picture, image-to-3D through the gateway, Blender
+  clean-up; code-drawn shapes are refused.
 - A paid step needs `proof`: the `usage.jsonl` line (file, line, job,
   model). A missing line, another job or model, an unapproved model or
   a different cost is refused. The approved model patterns are in

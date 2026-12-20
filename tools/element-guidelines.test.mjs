@@ -36,12 +36,12 @@ const rec = (over = {}) => ({ id: 'm1', kind: 'models-3d', family: 'product',
 
 test('every kind has approved paths and the steps are known', () => {
   for (const k of cat.kinds) {
-    assert.ok(k.paths.length > 0, k.id);
-    for (const p of k.paths) for (const s of p) {
+    assert.ok(k.approvedMadeBy.length > 0, k.id);
+    for (const p of k.approvedMadeBy) for (const s of p) {
       assert.ok(cat.steps[s] || s.startsWith('code:'), `${k.id} ${s}`);
     }
   }
-  assert.deepEqual(kind('models-3d').paths, [CHAIN]);
+  assert.deepEqual(kind('models-3d').approvedMadeBy, [CHAIN]);
 });
 
 test('planted path: code-drawn, wrong order, missing, partial', () => {
