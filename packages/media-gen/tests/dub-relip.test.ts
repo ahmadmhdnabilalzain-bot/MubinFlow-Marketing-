@@ -114,4 +114,47 @@ describe("both calls", () => {
     expect(g.ok).toBe(false);
     expect(s.seen).toHaveLength(0);
   });
+  it("refuses a film the second call cannot take before the dub", async () => {
+    const png = Uint8Array.from([0x89, ...enc("PNG"), 1, 2, 3]);
+    const s = providers();
+    const g: any = await dubThenRelip(ctx(s.http), { film: png,
+      seconds: 8, language: "ar", ...CK });
+    expect(g.ok).toBe(false);
+    expect(g.message).toMatch(/film/);
+    expect(s.seen).toHaveLength(0);
+    const big = new Uint8Array(100e6 + 1);
+    big.set(MP4);
+    const h: any = await dubThenRelip(ctx(s.http), { film: big,
+      seconds: 8, language: "ar", ...CK });
+    expect(h.ok).toBe(false);
+    expect(s.seen).toHaveLength(0);
+  });
+  it("refuses a film length that is not a number, with no call", async () => {
+    const s = providers();
+    for (const seconds of [Number.NaN, Infinity, -3, 0]) {
+      const g: any = await dubThenRelip(ctx(s.http), { film: MP4,
+        seconds, language: "ar", ...CK });
+      expect(g.ok).toBe(false);
+    }
+    expect(s.seen).toHaveLength(0);
+  });
+  it("keeps the paid dub when the second call fails", async () => {
+    const s = scripted(
+      (q) => q.url.endsWith("/v1/dubbing/project") ? json(201,
+        { project_id: "p1", status: "queued" }) : undefined,
+      (q) => q.method === "POST" && q.url.endsWith("/p1/language")
+        ? json(200, { language_id: "l1", status: "queued" }) : undefined,
+      (q) => q.url.endsWith("/p1/language/l1") ? json(200, { language_id:
+        "l1", status: "completed", outputs: { lossless_audio:
+        "https://signed.example.test/dub.flac" } }) : undefined,
+      (q) => q.url === "https://signed.example.test/dub.flac"
+        ? { status: 200, headers: {}, body: FLAC } : undefined,
+      (q) => q.url.startsWith(`${FAL}/`) ? json(422,
+        { detail: "bad input" }) : undefined);
+    const g: any = await dubThenRelip(ctx(s.http), { film: MP4,
+      seconds: 8, language: "ar", ...CK });
+    expect(g.ok).toBe(false);
+    expect(g.dub.audio).toEqual(FLAC);
+    expect(typeof g.dub.estimate).toBe("number");
+  });
 });

@@ -20,9 +20,16 @@ export type VoicePlan =
   | { ok: true; jobs: VoiceJob[] }
   | { ok: false; message: string; problems: string[] };
 
-const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+// Arabic blocks, with the presentation forms that text copied from a
+// PDF or a design file often arrives in.
+const ARABIC = new RegExp("[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF"
+  + "\\uFB50-\\uFDFF\\uFE70-\\uFEFF]");
 const slug = (s: string) => s.toLowerCase().trim()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+/** A name for comparing, in any script: letters and digits only, so
+ * two names in Arabic do not both read as empty. */
+const key = (s: string) => s.normalize("NFKC").toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, "");
 
 /** The language a line is written in: Arabic script means `ar`. */
 export const lineLanguage = (text: string): "en" | "ar" =>
@@ -33,13 +40,18 @@ export const lineLanguage = (text: string): "en" | "ar" =>
 export function findSpeaker(c: ContinuitySheet, who: string):
 Character | undefined {
   const id = slug(who);
-  return c.characters.find((k) => k.id === id)
-    ?? c.characters.find((k) => slug(k.name.replace(/\(.*\)/, "")) === id);
+  const name = key(who);
+  if (!id && !name) return undefined;
+  return (id ? c.characters.find((k) => k.id === id) : undefined)
+    ?? c.characters.find((k) =>
+      key(k.name.replace(/\(.*\)/, "")) === name);
 }
 
 function check(c: ContinuitySheet, s: Shot): string | VoiceJob {
   const line = s.line;
   if (!line) return "";
+  if (!line.text.trim()) return `shot ${s.id}: the line of `
+    + `${line.who.trim() || "the speaker"} has no words`;
   const k = findSpeaker(c, line.who);
   if (!k) return `shot ${s.id}: ${line.who} is not a character of the `
     + "continuity sheet";

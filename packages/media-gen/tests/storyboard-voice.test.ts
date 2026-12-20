@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   emptyContinuity, planVoices, Sheet, type ContinuitySheet,
 } from "../src";
+import { lineLanguage } from "../src/storyboard-voice";
 import type { Shot } from "../src/storyboard-shots";
 
 const MARIAM = "voice-mariam-01";
@@ -78,5 +79,34 @@ describe("a voice bound to a character", () => {
   it("plans no job for a silent shot", () => {
     const p = planVoices(cast(), [SILENT]);
     expect(p).toEqual({ ok: true, jobs: [] });
+  });
+
+  it("tells apart speakers whose names are in Arabic script", () => {
+    const c = emptyContinuity();
+    c.characters.push({ id: "maryam", name: "مريم", references: [],
+      voice: { id: MARIAM, language: "ar" } });
+    c.characters.push({ id: "omar-ar", name: "عمر", references: [],
+      voice: { id: OMAR, language: "ar" } });
+    const p = planVoices(c, [shot("s1-1", "عمر", "تفضل"),
+      shot("s1-2", "مريم", "شكرا")]);
+    expect(p.ok).toBe(true);
+    if (!p.ok) return;
+    expect(p.jobs.map((j) => j.voiceId)).toEqual([OMAR, MARIAM]);
+    const nobody = planVoices(c, [shot("s1-3", "سالم", "تفضل")]);
+    expect(nobody.ok).toBe(false);
+    if (!nobody.ok) expect(nobody.problems[0]).toMatch(/s1-3.*not a char/);
+  });
+
+  it("takes Arabic presentation forms as Arabic", () => {
+    expect(lineLanguage("\uFEE3\uFEAE\uFEA4\uFE92\uFE8E")).toBe("ar");
+    expect(lineLanguage("\uFDFA")).toBe("ar");
+  });
+
+  it("refuses a speaker with no name and a line with no words", () => {
+    const blank = planVoices(cast(), [shot("s1-1", "  ", "Hello")]);
+    expect(blank.ok).toBe(false);
+    const mute = planVoices(cast(), [shot("s1-2", "Omar", "   ")]);
+    expect(mute.ok).toBe(false);
+    if (!mute.ok) expect(mute.problems[0]).toMatch(/s1-2.*no words/);
   });
 });
