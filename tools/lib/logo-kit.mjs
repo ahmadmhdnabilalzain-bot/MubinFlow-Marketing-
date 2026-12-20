@@ -94,12 +94,14 @@ export const slugOf = (s) => String(s).toLowerCase()
 /** Builds the kit: files (both languages, cards, signatures, stamps) and
  * the checks it passed. Throws KitRefused, naming every gap, when the
  * sheet is short or any check fails: nothing is then made. */
-export async function makeKit(route, sheet) {
+export async function makeKit(route, sheet, pictures = {}) {
   const identity = fitIdentity(route, sheet);
   if (!identity) throw new KitRefused([`the mark ${route.mark} is too `
     + 'fine to pass the legibility gate at any size']);
   const kit = await KIT.buildBusinessKit({ identity, sheet,
-    langs: ['en', 'ar'] });
+    langs: ['en', 'ar'],
+    ...(pictures.hero ? { photo: pictures.hero } : {}),
+    ...(pictures.detail ? { detail: pictures.detail } : {}) });
   const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
   // the logo itself: English, Arabic, bilingual, stacked and mark-only,
   // in colour, one colour, reversed and black, as svg, pdf and png

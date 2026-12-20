@@ -11,10 +11,12 @@ import { fileURLToPath } from 'node:url';
 import { claudeAsk as raw } from './lib/claude-ask.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { orderAsk } from './lib/order-context.mjs';
+import { seatWorkProblem } from './lib/seat-work.mjs';
 import { withUsage, writeCap, writeOrderId } from './lib/usage.mjs';
 import { buildSystem } from './media-review.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
-import { makers, orderStore } from './lib/logo-run.mjs';
+import { makers, orderStore, writeSignedBrief } from
+  './lib/logo-run.mjs';
 import { markPool, OFFERED } from './lib/logo-routes.mjs';
 import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
@@ -42,9 +44,12 @@ export async function main() {
   const asked = [];
   // The owner's judging hold (4oj, 4ok) refuses a paid run here while
   // it stands: only a dry run, with stand-in agents, goes on.
+  // Making passes as seat work (org/seat-work.json); judging does not:
+  // the approval seats and the read-back stay "ready to judge".
   if (!process.argv.includes('--dry')) {
-    await ensureReferences({ pack: ['logo-designer', 'creative-director',
-      'business-kit-designer', 'quality-reviewer'] });
+    const why = seatWorkProblem('logo-making', 'logo-routes');
+    if (why) throw new Error(`logo making is held: ${why}`);
+    await ensureReferences({ pack: ['logo-designer'] }, { seatWork: true });
   }
 
   // The order file every agent call is given first (LEDGER 4kh, 4px).
@@ -98,40 +103,14 @@ export async function main() {
   const ask = DRY ? async (task) => JSON.stringify(/Make set/.test(task)
     ? dryRoutes(takenIn(task)) : { route: { ...dryRoutes().routes[2] } })
     : (task) => call('logo-routes', 'logo-designer', task);
-  const dryRead = async () => cafeSheet().tradeName.en;
-  const readBack = DRY ? dryRead : (png) => withUsage({ job: JOB,
-    step: 'read-back',
-    role: 'quality-reviewer' }, async () => {
-    const r = await claudeAsk({ model: 'claude-haiku-5-5', system: 'Read '
-      + 'the text in the picture. Reply with the text only.',
-    task: 'What does this logo say?',
-    files: [{ name: 'logo.png', bytes: png }] });
-    asked.push({ step: 'read-back', seat: 'quality-reviewer',
-      model: r.model, costUsd: r.costUsd });
-    return r.text;
-  });
-
-  const VX = await import(new URL('../packages/vector-kit/src/index.ts',
-    import.meta.url).href);
-  async function seatAsk(q, st) {
-    if (DRY) return q.kind === 'consult' ? { stance: 'approve' }
-      : { verdict: 'approve', reasons: [] };
-    const route = (await import('./lib/logo-run.mjs')).currentRoute(st);
-    const png = (await VX.renderPng(route.svg, 512, '#ffffff')).png;
-    const files = [{ name: 'logo.png', bytes: png }];
-    const kit = st.get('kit-checks.json', []);
-    const task = `Approval of the business kit for ${route.name}. `
-      + `Question kind: ${q.kind}. The picked route: `
-      + `${JSON.stringify({ ...route, svg: undefined })}. The kit passed `
-      + `${kit.length} checks, in English and Arabic: cards, signatures, `
-      + 'vcards, profile, letterheads, four stamps. Gates: '
-      + `${JSON.stringify((st.get('gates.json', {}).stranger ?? [])
-        .map((c) => `${c.id}: ${c.verdict}`))}. `
-      + (q.kind === 'consult' ? `Question for you: ${q.question}. Reply `
-        + 'JSON {"stance":"approve"|"return","reasons":[]}.'
-        : 'Reply JSON {"verdict":"approve"|"return"|"doubt","reasons":[]}.');
-    const text = await call('approval', q.seat, task, files);
-    return JSON.parse(/\{[\s\S]*\}/.exec(text)[0]);
+  // Judging is held (LEDGER 4oj, 4ok, 4sm): the name read-back and the
+  // approval seats are NOT called in any mode. They answer as stand-ins
+  // and every record says "ready to judge".
+  const readBack = async () => cafeSheet().tradeName.en;
+  async function seatAsk(q) {
+    const why = ['ready to judge (4oj): not judged by an agent'];
+    return q.kind === 'consult' ? { stance: 'approve', reasons: why }
+      : { verdict: 'approve', reasons: why };
   }
 
   const st = orderStore(path.join(out, 'order'));
@@ -163,6 +142,8 @@ export async function main() {
     const s = logoState(await events(), iso());
     say(`\n== ${label}: ${ran.map((r) => `${r.slot}:${r.state}`).join(', ')
       || 'nothing to run'} -> next: ${s.step}`);
+    const js = await records.get('job-state', 'cafe/logo-order:L1');
+    if (js?.lastError) say(`  last error: ${js.lastError}`);
     return s;
   }
   const fail = (m2) => { console.error(`FAILED: ${m2}`); process.exit(1); };
@@ -171,6 +152,8 @@ export async function main() {
   st.put('brief.json', cafeBrief);
   st.put('sheet.json', cafeSheet());
   await add({ kind: 'intake' });
+  writeSignedBrief(root, 'logo-cafe-1', cafeBrief, 'Salma Al Mansoori',
+    '2026-12-20');
   await add({ kind: 'brief-confirmed' });
   let s = await tick('before payment (nothing may run)');
   if (s.step !== 'payment') fail('the order should wait for payment');
@@ -178,7 +161,7 @@ export async function main() {
   const { pay, asked: sessions } = payPort();
   const want = { client: 'cafe', order: 'logo-cafe-1', amount: 150000 };
   const made = await pay.create({ client: want.client, period: want.order,
-    email: 'salma@zaytoon.example', idempotencyKey: 'logo-cafe-1',
+    email: 'salma@zaytoon-cafe-dubai.com', idempotencyKey: 'logo-cafe-1',
     amount: want.amount, successUrl: 'https://example.test/ok',
     cancelUrl: 'https://example.test/no', lines: [{ quantity: 1,
       unit: want.amount, description: 'Logo and business kit' }] });
@@ -235,7 +218,7 @@ export async function main() {
   s = await tick('pick locked: kit, gates, approval');
   // 6. The client reviews: one fact correction (free) and one taste round.
   await add({ kind: 'revision-asked', matter: 'fact', at: iso() });
-  st.put('corrections.json', { phones: ['+971 4 000 9876'] });
+  st.put('corrections.json', { phones: ['+971 4 555 0190'] });
   await add({ kind: 'revision-asked', matter: 'taste', at: iso() });
   fs.writeFileSync(path.join(st.dir, 'revision.txt'),
     'Slightly deeper green and a bolder face for the name, please.');
