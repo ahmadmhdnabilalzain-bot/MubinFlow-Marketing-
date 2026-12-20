@@ -67,7 +67,8 @@ export async function ask(ctx, { model, system, task, stepKind, lean }) {
       : withKnowledge(system, k), task, 0) };
   let faults = [];
   try {
-    await withUsage({ job: JOB, ...ctx }, () => gatedCommand(spec,
+    const who = { job: JOB, service: ctx.service, ...ctx };
+    await withUsage(who, () => gatedCommand(spec,
       async (k) => {
         const sys = lean ? `${lean.prefix}\n\n${system}\n\n${lean.tail}\n\n${
           lean.order}` : withKnowledge(system, k);

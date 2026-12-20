@@ -36,6 +36,17 @@ export function totalsOf(rs) {
   totalUsd: sum(rs.map((r) => r.A.costUsd + r.B.costUsd + r.judge.costUsd)) };
 }
 
+const NOTES = ["Prefix tokens are what the call read in all (input, cache "
+  + "read, cache write), the command's own overhead included.",
+"Cost is confounded by the cache: arm A's second brief of a service read "
+  + "its warm prefix; arm B's prefix holds the role's own pack, so a "
+  + "different role of the same service starts cold.",
+"Arm B's usage lines carry today's door record: the gateway opens "
+  + "today's door for its record and gates; arm B's own text is what was "
+  + "sent, and its size is measured here.",
+"Gate faults are checkOutput's; judge-seen faults are the blind judge's "
+  + "own list, unchecked."];
+
 export function reportOf(list) {
   const rs = [...list].sort((a, b) => a.id.localeCompare(b.id));
   const t = totalsOf(rs);
@@ -49,5 +60,5 @@ export function reportOf(list) {
   `briefs ${t.briefs}, B wins ${t.bWins} (${f2(t.bRate * 100)} %)`,
   arm("A"), arm("B"),
   `judge calls USD ${f2(t.judgeUsd)}; all calls USD ${f2(t.totalUsd)}`,
-  ].join("\n")}\n`;
+  "", "NOTES", ...NOTES].join("\n")}\n`;
 }
