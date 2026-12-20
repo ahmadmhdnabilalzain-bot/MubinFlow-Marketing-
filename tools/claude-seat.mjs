@@ -11,6 +11,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
+import { seatCapUsd, seatCostProblem } from "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
@@ -34,11 +35,23 @@ export function parse(argv) {
   return a;
 }
 
-function claude(alias, system, task) {
+/** A lean call carries none of the host's skills, commands or tool
+ * servers: a seat's reply needs only its rules and the message. On a
+ * host with many plugins the rest was about 395,000 tokens a call. */
+export const LEAN = ["--disable-slash-commands", "--strict-mcp-config",
+  "--mcp-config", '{"mcpServers":{}}'];
+
+/** The command's arguments for one call. */
+export function claudeArgs(alias, system, lean = false) {
+  const args = ["-p", "--model", alias, "--output-format", "json",
+    "--tools", "", "--no-session-persistence", ...(lean ? LEAN : [])];
+  if (system) args.push("--system-prompt", system);
+  return args;
+}
+
+function claude(alias, system, task, lean = false) {
   return new Promise((resolve, reject) => {
-    const args = ["-p", "--model", alias, "--output-format", "json",
-      "--tools", "", "--no-session-persistence"];
-    if (system) args.push("--system-prompt", system);
+    const args = claudeArgs(alias, system, lean);
     const p = spawnClaude(args);
     let out = ""; let err = "";
     p.stdout.on("data", (d) => (out += d));
@@ -67,8 +80,11 @@ export async function main(argv) {
     role: a.role ?? "arabic-seat" }, () => gatedCommand({
     provider: "anthropic", model: a.model,
     estimateUsd: ESTIMATE_USD[alias] }, async (k) => {
-    const j = JSON.parse(await claude(alias, withKnowledge(system, k),
-      task));
+    const full = withKnowledge(system, k);
+    // a seat's reply has a cap, held before the call is made (4td)
+    const over = a.work && seatCostProblem(alias, full, task);
+    if (over) throw new Error(`seat spend refused: ${over}`);
+    const j = JSON.parse(await claude(alias, full, task, !!a.work));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     if (!served.some((m) => m.startsWith(a.model.replace(/\[.*$/, "")))) {
@@ -82,6 +98,10 @@ export async function main(argv) {
   }));
   fs.writeFileSync(a.out, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);
+  if (a.work && r.costUsd > seatCapUsd()) {
+    console.error(`warning: this reply cost more than its cap of USD `
+      + `${seatCapUsd().toFixed(2)}`);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
