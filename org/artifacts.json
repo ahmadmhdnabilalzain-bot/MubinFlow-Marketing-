@@ -441,8 +441,8 @@
       "signOff": null
     },
     {
-      "id": "change-order",
-      "name": "Change to scope, price or dates, for approval",
+      "id": "request-routing",
+      "name": "Where a request goes: scope and dates, no price",
       "stage": "planning",
       "inProduct": true,
       "producer": "account-manager",

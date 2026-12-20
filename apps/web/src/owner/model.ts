@@ -55,8 +55,8 @@ export function sheetValue(lang: Lang, kind: Kind, v: Cell):
 }
 
 export const SUBJECTS = ["overview", "clients", "client", "orders",
-  "order", "health", "costs", "quality", "standing", "agents",
-  "rules"] as const;
+  "order", "health", "costs", "support", "quality", "standing",
+  "agents", "rules"] as const;
 export type Subject = (typeof SUBJECTS)[number];
 export const isSubject = (s: unknown): s is Subject =>
   (SUBJECTS as readonly unknown[]).includes(s);

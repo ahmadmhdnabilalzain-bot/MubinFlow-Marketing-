@@ -47,4 +47,12 @@ describe("the tab bar marks the right tab", () => {
     expect(tabOn("/client/orders", "/client/account", also)).toBe(false);
     expect(tabOn("/client/chat", "/client/chat")).toBe(true);
   });
+  it("keeps the service a button named, and drops an unknown one", () => {
+    expect(startTarget({ signedIn: true, service: "logo" }))
+      .toBe("/client?service=logo");
+    expect(startTarget({ signedIn: false, service: "social-content" }))
+      .toContain("service=social-content");
+    expect(startTarget({ signedIn: true, service: "bank" }))
+      .toBe("/client");
+  });
 });

@@ -2,7 +2,7 @@
 // event opens the order and issues its invoice; a failed one holds
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
-import type { Book } from "./book";
+import type { Book, Order } from "./book";
 import { ensureInvoice, type Supplier } from "./invoice";
 import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -13,6 +13,11 @@ export type CallbackCode = "bad-signature" | "bad-event" | "not-connected"
 
 export type CallbackDeps = {
   book: Book; pay: PayPort; supplier: Supplier; now: () => Date;
+  /** LEDGER 4rp: called once, at the moment the verified event opens
+   * the order, to start the concept run at once: no tick to wait for,
+   * no person, no cancel window. Never called for a repeat event, a
+   * forged one or a failed payment. */
+  onPaid?: (order: Order) => Promise<void>;
 };
 
 /** `applied` is false when the event had been handled before. */
@@ -38,6 +43,7 @@ export async function handleCallback(d: CallbackDeps, body: string,
       supplier: d.supplier, order: now, at });
     if (inv) await d.book.saveOrder({ ...now, invoice: inv.number });
   }
+  if (first && now.state === "paid" && d.onPaid) await d.onPaid(now);
   return { ok: true, applied: first };
 }
 

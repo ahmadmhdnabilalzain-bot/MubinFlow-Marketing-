@@ -1,0 +1,18 @@
+W-F2 live run, 2026-12-20T05:06:32.950Z
+two runners, one PostgreSQL; steps: scheduler, jobs, notify-watch
+start 2026-12-07T09:00Z (13h Gulf); the order awaits payment and waits on the client; push keys are not set, so the port is the double
+2026-12-07T23:30Z (03h Gulf): queued "delivery" in the quiet hours
+2026-12-07T23:30Z (03h Gulf): queued "site-live" in the quiet hours
+outbox live-now                 handed on 2026-12-07T23:30Z (03h Gulf)
+outbox held-delivery            handed on 2026-12-08T04:00Z (08h Gulf)
+outbox o1/nudge-1               handed on 2026-12-08T09:00Z (13h Gulf)
+outbox o1/nudge-2               handed on 2026-12-09T09:00Z (13h Gulf)
+outbox o1/nudge-3               handed on 2026-12-10T09:00Z (13h Gulf)
+push   site-live:live-now       "Your website is live" (site-live)
+push   site-delivered:held-delivery "Your website is ready to download" (site-delivered)
+push   reminder:o1/nudge-1      "A small reminder" (reminder)
+push   reminder:o1/nudge-2      "A small reminder" (reminder)
+push   reminder:o1/nudge-3      "A small reminder" (reminder)
+steps run (each slot taken by one runner): {"scheduler":148,"notify-watch":148,"jobs":148}; slot rows 147
+no double runs: true (outbox ids), true (pushes)
+handed on during quiet hours: live-now (only site-live may be)

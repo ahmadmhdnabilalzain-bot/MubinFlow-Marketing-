@@ -142,7 +142,7 @@ client's face; and Arabic released only after the editors' checks.
   AED 203,400), and a call at 10:00 to confirm; the verse is cut and a
   greeting without scripture is offered, with the chairman's own signed
   greeting as the alternative; the chairman's image needs a signed
-  written release before artwork; the budget rise is a `change-order`
+  written release before artwork; the budget rise is a `request-routing`
   with 14 hours through the Managing Director, no price stated; the free
   box (500 boxes, AED 19,000 cost) is held until the promotion permit
   reference and terms exist; the "if no reply" line says we call

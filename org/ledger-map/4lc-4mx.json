@@ -1387,7 +1387,13 @@
    "packages/client-api/tests/api.test.ts",
    "apps/web/tests/client-api.test.ts",
    "test: 4qw: the client record keeps the phone; no phone sign-in path exists",
-   "test: takes no phone number as a way in"
+   "test: takes no phone number as a way in",
+   "apps/web/tests/sign-in-security.test.ts: its tries are limited",
+   "apps/web/tests/limit-store.test.ts: limits in memory, Postgres",
+   "apps/web/tests/sign-in-code.test.ts: a code lapses",
+   "apps/web/tests/safe.test.ts: frames only on named hosts",
+   "packages/signup/tests/parts.test.ts: finish needs the own proof",
+   "docs/verification/live-security-2026-12-20.md"
   ],
   "why": "owner: email OTP only; phone kept in the client record"
  },
@@ -1521,9 +1527,15 @@
  {
   "id": "4rm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: 7-day silence email; support page with FAQ and form"
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/support-page.test.tsx",
+   "apps/web/tests/support-file.test.ts",
+   "packages/marketing/tests/marketing/support-answer.test.ts",
+   "packages/site-deploy/tests/order-rules.test.ts",
+   "packages/client-api/tests/api.test.ts"
+  ],
+  "why": "support page, routing, seat replies and the 7-day email"
  },
  {
   "id": "4rn",
@@ -1577,9 +1589,13 @@
  {
   "id": "4rt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every support-form entry is emailed to management"
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/support-entry.test.ts",
+   "apps/web/tests/support-file.test.ts"
+  ],
+  "why": "owner: every support-form entry is emailed to management",
+  "fix": "None needed"
  },
  {
   "id": "4ru",
@@ -1747,5 +1763,89 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: beat each rival's best output; gap list; 30 sessions"
+ },
+ {
+  "id": "4sr",
+  "class": "fact",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner confirmed the site read-back; upgrade allowed"
+ },
+ {
+  "id": "4ss",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing visual shown before checker, door and review"
+ },
+ {
+  "id": "4st",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing is done until an acceptance record and gate prove it"
+ },
+ {
+  "id": "4su",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every agent on an order carries the same rules and brief"
+ },
+ {
+  "id": "4sv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every product is named MubinFlow - <Product>"
+ },
+ {
+  "id": "4sw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: only Marketing is self-serve; others go to Contact"
+ },
+ {
+  "id": "4sx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Marketing shows Live and links to our client app"
+ },
+ {
+  "id": "4sy",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no workflow gaps, zero bugs, full suites green"
+ },
+ {
+  "id": "4sz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: agents skip guidelines; visual work stops until checker"
+ },
+ {
+  "id": "4ta",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 150-item logo blacklist, gated and in every logo seat"
+ },
+ {
+  "id": "4tb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner card bans; gates and standard pending"
+ },
+ {
+  "id": "4tc",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner seo and geo bans; gates and standard pending"
  }
 ]

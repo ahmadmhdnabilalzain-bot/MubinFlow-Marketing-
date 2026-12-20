@@ -91,7 +91,7 @@ export const GREQS = [
     `${MT}floor-gate.test.ts`), says: 'holds the work after two returns' }] },
   { id: 'free-revision', ledger: '4qr, 4qy', text: 'two revision ' +
     'rounds are included; a third is refused (rounds-used), and nothing ' +
-    'is priced: no change order is opened',
+    'is priced: no new order is opened',
   probes: [{ ...fn(`${MK}job-delivery.ts`, 'marketingAdjustmentAsked',
     `${MT}adjust-chat.test.ts`), says: 'two rounds by default' }] },
   { id: 'ok-brief-client', ledger: '4lm 1', text: 'the client confirms ' +

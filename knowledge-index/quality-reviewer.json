@@ -16,9 +16,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"270c8bc912",
+   "hash":"e63a6bab29",
    "tags":[
-   "round","client","work","order","never","payment","price","refund"
+   "round","client","work","never","order","payment","refund","account"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [11,2,"The terms"],
@@ -1410,7 +1410,7 @@
   ]},
   {"file":
    "defect-root-cause.md",
-   "hash":"fb5d48b936",
+   "hash":"d499fa7b39",
    "tags":[
    "cause","defect","check","causes","change","code","record","counts"
   ],"sections":[

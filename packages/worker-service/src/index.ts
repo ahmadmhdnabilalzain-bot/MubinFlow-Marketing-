@@ -8,6 +8,7 @@ export {
 } from "./settings";
 export type {
   JobPorts, JobResult, ServiceHost, ServicePorts, WalkRequest,
+  WebsiteOrderPorts,
 } from "./types";
 export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
@@ -19,3 +20,21 @@ export { writeLearningNote, hourToPost } from "./figures-learn";
 export type { FigureDeps } from "./figures-deps";
 export { gulfDay, spendGates, type SpendAnswer, type UnitGate,
   type WalkGate } from "./spend-gate";
+export { runJobs, type JobEnv, type JobRan } from "./jobs";
+export {
+  SEARCH_STEPS, clientStep as searchClientStep, newOrder as newSearchOrder,
+  nextStep as nextSearchStep, tick as tickSearchOrder,
+  type SearchOrder, type SearchPorts,
+} from "./search-order";
+export {
+  changeSetOf, packFiles as searchPackFiles, setProblems as searchSetProblems,
+  type ChangeSet,
+} from "./search-set";
+export {
+  recordClientStep as recordSearchStep, searchJobs,
+  startSearchOrder,
+} from "./search-jobs";
+export type { SearchJobPorts } from "./search-jobs";
+export {
+  folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
+} from "./search-adapters";

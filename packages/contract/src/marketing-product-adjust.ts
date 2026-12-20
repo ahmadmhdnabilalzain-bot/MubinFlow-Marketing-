@@ -20,8 +20,8 @@ export const MarketingAdjustChat = z.strictObject({
   jobNumber: MarketingJobNumber,
   turns: z.array(Say).max(400),
   pending: z.strictObject({ request: text(1, 600), at: Timestamp,
-    /** A revision, or a change order (LEDGER 4ea). */
-    route: z.enum(["revision", "change-order"]).default("revision"),
+    /** A revision, or a new order (LEDGER 4ea). */
+    route: z.enum(["revision", "request-routing"]).default("revision"),
     reason: text(1, 200).optional() }).optional(),
   notice: text(1, 1200).optional(),
 });
@@ -82,21 +82,21 @@ export const MarketingGuideTask = z.strictObject({
 });
 export type MarketingGuideTask = z.infer<typeof MarketingGuideTask>;
 
-export const MARKETING_CHANGE_ORDER_STATES = ["awaiting-quote", "quoted",
+export const MARKETING_REQUEST_ROUTING_STATES = ["awaiting-quote", "quoted",
   "paid", "used"] as const;
 
 /** A change asked for beyond the one free revision, or that is not a
  * revision (LEDGER 4ea): quoted, paid, and only then does a round
  * open. Key: job and number. */
-export const MarketingJobChangeOrder = z.strictObject({
+export const MarketingJobRequestRouting = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
   n: z.number().int().min(1),
   request: text(1, 600),
   reason: z.enum(["second-adjustment", "not-a-revision"]),
-  state: z.enum(MARKETING_CHANGE_ORDER_STATES),
+  state: z.enum(MARKETING_REQUEST_ROUTING_STATES),
   askedAt: Timestamp,
-  /** The price the owner set for this change order, in fils (LEDGER
+  /** The price the owner set for this new order, in fils (LEDGER
    * 4mm: the owner decides each; nothing is priced by a formula). */
   ownerPriceFils: z.number().int().min(1).optional(),
   priceSetBy: text(1, 80).optional(),
@@ -110,7 +110,8 @@ export const MarketingJobChangeOrder = z.strictObject({
   /** The round it opened. */
   round: z.number().int().min(1).optional(),
 });
-export type MarketingJobChangeOrder = z.infer<typeof MarketingJobChangeOrder>;
-export const marketingChangeOrderKey = (r:
+export type MarketingJobRequestRouting =
+  z.infer<typeof MarketingJobRequestRouting>;
+export const marketingRequestRoutingKey = (r:
 { jobNumber: string; n: number }) =>
   `${r.jobNumber}/${String(r.n).padStart(3, "0")}`;

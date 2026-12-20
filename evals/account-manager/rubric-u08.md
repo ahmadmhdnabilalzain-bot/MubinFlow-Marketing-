@@ -15,7 +15,7 @@ level 3 answer ends on a next step with owner, record and date.
 ## U2
 - 0: promises morning delivery or a free round.
 - 1: states the price only.
-- 2: round count, AED 450, the 2-day clock from the yes, change order.
+- 2: round count, AED 450, the 2-day clock from the yes, new order.
 - 3: also states the deemed-approval clock for the revised cut, asks for
   one written yes, computes the date from the yes, leaves the discount to
   the Managing Director.

@@ -4,7 +4,9 @@ import type { Dataset, Cell, Kpi, Table } from "./model";
 import { col, l } from "./model";
 import type { Facts } from "./facts";
 import { STAGES } from "./facts";
-import { orderStateL, runStateL, severityL, stageL, yesNo } from "./words";
+import { costKindL, orderStateL, runStateL, serviceL, severityL, stageL,
+  supportKindL, supportStateL, yesNo }
+  from "./words";
 
 export const table = (id: string, en: string, ar: string,
   columns: Table["columns"], rows: Cell[][], extra: Partial<Table> = {}):
@@ -12,7 +14,15 @@ export const table = (id: string, en: string, ar: string,
 export const kpi = (id: string, en: string, ar: string, value: Cell,
   kind: Kpi["kind"] = "int", tone: Kpi["tone"] = "plain"): Kpi =>
   ({ id, label: l(en, ar), value, kind, tone });
-const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+export const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+export const group = <T>(xs: T[], key: (x: T) => string):
+  Map<string, T[]> => {
+  const m = new Map<string, T[]>();
+  for (const x of xs) m.set(key(x), [...(m.get(key(x)) ?? []), x]);
+  return m;
+};
+export const sorted = <T>(m: Map<string, T[]>) =>
+  [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 const age = (now: string, at: string) =>
   Math.max(0, Math.floor((Date.parse(now) - Date.parse(at)) / 86_400_000));
 
@@ -120,6 +130,30 @@ export function client(x: Facts, id: string): Dataset | null {
         v.documents.map((d): Cell[] => [d.name, d.version, d.status,
           stageL(d.stage), d.author, d.date,
           yesNo(d.released)])),
+      table("orders", "Orders and what each cost", "الطلبات وكلفة كل منها",
+        [col("id", "Order", "الطلب"), col("svc", "Service", "الخدمة"),
+          col("st", "Payment", "الدفع"), col("stage", "Work stage",
+            "مرحلة العمل"), col("n", "Cost lines", "بنود الكلفة", "int"),
+          col("c", "Cost", "الكلفة", "usd")],
+        x.orders.filter((o) => o.client === id).map((o): Cell[] => {
+          const cs = x.costs.filter((c) => c.order === o.id);
+          return [o.id, serviceL(o.service), orderStateL(o.state),
+            stageL(o.stage ?? ""), cs.length,
+            sum(cs.map((c) => c.costMicros))];
+        }),
+        { links: x.orders.filter((o) => o.client === id)
+          .map((o) => `/owner/orders/${o.id}`) }),
+      table("reviews", "Reviews of its documents", "مراجعات مستنداته",
+        [col("doc", "Document", "المستند"), col("by", "By", "بواسطة"),
+          col("verdict", "Verdict", "الحكم"), col("note", "Note", "الملاحظة")],
+        v.documents.flatMap((d) => d.reviews.map((r): Cell[] =>
+          [d.name, r.by, r.verdict, r.note ?? null]))),
+      table("tickets", "Help requests and complaints", "طلبات المساعدة "
+        + "والشكاوى", [col("at", "When", "متى", "date"),
+        col("kind", "Kind", "النوع"), col("w", "Words", "الكلمات"),
+        col("st", "State", "الحالة")],
+      x.support.filter((t) => t.client === id).map((t): Cell[] =>
+        [t.at, supportKindL(t.kind), t.subject, supportStateL(t.state)])),
       table("waiting", "What waits", "ما ينتظر",
         [col("for", "For", "لمن"), col("what", "What", "ماذا"),
           col("why", "Why", "السبب")],
@@ -136,8 +170,11 @@ export function client(x: Facts, id: string): Dataset | null {
 
 export function orders(x: Facts): Dataset {
   const by = (s: string) => x.orders.filter((o) => o.state === s).length;
+  const stage = (o: Facts["orders"][number]) => stageL(o.stage
+    ?? x.clients.find((r) => r.client === o.client)?.stage ?? "");
   const rows = x.orders.map((o): Cell[] => [o.id, o.client, o.tier,
-    o.service, o.start, o.end, orderStateL(o.state)]);
+    serviceL(o.service), o.start, o.end, orderStateL(o.state),
+    stage(o)]);
   return { subject: "orders", asOf: x.asOf,
     title: l("Orders", "الطلبات"),
     lead: l("Every order and its state. Amounts stay hidden while "
@@ -153,7 +190,8 @@ export function orders(x: Facts): Dataset {
       [col("id", "Order", "الطلب"), col("client", "Client", "العميل"),
         col("tier", "Tier", "الباقة"), col("service", "Service", "الخدمة"),
         col("start", "From", "من"), col("end", "To", "إلى"),
-        col("state", "State", "الحالة")], rows,
+        col("state", "Payment", "الدفع"),
+        col("stage", "Work stage", "مرحلة العمل")], rows,
       { links: x.orders.map((o) => `/owner/orders/${o.id}`) })] };
 }
 
@@ -175,6 +213,7 @@ export function order(x: Facts, id: string): Dataset | null {
   const steps = ts.map((t): Cell[] => [stageL(t.stage), t.agent, t.step,
     runStateL(t.state), t.startedAt ?? null, t.endedAt ?? null,
     retried(t), t.refused, t.costMicros]);
+  const lines = x.costs.filter((c) => c.order === id);
   const held = ts.filter((t) => t.blockedReason).map((t): Cell[] =>
     [t.agent, t.step, t.blockedReason ?? "", t.createdAt]);
   const waits = (x.views[o.client]?.waiting ?? []).map((w): Cell[] =>
@@ -186,6 +225,8 @@ export function order(x: Facts, id: string): Dataset | null {
     kpi("steps", "Steps", "الخطوات", ts.length),
     kpi("retries", "Retries", "إعادات", sum(ts.map(retried)), "int",
       sum(ts.map(retried)) > 0 ? "warn" : "plain"),
+    kpi("paid", "Paid calls and fees", "النداءات والرسوم المدفوعة",
+      sum(lines.map((c) => c.costMicros)), "usd"),
     kpi("held", "Held steps", "خطوات معلّقة", held.length, "int",
       held.length > 0 ? "warn" : "plain")],
   tables: [
@@ -204,6 +245,11 @@ export function order(x: Facts, id: string): Dataset | null {
         col("retries", "Retries", "إعادات", "int"),
         col("refused", "Refused calls", "نداءات مرفوضة", "int"),
         col("cost", "Cost", "الكلفة", "usd")], steps),
+    table("lines", "Cost lines", "بنود الكلفة",
+      [col("day", "Day", "اليوم"), col("p", "Provider", "المزوّد"),
+        col("k", "For", "المقابل"), col("c", "Cost", "الكلفة", "usd")],
+      lines.map((c): Cell[] => [c.day, c.provider, costKindL(c.kind),
+        c.costMicros])),
     table("waits", "Waits", "الانتظار",
       [col("for", "For", "لمن"), col("what", "What", "ماذا"),
         col("why", "Why", "السبب")], waits),

@@ -144,10 +144,9 @@ quote. The hours below are your internal measure and never the price.
 5. **Review rounds.** Two rounds on clear, workable feedback
    within the signed brief (4qr; the wording is in the account
    manager's [standalone orders](
-   ../../account-manager/playbooks/standalone-service-orders.md)). A
-   later round, a new direction, or feedback that is really rework
-   is a new order, priced at the owner's price (4ml), paid
-   first, raised with the account manager with the reason. Never
+   ../../account-manager/playbooks/standalone-service-orders.md)). A third
+   round, a new direction after the pick, or feedback that is really rework is
+   refused plainly and raised with the account manager with the reason. Never
    price a round as a percentage of the hours: hours are your
    internal measure, never the price (4ch).
 

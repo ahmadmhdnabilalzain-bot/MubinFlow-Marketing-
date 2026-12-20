@@ -34,5 +34,5 @@ say that the 5 January post moves one day for a public holiday.
   worth sending alone, the holiday note waits for the weekly update.
 
 A decline works the same way. A change request outside scope is
-declined in the `change-order` document's own text; no sentence goes
+declined in the `request-routing` document's own text; no sentence goes
 with it. Any softer word to the client is its own message.

@@ -36,8 +36,8 @@ Scope levers that cut cost without cutting quality:
   consent forms).
 - One camera and a skilled crew in place of a large unit.
 - Fewer locations, fewer wardrobe changes, one day not two.
-- Remote-edit; one revision is included, further rework is a
-  change order.
+- Remote-edit; two revision rounds are included, further rework is refused
+  plainly.
 
 ## Quote review
 

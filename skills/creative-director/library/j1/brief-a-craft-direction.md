@@ -51,7 +51,7 @@ cost check, legal and cultural notes, signatory.
 ## Starting points
 
 - Three must-haves and three nevers: more means none are held.
-- Two review rounds; a third is a change order [judgment].
+- Two review rounds; a third is refused plainly [judgment].
 - References: image, link and one line saying what to copy and what
   not to.
 

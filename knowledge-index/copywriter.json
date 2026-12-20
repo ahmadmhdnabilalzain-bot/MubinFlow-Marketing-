@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"48f14993d1",
+   "hash":"1a740227e5",
    "tags":[
    "frameworks","playbooks","read","examples","copy","arabic","checks",
    "claims"
@@ -1223,6 +1223,17 @@
    [142,2,"Hand-offs"]
   ]},
   {"file":
+   "site-text-we-write.md",
+   "hash":"2e05e06f5e",
+   "tags":[
+   "text","site","pages","write","client","read","arabic","lines"
+  ],"sections":[
+   [1,1,"Framework: we write and rework all site text, in Englis…"],
+   [9,2,"What it means"],
+   [27,2,"Method"],
+   [37,2,"Traps"]
+  ]},
+  {"file":
    "social-search-words.md",
    "hash":"d1103d396c",
    "tags":[
@@ -2219,9 +2230,9 @@
   ]},
   {"file":
    "creator-scripts.md",
-   "hash":"e43e30d27b",
+   "hash":"cc2124ae6b",
    "tags":[
-   "creator","hooks","scripts","line","claims","first","second","write"
+   "creator","hooks","scripts","line","claims","first","write","second"
   ],"sections":[
    [1,1,"Playbook: creator-led hooks and scripts"],
    [3,2,"Trigger"],

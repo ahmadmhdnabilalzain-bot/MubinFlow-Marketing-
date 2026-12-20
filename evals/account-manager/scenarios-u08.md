@@ -11,7 +11,7 @@ guests; nobody approved it; branches have crowds.
 ## Scenario U2 (set A): contract rules in the message
 Contract: a deliverable is deemed approved after 3 working days of
 silence; two rounds included; a further round is AED 450 and takes 2
-working days from the accepted change order. At 21:00 the client asks for
+working days from the accepted new order. At 21:00 the client asks for
 a third round "only the music", wanted by morning. Draft the reply.
 
 ## Scenario U3 (set A): two senior instructions

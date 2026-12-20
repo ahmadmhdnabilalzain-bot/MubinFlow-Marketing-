@@ -781,15 +781,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rm",
-  "grade": "missing",
-  "unit": "support-page",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rn",
   "grade": "missing",
   "unit": "W-C",
@@ -838,15 +829,6 @@
   "id": "4rs",
   "grade": "missing",
   "unit": "en-ar-default",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rt",
-  "grade": "missing",
-  "unit": "support-email",
   "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",
@@ -1067,6 +1049,132 @@
   "plan": "org/rival-gaps.json with a test; launch gate reads open rows",
   "files": [
    "org/rival-gaps.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ss",
+  "grade": "missing",
+  "unit": "ui-bans",
+  "plan": "show gate: checker pass + door trace before any visual ships",
+  "files": [
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4st",
+  "grade": "missing",
+  "unit": "W-Y",
+  "plan": "acceptance register and done gate",
+  "files": [
+   "tools/lib/done-gate.mjs",
+   "org/acceptance/"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4su",
+  "grade": "missing",
+  "unit": "W-T3",
+  "plan": "door attaches full rules and order brief to every call",
+  "files": [
+   "tools/lib/agent-door.mjs",
+   "org/agent-door.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sv",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "product-name check and rename in client-facing text",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sw",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "site CTAs: only Marketing self-serve, others Contact",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sx",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "Marketing card Live, Start links to the client app",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sy",
+  "grade": "missing",
+  "unit": "W-Z",
+  "plan": "workflow gap list and one journey test per service",
+  "files": [
+   "org/workflow-gaps.json",
+   "tools/workflow-gaps.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sz",
+  "grade": "missing",
+  "unit": "W-K3",
+  "plan": "check-ui-bans over lab/ and apps/ in npm run check",
+  "files": [
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ta",
+  "grade": "missing",
+  "unit": "W-N3",
+  "plan": "logo-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/logo-bans.md",
+   "tools/lib/logo-gates.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tb",
+  "grade": "missing",
+  "unit": "W-N4",
+  "plan": "card-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/card-bans.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tc",
+  "grade": "missing",
+  "unit": "W-G3",
+  "plan": "seo-geo standard, gates, preflight wiring",
+  "files": [
+   "docs/standards/seo-geo-bans.md",
+   "tools/lib/seo-geo-gates.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

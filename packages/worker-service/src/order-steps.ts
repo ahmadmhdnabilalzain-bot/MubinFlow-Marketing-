@@ -15,6 +15,7 @@ export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
   "logo-job": say("step.logo-job"),
   "pick": say("step.pick"),
   "website-motion-choice": say("step.website-motion-choice"),
+  "brief-confirm": say("step.brief-confirm"),
   "payment": say("step.payment"),
   "approve": say("step.approve"),
   "hosting": say("step.hosting"),
@@ -37,8 +38,14 @@ export const AUTO_STEPS: Readonly<Record<string, Words & { days: number }>> =
 };
 
 /** Steps that spend on a paid call, held by the spend rule. */
-export const PAID_STEPS: readonly string[] = ["website-concept-pictures",
+export const PAID_STEPS: readonly string[] = ["council-record",
+  "website-concept", "concept-preview", "website-concept-pictures",
   "website-visuals", "website-design", "website-motion", "website-build"];
+
+/** Steps nobody takes yet (4sm): the maker's work is filed and waits
+ * for the judging the owner has held. No person, no client message. */
+export const HELD_STEPS: readonly string[] = ["ready-to-judge"];
+export const isHeldStep = (s: string) => HELD_STEPS.includes(s);
 
 export const isClientStep = (s: string) => s in CLIENT_STEPS;
 

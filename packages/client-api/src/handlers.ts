@@ -3,9 +3,11 @@
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
 import {
-  Accounts, AnswerBody, Brief, Concepts, Done, Home, Marked, Me, MessageBody,
+  Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
+  Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
-  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports,
+  PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
+  SupportFiled, SupportForm, SupportTopic,
 } from "./schemas";
 import type { ApiSeat, ClientApiPorts, HistoryRow, Res } from "./ports";
 
@@ -18,7 +20,8 @@ const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
   "bad-input": 400, "already-picked": 409, "locked": 409,
   "not-shown": 400, "unpaid": 409,
-  "already-asked": 409, "nothing-to-refuse": 409 };
+  "already-asked": 409, "nothing-to-refuse": 409,
+  "no-concepts": 409, "unavailable": 503 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
 
@@ -288,4 +291,51 @@ export const moreConcepts: H = (p, seat, input) => asClient(p, seat,
     const r = await p.moreConcepts(s, c, String(input.id ?? ""),
       b.data.why ?? "");
     return r.ok ? give(Done, { ok: true }) : refuse(r);
+  });
+
+/** The support form, prefilled with the client's e-mail and orders. */
+export const supportForm: H = (p, seat) => asClient(p, seat,
+  async (s, c) => {
+    const [a, o] = await Promise.all([p.account(s, c), p.orders(s, c)]);
+    if (!a.ok) return refuse(a);
+    return give(SupportForm, { email: a.value?.email ?? "",
+      topics: SupportTopic.options,
+      orders: o.ok ? o.value.map((x) => x.id) : [] });
+  });
+
+/** A complaint or related matter, filed for the seat's own client; the
+ * e-mail is the client's own, never taken from the request. */
+export const supportFile: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = SupportBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "the form is wrong");
+    const [a, o] = await Promise.all([p.account(s, c), p.orders(s, c)]);
+    if (!a.ok) return refuse(a);
+    const order = b.data.order || undefined;
+    if (order && !(o.ok && o.value.some((x) => x.id === order))) {
+      return fail(400, "bad-input", "that order is not yours");
+    }
+    const r = await p.fileSupport(s, c, { topic: b.data.topic,
+      email: a.value?.email ?? "", order, message: b.data.message,
+      lang: b.data.lang ?? "en" });
+    return r.ok ? give(SupportFiled, { ok: true, ref: r.value.ref })
+      : refuse(r);
+  });
+
+/** The concept chat so far. */
+export const conceptChat: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const r = await p.conceptChat(s, c, String(input.id ?? ""));
+    return r.ok ? give(ConceptChat, r.value) : refuse(r);
+  });
+
+/** One word to the account manager about the concepts. */
+export const sayConcepts: H = (p, seat, input) => asClient(p, seat,
+  async (s, c) => {
+    const b = MessageBody.safeParse(input.body);
+    if (!b.success) return fail(400, "bad-input", "say something");
+    const r = await p.sayConcepts(s, c, String(input.id ?? ""),
+      b.data.text);
+    return r.ok ? give(ConceptSaid, { say: r.value.say,
+      adjusted: r.value.adjustment !== undefined }) : refuse(r);
   });

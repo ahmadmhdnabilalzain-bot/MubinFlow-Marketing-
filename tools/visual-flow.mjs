@@ -104,6 +104,7 @@ import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
+import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import {
   logo, motion, pick,
@@ -158,7 +159,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
     businessVersion: order.businessRead?.version }),
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
-  ...sectorReadyProblems(order),
+  ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
   ...startProblems(rec.artifact, order.signed, needs),
     ...(rec.artifact === 'council-record' ? []
       : chainProblems(rec.artifact, order.signed, order.scenario)),
@@ -288,9 +289,10 @@ const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   // make and signoff make and judge no picture: text products only
-  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff',
-    'amend', 'spend', ...CLIENT_TALK]
-    .includes(cmd)) {
+  // a maker's own record judges no picture (4sm): no references needed
+  const makeRecord = cmd === 'step' && read(rec).kind === 'make';
+  if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
+    'signoff', 'amend', 'spend', ...CLIENT_TALK].includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
