@@ -130,13 +130,24 @@ cm-vb-3d-glb: bounds min [-3.69, 0, -3.69] max [3.69, 24, 3.69], 1248
   threejs.ts change. Licence record identical. Render time 145 s and
   113 s (filed: 178 s for the orbit).
 
-PACKAGE COUNTS (final run)
+ONE EDIT OUTSIDE THE UNITS' OWN TESTS
+
+After the final merge of the base, packages/media-gen/tests/
+fal-speech.test.ts (from FIX-PROOF-PATHS) failed: it passed the film
+"not a film" to dubThenRelip and expected the fal dub to be called
+first, which is the spend that bug 5 now stops. One line: the film is
+the MP4 stand-in the file already uses; the test still shows the first
+call going to fal's dubbing endpoint and no ElevenLabs call. src/
+fal-speech.ts is untouched. If FIX-PROOF-PATHS edits the same line, keep
+either side as long as the film is a real MP4 header.
+
+PACKAGE COUNTS (final run, after the last merge of the base)
 
 packages/video-tools: vitest 9 files, 62 passed (live, with the venv and
   models); without them 50 passed, 12 skipped. pytest py/tests 18
   passed. tsc --noEmit clean for both tsconfigs.
-packages/media-gen: 50 files passed, 539 tests passed, 1 skipped (it was
+packages/media-gen: 52 files passed, 553 tests passed, 1 skipped (it was
   skipped before). tsc --noEmit clean for both tsconfigs.
-packages/studio/three-d: 13 files, 94 passed, 8 skipped (84 and 8 before
-  the review; the 8 are the Blender tests, no bpy here). tsc clean.
-node tools/check-lines.mjs: ok.
+packages/studio/three-d: 14 files, 109 passed, 9 skipped (the skips are
+  the real-Blender tests: no bpy here). tsc --noEmit clean.
+node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.
