@@ -1,0 +1,91 @@
+// The later steps of a website order as functions the engine calls
+// (LEDGER 4lc, 4qp): pictures, visuals, design, motion and the build.
+// Each reads only the order file and its filed records, refuses with
+// the same gates the flow's CLI uses (it files through the flow's own
+// `step` and `build` commands, so no gate is copied), and runs its
+// maker only when the order has a spend allowance. A maker is a
+// function the caller supplies: ({ step, order, file, jobNumber,
+// limits }) -> { records: [rec...], doc?, build?: rec }. Without a
+// maker for a step the step is refused, never faked.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { orderIsPaid } from './order-wiring.mjs';
+import { limitsOf } from './spend-rule.mjs';
+import { stateOf } from './website-state.mjs';
+
+export const BOUND = ['floor-guidelines', 'website-concept-pictures',
+  'website-visuals', 'website-design', 'website-motion', 'website-build'];
+
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const fail = (code, message) => ({ ok: false, code, message });
+
+/** The order's spend allowance: a recorded spend rule, a paid order,
+ * or our own site. The same test the engine's guard applies. */
+export function allowance(order) {
+  return order.spend || orderIsPaid(order) || order.ownSite
+    ? { ok: true }
+    : { ok: false, reason: 'no spend rule and no payment recorded' };
+}
+
+/** True when the step is already filed (a re-tick does nothing). */
+const filed = (order, step) => (order.signed ?? []).includes(step);
+
+/** Files one record through the flow's own gate; the flow sets
+ * `process.exitCode` when it refuses. */
+async function fileThrough(flow, argv) {
+  process.exitCode = 0;
+  const lines = [];
+  const log = console.log;
+  console.log = (...a) => { lines.push(a.join(' ')); };
+  try { await flow.main(argv); } finally { console.log = log; }
+  const refused = process.exitCode !== 0;
+  process.exitCode = 0;
+  return { refused, lines };
+}
+
+/** The bound function of a step: ctx { file, flow, makers, jobNumber }. */
+export async function runBound(step, ctx) {
+  const { file, flow, makers = {}, jobNumber } = ctx;
+  if (!BOUND.includes(step)) return fail('failed',
+    `no flow function is bound to ${step}`);
+  const order = readJson(file);
+  if (filed(order, step)) return { ok: true, note: `${step} already filed` };
+  const at = stateOf(order).step;
+  if (at !== step) return fail('failed',
+    `${step} is out of sequence: the order stands at ${at}`);
+  const may = allowance(order);
+  if (!may.ok) return fail('not-connected', may.reason);
+  const make = makers[step];
+  if (!make) return fail('not-connected',
+    `no maker is connected for ${step}`);
+  const made = await make({ step, order, file, jobNumber,
+    limits: limitsOf(order) });
+  if (step === 'floor-guidelines') return made?.ok === false ? made
+    : { ok: true };
+  return fileMade(step, made, ctx);
+}
+
+/** Files what a maker returned, record by record, stopping at the
+ * first one the flow refuses. */
+async function fileMade(step, made, ctx) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-'));
+  try {
+    let n = 0;
+    const docFile = made.doc ? path.join(dir, 'doc.json') : null;
+    if (docFile) fs.writeFileSync(docFile, JSON.stringify(made.doc));
+    for (const rec of made.records ?? []) {
+      const recFile = path.join(dir, `rec-${n++}.json`);
+      fs.writeFileSync(recFile, JSON.stringify(rec));
+      const argv = step === 'website-build'
+        ? ['build', ctx.file, recFile]
+        : ['step', ctx.file, recFile, ...(docFile ? ['--doc', docFile]
+          : [])];
+      const r = await fileThrough(ctx.flow, argv);
+      if (r.refused) return fail('failed', `${step} was refused by the `
+        + `flow: ${r.lines.filter((l) => l.startsWith('REFUSED'))
+          .join('; ') || 'no reason given'}`);
+    }
+    return { ok: true };
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
