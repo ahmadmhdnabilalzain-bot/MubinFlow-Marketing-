@@ -1,5 +1,5 @@
 import { esc, isolate } from "./util.js";
-import { built } from "../content/products.js";
+import { PRODUCTS, built, hrefFor } from "../content/products.js";
 
 export function company(t) {
   const c = t.company;
@@ -32,7 +32,8 @@ export function faq(t) {
 // Buttons only where their page is built (LEDGER 4kl).
 function acts(t) {
   const contact = built(`${t.prefix}/contact/`);
-  const second = built(`${t.prefix}/marketing/`);
+  const second = built(hrefFor(
+    PRODUCTS.find((x) => x.id === "marketing"), t.prefix));
   const a = [];
   if (contact) a.push(`<a class="btn" href="${contact}" data-magnet>
         <span>${esc(t.cta)}</span></a>`);

@@ -22,6 +22,7 @@ import {
   type OrderDeps,
 } from "./runner-orders";
 import { pgRecords } from "./kv";
+import { allOrderWatch } from "./order-watch";
 import { outboxChannel } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
 
@@ -37,6 +38,8 @@ export type RunnerWiring = {
   builds?: string; hostIp?: string;
   /** The orders that wait on the client (4rg, 4rm). */
   orders?: OrderWatch;
+  /** Watches of the other machines' orders (LEDGER 4sy). */
+  watches?: OrderWatch[];
   /** Parts of the jobs table the host has joined (website orders). */
   jobs?: Partial<JobPorts>;
   /** Steps that other work registers (a seat's replies, ...). */
@@ -74,6 +77,11 @@ const clientsOf = (h: ProdHost) => async () => {
   return r.ok ? r.clients : [];
 };
 
+const orderWatchOf = (h: ProdHost, w: RunnerWiring) => {
+  const o = allOrderWatch(h, w);
+  return o ? { orders: o } : {};
+};
+
 function schedulerStep(h: ProdHost, w: RunnerWiring,
   nd: NotifyDeps): RunnerStep {
   const channel = pushChannel(outboxChannel(h.db, h.time.ms),
@@ -101,7 +109,7 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
     },
-    resolver: systemResolver, ...(w.orders ? { orders: w.orders } : {}),
+    resolver: systemResolver, ...orderWatchOf(h, w),
   }) };
 }
 
