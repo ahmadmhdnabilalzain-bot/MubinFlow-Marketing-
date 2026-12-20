@@ -1,26 +1,13 @@
-LIB-3a pilot, 2026-12-20: 3 models from a picture (LEDGER 4tl)
+LIB-3a: no model counts (LEDGER 4tr, 4tn)
 
-Path: Nano Banana 3 picture -> image-to-3D on fal (hunyuan-3d v3.1 pro) -> Blender clean (decimate to 25000 tris, normals, 1024 px textures, set on the ground) -> glb -> studio render.
-Every paid call went through the usage gateway (gatedFetch), job INT-lib-3a, cap USD 2.
+The pilot of three models (picture, image-to-3D, Blender clean) was made
+on 2026-12-20 against the pause of visual making (4tr). It is not
+accepted, not counted and not shown. Its three records are removed from
+org/element-library/models-3d.json, and its pictures, meshes and sheet
+are not filed.
 
-GATEWAY SPEND (usage.jsonl, price rows from tools/lib/usage-prices.json):
-  picture-perfume-bottle-gold        USD 0.03953 estimate fal/google/nano-banana-3:out-image
-  picture-headphones-over-ear        USD 0.03953 estimate fal/google/nano-banana-3:out-image
-  picture-mirrorless-camera          USD 0.03953 estimate fal/google/nano-banana-3:out-image
-  mesh-perfume-bottle-gold           USD 0.37500 estimate fal/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d
-  mesh-headphones-over-ear           USD 0.37500 estimate fal/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d
-  mesh-mirrorless-camera             USD 0.37500 estimate fal/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d
-  total USD 1.24359 of the cap USD 2 (estimates: fal does not return a cost)
-
-FINISHED GLB (ground gap in mm, problems, size):
-  perfume-bottle-gold     800880 B  gap 0 mm  size [0.079, 0.16, 0.051] m  problems []
-  headphones-over-ear    1014004 B  gap 0 mm  size [0.175, 0.22, 0.098] m  problems []
-  mirrorless-camera      1181864 B  gap 0 mm  size [0.175, 0.1, 0.104] m  problems []
-
-CHECKS:
-  node tools/check-lines.mjs: ok
-  node tools/check-ui-bans.mjs: ui-bans: 1109 files, 139 breaches, 0 new, 0 stale
-  node --test (glb-check, asset-3d-discovery, asset-3d, usage*, refused,
-    element-library, model-door): # tests 146 ; # pass 146 ; # fail 0 ; 
-
-Looks: docs/verification/w-lib-3a-pilot.jpg (front above, side below).
+What stays on this branch is code only: discovery of models-*.mjs files
+(pipeline.mjs), glb-check.mjs (ground contact), the fal price row for the
+image-to-3D model, photo-model.mjs and blender-clean.py. Nothing makes
+until the pre-make gate (4tp) and the creative director's review (4tq)
+are wired and the lead lifts the pause.
