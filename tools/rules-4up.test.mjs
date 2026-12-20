@@ -36,7 +36,8 @@ test('4up: CLAUDE.md says 20 sessions, 15 to 20 minutes, brief only', () => {
 
 test('4up: a CLAUDE.md with the rule removed or old is refused', () => {
   const c = read('CLAUDE.md');
-  assert.ok(claudeProblems(c.replace('up to 30 (4vd)', 'up to 20 (4uz)')).length);
+  assert.ok(claudeProblems(c.replace('up to 30 (4vd)',
+    'up to 20 (4uz)')).length);
   assert.ok(claudeProblems(c.replace('up to 30 (4vd)', 'up to 6')).length);
   assert.ok(claudeProblems(c.replace('up to 30 (4vd)',
     'up to 6 (4up)')).length);
