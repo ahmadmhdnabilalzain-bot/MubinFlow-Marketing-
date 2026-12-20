@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { render } from "../build-pool.mjs";
+import { digestOf } from "./ledger-digest.mjs";
 import { MAP_FILE, loadMap, sha16, walkKnowledge } from "./pool-map.mjs";
 
 export const INGESTS = "org/pool-ingests.json";
@@ -11,6 +12,9 @@ export const BASELINE = "org/pool-baseline.json";
 /** Generated from the ledger by the build, never ingested by hand:
  * the audit's staleness check holds it to the ledger. */
 export const GENERATED = ["docs/ledger/rules-in-force.md"];
+/** The owner's record: guarded by the ledger map and the digest, not
+ * by an ingest. It passes when the generated files are current. */
+export const LEDGER = "LEDGER.md";
 
 const read = (root, rel) => {
   const f = path.join(root, rel);
@@ -88,14 +92,30 @@ function leaveOut(root) {
   fs.writeFileSync(path.join(root, MAP_FILE), render(map));
 }
 
-/** Faults: files added or changed outside an ingest. */
+/** Faults of the owner's record: the digest generated from the ledger
+ * must be current (the test of audit check 6), else `npm run gen`. */
+export function ledgerFaults(root) {
+  const l = path.join(root, LEDGER), d = path.join(root, GENERATED[0]);
+  if (!fs.existsSync(l) || !fs.existsSync(d)) return [];
+  return digestOf(fs.readFileSync(l, "utf8")) === fs.readFileSync(d, "utf8")
+    ? [] : [`${LEDGER}: changed while ${GENERATED[0]} is stale: `
+      + "run npm run gen and node tools/build-pool.mjs"];
+}
+
+/** Faults: files added or changed outside an ingest. The ledger is
+ * not ingested: its change passes while its generated files are
+ * current. Every other source is at the baseline or ingested. */
 export function ingestFaults(root) {
   const base = read(root, BASELINE);
   if (!base) return null;
   const at = flatten(base.files), recs = loadIngests(root);
   const known = new Set(recs.map((r) => `${r.file}@${r.sha}`));
   const had = new Set(recs.map((r) => r.file));
-  return Object.entries(sourceShas(root)).filter(([f, sha]) =>
-    at[f] !== sha && !known.has(`${f}@${sha}`)).map(([f]) => at[f] || had.has(f)
-    ? `${f}: changed outside an ingest` : `${f}: added outside an ingest`);
+  const changed = Object.entries(sourceShas(root)).filter(([f, sha]) =>
+    at[f] !== sha && !known.has(`${f}@${sha}`)).map(([f]) => f);
+  const faults = changed.filter((f) => f !== LEDGER).map((f) =>
+    at[f] || had.has(f) ? `${f}: changed outside an ingest`
+      : `${f}: added outside an ingest`);
+  return [...faults, ...(changed.includes(LEDGER) ? ledgerFaults(root)
+    : [])];
 }
