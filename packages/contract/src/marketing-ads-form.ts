@@ -70,6 +70,12 @@ export const MarketingAdsForm = z.strictObject({
 });
 export type MarketingAdsForm = z.infer<typeof MarketingAdsForm>;
 
+/** Arabic-Indic and Persian digits as plain ones: a client may type
+ * the budget in Arabic numerals (٥٠٠٠). */
+const digits = (t: string) => t.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
+  (c) => String(c.charCodeAt(0) - (c.charCodeAt(0) >= 0x06f0 ? 0x06f0
+    : 0x0660)));
+
 /** Reads the form's fields (a `FormData`, or anything with `getAll`
  * and `get`) into the input. A platform is ticked by `platform`; its
  * ad account is the field `account-<platform>`. Not yet validated. */
@@ -78,10 +84,7 @@ export function marketingAdsFormFields(f: {
 }): unknown {
   const s = (k: string) => String(f.get(k) ?? "").trim();
   const ticked = f.getAll("platform").map(String);
-  // a client types in Arabic-Indic digits as readily as in Western ones
-  const budget = s("budget")
-    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
-    .replace(/[,\s\u066C\u060C]/g, "");
+  const budget = digits(s("budget")).replace(/[,\s\u066c\u060c]/g, "");
   return {
     platforms: ticked.map((platform) => ({ platform,
       adAccount: s(`account-${platform}`) || null })),

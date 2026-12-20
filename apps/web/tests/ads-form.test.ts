@@ -9,12 +9,17 @@ import {
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
 
+const OWN = vi.hoisted((): Record<string, string[]> => ({
+  "kestrel-bakery": ["ord-1", "ord-2"], "other-florist": ["ord-9"] }));
 const state = vi.hoisted(() => ({ seat: { client: "kestrel-bakery" } as
   { client: string | null }, prod: undefined as unknown }));
 vi.mock("next/navigation", () => ({ redirect: (u: string) => {
   throw new Error(`REDIRECT ${u}`); } }));
 vi.mock("../src/server/seat", () => ({
   requireSeat: async () => state.seat }));
+vi.mock("../src/server/data/mine-money", () => ({
+  moneyOf: async (_s: unknown, client: string) => ({ ok: true,
+    value: { orders: (OWN[client] ?? []).map((id) => ({ id })) } }) }));
 vi.mock("../src/server/host", () => ({
   kit: async () => ({ prod: state.prod }) }));
 

@@ -84,11 +84,15 @@ async function plan(r: AdsRun): Promise<Go> {
  * sign-in counts for nothing; money counts only when it was asked and
  * names this plan and its full total. */
 async function acts(r: AdsRun): Promise<void> {
+  delete r.s.held.acts;
   for (const a of await r.p.preview.acts(r.client, r.order)) {
     if (r.s.seenActs.includes(a.id)) continue;
     if (a.kind === "approve-money" && !r.s.moneyAsked) continue;
     r.s.seenActs.push(a.id);
-    if (a.kind === "approve-money" && a.at < r.s.moneyAsked!) continue;
+    // instants, not text: an offset time, or one that cannot be read,
+    // never counts as given after the ask
+    if (a.kind === "approve-money" && !(Date.parse(a.at)
+      >= Date.parse(r.s.moneyAsked!))) continue;
     if (a.signedInAs !== r.client) { r.s.held.acts = ["another client "
       + "was signed in"]; continue; }
     r.s.lastClientAt = a.at;
@@ -124,6 +128,10 @@ function money(r: AdsRun, a: { by: string; at: string; plan: string;
 async function creatives(r: AdsRun): Promise<Go> {
   if (!r.s.link) {
     const shown = await r.p.preview.show(r.client, r.order, r.s.plan!);
+    const bare = r.s.plan!.platforms.filter((x) => !shown.creatives
+      .some((c) => c.platform === x.platform));
+    if (bare.length > 0) throw new Error("no creatives were made for "
+      + bare.map((x) => x.platform).join(", "));
     r.s.link = shown.link;
     for (const c of shown.creatives) r.s.creatives[c.id] = { creative: c,
       shownAt: r.at, status: "shown", rounds: 0 };
@@ -236,6 +244,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     for (const [name, fn] of STEPS) {
       s.step = name;
       if (await fn(r) === "wait") { waiting = name; break; }
+      delete s.held[name]; delete s.failures[name];
     }
   } catch (x) { return failed(r, x); }
   if (s.step !== began) s.since = at;
