@@ -96,15 +96,18 @@ const readPaths = (raw: unknown[]): Journey[] => raw.flatMap((r) => {
 function shares(js: Journey[], platforms: string[]) {
   const rep = attribute(js), total = rep.conversions;
   const place = (c: string) => platforms.includes(c) ? c : "other";
-  const by: Record<string, number[]> = {};
-  for (const m of METHODS) {
+  const sums = METHODS.map((m) => {
     const credit: Credit = rep.methods[m], sum: Record<string, number> = {};
     for (const [c, v] of Object.entries(credit)) {
       sum[place(c)] = (sum[place(c)] ?? 0) + v;
     }
-    for (const p of new Set([...Object.keys(sum), ...Object.keys(by)])) {
-      (by[p] ??= []).push((sum[p] ?? 0) * 100 / total);
-    }
+    return sum;
+  });
+  // A method that gives a place nothing counts as 0 for it, so every
+  // place has one value per method, however late it first appears.
+  const by: Record<string, number[]> = {};
+  for (const p of new Set(sums.flatMap((x) => Object.keys(x)))) {
+    by[p] = sums.map((x) => (x[p] ?? 0) * 100 / total);
   }
   return Object.entries(by).map(([p, v]) => ({ place: p,
     low: Math.round(Math.min(...v)), high: Math.round(Math.max(...v)) }))
@@ -176,8 +179,8 @@ function recorded(b: Omit<RoiBlock, "words">, l: "en" | "ar"): string {
 function sources(b: Omit<RoiBlock, "words">, l: "en" | "ar"): string {
   const counted = b.purchases + b.enquiries;
   return l === "en" ? ` The platforms showed ${n(b.platformResults)} `
-    + `results; your records show ${n(counted)}. They count differently, `
-    + "so we do not add them."
+    + `${b.platformResults === 1 ? "result" : "results"}; your records `
+    + `show ${n(counted)}. They count differently, so we do not add them.`
     : ` أظهرت المنصات ${n(b.platformResults)} نتيجة، وتُظهر سجلاتكم `
     + `${n(counted)}. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما.`;
 }
@@ -220,9 +223,10 @@ export function roiWords(b: Omit<RoiBlock, "words">): Words {
       + "from the ads."
       : " لا نستطيع القول كم جاء من هذا من الإعلانات.";
     const left = b.left === 0 ? "" : l === "en"
-      ? ` ${n(b.left)} records were left out: not valid, outside this month `
-        + "or repeated."
-      : ` تُركت ${n(b.left)} سجلات: غير صالحة أو خارج هذا الشهر أو مكررة.`;
+      ? ` ${n(b.left)} ${b.left === 1 ? "record was" : "records were"} `
+        + "left out: not valid, outside this month or repeated."
+      : b.left === 1 ? " تُرك سجل واحد: غير صالح أو خارج هذا الشهر أو مكرر."
+        : ` تُركت ${n(b.left)} سجلات: غير صالحة أو خارج هذا الشهر أو مكررة.`;
     return recorded(b, l) + sources(b, l) + shareWords(b, l) + few + cannot
       + left;
   };
