@@ -99,7 +99,7 @@ brand term at 1 hides ten money terms at 14.
 
 ## Choosing
 
-- Fixed-sample tracker: fits the monthly report and update watching;
+- Fixed-sample tracker: fits the order's report and update watching;
   does not fit finding new queries (use Search Console).
 - Search Console position: fits trends and discovery; does not fit
   location- or device-specific questions at row level.

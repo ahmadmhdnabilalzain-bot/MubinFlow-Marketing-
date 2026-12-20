@@ -141,12 +141,12 @@ clusters, crawl errors, review velocity. Do not promise a ranking.
 About 20 to 30 hours in the first two weeks, then 10 to 15 hours a week
 for a mid-size site [judgment].
 
-## Hour-budget plans by spend tier
+## Hour-budget plans by size of order
 
-Plan from the hours the client pays for, not from a checklist. Hours
+Plan from the hours the order covers, not from a checklist. Hours
 are the scarce input; work is chosen by revenue order. [judgment]
 
-| Tier | Hours a month | Over 6 months | What it buys |
+| Size | Hours a month of work | Over 6 months | What it buys |
 | --- | --- | --- | --- |
 | Micro | 8 to 12 | 48 to 72 | profile, 5 fixes, 4 to 6 pages |
 | Small | 16 to 24 | 96 to 144 | above plus links, reviews, reports |

@@ -115,7 +115,7 @@ test('the Arabic rule is in the role notes and the playbook', () => {
   const play = fs.readFileSync(
     path.join(root, 'skills/industry-playbooks/website-order.md'), 'utf8');
   assert.match(play, /Modern Standard Arabic/);
-  assert.match(play, /no dialect/i);
+  assert.match(play, /dialect only when the client asks/i);
 });
 
 // The loop (LEDGER 4kf): a worked exchange on website-copy.

@@ -94,7 +94,7 @@ a live site.
 
 - A one-off view for a workshop, under 5,000 rows: a sheet. Python adds
   a hand-off cost.
-- A monthly report from three sources: Python, scheduled, with the
+- A report from three sources: Python, scheduled, with the
   steps in a README so another person can run it.
 - Over a few million rows (a year of bulk export, a month of logs):
   SQL in BigQuery or a local database ([BigQuery](bigquery-for-seo.md)),

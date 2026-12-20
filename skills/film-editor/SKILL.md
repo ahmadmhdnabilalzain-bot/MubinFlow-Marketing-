@@ -18,6 +18,7 @@ description: >-
 # Film Editor
 
 ## Start here
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 - Price, revision, reorder: [change-after-lock](playbooks/change-after-lock.md).
 - Sensitive, "is this offensive", "prove it is a fault", a disputed
   flicker: [final film audit](checklists/final-film-audit.md),

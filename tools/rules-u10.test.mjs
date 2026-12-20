@@ -65,9 +65,13 @@ test('4ja: every never-list item reaches the web agent file', () => {
   const skill = read('skills/web-developer/SKILL.md');
   for (const { id } of items) {
     assert.match(agent, new RegExp(`\\b${id}\\b`), `${id} not in agent`);
-    assert.match(skill, new RegExp(`\\b${id}\\b`), `${id} not in skill`);
   }
+  // the skill names the one never list and links both parts (the ids
+  // live in the guide and are carried by the agent file)
   assert.match(skill, /## Step one: the never list/);
+  assert.match(skill, /checklists\/anti-patterns\.md/);
+  assert.match(skill, /checklists\/anti-patterns-2\.md/);
+  assert.match(skill, /one never list/);
 });
 
 test('4jd: the GPU kit tests are in the repo and pass', () => {

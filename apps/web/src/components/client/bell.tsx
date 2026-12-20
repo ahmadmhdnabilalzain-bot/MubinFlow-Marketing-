@@ -79,7 +79,7 @@ export function Bell({ lang, initial }: { lang: NotifyLang;
       </button>
       {open && <div role="dialog" aria-label={w.bell} className="absolute
         end-0 z-20 mt-2 w-80 max-w-[90vw] rounded-2xl border border-line
-        bg-card p-2 shadow-lg">
+        bg-card p-2 shadow-[0_24px_60px_-24px_rgba(8,8,10,0.08)]">
         {data.items.length === 0
           ? <p className="p-3 text-sm text-ink-2">{w.none}</p>
           : <ul className="max-h-96 overflow-auto">

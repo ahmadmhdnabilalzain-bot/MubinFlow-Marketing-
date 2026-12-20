@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"43df16c1c5",
+   "hash":"db40057991",
    "tags":[
    "read","playbooks","frameworks","page","site","indexing","links",
    "audits"
@@ -17,11 +17,20 @@
    [108,2,"Acting alone"],
    [131,2,"Router"],
    [132,3,"Playbooks"],
-   [180,3,"Frameworks"],
-   [223,3,"Templates"],
-   [229,3,"Examples"],
-   [235,3,"Checklists"],
-   [243,3,"Reference"]
+   [181,3,"Frameworks"],
+   [224,3,"Templates"],
+   [230,3,"Examples"],
+   [236,3,"Checklists"],
+   [244,3,"Reference"]
+  ]},
+  {"file":
+   "owner-terms.md",
+   "hash":"92687e5598",
+   "tags":[
+   "round","terms","client","hours","never","owner","leave","payment"
+  ],"sections":[
+   [1,1,"Owner terms for a client push"],
+   [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",
@@ -365,7 +374,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"39652e40e8",
+   "hash":"ac59d297b7",
    "tags":[
    "read","search","pages","site","data","agent","console","links"
   ],"sections":[
@@ -1488,7 +1497,7 @@
   ]},
   {"file":
    "rank-tracking-design.md",
-   "hash":"9869729f29",
+   "hash":"9d568ebd95",
    "tags":[
    "positions","search","terms","console","report","grids","rows",
    "sample"
@@ -1688,7 +1697,7 @@
   ]},
   {"file":
    "python-for-seo.md",
-   "hash":"1d2a540106",
+   "hash":"281c986f27",
    "tags":[
    "rows","query","python","traps","exports","console","date","join"
   ],"sections":[
@@ -1917,9 +1926,9 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"a37f9bff13",
+   "hash":"9faf109d19",
    "tags":[
-   "pages","first","client","days","done","links","change","hours"
+   "pages","first","days","done","links","change","client","hours"
   ],"sections":[
    [1,1,"Playbook: first 90 days on a new client"],
    [14,2,"Days 1 to 14: access, baseline, safety"],
@@ -1932,7 +1941,7 @@
    [120,2,"Decision points"],
    [130,2,"Failure modes"],
    [139,2,"Effort"],
-   [144,2,"Hour-budget plans by spend tier"],
+   [144,2,"Hour-budget plans by size of order"],
    [172,2,"Triage: from 140 issues to 5"]
   ]},
   {"file":
@@ -2157,7 +2166,7 @@
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"147ff4b7f1",
+   "hash":"03e951b1d7",
    "tags":[
    "report","clicks","week","pages","alerts","brief","changed","check"
   ],"sections":[
@@ -2169,10 +2178,10 @@
    [69,2,"Tone for the client"],
    [75,2,"Failure modes"],
    [81,2,"Effort"],
-   [87,2,"Settings read 2026-12-14"],
-   [101,2,"Advanced methods"],
-   [117,2,"More Choosing"],
-   [124,2,"Choosing the cadence"]
+   [88,2,"Settings read 2026-12-14"],
+   [102,2,"Advanced methods"],
+   [118,2,"More Choosing"],
+   [125,2,"Choosing the cadence"]
   ]},
   {"file":
    "multilingual-seo.md",

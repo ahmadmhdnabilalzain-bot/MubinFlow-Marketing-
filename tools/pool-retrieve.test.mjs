@@ -1,0 +1,111 @@
+// Retrieval quality (LEDGER 4tz): negation, own pack first, a floor,
+// and the fixed eval that fails below 0.8 precision@6.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { queryOf, retrieve, passagesOf } from "./lib/pool-retrieve.mjs";
+import { loadEval, runEval } from "./lib/retrieval-eval.mjs";
+import { loadPool } from "./lib/knowledge-pool.mjs";
+
+const BAKERY = "A logo for a neighbourhood bakery in Al Quoz: Latin trade "
+  + "name only, no Arabic wordmark, five routes and a shop sign.";
+
+test("a word after no, not, without is excluded, not searched", () => {
+  const q = queryOf("Write the page without stock photos, never use a "
+    + "carousel, no Arabic");
+  for (const w of ["stock", "carousel", "arabic"]) {
+    assert.ok(q.excluded.includes(w), w);
+    assert.ok(!q.terms.includes(w), w);
+  }
+  assert.ok(q.terms.includes("write") && q.terms.includes("page"));
+});
+
+test("'Latin only' rules out Arabic and is not searched for", () => {
+  const q = queryOf("Latin trade name only, five routes");
+  assert.ok(q.excluded.includes("arabic"));
+  assert.ok(!q.terms.includes("latin"));
+  assert.ok(q.terms.includes("routes"));
+  assert.deepEqual(queryOf("Arabic only captions").excluded.sort(),
+    ["english", "latin"]);
+});
+
+test("the owners of every pack are in the index (own-pack weight)", () => {
+  const o = loadPool().owners;
+  assert.ok(o["logo-designer"].includes("logo-designer"));
+  assert.ok(Object.keys(o).length > 40);
+});
+
+test("the bakery task pulls no Arabic passage and ranks its own pack",
+  () => {
+    const got = retrieve({ services: ["logo-and-identity"], role:
+      "logo-designer", query: BAKERY });
+    assert.ok(got.length > 0);
+    for (const p of got) assert.ok(!/arabic/i.test(p.path), p.path);
+    const own = got.filter((p) => p.path.startsWith(
+      "skills/logo-designer/"));
+    assert.ok(own.length >= 3, `${own.length} of ${got.length}`);
+    assert.ok(got[0].path.startsWith("skills/logo-designer/")
+      || got[0].path.startsWith("docs/benchmarks/logo-identity/"));
+  });
+
+test("the role's own pack outranks another role's on the same task", () => {
+  const t = "Plan the paid campaign: audiences, budget split, tracking";
+  const a = retrieve({ services: ["social-campaigns"], role:
+    "ppc-specialist", query: t });
+  const b = retrieve({ services: ["social-campaigns"], role:
+    "performance-lead", query: t });
+  const first = (g) => g[0].path.split("/")[1];
+  assert.equal(first(a), "ppc-specialist");
+  assert.equal(first(b), "performance-lead");
+});
+
+test("a relevance floor: a narrow task returns fewer than six", () => {
+  const got = retrieve({ services: ["seo-geo"], role: "ai-search", query:
+    "Get a law firm's practice pages cited by AI answer engines: answer "
+    + "blocks, entity facts and sources." });
+  assert.ok(got.length < 6 && got.length >= 1, `${got.length}`);
+  const top = Math.max(...got.map((p) => p.score));
+  assert.ok(got.every((p) => p.score >= top / 3));
+});
+
+test("a task that is only noise returns nothing, not a filler", () => {
+  assert.deepEqual(retrieve({ services: ["website"], role: "web-developer",
+    query: "xqzv wvyk plmn" }), []);
+  assert.deepEqual(retrieve({ services: ["website"], role: "web-developer",
+    query: "the and for" }), []);
+});
+
+test("every passage has two of the task's words (a long task)", () => {
+  const got = retrieve({ services: ["website"], role: "web-developer",
+    query: "bilingual clinic homepage booking form right-to-left" });
+  assert.ok(got.length > 0);
+  for (const p of got) {
+    const lo = p.text.toLowerCase();
+    const n = ["bilingual", "clinic", "homepage", "booking", "form",
+      "right-to-left"].filter((w) => lo.includes(w)).length;
+    assert.ok(n >= 2, `${p.id}: ${n}`);
+  }
+});
+
+test("the fixed eval: 12 tasks, two per service, precision@6 >= 0.8", () => {
+  const ev = loadEval();
+  assert.equal(ev.tasks.length, 12);
+  const per = {};
+  for (const t of ev.tasks) per[t.service] = (per[t.service] ?? 0) + 1;
+  assert.ok(Object.values(per).every((n) => n === 2));
+  const r = runEval();
+  assert.ok(r.mean >= ev.minPrecision, `precision@6 ${r.mean.toFixed(3)}`);
+});
+
+test("planted: a retriever that fills with noise fails the eval", () => {
+  const noise = () => [1, 2, 3, 4, 5, 6].map((i) => ({
+    path: `skills/operations-manager/x${i}.md` }));
+  const r = runEval({ retrieve: noise });
+  assert.ok(r.mean < loadEval().minPrecision);
+  assert.equal(runEval({ retrieve: () => [] }).mean, 0);
+});
+
+test("passages cut at blank lines with line ranges", () => {
+  const ps = passagesOf(`a\n\n${"w ".repeat(900)}\n\nz\n`);
+  assert.ok(ps.length >= 2);
+  assert.ok(ps.every((p) => p.from >= 1 && p.to >= p.from));
+});

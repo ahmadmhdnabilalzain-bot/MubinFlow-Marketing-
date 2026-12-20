@@ -83,6 +83,7 @@ film by Muse Video 2.0 or Happy Wan (4pa), held for now. No other model.
   Compliance (via the Director): likeness, regulated sectors.
 ## Router
 Task words, then file (open it before you answer):
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 - "settings", "per shot", "size": [settings](playbooks/settings-and-cost.md).
 - "does the new prompt work", "is it better": [prompt
   method](frameworks/prompt-method.md), then the small-test table in
