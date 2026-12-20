@@ -13,7 +13,7 @@ const config: NextConfig = {
   // Native addons cannot be bundled; Node loads them as they are.
   serverExternalPackages: [
     "@napi-rs/canvas", "paper", "harfbuzzjs", "fontkit", "opentype.js",
-    "playwright-core",
+    "playwright-core", "esbuild",
   ],
   agentRules: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
