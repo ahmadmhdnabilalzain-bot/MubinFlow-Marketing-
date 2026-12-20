@@ -2,6 +2,7 @@
   "note": "Groups with a passing gate record (4me)",
   "written": "tools/arabic-gate.mjs gated",
   "gated": [
+    "ads",
     "delay",
     "guide-ae",
     "guide-check",

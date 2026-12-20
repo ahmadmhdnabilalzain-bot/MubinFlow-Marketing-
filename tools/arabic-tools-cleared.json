@@ -161,6 +161,9 @@
      "because": "correct form; not in the CAMeL lexicon"},
     {"tool": "camel", "excerpt": "العربية",
      "startsWith": "dialect",
-     "because": "a language's own name shows no dialect"}
+     "because": "a language's own name shows no dialect"},
+    {"tool": "camel", "excerpt": "هذه الأرقام",
+     "startsWith": "agreement: number does not agree",
+     "because": "correct: a non-human plural takes هذه"}
   ]
 }
