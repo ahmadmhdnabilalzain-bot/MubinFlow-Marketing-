@@ -33,8 +33,11 @@ describe("4qt: delivery to a client with no host", () => {
     const d = await deliver(w, kept);
     expect(d.ok ? "" : d.message).toBe("");
     const zip = readZip(kept.get("C-0042-J001-v1.zip") as Buffer);
-    expect([...zip.keys()]).toEqual(["index.html", "assets/app.css",
-      "assets/logo.svg", "README.txt"]);
+    // 4rx: the set-up guide is part of every website zip.
+    expect([...zip.keys()].filter((k) => !k.startsWith("guide/")))
+      .toEqual(["index.html", "assets/app.css", "assets/logo.svg",
+        "README.txt"]);
+    expect(zip.has("guide/index.html")).toBe(true);
     const r = await marketingClientRecord(w.store, C);
     if (!r.ok) throw new Error(r.message);
     const o = r.record.orders[0];

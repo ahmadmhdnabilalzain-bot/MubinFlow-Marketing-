@@ -1,0 +1,81 @@
+{
+  "en": {
+    "title": "Netlify: publish your website and add your domain name",
+    "intro": [
+      "Netlify can publish your website folder by drag and drop. It ",
+      "gives the site a free address ending in `netlify.app` at once. ",
+      "You can then add your own domain name."
+    ],
+    "s1": [
+      "Unzip your delivery. Make a new folder and copy into it every ",
+      "file and folder except `guide` and `README.txt`."
+    ],
+    "s2": [
+      "Sign in to Netlify and open its `Drag and Drop` publisher page. ",
+      "Drag your new folder into the `Deploy` zone."
+    ],
+    "s3": [
+      "Your website goes live on a Netlify address. Open it and check ",
+      "the pages."
+    ],
+    "s4": "Open `Domain management` and add your domain name to the site.",
+    "s5": [
+      "For `www`, add a `CNAME` record at your DNS provider with `www` ",
+      "as the host, pointing to your Netlify address, for example ",
+      "`brave-curie-12345.netlify.app`."
+    ],
+    "s6": [
+      "For the main name, add an `ALIAS`, `ANAME` or flattened `CNAME` ",
+      "record pointing to `apex-loadbalancer.netlify.com`. If your DNS ",
+      "provider offers none of these, use the `A` record details that ",
+      "Netlify shows under `Pending DNS verification`."
+    ],
+    "s7": "Save. It may take a full day for the settings to spread.",
+    "n1": [
+      "To publish an update later, drag the new folder into the `Deploy` ",
+      "zone again."
+    ],
+    "n2": [
+      "Netlify issues a free certificate for your domain name by itself. ",
+      "The HTTPS page has the details."
+    ]
+  },
+  "ar": {
+    "title": "Netlify: نشر موقعك وإضافة اسم نطاقك",
+    "intro": [
+      "تستطيع Netlify نشر مجلد موقعك بالسحب والإفلات. وتمنح الموقع فوراً ",
+      "عنواناً مجانياً ينتهي بـ `netlify.app`، ثم يمكنك إضافة اسم نطاقك ",
+      "الخاص."
+    ],
+    "s1": [
+      "فُكَّ ضغط الملف الذي تسلّمته. أنشئ مجلداً جديداً وانسخ إليه كل ",
+      "ملف ومجلد باستثناء `guide` و`README.txt`."
+    ],
+    "s2": [
+      "سجّل الدخول إلى Netlify وافتح صفحة النشر `Drag and Drop`. اسحب ",
+      "مجلدك الجديد وأفلته في منطقة `Deploy`."
+    ],
+    "s3": "يصبح موقعك متاحاً على عنوان من Netlify. افتحه وتحقق من الصفحات.",
+    "s4": "افتح `Domain management` وأضف اسم نطاقك إلى الموقع.",
+    "s5": [
+      "للعنوان `www` أضف سجل `CNAME` لدى مزوّد DNS الخاص بك، بحيث يكون ",
+      "المضيف `www` ويشير إلى عنوانك على Netlify، مثل ",
+      "`brave-curie-12345.netlify.app`."
+    ],
+    "s6": [
+      "للاسم الرئيس أضف سجل `ALIAS` أو `ANAME` أو `CNAME` المسطّح يشير ",
+      "إلى `apex-loadbalancer.netlify.com`. وإن لم يوفّر مزوّد DNS لديك ",
+      "أياً منها فاستخدم تفاصيل سجل `A` التي تعرضها Netlify ضمن `Pending ",
+      "DNS verification`."
+    ],
+    "s7": "احفظ. وقد يستغرق انتشار الإعدادات يوماً كاملاً.",
+    "n1": [
+      "لنشر تحديث لاحقاً اسحب المجلد الجديد وأفلته في منطقة `Deploy` مرة ",
+      "أخرى."
+    ],
+    "n2": [
+      "تصدر Netlify شهادة مجانية لاسم نطاقك من تلقاء نفسها. وتجد ",
+      "التفاصيل في صفحة HTTPS."
+    ]
+  }
+}

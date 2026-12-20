@@ -11,7 +11,7 @@ import path from "node:path";
 import { expect, it } from "vitest";
 import {
   marketingClientRecord, marketingDeliverZip, marketingFollowUpTick,
-  marketingRecordHosting,
+  marketingRecordHosting, MARKETING_GUIDE_PATHS,
 } from "../../src/marketing";
 import { agent, C, client, ready, readZip, world } from "./zip-kit";
 
@@ -75,5 +75,6 @@ it("4qt: live scenario: a stubbed client with no host gets a zip and "
     say(`${m.record.id} [${m.record.state}] EN: ${m.record.text.en}`);
     say(`    AR: ${m.record.text.ar}`);
   }
-  expect(zip.size).toBe(5);
+  // the site's own files, the README and the set-up guide (4rx)
+  expect(zip.size).toBe(5 + MARKETING_GUIDE_PATHS.length);
 }, 120000);

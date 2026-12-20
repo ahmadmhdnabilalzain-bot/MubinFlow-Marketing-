@@ -136,6 +136,7 @@ export * from "./job-launch";
 export * from "./job-delivery";
 export * from "./zip-write";
 export * from "./zip-deliver";
+export * from "./zip-guide";
 export * from "./zip-delivery-text";
 export * from "./client-followup";
 export * from "./client-send";
