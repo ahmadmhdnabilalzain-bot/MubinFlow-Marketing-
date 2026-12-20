@@ -34,3 +34,15 @@ for (const s of SERVICES) {
     assert.match(t, /"pool":\{"services":\["[a-z-]+"\],"segments":\[\{/);
   });
 }
+
+test('the filed reply-gate run shows a refused-then-fixed reply', () => {
+  const t = fs.readFileSync(path.join(root, 'docs', 'verification',
+    'w-briefs-reply-gate-search-optimisation.txt'), 'utf8');
+  const lines = t.split('\n');
+  const at = lines.findIndex((l) => /sent back because: owner terms/
+    .test(l) && /4kl/.test(l));
+  assert.ok(at > 0, 'a reply was sent back for the AI term');
+  assert.match(lines[at + 1], /\[try\] said:/);
+  assert.doesNotMatch(lines[at + 1], /\bAI\b/);
+  assert.match(t, /^GATE gateClientText\(brief\): pass/m);
+});

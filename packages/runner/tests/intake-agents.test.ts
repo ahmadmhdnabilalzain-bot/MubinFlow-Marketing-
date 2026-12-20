@@ -119,4 +119,19 @@ describe("the reviewer over the runner", () => {
     expect(seen[0]!.first).not.toMatch(/transcript/);
     expect(seen[0]!.tools.map((x) => x.name)).toContain("verdict");
   });
+  it("is never stopped by its cost expectation (4ui)", async () => {
+    const stats = newStats();
+    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      limits: { ...LIMITS, maxCostMicros: 1_000 },
+      session: { run: async (r) => {
+        expect(r.limits.maxCostMicros).toBe(1_000);
+        await r.dispatch("reply", { say: "Hello." });
+        return { reason: "finished", turns: 1, costMicros: 590_000,
+          usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+      } } }, stats);
+    const t = await agent(input as never);
+    expect(t.say).toBe("Hello.");
+    expect(stats.failed).toBe(0);
+    expect(stats.costMicros).toBe(590_000);
+  });
 });

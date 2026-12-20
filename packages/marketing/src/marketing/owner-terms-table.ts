@@ -9,6 +9,12 @@ export const OWNER_TERM_PATTERNS: Record<string,
   NEG_AR: {
     source: "(^|\\s)(و?لا|و?لن|دون|بدون|غير)(\\s|$)",
     flags: "" },
+  AI: {
+    source: "\\bAI\\b|\\bA\\.I\\.|الذكاء\u0020الاصطناعي",
+    flags: "" },
+  AI_OK: {
+    source: "integrat|connect|plug|تكامل|يتكامل|ربط",
+    flags: "i" },
   POST: {
     source: "\\b(we|i)\\s+(will\\s+|can\\s+|shall\\s+|may\\s+|w"
       + "ould\\s+)?(post|publish|upload|schedule)\\b|\\b(ar"
@@ -120,6 +126,10 @@ export const OWNER_TERM_TEXTS: [string, string][] = [
   ["4rq",
     "no\u0020quote\u0020or\u0020charge\u0020for\u0020ex"
       + "tra\u0020rounds\u0020or\u0020changes"],
+  ["4kl",
+    "say\u0020\"smart\",\u0020never\u0020\"AI\",\u0020u"
+      + "nless\u0020a\u0020product\u0020integrates\u0020AI"
+      + "\u0020tools"],
   ["4sv",
     "the\u0020brand\u0020is\u0020written\u0020\"MubinFl"
       + "ow\u0020-\u0020<Product>\"\u0020in\u0020Latin"],

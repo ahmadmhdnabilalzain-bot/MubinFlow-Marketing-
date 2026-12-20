@@ -33,11 +33,23 @@ import {
   MARKETING_CONFIRM_HINT, MARKETING_NOT_YET, marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
+import { marketingOwnerTermProblem } from "../owner-terms-gate";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingStudyOf } from "./intake-chat-study";
 import type { MarketingIntakeReader } from "./intake-types";
 import { marketingKeepRecord } from "./survey-keep";
 import type { SurveyOptions } from "./survey";
+
+/** The owner terms a turn breaks (LEDGER 4kl, 4gl, 4qq, 4ru): what
+ * the client reads (`say`) and the brief the agent keeps, each at its
+ * place; null when the turn keeps them. */
+function termsOf(t: { say: string; brief?: { heading: string;
+  text: string }[] | undefined }): string | null {
+  const found = [marketingOwnerTermProblem(t.say, "reply"),
+    ...(t.brief ?? []).map((b) => marketingOwnerTermProblem(
+      `${b.heading}\n${b.text}`, "brief"))];
+  return found.find((x) => x !== null) ?? null;
+}
 
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
@@ -170,6 +182,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         if (++wrongFacts > 1) return refuseFacts(cur, bad);
         notice = `${bad.join("; ")}. The facts: ${
           marketingFactsText(files)}`.slice(0, 600);
+        continue;
+      }
+      const owed = termsOf(t);
+      if (owed) {
+        notice = `owner terms refused this reply; say it again without `
+          + `what they refuse: ${owed}`.slice(0, 600);
         continue;
       }
       const a = marketingChatApply(cur, t, at);
