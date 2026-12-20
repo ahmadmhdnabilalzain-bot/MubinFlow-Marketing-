@@ -80,7 +80,7 @@ export function recordProblems(r, content) {
   const out = [...stepProblems(r)];
   if (!r.job) out.push("no job id");
   const segs = r.pool?.segments ?? [];
-  if (segs.length === 0 || segs.some((s) => !s.id || !s.sha256)) {
+  if (segs.length === 0 || segs.some((s) => !s.id || !s.sha)) {
     out.push("no pool segments with a sha");
   }
   if (!isSonnet(r.draftModel)) out.push("draft not on Sonnet");

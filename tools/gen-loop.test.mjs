@@ -32,8 +32,8 @@ test("draft and review carry the same segments, with shas", async () => {
   const [d, r] = a.record.calls;
   assert.deepEqual(d.segments, r.segments);
   assert.equal(a.record.pool.segments.length, 2);
-  assert.match(a.record.pool.segments[0].sha256, /^[0-9a-f]{64}$/);
-  assert.ok(calls[0].task.includes("segment logo-bans"));
+  assert.match(a.record.pool.segments[0].sha, /^[0-9a-f]{64}$/);
+  assert.ok(calls[0].task.includes("segment logo/logo-bans"));
   assert.equal(calls[0].carried, calls[1].carried);
 });
 
@@ -90,9 +90,9 @@ test("an empty review needs a reason per segment", async () => {
   const none = (checked) => ({ review: () => JSON.stringify({
     adjustments: [], checked }) });
   await assert.rejects(() => run(job(), none([])),
-    /needs a reason for segment logo-bans/);
-  const a = await run(job(), none([{ segment: "logo-bans", reason: "r" },
-    { segment: "logo-review-bar", reason: "r" }]));
+    /needs a reason for segment logo\/logo-bans/);
+  const a = await run(job(), none([{ segment: "logo/logo-bans", reason: "r" },
+    { segment: "logo/logo-review-bar", reason: "r" }]));
   assert.equal(a.record.steps[3].status, "none-needed");
   assert.equal(a.content, "draft v1");
 });

@@ -45,7 +45,7 @@ async function ask(ctx, step, model, task, files = []) {
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
   ctx.record.calls.push({ step, model: a.model ?? model,
-    segments: ctx.pool.segments.map((s) => s.sha256) });
+    segments: ctx.pool.segments.map((s) => s.sha) });
   return a.text;
 }
 
@@ -110,8 +110,9 @@ export async function generate(job, ports) {
   const { media } = kindInfo(cfg, job.kind);
   const pool = (ports.pool ?? ((j) => openPool(j, undefined, cfg)))(job);
   const record = { version: 1, job: job.id, kind: job.kind,
-    service: pool.service, pool: { segments: pool.segments.map((s) => ({
-      id: s.id, sha256: s.sha256 })) }, draftModel: models.draft,
+    service: pool.services.join(","), pool: { segments:
+      pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
+    draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
     status: "open" };
   const ctx = { job, ports, models, pool, record };

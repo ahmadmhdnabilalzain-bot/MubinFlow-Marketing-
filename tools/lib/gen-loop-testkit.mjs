@@ -39,7 +39,8 @@ export const fakeRender = (log = []) => async (c) => {
  * to `draftAsk`, the review answers "nothing to adjust" with a reason
  * per segment, so the loop's final is the draft. */
 export function stepAsk(draftAsk, service = "website") {
-  const ids = loopConfig().stubPool[service].map((s) => s.id);
+  const ids = loopConfig().stubPool[service].map((s) =>
+    `${service}/${s.id}`);
   return async (r) => {
     const step = stepOf(r.system);
     if (step === "draft") return draftAsk(r);

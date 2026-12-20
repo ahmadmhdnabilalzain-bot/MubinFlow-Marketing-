@@ -16,7 +16,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 export const POOL_MODULE = path.join(ROOT, "tools", "lib",
   "knowledge-pool.mjs");
 
-/** { service, segments: [{ id, sha256, text }] } or a refusal. */
+/** { services: [service], segments: [{ id: "<service>/<segment>", sha,
+ * text }] } (W-POOL's shape, LEDGER 4tz) or a refusal. */
 export function openPool(job, root = ROOT, cfg = {}) {
   if (!job.service) throw new LoopRefusal(`job ${job.id} names no `
     + "service, so it opens no pool segment");
@@ -37,7 +38,7 @@ export function openPool(job, root = ROOT, cfg = {}) {
       h.update(f).update(b);
       text += `\n[${f}]\n${b.toString("utf8")}`;
     }
-    return { id: s.id, sha256: h.digest("hex"), text };
+    return { id: `${job.service}/${s.id}`, sha: h.digest("hex"), text };
   });
-  return { service: job.service, segments };
+  return { services: [job.service], segments };
 }

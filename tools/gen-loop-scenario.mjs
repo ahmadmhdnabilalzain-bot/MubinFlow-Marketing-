@@ -57,7 +57,7 @@ function show(title, out) {
   say(`${title}`);
   say(`  status: ${rec.status}${rec.note ? ` (${rec.note})` : ""}`);
   say(`  pool: ${rec.service} / ${rec.pool.segments.map((s) =>
-    `${s.id}@${s.sha256.slice(0, 8)}`).join(", ")}`);
+    `${s.id}@${s.sha.slice(0, 8)}`).join(", ")}`);
   say(`  steps: ${rec.steps.map((s) => `${s.name}:${s.status}`)
     .join(" ")}`);
   say(`  models: draft ${rec.draftModel}, review ${rec.reviewModel}`);

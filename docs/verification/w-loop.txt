@@ -9,10 +9,10 @@ config only; org/gen-loop.json still says held (4ts).
 Temporary folder names change on every run.
 ----------------------------------------------------------------------
 PART A: the shipped hold (reviewHold.held true, 4ts)
-wrote /tmp/gen-loop-live-vHQUbB/w-loop-text-held/o.md; review held (4ts); cost USD 0.0100
+wrote /tmp/gen-loop-live-TFqTSZ/w-loop-text-held/o.md; review held (4ts); cost USD 0.0100
 TEXT job w-loop-text-held
   status: review-held (review held (4ts))
-  pool: support / bar@9a71e66c
+  pool: support / support/bar@9a71e66c
   steps: pool:done draft:done review:held adjust:held final:held
   models: draft claude-sonnet-5-5, review claude-opus-5-5
   final hash: none
@@ -24,10 +24,10 @@ PICTURE job w-loop-pic-held
   result: not made, "review held (4ts)"; status review-held
 
 PART B: hold flipped in a test config only (org/gen-loop.json unchanged)
-wrote /tmp/gen-loop-live-vHQUbB/w-loop-text-open/o.md; final; cost USD 0.0300
+wrote /tmp/gen-loop-live-TFqTSZ/w-loop-text-open/o.md; final; cost USD 0.0300
 TEXT job w-loop-text-open
   status: final
-  pool: support / bar@9a71e66c
+  pool: support / support/bar@9a71e66c
   steps: pool:done draft:done review:done adjust:done final:done
   models: draft claude-sonnet-5-5, review claude-opus-5-5
   adjustment: shorten the opening line -> applied
