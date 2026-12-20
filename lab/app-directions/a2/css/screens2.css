@@ -147,3 +147,7 @@
 .miniring .ringcap{inset-inline-end:0;inset-inline-start:auto;top:100%;
   margin-top:6px;width:max-content;max-width:230px;justify-items:end;
   text-align:end}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

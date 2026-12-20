@@ -2,7 +2,8 @@
 // (LEDGER 4rw, 4st): the site the client gave in the chat becomes the
 // order the clock then takes step by step. No person is asked.
 import {
-  recordSearchStep, startSearchOrder, type ServiceRecords,
+  fileRecords, memoryRecords, recordSearchStep, startSearchOrder,
+  type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import { marketingChatKey } from "@payroll/contract";
 import type { ChatPorts } from "./chat-run";
@@ -40,5 +41,13 @@ export async function startSearchFromChat(ports: ChatPorts,
   if (!site) return { started: false, why: "no-site" };
   const o = await startSearchOrder(records, client, s.order, site, false);
   await recordSearchStep(records, client, o.id, "brief");
+  // a signed hand-over is the client's own confirmation of the read-back
+  await recordSearchStep(records, client, o.id, "readback",
+    "the chat was handed over");
   return { started: true, order: o.id, site };
+}
+
+/** The service's records: files when the host names a folder. */
+export function serviceRecords(folder?: string): ServiceRecords {
+  return folder ? fileRecords(folder) : memoryRecords();
 }

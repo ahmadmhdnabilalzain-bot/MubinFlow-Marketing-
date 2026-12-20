@@ -29,3 +29,7 @@ figure{margin:0;display:grid;gap:8px;justify-items:center}
   .flow li{grid-template-columns:1fr}
   .flow .n,.go{grid-row:auto;grid-column:auto}
 }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
