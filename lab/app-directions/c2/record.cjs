@@ -19,6 +19,7 @@ const PLAN = {
   740: (p) => p.click('.cth[data-i="0"]'),
   790: (p) => p.click('.cth[data-i="2"]'),
   840: (p) => p.click("#pick"),
+  870: (p) => p.click("#yes"),
 };
 (async () => {
   const b = await chromium.launch({

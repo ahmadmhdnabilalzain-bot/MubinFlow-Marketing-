@@ -35,31 +35,49 @@ function langSwitch() {
   return el;
 }
 
+let TABS = null;
+let TABS_LANG = "";
+const markX = new Spring(0);
 function tabs(view) {
-  const items = [
-    ["home", "home", "tab.home"],
-    ["orders", "job", "tab.work"],
-    ["messages", "chat", "tab.chat"],
-    ["pay", "pay", "tab.pay"],
-    ["support", "support", "tab.support"],
-  ];
-  const el = h(`<nav class="tabs glass" aria-label="${t("tab.label")}"></nav>`);
-  items.forEach(([ic, id, key]) => {
-    const on = view.tab === id;
-    el.append(
-      h(
-        `<a href="#/${id === "job" ? "job" : id}" ${
-          on ? 'aria-current="page"' : ""
-        }>${icon(ic)}<span>${t(key)}</span></a>`,
-      ),
+  if (!TABS || TABS_LANG !== getLang()) {
+    const items = [
+      ["home", "home", "tab.home"],
+      ["orders", "job", "tab.work"],
+      ["messages", "chat", "tab.chat"],
+      ["pay", "pay", "tab.pay"],
+      ["support", "support", "tab.support"],
+    ];
+    TABS = h(
+      `<nav class="tabs glass" aria-label="${t("tab.label")}"></nav>`,
     );
-  });
-  const cur = $("a[aria-current]", el);
-  if (cur) {
-    const m = h('<i class="mark"></i>');
-    cur.append(m);
+    items.forEach(([ic, id, key]) => {
+      TABS.append(
+        h(
+          `<a href="#/${id}" data-id="${id}">${icon(ic)}` +
+            `<span>${t(key)}</span></a>`,
+        ),
+      );
+    });
+    TABS.append(h('<i class="mark"></i>'));
+    TABS_LANG = getLang();
+    onTick(() => {
+      const mk = $(".mark", TABS);
+      if (mk) mk.style.transform = `translateX(${markX.x}px)`;
+    });
+    markX.set(0, true);
   }
-  return el;
+  $$("a", TABS).forEach((a) => {
+    if (a.dataset.id === view.tab) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  requestAnimationFrame(() => {
+    const cur = $("a[aria-current]", TABS);
+    if (cur) {
+      const first = markX.x === 0 && markX.to === 0;
+      markX.set(cur.offsetLeft + cur.offsetWidth / 2 - 2, first);
+    }
+  });
+  return TABS;
 }
 
 function route(relayout) {
@@ -82,7 +100,7 @@ function route(relayout) {
   );
   col.replaceChildren();
   const panel = h('<section class="glass" id="panel"></section>');
-  const body = h('<div class="scroll" id="body"></div>');
+  const body = h('<main class="scroll" id="body"></main>');
   const state = q.get("state");
   const head = view.bare
     ? null
@@ -113,6 +131,7 @@ function route(relayout) {
   current = id;
   document.title = "MubinFlow · " + t("page." + (view.tab || "signin"));
   fitPanel(panel, body);
+  requestAnimationFrame(() => scene.resize());
 }
 
 function fitPanel(panel, body) {

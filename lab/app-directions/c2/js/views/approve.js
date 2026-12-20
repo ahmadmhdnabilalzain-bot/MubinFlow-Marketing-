@@ -5,6 +5,10 @@ import { setRing } from "../scene.js";
 import { onTick } from "../anim.js";
 
 const IMG = ["1-1", "2-1", "3-1", "4-1", "5-1", "3-3"];
+const hms = (s) =>
+  `${fmt2(Math.floor(s / 3600))}:${fmt2(Math.floor((s % 3600) / 60))}:` +
+  fmt2(s % 60);
+const clockLabel = () => t("ap.clock") + " " + hms(st.left);
 const st = {
   cur: 0,
   s: ["", "", "", "", "", ""],
@@ -17,7 +21,15 @@ export const approve = {
   tab: "job",
   focus: 2,
   azim: -0.2,
-  rings: () => [{ i: 2, seg: 1, lit: [st.left / (48 * 3600)], inv: true }],
+  rings: () => [
+    {
+      i: 2,
+      seg: 1,
+      lit: [st.left / (48 * 3600)],
+      inv: true,
+      label: clockLabel(),
+    },
+  ],
   render(ctx) {
     if (ctx.q.get("state") === "approved")
       st.s = ["ok", "ok", "ok", "", "", ""];
@@ -65,7 +77,8 @@ export const approve = {
       const i = st.cur,
         s = st.s[i];
       $("#det", root).innerHTML =
-        `<div class="dimg"><img src="img/still-${IMG[i]}.jpg" alt="">
+        `<div class="dimg"><img src="img/still-${IMG[i]}.jpg" alt=""
+          width="900" height="900">
         </div><p class="fs4">${t("ap.c" + (i + 1))}</p>
         <label class="sr" for="cm">${t("ap.cmL")}</label>
         <textarea class="input" id="cm"
@@ -103,7 +116,12 @@ export const approve = {
         acc = 0;
         st.left -= 1;
         clock();
-        setRing(2, { seg: 1, lit: [st.left / (48 * 3600)], inv: true });
+        setRing(2, {
+          seg: 1,
+          lit: [st.left / (48 * 3600)],
+          inv: true,
+          label: clockLabel(),
+        });
       }
     });
     clock();

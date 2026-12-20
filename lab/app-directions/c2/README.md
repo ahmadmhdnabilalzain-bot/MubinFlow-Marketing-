@@ -16,13 +16,14 @@ to any screen. Three.js is bundled in `vendor/`; no build step.
 
 ## What is on screen
 
-- Scene (`js/scene.js`, `js/shaders.js`): space in the brand inks, a
-  dark glass core, five ring shaders. A ring shows live state:
-  order stage (8 segments), five-concept progress (5), change rounds
-  (3), the five-minute change window and the 48 h review clock (a
-  depleting arc). Rings turn slowly, expand on a state change, and
-  light glides along their metal edge. The camera pushes in 420 ms,
-  eased, on every screen change.
+- Scene (`js/scene.js`, `js/shaders.js`): space in the brand inks and
+  five flat data rings drawn by one shader; no 3D objects. Each ring is
+  named on screen with its live value (stage, concepts viewed, the
+  change window, rounds, the 48 h review clock). Rings expand on a
+  state change and light glides along them. The push-in is a 300 ms
+  zoom. The scene pauses when the tab is hidden, caps pixel ratio at
+  2, and is a still frame under reduced motion or on a low-power
+  device.
 - Glass (`css/glass.css`): DOM panels with backdrop blur and a light
   edge, so text stays crisp and selectable.
 - Screens: sign-in, home, service orbit, service chat, the five
@@ -37,8 +38,8 @@ to any screen. Three.js is bundled in `vendor/`; no build step.
   metered path (`tools/lib/preview-image.mjs`), English prompts, no text,
   no people, no faces. `img/nb3-N.jpg` are the full pictures;
   `img/still-N-1..3.jpg` are crops of them used in the concept pages and
-  posts. The composition references are three.js renders
-  (`stills/render.cjs`). The usage lines are in `perf/nb3-usage.jsonl`.
+  posts. To remake a picture the previous result is the composition
+  reference. The usage lines are in `perf/nb3-usage.jsonl`.
   To remake: from a checkout of the main branch with `pnpm install`, run
   `NODE_USE_ENV_PROXY=1 MF_USAGE_JOB=INT-c2-orbit MF_USAGE_STEP=nb3-stills
 MF_USAGE_ROLE=designer MF_JOBS_ROOT=<jobs> KEEN=<checkout>

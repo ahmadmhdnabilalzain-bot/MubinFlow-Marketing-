@@ -1,131 +1,72 @@
-/* The orbit scene: space, the brand core, five service rings. Rings
-   show live state (stage, five-concept progress, rounds, countdown),
-   rotate slowly and expand when state changes. Camera pushes in on
-   every screen change. */
+/* The orbit scene: space and five data rings, drawn by one shader on a
+   full-screen plane. No 3D objects: each ring is a flat arc that shows a
+   live state and is named in words by a label. The camera push-in is a
+   300 ms zoom. Paused when the tab is hidden; pixel ratio capped at 2;
+   a still frame under prefers-reduced-motion or on a low-power device. */
 import * as THREE from "../vendor/three.module.min.js";
 import { Spring, onTick, easeOut, REDUCED, clock } from "./anim.js";
 import * as S from "./shaders.js";
 
-const RADII = [1.3, 1.8, 2.3, 2.8, 3.3];
-const TILT = -1.12;
-const state = { dir: 1, phone: false, focus: -1, push: 1 };
-let renderer,
-  scene,
-  camera,
-  sys,
-  bgMat,
-  rings = [],
-  core,
-  canvas;
-const dist = new Spring(12.8),
-  elev = new Spring(0.34),
-  azim = new Spring(0);
-const fade = [0, 1, 2, 3, 4].map(() => new Spring(1));
-const grow = [0, 1, 2, 3, 4].map(() => new Spring(1));
-const lookY = new Spring(0);
-const pointer = { x: 0, y: 0 };
-let push0 = 0,
-  pushT = 1;
-
-function ringMats(R, i) {
-  const u = {
-    uTime: { value: 0 },
-    uSeg: { value: 1 },
-    uInv: { value: 0 },
-    uLit: { value: new Float32Array(8) },
-    uDim: { value: 1 },
-    uGlow: { value: 0.5 },
-  };
-  const line = new THREE.ShaderMaterial({
-    uniforms: u,
-    vertexShader: S.RING_VERT,
-    fragmentShader: S.RING_FRAG,
-    transparent: true,
-    depthWrite: false,
-  });
-  const glow = new THREE.ShaderMaterial({
-    uniforms: u,
-    vertexShader: S.RING_VERT,
-    fragmentShader: S.GLOW_FRAG,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
-  const g1 = new THREE.TorusGeometry(R, 0.0085, 6, 240);
-  const g2 = new THREE.TorusGeometry(R, 0.05, 6, 240);
-  const grp = new THREE.Group();
-  grp.add(new THREE.Mesh(g1, line), new THREE.Mesh(g2, glow));
-  grp.userData = { u, speed: (i % 2 ? -1 : 1) * (0.05 - i * 0.006) };
-  return grp;
-}
+const N = 5;
+const FACTOR = [0.34, 0.52, 0.7, 0.86, 1];
+const state = { dir: 1, phone: false, focus: -1 };
+let renderer, scene, camera, mat, canvas, labels;
+const zoom = new Spring(1);
+const grow = FACTOR.map(() => new Spring(1));
+const dim = FACTOR.map(() => new Spring(1));
+const cx = new Spring(0);
+const cy = new Spring(0);
+const outer = new Spring(300);
+const info = FACTOR.map(() => ({ seg: 1, inv: 0, lit: [0], text: "" }));
+let pushT = 1;
+let needs = true;
 
 export function init(cv) {
   canvas = cv;
-  renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    powerPreference: "high-performance",
-  });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false,
+    powerPreference: "high-performance" });
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  const bg = new THREE.Mesh(
-    new THREE.PlaneGeometry(2, 2),
-    (bgMat = new THREE.ShaderMaterial({
-      vertexShader: S.BG_VERT,
-      fragmentShader: S.BG_FRAG,
-      depthTest: false,
-      depthWrite: false,
-      uniforms: {
-        uRes: { value: new THREE.Vector2(1, 1) },
-        uShift: { value: 0 },
-        uTime: { value: 0 },
-      },
-    })),
-  );
-  bg.frustumCulled = false;
-  bg.renderOrder = -10;
-  scene.add(bg);
-  sys = new THREE.Group();
-  sys.rotation.x = TILT + Math.PI / 2;
-  scene.add(sys);
-  RADII.forEach((R, i) => {
-    const r = ringMats(R, i);
-    rings.push(r);
-    sys.add(r);
-  });
-  core = new THREE.Mesh(
-    new THREE.SphereGeometry(0.46, 48, 32),
-    new THREE.ShaderMaterial({
-      vertexShader: S.CORE_VERT,
-      fragmentShader: S.CORE_FRAG,
-      uniforms: { uTime: { value: 0 } },
-    }),
-  );
-  scene.add(core);
-  addEventListener("pointermove", (e) => {
-    pointer.x = e.clientX / innerWidth - 0.5;
-    pointer.y = e.clientY / innerHeight - 0.5;
-  });
+  camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const lit = new Float32Array(8 * N);
+  mat = new THREE.ShaderMaterial({
+    vertexShader: S.BG_VERT, fragmentShader: S.BG_FRAG, depthTest: false,
+    uniforms: { uRes: { value: new THREE.Vector2(1, 1) },
+      uC: { value: new THREE.Vector2(0, 0) }, uTime: { value: 0 },
+      uZoom: { value: 1 }, uOuter: { value: 300 }, uShift: { value: 0 },
+      uF: { value: new Float32Array(FACTOR) },
+      uGrow: { value: new Float32Array(N).fill(1) },
+      uDim: { value: new Float32Array(N).fill(1) },
+      uSeg: { value: new Float32Array(N).fill(1) },
+      uInv: { value: new Float32Array(N) }, uLit: { value: lit },
+      uDpr: { value: 1 } } });
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+  quad.frustumCulled = false;
+  scene.add(quad);
+  labels = document.getElementById("labels");
   addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => { needs = true; });
   resize();
   onTick((dt) => update(dt));
 }
 
 export function resize() {
-  const w = innerWidth,
-    h = innerHeight;
+  const w = innerWidth, h = innerHeight;
   state.phone = w <= 720;
-  const dpr = Math.min(devicePixelRatio || 1, state.phone ? 1.5 : 2);
+  const cap = state.phone ? 1.5 : 2;
+  const dpr = Math.min(Math.min(devicePixelRatio || 1, 2), cap);
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  const dx = state.phone ? 0 : (480 + 48) / 2;
-  const dy = state.phone ? h * 0.2 : 0;
-  camera.setViewOffset(w, h, -state.dir * dx, dy, w, h);
-  bgMat.uniforms.uRes.value.set(w, h);
-  bgMat.uniforms.uShift.value = (state.dir * dx) / w;
-  camera.fov = state.phone ? 40 : 30;
-  camera.updateProjectionMatrix();
+  mat.uniforms.uRes.value.set(w * dpr, h * dpr);
+  mat.uniforms.uDpr.value = dpr;
+  const col = document.getElementById("col");
+  const pw = state.phone ? 0 : (col ? col.offsetWidth : 480) + 96;
+  const free = Math.max(w - pw, 240);
+  const x = state.phone ? w / 2 : state.dir > 0 ? pw + free / 2 : free / 2;
+  const y = state.phone ? h * 0.24 : h / 2;
+  cx.set(x, true);
+  cy.set(y, true);
+  outer.set(state.phone ? w * 0.62 : Math.min(free * 0.5, h * 0.8), true);
+  needs = true;
 }
 
 /** dir: 1 for LTR (panel on the left), -1 for RTL (panel on the right). */
@@ -134,82 +75,84 @@ export function setDir(d) {
   if (renderer) resize();
 }
 
-/** Camera for a view: focus = -1 system view, 0..4 inside that orbit. */
-export function setView(focus, o = {}) {
+/** Camera for a view: -1 is the system view, 0..4 pushes into an orbit. */
+export function setView(focus) {
   state.focus = focus;
-  const phone = state.phone;
-  if (focus < 0) {
-    dist.set(phone ? 19 : 12.8);
-    elev.set(0.34);
-    lookY.set(0);
-  } else {
-    dist.set((phone ? 13 : 5.4) + RADII[focus] * (phone ? 1.5 : 0.9));
-    elev.set(0.2);
-    lookY.set(0);
-  }
-  azim.set(o.azim || 0);
-  fade.forEach((f, i) => f.set(focus < 0 || i === focus ? 1 : 0.18));
-  push0 = REDUCED ? 1 : 0;
-  pushT = push0;
+  info.forEach((r) => {
+    r.text = "";
+    r.lit = [0];
+    r.seg = 1;
+    r.inv = 0;
+  });
+  zoom.set(focus < 0 ? 1 : 1.55);
+  dim.forEach((s, i) => s.set(focus < 0 || i === focus ? 1 : 0.22));
+  pushT = REDUCED ? 1 : 0;
+  needs = true;
 }
 
-/** Live state for one ring: segments (1..8) and fill 0..1 for each. */
+/** Live state of one ring: segments, fill 0..1 each, and its label. */
 export function setRing(i, o) {
-  const u = rings[i].userData.u;
-  u.uSeg.value = o.seg || 1;
-  u.uInv.value = o.inv ? 1 : 0;
-  const lit = o.lit || [0];
-  for (let k = 0; k < 8; k++) u.uLit.value[k] = lit[k] || 0;
-  if (o.expand) {
-    grow[i].x = 1.045;
-    grow[i].v = 0.7;
-  }
+  const r = info[i];
+  if (o.seg) r.seg = o.seg;
+  if (o.lit) r.lit = o.lit;
+  r.inv = o.inv ? 1 : 0;
+  if (o.label !== undefined) r.text = o.label;
+  if (o.expand) { grow[i].x = 1.04; grow[i].v = 0.6; }
+  needs = true;
+  paintLabels();
 }
 
-export function project(i, ang = 0.5) {
-  const R = RADII[i] * grow[i].x;
-  const v = new THREE.Vector3(
-    Math.cos(ang * Math.PI * 2) * R,
-    Math.sin(ang * Math.PI * 2) * R,
-    0,
-  );
-  rings[i].localToWorld(v);
-  v.project(camera);
-  return {
-    x: (v.x * 0.5 + 0.5) * innerWidth,
-    y: (-v.y * 0.5 + 0.5) * innerHeight,
-  };
+function paintLabels() {
+  if (!labels) return;
+  FACTOR.forEach((_, i) => {
+    let el = labels.children[i];
+    if (!el) {
+      el = document.createElement("span");
+      el.className = "rlab fs1";
+      labels.append(el);
+    }
+    el.textContent = info[i].text;
+    el.hidden = !info[i].text;
+  });
+}
+
+function place() {
+  FACTOR.forEach((f, i) => {
+    const el = labels && labels.children[i];
+    if (!el || el.hidden) return;
+    el.style.display = state.phone && state.focus < 0 ? "none" : "";
+    const rx = outer.x * f * grow[i].x * zoom.x;
+    const x = cx.x;
+    const y = cy.x - rx * 0.5 - 10;
+    el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
+    el.style.opacity = dim[i].x < 0.5 ? 0.35 : 1;
+  });
 }
 
 function update(dt) {
-  const t = clock.t;
+  const u = mat.uniforms;
   if (pushT < 1) pushT = Math.min(1, pushT + dt / 0.3);
-  const k = 1 + (1 - easeOut(pushT)) * 0.16;
-  const az = azim.x + (REDUCED ? 0 : pointer.x * 0.1);
-  const el = elev.x + (REDUCED ? 0 : pointer.y * 0.04);
-  const d = dist.x * k;
-  camera.position.set(
-    Math.sin(az) * Math.cos(el) * d,
-    Math.sin(el) * d,
-    Math.cos(az) * Math.cos(el) * d,
-  );
-  camera.lookAt(0, lookY.x, 0);
-  rings.forEach((r, i) => {
-    r.rotation.z += REDUCED ? 0 : r.userData.speed * dt;
-    const u = r.userData.u;
-    u.uTime.value = t;
-    u.uDim.value = fade[i].x;
-    u.uGlow.value = 0.5 + 0.5 * (state.focus === i);
-    r.scale.setScalar(grow[i].x);
+  const k = 1 + (1 - easeOut(pushT)) * 0.12;
+  u.uZoom.value = zoom.x * k;
+  u.uC.value.set(cx.x, cy.x);
+  u.uOuter.value = outer.x;
+  u.uTime.value = clock.t;
+  FACTOR.forEach((_, i) => {
+    u.uGrow.value[i] = grow[i].x;
+    u.uDim.value[i] = dim[i].x;
+    u.uSeg.value[i] = info[i].seg;
+    u.uInv.value[i] = info[i].inv;
+    for (let j = 0; j < 8; j++) u.uLit.value[i * 8 + j] = info[i].lit[j] || 0;
     grow[i].to = 1;
   });
-  core.material.uniforms.uTime.value = t;
-  bgMat.uniforms.uTime.value = t;
+  place();
+  needs = true;
 }
 
 export function render() {
+  if (document.hidden) return;
+  if (REDUCED && !needs) return;
   renderer.render(scene, camera);
+  needs = false;
 }
-export function stats() {
-  return renderer.info.render;
-}
+export function stats() { return renderer.info.render; }

@@ -1,7 +1,7 @@
 // Nano Banana 3 (fal) upgrade of the three.js renders, through the repo's
 // metered path. Run from a checkout of the main branch with deps
 // installed:  KEEN=/path/to/checkout node --import tsx stills/nb3.mjs 1
-// Reads img/still-N-1.jpg as the composition reference, writes
+// Reads img/nb3-N.jpg (the last result) as the composition reference, writes
 // img/nb3-N.png. English prompt, no text, no faces. Cost is printed.
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +20,7 @@ const MOOD = [
   "pale blue-grey backdrop, white plaster plinth, cool even light",
 ];
 const n = Number(process.argv[2]);
-const ref = fs.readFileSync(path.join(here, "..", "img", `still-${n}-1.jpg`));
+const ref = fs.readFileSync(path.join(here, "..", "img", `nb3-${n}.jpg`));
 const prompt =
   "Photorealistic luxury product photograph of the same glass " +
   "perfume bottle with a brushed metal cap, on a stone plinth, in the same " +

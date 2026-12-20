@@ -9,7 +9,13 @@ export const pay = {
   id: "pay",
   tab: "pay",
   focus: -1,
-  rings: () => [0, 1, 2, 3, 4].map((i) => ({ i, seg: 1, lit: [1] })),
+  rings: () =>
+    [0, 1, 2, 3, 4].map((i) => ({
+      i,
+      seg: 1,
+      lit: [1],
+      label: t("sv" + (i + 1)),
+    })),
   render() {
     return h(`<div class="body pay">
       <div class="title"><h1 class="fs5">${t("py.h")}</h1>
@@ -78,7 +84,12 @@ export const pay = {
               s = "confirmed";
               paint();
               [0, 1, 2, 3, 4].forEach((i) =>
-                setRing(i, { seg: 1, lit: [1], expand: true }),
+                setRing(i, {
+                  seg: 1,
+                  lit: [1],
+                  expand: true,
+                  label: t("sv" + (i + 1)),
+                }),
               );
             }, 1700),
           );

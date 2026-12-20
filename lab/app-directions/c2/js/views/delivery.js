@@ -15,7 +15,9 @@ export const delivery = {
   tab: "job",
   focus: 3,
   azim: 0.25,
-  rings: () => [{ i: 3, seg: 4, lit: [1, 1, 1, 0.4] }],
+  rings: () => [
+    { i: 3, seg: 4, lit: [1, 1, 1, 0.4], label: t("dl.h") },
+  ],
   render() {
     return h(`<div class="body delivery">
       <div class="title"><h1 class="fs5">${t("dl.h")}</h1><p
@@ -87,7 +89,12 @@ export const delivery = {
           clearInterval(iv);
           delete busy[i];
           done[i] = 1;
-          setRing(3, { seg: 4, lit: [1, 1, 1, 0.4], expand: true });
+          setRing(3, {
+            seg: 4,
+            lit: [1, 1, 1, 0.4],
+            expand: true,
+            label: t("dl.h"),
+          });
         }
         paint();
       }, 220);

@@ -1,4 +1,9 @@
 export const EN_B = {
+  "cn.ask": "Confirm {n} as your concept? A five-minute change window follows.",
+  "cn.yes": "Confirm choice",
+  "cn.no": "Not yet",
+  "ring.seen": "{n} of 5 viewed",
+  "ring.win": "Change window {t}",
   "ch.online": "Online",
   "ch.attach": "Attach a file",
   "ch.label": "Write a message",

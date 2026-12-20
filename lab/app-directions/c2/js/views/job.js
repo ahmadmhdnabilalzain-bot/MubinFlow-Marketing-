@@ -7,6 +7,8 @@ import { setRing } from "../scene.js";
 import { onTick } from "../anim.js";
 
 const TIMES = ["10:42", "10:31", "09:58"];
+const roundText = () =>
+  t("jb.round").replace("{n}", Math.min(st.round + 1, 3));
 const st = { round: 0, appr: false };
 export const job = {
   id: "job",
@@ -14,8 +16,18 @@ export const job = {
   focus: 0,
   azim: 0.2,
   rings: () => [
-    { i: 0, seg: 8, lit: [1, 1, 1, 1, 1, 0.5, 0, 0] },
-    { i: 1, seg: 3, lit: [st.round > 0 ? 1 : 0, 0, 0] },
+    {
+      i: 0,
+      seg: 8,
+      lit: [1, 1, 1, 1, 1, 0.5, 0, 0],
+      label: t("jb.h") + " · " + t("st.review"),
+    },
+    {
+      i: 1,
+      seg: 3,
+      lit: [st.round > 0 ? 1 : 0, 0, 0],
+      label: roundText(),
+    },
   ],
   render() {
     const stage = STAGES.map(
@@ -77,6 +89,7 @@ export const job = {
         seg: 3,
         lit: [1, st.round > 1 ? 1 : 0, st.round > 2 ? 1 : 0],
         expand: true,
+        label: roundText(),
       });
       const s = $("#sent", root);
       s.hidden = false;
@@ -99,7 +112,12 @@ export const job = {
         hold.classList.add("ok");
         $("#hl", root).textContent = t("jb.approved");
         $("#hh", root).hidden = true;
-        setRing(0, { seg: 8, lit: [1, 1, 1, 1, 1, 1, 1, 0.5], expand: true });
+        setRing(0, {
+          seg: 8,
+          lit: [1, 1, 1, 1, 1, 1, 1, 0.5],
+          expand: true,
+          label: t("jb.h") + " · " + t("st.approval"),
+        });
       }
     });
     const begin = (e) => {

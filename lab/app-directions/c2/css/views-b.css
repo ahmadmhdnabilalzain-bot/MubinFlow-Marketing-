@@ -280,3 +280,15 @@
 .stages .dot {
   margin-inline-end: 0;
 }
+.concepts .cr{display:grid;gap:var(--s4);align-content:start}
+@media (min-width:961px){
+  .concepts{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s5);
+    align-items:start}
+  .concepts .pv{height:min(640px,calc(100dvh - 300px))}
+  .concepts .thumbs{grid-template-columns:repeat(5,1fr)}
+}
+#col{padding-block-end:env(safe-area-inset-bottom)}
+@media (max-width:720px){#body{padding-block-end:var(--s3)}
+  #col{padding-block-end:calc(var(--s2) + env(safe-area-inset-bottom))}}
+.rlab{position:fixed;left:0;top:0;white-space:nowrap;color:var(--t2);
+  pointer-events:none;z-index:1}

@@ -25,6 +25,7 @@ const URL = "http://localhost:5188/";
   await p.click('a[href="#/concepts"]');
   await p.click(".cth[data-i='1']");
   await p.click("#pick");
+  await p.click("#yes");
   await p.waitForSelector("#win:not([hidden])");
   await p.click("#undo");
   await p.goto(URL + "?lang=ar#/job");

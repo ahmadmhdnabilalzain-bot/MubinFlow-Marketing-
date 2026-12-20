@@ -74,19 +74,17 @@ export function enter(el) {
 /** Shared element: one thumb that glides between positions. */
 export function glide(thumb, target, firstJump) {
   const x = new Spring(0),
-    w = new Spring(0);
+    w = new Spring(1);
+  const base = Math.max(target.offsetWidth, 1);
+  thumb.style.left = "0";
+  thumb.style.width = base + "px";
+  thumb.style.transformOrigin = "0 50%";
   const apply = () => {
-    thumb.style.insetInlineStart = x.x + "px";
-    thumb.style.width = w.x + "px";
+    thumb.style.transform = `translateX(${x.x}px) scaleX(${w.x})`;
   };
   const go = (el, jump) => {
-    const p = el.offsetParent || el.parentElement;
-    const rtl = document.documentElement.dir === "rtl";
-    const left = rtl
-      ? p.clientWidth - el.offsetLeft - el.offsetWidth
-      : el.offsetLeft;
-    x.set(left, jump);
-    w.set(el.offsetWidth, jump);
+    x.set(el.offsetLeft, jump);
+    w.set(el.offsetWidth / base, jump);
     apply();
   };
   onTick(() => {

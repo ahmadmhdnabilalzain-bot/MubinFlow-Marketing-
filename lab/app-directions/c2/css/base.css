@@ -154,3 +154,7 @@ a {
     max-height: 100dvh;
   }
 }
+
+h1,h2,h3,.title{text-wrap:balance}
+::selection{background:rgba(247,201,72,.28);color:var(--t1)}
+.row .grow,.m,.title{overflow-wrap:anywhere}

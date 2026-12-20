@@ -19,6 +19,7 @@ export const service = {
           Math.max(0, Math.min(1, s.prog * 8 - k)),
         ),
         expand: true,
+      label: t(s.key) + " · " + t("st." + s.st),
       },
     ];
   },

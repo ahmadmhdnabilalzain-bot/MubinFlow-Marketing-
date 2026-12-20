@@ -241,6 +241,7 @@ textarea.input {
 }
 .tabs .mark {
   position: absolute;
+  left: 0;
   inset-block-end: 2px;
   width: 4px;
   height: 4px;

@@ -9,7 +9,14 @@ export const chat = {
   tab: "chat",
   focus: 0,
   azim: 0.3,
-  rings: () => [{ i: 0, seg: 8, lit: [1, 1, 1, 1, 0, 0, 0, 0] }],
+  rings: () => [
+    {
+      i: 0,
+      seg: 8,
+      lit: [1, 1, 1, 1, 0, 0, 0, 0],
+      label: t("sv1") + " · " + t("st.concepts"),
+    },
+  ],
   render(ctx) {
     const cur = +(ctx.q.get("svc") || 0);
     const who = TEAM[WHO[cur] % 5];
@@ -117,6 +124,13 @@ export const chat = {
         );
         paint();
       };
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        menu.hidden = true;
+        $("#sel", root).setAttribute("aria-expanded", "false");
+        $("#sel", root).focus();
+      }
     });
     paint();
   },

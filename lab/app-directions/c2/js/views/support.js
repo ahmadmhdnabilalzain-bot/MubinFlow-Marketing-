@@ -7,7 +7,7 @@ export const support = {
   tab: "support",
   focus: 4,
   azim: -0.3,
-  rings: () => [{ i: 4, seg: 1, lit: [0.2] }],
+  rings: () => [{ i: 4, seg: 1, lit: [0.2], label: t("su.h") }],
   render() {
     return h(`<div class="body support">
       <div class="title"><h1 class="fs5">${t("su.h")}</h1><p

@@ -1,7 +1,6 @@
 import { t } from "../i18n.js";
 import { h, $, $$, icon } from "../ui.js";
 import { SERVICES } from "../data.js";
-import { project } from "../scene.js";
 import { onTick } from "../anim.js";
 
 const LIVE = ["lv.1", "lv.2", "lv.3"];
@@ -17,6 +16,7 @@ export const home = {
       lit: Array.from({ length: 8 }, (_, k) =>
         Math.max(0, Math.min(1, s.prog * 8 - k)),
       ),
+      label: t(s.key) + " · " + t("st." + s.st),
     })),
   render() {
     const rows = SERVICES.map(
@@ -77,20 +77,5 @@ export const home = {
       if (!el.isConnected) stop();
     });
     el.style.transition = "opacity .15s ease-out";
-    const lab = $("#labels");
-    lab.replaceChildren();
-    if (innerWidth > 720)
-      SERVICES.forEach((s) =>
-        lab.append(
-          h(`<span class="tag fs1" data-i="${s.id}">${t(s.key)}</span>`),
-        ),
-      );
-    const stopL = onTick(() => {
-      if (!$("#labels .tag")) return stopL();
-      $$("#labels .tag").forEach((tg) => {
-        const p = project(+tg.dataset.i, 0.25);
-        tg.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,0)`;
-      });
-    });
   },
 };
