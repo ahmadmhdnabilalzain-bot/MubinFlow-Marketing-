@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+HELD (LEDGER 4vt): do not start until the lead lifts this line.
+
 # W-INVOICE-DESIGN: the business-kit designer makes our invoice
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.

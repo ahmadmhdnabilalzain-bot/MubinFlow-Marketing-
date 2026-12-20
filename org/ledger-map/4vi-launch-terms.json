@@ -97,5 +97,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "invoice made by the business-kit designer, W-INVOICE-DESIGN"
+  },
+  {
+    "id": "4vt",
+    "class": "instruction",
+    "grade": "enforced",
+    "evidence": [
+      "docs/briefs/w-invoice-design.md"
+    ],
+    "why": "the invoice brief carries the HELD line until the pool is done"
   }
 ]

@@ -3800,3 +3800,7 @@ The owner's words are in
   order for our own brand, by the business-kit designer with its pool,
   reviewed by the creative director; the client invoice then renders
   from that template, EN and AR. Workers never call it good (4tr).
+- **4vt** (2026-12-20) Owner: "But wait, is the pool done?" / "If not
+  then dont proceed with invoice template cause it will burn alot of
+  tokens". W-INVOICE-DESIGN (4vs) waits, not started, until the pool is
+  declared done: door split switched on after its A/B, audit green.

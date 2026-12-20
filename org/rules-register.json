@@ -26863,6 +26863,26 @@
    "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4vt",
+   "source": {
+    "ledger": "4vt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But wait, is the pool done?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "instruction",
+   "reason": [
+    "instruction (ledger map): the invoice brief carries the ",
+    "HELD line until the pool is done"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

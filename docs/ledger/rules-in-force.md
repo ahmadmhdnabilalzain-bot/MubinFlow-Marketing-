@@ -1641,3 +1641,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4vs: "Let one of the agents from the logo and branding team design the invoice
   template". The invoice template is made through the coded flow (4lc) as an
   internal logo-and-identity order for our own...
+- 4vt: "But wait, is the pool done?" / "If not then dont proceed with invoice
+  template cause it will burn alot of tokens".
