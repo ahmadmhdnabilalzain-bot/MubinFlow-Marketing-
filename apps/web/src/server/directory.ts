@@ -15,10 +15,27 @@ export function operatorEmails(env = process.env): string[] {
     .map((e) => e.trim()).filter((e) => e !== "");
 }
 
+/** The owner's addresses: `MARKETING_OWNER_EMAILS`, comma-set. The
+ * owner reads the owner's dashboard (LEDGER 4ra); an owner's address
+ * is also an operator's, so the data loaders answer it. */
+export function ownerEmails(
+  env: Record<string, string | undefined> = process.env): string[] {
+  return (env.MARKETING_OWNER_EMAILS ?? "").split(",")
+    .map((e) => e.trim().toLowerCase()).filter((e) => e !== "");
+}
+
+/** The user id the directory gives an owner's address. */
+export const ownerUserId = (email: string): string =>
+  `owner-dashboard-${email.toLowerCase()}`.slice(0, 80);
+
 /** The directory over a host's records. */
 export function directoryOf(k: HostKit, env = process.env): Directory {
   const book = storeBook(k.ports.store, k.capabilities.billing);
   return async (email) => {
+    if (ownerEmails(env).some((e) => same(e, email))) {
+      return { client: null, signer: { userId: ownerUserId(email),
+        name: "Owner", role: "operator" } as MarketingSigner };
+    }
     if (operatorEmails(env).some((e) => same(e, email))) {
       return { client: null, signer: { userId: `operator-${email}`
         .slice(0, 80), name: "Operator", role: "operator" } as
