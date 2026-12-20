@@ -20,3 +20,7 @@ export type { MarketingSector, MarketingRole, MarketingShape, Lang
   as MarketingLang, SocialBrand as MarketingSocialBrand, SlideCopy as
   MarketingSlideCopy, SlideInput as MarketingSlideInput, FamilyDef as
   MarketingFamilyDef, Rendered as MarketingRendered } from "./types";
+export { overlaySlide as marketingOverlaySlide, overlaySet as
+  marketingOverlaySet, overlaySvg as marketingOverlaySvg, OVERLAY_LAYERS as
+  MARKETING_OVERLAY_LAYERS, OVERLAY_ANCHORS as MARKETING_OVERLAY_ANCHORS }
+  from "./overlay-set";
