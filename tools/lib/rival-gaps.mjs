@@ -16,6 +16,16 @@ export const STATUSES = ['open', 'building', 'closed-with-proof',
 /** The only exceptions to 4sn (4so). */
 export const EXCEPTIONS = ['domains-hosting', 'outside-uae',
   'ugc-shoots'];
+/** The owner's later exception (4ti): no Figma, ChatGPT or similar
+ * assistant app or plug-in, and no connection to them. */
+export const EXCEPTIONS_4TI = ['figma-chatgpt-apps'];
+const APP = /\b(?:plug-?ins?|apps?|extensions?|mcp|gpts?)\b/i;
+const ASSISTANT = /\b(?:figma|chatgpt|gpts?|claude|copilot|gemini|openai)\b/i;
+/** A capability that is an assistant or Figma app or plug-in. */
+export function isAssistantApp(row) {
+  const t = flat(row.capability ?? '');
+  return typeof t === 'string' && APP.test(t) && ASSISTANT.test(t);
+}
 /** Rivals beyond the org/*-rivals.json files (4iq showcases, 4ip). */
 export const EXTRA = { website: [
   { id: 'obys-agency', url: 'https://obys.agency' },
@@ -78,9 +88,13 @@ export function rowProblems(row, known) {
   if ((row.status === 'exception') !== (x !== undefined)) {
     p.push(`${at}: status exception and an exception go together`);
   }
-  if (x !== undefined && (x.ledger !== '4so'
-    || !EXCEPTIONS.includes(x.kind) || !str(x.why))) {
-    p.push(`${at}: an exception names 4so, a kind and why`);
+  const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI }[x?.ledger];
+  if (x !== undefined && (!kinds || !kinds.includes(x.kind)
+    || !str(x.why))) {
+    p.push(`${at}: an exception names 4so or 4ti, a kind and why`);
+  }
+  if (isAssistantApp(row) && x?.ledger !== '4ti') {
+    p.push(`${at}: an assistant or Figma app must be a 4ti exception`);
   }
   return p;
 }

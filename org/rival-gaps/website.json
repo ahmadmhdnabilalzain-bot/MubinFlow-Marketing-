@@ -2417,7 +2417,7 @@
    ],
    "gap": [
     "Catalogue size and download surface for clients not",
-    "matched."
+    "matched; the Figma file route is excluded (4ti)."
    ],
    "unit": "W-LIBRARY library, kits, exports, agent access",
    "status": "open"
@@ -2557,9 +2557,17 @@
     ]
    },
    "ours": "none (client app only)",
-   "gap": "Not in 4so; lead to recommend an owner exception or build.",
+   "gap": [
+    "Excluded: no Figma or ChatGPT app or plug-in, no",
+    "connection to either (4ti)."
+   ],
    "unit": "W-LIBRARY library, kits, exports, agent access",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4ti",
+    "kind": "figma-chatgpt-apps",
+    "why": "4ti: no Figma or ChatGPT app; Figma is a rival."
+   }
   },
   {
    "id": "website.horizonx.cap09",
