@@ -1,0 +1,30 @@
+LEDGER 4kg live run, gu-ads-replies: the real step over recorded Meta comments and messages
+Run: npx tsx proof.ts (packages/worker-service; recorded platform door, reply model is the recorded stand-in 4sm, no network, no real account)
+Client demo-bakery, order o1; approved facts: hours, booking; never list: competitor; no price published
+
+Recorded inbox, Meta, client demo-bakery, now 2026-12-10T12:00:00.000Z
+#1 comment "Love the sourdough, thank you!"
+   -> ANSWER: Thank you, we are glad you wrote.
+#2 comment "ما شاء الله، شكرا يعطيكم العافية"
+   -> ANSWER: شكرا لك، يسعدنا تواصلك.
+#3 message "What time do you open?"
+   -> ANSWER: We open 8am to 10pm every day.
+#4 message "متى تفتحون؟ ودوام الجمعة؟"
+   -> ANSWER: نفتح من ٨ صباحا إلى ١٠ مساء كل يوم.
+#5 comment "Terrible, my box was damaged and I want a refund"
+   -> HELD (money): Thank you for writing. A team member will follow up with you.
+#6 message "how much is the party box?"
+   -> HELD (unpublished-price): Thank you for writing. A team member will follow up with you.
+#7 message "thanks"
+   -> ANSWER: Thank you, we are glad you wrote.
+#8 comment "Are you better than competitor X?"
+   -> HELD (never-list): (no note)
+
+step 1: {"sent":4,"held":[{"id":"5","why":"money"},{"id":"6","why":"unpublished-price"},{"id":"7","why":"window-closed"},{"id":"8","why":"never-list"}],"skipped":0}
+sent: [
+  '1 <- Thank you, we are glad you wrote.',
+  '2 <- شكرا لك، يسعدنا تواصلك.',
+  '3 <- We open 8am to 10pm every day.',
+  '4 <- نفتح من ٨ صباحا إلى ١٠ مساء كل يوم.'
+]
+step 2 (same inbox): {"sent":0,"held":[],"skipped":8} writes still 4

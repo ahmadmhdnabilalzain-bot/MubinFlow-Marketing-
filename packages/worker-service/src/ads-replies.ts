@@ -1,0 +1,124 @@
+// gu-ads-replies: the replies door of the ads order (CAM-21). It reads
+// the comments and messages on the client's ads and pages, answers the
+// few things the written limits allow (`ads-reply-rules`), and holds
+// the rest for the client. The reply model is a recorded stand-in
+// (4sm): it words an answer the rules allow, and its words are checked
+// again before they go. Meta's 24-hour message window is kept; a
+// platform with no reply door promises none; nothing is ever sent for
+// a held message.
+import type {
+  AdsInbound, AdsPlatform, AdsRepliesPort, AdsSent,
+} from "./ads-ports";
+import {
+  holdNote, langOf, planReply, REPLY_DOORS, unsafeReply,
+  type ApprovedFact, type HoldWhy, type Lang, type ReplyFacts,
+} from "./ads-reply-rules";
+import type { ServiceRecords } from "./records";
+
+/** One platform's door to its comments and messages. */
+export interface ReplyDoor {
+  read(client: string, order: string, since: string): Promise<AdsInbound[]>;
+  /** False when the platform refused the reply. */
+  write(client: string, order: string, to: AdsInbound, text: string):
+  Promise<boolean>;
+}
+
+/** What the model is asked: word this, from this material only. */
+export type ModelAsk = { plan: "thanks" | "neutral" | "fact";
+  lang: Lang; message: string; material: string };
+export type ModelAnswer = { text: string; unsure?: boolean };
+export type ReplyModel = (ask: ModelAsk) => Promise<ModelAnswer>;
+
+export type RepliesDeps = {
+  doors: Partial<Record<AdsPlatform, ReplyDoor>>;
+  facts(client: string, order: string): Promise<ReplyFacts>;
+  model: ReplyModel;
+  now(): string;
+};
+
+const THANKS_LINE: Record<Lang, string> = {
+  en: "Thank you, we are glad you wrote.",
+  ar: "شكرا لك، يسعدنا تواصلك.",
+};
+
+/** The recorded stand-in for the reply model (4sm): it says only the
+ * material it was given, or a short thank-you, in the person's language.
+ * A real model replaces it at the same door once judging is lifted. */
+export const recordedReplyModel: ReplyModel = async (a) => ({
+  text: a.plan === "fact" ? a.material : THANKS_LINE[a.lang] });
+
+const factText = (f: ApprovedFact, lang: Lang) => f[lang];
+
+async function wordIt(deps: RepliesDeps, from: AdsInbound,
+  plan: "thanks" | "neutral" | "fact", material: string, lang: Lang,
+  f: ReplyFacts): Promise<{ text: string; hold?: HoldWhy }> {
+  const a = await deps.model({ plan, lang, message: from.text, material });
+  if (a.unsure || unsafeReply(a.text, f)) return { text: holdNote("unsure",
+    lang, f), hold: "unsure" };
+  return { text: a.text };
+}
+
+/** The ads replies port over the platform doors. */
+export function adsReplies(deps: RepliesDeps): AdsRepliesPort {
+  return {
+    inbox: async (client, order, platform, since) => {
+      const door = deps.doors[platform];
+      const has = REPLY_DOORS[platform];
+      if (!door || (!has.comment && !has.message)) return [];
+      const all = await door.read(client, order, since);
+      return all.filter((m) => has[m.kind] && m.platform === platform);
+    },
+    send: async (client, order, to, text): Promise<AdsSent> => {
+      const has = REPLY_DOORS[to.platform];
+      const door = deps.doors[to.platform];
+      if (!door || !has[to.kind]) return { ok: false, why: "no-reply-door" };
+      if (to.kind === "message" && has.windowHours !== undefined) {
+        const age = Date.parse(deps.now()) - Date.parse(to.at);
+        if (!(age >= 0 && age <= has.windowHours * 3_600_000)) {
+          return { ok: false, why: "window-closed" };
+        }
+      }
+      const f = await deps.facts(client, order);
+      if (unsafeReply(text, f)) return { ok: false, why: "refused" };
+      return await door.write(client, order, to, text) ? { ok: true }
+        : { ok: false, why: "refused" };
+    },
+    draft: async (client, order, from) => {
+      const f = await deps.facts(client, order);
+      const lang = langOf(from.text);
+      const p = planReply(from.text, f);
+      if (p.kind === "hold") return { text: holdNote(p.why, lang, f),
+        hold: p.why };
+      const material = p.kind === "fact" ? factText(p.fact, lang) : "";
+      const w = await wordIt(deps, from, p.kind, material, lang, f);
+      return w.hold ? { text: w.text, hold: w.hold } : { text: w.text };
+    },
+  };
+}
+
+/** What one pass did, for the client's digest. */
+export type RepliesRun = { sent: number;
+  held: { id: string; why: string }[]; skipped: number };
+
+/** The step: reads each platform's inbox, answers what may be answered
+ * once, and records what is held for the client. A message already
+ * seen is never answered twice. */
+export async function runReplies(port: AdsRepliesPort,
+  rec: ServiceRecords, client: string, order: string,
+  platforms: AdsPlatform[], since: string): Promise<RepliesRun> {
+  const run: RepliesRun = { sent: 0, held: [], skipped: 0 };
+  for (const platform of platforms) {
+    for (const m of await port.inbox(client, order, platform, since)) {
+      const key = `${client}/${order}/${platform}/${m.id}`;
+      if (await rec.get("ads-reply", key)) { run.skipped++; continue; }
+      const d = await port.draft(client, order, m);
+      const sent = d.hold ? undefined : await port.send(client, order, m,
+        d.text);
+      const why = d.hold ?? (sent && !sent.ok ? sent.why : undefined);
+      await rec.put("ads-reply", key, { from: m, text: d.text,
+        state: why ? "held" : "sent", ...(why ? { why } : {}) });
+      if (why) run.held.push({ id: m.id, why }); else run.sent++;
+    }
+  }
+  return run;
+}
