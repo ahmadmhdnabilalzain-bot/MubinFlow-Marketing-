@@ -26117,6 +26117,35 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4um",
+   "source": {
+    "ledger": "4um",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"it's not just Egyptian. You will just ask him. He might ",
+    "say, I wanted Lebanese, I wanted Syrian. Whatever he says, ",
+    "we have to do ... you're literally just repeating what I ",
+    "said. You have to add from your own ... I cannot mention ",
+    "every scenario. So you have to be creative and make sure ",
+    "the AI agent is ready for whatever ... if Google API will ",
+    "read the profile better than our model, like Sonnet, for ",
+    "example, then use Google, because you will have to open ",
+    "the reels as well ... the agent has to che"
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: missing). ",
+    "profile study model bake-off, access probe, scenario bank"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

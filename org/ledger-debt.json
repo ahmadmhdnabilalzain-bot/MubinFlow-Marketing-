@@ -1457,5 +1457,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4um",
+  "grade": "missing",
+  "unit": "W-STUDY",
+  "plan": "profile study model bake-off, access probe, scenario bank",
+  "files": [
+   "docs/verification/social-study-bakeoff.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

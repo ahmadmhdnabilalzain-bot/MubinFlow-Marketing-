@@ -3424,7 +3424,7 @@ The owner's words are in
   feel when I talk to you here ... I talk, I share attachment, I get feedback,
   it's interactive communication ... for social media, you will need to
   propose to me what is the most suitable workflow." Rule: every client
-  service runs as a chat conversation; the lead proposes the social workflow.
+  service runs as a chat conversation; the social order's shape is 4uk.
 - **4uk** (2026-12-20) Owner, on the social media content order: "social
   media is different. So there should be ... a sort of a form with
   checkboxes ... they select the social media platforms ... a logo of every
@@ -3443,10 +3443,10 @@ The owner's words are in
   Instagram ... approve, then we have the full access." Rule: the social
   content order opens with a form (platform tick-boxes with logos and
   handles, preset goals, package 1 = four pieces a week, package 2 = seven),
-  then a public-profile study with a rotating loading screen, one round of
-  questions, prices shown last (AED 5,000 and 8,000, same for any number of
-  platforms), payment on the same page, then account connection. Open with
-  the owner: client passwords (4rz), posting (4gl), billing period.
+  then a public-profile study with a rotating loading screen, the briefing
+  conversation (4ul), prices shown last (AED 5,000 and 8,000, same for any
+  number of platforms), payment on the same page, then account connection.
+  Story reuse, scheduling and the briefing are set by 4ul and 4um.
 - **4ul** (2026-12-20) Owner, correcting 4uk: "the package will include
   scheduling as well, and that's why we need to connect to the API ... If
   you are able to manage this connect button to be really smooth, then
@@ -3468,3 +3468,25 @@ The owner's words are in
   also shared as a story; the agent asks about the client's own photos and
   material, music (none, no lyrics, calm, other) and voiceover (male or
   female, language, and for Arabic the dialect the client picks).
+- **4um** (2026-12-20) Owner, correcting 4ul: "it's not just Egyptian. You
+  will just ask him. He might say, I wanted Lebanese, I wanted Syrian.
+  Whatever he says, we have to do ... you're literally just repeating what
+  I said. You have to add from your own ... I cannot mention every
+  scenario. So you have to be creative and make sure the AI agent is ready
+  for whatever ... if Google API will read the profile better than our
+  model, like Sonnet, for example, then use Google, because you will have
+  to open the reels as well ... the agent has to check ... what content did
+  he make, and you generate a report out of that, the same way when we do a
+  reference study ... to make sure that what we are making is much better
+  than what he did, and much better than all the competitors ... about the
+  part where logged in ... you have to find a solution. I don't know why we
+  need scrape creators if we can build something that can actually check
+  ... If no, then we have to maybe do the scrape creator thing ... make
+  sure that we're not keeping junk in the ledger." Rule: voiceover in any
+  Arabic dialect the client asks for; the briefing agent is ready for any
+  scenario beyond the owner's examples; the profile study opens the posts
+  and reels, uses whichever model reads them best by a measured comparison,
+  and files a study report like a reference study, setting the bar above
+  the client's own page and every competitor; first try our own way to read
+  public profiles, ScrapeCreators only if that fails; replaced ledger text
+  is removed.
