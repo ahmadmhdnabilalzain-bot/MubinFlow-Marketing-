@@ -130,9 +130,8 @@ Gaps in the harness, found and fixed:
   harness recognises it by the package figure. The app needs its own
   signal (a tool call) for the same moment.
 - (Closed by 4uo: monthly, in advance.) The ledger had fixed no term for
-  AED 5,000 and 8,000. The agent said "the payment page states the term" and invents none;
-  a client asked "per month?" three times in s30 and the answer left him
-  uneasy. The owner may want to fix the term.
+  AED 5,000 and 8,000. The agent said the payment page states it and
+  invented none; a client asked "per month?" three times in s30.
 - The agent's instruction (AGENT_SYSTEM in tools/social-briefing-
   prompts.mjs) is the one the order flow can reuse for the briefing seat.
 - Not done: ledger map entries (org/ledger-map/) for the briefing rules
