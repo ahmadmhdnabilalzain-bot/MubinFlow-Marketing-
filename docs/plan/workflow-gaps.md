@@ -3,7 +3,7 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 36 open, 90 proven.
+All journeys: 25 open, 101 proven.
 
 ## Website (website): 6 open, 13 proven
 
@@ -267,7 +267,7 @@ All journeys: 36 open, 90 proven.
   - gap: held (4sm): pictures and captions come from the model and the
     picture tool; stood in by recorded answers in the journey
 - **SOC-09** senior approval: open, unit w-senior-bar
-  - code: packages/worker-service/src/social-order.ts:vetted
+  - code: packages/worker-service/src/social-order-make.ts:vetted
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
     reasons, then approves
   - gap: held (4sm): the senior seat's judgement is a model call, stood in
@@ -463,7 +463,7 @@ All journeys: 36 open, 90 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Paid ads campaign management (social-campaigns): 17 open, 11 proven
+## Paid ads campaign management (social-campaigns): 6 open, 22 proven
 
 - **CAM-01** sign-up (the ads service id is paid-social): proven, unit W-Z3
   - code:
@@ -494,24 +494,17 @@ All journeys: 36 open, 90 proven.
     signature pays nothing
   - live: docs/verification/w-z-journeys.txt
 - **CAM-06** order machine opens at payment: first-week plan per platform:
-    open, unit gu-ads-machine
-  - code: packages/worker-service/src/schedule-machine.ts:openScheduling
-  - test: packages/worker-service/tests/schedule-order.test.ts:asks the
-    client and starts nothing without approval
-  - gap: 4un: scheduling is the content service's. The only code that runs a
-    campaign is the parked boost step inside the scheduling order
-    (schedule-campaign.ts). No ads order machine takes a paid ads order to a
-    plan, with campaigns starting paused
+    proven, unit gu-ads-wire
+  - code: packages/host-prod/src/order-machines.ts:adsMachine
+  - test: tests/journeys/social-campaigns.test.ts:CAM-06, CAM-11, CAM-13:
+    paid, shown, two rounds, money, start
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-08** campaign build on Meta: campaign, ad sets, creatives, ads
-    (paused): open, unit gu-ads-meta
-  - code: packages/host-prod/src/ads-ports-meta.ts
-  - test: packages/host-prod/tests/ads-ports-meta.test.ts:makes campaign, ad
-    set, creatives and ads, all paused
-  - live: docs/verification/gu-ads-meta.txt
-  - gap: Built and run on the recorded Meta door (gu-ads-meta): the paid
-    order builds the campaign paused, within the budget and the account limit.
-    The live wire (gu-ads-wire, not merged) still has to give the host the
-    Meta deps and the post id per creative. A real account waits (4uo)
+    (paused): proven, unit gu-ads-meta
+  - code: packages/host-prod/src/ads-doors.ts:metaInputsOf
+  - test: packages/host-prod/tests/ads-doors.test.ts:a Meta connector given
+    by the host becomes the Meta writer
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-09** senior approval of the plan and creatives: open, unit W-J2
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
@@ -519,38 +512,28 @@ All journeys: 36 open, 90 proven.
   - gap: held (4sm, 4ts, 4ua): no ads step asks the senior seat; the seat is
     a recorded stand-in until the owner lifts the hold
 - **CAM-10** client previews the plan, creatives and budget before launch:
-    open, unit gu-ads-preview
-  - code: packages/worker-service/src/ads-preview.ts
-  - test: packages/worker-service/tests/ads-preview.test.ts:queues one mail
-    with the link, the budget and each ad
-  - live: docs/verification/gu-ads-preview.txt
-  - gap: Built and run on the mail queue (gu-ads-preview): the plan, budget
-    and each ad are mailed once with a preview link. The live wire
-    (gu-ads-wire, not merged) still has to add the preview page and the
-    signed-in door that reaches recordAdsAct
+    proven, unit gu-ads-preview
+  - code: packages/host-prod/src/ads-doors.ts:actAds
+  - test: packages/host-prod/tests/ads-doors.test.ts:are written under the
+    signed-in client, never another's
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-11** silence never approves spend; 48 h reminder for creatives only:
-    open, unit gu-ads-machine
-  - code: packages/worker-service/src/silence.ts:approveBySilence
-  - test: packages/worker-service/tests/schedule-order.test.ts:planted:
-    silence is refused as a budget approval
-  - gap: the silence rule and the money refusal work on the scheduling
-    order; the ads order does not use them yet
-- **CAM-12** two revision rounds on ad creatives: open, unit gu-ads-preview
+    proven, unit gu-ads-wire
+  - code: packages/worker-service/src/ads-order.ts:approve-money
+  - test: packages/worker-service/tests/ads-order.test.ts:planted: silence
+    never approves the money
+  - live: docs/verification/gu-ads-wire.txt
+- **CAM-12** two revision rounds on ad creatives: proven, unit gu-ads-preview
   - code: packages/worker-service/src/ads-preview.ts
   - test: packages/worker-service/tests/ads-preview.test.ts:grants two
     rounds and refuses the third, politely
-  - live: docs/verification/gu-ads-preview.txt
-  - gap: Built and run (gu-ads-preview): two rounds per creative, the third
-    is refused. The live wire (gu-ads-wire, not merged) still has to reach it
-    from the client's approve and change buttons
-- **CAM-13** launch, only after the client approves the budget: open, unit
-    gu-ads-machine
-  - code: packages/worker-service/src/schedule-ports.ts:approveCampaign
-  - test: packages/worker-service/tests/schedule-order.test.ts:asks the
-    client and starts nothing without approval
-  - gap: 4un: this row held scheduling and posting, which moved to SOC-20.
-    The ads equivalent is the launch: approval of the money exists as a port,
-    but no ads order takes it and starts the campaign
+  - live: docs/verification/gu-ads-wire.txt
+- **CAM-13** launch, only after the client approves the budget: proven, unit
+    gu-ads-wire
+  - code: packages/worker-service/src/ads-order.ts:approve-money
+  - test: packages/worker-service/tests/ads-order.test.ts:starts every
+    platform after the signed-in approval
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-14** after-sale and support (ads): proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -558,20 +541,21 @@ All journeys: 36 open, 90 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **CAM-15** 7-day silence: ask the exact issue: open, unit gu-ads-machine
-  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
-  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
-    the last round with no approval
-  - gap: the rules read every watch joined through RunnerWiring.watches
-    (tested); the ads service has no machine yet, so it adds its watch when
-    the machine lands
+- **CAM-15** 7-day silence: ask the exact issue: proven, unit gu-ads-wire
+  - code: packages/host-prod/src/ads-doors.ts:adsOrderWatch
+  - test: tests/journeys/social-campaigns.test.ts:CAM-15: the order is on
+    the scheduler's watch from payment
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-16** 24-hour reminders; the month's close and renewal notice: open,
-    unit gu-ads-machine
-  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
-  - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
-    social and a search order, and the website's
-  - gap: as CAM-15: the watch is added with the machine; the renewal notice
-    follows the monthly period of CAM-23
+    unit gu-ads-wire
+  - code: packages/host-prod/src/ads-doors.ts:pauseClosed
+  - test: tests/journeys/social-campaigns.test.ts:CAM-16: a closed order is
+    paused at once, and told, once
+  - live: docs/verification/gu-ads-wire.txt
+  - gap: The watch is joined (CAM-15) and the close and the first month
+    report run live (gu-ads-wire). Not yet shown or coded: the renewal notice
+    at the month end; the 24-hour reminder is the scheduler rule on the ads
+    watch, not run in the ads proof
 - **CAM-AR** client lines in Arabic (ads): open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -581,60 +565,42 @@ All journeys: 36 open, 90 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 - **CAM-17** ad accounts connected, one button per platform, no password:
-    open, unit gu-ads-accounts
+    proven, unit gu-ads-accounts
   - code: packages/host-prod/src/ads-accounts.ts
   - test: packages/host-prod/tests/ads-accounts.test.ts:gives one button for
     each ticked platform
-  - live: docs/verification/gu-ads-accounts.txt
-  - gap: Built and run on the recorded door (gu-ads-accounts): one button
-    per ticked platform, ads, comments and messages rights, no password. The
-    live wire (gu-ads-wire, not merged) still has to pass it to the machine,
-    set ads on the saved account in the return handler and add the consent
-    wording (en, ar). Real accounts wait (4uo)
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-18** campaign writer: TikTok: proven, unit gu-ads-tiktok
   - code: packages/connect-tiktok/src/ads-write.ts
   - test: packages/connect-tiktok/tests/ads-write.test.ts
   - live: docs/verification/gu-ads-tiktok.txt
-- **CAM-19** daily spend watch: warn at 80 per cent, pause at the total: open,
-    unit gu-ads-run
+- **CAM-19** daily spend watch: warn at 80 per cent, pause at the total:
+    proven, unit gu-ads-run
   - code: packages/worker-service/src/ads-run.ts
   - test: packages/worker-service/tests/ads-run.test.ts:reads what each
     started campaign spent, for each Gulf day
-  - live: docs/verification/gu-ads-run.txt
-  - gap: Built and run on a month of recorded days (gu-ads-run): the daily
-    read, the 80 per cent warning and the pause at the total. The live wire
-    (gu-ads-wire, not merged) still has to add the jobs-table row that runs it
-    for each ads order
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-20** tuning live campaigns: budgets, pauses, creative swaps: open,
     unit gu-ads-run
   - code: packages/worker-service/src/ads-run.ts
   - test: packages/worker-service/tests/ads-run.test.ts:calls no door but
     spend and pause, and pauses only its own
   - live: docs/verification/gu-ads-run.txt
-  - gap: Only the pause is proven (gu-ads-run): it pauses a platform at its
-    total and raises nothing. No step yet decides a budget change or a
-    creative swap within the approved limits. The live wire (gu-ads-wire, not
-    merged) adds the jobs-table row
-- **CAM-21** answers to comments and messages (moved here by 4uo): open, unit
-    gu-ads-replies
+  - gap: Only the pause is proven (gu-ads-run, wired in gu-ads-wire): it
+    pauses a platform at its total and raises nothing. No step yet decides a
+    budget change or a creative swap within the approved limits
+- **CAM-21** answers to comments and messages (moved here by 4uo): proven,
+    unit gu-ads-replies
   - code: packages/worker-service/src/ads-replies.ts
   - test: packages/worker-service/tests/ads-replies.test.ts:thanks, in the
     person's language
-  - live: docs/verification/gu-ads-replies.txt
-  - gap: Built and run on recorded comments and messages (gu-ads-replies,
-    rules in ads-reply-rules.ts): thanks and approved facts answered,
-    sensitive ones held. The live wire (gu-ads-wire, not merged) still has to
-    supply the reply doors, the facts reader and the held digest
-- **CAM-22** monthly report: figures before us beside figures now: open, unit
-    gu-ads-run
+  - live: docs/verification/gu-ads-wire.txt
+- **CAM-22** monthly report: figures before us beside figures now: proven,
+    unit gu-ads-run
   - code: packages/worker-service/src/ads-report.ts
   - test: packages/worker-service/tests/ads-report.test.ts:sets the figures
     from before beside the figures of the month
-  - live: docs/verification/gu-ads-run.txt
-  - gap: Built and run (gu-ads-run): the month report sets the figures from
-    before beside now, made once, told once in both languages. The live wire
-    (gu-ads-wire, not merged) still has to add the jobs-table row that builds
-    it
+  - live: docs/verification/gu-ads-wire.txt
 - **CAM-23** monthly fee in full in advance; renewal opens a new order (4uo):
     proven, unit gu-monthly-billing
   - code: packages/signup/src/period.ts:monthPeriod
@@ -789,21 +755,17 @@ All journeys: 36 open, 90 proven.
 ## Open rows by owning unit
 
 - W-M2: 6
-- gu-ads-machine: 5
 - w-senior-bar: 4
 - owner (4ro): 3
-- gu-ads-run: 3
-- gu-ads-preview: 2
 - W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
 - w-social-beat: 1
 - gu-profile-study: 1
 - W-J3: 1
-- gu-ads-meta: 1
 - W-J2: 1
-- gu-ads-accounts: 1
-- gu-ads-replies: 1
+- gu-ads-wire: 1
+- gu-ads-run: 1
 - pool-ingest (4uv): 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1

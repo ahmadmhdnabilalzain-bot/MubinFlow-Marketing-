@@ -3021,7 +3021,11 @@
     "packages/listening exists but is not wired to this",
     "order."
    ],
-   "gap": "Wire it to the order and prove it on a case.",
+   "gap": [
+    "Built and run on a fixture week through the order step",
+    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
+    "code yet (it waited for gu-ads-wire): wire it, then close."
+   ],
    "unit": "rv-ads-listen",
    "status": "open"
   },
@@ -3045,7 +3049,11 @@
     "packages/listening exists but is not wired to this",
     "order."
    ],
-   "gap": "Wire it to the order and prove it on a case.",
+   "gap": [
+    "Built and run on a fixture week through the order step",
+    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
+    "code yet (it waited for gu-ads-wire): wire it, then close."
+   ],
    "unit": "rv-ads-listen",
    "status": "open"
   },
@@ -3069,7 +3077,11 @@
     "packages/listening exists but is not wired to this",
     "order."
    ],
-   "gap": "Wire it to the order and prove it on a case.",
+   "gap": [
+    "Built and run on a fixture week through the order step",
+    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
+    "code yet (it waited for gu-ads-wire): wire it, then close."
+   ],
    "unit": "rv-ads-listen",
    "status": "open"
   },
@@ -3093,7 +3105,11 @@
     "packages/listening exists but is not wired to this",
     "order."
    ],
-   "gap": "Wire it to the order and prove it on a case.",
+   "gap": [
+    "Built and run on a fixture week through the order step",
+    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
+    "code yet (it waited for gu-ads-wire): wire it, then close."
+   ],
    "unit": "rv-ads-listen",
    "status": "open"
   },
@@ -3117,7 +3133,11 @@
     "packages/listening exists but is not wired to this",
     "order."
    ],
-   "gap": "Wire it to the order and prove it on a case.",
+   "gap": [
+    "Built and run on a fixture week through the order step",
+    "(rv-ads-listen; src/ads-listen.ts). Registration is not in the",
+    "code yet (it waited for gu-ads-wire): wire it, then close."
+   ],
    "unit": "rv-ads-listen",
    "status": "open"
   },
@@ -3314,8 +3334,9 @@
    },
    "ours": "Not in this service.",
    "gap": [
-    "Not an exception (4sn): to be built; unit to be named by",
-    "the lead."
+    "Built and run on a recorded spike through the order step",
+    "(rv-ads-crisis; src/ads-crisis.ts). Registration is not in the",
+    "code yet (it waited for gu-ads-wire): wire it, then close."
    ],
    "unit": "rv-ads-crisis",
    "status": "open"
@@ -3365,13 +3386,19 @@
     ]
    },
    "ours": [
-    "A rules gate before every send (approval, file",
-    "unchanged, own account, time ahead, no clash, AI label);",
-    "no predictive test."
+    "Before spend, automated readers rank each platform's ads and an ad",
+    "with a claim we would not run is shown last: advice, not a promise",
+    "of results (packages/worker-service/src/ads-preflight.ts)."
    ],
-   "gap": "No predictive creative test.",
+   "gap": [
+    "Closed 2026-12-20: three ads through the order step with a",
+    "recorded reader session (rv-ads-preflight); test",
+    "packages/worker-service/tests/ads-preflight.test.ts. Not yet",
+    "joined to the host jobs table."
+   ],
    "unit": "rv-ads-preflight",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-preflight.txt"
   },
   {
    "id": "social-campaigns.vaynermedia.cap-social-commerce",
@@ -3389,13 +3416,20 @@
      "  centre. UAE service: none stated on the page read."
     ]
    },
-   "ours": "Not built.",
+   "ours": [
+    "A shop's feed becomes a catalogue ad plan, paused, inside the",
+    "approved budget; products with no usable price are left out",
+    "(packages/worker-service/src/ads-commerce.ts)."
+   ],
    "gap": [
-    "Not an exception (4sn): to be built; unit to be named by",
-    "the lead."
+    "Closed 2026-12-20: one shop feed through the order step on a",
+    "recorded door (rv-ads-commerce); test",
+    "packages/worker-service/tests/ads-commerce.test.ts. Not yet joined",
+    "to the host jobs table."
    ],
    "unit": "rv-ads-commerce",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-ads-commerce.txt"
   },
   {
    "id": "social-campaigns.99dollarsocial.cap-growth-addon",

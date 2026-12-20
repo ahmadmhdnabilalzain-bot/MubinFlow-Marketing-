@@ -116,8 +116,9 @@
     "reading."
    ],
    "gap": [
-    "We guide the fixes and do not implement them; brand-mention",
-    "tracking needs live asks."
+    "Fixes are applied through client-granted access and logged",
+    "(rv-seo-fixes). Brand-mention tracking needs live asks to the",
+    "answer engines, which stay held (4sm)."
    ],
    "unit": "rv-seo-fixes",
    "status": "building"
@@ -555,12 +556,18 @@
     ]
    },
    "ours": [
-    "Returns go back to the change set, the senior seat decides after",
-    "two returns; monthly report when sold (search-order.ts)."
+    "Returns go back to the change set, and the monthly report follows",
+    "each month of the order (search-order.ts)."
    ],
-   "gap": "Report adapter and the revise step are not yet run live.",
+   "gap": [
+    "Closed 2026-12-20: a simulated month and the month after through",
+    "the production door (rv-seo-walk): the monthly report arrives, a",
+    "return runs the change set again; test",
+    "tests/journeys/seo-report-revise.test.ts."
+   ],
    "unit": "rv-seo-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-seo-walk.txt"
   },
   {
    "id": "seo-geo.ayrank.after-sale",
@@ -601,12 +608,18 @@
     ]
    },
    "ours": [
-    "Returns go back to the change set, the senior seat decides after",
-    "two returns; monthly report when sold (search-order.ts)."
+    "Returns go back to the change set, and the monthly report follows",
+    "each month of the order (search-order.ts)."
    ],
-   "gap": "Report adapter not yet run live.",
+   "gap": [
+    "Closed 2026-12-20: a simulated month and the month after through",
+    "the production door (rv-seo-walk): the monthly report arrives, a",
+    "return runs the change set again; test",
+    "tests/journeys/seo-report-revise.test.ts."
+   ],
    "unit": "rv-seo-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-seo-walk.txt"
   },
   {
    "id": "seo-geo.seotechexperts.after-sale",
@@ -649,12 +662,18 @@
     ]
    },
    "ours": [
-    "Returns go back to the change set, the senior seat decides after",
-    "two returns; monthly report when sold (search-order.ts)."
+    "Returns go back to the change set, and the monthly report follows",
+    "each month of the order (search-order.ts)."
    ],
-   "gap": "Report adapter not yet run live.",
+   "gap": [
+    "Closed 2026-12-20: a simulated month and the month after through",
+    "the production door (rv-seo-walk): the monthly report arrives, a",
+    "return runs the change set again; test",
+    "tests/journeys/seo-report-revise.test.ts."
+   ],
    "unit": "rv-seo-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-seo-walk.txt"
   },
   {
    "id": "seo-geo.seosherpa.delivery",
@@ -673,12 +692,18 @@
     ]
    },
    "ours": [
-    "Hand-over pack: change set EN and AR, guide EN and AR, json,",
-    "README; we guide, we do not host (4rz)."
+    "Returns go back to the change set, and the monthly report follows",
+    "each month of the order (search-order.ts)."
    ],
-   "gap": "Sprint cadence is the monthly report; not proven live.",
+   "gap": [
+    "Closed 2026-12-20: a simulated month and the month after through",
+    "the production door (rv-seo-walk): the monthly report arrives, a",
+    "return runs the change set again; test",
+    "tests/journeys/seo-report-revise.test.ts."
+   ],
    "unit": "rv-seo-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-seo-walk.txt"
   },
   {
    "id": "seo-geo.ayrank.delivery",
@@ -696,12 +721,18 @@
     ]
    },
    "ours": [
-    "Hand-over pack: change set EN and AR, guide EN and AR, json,",
-    "README; we guide, we do not host (4rz)."
+    "Fixes are shown, approved by the client, applied through access",
+    "the client grants, logged, and rolled back when one fails",
+    "(packages/worker-service/src/search-fixes.ts)."
    ],
-   "gap": "A log of fixes the client applied is not built.",
+   "gap": [
+    "Closed 2026-12-20: run through the recorded WordPress door with",
+    "its log and rollback (rv-seo-fixes); test",
+    "packages/worker-service/tests/search-fixes.test.ts."
+   ],
    "unit": "rv-seo-fixes",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-seo-fixes.txt"
   },
   {
    "id": "seo-geo.digitalgravity.delivery",
@@ -746,15 +777,18 @@
     ]
    },
    "ours": [
-    "Hand-over pack: change set EN and AR, guide EN and AR, json,",
-    "README; we guide, we do not host (4rz)."
+    "Fixes are shown, approved by the client, applied through access",
+    "the client grants, logged, and rolled back when one fails",
+    "(packages/worker-service/src/search-fixes.ts)."
    ],
    "gap": [
-    "Implementing fixes on the client's site is not built; it needs",
-    "access the client grants."
+    "Closed 2026-12-20: run through the recorded WordPress door with",
+    "its log and rollback (rv-seo-fixes); test",
+    "packages/worker-service/tests/search-fixes.test.ts."
    ],
    "unit": "rv-seo-fixes",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-seo-fixes.txt"
   },
   {
    "id": "seo-geo.mutant.delivery",

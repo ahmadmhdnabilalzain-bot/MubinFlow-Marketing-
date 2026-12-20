@@ -2857,12 +2857,19 @@
     ]
    },
    "ours": [
-    "packages/shader-library exports looks; no client-facing",
-    "tuner."
+    "A tuner page for the client's own order: colours stay in the brand",
+    "tokens, and the export is the client's own piece, never a pack",
+    "(packages/site-editor/src/order-export.ts, apps/web client/tune)."
    ],
-   "gap": "A client-side tuner with export is missing.",
+   "gap": [
+    "Closed 2026-12-20: run on a built hero shader in a headless",
+    "browser (rv-tuner); tests",
+    "packages/site-editor/tests/order-export.test.ts and",
+    "apps/web/tests/tune.test.ts."
+   ],
    "unit": "rv-tuner",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-tuner.txt"
   },
   {
    "id": "website.horizonx.cap03",
@@ -2882,10 +2889,18 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/image-effects (agent side).",
-   "gap": "Client-side image finish editor is missing.",
+   "ours": [
+    "A finish editor for the client's own order pictures: adjust,",
+    "export at two sizes, each export passes the colour check",
+    "(packages/finish-editor)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run on one order picture (rv-finish-editor);",
+    "test packages/finish-editor/tests/export.test.ts."
+   ],
    "unit": "rv-finish-editor",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-finish-editor.txt"
   },
   {
    "id": "website.horizonx.cap04",
@@ -2908,10 +2923,19 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
-   "gap": "Mockup videos in 1080p and client delivery to match.",
+   "ours": [
+    "A mockup clip at 1080p from a keyframe path, probed before it is",
+    "delivered into the client's own order folder only",
+    "(packages/mockup-studio/src/video.ts)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run through ffmpeg and probed",
+    "(rv-mockup-video); test",
+    "packages/mockup-studio/tests/video.test.ts."
+   ],
    "unit": "rv-mockup-video",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-mockup-video.txt"
   },
   {
    "id": "website.horizonx.cap05",
@@ -2931,10 +2955,18 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/cursor-library.",
-   "gap": "None known; keep in the built-site checklist.",
+   "ours": [
+    "The built-site check also runs at a tablet width, and a layout",
+    "break there fails it (packages/site-check/src/tablet.ts)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run on a built page and on a planted break at",
+    "768 px (rv-site-proof); test",
+    "packages/site-check/tests/tablet.test.ts."
+   ],
    "unit": "rv-site-proof",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-proof.txt"
   },
   {
    "id": "website.horizonx.cap06",
@@ -3093,10 +3125,20 @@
      "  read."
     ]
    },
-   "ours": "shader-library, scene-kit (code side).",
-   "gap": "No client-facing scene editor.",
+   "ours": [
+    "A tuner page for the client's own order: colours stay in the brand",
+    "tokens, and the export is the client's own piece, never a pack",
+    "(packages/site-editor/src/order-export.ts, apps/web client/tune)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run on a built hero shader in a headless",
+    "browser (rv-tuner); tests",
+    "packages/site-editor/tests/order-export.test.ts and",
+    "apps/web/tests/tune.test.ts."
+   ],
    "unit": "rv-tuner",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-tuner.txt"
   },
   {
    "id": "website.unicorn-studio.cap12",
@@ -3121,7 +3163,11 @@
     ]
    },
    "ours": "none",
-   "gap": "No chat edit of a built scene.",
+   "gap": [
+    "The scene chat service is built and run on a delivered build",
+    "(rv-scene-chat); no host route calls it yet, so the client cannot",
+    "reach it. Wire the route, then close."
+   ],
    "unit": "rv-scene-chat",
    "status": "open"
   },
@@ -3195,10 +3241,18 @@
      "  service: none stated on the page read."
     ]
    },
-   "ours": "tools/case-study.mjs",
-   "gap": "Per-project story pages in a client's own site.",
+   "ours": [
+    "A playbook in the website craft pack: a story page for each of the",
+    "client's projects, a reel of their own work, three index views",
+    "(docs/references/website/rv-k-site-story.md)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: filed through the ingest and opened through the",
+    "maker's door (rv-k-site-story); the audit shows no new finding."
+   ],
    "unit": "rv-k-site-story",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-k-site-story.txt"
   },
   {
    "id": "website.lusion.cap16",
@@ -3246,10 +3300,18 @@
      "  service: none stated on the page read."
     ]
    },
-   "ours": "packages/motion-html, tools/walkthrough.mjs",
-   "gap": "Reel of the client's own work on the site.",
+   "ours": [
+    "A playbook in the website craft pack: a story page for each of the",
+    "client's projects, a reel of their own work, three index views",
+    "(docs/references/website/rv-k-site-story.md)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: filed through the ingest and opened through the",
+    "maker's door (rv-k-site-story); the audit shows no new finding."
+   ],
    "unit": "rv-k-site-story",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-k-site-story.txt"
   },
   {
    "id": "website.obys-agency.cap18",
@@ -3269,10 +3331,19 @@
      "  clients. UAE service: none stated on the page read."
     ]
    },
-   "ours": "none",
-   "gap": "Three-view index component.",
+   "ours": [
+    "A three-view index component (vertical, horizontal, grid) over one",
+    "list, in English and Arabic",
+    "(packages/ui-library/src/elements/index-views)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: rendered on a phone and a desktop viewport",
+    "(rv-view-index); test",
+    "packages/ui-library/src/elements/index-views/index-views.test.tsx."
+   ],
    "unit": "rv-view-index",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-view-index.txt"
   },
   {
    "id": "website.obys-agency.cap19",
@@ -3421,10 +3492,19 @@
      "  read."
     ]
    },
-   "ours": "packages/connect-crm, connect-email, connect-wordpress ...",
-   "gap": "Forms and bookings to client tools from the built site.",
+   "ours": [
+    "A form block and submit handler (packages/site-forms): the lead",
+    "reaches the client's CRM or mailbox through their own doors, with",
+    "a consent line in both languages."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run on recorded CRM and mail doors",
+    "(rv-site-forms); test packages/site-forms/tests/submit.test.ts.",
+    "Attaching the block to a built site is rv-site-wire."
+   ],
    "unit": "rv-site-forms",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-forms.txt"
   },
   {
    "id": "website.lovable.cap25",
@@ -3445,10 +3525,18 @@
      "  read."
     ]
    },
-   "ours": "connect-shopify; pay-stripe is for our orders only.",
-   "gap": "Site checkout for the client's own sales (UAE only, 4fq).",
+   "ours": [
+    "A shop for the client's own sales (packages/site-shop): their",
+    "prices in AED, payment to their own account, UAE only."
+   ],
+   "gap": [
+    "Closed 2026-12-20: one order on the recorded payment door",
+    "(rv-site-shop); test packages/site-shop/tests/checkout.test.ts.",
+    "Attaching the block to a built site is rv-site-wire."
+   ],
    "unit": "rv-site-shop",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-shop.txt"
   },
   {
    "id": "website.lovable.cap26",
@@ -3579,10 +3667,18 @@
      "  service: none stated on the page read."
     ]
    },
-   "ours": "tools/site-bar-check.mjs.",
-   "gap": "Breakpoint proof for tablet.",
+   "ours": [
+    "The built-site check also runs at a tablet width, and a layout",
+    "break there fails it (packages/site-check/src/tablet.ts)."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run on a built page and on a planted break at",
+    "768 px (rv-site-proof); test",
+    "packages/site-check/tests/tablet.test.ts."
+   ],
    "unit": "rv-site-proof",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-proof.txt"
   },
   {
    "id": "website.figma.cap31",
@@ -3729,10 +3825,18 @@
      "  money-back. UAE service: none stated on the page read."
     ]
    },
-   "ours": "connect-shopify, shop-read (read only).",
-   "gap": "Selling on the built site.",
+   "ours": [
+    "A shop for the client's own sales (packages/site-shop): their",
+    "prices in AED, payment to their own account, UAE only."
+   ],
+   "gap": [
+    "Closed 2026-12-20: one order on the recorded payment door",
+    "(rv-site-shop); test packages/site-shop/tests/checkout.test.ts.",
+    "Attaching the block to a built site is rv-site-wire."
+   ],
    "unit": "rv-site-shop",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-shop.txt"
   },
   {
    "id": "website.wix.cap37",
@@ -3752,10 +3856,19 @@
      "  money-back. UAE service: none stated on the page read."
     ]
    },
-   "ours": "none",
-   "gap": "Booking on the built site.",
+   "ours": [
+    "Booking on the built site (packages/site-booking): UAE working",
+    "week, no double booking, confirmation in both languages."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run on a recorded calendar door",
+    "(rv-site-booking); test",
+    "packages/site-booking/tests/booking.test.ts. Attaching the block",
+    "to a built site is rv-site-wire."
+   ],
    "unit": "rv-site-booking",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-booking.txt"
   },
   {
    "id": "website.wix.cap38",
@@ -3775,10 +3888,19 @@
      "  money-back. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/connect-crm; our own client CRM (4qt).",
-   "gap": "Forms wired to the client's CRM.",
+   "ours": [
+    "A form block and submit handler (packages/site-forms): the lead",
+    "reaches the client's CRM or mailbox through their own doors, with",
+    "a consent line in both languages."
+   ],
+   "gap": [
+    "Closed 2026-12-20: run on recorded CRM and mail doors",
+    "(rv-site-forms); test packages/site-forms/tests/submit.test.ts.",
+    "Attaching the block to a built site is rv-site-wire."
+   ],
    "unit": "rv-site-forms",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-forms.txt"
   },
   {
    "id": "website.wix.cap39",
@@ -3798,10 +3920,18 @@
      "  money-back. UAE service: none stated on the page read."
     ]
    },
-   "ours": "writing agents; no blog module.",
-   "gap": "Blog module with a post workflow.",
+   "ours": [
+    "A blog module (packages/site-blog): draft, shown, approved, then",
+    "published; nothing publishes unapproved."
+   ],
+   "gap": [
+    "Closed 2026-12-20: one post from draft to the built page",
+    "(rv-site-blog); test packages/site-blog/tests/publish.test.ts.",
+    "Attaching the block to a built site is rv-site-wire."
+   ],
    "unit": "rv-site-blog",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-site-blog.txt"
   },
   {
    "id": "website.wix.cap40",
@@ -4100,15 +4230,17 @@
     ]
    },
    "ours": [
-    "packages/vectorise; tools/props-3d.mjs and Blender engine;",
-    "no one-step client tool."
+    "A one-step tool (tools/svg-to-3d.mjs) that turns the client's mark",
+    "into a glb standing on the ground, inside the model budget."
    ],
    "gap": [
-    "Needs a one-step maker that turns the client's mark into a",
-    "lit 3D hero object."
+    "Closed 2026-12-20: run on one real mark and refused on two bad",
+    "ones (rv-svg3d); tests tools/svg-to-3d.test.mjs and",
+    "packages/vectorise/tests/extrude.test.ts."
    ],
    "unit": "rv-svg3d",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-svg3d.txt"
   },
   {
    "id": "website.horizonx.cap51",
