@@ -24,6 +24,10 @@ const slug = String(CLIENT).toLowerCase().replace(/[^a-z0-9]+/g, "-")
   .replace(/^-|-$/g, "");
 const dir = path.join(root, "internal", `INT-intake-${slug}`);
 writeCap(dir, 0.6);
+// Claude is uncapped by the owner (4nd), so the cap file above is not
+// read for it: the run's own budget is, and the gateway refuses a call
+// before it starts when what is spent plus its estimate would cross it.
+process.env["MF_RUN_BUDGET_USD"] = "0.6";
 const w = await jobWorld();
 setChatPeople(runnerChatPeople("claude-sonnet-5-5"));
 const r = await w.w.flow.choose(CLIENT, "lean",

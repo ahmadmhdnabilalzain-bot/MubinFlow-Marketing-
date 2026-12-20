@@ -52,8 +52,9 @@ export const imageAlt = (site) => indexable(site).flatMap((pg) =>
     return e;
   }));
 
-const VAGUE = rx(['^(click here|here|read more|more|learn more|this link',
-  '|link|details|اضغط هنا|هنا|اقرأ المزيد|المزيد|اعرف المزيد|رابط)\\.?$']);
+const VAGUE = rx(['^(click here|here|read more|more|learn more|this link'
+  + '|link|details|اضغط هنا|هنا|اقرأ المزيد|المزيد|اعرف المزيد|رابط)'
+  + '\\.?$']);
 export const anchors = (site) => indexable(site).flatMap((pg) =>
   internalLinks(site, pg).flatMap((l) => {
     const t = l.text.trim();
@@ -94,7 +95,9 @@ export const uniqueMeta = (site) => {
 
 export const brokenLinks = (site) => site.pages.flatMap((pg) => {
   const e = [];
+  const app = site.config.appPrefixes ?? [];
   for (const l of internalLinks(site, pg)) {
+    if (app.some((a) => new URL(l.url).pathname.startsWith(a))) continue;
     const st = site.statuses[l.url];
     if (st !== undefined && st !== 200) e.push(msg(pg.url,
       `link ${l.url} answers ${st}`));

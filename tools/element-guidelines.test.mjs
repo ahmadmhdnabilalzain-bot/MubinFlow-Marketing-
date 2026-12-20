@@ -7,8 +7,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { catalogue, catalogueProblems, recordProblems }
+import { catalogue, catalogueProblems, recordProblems, refusals, standing }
   from './lib/element-library.mjs';
+import { statusLines } from './element-library.mjs';
 import { pathProblems, usageProblems } from './lib/element-paths.mjs';
 import { readParts } from './lib/glb-read.mjs';
 import { groundProblems, modelProblems, primitiveProblems }
@@ -144,6 +145,42 @@ test('planted brief: one without the checklist is caught', () => {
   assert.doesNotMatch(t, /Guideline checklist \(4tn\)/);
 });
 
-test('the real catalogue holds under the deep checks', () => {
+test('the real catalogue is structurally sound', () => {
   assert.deepEqual(catalogueProblems(cat), []);
+});
+
+// A record like the first 3D batch: no path, no proof, no glb file.
+const old3a = { id: 'lipstick-plinth', kind: 'models-3d', family: 'product',
+  madeBy: 'procedural three.js', licence: 'ours-never-sold', costUsd: 0,
+  inputs: [], checks: Object.fromEntries(['ui-bans', 'record',
+    'not-copied', 'responsive', 'arabic'].map((c) => [c, 'pass'])
+    .concat([['quality', 'held']])) };
+const withOld = (id) => ({ records: id === 'models-3d' ? [old3a] : [] });
+
+test('a refused record is named, and the suite stays green', () => {
+  assert.deepEqual(catalogueProblems(cat, withOld), []);
+  const r = refusals(cat, withOld);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].id, 'lipstick-plinth');
+  assert.match(r[0].reasons.join(), /no made-by path/);
+  assert.match(r[0].reasons.join(), /no glb file/);
+});
+
+test('status names the refusal and does not count the record', () => {
+  const rows = standing(cat, withOld, {});
+  assert.equal(rows.find((x) => x.id === 'models-3d').passed, 0);
+  const lines = statusLines(cat, rows, {}, refusals(cat, withOld));
+  assert.ok(lines.some((l) => /^1 records refused/.test(l)));
+  assert.ok(lines.some((l) => /refused models-3d lipstick-plinth: .*no made-by/
+    .test(l)));
+});
+
+test('planted: all six checks pass but the path is wrong: refused', () => {
+  const allPass = { ...old3a, checks: Object.fromEntries(['ui-bans',
+    'record', 'not-copied', 'responsive', 'arabic', 'quality']
+    .map((c) => [c, 'pass'])) };
+  const read = (id) => ({ records: id === 'models-3d' ? [allPass] : [] });
+  const count = (rows) => rows.find((x) => x.id === 'models-3d').passed;
+  assert.equal(count(standing(cat, read)), 1);
+  assert.equal(count(standing(cat, read, {})), 0);
 });

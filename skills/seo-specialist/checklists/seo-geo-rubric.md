@@ -9,11 +9,11 @@ item "held", "broken" or "not applicable" and cites the page or the
 plan. The stricter rule wins where two overlap (4se).
 
 Scope: every site and piece of content made for a client, our own
-mubinflow.ae, and every agent on them (4su). UAE only (4fq): "GCC" and
-"MENA" in the owner's items 42, 65 and 70 read as UAE, and Arabic copy
-is UAE Arabic. Sample names in the list ("Mubeen Flow", "mubeenflow.com",
-"yourdomain.com") read as the client's own; ours is "MubinFlow -
-Marketing" (4sv).
+mubinflow.ae, and every agent on them (4su). UAE only (4fq): every
+regional word in the owner's items 42, 65 and 70 reads as the UAE, and
+Arabic copy is UAE Arabic. Sample names in the list ("Mubeen Flow",
+"mubeenflow.com", "yourdomain.com") read as the client's own; ours is
+"MubinFlow - Marketing" (4sv).
 
 ## On the page: taste and strategy
 

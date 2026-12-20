@@ -69,11 +69,12 @@ const digits = (s: string) => s.replace(/\D/g, "");
 /** A one-time code: one cell per digit, paste fills them all, back
  * space steps back. Digits stay left to right in right to left text. */
 export function ElOtp(p: { label: string; name: string; length?: number;
-  state?: "error" | "ok";
+  defaultValue?: string; state?: "error" | "ok";
   cellLabel: (i: number, n: number) => string;
   onComplete?: (v: string) => void }) {
   const n = p.length ?? 6;
-  const [v, setV] = useState<string[]>(() => Array(n).fill(""));
+  const [v, setV] = useState<string[]>(() => Array.from({ length: n },
+    (_, k) => digits(p.defaultValue ?? "")[k] ?? ""));
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const put = (i: number, s: string) => {
     const next = [...v];
@@ -103,6 +104,7 @@ export function ElOtp(p: { label: string; name: string; length?: number;
             autoComplete={i === 0 ? "one-time-code" : "off"}
             placeholder="·" value={d} name={`${p.name}-${i}`}
             aria-label={p.cellLabel(i + 1, n)}
+            {...(p.state === "error" ? { "aria-invalid": true } : {})}
             onChange={(e) => put(i, e.target.value)}
             onKeyDown={(e) => key(i, e)} onPaste={(e) => paste(i, e)} />
         ))}

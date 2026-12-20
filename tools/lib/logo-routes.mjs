@@ -7,6 +7,7 @@
 import { LIB } from './logo-lib.mjs';
 import { readFileSync } from 'node:fs';
 import { overlap } from './concept-breadth.mjs';
+import { cleanMarks, clicheFaults } from './logo-ban-cliche.mjs';
 
 const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
 
@@ -19,8 +20,9 @@ export const OFFERED = [...LIB.MARKETING_LOGOS, ...LIB.MARKETING_KIT_LOGOS]
   .filter((l) => l.id in KIT_MARKS);
 
 /** Whether a set of five can still be drawn from the marks left. */
-export function markPool(earlier = []) {
-  const left = OFFERED.filter((l) => !earlier.includes(l.id));
+export function markPool(earlier = [], sector) {
+  const from = sector === undefined ? OFFERED : cleanMarks(OFFERED, sector);
+  const left = from.filter((l) => !earlier.includes(l.id));
   return { left: left.length, families: new Set(left.map((l) => l.family))
     .size, enough: left.length >= SET_SIZE
     && new Set(left.map((l) => l.family)).size >= MIN_FAMILIES };
@@ -40,18 +42,20 @@ export const HUE_GAP = 20;
 export const SYSTEM = 'You are a senior logo designer at a UAE agency. '
   + 'Reply with JSON only.';
 
-/** The marks the agent may choose, one line each (id, family, feeling). */
-export const catalogueLines = () => OFFERED
+/** The marks the agent may choose, one line each (id, family, feeling);
+ * with a sector, only the marks that carry no banned cliché (4ta). */
+export const catalogueLines = (sector) => (sector === undefined ? OFFERED
+  : cleanMarks(OFFERED, sector))
   .map((l) => `${l.id} | ${l.family} | ${l.about}`).join('\n');
 
-export function routesTask(brief, set = 1, earlier = []) {
+export function routesTask(brief, set = 1, earlier = [], sector) {
   return `Brief (the client's own words):\n${JSON.stringify(brief)}\n\n`
     + `Make set ${set}: exactly ${SET_SIZE} logo routes that are `
     + 'literally different ideas, not one idea in five colours: each '
     + 'tells a different story about the business, uses a different '
     + 'mark from the list, a different palette world and a different '
     + 'face. Marks you may use (id | family | feeling):\n'
-    + `${catalogueLines()}\n\n`
+    + `${catalogueLines(sector)}\n\n`
     + (earlier.length ? `Do not reuse these marks: ${earlier.join(', ')}.\n`
       : '')
     + `Faces: ${FONTS.join(', ')}. Layouts: ${LAYOUTS.join(', ')}.\n`
@@ -86,11 +90,14 @@ const gap = (a, b) => {
   return Math.min(d, 360 - d);
 };
 
-export function one(r, i) {
+export function one(r, i, sector) {
   const out = [];
   const at = `route ${i + 1}`;
   const logo = OFFERED.find((l) => l.id === r?.mark);
   if (!logo) out.push(`${at}: the mark "${r?.mark}" is not in the library`);
+  else if (sector !== undefined) {
+    out.push(...clicheFaults(logo, { sector }).map((f) => `${at}: ${f}`));
+  }
   if (!FONTS.includes(r?.font)) out.push(`${at}: unknown face`);
   if (!LAYOUTS.includes(r?.layout)) out.push(`${at}: unknown layout`);
   for (const k of KEYS) {
@@ -108,11 +115,11 @@ export function one(r, i) {
 }
 
 /** What is wrong with a set: empty means the five are different. */
-export function routeProblems(routes, earlierMarks = []) {
+export function routeProblems(routes, earlierMarks = [], sector) {
   if (routes.length !== SET_SIZE) {
     return [`a set is exactly ${SET_SIZE} routes, not ${routes.length}`];
   }
-  const out = routes.flatMap(one);
+  const out = routes.flatMap((r, i) => one(r, i, sector));
   if (out.length) return out;
   const fam = (r) => marketingLogo(r.mark).family;
   if (new Set(routes.map(fam)).size < MIN_FAMILIES) {
@@ -157,20 +164,24 @@ export function drawRoute(r, name) {
 
 /** Asks for a set until it passes the gate (three tries), then draws
  * it. `ask(task, system)` answers text; nothing here is paid itself. */
-export async function makeRoutes({ brief, name, set = 1, earlier = [], ask }) {
-  if (!markPool(earlier).enough) {
+export async function makeRoutes({ brief, name, set = 1, earlier = [], ask,
+  sector }) {
+  if (!markPool(earlier, sector).enough) {
     return { ok: false, set, code: 'no-marks', problems: [
-      'the library has no more kit-ready marks for another set'] };
+      'the library has no more kit-ready marks for another set'
+      + (sector === undefined ? ''
+        : ` free of banned clichés (4ta) for ${sector}`)] };
   }
   let notes = [];
   for (let n = 0; n < 3; n++) {
-    const task = routesTask(brief, set, earlier)
+    const task = routesTask(brief, set, earlier, sector)
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
     const routes = parseRoutes(await ask(task, SYSTEM));
-    notes = routeProblems(routes, earlier);
+    notes = routeProblems(routes, earlier, sector);
     if (notes.length === 0) {
       return { ok: true, set, routes: routes.map((r, i) => ({
-        ...r, id: `s${set}-r${i + 1}`, svg: drawRoute(r, name) })) };
+        ...r, id: `s${set}-r${i + 1}`, svg: drawRoute(r, name),
+        ...(sector === undefined ? {} : { sector }) })) };
     }
   }
   return { ok: false, set, problems: notes };
