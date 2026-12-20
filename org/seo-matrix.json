@@ -28,6 +28,11 @@
      "kind": "code",
      "path": "packages/site-look/src/audit-run.ts",
      "needle": "auditSite"
+    },
+    {
+     "kind": "code",
+     "path": "tools/lib/site-basics.mjs",
+     "needle": "checkSiteBasics"
     }
    ]
   },
@@ -47,6 +52,11 @@
      "kind": "code",
      "path": "packages/site-look/src/vitals.ts",
      "needle": "marketingVitalsBands"
+    },
+    {
+     "kind": "code",
+     "path": "tools/lib/site-vitals.mjs",
+     "needle": "budgetProblems"
     }
    ]
   },
@@ -166,6 +176,11 @@
      "kind": "pack",
      "path": "skills/seo-specialist/playbooks/local-seo.md",
      "needle": "review"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/library/d21/reviews-capture-display.md",
+     "needle": "QR code"
     }
    ]
   },
@@ -207,6 +222,11 @@
      "kind": "code",
      "path": "packages/site-look/src/audit-hreflang.ts",
      "needle": "checkHreflang"
+    },
+    {
+     "kind": "code",
+     "path": "tools/lib/site-basics.mjs",
+     "needle": "hreflangProblems"
     }
    ]
   },
@@ -562,8 +582,27 @@
     "digitalgravity",
     "mutant"
    ],
-   "ours": [],
-   "note": "No live client results are published yet."
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/library/d21/case-study-evidence.md",
+     "needle": "Consent first"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/library/d21/case-study-template.md",
+     "needle": "Results"
+    },
+    {
+     "kind": "code",
+     "path": "tools/lib/case-study.mjs",
+     "needle": "checkCaseStudy"
+    }
+   ],
+   "note": [
+    "Method, template and checker built 2026-12-20; no live client result is",
+    "published yet."
+   ]
   },
   {
    "id": "proof-reviews-awards",
@@ -573,8 +612,22 @@
     "seotechexperts",
     "digitalgravity"
    ],
-   "ours": [],
-   "note": "None earned yet."
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/library/d21/reviews-capture-display.md",
+     "needle": "Awards and press"
+    },
+    {
+     "kind": "code",
+     "path": "tools/lib/proof-wall.mjs",
+     "needle": "checkProofWall"
+    }
+   ],
+   "note": [
+    "Capture and display rules and the proof-wall check built 2026-12-20;",
+    "none earned yet."
+   ]
   },
   {
    "id": "ai-engines-live",
@@ -629,8 +682,23 @@
     "seotechexperts",
     "mutant"
    ],
-   "ours": [],
-   "note": "Measured on 2026-12-17; see lab/w-seo-beat/measured.json."
+   "ours": [
+    {
+     "kind": "code",
+     "path": "tools/lib/site-basics.mjs",
+     "needle": "markupProblems"
+    },
+    {
+     "kind": "code",
+     "path": "tools/lib/site-vitals.mjs",
+     "needle": "BUDGET"
+    }
+   ],
+   "note": [
+    "Checkers built 2026-12-20 (tools/site-basics.mjs,",
+    "tools/site-vitals.mjs); the site's own faults are measured in",
+    "lab/w-seo-beat/measured.json."
+   ]
   }
  ],
  "gaps": [
@@ -639,8 +707,9 @@
    "row": "proof-case-studies",
    "status": "open",
    "reason": [
-    "We have no live client with published results; the repo is",
-    "public, so none may be named without consent."
+    "The method, template and checker are built (they hold the",
+    "row); what is missing is a live client with consented, dated",
+    "results, and none may be named while the repo is public."
    ],
    "unit": "first live client and a consented, dated case page"
   },
@@ -649,8 +718,9 @@
    "row": "proof-reviews-awards",
    "status": "open",
    "reason": [
-    "Reviews and awards are earned from clients over time; they",
-    "cannot be built in code."
+    "The capture and display rules and the proof-wall check are",
+    "built; reviews and awards are earned from clients over time",
+    "and cannot be made in code."
    ],
    "unit": "client reviews after the first delivered work"
   },
@@ -704,11 +774,13 @@
    "row": "own-site-health",
    "status": "open",
    "reason": [
-    "Measured 2026-12-17: mubinflow.ae has no llms.txt, only",
-    "FAQPage markup (no Organization or WebSite) and a 6-URL",
-    "sitemap. The brief bars changing the site in this unit."
+    "The checkers for a built site are built; mubinflow.ae itself",
+    "still has no llms.txt, only FAQPage markup and a 6-URL sitemap",
+    "(measured 2026-12-17). The brief bars changing the site."
    ],
-   "unit": "site change unit for mubinflow.ae (lead)"
+   "unit": [
+    "site change unit for mubinflow.ae (lead): run tools/site-basics.mjs"
+   ]
   },
   {
    "id": "g-visual-web-build",

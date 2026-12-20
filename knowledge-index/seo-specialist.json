@@ -1151,10 +1151,31 @@
  ]},
  {"dir":"library/d21","files":[
   {"file":
-   "index.md",
-   "hash":"f0d000ed60",
+   "case-study-evidence.md",
+   "hash":"5161f9995a",
    "tags":[
-   "files","methods","read","brief","depth","fits","migration","playbook"
+   "page","figure","case","claim","consent","date","results","change"
+  ],"sections":[
+   [1,1,"Playbook: case studies and the evidence rules"],
+   [11,2,"Why the rules come before the page"],
+   [18,2,"The evidence rules"],
+   [48,2,"Steps"],
+   [63,2,"Mistakes to avoid"]
+  ]},
+  {"file":
+   "case-study-template.md",
+   "hash":"555585cf71",
+   "tags":[
+   "yyyy-mm-dd","case-study","page","results","sector","change","checked",
+   "consented"
+  ],"sections":[
+   [1,1,"Case-study page template"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"477ca9828b",
+   "tags":[
+   "read","files","methods","brief","depth","fits","migration","page"
   ],"sections":[
    [1,1,"Depth additions: index (unit D21)"]
   ]},
@@ -1180,6 +1201,20 @@
    [28,2,"Advanced methods"],
    [46,2,"Choosing"],
    [62,2,"More traps"]
+  ]},
+  {"file":
+   "reviews-capture-display.md",
+   "hash":"e1437ef886",
+   "tags":[
+   "reviews","links","page","date","playbook","average","awards",
+   "capture"
+  ],"sections":[
+   [1,1,"Playbook: reviews and proof, capture and display"],
+   [10,2,"What we hold and what we cannot"],
+   [16,2,"Capture"],
+   [31,2,"Display on a site"],
+   [45,2,"Our own proof wall, when it exists"],
+   [52,2,"Mistakes to avoid"]
   ]}
  ]},
  {"dir":"library/examples","files":[
@@ -2021,7 +2056,7 @@
   ]},
   {"file":
    "local-seo.md",
-   "hash":"1344a835b7",
+   "hash":"1620c89451",
    "tags":[
    "review","profile","address","name","local","pages","business",
    "location"
