@@ -2,6 +2,8 @@
 // The web app wires each to the loader the pages already use
 // (server/data/mine-*): the handlers hold no logic of their own about
 // where a record lives, so a page and the API cannot read differently.
+import type { PushBody } from "./schemas";
+
 export type ApiSeat = {
   session: string;
   signer: { userId: string; name: string; role: string };
@@ -55,9 +57,44 @@ export type ClientApiPorts = {
     ready: boolean; notice: string | null;
     turns: { from: string; text: string }[] } | null>;
   /** Sends one word of the chat: a reply, or the confirming word. */
-  say(seat: ApiSeat, client: string, kind: "reply" | "confirm",
-    text: string): Promise<{ ok: boolean; code?: string | undefined;
+  say(seat: ApiSeat, client: string,
+    kind: "reply" | "confirm" | "approve", text: string):
+    Promise<{ ok: boolean; code?: string | undefined;
     message?: string | undefined }>;
   notes(seat: ApiSeat, client: string): Rd<{ where: string;
     notes: string }>;
+  /** Keeps a device for this client; the client comes from the seat. */
+  pushSave(seat: ApiSeat, client: string, sub: PushBody):
+  Rd<{ id: string }>;
+  /** Removes one of this client's devices; "not-found" if not theirs. */
+  pushRemove(seat: ApiSeat, client: string, id: string): Rd<true>;
+  /** The public key a browser subscribes with; null when push is off. */
+  pushKey(): Promise<string | null>;
+  inbox(seat: ApiSeat, client: string): Rd<{ unread: number;
+    items: { id: string; kind: string; title: string; body: string;
+      url: string; at: string; read: boolean }[] }>;
+  markRead(seat: ApiSeat, client: string): Rd<true>;
+  /** The concept previews of an order and the client's pick. */
+  concepts(seat: ApiSeat, client: string, order: string):
+  Rd<ConceptsRead>;
+  /** Files the client's own pick; refused for anyone else. */
+  pickConcept(seat: ApiSeat, client: string, order: string,
+    pick: { concept: string; comments: string }): Rd<true>;
+  /** Asks for one more set of five (once for an order). */
+  moreConcepts(seat: ApiSeat, client: string, order: string,
+    why: string): Rd<true>;
+  /** The brief as the chat holds it, in plain words. */
+  brief(seat: ApiSeat, client: string): Rd<BriefRead>;
 };
+
+export type ConceptsRead = { order: string; job: string | null;
+  more: "available" | "asked" | "used" | "unavailable";
+  /** The previews seen; none while the order is unpaid or a new set
+   * is awaited. */
+  concepts: { id: string; headline: { en: string; ar: string };
+    image: string }[];
+  pick: { concept: string; comments: string; at: string;
+    by: string } | null };
+export type BriefRead = { state: "none" | "drafting" | "ready"
+  | "approved"; make: string[]; pages: string[]; languages: string[];
+  vision: string; approvedAt: string | null };

@@ -1,0 +1,15 @@
+U7 live run, 2026-12-20T03:48:43.038Z
+manifest: MubinFlow - Marketing / start_url /start / display standalone / 3 icons
+service worker /sw.js: activating (the PWA is installable: manifest plus worker; the install prompt itself is the browser's)
+opt-in shown, nothing asked yet: "Turn on notifications"
+opted in: button now "Notifications are on"
+POST /api/v1/devices/push -> 200
+03:00 Gulf: concepts ready -> {"id":"psh_eed5bf8ab2efc5a8c9bd","pushed":0,"held":true} pushes sent 0 (held for the morning)
+08:05 Gulf: held ones released -> {"released":1}
+payload: {"title":"Your concepts are ready","body":"Have a look and pick the one you like.","url":"/client/waiting","tag":"concepts-ready","kind":"concepts-ready","lang":"en"}
+encrypted for the made subscription: aes128gcm, 269 bytes, headers TTL, Content-Length, Content-Type, Content-Encoding, Authorization, Urgency
+sw.js push event reached the worker; it called showNotification with: [{"title":"Your concepts are ready","body":"Have a look and pick the one you like.","tag":"concepts-ready","lang":"en","dir":"ltr","url":"http://localhost:3177/client/waiting","icon":"http://localhost:3177/icons/icon-192.png"}]
+bell unread count: 1
+bell list: 1 Your concepts are ready Have a look and pick the one you like.
+after opening, unread: 0
+LIMITS: this sandbox cannot reach a browser vendor's push service, so pushManager.subscribe answered with a made subscription (a real P-256 key) and the push was delivered to the worker through the browser's own test hook; headless Chromium shows no desktop banner, so the worker's call to showNotification is what was observed. The tap (open the app at the link) is proved in tests/notify.test.tsx, in a vm.

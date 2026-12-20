@@ -1,0 +1,123 @@
+// The later steps of a website order as engine functions (LEDGER 4lc,
+// 4qp): stubbed makers, no money, a copy of an order in a temp folder.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { allowance, BOUND, runBound } from './lib/website-steps.mjs';
+import { stateOf, SEQUENCE } from './lib/website-state.mjs';
+import { websiteOrderPort } from './lib/website-order-port.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ws-'));
+const orderAt = (extra) => ({ client: 'c', brand: { kind: 'existing' },
+  signed: ['website-concept'], records: [{ artifact: 'council-record' },
+    { artifact: 'website-concept' }, { artifact: 'concept-preview' }],
+  orderVersion: 1, ...extra });
+const put = (o) => {
+  const f = path.join(tmp(), 'order.json');
+  fs.writeFileSync(f, JSON.stringify(o));
+  return f;
+};
+const flowStub = (log, refuse = false) => ({ main: async (argv) => {
+  log.push(argv[0]);
+  if (refuse) { console.log('REFUSED stubbed gate'); process.exitCode = 1; }
+} });
+
+test('every later step is bound, in the flow\'s order', () => {
+  const order = SEQUENCE.filter((s) => BOUND.includes(s));
+  assert.deepEqual(order, ['floor-guidelines', 'website-concept-pictures',
+    'website-visuals', 'website-design', 'website-motion',
+    'website-build']);
+});
+
+test('ahead lists what follows, client moves included', () => {
+  const s = stateOf(orderAt({}));
+  assert.equal(s.step, 'website-concept-pictures');
+  assert.deepEqual(s.ahead.slice(0, 2), ['pick', 'website-visuals']);
+});
+
+test('no spend allowance: a bound step refuses, its maker never runs',
+  async () => {
+    const ran = [];
+    const f = put(orderAt({}));
+    const r = await runBound('website-concept-pictures', { file: f,
+      flow: flowStub(ran), makers: { 'website-concept-pictures':
+        async () => { ran.push('maker'); return { records: [] }; } } });
+    assert.equal(r.ok, false);
+    assert.equal(r.code, 'not-connected');
+    assert.deepEqual(ran, []);
+    assert.equal(allowance(orderAt({})).ok, false);
+  });
+
+test('with an allowance the maker runs and the flow files its records',
+  async () => {
+    const ran = [];
+    const f = put(orderAt({ spend: { cap: 'none' } }));
+    const r = await runBound('website-concept-pictures', { file: f,
+      flow: flowStub(ran), makers: { 'website-concept-pictures':
+        async (c) => { ran.push(`maker:${c.limits.maxCostMicros > 6e6}`);
+          return { records: [{ artifact: 'a' }, { artifact: 'a' }],
+            doc: { body: {} } }; } } });
+    assert.equal(r.ok, true);
+    assert.deepEqual(ran, ['maker:true', 'step', 'step']);
+  });
+
+test('a step out of sequence is refused before any call', async () => {
+  const ran = [];
+  const f = put(orderAt({ spend: { cap: 5 } }));
+  const r = await runBound('website-design', { file: f,
+    flow: flowStub(ran), makers: { 'website-design':
+      async () => { ran.push('maker'); return { records: [] }; } } });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /out of sequence/);
+  assert.deepEqual(ran, []);
+});
+
+test('the flow\'s refusal comes back as a failed step', async () => {
+  const ran = [];
+  const f = put(orderAt({ spend: { cap: 5 } }));
+  const r = await runBound('website-concept-pictures', { file: f,
+    flow: flowStub(ran, true), makers: { 'website-concept-pictures':
+      async () => ({ records: [{ artifact: 'a' }] }) } });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /stubbed gate/);
+});
+
+test('no maker connected: refused, not faked', async () => {
+  const f = put(orderAt({ spend: { cap: 5 } }));
+  const r = await runBound('website-concept-pictures', { file: f,
+    flow: flowStub([]), makers: {} });
+  assert.equal(r.code, 'not-connected');
+  assert.match(r.message, /no maker/);
+});
+
+test('a filed step is not run again (re-tick is idempotent)', async () => {
+  const ran = [];
+  const f = put(orderAt({ spend: { cap: 5 },
+    signed: ['website-concept', 'website-concept-pictures'] }));
+  const r = await runBound('website-concept-pictures', { file: f,
+    flow: flowStub(ran), makers: { 'website-concept-pictures':
+      async () => { ran.push('maker'); return { records: [] }; } } });
+  assert.equal(r.ok, true);
+  assert.deepEqual(ran, []);
+});
+
+test('the build waits for payment: the port holds it unpaid', async () => {
+  const o = orderAt({ signed: ['website-concept',
+    'website-concept-pictures', 'website-visuals', 'website-design'],
+  records: [], picks: [1], motion: 'static', records_: 0 });
+  const f = put(o);
+  const port = websiteOrderPort('c', { c: f }, flowStub([]), false, {});
+  const may = await port.maySpend('c', 'c', 'website-build');
+  assert.equal(may.ok, false);
+});
+
+test('dry mode runs nothing', async () => {
+  const f = put(orderAt({ spend: { cap: 5 } }));
+  const ran = [];
+  const port = websiteOrderPort('c', { c: f }, flowStub(ran), true, {});
+  const r = await port.run('c', 'c', 'website-concept-pictures');
+  assert.equal(r.ok, true);
+  assert.deepEqual(ran, []);
+});

@@ -1,0 +1,42 @@
+// A client's chat taken to "ready" by the real chat service with a
+// scripted agent and reviewer (as tests/chat.test.ts does), so the
+// brief page has a real brief to read back.
+import type { MarketingIntakeAgent, MarketingIntakeReviewer }
+  from "@payroll/marketing/marketing";
+import { chatAct } from "../src/server/chat-run";
+import type { HostKit } from "../src/server/kit";
+import { CLIENT } from "./job-world";
+
+export const LIST = ["A website of five pages in English and Arabic",
+  "A booking form that reaches you on WhatsApp",
+  "Photography direction for every page"];
+const FLOOR = ["contact", "site", "offer", "action", "whyUs", "feel",
+  "pages", "tools", "language", "domain", "launch", "enquiries",
+  "licence"].map((field) => ({ field, value:
+    field === "site" ? "none"
+      : field === "pages" ? "Home, Menu, Our story, Gallery, Contact"
+        : field === "language" ? "English, Arabic"
+          : field === "whyUs" ? "The finest bakery in Dubai, known for "
+            + "its sourdough across the whole city"
+            : field === "feel" ? "Warm, confident and generous"
+              : `answer for ${field}` }));
+const READ = `We deliver: ${LIST.join(", ")}.`;
+
+export const people = { reviewer: (async () => ({ enough: true,
+  gaps: [] })) as MarketingIntakeReviewer,
+agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
+  floor: FLOOR, brief: [{ heading: "Vision", text: "The most loved "
+    + "bakery in the Emirates, online and in every home." }],
+  brandSource: { kind: "none" },
+  sector: { words: "A home bakery", id: "food-drink" },
+  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  assets: { copy: true, photos: false, logo: false },
+  deliverables: LIST })) as MarketingIntakeAgent };
+
+export async function seedBrief(kit: HostKit, order: string) {
+  const p = kit.ports;
+  await chatAct(p, people, { kind: "start", client: CLIENT, order });
+  const r = await chatAct(p, people, { kind: "reply", client: CLIENT,
+    text: "all, I like example.com" });
+  if (!r.ok) throw new Error(r.message);
+}

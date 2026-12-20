@@ -2,18 +2,26 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3bdf44fd75",
+   "hash":"4ffe481963",
    "tags":[
-   "frameworks","reads","playbooks","briefs","client","signing",
-   "creative","review"
+   "frameworks","reads","playbooks","briefs","client","review","signing",
+   "creative"
   ],"sections":[
-   [15,1,"Creative Director"],
-   [17,2,"Start here: the client's words, and the file to open"],
-   [63,2,"Role in brief"],
-   [75,2,"Operating principles"],
+   [14,1,"Creative Director"],
+   [16,2,"Start here: the client's words, and the file to open"],
+   [62,2,"Role in brief"],
+   [74,2,"Operating principles"],
    [94,2,"Definition of done"],
    [106,2,"Acting alone"],
    [120,2,"Router"]
+  ]},
+  {"file":
+   "ambition-index.md",
+   "hash":"bd55e5c0be",
+   "tags":[
+   "ambition","library","direction","first","read","idea","index","best"
+  ],"sections":[
+   [1,1,"Ambition first: direction that aims at the best"]
   ]},
   {"file":
    "review-kits.md",
@@ -1447,6 +1455,79 @@
    [88,2,"How to write the note"],
    [96,2,"Failure modes"],
    [105,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"library/ambition","files":[
+  {"file":
+   "before-after-ideas.md",
+   "hash":"bb62e1f1e3",
+   "tags":[
+   "pass","picture","second","real","date","every","wording","face"
+  ],"sections":[
+   [1,1,"Before and after: twelve creative ideas for UAE busines…"],
+   [23,2,"1. Dermatology clinic (Sahaab)"],
+   [33,2,"2. Roastery (Rimal)"],
+   [41,2,"3. Home care (Daleel)"],
+   [49,2,"4. One-van laundry, Sharjah"],
+   [59,2,"5. Multi-sector software company"],
+   [67,2,"6. Payments app"],
+   [76,2,"7. Furniture maker (Dar Leen)"],
+   [84,2,"8. EV charging network (Wadi Charge)"],
+   [92,2,"9. Restaurant group (Saffron Row)"],
+   [100,2,"10. Accounting firm"],
+   [108,2,"11. Property brokerage"],
+   [116,2,"12. Nursery and school"],
+   [124,2,"What the twelve share"]
+  ]},
+  {"file":
+   "direction-self-check.md",
+   "hash":"56e4c0ecb7",
+   "tags":[
+   "five","route","test","questions","claim","company","idea","note"
+  ],"sections":[
+   [1,1,"Direction self-check: run it before you sign off or han…"],
+   [6,2,"Trigger"],
+   [11,2,"The five questions"],
+   [30,2,"Scoring against the ten moves"],
+   [35,2,"The second pass"],
+   [41,2,"Hand-over note"],
+   [46,2,"Failure modes"]
+  ]},
+  {"file":
+   "how-the-best-direct.md",
+   "hash":"a88815637e",
+   "tags":[
+   "read","idea","leaders","product","borrow","first","line","moves"
+  ],"sections":[
+   [1,1,"How the best direct: what leaders' creative shares"],
+   [7,2,"Why this file exists"],
+   [14,2,"What leaders' pages do"],
+   [32,2,"Ten moves"],
+   [45,2,"Borrow the structure"],
+   [53,2,"Gulf leaders"],
+   [67,2,"Check before use"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"ac3742534a",
+   "tags":[
+   "direction","ambition-index","files","ambition","before-after-ideas",
+   "best","check","direction-self-check"
+  ],"sections":[
+   [1,1,"Ambition first (direction): files"]
+  ]},
+  {"file":
+   "make-big-then-check.md",
+   "hash":"b60335444d",
+   "tags":[
+   "brief","route","picture","check","client","read","rule","ambition"
+  ],"sections":[
+   [1,1,"Make big, then check: the order of work"],
+   [7,2,"Rule (4rb, 4qo)"],
+   [13,2,"Six steps"],
+   [33,2,"The brief line"],
+   [40,2,"Reviewing for ambition"],
+   [48,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/j1","files":[

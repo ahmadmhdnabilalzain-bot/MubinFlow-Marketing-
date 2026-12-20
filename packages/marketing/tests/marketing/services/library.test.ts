@@ -40,9 +40,9 @@ describe("4v: the library shows approved media with a preview", () => {
     const posts = [post(51, f, { dueAt: "2026-12-20T06:00:00Z" })];
     const all = marketingLibrary([a], posts);
     expect(all).toHaveLength(1);
-    expect(marketingLibrary([a], posts, { month: "2026-12" }))
+    expect(marketingLibrary([a], posts, { dueMonth: "2026-12" }))
       .toHaveLength(1);
-    expect(marketingLibrary([a], posts, { month: "2027-01" })).toEqual([]);
+    expect(marketingLibrary([a], posts, { dueMonth: "2027-01" })).toEqual([]);
     expect(marketingLibrary([a], posts, { kind: "carousel" })).toEqual([]);
     expect(marketingLibrary([a], posts, { kind: "short-video" }))
       .toHaveLength(1);

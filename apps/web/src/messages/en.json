@@ -1245,5 +1245,101 @@
       "lead": "The link may be old. Your work is one tap away.",
       "home": "Back to my work"
     }
+  },
+  "appConcepts": {
+    "title": "Choose your direction",
+    "lead": "Five ideas for your website, each drawn as a full page.",
+    "concept": "Idea {n}",
+    "likeLabel": "What do you like about it? (optional)",
+    "likeHint": "The colours, the feeling, the layout...",
+    "pick": "Pick this one",
+    "rounds": "Two rounds of changes are included after you choose.",
+    "picked": "Your pick",
+    "yourWords": "You said",
+    "next": "We are building your website from this idea.",
+    "noneTitle": "Your ideas are not ready yet",
+    "none": "We are still drawing your ideas. They appear here soon.",
+    "errAlready": "You already picked an idea for this order.",
+    "errOther": "That pick was not saved. Choose one idea and try again.",
+    "more": "None of these: show me five new ones",
+    "moreTitle": "None of these feel right?",
+    "moreNote": "We draw one more set of five. It is not a change round.",
+    "moreWhy": "What was missing? (optional)",
+    "askedTitle": "Five new ideas are on the way",
+    "asked": "We are drawing them now. They appear here when ready.",
+    "errUnpaid": "Your ideas start once the order is paid.",
+    "errAsked": "You already asked for a new set on this order.",
+    "lock": "Your pick is final. Later changes stay within this idea.",
+    "locked": "This idea is locked. Changes from here stay within it."
+  },
+  "appBrief": {
+    "title": "Your brief",
+    "lead": "This is what we understood. Check it, then approve.",
+    "make": "What we will make",
+    "pages": "Pages",
+    "languages": "Languages",
+    "vision": "Your vision",
+    "drafting": "Still being written",
+    "ready": "Ready for you to approve",
+    "approved": "Approved",
+    "approve": "Approve",
+    "change": "Change something",
+    "toChat": "Go to the chat",
+    "noneTitle": "No brief yet",
+    "none": "Start the chat and we will write your brief together.",
+    "err": "That could not be approved now. Open the chat and try again."  },
+  "app": {
+    "skip": "Skip to the content",
+    "home": {
+      "needsTitle": "Something waits for you",
+      "needsLead": "Your work moves on as soon as you have looked at it.",
+      "needsAction": "See what waits",
+      "clearTitle": "You are all caught up",
+      "clearLead": "Nothing needs you now. We will tell you when it does.",
+      "places": "Your places"
+    },
+    "orders": {
+      "period": "Period",
+      "included": "Included",
+      "listLabel": "Your orders",
+      "invoiceLabel": "Your invoices",
+      "stage": {
+        "received": "Received",
+        "in-progress": "In progress",
+        "delivered": "Delivered",
+        "closed": "Closed"
+      },
+      "openJob": "See progress"
+    },
+    "account": {
+      "profile": "Your profile",
+      "role": {
+        "client-owner": "Owner",
+        "client-member": "Member"
+      },
+      "settings": "Settings",
+      "languageHint": "English and Arabic are always one tap away."
+    },
+    "job": {
+      "back": "Back to your orders",
+      "roundsNone": "You have not asked for a change yet.",
+      "approveLead": "Approve only once you have seen your site and like it.",
+      "hostingLead": "Tell us where your site will live, so we can connect it.",
+      "changesLead": "Write what should change, in your own words.",
+      "adjustLead": "Talk to your account manager about the build.",
+      "saving": "Working…",
+      "sections": "Your site, step by step"
+    },
+    "auth": {
+      "step": "Step {n} of {total}",
+      "otherEmail": "Use a different e-mail address",
+      "private": "Private space: only you and your account manager see it.",
+      "signUpLead": "New here? Make your account in three short steps.",
+      "haveAccount": "Already have an account?",
+      "needAccount": "New here?",
+      "goSignUp": "Make an account",
+      "goSignIn": "Sign in",
+      "choose": "Choose a person"
+    }
   }
 }

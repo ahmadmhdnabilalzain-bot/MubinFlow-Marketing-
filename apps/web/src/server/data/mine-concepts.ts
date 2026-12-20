@@ -1,0 +1,202 @@
+// The concept previews of an order and the client's own pick (LEDGER
+// 4qp, 4qu): read from the job's stored documents; the pick is filed
+// as a record with the actor `client`, and as the showing every pick
+// keeps (4nz). Concepts exist only after payment (4re): an unpaid
+// order shows none. "None of these" asks for one more set, once for an
+// order, never a revision round (4rf). The Identity port decides who
+// may read (the client's owner or member) and who may act (the owner).
+import { randomUUID } from "node:crypto";
+import {
+  marketingKeepShownOptions, type MarketingStoreOps,
+} from "@payroll/marketing/marketing";
+import type { MarketingConceptPick } from "@payroll/contract";
+import type { Seat } from "../seat";
+import {
+  orderWithPick, pickProblem, shownOf, splitHeadline,
+} from "../../lib/concept-rules";
+import { jobsOf } from "./mine-api";
+import { no, seatFor, yes, type Result } from "./common";
+
+const OWN = ["client-owner", "client-member"] as const;
+const STEP = "website-concept-pictures";
+/** A picked concept is locked (LEDGER 4rk): no change of direction. */
+export const LOCKED = "your concept is locked: changes stay within it";
+
+type Preview = { concept: string; headline: string; image?: string;
+  outcome: string };
+export type More = "available" | "asked" | "used" | "unavailable";
+export type ConceptsView = { order: string; job: string | null;
+  more: More;
+  concepts: { id: string; headline: { en: string; ar: string };
+    image: string }[];
+  pick: { concept: string; comments: string; at: string;
+    by: string } | null };
+
+type Doc = { jobNumber?: string; envelope: { artifact: string;
+  version: number }; body: Record<string, unknown> };
+
+/** The newest stored document of an artifact on a job. */
+async function latest(s: MarketingStoreOps, client: string, job: string,
+  artifact: string): Promise<Doc | null> {
+  const l = await s.list(client, "document", (d) =>
+    d.jobNumber === job && d.envelope.artifact === artifact);
+  if (!l.ok) return null;
+  const docs = l.records.map((r) => r.record as Doc);
+  return docs.sort((a, b) => b.envelope.version
+    - a.envelope.version)[0] ?? null;
+}
+
+/** The job that is this order, among the seat's own client's jobs. */
+async function jobOfOrder(seat: Seat, client: string, order: string) {
+  const j = await jobsOf(seat, client);
+  return j.ok ? j.value.find((x) => x.order === order)?.number ?? null
+    : null;
+}
+
+/** Whether the order is paid: no concept is shown before (LEDGER 4re). */
+async function isPaid(s: MarketingStoreOps, client: string,
+  order: string) {
+  const g = await s.get(client, "signup-order", order);
+  return g.ok && g.record.state === "paid";
+}
+
+/** What the client may be shown for a job: passed previews only, and
+ * the version of the set they come from. */
+async function previewsOf(s: MarketingStoreOps, client: string,
+  job: string): Promise<{ rows: Preview[]; version: number }> {
+  const pre = await latest(s, client, job, "concept-preview");
+  const rows = pre?.body["previews"];
+  const list = Array.isArray(rows) ? rows as Preview[] : [];
+  const pics = await latest(s, client, job, STEP);
+  const short = pics?.body["shortlist"];
+  return { version: pre?.envelope.version ?? 0,
+    rows: shownOf(list, Array.isArray(short) ? short as string[] : null) };
+}
+
+const readPick = async (s: MarketingStoreOps, client: string,
+  job: string) => {
+  const g = await s.get(client, "concept-pick", job);
+  return g.ok ? g.record : null;
+};
+const readMore = async (s: MarketingStoreOps, client: string,
+  job: string) => {
+  const g = await s.get(client, "concept-more", job);
+  return g.ok ? g.record : null;
+};
+
+/** The previews of one order, with the pick if it was made. */
+export async function conceptsOf(seat: Seat, client: string,
+  order: string): Promise<Result<ConceptsView>> {
+  const k = await seatFor(seat, client, OWN);
+  if (!k.ok) return k;
+  const job = await jobOfOrder(seat, client, order);
+  if (!job) return no("not-found", "there is no such order");
+  const s = k.value.ports.store;
+  const paid = await isPaid(s, client, order);
+  const [p, shown, more] = await Promise.all([readPick(s, client, job),
+    previewsOf(s, client, job), readMore(s, client, job)]);
+  const waiting = more !== null && more.seenVersion >= shown.version;
+  const show = paid && !waiting ? shown.rows : [];
+  return yes({ order, job, pick: paid && p ? { concept: p.pick,
+    comments: p.comments, at: p.at, by: p.by.name } : null,
+  more: !paid || p ? "unavailable" : waiting ? "asked" : more ? "used"
+    : show.length > 0 ? "available" : "unavailable",
+  concepts: show.map((r) => ({ id: r.concept,
+    headline: splitHeadline(r.headline),
+    image: `/client/job/${job}/concepts/image/${r.concept}` })) });
+}
+
+/** The bytes of one passed preview, for the signed-in client only. */
+export async function conceptImage(seat: Seat, client: string,
+  job: string, concept: string): Promise<Uint8Array | null> {
+  const k = await seatFor(seat, client, OWN);
+  if (!k.ok) return null;
+  const s = k.value.ports.store;
+  const order = await orderOfJob(seat, client, job);
+  if (!order || !(await isPaid(s, client, order))) return null;
+  const row = (await previewsOf(s, client, job)).rows
+    .find((r) => r.concept === concept);
+  if (!row?.image) return null;
+  const f = await k.value.ports.files.read(client, row.image);
+  return f.ok ? f.bytes : null;
+}
+
+type Ground = { s: MarketingStoreOps; job: string; at: string;
+  kit: import("../kit").HostKit };
+
+/** What an act of the client owner on an order stands on, or why not. */
+async function groundOf(seat: Seat, client: string, order: string):
+Promise<Result<Ground>> {
+  const k = await seatFor(seat, client, ["client-owner"]);
+  if (!k.ok) return k;
+  const job = await jobOfOrder(seat, client, order);
+  if (!job) return no("not-found", "there is no such order");
+  const s = k.value.ports.store;
+  if (!(await isPaid(s, client, order))) {
+    return no("unpaid", "concepts start once the order is paid");
+  }
+  const at = await k.value.ports.clock.now();
+  if (!at.ok) return no("unavailable", "no clock");
+  return yes({ s, job, at: at.instant, kit: k.value });
+}
+
+/** Files the client's own pick: one per job, never changed. */
+export async function pickConcept(seat: Seat, client: string,
+  order: string, i: { concept: string; comments: string }):
+Promise<Result<true>> {
+  const g = await groundOf(seat, client, order);
+  if (!g.ok) return g;
+  const { s, job, at } = g.value;
+  const shown = (await previewsOf(s, client, job)).rows
+    .map((r) => r.concept);
+  const bad = pickProblem(i.concept, shown);
+  if (bad) return no(bad.code, bad.message);
+  if (await readPick(s, client, job)) {
+    return no("already-picked", LOCKED);
+  }
+  const rec: MarketingConceptPick = { client, jobNumber: job,
+    pick: i.concept, order: orderWithPick(i.concept, shown),
+    comments: i.comments.trim().slice(0, 600),
+    by: { name: seat.signer.name, role: "client" }, at };
+  const w = await s.create(client, "concept-pick", rec);
+  if (!w.ok) return no(w.code === "exists" ? "already-picked" : w.code,
+    w.message);
+  const kept = await marketingKeepShownOptions(s, client, { order,
+    step: STEP, shown, picked: i.concept }, at);
+  return kept.ok ? yes(true as const) : no(kept.code, kept.message);
+}
+
+/** "None of these": one more set of five, once for an order, filed as
+ * the client's request and as its own record; not a revision round. */
+export async function moreConcepts(seat: Seat, client: string,
+  order: string, why: string): Promise<Result<true>> {
+  const g = await groundOf(seat, client, order);
+  if (!g.ok) return g;
+  const { s, job, at } = g.value;
+  const seen = await previewsOf(s, client, job);
+  if (seen.rows.length === 0) {
+    return no("nothing-to-refuse", "there are no concepts shown to refuse");
+  }
+  if (await readPick(s, client, job)) {
+    return no("already-picked", LOCKED);
+  }
+  const words = why.trim().slice(0, 600);
+  const w = await s.create(client, "concept-more", { client,
+    jobNumber: job, by: { name: seat.signer.name, role: "client" },
+    why: words, seenVersion: seen.version, countsAsRevision: false, at });
+  if (!w.ok) return no(w.code === "exists" ? "already-asked" : w.code,
+    w.code === "exists" ? "one more set was already asked for"
+      : w.message);
+  const r = await s.create(client, "client-request", { id: randomUUID(),
+    client, by: seat.signer, at, wordsData: "[five new concepts for "
+      + `${job}, not a revision round] ${words}`.slice(0, 2000) });
+  return r.ok ? yes(true as const) : no(r.code, r.message);
+}
+
+/** The order a job of the seat's own client is, for the job's page. */
+export async function orderOfJob(seat: Seat, client: string,
+  job: string): Promise<string | null> {
+  const j = await jobsOf(seat, client);
+  return j.ok ? j.value.find((x) => x.number === job)?.order ?? null
+    : null;
+}

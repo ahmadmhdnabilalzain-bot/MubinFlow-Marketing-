@@ -97,10 +97,10 @@ export const NODES = [
     codeAgents: ['step:grant-close'], reqs: ['host-revoke'] }),
   d('changes', 'Client wants changes?', { actors: ['client'],
     makers: ['website-build'], reqs: ['changes-loop'] }),
-  d('free', 'Free revision left?', { col: 1, makers: ['website-build'],
+  d('free', 'Revision round left?', { col: 1, makers: ['website-build'],
     reqs: ['free-revision'] }),
-  n('corder', 'Change order: quote, client pays, then the round', {
-    col: 1, makers: ['website-build'], reqs: ['change-order'] }),
+  n('corder', 'Outside the order: refused, may be a new order', {
+    col: 1, makers: ['website-build'], reqs: ['free-revision'] }),
   d('floor2', 'Floor gate: clearly above the floor, not a copy?', {
     seats: true, reqs: ['floor-judge', 'floor-built', 'no-reskin'] }),
   n('adjust', 'Adjustment through the chat', { beside: 'changes',
@@ -189,12 +189,12 @@ export const EDGES = [
   e('changes', 'adjust', 'yes', { label: 'yes',
     reqs: ['changes-loop'] }),
   e('adjust', 'free'),
-  e('free', 'changes', 'loop', { label: 'free round: fixed, client ' +
+  e('free', 'changes', 'loop', { label: 'round: fixed, client ' +
     'looks again', reqs: ['free-revision', 'changes-loop'] }),
-  e('free', 'corder', 'no', { label: 'no: free round used',
+  e('free', 'corder', 'no', { label: 'no: both rounds used',
     reqs: ['free-revision'] }),
-  e('corder', 'changes', 'loop', { label: 'round done after payment',
-    reqs: ['change-order'] }),
+  e('corder', 'changes', 'loop', { label: 'client may ask again',
+    reqs: ['free-revision'] }),
   e('changes', 'floor2', 'no', { label: 'no: final version agreed',
     reqs: ['changes-loop'] }),
   e('floor2', 'build', 'loop', { label: 'below the floor: back to the ' +

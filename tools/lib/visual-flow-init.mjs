@@ -114,6 +114,10 @@ export function openedOrder(opts) {
       briefVersion: signed?.version, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
     intake: intakeRecord(intake), ...intakeFields(signed),
+    // --read-back required: a second seat restates the signed brief
+    // and the client confirms it before any step (tools/lib/read-back)
+    ...(opts['read-back'] === 'required' && signed
+      ? { readBackRequired: true } : {}),
     records: [], sent: [] } };
 }
 

@@ -578,7 +578,7 @@
   ]},
   {"file":
    "price-rule.md",
-   "hash":"9483668453",
+   "hash":"2411142b75",
    "tags":[
    "price","cost","margin","package","prices","discount","engine","fixed"
   ],"sections":[
@@ -667,22 +667,22 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"72f7cac734",
+   "hash":"16a826ab4d",
    "tags":[
-   "fable","month","one-off","runs","task","rework","arabic","estimate"
+   "fable","month","one-off","runs","task","rework","arabic","costs"
   ],"sections":[
    [1,1,"Service costs, part 2"],
    [6,2,"4. Paid ads management, about 20 live ads a month"],
    [55,2,"5. Community management, comments and DMs daily"],
    [92,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [147,3,"Hosting, when the agency hosts (LEDGER 4ho, 4hs)"],
-   [164,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
+   [147,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
+   [165,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
   ]},
   {"file":
    "service-costs.md",
-   "hash":"d7cc5379a0",
+   "hash":"54bddf5282",
    "tags":[
-   "fable","month","logo","runs","card","costs","one-off","count"
+   "fable","month","logo","runs","card","one-off","count","costs"
   ],"sections":[
    [1,1,"Service costs, full scope, dearest model"],
    [15,2,"Method"],

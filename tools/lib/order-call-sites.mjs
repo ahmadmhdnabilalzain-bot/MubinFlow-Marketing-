@@ -29,10 +29,19 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/client-flow-commands.mjs',
+    why: 'the read-back seat sees only the signed brief and its '
+      + 'amendments, never the order context, by design' },
   { file: 'tools/lib/floor-run.mjs',
     why: 'shared helpers of the floor tools; they ask nothing themselves' },
   { file: 'tools/lib/reference-consumers.mjs',
     why: 'a list of paid calls the references check scans for' },
+  { file: 'tools/lib/bar-fresh.mjs',
+    why: 'the blind bar test: a fresh model sees only the site and the '
+      + 'client\'s own words, and no order context, by design (4qn)' },
+  { file: 'tools/lib/bar-judge.mjs',
+    why: 'the blind bar comparison: sets are shuffled and stripped of '
+      + 'every mark of their maker, so no order context may reach it' },
   ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',
     'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-beat',
     'props-judge', 'scenes-judge', 'effects-imagery-judge'].map((n) => ({

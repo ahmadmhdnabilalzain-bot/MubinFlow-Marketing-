@@ -89,19 +89,11 @@ export const GREQS = [
     'goes back, and is held after two returns', probes: [{ ...fn(
     `${MK}floor-gate.ts`, 'marketingFileFloorVerdict',
     `${MT}floor-gate.test.ts`), says: 'holds the work after two returns' }] },
-  { id: 'free-revision', ledger: '4ea', text: 'one revision is free; ' +
-    'once used, the form refuses and the chat routes to a change order',
-  probes: [{ ...fn(`${MK}job-adjust.ts`, 'marketingAdjustmentRefusal',
-    `${MT}adjust-chat.test.ts`), says: 'there is one free round' }] },
-  { id: 'change-order', ledger: '4ea, 4ml, 4mm', text: 'past the free ' +
-    'round a change order is opened, quoted, paid and then worked; its ' +
-    'price is the owner\'s and open', probes: [fn(
-    `${MK}job-change-order.ts`, 'marketingChangeOrderOpen',
-    `${MT}adjust-chat.test.ts`), fn(`${MK}job-change-order.ts`,
-    'marketingChangeOrderQuote', `${MT}adjust-chat.test.ts`), fn(
-    `${MK}job-change-order.ts`, 'marketingChangeOrderPaid',
-    `${MT}adjust-chat.test.ts`), fn(`${MK}job-change-order.ts`,
-    'marketingChangeOrderRound', `${MT}adjust-chat.test.ts`)] },
+  { id: 'free-revision', ledger: '4qr, 4qy', text: 'two revision ' +
+    'rounds are included; a third is refused (rounds-used), and nothing ' +
+    'is priced: no change order is opened',
+  probes: [{ ...fn(`${MK}job-delivery.ts`, 'marketingAdjustmentAsked',
+    `${MT}adjust-chat.test.ts`), says: 'two rounds by default' }] },
   { id: 'ok-brief-client', ledger: '4lm 1', text: 'the client confirms ' +
     'the brief', probes: [fn(INTAKE, 'signedIntakeProblems', INTAKET)] },
   { id: 'ok-brief-reviewer', ledger: '4lq', text: 'the reviewer\'s ' +
