@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { premake } from './pre-make.mjs';
 import { conceptText, promptOf, writerModel, CLAIM_WORD }
   from './preview-prompt.mjs';
 import { conceptOf } from './website-makers.mjs';
@@ -64,6 +65,11 @@ export function pageFaults(html) {
 /** The maker; `deps`: { live, ask, jobsRoot, model, read }. */
 export function buildMaker(deps = {}) {
   return async (ctx) => {
+    // the pre-make gate (4tp, 4tr): before any model call
+    const gate = premake({ kind: 'website', madeBy: 'agent-flow',
+      inputs: [], prompt: '' }, { config: deps.premake });
+    if (gate.length) return { ok: false, code: 'render-refused',
+      message: `website-build: ${gate.map((r) => r.why).join('; ')}` };
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };

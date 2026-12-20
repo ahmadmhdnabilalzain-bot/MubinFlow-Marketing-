@@ -1,0 +1,38 @@
+{
+  "note": [
+    "The pre-make gate (LEDGER 4tp, 4tr). Every make tool asks it about",
+    "its plan first; a refusal comes back before any model, picture or",
+    "render call, so nothing is spent. 'visualMaking.paused' is the one",
+    "switch of 4tr: the lead flips it, and only after the owner says so."
+  ],
+  "visualMaking": {
+    "paused": true,
+    "rule": "4tr",
+    "flippedBy": "the lead, on the owner's word",
+    "since": "2026-12-20"
+  },
+  "visualKinds": [
+    "pictures", "video", "picture", "film", "logo", "website",
+    "website-concept", "concept-preview", "visual-flow", "app-direction",
+    "ui-elements", "shaders", "image-looks", "cursors", "logo-marks",
+    "icons", "mockups", "models-3d", "environments-3d", "svg-to-3d"
+  ],
+  "bannedMadeBy": [
+    "code-drawn-3d", "procedural-shapes", "raw-fal", "raw-gemini",
+    "stock", "rival-capture"
+  ],
+  "bannedInputKinds": ["rival", "capture", "stock"],
+  "approvedPaths": {
+    "models-3d": ["gateway-picture+image-to-3d+blender-clean"],
+    "environments-3d": ["gateway-picture+image-to-3d+blender-clean"],
+    "ui-elements": ["ui-library-code"],
+    "shaders": ["shader-library-glsl"],
+    "image-looks": ["image-effects-gateway"],
+    "cursors": ["cursor-library"],
+    "logo-marks": ["logo-library"],
+    "icons": ["icon-set"],
+    "mockups": ["mockup-studio-blender"],
+    "sounds": ["gateway-sound-model", "code-synthesis"],
+    "svg-to-3d": ["svg-to-3d-maker"]
+  }
+}

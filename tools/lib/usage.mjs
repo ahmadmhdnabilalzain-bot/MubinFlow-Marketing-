@@ -21,13 +21,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
+import { assertPremake } from "./pre-make.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
 import {
-  capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
-  usd,
+  capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
+  readAnswer, readRequest, usd,
 } from "./usage-meter.mjs";
 
 export const USAGE_FILE = "usage.jsonl";
@@ -337,6 +338,13 @@ export function proxyProblem(provider, env = process.env,
     + "the tool again";
 }
 
+/** The prompt text of a picture or film request body. */
+function promptOf(j) {
+  if (typeof j?.prompt === "string") return j.prompt;
+  const parts = (j?.contents ?? []).flatMap((x) => x.parts ?? []);
+  return parts.map((p) => p.text ?? "").join("\n");
+}
+
 /** Providers whose calls are an agent's thinking: they pass the door. */
 const DOOR_PROVIDERS = new Set(["anthropic", "google"]);
 
@@ -366,6 +374,13 @@ export async function gatedFetch(url, init = {}) {
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
+  // the pre-make gate (4tp, 4tr): before any call, so nothing is spent
+  const kind = kindOf({ provider: r.provider,
+    model: meterModelOf(r) });
+  if (kind === "pictures" || kind === "video") {
+    assertPremake({ kind, madeBy: "gateway", inputs: [],
+      prompt: promptOf(r.json) }, { config: c.premake });
+  }
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
@@ -425,6 +440,7 @@ export async function gatedHttp(r) {
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
   const c = usageContext();
+  if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
   const k = doorOf(c, dir);
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
