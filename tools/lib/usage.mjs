@@ -150,6 +150,13 @@ export function readService(dir) {
   return o.services ?? o.service;
 }
 
+/** The service(s) of a job's order, from the order's own record
+ * (undefined when none: the door then refuses the call). */
+export function serviceOfJob(root, job) {
+  const dir = root ? jobDir(root, job) : null;
+  return dir ? readService(dir) : undefined;
+}
+
 /** Records the job's order. A job belongs to one order: a second,
  * different id is refused. */
 export function writeOrderId(dir, orderId, service) {

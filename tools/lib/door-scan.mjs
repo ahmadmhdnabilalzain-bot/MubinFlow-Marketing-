@@ -69,6 +69,14 @@ export function fileProblems(name, text) {
     out.push(`${name}: calls through gatedCommand but never puts the `
       + "door's knowledge into the call");
   }
+  // a wrapper is not trusted by its name: the CALL SITE of a council
+  // member must meter it itself (W-DOOR, 4tz)
+  if (/marketingClaudeCouncilMember\(/.test(t)
+    && !/marketingMeteredSeat\(/.test(t)
+    && !/council-member\.ts$/.test(name)) {
+    out.push(`${name}: builds a council member and never meters it `
+      + "(marketingMeteredSeat) at this call site");
+  }
   if (/(?<![.\w])(\w+\.)?withUsage\(/.test(t) && !/service/i.test(t)
     && !SERVICE_FROM_CALLER[name]) {
     out.push(`${name}: opens a usage context without a service (4tz)`);

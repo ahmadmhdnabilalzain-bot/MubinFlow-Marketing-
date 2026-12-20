@@ -203,3 +203,30 @@ test("planted: make-host's step call may not default its service", () => {
   assert.equal(serviceDefaultProblems("tools/lib/make-host.mjs",
     "marketingIntakeSet(signed?.service ?? 'website')").length, 0);
 });
+
+// ---- item 1: the strategy statements seat is metered at its call site ----
+import { fileProblems, scan } from "./lib/door-scan.mjs";
+import { spawnSync } from "node:child_process";
+
+test("planted: a council member built and never metered is named", () => {
+  const bad = "const m = marketingClaudeCouncilMember({ id: 'x' });";
+  assert.match(fileProblems("tools/x.mjs", bad)[0], /never meters it/);
+  assert.deepEqual(fileProblems("tools/x.mjs", bad
+    + "\nmarketingMeteredSeat(m, {});"), []);
+});
+
+test("the strategy statements script meters its seat and names a "
+  + "service", () => {
+  const root = path.join(path.dirname(new URL(import.meta.url).pathname),
+    "..");
+  const t = fs.readFileSync(path.join(root, "tools",
+    "strategy-statements.mjs"), "utf8");
+  assert.match(t, /marketingMeteredSeat\(/);
+  assert.deepEqual(scan(root), []);
+  const r = spawnSync("node", ["--import", "tsx",
+    "tools/strategy-statements.mjs", "--brief", "b", "--facts", "f",
+    "--out", fs.mkdtempSync(path.join(os.tmpdir(), "ss-"))],
+  { cwd: root, encoding: "utf8" });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /--service is needed/);
+});

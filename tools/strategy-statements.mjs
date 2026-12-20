@@ -1,39 +1,55 @@
 // Runs the strategy statements step (tools/lib/strategy-statements.mjs).
 //   node --import tsx tools/strategy-statements.mjs --brief b.md
-//     --facts f.md --out dir [--old-copy a,b] [--run-dir dir]
-// The seat is the strategist agent on Sonnet through the runner.
+//     --facts f.md --out dir --service website [--old-copy a,b]
+// The seat is the strategist agent on Sonnet through the runner, metered
+// and through the door (LEDGER 4tz): it names its service with
+// `--service` (the pool it opens first) and files its usage under
+// `--job` (default INT-strategy-statements). With no service it is
+// refused, never defaulted.
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { strategyStatements } from './lib/strategy-statements.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-async function seat(dir) {
+async function seat(dir, service) {
   const { marketingClaudeCouncilMember } = await import(
     '../packages/runner/src/council-member.ts');
+  const { marketingMeteredSeat } = await import(
+    '../packages/runner/src/floor-seats.ts');
   const { marketingTestClock } = await import(
     '../packages/marketing/src/marketing/index.ts');
   const { randomUUID } = await import('node:crypto');
-  return marketingClaudeCouncilMember({ id: 'strategist',
+  const inner = marketingClaudeCouncilMember({ id: 'strategist',
     agent: 'marketing-strategist', model: 'claude-sonnet-5-5', root,
     client: 'mubinflow-strategy', clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 40, maxCostUsd: 3, maxSeconds: 600,
-    ...(dir ? { onEvent: (m, e) => import('node:fs').then((fs) =>
+    ...(dir ? { onEvent: (m, e) => Promise.resolve().then(() =>
       fs.appendFileSync(path.join(dir, `${m}.jsonl`),
         `${JSON.stringify(e.kind === 'start' ? { ...e, system: '[agent]' }
           : e)}\n`)) } : {}) });
+  return marketingMeteredSeat(inner, { job: jobOf(), step: 'statements',
+    role: 'marketing-strategist', service, estimateUsd: 3 });
 }
+
+const jobOf = () => process.env.MF_USAGE_JOB ?? 'INT-strategy-statements';
 
 async function main(argv) {
   const o = {};
   for (let i = 0; i < argv.length; i += 2) o[argv[i].slice(2)] = argv[i + 1];
   if (!o.brief || !o.facts || !o.out) throw new Error('--brief, --facts '
     + 'and --out are needed');
+  if (!o.service) throw new Error('--service is needed: every call '
+    + 'opens the pool of its service first (4tz)');
+  if (o.job) process.env.MF_USAGE_JOB = o.job;
+  process.env.MF_JOBS_ROOT ??= root;
+  fs.mkdirSync(path.join(process.env.MF_JOBS_ROOT, 'internal', jobOf()),
+    { recursive: true });
   const gates = await import('../packages/marketing/src/marketing/index.ts');
-  const fs = await import('node:fs');
   fs.mkdirSync(o.out, { recursive: true });
   const r = await strategyStatements({ brief: o.brief, facts: o.facts,
-    out: o.out, oldCopy: o['old-copy'] }, await seat(o.out), gates);
+    out: o.out, oldCopy: o['old-copy'] }, await seat(o.out, o.service), gates);
   console.log(r.ok ? `FILED ${r.file} (USD ${r.record.costUsd.toFixed(2)})`
     : `REFUSED after ${r.record.attempts.length} tries: ${
       r.record.attempts.at(-1).problems.join('; ')}`);
