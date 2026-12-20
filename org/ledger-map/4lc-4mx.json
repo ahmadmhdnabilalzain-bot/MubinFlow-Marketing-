@@ -1719,5 +1719,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: judging lifts only after all built, tested, merged"
+ },
+ {
+  "id": "4sn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing a rival can do that we cannot"
  }
 ]

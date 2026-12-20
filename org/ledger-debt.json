@@ -1026,5 +1026,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sn",
+  "grade": "missing",
+  "unit": "launch-gate",
+  "plan": "capability map per rival per service; launch gate on gaps",
+  "files": [
+   "org"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
