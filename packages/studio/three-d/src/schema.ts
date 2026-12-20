@@ -51,6 +51,42 @@ const glbSchema = z.object({
   rate: pos.default(1),
 }).strict();
 
+/** Licences a supplied font may carry (open fonts only). */
+export const FONT_LICENCES = ["OFL-1.1", "Apache-2.0", "CC0-1.0",
+  "MIT"] as const;
+/** Largest extrusion: depth up to 2 em, a bevel up to 3% of the em. */
+export const TYPE_RANGE = { minDepth: 0.02, maxDepth: 2, maxBevel: 0.03 };
+
+/** Extruded type: a line of text cut out of a font file, in cm. */
+const textSchema = z.object({
+  kind: z.literal("text"),
+  text: z.string().min(1).max(64),
+  /** A TTF or OTF file, looked up like a GLB's file. */
+  font: z.string().min(1),
+  licence: z.enum(FONT_LICENCES, { error: "a font needs its licence stated "
+    + "as one of " + FONT_LICENCES.join(", ") }),
+  source: z.string().min(1, "say where the font came from"),
+  /** The em of the font in cm. */
+  size: pos,
+  /** Front to back, in cm. */
+  depth: pos,
+  /** Rounded edge in cm; 0 is a sharp edge. */
+  bevel: z.number().min(0).default(0),
+  bevelSegments: z.number().int().min(1).max(8).default(3),
+  direction: z.enum(["auto", "ltr", "rtl"]).default("auto"),
+}).strict().superRefine((m, ctx) => {
+  const say = (message: string) => ctx.addIssue({ code: "custom", message });
+  const { minDepth, maxDepth, maxBevel } = TYPE_RANGE;
+  if (m.depth < m.size * minDepth || m.depth > m.size * maxDepth) {
+    say(`depth ${m.depth} cm must be between ${m.size * minDepth} and `
+      + `${m.size * maxDepth} cm for this size`);
+  }
+  if (m.bevel > m.depth / 2) say("the bevel may be at most half the depth");
+  if (m.bevel > m.size * maxBevel) {
+    say(`the bevel may be at most ${m.size * maxBevel} cm for this size`);
+  }
+});
+
 const proceduralModel = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("bean"), length: pos.default(1.2),
     crease: unit.default(0.5) }).strict(),
@@ -67,7 +103,7 @@ const proceduralModel = z.discriminatedUnion("kind", [
 ]);
 
 const modelSchema = z.discriminatedUnion("kind", [
-  ...proceduralModel.options, glbSchema]);
+  ...proceduralModel.options, glbSchema, textSchema]);
 
 export const pourSchema = z.object({
   source: vec3,
@@ -231,4 +267,5 @@ export type Light = z.infer<typeof lightSchema>;
 /** Models made in code; a GLB is `GlbModel` (see model-glb.ts). */
 export type Model = z.infer<typeof proceduralModel>;
 export type GlbModel = z.infer<typeof glbSchema>;
+export type TextModel = z.infer<typeof textSchema>;
 export type AnyModel = z.infer<typeof modelSchema>;

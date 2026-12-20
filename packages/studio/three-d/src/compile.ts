@@ -9,6 +9,7 @@ import { backdropFor, surfaceMaterial, type Backdrop } from "./backdrop";
 import { panelParts } from "./panel";
 import { rigFor } from "./rigs";
 import { GlbRefused, resolveGlb, type GlbSpec } from "./model-glb";
+import { resolveType, TypeRefused, type TypeSpec } from "./model-type";
 import type { Material } from "./schema";
 
 type V3 = [number, number, number];
@@ -47,6 +48,8 @@ export interface Compiled {
     glow?: number }[]>;
   /** Supplied GLB models by object id (see model-glb.ts). */
   glbs?: Record<string, GlbSpec>;
+  /** Extruded type by object id (see model-type.ts). */
+  types?: Record<string, TypeSpec>;
 }
 
 export interface CompileOptions {
@@ -192,7 +195,18 @@ Compiled {
   const meshes: Compiled["meshes"] = {};
   const parts: Compiled["parts"] = {};
   const glbs: Record<string, GlbSpec> = {};
+  const types: Record<string, TypeSpec> = {};
   for (const o of shot.objects) {
+    if (o.model.kind === "text") {
+      if (o.count > 1) {
+        throw new TypeRefused(`objects.${o.id}: type is placed once; `
+          + "give one object for each copy");
+      }
+      const t = resolveType(o.model, opt.assetDir ?? process.cwd());
+      meshes[o.id] = { mesh: t.mesh, hull: t.hull };
+      types[o.id] = t.spec;
+      continue;
+    }
     if (o.model.kind === "glb") {
       if (o.count > 1) {
         throw new GlbRefused(`objects.${o.id}: a supplied model is placed `
@@ -215,6 +229,7 @@ Compiled {
     : backdropFor(set, set && "y" in set ? set.y : 0);
   return { shot, frames, meshes, instances, parts,
     ...(Object.keys(glbs).length ? { glbs } : {}),
+    ...(Object.keys(types).length ? { types } : {}),
     kinematic: kinematic(shot, instances, frames),
     environment: environmentFor(input), ...(backdrop ? { backdrop } : {}),
     cameraPosition: cam.position, cameraLookAt: cam.lookAt,
