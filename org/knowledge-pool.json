@@ -647,27 +647,27 @@
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14552911
+   "bytes": 14552691
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105776
+   "bytes": 11105556
   },
   "social-content/studies": {
    "files": 2545,
-   "bytes": 12974322
+   "bytes": 12974102
   },
   "social-campaigns/studies": {
    "files": 2537,
-   "bytes": 13121765
+   "bytes": 13121545
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490781
+   "bytes": 5490561
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521475
+   "bytes": 4521255
   },
   "website/review-bar": {
    "files": 238,
@@ -695,27 +695,27 @@
   },
   "website/craft": {
    "files": 2016,
-   "bytes": 13348531
+   "bytes": 13348682
   },
   "logo-and-identity/craft": {
    "files": 1030,
-   "bytes": 6911388
+   "bytes": 6911539
   },
   "social-content/craft": {
    "files": 1991,
-   "bytes": 12894499
+   "bytes": 12894650
   },
   "seo-geo/craft": {
    "files": 1166,
-   "bytes": 7812956
+   "bytes": 7813107
   },
   "social-campaigns/craft": {
    "files": 1986,
-   "bytes": 12981080
+   "bytes": 12981231
   },
   "ugc-photo-video/craft": {
    "files": 1678,
-   "bytes": 11145022
+   "bytes": 11145173
   },
   "website/order-steps": {
    "files": 48,
@@ -20263,9 +20263,9 @@
      "rimal-review-decision.md": [
       "Review decision (`review-decision`)",
       "Sign off. Asset id c0142, version v2, placement...",
-      "cad4c475edfc8777",
+      "21542857c77437d0",
       "studies",
-      4693
+      4473
      ],
      "sahaab-creative-direction.md": [
       "Creative direction (`creative-direction`)",
@@ -21147,9 +21147,9 @@
      "review-decision.md": [
       "Template: review-decision",
       "Short, dated and actionable. One decision per a...",
-      "b7f1534700d52ca8",
+      "23078840167594f1",
       "craft",
-      4084
+      4235
      ],
      "website-concept.md": [
       "Template: website-concept",

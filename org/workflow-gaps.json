@@ -1075,8 +1075,8 @@
    "step": "two revision rounds",
    "code": "packages/worker-service/src/logo-acts.ts:logoAct",
    "test": [
-    "tests/journeys/order-steps.test.ts:LOGO-12: two rounds for ",
-    "each piece, by decideRevision"
+    "tests/journeys/order-steps.test.ts:LOGO-12: two rounds, counted by ",
+    "the order; a third is refused"
    ],
    "live": "docs/verification/w-logo-m-run.txt",
    "unit": "W-LOGO-M",

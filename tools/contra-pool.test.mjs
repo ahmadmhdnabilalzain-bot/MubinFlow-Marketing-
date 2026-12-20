@@ -212,3 +212,22 @@ test('4qr: the code counts two rounds, and a third is refused', () => {
   assert.match(bill, /MARKETING_REVISION_ROUNDS - o\.roundsUsed/);
   assert.doesNotMatch(bill, /1 - o\.roundsUsed/);
 });
+
+test('4uc: the release scorecard in code and shape is the six scores', () => {
+  const src = read('packages/contract/src/'
+    + 'marketing-art-review-decision-release.ts');
+  assert.match(src, /MARKETING_SCORECARD_ASPECTS = MARKETING_CD_WEIGHTS/);
+  assert.doesNotMatch(src, /objective-and-audience-fit/);
+  const shape = read('skills/document-shapes/review-decision.json');
+  assert.doesNotMatch(shape, /objective-and-audience-fit/);
+  assert.match(shape, /"restraint"/);
+});
+
+test('4ru: the proposal carries no VAT object, in code or shape', () => {
+  const src = read('packages/contract/src/marketing-art-proposal.ts');
+  assert.doesNotMatch(src, /\bvat:/);
+  assert.doesNotMatch(read('skills/document-shapes/proposal.json'),
+    /"vat"/);
+  assert.doesNotMatch(read(
+    'packages/contract/tests/fixtures/marketing/proposal.json'), /"vat"/);
+});

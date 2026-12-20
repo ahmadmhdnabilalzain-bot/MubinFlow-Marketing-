@@ -118,13 +118,6 @@ const Performance = z.union([
 const FeesAndBilling = marketingSection({
   feeModel: z.enum(["retainer", "project", "performance", "hybrid"]),
   fees: marketingTable(FeeLine, { min: 1 }),
-  vat: z.strictObject({
-    rate: MarketingMeasure,
-    amounts: marketingTable(z.strictObject({
-      invoice: text(1, 120),
-      amount: Money,
-    }), { min: 1 }),
-  }),
   deposit: z.strictObject({ amount: Money, invoiced: text(1, 200) }),
   billing: z.strictObject({
     date: text(1, 200),

@@ -722,24 +722,20 @@
             "type": "object",
             "properties": {
               "passMark": {"type": "number", "const": 90},
-              "areas": {
+              "aspects": {
                 "type": "array",
                 "items": {
                   "type": "object",
                   "properties": {
-                    "area": {
+                    "aspect": {
                       "type": "string",
                       "enum": [
-                        "objective-and-audience-fit",
-                        "concept-and-originality",
-                        "story-and-script",
-                        "visual-quality",
-                        "editing-and-pacing",
-                        "audio-and-sound",
-                        "brand-consistency",
-                        "factual-and-product-accuracy",
-                        "technical-delivery",
-                        "rights-and-safety"
+                        "hook",
+                        "arc",
+                        "brand",
+                        "copy",
+                        "proof",
+                        "restraint"
                       ]
                     },
                     "weight": {
@@ -749,7 +745,7 @@
                     },
                     "points": {
                       "anyOf": [
-                        {"type": "number", "minimum": 0, "maximum": 15},
+                        {"type": "number", "minimum": 0, "maximum": 25},
                         {
                           "type": "object",
                           "properties": {
@@ -765,7 +761,7 @@
                       ]
                     }
                   },
-                  "required": ["area", "weight", "points"],
+                  "required": ["aspect", "weight", "points"],
                   "additionalProperties": false
                 }
               },
@@ -783,7 +779,7 @@
             },
             "required": [
               "passMark",
-              "areas",
+              "aspects",
               "references",
               "feedersNotScored",
               "total"

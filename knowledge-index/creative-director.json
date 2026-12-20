@@ -446,7 +446,7 @@
   ]},
   {"file":
    "rimal-review-decision.md",
-   "hash":"0c022ee0f6",
+   "hash":"f157b5d8b6",
    "tags":[
    "checked","pass","viewer's","evidence","found","report","arabic",
    "line"
@@ -459,10 +459,10 @@
    [52,2,"Rights line"],
    [56,2,"Cultural line"],
    [60,2,"Release scorecard"],
-   [82,2,"Critical failures checked"],
-   [102,2,"Final watch"],
-   [117,2,"Open items"],
-   [123,2,"Hand-off"]
+   [78,2,"Critical failures checked"],
+   [98,2,"Final watch"],
+   [113,2,"Open items"],
+   [119,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-creative-direction.md",
@@ -2616,9 +2616,9 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"a9a8ed36f8",
+   "hash":"38c812f91f",
    "tags":[
-   "signed","answers","decision","fails","field","line","review",
+   "review","signed","answers","decision","fails","field","line",
    "yyyy-mm-dd"
   ],"sections":[
    [1,1,"Template: review-decision"]
