@@ -1,12 +1,11 @@
-Checks run 2026-12-20T07:07:52Z on branch claude/w-j-campaigns (after merge of keen)
-(worker-service tsc -p tsconfig.node.json: see exit line)
+Checks run 2026-12-20T07:39:47Z on branch claude/w-j-campaigns
 
 $ (cd packages/connect-zernio && npx vitest run)
 
  Test Files  2 passed (2)
       Tests  22 passed (22)
-   Start at  07:07:53
-   Duration  233ms (transform 73%, import 14%, tests 11%, worker 2%)
+   Start at  07:39:48
+   Duration  239ms (transform 78%, import 14%, tests 6%, worker 2%)
 
 exit: 0
 
@@ -15,10 +14,10 @@ exit: 0
 
 $ (cd packages/queue && npx vitest run)
 
- Test Files  11 passed | 1 skipped (12)
-      Tests  50 passed | 2 skipped (52)
-   Start at  07:07:54
-   Duration  33.37s (tests 61%, import 21%, transform 17%)
+ Test Files  12 passed | 1 skipped (13)
+      Tests  51 passed | 2 skipped (53)
+   Start at  07:39:49
+   Duration  38.33s (tests 62%, import 22%, transform 16%)
 
 exit: 0
 
@@ -27,10 +26,10 @@ exit: 0
 
 $ (cd packages/marketing && npx vitest run tests/marketing/services)
 
- Test Files  164 passed (164)
-      Tests  1919 passed (1919)
-   Start at  07:08:32
-   Duration  113.92s (import 69%, tests 27%, transform 4%)
+ Test Files  165 passed (165)
+      Tests  1920 passed (1920)
+   Start at  07:40:33
+   Duration  133.06s (import 68%, tests 27%, transform 5%)
 
 exit: 0
 
@@ -39,10 +38,10 @@ exit: 0
 
 $ (cd packages/worker-service && npx vitest run)
 
- Test Files  23 passed | 1 skipped (24)
-      Tests  136 passed | 1 skipped (137)
-   Start at  07:10:31
-   Duration  537.91s (tests 93%, import 6%, transform 1%)
+ Test Files  27 passed | 1 skipped (28)
+      Tests  181 passed | 1 skipped (182)
+   Start at  07:42:51
+   Duration  578.11s (tests 92%, import 6%, transform 2%)
 
 exit: 0
 
@@ -61,7 +60,7 @@ exit: 0
 $ (cd . && node --test tools/rival-gaps.test.mjs)
 # skipped 0
 # todo 0
-# duration_ms 81.175406
+# duration_ms 122.899077
 exit: 0
 
 $ (cd packages/worker-service && node --import tsx ../../lab/w-j-campaigns/live-run.ts)
@@ -71,5 +70,35 @@ $ (cd packages/worker-service && node --import tsx ../../lab/w-j-campaigns/live-
    [schedule/o1/report/2026-12-01]
       EN: Your report for 2026-12-01 to 2026-12-30: 6 posts, reach 1200, 85 engagements; reach changed by 50 per cent against the period before we started.
       AR: تقريركم عن الفترة من 2026-12-01 إلى 2026-12-30: 6 منشورات، الوصول 1200، 85 تفاعلاً؛ تغيّر الوصول بنسبة 50 بالمئة مقارنة بالفترة التي سبقت بدايتنا.
+exit: 0
+
+$ (cd packages/queue && node --import tsx ../../lab/w-j-campaigns/live-run-ports.ts)
+LIVE RUN of the real doors on a real queue and fakes (cost USD 0)
+secret read by name only: ["zernio-key"]
+2026-12-21T06:00:00Z  pieces read from the social order; posts queued
+   -> campaign:waiting-client
+   units: reel-1: queued; post-2: queued; post-3: not queued; post-4: not queued
+   worker round 1 (unpaid): ran 2; posts at the fake: 0
+   reel-1: held (payment: unpaid)
+   post-2: held (payment: unpaid)
+   (post-3 was never approved; post-4 was approved by silence at 46 hours, which the engine's rule refuses: held, not queued)
+   payment arrives; worker round 2: ran 2; posts at the fake: 2
+2026-12-21T07:00:00Z  the order takes the results in; the campaign is proposed
+   -> campaign:waiting-client
+   proposed: {"id":"o1-c1","adAccountId":"ad1","objective":"engagement","postId":"post-1","dailyAed":50,"days":4,"startDate":"2026-12-22","sendsTo":"https://bakery.example/menu"}
+   a stranger's tap: {"ok":false,"why":"another client is signed in"}
+   the client's tap:  {"ok":true}
+2026-12-21T08:00:00Z  campaign started as approved
+   -> monitor:done
+   campaigns at the fake: 1
+   any call naming an account of ours: false
+   with live off: refused: live posting is off: nothing was sent; posts at the fake unchanged: true
+
+Messages queued for the client:
+   [schedule/o1/calendar/4] Your posting calendar is ready: 4 posts, the first on 2026-12-21 12:30. Each one goes out only after you approve it.
+   [schedule/o1/campaign-ask/o1-c1] We suggest boosting one post for 4 days at AED 50 a day, from your own ad account. Nothing is spent until you approve it.
+   [schedule/o1/held/post-4/silence-early] The post "post-4" was not sent: it did not pass our checks. We are fixing it.
+   [schedule/o1/posted/post-2] The post "post-2" is scheduled for 2026-12-21 19:30 (Gulf time) on your own account.
+   [schedule/o1/posted/reel-1] The post "reel-1" is scheduled for 2026-12-21 12:30 (Gulf time) on your own account.
 exit: 0
 
