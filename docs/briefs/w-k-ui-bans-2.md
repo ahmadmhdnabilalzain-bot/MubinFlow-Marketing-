@@ -1,5 +1,8 @@
 ROLE: WORKER
 
+Branch: claude/w-k-ui-bans. Report to the lead session with
+send_message when done.
+
 # W-K3: banned patterns, part 2 (LEDGER 4se)
 
 Goal: file the rulings and lists below as the standard
