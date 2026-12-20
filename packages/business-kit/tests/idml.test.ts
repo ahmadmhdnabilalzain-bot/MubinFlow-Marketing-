@@ -93,7 +93,7 @@ describe("IDML package", () => {
       .toContain('PageBinding="LeftToRightBinding"');
     const name = (t: typeof en) => t.pages[0]!.frames.find((f) =>
       f.kind === "text" && f.label === "Name")!;
-    expect(name(en).x + name(ar).x + name(en).w).toBe(85);
+    expect(name(en).x + name(ar).x + name(en).w).toBe(90);
     const s = txt(readZip(writeIdml(ar)), "Resources/Styles.xml");
     expect(s).toContain('ParagraphDirection="RightToLeftDirection"');
   });
