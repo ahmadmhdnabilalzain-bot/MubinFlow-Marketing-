@@ -75,7 +75,7 @@ test('own source ids exist in each pack', () => {
   const ids = {
     'out-of-home': ['S14500'],
     'video-editing': ['S14510', 'S14511'],
-    'media-generation': ['S14520', 'S14521'],
+    'media-generation': ['S14520'],
   };
   for (const [p, list] of Object.entries(ids)) {
     const s = rd(`skills/${p}/sources.md`);

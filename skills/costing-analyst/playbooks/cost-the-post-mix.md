@@ -23,8 +23,8 @@ would make picture-heavy clients subsidise film-heavy ones.
    2 to 4 and issue a new sheet.
 
 ## Per-post costs from the assumed mix, USD
-- Picture about 4.55; carousel about 4.93; 20-second film about 22.52
-  (1080p Seedance is 14.48 of it).
+- Picture about 4.55; carousel about 4.93; 20-second film about 12.52
+  (1080p Happy Wan is 4.44 of it).
 - Monthly lines (plan, report, research, share) about 5.43.
 
 ## Decision points

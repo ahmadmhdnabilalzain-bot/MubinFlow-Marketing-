@@ -62,7 +62,7 @@ export const REVIEWERS = ['creative-director', 'quality-reviewer'];
 export const REVIEW_PACKS = ['logo-designer', 'graphic-designer',
   'web-developer', 'web-library', 'business-kit-designer', 'copywriter',
   'generation-specialist', 'compositor', 'colourist', 'film-editor',
-  'film-producer', 'sound-designer', 'gemini', 'higgsfield', 'elevenlabs'];
+  'film-producer', 'sound-designer', 'gemini', 'elevenlabs'];
 // The packs that hold the homes of facts: every agent has all five.
 export const HOME_PACKS = ['compliance', 'uae-market', 'measurement',
   'platform-specs', 'ecommerce'];

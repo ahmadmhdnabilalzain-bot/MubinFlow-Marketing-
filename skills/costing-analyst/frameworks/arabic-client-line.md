@@ -1,11 +1,12 @@
 # The client line, in Arabic and English
 
 Use when the Account Manager needs words to send a client after a
-costing: a price, a fit to a budget, a question about a licence.
+costing: a package, a fit to a budget, a question about a licence.
 The costing desk writes the line; the Account Manager sends it, and
 the client's authorised user releases anything the client signs.
 The line is checked by automated readers before it leaves the desk.
-It carries counts and a plain price, with no VAT line. It never carries a
+It carries counts, with no VAT line. Pricing is parked (4qq, 4qy): it
+carries no amount unless the owner has set one. It never carries a
 cost, a model, a sheet or a provider's name.
 
 ## Read an Arabic brief as written
@@ -20,13 +21,13 @@ cost, a model, a sheet or a provider's name.
 - "شاملة ضريبة القيمة المضافة" and "غير شاملة" say where the client's
   own VAT sits; the agency charges none either way. "ولا نقبل أي
   إضافة" means no extras: a licence is told now, never left later.
-- "الميزانية" is the client's budget; "السعر" is the agency price.
-  Do not treat the first as the second without asking.
+- "الميزانية" is the client's budget; "السعر" is a price. Do not treat
+  the first as the second without asking.
 
 ## Mirror the client's digits
 Write Arabic-Indic digits when the client's brief used them; write
 Western digits when it used those. Never mix in one line. The
-English line carries Western digits and the dirham as "AED".
+English line carries Western digits.
 
 ## The form
 Arabic first, English under it. Fill each slot from the proposal;
@@ -35,8 +36,8 @@ a slot with nothing in it is deleted, not left blank.
 ```
 نقترح لكم باقة من [عدد] منشوراً: [عدد] صور، و[عدد] كاروسيل
 (٥ شرائح)، و[عدد] أفلام قصيرة مدة كل فيلم [عدد] ثانية،
-بالعربية والإنجليزية.
-سعر الباقة [المبلغ] درهماً، لا تُحتسب أي ضريبة قيمة مضافة على هذا السعر.
+بالعربية والإنجليزية،
+ولا تُحتسب أي ضريبة قيمة مضافة.
 [ترخيص/تصريح/إعلان] يُدفع بشكل منفصل بحسب عرض الجهة المعنية،
 وسنزوّدكم بعرضها قبل البدء.
 ```
@@ -44,25 +45,21 @@ a slot with nothing in it is deleted, not left blank.
 ```
 We propose [n] posts: [n] pictures, [n] carousels (5 slides) and
 [n] short films of [n] seconds each, in Arabic and English.
-The package is AED [amount]. No VAT is charged on this price.
-[Licence, permit, ad spend] is paid separately at the issuer's
+No VAT is charged. [Licence, permit, ad spend] is paid separately at the
+issuer's
 quote, and we will send it before work starts.
 ```
 
 ## Worked: the bakehouse option
-(Package AED 5,440; no VAT.)
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
-و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
-سعر الباقة ٥٬٤٤٠ درهماً، لا تُحتسب أي ضريبة قيمة مضافة على هذا السعر.
-أتعاب المعلّق الصوتي تُدفع بشكل منفصل بحسب عرضه، وسنزوّدكم
-بعرضه قبل البدء.
+و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
+ولا تُحتسب أي ضريبة قيمة مضافة. أتعاب المعلّق الصوتي تُدفع
+بشكل منفصل بحسب عرضه.
 ```
 We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
-films of 20 seconds each, in Arabic and English. The package is AED
-5,440. No VAT is charged on this price. The
-voice artist's fee is paid separately at the artist's quote, which
-we will send before work starts.
+films of 20 seconds each, in Arabic and English. No VAT is charged. The
+voice artist's fee is paid separately at the artist's quote.
 Method: fill each slot from the proposal digit for digit; delete a
 slot with nothing in it.
 
@@ -70,13 +67,11 @@ slot with nothing in it.
 - ٣ إلى ١٠: counted noun in the plural, the number as given: ٨ صور،
   ٥ أفلام، ١٠ ثوانٍ.
 - ١١ فأكثر: the counted noun in the singular, accusative: ٢٠
-  منشوراً، ٢٥ ثانية، ٥٬٤٤٠ درهماً.
-- Amounts from eleven dirhams up take the singular accusative:
-  ٤٬٩٣٠ درهماً. Three to ten dirhams take the plural: ٥ دراهم.
+  منشوراً، ٢٥ ثانية.
 
 ## Checks before it leaves the desk
-- Every count and amount equals the proposal's, digit for digit.
-- No VAT line, rate or amount appears; the price is the total.
+- Every count equals the proposal's, digit for digit.
+- No VAT line, rate or amount appears.
 - No "ضمان", "معتمد", "مطابق" or any claim of compliance or
   approval; no cost, model or sheet.
 - Apart lines are named as separate and unmixed with the price.
@@ -86,7 +81,7 @@ slot with nothing in it.
 Guidance for the agency's wording, not legal advice.
 
 ## Choosing
-- The line in the client's language, counts and a plain price. Does
+- The line in the client's language, counts only. Does
   not fit: internal notes (English, with cost).
 - Near alternative, machine translation of the English line: faster;
   not used because digits, VAT wording and tone are checked by the
@@ -95,7 +90,7 @@ Guidance for the agency's wording, not legal advice.
 ## Traps and decisions
 - Trap: reading a thousands mark as a comma (٤٬٨٠٠ is 4,800) or a
   decimal mark as a dot; repeat the figure back in Latin digits.
-- Trap: a VAT line or "+5%" added to the price; none is charged.
+- Trap: a VAT line or "+5%" added to a figure; none is charged.
 - Decision: send the line in the language the client wrote in; when
   the brief mixes both, answer in Arabic and put the English figures
   beside it. A cost or model never appears in either.

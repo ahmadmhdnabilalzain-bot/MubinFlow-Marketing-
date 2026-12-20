@@ -1,12 +1,13 @@
 # Model parameters, dated
 
-Verified: 2026-12-14 (every Higgsfield and ElevenLabs
-field below re-read against the vendor page that day, S17600 to S17629)
+Verified: 2026-12-20 (film rows from `generation-specialist`,
+`frameworks/model-facts.md`; every ElevenLabs field re-read against
+the vendor page on 2026-12-14, S17622 to S17629)
 
 The host supplies, with each task, the current parameter list of the
 model it offers: fields, ranges, defaults and the date. Use that
 list. When the host supplies none, use this file and write on the
-sheet "parameters: pack, 2026-12-14". Never read a provider page at
+sheet "parameters: pack, 2026-12-20". Never read a provider page at
 run time as a step of the job; an agent cannot always do so.
 
 ## Sizes
@@ -24,12 +25,9 @@ the ceilings file requires it.
 
 ## Exclusion fields
 
-Seedance 2.0, Kling 3.0 and Kling O3: no exclusion or negative field in
-the schemas read; Seedance takes constraint wording inside the prompt
-[S23]. Seedance 2.5,
-Cinema Studio and every family only named in this pack: no
-statement was found; the host's list decides. ElevenLabs: see the
-entries below.
+Muse Video 2.0 and Happy Wan: no exclusion or negative field is
+assumed; put constraint wording inside the prompt, and take a field
+only from the host's list. ElevenLabs: see the entries below.
 
 ## Rules for every request
 
@@ -38,92 +36,44 @@ entries below.
    unset is a decision made by someone else and billed to the
    piece. [judgment]
 2. A field name is copied from the host's list or from this file,
-   never from memory: Kling 3.0 uses `image_url` and `last_image_url`
-   while Kling O3 uses `first_frame_url` and `last_frame_url` [S19][S20].
+   never from memory: Muse Video 2.0 has no start or end frame field,
+   Happy Wan has both.
 3. Media inputs are public HTTPS URLs. A client's file becomes a
    public address only through the host, which gives a short-lived
-   URL for a stored file [S40]. The agent never uploads a client's
+   URL for a stored file. The agent never uploads a client's
    file anywhere itself. [judgment]
 4. A seed is recorded where the model has one. Where the schema has
    none, write "none in its schema".
 
-## Higgsfield video
+## Film
 
-Seedance 2.0 (`/bytedance/seedance-2.0/...`) [S15][S16][S17]
-(re-read [S17600][S17601][S17602]):
-- Workflows: text to video, image to video, reference to video.
-- `duration` integer 4 to 15, default 5. `resolution` 480p, 720p,
-  1080p, 4k; default 720p. `generate_audio` default true.
-- `aspect_ratio` (text and reference workflows) 16:9, 4:3, 1:1,
-  3:4, 9:16, 21:9; default 16:9. Image to video has no aspect field:
-  framing follows `image_url`. `end_image_url` optional last frame.
-- Reference workflow: `image_urls` 1 to 9, `video_urls` 1 to 3,
-  `audio_urls` 1 to 3; audio alone is not enough; reference audio is
-  normalised to 2 to 15 seconds each and 15 in total; do not mix
-  these arrays with `image_url` or `end_image_url`.
-- Prompt: image to video optional, text to video required; no
-  length limit stated. Seed: none in its schema.
-- Costly defaults to set: `resolution`, `generate_audio`, `duration`.
-- Re-read 14 Dec: every range, default and array limit above matched
-  the three pages; `prompt` has no stated maximum.
+Muse Video 2.0 (held now, `LEDGER.md` 4so):
+- Workflows: text to video, references, edit and extend; native sound.
+- Duration 4 to 30 seconds; 720p only; no start or end frame.
+- References: up to 20 pictures, 5 videos and 5 audio files.
+- The cheaper per second: the first choice for live action, UGC and
+  cinematic work.
 
-Seedance 2.5 [S32][S17609]: workflows text, image, reference, video
-edit and extend; use only when the host lists its parameters. Editing
-and extending are separate paid calls and count as steps. Video edit
-and extend take `resolution` 480p, 720p or 1080p (default 720p), `bitrate_mode`
-`standard` or `high` (default high: set it) and `generate_audio`
-(default true) [S17610][S17611]; extend `duration` 4 to 30 (default 5);
-edit takes no `duration`. `asset://` references are refused: use public
-HTTPS URLs.
+Happy Wan (held now):
+- Workflows: text to video, image to video, first and last frame,
+  references, edit and extend; native sound.
+- Duration 2 to 45 seconds; up to 1080p.
+- References: up to 50 pictures, 10 videos and 10 audio files.
+- Chosen when a shot needs a start or end frame, 1080p, or a clip
+  over 30 seconds.
 
-Kling 3.0 (`/kling-video/v3.0/{std,pro,4k}/...`, `v3.0-turbo`)
-[S18][S19][S33]:
-- `duration` 3 to 15, default 5. `sound` on or off, default on.
-  `cfg_scale` 0 to 1, default 0.5. `aspect_ratio` (text to video)
-  16:9, 9:16, 1:1; default 16:9. Image to video has no aspect field
-  in its schema; the shape follows the start image. [judgment]
-- Prompt: top-level, at most 2,500 characters, longer truncated.
-  Multi-shot: `multi_shots` true with 1 to 6 objects, each prompt at
-  most 512 characters and 1 to 15 seconds; lengths are summed and
-  billed and the top-level duration does not override the sum. The
-  top-level prompt must be non-empty even then.
-- `elements` are Kling element ids that must belong to the account.
-- Seed: none in its schema. Costly defaults to set: tier (std, pro,
-  4k, turbo), `sound`, `duration`.
-
-Kling O3 first and last frame (`/kling-video/o3/first-last-frame`)
-[S20][S34] (re-read [S17605]):
-`first_frame_url` required, `last_frame_url` optional,
-`mode` std, pro or 4k (default pro), `sound` default off, duration
-3 to 15 (default 5), aspect 16:9, 9:16, 1:1 (no default). Same prompt
-limits as Kling 3.0. Seed: none in its schema. Set `mode`
-explicitly: the default is the middle tier.
-
-Cinema Studio 4.0 (`/higgsfield/cinema-studio/4.0`) [S35][S17608]:
-`duration` 4 to 30 (default 5); `resolution` 480p or 720p only (default
-720p), so it cannot reach a 1080 x 1920 master; `aspect_ratio` default
-16:9; `generate_audio` default true. Creative controls (`era`,
-`genre`, `light`, `pacing`, `camera_lens`, `camera_model`,
-`camera_aperture`, `camera_movement`, `color_palette`) are omitted to let
-the model choose; the word "auto" is refused. Text to
-video without references; with any media array it is reference to
-video; at most 30 images, 10 videos, 10 audio files, 50 items total;
-references in the prompt as `<<<image_1>>>` style tokens. Editing
-and extension use Seedance 2.5 endpoints.
-
-## Film restyle
-
-Genjutsu (restyle, motion transfer, object swap) take `resolution` 480p,
-720p or 1080p, default 720p [S17613][S17614][S17615]: set it.
+Costly defaults to set on both: resolution, sound, duration, model id.
+Seed: record it where the host's list gives one; otherwise write
+"none in its schema". Editing and extending are separate paid calls
+and count as steps.
 
 ## Account limits and retries
 
 Concurrency is the account's limit; requests above it queue and start by
-themselves; a full queue returns 429 with `Retry-After` [S17617]. Send an
-`Idempotency-Key` of 1 to 255 visible ASCII characters per attempt; the
-same key with a changed body returns 422 [S17618]. A presigned upload URL
-expires after one hour [S17619]. Failed or moderated requests are not
-charged; finished files are kept seven days (S14521).
+themselves. Send one idempotency key per attempt; the same key with a
+changed body is refused. Failed or moderated requests are not charged
+by the host's meter. The host's list and the code estimate state the
+rest.
 
 ## ElevenLabs
 
@@ -164,7 +114,7 @@ charged; finished files are kept seven days (S14521).
   host's list wins and the sheet says so.
 - A field with a costly default is set even when the default looks
   right: the default is the vendor's and can move between reads.
-- A model that cannot reach the master (Cinema Studio stops at 720p) is
+- A model that cannot reach the master (Muse Video 2.0 stops at 720p) is
   chosen only when the brief allows a smaller file; do not upscale to
   rescue the choice (transformations.md).
 - Two pages disagreeing (effect length 0.1 or 0.5 seconds): use the

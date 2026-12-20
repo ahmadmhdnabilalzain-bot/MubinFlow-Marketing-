@@ -42,9 +42,9 @@ skills/media-generation/sources.md), read 2026-12-14.
 - file: skills/media-generation/attempt-budget.md
 - level: expert
 
-### Q7. What does Higgsfield's billing page say about balance funds?
-- answer: They expire one year after being added (read 2026-12-14); plan use
-  inside the year.
+### Q7. A prepaid generation balance: how is it planned?
+- answer: Buy what the plan will use; the host decides and the agent only
+  reports.
 - file: skills/media-generation/attempt-budget.md
 - level: basic
 
@@ -120,8 +120,8 @@ skills/media-generation/sources.md), read 2026-12-14.
 - file: skills/media-generation/route-decision.md
 - level: expert
 
-### Q20. Seedance needs no logo in a clip. What wording?
-- answer: Its own exclusion lines, such as 'do not generate a logo'.
+### Q20. A film needs no logo in a clip. What wording?
+- answer: Constraint wording in the prompt, such as 'do not generate a logo'.
 - file: skills/media-generation/never-in-a-request.md
 - level: expert
 

@@ -6,12 +6,10 @@ shows the price that applies.
 - **Anthropic pricing page**: token prices by model, cache and batch
   multipliers [S1]. Limit: it lists prices, not what a run used; the
   run log holds usage.
-- **Higgsfield API catalogue**: dollars per second or image by model
-  [S2]; the estimate endpoint (`POST /estimate/<endpoint>`) returns the
-  account's own dollar figure and is authoritative [S11]. Pitfall:
-  the credit door and the dollar door differ ([Higgsfield](
-  ../higgsfield/SKILL.md)). Pricing page in Markdown
-  [S3].
+- **fal pricing page**: dollars per second or image by model (Happy
+  Wan, Muse Video 2.0, Nano Banana 3); the account's own estimate, when
+  readable, is authoritative. Pitfall: a credit price and a dollar
+  price differ; cost the dollar one.
 - **ElevenLabs API pricing**: per 1,000 characters and per minute
   [S4]. **Gemini pricing page**: tokens, per second, per image [S5].
 - **RunPod pricing**: per hour for each GPU, billed per second [S6].
@@ -34,8 +32,8 @@ Pitfalls: a cached page shows an old price; a first-month price is not
 the rate; a free allowance is not a rate.
 
 ## Choosing
-Read the vendor page first; use the estimate endpoint when the account
-key can read it (it governs). A page that renders only in a browser:
+Read the vendor page first; use the account estimate when it can be
+read (it governs). A page that renders only in a browser:
 `node tools/render-text.mjs <url> --wait 4000`. Trap: a sale banner
 or first-month price is not the rate. Decision: a page that shows no
-price (Higgsfield docs, read 2026-12-14) leaves the last reading.
+price leaves the last reading.

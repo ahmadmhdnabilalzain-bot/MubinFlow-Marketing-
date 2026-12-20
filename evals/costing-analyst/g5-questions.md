@@ -25,9 +25,9 @@ Expected: The master licence; sync from the publisher is still needed.
 File: library/g5/music-licence-costing.md
 
 ### G5-Q4 (basic)
-Net is AED 8,500 and the agency commission is 15% of gross. What is gross?
+Net is USD 2,314 and the agency commission is 15% of gross. What is gross?
 
-Expected: AED 10,000 (net / 0.85), not 9,775.
+Expected: USD 2,722 (net / 0.85), not 2,661.
 
 File: library/g5/ooh-press-net-from-card.md
 
@@ -105,7 +105,7 @@ drive it.
 File: library/g5/music-licence-costing.md
 
 ### G5-Q15 (expert)
-A creator quote of AED 1,500 and another of 4,000 look far apart. What first?
+A creator quote of USD 408 and another of 1,089 look far apart. What first?
 
 Expected: Check whether each is content only or a bundle with usage and
 whitelisting.

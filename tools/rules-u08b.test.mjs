@@ -108,8 +108,9 @@ test('4fz: the client brief template has a media-source line', () => {
 test('4fz: the field-work card keeps the owner prices and rules', () => {
   const c = flat(read('skills/costing-analyst/frameworks/'
     + 'field-work-card.md'));
-  assert.match(c, /AED 2,000 is one 2-hour Dubai venue session/);
-  assert.match(c, /AED 4,000 is a product studio set, 20 items, 5 with a/);
+  // Pricing is parked (4qq, 4qy): the card holds the cost rule only.
+  assert.match(c, /The cost line is the shooter's own price, at cost/);
+  assert.doesNotMatch(c, /AED ?\d|\d ?AED/);
   assert.match(c, /at least three current UAE market sources/);
   assert.match(c, /Never cost times a number/);
   assert.match(c, /A reshoot is a new order/);
@@ -128,11 +129,11 @@ test('4ga/4gc: the price tool prints flat 20 per cent, as a command', () => {
 test('4ga/4gc: the field-work card names the flat 20 and the x 1.2', () => {
   const c = flat(read('skills/costing-analyst/frameworks/'
     + 'field-work-card.md'));
-  assert.match(c, /the shooter's own price \+ 20% \(owner, 4gc, 4hp\)/);
-  assert.match(c, /their price x 1\.2, flat \(LEDGER 4hp\)/);
-  assert.doesNotMatch(c, /margin AED 500|double \(margin 100%\)/);
-  const bad = c.replace('their price x 1.2, flat', 'their price x 5');
-  assert.doesNotMatch(bad, /their price x 1\.2, flat/);
+  // Pricing is parked (4qq, 4qy): no markup of any kind on the card.
+  assert.match(c, /No multiple of cost, no margin, no fee/);
+  assert.doesNotMatch(c, /\+ 20%|x 1\.2|margin AED 500|double \(margin/);
+  const bad = c.replace('no margin, no fee', 'their price x 5');
+  assert.doesNotMatch(bad, /no margin, no fee/);
 });
 
 test('4ga/4gc: the price code holds no old band or x 5', () => {

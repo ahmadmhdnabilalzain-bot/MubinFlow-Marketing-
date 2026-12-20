@@ -122,8 +122,8 @@ seconds [S3].
 
 ## Native sound inside video
 
-Seedance defaults `generate_audio` true and Kling 3.0 defaults
-`sound` on [S15][S19]. Set it explicitly. Switch it off when the
+Both film models can make native sound. Set the audio flag
+explicitly. Switch it off when the
 piece has its own voice and music: generated sound under a voice-over
 cannot be separated afterwards. [judgment]
 

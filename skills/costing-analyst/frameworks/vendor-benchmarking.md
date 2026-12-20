@@ -32,7 +32,7 @@ in the same unit.
 3. **Same conditions.** Output size (1080 x 1920 for vertical, never 4K
    without a brief, 4dc), clip length, language, licence for commercial
    use, region of the price (a provider's price page may be for customers
-   in another region [S3]).
+   in another region).
 4. **Same date.** Read both prices today from the provider's page and
    record source, time and hash on the card ([refresh](
    ../playbooks/refresh-rate-card.md)); a price in a forum post is not a

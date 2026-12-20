@@ -60,9 +60,10 @@ Swap (rival logo), remove-the-brand (who is it from, in three seconds,
 without the logo) and remove-the-month (does it live without the
 season). File: frameworks/idea-evaluation.md.
 
-### Q13: what is each of Higgsfield, Google and ElevenLabs for in the
+### Q13: what is each of fal, Google and ElevenLabs for in the
 brief?
-Higgsfield: picture and video roughs and animatics; Google: picture and
+fal (Nano Banana 3, Happy Wan, Muse Video 2.0): picture and video roughs and
+animatics; Google: picture and
 video, and the watching model that checks a finished cut; ElevenLabs:
 voice, music and effects with Arabic and Gulf delivery. File:
 frameworks/ai-asset-direction.md.

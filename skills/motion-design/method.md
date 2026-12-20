@@ -14,8 +14,8 @@ motion and type). Worked calls are in
 [worked-decisions.md](worked-decisions.md).
 
 Evidence: the pack's own files, the 18 motion-graphics samples and the
-18 animation samples in `docs/benchmarks/higgsfield-samples-motion-graphics.md`
-and `higgsfield-samples-animation.md` (dated 2026-12-10), and
+18 animation samples in the sample benchmarks of `docs/benchmarks/`
+(dated 2026-12-10), and
 [sample-patterns.md](sample-patterns.md). Where a sample page showed no
 prompt, the sample row says so, and nothing here claims what was
 asked. The viewer's marks in those files are a model's; no person marked them.

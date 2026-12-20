@@ -1,9 +1,10 @@
 # Playbook: fit a package to a budget
 
 ## Trigger
-A client states what the agency may charge: "AED 4,800, VAT
-included", "no more than AED 500". The costing desk finds a package
-that fits and a price that follows the owner's fixed price.
+A client states a ceiling (a figure with "VAT included", or "no
+more than" a sum). The costing desk finds a package whose cost sheet
+fits; it sets no price (pricing is parked, 4qq). There is no VAT line
+or VAT rate on a client sheet.
 
 ## Inputs
 The brief as written, in the client's digits; the card; the
@@ -39,7 +40,7 @@ the [Arabic line](../frameworks/arabic-client-line.md).
   smallest package that fits and say what it holds.
 
 ## Quality gate
-Each option's price is a multiple of 10, at or under the ceiling;
+Each option's cost is at or under the ceiling;
 no VAT is shown or added; the client line repeats the proposal digit
 for digit.
 
@@ -47,16 +48,15 @@ for digit.
 A sheet, a table of options, a recommendation, the client line.
 
 ## Failure modes
-Gross read as net; the price not rounded to AED 10 before the
-division; a discount or a global pass-rate change used to fit.
+Gross read as net; a discount or a global pass-rate change used to fit.
 
 ## Effort
 Twenty minutes for a brief, ten for a revised budget.
 
 ## Choosing
 - Fits: a stated ceiling, gross or net. Does not fit: an open brief
-  (estimate first); a client who asks for a discount on a fixed
-  package (the answer is a smaller package, same fixed price).
+  (estimate first); a client who asks for a discount (the
+  answer is a smaller package).
 - Order of changes: shot count, then seconds, then languages, then
   months. The cheapest to remove without breaking the brief goes
   first; never the price, tier or pass rate.

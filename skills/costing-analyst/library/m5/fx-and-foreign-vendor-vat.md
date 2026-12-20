@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## Currency
 
-Vendors bill in US dollars; the dirham is held at USD 1 = AED 3.6725
+Vendors bill in US dollars; the dirham is held at 3.6725 to the dollar
 ([currency](../../frameworks/currency-and-rounding.md)). The peg
 page of the Central Bank of the UAE returned a block page to a plain
 request on 2026-12-14, so the sheet date stays the last good reading
@@ -50,10 +50,10 @@ nothing below is quoted from it.
    the line. Where it is gross, say that.
 5. Record the treatment per vendor once, with the adviser's date.
 
-Worked (invented): an AED 1,000 equivalent subscription bill, no UAE
-VAT charged. Recoverable: the sheet carries AED 1,000. Not
-recoverable: AED 1,050. A five-vendor month at AED 4,000 total shifts
-by AED 200 between the two cases.
+Worked (invented): a USD 270 subscription bill, no UAE
+VAT charged. Recoverable: the sheet carries USD 270. Not
+recoverable: USD 283.50. A five-vendor month at USD 1,090 total shifts
+by USD 54.50 between the two cases.
 
 ## Rule, start, depart, trap
 

@@ -14,10 +14,10 @@ lines. Provider fees are never on the sheet (4dy).
 ## Assumed mix (change here only)
 Post types and counts; languages; platforms; film lengths; report;
 anything unusual (3D, character kept, hard subjects). Everything that
-moves the price sits in this block.
+moves the cost sits in this block.
 
 ## Rate card and rate
-Rate-card date; USD to AED rate and its date and source.
+Rate-card date and the sources read.
 
 ## Lines
 Films: delivered seconds, shot classes and ratios, generated
@@ -31,11 +31,11 @@ state the run, its steps, input and output tokens. Shared lines
 state their basis.
 
 ## Totals
-Total USD; total AED; the owner's fixed price; the margin and the
-flag when cost is over half the price; no VAT charged.
+Total USD. No price, no margin, no flag (pricing is parked, 4qq,
+4qy); no VAT line (4ru).
 
-## How the price moves
-Price if every post is a picture; as assumed; if every post is a film.
+## How the cost moves
+Cost if every post is a picture; as assumed; if every post is a film.
 
 ## Apart, at cost, not multiplied
 Ad spend; permits; third-party licences; printing: each a figure with

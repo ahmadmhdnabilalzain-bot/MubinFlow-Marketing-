@@ -78,8 +78,8 @@ fields; test on the first request only through judging. [judgment]
 - Route 1 above for printed packs. For a plain product (no print),
   route 2 is acceptable.
 - Edit requests say what stays: "keep the product exactly as in
-  image 1: shape, colour, printed design, proportions". Marketing
-  Studio takes up to 16 images when enhancement is off [S22].
+  image 1: shape, colour, printed design, proportions". Nano Banana 3 takes
+  up to 14 references.
 - Quality field: set it deliberately. Use `medium` unless the picture
   is the final deliverable at large size. [judgment]
 

@@ -108,13 +108,13 @@ finds an idea; each finds one kind of fault.
 ## What a provider's lifecycle tells you
 
 - A request ends `completed`, `failed`, `nsfw` (rejected by content
-  moderation) or `canceled` [S16]. `failed` and `nsfw` are not
-  charged and any reserve is refunded; a queued request cancelled is
-  refunded [S15]. A completed call that is poor is spent: review it
-  before anything else is submitted.
-- Files are kept for a limited time (seven days at the provider's
-  stated policy [S15]); the host stores them; ask it for the file by
-  request id, never rely on the provider's link.
+  moderation) or `canceled`; the host's own record says which. A
+  failed or rejected request is not charged by the host's meter. A
+  completed call that is poor is spent: review it before anything else
+  is submitted.
+- Files are kept by the provider for a limited time; the host stores
+  them; ask it for the file by request id, never rely on the
+  provider's link.
 - A prompt with quotation marks can make a video model draw the
   quoted words, on the provider's page [S17]: when a refusal is
   `TEXT-DRAWN`, read the request for quotes first.
