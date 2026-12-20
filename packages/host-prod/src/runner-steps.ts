@@ -12,9 +12,11 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  runJobs, serviceSettings, type JobPorts,
+  runJobs, serviceSettings, type JobPorts, type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { searchTick, type OrderMachine, type SearchWiring }
+  from "./order-machines";
 import {
   applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
   type OrderDeps,
@@ -41,6 +43,12 @@ export type RunnerWiring = {
   steps?: RunnerStep[];
   /** The order files and the flow behind the website order. */
   order?: OrderDeps;
+  /** The social order's doors (SocialOrderPorts). */
+  social?: SocialOrderPorts;
+  /** The search order's doors and rules. */
+  search?: SearchWiring;
+  /** The logo order's machine: its hook (joined when it lands). */
+  logo?: OrderMachine;
   /** Delivers a built site as a zip (the app's `deliverSiteZip`). */
   deliver?: Deliver;
   /** The app's base path, for the links in a push. */
@@ -97,9 +105,9 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
   }) };
 }
 
-function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
-  const orders = w.order ? { websiteOrders: websiteOrders(h, w.order) }
-    : {};
+export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
+  const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
+    w.order) } : {}), ...(w.social ? { socialOrders: w.social } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
     ports: { ...serviceJobs(h), ...orders, ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
@@ -146,5 +154,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     jobsStep(h, w, owner), deliveryStep(h, w),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
+    ...(w.search ? [{ id: "search-orders", everyMs: 5 * MIN,
+      run: () => searchTick(h, w.search!) }] : []),
     ...(w.steps ?? [])];
 }

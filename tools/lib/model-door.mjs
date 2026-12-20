@@ -1,13 +1,13 @@
 // The knowledge door (LEDGER 4sk). Every model call an agent makes
 // names a role. The door resolves it to a roster agent, loads the
 // agent's knowledge packs and the rule modules bound to the role
-// (org/agent-door.json), and REFUSES the call when any is missing or
+// (org/model-door.json), and REFUSES the call when any is missing or
 // empty. It returns the text the call must carry and the record of
 // what it carried (pack ids with content hashes, the rules version),
 // which the usage gateway files with the call. A module with a
 // `check` also judges the agent's output (`checkOutput`) before it is
 // stored or shown. "The agent did not have or use the rule" is a
-// wiring fault, fixed here and proved by tools/agent-door.test.mjs.
+// wiring fault, fixed here and proved by tools/model-door.test.mjs.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -38,8 +38,8 @@ const read = (root, f) => {
 
 /** The registry, read fresh each time (a test plants faults in it). */
 export function registry(root = REPO) {
-  const t = read(root, "org/agent-door.json");
-  if (!t) throw new DoorRefusal("org/agent-door.json is missing");
+  const t = read(root, "org/model-door.json");
+  if (!t) throw new DoorRefusal("org/model-door.json is missing");
   return JSON.parse(t);
 }
 
@@ -91,12 +91,63 @@ export function agentOf(role, root = REPO) {
   const id = reg.aliases?.[role] ?? role;
   if (!id || !fs.existsSync(path.join(root, "agents", id, "agent.md"))) {
     throw new DoorRefusal(`role "${role ?? "none"}" is not a roster `
-      + "agent and has no alias in org/agent-door.json");
+      + "agent and has no alias in org/model-door.json");
   }
   return id;
 }
 
-const bound = (m, agent) => m.roles === "*" || m.roles.includes(agent);
+/** The whole rule set goes to every agent (LEDGER 4su): a module bound
+ * to a list of roles is a slice, and a slice is refused. */
+function wholeSet(reg) {
+  const mods = reg.modules ?? [];
+  const sliced = mods.find((m) => m.roles !== "*");
+  if (sliced) throw new DoorRefusal(`rule module ${sliced.id} is bound `
+    + "to some roles only; every agent carries the whole rule set");
+  if (!mods.some((m) => m.id === "ui-bans")) {
+    throw new DoorRefusal("the rule set has no ui-bans module");
+  }
+  return mods;
+}
+
+/** The brief of the call's order. Only a call that makes the brief
+ * (`preBrief`) may go without one: it records "pending". */
+function briefFor(opts, root) {
+  try { return briefOf(opts.order, opts.jobsRoot, root); } catch (err) {
+    if (opts.preBrief && err instanceof DoorRefusal) return { pending:
+      true, sha256: null, version: null, amendments: 0, text: "" };
+    throw err;
+  }
+}
+
+/** The signed brief of an order with its amendments, in full, or a
+ * refusal: missing, unsigned, or older than its latest amendment. */
+export function briefOf(order, jobsRoot, root = REPO) {
+  const bases = [jobsRoot, jobsRoot && path.join(jobsRoot, order),
+    path.join(root, "jobs", order)].filter(Boolean);
+  const base = bases.find((b) => fs.existsSync(path.join(b, "docs",
+    "client-brief.json")));
+  if (!base) throw new DoorRefusal(`order ${order} has no client brief`);
+  const raw = fs.readFileSync(path.join(base, "docs",
+    "client-brief.json"), "utf8");
+  const env = JSON.parse(raw).envelope ?? {};
+  if (env.status !== "signed-off" || !env.signOff || !env.clientApproval) {
+    throw new DoorRefusal(`order ${order}: the client brief is not signed`);
+  }
+  const of = path.join(base, "order.json");
+  const amendments = fs.existsSync(of)
+    ? JSON.parse(fs.readFileSync(of, "utf8")).amendments ?? [] : [];
+  const latest = amendments.map((a) => String(a.date ?? "")).sort().at(-1);
+  if (latest && String(env.date ?? "") < latest) {
+    throw new DoorRefusal(`order ${order}: the client brief (${env.date}) `
+      + `is older than its latest amendment (${latest})`);
+  }
+  const body = `${raw}\n${JSON.stringify(amendments)}`;
+  return { sha256: sha(body), version: env.version ?? null,
+    amendments: amendments.length, text: [`## The signed brief of order `
+      + `${order} (version ${env.version}), with its amendments`, "",
+    raw.trim(), "", "### Amendments", JSON.stringify(amendments, null, 1),
+    ""].join("\n") };
+}
 
 function moduleText(root, m, agent) {
   const files = m.files.map((f) => {
@@ -105,18 +156,17 @@ function moduleText(root, m, agent) {
       `rule module ${m.id}: ${f} is missing or empty`);
     return t;
   });
-  if (m.inline === "own-mistakes") {
+  if (m.inline === "all-mistakes") {
     const all = JSON.parse(files[0]).mistakes ?? [];
-    const own = all.filter((x) => x.agent === agent);
-    return { hash: sha(files.join("")), text: own.length ? own.map((x) =>
-      `- ${x.id}: ${[].concat(x.what).join(" ")}`).join("\n") : "" };
+    return { hash: sha(files.join("")), text: all.map((x) =>
+      `- ${x.id}: ${[].concat(x.what).join(" ")}`).join("\n") };
   }
   return { hash: sha(files.join("")),
     text: m.inline === "whole" ? files.join("\n\n") : "" };
 }
 
 /** Assembles what a call of `role` carries, or throws DoorRefusal. */
-export function assemble(role, root = REPO) {
+export function assemble(role, root = REPO, opts = {}) {
   const reg = registry(root);
   const agent = agentOf(role, root);
   const ids = packIds(root, agent);
@@ -124,8 +174,9 @@ export function assemble(role, root = REPO) {
     + "no knowledge packs");
   const packs = ids.map((id) => ({ id,
     sha256: packHash(root, id).slice(0, 16) }));
-  const mods = (reg.modules ?? []).filter((m) => bound(m, agent))
-    .map((m) => ({ m, ...moduleText(root, m, agent) }));
+  const mods = wholeSet(reg).map((m) => ({ m, ...moduleText(root, m,
+    agent) }));
+  const brief = opts.order ? briefFor(opts, root) : null;
   if (!mods.some((x) => x.m.id === "mistakes-of-agents")) {
     throw new DoorRefusal("no rule module is bound to " + agent);
   }
@@ -136,14 +187,19 @@ export function assemble(role, root = REPO) {
   const text = ["## Rules that bind you on every call", "",
     ...mods.filter((x) => x.text).flatMap((x) => [`### ${x.m.id}`,
       x.text, ""]), "## Your knowledge packs", "",
-    packs.map((p) => `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
-  return { agent, packs, rules, text, checks: mods.filter((x) => x.m
-    .check).map((x) => x.m.check) };
+    packs.map((p) => `- ${p.id} (${p.sha256})`).join("\n"),
+    ...(brief?.text ? ["", brief.text] : [])].join("\n");
+  return { agent, packs, rules, text,
+    ...(brief ? { brief: brief.pending ? { pending: true }
+      : { sha256: brief.sha256, version: brief.version,
+        amendments: brief.amendments } } : {}),
+    checks: mods.filter((x) => x.m.check && (!x.m.checkRoles
+    || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
 /** What the usage line records of a call's knowledge. */
 export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
-  rules: k.rules });
+  rules: k.rules, ...(k.brief ? { brief: k.brief } : {}) });
 
 /** The system prompt with the door's text appended. */
 export const withKnowledge = (system, k) => [system ?? "", "", k.text]

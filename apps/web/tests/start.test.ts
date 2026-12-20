@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { startTarget } from "../src/lib/start-route";
+import { signUpLanding, startTarget } from "../src/lib/start-route";
 import { tabOn } from "../src/components/client/tabs";
 
 describe("/start sends each person the right way", () => {
@@ -47,12 +47,46 @@ describe("the tab bar marks the right tab", () => {
     expect(tabOn("/client/orders", "/client/account", also)).toBe(false);
     expect(tabOn("/client/chat", "/client/chat")).toBe(true);
   });
-  it("keeps the service a button named, and drops an unknown one", () => {
+  it("lands a named service in its own chat, signed in or not", () => {
     expect(startTarget({ signedIn: true, service: "logo" }))
-      .toBe("/client?service=logo");
-    expect(startTarget({ signedIn: false, service: "social-content" }))
-      .toContain("service=social-content");
+      .toBe("/client/chat?service=logo");
+    expect(startTarget({ signedIn: true, service: "seo-geo", lang: "ar" }))
+      .toBe("/client/chat?service=seo-geo&lang=ar");
+    const out = startTarget({ signedIn: false, service: "social-content" });
+    expect(out).toBe("/sign-up?next=%2Fclient%2Fchat%3Fservice%3D"
+      + "social-content");
+  });
+  it("sends a service of every launch chat to its route", () => {
+    for (const id of ["website", "logo", "social-content", "seo-geo",
+      "social-campaigns"]) {
+      expect(startTarget({ signedIn: true, service: id }))
+        .toBe(`/client/chat?service=${id}`);
+    }
+  });
+  it("drops an unknown service and one with no chat yet", () => {
     expect(startTarget({ signedIn: true, service: "bank" }))
       .toBe("/client");
+    expect(startTarget({ signedIn: true, service: "ugc" })).toBe("/client");
+  });
+  it("lets a named place win over the service's chat", () => {
+    expect(startTarget({ signedIn: true, service: "logo",
+      next: "/client/orders" })).toBe("/client/orders");
   });
 });
+
+describe("a sign-up started for a service ends in that service's chat", () => {
+  it("keeps only a service chat route", () => {
+    expect(signUpLanding("/client/chat?service=logo"))
+      .toBe("/client/chat?service=logo");
+    expect(signUpLanding("/client")).toBeNull();
+    expect(signUpLanding("//evil.example")).toBeNull();
+    expect(signUpLanding("/client/chat?service=bank")).toBeNull();
+    expect(signUpLanding(null)).toBeNull();
+  });
+  it("what /start builds for a service is what sign-up keeps", () => {
+    const to = startTarget({ signedIn: false, service: "seo-geo" });
+    const next = new URL(to, "http://x").searchParams.get("next");
+    expect(signUpLanding(next)).toBe("/client/chat?service=seo-geo");
+  });
+});
+

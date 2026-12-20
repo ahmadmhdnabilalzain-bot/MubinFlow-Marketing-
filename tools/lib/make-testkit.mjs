@@ -2,6 +2,7 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
+import { plantBrief } from './brief-fixture.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -38,6 +39,7 @@ export function workdir(name) {
   const jobs = path.join(dir, 'jobs');
   fs.mkdirSync(path.join(jobs, 'internal', 'INT-make-test'),
     { recursive: true });
+  plantBrief(jobs, 'demo-bakery-site');
   return { dir, jobs, job: 'INT-make-test' };
 }
 
@@ -120,7 +122,8 @@ export const submits = (input) => session(async (r) => {
 
 /** A signer's session: reads the document to the end of every part
  * the host asks for, then passes (or returns) it. */
-export function signs(client, artifact, decision = 'pass', version = 1) {
+export function signs(client, artifact, decision = 'pass', version = 1,
+  held = []) {
   return session(async (r) => {
     const ref = { artifact, version };
     const out = await call(r, 'artifact_read', { client, artifact });
@@ -142,7 +145,9 @@ export function signs(client, artifact, decision = 'pass', version = 1) {
       }
     }
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      decision, openItems: decision === 'pass' ? []
+      decision, openItems: decision === 'pass' ? held.map((point) => ({
+        item: 'Carry on after the sign-off', owner: 'client-onboarding',
+        point, due: today() }))
         : [{ item: 'Say who is asked', owner: 'client-onboarding' }] });
   });
 }

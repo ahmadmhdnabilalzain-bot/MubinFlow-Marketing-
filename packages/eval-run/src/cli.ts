@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { sdkSession } from "@payroll/marketing-runner";
+import { doorSession, sdkSession } from "@payroll/marketing-runner";
 import { assessedRecord } from "./assessed";
 import { readResults, table } from "./report";
 import { refuseInside, writeResult } from "./result";
@@ -46,7 +46,8 @@ async function run(pack: string, o: Map<string, string>) {
   const out = o.get("out") ?? "";
   if (!out) throw new Error("--out <folder outside the repository>");
   refuseInside(out, ROOT);
-  const session = sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]);
+  const session = doorSession(sdkSession(
+    process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2 });
   const r = await runEval({ root: ROOT, pack, agentSession: session,
     judgeSession: session, ...extra(o) });
   console.log(writeResult(out, ROOT, r));
@@ -69,7 +70,8 @@ async function pair(pack: string, o: Map<string, string>) {
   const out = o.get("out") ?? "";
   if (!out) throw new Error("--out <folder outside the repository>");
   refuseInside(out, ROOT);
-  const s = sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]);
+  const s = doorSession(sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]),
+    { estimateUsd: 0.2 });
   const x = extra(o);
   const r = await runPairwise({ root: ROOT, pack, packSession: s,
     bareSession: s, judgeSession: s, ...x,

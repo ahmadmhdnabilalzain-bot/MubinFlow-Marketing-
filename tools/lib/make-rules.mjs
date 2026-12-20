@@ -3,6 +3,7 @@
 // must hold before the agent runs, and what the client's sign-off is.
 // Pure: each rule returns coded reasons for a refusal, [] when it
 // stands. Nothing here runs a model and nothing here writes.
+import fs from 'node:fs';
 import { holdProblems } from './order-holds.mjs';
 import { businessReadProblems } from './business-read.mjs';
 import { staleReadProblems } from './read-brief.mjs';
@@ -79,15 +80,38 @@ export function previewStartProblems(order, artifact) {
  * was not filed: an unsigned one is made again after it (am-4's remake);
  * a signed one is not (`awaiting` holds the version, else version 1). */
 export function filedVersion(order, artifact) {
+  // a signed brief made again starts after the version that was signed
+  if (artifact === 'client-brief' && briefAmended(order)) {
+    return briefEnvelope(order).version ?? 1;
+  }
   const wait = list(order.awaiting).find((a) => a.artifact === artifact);
   const have = list(order.records).some((r) => r.artifact === artifact);
   return wait ? wait.version ?? 1 : have ? 1 : 0;
+}
+
+/** The envelope of the filed client brief ({} when unreadable). */
+function briefEnvelope(order) {
+  const f = list(order.records).find((r) => r.artifact === 'client-brief'
+    && r.files?.[0])?.files[0];
+  try {
+    return JSON.parse(fs.readFileSync(f, 'utf8')).envelope ?? {};
+  } catch { return {}; }
+}
+
+/** True when an amendment is dated after the filed client brief. */
+export function briefAmended(order) {
+  const date = briefEnvelope(order).date ?? '';
+  return date !== '' && list(order.amendments).some((a) =>
+    String(a.date ?? '') > date);
 }
 
 /** Why an artifact already made for the order is not made again: only
  * one signed off (by the client too) stays; an unsigned one is remade,
  * the old document and records kept in the order's superseded folder. */
 export function existsProblems(order, artifact) {
+  // a signed brief older than an amendment is made again (a new
+  // version, signed by the client again): LEDGER 4py, 4te
+  if (artifact === 'client-brief' && briefAmended(order)) return [];
   // a preview is made again while its concept is not yet signed
   if (artifact === 'concept-preview' && !list(order.signed)
     .includes('website-concept')) return [];

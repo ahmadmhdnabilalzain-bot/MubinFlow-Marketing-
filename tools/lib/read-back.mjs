@@ -16,6 +16,9 @@ import { amendmentsText } from './visual-flow-amend.mjs';
 import {
   arabicNameFaults, listOf, marketingFaults,
 } from './product-names.mjs';
+import {
+  amendmentCount, missingFacts, requiredFacts,
+} from './read-back-facts.mjs';
 
 const NAMES = listOf(JSON.parse(fs.readFileSync(new URL(
   '../../org/product-names.json', import.meta.url), 'utf8')));
@@ -84,7 +87,7 @@ export function factDiff(brief, back) {
 
 /** Faults of the page itself: one page, both languages, and the facts
  * it claims are on the page in words. */
-export function summaryProblems(s, facts) {
+export function summaryProblems(s, facts, signed) {
   const out = [];
   const words = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean)
     .length;
@@ -115,6 +118,8 @@ export function summaryProblems(s, facts) {
       out.push(`the ${l} summary: ${f.rule} (${f.hit})`);
     }
   }
+  if (signed) out.push(...missingFacts(s, signed.required,
+    signed.amendments));
   for (const f of arabicNameFaults(String(s?.ar ?? ''), NAMES)) {
     out.push(`the ar summary writes a product name in Arabic (${f.hit})`);
   }
@@ -137,6 +142,19 @@ export function taskOf(order) {
     + 'Arabic word for the product). MubinFlow - Marketing is Live and '
     + 'its Start opens our client app; only Marketing is self-serve, the '
     + 'other products lead to Contact with the product preselected. '
+    + 'Keep every signed fact, in both languages, in this compact form: '
+    + 'the maker, the licence line, Privacy and Terms (carried over, or '
+    + 're-edited keeping their legal substance where an amendment says '
+    + 'so), copy '
+    + 'and pictures written and made by us with no placeholders, the '
+    + 'official logos, fonts ours, never pure white, the email form, the '
+    + 'pages, the launch, a Products section naming each of the seven '
+    + 'tailored products with its own detailed product page, the rule '
+    + 'that all copy is rewritten and upgraded, never carried over, '
+    + 'and one numbered line per amendment ("1.", '
+    + '"2."). One language per page: the English page names the buttons '
+    + 'Start and Book a demo, with no Arabic script at all; the Arabic '
+    + 'page names them ابدأ and احجز عرضاً, never in English. '
     + 'Answer with JSON only: '
     + '{"summary":{"en":"","ar":""},"facts":{"languages":["en","ar"],'
     + '"colours":["RRGGBB"],"brandKind":"","deliverableCount":0,'
@@ -173,13 +191,23 @@ export async function readBack(order, deps) {
   return recordReadBack(order, got, deps);
 }
 
+/** The signed facts the page must keep, and the amendments' count. */
+export function signedOf(order) {
+  const i = intakeOf(order) ?? {};
+  const text = JSON.stringify({ brief: i.brief ?? {}, d: i.deliverables
+    ?.list ?? [] });
+  return { required: requiredFacts(text, JSON.stringify(
+    order.amendments ?? [])),
+    amendments: amendmentCount(order) };
+}
+
 /** What the seat answered, checked and recorded: the same diff, page
  * faults and client queue whoever asked the seat (a model, or a test's
  * stub translator). `got` is { summary: {en, ar}, facts }. */
 export function recordReadBack(order, got, deps = {}) {
   const facts = factsOf(order);
   const diff = factDiff(facts, got.facts);
-  const faults = summaryProblems(got.summary, got.facts);
+  const faults = summaryProblems(got.summary, got.facts, signedOf(order));
   const at = deps.now ?? new Date().toISOString();
   const lang = clientLangOf(order);
   const held = diff.length > 0 || faults.length > 0;

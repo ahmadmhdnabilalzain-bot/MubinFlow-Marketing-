@@ -1082,8 +1082,8 @@
   "unit": "W-T3",
   "plan": "door attaches full rules and order brief to every call",
   "files": [
-   "tools/lib/agent-door.mjs",
-   "org/agent-door.json"
+   "tools/lib/model-door.mjs",
+   "org/model-door.json"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -1140,6 +1140,141 @@
   "plan": "check-ui-bans over lab/ and apps/ in npm run check",
   "files": [
    "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ta",
+  "grade": "missing",
+  "unit": "W-N3",
+  "plan": "logo-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/logo-bans.md",
+   "tools/lib/logo-gates.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tb",
+  "grade": "missing",
+  "unit": "W-N4",
+  "plan": "card-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/card-bans.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tc",
+  "grade": "missing",
+  "unit": "W-G3",
+  "plan": "seo-geo standard, gates, preflight wiring",
+  "files": [
+   "docs/standards/seo-geo-bans.md",
+   "tools/lib/seo-geo-gates.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4td",
+  "grade": "missing",
+  "unit": "W-S6",
+  "plan": "judging hold scoped to judge calls; drafts allowed; test",
+  "files": [
+   "tools/lib/judging-hold.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4te",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "amend order, new brief version, read-back test for products pages",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json",
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tf",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "product facts sourced from MubinFlow repo; read-back fact check",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tg",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "Projects Management facts from its repo; read-back fact",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4th",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "Factories facts from its repo; no names; read-back fact",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ti",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "rival rows for Figma/ChatGPT apps marked exception; test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tj",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "template rival rows marked exception; no template output test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tk",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "game-asset and course rival rows marked exception; test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tl",
+  "grade": "missing",
+  "unit": "W-LIB",
+  "plan": "element library plan and first set; verdicts marked void",
+  "files": [
+   "org/effects-verdicts.json"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

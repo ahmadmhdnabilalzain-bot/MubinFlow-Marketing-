@@ -8133,3 +8133,112 @@ The owner's words are in
   on keen and wired into `npm run check` over lab/ and apps/; every
   visual commit runs it; a visual made outside the flow is never a
   deliverable, only an input the flow's own agents may use.
+- **4ta** (2026-12-20) Owner gave "for logos guidelines: 150 THINGS
+  TOP BRANDS NEVER DO IN LOGO DESIGN (FLAGSHIP BLACKLIST)" in five
+  groups (clichés 1-25, geometry 26-50, colour 51-75, wordmark and
+  bilingual craft 76-105, scale and production 106-150). The full
+  text and the lead's rulings are in docs/briefs/w-n-logo-bans.md,
+  filed as docs/standards/logo-bans.md. Rulings: they bind every logo
+  made for a client and every agent in a logo order (4su), not the
+  owner's own MubinFlow logo; library marks are starting geometry
+  only, every delivered mark gets a bespoke cut and none is ever
+  delivered twice; no image model draws a logo or letters (4mn);
+  test surfaces are #FFFFFF and our void #08080A; UAE meanings only
+  (4fq); the stricter rule wins where two overlap (4se). Every
+  machine-checkable item is a gate with a planted fault; the rest is
+  the held judges' rubric.
+- **4tb** (2026-12-20) Owner gave "for business cards: 100 THINGS
+  TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN" in
+  four groups (layout 1-25, typography 26-55, bilingual 56-75, colour
+  76-100). Full text in docs/briefs/w-n-card-bans-list.md, rulings in
+  docs/briefs/w-n-card-bans.md, filed as docs/standards/card-bans.md.
+  Rulings: client cards and every agent on them (4su); client palette
+  leads, near-black never #000000, gold only an example; two faces,
+  EN and AR; Arabic sizes never smaller than English; no free-mail;
+  print sizes, not screen rules; UAE only; stricter rule wins.
+- **4tc** (2026-12-20) Owner gave "100 THINGS TOP BRANDS NEVER DO IN
+  SEO & GEO (FLAGSHIP BLACKLIST)" in five groups. Full text in
+  docs/briefs/w-g-seo-geo/list.md (sources beside it), rulings in
+  docs/briefs/w-g-seo-geo/brief.md, filed as
+  docs/standards/seo-geo-bans.md. Rulings: binds client sites and
+  content and our own mubinflow.ae and every agent on them (4su);
+  UAE only; nothing posted off-site or anyone contacted without the
+  client's approval; no fake reviews or accounts; only verified
+  figures; prices only where released. Every checkable item is a
+  gate in the website makers' preflight and in `npm run check`.
+- **4td** (2026-12-20) Owner, on the lead's question whether support
+  seats may draft while judging is held (4sm): "yes allow them to
+  draft". The hold now covers judge calls only: seats may draft (for
+  example support replies) through the door; no judge verdict runs
+  and nothing a judge must pass is called good or shown until the
+  owner lifts the hold under 4sm.
+- **4te** (2026-12-20) Owner on the mubinflow.ae summary: "pages
+  should have products and all apps should be there except the
+  marketing since its treated differently. and within it there is a
+  detailed explanation that is written professionally about every
+  product. for content written, the agents should upgrade." Lead's
+  reading: the site gets a Products section listing the seven
+  tailored products (all but Marketing), each with its own detailed,
+  professionally written page reached from it; MubinFlow - Marketing
+  keeps its own treatment (Live, Start opens our client app). All
+  copy is rewritten and upgraded by the copy agents through the flow,
+  not carried over; Privacy and Terms keep their legal substance.
+  The order takes this as amendments 6 and 7 and a new brief version,
+  and the owner confirms the new read-back in the app.
+- **4tf** (2026-12-20) Owner, on whether Insurance Brokers is live:
+  "its live of course. this repo has it
+  https://github.com/ahmadmhdnabilalzain-bot/MubinFlow". MubinFlow -
+  Insurance Brokers shows Live; like the other tailored products it
+  leads to Contact or Book a demo, never to self-serve sign-up (4sw).
+  Its product page draws its facts only from that repository (public;
+  docs/broker, docs/marketing, docs/catalogue), never invented; any
+  figure or claim not found there is left out. No client names or
+  demo-company names on our site.
+- **4tg** (2026-12-20) Owner: "project management is half way
+  built: https://github.com/ahmadmhdnabilalzain-bot/project.management".
+  MubinFlow - Projects Management stays Coming soon (half built); its
+  product page draws its facts only from that repository and says
+  nothing it does not show; it leads to Contact for a demo or early
+  interest (4sw).
+- **4th** (2026-12-20) Owner: "factories almost buitl
+  https://github.com/ahmadmhdnabilalzain-bot/Manar-One". MubinFlow -
+  Factories stays Coming soon (almost built); its product page draws
+  its facts only from that repository; the repository's own name and
+  any company or client name in it never appear on our site; it
+  leads to Contact (4sw).
+- **4ti** (2026-12-20) Owner, on the rival plug-in apps: "figma is a
+  competitor for us. of course we wont connect to it. and no about
+  chat gpt of course". We build no Figma or ChatGPT app or plug-in
+  and connect to neither; those rival rows are exceptions, not gaps.
+  Also on 4tf-4th: products not finished are never shown as live;
+  their repositories are background for us, and pages may describe
+  them only as coming soon.
+- **4tj** (2026-12-20) Owner, on rival sector sites: "no ready made
+  sites. the whole point is that we tailor designs for our clients as
+  per their need. if we do ready templates then what is special
+  about us? there are many established companies who does that". We
+  sell no templates, theme packs or ready-made sector sites; every
+  design is made for its client from their brief. Rival rows for
+  templates or ready-made sites are exceptions, not gaps; a sector's
+  knowledge may inform a bespoke design but never ships as a layout.
+- **4tk** (2026-12-20) Owner: "skip game assets" and "skip
+  courses", then "newsletter and labs skipped also". We make no game
+  assets, sell no courses, and run no labs page or newsletter of our
+  own; those rival rows are exceptions, not gaps (as 4so).
+- **4tl** (2026-12-20) Owner, typed by mistake in the W-W session
+  (confirmed to the lead: "i was texting w-w sub session by mistake
+  instead of you"): "for websites to me horizonx has the strongest
+  library and kits and models. so if you beat them, most of the
+  others will be beaten already i think"; "its true we dont do
+  templates, but the elements they have is massive, so they have many
+  options when it comes to designs and creativity thats why i want to
+  have a stronger library"; "forget about previous judgement. it was
+  all wrong"; "yea by previous judgement i meant that score were you
+  said we won. its absolutely not true"; "i think you didnt browse
+  horizonx.so and thats why you dont understand how strong in the
+  visuals they are". Rules: HorizonX is the website bar; we build an
+  element library (shapes, 3D models, textures, icons, effects,
+  cursors) broader than theirs, made by us, drawn on by our makers
+  for bespoke designs and never sold as a pack (4tj); every earlier
+  "we won" verdict is void and no such claim stands until a fresh
+  side by side under the lifted judging (4sm).

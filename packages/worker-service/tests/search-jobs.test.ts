@@ -1,0 +1,146 @@
+import { mkdtempSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { JOBS } from "../src/jobs-table";
+import { memoryRecords } from "../src/records";
+import { plainProblems, queuedMessages } from "../src/client-messages";
+import { SERVICE_DEFAULTS } from "../src/settings";
+import type { JobPorts } from "../src/types";
+import {
+  recordClientStep, searchJobs, startSearchOrder, type SearchJobPorts,
+} from "../src/search-jobs";
+import type { SearchOrder } from "../src/search-order";
+import {
+  folderStore, gateApprover, searchRules,
+} from "../src/search-adapters";
+import type { ChangeSet, FindingIn } from "../src/search-set";
+import { changeSetOf } from "../src/search-set";
+import { fixture } from "../../site-audit/tests/site";
+import { siteAuditPort } from "../src/search-adapters";
+
+const approvals = JSON.parse(readFileSync(new URL(
+  "../../../org/approvals.json", import.meta.url), "utf8"));
+const rules = searchRules(approvals);
+const ev = [{ url: "https://client.example/" }];
+const fx = (id: string, level: FindingIn["level"]): FindingIn => ({ id,
+  level, owner: "seo-specialist", count: 1, evidence: ev });
+
+function rig(over: Partial<SearchJobPorts> = {}) {
+  const records = memoryRecords();
+  const notified: unknown[] = [];
+  const ports: SearchJobPorts = { rules,
+    audit: async (s) => (s === "audit-onpage"
+      ? [fx("title-missing", "high")] : []),
+    approve: gateApprover(), store: async () => undefined, ...over };
+  const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
+    ports: { searchOrders: ports } as unknown as JobPorts,
+    host: { run: {}, ports: { notify: { put: async (_c: string,
+      n: unknown) => { notified.push(n); return { ok: true }; } },
+    store: { get: async () => ({ ok: false }) } } } } as never;
+  const row = JOBS.find((j) => j.id === "search-order")!;
+  return { records, e, row, notified,
+    tick: (at = "2026-12-20T08:00:00Z") =>
+      searchJobs(e, row, "c1", at) };
+}
+const pay = async (r: ReturnType<typeof rig>) => {
+  for (const [s, p] of [["brief"], ["readback", "yes"], ["payment",
+    "evt"]] as const) {
+    expect((await recordClientStep(r.records, "c1", "S1", s, p)).ok)
+      .toBe(true);
+  }
+};
+
+describe("the search order job", () => {
+  it("is in the job table, run for each order", () => {
+    expect(JOBS.find((j) => j.id === "search-order")?.every)
+      .toBe("order");
+  });
+  it("waits for the client and says so once, in both languages",
+    async () => {
+      const r = rig();
+      await startSearchOrder(r.records, "c1", "S1", "https://x.example/",
+        false);
+      expect((await r.tick())[0]?.state).toBe("waiting-client");
+      await r.tick();
+      const m = await queuedMessages(r.records, "c1");
+      expect(m).toHaveLength(1);
+      expect(plainProblems(m[0]!.en)).toEqual([]);
+      expect(m[0]!.ar.length).toBeGreaterThan(0);
+    });
+  it("runs by itself after payment, keeps the record, tells the client "
+    + "when it is whole, and does not run again", async () => {
+    const r = rig();
+    await startSearchOrder(r.records, "c1", "S1", "https://x.example/",
+      false);
+    await r.tick(); await pay(r);
+    await r.tick();
+    const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
+    expect(o.done).toContain("handover");
+    expect(o.set?.approval?.seat).toBe(rules.seat);
+    const kinds = (await queuedMessages(r.records, "c1")).map((x) => x.key);
+    expect(kinds).toContain("search/S1/msg.done");
+    expect(await r.tick()).toEqual([]);
+  });
+  it("a started order is not started twice", async () => {
+    const r = rig();
+    const a = await startSearchOrder(r.records, "c1", "S1", "u", false);
+    a.done.push("brief");
+    await r.records.put("search-order", "c1/S1", a);
+    const b = await startSearchOrder(r.records, "c1", "S1", "other", true);
+    expect(b.site).toBe("u");
+    expect(b.done).toEqual(["brief"]);
+  });
+  it("a stuck order is reported and left alone", async () => {
+    const r = rig({ audit: async () => { throw new Error("down"); } });
+    await startSearchOrder(r.records, "c1", "S1", "u", false);
+    await r.tick(); await pay(r);
+    for (let i = 0; i < 3; i += 1) await r.tick();
+    const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
+    expect(o.stuck).toMatch(/audit-technical/);
+    expect(await r.tick()).toEqual([]);
+  });
+  it("the revise port writes the set again from the seat's notes",
+    async () => {
+      const notes: string[][] = [];
+      let n = 0;
+      const r = rig({
+        approve: async (set, seat) => ({ seat, at: "", notes: ["add geo"],
+          verdict: (n += 1) === 1 ? "returned" : "approved" }),
+        revise: async (set: ChangeSet, nn: string[]) => {
+          notes.push(nn);
+          return changeSetOf(set.site, set.at, [fx("title-missing",
+            "high"), fx("ai-no-jsonld", "medium")]);
+        } });
+      await startSearchOrder(r.records, "c1", "S1", "u", false);
+      await r.tick(); await pay(r); await r.tick();
+      const o = (await r.records.get<SearchOrder>("search-order",
+        "c1/S1"))!;
+      expect(notes).toEqual([["add geo"]]);
+      expect(o.set?.items.map((i) => i.id)).toContain("ai-no-jsonld");
+      expect(o.set?.approval?.verdict).toBe("approved");
+    });
+});
+
+describe("the real adapters", () => {
+  it("read a site as a visitor, make the pack in a folder", async () => {
+    const site = await fixture();
+    const dir = mkdtempSync(path.join(tmpdir(), "search-pack-"));
+    try {
+      const r = rig({ audit: siteAuditPort({ allowLocal: true, gapMs: 0,
+        maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") }),
+      store: folderStore(dir) });
+      await startSearchOrder(r.records, "c1", "S1", site.url, false);
+      await r.tick(); await pay(r); await r.tick();
+      const o = (await r.records.get<SearchOrder>("search-order",
+        "c1/S1"))!;
+      expect(o.stuck).toBeUndefined();
+      expect(o.set!.items.length).toBeGreaterThan(3);
+      const files = readdirSync(path.join(dir, "c1", "S1")).sort();
+      expect(files).toContain("change-set.ar.md");
+      expect(site.hits.every((h) => ["GET", "HEAD"].includes(h.method)))
+        .toBe(true);
+    } finally { await site.close(); }
+  }, 60_000);
+});

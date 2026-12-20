@@ -10,6 +10,7 @@ import { startHealth } from "./serve";
 import { serveWorker } from "./worker";
 import { serveRunner } from "./runner";
 import { wiringOf } from "./runner-wiring";
+import { machinesOf, orderStarter } from "./order-machines";
 import { connectPg } from "@payroll/marketing-host-pg";
 
 const [cmd, file] = process.argv.slice(2);
@@ -44,9 +45,12 @@ if (!built.ok) { console.error(built.message); process.exit(1); }
 const host = built.host;
 const port = cmd === "app" ? config.health.appPort
   : config.health.workerPort;
-const ticker = (id: string) => wiringOf(host).then((wiring) =>
-  serveRunner(host, stop.signal, { id, wiring,
-    log: (l) => console.log(l) }));
+const wiring = await wiringOf(host);
+// the order machines: a verified payment's unit reaches them here
+host.useStartOrder(orderStarter(host, await machinesOf(host, wiring,
+  `${cmd}-${process.pid}`)));
+const ticker = (id: string) => serveRunner(host, stop.signal, { id,
+  wiring, log: (l) => console.log(l) });
 const health = await startHealth(host, port, cmd!);
 console.log(`${cmd} up; health on :${health.port}`);
 let child: ReturnType<typeof spawn> | undefined;
