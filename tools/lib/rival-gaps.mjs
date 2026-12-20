@@ -16,6 +16,38 @@ export const STATUSES = ['open', 'building', 'closed-with-proof',
 /** The only exceptions to 4sn (4so). */
 export const EXCEPTIONS = ['domains-hosting', 'outside-uae',
   'ugc-shoots'];
+/** The owner's later exception (4ti): no Figma, ChatGPT or similar
+ * assistant app or plug-in, and no connection to them. */
+export const EXCEPTIONS_4TI = ['figma-chatgpt-apps'];
+/** The owner's rule (4tj): we sell no templates, theme packs or
+ * ready-made sector sites; every design is made for its client. */
+export const EXCEPTIONS_4TJ = ['templates'];
+/** The owner skips these (4tk): game assets, courses, a labs page and
+ * a newsletter of our own. A newsletter made for a client as a service
+ * is not skipped: its row says `clientService: true`. */
+export const EXCEPTIONS_4TK = ['game-assets', 'courses', 'labs',
+  'newsletter'];
+const SKIPPED = new RegExp('game assets?|weapons|sprites|courses?|\\blabs?\\b'
+  + '|newsletters?', 'i');
+export function isSkippedRow(row) {
+  const t = flat(row.capability ?? '');
+  return typeof t === 'string' && SKIPPED.test(t)
+    && row.clientService !== true;
+}
+const TEMPLATE = new RegExp('\\b(?:templates?|theme packs?|ready-?made'
+  + '|sector sites?|(?:ui |starter )?kits?)\\b', 'i');
+/** A capability that is stored templates or ready-made sites. */
+export function isTemplateRow(row) {
+  const t = flat(row.capability ?? '');
+  return typeof t === 'string' && TEMPLATE.test(t);
+}
+const APP = /\b(?:plug-?ins?|apps?|extensions?|mcp|gpts?)\b/i;
+const ASSISTANT = /\b(?:figma|chatgpt|gpts?|claude|copilot|gemini|openai)\b/i;
+/** A capability that is an assistant or Figma app or plug-in. */
+export function isAssistantApp(row) {
+  const t = flat(row.capability ?? '');
+  return typeof t === 'string' && APP.test(t) && ASSISTANT.test(t);
+}
 /** Rivals beyond the org/*-rivals.json files (4iq showcases, 4ip). */
 export const EXTRA = { website: [
   { id: 'obys-agency', url: 'https://obys.agency' },
@@ -78,9 +110,20 @@ export function rowProblems(row, known) {
   if ((row.status === 'exception') !== (x !== undefined)) {
     p.push(`${at}: status exception and an exception go together`);
   }
-  if (x !== undefined && (x.ledger !== '4so'
-    || !EXCEPTIONS.includes(x.kind) || !str(x.why))) {
-    p.push(`${at}: an exception names 4so, a kind and why`);
+  const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI,
+    '4tj': EXCEPTIONS_4TJ, '4tk': EXCEPTIONS_4TK }[x?.ledger];
+  if (x !== undefined && (!kinds || !kinds.includes(x.kind)
+    || !str(x.why))) {
+    p.push(`${at}: an exception names 4so, 4ti, 4tj or 4tk, a kind and why`);
+  }
+  if (isSkippedRow(row) && x?.ledger !== '4tk') {
+    p.push(`${at}: game assets, courses, labs, newsletter: 4tk exception`);
+  }
+  if (isTemplateRow(row) && x?.ledger !== '4tj') {
+    p.push(`${at}: templates and ready-made sites are a 4tj exception`);
+  }
+  if (isAssistantApp(row) && x?.ledger !== '4ti') {
+    p.push(`${at}: an assistant or Figma app must be a 4ti exception`);
   }
   return p;
 }
