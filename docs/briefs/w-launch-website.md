@@ -33,6 +33,12 @@ what the client sees (page or mail, EN and AR) and what is stored.
 Every break you find: fix it at its cause if the file is in scope,
 else write it down for the lead with the file and line.
 
+tests/journeys/website.test.ts (ar) "client-lines-in-arabic" (row WEB-
+AR) fails on the base: fix it at its cause too.
+
+You may add an optional, back-compatible parameter to
+tests/journeys/world.ts; nothing else in it changes.
+
 ## Done when
 
 - The journey passes in both languages.

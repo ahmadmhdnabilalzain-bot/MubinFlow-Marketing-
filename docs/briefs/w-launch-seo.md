@@ -32,6 +32,9 @@ what the client sees (page or mail, EN and AR) and what is stored.
 Every break you find: fix it at its cause if the file is in scope,
 else write it down for the lead with the file and line.
 
+You may add an optional, back-compatible parameter to
+tests/journeys/world.ts; nothing else in it changes.
+
 ## Done when
 
 - The journey passes in both languages.
