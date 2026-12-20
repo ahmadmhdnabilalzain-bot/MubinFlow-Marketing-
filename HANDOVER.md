@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T17:03Z
+Updated: 2026-12-20T17:15Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -47,8 +47,16 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   open), fix-integ-1. check:a red only on 2 ui-bans in
   start/social/page.tsx (gu-soc-wire fixes); PR #66 quick red on
   the same. pool-map-3b passes.
-- Running now (16:55), cloud: FIX-REACH, FIX-CUTS, W-EXAM-LIFT,
-  W-CACHE-GUARD, gu-soc-wire, FIX-SPLITS, gu-ads-machine.
+- Merged 17:15: gu-soc-wire (host 203 pass, journey 79 pass),
+  fix-search-chat. 4vd: up to 30 workers, every code unit gets an
+  independent review (docs/briefs/w-review.md). Open rows: 21 owner
+  (4sm hold), 15 ads build (chain), 1 knowledge.
+- Running now (17:15), cloud: FIX-REACH, FIX-CUTS (carry 4po 4ri 4pe
+  4om), W-EXAM-LIFT, W-CACHE-GUARD, gu-soc-wire (ui-bans fix),
+  FIX-SPLITS, gu-ads-machine, W-REVIEW snap-linkedin, social-host,
+  orders-billing, W-LIVE-HARNESS; in-session: w-rules-30.
+  After FIX-SPLITS: W-REVIEW of connect-google, tiktok, x, pinterest
+  and signup period.
   Next wave after gu-ads-form: gu-ads-machine.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge
