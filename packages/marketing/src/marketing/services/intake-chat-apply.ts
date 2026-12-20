@@ -56,7 +56,8 @@ export type MarketingIntakeAgentTurn = {
 
 /** LEDGER 4me: a reply in Arabic passes the engine's checks before it
  * is sent; what it breaks goes back to the agent as the notice. */
-const arabicFaults = (say: string) => marketingArabicChatFaults(say)
+const arabicFaults = (say: string, v?: "msa" | "gulf") =>
+  marketingArabicChatFaults(say, v)
   .map((f) => `Arabic in your reply: ${f}`);
 
 const spoke = (st: MarketingIntakeChatState) =>
@@ -179,7 +180,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const sec = sectorOf(st, t);
   const s = scopeOf(st, t, spoke(st));
   const problems = [...(marketingChatClean(t.say, 4000) === ""
-    ? ["say is empty"] : []), ...arabicFaults(t.say), ...f.problems,
+    ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
+  ...f.problems,
   ...b.problems, ...bs.problems, ...sec.problems, ...early,
   ...s.problems,
   ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)

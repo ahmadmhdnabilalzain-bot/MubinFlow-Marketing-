@@ -108,46 +108,46 @@ then add the group to `org/client-arabic/gated.json`.
 
 - `refusal.council.core-hash`
   EN: We are checking your brief once more before we begin.
-  AR: نراجع ملخص مشروعكم مرة ثانية قبل ما نبدأ.
+  AR: نراجع ملخص مشروعكم مرة أخرى قبل أن نبدأ.
 - `refusal.council.statements-few`
   EN: We need a few more ideas before we start.
-  AR: نحتاج كم فكرة زيادة قبل ما نبدأ شغلكم.
+  AR: نحتاج إلى بضع أفكار إضافية قبل أن نبدأ العمل.
 - `refusal.council.cheap-seat`
   EN: We are lining up our strongest team. It starts shortly.
-  AR: نجهّز أقوى فريق عندنا، وبيبدأ قريب.
+  AR: نعدّ أقوى فريق لدينا، وسيبدأ العمل قريبًا.
 - `refusal.council.scope`
   EN: One part of the brief needs a small fix. We will sort it.
-  AR: فيه جزء من الطلب يحتاج تعديل بسيط، ونتولى الأمر.
+  AR: يحتاج جزء من الطلب إلى تعديل بسيط، وسنتولى الأمر.
 - `refusal.council.members-few`
   EN: Your work is waiting for the full team. It starts shortly.
-  AR: شغلكم ينتظر اكتمال الفريق، وبيبدأ قريب.
+  AR: يتطلب عملكم اكتمال الفريق، وسيبدأ قريبًا.
 - `refusal.council.models-few`
   EN: We are lining up the right experts. It starts shortly.
-  AR: نجهّز الخبراء المناسبين، وبيبدأ قريب.
+  AR: نعدّ الخبراء المناسبين، وسيبدأ العمل قريبًا.
 - `refusal.council.brand`
   EN: We need to confirm your logo and colours first.
-  AR: نحتاج نأكد الشعار والألوان عندكم أول.
+  AR: نحتاج أولًا إلى تأكيد الشعار والألوان لديكم.
 - `refusal.send.clean-original`
   EN: Until you pay and approve, you see a marked preview.
-  AR: قبل السداد والاعتماد، تشوفون نسخة معاينة عليها علامتنا.
+  AR: قبل السداد والاعتماد، ستشاهدون نسخة معاينة عليها علامتنا.
 - `refusal.send.not-paid`
   EN: Your order is not paid yet. The final file follows.
-  AR: لم يتم سداد الطلب بعد، والملف النهائي يوصلكم بعده.
+  AR: لم يتم سداد الطلب بعد، وسيصلكم الملف النهائي بعد ذلك.
 - `refusal.send.not-approved`
   EN: Please approve the picture first. Then you get the file.
-  AR: اعتمدوا الصورة أول، وبعدها يوصلكم الملف.
+  AR: يُرجى اعتماد الصورة أولًا، ثم يصلكم الملف.
 - `refusal.signoff.signed`
   EN: This is already approved. Thank you.
-  AR: تم اعتماده من قبل. شكراً لكم.
+  AR: تم اعتماده من قبل. شكرًا لكم.
 - `refusal.signoff.not-awaiting`
   EN: This is not waiting for your approval right now.
-  AR: هذا ما ينتظر اعتمادكم حالياً.
+  AR: هذا ما ينتظر اعتمادكم حاليًا.
 - `refusal.signoff.no-word`
   EN: To approve, please type the confirming word.
   AR: للاعتماد، اكتبوا كلمة التأكيد.
 - `refusal.signoff.wrong-word`
   EN: That is not the confirming word. Please try again.
-  AR: هذي مو كلمة التأكيد، جرّبوا مرة ثانية.
+  AR: هذه ليست كلمة التأكيد، يُرجى المحاولة مرة أخرى.
 - `refusal.signoff.self-signed`
   EN: Only you can approve this.
   AR: الاعتماد منكم أنتم فقط.
@@ -238,9 +238,12 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-161 lines sit in gated parts; 844 lines sit in parts with no gate record at
+161 lines sit in gated parts; 954 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
+- app: 42
+- appBrief: 15
+- appConcepts: 27
 - client: 2
 - costs: 38
 - docKeys: 5
@@ -263,13 +266,14 @@ all and are served as they are. Lines per part:
 - me.revise: 20
 - me.setup: 84
 - me.tabs: 8
+- me.thread: 25
 - me.tier: 9
 - me.waiting: 11
 - operator: 84
 - refusal: 32
 - services: 3
 - shell: 8
-- signIn: 25
+- signIn: 26
 - signup: 58
 - standing: 12
 - states: 8
@@ -549,7 +553,7 @@ Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
 
-### app pages and labels (not edited here) (93 strings in 5 files)
+### app pages and labels (not edited here) (94 strings in 6 files)
 
 - `apps/web/src/app/client/setup/page.tsx`: 4 strings
     What to expect | اختياراتك
@@ -643,6 +647,8 @@ Large site sets are gated per site, not per string.
     (none) | إخفاء
     (none) | عائشة الرحمن، Omar، نورة العلي
     (none) | اللغة
+- `apps/web/src/app/owner/reports/page.tsx`: 1 strings
+    text-2xl font-semibold tracking-tight | التقارير
 - `apps/web/src/components/app/language-switch.tsx`: 1 strings
     (none) | العربية
 - `apps/web/src/components/lang-switch.tsx`: 1 strings
@@ -680,6 +686,48 @@ Large site sets are gated per site, not per string.
     Reply in your own words. | اكتبوا ردكم بكلماتكم.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
+
+### notices and reminders to clients (32 strings in 2 files)
+
+- `apps/web/src/lib/notify-words.ts`: 24 strings
+    Something is still waiting for you. | تصاميمك جاهزة
+    Something is still waiting for you. | ألقِ نظرة واختر التصميم الذي يعجبك.
+    Something is still waiting for you. | نحتاج إجابة واحدة منك
+    Something is still waiting for you. | هناك سؤال ينتظرك حتى يستمر العمل.
+    Something is still waiting for you. | ملخص مشروعك جاهز للاعتماد
+    (none) | اقرأه وأكّد، ثم نبدأ العمل.
+    (none) | اكتملت جولة التعديلات
+    (none) | اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
+    (none) | موقعك جاهز للتحميل
+    (none) | يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
+    (none) | موقعك أصبح مباشراً
+    (none) | الموقع متاح الآن للجميع. تفضّل بزيارته.
+    (none) | تذكير بسيط
+    (none) | ما زال هناك أمر ينتظرك.
+    Mark all read | أخبرني عندما يحتاج أمر إلى انتباهي
+    Mark all read | الإشعارات مفعّلة
+    Mark all read | تفعيل الإشعارات
+    Mark all read | جارٍ التفعيل...
+    Mark all read | الإشعارات محظورة في هذا المتصفح. 
+    Mark all read | اسمح بها من إعدادات الموقع.
+    Mark all read | هذا المتصفح لا يعرض الإشعارات.
+    Mark all read | الإشعارات
+    Mark all read | لا جديد.
+    Mark all read | تعليم الكل كمقروء
+- `packages/site-deploy/src/scheduler-words.ts`: 8 strings
+    reply to our last question | الرد على سؤالنا الأخير
+    reply to our last question | مرة كل يوم إلى أن يتم ذلك.
+    To go ahead, please place a new order. | تم إغلاق طلبك: لم نتلقَّ ردًّا
+    منك منذ 30 يومًا من تاريخ الدفع. 
+    To go ahead, please place a new order. | وكما تنص الشروط، لا يوجد استرداد
+    للمبلغ. للمتابعة، يرجى تقديم 
+    To go ahead, please place a new order. | طلب جديد.
+    and tell us. A senior member of our team will read your answer. | لقد
+    استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
+    and tell us. A senior member of our team will read your answer. |
+    بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
+    and tell us. A senior member of our team will read your answer. | العاملين
+    في فريقنا.
 
 ### printed deliverables (200 strings in 8 files)
 
