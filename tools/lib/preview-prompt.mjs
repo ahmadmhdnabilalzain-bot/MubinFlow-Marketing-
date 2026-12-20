@@ -13,6 +13,7 @@ import path from 'node:path';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
 import { producedFaults } from './make-facts.mjs';
 import { DESIGN_NOTE, NAMES_NOTE } from './make-concept.mjs';
+import { factsRules } from './preview-facts.mjs';
 
 export const WRITER = 'generation-specialist';
 /** The judge's seat (LEDGER 4qf): it reads each image. */
@@ -35,18 +36,20 @@ export function writerModel(root) {
   return m;
 }
 
+/** The writer's rules; %BAR%, %NAV% and %STATUS% are filled from the
+ * order's own facts (preview-facts), never from a client's name. */
 const RULES = [
   'Answer with the image prompt alone: plain text, no title, no '
   + 'commentary, no code fence.',
   'The image is the concept\'s FIRST SCREEN as a landscape 16:9 desktop '
   + 'shot, not the whole page: the page sits inside a browser window '
-  + '(traffic-light dots, an address bar reading mubinflow.ae) or on a '
+  + '(traffic-light dots, %BAR%) or on a '
   + 'desktop monitor on a calm desk, on a quiet ground, in studio light '
   + 'with depth and a soft glow in the concept\'s accent colour. Show '
   + 'the header and the hero only; no later section and no footer.',
   'The header has the wordmark at the left, five or six short menu '
-  + 'items and one or two buttons at the right. The hero is at the '
-  + 'left: a small label pill, a large two- or three-line headline, one '
+  + 'items (%NAV%) and one or two buttons at the right. The hero is '
+  + 'at the left: a small label pill, a large two- or three-line headline, one '
   + 'lead sentence, a filled main button and an outlined second button, '
   + 'and one short proof line under them. At the right is one large '
   + 'rendered 3D centrepiece that stands for the concept\'s idea (glass, '
@@ -56,10 +59,10 @@ const RULES = [
   + 'in the concept\'s `layout` order.',
   'The headline is the concept\'s English headline word for word. The '
   + 'main button, menu items, label pill, proof line and card labels use '
-  + 'only what the signed facts give (product names, Live / Coming '
-  + 'soon, the contact page); never a figure or status the facts do not '
-  + 'give. Make no claim of compliance, certification or regulator '
-  + 'acceptance anywhere (LEDGER 4qj).',
+  + 'only what the signed facts give (product names, the contact page; '
+  + '%STATUS%); never a figure or status the facts do not give. Make no '
+  + 'claim of compliance, certification or regulator acceptance '
+  + 'anywhere.',
   'For the first screen give the concept\'s layout, its colours as hex '
   + 'values written #RRGGBB (name every colour of the palette, and each '
   + 'text colour with the ground it sits on), its type (the families '
@@ -86,16 +89,19 @@ const RULES = [
 ];
 
 /** The task for one concept. `i`: { concept, shared, context, refs
- * (labels), limit, fix (reasons from the gates or the judge) }. */
+ * (labels), limit, fix (reasons from the gates or the judge), pf (the
+ * order's own address, menu and status words) }. */
 export function writerTask(i) {
   const draft = i.concept.pagePicture?.prompt;
+  const f = factsRules(i.pf);
   const rules = RULES.join('\n- ').replace('%LIMIT%',
-    String(targetOf(i.limit)));
+    String(targetOf(i.limit))).replace('%BAR%', f.bar)
+    .replace('%NAV%', f.nav).replace('%STATUS%', f.st);
   const palette = (i.concept.palette ?? []).map((h) => `#${h}`).join(' ');
   const back = i.fix?.length ? `\n\nYour last prompt went back. Fix every `
     + `one of these and answer with the whole prompt again:\n${
-      i.fix.map((f, n) => `${n + 1}. ${f}`).join('\n')}` : '';
-  return `Write the image prompt of one landing concept (LEDGER 4qf).\n- ${
+      i.fix.map((x, n) => `${n + 1}. ${x}`).join('\n')}` : '';
+  return `Write the image prompt of one landing concept.\n- ${
     rules}\n\nPalette hex values to name: ${palette}\nReference images, `
     + `in order: ${i.refs.join('; ') || 'none'}\n\n${NAMES_NOTE} `
     + `${SIGNED_NOTE} ${DESIGN_NOTE}\n\n${i.shared}\n\n${i.context}\n\n`
@@ -145,14 +151,14 @@ export function promptFaults(i) {
   if (p.trim() === '') return ['the prompt is empty'];
   const a = p.match(new RegExp(ARABIC.source, 'g'));
   if (a) out.push(`the prompt holds ${a.length} Arabic letter(s) `
-    + `("${a.slice(0, 6).join('')}"); no Arabic goes into an image prompt `
-    + '(LEDGER 4qg): write the English page');
+    + `("${a.slice(0, 6).join('')}"); no Arabic goes into an image prompt; `
+    + 'write the English page');
   if (AI_WORD.test(p)) out.push('the prompt says "AI"; our own words '
-    + 'never use the word (LEDGER 4kl)');
+    + 'never use the word');
   const claim = p.match(CLAIM_WORD);
   if (claim) out.push(`the prompt says "${claim[0]}"; no claim of `
     + 'compliance, certification or regulator acceptance appears '
-    + 'anywhere (LEDGER 4qj)');
+    + 'anywhere');
   const up = p.toUpperCase();
   const lost = (i.concept.palette ?? []).filter((h) => !new RegExp(
     `(?<![0-9A-F])${h.toUpperCase()}(?![0-9A-F])`).test(up));
