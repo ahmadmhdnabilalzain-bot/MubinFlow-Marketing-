@@ -1332,7 +1332,11 @@
       "needsAction": "See what waits",
       "clearTitle": "You are all caught up",
       "clearLead": "Nothing needs you now. We will tell you when it does.",
-      "places": "Your places"
+      "places": "Jump to",
+      "orderTitle": "Where your order is",
+      "noOrderTitle": "Your first order starts here",
+      "noOrderLead": "Choose a plan and work begins. You approve every piece.",
+      "heroLead": "Here is your work at a glance."
     },
     "orders": {
       "period": "Period",

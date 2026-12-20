@@ -6,7 +6,10 @@ import { Refusal } from "../../components/refusal";
 import { Badge, Button, Card, Status, type Tone } from "../../components/app";
 import { Tile } from "../../components/client/tile";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
-import { home as homeOf, type Home } from "@payroll/marketing-client-api";
+import { home as homeOf, orders as ordersRoute, type Home,
+  type Orders } from "@payroll/marketing-client-api";
+import { HomeHero } from "../../components/client/home-hero";
+import { day } from "../../lib/format";
 import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
 import { paymentsOn } from "../../server/flags";
@@ -20,6 +23,7 @@ export default async function ClientHome() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.home");
   const a = await getTranslations("app.home");
+  const tOrders = await getTranslations("me.orders");
   const pay = paymentsOn();
   const f = await getTranslations("me.figures");
   const raw = await getLocale();
@@ -31,11 +35,22 @@ export default async function ClientHome() {
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
   const needs = waiting + open > 0;
+  const os = await readApi<Orders>(ordersRoute, seat);
+  const latest = os.ok ? os.value.orders[os.value.orders.length - 1] : null;
+  const ao = await getTranslations("app.orders");
+  const ord = await getTranslations("me.tier.name");
+  const stages = Object.fromEntries(["received", "in-progress",
+    "delivered", "closed"].map((k) => [k, ao(`stage.${k}` as never)]));
+  const order = latest ? { tier: ord.has(latest.tier as never)
+    ? ord(latest.tier as never) : latest.tier, stage: latest.stage,
+  job: latest.job, period: `${day(locale, latest.period.start)} → `
+    + day(locale, latest.period.end) } : null;
   return <div className="app-rise">
-    <p className="app-t-small">{t("hello", { name: first })}</p>
-    <h1 className="app-t-h1 mt-1">{t("title")}</h1>
-    <p className="app-t-lead mt-2 max-w-prose">{t("lead")}</p>
-    <Card className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center
+    <HomeHero order={order} w={{ hello: t("hello", { name: first }),
+      title: t("title"), lead: a("heroLead"), orderTitle: a("orderTitle"),
+      stages, open: ao("openJob"), emptyTitle: a("noOrderTitle"),
+      emptyLead: a("noOrderLead"), emptyAction: tOrders("seePlan") }} />
+    <Card className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center
       sm:justify-between" data-testid="home-status"
     data-state={needs ? "needs" : "clear"}>
       <div className="flex min-w-0 items-start gap-3.5">
