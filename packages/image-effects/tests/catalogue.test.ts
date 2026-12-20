@@ -10,8 +10,10 @@ const rows = ["d", "d2", "d3"].flatMap((p) => JSON.parse(readFileSync(
 
 describe("rows held by this package", () => {
   const mine = rows.filter((r) => r.verdict !== undefined);
-  it("exist, and every one names a winning verdict file", () => {
-    expect(mine.length).toBeGreaterThan(0);
+  // 4op voided the earlier judgings: a row keeps its verdict only once
+  // it is judged again, so none may hold one now; each that does must
+  // name a winning verdict file.
+  it("every row that holds a verdict names a winning verdict file", () => {
     for (const r of mine) {
       expect(r.gap, r.url).toBeUndefined();
       expect(existsSync(join(root, r.verdict!)), r.url).toBe(true);
