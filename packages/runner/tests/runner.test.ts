@@ -193,13 +193,12 @@ describe("the run", () => {
       expect(r.ok && r.run).toMatchObject({ state: "failed",
         errorData: "limit: more than 10 turns" });
     });
-  it("ends past the cost limit as failed", async () => {
+  it("does not fail a run for its cost (LEDGER 4ui)", async () => {
     const { runner } = make(scripted(async () => ({
-      costMicros: 6_000_000 })));
+      reason: "finished" as const, costMicros: 6_000_000 })));
     const r = await runner.run(TASK.client, { task: TASK,
       tools: fakeHost().host });
-    expect(r.ok && r.run.state).toBe("failed");
-    expect(r.ok && r.run.errorData).toBe("limit: past the cost limit");
+    expect(r.ok && r.run.state).toBe("done");
   });
   it("aborts the session when time runs out", async () => {
     const s = scripted(async (r) => {
