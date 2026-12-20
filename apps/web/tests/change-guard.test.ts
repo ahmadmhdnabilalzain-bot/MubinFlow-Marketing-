@@ -29,9 +29,9 @@ describe("what a change request is", () => {
       expect(classifyChange(t).kind).toBe("concept");
     }
     expect(classifyChange("Can you make me a logo?")).toEqual({
-      kind: "service", service: "logo-identity" });
+      kind: "service", service: "logo" });
     expect(classifyChange("Add Instagram posts")).toEqual({
-      kind: "service", service: "organic-social" });
+      kind: "service", service: "social-content" });
     for (const t of ["My phone number changed", "رقم الهاتف تغيّر",
       "Opening hours are now 9 to 6"]) {
       expect(classifyChange(t).kind).toBe("fact");
@@ -68,6 +68,10 @@ describe("the guard on a change request", () => {
       expect(r).toMatchObject({ ok: false, code: "other-service",
         message: expect.stringContaining("/client/chat?service=logo") });
     }
+  });
+  it("says a later service is coming later, with no link", async () => {
+    const r = await ask("askChange", "We also want photography");
+    expect(r).toMatchObject({ ok: false, code: "coming-later" });
   });
   it("puts a fact right at once and never uses a round", async () => {
     const r = await ask("askChange", "Our phone number is 050 111 2222");

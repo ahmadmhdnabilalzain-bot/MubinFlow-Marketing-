@@ -62,7 +62,10 @@
    "export": "motion",
    "keeps": "keepShown",
    "shows": "static, 3d or animated, and the choice"
-  }
+  },
+    { "dir": "tools/lib", "file": "pick-lock.mjs",
+      "export": "takeLockedPick", "keeps": "keepShown",
+      "shows": "the client's pick, put on the order at its lock (4rn)" }
  ],
  "exempt": [
   {
@@ -352,6 +355,10 @@
    "file": "types.ts",
    "export": "VARIANTS",
    "why": "the colour variants of a drawn mark; not options shown"
-  }
+  },
+    { "dir": "tools/lib", "file": "pick-lock.mjs", "export": "lockedPick",
+      "why": "makes the order's pick from a locked record; shows nothing" },
+    { "dir": "tools/lib", "file": "pick-lock.mjs", "export": "storePicks",
+      "why": "reads the filed pick record; shows nothing" }
  ]
 }

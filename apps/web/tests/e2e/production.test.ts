@@ -48,7 +48,7 @@ describe("a production run", () => {
       const html = await (await fetch(`${url}/sign-in`)).text();
       expect(html).toContain("Sign-in is not yet connected");
       expect(html).not.toContain('name="person"');
-      const r = await fetch(`${url}/operator`, { redirect: "manual" });
+      const r = await fetch(`${url}/client`, { redirect: "manual" });
       expect(r.status).toBeGreaterThanOrEqual(300);
       expect(r.status).toBeLessThan(400);
       expect(r.headers.get("location")).toContain("/sign-in");

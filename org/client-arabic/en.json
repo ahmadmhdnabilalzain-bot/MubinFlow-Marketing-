@@ -50,8 +50,9 @@
       "in English and Arabic."
     ],
     "link-up": [
-      "This is your website. When you get a host, tell us and we ",
-      "will connect it for you."
+      "Your zip holds a guide folder: open guide/index.html. You buy ",
+      "your own domain name and hosting from the provider you choose, ",
+      "and the guide takes you through it step by step."
     ]
   },
   "outside": {
@@ -104,7 +105,6 @@
   "order": {
     "step.intake": "tell us about your business in the short chat",
     "step.logo-job": "approve your logo",
-    "step.owner-go": "choose the website concept you like best",
     "step.pick": "choose the website concept you like best",
     "step.website-motion-choice": "choose how much movement the site has",
     "step.payment": "complete the payment so we can build your site",

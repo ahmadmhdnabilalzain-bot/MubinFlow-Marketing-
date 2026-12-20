@@ -1205,7 +1205,6 @@
    "tools/lib/preview-flow.mjs",
    "tools/lib/make-preview.mjs",
    "tools/lib/brand-source.mjs",
-   "tools/lib/concept-show.mjs",
    "test: 4qf: a judge fail remakes once with the whole verdict, then holds"
   ],
   "why": "coded preview page replaced by one image per concept (4qf)"
@@ -1309,11 +1308,14 @@
   "evidence": [
    "tools/no-person-waits.test.mjs",
    "tools/released-by.test.mjs",
-   "test: 4qp planted violations are caught (the check can fail)"
+   "test: 4qp planted violations are caught (the check can fail)",
+   "test: 4qp: no client order step is named for a person of ours",
+   "test: 4qp: the website flow holds no state for a person of ours",
+   "test: 4qp: planted owner steps and held states are caught"
   ],
   "why": "owner: no person from our side in any order step",
   "fix": [
-   "Open: timed runner and some operator notices."
+   "Open: timed runner; our own site pick still names the owner."
   ]
  },
  {
@@ -1547,8 +1549,15 @@
  {
   "id": "4rq",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/concept-chat.test.ts",
+   "tools/rules-4rq.test.mjs",
+   "test: 4rq: a third set is refused, and the refusal says what to do",
+   "test: 4rq: an adjustment of one concept is accepted, alone, not a round",
+   "test: 4rq: the adjusted concept keeps its id, in either set",
+   "test: 4rq: distinctness applies between sets, not to an adjustment"
+  ],
   "why": "owner: no third concept set; chat agent adjusts one concept"
  },
  {
@@ -1596,9 +1605,12 @@
  {
   "id": "4rx",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: the zip carries set-up guides for every domain"
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: guide pages",
+   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4ry",
@@ -1610,9 +1622,12 @@
  {
   "id": "4rz",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no domain sales, guidance only"
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/zip-guide.test.ts: 4rz",
+   "tools/delivery-cli.test.mjs: steps point to the guides"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4sa",
@@ -1641,5 +1656,89 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: banned UI patterns for every agent"
+ },
+ {
+  "id": "4se",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: premium, never looks machine-made"
+ },
+ {
+  "id": "4sf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: artwork and media rules, zero tolerance"
+ },
+ {
+  "id": "4sg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: rules coded into our agents; Nano Banana 3 only"
+ },
+ {
+  "id": "4sh",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 200 banned patterns for every agent"
+ },
+ {
+  "id": "4si",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: a rule is done only after prompt, check, live and owner run"
+ },
+ {
+  "id": "4sj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: real-phone testing tool chosen later"
+ },
+ {
+  "id": "4sk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every agent call carries its packs and rules, proven"
+ },
+ {
+  "id": "4sl",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: beat every filed rival on every aspect before launch"
+ },
+ {
+  "id": "4sm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: judging lifts only after all built, tested, merged"
+ },
+ {
+  "id": "4sn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: nothing a rival can do that we cannot"
+ },
+ {
+  "id": "4so",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: the named exceptions to rival parity"
+ },
+ {
+  "id": "4sp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: our audience is every size of UAE business"
  }
 ]

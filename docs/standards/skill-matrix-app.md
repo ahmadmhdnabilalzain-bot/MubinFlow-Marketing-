@@ -38,7 +38,7 @@ claims compliance or regulator acceptance.
 
 ## Summary of state
 
-Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
+Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
 
 ## Rows
 
@@ -202,12 +202,13 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - Measured by: the operator browser test and the access test.
 - Pass line: the list shows what waits and for whom; every version of a document
   opens; a person who is not the operator is refused.
-- State: built
-- Backed by: apps/web/src/app/operator/page.tsx,
-  apps/web/src/app/operator/[client]/page.tsx,
-  apps/web/src/components/operator/documents.tsx,
-  apps/web/tests/e2e/operator.test.ts, apps/web/tests/access.test.ts
-- Gap: None for function. Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
+- State: partly built
+- Backed by: apps/web/src/app/owner/clients/page.tsx,
+  apps/web/src/app/owner/clients/[client]/page.tsx,
+  apps/web/tests/access.test.ts
+- Gap: The operator screens were removed (4qp); the owner side lists clients.
+  A document viewer with every version is not on the owner side yet. Before
+  the removal: Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
   tests pass, browser tests among them. Behaviour with a hundred clients is not
   tested (row A25).
 
@@ -220,13 +221,14 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - Measured by: the health, costs and first-shot tests, unit and browser.
 - Pass line: the seeded alert and the overspend both show on the page with the
   right figure (2 of 2); totals equal the run's own records.
-- State: built
-- Backed by: apps/web/src/app/operator/health/page.tsx,
-  apps/web/src/app/operator/costs/page.tsx,
-  apps/web/src/app/operator/standing/page.tsx, apps/web/tests/health.test.ts,
-  apps/web/tests/costs.test.ts, apps/web/tests/e2e/health.test.ts,
-  apps/web/tests/e2e/costs.test.ts
-- Gap: None for the figures. Ran 2026-12-11 (audit 49): apps/web 24 test files,
+- State: partly built
+- Backed by: apps/web/src/app/owner/health/page.tsx,
+  apps/web/src/app/owner/costs/page.tsx,
+  apps/web/src/app/owner/standing/page.tsx, apps/web/tests/costs.test.ts,
+  apps/web/tests/first-shot.test.ts
+- Gap: The operator screens were removed (4qp); the owner side shows health,
+  costs and standing. Order margins and the grant list are not on it yet.
+  Before the removal: Ran 2026-12-11 (audit 49): apps/web 24 test files,
   132 tests pass, browser tests among them. Nothing yet sends the operator an
   alert outside the page (row A22).
 
@@ -243,7 +245,7 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - Backed by: apps/web/src/server/access.ts,
   apps/web/src/app/api/file/[client]/[...ref]/route.ts,
   apps/web/tests/access.test.ts, apps/web/tests/safe.test.ts,
-  apps/web/tests/e2e/operator.test.ts, apps/web/tests/e2e/signup.test.ts
+  apps/web/tests/e2e/client.test.ts, apps/web/tests/e2e/signup.test.ts
 - Gap: None for these checks. Ran 2026-12-11 (audit 49): apps/web 24 test files,
   132 tests pass, browser tests among them. No outside penetration test.
 
@@ -385,7 +387,7 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - State: partly built
 - Backed by: apps/web/src/components/refusal.tsx,
   apps/web/src/components/client/notice.tsx,
-  apps/web/src/server/data/waiting.ts, apps/web/tests/e2e/operator.test.ts,
+  apps/web/src/server/data/waiting.ts, apps/web/tests/e2e/client.test.ts,
   apps/web/tests/e2e/signup.test.ts
 - Gap: The 404 and the failed payment are tested; the empty run is not.
 

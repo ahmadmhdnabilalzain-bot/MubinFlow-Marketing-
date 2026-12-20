@@ -10,7 +10,7 @@ import { readText } from './read-text.mjs';
 // the flow takes them. `ahead` is what follows the step in this list,
 // so a wait can say which automatic steps run after the client's move.
 export const SEQUENCE = ['floor-guidelines', 'council-record',
-  'website-concept', 'concept-preview', 'owner-go',
+  'website-concept', 'concept-preview',
   'website-concept-pictures', 'pick', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion', 'payment', 'website-build',
   'approve', 'hosting', 'launch'];
