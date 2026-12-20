@@ -106,3 +106,4 @@ lab/w-ui-motion/out/
 id_rsa
 id_ed25519
 credentials.json
+.claude/worktrees/
