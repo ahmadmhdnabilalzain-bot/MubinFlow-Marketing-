@@ -20,3 +20,13 @@ for (const [rule, prompt] of Object.entries(PLANTED)) {
 test('a clean studio prompt passes every rule', () => {
   assert.deepEqual(promptFaults(CLEAN), []);
 });
+
+test('a prompt that asks for no text and no logos is not refused', () => {
+  assert.deepEqual(promptFaults(`${CLEAN}, no text, no logos, no people`),
+    []);
+});
+
+test('a prompt that asks for a logo is still refused after a no-clause', () => {
+  assert.ok(promptFaults('no people, a logo for a bakery')
+    .some((f) => f.rule === 'logo-drawn'));
+});

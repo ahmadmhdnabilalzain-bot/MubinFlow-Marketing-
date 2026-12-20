@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listRows, ownerRows } from './lib/rules-register-build.mjs';
 import { ledgerRows, mistakeRows } from './lib/rules-register-ledger.mjs';
+import { wasCode } from './lib/rules-register-before.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FILE = 'org/rules-register.json';
@@ -56,6 +57,29 @@ export function statusLines(rows) {
   line('TOTAL', total), openLine(rows)];
 }
 
+/** Per source group: items, code before, code now, as printed lines. */
+export function beforeLines(rows) {
+  const by = {};
+  for (const r of rows) {
+    const k = listKey(r);
+    by[k] ??= { items: 0, before: 0, code: 0, planned: 0, premake: 0,
+      review: 0 };
+    by[k].items++;
+    if (wasCode(r)) by[k].before++;
+    if (r.check === 'code' && !r.planned) by[k].code++;
+    if (r.planned) by[k].planned++;
+    if (r.check === 'pre-make' && !r.planned) by[k].premake++;
+    if (r.check === 'review') by[k].review++;
+  }
+  const cols = ['items', 'before', 'code', 'planned', 'premake', 'review'];
+  const f = (k, v) => k.padEnd(14) + cols.map((c) => String(v[c])
+    .padStart(9)).join('');
+  const tot = Object.fromEntries(cols.map((c) => [c, Object.values(by)
+    .reduce((n, v) => n + v[c], 0)]));
+  return [''.padEnd(14) + cols.map((c) => c.padStart(9)).join(''),
+    ...Object.entries(by).map(([k, v]) => f(k, v)), f('TOTAL', tot)];
+}
+
 function openLine(rows) {
   const open = rows.filter((r) => r.reasonKey === 'open').length;
   const rev = rows.filter((r) => r.check === 'review').length;
@@ -73,7 +97,8 @@ function main(argv) {
       === render(allRows());
     console.log(same ? 'register is current' : 'register is stale: run build');
     return same ? 0 : 1;
-  } else console.log(statusLines(load()).join('\n'));
+  } else if (cmd === 'before') console.log(beforeLines(load()).join('\n'));
+  else console.log(statusLines(load()).join('\n'));
   return 0;
 }
 

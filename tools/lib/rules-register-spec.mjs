@@ -16,6 +16,7 @@ export const PLANNED = {
 /** One spec string as the fields of a row. */
 export function parseSpec(spec) {
   const [kind, rest] = [spec.slice(0, 1), spec.slice(2)];
+  if (kind === 'e') return { check: 'code', evidence: rest.split(',') };
   if (kind === 'r') {
     const [reason, also] = rest.split('|');
     if (!REASONS[reason]) throw new Error(`no reason key: ${spec}`);

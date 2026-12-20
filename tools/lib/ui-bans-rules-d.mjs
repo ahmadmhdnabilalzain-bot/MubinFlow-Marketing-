@@ -4,11 +4,12 @@ import { gate, matches, STYLE, R } from './rules-gate-kit.mjs';
 
 const css = (b) => `<style>\n${b}\n</style>`;
 
-const rawMarkup = ({ text }) => matches(text,
-  R('g',
-    String.raw`>[^<>]*(\*\*[^*\n<]{2,60}\*\*|\[object Object\]|\bun`,
-    String.raw`defined\b|\bNaN\b|\{\{\s*\w+\s*\}\})[^<>]*<`),
-  (m) => `raw markup or a database value in copy: ${m[1]}`);
+const RAW = R('g', String.raw`>[^<>]*(\*\*[^*\n<]{2,60}\*\*|\[object Object\]`,
+  String.raw`|\bundefined\b|\bNaN\b|\{\{\s*\w+\s*\}\})[^<>]*<`);
+// In a .tsx file "undefined" is a type, so only a built page is read for it.
+const rawMarkup = ({ text, ext }) => matches(text, RAW,
+  (m) => `raw markup or a database value in copy: ${m[1]}`,
+  (m) => ext === '.html' || !/^(undefined|NaN)$/.test(m[1]));
 
 const scrollHijack = ({ text }) => matches(text,
   R('gi',

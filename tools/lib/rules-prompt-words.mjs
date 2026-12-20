@@ -58,9 +58,14 @@ export const PROMPT_RULES = [
     'no watermarked picture (4sh 73)'),
 ];
 
-/** Faults in one picture prompt, as [{ rule, why }]. */
+const NEGATED = R('gi', String.raw`\b(?:no|without|avoid|never|not)\b`,
+  String.raw`[^,.;]*`);
+
+/** Faults in one picture prompt, as [{ rule, why }]. A clause such as
+ * "no text, no logos" asks for the absence of the thing, so it is read
+ * out before the words are tested. */
 export function promptFaults(prompt) {
-  const text = String(prompt ?? '');
+  const text = String(prompt ?? '').replace(NEGATED, ' ');
   return PROMPT_RULES.filter((r) => r.re.test(text))
     .map(({ rule, why }) => ({ rule, why }));
 }

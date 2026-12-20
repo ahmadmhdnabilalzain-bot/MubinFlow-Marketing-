@@ -1,7 +1,7 @@
 // Banned patterns 4sd (ui1) and 4se, 4sf (ui2): how each is held. The
 // spec language is explained in rules-map-ui3.mjs.
 export const UI1 = {
-  '01': 'r:taste', '02': 'c:flat-light-card', '03': 'r:taste',
+  '01': 'c:nested-cards', '02': 'c:flat-light-card', '03': 'c:uniform-grid',
   '04': 'c:harsh-border', '05': 'r:taste',
   '06': 'c:neon-gradient,neon-glow,blue-glow', '07': 'c:heavy-shadow',
   '08': 'c:flat-gradient', '09': 'c:pastel-badge', '10': 'c:banned-fonts',

@@ -3,8 +3,10 @@
 // ledger-map) says whether a rule is enforced and by which test.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ledgerEntries, pieces, joinPieces } from './rules-register-parse.mjs';
-import { appliesTo } from './rules-register-spec.mjs';
+import { joinPieces, ledgerEntries, pieces } from
+  './rules-register-parse.mjs';
+import { appliesTo, parseSpec } from './rules-register-spec.mjs';
+import { OVERRIDE } from './rules-map-override.mjs';
 import { LISTED } from './rules-register-build.mjs';
 
 const TEST = /(\.test\.(mjs|ts)$|^tests\/|\/tests\/)/;
@@ -35,6 +37,26 @@ function openReason(r, debt) {
     + `${plan || why}`.trim();
 }
 
+/** The owner's own words in a ledger entry: its first double-quoted
+ * stretch (the lead's rule text is not the owner's), at most 500
+ * characters; with no quote, the start of the entry after its title. */
+export function ownerWords(text) {
+  const from = (s) => { const a = s.indexOf('"');
+    const b = a < 0 ? -1 : s.indexOf('"', a + 1);
+    return a >= 0 && b - a > 12 ? s.slice(a, b + 1) : null; };
+  let rest = text;
+  for (let k = 0; k < 6; k++) {
+    const q = from(rest);
+    if (q) return q.slice(0, 500);
+    const next = rest.indexOf('"', rest.indexOf('"') + 1);
+    if (next < 0) break;
+    rest = rest.slice(next + 1);
+  }
+  const head = /^(?:### \S+\.? [^(]*\([^)]*\)\s*|- \*\*\S+\*\* \([^)]*\)\s*)/;
+  const body = text.replace(head, '');
+  return body.slice(0, 240);
+}
+
 /** One row per ledger rule the lists and clauses do not already split. */
 export function ledgerRows(root) {
   const ents = ledgerEntries(fs.readFileSync(path.join(root, 'LEDGER.md'),
@@ -48,8 +70,13 @@ export function ledgerRows(root) {
     if (!r || r.class !== 'rule' || LISTED.has(id)) continue;
     const applies = appliesTo([], text);
     const base = { id: `L-${id}`, source: { ledger: id, file: 'LEDGER.md' },
-      words: pieces(text), applies: applies.length ? applies : ['process'] };
+      words: pieces(ownerWords(text)),
+      applies: applies.length ? applies : ['process'] };
     const tests = testsOf(r);
+    if (OVERRIDE[id]) {
+      out.push({ ...base, ...parseSpec(OVERRIDE[id]) });
+      continue;
+    }
     out.push(r.grade === 'enforced' && tests.length
       ? { ...base, check: 'code', evidence: tests }
       : { ...base, check: 'review', reasonKey: 'open',

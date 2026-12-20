@@ -1,0 +1,152 @@
+filed: 2026-12-20  unit: W-R (rules register, LEDGER 4tn 4tp 4ts)
+branch: claude/w-rules-register
+
+== 1. Totals per list, before and after (node tools/rules-register.mjs before)
+before = rows a gate in the repository held before this work;
+code = built gates with a planted fault; planned = gate another worker
+is building (W-N3 logo, W-N4 card); premake = checked on the plan
+(prompt words, built here); review = a person must see or read it.
+                  items   before     code  planned  premake   review
+ui1                  21        1       16        0        2        3
+ui2                  51        4       21        1        6       23
+ui3                 200       12      115        0        5       80
+logo                150        0       10       59        1       80
+card                100        0        0       48        0       52
+seo                 100       62       68        0        0       32
+owner-clauses        25        9       14        4        0        7
+ledger              437      353      358        0        0       79
+mistakes             37       36       36        0        0        1
+TOTAL              1121      477      638      112       14      357
+
+== 2. Counts as the status command prints them (node tools/rules-register.mjs status)
+                 items    code planned premake pm-plan  review
+ui1                 21      16       0       2       0       3
+ui2                 51      21       0       6       1      23
+ui3                200     115       0       5       0      80
+logo               150      10      59       1       0      80
+card               100       0      48       0       0      52
+seo                100      68       0       0       0      32
+owner-clauses       25      14       0       0       4       7
+ledger             437     358       0       0       0      79
+mistakes            37      36       0       0       0       1
+TOTAL             1121     638     107      14       5     357
+review: 357 (79 open ledger rules with no code check yet, 278 a person must see or read)
+
+== 3. Tests (node --test, this branch against its base 5e3fc8a5)
+full tools suite: base 3368 tests, 158 fail; this branch 3530 tests, 158 fail;
+the same 158 fail on both (packages not installed here); none is new.
+# tests 162
+# pass 162
+# fail 0
+
+== 4. Live runs on real files (same day)
+-- new UI gates over lab/ and apps/ (node tools/check-ui-bans.mjs):
+ui-bans: 1116 files, 905 breaches, 0 new, 0 stale
+-- a real catch: the 4tm rule (never only a CRM or ERP) on a lab site:
+lab/w-site-mubinflow/engine-run5/index.html 161 a product described as only a CRM or an ERP | <p class="sub rise d3">MubinFlow builds the CRM and ERP systems that UAE companies of every size run
+-- picture file gates over a real folder (lab/cap-a11y):
+broken-image 4 /media/hero-1200.jpg is missing
+asset-weight 0 
+asset-dims 0 
+-- picture prompt words over the 21 real prompts in lab/ and org/:
+21 prompts, 0 refused (each says no text, no logos, no people)
+
+== 5. Planted faults
+Every new gate fails on its planted fault and passes a clean sample:
+  tools/rules-gates-ui.test.mjs      110 UI gates (kit: rules-gate-kit)
+  tools/rules-assets.test.mjs        broken-image, asset-weight, asset-dims
+  tools/rules-prompt-words.test.mjs  12 prompt rules (pre-make words)
+  tools/logo-more-gates.test.mjs     8 logo SVG gates
+  tools/seo-geo-more.test.mjs        6 extra SEO and GEO gates
+  tools/made-by-paths.test.mjs       4tn made-by path (element library)
+  tools/rules-gates-site.test.mjs    sideways scroll (site check)
+  tools/rules-register.test.mjs      the register itself: file current,
+    every item and ledger rule has a row, every code row names a gate
+    in the index whose test mentions it, review rows give a reason,
+    words are verbatim, planted: no gate, unknown gate, test that never
+    names the gate, no reason, missing item, changed word, planned row
+    whose gate file now exists.
+
+== 6. Review rows left (reason keys are in tools/lib/rules-map-reasons.mjs)
+[ui1]
+  taste (1): 05
+  hierarchy (1): 11
+  motion (1): 19
+[ui2]
+  motion (2): A3 C12
+  taste (11): A7 A8 B04 B06 B07 B08 B09 B14 C08 E07 S2
+  hierarchy (1): B01
+  picture-look (5): B12 C01 C02 C03 C07
+  facts (1): C11
+  copy (1): C15
+  arabic (1): C16
+  process (1): E06
+[ui3]
+  taste (38): 001 010 012 013 014 019 034 035 047 049 054 057 058 075 085 086 087 089 090 094 096 098 099 100 134 149 153 185 187 188 189 190 191 192 193 195 196 198
+  hierarchy (2): 008 039
+  device (3): 060 180 199
+  picture-look (4): 068 069 070 079
+  motion (7): 091 105 108 112 113 115 118
+  behaviour (18): 116 122 124 125 129 130 135 137 140 168 169 170 172 175 176 177 179 194
+  strategy (1): 127
+  copy (2): 128 147
+  arabic (1): 145
+  facts (1): 152
+  brand (2): 181 197
+  process (1): 200
+[logo]
+  brand (9): 018 021 073 092 101 120 128 149 150
+  logo-look (51): 019 023 028 029 030 034 035 036 037 038 039 040 041 042 043 044 046 048 049 056 059 066 069 072 076 077 079 081 082 083 084 085 090 091 093 094 096 097 098 102 103 107 112 113 126 127 129 132 135 140 147
+  meaning (6): 020 045 068 100 123 133
+  process (4): 065 070 095 134
+  device (2): 071 141
+  arabic (5): 086 087 088 089 104
+  motion (1): 118
+  legal (2): 122 139
+[card]
+  card-look (47): 004 005 008 010 014 018 019 020 021 023 024 025 028 030 031 032 038 039 040 043 044 045 046 047 048 054 055 057 059 064 065 066 067 070 077 078 081 082 083 085 086 089 090 094 095 099 100
+  arabic (1): 061
+  meaning (3): 071 073 075
+  brand (1): 084
+[seo]
+  process (2): 020 093
+  copy (7): 022 031 037 041 043 094 095
+  strategy (7): 024 026 027 036 045 067 100
+  facts (2): 025 096
+  arabic (1): 065
+  offsite (13): 071 072 073 074 075 078 079 080 081 082 085 091 092
+[own]
+  brand (1): 4sv-d
+  copy (1): 4tm-b
+  picture-look (1): 4tn-b
+  process (4): 4tn-c 4tn-d 4tq-a 4tr-a
+[am]
+  process (1): 3
+[ledger] 79 open ledger rules: no code check yet per the ledger map and
+  its debt list (org/ledger-debt.json); the reason is that plan text.
+
+== 7. Planned rows (code another worker is building)
+logo: 59 rows name W-N3's gates (SVG hygiene, colours, strokes, sizes,
+  lockups, surfaces, kit files, cliche tags, library no-reuse).
+card: 48 rows name W-N4's gates. 4sg, 4tp, ui2-E05: 5 rows name the
+  pre-make gate (W-T7, tools/lib/pre-make.mjs). tools/rules-register.
+  test fails a planned row once the gate file exists on the branch.
+
+== 8. Not done, and why
+- seo-geo-g-more.mjs is not wired into seo-geo-gates.mjs or check-seo-
+  geo.mjs (W-G4's files); wire after W-G4 merges: add MORE to GATES.
+- tools/lib/rules-assets.mjs and logo-more-gates.mjs are not in any
+  pipeline yet; the site build and the logo order should call them.
+- 18 ui3 rows are 'behaviour' (what a running flow does): they need a
+  scripted browser run per flow; playwright is not installed here.
+- own-4tn-b (objects must touch their base) needs a glb bounding-box
+  check; left review.
+
+== 9. Changes outside the new files
+- tools/lib/ui-bans.mjs: GATES now ends with ...RULE_GATES (one line).
+- org/ui-bans-baseline.json: 70 file and rule entries (139 breaches)
+  before, 532 (905) now: 462 entries for the new gates over lab/ and
+  apps/, 0 new breaches. It may only shrink from here.
+- tools/lib/element-library.mjs: recordProblems calls madeByProblems.
+- tools/lib/no-gemini-arabic.mjs: the pack scan skips org/rules-
+  register.json (it lists test names that hold 'gemini' and 'arabic').

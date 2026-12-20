@@ -8,7 +8,8 @@
       "banned-fonts": 1,
       "harsh-border": 1,
       "share-meta": 1,
-      "viewport-unit": 1
+      "viewport-unit": 1,
+      "mixed-greys": 1
      }
     },
     "scripts": {
@@ -107,9 +108,6 @@
           "page.tsx": {
            "img-size": 2
           }
-         },
-         "page.tsx": {
-          "raw-markup": 1
          }
         }
        },
@@ -117,28 +115,25 @@
         "page.tsx": {
          "easing": 1
         }
-       },
-       "waiting": {
-        "page.tsx": {
-         "raw-markup": 1
-        }
        }
       },
       "globals.css": {
-       "selection-style": 1
+       "selection-style": 1,
+       "accent-count": 1,
+       "mixed-greys": 1
       },
       "owner": {
        "reports": {
         "page.tsx": {
          "select-arrow": 1,
-         "form-fields": 1
+         "form-fields": 1,
+         "bidi-isolate": 1
         }
        }
       },
       "sign-in": {
        "page.tsx": {
-        "select-arrow": 1,
-        "raw-markup": 1
+        "select-arrow": 1
        }
       },
       "support": {
@@ -157,6 +152,11 @@
          "hover-state": 1
         }
        }
+      },
+      "gallery": {
+       "live.tsx": {
+        "modal-transition": 1
+       }
       }
      },
      "components": {
@@ -168,13 +168,11 @@
         "bounce": 1
        },
        "dialog.tsx": {
-        "scroll-lock": 1
+        "scroll-lock": 1,
+        "modal-transition": 1
        },
        "button.tsx": {
         "hover-state": 1
-       },
-       "input.tsx": {
-        "raw-markup": 1
        }
       },
       "auth-frame.tsx": {
@@ -205,15 +203,6 @@
        "steps-b.tsx": {
         "placeholder-label": 1
        },
-       "decide.tsx": {
-        "raw-markup": 1
-       },
-       "figures-more.tsx": {
-        "raw-markup": 1
-       },
-       "figures-posts.tsx": {
-        "raw-markup": 1
-       },
        "submit.tsx": {
         "hover-state": 1
        }
@@ -221,9 +210,6 @@
       "owner": {
        "filters.tsx": {
         "select-arrow": 1
-       },
-       "page.tsx": {
-        "raw-markup": 1
        }
       },
       "signup": {
@@ -233,9 +219,6 @@
        "pay-step.tsx": {
         "hover-state": 1
        }
-      },
-      "doc-view.tsx": {
-       "raw-markup": 1
       },
       "lang-switch.tsx": {
        "hover-state": 1
@@ -249,7 +232,8 @@
      "styles": {
       "owner-theme.css": {
        "glass-edge": 1,
-       "hover-state": 1
+       "hover-state": 1,
+       "elevation-levels": 1
       }
      }
     }
@@ -308,7 +292,9 @@
       "arabic-body": 1,
       "spacing-scale": 5,
       "selection-style": 1,
-      "flat-gradient": 2
+      "flat-gradient": 2,
+      "accent-count": 1,
+      "mixed-greys": 1
      }
     },
     "index.html": {
@@ -420,7 +406,8 @@
       "depth.css": {
        "spacing-scale": 2,
        "safe-area": 1,
-       "logical-css": 3
+       "logical-css": 3,
+       "parallax": 1
       },
       "r3f.css": {
        "spacing-scale": 4,
@@ -465,7 +452,8 @@
      "img-size": 1,
      "share-meta": 1,
      "scroll-lock": 1,
-     "escape-key": 1
+     "escape-key": 1,
+     "nested-cards": 8
     }
    },
    "cap-gpgpu": {
@@ -547,7 +535,8 @@
        "safe-area": 1
       },
       "base.css": {
-       "selection-style": 1
+       "selection-style": 1,
+       "accent-count": 1
       },
       "path.css": {
        "safe-area": 1,
@@ -577,7 +566,8 @@
     },
     "02-reveal.html": {
      "share-meta": 1,
-     "scroll-hijack": 1
+     "scroll-hijack": 1,
+     "parallax": 2
     },
     "04-detail.html": {
      "share-meta": 1
@@ -586,7 +576,8 @@
      "share-meta": 1
     },
     "05-arabic.html": {
-     "share-meta": 1
+     "share-meta": 1,
+     "parallax": 1
     },
     "index.html": {
      "spacing-scale": 1,
@@ -1090,7 +1081,8 @@
      "share-meta": 1
     },
     "7-rtl.html": {
-     "share-meta": 1
+     "share-meta": 1,
+     "bidi-isolate": 2
     },
     "index.html": {
      "share-meta": 1
@@ -1104,7 +1096,8 @@
    "w-editor": {
     "beams-export.html": {
      "webgl-budget": 1,
-     "heading-wrap": 1
+     "heading-wrap": 1,
+     "accent-count": 1
     },
     "gallery-export.html": {
      "webgl-budget": 1,
@@ -1112,7 +1105,8 @@
     },
     "orb-export.html": {
      "webgl-budget": 1,
-     "heading-wrap": 1
+     "heading-wrap": 1,
+     "accent-count": 1
     }
    },
    "w-effects-lift": {
@@ -1132,7 +1126,9 @@
      "viewport-unit": 1,
      "logical-css": 1,
      "tap-target": 1,
-     "machine-words": 2
+     "machine-words": 2,
+     "accent-count": 1,
+     "mixed-greys": 1
     }
    },
    "w-intake-stages": {
@@ -1210,6 +1206,9 @@
        "layout-anim": 1,
        "reduced-motion": 1,
        "tap-target": 1
+      },
+      "tokens.css": {
+       "mixed-greys": 1
       }
      },
      "delivery.html": {
@@ -1234,7 +1233,8 @@
       "share-meta": 1
      },
      "signin.html": {
-      "share-meta": 1
+      "share-meta": 1,
+      "nested-cards": 2
      },
      "states.html": {
       "share-meta": 1
@@ -1321,7 +1321,8 @@
    },
    "w-domain-connect": {
     "sample-guide-tasjeel-ar.html": {
-     "share-meta": 1
+     "share-meta": 1,
+     "bidi-isolate": 8
     }
    },
    "w-site-mubinflow": {
