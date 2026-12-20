@@ -1,6 +1,6 @@
 // What the client does in a logo order, as one door (LEDGER 4rf, 4rl,
 // 4rn, 4ry): pick (changeable for five minutes), one more set, feedback
-// on a concept, a change to a piece (one free change for each piece,
+// on a concept, a change to a piece (two rounds for each piece,
 // by the engine's decideRevision), a correction of the client's own
 // facts, and acceptance. Each is checked by `mayAsk` and recorded as
 // one event; nothing else adds these events.
@@ -11,7 +11,7 @@ import { logoLine, pickLockedLine } from "./logo-client";
 import { mayAsk, logoState } from "./logo-order";
 import type { LogoEvents } from "./logo-ports";
 
-/** The pieces a change may be asked for, one free change each. */
+/** The pieces a change may be asked for, two rounds each. */
 export const LOGO_PIECES = ["logo", "business-cards", "signature",
   "stamp"] as const;
 

@@ -136,14 +136,18 @@ describe("revisions of a period", () => {
     expect(await marketingRevisionState(r.store, r.client, period))
       .toEqual({ pieces: 9, used: [{ piece: uid(700), kind: "minor" }] });
   });
-  it("refuses a second minor revision of one piece", async () => {
-    const r = await revRig(9);
-    await keep(r, 1, 0, "minor");
+  it("allows two revision rounds of one piece and refuses the third",
+    async () => {
+      const r = await revRig(9);
+      await keep(r, 1, 0, "minor");
+      expect(await ask(r, 0, "use a female voice")).toMatchObject(
+        { ok: true, kind: "minor" });
+      await keep(r, 2, 0, "minor");
     expect(await ask(r, 0, "use a female voice")).toMatchObject(
       { ok: false, code: "request-routing" });
     expect(await ask(r, 1, "use a female voice")).toMatchObject(
       { ok: true, kind: "minor" });
-  });
+    });
   it("allows a rework for 2 of 9 pieces and refuses the 3rd",
     async () => {
       const r = await revRig(9);
@@ -178,6 +182,7 @@ describe("revisions of a period", () => {
     async () => {
       const r = await revRig(9);
       await keep(r, 1, 0, "minor");
+      await keep(r, 2, 0, "minor");
       const a = await ask(r, 0, "use a female voice");
       expect(a).toMatchObject({ ok: false, code: "request-routing",
         order: uid(400), offer: "new-piece" });
@@ -210,7 +215,7 @@ describe("revisions of a period", () => {
       const c = await r.store.list(r.client, "client-change");
       expect(c.ok && c.records[0]!.record).toMatchObject({
         revision: "minor", wordsData: "female voice" });
-      expect(await go(501)).toMatchObject({ ok: false,
-        code: "request-routing" });
+      // the piece waits no longer: a second ask on it is refused
+      expect(await go(501)).toMatchObject({ ok: false, code: "refused" });
     });
 });

@@ -14884,7 +14884,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-client-arabic.test.ts"
+    "packages/contract/tests/marketing-client-arabic.test.ts",
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -15195,11 +15196,9 @@
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",
     "not post (4gl).\""
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -22732,9 +22731,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "// A full rework is allowed once per piece, for at most a ",
-    "quarter of ⏎ // the package's pieces (rounded down, at ",
-    "least one). More is a change"
+    "// the two, once per piece, for at most a quarter of the ",
+    "package's ⏎ // pieces (rounded down, at least one). More ",
+    "is a change order. A request"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34107,7 +34106,7 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "// never); one free revision; then the delivery zip with ",
+    "// never); two revision rounds; then the delivery zip with ",
     "the set-up ⏎ * engine decides; a regulated client's is ",
     "never approved). */"
    ],
@@ -34191,8 +34190,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* (a doubtful request is a small change: the client is ",
-    "never asked to"
+    "* never asked to sort their own words). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40448,8 +40446,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44589,8 +44587,8 @@
    "kinds": "social-content social-campaigns",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48739,8 +48737,8 @@
    "kinds": "website social-content seo-geo",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50978,9 +50976,8 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "change, and 48 hours of silence approves it (4ry; never ",
-    "for a regulated ⏎ two revision rounds (4qr); silence never ",
-    "approves it (4rm), and"
+    "never for a regulated client). A website: two revision ",
+    "rounds (4qr); ⏎ silence never approves it (4rm), and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59683,8 +59680,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62279,8 +62276,8 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68227,8 +68224,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78438,8 +78435,8 @@
    "kinds": "social-campaigns",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -81037,8 +81034,8 @@
    "kinds": "social-campaigns",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84012,8 +84009,8 @@
    "kinds": "all",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86025,8 +86022,8 @@
    "kinds": "seo-geo",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88257,8 +88254,8 @@
    "kinds": "social-content",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88883,8 +88880,8 @@
    "rules": 5,
    "kinds": "social-content",
    "words": [
-    "(4ry), never for a regulated client. A correction of the ",
-    "client's own facts is ⏎ free and never the"
+    "piece (4ry), never for a regulated client. A correction of ",
+    "the ⏎ client's own facts is free and never a round (4rl)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97993,8 +97990,8 @@
    "kinds": "website",
    "words": [
     "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
-    "change per piece (4ry). Feedback must"
+    "price (4qq, 4qy). ⏎ must be specific and workable, inside ",
+    "the signed brief; a vague point goes"
    ],
    "check": "review",
    "reasonKey": "guidance",

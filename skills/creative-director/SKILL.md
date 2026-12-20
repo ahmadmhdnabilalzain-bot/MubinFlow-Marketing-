@@ -16,7 +16,7 @@ description: >-
 Rival bar: above every named reference (4mw, 4nt, 4nm, 4sl); never
 re-skin (4mt). Pass mark: [review bar](checklists/review-bar.md).
 Rounds: website, logo two (4qr; logo: five routes, a swap is a round);
-social one free change, 48 h silence approves, not regulated (4ry);
+social two rounds too, 48 h silence approves, not regulated (4ry);
 facts free (4rl).
 
 ## Start here: the client's words, and the file to open

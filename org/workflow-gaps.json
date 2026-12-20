@@ -538,12 +538,12 @@
   {
    "id": "SOC-12",
    "journey": "social-content",
-   "step": "one free revision",
+   "step": "two revision rounds",
    "code": "packages/host-prod/src/social-ports.ts:socialBookPorts",
    "test": [
     "packages/host-prod/tests/social-ports.test.ts:",
-    "approve and comment come from the app's act source; one free ",
-    "change runs on a real comment, a second is refused"
+    "approve and comment come from the app's act source; two revision ",
+    "rounds run on real comments, a third is refused"
    ],
    "live": "docs/verification/w-socprod-run.txt",
    "unit": "W-SOCPROD",
@@ -797,9 +797,9 @@
   {
    "id": "SEO-12",
    "journey": "seo-geo",
-   "step": "one free revision",
+   "step": "two revision rounds",
    "code": "packages/worker-service/src/search-client.ts:clientComment",
-   "test": "tests/journeys/seo-geo.test.ts:SEO-12: one free revision",
+   "test": "tests/journeys/seo-geo.test.ts:SEO-12: two revision rounds",
    "live": "docs/verification/w-g5-seo-client-steps.txt",
    "unit": "W-G5",
    "status": "proven",
@@ -1072,11 +1072,11 @@
   {
    "id": "LOGO-12",
    "journey": "logo",
-   "step": "one free revision",
+   "step": "two revision rounds",
    "code": "packages/worker-service/src/logo-acts.ts:logoAct",
    "test": [
-    "tests/journeys/order-steps.test.ts:LOGO-12: one free cha",
-    "nge for each piece, by decideRevision"
+    "tests/journeys/order-steps.test.ts:LOGO-12: two rounds for ",
+    "each piece, by decideRevision"
    ],
    "live": "docs/verification/w-logo-m-run.txt",
    "unit": "W-LOGO-M",
@@ -1327,11 +1327,11 @@
   {
    "id": "CAM-12",
    "journey": "social-campaigns",
-   "step": "one free revision",
+   "step": "two revision rounds",
    "code": "packages/engine/src/marketing/revisions.ts:decideRevision",
    "test": [
     "packages/engine/tests/marketing/revisions.test.ts:",
-    "4ry: one free revision per piece"
+    "4qr: two revision rounds per piece"
    ],
    "live": null,
    "unit": "W-J2",

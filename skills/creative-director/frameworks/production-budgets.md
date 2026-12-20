@@ -34,7 +34,7 @@ figure in dirhams. Scope levers that cut effort without cutting quality:
 - One camera and a skilled crew in place of a large unit.
 - Fewer locations, fewer wardrobe changes, one day not two.
 - Remote-edit; the rounds of the order are included (two for a website
-  or a logo, 4qr; one free change per social piece, 4ry), further rework
+  or a logo, and two per social piece, 4qr), further rework
   is refused plainly.
 
 ## Scope review

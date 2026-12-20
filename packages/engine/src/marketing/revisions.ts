@@ -1,10 +1,19 @@
-// Revisions (LEDGER 4ez, step 12). Each piece has one minor revision.
-// A full rework is allowed once per piece, for at most a quarter of
-// the package's pieces (rounded down, at least one). More is a change
-// order. A request is sorted by rules first; a doubtful one goes back
-// to the client with the two choices, never guessed.
+// Revisions (LEDGER 4qr, 4ez). Each piece has two revision rounds, of
+// either kind; a third request is not a round. A full rework is one of
+// the two, once per piece, for at most a quarter of the package's
+// pieces (rounded down, at least one). More is a change order. A request
+// is sorted by rules first; a doubtful one goes back to the client with
+// the two choices, never guessed.
 
 export type RevisionKind = "minor" | "full";
+
+/** The revision rounds every piece includes (LEDGER 4qr). */
+export const REVISION_ROUNDS = 2;
+
+/** Rounds a stored order or piece has used. Older records held a flag
+ * (true was the one round then); a number is the count. */
+export const roundsOf = (v: unknown): number =>
+  typeof v === "number" ? v : v === true ? 1 : 0;
 
 /** One revision already used, as the period counts it. */
 export type RevisionUsed = { piece: string; kind: RevisionKind };
@@ -24,11 +33,12 @@ export function reworkAllowance(pieces: number): number {
 export function revisionsLeft(s: RevisionState, piece: string):
   { minor: number; full: number; fullForPeriod: number } {
   const mine = s.used.filter((u) => u.piece === piece);
-  const minor = mine.some((u) => u.kind === "minor") ? 0 : 1;
+  const minor = Math.max(0, REVISION_ROUNDS - mine.length);
   const fullUsed = s.used.filter((u) => u.kind === "full");
   const fullForPeriod = Math.max(0,
     reworkAllowance(s.pieces) - fullUsed.length);
-  const full = mine.some((u) => u.kind === "full") ? 0 : fullForPeriod;
+  const full = minor === 0 || mine.some((u) => u.kind === "full")
+    ? 0 : fullForPeriod;
   return { minor, full, fullForPeriod };
 }
 
@@ -77,25 +87,23 @@ export async function classifyRequest(request: string,
 
 export type RevisionDecision =
   | { ok: true; kind: RevisionKind }
-  | { ok: false; reason: "revision-used" | "minor-used" | "rework-used"
+  | { ok: false; reason: "revision-used" | "rework-used"
     | "rework-quota"; message: string; requestRouting: true;
     offer?: "new-piece" };
 
 /** May this request be granted free, or is it a new order? */
 export function decideRevision(s: RevisionState, piece: string,
   kind: RevisionKind): RevisionDecision {
-  // LEDGER 4ry: one free revision per piece, of either kind; a second
+  // LEDGER 4qr: two revision rounds per piece, of either kind; a third
   // request is declined politely and a new piece is offered
-  if (s.used.some((u) => u.piece === piece)) {
+  if (s.used.filter((u) => u.piece === piece).length >= REVISION_ROUNDS) {
     return { ok: false, reason: "revision-used", requestRouting: true,
-      offer: "new-piece", message: "This piece has had its one free "
-        + "revision. We would be glad to make you a new piece instead." };
+      offer: "new-piece", message: "This piece has had its two "
+        + "revision rounds. We would be glad to make you a new piece "
+        + "instead." };
   }
   const left = revisionsLeft(s, piece);
-  if (kind === "minor") return left.minor > 0 ? { ok: true, kind }
-    : { ok: false, reason: "minor-used", requestRouting: true,
-      message: "the piece's minor revision is used; a further change "
-        + "needs a new order" };
+  if (kind === "minor") return { ok: true, kind };
   if (s.used.some((u) => u.piece === piece && u.kind === "full")) {
     return { ok: false, reason: "rework-used", requestRouting: true,
       message: "this piece has had its full rework; a further one "

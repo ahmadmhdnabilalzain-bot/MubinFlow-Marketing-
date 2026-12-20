@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1c582177ce",
+   "hash":"09d4741983",
    "tags":[
    "frameworks","reads","playbooks","briefs","review","client","creative",
    "signing"
@@ -833,7 +833,7 @@
   ]},
   {"file":
    "first-time-right.md",
-   "hash":"6ff0c2c0d6",
+   "hash":"a0fb490c82",
    "tags":[
    "client","brief","direction","preview","step","never","approves",
    "piece"
@@ -871,9 +871,9 @@
   ]},
   {"file":
    "handling-client-notes.md",
-   "hash":"e85ae0396c",
+   "hash":"8ceb3f4fe9",
    "tags":[
-   "notes","brief","move","rounds","client","change","date","line"
+   "notes","brief","rounds","move","client","date","line","work"
   ],"sections":[
    [1,1,"Framework: handling client notes"],
    [9,2,"When to use it, and when not"],
@@ -1090,7 +1090,7 @@
   ]},
   {"file":
    "production-budgets.md",
-   "hash":"0dec00a9ab",
+   "hash":"3bd2f2dbec",
    "tags":[
    "plan","scope","budgets","client","location","real","refused","effort"
   ],"sections":[
@@ -2426,7 +2426,7 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"4ab21ac1cd",
+   "hash":"74798d8360",
    "tags":[
    "client","idea","note","work","done","show","pitch","problem"
   ],"sections":[

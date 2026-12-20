@@ -75,7 +75,7 @@
     "unpaid": "This order is not paid yet.",
     "closed": "This is closed.",
     "exists": "This is already there.",
-    "revision-used": "Your free revision is used. Ask us for a new set.",
+    "revision-used": "Your two revision rounds are used. Ask us for a new set.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
@@ -966,9 +966,9 @@
       "approve": "Approve the change set",
       "comment": "Your comment",
       "commentHint": "What should we change?",
-      "send": "Send for the free revision",
-      "commentsOpen": "Send comments (one free revision)",
-      "revisionUsed": "Your free revision is used.",
+      "send": "Send for revision",
+      "commentsOpen": "Send comments (two revision rounds)",
+      "revisionUsed": "Your two revision rounds are used.",
       "where": "Seen at",
       "none": "Nothing found here.",
       "level": {
@@ -1165,7 +1165,7 @@
       "record_1": "The chat is kept as the record of what you selected.",
       "record_2": "It cannot be changed after you pay.",
       "record_3": "We check our delivery against it.",
-      "revision_1": "The price includes one minor revision.",
+      "revision_1": "The price includes two revision rounds.",
       "revision_2": "Your feedback must be clear: name the points to change.",
       "change_1": "Anything more is a paid new order.",
       "change_2": "You pay for it before the work starts.",
@@ -1616,7 +1616,7 @@
       "posts": {
         "q": "When is a social post approved?",
         "a1": "We email you a preview link when it is ready.",
-        "a2": "Sign in to approve it or comment: one free revision.",
+        "a2": "Sign in to approve it or comment: two revision rounds.",
         "a3": "With no reply, it is approved after forty-eight hours.",
         "a4": "A website is never approved by silence."
       },

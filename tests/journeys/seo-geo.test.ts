@@ -206,7 +206,7 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
       expect(o.approvedBy).toBe("silence");
       expect(zips).toEqual(["search-pack.zip"]);
     });
-  it("SEO-12: one free revision, then a new set is offered", async () => {
+  it("SEO-12: two revision rounds, then a new set is offered", async () => {
     const said: Said[] = [];
     const o = await start(said, []);
     expect((await clientComment(o, portsOf(said), "change the title "
@@ -214,6 +214,9 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
     await tick(o, portsOf(said), at(1), rules);
     expect(said.filter((m) => m.kind === "preview")).toHaveLength(2);
     expect((await clientComment(o, portsOf(said), "again", at(2))).ok)
+      .toBe(true);
+    await tick(o, portsOf(said), at(3), rules);
+    expect((await clientComment(o, portsOf(said), "a third", at(4))).ok)
       .toBe(false);
   });
   it("SEO-13: delivery is a zip with the set-up guides, both languages",

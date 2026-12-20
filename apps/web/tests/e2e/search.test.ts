@@ -1,7 +1,7 @@
 // The client's doors on the search order (LEDGER 4ry, 4sy), in a real
 // browser, signed in: the preview link in the client's messages opens
 // the change set in English and in Arabic, the buttons approve it or
-// send the one free revision, and the second comment is declined.
+// send a revision round (two are included).
 import { spawnSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -84,16 +84,16 @@ describe("the search order's client doors", () => {
       await ctx.close();
     }, 180_000);
 
-  it("one free revision, then the second is declined in words",
+  it("a comment starts a revision round (two are included)",
     async () => {
       const { p, ctx } = await as();
       await p.goto(`${app.url}${at("S3")}`);
       await p.click("summary:has-text('Send comments')");
       await p.fill("textarea[name=comment]", "change the title wording");
-      await p.click("button:has-text('Send for the free revision')");
+      await p.click("button:has-text('Send for revision')");
       await p.waitForSelector("main [role=status]");
       await p.goto(`${app.url}${at("S3")}`);
-      expect(await main(p)).toMatch(/preparing|free revision is used/i);
+      expect(await main(p)).toMatch(/preparing|revision rounds are used/i);
       await ctx.close();
     }, 180_000);
 

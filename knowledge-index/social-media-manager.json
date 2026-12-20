@@ -18,7 +18,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"6210e163ae",
+   "hash":"abb41d53de",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
@@ -2775,7 +2775,7 @@
   ]},
   {"file":
    "signoff-workflow.md",
-   "hash":"9945830ee1",
+   "hash":"685955d0db",
    "tags":[
    "release","approval","client","post","standing","claims","rule",
    "approver"
@@ -2787,15 +2787,15 @@
    [40,2,"Standing releases"],
    [54,2,"Event and weekend releases"],
    [64,2,"Rules"],
-   [78,2,"Escalation"],
-   [85,2,"Quality gate"],
-   [91,2,"Output"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [106,2,"Platform steps that sit inside the chain (read 2026-12-…"],
-   [117,2,"Advanced method: the sign-off ledger"],
-   [124,2,"Traps"],
-   [132,2,"Choosing (additional)"]
+   [77,2,"Escalation"],
+   [84,2,"Quality gate"],
+   [90,2,"Output"],
+   [94,2,"Failure modes"],
+   [101,2,"Effort"],
+   [105,2,"Platform steps that sit inside the chain (read 2026-12-…"],
+   [116,2,"Advanced method: the sign-off ledger"],
+   [123,2,"Traps"],
+   [131,2,"Choosing (additional)"]
   ]},
   {"file":
    "social-commerce-and-dm-funnels.md",

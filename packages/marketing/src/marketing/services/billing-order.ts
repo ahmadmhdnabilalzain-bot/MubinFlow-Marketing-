@@ -4,7 +4,8 @@
 // Every free check runs before a card is touched. No money logic is
 // here: sums and rules come from the engine.
 import {
-  MarketingServiceOrder, type MarketingServiceChange,
+  MARKETING_REVISION_ROUNDS, MarketingServiceOrder,
+  type MarketingServiceChange,
 } from "@payroll/contract";
 import {
   marketingChangePrice, marketingInquiryGaps, marketingRevisionCheck,
@@ -308,9 +309,10 @@ export async function marketingOrderRevision(e: Env, input: unknown):
   const r = marketingRevisionCheck({ points: i.points,
     delivered: i.delivered,
     roundsLeft: o.state === "delivered" || o.state === "working"
-      ? 1 - o.roundsUsed : 0 });
+      ? MARKETING_REVISION_ROUNDS - o.roundsUsed : 0 });
   if (r.verdict === "start") {
-    const next = { ...o, roundsUsed: 1, state: "working" as const };
+    const next = { ...o, roundsUsed: o.roundsUsed + 1,
+      state: "working" as const };
     const wr = await e.ports.store.replace(i.client, COLLECTION, next,
       held.version);
     if (!wr.ok) return marketingBillingRefuse("store-failed", wr.message);

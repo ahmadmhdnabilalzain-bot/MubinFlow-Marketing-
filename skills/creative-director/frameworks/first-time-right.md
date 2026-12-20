@@ -26,10 +26,10 @@ this order, because each one is cheaper than the one after it.
    production (mood boards, style frames, a script or storyboard).
    Done when the approval is recorded against the brief version.
 3. **Show the preview as agreed (4ry, 4rm, 4qr).** A social piece:
-   the preview link is emailed at once, the client has one free
-   change, and 48 hours of silence approves it (4ry; never for a regulated
-   client). A website:
-   two revision rounds (4qr); silence never approves it (4rm), and
+   the preview link is emailed at once, the client has two
+   revision rounds (4qr), and 48 hours of silence approves it (4ry;
+   never for a regulated client). A website: two revision rounds (4qr);
+   silence never approves it (4rm), and
    seven days after the last round with no approval the client is
    asked by email what exactly is wrong. A logo: two revision
    rounds (4qr). Nothing may reach a preview that the agency would

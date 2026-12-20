@@ -85,7 +85,7 @@ export type MarketingGuideTask = z.infer<typeof MarketingGuideTask>;
 export const MARKETING_REQUEST_ROUTING_STATES = ["awaiting-quote", "quoted",
   "paid", "used"] as const;
 
-/** A change asked for beyond the one free revision, or that is not a
+/** A change asked for beyond the two revision rounds, or that is not a
  * revision (LEDGER 4ea): quoted, paid, and only then does a round
  * open. Key: job and number. */
 export const MarketingJobRequestRouting = z.strictObject({

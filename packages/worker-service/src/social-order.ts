@@ -4,10 +4,11 @@
 // payment (nothing is made before it), the first set made within the
 // tick of payment, each piece judged by the senior seat before the
 // client sees it, previewed to the client at once, one reminder after
-// 24 hours, approved by 48 hours of silence, one free change, and the
+// 24 hours, approved by 48 hours of silence, two revision rounds, and the
 // package delivered when every piece is approved. The client's own
 // steps wait for the client, with a message; the 30-day close is the
 // scheduler's (it marks the record `closed`).
+import { roundsOf } from "@payroll/engine/marketing";
 import { queueClientMessage } from "./client-messages";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
@@ -42,8 +43,10 @@ const previewOf = (c: Ctx, p: PieceState) =>
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 async function show(c: Ctx, p: PieceState, line: "preview" | "revised") {
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
-  await tell(c, `${p.id}/${line}/${p.stage}`, "preview", socialLine(line,
-    { ...slots(p), hours: WINDOW }), previewOf(c, p));
+  const n = roundsOf(p.revised);
+  await tell(c, `${p.id}/${line}${n > 1 ? `-${n}` : ""}/${p.stage}`,
+    "preview", socialLine(line, { ...slots(p), hours: WINDOW }),
+    previewOf(c, p));
 }
 
 /** The senior seat judges a piece before the client sees it; a piece
@@ -67,7 +70,7 @@ async function makeFirstSet(c: Ctx, count: number): Promise<JobResult> {
   for (const m of made.pieces) {
     const v = await vetted(c, m);
     const p: PieceState = { ...(v ?? m), status: "held", stage: "first",
-      reminded: false, revised: false };
+      reminded: false, revised: 0 };
     c.rec.pieces.push(p);
     if (v) await show(c, p, "preview");
     else await tell(c, `${p.id}/hold`, "stage", socialLine("hold",
@@ -89,8 +92,9 @@ async function takeAct(c: Ctx, a: ClientAct) {
     const d = freeChange(c.rec.pieces, p, a.text);
     if (d.ok) {
       p.status = "revising"; p.request = a.text;
-      await tell(c, `${p.id}/revising`, "stage", socialLine("revising",
-        slots(p)));
+      const n = roundsOf(p.revised);
+      await tell(c, `${p.id}/revising${n > 0 ? `-${n + 1}` : ""}`, "stage",
+        socialLine("revising", slots(p)));
     } else {
       await tell(c, `${p.id}/revision-used`, "stage",
         socialLine("revision-used"));
@@ -103,7 +107,7 @@ async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
     const next = await c.p.revise(c.client, c.order, p, p.request ?? "");
     Object.assign(p, next, { status: "waiting", stage: "final",
-      revised: true });
+      revised: roundsOf(p.revised) + 1 });
     await show(c, p, "revised");
   }
 }

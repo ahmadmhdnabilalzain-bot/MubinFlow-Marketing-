@@ -53,7 +53,7 @@ const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
 };
 
 /** The client's act on the preview: approve it, or send comments (the
- * client app calls this; one free revision, then a new set is offered). */
+ * client app calls this; two rounds, then a new set is offered). */
 export async function recordClientAct(e: JobEnv,
   client: string, id: string, at: string, act: { kind: "approve" }
     | { kind: "comment"; text: string }):

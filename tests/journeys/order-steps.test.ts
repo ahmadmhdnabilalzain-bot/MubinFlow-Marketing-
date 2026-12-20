@@ -205,12 +205,13 @@ describe("logo: the client's steps at review", () => {
       expect(k.some((m) => m.endsWith("/delivery"))).toBe(false);
       expect(k.filter((m) => m.includes("/reminder/"))).toHaveLength(1);
     });
-  it("LOGO-12: one free change for each piece, by decideRevision",
+  it("LOGO-12: two rounds for each piece, by decideRevision",
     async () => {
       const x = await toReview(true);
       const ask = (piece: "logo" | "stamp") => logoAct(x.env, x.ev,
         x.client, x.order, { kind: "change", piece,
           text: "make the colour warmer" }, x.at(8));
+      expect((await ask("logo")).ok).toBe(true);
       expect((await ask("logo")).ok).toBe(true);
       expect(await ask("logo")).toMatchObject({ ok: false,
         code: "revision-used" });

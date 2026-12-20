@@ -8,7 +8,7 @@ import path from 'node:path';
 import {
   ROOT, poolFiles, passMarkFaults, secondScorecardFaults, SIX_WEIGHTS,
   oneRoundFaults, silenceFaults, pictureRouteFaults, PIC_KEPT, REF_BANNER,
-  vatFaults,
+  vatFaults, oneFreeFaults, codeFiles,
 } from './lib/contra-pool.mjs';
 import { vatKept, VAT_KEPT } from './lib/contra-vat-kept.mjs';
 import { copyAmbitionFaults } from './lib/ambition-gate.mjs';
@@ -181,4 +181,34 @@ test('4rb: each refusal the check makes is stated in the rule', () => {
   }
   assert.deepEqual(copyAmbitionFaults(
     'A site that makes the bakery the name a district reaches for.'), []);
+});
+
+const CLIENT_TEXT = ['org/social-client-lines.json',
+  'org/client-arabic/en.json', 'org/workflow-gaps.json',
+  'org/rival-gaps/social-content.json', 'apps/web/src/messages/en.json',
+  'packages/signup/texts/terms.md'].map((f) => [f, read(f)]);
+
+test('4qr: no pack, text or code line says one free revision', () => {
+  const all = [...POOL, ...codeFiles(), ...CLIENT_TEXT];
+  assert.deepEqual(found(oneFreeFaults, all), []);
+});
+
+test('4qr: the free-revision check sees the old rule, not a quote', () => {
+  for (const l of ['The client has one free change per piece (4ry).',
+    'Your free revision is used.', 'Send comments (one free revision)',
+    'The price includes one minor revision.', 'only one revision is']) {
+    assert.equal(oneFreeFaults(l).length, 1, l);
+  }
+  assert.deepEqual(oneFreeFaults('the owner: "a one free revision" and '
+    + 'the rule beside it: two rounds (4qr)'), []);
+  assert.deepEqual(oneFreeFaults('two revision rounds (4qr)'), []);
+});
+
+test('4qr: the code counts two rounds, and a third is refused', () => {
+  const eng = read('packages/engine/src/marketing/revisions.ts');
+  assert.match(eng, /REVISION_ROUNDS = 2/);
+  const bill = read('packages/marketing/src/marketing/services/'
+    + 'billing-order.ts');
+  assert.match(bill, /MARKETING_REVISION_ROUNDS - o\.roundsUsed/);
+  assert.doesNotMatch(bill, /1 - o\.roundsUsed/);
 });

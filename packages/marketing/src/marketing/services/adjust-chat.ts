@@ -70,7 +70,7 @@ const MAX_REQUEST = 600;
 type Route = { route: "revision" | "request-routing"; reason?: string };
 
 /** The code's judgement of one turn: why it is refused, or the route
- * its request takes (LEDGER 4ea): the one free revision when the
+ * its request takes (LEDGER 4qr): a revision round when the
  * feedback is clear and workable, else a paid new order. */
 function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   delivered: readonly string[], left: number): string | Route | null {

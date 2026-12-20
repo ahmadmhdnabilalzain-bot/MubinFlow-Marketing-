@@ -1,10 +1,10 @@
 // The rules of the social order that are decisions, not steps: when a
-// reminder is due, when silence approves, what one free change allows.
+// reminder is due, when silence approves, what two revision rounds allow.
 // Each is the engine's own function (LEDGER 4ry); nothing here is a
 // second reading of the rule.
 import {
   classifyByRules, decideRevision, marketingSilenceVerdict,
-  MARKETING_REMINDER_HOURS, type RevisionDecision,
+  MARKETING_REMINDER_HOURS, roundsOf, type RevisionDecision,
 } from "@payroll/engine/marketing";
 import type { PieceState } from "./social-order-types";
 
@@ -26,13 +26,13 @@ export function silenceApproves(p: PieceState, regulated: boolean,
   return v.approved ? v : null;
 }
 
-/** May the piece have a free change? One for each piece, of either kind
- * (a doubtful request is a small change: the client is never asked to
- * sort their own words). */
+/** May the piece have a revision round? Two for each piece (4qr), of
+ * either kind (a doubtful request is a small change: the client is
+ * never asked to sort their own words). */
 export function freeChange(all: readonly PieceState[], p: PieceState,
   request: string): RevisionDecision {
   const kind = classifyByRules(request) === "full" ? "full" : "minor";
-  return decideRevision({ pieces: all.length, used: all.filter(
-    (x) => x.revised).map((x) => ({ piece: x.id, kind: "minor" as const })) },
-  p.id, kind);
+  return decideRevision({ pieces: all.length, used: all.flatMap((x) =>
+    Array.from({ length: roundsOf(x.revised) }, () => ({ piece: x.id,
+      kind: "minor" as const }))) }, p.id, kind);
 }
