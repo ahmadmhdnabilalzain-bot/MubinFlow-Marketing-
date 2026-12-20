@@ -1609,7 +1609,6 @@
     "wordLabel": "Your confirming word",
     "signBrief": "Sign the brief",
     "confirmPage": "Confirm this page",
-    "ownerOnly": "Only the owner of this account can sign.",
     "done": "Thank you. Your word is recorded.",
     "errWord": "That is not the confirming word. Nothing was signed.",
     "errNotReady": "That step is not ready for your word yet.",
@@ -1630,6 +1629,16 @@
         "title": "-",
         "body": "-"
       }
+    },
+    "changes": "What changed since you last read it",
+    "open": "Still open",
+    "listTitle": "Orders waiting for your word",
+    "noOrders": "No orders found.",
+    "state": {
+      "sign-brief": "Sign the brief",
+      "confirm-readback": "Confirm the page",
+      "readback-pending": "We are writing the page",
+      "none": "Nothing to do"
     }
   }
 }
