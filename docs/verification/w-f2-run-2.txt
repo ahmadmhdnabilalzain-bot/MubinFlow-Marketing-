@@ -1,0 +1,16 @@
+W-F2 live run 2, 2026-12-20T05:35:36.112Z
+== 1. the client's pick, locked, joins the order
+pick filed: ok; it locks at 2026-12-07T09:05:00.000Z
+TICK inside the five minutes: picks on order=0 payments=0 flow/maker calls=[] errors=none
+TICK after the lock: picks on order=1 payments=0 flow/maker calls=["maker:website-visuals"] errors=none
+== 2. a verified payment moves the order within one tick
+TICK before payment (the order waits at payment): picks on order=1 payments=0 flow/maker calls=[] errors=none
+verified payment event recorded: true
+TICK the tick after the event: picks on order=1 payments=1 flow/maker calls=["maker:website-build"] errors=none
+== 3. a built site of an approved order is delivered as a zip
+TICK the order is approved, no host: picks on order=1 payments=1 flow/maker calls=["maker:website-build"] errors=none
+delivery recorded: ["zip rimal-cafe-site (1 file)"]; client messages: C-0007-J001/delivery-v1/delivery
+TICK again (nothing is delivered twice): picks on order=1 payments=1 flow/maker calls=["maker:website-build"] errors=none
+TICK ten minutes on: the scheduler hands the message on: picks on order=1 payments=1 flow/maker calls=["maker:website-build"] errors=none
+zips on disk: 1; delivery calls: 1
+pushes to the client's device: new-message, new-message, new-message, site-delivered, new-message

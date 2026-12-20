@@ -5,10 +5,11 @@ import {
 } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
-  approvalOf, approver, clientOwned, coveringKind, entries, envelope, facts,
+  approvalOf, approver, asReleaser, clientReleased, clientOwned,
+  ownApproval, coveringKind, entries, envelope, facts,
   noSigner,
   plain, reviewed, signer, unlessStanding, unreleasable, usedAsIs,
-  releaserOf, withApprover,
+  withApprover,
 } from "./helpers";
 import type { Entry } from "./helpers";
 import { recordOf } from "./outward-kit";
@@ -20,16 +21,9 @@ const D3 = "2026-12-06";
 const ca = { name: "Faisal", role: "Owner", date: D2, proof: "Email" };
 const rel = (o: object = {}): MarketingMove => ({ kind: "release",
   by: "Layla", date: D3, level: 1, ...o }) as MarketingMove;
-/** A release by the default person goes to the document's own
- * releaser (4qp): the seat of an agent row, else the person. */
-const own = (e: Entry, m: unknown) => {
-  const k = (m ?? {}) as { kind?: string; by?: string };
-  return k.kind === "release" && k.by === "Layla"
-    ? { ...k, by: releaserOf(e) } : m;
-};
 const run = (e: Entry, status: string, move: unknown, f: object = {},
   patch: object = {}) => marketingApplyMove(
-  envelope(e, { status, ...patch }), own(e, move) as MarketingMove,
+  envelope(e, { status, ...patch }), asReleaser(e, move as MarketingMove),
   facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
@@ -135,16 +129,25 @@ describe("dates against every earlier step", () => {
   });
 });
 
-describe("a release is made by a person", () => {
+describe("a client's release is made by a person", () => {
   it("refuses an agent id", () => {
-    const e = clientOwned();
+    const e = clientReleased();
     const r = run(e, "signed-off", rel({ by: "account-manager" }), {},
-      { ...sOff(e), clientApproval: ca });
+      { ...sOff(e), clientApproval: ownApproval });
     expect(code(r)).toBe("not-a-person");
   });
   it("accepts a person's name", () => {
+    const e = clientReleased();
+    expect(code(run(e, "signed-off", rel(), {},
+      { ...sOff(e), clientApproval: ownApproval }))).toBe("ok");
+  });
+  it("4qp: a human is refused where an agent seat releases", () => {
     const e = plain();
-    expect(code(run(e, "signed-off", rel(), {}, sOff(e)))).toBe("ok");
+    expect(code(run(e, "signed-off", rel({ by: "Layla" }), {}, sOff(e))))
+      .toBe("ok");
+    expect(code(marketingApplyMove(envelope(e, { status: "signed-off",
+      ...sOff(e) }), rel({ by: "Layla" }) as MarketingMove, facts(e))))
+      .toBe("wrong-actor");
   });
 });
 

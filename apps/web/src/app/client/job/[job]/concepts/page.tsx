@@ -5,6 +5,9 @@ import { Badge, Button, Card, EmptyState, Textarea, Status }
 import { requireClientPerson } from "../../../../../server/seat";
 import { conceptsOf, orderOfJob } from
   "../../../../../server/data/mine-concepts";
+import { ConceptChat } from "./chat";
+import { conceptChatOf } from
+  "../../../../../server/data/mine-concept-chat";
 import { moreAction, pickAction } from "./actions";
 
 /** The five concept pictures, large; the client picks one (LEDGER 4qp). */
@@ -19,6 +22,8 @@ export default async function Concepts({ params, searchParams }: {
   const order = await orderOfJob(seat, seat.client, job);
   const r = order ? await conceptsOf(seat, seat.client, order) : null;
   const v = r?.ok ? r.value : null;
+  const cr = order && v && v.concepts.length > 0
+    ? await conceptChatOf(seat, seat.client, order) : null;
   return <div className={"app-scope rise mx-auto max-w-5xl px-4 pb-24 "
     + "pt-6 md:px-8"}>
     <h1 className="app-t-h1">{t("title")}</h1>
@@ -27,6 +32,8 @@ export default async function Concepts({ params, searchParams }: {
       data-testid="concepts-error">{t(q["e"] === "already-picked"
         ? "errAlready" : q["e"] === "unpaid" ? "errUnpaid"
           : q["e"] === "already-asked" ? "errAsked"
+            : ["unavailable", "agent-refused"].includes(q["e"])
+              ? "errChat"
             : q["e"] === "locked" ? "errLocked" : "errOther")}</p> : null}
     {v?.more === "asked" ? <EmptyState className="mt-6"
       icon={<Images size={20} />} title={t("askedTitle")}
@@ -61,8 +68,9 @@ export default async function Concepts({ params, searchParams }: {
                     {(ar ? c.headline.ar || c.headline.en
                       : c.headline.en || c.headline.ar)}</span>
                 </span>
-                <Check size={18} aria-hidden className={"mt-1 shrink-0 "
-                  + "opacity-0 group-has-[:checked]:opacity-100"} />
+                <Check size={18} strokeWidth={1.25} aria-hidden
+                  className={"mt-1 shrink-0 opacity-0 "
+                    + "group-has-[:checked]:opacity-100"} />
               </span>
             </Card></label></li>)}
         </ul>
@@ -89,6 +97,8 @@ export default async function Concepts({ params, searchParams }: {
       <Button type="submit" variant="secondary" size="lg"
         data-testid="more">{t("more")}</Button>
     </form> : null}
+    {cr?.ok ? <ConceptChat job={job} chat={cr.value}
+      canSay={seat.signer.role === "client-owner"} /> : null}
   </div>;
 }
 
@@ -129,7 +139,7 @@ function ChangeForm({ t, v, job }: { t: T; v: V; job: string }) {
   return <form action={pickAction} className="mt-2 grid gap-3"
     data-testid="change-form">
     <input type="hidden" name="job" value={job} />
-    <p className="app-t-small" data-testid="time-left"><bdi>
+    <p className="app-t-small tabular-nums" data-testid="time-left"><bdi>
       {t("changeLeft", { time: clockOf(left) })}</bdi></p>
     <div className="grid gap-2">
       {v.concepts.filter((c) => c.id !== v.pick!.concept).map((c) =>

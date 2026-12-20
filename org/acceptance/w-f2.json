@@ -1,0 +1,30 @@
+{
+  "unit": "W-F2",
+  "branch": "claude/w-f-notify",
+  "sha": "2da63d06",
+  "date": "2026-12-20",
+  "ledger": [
+    "4kg",
+    "4qu",
+    "4rv"
+  ],
+  "checks": [
+    {
+      "cmd": "pnpm notify package test",
+      "output": "org/acceptance/runs/notify-pkg-tests.txt"
+    },
+    {
+      "cmd": "web vitest: notify-api, notify-hooks, notify (tests/)",
+      "output": "org/acceptance/runs/notify-web-tests.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/notify-live.txt",
+  "visual": true,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "Visual: client opt-in component, but no ui-bans tool on keen (4ss)",
+    "No uiBans output and no door trace filed for the opt-in screen",
+    "Live run uses a stand-in push service and a made subscription"
+  ],
+  "status": "not done"
+}

@@ -1,3 +1,4 @@
+import { gatedFetch } from "../../../tools/lib/usage.mjs";
 // The HTTP seam: `fetch`, and a bound on how long one call may take.
 // A test scripts the seam; a live run uses `fetch`. The seam is the
 // only place a request leaves the package. A redirect is a refusal,
@@ -41,7 +42,7 @@ async function readCapped(res: Response, max: number): Promise<Uint8Array> {
 
 /** The real seam. */
 export const fetchHttp: Http = async (r) => {
-  const res = await fetch(r.url, { method: r.method, headers: r.headers,
+  const res = await gatedFetch(r.url, { method: r.method, headers: r.headers,
     redirect: "error", ...(r.signal ? { signal: r.signal } : {}),
     ...(r.body ? { body: r.body as BodyInit } : {}) });
   const headers: Record<string, string> = {};

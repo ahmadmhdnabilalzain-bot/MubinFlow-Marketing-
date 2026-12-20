@@ -7,7 +7,6 @@ import type { MarketingMove, MarketingMoveFacts }
 import type { MarketingStep } from "../../src/marketing/lifecycle";
 import type { MarketingAgentId } from "@payroll/contract";
 import { WalkRefusal } from "./walkthrough-kit";
-import { releaserOf } from "./helpers";
 import type { Doc } from "./walkthrough-kit";
 
 export const PERSON = "Walk Person";
@@ -28,7 +27,9 @@ export function releaseMove(
   date: string,
   level: 0 | 1 | 2,
 ): MarketingMove {
-  const by = releaserOf(e, PERSON);
+  // 4qp: a row an agent seat releases is released by that seat
+  const by = r.releasedBy === "agent" && r.releaseSeat !== undefined
+    ? r.releaseSeat : PERSON;
   const base = { kind: "release" as const, by, date, level };
   return carries(e, r) ? { ...base, clientApproval: clientWords(date) } : base;
 }

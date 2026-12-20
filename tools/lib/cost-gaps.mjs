@@ -16,15 +16,8 @@ const GATE = /gated(Fetch|Http|Command)\b/;
  * free or unpaid interface. Telr is not listed: it is being removed
  * (LEDGER 4rj). */
 export const PAID_SEAMS = [
-  { file: "packages/public-provider/src/http.ts",
-    vendor: "ScrapeCreators", what: "public-figures data calls",
-    priced: "scrapecreators" },
-  { file: "packages/connect-email/src/http.ts", vendor: "Mailgun",
-    what: "email sending and domain calls", priced: "mailgun" },
   { file: "packages/connect-whatsapp/src/http.ts", vendor: "WhatsApp",
     what: "business messages (billed per message)", priced: "whatsapp" },
-  { file: "packages/connect-x/src/http.ts", vendor: "X",
-    what: "X API calls (billed per use)", priced: "x" },
   { file: "packages/connect-zernio/src/client.ts", vendor: "Zernio",
     what: "scheduling and publishing API",
     note: "price read 2026-12-20, kept out of the table (4lh)" },

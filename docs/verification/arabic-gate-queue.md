@@ -26,9 +26,11 @@ then add the group to `org/client-arabic/gated.json`.
 ### zip (9 lines, waiting)
 
 - `zip.line`
-  EN: This is your website. When you get a host, tell us and we will connect
-  it for you.
-  AR: هذا هو موقعك. عندما تحصل على استضافة، أخبرنا وسنربطه لك.
+  EN: This is your website. The guide folder shows, step by step, how to put
+  it online with your own domain name and hosting. For any question, contact
+  support.
+  AR: هذا هو موقعك. يبيّن لك مجلد الدليل خطوة بعد خطوة كيف تنشره على الإنترنت
+  باسم نطاقك واستضافتك الخاصين بك. ولأي سؤال تواصل مع الدعم.
 - `zip.inside`
   EN: What is inside:
   AR: محتويات الملف:
@@ -58,11 +60,13 @@ then add the group to `org/client-arabic/gated.json`.
   {line}
   AR: موقعك {name} جاهز. حمّله من صفحة طلبك. {line}
 - `zip.reminder`
-  EN: It has been {days} days since we delivered your website ({name}).
-  Whenever you have a host, tell us and we will help you connect it. There is
-  nothing else to do until then.
-  AR: مرّت {days} يومًا على تسليم موقعك ({name}). متى حصلت على استضافة، أخبرنا
-  وسنساعدك في ربط الموقع. لا شيء مطلوب منك قبل ذلك.
+  EN: It has been {days} days since we delivered your website ({name}). When
+  you have your own domain name and hosting, the guide in your zip shows every
+  step. For any question, contact support. There is nothing else to do until
+  then.
+  AR: مرّت {days} يومًا على تسليم موقعك ({name}). متى أصبح لديك اسم نطاق
+  واستضافة خاصان بك، فإن الدليل في الملف المضغوط يبيّن كل خطوة. ولأي سؤال
+  تواصل مع الدعم. لا شيء مطلوب منك قبل ذلك.
 
 ### live (2 lines, waiting)
 
@@ -161,7 +165,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Only you can approve this.
   AR: الاعتماد منكم أنتم فقط.
 
-### order (26 lines, waiting)
+### order (25 lines, waiting)
 
 - `order.step.intake`
   EN: tell us about your business in the short chat
@@ -246,6 +250,20 @@ then add the group to `org/client-arabic/gated.json`.
   {until} UTC); then we start building.
   AR: اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى {until} بالتوقيت
   العالمي)، ثم نبدأ البناء.
+
+### piece (2 lines, waiting)
+
+- `piece.preview`
+  EN: A new piece is ready. Sign in to see it, then approve it or send your
+  comments. You have one free revision of each piece. If we hear nothing in
+  {hours} hours, we approve it.
+  AR: مادة جديدة جاهزة. سجّل الدخول لمعاينتها ثم اعتمدها أو أرسل ملاحظاتك. لك
+  تعديل واحد مجاني لكل مادة. إن لم نسمع منك خلال {hours} ساعة نعتمدها.
+- `piece.reminder`
+  EN: A reminder: a piece is waiting for you. Sign in to approve it or send
+  your comments. After {hours} hours of silence we approve it.
+  AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
+  {hours} ساعة من الصمت نعتمدها.
 
 ### piece (2 lines, waiting)
 
@@ -1633,6 +1651,7 @@ Large site sets are gated per site, not per string.
 - `org/intake/search-optimisation.json`: 49 strings
 - `org/intake/website.json`: 53 strings
 - `org/services.json`: 13 strings
+- `org/service-chats.json`: 8 strings (service names)
 - `packages/contract/src/marketing-product-client.ts`: 25 strings
 - `packages/contract/src/marketing-product.ts`: 13 strings
 - `packages/engine/src/marketing/expectation.ts`: 4 strings

@@ -8033,3 +8033,31 @@ The owner's words are in
   status) is kept and worked down; the lead cannot report "we beat
   them" while any row is open. Up to 30 sub-sessions may run at once
   (replaces 20 in 4fn).
+- **4sr** (2026-12-20) Owner, as client zero, on the mubinflow.ae
+  read-back with amendment 3: "its correct and feel free to upgrade
+  it". Rule: the read-back is confirmed with those words; our writers
+  and the concept council may raise the copy and ideas above the
+  summary, within its facts and every rule; no fact changes.
+- **4ss** (2026-12-20) Owner showed two designs (an app screen set and
+  a business-kit company profile) that broke 4sd-4sh and asked why.
+  Cause found by the lead: the rules reached the workers as briefs
+  before they reached the code; the rules module, the code checker
+  and the door binding for 4se-4sh were not yet merged, so nothing
+  stopped a breach, and the lead's own review did not catch them
+  first. Rule: no screen, page, document or picture is shown to the
+  owner or a client until the code checker passes on it, the agent
+  door shows it carried every bound rule, and the lead has reviewed
+  it against the full list; work made before a rule was added is
+  re-checked against it.
+- **4st** (2026-12-20) Owner, after the two failing designs: "i dont
+  want similar issues to pop up later. i said dont consider something
+  is done unless its proven". Rule: no unit, rule, screen, page,
+  document or picture is called done, accepted, merged as done or
+  shown, in HANDOVER, a report to the owner or any status file,
+  unless an acceptance record names its proofs and a code gate
+  passes on it: every check command with its filed output from the
+  same day, the live run output (4kg), the rules checker pass and
+  the door trace for anything visual (4ss), the lead's review line,
+  and every known gap listed. A record with an open gap reads
+  "not done". A worker's "done" is a claim until then. Work already
+  called done without such a record is re-proved or re-opened.

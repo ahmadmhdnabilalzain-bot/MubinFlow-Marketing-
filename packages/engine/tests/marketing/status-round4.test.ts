@@ -10,7 +10,9 @@ import {
 import type { MarketingMove } from "../../src/marketing/status";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import {
-  clientOwned, DAY0, TODAY, entries, envelope, facts, plain, signer,
+  clientReleased, ownApproval, DAY0, TODAY, entries, envelope, facts,
+  plain, releaserOf,
+  signer,
 } from "./helpers";
 import type { Entry } from "./helpers";
 
@@ -20,9 +22,8 @@ const release = (over: object = {}): MarketingMove => ({ kind: "release",
   by: "Layla", date: TODAY, level: 1, ...over }) as never;
 const signed = (e: Entry) => envelope(e, { status: "signed-off",
   signOff: { by: signer(e), date: DAY0 },
-  ...(marketingLifecycleRow(e.id)?.clientApproval === "none" ? {}
-    : { clientApproval: { name: "F", role: "R", date: DAY0, proof: "P" } }),
-});
+  ...(e.id === clientReleased().id ? { clientApproval: ownApproval }
+    : {}) });
 const code = (r: { ok: boolean; code?: string }) => r.ok ? "ok" : r.code;
 
 describe("a document released by being shown is not released by a person",
@@ -34,20 +35,23 @@ describe("a document released by being shown is not released by a person",
       expect(code(marketingApplyMove(env, release(), facts(e))))
         .toBe("released-by-show");
     });
-    it("a person's release of an ordinary document still works", () => {
-      const e = clientOwned();
-      expect(marketingApplyMove(signed(e), release(), facts(e)).ok)
-        .toBe(true);
+    it("4qp: the seat's release of an ordinary document works, a "
+      + "human's is refused", () => {
+      const e = plain();
+      expect(marketingApplyMove(signed(e), release({ by: releaserOf(e) }),
+        facts(e)).ok).toBe(true);
+      expect(code(marketingApplyMove(signed(e), release(), facts(e))))
+        .toBe("wrong-actor");
     });
-    it("an agent never releases a person's document", () => {
-      const e = clientOwned();
+    it("an agent never releases a client's document", () => {
+      const e = clientReleased();
       expect(code(marketingApplyMove(signed(e), release({
         by: e.producer }), facts(e)))).toBe("not-a-person");
     });
   });
 
 describe("an agent's name in any spelling is not a person", () => {
-  const e = clientOwned();
+  const e = clientReleased();
   it.each(["account-manager ", "ACCOUNT-MANAGER", " Account-Manager",
     "ａｃｃｏｕｎｔ-ｍａｎａｇｅｒ", "account-manager\n"])("%j", (by) => {
     expect(code(marketingApplyMove(signed(e), release({ by }), facts(e))))

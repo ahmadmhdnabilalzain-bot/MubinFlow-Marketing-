@@ -4,7 +4,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, signInAs, startApp, type Server } from "./kit";
 import { jobWorld } from "../job-world";
-import { payOrder, seedPreviews } from "../concept-seed";
+import { payOrder, seedConceptDoc, seedPreviews } from
+  "../concept-seed";
 
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
@@ -12,6 +13,7 @@ let w: Awaited<ReturnType<typeof jobWorld>>;
 beforeAll(async () => {
   w = await jobWorld();
   await seedPreviews(w.kit, w.job);
+  await seedConceptDoc(w.kit, w.job);
   await payOrder(w.kit, w.orderId);
   const folder = process.env["MARKETING_RUN_FOLDER"]!;
   await w.kit.close();
@@ -19,6 +21,30 @@ beforeAll(async () => {
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
+
+describe("the concept chat on the page", () => {
+  it("shows the chat to the signed-in owner; no agent says so plainly",
+    async () => {
+      const ctx = await browser.newContext();
+      const p = await ctx.newPage();
+      await signInAs(p, app.url, "owner");
+      await p.goto(`${app.url}/client/job/${w.job}/concepts`);
+      await p.waitForSelector('[data-testid="concept-chat"]',
+        { timeout: 90_000 });
+      await p.fill("#cc-text", "None of these feels right");
+      await p.click('[data-testid="concept-say"]');
+      await p.waitForSelector('[data-testid="concepts-error"]',
+        { timeout: 60_000 });
+      expect(await p.locator('[data-testid="concepts-error"]')
+        .innerText()).toContain("not available");
+      await ctx.close();
+    }, 120_000);
+  it("is for the signed-in client only", async () => {
+    const r = await fetch(`${app.url}/client/job/${w.job}/concepts`,
+      { redirect: "manual" });
+    expect([302, 303, 307, 308]).toContain(r.status);
+  }, 60_000);
+});
 
 describe("another service's chat link", () => {
   it("says plainly that a service not open to order is not open",

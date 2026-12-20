@@ -1,0 +1,24 @@
+{
+  "unit": "W-H3",
+  "branch": "claude/w-h-engine",
+  "sha": "4873a4c8",
+  "date": "2026-12-20",
+  "ledger": [
+    "4kg"
+  ],
+  "checks": [
+    {
+      "cmd": "tsx test website-engine.test.mjs website-steps.test.mjs",
+      "output": "org/acceptance/runs/engine-tests.txt"
+    }
+  ],
+  "live": "lab/w-site-mubinflow/engine-run2.txt",
+  "visual": false,
+  "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
+  "gaps": [
+    "website-engine.test.mjs test 2 fails on keen head: reminders 0, not 1",
+    "Test uses fixed 2026-12 dates against the real clock",
+    "Live run engine-run2.txt: W-H2, fake clock, stand-in agents, no paid call"
+  ],
+  "status": "not done"
+}

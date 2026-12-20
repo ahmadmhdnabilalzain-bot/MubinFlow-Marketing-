@@ -14,7 +14,7 @@ export default async function OwnerLayout({ children }:
   { children: React.ReactNode }) {
   const seat = await requireOwner();
   const lang = await screenLang();
-  return <Shell seat={seat} home="/owner" wide>
+  return <Shell kit wide obsidian seat={seat} home="/owner">
     <OwnerNav label={say(UI.nav, lang)} items={NAV.map(([href, , name]) =>
       ({ href, label: say(name, lang) }))} />
     {children}
