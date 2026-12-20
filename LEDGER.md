@@ -8242,3 +8242,17 @@ The owner's words are in
   for bespoke designs and never sold as a pack (4tj); every earlier
   "we won" verdict is void and no such claim stands until a fresh
   side by side under the lifted judging (4sm).
+- **4tm** (2026-12-20) Owner, on reading brief v5: "but those apps
+  are not just erp and crm. they go beyond that and they
+  significantly smoothen companies' workflow and reporting and could
+  lead into higher efficiency and possibility of less staff and they
+  integrate with AI and relative tools", "so my apps cover every
+  aspect that a company would require. its like an all in one
+  solution that will cover all their needs." Rule: the products are
+  never described as only CRM or ERP. Each is an all-in-one system
+  for its sector: it covers every part of a company's work, smooths
+  workflow and reporting, and connects with smart tools. Efficiency
+  and leaner staffing are stated as what the system makes possible,
+  never as a promised result or a figure. The word for the
+  integration follows 4kl ("smart", not "AI") unless the owner rules
+  otherwise. Brief v7 and every product page carry this.
