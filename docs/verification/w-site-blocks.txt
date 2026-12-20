@@ -1,0 +1,97 @@
+w-site-blocks live run, 2026-12-20: page-templates render, real Chromium via packages/site-check
+template clinic-families, layout: nav > hero-centre > bento-6 > quote-single > faq > site-shop > site-booking > site-blog > site-form > cta > footer
+
+built lab/w-site-blocks/en/built.html (115599 bytes, dir=ltr)
+plain lab/w-site-blocks/en/plain.html (111295 bytes, dir=ltr)
+built lab/w-site-blocks/ar/built.html (115500 bytes, dir=rtl)
+plain lab/w-site-blocks/ar/plain.html (111179 bytes, dir=rtl)
+
+== /en/plain (widths 375, 768, 1440)
+FAIL voids never=L7 :: largest empty 34.9% at 375px, scroll y=1624 (limit 33.3%)
+FAIL font sizes never= :: 375px: 8 sizes [13, 15, 16, 18, 19, 21, 24, 32], 1 minor ignored; 768px: 8 sizes [13, 15, 16, 18, 19, 21, 25, 42], 1 minor ignored; 1440px: 8 sizes [13, 15, 16, 18, 19, 30, 37, 61], 1 minor ignored; max 7
+INFO type ratio never=S5 :: 375px: display 32 / body 16 = 2; 768px: display 41.472 / body 16 = 2.59; 1440px: display 60.8 / body 16 = 3.8; below the 4:1 guide (info only)
+PASS overflow never=L8 :: no sideways scroll in 23 stops
+FAIL states never=M2,T2 :: 5 fail of 5 tested of 15: "Noor Dental" (no hover); "Care" (no hover); "Team" (no hover); "Book a visit" (no hover); "See prices" (no hover)
+PASS covered controls never=L7 :: 37 controls reachable at their centre point
+PASS placeholders never=I4 :: no placeholder text
+PASS first frame never=L8,T5 :: panel cover 375px: 0%; 768px: 0%; 1440px: 0%; limit 15%
+INFO timing never=L8,T5,M6 :: LCP 120 ms; CLS 0
+FAIL canvas never= :: 0 large canvas(es), 0 WebGL; a brand page needs a WebGL scene (4in)
+PASS static fallback never= :: reduced motion stops the scene; a still shows
+FAIL pure black or white never= :: 7 kind(s): white text on a; black text on p; white text on h3
+PASS preloader never= :: no curtain over the page at 1000 ms
+PASS cursor never= :: native pointer kept on touch and reduced motion
+PASS tablet layout never=L8 :: no layout break at 768px: no sideways scroll, first frame within its limit
+FAIL keyboard never=T2 :: 4 of 87 fail: phone: a "Care": not reached by the Tab key; phone: a "Team": not reached by the Tab key; phone: a "Prices": not reached by the Tab key; phone: a "Visit": not reached by the Tab key
+PASS a11y never=T2,I4 :: 10 checks at phone, desktop, none at fault
+PASS reduced motion never=M5 :: 2 checks at phone, desktop, none at fault
+pictures: 375,768,1440
+
+== /en/built (widths 375, 768, 1440)
+FAIL voids never=L7 :: largest empty 49.1% at 1440px, scroll y=2700 (limit 33.3%)
+FAIL font sizes never= :: 375px: 9 sizes [13, 14, 15, 16, 18, 19, 21, 24, 32], 1 minor ignored; 768px: 9 sizes [13, 14, 15, 16, 18, 19, 21, 25, 42], 1 minor ignored; 1440px: 9 sizes [13, 14, 15, 16, 18, 19, 30, 37, 61], 1 minor ignored; max 7
+INFO type ratio never=S5 :: 375px: display 32 / body 16 = 2; 768px: display 41.472 / body 16 = 2.59; 1440px: display 60.8 / body 16 = 3.8; below the 4:1 guide (info only)
+PASS overflow never=L8 :: no sideways scroll in 40 stops
+FAIL states never=M2,T2 :: 8 fail of 8 tested of 20: "Noor Dental" (no hover); "Care" (no hover); "Team" (no hover); "Book a visit" (no hover); "See prices" (no hover)
+PASS covered controls never=L7 :: 52 controls reachable at their centre point
+PASS placeholders never=I4 :: no placeholder text
+PASS first frame never=L8,T5 :: panel cover 375px: 0%; 768px: 0%; 1440px: 0%; limit 15%
+INFO timing never=L8,T5,M6 :: LCP 144 ms; CLS 0
+FAIL canvas never= :: 0 large canvas(es), 0 WebGL; a brand page needs a WebGL scene (4in)
+PASS static fallback never= :: reduced motion stops the scene; a still shows
+FAIL pure black or white never= :: 13 kind(s): white text on a; black text on p; white text on h3
+PASS preloader never= :: no curtain over the page at 1000 ms
+PASS cursor never= :: native pointer kept on touch and reduced motion
+PASS tablet layout never=L8 :: no layout break at 768px: no sideways scroll, first frame within its limit
+FAIL keyboard never=T2 :: 4 of 139 fail: phone: a "Care": not reached by the Tab key; phone: a "Team": not reached by the Tab key; phone: a "Prices": not reached by the Tab key; phone: a "Visit": not reached by the Tab key
+PASS a11y never=T2,I4 :: 10 checks at phone, desktop, none at fault
+PASS reduced motion never=M5 :: 2 checks at phone, desktop, none at fault
+pictures: 375,768,1440
+
+== /ar/plain (widths 375, 768, 1440)
+FAIL voids never=L7 :: largest empty 40.4% at 375px, scroll y=1624 (limit 33.3%)
+FAIL font sizes never= :: 375px: 8 sizes [13, 15, 16, 18, 19, 21, 24, 32], 1 minor ignored; 768px: 8 sizes [13, 15, 16, 18, 19, 21, 25, 42], 1 minor ignored; 1440px: 8 sizes [13, 15, 16, 18, 19, 30, 37, 61], 1 minor ignored; max 7
+INFO type ratio never=S5 :: 375px: display 32 / body 16 = 2; 768px: display 41.472 / body 16 = 2.59; 1440px: display 60.8 / body 16 = 3.8; below the 4:1 guide (info only)
+PASS overflow never=L8 :: no sideways scroll in 23 stops
+FAIL states never=M2,T2 :: 5 fail of 5 tested of 15: "نور لطب الأسنان" (no hover); "العناية" (no hover); "الفريق" (no hover); "احجز زيارة" (no hover); "اطلع على الأسعار" (no hover)
+PASS covered controls never=L7 :: 37 controls reachable at their centre point
+PASS placeholders never=I4 :: no placeholder text
+PASS first frame never=L8,T5 :: panel cover 375px: 0%; 768px: 0%; 1440px: 0%; limit 15%
+FAIL arabic never=C6 :: 2 font group(s): "فحوصات وتبييض وتقويم في جميرا، مع الاتفا" in [DejaVu Sans,Inter]; "زيارة هادئة وسعر واضح وابتسامة تدوم" in [DejaVu Sans,Liberation Serif]; 0 Latin run(s): ok
+INFO timing never=L8,T5,M6 :: LCP 172 ms; CLS 0
+FAIL canvas never= :: 0 large canvas(es), 0 WebGL; a brand page needs a WebGL scene (4in)
+PASS static fallback never= :: reduced motion stops the scene; a still shows
+FAIL pure black or white never= :: 7 kind(s): white text on a; black text on p; white text on h3
+PASS preloader never= :: no curtain over the page at 1000 ms
+PASS cursor never= :: native pointer kept on touch and reduced motion
+PASS tablet layout never=L8 :: no layout break at 768px: no sideways scroll, first frame within its limit
+FAIL keyboard never=T2 :: 4 of 87 fail: phone: a "العناية": not reached by the Tab key; phone: a "الفريق": not reached by the Tab key; phone: a "الأسعار": not reached by the Tab key; phone: a "الزيارة": not reached by the Tab key
+PASS a11y never=T2,I4 :: 10 checks at phone, desktop, none at fault
+PASS reduced motion never=M5 :: 2 checks at phone, desktop, none at fault
+pictures: 375,768,1440
+
+== /ar/built (widths 375, 768, 1440)
+FAIL voids never=L7 :: largest empty 48.6% at 1440px, scroll y=2700 (limit 33.3%)
+FAIL font sizes never= :: 375px: 9 sizes [13, 14, 15, 16, 18, 19, 21, 24, 32], 1 minor ignored; 768px: 9 sizes [13, 14, 15, 16, 18, 19, 21, 25, 42], 1 minor ignored; 1440px: 9 sizes [13, 14, 15, 16, 18, 19, 30, 37, 61], 1 minor ignored; max 7
+INFO type ratio never=S5 :: 375px: display 32 / body 16 = 2; 768px: display 41.472 / body 16 = 2.59; 1440px: display 60.8 / body 16 = 3.8; below the 4:1 guide (info only)
+PASS overflow never=L8 :: no sideways scroll in 38 stops
+FAIL states never=M2,T2 :: 8 fail of 8 tested of 20: "نور لطب الأسنان" (no hover); "العناية" (no hover); "الفريق" (no hover); "احجز زيارة" (no hover); "اطلع على الأسعار" (no hover)
+PASS covered controls never=L7 :: 52 controls reachable at their centre point
+PASS placeholders never=I4 :: no placeholder text
+PASS first frame never=L8,T5 :: panel cover 375px: 0%; 768px: 0%; 1440px: 0%; limit 15%
+FAIL arabic never=C6 :: 2 font group(s): "أوافق على أن تستخدم شركة العميل التجريبي" in [DejaVu Sans,Inter]; "زيارة هادئة وسعر واضح وابتسامة تدوم" in [DejaVu Sans,Liberation Serif]; 4 Latin run(s): ok
+INFO timing never=L8,T5,M6 :: LCP 148 ms; CLS 0
+FAIL canvas never= :: 0 large canvas(es), 0 WebGL; a brand page needs a WebGL scene (4in)
+PASS static fallback never= :: reduced motion stops the scene; a still shows
+FAIL pure black or white never= :: 13 kind(s): white text on a; black text on p; white text on h3
+PASS preloader never= :: no curtain over the page at 1000 ms
+PASS cursor never= :: native pointer kept on touch and reduced motion
+PASS tablet layout never=L8 :: no layout break at 768px: no sideways scroll, first frame within its limit
+FAIL keyboard never=T2 :: 4 of 139 fail: phone: a "العناية": not reached by the Tab key; phone: a "الفريق": not reached by the Tab key; phone: a "الأسعار": not reached by the Tab key; phone: a "الزيارة": not reached by the Tab key
+PASS a11y never=T2,I4 :: 10 checks at phone, desktop, none at fault
+PASS reduced motion never=M5 :: 2 checks at phone, desktop, none at fault
+pictures: 375,768,1440
+
+== checks that fail with the blocks and not without
+none
+failed (plain + built): 26

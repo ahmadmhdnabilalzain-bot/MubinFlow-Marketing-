@@ -6,7 +6,7 @@ import { consentLine } from "./consent";
 import type { FormSpec, Lang } from "./spec";
 
 const WORDS = {
-  en: { name: "Your name", email: "Email address", phone: "Phone number",
+  en: { name: "Full name", email: "Email address", phone: "Phone number",
     message: "Your message", send: "Send", trap: "Leave this empty" },
   ar: { name: "الاسم", email: "البريد الإلكتروني", phone: "رقم الهاتف",
     message: "رسالتك", send: "إرسال", trap: "اتركه فارغًا" },
