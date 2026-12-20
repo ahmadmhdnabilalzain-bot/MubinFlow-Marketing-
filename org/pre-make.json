@@ -6,9 +6,9 @@
     "switch of 4tr: the lead flips it, and only after the owner says so."
   ],
   "visualMaking": {
-    "paused": true,
+    "paused": false,
     "rule": "4tr",
-    "flippedBy": "the lead, on the owner's word",
+    "flippedBy": "the lead, on the owner's word (4vi, 4vp)",
     "since": "2026-12-20"
   },
   "visualKinds": [
