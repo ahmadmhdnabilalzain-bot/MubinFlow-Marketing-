@@ -109,3 +109,16 @@ ORDER SHOWN: {"client":"kestrel-bakery","step":"website-concept-pictures","shown
 
 FULL SUITES (this branch; the same failures fail on the lead's branch d9a1359a, run alone, without this work)
 contract 3739/3739; client-api 53/53; web: see report; marketing: m2a-round2 (2), arabic-first-walk (1) fail on baseline too; worker-service: service.test (1) fails on baseline too; tools: 15 fail on baseline too (delivery-cli, flow-map, flow-map-probe, order-context, period-model-packs, prices, product-policy, rules-4fs, rules-u06, rules-u11, visual-flow-make-am6, visual-flow-make-am8, ledger-map); option-keep (mine) fixed
+
+W-C3 TYPES RERUN, 2026-12-20: u5-lock-run.ts with typed imports (tools/lib/*.d.mts) and a real JobRow
+PICK idea-2: {"ok":true,"value":true}
+PICK idea-4: {"ok":true,"value":true}
+FILED: pick=idea-4 changes=1 firstAt=2026-12-20T05:18:38.404Z lockedAt=2026-12-20T05:23:38.404Z
+TICK inside the five minutes: [["pick-lock","waiting-time"]] flow-calls=[] order-picks=0
+MSG EN: You picked your concept. You can change it for five minutes (until 05:23 UTC); then we start building.
+CLOCK: the five minutes have passed (pick first made 5:01 ago)
+TICK after the lock: [["kestrel-bakery:website-visuals","done"]] flow-calls=["maker:website-visuals"] order-picks=1
+ORDER PICK: {"pick":"idea-4","order":["idea-4","idea-1","idea-2","idea-3","idea-5"],"turnedDown":[],"comments":"I like idea-4","by":{"name":"Noor Owner","role":"client"},"at":"2026-12-20T05:18:37.412Z"}
+ORDER SHOWN: {"client":"kestrel-bakery","step":"website-concept-pictures","shown":["idea-4","idea-1","idea-2","idea-3","idea-5"],"picked":"idea-4","at":"2026-12-20T05:18:37.412Z"}
+apps/web tsc: none of the three errors (u5-lock-run TS7016 x2, TS2345); 1 other error left (src/app/manifest.ts, not this unit)
+unit tests 55/55 (service-chats, change-guard, concepts, job-delivery, job-change); tools pick-lock and option-keep 17/17
