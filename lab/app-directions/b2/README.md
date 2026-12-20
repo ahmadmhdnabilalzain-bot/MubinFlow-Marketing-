@@ -57,8 +57,9 @@ text #F4F6F8, one accent #F7C948.
 
 Six photographs by Nano Banana 3 on fal (five concept previews and one
 content post), in `art/`. Regenerate with
-`NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/make-art.mjs`
-(every call goes through the usage gateway; `share` becomes `art/share.jpg`,
+`NODE_USE_ENV_PROXY=1 node --import tsx lab/app-directions/b2/art.mjs <name> [--ref file]`
+(it calls `makeImage` of `tools/lib/preview-image.mjs`, the flow's picture
+path, and every call goes through the usage gateway; `share` becomes `art/share.jpg`,
 the social share image, cropped to 1200x630)
 (needs `pnpm install` at the repo root). The call goes through the usage
 gateway under job INT-b2-art, capped at USD 8; spend is in
