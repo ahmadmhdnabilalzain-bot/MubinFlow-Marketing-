@@ -34,8 +34,12 @@ describe("the Meta build's optimisation goal", () => {
       const h = await host(await freshDb());
       await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER,
         { ...FIELDS, goal });
-      await pgRecords(h.db, h.time.iso).put("ads-posts",
-        `${CLIENT}/${ORDER}`, { "cr-meta": "1001_501" });
+      const rec = pgRecords(h.db, h.time.iso);
+      await rec.put("ads-posts", `${CLIENT}/${ORDER}`,
+        { "cr-meta": "1001_501" });
+      // the build reads the order's stored start: the order is open
+      await rec.put(ADS_ORDERS, `${CLIENT}/${ORDER}`,
+        { paid: true, paidAt: h.time.iso(), event: "evt-1" });
       const r = await metaInputsOf(h)(CLIENT, ORDER, PLAN, [CR]);
       if (!r.ok) throw new Error(r.why);
       expect(FITS[r.objective]).toContain(r.optimizationGoal);

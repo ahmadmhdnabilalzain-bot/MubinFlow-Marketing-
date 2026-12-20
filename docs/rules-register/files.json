@@ -14932,6 +14932,21 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/ads-order.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"{links}. We never ask for a password.\" ⏎ \"{daily} a day ",
+    "at most per platform. It is your own \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -15028,6 +15043,36 @@
     "\"d_h\": \"1. I do not have a domain name yet\", ⏎ \"do not ",
     "endorse any provider named here: they are listed only so ",
     "\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/social.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"We make your content; we do not post it.\" ⏎ \"We make your ",
+    "content; we do not post it. Every post is \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-order.tools.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"each: {links}. We never ask for a password.\" ⏎ \"{daily} a ",
+    "day at most per platform. It is your own \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15217,6 +15262,21 @@
    "words": [
     "\"Break the loop: each old address must end at one \", ⏎ ",
     "\"Each version must list itself and all others, with \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_social.tools.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"them. We make your content; we do not post it.\" ⏎ \"We ",
+    "make your content; we do not post it. Every post \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15440,6 +15500,36 @@
     "\"The catalogue rows do not list multi-shot or ",
     "motion-transfer\", ⏎ \"Refused on purpose in ",
     "packages/edit/src/refuse.ts and no\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/rival-gaps/pending/video-b.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"MISSING: gfx-chart holds at most 6 marks and never ",
+    "reorders.\" ⏎ \"MISSING: text-range refuses Arabic by ",
+    "letter; no outline write-\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/rival-gaps/pending/web-a.json",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "\"to 2160, 60 fps at most, 15 s at most)\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25867,6 +25957,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/combo-chat.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// service never spends the other's, a fact of the ",
+    "client's own uses no ⏎ // money words and figures, English ",
+    "and Arabic: the chat never says one"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/combo-chat.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/common.ts",
    "rules": 2,
    "kinds": "all",
@@ -35277,6 +35381,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/combo-order.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* uses one of that service's rounds; a fact of the ",
+    "client's own never ⏎ * does; the other service's rounds ",
+    "are never touched (4rl). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/combo-order.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/figures-after.ts",
    "rules": 1,
    "kinds": "all",
@@ -35330,8 +35448,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-client.test.ts",
-    "packages/worker-service/tests/logo-events.test.ts"
+    "packages/worker-service/tests/combo-order.test.ts",
+    "packages/worker-service/tests/logo-client.test.ts"
    ]
   },
   {
@@ -35759,8 +35877,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/figures-joined.test.ts",
-    "packages/worker-service/tests/figures-proof.test.ts"
+    "packages/worker-service/tests/combo-order.test.ts",
+    "packages/worker-service/tests/figures-joined.test.ts"
    ]
   },
   {

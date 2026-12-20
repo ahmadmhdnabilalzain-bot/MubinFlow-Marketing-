@@ -32,8 +32,9 @@ describe("the client Arabic store", () => {
       expect(Object.keys(g.ar).sort(), id).toEqual(
         Object.keys(g.en).sort());
       expect(marketingClientArabicGroups(), id).toContain(id);
-      expect(marketingClientArabicLines(id).map((l) => l.id.split(".")
-        .pop()).sort(), id).toEqual(Object.keys(g.en).sort());
+      expect(marketingClientArabicLines(id).map((l) => l.id.slice(
+        `client.${id}.`.length)).sort(), id).toEqual(
+        Object.keys(g.en).sort());
     }
   });
   it("holds Arabic in ar and none in en, with the same slots", () => {

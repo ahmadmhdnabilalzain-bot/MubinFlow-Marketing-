@@ -147,7 +147,7 @@ describe("the Meta build's inputs", () => {
   it("a creative with no Facebook post is a named hold", async () => {
     const { h, records, ads } = await rig();
     await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-      at: h.time.iso() }, false);
+      at: h.time.iso(), event: { id: "evt-1" } }, false);
     await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FIELDS);
     const inputs = metaInputsOf(h);
     const none = await inputs(CLIENT, ORDER, p, [cr]);

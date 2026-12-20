@@ -81,7 +81,7 @@ describe("the form's Meta destination", () => {
     const { openAdsOrder } = await import(
       "@payroll/marketing-worker-service");
     await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-      at: h.time.iso() }, false);
+      at: h.time.iso(), event: { id: "evt-1" } }, false);
     expect(await forms.save(CLIENT, ORDER, fields)).toMatchObject({
       ok: true });
     const rec = pgRecords(h.db, h.time.iso);
@@ -306,7 +306,7 @@ describe("the ads jobs and the crisis hold on the host", () => {
       const { openAdsOrder } = await import(
         "@payroll/marketing-worker-service");
       await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-        at: h.time.iso() }, false);
+        at: h.time.iso(), event: { id: "evt-1" } }, false);
       expect(await liftAds(h, { client: "another", name: "X" }, ORDER, "k"))
         .toEqual({ ok: false, why: "no such order" });
       expect(await liftAds(h, { client: CLIENT, name: "Noor" }, ORDER, "k"))

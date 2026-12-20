@@ -1,0 +1,477 @@
+{
+ "note": [
+  "Pending rows from capability map web-b (LEDGER 4vy).",
+  "The lead merges them into org/rival-gaps/website.json."
+ ],
+ "service": "website",
+ "rows": [
+  {
+   "id": "website.lusion.cap01",
+   "rival": "lusion",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "LUT grade, dither, reflections (Lusion). Seen as",
+     "technique L03 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row L03."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for: LUT",
+    "grade, dither, reflections."
+   ],
+   "unit": "cm-b-post",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap02",
+   "rival": "lusion",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "morph and skinned clips on scroll (Lusion). Seen as",
+     "technique L06 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row L06."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "morph and skinned clips on scroll."
+   ],
+   "unit": "cm-b-clip",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap03",
+   "rival": "lusion",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "fluid simulation under pointer (Lusion). Seen as",
+     "technique L10 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row L10."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "fluid simulation under pointer."
+   ],
+   "unit": "cm-b-fluid",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap04",
+   "rival": "lusion",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "video texture on a 3D screen (Lusion). Seen as",
+     "technique L11 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row L11."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "video texture on a 3D screen."
+   ],
+   "unit": "cm-b-screen",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap05",
+   "rival": "lusion",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "intro loader with real progress (Lusion). Seen as",
+     "technique L13 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row L13."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "intro loader with real progress."
+   ],
+   "unit": "cm-b-loader",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap06",
+   "rival": "lusion",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "strand (hair) simulation, named (Lusion). Seen as",
+     "technique L17 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row L17."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "strand (hair) simulation, named."
+   ],
+   "unit": "cm-b-strands",
+   "status": "open"
+  },
+  {
+   "id": "website.lusion.cap07",
+   "rival": "lusion",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://lusion.co",
+    "what": [
+     "WebXR try-on, named only (Lusion). Seen as technique",
+     "L18 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row L18."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "WebXR try-on, named only."
+   ],
+   "unit": "cm-b-ar",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.cap01",
+   "rival": "igloo",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "KTX2 textures and loader (Igloo). Seen as technique",
+     "I02 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row I02."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "KTX2 textures and loader."
+   ],
+   "unit": "cm-b-ktx2",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.cap02",
+   "rival": "igloo",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "MSDF text and numbers in 3D (Igloo). Seen as",
+     "technique I04 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row I04."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "MSDF text and numbers in 3D."
+   ],
+   "unit": "cm-b-msdf",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.cap03",
+   "rival": "igloo",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "fog, god rays, smoke ribbons (Igloo). Seen as",
+     "technique I05 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row I05."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "fog, god rays, smoke ribbons."
+   ],
+   "unit": "cm-b-atmos",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.cap04",
+   "rival": "igloo",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "stencil portal, scene in scene (Igloo). Seen as",
+     "technique I06 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row I06."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "stencil portal, scene in scene."
+   ],
+   "unit": "cm-b-portal",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.cap05",
+   "rival": "igloo",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "exploded product, cage, outline (Igloo). Seen as",
+     "technique I07 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row I07."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "exploded product, cage, outline."
+   ],
+   "unit": "cm-b-explode",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.cap06",
+   "rival": "igloo",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "shattered shards (Igloo). Seen as technique I08 in",
+     "docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row I08."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "shattered shards."
+   ],
+   "unit": "cm-b-shatter",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.cap07",
+   "rival": "igloo",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "sound cues, ambient bed (Igloo). Seen as technique",
+     "I10 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row I10."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "sound cues, ambient bed."
+   ],
+   "unit": "cm-b-audio",
+   "status": "open"
+  },
+  {
+   "id": "website.apple.cap01",
+   "rival": "apple",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.apple.com/airpods-pro/",
+    "what": [
+     "multi-stop scroll keyframe groups (Apple). Seen as",
+     "technique A03 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row A03."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "multi-stop scroll keyframe groups."
+   ],
+   "unit": "cm-b-keys",
+   "status": "open"
+  },
+  {
+   "id": "website.apple.cap02",
+   "rival": "apple",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.apple.com/airpods-pro/",
+    "what": [
+     "alpha product loops mov/webm (Apple). Seen as",
+     "technique A05 in docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row A05."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "alpha product loops mov/webm."
+   ],
+   "unit": "cm-b-alpha",
+   "status": "open"
+  },
+  {
+   "id": "website.apple.cap03",
+   "rival": "apple",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.apple.com/airpods-pro/",
+    "what": [
+     "adaptive HLS films (Apple). Seen as technique A06 in",
+     "docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row A06."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for:",
+    "adaptive HLS films."
+   ],
+   "unit": "cm-b-hls",
+   "status": "open"
+  },
+  {
+   "id": "website.apple.cap04",
+   "rival": "apple",
+   "aspect": "cap",
+   "theirBest": {
+    "url": "https://www.apple.com/airpods-pro/",
+    "what": [
+     "AR Quick Look usdz (Apple). Seen as technique A07 in",
+     "docs/plan/cap-map/web-b.md."
+    ],
+    "evidence": [
+     "public pages and public JS read 2026-12-20",
+     "evidence by id: docs/plan/cap-map/web-b.md"
+    ]
+   },
+   "ours": [
+    "Status MISSING or partial; nearest path is named in",
+    "docs/plan/cap-map/web-b.md row A07."
+   ],
+   "gap": [
+    "No code path a maker can call from an order for: AR",
+    "Quick Look usdz."
+   ],
+   "unit": "cm-b-ar",
+   "status": "open"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:51Z
+Updated: 2026-12-20T21:25Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,44 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Unit queue 21:25Z (brief docs/briefs/w-cap-unit.md, branch
+claude/w-<unit>, at most 30 sessions running). Started: cm-ss-* x9,
+va-* x7 (not va-speech-shot), cap-layer-stack, cap-shader-extra,
+cm-b-post, cm-vb-3d-glb. Waiting:
+- web-a (docs/plan/cap-map/web-a.md): cap-fx-blur-lens and
+  cap-fx-distort after cap-layer-stack; cap-effects-stylise,
+  cap-video-fx, cap-depth-relight, cap-sdf-solids, cap-cloth-layer,
+  cap-particle-form, cap-env-scenes, cap-ui-micro, cap-ui-motion,
+  cap-mockup-screen, cap-figma-assets, cap-text-presets,
+  cap-scene-variables, cap-scene-events, cap-scene-sequence,
+  cap-shader-author, cap-embed-targets.
+- web-b (web-b.md): cm-b-ktx2, msdf, clip, explode, atmos, fluid,
+  strands, portal, shatter, screen, loader, audio, keys, alpha, hls,
+  ar; then cm-b-wire (last) and cm-b-know.
+- video-b (video-b-units.md): cm-vb-3d-type then 3d-path (after
+  3d-glb, same schema.ts); bar-race, path-morph, text-warp, writeon,
+  fx-joins, stylise, particles, liquid, geo-motion, data-batch,
+  puppet, physics2d, diagram, track, alpha-out, loop-check, lottie-in,
+  lottie-out, rive-play, dialogue-shot.
+- va-speech-shot after va-char-voice.
+- A naming check: packages/image-effects/src/looks.json names may
+  echo a rival's texture names (web-a report); rename to our own.
+
+Night state 21:15Z. Merged: fix-green, w-wire-site, rows-workflow-gaps
+(3 rows), rv-ads-dashboard, rv-timing, cap maps social-static and
+video-a, w-arabic-gate (17 groups gated). Known red on the branch:
+host-prod test typecheck (paid() event) and 12 ar.json adsFigures
+names: FIX-INTEG-1 owns them, plus WL-17 (lead ruling: page-level SEO
+and GEO gates at build, site-level at delivery) and full-suite runs.
+Running: 4 cap maps (web-a, web-b, web-c, video-b; branch prefix now
+claude/w-cap-), W-CAP-INTAKE (pending rows into gap lists), 16
+cap units (cm-ss-* x9, va-* x7; va-speech-shot waits on
+va-char-voice), W-DOOR-SPLIT (s03, cap USD 17), W-ARABIC-GATE (cap USD
+45; guides, search, logo, social, campaigns), FIX-EXAM-2,
+rv-combo-order, three reviews. Spend caps raised under 4vx "No cap".
+Owner morning list: video-a T06/T25/T26 need models outside 4pa/4pc;
+14 human-call and 16 by-design rows; ads-conversions has no writer.
 
 Merged 20:50Z: rows-social-campaigns (8 rows closed), rv-sched-labels,
 w-site-blocks, rv-model-upload, rv-ads-roi. Reviews running:

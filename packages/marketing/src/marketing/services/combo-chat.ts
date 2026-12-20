@@ -1,0 +1,244 @@
+// The chat of a combined identity-and-website order (LEDGER 4rq, 4rl,
+// 4ro): one concept is fixed for both services, once, and every later
+// change belongs to one service and uses that service's own rounds.
+// The agent decides the words; the code holds the gates: the concept is
+// one of those shown, it is said back with its headline, a yes confirms
+// only what was said back, one filing for each yes, a second concept is
+// refused (the change goes to a service, as a round), a round of one
+// service never spends the other's, a fact of the client's own uses no
+// round, and no price is ever said (4ro: the owner sets prices).
+// Either half can stand alone: a change for a service the order does
+// not hold is refused in plain words. The order's records are a plain
+// door (a record under a collection and a key), as the service keeps.
+import { marketingChatClean } from "./intake-chat-fields";
+import {
+  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
+} from "../ports";
+
+export type ComboHalf = "logo" | "website";
+export const COMBO_HALVES: readonly ComboHalf[] = ["logo", "website"];
+
+/** One concept as the agent sees it. */
+export type ComboShown = { id: string; headline: string; idea: string };
+export type ComboBy = { kind: "client"; id: string };
+export type ComboConcept = ComboShown & { said: string; by: ComboBy;
+  at: string };
+export type ComboChange = { half: ComboHalf; matter: "taste" | "fact";
+  change: string; said: string; by: ComboBy; at: string };
+
+/** The combined order: the member order of each service it holds, the
+ * one concept, and the changes asked (each belongs to one service). */
+export type ComboRecord = { id: string; client: string;
+  orders: Partial<Record<ComboHalf, string>>; concept?: ComboConcept;
+  changes: ComboChange[]; openedAt: string };
+
+export interface ComboRecords {
+  get<T>(collection: string, key: string): Promise<T | undefined>;
+  put(collection: string, key: string, value: unknown): Promise<void>;
+}
+
+type Pending = { kind: "concept"; concept: string; headline: string;
+  idea: string; at: string }
+  | { kind: "change"; half: ComboHalf; matter: "taste" | "fact";
+    change: string; at: string };
+export type ComboChatState = { turns: { from: "client" | "agent";
+  text: string; at: string }[]; pending?: Pending; notice?: string };
+
+export type ComboAgentInput = {
+  turns: { from: "client" | "agent"; text: string }[];
+  pending?: Pending | undefined;
+  concepts: readonly ComboShown[];
+  /** The concept already fixed for both services, if any. */
+  fixed?: string | undefined;
+  /** The services this order holds, and the rounds each has left. */
+  left: Partial<Record<ComboHalf, number>>;
+  notice?: string | undefined;
+};
+export type ComboAgentTurn = { say: string; concept?: string | undefined;
+  change?: { half: ComboHalf; matter: "taste" | "fact"; text: string }
+  | undefined; confirmed?: boolean | undefined;
+  withdrawn?: boolean | undefined };
+export type ComboAgent = (i: ComboAgentInput) => Promise<ComboAgentTurn>;
+
+export type ComboChatDeps = { records: ComboRecords;
+  ports: Pick<MarketingPorts, "clock">; agent: ComboAgent;
+  tries?: number };
+type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
+  string>;
+const MAX_CHANGE = 600;
+const ASKS = /[?؟]/;
+// money words and figures, English and Arabic: the chat never says one
+const PRICE = new RegExp("\\b(aed|dirhams?|prices?|costs?|fees?|usd)\\b"
+  + "|\\d\\s*(aed|د\\.إ)|درهم|سعر|أسعار|رسوم|تكلفة|ثمن", "i");
+
+/** The rounds each service of the order has left. */
+export function comboRoundsLeft(c: ComboRecord,
+  limits: Record<ComboHalf, number>): Partial<Record<ComboHalf, number>> {
+  const out: Partial<Record<ComboHalf, number>> = {};
+  for (const h of COMBO_HALVES) {
+    if (c.orders[h] === undefined) continue;
+    const used = c.changes.filter((x) => x.half === h
+      && x.matter === "taste").length;
+    out[h] = Math.max(0, limits[h] - used);
+  }
+  return out;
+}
+
+/** Why the code refuses a turn; null when it stands. */
+function judge(t: ComboAgentTurn, i: ComboAgentInput): string | null {
+  const say = marketingChatClean(t.say, 4000);
+  if (say === "") return "say is empty";
+  if (PRICE.test(say)) return "no money is said here: what we charge is "
+    + "not the chat's to name";
+  if (t.concept !== undefined) return judgeConcept(t, say, i);
+  if (t.change !== undefined) return judgeChange(t, say, i);
+  if (t.confirmed === true) return judgeYes(i);
+  if (t.withdrawn === true) return null;
+  return ASKS.test(say) ? null : "a turn that files nothing asks the "
+    + "client a question; never answer a wish for more with a refusal";
+}
+
+/** A yes confirms only what was said back, and only if it still
+ * stands: the concept is not yet fixed, the rounds are not used. */
+function judgeYes(i: ComboAgentInput): string | null {
+  const p = i.pending;
+  if (!p) return "nothing was said back to be confirmed";
+  if (p.kind === "concept") {
+    return i.fixed === undefined ? null : "the concept is already fixed";
+  }
+  return p.matter === "taste" && i.left[p.half] === 0
+    ? `the ${p.half} rounds are used` : null;
+}
+
+function judgeConcept(t: ComboAgentTurn, say: string,
+  i: ComboAgentInput): string | null {
+  const c = i.concepts.find((x) => x.id === t.concept);
+  if (!c) return "name the concept by one of the ids shown";
+  if (i.fixed !== undefined) return "one concept for both services is "
+    + "already fixed: a change goes to one service, as a round";
+  if (t.confirmed === true) return "one filing for each yes: say the "
+    + "concept back first, and file it after the client confirms";
+  if (!say.toLowerCase().includes(c.headline.toLowerCase())) {
+    return "say the concept back with its headline, and say it is for "
+      + "both services";
+  }
+  return ASKS.test(say) ? null : "ask the client whether to go ahead";
+}
+
+function judgeChange(t: ComboAgentTurn, say: string,
+  i: ComboAgentInput): string | null {
+  const ch = t.change!;
+  const text = marketingChatClean(ch.text, MAX_CHANGE + 1);
+  if (text === "" || text.length > MAX_CHANGE) {
+    return `the change is 1 to ${MAX_CHANGE} characters`;
+  }
+  if (i.left[ch.half] === undefined) {
+    return `this order has no ${ch.half} service: say so in plain words`;
+  }
+  const both = Object.keys(i.left).length === 2;
+  if (both && i.fixed === undefined) return "fix the one concept first";
+  if (ch.matter === "taste" && i.left[ch.half] === 0) {
+    return `the ${ch.half} rounds are used: say so; the other service's `
+      + "rounds are its own";
+  }
+  if (t.confirmed === true) return "one filing for each yes: say the "
+    + "change back first";
+  if (!say.toLowerCase().includes(text.toLowerCase())) {
+    return "say the change back word for word and name the service";
+  }
+  return ASKS.test(say) ? null : "ask the client whether to go ahead";
+}
+
+export function marketingComboChat(d: ComboChatDeps) {
+  const stamp = async () => {
+    const n = await d.ports.clock.now();
+    return n.ok ? n.instant : null;
+  };
+  const pend = (t: ComboAgentTurn, at: string,
+    shown: readonly ComboShown[]): Pending | undefined => {
+    const c = shown.find((x) => x.id === t.concept);
+    if (c) return { kind: "concept", concept: c.id, headline: c.headline,
+      idea: c.idea, at };
+    return t.change ? { kind: "change", half: t.change.half,
+      matter: t.change.matter, at,
+      change: marketingChatClean(t.change.text, MAX_CHANGE) } : undefined;
+  };
+
+  /** The client says something; the agent answers. A concept or a
+   * change is filed here, on the client's yes, and nowhere else. */
+  async function reply(client: string, id: string, words: string,
+    by: ComboBy, ctx: { concepts: readonly ComboShown[];
+      limits: Record<ComboHalf, number> }): Promise<Answer> {
+    const at = await stamp();
+    const said = marketingChatClean(words, 4000);
+    if (!at || said === "") return marketingRefuse("empty", "say something");
+    const combo = await d.records.get<ComboRecord>("combo-order",
+      `${client}/${id}`);
+    if (!combo) return marketingRefuse("no-order", "no such order");
+    const st = (await d.records.get<ComboChatState>("combo-chat",
+      `${client}/${id}`)) ?? { turns: [] };
+    const turns = [...st.turns, { from: "client" as const, text: said, at }];
+    return turn({ combo, st: { ...st, turns }, by, at, said, ctx });
+  }
+
+  async function turn(x: { combo: ComboRecord; st: ComboChatState;
+    by: ComboBy; at: string; said: string;
+    ctx: { concepts: readonly ComboShown[];
+      limits: Record<ComboHalf, number> } }): Promise<Answer> {
+    const { combo, st, ctx } = x;
+    let notice: string | undefined;
+    for (let n = 0; n < (d.tries ?? 3); n++) {
+      const input: ComboAgentInput = { turns: st.turns,
+        pending: st.pending, concepts: ctx.concepts,
+        fixed: combo.concept?.id, notice,
+        left: comboRoundsLeft(combo, ctx.limits) };
+      const t = await d.agent(input).catch((e: unknown) =>
+        e instanceof Error ? e : new Error(String(e)));
+      if (t instanceof Error) { notice = t.message.slice(0, 400); break; }
+      const j = judge(t, input);
+      if (j !== null) { notice = j; continue; }
+      return conclude({ ...x, t });
+    }
+    await d.records.put("combo-chat", `${combo.client}/${combo.id}`,
+      { ...st, notice: (notice ?? "no turn").slice(0, 1200) });
+    return marketingRefuse("agent-refused", notice ?? "no turn");
+  }
+
+  async function conclude(x: { combo: ComboRecord; st: ComboChatState;
+    t: ComboAgentTurn; by: ComboBy; at: string; said: string;
+    ctx: { concepts: readonly ComboShown[] } }): Promise<Answer> {
+    const { combo, st, t, by, at, said } = x;
+    const say = marketingChatClean(t.say, 4000);
+    const next: ComboChatState = { turns: [...st.turns,
+      { from: "agent", text: say, at }] };
+    const p = st.pending;
+    let filed: "concept" | "change" | undefined;
+    if (t.confirmed === true && p) {
+      filed = await file(combo, p, by, at, said);
+    } else if (t.withdrawn !== true) {
+      const q = pend(t, at, x.ctx.concepts);
+      if (q) next.pending = q;
+    }
+    await d.records.put("combo-chat", `${combo.client}/${combo.id}`, next);
+    return marketingOk({ say, ...(filed ? { filed } : {}) });
+  }
+
+  async function file(combo: ComboRecord, p: Pending, by: ComboBy,
+    at: string, said: string): Promise<"concept" | "change"> {
+    if (p.kind === "concept") {
+      combo.concept = { id: p.concept, headline: p.headline,
+        idea: p.idea, said, by, at };
+    } else {
+      combo.changes.push({ half: p.half, matter: p.matter,
+        change: p.change, said, by, at });
+    }
+    await d.records.put("combo-order", `${combo.client}/${combo.id}`,
+      combo);
+    return p.kind;
+  }
+
+  return { reply, state: (client: string, id: string) =>
+    d.records.get<ComboChatState>("combo-chat", `${client}/${id}`) };
+}
+
+export type ComboChatService = ReturnType<typeof marketingComboChat>;
