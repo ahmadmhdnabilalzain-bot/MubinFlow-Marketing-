@@ -74,7 +74,7 @@ Done when every field is filled or "not applicable".
 piece: P-014, clip, Reel b-roll (fictional client Rimal Roastery)
 brief_line: cup with rising steam, space for the real bag and price
 route: plate and composite (the bag has print)
-steps: S1 plate still (Marketing Studio Image),
+steps: S1 plate still (Nano Banana 3, fal),
        S2 animation (Seedance 2.0 image to video)
 worst_case_calls: 4
 estimate: <from the host>; ceiling twice that; spent_so_far: 0

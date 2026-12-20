@@ -27,5 +27,6 @@ shopfront film (shot 4). Figures are invented.
 
 Reply to the Account Manager: "Yes, we can change the sign. It is a
 new order, paid first. The new preview goes out in a day; you have 48
-hours, and silence is approval. The fort comes from your own
+hours, and silence is approval (not for a regulated client). The fort comes from
+your own
 photograph."

@@ -42,7 +42,7 @@ export const MARKETING_REFERENCE_COUNT = 5;
 /** The release scorecard: ten areas, the five references (4ad), what
  * was not scored, the total. */
 export const MarketingReleaseScorecard = marketingOptionalSection({
-  passMark: z.union([z.literal(85), z.literal(90)]),
+  passMark: z.literal(90),
   areas: marketingTable(AreaScore),
   references: marketingTable(Reference, { min: 5, max: 5 }),
   feedersNotScored: z.array(text(1, 300)),

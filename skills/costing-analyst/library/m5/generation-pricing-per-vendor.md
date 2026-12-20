@@ -22,8 +22,8 @@ as the vendor page showed them; the UAE price may differ.
 | Scale seat | 2,500 | 119.99 | 0.0480 | 80 | 0.0320 |
 
 First-month offers (for example USD 47 on Plus) are one-off: never
-the steady rate. A 2-credit still costs USD 0.098 on Plus monthly,
-0.050 on Plus annual, 0.030 on Ultra 3,000 annual. The page does not
+the steady rate. A credit is film money here: stills are Nano Banana 3
+through fal (4pc, 4ud), never a Higgsfield credit. The page does not
 say whether unused credits roll over: ask before assuming.
 
 Change since the rate card was read: Plus was priced USD 49 for

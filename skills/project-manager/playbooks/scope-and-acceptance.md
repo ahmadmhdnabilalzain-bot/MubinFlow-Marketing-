@@ -67,7 +67,8 @@ accepted [S24]. Write criteria so two people reach the same verdict.
   where one applies); report (metrics named, source named, date range).
 - Include who accepts and the response time: "Hessa accepts within 48
   hours; after hour 48 with no answer the preview is approved and
-  goes out as it stands (final preview: 24 hours)".
+  goes out as it stands (final preview: 24 hours)"; never for a regulated
+  client.
 - A criterion that cannot be tested ("modern", "engaging") is turned
   into a reference (a named example) or a review step (the Creative
   Director signs).

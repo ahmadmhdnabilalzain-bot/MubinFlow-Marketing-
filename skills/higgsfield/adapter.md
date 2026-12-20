@@ -42,14 +42,15 @@ recorded here.
 - Fields: `bitrate_mode`, `output_format` (mov), `negative_prompt`,
   `batch_size`, camera and style enums of Cinema Studio, `era`,
   `light`, Ads Studio fields (`target_audience`, `niche`,
-  `language`), `colors` and `background_color` of Recraft, style
-  strength of Soul. Only the nine fields above are filled [S14][S27].
+  `language`), and the colour and style fields of picture models. Only
+  the nine fields above are filled [S14][S27].
 - Several images from one request: one file is kept. The planner
   never sends `batch_size`, so one image is asked and paid for; a
   batch of 8 would pay for 8 and keep one [S29], hence stays refused.
 - Edit and extend: the planner refuses the kinds `film-edit`,
   `film-extend`, `film-motion`, `film-swap` and `train`: Seedance 2.5
-  video-edit and video-extend and Soul ID are not planned. Genjutsu has
+  video-edit and video-extend and character training are not planned. Genjutsu
+  has
   its own file, `hf-tool-genjutsu.ts` (below).
 - Reference video and audio: the planner has slots for a first frame,
   a last frame and a picture list only (`Slot` in `higgsfield-plan.ts`).

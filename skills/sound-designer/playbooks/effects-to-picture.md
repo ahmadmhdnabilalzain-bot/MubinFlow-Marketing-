@@ -113,4 +113,5 @@ Ask before sending:
 - Are the client's revisions the two rounds, with a third refused
   plainly and a new direction after the pick refused (4qr, 4rk)?
 - Does the first preview leave at least five days before the due date,
-  with 48 hours for the client and silence taken as approval (4ft)?
+  with 48 hours for the client and silence taken as approval (4ry; not
+  regulated)?

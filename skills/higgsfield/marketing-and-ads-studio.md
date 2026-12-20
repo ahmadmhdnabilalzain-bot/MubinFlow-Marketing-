@@ -1,5 +1,9 @@
 # Marketing Studio and Ads Studio
 
+> Reference only. Not a route: pictures are made only by Nano Banana 3
+> through fal (LEDGER 4pc, 4ud, 4sg). Read this to understand a supplied
+> or past output, never to order a picture.
+
 Verified: 2026-12-10
 
 Read this for campaign pictures with product references, and for ad
@@ -42,11 +46,10 @@ ad concepts, each rendered as one image.
   2:1, 1:2, 3:1, 1:3); `auto` is not supported.
 - `image_urls` up to 10, product or visual references, downloadable
   without cookies; keep URLs valid during processing.
-- Renderer fixed: GPT Image 2.5 Flare, 2k, high quality; quality and
-  resolution are not inputs. We do not use Ads Studio for client
-  pictures: Flare is never offered, and with the renderer fixed we
-  cannot choose the model or size (4db). Use it to read the field
-  list only.
+- Renderer fixed by the studio; quality and resolution are not inputs.
+  We do not use Ads Studio for client pictures: with the renderer fixed
+  we cannot choose the model or size (4db, 4pc). Use it to read the
+  field list only.
 - Output: `images` with `index` and `url`, plus an `errors` list for
   failed slots; process every item, not only the first.
 - Price: an illustration of about USD 0.084 an image, reconciled to
@@ -83,7 +86,7 @@ ad concepts, each rendered as one image.
 
 Re-read 2026-12-14 [S17444][S17445]:
 
-- A product edit from existing shots: Marketing Studio Image, up to
+- A product edit from existing shots: the studio's image tool, up to
   16 reference URLs when `enhance_prompt` is false.
 - A preset look: `enhance_prompt` true needs a `preset_id` and one or
   two images, and quality must be `high`.

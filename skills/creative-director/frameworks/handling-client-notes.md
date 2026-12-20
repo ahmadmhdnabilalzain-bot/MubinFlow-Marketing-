@@ -148,8 +148,9 @@ amended.
   attributes; propose one change.
 - **Silence:** no note after a long meeting. Move: ask the decision
   question again in writing with a date. 48 hours of silence approves
-  a social piece (4ry); a website or a logo is never approved by
-  silence (4rm), and reminders go every 24 hours (4rg).
+  a social piece (4ry; not for a regulated client); a website or a
+  logo is never approved by silence (4rm), and reminders go every 24
+  hours (4rg).
 
 ## Protect the idea in three places
 

@@ -1,22 +1,22 @@
 # Cost sheet: Package C, daily, 30 posts in the period (30 days)
 
 Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
-USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
+USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
 
 ## Assumed mix (change here only)
 - 30 posts in the period: 8 pictures, 7 carousels (5 slides),
   15 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
-- Pictures 2K high. Films: 4 start stills each, voice in both
-  languages, one music track. No Blender, no licence, no client
-  revision rounds sold. 90% of generations pass first time.
+- Pictures 4K, Nano Banana 3. Films: 4 start stills each, voice in both
+  languages, one music track. No Blender, no licence; two revision
+  rounds included (4qr). 90% of generations pass first time.
 
 ## Lines (USD, one period)
 - Claude pictures x8: 35.56 (counted runs)
 - Claude carousels x7: 30.65 (counted runs)
 - Claude films x15: 111.88 (counted runs)
 - Claude month: plan, report, direction: 4.55 (counted runs)
-- Higgsfield stills x103, 2 credits, x1/0.9: 11.25 (GPT Image 2.6)
+- Nano Banana 3 stills x103 at 0.133 on fal, x1/0.9: 15.22
 - Higgsfield film 300 s at 0.6518, x1/0.9: 217.27 (Seedance 2.5 1080p)
 - Gemini film reads x15: 0.48 (Gemini 4 Carbon)
 - ElevenLabs voice 10005 chars at 0.08/1,000, x1/0.9: 0.89 (Eleven v4)
@@ -27,17 +27,16 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 415.95. In AED: 1527.59.
+Total: USD 419.92. In AED: 1542.16.
 Price: none. This mix is not in the owner's price table, so it has no
 price: the owner sets it (4ml). The sheet shows the cost; set against
-social package 1 at AED 5,000 for the period, the margin is AED 3,472.41, and
-  the
-flag line is half that price, AED 2,500.
+social package 1 at AED 5,000 for the period, the margin is AED 3,457.84, and
+the flag line is half that price, AED 2,500.
 
 ## How the cost moves
-- All pictures and carousels (15 and 15): AED 550.
-- As assumed: AED 1,527.59.
-- All 30 films: AED 2,508.
+- All pictures and carousels (15 and 15): AED 563.
+- As assumed: AED 1,542.16.
+- All 30 films: AED 2,525.
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
@@ -53,4 +52,4 @@ flag line is half that price, AED 2,500.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 499.15.
+month more than 20% over [judgment]: actual above USD 503.90.

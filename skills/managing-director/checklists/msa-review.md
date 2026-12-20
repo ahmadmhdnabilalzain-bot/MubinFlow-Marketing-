@@ -18,7 +18,7 @@ workable alternative in the same reply (4gi). The method is in
 ## Scope and money
 
 - [ ] Every deliverable has a count; exclusions are named.
-- [ ] Fees are the owner's fixed price on a dated sheet, VAT on its own line, in
+- [ ] Fees are the owner's fixed price on a dated sheet, with no tax line, in
       AED.
 - [ ] Payment in advance is final; no cancellation; no refund of work in
       progress; fixed term; no auto-renewal (4qr).

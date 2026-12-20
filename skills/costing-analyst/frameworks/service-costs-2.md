@@ -134,7 +134,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - 5 hero stills x 4 tries, Nano Banana 3 4K: USD 2.26
 - One-off Claude with rework: Fable 138.74; mix 34.69; fees 2.26.
 - **One-off**: Fable USD 141.00 (AED 518); mix USD 36.95 (AED 136). Before
-  4ho: Fable 39.23 (AED 144), mix 11.50 (AED 42), five pages, one round.
+  4ho: Fable 39.23 (AED 144), mix 11.50 (AED 42), five pages.
 - **Price (LEDGER 4ho)**: AED 2,000 once, no VAT. Margin AED 1,482
   (74.1%) worst case, AED 1,864 (93.2%) on the mix. Half the price is
   AED 1,000: cost is under it, **no flag**.

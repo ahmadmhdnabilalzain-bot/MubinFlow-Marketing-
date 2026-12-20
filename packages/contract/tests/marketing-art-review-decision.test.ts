@@ -64,6 +64,7 @@ describe("review-decision", () => {
   });
   it("rejects a sign-off below the pass mark", () => {
     let d = withPath(scored, "body.releaseScorecard.passMark", 90);
+    d = withPath(d, "body.releaseScorecard.areas.4.points", 9.5);
     d = withPath(d, "body.releaseScorecard.total", 86);
     expect(firstIssuePath(MarketingReviewDecision, d))
       .toBe("body.decision.decision");
@@ -71,7 +72,7 @@ describe("review-decision", () => {
   it("rejects a sign-off with an area not scored", () => {
     let d = withPath(scored, "body.releaseScorecard.areas.3.points",
       { notScored: "Arabic lettering held for a person" });
-    d = withPath(d, "body.releaseScorecard.total", 78);
+    d = withPath(d, "body.releaseScorecard.total", 81.5);
     expect(firstIssuePath(MarketingReviewDecision, d))
       .toBe("body.decision.decision");
   });

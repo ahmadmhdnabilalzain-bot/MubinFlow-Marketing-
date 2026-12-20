@@ -151,10 +151,10 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
 - Other files from the same mix chain: check them before the same
   reject comes back.
 - A re-approval inside the slack: the client has 48 hours and silence
-  is approval (4ft); the log records the request and the lapse. If 48
-  hours is longer than the slack, tell the client the date risk the
-  same day, with the choice (hold the old file if the spec allows, or
-  move the slot).
+  is approval (4ry; never for a regulated client); the log records the
+  request and the lapse. If 48 hours is longer than the slack, tell the
+  client the date risk the same day, with the choice (hold the old file if
+  the spec allows, or move the slot).
 - First preview of any new file: at least five days before the due
   date (4ft). A date that leaves fewer is a date risk, said at once.
 
@@ -191,6 +191,7 @@ Part A twenty minutes; Part B ten minutes plus the fix.
   one turnaround.
 - **Hold the old file** fits a spec that allows it; **move the slot**
   fits one that does not.
-- **48 hours, silence is approval (4ft)** fits a re-approval inside the
-  slack; a shorter slack means the client is told the same day.
+- **48 hours, silence is approval (4ry; not regulated)** fits a
+  re-approval inside the slack; a shorter slack means the client is
+  told the same day.
 - **Check the siblings first**: files from the same mix chain.

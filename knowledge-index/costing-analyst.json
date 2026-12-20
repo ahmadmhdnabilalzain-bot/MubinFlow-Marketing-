@@ -182,45 +182,45 @@
   ]},
   {"file":
    "package-daily.md",
-   "hash":"a993778769",
+   "hash":"86db3bfd8f",
    "tags":[
-   "films","client","counted","claude","cost","lines","none","period"
+   "films","counted","claude","client","cost","lines","none","period"
   ],"sections":[
    [1,1,"Cost sheet: Package C, daily, 30 posts in the period (3…"],
    [6,2,"Assumed mix (change here only)"],
    [14,2,"Lines (USD, one period)"],
-   [37,2,"How the cost moves"],
-   [42,2,"Apart, at cost, not multiplied"],
-   [45,2,"Unverified and assumptions"],
-   [54,2,"Re-estimate when"]
+   [36,2,"How the cost moves"],
+   [41,2,"Apart, at cost, not multiplied"],
+   [44,2,"Unverified and assumptions"],
+   [53,2,"Re-estimate when"]
   ]},
   {"file":
    "package-four-times-a-week.md",
-   "hash":"b1f42637ed",
+   "hash":"b50a87b69d",
    "tags":[
-   "films","client","counted","claude","cost","lines","none","period"
+   "films","counted","claude","client","cost","lines","none","period"
   ],"sections":[
    [1,1,"Cost sheet: Package B, four times a week, 17 posts in t…"],
    [6,2,"Assumed mix (change here only)"],
    [14,2,"Lines (USD, one period)"],
-   [37,2,"How the cost moves"],
-   [42,2,"Apart, at cost, not multiplied"],
-   [45,2,"Unverified and assumptions"],
-   [54,2,"Re-estimate when"]
+   [36,2,"How the cost moves"],
+   [41,2,"Apart, at cost, not multiplied"],
+   [44,2,"Unverified and assumptions"],
+   [53,2,"Re-estimate when"]
   ]},
   {"file":
    "package-twice-a-week.md",
-   "hash":"51ba1f74ce",
+   "hash":"76bcdec383",
    "tags":[
-   "films","client","counted","claude","cost","lines","none","period"
+   "films","counted","claude","client","cost","lines","none","period"
   ],"sections":[
    [1,1,"Cost sheet: Package A, twice a week, 9 posts in the per…"],
    [6,2,"Assumed mix (change here only)"],
    [14,2,"Lines (USD, one period)"],
-   [37,2,"How the cost moves"],
-   [42,2,"Apart, at cost, not multiplied"],
-   [45,2,"Unverified and assumptions"],
-   [54,2,"Re-estimate when"]
+   [36,2,"How the cost moves"],
+   [41,2,"Apart, at cost, not multiplied"],
+   [44,2,"Unverified and assumptions"],
+   [53,2,"Re-estimate when"]
   ]},
   {"file":
    "price-study-gulf-clinic.md",
@@ -412,7 +412,7 @@
   ]},
   {"file":
    "deliverable-to-service-map.md",
-   "hash":"459f08fe10",
+   "hash":"2c680107b7",
    "tags":[
    "seconds","film","generation","post","line","still","read","platforms"
   ],"sections":[
@@ -427,7 +427,7 @@
   ]},
   {"file":
    "discount-ladder.md",
-   "hash":"983a42a9e8",
+   "hash":"4e25e0e6ea",
    "tags":[
    "price","sheet","discounts","periods","cost","ladders","term","lines"
   ],"sections":[
@@ -591,36 +591,36 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"00f1b68a38",
+   "hash":"bec70987c8",
    "tags":[
-   "read","rate","page","second","monthly","priced","credits","price"
+   "read","rate","page","second","priced","price","monthly","free"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [34,2,"Seedance 2.5: BytePlus ModelArk (official route), verif…"],
    [50,2,"Costing rates: dearer allowed model of each kind (LEDGE…"],
    [60,2,"Higgsfield film: Seedance 2.5 (API), reference"],
-   [89,2,"Higgsfield pictures: GPT Image 2.6"],
-   [109,2,"Gemini (Google AI Studio, paid tier)"],
-   [120,2,"ElevenLabs (API)"],
-   [134,2,"Search visibility data fees, read 2026-12-14"],
-   [148,2,"Rivals' films read once"],
-   [153,2,"ScrapeCreators (called directly)"],
-   [160,2,"RunPod GPU time (Blender and other renders)"],
-   [169,2,"Cloudflare relays and hosting"],
-   [177,2,"Google APIs"],
-   [188,2,"Scheduling API (posting a client's content)"],
-   [203,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [241,2,"Lines with no rate read"],
-   [251,2,"Choosing"],
-   [265,2,"Higgsfield tiers: attempts, 2026-12-14"],
-   [272,2,"Readings of 2026-12-14"]
+   [89,2,"Higgsfield credits: film only"],
+   [99,2,"Gemini (Google AI Studio, paid tier)"],
+   [110,2,"ElevenLabs (API)"],
+   [124,2,"Search visibility data fees, read 2026-12-14"],
+   [138,2,"Rivals' films read once"],
+   [143,2,"ScrapeCreators (called directly)"],
+   [150,2,"RunPod GPU time (Blender and other renders)"],
+   [159,2,"Cloudflare relays and hosting"],
+   [167,2,"Google APIs"],
+   [178,2,"Scheduling API (posting a client's content)"],
+   [193,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [231,2,"Lines with no rate read"],
+   [241,2,"Choosing"],
+   [255,2,"Higgsfield tiers: attempts, 2026-12-14"],
+   [262,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
-   "hash":"dae7f49b81",
+   "hash":"6769e33618",
    "tags":[
-   "line","estimate","landscape","film","generated","network","priced",
+   "line","estimate","landscape","priced","film","generated","network",
    "second"
   ],"sections":[
    [1,1,"Resolution, 4K and resizes"],
@@ -630,8 +630,8 @@
    [31,2,"The 4K line"],
    [51,2,"A landscape version of a vertical master"],
    [68,2,"Still pictures"],
-   [73,2,"Failure modes"],
-   [79,2,"Choosing"]
+   [72,2,"Failure modes"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "retries-and-rejects.md",
@@ -666,7 +666,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"16a826ab4d",
+   "hash":"0444dbe9da",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","costs"
   ],"sections":[
@@ -711,7 +711,7 @@
   ]},
   {"file":
    "service-run-counts.md",
-   "hash":"364555ccbb",
+   "hash":"7171b05a7a",
    "tags":[
    "counts","page","arabic","runs","stills","lines","build","logo"
   ],"sections":[
@@ -1208,9 +1208,9 @@
   ]},
   {"file":
    "generation-pricing-per-vendor.md",
-   "hash":"3e1442d2fe",
+   "hash":"387cead3bd",
    "tags":[
-   "credits","plan","month","annual","plus","price","costs","used"
+   "credits","plan","month","price","annual","plus","used","cost"
   ],"sections":[
    [1,1,"Image, video and voice generation pricing per vendor"],
    [9,2,"Credit to dollars: Higgsfield, read 2026-12-14 [S10402]"],

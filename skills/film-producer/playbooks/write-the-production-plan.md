@@ -98,8 +98,8 @@ reader will look for it.
 ## Decision points
 
 - Average under the sheet's bar, or a line at 3 or below: the plan is
-  returned to you; fix that line first. The pass mark is 90 for the
-  leading piece and 85 otherwise, and the recorded score is the
+  returned to you; fix that line first. The pass mark is 90 for every
+  piece, and the recorded score is the
   `creative-director`'s, not yours.
 - The host gives no estimate: stop and ask; do not guess one.
 - Steps sum above the estimate: cut a class's shots or ask the

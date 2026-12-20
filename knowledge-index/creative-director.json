@@ -2,15 +2,15 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2412623410",
+   "hash":"1c582177ce",
    "tags":[
    "frameworks","reads","playbooks","briefs","review","client","creative",
    "signing"
   ],"sections":[
    [14,1,"Creative Director"],
-   [21,2,"Start here: the client's words, and the file to open"],
-   [67,2,"Role in brief"],
-   [79,2,"Operating principles"],
+   [22,2,"Start here: the client's words, and the file to open"],
+   [68,2,"Role in brief"],
+   [80,2,"Operating principles"],
    [99,2,"Definition of done"],
    [111,2,"Acting alone"],
    [125,2,"Router"]
@@ -303,7 +303,7 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"9d8749c98e",
+   "hash":"efdc57c6cb",
    "tags":[
    "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
@@ -446,7 +446,7 @@
   ]},
   {"file":
    "rimal-review-decision.md",
-   "hash":"2ab3cb1fa0",
+   "hash":"0c022ee0f6",
    "tags":[
    "checked","pass","viewer's","evidence","found","report","arabic",
    "line"
@@ -758,7 +758,7 @@
   ]},
   {"file":
    "creative-operations.md",
-   "hash":"ccf757d4f1",
+   "hash":"1dc3d21f97",
    "tags":[
    "rounds","client","asset","note","review","file","approval","creative"
   ],"sections":[
@@ -833,18 +833,18 @@
   ]},
   {"file":
    "first-time-right.md",
-   "hash":"df78260ae0",
+   "hash":"6ff0c2c0d6",
    "tags":[
-   "client","brief","direction","preview","step","approves","never",
+   "client","brief","direction","preview","step","never","approves",
    "piece"
   ],"sections":[
    [1,1,"First time right: stop the revision before anything is …"],
    [3,2,"When to use it"],
    [11,2,"The six steps, in order"],
-   [56,2,"Rules"],
-   [65,2,"Failure modes"],
-   [75,2,"Choosing"],
-   [90,2,"More traps"]
+   [57,2,"Rules"],
+   [66,2,"Failure modes"],
+   [76,2,"Choosing"],
+   [91,2,"More traps"]
   ]},
   {"file":
    "freelancers-studios-talent.md",
@@ -871,9 +871,9 @@
   ]},
   {"file":
    "handling-client-notes.md",
-   "hash":"140352168e",
+   "hash":"e85ae0396c",
    "tags":[
-   "notes","brief","move","rounds","change","client","date","line"
+   "notes","brief","move","rounds","client","change","date","line"
   ],"sections":[
    [1,1,"Framework: handling client notes"],
    [9,2,"When to use it, and when not"],
@@ -884,15 +884,15 @@
    [69,2,"Notes that contradict each other across stakeholders"],
    [88,2,"The conflict log: two notes that cannot both be done"],
    [125,2,"Weak notes and what to do"],
-   [154,2,"Protect the idea in three places"],
-   [163,2,"Control the number of rounds"],
-   [178,3,"After the counted rounds"],
-   [192,2,"Worked example: Sahaab Skin Clinic (fictional)"],
-   [205,2,"What to check first when notes keep coming back"],
-   [214,2,"Failure modes"],
-   [221,2,"Choosing"],
-   [235,2,"What the sources add, read 14 Dec 2026"],
-   [242,2,"More traps"]
+   [155,2,"Protect the idea in three places"],
+   [164,2,"Control the number of rounds"],
+   [179,3,"After the counted rounds"],
+   [193,2,"Worked example: Sahaab Skin Clinic (fictional)"],
+   [206,2,"What to check first when notes keep coming back"],
+   [215,2,"Failure modes"],
+   [222,2,"Choosing"],
+   [236,2,"What the sources add, read 14 Dec 2026"],
+   [243,2,"More traps"]
   ]},
   {"file":
    "hero-film-craft.md",

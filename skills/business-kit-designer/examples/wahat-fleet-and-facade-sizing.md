@@ -2,22 +2,22 @@
 
 Fictional client. 18 vans on two models (A: 12, B: 6) and a facade 12.0
 m wide (landlord limit 7.5 m, band 450 mm high) wanted on Monday 20
-September 2027. Today is Monday 2 August. Quotes before VAT: full wrap
-AED 2,850 a van; side and rear AED 1,650; facade not lit AED 21,000;
-lit AED 39,000. Budget AED 95,000 with VAT (AED 90,476.19 before).
+September 2027. Today is Monday 2 August. Quotes on the maker's stated basis:
+full
+wrap AED 2,850 a van; side and rear AED 1,650; facade not lit AED
+21,000; lit AED 39,000. Budget AED 90,500, same basis.
 Method at each step is in the line that starts "Method".
 
 ## Money
 
 Method: count x price per package; sum each combination; test it
-against the budget before VAT, then add VAT; keep a reserve.
+against the budget; keep a reserve.
 Full wraps 18 x 2,850 = 51,300; side and rear 18 x 1,650 = 29,700.
-Wraps plus lit facade 90,300 passes by AED 176.19, which leaves no
-reserve, so it is not chosen; wraps plus unlit 72,300 (AED 75,915 with
-VAT); side and rear plus lit 68,700 (AED 72,135); side and rear plus
-unlit 50,700 (AED 53,235). Chosen: side and rear plus the lit facade,
-because the shop trades after dark; lit only if the maker draws the
-electrics.
+Wraps plus lit facade 90,300 passes by AED 200, which leaves no
+reserve, so it is not chosen; wraps plus unlit 72,300; side and rear
+plus lit 68,700; side and rear plus unlit 50,700. Chosen: side and
+rear plus the lit facade, because the shop trades after dark; lit only
+if the maker draws the electrics.
 
 ## Distance, speed and letters
 

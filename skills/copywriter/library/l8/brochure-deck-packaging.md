@@ -81,7 +81,7 @@ alone; the same words fail in both.
 ## Quality gate
 
 - Headline test passed; each claim has proof.
-- Proposal scope, exclusions, VAT line and validity stated.
+- Proposal scope, exclusions and validity stated.
 - Pack: hierarchy, claims evidence, regulated panels with the client.
 - Both languages planned for space.
 

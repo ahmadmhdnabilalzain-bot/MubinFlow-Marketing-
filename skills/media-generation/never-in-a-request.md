@@ -16,8 +16,8 @@ worst: joined letters break and dots move. [judgment]
 - Exclusion wording is the model family's own, never a general rule:
   Seedance's guide gives "keep it subtitle-free", "do not generate a
   logo", "do not generate a watermark" for use in the prompt [S23].
-  Soul 2, Marketing Studio Image, Kling 3.0 and Kling O3 have no
-  exclusion field in their schemas [S21][S22][S19][S20]: state the
+  Kling 3.0 and Kling O3 have no
+  exclusion field in their schemas [S19][S20]: state the
   wanted scene positively, because naming an unwanted object in the
   request itself invites it. [judgment]
 - Speech inside a video prompt: Google advises a colon after the

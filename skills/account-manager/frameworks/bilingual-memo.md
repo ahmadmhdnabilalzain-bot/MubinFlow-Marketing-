@@ -28,8 +28,8 @@ on WhatsApp get a short written recap in this shape the next morning.
    [UAE considerations](../uae.md)).
 5. Arabic reads right to left; keep numbers and Latin names inside
    the sentence order; check on a phone.
-6. Decision line carries an owner and a date; deemed approval only if
-   the contract says so.
+6. Decision line carries an owner and a date; deemed approval only
+   for a content piece (48 hours, 4ry) and never for a regulated client.
 7. The "If no reply" line uses the fallback the client or the contract
    has stated (for example "we will call you at 10:00"); never swap in
    our own default. With none stated, write "we will call you at

@@ -720,24 +720,24 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"b22557b958",
+   "hash":"6637ff1fdd",
    "tags":[
-   "rounds","accounts","counts","proposal","client","manager","brief",
+   "rounds","client","accounts","counts","proposal","brief","manager",
    "never"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
    [12,2,"What a senior does, and refuses"],
    [30,2,"The scope grid"],
    [51,2,"Revision rounds: definitions to confirm"],
-   [79,2,"Price and revision rules (owner rules; you state them, …"],
-   [95,3,"A new decision-maker reopens a signed brief"],
-   [109,2,"Regulated-sector rounds"],
-   [117,2,"Deliverable acceptance"],
-   [126,2,"Scope changes: pointer"],
-   [142,2,"Common failures and how to catch them"],
-   [153,2,"Worked example: Daleel Home Care"],
-   [164,2,"Choosing"],
-   [174,2,"Traps"]
+   [85,2,"Price and revision rules (owner rules; you state them, …"],
+   [101,3,"A new decision-maker reopens a signed brief"],
+   [115,2,"Regulated-sector rounds"],
+   [123,2,"Deliverable acceptance"],
+   [132,2,"Scope changes: pointer"],
+   [148,2,"Common failures and how to catch them"],
+   [159,2,"Worked example: Daleel Home Care"],
+   [170,2,"Choosing"],
+   [180,2,"Traps"]
   ]},
   {"file":
    "setup-domain-email.md",
@@ -1367,18 +1367,18 @@
   ]},
   {"file":
    "project-setup.md",
-   "hash":"533ced3cd9",
+   "hash":"19270ffd7b",
    "tags":[
-   "client","days","manager","done","date","account","folders","hours"
+   "client","days","manager","done","date","hours","account","folders"
   ],"sections":[
    [1,1,"Playbook: set up the project"],
    [10,2,"Steps"],
-   [64,2,"Worked case: Wadi Print Works"],
-   [76,2,"Folder tree and naming"],
-   [96,2,"Decision points"],
-   [103,2,"Quality gate"],
-   [108,2,"Failure modes"],
-   [116,2,"Choosing"]
+   [66,2,"Worked case: Wadi Print Works"],
+   [78,2,"Folder tree and naming"],
+   [98,2,"Decision points"],
+   [105,2,"Quality gate"],
+   [110,2,"Failure modes"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch-path.md",

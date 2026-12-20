@@ -56,8 +56,9 @@ contact, the stakeholder map.
 - Feedback contradicts earlier written approval: show the approval, ask what
   changed; treat the answer as a change request.
 - Client is silent past the SLA: chase on day 2 (message), day 4 (call), day 6
-  (message to the approver's delegate). Never publish or proceed on silence
-  unless the contract says deemed approval.
+  (message to the approver's delegate). Never publish or proceed on silence,
+  except a content piece after 48 hours (4ry), and never for a regulated
+  client.
 - Legal, medical or regulated claim feedback: stop and route to the owner of the
   claim (see [compliance](../../compliance/SKILL.md)).
 

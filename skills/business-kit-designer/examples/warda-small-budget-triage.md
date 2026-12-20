@@ -1,8 +1,8 @@
 # Example: small-budget triage, Warda Bakes
 
 Fictional client. A home baker, a mark of a wheat sprig, a market in 4
-days, AED 650 with VAT; the printer takes two working days; prices
-include VAT: 250 cards 85; 250 stickers 75; 40 menus 150; 60 bags 290;
+days, AED 650; the printer takes two working days; prices as
+quoted: 250 cards 85; 250 stickers 75; 40 menus 150; 60 bags 290;
 roll-up 210; flyers 140. Method at each step is in the line that
 starts "Method".
 
