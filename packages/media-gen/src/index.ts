@@ -324,5 +324,5 @@ export {
 export type { DubAudioArgs, DubRelipArgs, RelipArgs } from "./dub-relip";
 export { joinVoices } from "./film-voice-join";
 export type {
-  JoinOptions, JoinOut, VoicedTake, VoiceSlice,
+  JoinOptions, JoinOut, VoicedBoard, VoicedTake, VoiceSlice,
 } from "./film-voice-join";
