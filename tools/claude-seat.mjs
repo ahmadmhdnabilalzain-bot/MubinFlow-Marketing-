@@ -94,7 +94,10 @@ export async function main(argv) {
       units: { tokensIn: j.usage?.input_tokens
         + (j.usage?.cache_creation_input_tokens ?? 0)
         + (j.usage?.cache_read_input_tokens ?? 0),
-      tokensOut: j.usage?.output_tokens }, text: j.result };
+      tokensOut: j.usage?.output_tokens,
+      cacheRead: j.usage?.cache_read_input_tokens ?? 0,
+      cacheWrite: j.usage?.cache_creation_input_tokens ?? 0 },
+    text: j.result };
   }));
   fs.writeFileSync(a.out, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);

@@ -87,6 +87,8 @@ export async function claudeAsk({ model, system = "", task, files = [] }) {
       requestId: j.session_id, units: { tokensIn: (u.input_tokens ?? 0)
         + (u.cache_creation_input_tokens ?? 0)
         + (u.cache_read_input_tokens ?? 0),
-      tokensOut: u.output_tokens ?? 0 } };
+      tokensOut: u.output_tokens ?? 0,
+      cacheRead: u.cache_read_input_tokens ?? 0,
+      cacheWrite: u.cache_creation_input_tokens ?? 0 } };
   });
 }

@@ -9,7 +9,7 @@ import {
   query, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
 import { randomUUID } from "node:crypto";
-import { cleanEnv } from "@payroll/marketing-runner";
+import { cleanEnv, knowledgeSystem } from "@payroll/marketing-runner";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
 
@@ -48,7 +48,7 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
   return (r) => gatedCommand({ provider: "anthropic", model,
     estimateUsd: 0.15 }, async (k) => {
     const got = await seeOnce({ ...r,
-      system: `${r.system}\n\n${k.text}` });
+      system: knowledgeSystem(r.system, k) });
     return { costUsd: got.costMicros / 1_000_000, units: {},
       requestId: randomUUID(), ...got };
   });

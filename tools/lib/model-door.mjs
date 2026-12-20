@@ -190,12 +190,17 @@ export function assemble(role, root = REPO, opts = {}) {
     .join("")}`).slice(0, 12);
   const rules = { version, modules: mods.map((x) => ({ id: x.m.id,
     sha256: x.hash.slice(0, 12) })) };
-  const text = ["## Rules that bind you on every call", "",
+  // The stable part first, so a call can cache it: the rules (the same
+  // for every agent, in the registry's order), then the order's brief
+  // (the same for every agent on the order); the agent's own pack list
+  // comes last (LEDGER 4sk, W-T6).
+  const prefix = ["## Rules that bind you on every call", "",
     ...mods.filter((x) => x.text).flatMap((x) => [`### ${x.m.id}`,
-      x.text, ""]), "## Your knowledge packs", "",
-    packs.map((p) => `- ${p.id} (${p.sha256})`).join("\n"),
-    ...(brief?.text ? ["", brief.text] : [])].join("\n");
-  return { agent, packs, rules, text,
+      x.text, ""]), ...(brief?.text ? [brief.text, ""] : [])].join("\n");
+  const tail = ["## Your knowledge packs", "", packs.map((p) =>
+    `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
+  return { agent, packs, rules, prefix, tail,
+    text: `${prefix}\n${tail}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
         amendments: brief.amendments } } : {}),
@@ -208,8 +213,8 @@ export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
   rules: k.rules, ...(k.brief ? { brief: k.brief } : {}) });
 
 /** The system prompt with the door's text appended. */
-export const withKnowledge = (system, k) => [system ?? "", "", k.text]
-  .join("\n").trim();
+export const withKnowledge = (system, k) => [k.prefix, "", system ?? "",
+  "", k.tail].join("\n").trim();
 
 /** Judges an output against the rules the call carried: the faults,
  * [] when it passes. The checks are existing gate functions. */
@@ -236,18 +241,20 @@ export function inject(provider, body, k) {
   if (IMAGE_MODEL.test(String(j.model ?? ""))) {
     return { body, delivered: false };
   }
-  const add = `\n\n${k.text}`;
   if (provider === "anthropic") {
-    if (Array.isArray(j.system)) j.system.push({ type: "text",
-      text: k.text });
-    else j.system = `${j.system ?? ""}${add}`.trim();
+    // the stable prefix is a block of its own, marked for the cache
+    const own = j.system === undefined ? []
+      : Array.isArray(j.system) ? j.system : [{ type: "text",
+        text: j.system }];
+    j.system = [{ type: "text", text: k.prefix, cache_control: {
+      type: "ephemeral" } }, ...own, { type: "text", text: k.tail }];
   } else if (provider === "google") {
     const key = j.systemInstruction ? "systemInstruction"
       : "system_instruction";
     const cur = j[key];
-    if (typeof cur === "string") j[key] = cur + add;
-    else if (cur?.parts) cur.parts.push({ text: k.text });
-    else j[key] = { parts: [{ text: k.text }] };
+    const own = typeof cur === "string" ? [{ text: cur }]
+      : cur?.parts ?? [];
+    j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail }] };
   } else return { body, delivered: false };
   return { body: JSON.stringify(j), delivered: true };
 }
