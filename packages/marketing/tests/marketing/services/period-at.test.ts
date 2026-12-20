@@ -15,7 +15,7 @@ const order = (client: string, start: string, end: string, days: number) =>
   ({ id: `${client}-${start}-${days}d`, client, tier: "standard",
     period: { start, end, days }, lines: [{ kind: "service", quantity: 1,
       description: "x", unitFils: 100, netFils: 100 }], netFils: 100,
-    vat: { rateBp: 0, amountFils: 0 }, grossFils: 100, creditFils: 0,
+    grossFils: 100, creditFils: 0,
     state: "awaiting-payment", notices: [],
     createdAt: "2026-12-06T09:00:00Z" });
 

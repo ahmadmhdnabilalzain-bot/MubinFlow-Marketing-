@@ -118,7 +118,6 @@ const Performance = z.union([
 const FeesAndBilling = marketingSection({
   feeModel: z.enum(["retainer", "project", "performance", "hybrid"]),
   fees: marketingTable(FeeLine, { min: 1 }),
-  deposit: z.strictObject({ amount: Money, invoiced: text(1, 200) }),
   billing: z.strictObject({
     date: text(1, 200),
     paymentTermDays: z.number().int().min(0),
@@ -215,7 +214,7 @@ export const MARKETING_PROPOSAL_SECTIONS = {
   "Timeline": "timeline",
   "Fees and billing": "feesAndBilling",
   "Change control": "changeControl",
-  "Governance and AI use": "governanceAndAiUse",
+  "Governance and smart-tool use": "governanceAndAiUse",
   "Terms": "terms",
 } as const;
 

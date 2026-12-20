@@ -8,7 +8,7 @@ import {
   marketingPeriodKey, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import {
-  AGENCY_VAT_BP, createFlow, handleCallback, loadTexts, scriptedPay,
+  createFlow, handleCallback, loadTexts, scriptedPay,
   scriptedProof, storeBook, storeStudyFee, storeTiers, tierLinesFrom,
   type PriceTable, type Supplier,
 } from "../src";
@@ -39,7 +39,7 @@ export const keyOf = (o: { period: MarketingPlanPeriod }) =>
 export function world(opts: { fee?: string; strict?: boolean;
   /** LEDGER 4re: what a job order's payment waits on. */
   brief?: { confirmed: boolean }; prices?: PriceTable;
-  paymentsOn?: boolean; vatBp?: number } = {}) {
+  paymentsOn?: boolean } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
@@ -49,7 +49,7 @@ export function world(opts: { fee?: string; strict?: boolean;
   const book = storeBook(host.ports.store, host.capabilities.billing);
   const texts = loadTexts(path.join(here, "..", "texts"));
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
-    supplier, texts, now, vatBp: opts.vatBp ?? AGENCY_VAT_BP,
+    supplier, texts, now,
     tiers: storeTiers(host.ports.store, now),
     studyFee: storeStudyFee(host.ports.store, supplier.issuer),
     ...(opts.strict ? { strictJobs: true } : {}),

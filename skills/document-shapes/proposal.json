@@ -9,7 +9,7 @@
     {"heading": "Timeline", "key": "timeline"},
     {"heading": "Fees and billing", "key": "feesAndBilling"},
     {"heading": "Change control", "key": "changeControl"},
-    {"heading": "Governance and AI use", "key": "governanceAndAiUse"},
+    {"heading": "Governance and smart-tool use", "key": "governanceAndAiUse"},
     {"heading": "Terms", "key": "terms"}
   ],
   "headerKeys": [],
@@ -322,15 +322,6 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema28"}
           },
-          "deposit": {
-            "type": "object",
-            "properties": {
-              "amount": {"$ref": "#/$defs/__schema25"},
-              "invoiced": {"type": "string", "minLength": 1, "maxLength": 200}
-            },
-            "required": ["amount", "invoiced"],
-            "additionalProperties": false
-          },
           "billing": {
             "type": "object",
             "properties": {
@@ -418,7 +409,6 @@
         "required": [
           "feeModel",
           "fees",
-          "deposit",
           "billing",
           "media",
           "performanceElement",

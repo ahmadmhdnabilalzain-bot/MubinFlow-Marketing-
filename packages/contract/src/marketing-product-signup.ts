@@ -25,13 +25,20 @@ export const MarketingSignupLine = z.strictObject({
     path: ["netFils"] });
 export type MarketingSignupLine = z.infer<typeof MarketingSignupLine>;
 
-/** VAT is a line of its own: a rate in basis points and the sum. */
-const Vat = z.strictObject({
-  rateBp: z.number().int().min(0).max(10_000), amountFils: Fils });
+/** Records written before 4ru held a `vat` field; it is ignored on
+ * read and never written (no record carries VAT). */
+const dropVat = (v: unknown) => {
+  if (v && typeof v === "object" && "vat" in v) {
+    const { vat: _gone, ...rest } = v as Record<string, unknown>;
+    return rest.title === "Tax invoice" ? { ...rest, title: "Invoice" }
+      : rest;
+  }
+  return v;
+};
 
 /** The order of one client for one period (4nr): the start, the end
  * and the days the client chose. Key: its id. */
-export const MarketingSignupOrder = z.strictObject({
+const SignupOrderBase = z.strictObject({
   id: MarketingOrderId,
   client: MarketingClientId,
   period: MarketingPlanPeriod,
@@ -40,7 +47,6 @@ export const MarketingSignupOrder = z.strictObject({
   service: MarketingSignupService.optional(),
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
-  vat: Vat,
   grossFils: Fils,
   /** The study fee already paid, taken off what this order asks. */
   creditFils: Fils.default(0),
@@ -60,21 +66,23 @@ export const MarketingSignupOrder = z.strictObject({
     kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
     at: Timestamp })),
   createdAt: Timestamp,
-}).superRefine((o, ctx) => {
+});
+export const MarketingSignupOrder = z.preprocess(dropVat,
+  SignupOrderBase.superRefine((o, ctx) => {
   const net = o.lines.reduce((a, l) => a + l.netFils, 0);
   if (net !== o.netFils) {
     ctx.addIssue({ code: "custom", path: ["netFils"],
       message: "the net is the sum of the lines" });
   }
-  if (o.netFils + o.vat.amountFils !== o.grossFils) {
+  if (o.netFils !== o.grossFils) {
     ctx.addIssue({ code: "custom", path: ["grossFils"],
-      message: "net plus VAT is the gross" });
+      message: "the gross is the net: nothing is added to the price" });
   }
   if (o.creditFils > o.grossFils) {
     ctx.addIssue({ code: "custom", path: ["creditFils"],
       message: "the credit is not above the gross" });
   }
-});
+}));
 export type MarketingSignupOrder = z.infer<typeof MarketingSignupOrder>;
 
 /** What the provider reported once; written once, so the same event
@@ -99,7 +107,7 @@ const Party = z.strictObject({
 
 /** An invoice of a paid order. Key: its number, which the Store
  * issues once for an issuer and a year across all clients. */
-export const MarketingSignupInvoice = z.strictObject({
+const SignupInvoiceBase = z.strictObject({
   number: text(1, 80),
   client: MarketingClientId,
   order: MarketingOrderId,
@@ -109,13 +117,14 @@ export const MarketingSignupInvoice = z.strictObject({
   customer: Party,
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
-  vat: Vat,
   grossFils: Fils,
   creditFils: Fils.default(0),
   creditFrom: text(1, 60).optional(),
   currency: z.literal("AED"),
-  title: z.enum(["Tax invoice", "Invoice"]),
+  title: z.literal("Invoice"),
 });
+export const MarketingSignupInvoice = z.preprocess(dropVat,
+  SignupInvoiceBase);
 export type MarketingSignupInvoice =
   z.infer<typeof MarketingSignupInvoice>;
 

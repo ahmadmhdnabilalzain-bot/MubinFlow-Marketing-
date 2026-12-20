@@ -18,7 +18,7 @@ import {
   type MarketingJobEnv,
 } from "../../packages/marketing/src/marketing";
 import {
-  AGENCY_VAT_BP, createFlow, handleCallback, loadPriceTable, loadTexts,
+  createFlow, handleCallback, loadPriceTable, loadTexts,
   scriptedProof, storeBook, storeTiers, type Supplier,
 } from "../../packages/signup/src";
 import { stripePay } from "../../packages/pay-stripe/src";
@@ -65,7 +65,7 @@ async function main() {
   const texts = loadTexts(path.join(import.meta.dirname, "..", "..",
     "packages", "signup", "texts"));
   const flow = createFlow({ book, proof: proof.port, pay: stripe, supplier,
-    texts, now, vatBp: AGENCY_VAT_BP, tiers: storeTiers(store, now),
+    texts, now, tiers: storeTiers(store, now),
     studyFee: async () => null, prices: loadPriceTable(prices),
     briefConfirmed: (c, o) => confirmedNow
       ? briefConfirmed({ ports: { store } } as never)(c, o)

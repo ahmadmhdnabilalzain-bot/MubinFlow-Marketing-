@@ -647,27 +647,27 @@
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14552780
+   "bytes": 14552721
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105629
+   "bytes": 11105570
   },
   "social-content/studies": {
    "files": 2482,
-   "bytes": 12724598
+   "bytes": 12724539
   },
   "social-campaigns/studies": {
    "files": 2601,
-   "bytes": 13383364
+   "bytes": 13383305
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490650
+   "bytes": 5490591
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521328
+   "bytes": 4521269
   },
   "website/review-bar": {
    "files": 238,
@@ -695,27 +695,27 @@
   },
   "website/craft": {
    "files": 2016,
-   "bytes": 13349092
+   "bytes": 13349029
   },
   "logo-and-identity/craft": {
    "files": 1030,
-   "bytes": 6911949
+   "bytes": 6911886
   },
   "social-content/craft": {
    "files": 1937,
-   "bytes": 12598458
+   "bytes": 12598395
   },
   "seo-geo/craft": {
    "files": 1166,
-   "bytes": 7813521
+   "bytes": 7813458
   },
   "social-campaigns/craft": {
    "files": 2064,
-   "bytes": 13400648
+   "bytes": 13400585
   },
   "ugc-photo-video/craft": {
    "files": 1678,
-   "bytes": 11145587
+   "bytes": 11145524
   },
   "website/order-steps": {
    "files": 48,
@@ -29192,9 +29192,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "ffae1a340e2053d0",
+      "b5b76e3a1e178e1c",
       "studies",
-      6154
+      6095
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -29787,9 +29787,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`. Producer: Managing Directo...",
-      "41edf0a1e71f3dbd",
+      "6f14a674abb53631",
       "craft",
-      5109
+      5046
      ]
     },
     "tools.md": [

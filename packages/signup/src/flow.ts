@@ -27,8 +27,6 @@ export type FlowDeps = {
   texts: Record<Text["id"], Text>; now: () => Date;
   /** The client's tiers, and the service prices a choice writes. */
   tiers: Tiers;
-  /** VAT as a rate in basis points (5% = 500); the agency: 0. */
-  vatBp: number;
   /** The study fee in fils, or null for none (the default). */
   studyFee: () => Promise<number | null>;
   /** With true, the folder of a new client is strict: every record
@@ -100,8 +98,7 @@ export function createFlow(d: FlowDeps) {
     const priced: Order = { ...o, lines: [{ kind: "service",
       description: `Your ${o.service}, full price`, quantity: 1,
       unitFils: ask.netFils, netFils: ask.netFils }],
-    netFils: ask.netFils, vat: { rateBp: 0, amountFils: 0 },
-    grossFils: ask.netFils };
+    netFils: ask.netFils, grossFils: ask.netFils };
     return { ok: true, order: { ...priced,
       creditFils: Math.min(o.creditFils, priced.grossFils) } };
   }
@@ -167,7 +164,7 @@ export function createFlow(d: FlowDeps) {
       const id = `${client}-${STUDY}`;
       const had = await d.book.order(client, id);
       if (had) return { ok: true, order: had };
-      const order: Order = { ...studyOrder(fee, 0), id, client,
+      const order: Order = { ...studyOrder(fee), id, client,
         period: dayPeriod(today()), creditFils: 0,
         state: "awaiting-payment",
         notices: [], createdAt: d.now().toISOString() };
@@ -198,7 +195,7 @@ export function createFlow(d: FlowDeps) {
       const services = t && await d.tiers.prices(client,
         marketingPeriodKey(period), t);
       const draft = t && services
-        && buildOrder({ ...t, services }, 0, period.days);
+        && buildOrder({ ...t, services }, period.days);
       if (!draft) return refuse("bad-tier",
         "That tier cannot be ordered.");
       const id = marketingPeriodOrderId(client, period);

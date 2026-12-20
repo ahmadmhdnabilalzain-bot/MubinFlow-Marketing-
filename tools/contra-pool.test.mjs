@@ -232,3 +232,35 @@ test('4ru: the proposal carries no VAT object, in code or shape', () => {
   assert.doesNotMatch(read(
     'packages/contract/tests/fixtures/marketing/proposal.json'), /"vat"/);
 });
+
+test('4qs, 4ru: no contract record or shape has a deposit or vat field', () => {
+  const dir = path.join(ROOT, 'packages/contract/src');
+  const KEPT = ['marketing-art-budget-allocation.ts',
+    'marketing-art-cro-audit.ts']; // a client's own price basis and shop
+  const bad = fs.readdirSync(dir).filter((f) => f.endsWith('.ts')
+    && !KEPT.includes(f)).flatMap((f) => read(`packages/contract/src/${f}`)
+    .split('\n').filter((l) => /^\s*(deposit|vat)\??\s*:/.test(l))
+    .map((l) => `${f}: ${l.trim()}`));
+  assert.deepEqual(bad, []);
+  const shapes = fs.readdirSync(path.join(ROOT, 'skills/document-shapes'))
+    .filter((f) => f.endsWith('.json') && f !== 'budget-allocation.json'
+      && f !== 'cro-audit.json');
+  for (const f of shapes) {
+    assert.doesNotMatch(read(`skills/document-shapes/${f}`),
+      /"(deposit|vat)":\s*\{/, f);
+  }
+});
+
+test('4qs, 4ru: the planted field is seen', () => {
+  const l = '  deposit: z.strictObject({ amount: Money }),';
+  assert.ok(/^\s*(deposit|vat)\??\s*:/.test(l));
+  assert.ok(/^\s*(deposit|vat)\??\s*:/.test('  vat: Vat,'));
+});
+
+test('4qr: nothing writes "minor-used"; the enum keeps it for old data', () => {
+  const writers = codeFiles().filter(([f, t]) => /minor-used/.test(t)
+    && !f.includes('marketing-product-request')).map(([f]) => f);
+  assert.deepEqual(writers, []);
+  assert.match(read('packages/contract/src/marketing-product-request.ts'),
+    /"minor-used"/);
+});

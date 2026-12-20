@@ -406,7 +406,7 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"80e8f6531d",
+   "hash":"80285d232a",
    "tags":[
    "month","client","leads","linkedin","work","emailed","days","hessa"
   ],"sections":[
@@ -418,11 +418,11 @@
    [66,2,"Exclusions"],
    [71,2,"Timeline"],
    [79,2,"Fees and billing"],
-   [92,2,"Change control"],
-   [97,2,"Governance and smart-tool use"],
-   [109,2,"Terms"],
-   [122,2,"Open items"],
-   [129,2,"Hand-off"]
+   [91,2,"Change control"],
+   [96,2,"Governance and smart-tool use"],
+   [108,2,"Terms"],
+   [121,2,"Open items"],
+   [128,2,"Hand-off"]
   ]},
   {"file":
    "scorecard-example.md",
@@ -1639,7 +1639,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"b4699e2d0a",
+   "hash":"4a4fa6b806",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","costing","days","named"
   ],"sections":[

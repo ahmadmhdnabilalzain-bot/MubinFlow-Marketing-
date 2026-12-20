@@ -15,7 +15,7 @@ import {
   type MarketingJobEnv, type MarketingStepKey,
 } from "@payroll/marketing/marketing";
 import {
-  AGENCY_VAT_BP, createFlow, loadTexts, scriptedPay, scriptedProof,
+  createFlow, loadTexts, scriptedPay, scriptedProof,
   storeBook, storeStudyFee, storeTiers,
 } from "../../signup/src";
 import { openFileHost, writeClientFolder } from "../src";
@@ -44,7 +44,7 @@ async function signUp(host: Awaited<ReturnType<typeof openHost>>) {
     book: storeBook(host.ports.store, host.capabilities.billing),
     proof: proof.port, pay: scriptedPay().port, supplier,
     texts: loadTexts(join(import.meta.dirname, "../../signup/texts")),
-    now: clock, vatBp: AGENCY_VAT_BP, strictJobs: true,
+    now: clock, strictJobs: true,
     tiers: storeTiers(host.ports.store, clock),
     studyFee: storeStudyFee(host.ports.store, supplier.issuer) });
   const email = "owner@example.test";

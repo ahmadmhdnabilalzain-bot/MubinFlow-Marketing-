@@ -80,7 +80,6 @@ on cost per qualified lead against the AED 900 ceiling.
 Fee model: hybrid (package plus bonus).
 Fees: set-up AED 12,000; package AED 18,500 per period; no VAT is
 charged, so there is no VAT line.
-Deposit: the AED 12,000 set-up fee, invoiced on signature.
 Billing date: first working day of each month in advance; payable in 30
 days by bank transfer.
 Media: AED 12,000 a month, paid by the client direct to LinkedIn.

@@ -47,7 +47,7 @@ async function main() {
     period: { start: "2026-12-07", end: "2027-01-05", days: 30 },
     tier: "website", lines: [{ kind: "service", description: "Site",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
-    vat: { rateBp: 500, amountFils: 5 }, grossFils: 105, creditFils: 0,
+    grossFils: 100, creditFils: 0,
     state: "awaiting-payment", notices: [], createdAt: at });
   const port = doublePort();
   const sub: WebSub = { id: subId(C, "https://push.invalid/1"), client: C,
