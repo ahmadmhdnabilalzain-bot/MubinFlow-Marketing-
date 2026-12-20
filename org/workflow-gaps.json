@@ -936,12 +936,12 @@
       "journey": "logo",
       "step": "sign-up",
       "code": [
-        "packages/contract/src/marketing-intake-chat.ts:",
-        "MARKETING_SIGNUP_SERVICES"
+        "packages/contract/src/marketing-intake-chat.ts:MARKETING",
+        "_SIGNUP_SERVICES"
       ],
       "test": [
-        "apps/web/tests/service-chats.test.ts:opens exactly ",
-        "the services a client can order at sign-up"
+        "apps/web/tests/service-chats.test.ts:opens exactly the s",
+        "ervices a client can order at sign-up"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -954,8 +954,8 @@
       "step": "service chat",
       "code": "apps/web/src/app/client/chat/page.tsx:Messages",
       "test": [
-        "apps/web/tests/service-chats.test.ts:starts for ",
-        "the service named, not only the website"
+        "apps/web/tests/service-chats.test.ts:starts for the serv",
+        "ice named, not only the website"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -967,12 +967,12 @@
       "journey": "logo",
       "step": "brief",
       "code": [
-        "packages/contract/src/marketing-intake-stages.ts:",
-        "MARKETING_INTAKE_SERVICES"
+        "packages/contract/src/marketing-intake-stages.ts:MARKETI",
+        "NG_INTAKE_SERVICES"
       ],
       "test": [
-        "packages/signup/tests/parts.test.ts:refuses a ",
-        "service the agency does not offer"
+        "packages/signup/tests/parts.test.ts:refuses a service th",
+        "e agency does not offer"
       ],
       "live": null,
       "unit": "w-card-redesign",
@@ -988,8 +988,8 @@
       "step": "read-back and the client's confirm",
       "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
       "test": [
-        "packages/signup/tests/pay-first.test.ts:refuses ",
-        "while the brief is not confirmed"
+        "packages/signup/tests/pay-first.test.ts:refuses while th",
+        "e brief is not confirmed"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -1002,8 +1002,8 @@
       "step": "payment (Stripe, verified event)",
       "code": "packages/signup/src/callback.ts:handleCallback",
       "test": [
-        "packages/signup/tests/pay-first.test.ts:an event ",
-        "with a wrong signature pays nothing"
+        "packages/signup/tests/pay-first.test.ts:an event with a ",
+        "wrong signature pays nothing"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "W-Z3",
@@ -1016,8 +1016,8 @@
       "step": "concepts at once after payment",
       "code": "packages/host-prod/src/logo-wiring.ts:logoWiring",
       "test": [
-        "tests/journeys/order-steps.test.ts:a machine takes the paid order to i",
-        "ts first "
+        "tests/journeys/order-steps.test.ts:a machine takes the p",
+        "aid order to its first "
       ],
       "live": "docs/verification/w-logo-m-run.txt",
       "unit": "W-LOGO-M",
@@ -1030,8 +1030,8 @@
       "step": "the 5-minute pick lock",
       "code": "packages/worker-service/src/logo-acts.ts:logoAct",
       "test": [
-        "tests/journeys/order-steps.test.ts:the client may change the pick for ",
-        "5 minutes"
+        "tests/journeys/order-steps.test.ts:the client may change",
+        " the pick for 5 minutes"
       ],
       "live": "docs/verification/w-logo-m-run.txt",
       "unit": "W-LOGO-M",
@@ -1044,8 +1044,8 @@
       "step": "making: logo, cards, signatures",
       "code": "packages/business-kit/src/index.ts:buildBusinessKit",
       "test": [
-        "packages/business-kit/tests/kit.test.ts:makes ",
-        "every item in both editions"
+        "packages/business-kit/tests/kit.test.ts:makes every item",
+        " in both editions"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "w-card-redesign",
@@ -1058,8 +1058,8 @@
       "step": "senior approval",
       "code": "tools/lib/approval-run.mjs:approve",
       "test": [
-        "tools/approval-run.test.mjs:4rd: a seat sends ",
-        "it back with reasons, then approves"
+        "tools/approval-run.test.mjs:4rd: a seat sends it back wi",
+        "th reasons, then approves"
       ],
       "live": null,
       "unit": "w-senior-bar",
@@ -1076,8 +1076,8 @@
       "step": "previews by email",
       "code": "packages/worker-service/src/logo-client.ts:logoClientSteps",
       "test": [
-        "tests/journeys/order-steps.test.ts:a preview is mailed at once, its li",
-        "nk opens "
+        "tests/journeys/order-steps.test.ts:a preview is mailed a",
+        "t once, its link opens "
       ],
       "live": "docs/verification/w-logo-m-run.txt",
       "unit": "W-LOGO-M",
@@ -1090,8 +1090,8 @@
       "step": "48 h reminder and auto-approval",
       "code": "packages/worker-service/src/logo-client.ts:watchReview",
       "test": [
-        "tests/journeys/order-steps.test.ts:LOGO-11: one reminder at 24 h, sile",
-        "nce approves at 48 h"
+        "tests/journeys/order-steps.test.ts:LOGO-11: one reminder",
+        " at 24 h, silence approves at 48 h"
       ],
       "live": "docs/verification/w-logo-m-run.txt",
       "unit": "W-LOGO-M",
@@ -1104,8 +1104,8 @@
       "step": "one free revision",
       "code": "packages/worker-service/src/logo-acts.ts:logoAct",
       "test": [
-        "tests/journeys/order-steps.test.ts:LOGO-12: one free change for each p",
-        "iece, by decideRevision"
+        "tests/journeys/order-steps.test.ts:LOGO-12: one free cha",
+        "nge for each piece, by decideRevision"
       ],
       "live": "docs/verification/w-logo-m-run.txt",
       "unit": "W-LOGO-M",
@@ -1118,8 +1118,9 @@
       "step": "delivery and the zip with guides",
       "code": "packages/worker-service/src/logo-standin.ts:deliveryZip",
       "test": [
-        "packages/worker-service/tests/logo-standin.test.ts:labels every concep",
-        "t and file as a stand-in and zips the guides"
+        "packages/worker-service/tests/logo-standin.test.ts:label",
+        "s every concept and file as a stand-in and zips the guid",
+        "es"
       ],
       "live": "docs/verification/w-logo-m-run.txt",
       "unit": "W-LOGO-M",
@@ -1131,13 +1132,13 @@
       "journey": "logo",
       "step": "after-sale and support",
       "code": [
-        "packages/marketing/src/marketing/services/support-answer.t",
-        "s:marketingAnswerSupport"
+        "packages/marketing/src/marketing/services/support-answer",
+        ".ts:marketingAnswerSupport"
       ],
       "test": [
-        "packages/marketing/tests/marketing/support-answer.test.ts:",
-        "gives the entry to its seat and queues the reply ",
-        "to the sender"
+        "packages/marketing/tests/marketing/support-answer.test.t",
+        "s:gives the entry to its seat and queues the reply to th",
+        "e sender"
       ],
       "live": "docs/verification/w-z-journeys.txt",
       "unit": "w-s-support",
@@ -1171,8 +1172,8 @@
       "journey": "logo",
       "step": "client lines in Arabic",
       "code": [
-        "packages/contract/src/marketing-client-arabic.ts:",
-        "marketingClientLine"
+        "packages/contract/src/marketing-client-arabic.ts:marketi",
+        "ngClientLine"
       ],
       "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
       "live": null,
