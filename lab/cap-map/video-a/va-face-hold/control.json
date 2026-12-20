@@ -1,0 +1,15 @@
+{
+  "verdict": "fail",
+  "shots": [
+    {
+      "file": "shot1-speaks.mp4",
+      "median": 0.9548,
+      "verdict": "fail"
+    },
+    {
+      "file": "shot2-same-face.mp4",
+      "median": 0.9436,
+      "verdict": "fail"
+    }
+  ]
+}

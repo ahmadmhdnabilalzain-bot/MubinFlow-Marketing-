@@ -1,0 +1,29 @@
+{
+  "reference": "portrait.png",
+  "threshold": 0.637,
+  "shots": [
+    {
+      "index": 0,
+      "file": "shot1-speaks.mp4",
+      "start": 0,
+      "end": 4.042,
+      "sampled": 9,
+      "withFace": 9,
+      "median": 0.1962,
+      "worst": 0.2773,
+      "verdict": "pass"
+    },
+    {
+      "index": 1,
+      "file": "shot2-same-face.mp4",
+      "start": 0,
+      "end": 4.042,
+      "sampled": 9,
+      "withFace": 9,
+      "median": 0.2339,
+      "worst": 0.4099,
+      "verdict": "pass"
+    }
+  ],
+  "verdict": "pass"
+}
