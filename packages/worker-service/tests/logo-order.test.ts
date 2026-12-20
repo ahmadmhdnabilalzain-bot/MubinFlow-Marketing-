@@ -27,7 +27,8 @@ describe("the logo order's ladder", () => {
       expect(logoState(ev, T0).step).toBe("pick");
       const picked = [...ev, { kind: "picked", concept: "c2", at: T0 } as
         LogoEvent];
-      expect(logoState(picked, at(60)).step).toBe("pick-window");
+      // inside the five minutes the order still waits for the client
+      expect(logoState(picked, at(60)).step).toBe("pick");
       expect(logoState(picked, at(301)).step).toBe("kit");
     });
   it("runs the kit, its gates, approval and delivery in turn", () => {
@@ -36,11 +37,12 @@ describe("the logo order's ladder", () => {
     const now = at(600);
     const seen: string[] = [];
     for (const e of [{ kind: "kit", languages: ["en", "ar"] },
-      { kind: "kit-gates" }, { kind: "approved" }] as LogoEvent[]) {
+      { kind: "kit-gates" }, { kind: "approved" },
+      { kind: "accepted", at: now }] as LogoEvent[]) {
       seen.push(logoState(ev, now).step);
       ev = [...ev, e];
     }
-    expect(seen).toEqual(["kit", "kit-gates", "approval"]);
+    expect(seen).toEqual(["kit", "kit-gates", "approval", "review"]);
     expect(logoState(ev, now).step).toBe("delivery");
     expect(logoState([...ev, { kind: "delivered" }], now).done).toBe(true);
   });
@@ -92,5 +94,35 @@ describe("the owner's rules", () => {
     expect(mayAsk(ev, T0, "revision-taste")).toMatchObject({
       code: "no-more-rounds" });
     expect(mayAsk(ev, T0, "revision-fact").ok).toBe(true);
+  });
+});
+
+describe("revisions and corrections send the kit round again", () => {
+  const T = (s: number) => at(s);
+  const built = (): LogoEvent[] => [...paid, set(1), { kind: "picked",
+    concept: "c1", at: T(0) }, { kind: "kit", languages: ["en", "ar"] },
+  { kind: "kit-gates" }, { kind: "approved" },
+  { kind: "accepted", at: T(0) }];
+  it("a taste revision is made, then the kit is rebuilt and checked", () => {
+    let ev = [...built(), { kind: "revision-asked", matter: "taste",
+      at: T(1000) } as LogoEvent];
+    expect(logoState(ev, T(1000)).step).toBe("revise");
+    ev = [...ev, { kind: "revision-made", at: T(1100) }];
+    expect(logoState(ev, T(1100)).step).toBe("kit");
+    ev = [...ev, { kind: "kit", languages: ["en", "ar"] }];
+    expect(logoState(ev, T(1100)).step).toBe("kit-gates");
+    expect(logoState(ev, T(1100)).ahead).toEqual(["approval", "review",
+      "delivery"]);
+  });
+  it("a fact fix is made at once and costs no round", () => {
+    const ev = [...built(), { kind: "revision-asked", matter: "fact",
+      at: T(1000) } as LogoEvent];
+    expect(logoState(ev, T(1000)).step).toBe("fix");
+    expect(roundsUsed(ev)).toBe(0);
+  });
+  it("feedback after the second set is adjusted, not a third set", () => {
+    const ev: LogoEvent[] = [...paid, set(1), { kind: "more-asked", at: T(0) },
+      set(2), { kind: "feedback", at: T(5) }];
+    expect(logoState(ev, T(6)).step).toBe("adjust");
   });
 });

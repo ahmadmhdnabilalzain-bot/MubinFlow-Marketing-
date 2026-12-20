@@ -18,7 +18,8 @@ export type LogoEvent =
   | { kind: "routes"; set: number; routes: number; at: string }
   | { kind: "more-asked"; at: string }
   | { kind: "picked"; concept: string; at: string }
-  | { kind: "adjusted"; at: string }
+  | { kind: "feedback"; at: string } | { kind: "adjusted"; at: string }
+  | { kind: "fixed"; at: string } | { kind: "accepted"; at: string }
   | { kind: "revision-asked"; matter: "taste" | "fact"; at: string }
   | { kind: "revision-made"; at: string }
   | { kind: "kit"; languages: readonly string[] }
@@ -26,7 +27,7 @@ export type LogoEvent =
 
 /** Steps only the client moves. */
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",
-  "pick"] as const;
+  "pick", "review"] as const;
 /** Steps that spend on a paid call: held until the order is paid. */
 export const PAID_STEPS = ["routes", "adjust", "revise", "kit"] as const;
 
@@ -80,27 +81,49 @@ export function mayAsk(ev: LogoEvent[], now: string,
     "two revision rounds are used (4rl)") : { ok: true };
 }
 
-const done = (ev: LogoEvent[]) => has(ev, "delivered");
+const idx = (ev: LogoEvent[], ...k: LogoEvent["kind"][]) =>
+  ev.reduce((n, e, i) => k.includes(e.kind) ? i : n, -1);
+const count = (ev: LogoEvent[], k: LogoEvent["kind"]) =>
+  ev.filter((e) => e.kind === k).length;
 
-/** Where the order stands: the next step, and the steps ahead of it. */
+/** Where the order stands: the next step, and the steps ahead of it.
+ * The first unmet step wins, so a change after the kit sends the order
+ * back to rebuild it, and the gates, approval and review run again. */
 export function logoState(ev: LogoEvent[], now: string): OrderState {
-  if (done(ev)) return { step: "done", done: true };
-  const ladder: string[] = [];
-  const add = (cond: boolean, step: string) => { if (cond) ladder.push(step); };
-  add(!has(ev, "intake"), "intake");
-  add(!has(ev, "brief-confirmed"), "brief-confirm");
-  add(!has(ev, "paid"), "payment");
-  add(setsMade(ev) === 0, "routes");
+  if (has(ev, "delivered")) return { step: "done", done: true };
   const p = pickState(ev, now);
-  // "none of these" asked: one more set of five is owed (4rf)
-  add(setsMade(ev) > 0 && setsMade(ev) < 1 + all(ev, "more-asked").length
-    && setsMade(ev) < MAX_SETS, "routes");
-  add(p.picked === null, "pick");
-  // no work starts on a pick before its five minutes are over (4rn)
-  add(p.picked !== null && p.open, "pick-window");
-  add(!has(ev, "kit"), "kit");
-  add(!has(ev, "kit-gates"), "kit-gates");
-  add(!has(ev, "approved"), "approval");
+  const sets = setsMade(ev);
+  const owed = sets > 0 && sets < 1 + count(ev, "more-asked")
+    && sets < MAX_SETS;
+  const kit = idx(ev, "kit"), gates = idx(ev, "kit-gates");
+  const changed = idx(ev, "revision-made", "fixed");
+  const needGates = gates < kit;
+  const need: [boolean, string][] = [
+    [!has(ev, "intake"), "intake"],
+    [!has(ev, "brief-confirmed"), "brief-confirm"],
+    [!has(ev, "paid"), "payment"],
+    [sets === 0 || owed, "routes"],
+    [count(ev, "feedback") > count(ev, "adjusted"), "adjust"],
+    // the window is a wait for the client's pick: no work starts on a
+    // pick before its five minutes are over (4rn)
+    [p.picked === null || p.open, "pick"],
+    [revisionsPending(ev, "fact") > 0, "fix"],
+    [revisionsPending(ev, "taste") > 0, "revise"],
+    [kit < 0 || kit < changed, "kit"],
+    [needGates, "kit-gates"],
+    [needGates || idx(ev, "approved") < gates, "approval"],
+    [needGates || idx(ev, "approved") < gates
+      || idx(ev, "accepted") < idx(ev, "approved"), "review"],
+  ];
+  const ladder = need.filter(([n]) => n).map(([, s]) => s);
   ladder.push("delivery");
   return { step: ladder[0]!, ahead: ladder.slice(1) };
+}
+
+/** Asked and not yet made, by kind of matter. */
+export function revisionsPending(ev: LogoEvent[], m: "taste" | "fact") {
+  const asked = ev.filter((e) => e.kind === "revision-asked"
+    && e.matter === m).length;
+  return asked - (m === "taste" ? count(ev, "revision-made")
+    : count(ev, "fixed"));
 }

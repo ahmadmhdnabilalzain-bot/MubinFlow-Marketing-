@@ -13,6 +13,7 @@ import type { JobRow } from "./jobs-table";
 import {
   daysFor, isClientStep, PAID_STEPS, stretch,
 } from "./order-steps";
+import type { WebsiteOrderPorts } from "./types";
 import * as say from "./order-texts";
 import type { JobResult, OrderState } from "./types";
 
@@ -24,19 +25,24 @@ export type OrderRecord = {
 
 const MAX_STEPS = 12;
 
+/** What differs between one kind of order and another: where its
+ * record is kept, its door, and which steps are the client's or paid. */
+export type OrderKind = { record: string; ports: WebsiteOrderPorts;
+  isClient: (step: string) => boolean; paid: readonly string[] };
+
 const tell = (e: JobEnv, client: string, key: string, at: string,
   kind: string, w: say.Words) =>
   queueClientMessage(e, { client, key, kind, at, ...w });
 
 /** The message for the order arriving at a step. */
-async function announce(e: JobEnv, client: string, order: string,
-  st: OrderState, at: string) {
+async function announce(e: JobEnv, k: OrderKind, client: string,
+  order: string, st: OrderState, at: string) {
   const key = `order/${order}/${st.step}`;
   if (st.until !== undefined) {
     await tell(e, client, key, at, "stage", say.locking(st.until));
     return;
   }
-  if (isClientStep(st.step)) {
+  if (k.isClient(st.step)) {
     const by = dateAfter(at, 1 + daysFor(stretch(st.ahead ?? [])));
     await tell(e, client, key, at, "stage", say.needsYou(st.step, by));
     return;
@@ -46,10 +52,10 @@ async function announce(e: JobEnv, client: string, order: string,
 }
 
 /** A paid step is held until the spend rule lets it through. */
-async function guarded(e: JobEnv, client: string, order: string,
-  step: string, at: string): Promise<JobResult> {
-  const p = e.ports.websiteOrders!;
-  if (PAID_STEPS.includes(step)) {
+async function guarded(e: JobEnv, k: OrderKind, client: string,
+  order: string, step: string, at: string): Promise<JobResult> {
+  const p = k.ports;
+  if (k.paid.includes(step)) {
     const m = await p.maySpend(client, order, step);
     if (!m.ok) {
       await tell(e, client, `order/${order}/payment/${step}`, at, "stage",
@@ -60,54 +66,62 @@ async function guarded(e: JobEnv, client: string, order: string,
   return p.run(client, order, step, at);
 }
 
-async function one(e: JobEnv, row: JobRow, client: string, order: string,
-  at: string, zone: string, out: JobRan[]) {
-  const p = e.ports.websiteOrders!;
+async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
+  order: string, at: string, zone: string, out: JobRan[]) {
+  const p = k.ports;
   const rk = `${client}/${order}`;
   for (let n = 0; n < MAX_STEPS; n++) {
     const st = await p.state(client, order);
-    let rec = await e.records.get<OrderRecord>("website-order", rk);
+    let rec = await e.records.get<OrderRecord>(k.record, rk);
     if (rec?.closed) return;
     if (st.done) {
       if (!rec?.done) await tell(e, client, `order/${order}/done`, at,
         "stage", say.finished());
-      await e.records.put("website-order", rk, { step: "done", since: at,
+      await e.records.put(k.record, rk, { step: "done", since: at,
         done: true });
       return;
     }
     if (rec === undefined || rec.step !== st.step) {
-      await announce(e, client, order, st, at);
+      await announce(e, k, client, order, st, at);
       rec = { step: st.step, since: at };
     }
     if (st.until !== undefined) {
-      await e.records.put("website-order", rk, rec);
+      await e.records.put(k.record, rk, rec);
       out.push({ job: `website-order:${order}`, slot: st.step,
         state: "waiting-time" });
       return;
     }
-    if (isClientStep(st.step)) {
-      await e.records.put("website-order", rk, rec);
-      out.push({ job: `website-order:${order}`, slot: st.step,
+    if (k.isClient(st.step)) {
+      await e.records.put(k.record, rk, rec);
+      out.push({ job: `${k.record}:${order}`, slot: st.step,
         state: "waiting-client" });
       return;
     }
-    await e.records.put("website-order", rk, rec);
+    await e.records.put(k.record, rk, rec);
     const ran = await runSlot(e, row, client, `${order}:${st.step}`,
-      `website-order:${order}`, at, zone, () =>
-        guarded(e, client, order, st.step, at));
+      `${k.record}:${order}`, at, zone, () =>
+        guarded(e, k, client, order, st.step, at));
     if (ran) out.push(ran);
     if (ran?.state !== "done") return;
   }
 }
 
-/** Takes each website order of a client forward as far as it goes. */
-export async function orderJobs(e: JobEnv, row: JobRow, client: string,
-  at: string, zone: string): Promise<JobRan[]> {
-  const p = e.ports.websiteOrders;
-  if (!p) return [];
+const websiteKind = (e: JobEnv): OrderKind | null => e.ports.websiteOrders
+  ? { record: "website-order", ports: e.ports.websiteOrders,
+    isClient: isClientStep, paid: PAID_STEPS } : null;
+
+/** Takes each order of a kind forward as far as it goes. */
+export async function ordersOf(e: JobEnv, row: JobRow, k: OrderKind | null,
+  client: string, at: string, zone: string): Promise<JobRan[]> {
+  if (!k) return [];
   const out: JobRan[] = [];
-  for (const order of await p.orders(client)) {
-    await one(e, row, client, order, at, zone, out);
+  for (const order of await k.ports.orders(client)) {
+    await one(e, row, k, client, order, at, zone, out);
   }
   return out;
 }
+
+/** Takes each website order of a client forward as far as it goes. */
+export const orderJobs = (e: JobEnv, row: JobRow, client: string,
+  at: string, zone: string): Promise<JobRan[]> =>
+  ordersOf(e, row, websiteKind(e), client, at, zone);
