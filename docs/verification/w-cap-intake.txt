@@ -36,3 +36,14 @@ web-a.json refused whole, exit 1:
   4ti exception (a Figma export row filed open; owner rule 4ti)
 web-a.json stays pending, so `--check` fails until it is fixed.
 rival-gaps + intake tests: 40 of 40; index --check ok; line check ok.
+
+## Third run: lead's ruling on website.horizonx.capmap-t19
+The row is now status exception, exception {ledger 4ti, kind
+figma-chatgpt-apps, why "LEDGER 4ti: no Figma connection; designs are
+made in code through the coded flow."}. The validator allows only the
+kind figma-chatgpt-apps under 4ti, so that kind stands in for the
+ruling's "by-design".
+intake: website: 23 rows added; files taken in: 1; exit 0
+--check: exit 0; pending directory empty
+rival-gaps index --check: exit 0; line check ok
+rival-gaps + intake tests: 40 of 40

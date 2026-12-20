@@ -4848,6 +4848,751 @@
    ],
    "unit": "cm-b-ar",
    "status": "open"
+  },
+  {
+   "id": "website.horizonx.capmap-t05",
+   "rival": "horizonx",
+   "capability": [
+    "Shader scene to video file (loop clip, 4K, WebM, up to 120",
+    "fps)"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Shader scene to video file (loop clip, 4K, WebM, up to 120",
+     "fps)"
+    ],
+    "evidence": [
+     "HorizonX shader page shows an Export MP4 button. Unicorn",
+     "pricing text: 4K video exports up to 120 fps; MP4, WebM,",
+     "stills. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T05."
+    ]
+   },
+   "ours": [
+    "packages/shader-library/live/looks-video.ts (MP4 only, sizes",
+    "to 2160, 60 fps at most, 15 s at most)"
+   ],
+   "gap": [
+    "Part exists; the rest is the unit. Built by unit",
+    "cap-scene-sequence."
+   ],
+   "unit": "cap-scene-sequence",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T05"
+   ]
+  },
+  {
+   "id": "website.horizonx.capmap-t07",
+   "rival": "horizonx",
+   "capability": [
+    "Time-based image effects on a video clip (slit scan, VHS",
+    "tracking, trace motion, motion blur)"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Time-based image effects on a video clip (slit scan, VHS",
+     "tracking, trace motion, motion blur)"
+    ],
+    "evidence": [
+     "HorizonX textures: Slit Scan, VHS Tracking, Trace Motion,",
+     "CRT filter for images and video. Unicorn: Motion Blur,",
+     "Nineties VHS. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T07."
+    ]
+   },
+   "ours": [
+    "MISSING: image-effects renders one picture at time t; no",
+    "clip pipeline"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-video-fx."
+   ],
+   "unit": "cap-video-fx",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T07"
+   ]
+  },
+  {
+   "id": "website.horizonx.capmap-t11",
+   "rival": "horizonx",
+   "capability": [
+    "Screen recording played on a 3D device screen (phone,",
+    "laptop, phone in hand)"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Screen recording played on a 3D device screen (phone,",
+     "laptop, phone in hand)"
+    ],
+    "evidence": [
+     "HorizonX mockups page: drop your screenshot or screen",
+     "recording onto a 3D phone, pose it, light the shot. Read",
+     "2026-12-20, group web-a, docs/plan/cap-map/web-a.md T11."
+    ]
+   },
+   "ours": [
+    "MISSING: mockup-studio design input is a still picture"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-mockup-screen."
+   ],
+   "unit": "cap-mockup-screen",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T11"
+   ]
+  },
+  {
+   "id": "website.horizonx.capmap-t12",
+   "rival": "horizonx",
+   "capability": [
+    "Real-time 3D environments (landscape, water and coast, sky",
+    "and space, interior, abstract)"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Real-time 3D environments (landscape, water and coast, sky",
+     "and space, interior, abstract)"
+    ],
+    "evidence": [
+     "HorizonX 3D environments page: 33 results, New: three.js",
+     "worlds ready behind a hero. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T12."
+    ]
+   },
+   "ours": [
+    "partial parts only: packages/site-runtime/src/scenes",
+    "(particles, glass, grid, turntable, camera-path); no",
+    "environment family set"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-env-scenes."
+   ],
+   "unit": "cap-env-scenes",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T12"
+   ]
+  },
+  {
+   "id": "website.horizonx.capmap-t14",
+   "rival": "horizonx",
+   "capability": [
+    "Micro UI controls (switch, checkbox, range, stepper,",
+    "tooltip, input, selector, pagination, breadcrumb, accordion,",
+    "modal)"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Micro UI controls (switch, checkbox, range, stepper,",
+     "tooltip, input, selector, pagination, breadcrumb, accordion,",
+     "modal)"
+    ],
+    "evidence": [
+     "HorizonX tools page: UI/UX group lists these as tunable",
+     "components; 354 tools in all. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T14."
+    ]
+   },
+   "ours": [
+    "MISSING: packages/ui-library has 51 section-level components",
+    "and no control set"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-ui-micro."
+   ],
+   "unit": "cap-ui-micro",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T14"
+   ]
+  },
+  {
+   "id": "website.horizonx.capmap-t15",
+   "rival": "horizonx",
+   "capability": [
+    "Motion UI pieces (loaders, AI thinking state, assistant",
+    "pill, orbs, glow cards, animated charts)"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Motion UI pieces (loaders, AI thinking state, assistant",
+     "pill, orbs, glow cards, animated charts)"
+    ],
+    "evidence": [
+     "HorizonX tools: Plasma Orb, Assistant Pill, HorizonX Glow,",
+     "Glyph Rocker; groups Loaders, Thinking, Orbs, Charts. Read",
+     "2026-12-20, group web-a, docs/plan/cap-map/web-a.md T15."
+    ]
+   },
+   "ours": [
+    "MISSING (grep finds no loader, orb or thinking component in",
+    "ui-library)"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-ui-motion."
+   ],
+   "unit": "cap-ui-motion",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T15"
+   ]
+  },
+  {
+   "id": "website.horizonx.capmap-t19",
+   "rival": "horizonx",
+   "capability": [
+    "Figma-side delivery (Figma files, plugin, design tokens)"
+   ],
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Figma-side delivery (Figma files, plugin, design tokens)"
+    ],
+    "evidence": [
+     "HorizonX figma-plugin page and the Figma bridge in its HTML;",
+     "each product ships as Figma file or code. Read 2026-12-20,",
+     "group web-a, docs/plan/cap-map/web-a.md T19."
+    ]
+   },
+   "ours": [
+    "MISSING: no Figma export in any package"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-figma-assets."
+   ],
+   "unit": "cap-figma-assets",
+   "status": "exception",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T19"
+   ],
+   "exception": {
+    "ledger": "4ti",
+    "kind": "figma-chatgpt-apps",
+    "why": [
+     "LEDGER 4ti: no Figma connection; designs are made in code",
+     "through the coded flow."
+    ]
+   }
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t21",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Effect layer stack over image, video, text or 3D, with blend",
+    "modes, masks, multi-pass and sizing (fit, scale, offset)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Effect layer stack over image, video, text or 3D, with blend",
+     "modes, masks, multi-pass and sizing (fit, scale, offset)"
+    ],
+    "evidence": [
+     "Unicorn: effects stack as layers with blend modes and masks",
+     "over any layer. Paper: image shaders take fit, scale,",
+     "rotation, offset. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T21."
+    ]
+   },
+   "ours": [
+    "MISSING: site-runtime/shaders/pass.ts is one full-screen",
+    "pass; no stack"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-layer-stack."
+   ],
+   "unit": "cap-layer-stack",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T21"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t22",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Real-time blur and glow family (blur, bokeh, radial, zoom,",
+    "progressive, bloom, halation, chromatic aberration)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Real-time blur and glow family (blur, bokeh, radial, zoom,",
+     "progressive, bloom, halation, chromatic aberration)"
+    ],
+    "evidence": [
+     "Unicorn effects page: Blur and Focus (10 items), Lighting",
+     "and Glow, Chromatic aberration. Read 2026-12-20, group",
+     "web-a, docs/plan/cap-map/web-a.md T22."
+    ]
+   },
+   "ours": [
+    "partial: packages/site-runtime/src/shaders/post.ts (bloom",
+    "and depth of field for three.js scenes only)"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-fx-blur-lens."
+   ],
+   "unit": "cap-fx-blur-lens",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T22"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t23",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Distortion and feedback family (liquify, shatter, stretch,",
+    "polar, swirl, feedback, light trail)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Distortion and feedback family (liquify, shatter, stretch,",
+     "polar, swirl, feedback, light trail)"
+    ],
+    "evidence": [
+     "Unicorn effects page: Distortion and Refraction (25 items),",
+     "Feedback, Light trail. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T23."
+    ]
+   },
+   "ours": [
+    "partial: site-runtime/src/shaders (distortion, ripple,",
+    "flow-field), cursor-library/src/sim/fluid.ts; no feedback or",
+    "shatter"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-fx-distort."
+   ],
+   "unit": "cap-fx-distort",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T23"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t24",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Stylise extras (guilloche, recursive grid, mondrian blocks,",
+    "tracking markers, pixel stretch)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Stylise extras (guilloche, recursive grid, mondrian blocks,",
+     "tracking markers, pixel stretch)"
+    ],
+    "evidence": [
+     "Unicorn effects page, Stylize, Dither and Print: Guilloche,",
+     "Recursive Grid, Mondrian, Blob tracking, Pixel stretch. Read",
+     "2026-12-20, group web-a, docs/plan/cap-map/web-a.md T24."
+    ]
+   },
+   "ours": [
+    "image-effects has dither, engrave, glyph, riso, signal; none",
+    "of these five"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-effects-stylise."
+   ],
+   "unit": "cap-effects-stylise",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T24"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t26",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Lighting passes (2D light with shadows, point light, tri",
+    "light, window light, normal-map light)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Lighting passes (2D light with shadows, point light, tri",
+     "light, window light, normal-map light)"
+    ],
+    "evidence": [
+     "Unicorn effects page, Lighting and Glow: 2D Light, Point",
+     "light, Tri Light, Window Light. Read 2026-12-20, group",
+     "web-a, docs/plan/cap-map/web-a.md T26."
+    ]
+   },
+   "ours": [
+    "MISSING: nothing lights a flat layer"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-depth-relight."
+   ],
+   "unit": "cap-depth-relight",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T26"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t27",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Per-glyph text animation presets (20+, in and out, retimed)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Per-glyph text animation presets (20+, in and out, retimed)"
+    ],
+    "evidence": [
+     "Unicorn home: 20+ text animations, glyph by glyph, retimed",
+     "on the timeline. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T27."
+    ]
+   },
+   "ours": [
+    "partial: site-runtime/src/split-text.ts, scroll/kinetic.ts;",
+    "motion-html kineticType (few named presets)"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-text-presets."
+   ],
+   "unit": "cap-text-presets",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T27"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t28",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Image depth map and relight (2.5D parallax, dynamic light,",
+    "cast shadows)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Image depth map and relight (2.5D parallax, dynamic light,",
+     "cast shadows)"
+    ],
+    "evidence": [
+     "Unicorn docs page image-depth-relighting: 3D depth, Relight,",
+     "custom maps and cutouts. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T28."
+    ]
+   },
+   "ours": [
+    "MISSING: only hover-distort and fx-tilt (flat tilt)"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-depth-relight."
+   ],
+   "unit": "cap-depth-relight",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T28"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t29",
+   "rival": "unicorn-studio",
+   "capability": [
+    "3D SDF solids and lens shapes that refract the layers below",
+    "(sphere, torus, gem, blob, star, link, ribbon)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "3D SDF solids and lens shapes that refract the layers below",
+     "(sphere, torus, gem, blob, star, link, ribbon)"
+    ],
+    "evidence": [
+     "Unicorn effects page: 2D SDF, 3D SDF, 3D SDF strip, with",
+     "clay, metal, glass and hologram materials. Read 2026-12-20,",
+     "group web-a, docs/plan/cap-map/web-a.md T29."
+    ]
+   },
+   "ours": [
+    "partial: site-runtime/src/scenes/glass.ts (one three.js",
+    "glass object), site-shaders fx-glass, fx-star, fx-sculpt"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-sdf-solids."
+   ],
+   "unit": "cap-sdf-solids",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T29"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t30",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Cloth simulation layer (gravity, wind, pins, cursor pushes,",
+    "image or video mapped)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Cloth simulation layer (gravity, wind, pins, cursor pushes,",
+     "image or video mapped)"
+    ],
+    "evidence": [
+     "Unicorn effects page: Cloth Physics. Read 2026-12-20, group",
+     "web-a, docs/plan/cap-map/web-a.md T30."
+    ]
+   },
+   "ours": [
+    "partial: packages/cursor-library/src/sim/cloth.ts (a cursor,",
+    "not a layer)"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-cloth-layer."
+   ],
+   "unit": "cap-cloth-layer",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T30"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t31",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Particles that form an SVG or text silhouette and scatter",
+    "from the cursor"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Particles that form an SVG or text silhouette and scatter",
+     "from the cursor"
+    ],
+    "evidence": [
+     "Unicorn effects page: Particle formation. Read 2026-12-20,",
+     "group web-a, docs/plan/cap-map/web-a.md T31."
+    ]
+   },
+   "ours": [
+    "partial: site-runtime/src/scenes/particles.ts (sphere, ring,",
+    "cube, helix only)"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-particle-form."
+   ],
+   "unit": "cap-particle-form",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T31"
+   ]
+  },
+  {
+   "id": "website.paper-shaders.capmap-t32",
+   "rival": "paper-shaders",
+   "capability": [
+    "Further generative shaders (metaballs, colour panels, dot",
+    "orbit, pulsing border, gem smoke)"
+   ],
+   "theirBest": {
+    "url": "https://shaders.paper.design",
+    "what": [
+     "Further generative shaders (metaballs, colour panels, dot",
+     "orbit, pulsing border, gem smoke)"
+    ],
+    "evidence": [
+     "Paper package lists metaballs, color-panels, dot-orbit,",
+     "pulsing-border, gem-smoke among its 28. HorizonX has",
+     "Metaballs, Gem Smoke, Gradient Dots. Read 2026-12-20, group",
+     "web-a, docs/plan/cap-map/web-a.md T32."
+    ]
+   },
+   "ours": [
+    "MISSING: no match in shader-library, site-shaders or",
+    "ui-library"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-shader-extra."
+   ],
+   "unit": "cap-shader-extra",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T32"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t33",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Named variables, variants and a runtime API bound to code or",
+    "audio (set, get, on change, manifest)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Named variables, variants and a runtime API bound to code or",
+     "audio (set, get, on change, manifest)"
+    ],
+    "evidence": [
+     "Unicorn docs page variables and SDK types: setVariable,",
+     "getVariableManifest, onVariableChange, setVariant; mic and",
+     "clock demos. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T33."
+    ]
+   },
+   "ours": [
+    "partial: shader-library runtime.ts update(settings) only"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-scene-variables."
+   ],
+   "unit": "cap-scene-variables",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T33"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t34",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Events bound to scene parameters (appear, scroll in view,",
+    "while scrolling, hover, mouse move, stages, breakpoints) and",
+    "pointer-scrubbed frame sequences"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Events bound to scene parameters (appear, scroll in view,",
+     "while scrolling, hover, mouse move, stages, breakpoints) and",
+     "pointer-scrubbed frame sequences"
+    ],
+    "evidence": [
+     "Unicorn docs page events: Appear, Hover, Mousemove,",
+     "Interaction Timeline, Breakpoints; Video Sequence",
+     "mouse-trail scrub. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T34."
+    ]
+   },
+   "ours": [
+    "partial: site-runtime/src/scroll-timeline (CSS looks) and",
+    "interact/; not bound to shader parameters"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-scene-events."
+   ],
+   "unit": "cap-scene-events",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T34"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t35",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Multi-shot sequence with transitions and layered easing on",
+    "one timeline"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Multi-shot sequence with transitions and layered easing on",
+     "one timeline"
+    ],
+    "evidence": [
+     "Unicorn home: arrange scenes into multi-shot sequences, ease",
+     "layers on a shared timeline. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T35."
+    ]
+   },
+   "ours": [
+    "partial: mockup-studio keyframes (one scene)"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-scene-sequence."
+   ],
+   "unit": "cap-scene-sequence",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T35"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t36",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Custom multi-pass GLSL written from a brief,",
+    "compile-checked, with controls kept (hackable layers)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Custom multi-pass GLSL written from a brief,",
+     "compile-checked, with controls kept (hackable layers)"
+    ],
+    "evidence": [
+     "Unicorn docs page ai-shader-generator: generate,",
+     "compile-check, refine GLSL ES 3.00; Legend plan reads and",
+     "edits shader code over MCP. Read 2026-12-20, group web-a,",
+     "docs/plan/cap-map/web-a.md T36."
+    ]
+   },
+   "ours": [
+    "MISSING: shader-library shaders are fixed"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-shader-author."
+   ],
+   "unit": "cap-shader-author",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T36"
+   ]
+  },
+  {
+   "id": "website.unicorn-studio.capmap-t39",
+   "rival": "unicorn-studio",
+   "capability": [
+    "Embed targets and runtime budget (React, Next, Vue, Svelte,",
+    "Framer, Webflow, HTML, self-host JSON; 62.5 KB gzip runtime)"
+   ],
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Embed targets and runtime budget (React, Next, Vue, Svelte,",
+     "Framer, Webflow, HTML, self-host JSON; 62.5 KB gzip runtime)"
+    ],
+    "evidence": [
+     "Unicorn home and docs embed page: 62.5 KB gzipped WebGL2",
+     "runtime; options scale, dpi, fps, lazyLoad, production. Read",
+     "2026-12-20, group web-a, docs/plan/cap-map/web-a.md T39."
+    ]
+   },
+   "ours": [
+    "partial: shader-library export (html, react, svelte);",
+    "site-shaders export-react, export-svelte"
+   ],
+   "gap": [
+    "No path a maker can call. Built by unit cap-embed-targets."
+   ],
+   "unit": "cap-embed-targets",
+   "status": "open",
+   "proof": [
+    "docs/plan/cap-map/web-a.md T39"
+   ]
   }
  ]
 }
