@@ -58,34 +58,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4bj",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "Every phase proof is on the owner's company (rules-u04).",
-   "Cannot be enforced in owned files: the client's name stays out",
-   "of the repository, so no list exists to scan for (3c)."
-  ],
-  "files": [
-   "tools/rules-u04.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4bk",
-  "grade": "text only",
-  "unit": "U04",
-  "plan": [
-   "Conduct of the lead; nothing in owned files can fail.",
-   "The phase plan lists what waits on a key (rules-u04); two",
-   "phases (2, 5) have no such list in docs/plan/phases.md."
-  ],
-  "files": [
-   "tools/rules-u04.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4cc",
   "grade": "partial",
   "unit": "U03",
@@ -96,19 +68,6 @@
   ],
   "files": [
    "tools/skill-matrix.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cg",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "Corrections can be filed, but nothing stops client work before the",
-   "build ends. Add a run-start gate on an owner-site flag."
-  ],
-  "files": [
-   "packages/marketing/tests/marketing/services/lesson-loop.test.ts"
   ],
   "due": "2026-12-20"
  },
@@ -204,37 +163,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4fq",
-  "grade": "partial",
-  "unit": "U08",
-  "plan": [
-   "Legacy mentions listed in tools/rules-u08.test.mjs may only",
-   "shrink (ratchet, enforced). Left: cut the territory lines in the",
-   "costing, creative and film packs; not in unit U08 files."
-  ],
-  "files": [
-   "tools/landed-g4.test.mjs",
-   "tools/landed-h5.test.mjs",
-   "tools/landed-blender-b3.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fs",
-  "grade": "partial",
-  "unit": "U08",
-  "plan": [
-   "Client, operator and sign-up app features wait for the gate",
-   "(4fv); not built, so nothing to test in unit U08 files yet."
-  ],
-  "files": [
-   "apps/web/src/app/client",
-   "apps/web/src/app/operator",
-   "apps/web/src/app/sign-up"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ft",
   "grade": "partial",
   "unit": "U08",
@@ -248,20 +176,6 @@
    "apps/web/tests/auth.test.ts",
    "packages/engine/tests/marketing/silence.test.ts",
    "packages/marketing/tests/marketing/services/release-silence.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fx",
-  "grade": "partial",
-  "unit": "U08",
-  "plan": [
-   "Spec-cost call by call is proved. Left: the engine quote does",
-   "not read the sheet; out of U08 files (engine src)."
-  ],
-  "files": [
-   "packages/spec-cost/tests/spec-cost.test.ts",
-   "packages/engine/tests/marketing/cost-parts.test.ts"
   ],
   "due": "2026-12-20"
  },

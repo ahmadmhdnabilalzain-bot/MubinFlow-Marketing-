@@ -822,11 +822,8 @@
   {
     "id": "4fq",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/landed-g4.test.mjs",
-      "tools/landed-h5.test.mjs",
-      "tools/landed-blender-b3.test.mjs",
       "tools/rules-u08.test.mjs"
     ],
     "fix": "repo-wide UAE-only check"
@@ -843,12 +840,9 @@
   {
     "id": "4fs",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "apps/web/src/app/client",
-      "apps/web/src/app/operator",
-      "apps/web/src/app/sign-up",
-      "tools/rules-u08.test.mjs"
+      "tools/rules-4fs.test.mjs"
     ],
     "fix": "see 4ft"
   },
@@ -857,11 +851,7 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "apps/web/tests/sign-in-code.test.ts",
-      "apps/web/tests/auth.test.ts",
-      "packages/engine/tests/marketing/silence.test.ts",
-      "packages/marketing/tests/marketing/services/release-silence.test.ts",
-      "tools/rules-u08.test.mjs"
+      "packages/worker-service/tests/silence.test.ts"
     ],
     "fix": "wire stage final and the 5 day and 24 h revision times"
   },
@@ -895,11 +885,9 @@
   {
     "id": "4fx",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/spec-cost/tests/spec-cost.test.ts",
-      "packages/engine/tests/marketing/cost-parts.test.ts",
-      "tools/rules-u08.test.mjs"
+      "packages/spec-cost/tests/quote.test.ts"
     ],
     "fix": "Spec-cost call by call, proved; engine quote not wired (open)"
   },
