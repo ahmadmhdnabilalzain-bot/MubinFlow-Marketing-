@@ -50,7 +50,7 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
         x.id === id)!.fingerprint };
     },
     zernio: createZernio({ apiKey: "k", http: fake.http }),
-    connectUrl: async (_c, p) => `https://link.example/${p}`,
+    connectUrl: async (_c, _o, p) => `https://link.example/${p}`,
     enqueue: async (u) => { if (!queue.some((q) => q.uniqueKey
       === u.uniqueKey)) queue.push(u); },
     proposeCampaign: async () => PLAN,

@@ -42,7 +42,10 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     if (unit.includes("no order machine")) {
       t.stop("making", "SOC-07", "the paid unit ended with no machine "
-        + `joined for the service (the social machine has no production doors for the writer, seats and pictures): ${unit.slice(0, 160)}`);
+        + "joined for the service ("
+        + "the social machine has no production doors for the "
+        + "writer, seats and pictures"
+        + `): ${unit.slice(0, 160)}`);
     }
     t.did("making");
     t.end();
@@ -125,7 +128,7 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     const previews = msgs.filter((m) => m.kind === "preview");
     expect(previews).toHaveLength(3);
     for (const m of previews) {
-      expect(m.link).toContain("/client/messages?piece=");
+      expect(m.link).toContain("/client/chat?piece=");
       expect(m[lang].length).toBeGreaterThan(0);
       if (lang === "ar") expect(AR.test(m.ar)).toBe(true);
     }

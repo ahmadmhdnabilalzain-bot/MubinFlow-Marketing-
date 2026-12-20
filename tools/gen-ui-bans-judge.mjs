@@ -9,6 +9,17 @@ export const OUT = 'docs/standards/ui-bans-judge.md';
 const KINDS = [['picture', 'Picture judge'], ['visual', 'Visual judge'],
   ['copy', 'Copy judge'], ['flow', 'Flow judge']];
 
+// Words wrapped to 78 columns.
+function wrap(text) {
+  const out = [];
+  let line = '';
+  for (const w of text.split(' ')) {
+    if (line && line.length + w.length + 1 > 78) { out.push(line); line = ''; }
+    line += (line ? ' ' : '') + w;
+  }
+  return line ? [...out, line] : out;
+}
+
 export function build() {
   const items = allItems().filter((i) => i.enforced === 'judge');
   const out = ['# Judge criteria for the banned patterns (4se, 4sh)', '',
@@ -17,14 +28,12 @@ export function build() {
     'any fails the work. The standards give their full text.', '',
     'Standing question for every picture and every page:',
     GENERATED_QUESTION, ''];
+  out.push('Their full text is in ui-bans-3, logo-bans, seo-geo-bans and the',
+    'other standards; this file names only which judge carries which.', '');
   for (const [kind, title] of KINDS) {
     const mine = items.filter((i) => i.judge === kind);
     out.push(`## ${title} (${mine.length} items)`, '');
-    for (const i of mine) {
-      out.push(`- ${i.id}: ${i.text.length > 62
-        ? i.text.slice(0, 59) + '...' : i.text}`);
-    }
-    out.push('');
+    out.push(...wrap(mine.map((i) => i.id).join(' ')), '');
   }
   return out.join('\n');
 }

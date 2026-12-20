@@ -149,6 +149,24 @@ describe("the first set (4rp, 4rr, 4rs)", () => {
     });
 });
 
+describe("a post the seat had fixed on the way", () => {
+  it("is shown as the seat passed it, with no second repair", async () => {
+    const s = stub({ count: 1 });
+    s.ports.senior = async (_c, _o, p) => { s.calls.senior++;
+      return { ok: true, piece: { ...p, caption: { en: "Fixed",
+        ar: "مصحح" } } }; };
+    const r = rig(s);
+    await r.tick();
+    expect(s.calls.repair).toBe(0);
+    expect(s.calls.senior).toBe(1);
+    const m = (await r.msgs()).filter((x) => x.kind === "preview");
+    expect(m).toHaveLength(1);
+    const st = await r.rec.get<{ pieces: { caption: { en: string } }[] }>(
+      "social-order", "demo-bakery/o1");
+    expect(st!.pieces[0]!.caption.en).toBe("Fixed");
+  });
+});
+
 describe("reminder and silence (4ry)", () => {
   it("one reminder at 24 h, silence approves after 48 h, not at 48",
     async () => {

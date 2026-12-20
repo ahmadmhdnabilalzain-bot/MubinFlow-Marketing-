@@ -268,7 +268,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
   {hours} ساعة من الصمت نعتمدها.
 
-### search (172 lines, waiting)
+### search (178 lines, waiting)
 
 - `search.title.home-unreachable`
   EN: The home page could not be read
@@ -792,6 +792,35 @@ then add the group to `org/client-arabic/gated.json`.
 - `search.msg.done`
   EN: Your changes and guide are ready in your pack.
   AR: تغييراتك ودليلك جاهزة في حزمتك.
+- `search.msg.preview`
+  EN: Your change set is ready to read. Sign in to see it, then approve it or
+  send your comments. You have one free revision. If we hear nothing in
+  {hours} hours, we approve it.
+  AR: مجموعة التغييرات جاهزة للقراءة. سجّل الدخول لتراها، ثم اعتمدها أو أرسل
+  ملاحظاتك. لك مراجعة واحدة مجانية. إن لم نسمع منك خلال {hours} ساعة
+  اعتمدناها.
+- `search.msg.reminder`
+  EN: A reminder: your change set is waiting for you. Sign in to approve it or
+  send your comments. After {hours} hours of silence we approve it.
+  AR: تذكير: مجموعة التغييرات بانتظارك. سجّل الدخول لاعتمادها أو أرسل
+  ملاحظاتك. بعد {hours} ساعة من الصمت نعتمدها.
+- `search.msg.silence`
+  EN: We heard nothing in {hours} hours, so your change set is approved and
+  your pack is being prepared.
+  AR: لم نسمع منك خلال {hours} ساعة، فاعتُمدت مجموعة التغييرات ونُجهّز حزمتك.
+- `search.msg.revising`
+  EN: We are changing your change set as you asked. You will see it again to
+  approve.
+  AR: نعدّل مجموعة التغييرات كما طلبت. ستراها مرة أخرى لتعتمدها.
+- `search.msg.revision-used`
+  EN: Your free revision is used. We would be glad to make you a new change
+  set instead.
+  AR: استُخدمت مراجعتك المجانية. يسعدنا أن نُعدّ لك مجموعة تغييرات جديدة.
+- `search.msg.delivery`
+  EN: Your pack is ready: the change set, the guide and the set-up steps for
+  your domain and host, in English and Arabic.
+  AR: حزمتك جاهزة: مجموعة التغييرات والدليل وخطوات الإعداد لنطاقك واستضافتك،
+  بالإنجليزية والعربية.
 
 ### brand-kit-guide-ar (114 lines, waiting)
 
@@ -6748,7 +6777,7 @@ Source: `org/service-chats.json`
   EN: Videography
   AR: التصوير بالفيديو
 
-### data-social-client-lines (23 lines, waiting)
+### data-social-client-lines (40 lines, waiting)
 
 Source: `org/social-client-lines.json`
 
@@ -6854,6 +6883,57 @@ Source: `org/social-client-lines.json`
   finished picture; ask us to make it again.
   AR: الملفات التي ينتهي اسمها بـ standin- صورة مؤقتة معلَّمة لا صورة نهائية؛
   اطلب منا صنعها من جديد.
+- `data-social-client-lines:ui.title`
+  EN: Your post for {day}
+  AR: منشورك ليوم {day}
+- `data-social-client-lines:ui.captionEn`
+  EN: Caption in English
+  AR: النص بالإنجليزية
+- `data-social-client-lines:ui.captionAr`
+  EN: Caption in Arabic
+  AR: النص بالعربية
+- `data-social-client-lines:ui.approve`
+  EN: Approve this post
+  AR: اعتمد هذا المنشور
+- `data-social-client-lines:ui.change`
+  EN: Ask for a change
+  AR: اطلب تغييرًا
+- `data-social-client-lines:ui.hint`
+  EN: Tell us what to change. Each post has one free change.
+  AR: أخبرنا بما تريد تغييره. لكل منشور تعديل مجاني واحد.
+- `data-social-client-lines:ui.send`
+  EN: Send the change
+  AR: أرسل التعديل
+- `data-social-client-lines:ui.standIn`
+  EN: This picture is a placeholder; the final one is made for you.
+  AR: هذه الصورة مؤقتة؛ تُصنع لك الصورة النهائية.
+- `data-social-client-lines:ui.waiting`
+  EN: Waiting for you
+  AR: بانتظارك
+- `data-social-client-lines:ui.approved`
+  EN: Approved
+  AR: معتمد
+- `data-social-client-lines:ui.revising`
+  EN: Being changed
+  AR: قيد التعديل
+- `data-social-client-lines:ui.held`
+  EN: Being polished
+  AR: قيد الصقل
+- `data-social-client-lines:ui.open`
+  EN: Open the post
+  AR: افتح المنشور
+- `data-social-client-lines:ui.done`
+  EN: Thank you. We have it.
+  AR: شكرًا لك. وصلنا ردّك.
+- `data-social-client-lines:ui.noPicture`
+  EN: Picture
+  AR: الصورة
+- `data-social-client-lines:labels.piece`
+  EN: Your post
+  AR: منشورك
+- `data-social-client-lines:labels.notice`
+  EN: Your order
+  AR: طلبك
 
 ### data-intake-conversion (25 lines, waiting)
 

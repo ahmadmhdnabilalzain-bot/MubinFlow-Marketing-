@@ -49,7 +49,7 @@ States: `?state=loading|empty|error|offline` on home, chat and progress;
 
 ## The wordmark and the brand
 
-`mubinflow-wordmark-paper.svg` is copied as it is. Colours are the
+`mubinflow-wordmark-paper.png` is the supplied file drawn as it is. Colours are the
 brand's: space #10151C and #232B36, slates #434C59, #5B6471, #AEB7C4,
 text #F4F6F8, one accent #F7C948.
 

@@ -58,6 +58,7 @@ export const RULES = [
   I('apps/web/src/owner/', 'the owner console: no client sees it'),
   S(['tools/w-e2-scenario.mjs', 'tools/social-order-scenario.mjs',
     'tools/logo-live-run.mjs', 'tools/lib/logo-fixture.mjs',
+    'tools/lib/social-order-seams-cases.mjs',
     'packages/host-prod/scripts/'], 'a scenario script'),
   Q(['apps/web/src/app/', 'apps/web/src/components/',
     'apps/web/src/lib/pwa.ts'], 'app pages (not edited here)'),

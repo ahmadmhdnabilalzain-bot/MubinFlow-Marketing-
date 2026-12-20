@@ -44,32 +44,56 @@ Added after the lead's answers (checks.txt, same day):
   regenerated with `node tools/rival-gaps-index.mjs` (a generated file
   outside the unit's set; it failed the index test otherwise).
 
+Round 3 (the lead's order: bug-first, then the real doors):
+
+Faults found on my own code and fixed, each with a planted test in
+`packages/worker-service/tests/schedule-order.test.ts`:
+1. A post refused at send time stayed marked "sent" and was never tried
+   again. It now goes back as a new attempt (unit key carries the attempt).
+2. The send and the clock's tick both wrote the order's record, so a tick
+   could overwrite the send's post id (the campaign needs it). The send now
+   writes only its own record; the tick takes it in.
+3. A Zernio connect link was fetched at every tick. Now once per platform.
+4. An unpaid campaign threw and counted as a failure. It now waits and
+   tells the client.
+5. The worker never asked the spend rule for a post unit (the queue asks
+   only when the plan has a need). The plan now names one Zernio request.
+
+Real doors: `schedule-ports.ts` (order record, config, content from the
+social order, campaign proposal and the client's approval state, the key
+from a stored secret by name, `live` off refuses every send that posts or
+spends), `schedule-post-handler.ts` (the queue's handler for `social-post`).
+Proofs: `tests/schedule-ports.test.ts` (12), `packages/queue/tests/
+schedule-chain.test.ts` (real queue: unpaid holds the unit, paid sends once,
+the next tick takes the result in), live run on fakes:
+`lab/w-j-campaigns/live-run-ports.txt` (command in checks.txt).
+
 ## Open gaps (so: not done)
 
-1. **No real ports.** The real `SchedulePorts` (content from the social
-   content order, order config, the Zernio secret, the connect link, the
-   queue worker that calls `runPostUnit`, `maySpend`, the client's
-   campaign approval screen) are not built; tests and the live run use
-   fakes.
-2. **Zernio ads paths are assumed** (`/ads/campaigns`, `/pause`,
-   `/spend`); not in `skills/zernio`, not checked live.
-3. **Real posting is untried** (owner's call): proven on a fake address.
-4. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6
-   exceptions (UGC and influencers, 4so). No aspect row can close while
-   judging is held (4sm). Open and not exceptions (4sn): ROI and
-   attribution, community management, social listening, crisis,
-   white-label, preflight testing, social commerce, growth add-on, price
-   (4ro).
-5. **Report is per period, not per month** (4nr).
-6. **`tsc -p tsconfig.node.json` in worker-service fails** on
-   `tests/silence.test.ts:115`; present on the base, not touched.
-7. **File set:** `schedule-order-texts.ts`, tests and kit beside
-   `schedule-order.ts`; `types.ts`, `jobs.ts`, `jobs-table.ts` edited with
-   the lead's leave; a dependency added to
-   `packages/worker-service/package.json` and `pnpm-lock.yaml`.
-8. Tools suite: 28 fail on this branch against 27 on keen; the one
-   difference was the generated rival-gaps index, since regenerated and
-   its test passing (tools-suite.txt). The suite was not re-run in full
-   after that.
-9. No code checker or door trace was run: nothing here is a screen,
-   page or picture (4ss).
+1. **The host does not assemble the doors yet.** `schedulePorts(doors)`
+   exists and is tested, but no host file builds the doors from the real
+   store, the secret vault, the queue's database and the config, and sets
+   `JobPorts.scheduleOrders`. The config entry (`zernio.keySecret`,
+   `redirectUrl`, `live`, agency account ids) is a type here
+   (`ScheduleSettings`); it is not in `packages/host-prod/src/config.ts`.
+2. **Nothing writes the order record** (`schedule-order-config`) when the
+   service is paid, and no screen calls `approveCampaign` or shows the
+   proposal. Both belong to the sign-up flow and the client app.
+3. **Content fingerprint** is a hash of the caption and the picture file
+   names, not of the picture bytes the client saw (the social order keeps
+   names only).
+4. **TikTok and YouTube pieces are held** ("label"): the AI label field is
+   not sent by the connector, so the gate holds them rather than post
+   unlabelled. Needs the field in `PostIn`.
+5. **Zernio ads paths are assumed** (`/ads/campaigns`, `/pause`, `/spend`);
+   not in `skills/zernio`, not checked live.
+6. **Real posting and spending are untried** (owner's call); `live` is off
+   by default in every test and run.
+7. **Rival gaps:** 142 rows: 0 closed, 107 building, 29 open, 6 exceptions
+   (UGC and influencers, 4so). No aspect row can close while judging is
+   held (4sm).
+8. **Report is per period, not per month** (4nr).
+9. **`tsc -p tsconfig.node.json` in worker-service fails** on
+   `tests/silence.test.ts:115`; present on keen, not touched.
+10. No code checker or door trace was run: nothing here is a screen, page
+    or picture (4ss).

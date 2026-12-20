@@ -53,7 +53,7 @@ describe("the scheduling order, end to end on fakes", () => {
       expect(ran[0]!.state).toBe("waiting-client");
       await r.tick(NOW);
       const m = (await queuedMessages(r.records)).filter((x) =>
-        x.key.endsWith("/link"));
+        x.key.includes("/link/"));
       expect(m).toHaveLength(1);
       expect(m[0]!.en).toContain("https://link.example/instagram");
       expect(r.queue).toHaveLength(0);
@@ -183,6 +183,57 @@ describe("a campaign is the client's money", () => {
     await r.tick(NOW);
     expect(r.fake.campaigns.size).toBe(1);
   });
+});
+
+describe("faults found on review, each planted", () => {
+  it("a refused send goes back as a new attempt, not as sent", async () => {
+    const r = rig({ pieces: [piece({ approval: SIGNED })] });
+    await r.tick(NOW);
+    r.state.pieces = [piece({ approval: SIGNED, fingerprint: "f2" })];
+    await expect(r.drain(NOW)).rejects.toThrow(/file-changed/);
+    r.state.pieces = [piece({ approval: SIGNED })];
+    await r.tick(NOW);
+    expect(r.queue).toHaveLength(1);
+    expect(r.queue[0]!.uniqueKey).toMatch(/:1$/);
+    expect(await r.drain(NOW)).toEqual(["posted"]);
+  });
+  it("a send never overwrites the order's own record", async () => {
+    const r = rig({ pieces: [piece({ approval: SIGNED })] });
+    await r.tick(NOW);
+    const before = JSON.stringify(await r.records.get("schedule-order",
+      "demo-bakery/o1"));
+    await r.drain(NOW);
+    expect(JSON.stringify(await r.records.get("schedule-order",
+      "demo-bakery/o1"))).toBe(before);
+    await r.tick(NOW);
+    const s = await r.records.get<{ sent: Record<string, { postId?: string }>
+    }>("schedule-order", "demo-bakery/o1");
+    expect(s!.sent.s1!.postId).toBe("post-1");
+  });
+  it("asks for the links once, not at every tick", async () => {
+    const r = rig({ accounts: [] });
+    let n = 0;
+    const was = r.ports.connectUrl;
+    r.ports.connectUrl = async (c, o, p) => { n++; return was(c, o, p); };
+    await r.tick(NOW);
+    await r.tick(NOW);
+    await r.tick(NOW);
+    expect(n).toBe(1);
+  });
+  it("an unpaid campaign waits and tells the client, it does not fail",
+    async () => {
+      const r = rig({ pieces: [piece({ approval: SIGNED })] });
+      await r.tick(NOW);
+      await r.drain(NOW);
+      await r.tick(NOW);
+      r.state.pay = false;
+      r.state.approval = { campaignId: "c1", adAccountId: "ad1",
+        dailyAed: 50, totalAed: 200, by: "M", at: NOW,
+        how: "client-signed-in" };
+      const ran = await r.tick(NOW);
+      expect(ran[0]!.state).toBe("waiting-client");
+      expect(r.fake.campaigns.size).toBe(0);
+    });
 });
 
 describe("the report of a period the client chose", () => {

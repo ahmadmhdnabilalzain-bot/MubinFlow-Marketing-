@@ -4,16 +4,30 @@
 // it: payment on a signed Stripe event through the real verify, the
 // audits as recorded findings, the senior seat's approval, and the
 // hand-over pack with its guides in both languages.
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   clientStep, newOrder, tick, type SearchPorts,
 } from "../../packages/worker-service/src/search-order";
+import {
+  clientApprove, clientComment, watchSilence,
+} from "../../packages/worker-service/src/search-client";
 import type { Approval, FindingIn }
   from "../../packages/worker-service/src/search-set";
-import { serviceJobs } from "../../packages/host-prod/src";
+import {
+  machinesOf, orderStarter, searchWiring, type Ask,
+} from "../../packages/host-prod/src";
+import { pgRecords } from "../../packages/host-prod/src/kv";
+import { marketingChatKey } from "../../packages/contract/src";
+import { chatAct, noChatReviewer }
+  from "../../apps/web/src/server/chat-run";
+import { startSearchFromChat }
+  from "../../apps/web/src/server/search-start";
 import { stripePay } from "../../packages/pay-stripe/src";
-import { LANGS, signedPaid, Trail, wired, type Lang } from "./kit";
+import { LANGS, signedPaid, Trail, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
 const approvals = JSON.parse(readFileSync(new URL(
@@ -33,30 +47,91 @@ const F: Record<string, FindingIn[]> = {
   "audit-geo": [{ id: "ai-no-jsonld", level: "medium",
     owner: "seo-specialist", count: 1, evidence: [] }],
 };
-const portsOf = (): SearchPorts => ({
+type Said = { key: string; kind: string; link?: string };
+const portsOf = (said: Said[] = [], zips: string[] = []): SearchPorts => ({
   audit: async (step) => F[step] ?? [],
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined,
+  storeZip: async (_o, name) => { zips.push(name); },
+  tell: async (_o, key, kind, _line, _at, link) => {
+    if (!said.some((m) => m.key === key)) said.push({ key, kind,
+      ...(link ? { link } : {}) });
+  },
   report: async () => "report made" });
 
+/** A small public site on this machine: the audits read it with real
+ * HTTP, robots obeyed. The only stand-in of the journey besides the
+ * payment provider's HTTP is the seat's model call (an outside service);
+ * the live run (seo-geo-live) makes the real call. */
+async function localSite() {
+  const page = (t: string) => `<!doctype html><html><head>${t}</head>`
+    + "<body><h1>Demo Bakery</h1><p>Fresh bread in Dubai.</p>"
+    + '<a href="/about">About</a></body></html>';
+  const server = createServer((req, res) => {
+    if (req.url === "/robots.txt") {
+      res.setHeader("content-type", "text/plain");
+      return void res.end("User-agent: *\nDisallow:\n");
+    }
+    res.setHeader("content-type", "text/html");
+    res.end(req.url === "/about" ? page("")
+      : page("<title>Demo Bakery</title>"));
+  });
+  await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
+  const port = (server.address() as { port: number }).port;
+  return { url: `http://127.0.0.1:${port}/`, close: () => server.close() };
+}
+
 describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
-  it("runs from sign-up on, or names the missing step", async () => {
+  it("runs from sign-up to the hand-over pack", async () => {
     const t = new Trail("seo-geo", lang, "SEO-AR");
     const w = await world();
+    const site = await localSite();
     const up = await signUp(w, "search-optimisation");
     if (!up.order) {
       t.stop("sign-up", "SEO-01", `the order cannot be started: `
-        + `${up.refused?.code} "${up.refused?.message}" (sign-up lists `
-        + "only the website in MARKETING_SIGNUP_SERVICES)");
+        + `${up.refused?.code} "${up.refused?.message}"`);
     }
     t.did("sign-up");
+    const { client, order } = up as Required<typeof up>;
+    // the service chat is handed over (the client gave its site): the
+    // chat files the order with its brief and read-back
+    const chatPorts = w.h.ports as never;
+    await chatAct(chatPorts, { agent: async () => ({ say: "Thank you." }),
+      reviewer: noChatReviewer }, { kind: "start", client, order: order.id,
+      service: "search-optimisation" });
+    const got = await w.h.ports.store.get(client, "intake-chat",
+      marketingChatKey(client, "search-optimisation"));
+    if (!got.ok) throw new Error("no chat");
+    const at = w.h.time.iso();
+    const signed = await w.h.ports.store.replace(client, "intake-chat",
+      { ...got.record, status: "handed-over", floor: { ...got.record.floor,
+        site: { value: site.url, at } } }, got.version);
+    expect(signed.ok).toBe(true);
+    const records = pgRecords(w.db, w.h.time.iso);
+    const started = await startSearchFromChat(chatPorts, records, client);
+    expect(started).toMatchObject({ started: true });
+    t.did("chat-handed-over");
+    const ask: Ask = async () => JSON.stringify({ verdict: "approved",
+      notes: ["every change is grounded in the audit"] });
+    const out = mkdtempSync(path.join(tmpdir(), "seo-"));
+    const wiring = { env: {}, search: searchWiring({ ask, out, rules,
+      maxPages: 4, gapMs: 0 }) };
+    w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
+      "journey")));
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     if (unit.includes("no order machine")) {
-      t.stop("making", "SEO-07", "the paid unit ended with no machine "
-        + `joined for the service (the search machine has no production doors for the audits and the senior seat): ${unit.slice(0, 160)}`);
+      t.stop("making", "SEO-07", `the paid unit ended with no machine: ${
+        unit.slice(0, 160)}`);
     }
+    const rec = await records.get<{ done: string[]; paid: boolean }>(
+      "search-order", `${client}/${order.id}`);
+    expect(rec?.paid).toBe(true);
+    expect(rec?.done).toEqual(expect.arrayContaining(["payment",
+      "audit-technical", "audit-onpage", "audit-local", "audit-geo",
+      "change-set", "approval", "handover"]));
     t.did("making");
+    site.close();
     t.end();
   });
 });
@@ -82,6 +157,10 @@ describe.each(LANGS)("seo-geo after sign-up (%s)", (lang: Lang) => {
     expect((await tick(o, portsOf(), "2026-12-21", rules)).waitingFor)
       .toBe("payment");
     expect(clientStep(o, "payment", v.ok ? v.event.id : "").ok).toBe(true);
+    const r0 = await tick(o, portsOf(), "2026-12-21", rules);
+    // SEO-10 and SEO-11: the change set is shown, and the client decides
+    expect(r0.waitingFor).toBe("client-approval");
+    expect(clientApprove(o).ok).toBe(true);
     const r = await tick(o, portsOf(), "2026-12-21", rules);
     expect(r.waitingFor).toBeNull();
     expect(o.done).toEqual(expect.arrayContaining(["audit-technical",
@@ -93,4 +172,57 @@ describe.each(LANGS)("seo-geo after sign-up (%s)", (lang: Lang) => {
       `guide.${lang}.md`, `change-set.${lang}.md`, "README.md"]));
     expect(pack[`guide.${lang}.md`]!.length).toBeGreaterThan(40);
   });
+});
+
+describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
+  const T0 = "2026-12-21T08:00:00Z";
+  const at = (h: number) => new Date(Date.parse(T0) + h * 3_600_000)
+    .toISOString();
+  const start = async (said: Said[], zips: string[]) => {
+    const o = newOrder("S-2", "c1", "https://client.example/", false);
+    for (const [s, p] of [["brief"], ["readback", "yes"],
+      ["payment", "evt"]] as const) clientStep(o, s, p);
+    await tick(o, portsOf(said, zips), T0, rules);
+    return o;
+  };
+  it("SEO-10: a preview link is mailed the moment the set waits",
+    async () => {
+      const said: Said[] = [];
+      const o = await start(said, []);
+      expect(said.map((m) => m.kind)).toEqual(["preview"]);
+      expect(said[0]!.link).toContain("/client/messages?piece=");
+    });
+  it("SEO-11: one reminder at 24 h, approval by silence after 48 h",
+    async () => {
+      const said: Said[] = [];
+      const zips: string[] = [];
+      const o = await start(said, zips);
+      await watchSilence(o, portsOf(said), at(25));
+      expect(said.map((m) => m.kind)).toEqual(["preview", "reminder"]);
+      await tick(o, portsOf(said, zips), at(49), rules);
+      expect(o.approvedBy).toBe("silence");
+      expect(zips).toEqual(["search-pack.zip"]);
+    });
+  it("SEO-12: one free revision, then a new set is offered", async () => {
+    const said: Said[] = [];
+    const o = await start(said, []);
+    expect((await clientComment(o, portsOf(said), "change the title "
+      + "wording", T0)).ok).toBe(true);
+    await tick(o, portsOf(said), at(1), rules);
+    expect(said.filter((m) => m.kind === "preview")).toHaveLength(2);
+    expect((await clientComment(o, portsOf(said), "again", at(2))).ok)
+      .toBe(false);
+  });
+  it("SEO-13: delivery is a zip with the set-up guides, both languages",
+    async () => {
+      const said: Said[] = [];
+      const zips: string[] = [];
+      const o = await start(said, zips);
+      clientApprove(o);
+      await tick(o, portsOf(said, zips), T0, rules);
+      expect(o.zip?.paths).toEqual(expect.arrayContaining(["guide.en.md",
+        "guide.ar.md", "change-set.en.md", "change-set.ar.md"]));
+      expect(o.zip!.paths.some((p) => p.startsWith("guide/"))).toBe(true);
+      expect(said.at(-1)!.key).toMatch(/delivery/);
+    });
 });

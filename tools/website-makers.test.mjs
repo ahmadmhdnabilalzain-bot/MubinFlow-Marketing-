@@ -10,7 +10,7 @@ import {
   GAPS, makersFor, PICTURE_MAKERS,
 } from './lib/website-makers.mjs';
 import { runBound } from './lib/website-steps.mjs';
-import { banFaults } from './lib/website-build-maker.mjs';
+import { banFaults, pageFaults } from './lib/website-build-maker.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
@@ -277,3 +277,41 @@ test('4tc: the build maker gives every build the technical layer', async () => {
   const r2 = (await none({ order, file: f, jobNumber: 'j' })).records[0];
   assert.match(r2.layer.skipped, /no site address/);
 });
+
+test('4tm: a page that calls the products CRM or ERP is refused', async () => {
+  const bad = PAGE.replace('<h1>Clear</h1>', '<h1>Clear</h1><p>We build '
+    + 'the CRM and ERP systems UAE firms run on.</p>');
+  assert.deepEqual(pageFaults(PAGE), []);
+  assert.match(pageFaults(bad).join(' '), /4tm/);
+  assert.match(pageFaults(PAGE.replace('<h1>', '<h1>ERP ')).join(' '),
+    /4tm/);
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const asks = [];
+  const ask = async (r) => { asks.push(r.system.includes('Never describe'));
+    return { text: bad, costUsd: 0.1 }; };
+  const r = await makersFor({ live: true, ask, clip: async () => [] })[
+    'website-build']({ order, file: f, jobNumber: 'j' });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /4tm/);
+  assert.deepEqual(asks, [true, true]);
+});
+
+test('the picture and build makers put the guideline text in the task',
+  async () => {
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const guidelines = { files: ['g.md'], text: '[DATA guideline g.md]' };
+    const tasks = [];
+    const ask = async (r) => { tasks.push(r.task);
+      return { text: PAGE, costUsd: 0.1 }; };
+    await makersFor({ live: true, ask, clip: async () => [] })[
+      'website-build']({ order, file: f, jobNumber: 'j', guidelines });
+    assert.match(tasks[0], /\[DATA guideline g\.md\]/);
+    const ask2 = async (r) => { tasks.push(r.task);
+      throw new Error('stop'); };
+    await assert.rejects(() => makersFor({ live: true, ask: ask2,
+      wordmark: wm })['website-concept-pictures']({ order, file: f,
+      jobNumber: 'j', guidelines }), /stop/);
+    assert.match(tasks.at(-1), /\[DATA guideline g\.md\]/);
+  });

@@ -1,0 +1,45 @@
+W-E4 (second unit) run, on keen after merge (2026-12-20)
+
+BEFORE (keen, nothing of mine)
+  packages/marketing vitest: 2788 passed (2788), 233 files
+  node --test tools/*.test.mjs: 3956 tests, 19 failed
+
+FIXED (engine/runner area, at the cause)
+  product-policy "the real data is up to date": docs/standards/
+    product-policy-5.md was stale against org/product.json; regenerated
+    with tools/gen-policy.mjs.
+  landed-l4 "6 index links every file": skills/client-onboarding/
+    SKILL.md was 251 lines (limit 250); two lines joined; the agent
+    files and knowledge-index regenerated (tools/build-agents.mjs), as
+    a pack edit changes them.
+
+AFTER
+  node --test tools/*.test.mjs: 3955 tests, 17 failed, none new
+  packages/marketing: 2788 passed (2788). check-lines passes.
+
+LEFT, with the owner of each
+  W-P4 list (not touched): 4pa/4pc gen-models; Gemini routes
+    (claude-only, no-gemini-arabic); 4qt no-hosting; 1a and 4aw
+    (rules-u01); 4dd (rules-u06); 4ic (rules-u10).
+  W-N: logo-pay, logo-stamp, and also logo-kit, logo-kit-marks,
+    logo-routes (ERR_MODULE_NOT_FOUND: packages/logo-library/src/
+    catalogue and packages/brand-kit/src/arcs are not in the tree),
+    social-order-pay (packages/pay-stripe/src/hold is not in the tree):
+    files other units have not landed.
+  4me arabic-bypass (2 tests): Arabic in code in files of other units:
+    org/product-names.json, org/social-client-lines.json,
+    packages/host-prod/scripts/w-f2-run.ts, support-answer.ts,
+    support-entry.ts, packages/notify/src/words.ts,
+    packages/worker-service/src/logo-watch.ts, tools/lib/logo-*.mjs,
+    product-names.mjs, read-back-facts.mjs, logo-live-run.mjs,
+    social-order-scenario.mjs. Each needs a rule in
+    tools/lib/arabic-scope.mjs or a move to org/client-arabic/.
+    Owner: the unit that wrote each file.
+  DECISION for the lead (not taken): org/product.json says
+    search-optimisation and logo-identity are available, the generated
+    contract (packages/contract/src/marketing-product.ts) still says
+    not. Regenerating it (tools/gen-policy.mjs) flips them and breaks
+    three marketing tests (arabic-first-walk, as1-recommendation,
+    m2a-proof) because the made-up client then sells a search
+    assessment the scripted rigs do not walk. That is the launch
+    switch (4ri), so I left the contract as it was.
