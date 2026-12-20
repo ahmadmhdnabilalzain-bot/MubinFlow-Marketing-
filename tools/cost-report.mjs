@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { readUsage } from "./lib/usage.mjs";
 import { kindOf } from "./lib/usage-kind.mjs";
 import { findGaps, meteredFiles } from "./lib/cost-gaps.mjs";
+import { byOrderType } from "./lib/cost-types.mjs";
 
 const n6 = (n) => Number(n.toFixed(6));
 const known = (l) => typeof l.costUsd === "number";
@@ -73,10 +74,12 @@ export function buildReport({ root, repo = "." }) {
   lines.forEach((l) => add(service, `${l.provider}/${l.model}`, l));
   const all = new Map();
   lines.forEach((l) => add(all, "all", l));
+  const summaries = [...orders].map(([o, ls]) => summariseOrder(o, ls));
   return { root, calls: lines.length, total: finish(all)[0] ?? null,
-    orders: [...orders].map(([o, ls]) => summariseOrder(o, ls)),
+    orders: summaries,
     services: finish(service), gaps: findGaps(repo),
-    metered: meteredFiles(repo) };
+    metered: meteredFiles(repo),
+    orderTypes: byOrderType(summaries, (o) => orders.get(o)) };
 }
 
 const usd = (n) => n.toFixed(4);
@@ -86,6 +89,30 @@ const HEAD = ["| Name | Calls | Cost USD | Reported | Estimated "
   + "| Unknown |", "|---|---|---|---|---|---|"];
 const table = (title, rows) => ["", `### ${title}`, "", ...HEAD,
   ...rows.map(row)];
+
+const money = (g) => `| ${g.name} | ${usd(g.costUsd)} `
+  + `| ${usd(g.perOrderUsd)} |`;
+
+/** The per order type section: cost per kind and service, with the
+ * dated price rows behind it. */
+function typeMarkdown(types) {
+  const out = ["", "## Cost per order type", "",
+    "Mean cost of one order of the type, from the orders filed so far."];
+  for (const t of types) {
+    out.push("", `### ${t.type}: ${t.orders} order(s), ${t.calls} calls`,
+      "", `Total USD ${usd(t.costUsd)}; per order USD `
+      + `${usd(t.perOrderUsd)}; unknown-cost calls ${t.unknownCalls}.`,
+      "", "| Kind | Total USD | Per order USD |", "|---|---|---|",
+      ...t.byKind.map(money), "", "| Service | Total USD "
+      + "| Per order USD |", "|---|---|---|", ...t.byService.map(money),
+      "", "Price rows used:");
+    for (const p of t.priceRows) {
+      out.push(`- ${p.row}`, `  ${p.micros} micros per ${p.unit}`,
+        `  read ${p.readAt ?? "-"}: ${p.source ?? ""}`);
+    }
+  }
+  return out;
+}
 
 /** The report as markdown. */
 export function toMarkdown(r) {
@@ -105,10 +132,11 @@ export function toMarkdown(r) {
         `${c.service} at ${c.step} (${c.outcome})`).join("; "));
     }
   }
+  out.push(...typeMarkdown(r.orderTypes));
   out.push("", "## Paid calls not metered (gaps)", "");
   for (const g of r.gaps) {
-    out.push(`- \`${g.file}:${g.line}\``,
-      `  ${g.vendor}: ${g.what}; ${g.price}`);
+    out.push(`- \`${g.file}:${g.line}\``, `  ${g.vendor}: ${g.what}`,
+      `  ${g.price}`);
   }
   return out.join("\n") + "\n";
 }
