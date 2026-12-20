@@ -7665,3 +7665,13 @@ The owner's words are in
   mubinflow.ae (it must feel like the same website); the Start button
   for MubinFlow Marketing on the site opens it; every screen's data
   comes through one API so a mobile app can be built on it later.
+- **4qv** (2026-12-20) Owner: "You can use the knowledge we have and
+  tools in the repo. I am expecting to see an astonishing Result in
+  the visuals and user experience. It has to feel like a big company
+  made it such as "anthropic" or any similar international company.
+  The standards should very high." Rule: the client app's visuals and
+  experience are held to the level of leading international product
+  companies (Anthropic and peers): every screen is judged against
+  their real product screens with the repo's own design packs and
+  judges before it is shown, and the owner sees the screens before
+  anything goes live.

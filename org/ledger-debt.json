@@ -752,5 +752,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4qv",
+  "grade": "missing",
+  "unit": "app-design",
+  "plan": "app design language; screens judged vs leaders' screens",
+  "files": [
+   "docs/standards/app-design.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

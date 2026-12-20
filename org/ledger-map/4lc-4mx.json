@@ -1333,5 +1333,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: client app under mubinflow.ae, API for mobile"
+ },
+ {
+  "id": "4qv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: app UX at leading international company level"
  }
 ]
