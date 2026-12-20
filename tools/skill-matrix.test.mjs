@@ -162,3 +162,34 @@ test('4by: every agent matrix has an eval folder to link rows to', () => {
       `${n} matrix: ${e} is missing or empty`);
   }
 });
+
+// ---- 4by: each row is linked to its eval, one by one. Rows that name
+// no existing file under evals/ when the gate was set (2026-12-20); the
+// number may only fall, and an eval path a row names must exist.
+const EVAL_PATH = /\bevals\/[\w./-]*[\w-]/g;
+const UNLINKED_ROWS = 543;
+
+/** The evals/ paths a row names in any of its fields. */
+export function evalPaths(row) {
+  return Object.values(row.f).flatMap((v) => v.match(EVAL_PATH) ?? []);
+}
+
+/** Rows that name no eval path at all. */
+export const unlinkedRows = (rows) => rows.filter(
+  (r) => evalPaths(r).length === 0);
+
+test('4by: rows with no eval link never grow, and links resolve', () => {
+  const bad = ALL.flatMap((r) => evalPaths(r)
+    .filter((p) => !fs.existsSync(p)).map((p) => `${r.id}: ${p}`));
+  assert.deepEqual(bad, []);
+  assert.ok(unlinkedRows(ALL).length <= UNLINKED_ROWS,
+    `a row names no eval: ${unlinkedRows(ALL).length} > ${UNLINKED_ROWS}`);
+});
+
+test('4by: a row with no eval link is found', () => {
+  const mk = (v) => ({ f: { 'Measured by': v } });
+  assert.equal(unlinkedRows([mk('a panel'), mk('evals/x/rubric.md')])
+    .length, 1);
+  assert.deepEqual(evalPaths(mk('see `evals/web-developer/r.md`.')),
+    ['evals/web-developer/r.md']);
+});

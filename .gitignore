@@ -99,3 +99,10 @@ lab/w-hx-recapture/pairs/
 
 # w-ui-motion: walkthrough MP4s live in the private references repo
 lab/w-ui-motion/out/
+
+# Keys and certificates are never committed (LEDGER 4af).
+*.pem
+*.p12
+id_rsa
+id_ed25519
+credentials.json
