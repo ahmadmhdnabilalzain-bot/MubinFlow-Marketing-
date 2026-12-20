@@ -7974,3 +7974,49 @@ The owner's words are in
   agent did not have or did not use the rule" is never an accepted
   cause: if it happens, the wiring is the fault and is fixed with a
   test.
+- **4sl** (2026-12-20) Owner: "you have seen the rivals i shared for
+  every service earlier? you understand that we have to beat them in
+  every aspect?" Rule: none of the five launch services (4rw) goes
+  live until it beats every rival filed for it (org/brand-rivals,
+  design-rivals with 4iq showcases and the Lovable, Figma and Wix bar
+  of 4ip, seo-rivals, social-rivals) on every aspect a client meets:
+  the work itself in a blind side-by-side on the same brief, speed to
+  first concepts, the app and ordering experience, Arabic as well as
+  English, revisions and support, delivery and hand-over, and price
+  once the price list is set (4ro). Each comparison is filed with its
+  sources; a single loss on any aspect blocks that service's launch
+  and is reported to the owner with the fix.
+- **4sm** (2026-12-20) Owner: "we will lift the judging once you
+  confirm that everything is built, tested, wiring is perfect, no
+  bugs, all test passed and merged". Rule: the judging hold (4oj,
+  4ok) stays until the lead reports all of that to the owner and the
+  owner lifts it. Until then every judge and comparison (machine-made
+  check, rival side-by-side 4sl, concept blind judge, Arabic gate) is
+  built and tested on fixtures to "ready to judge" and not run with a
+  paid model. The hold covers judging only: seats doing their work
+  (support replies, drafting, making) still run under 4kg caps.
+- **4sn** (2026-12-20) Owner, the most important part of 4sl: "there
+  isnt a thing that they can do and we cant". Rule: for each launch
+  service, every capability each filed rival offers (read from their
+  public pages, with the source) is listed and matched to ours; a
+  capability we lack blocks that service's launch until built and
+  proven, and is reported to the owner. Open with the owner: where a
+  rival's capability is one the owner has ruled out (selling domains
+  or hosting 4rz, UGC, photography and influencers later 4rw, markets
+  outside the UAE 4fq), the lead recommends those stay as owner
+  exceptions, listed by name.
+- **4so** (2026-12-20) Owner, on the exceptions to 4sn: "for domains
+  and market outside UAE i am fine as i have no plans for those. for
+  ugc and shoots, we will [need] time to register enough people thats
+  why i simply cant launch them at the same time". Rule: the only
+  exceptions to 4sn are selling domains or hosting (4rz), markets
+  outside the UAE (4fq), and UGC, influencer and photo or video
+  shoots until enough talent is registered (4rw). Everything else a
+  filed rival can do, each launch service must do too, and better.
+- **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we
+  serve all size. small, mid and big companies." Rule: MubinFlow's
+  audience is UAE businesses of every size, small, mid-sized and
+  large; no page, brief or pack for our own brand narrows it to small
+  or mid-sized. The site order takes this as amendment 3 through the
+  order's own amendment path, and the read-back is made again for the
+  owner's typed confirm.

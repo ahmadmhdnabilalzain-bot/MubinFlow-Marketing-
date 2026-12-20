@@ -15,10 +15,13 @@ import { resumable } from './council-resume.mjs';
 import { amendedSuite, comingNamed } from './visual-flow-amend.mjs';
 import { isCountedGroup } from './counted-group.mjs';
 import { orderContext } from './order-context.mjs';
+import { leadersContext } from './leaders-context.mjs';
 import {
   heldUsd, jobDir, readCap, readUsage,
 } from './usage.mjs';
 import { isUncapped } from './claude-uncapped.mjs';
+import { councilAgain, keepSuperseded, withoutCouncil } from
+  './council-redo.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -146,7 +149,8 @@ export async function councilInput(order, opts) {
     : statementsOf(signed.brief);
   return { job: opts['job-number'] ?? (own ? 'INT-council' : ''),
     brief: brief.slice(0, 60_000),
-    orderContext: orderContext(order, { rework: Boolean(scope.rework) }),
+    orderContext: `${leadersContext()}${orderContext(order,
+      { rework: Boolean(scope.rework) })}`,
     ...(signed?.websiteStudy && !scope.rework ? { websiteStudy: text(
       signed.websiteStudy).slice(0, 30_000) } : {}),
     statements: own5, ...scope,
@@ -241,14 +245,17 @@ function preflight(input, members, opts, council, fail) {
  * members (the configured list, or a module path in opts.members) and
  * runCouncil (for a test). Returns the run. */
 export async function councilCommand(file, opts, deps) {
-  const order = deps.read(file);
+  let order = deps.read(file);
   const fail = (list) => {
     for (const b of list) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
   };
   if (!order.intake) return fail(['no intake on the order: the council '
     + 'reads the signed intake or the recorded stand-in brief']);
-  if (order.records.some((r) => r.artifact === 'council-record')) {
+  const again = councilAgain(order, opts);
+  const old = again ? withoutCouncil(order) : undefined;
+  if (again) order = old.order;
+  else if (order.records.some((r) => r.artifact === 'council-record')) {
     return fail(['the council has already run for this order']);
   }
   const input = await councilInput(order, opts);
@@ -313,6 +320,10 @@ export async function councilCommand(file, opts, deps) {
       + `record step (${run.seats.length} scripted members, USD 0)`);
     return run;
   }
+  if (again) {
+    keepSuperseded(path.join(path.dirname(file), 'superseded'), old.gone);
+  }
+  order.councilAmendments = (order.amendments ?? []).length;
   order.records.push(rec);
   // the code's gate (councilProblems) is the council-record's sign-off,
   // and the concept step reads the run it was made from (LEDGER 4lc)
