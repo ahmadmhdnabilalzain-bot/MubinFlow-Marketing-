@@ -1047,19 +1047,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 1b:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 3a:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1067,7 +1059,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a superseded entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1083,7 +1075,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a superseded entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1099,15 +1091,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3r:",
-   "services": [
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1115,15 +1099,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3t:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1132,14 +1108,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4e:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1195,31 +1163,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4as:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4au:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ay:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1247,28 +1191,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4bf:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4bg:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4bp:",
-   "services": [
-    "website",
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1277,15 +1204,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4bu:",
-   "services": [
-    "social-content",
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1301,7 +1219,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1309,17 +1227,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4cc:",
-   "services": [
-    "website",
-    "social-content",
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1327,7 +1235,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1343,7 +1251,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1355,27 +1263,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4cj:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ck:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4cn:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1387,35 +1279,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4cp:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4cr:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4cu:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4cv:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1423,32 +1291,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4da:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4dc:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4dh:",
-   "services": [
-    "website",
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1468,101 +1311,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4du:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4dv:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4dw:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4dz:",
-   "services": [
-    "website",
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ec:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ed:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ee:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ef:",
    "services": [
-    "website"
+    "lead"
    ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ej:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ek:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4el:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4en:",
-   "services": [
-    "website",
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1570,7 +1323,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1582,44 +1335,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ev:",
-   "services": [
-    "website",
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ey:",
    "services": [
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ez:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4fc:",
-   "services": [
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4fd:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1663,52 +1383,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4fu:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4fw:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4fz:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ga:",
-   "services": [
-    "social-content",
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gb:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gc:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1724,18 +1403,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gj:",
-   "services": [
-    "website",
-    "social-content",
-    "seo-geo",
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1747,27 +1415,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gl:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4gp:",
    "services": [
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gr:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1779,14 +1431,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gv:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4gw:",
    "services": [
     "lead"
@@ -1795,19 +1439,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4gx:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4gy:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1815,7 +1451,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1823,7 +1459,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1831,7 +1467,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1843,83 +1479,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hi:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4hm:",
    "services": [
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hn:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hp:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hq:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hr:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hs:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ht:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hu:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hv:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1935,17 +1499,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4hz:",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -1957,51 +1511,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ic:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4id:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4if:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ik:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ip:",
-   "services": [
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4iq:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2009,47 +1523,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4iw:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ix:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4iz:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ja:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4jb:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2057,7 +1531,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2073,15 +1547,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4jg:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2089,15 +1555,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4jn:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2105,7 +1563,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2113,15 +1571,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4jq:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2137,7 +1587,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2145,7 +1595,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2153,15 +1603,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4jw:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2185,24 +1627,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ke:",
-   "services": [
-    "website",
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4kh:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2210,7 +1635,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2218,7 +1643,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2234,7 +1659,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2242,7 +1667,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2250,31 +1675,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4kw:",
-   "services": [
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4la:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ld:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2294,49 +1695,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lh:",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lj:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lm:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lo:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lp:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4lq:",
    "services": [
     "lead"
@@ -2353,60 +1711,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ls:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lu:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4lw:",
    "services": [
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lx:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lz:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4lz-a:",
-   "services": [
-    "website",
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ma:",
-   "services": [
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2426,36 +1735,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ms:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4mt:",
-   "services": [
-    "website",
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4mv:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4mw:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2471,7 +1755,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2479,7 +1763,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2491,75 +1775,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ng:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nh:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nj:",
-   "services": [
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nk:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nm:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nq:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nr:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4nu:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4nw:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2575,7 +1795,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2583,7 +1803,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2591,7 +1811,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2599,15 +1819,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4oj:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2623,15 +1835,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4on:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2639,7 +1843,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2655,24 +1859,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ou:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ov:",
-   "services": [
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2680,7 +1867,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2700,35 +1887,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4oz:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4pa:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4pb:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4pc:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2736,25 +1899,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4pj:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4pk:",
-   "services": [
-    "website",
-    "social-content",
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2762,7 +1907,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2770,7 +1915,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2778,7 +1923,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2786,7 +1931,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2794,15 +1939,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4pu:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2810,7 +1947,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2818,7 +1955,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2834,7 +1971,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2842,7 +1979,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2850,7 +1987,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2862,27 +1999,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qh:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4qi:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qj:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2890,7 +2011,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2899,54 +2020,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qm:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qn:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qq:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qs:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qu:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4qx:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2962,23 +2035,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ro:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4rs:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2990,37 +2047,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4rw:",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ry:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4se:",
    "services": [
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4sj:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -3032,27 +2063,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4so:",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4sq:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4sr:",
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -3072,43 +2087,11 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ta:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4tb:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4tc:",
-   "services": [
-    "seo-geo"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4td:",
    "services": [
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4tj:",
-   "services": [
-    "website"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -3144,14 +2127,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4tu:",
-   "services": [
-    "logo-and-identity"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4tw:",
    "services": [
     "lead"
@@ -3172,7 +2147,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact or a record: for the lead (4ut)"
+   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -3181,14 +2156,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4uf:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -3205,56 +2172,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4uj:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4uk:",
-   "services": [
-    "logo-and-identity",
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ul:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4um:",
-   "services": [
-    "social-content"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4un:",
-   "services": [
-    "social-content",
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4uo:",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "names other services' work (4tw)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -3856,6 +2773,10 @@
  "leftOut": [
   {
    "match": "org/pool-scope-allow.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/pool-rule-scope.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {

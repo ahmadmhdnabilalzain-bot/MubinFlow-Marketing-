@@ -10,8 +10,7 @@
 // text is gone. Allow-listed lines only mention the other service.
 import fs from "node:fs";
 import path from "node:path";
-import { ledgerList, ruleRecords, governs, isLeadRule, servicesNamed }
-  from "./pool-audit-ledger.mjs";
+import { expectedCuts, mappedCuts } from "./pool-ledger-cuts.mjs";
 import { allowEntries, isAllowed, staleItems } from "./pool-scope-allow.mjs";
 
 const LEDGERS = new Set(["LEDGER.md", "docs/ledger/rules-in-force.md"]);
@@ -118,19 +117,18 @@ function mapItems(ctx) {
   return out;
 }
 
-/** Ledger rules the rules segment carries that do not govern it. */
+/** Ledger entries a service copy carries although the reviewed rules
+ * cut them from it (a lead rule, a fact, or a scope row). */
 function ledgerItems(ctx) {
-  const recs = ruleRecords(ctx.root), out = [];
-  const rows = ledgerList(ctx.root).filter((r) => recs.has(r.id));
+  const out = [];
   for (const s of ctx.services) {
     const carries = ctx.entries.some((e) => LEDGERS.has(e.source)
-      && e.segment === "rules" && e.services.includes(s));
+      && e.services.includes(s));
     if (!carries) continue;
-    for (const r of rows) {
-      if (governs(r.text, s)) continue;
-      const why = isLeadRule(r.text) ? "a rule of the lead's conduct or "
-        + "the repository" : `names ${servicesNamed(r.text).join(", ")}`;
-      out.push(`ledger ${s}: ${r.id} ${r.title.slice(0, 60)}: ${why}`);
+    const cut = mappedCuts(ctx.map, s);
+    for (const id of expectedCuts(ctx.root, s)) {
+      if (!cut.has(id)) out.push(`ledger ${s}: ${id} is cut by `
+        + "org/pool-rule-scope.json or its class but the copy carries it");
     }
   }
   return out;

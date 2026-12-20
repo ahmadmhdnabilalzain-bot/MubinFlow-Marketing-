@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ledgerList, ruleRecords, isLeadRule } from "./pool-audit-ledger.mjs";
+import { expectedCuts, mappedCuts } from "./pool-ledger-cuts.mjs";
 
 const DIGEST = "docs/ledger/rules-in-force.md";
 
@@ -50,6 +51,11 @@ export function ruleItems(ctx) {
       .trim() + ": " + (row ? "the digest line has no rule text and no "
       + "file it names is sent whole" : "no ledger line and no file it "
       + "names is sent whole"));
+  }
+  const ok = expectedCuts(ctx.root, ctx.services[0]);
+  for (const id of mappedCuts(ctx.map, ctx.services[0])) {
+    if (!ok.has(id)) out.push(`${id}: missing from the ${ctx.services[0]}`
+      + " digest copy with no row in org/pool-rule-scope.json");
   }
   return Object.assign(out, { notes });
 }
