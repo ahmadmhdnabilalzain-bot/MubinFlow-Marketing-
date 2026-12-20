@@ -25,6 +25,7 @@ function plain(l: string, k: string): boolean {
 const postFault = (l: string) => plain(l, "POST");
 const vatFault = (l: string) => test("VAT", l) && plain(l, "VAT_FACT");
 const quoteFault = (l: string) => plain(l, "QUOTE");
+const aiFault = (l: string) => test("AI", l) && !test("AI_OK", l);
 const hostFault = (l: string) => test("HOST", l) && test("HOST_OFFER", l)
   && !test("NO_HOST", l);
 function priceFault(l: string): boolean {
@@ -48,7 +49,7 @@ function brandFaults(l: string): string[] {
 
 const TERMS: [string, (l: string) => boolean][] = [["4gl", postFault],
   ["4qq/4qy", priceFault], ["4ru", vatFault], ["4qt", hostFault],
-  ["4rq", quoteFault]];
+  ["4rq", quoteFault], ["4kl", aiFault]];
 
 /** The lines of a draft, split again at the end of a sentence. */
 export const marketingOwnerTermLines = (text: string): string[] => text

@@ -19,21 +19,24 @@ const STEP = ["(^|/)SKILL\\.md$|/playbooks/",
 /** Whose order a pack's steps are: inline there, listed elsewhere. */
 export const OWNERS = { "logo-designer": [L], "business-kit-designer": [L],
   "web-developer": [W], "website-guide": [W], "seo-specialist": [G, W],
-  "ai-search": [G, W], "social-media-manager": [S, C], zernio: [C],
-  "marketing-strategist": [C], "video-production": [U, S],
+  "ai-search": [G, W], "social-media-manager": [S], zernio: [S],
+  "marketing-strategist": [S, C], "video-production": [U, S],
   "film-producer": [U], "film-editor": [U] };
 
-// 4rw/4gl: planning and scheduling are the campaigns' steps (the content
-// package does not post); making the pieces is the content service's.
+// 4un, 4uo: content creation and scheduling is one service (planning,
+// scheduling, publishing, making the pieces); ads management is the
+// other (ads, boosting, replies to comments and DMs). Each step is whole
+// where it is owned and listed in the other.
 const M = "skills/marketing-strategist/playbooks/";
 const P = "skills/social-media-manager/playbooks/";
 export const FILE_OWNERS = {
-  [`${M}annual-plan-360.md`]: [C], [`${M}journey-channel-plan.md`]: [C],
-  [`${M}win-plan.md`]: [C], [`${M}product-concept.md`]: [C],
-  [`${M}team-briefing.md`]: [C], [`${P}schedule-and-publish.md`]: [C],
-  [`${P}monthly-calendar.md`]: [C],
+  [`${M}annual-plan-360.md`]: [S], [`${M}journey-channel-plan.md`]: [S],
+  [`${M}win-plan.md`]: [S], [`${M}product-concept.md`]: [S],
+  [`${M}team-briefing.md`]: [S], [`${P}schedule-and-publish.md`]: [S],
+  [`${P}monthly-calendar.md`]: [S],
   [`${P}carousel-and-thumbnail-brief.md`]: [S],
-  [`${P}video-brief.md`]: [S] };
+  [`${P}video-brief.md`]: [S], [`${P}boost-handoff.md`]: [C],
+  [`${P}inbox-and-dms.md`]: [C] };
 
 /** A website order file: an order step of the website service only. */
 export const WEB_ORDER = /(^|\/)(website|site)-order[^/]*\.md$/;
@@ -61,7 +64,7 @@ export function stepRules(root) {
   for (const [file, owners] of Object.entries(FILE_OWNERS)) {
     const id = file.split("/")[1];
     rules.push({ match: file, segment: "order-steps", inline: true,
-      ...seat([...ps[id], ...(OWNERS[id] ?? [])], owners) });
+      ...seat([...ps[id], ...(OWNERS[id] ?? []), S, C], owners) });
   }
   for (const file of WEB_ORDER_FILES) {
     const id = file.split("/")[1];

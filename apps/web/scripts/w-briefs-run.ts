@@ -45,7 +45,16 @@ const cfg = { root: path.resolve(process.cwd(), "..", ".."),
     "claude-sonnet-5-5", estimateUsd: 0.12 })), model: "claude-sonnet-5-5",
   limits: { maxTurns: 12, maxSeconds: 240,
     maxCostMicros: Number.POSITIVE_INFINITY } };
-setChatPeople({ agent: runnerIntakeAgent(cfg, stats),
+const base = runnerIntakeAgent(cfg, stats);
+// every try of the agent is shown: what it said and why the last try
+// before it was sent back, if it was (the owner-terms gate at the exit)
+const agent: typeof base = async (i) => {
+  const t = await base(i);
+  say(`  [try] sent back because: ${i.notice ?? "-"}\n  [try] said: ${
+    t.say}`);
+  return t;
+};
+setChatPeople({ agent,
   reviewer: runnerIntakeReviewer(cfg, stats) });
 const r = await w.w.flow.choose(CLIENT, "lean",
   { start: "2027-01-03", days: 30 }, SERVICE);

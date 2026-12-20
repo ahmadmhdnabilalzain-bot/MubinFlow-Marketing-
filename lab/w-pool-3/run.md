@@ -1,6 +1,6 @@
 # W-POOL-3 live run: the door's prefix per service (chars, tokens=chars/4)
 
-Real assemble() of the copywriter seat, real map, real pool.
+Real assemble() of the copywriter seat, real map, real pool (after 4un/4uo flip).
 
 ```
 website	389469	97368	opus cold $0.487 warm $0.0389	sonnet cold $0.243 warm $0.0195

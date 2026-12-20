@@ -7,7 +7,8 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, makeRun, signInAs, startApp, type Server } from "./kit";
+import { chromium, mainText, makeRun, signInAs, startApp, type Server }
+  from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
 let app: Server;
@@ -33,7 +34,7 @@ async function as(person = "owner", width = 390) {
   await signInAs(p, app.url, person);
   return { p, ctx };
 }
-const main = (p: import("playwright").Page) => p.locator("main").innerText();
+const main = mainText;
 const at = (id: string, lang = "en") =>
   `/client/messages?piece=search/${id}&lang=${lang}`;
 

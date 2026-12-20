@@ -128,25 +128,24 @@ const listed = (s) => open(s, "order-steps").files.map((f) => f.path);
 const M = "skills/marketing-strategist/playbooks/";
 const P = "skills/social-media-manager/playbooks/";
 
-test("6: planning and scheduling steps are the campaigns', not content's",
-  () => {
-    const camp = ["annual-plan-360", "journey-channel-plan", "win-plan",
-      "product-concept", "team-briefing"].map((n) => `${M}${n}.md`)
-      .concat([`${P}schedule-and-publish.md`, `${P}monthly-calendar.md`]);
-    for (const f of camp) {
-      assert.ok(inlineSteps("social-campaigns").includes(f), f);
-      assert.ok(!inlineSteps("social-content").includes(f), f);
-      assert.ok(listed("social-content").includes(f), `${f} listed`);
-    }
-    const make = [`${P}carousel-and-thumbnail-brief.md`,
-      `${P}video-brief.md`];
-    for (const f of make) {
-      assert.ok(inlineSteps("social-content").includes(f), f);
-      assert.ok(!inlineSteps("social-campaigns").includes(f), f);
-      assert.ok(listed("social-campaigns").includes(f), `${f} listed`);
-    }
-    assert.deepEqual(stepFaults(REPO, loadMap(REPO)), []);
-  });
+test("6: planning, scheduling, making are content's; ads and replies the "
+  + "ads service's (4un, 4uo)", () => {
+  const content = ["annual-plan-360", "journey-channel-plan", "win-plan",
+    "product-concept", "team-briefing"].map((n) => `${M}${n}.md`)
+    .concat([`${P}schedule-and-publish.md`, `${P}monthly-calendar.md`,
+      `${P}carousel-and-thumbnail-brief.md`, `${P}video-brief.md`]);
+  for (const f of content) {
+    assert.ok(inlineSteps("social-content").includes(f), f);
+    assert.ok(!inlineSteps("social-campaigns").includes(f), f);
+    assert.ok(listed("social-campaigns").includes(f), `${f} listed`);
+  }
+  for (const f of [`${P}boost-handoff.md`, `${P}inbox-and-dms.md`]) {
+    assert.ok(inlineSteps("social-campaigns").includes(f), f);
+    assert.ok(!inlineSteps("social-content").includes(f), f);
+    assert.ok(listed("social-content").includes(f), `${f} listed`);
+  }
+  assert.deepEqual(stepFaults(REPO, loadMap(REPO)), []);
+});
 
 test("6: website order files are not order steps of other services", () => {
   const web = ["skills/industry-playbooks/website-order.md",
@@ -163,11 +162,13 @@ test("6: website order files are not order steps of other services", () => {
     "skills/design-foundations/interface/icons-shadows-radii-borders.md"));
 });
 
-test("planted: a campaign step carried whole by content fails", () => {
+test("planted: a content step carried whole by the ads service fails",
+  () => {
   const m = map();
   const f = `${P}schedule-and-publish.md`;
-  m.sources = m.sources.filter((r) => r.match !== f);
-  assert.match(stepFaults(REPO, m).join("\n"), /schedule-and-publish.md/);
+  delete m.sources.find((r) => r.match === f).in;
+  assert.match(stepFaults(REPO, m).join("\n"),
+    /schedule-and-publish.md: social-campaigns carries it whole/);
 });
 
 test("planted: a website order file in another service's steps fails", () => {

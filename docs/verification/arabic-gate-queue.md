@@ -2330,7 +2330,7 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (49 strings in 4 files)
+### notices and reminders to clients (52 strings in 4 files)
 
 - `packages/notify/src/words.ts`: 28 strings
     Your team has written to you. | تصاميمك جاهزة
@@ -2382,7 +2382,7 @@ Large site sets are gated per site, not per string.
     pick your logo | اختيار شعارك
     approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
     إخبارنا بما نغيّره
-- `packages/worker-service/src/schedule-order-texts.ts`: 8 strings
+- `packages/worker-service/src/schedule-order-texts.ts`: 11 strings
     To start, link your own accounts with one tap each: | للبدء، اربطوا
     حساباتكم الخاصة بنقرة واحدة لكل حساب: 
     is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
@@ -2396,6 +2396,11 @@ Large site sets are gated per site, not per string.
     approved. It stops at the full amount. | ستتوقف عند المبلغ كاملاً.
     before we started | لا توجد فترة سابقة للمقارنة
     before we started | سبقت بدايتنا
+    now and will ask you to link your accounts. | وصلنا دفعكم. نجهّز الآن جدول
+    النشر وسنطلب منكم ربط حساباتكم.
+    as the connection to your accounts is ready; we will tell you. | وصلنا
+    دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، 
+    as the connection to your accounts is ready; we will tell you. | وسنخبركم.
 
 ### printed deliverables (266 strings in 10 files)
 
