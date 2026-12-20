@@ -3458,6 +3458,1150 @@
    "unit": "rv-roi-content",
    "status": "closed-with-proof",
    "proof": "docs/verification/rv-roi-content.txt"
+  },
+  {
+   "id": "social-static.ogilvy.cap-t10",
+   "rival": "ogilvy",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": [
+     "Picture treatments (halftone, riso, grain, linocut) on a feed",
+     "picture: high-contrast black and white poster work."
+    ],
+    "evidence": [
+     "Home page read 2026-12-20 (tools/web.mjs read): poster tile",
+     "with high-contrast black-and-white typography; whalar.com",
+     "morphing GIF."
+    ]
+   },
+   "ours": [
+    "packages/image-effects holds 80+ looks and renders them",
+    "(lab/cap-map/social-static/out/effect-*.png) but no social",
+    "order calls them."
+   ],
+   "gap": [
+    "No order path applies a look to a picture before layout."
+   ],
+   "unit": "cm-ss-picture-pipe",
+   "status": "open"
+  },
+  {
+   "id": "social-static.feedbird.cap-t11",
+   "rival": "feedbird",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "Headlines that mix script, thin and heavy faces, a marker bar",
+     "behind words and a glow on type inside one headline."
+    ],
+    "evidence": [
+     "Showcase pictures opened 2026-12-20: feat-lessbooze-mocktails,",
+     "feat-millynnial-selfaware, feat-spinsudz-springcleaning, feat-",
+     "thecups tile set."
+    ]
+   },
+   "ours": [
+    "SlideCopy.headline is a plain string (packages/social-",
+    "templates/src/types.ts); no run markup, marker or glow."
+   ],
+   "gap": [
+    "No inline emphasis runs in a headline, English or Arabic."
+   ],
+   "unit": "cm-ss-runs",
+   "status": "open"
+  },
+  {
+   "id": "social-static.feedbird.cap-t12",
+   "rival": "feedbird",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "Photo-card on warm paper with a caption block and soft shadow",
+     "(keepsake frame)."
+    ],
+    "evidence": [
+     "Showcase tile 're lumi / Slow Beauty' opened 2026-12-20 from",
+     "the feedbird.com portfolio."
+    ]
+   },
+   "ours": [
+    "families/atelier.ts has a hairline frame only."
+   ],
+   "gap": [
+    "No photo-card family."
+   ],
+   "unit": "cm-ss-families",
+   "status": "open"
+  },
+  {
+   "id": "social-static.feedbird.cap-t13",
+   "rival": "feedbird",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://feedbird.com",
+    "what": [
+     "Listing strip: badge pill, four-cell icon row, phone and web",
+     "footer, order pill."
+    ],
+    "evidence": [
+     "Showcase tiles 'Charming Home For Sale' and 'Spring Cleaning?'",
+     "opened 2026-12-20."
+    ]
+   },
+   "ours": [
+    "icons.ts holds 10 icons, none for property; no icon-row or",
+    "contact-footer layout."
+   ],
+   "gap": [
+    "No listing or contact-strip layout and no property icons."
+   ],
+   "unit": "cm-ss-families",
+   "status": "open"
+  },
+  {
+   "id": "social-static.wearesocial.cap-t14",
+   "rival": "wearesocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://wearesocial.com/us/",
+    "what": [
+     "Meme and trend-native caption formats for social-first brands."
+    ],
+    "evidence": [
+     "Case tile 'Four Seasons Fully Conscious Baby' and the",
+     "Tripadvisor Gen Z case, read 2026-12-20; the memes were not",
+     "opened."
+    ]
+   },
+   "ours": [
+    "No caption-over-image or reaction-grid layout in",
+    "packages/social-templates."
+   ],
+   "gap": [
+    "No trend-native format."
+   ],
+   "unit": "cm-ss-trend",
+   "status": "open"
+  },
+  {
+   "id": "social-static.99dollarsocial.cap-t15",
+   "rival": "99dollarsocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "People as the subject of a post, the same person across a set."
+    ],
+    "evidence": [
+     "Hero and gallery tiles (real estate, beauty, food) and",
+     "feedbird showcase tiles with a person as subject, opened",
+     "2026-12-20."
+    ]
+   },
+   "ours": [
+    "tools/lib/social-pictures.mjs adds 'no people's faces' to",
+    "every prompt; media-gen continuity.ts holds a character sheet",
+    "the social order does not use."
+   ],
+   "gap": [
+    "No people pictures and no character kept across a set."
+   ],
+   "unit": "cm-ss-picture-pipe",
+   "status": "open"
+  },
+  {
+   "id": "social-static.ogilvy.cap-t16",
+   "rival": "ogilvy",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": [
+     "Illustrated overlay art (drawn bills, boxes, icon-style",
+     "figure) over a photograph."
+    ],
+    "evidence": [
+     "Home page tiles read 2026-12-20; the drawn layer is seen from",
+     "the tile alt text and picture only."
+    ]
+   },
+   "ours": [
+    "families/crumb.ts has CSS tape and sticker boxes; no drawn",
+    "overlay set placed over a finished picture."
+   ],
+   "gap": [
+    "No overlay layer."
+   ],
+   "unit": "cm-ss-overlay",
+   "status": "open"
+  },
+  {
+   "id": "social-static.wearesocial.cap-t17",
+   "rival": "wearesocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://wearesocial.com/us/",
+    "what": [
+     "Animated post loops (phone GIF, brand-refresh GIF, morphing",
+     "balloon GIF)."
+    ],
+    "evidence": [
+     "wearesocial.com/us adidas-iphone-1.gif and Tripadvisor GIF;",
+     "whalar.com Balloon_Morph-V003.gif, read 2026-12-20."
+    ]
+   },
+   "ours": [
+    "packages/motion-html renders video only; no GIF or loop",
+    "output, no animated-still template."
+   ],
+   "gap": [
+    "No animated post loop."
+   ],
+   "unit": "cm-ss-loop",
+   "status": "open"
+  },
+  {
+   "id": "social-static.99dollarsocial.cap-t18",
+   "rival": "99dollarsocial",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://99dollarsocial.com",
+    "what": [
+     "One plan delivered in each platform's native size (Facebook,",
+     "Instagram, LinkedIn, X, Pinterest, TikTok, Google)."
+    ],
+    "evidence": [
+     "Home and pricing pages read 2026-12-20; superside.com 'one",
+     "idea in, hundreds of variants out, across markets and",
+     "formats'."
+    ]
+   },
+   "ours": [
+    "MARKETING_SHAPES is 1:1, 4:5, 9:16 only; run.txt shows a",
+    "1.91:1 ad refused."
+   ],
+   "gap": [
+    "No platform-native size set from one design."
+   ],
+   "unit": "cm-ss-sizes",
+   "status": "open"
+  },
+  {
+   "id": "social-static.superside.cap-t19",
+   "rival": "superside",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "Variant matrix from one idea: hook, picture, call to action",
+     "and layout across formats."
+    ],
+    "evidence": [
+     "Home page read 2026-12-20; jellyfish.com and trypencil.com:",
+     "thousands of assets, 235,000 AI-generated assets."
+    ]
+   },
+   "ours": [
+    "packages/social-chain makes one set per brief; no matrix and",
+    "no trait labels."
+   ],
+   "gap": [
+    "No variant matrix."
+   ],
+   "unit": "cm-ss-variants",
+   "status": "open"
+  },
+  {
+   "id": "social-static.superside.cap-t20",
+   "rival": "superside",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://superside.com",
+    "what": [
+     "Performance data read per ad, winning traits named, next",
+     "concepts briefed from them."
+    ],
+    "evidence": [
+     "Home page 'Superside Performance' and 'Concept agent' read",
+     "2026-12-20; jellyfish.com Switchboard."
+    ]
+   },
+   "ours": [
+    "packages/ad-report joins campaign-day rows only; nothing reads",
+    "per-ad results or writes the next brief."
+   ],
+   "gap": [
+    "No winners step."
+   ],
+   "unit": "cm-ss-winners",
+   "status": "open"
+  },
+  {
+   "id": "video-a.higgsfield.last-frame",
+   "rival": "higgsfield",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://higgsfield.ai",
+    "what": [
+     "Extend a clip forward or back; chained shots start from the",
+     "last frame."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "No code makes the last frame of a clip, so a chained shot",
+    "cannot start from the one before (T09)."
+   ],
+   "unit": "va-lastframe",
+   "status": "open"
+  },
+  {
+   "id": "video-a.kling.voice-bound-character",
+   "rival": "kling",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://klingai.com",
+    "what": [
+     "A character element with a voice bound to it, so the same",
+     "person sounds the same in every shot."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "A character has no voice on the continuity sheet (T13)."
+   ],
+   "unit": "va-char-voice",
+   "status": "open"
+  },
+  {
+   "id": "video-a.kling.recorded-voice-performance",
+   "rival": "kling",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai/models/alibaba/happy-wan/reference-to-video",
+    "what": [
+     "Reference audio drives what a character says and how it",
+     "sounds."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "The ops take audio references but the storyboard batch has no",
+    "voice stage and no shot is fitted to a voice (T12)."
+   ],
+   "unit": "va-speech-shot",
+   "status": "open"
+  },
+  {
+   "id": "video-a.fal.lip-sync-measure",
+   "rival": "fal",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai/explore",
+    "what": [
+     "Models tagged lipsync; studios check the mouth against the",
+     "sound."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Nothing measures mouth against sound (T14)."
+   ],
+   "unit": "va-sync-check",
+   "status": "open"
+  },
+  {
+   "id": "video-a.asteria.dub-relip",
+   "rival": "asteria",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.layer3labs.io/guides/ai-native-film-studios",
+    "what": [
+     "Dubbed audio with the picture following it."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Dub audio exists but no flow re-times the mouth to it (T15)."
+   ],
+   "unit": "va-dub-relip",
+   "status": "open"
+  },
+  {
+   "id": "video-a.promise.animatic",
+   "rival": "promise",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://variety.com/vip",
+    "what": [
+     "Previs of the film before the costly shots are made."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "No animatic from a storyboard (T19)."
+   ],
+   "unit": "va-animatic",
+   "status": "open"
+  },
+  {
+   "id": "video-a.utopai.face-drift-measure",
+   "rival": "utopai",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.layer3labs.io/guides/ai-native-film-studios",
+    "what": [
+     "Script breakdown into characters and shots, with identity held",
+     "across them."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Face drift across shots is not measured by a machine (T21)."
+   ],
+   "unit": "va-face-hold",
+   "status": "open"
+  },
+  {
+   "id": "video-a.fal.catalogue-flags",
+   "rival": "fal",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai/models/alibaba/happy-wan/reference-to-video",
+    "what": [
+     "Multi-shot and motion-from-film are advertised capabilities of",
+     "the model."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "The catalogue rows do not list multi-shot or motion-transfer",
+    "(T07, T17)."
+   ],
+   "unit": "va-cat-flags",
+   "status": "open"
+  },
+  {
+   "id": "video-a.higgsfield.trained-character",
+   "rival": "higgsfield",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://higgsfield.ai",
+    "what": [
+     "A character trained once from 20 to 80 photos."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Needs a model outside 4pa and 4pc (T06). A lead decision."
+   ],
+   "unit": "owner:4pc",
+   "status": "open"
+  },
+  {
+   "id": "video-a.runway.enlarge-new-frames",
+   "rival": "runway",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://runway.com",
+    "what": [
+     "Finishing to cinema size and smoother motion."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Refused on purpose in packages/edit/src/refuse.ts and no",
+    "allowed model does it (T25). A lead decision."
+   ],
+   "unit": "owner:4pa",
+   "status": "open"
+  },
+  {
+   "id": "video-a.primordial-soup.relight-hybrid",
+   "rival": "primordial-soup",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.layer3labs.io/guides/ai-native-film-studios",
+    "what": [
+     "Relight and grade real footage blended with AI shots."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Video path through fal with Muse Video 2 and Happy Wan",
+    "(packages/media-gen); see the map for the file of this",
+    "technique. No standing verdict (4vy)."
+   ],
+   "gap": [
+    "Relight is refused for want of an allowed model (T26). A lead",
+    "decision."
+   ],
+   "unit": "owner:4pa",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t06",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Ranking bar race with reordering bars."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Bar race chart (full project) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: gfx-chart holds at most 6 marks and never reorders."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-bar-race: Ranking bar race."
+   ],
+   "unit": "cm-vb-bar-race",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t07",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Shape and path morphing (logo, icon, blob)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured: icon, loading; Rive marketplace: raster and",
+     "shape files (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: gfx-stroke only draws; shape-match is a picture join."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-path-morph: Path and shape morph."
+   ],
+   "unit": "cm-vb-path-morph",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t08",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Text warped on a curve, wave or flag."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: text-warping (source and preview) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no component bends type."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-text-warp: Warped type: arc, wave, flag, bulge."
+   ],
+   "unit": "cm-vb-text-warp",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t09",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Handwriting and calligraphic write-on (Latin and Arabic)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion docs: Path animations; Lottie: signature and loop",
+     "sets (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: text-range refuses Arabic by letter; no outline write-",
+    "on."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-writeon: Write-on text, Latin and Arabic."
+   ],
+   "unit": "cm-vb-writeon",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t13",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Shader-style transitions: ripple, liquid warp, slices, iris."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: OpenGL transitions (dozens of kinds) (cap",
+     "map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: our 8 joins stop at wipe, whip, dissolve, zoom, leak."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-fx-joins: Filter-built transitions."
+   ],
+   "unit": "cm-vb-fx-joins",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t15",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Stylised video looks: halftone, dither, posterise, ink edge."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion tooling: restyle to claymation, watercolour; Giant",
+     "Ant: surreal flat worlds (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "packages/image-effects does stills only; no finish step uses it."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-stylise: Stylised video looks."
+   ],
+   "unit": "cm-vb-stylise",
+   "status": "open"
+  },
+  {
+   "id": "video-b.buck.t17",
+   "rival": "buck",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://buck.co",
+    "what": [
+     "Fluid, ink-in-water and metaball liquid motion."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Case copy only; reels not decoded (inferred) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: shader-library has sky, water, vortex, not ink or",
+    "metaball."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-liquid: Liquid shader looks."
+   ],
+   "unit": "cm-vb-liquid",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t18",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Particles: dust, sparks, confetti, embers over a scene."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured tag: confetti; Remotion: Noise visualisation",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: overlay plays a supplied pass; no emitter exists."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-particles: Particle emitter pass."
+   ],
+   "unit": "cm-vb-particles",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t20",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Import a supplied GLB, play its clips, orbit it."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion: glb-example; Blender Studio films: production files",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: glb.ts only exports; model schema has no glb kind."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-3d-glb: Supplied GLB in a 3D shot, with clips."
+   ],
+   "unit": "cm-vb-3d-glb",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t21",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Extruded 3D type and logo in a lit scene."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: 3D Text example (cap map docs/plan/cap-",
+     "map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: models are bean, sphere, box, can, panel."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-3d-type: Extruded type in a 3D shot."
+   ],
+   "unit": "cm-vb-3d-type",
+   "status": "open"
+  },
+  {
+   "id": "video-b.buck.t22",
+   "rival": "buck",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://buck.co",
+    "what": [
+     "Keyed camera flight on a spline through a 3D scene."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Case copy; open-movie camera work (inferred) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: camera has push and orbit only."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-3d-path: Spline camera path."
+   ],
+   "unit": "cm-vb-3d-path",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t23",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Animated map: route draw, zoom, pins; spinning globe arcs."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Mapbox, MapLibre, Globe.gl examples (cap",
+     "map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no map or globe component."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-geo-motion: Map route and globe arcs."
+   ],
+   "unit": "cm-vb-geo-motion",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t24",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "One film template, many data rows (wrapped, per-person)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion: GitHub Unwrapped, Spotify Wrapped tutorial; Strava",
+     "slug (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: a composition is rendered one at a time."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-data-batch: Template with data rows."
+   ],
+   "unit": "cm-vb-data-batch",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t25",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Rigged 2D character from layers (bones, pivots, secondary)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Rive marketplace: Character poses, Interactive Character",
+     "Follow; Giant Ant, Cartoon Saloon reels (cap map docs/plan/cap-",
+     "map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: cutout-in-scene sets a still; nano-banana layers exist."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-puppet: Layered 2D character rig."
+   ],
+   "unit": "cm-vb-puppet",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t26",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "2D physics: falling, stacking, bouncing elements."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Pool game with Matter.js (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "three-d has Rapier 3D; MISSING for flat studio layers."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-physics2d: Baked 2D physics."
+   ],
+   "unit": "cm-vb-physics2d",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t27",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Animated explainer diagram: nodes, links, moving dots."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Giant Ant Slack explainers; Remotion: D3, data video (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: callout and stroke exist; no node-link component."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-diagram: Animated flow diagram."
+   ],
+   "unit": "cm-vb-diagram",
+   "status": "open"
+  },
+  {
+   "id": "video-b.mvsm.t28",
+   "rival": "mvsm",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://mvsm.com",
+    "what": [
+     "Camera-tracked graphics pinned to footage."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Case copy: graphics integrated in film (inferred) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: edit has stabilise only; no tracker output."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-track: Point and planar tracker."
+   ],
+   "unit": "cm-vb-track",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.t29",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Transparent deliverable: stinger, alpha WebM, ProRes."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Remotion resources: Twitch stinger; Greenscreen docs (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: studio reads alpha, encodes none (render.ts)."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-alpha-out: Alpha delivery."
+   ],
+   "unit": "cm-vb-alpha-out",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t30",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Seamless loop that is checked, not hoped."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured tag: loop; Giant Ant slug facebook-sticker-",
+     "pack (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "shader-library loops 12 s; MISSING a check for any clip."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-loop-check: Loop check."
+   ],
+   "unit": "cm-vb-loop-check",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t31",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Play a Lottie or dotLottie file into frames."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Oddfellows page loads dotlottie-player; Remotion: Lottie docs",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: skills only; no package renders a Lottie."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-lottie-in: Lottie to frames."
+   ],
+   "unit": "cm-vb-lottie-in",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.t32",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com/featured-free-animations",
+    "what": [
+     "Author a light Lottie from code (icon, loader, shapes)."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Lottie featured: loading, success, icon; motion templates page",
+     "(cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no Lottie writer."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-lottie-out: Lottie writer."
+   ],
+   "unit": "cm-vb-lottie-out",
+   "status": "open"
+  },
+  {
+   "id": "video-b.rive.t33",
+   "rival": "rive",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://rive.app/marketplace/",
+    "what": [
+     "Play a Rive state-machine file to frames and web."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Rive use-cases: runtimes MIT; marketplace files; Remotion:",
+     "Rive docs (cap map docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "MISSING: no Rive runtime in any package."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-rive-play: Rive file to frames."
+   ],
+   "unit": "cm-vb-rive-play",
+   "status": "open"
+  },
+  {
+   "id": "video-b.giant-ant.t36",
+   "rival": "giant-ant",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.giantant.ca",
+    "what": [
+     "Speaking character with own voice, mouth in sync."
+    ],
+    "evidence": [
+     "read 2026-12-20 with tools/web.mjs read",
+     "  Animated dialogue pieces (reels not decoded) (cap map",
+     "docs/plan/cap-map/video-b.md)"
+    ]
+   },
+   "ours": [
+    "media-gen fal-types hold reference_audio_urls; no dialogue",
+    "planner or sync check."
+   ],
+   "gap": [
+    "No path a maker can call from an order. Closed by build unit cm-",
+    "vb-dialogue-shot: Dialogue shot with own voice."
+   ],
+   "unit": "cm-vb-dialogue-shot",
+   "status": "open"
   }
  ]
 }
