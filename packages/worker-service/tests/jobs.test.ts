@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dueSlot, JOBS } from "../src/jobs-table";
 import { createService } from "../src/service";
 import { memoryRecords } from "../src/records";
+import { queuedMessages } from "../src/client-messages";
 import type { JobState } from "../src/jobs";
 import {
   addClient, fakeJobs, jobsOnly, movingClock, open, operatorItems,
@@ -120,7 +121,11 @@ describe("the jobs, run by the service", () => {
       const last = await state();
       expect(last?.state).toBe("gave-up");
       expect(last?.lastError).toContain("refused");
-      expect(await operatorItems(p)).toBe(1);
+      expect(await operatorItems(p)).toBe(0);
+      const t = await rec.get<{ seat: string }>("triage",
+        `demo-bakery/trend-watch/${last?.slot}`);
+      expect(t?.seat).toBe("operations-manager");
+      expect((await queuedMessages(rec, "demo-bakery")).length).toBe(1);
       c.hours(5);
       await s.tick();
       expect(j.calls.trend.length).toBe(3);

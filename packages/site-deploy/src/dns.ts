@@ -150,7 +150,7 @@ export async function applyPlan(
   if (d.lost.length) {
     await restoreZone(p, i.snap);
     return refuse("mail-records-broke", "a mail record was lost; the zone "
-      + `is put back (${d.lost.length} mail record). Stopped.`, "operator");
+      + `is put back (${d.lost.length} mail record). Stopped.`, "triage");
   }
   return ok({ applied: i.plan.web.length + i.plan.mail.length,
     restored: false });

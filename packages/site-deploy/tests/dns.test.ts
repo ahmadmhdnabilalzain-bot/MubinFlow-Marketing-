@@ -117,7 +117,7 @@ describe("applying a plan", () => {
       const a = await applyPlan(m.p, { plan, snap, at: "t",
         webRelease: rel(planPartHash(plan, "web")) });
       expect(a).toMatchObject({ ok: false, code: "mail-records-broke",
-        next: "operator" });
+        next: "triage" });
       const back = m.rows().map((x) => `${x.type}|${x.content}`).sort();
       expect(back).toEqual(ZONE.map((x) => `${x.type}|${x.content}`)
         .sort());

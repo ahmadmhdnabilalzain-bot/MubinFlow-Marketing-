@@ -90,7 +90,7 @@ describe("going live", () => {
       const { http, seen } = scripted(...vercel, site(false));
       const r = await goLive(opts(http), input());
       expect(r).toMatchObject({ ok: false, code: "rolled-back",
-        next: "operator" });
+        next: "triage" });
       expect(seen.at(-1)?.url).toContain("/promote/dpl_old");
     });
   it("rolls back when the 60-minute watch sees a failure", async () => {
@@ -106,14 +106,14 @@ describe("going live", () => {
     expect(r).toMatchObject({ ok: false, code: "rolled-back" });
     expect(slept[0]).toBe(900_000);
   });
-  it("sends a failed rollback of a first launch to the operator",
+  it("sends a failed rollback of a first launch to the triage seat",
     async () => {
       const { http } = scripted(...vercel.slice(0, 1), site(false));
       const r = await goLive(opts(http), input({ backup: { files: [],
         notes: [], limits: [] } }));
       expect(r).toMatchObject({ ok: false, code: "rolled-back",
-        next: "operator" });
-      if (!r.ok) expect(r.message).toContain("operator restores");
+        next: "triage" });
+      if (!r.ok) expect(r.message).toContain("triage seat restores");
     });
   it("smoke test names a missing marker and an unreachable page",
     async () => {
@@ -192,7 +192,7 @@ describe("hand-over and revoke", () => {
       const { http, seen } = scripted(...probe);
       const r = await checkRemoval(opts(http), hostRef("vercel"));
       expect(r).toMatchObject({ ok: true,
-        removal: { state: "still-active" }, tell: ["client", "operator"] });
+        removal: { state: "still-active" }, tell: ["client", "triage"] });
       expect(seen.every((x) => x.method === "GET")).toBe(true);
     });
   it("reports unknown when the host is down, for another try",

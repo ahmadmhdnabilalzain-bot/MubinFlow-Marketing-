@@ -1,8 +1,9 @@
 // Runs the jobs that come by the clock for one client. A job is held by
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
-// growing wait, and the third failure is reported to the operator.
-import { marketingKeyedId } from "@payroll/marketing/marketing";
+// growing wait, and the third failure goes to the auto-triage seat.
+import { triage } from "./triage";
+import { orderJobs } from "./website-order";
 import {
   dueSlot, JOBS, postReadyAt, yesterdayOf, type JobRow,
 } from "./jobs-table";
@@ -20,14 +21,15 @@ export type JobState = {
 };
 
 /** What a pass over the jobs did, for the heartbeat. */
-export type JobRan = { job: string; slot: string; state: JobState["state"] };
+export type JobRan = { job: string; slot: string;
+  state: JobState["state"] | "waiting-client" | "parked" };
 
 export type JobEnv = {
   host: ServiceHost; ports: JobPorts; records: ServiceRecords;
   settings: ServiceSettings; owner: string;
 };
 
-const key = (client: string, slot: string) => `${client}/${slot}`;
+export const key = (client: string, slot: string) => `${client}/${slot}`;
 
 async function attempt(e: JobEnv, row: JobRow, client: string,
   slot: string, at: string, zone: string): Promise<JobResult> {
@@ -91,16 +93,14 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
 const after = (at: string, minutes: number) =>
   new Date(Date.parse(at) + minutes * 60_000).toISOString();
 
-async function report(e: JobEnv, client: string, s: JobState) {
-  const id = marketingKeyedId("job-failed", client, s.job, s.slot);
-  await e.host.ports.notify.put(client, { to: { kind: "operator" },
-    kind: "operator-advice", refersTo: [id],
-    idempotencyKey: marketingKeyedId("tell-job", id) });
+async function report(e: JobEnv, client: string, s: JobState,
+  at: string) {
+  await triage(e, client, s, at);
 }
 
 /** Runs one job's slot under its lease; null when it is not due, or
  * another process holds it. */
-async function runSlot(e: JobEnv, row: JobRow, client: string,
+export async function runSlot(e: JobEnv, row: JobRow, client: string,
   slot: string, name: string, at: string, zone: string, work?: () =>
   Promise<JobResult>): Promise<JobRan | null> {
   const was = await e.records.get<JobState>("job-state", key(client, name));
@@ -121,7 +121,7 @@ async function runSlot(e: JobEnv, row: JobRow, client: string,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at);
     await e.records.put("job-state", key(client, name), next);
-    if (next.state === "gave-up") await report(e, client, next);
+    if (next.state === "gave-up") await report(e, client, next, at);
     return { job: name, slot, state: next.state };
   } finally {
     await e.host.ports.store.releaseRunLease(e.host.run, client,
@@ -156,6 +156,10 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   const out: JobRan[] = [];
   for (const row of JOBS) {
     if (row.every === "tick") continue;
+    if (row.every === "order") {
+      out.push(...await orderJobs(e, row, client, at, zone));
+      continue;
+    }
     if (row.every === "after-post") {
       out.push(...await postJobs(e, row, client, at, zone));
       continue;
