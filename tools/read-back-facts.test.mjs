@@ -1,0 +1,60 @@
+// A shorter read-back page must not lose a signed fact: each planted
+// omission is a fault, and the real order's last page was missing four.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { FACTS, missingFacts, requiredFacts } from './lib/read-back-facts.mjs';
+
+const intake = JSON.parse(fs.readFileSync(new URL(
+  '../lab/w-site-mubinflow/intake/signed-intake.json', import.meta.url),
+'utf8'));
+const text = JSON.stringify({ brief: intake.brief,
+  d: intake.deliverables.list });
+const req = requiredFacts(text);
+
+const EN = 'MubinFlow, by QuotesDone Technologies, Dubai. Pages: Home, '
+  + 'Insurance Brokers, About, Contact, Privacy, Terms; English and Arabic, '
+  + 'full RTL; email form only. Privacy and Terms carried over unchanged. '
+  + 'We write all copy and make all pictures; no placeholders. Official '
+  + 'logos; fonts are ours; never pure white. Footer: DET Dubai Trader '
+  + 'Licence No. 1633275; no TRN. No fixed launch date.\n1. a\n2. b';
+const AR = 'MubinFlow من QuotesDone Technologies. الصفحات: الرئيسية، من نحن، '
+  + 'الخصوصية، الشروط؛ اتجاه من اليمين إلى اليسار؛ نموذج بريد. تنقل '
+  + 'الخصوصية والشروط. نكتب كل النصوص ونصنع كل الصور. شعار رسمي؛ الخطوط '
+  + 'منا؛ لا أبيض خالصاً. التذييل: رخصة DET رقم 1633275 دون TRN. لا موعد '
+  + 'إطلاق.\nالتعديل 1\nالتعديل 2';
+
+test('the real brief carries the facts the lead named', () => {
+  const ids = req.map((f) => f.id);
+  for (const id of ['maker', 'licence-line', 'privacy-terms-carried',
+    'copy-and-pictures-ours', 'official-logos']) assert.ok(ids.includes(id));
+});
+
+test('a full page loses nothing', () => {
+  assert.deepEqual(missingFacts({ en: EN, ar: AR }, req, 2), []);
+});
+
+test('planted: each dropped fact is a fault', () => {
+  const cuts = [['Privacy and Terms carried over unchanged. ', 'privacy-terms'
+    + '-carried'], ['We write all copy and make all pictures; no '
+    + 'placeholders. ', 'copy-and-pictures-ours'], ['Official logos; ',
+    'official-logos'], ['DET Dubai Trader ', 'licence-line']];
+  for (const [cut, id] of cuts) {
+    const bad = missingFacts({ en: EN.replace(cut, ''), ar: AR }, req, 2);
+    assert.ok(bad.some((b) => b.includes(id)), `${id}: ${bad.join()}`);
+  }
+});
+
+test('planted: a dropped amendment and an English button in Arabic', () => {
+  assert.ok(missingFacts({ en: EN.replace('\n2. b', ''), ar: AR }, req, 2)
+    .some((b) => /amendment 2/.test(b)));
+  assert.ok(missingFacts({ en: EN, ar: `${AR} زر Start` }, req, 2)
+    .some((b) => /button in English/.test(b)));
+});
+
+test('every fact has both pages', () => {
+  for (const f of FACTS) {
+    assert.equal(typeof f.en, 'function');
+    assert.equal(typeof f.ar, 'function');
+  }
+});
