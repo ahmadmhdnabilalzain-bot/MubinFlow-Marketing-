@@ -2,7 +2,8 @@
 // and what it met. The order is the client's: intake, onboarding,
 // strategy, calendar, post, post-production, approval, publishing,
 // report.
-import type { Pilot } from "@payroll/marketing-pilot";
+import { drive, type Pilot } from "@payroll/marketing-pilot";
+import { decisionsOf } from "./decisions";
 import { read } from "@payroll/marketing-web-read";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { reviewArabic } from "./arabic";
@@ -53,8 +54,28 @@ async function documentStages(c: Ctx) {
     "the calendar of two slots released");
   const piece = (k: string) => ["copy-deliverable", "design-deliverable"]
     .every((a) => has(d, a, ["released"], k));
-  t.stage("post", piece(SLOT_KEY) && piece("nuq-202612-002"), "driver",
-    "copy and design of both pieces released; one piece generated");
+  // A design piece is not put to the client before the floor of the
+  // whole list passes (LEDGER 4ss), and judging is on hold (4ts): the
+  // run must say so for each piece, never stall without a word.
+  const held = await heldByFloor(c);
+  const settled = (k: string) => piece(k) || (has(d, "copy-deliverable",
+    ["released"], k) && has(d, "design-deliverable", ["signed-off"], k)
+    && held.includes(k));
+  t.stage("post", settled(SLOT_KEY) && settled("nuq-202612-002"), "driver",
+    `copy of both pieces released; design held by the floor: ${
+      held.join(", ") || "none"}`);
+}
+
+/** The pieces the floor of the list holds back from the client, as the
+ * pilot reports them: the decision on file is refused with that line. */
+async function heldByFloor(c: Ctx) {
+  const stop = await drive(c.p, decisionsOf(c.decisions),
+    { untilPerson: true });
+  return stop.lines.flatMap((l) => {
+    const m = new RegExp("design-deliverable-1-(\\S+)\" on file cannot go "
+      + "in now: [^]*?has no passing verdict").exec(l);
+    return m?.[1] ? [m[1]] : [];
+  });
 }
 
 /** The pieces' files, which the designer's own export made, and the

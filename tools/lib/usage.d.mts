@@ -59,7 +59,10 @@ export function gatedHttp(r: {
  * call worked or not. `run` returns the cost it reports. */
 export function gatedCommand<T extends { costUsd: number; units?: object;
   requestId?: string }>(spec: { provider: string; model: string;
-  estimateUsd: number }, run: (knowledge: DoorKnowledge) =>
+  estimateUsd: number | ((knowledge: DoorKnowledge) => number);
+  /** The task's words: the door retrieves passages for them. */
+  query?: string | undefined; stepKind?: string | undefined;
+  plan?: unknown }, run: (knowledge: DoorKnowledge) =>
   Promise<T>): Promise<T>;
 
 /** What the knowledge door hands a call (LEDGER 4sk): the text to put
