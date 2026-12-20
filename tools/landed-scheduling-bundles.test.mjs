@@ -61,7 +61,7 @@ test('the costing example shows the cost inside the package price', () => {
   assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
   assert.match(t, /Total: USD 38\.71\. In AED: 142\.16\./);
   assert.match(t, /Price: none of its own/);
-  assert.match(t, /AED 5,000 a month for 4 a week/);
+  assert.match(t, /AED 5,000 for the period of 4 a week/);
   assert.match(t, /no VAT charged/i);
   assert.doesNotMatch(t, /gross AED 756|Times five/);
   assert.ok(142.16 * 2 < 5000, 'the cost is under half the package price');

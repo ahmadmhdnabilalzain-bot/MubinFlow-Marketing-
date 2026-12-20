@@ -281,7 +281,10 @@ test('4ma: the system prompt is byte-stable and holds the shared '
 // measured. The prices of the owner's table (4hj, 4ho, 4hp) are held
 // by a fingerprint taken on 2026-12-17; a change needs a measured
 // cost record (org/measured-costs.json) and a new fingerprint.
-const PRICE_PRINT = '30ffaae8469533ba';
+// 2026-12-20: scheduling (AED 800) and paid-ads (AED 3,000) left the table
+// by 4ul, 4un and 4uo (scheduling is inside the content packages, the ads
+// service is quoted); no remaining price changed. New print below.
+const PRICE_PRINT = '2bf2aba5048dd3ff';
 
 /** The fingerprint of the prices (id, price, period) and the talent
  * multiplier. */

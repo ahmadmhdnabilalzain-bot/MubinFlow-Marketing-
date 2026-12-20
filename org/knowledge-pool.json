@@ -647,27 +647,27 @@
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14553054
+   "bytes": 14553060
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105903
+   "bytes": 11105909
   },
   "social-content/studies": {
    "files": 2482,
-   "bytes": 12724872
+   "bytes": 12724878
   },
   "social-campaigns/studies": {
    "files": 2601,
-   "bytes": 13383638
+   "bytes": 13383644
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490924
+   "bytes": 5490930
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521602
+   "bytes": 4521608
   },
   "website/review-bar": {
    "files": 238,
@@ -19489,9 +19489,9 @@
      "scheduling-four-times-a-week.md": [
       "Cost sheet: scheduling inside the 4-a-week pack...",
       "Client: Lulwa Bakery (fictional). Rate card rea...",
-      "4c5b9ab4fe2063a5",
+      "94c919604e01b21d",
       "studies",
-      2041
+      2047
      ],
      "tamar-cost-model.md": [
       "Cost model (`cost-model`)",

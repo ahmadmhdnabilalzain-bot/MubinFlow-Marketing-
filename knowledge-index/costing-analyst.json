@@ -238,9 +238,9 @@
   ]},
   {"file":
    "scheduling-four-times-a-week.md",
-   "hash":"8f2b009dc4",
+   "hash":"42674a615a",
    "tags":[
-   "accounts","cost","band","claude","month","none","pieces","posted"
+   "accounts","cost","band","claude","none","period","pieces","posted"
   ],"sections":[
    [1,1,"Cost sheet: scheduling inside the 4-a-week package, fiv…"],
    [7,2,"Assumed mix (change here only)"],

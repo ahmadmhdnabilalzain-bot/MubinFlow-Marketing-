@@ -23,7 +23,7 @@ No VAT charged. One period: four weeks, 16 pieces.
 
 Total: USD 38.71. In AED: 142.16.
 Price: none of its own. Scheduling is inside the content package (LEDGER
-4ul), AED 5,000 a month for 4 a week, paid in full in advance, no VAT
+4ul), AED 5,000 for the period of 4 a week, paid in full in advance, no VAT
 charged ([price](../frameworks/client-price-and-vat.md)). This cost is
 3% of the package price, far under the flag line of AED 2,500.
 
