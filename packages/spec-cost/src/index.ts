@@ -16,3 +16,5 @@ export type { MonthCost, PieceCost } from "./sheet";
 export { outputFor, STORY_NETWORK }
   from "./network";
 export type { Output } from "./network";
+export { quotePieces } from "./quote";
+export type { QuotePiece } from "./quote";
