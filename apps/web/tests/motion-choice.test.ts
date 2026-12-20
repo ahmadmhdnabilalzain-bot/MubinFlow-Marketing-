@@ -15,6 +15,11 @@ let w: W;
 beforeAll(async () => { w = await jobWorld(); }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
+// A joined maker is what the runner is given at `seams.website`: the
+// host's makers hold it in place of the named gap.
+const JOINED = { "website-motion": async () => ({ ok: true }) };
+const JOBS = { MF_JOBS_ROOT: os.tmpdir() };
+
 function ordersDir(job: string, picked = true) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "motion-orders-"));
   fs.mkdirSync(path.join(dir, CLIENT));
@@ -30,7 +35,7 @@ describe("the client's choice of motion", () => {
   it("offers static alone while no motion maker is joined", async () => {
     const o = ordersDir(w.job);
     const env = { MARKETING_ORDERS_DIR: o.dir };
-    expect(motionOffered(env)).toBe(false);
+    expect(await motionOffered(env)).toBe(false);
     const c = await motionCard(w.owner, CLIENT, w.job, env);
     expect(c).toMatchObject({ ok: true, value: { open: true,
       offered: ["static"], motionOffered: false } });
@@ -55,14 +60,40 @@ describe("the client's choice of motion", () => {
   });
   it("offers 3D and animated when a motion maker is joined", async () => {
     const o = ordersDir(w.job);
-    const env = { MARKETING_ORDERS_DIR: o.dir,
+    const env = { MARKETING_ORDERS_DIR: o.dir, ...JOBS,
       MARKETING_MOTION_MAKER: "on" };
-    const c = await motionCard(w.owner, CLIENT, w.job, env);
+    const c = await motionCard(w.owner, CLIENT, w.job, env, JOINED);
     expect(c).toMatchObject({ ok: true, value: {
       offered: ["static", "3d", "animated"], motionOffered: true } });
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "animated", env))
-      .toMatchObject({ ok: true });
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "animated", env,
+      JOINED)).toMatchObject({ ok: true });
     expect(read(o.file).motion.motion).toBe("animated");
+  });
+  it("never offers motion from the switch alone: it would stall", async () => {
+    const o = ordersDir(w.job);
+    const env = { MARKETING_ORDERS_DIR: o.dir, ...JOBS,
+      MARKETING_MOTION_MAKER: "on" };
+    expect(await motionOffered(env)).toBe(false);
+    const c = await motionCard(w.owner, CLIENT, w.job, env);
+    expect(c).toMatchObject({ ok: true, value: { offered: ["static"],
+      motionOffered: false } });
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "3d", env))
+      .toMatchObject({ ok: false, code: "not-offered" });
+    expect(read(o.file).motion).toBeUndefined();
+  });
+  it("never offers a joined maker the owner has switched off", async () => {
+    expect(await motionOffered({ ...JOBS }, JOINED)).toBe(false);
+  });
+  it("tells a member the card is open but not theirs to choose", async () => {
+    const o = ordersDir(w.job);
+    const env = { MARKETING_ORDERS_DIR: o.dir };
+    expect(await motionCard(w.member, CLIENT, w.job, env)).toMatchObject({
+      ok: true, value: { open: true, canChoose: false } });
+    expect(await motionCard(w.owner, CLIENT, w.job, env)).toMatchObject({
+      ok: true, value: { canChoose: true } });
+    expect(await chooseMotion(w.member, CLIENT, w.job, "static", env))
+      .toMatchObject({ ok: false });
+    expect(read(o.file).motion).toBeUndefined();
   });
   it("refuses before the pick and for another job's file", async () => {
     const o = ordersDir(w.job, false);

@@ -1,0 +1,219 @@
+{
+ "step": "done",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Wednesday morning in Al Quoz. Come by before your day starts and take a loaf with you. Dune Bakery.",
+    "ar": "قبل أن يبدأ يومكم في صباح الأربعاء، زورونا في القوز وخذوا رغيفًا معكم. مخبز ديون."
+   },
+   "files": [
+    "p1.png"
+   ],
+   "standIn": true,
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p2",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "Friday morning, before the day gets going: the tray comes out, the loaves go on the counter. If you pass through Al Quoz, stop in. Dune Bakery.",
+    "ar": "صباح الجمعة قبل أن ينشغل اليوم: تخرج الصينية من الفرن وتوضع الأرغفة على الطاولة. إن كان طريقكم عبر القوز، فمرّوا بنا. مخبز ديون."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p3",
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Monday again. Start the week with a loaf from Dune Bakery in Al Quoz. Walk in on your way to work; we are glad to see you.",
+    "ar": "الاثنين من جديد. ابدؤوا أسبوعكم برغيف من مخبز ديون في القوز. ادخلوا في طريقكم إلى العمل، ويسعدنا أن نراكم."
+   },
+   "files": [
+    "p3.png"
+   ],
+   "standIn": true,
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p4",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Wednesday, 30 December. The door is open and the bread is waiting. Dune Bakery, Al Quoz: walk in on a weekday morning.",
+    "ar": "الأربعاء، 30 ديسمبر. الباب مفتوح والخبز بانتظاركم. مخبز ديون في القوز: تفضّلوا بزيارتنا صباح أي يوم عمل."
+   },
+   "files": [
+    "p4.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  }
+ ],
+ "stories": [
+  {
+   "id": "p1-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Wednesday morning in Al Quoz. Come by before your day starts and take a loaf with you. Dune Bakery.",
+    "ar": "قبل أن يبدأ يومكم في صباح الأربعاء، زورونا في القوز وخذوا رغيفًا معكم. مخبز ديون."
+   },
+   "files": [
+    "p1.png"
+   ],
+   "standIn": true
+  },
+  {
+   "id": "p2-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "Friday morning, before the day gets going: the tray comes out, the loaves go on the counter. If you pass through Al Quoz, stop in. Dune Bakery.",
+    "ar": "صباح الجمعة قبل أن ينشغل اليوم: تخرج الصينية من الفرن وتوضع الأرغفة على الطاولة. إن كان طريقكم عبر القوز، فمرّوا بنا. مخبز ديون."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   }
+  },
+  {
+   "id": "p3-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Monday again. Start the week with a loaf from Dune Bakery in Al Quoz. Walk in on your way to work; we are glad to see you.",
+    "ar": "الاثنين من جديد. ابدؤوا أسبوعكم برغيف من مخبز ديون في القوز. ادخلوا في طريقكم إلى العمل، ويسعدنا أن نراكم."
+   },
+   "files": [
+    "p3.png"
+   ],
+   "standIn": true
+  },
+  {
+   "id": "p4-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Wednesday, 30 December. The door is open and the bread is waiting. Dune Bakery, Al Quoz: walk in on a weekday morning.",
+    "ar": "الأربعاء، 30 ديسمبر. الباب مفتوح والخبز بانتظاركم. مخبز ديون في القوز: تفضّلوا بزيارتنا صباح أي يوم عمل."
+   },
+   "files": [
+    "p4.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ]
+   }
+  }
+ ],
+ "made": true,
+ "delivered": true,
+ "done": true
+}

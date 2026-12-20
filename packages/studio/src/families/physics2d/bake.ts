@@ -4,7 +4,14 @@
 import RAPIER from '@dimforge/rapier2d-compat';
 import { type BodySpec, type Pose, SCALE, hexPoints, spawn } from './bodies';
 
-await RAPIER.init();
+/** The solver's engine starts in the background. A top-level await
+ * here would stop the page bundle (an IIFE) from building at all. The
+ * page waits on `__studioWait`; a script awaits `engineReady`. */
+export const engineReady: Promise<void> = RAPIER.init();
+let ready = false;
+engineReady.then(() => { ready = true; }, () => undefined);
+const wait = globalThis as { __studioWait?: Promise<unknown>[] };
+(wait.__studioWait ??= []).push(engineReady);
 
 export interface BakeConfig {
   seed: number;
@@ -29,7 +36,10 @@ export interface Bake {
 }
 
 const SUBSTEPS = 4;
+/** A render holds a few configs; a long batch must not hold them all. */
+export const MAX_BAKES = 16;
 const cache = new Map<string, Bake>();
+export const cacheSize = (): number => cache.size;
 export const stats = { runs: 0 };
 
 export const keyOf = (c: BakeConfig): string => JSON.stringify(c);
@@ -80,6 +90,10 @@ export function bake(c: BakeConfig): Bake {
   const key = keyOf(c);
   const hit = cache.get(key);
   if (hit) return hit;
+  if (!ready) {
+    throw new Error('physics2d: the solver is still starting; wait for '
+      + 'engineReady before the first frame');
+  }
   stats.runs += 1;
   const specs = spawn(c.count, c.seed, c.left, c.right, c.palette);
   const { world, bodies } = build(c, specs);
@@ -91,6 +105,9 @@ export function bake(c: BakeConfig): Bake {
   world.free();
   const out = { key, specs, poses };
   cache.set(key, out);
+  if (cache.size > MAX_BAKES) {
+    cache.delete(cache.keys().next().value as string);
+  }
   return out;
 }
 

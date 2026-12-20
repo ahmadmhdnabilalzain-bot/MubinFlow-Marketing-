@@ -60,8 +60,14 @@ interface Run {
   rungs(): RungEvent[];
 }
 
+/** The base as a full address: a relative one is read against the
+ * page, as a browser reads a link. */
+function absolute(o: HlsOptions): string {
+  return new URL(o.base, o.host.ownerDocument.baseURI).href;
+}
+
 function makeRun(o: HlsOptions, dom: Dom, plan: HlsPlan): Run {
-  const url = (p: string) => new URL(p, o.base).href;
+  const url = (p: string) => new URL(p, absolute(o)).href;
   const now = o.now ?? (() => performance.now()), t0 = now();
   const rungs: RungEvent[] = [];
   let state: State = "idle", engine: Engine = plan.engine;
@@ -74,7 +80,8 @@ function makeRun(o: HlsOptions, dom: Dom, plan: HlsPlan): Run {
     dom.button.hidden = true; set("poster", why);
   };
   const start = () => {
-    if (started || plan.engine === "poster") return;
+    // a film that fell to the poster stays there
+    if (started || plan.engine === "poster" || engine === "poster") return;
     started = true; dom.button.hidden = true; set("loading", plan.reason);
     const low = o.film.rungs[0]?.playlist ?? o.film.master;
     void attachEngine({ video: dom.video, plan, film: o.film,
@@ -83,6 +90,9 @@ function makeRun(o: HlsOptions, dom: Dom, plan: HlsPlan): Run {
       now: () => Math.round(now() - t0), onFail: toPoster,
       onRung: (e) => { rungs.push(e); o.onRung?.(e); } }).then((a) => {
       if (a && started) { live = a; void dom.video.play().catch(() => 0); }
+      // taken down, or failed, while the engine was loading: it is
+      // ours to end, or it keeps fetching and decoding for nothing
+      else a?.destroy();
     });
   };
   dom.video.addEventListener("playing", () => set("playing", "playing"));
@@ -113,7 +123,7 @@ function wire(plan: HlsPlan, dom: Dom, run: Run): () => void {
 }
 
 export function mountHls(o: HlsOptions): HlsHandle {
-  const dom = build(o, new URL(o.film.poster, o.base).href);
+  const dom = build(o, new URL(o.film.poster, absolute(o)).href);
   const support = o.support ?? detectSupport(dom.video);
   const base = planHls(o.env, support, o.film, o.prefer);
   const plan = o.bufferSeconds ? { ...base, bufferSeconds:

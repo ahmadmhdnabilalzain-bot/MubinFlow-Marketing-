@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { curveOf, ellipse, fill, group, loader, move, rect, stroke,
+import { animation, curveOf, ellipse, fill, group, loader, move, rect, stroke,
   successTick, transform, trim } from "../src";
 import type { Lottie, ShapeItem } from "../src";
 
@@ -128,5 +128,24 @@ describe("easing is kept", () => {
   it("rect and trim defaults are written in full", () => {
     expect(rect("r", [4, 4])).toMatchObject({ ty: "rc" });
     expect(trim("t", {})).toMatchObject({ ty: "tm", m: 1 });
+  });
+});
+
+describe("input that is not a number is refused in words", () => {
+  it("a curve needs four finite numbers", () => {
+    expect(() => curveOf([0.1, Number.NaN, 0.5, 1])).toThrow(/four/);
+    expect(() => curveOf([0.1, 0.2, 0.5] as never)).toThrow(/four/);
+  });
+  it("a step on a frame that is not a number is refused", () => {
+    expect(() => move([{ t: 0, v: 1 }, { t: Number.NaN, v: 2 }]))
+      .toThrow(/frame/);
+  });
+  it("a canvas needs a finite size and frame rate", () => {
+    const c = { name: "x", width: 10, height: 10, fps: 30, frames: 10 };
+    const l = [{ name: "l", shapes: [] }];
+    expect(() => animation({ ...c, fps: Number.NaN }, l)).toThrow();
+    expect(() => animation({ ...c, frames: Number.NaN }, l)).toThrow();
+    expect(() => animation({ ...c, width: 0 }, l)).toThrow(/size/);
+    expect(() => animation({ ...c, height: Infinity }, l)).toThrow(/size/);
   });
 });

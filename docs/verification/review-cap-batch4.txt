@@ -1,0 +1,98 @@
+review cap-batch4 (independent review of six merged units), 2026-12-20
+Reviewer: a worker that did not write the code. Visuals are not judged
+(4tr). No paid call was made; spend USD 0.
+
+BUGS FOUND, each with a test that failed first, then the fix
+1. cm-vb-dialogue-shot, fitDialogue: a padding of NaN gave a take of
+   NaN seconds; a large negative padding gave a negative trim; an
+   infinite voice length was reported as "runs Infinity seconds".
+   Now refused in words. Tests: dialogue-shot.test.ts (2 added).
+2. cm-vb-lottie-in, renderLottie:
+   a. frames left in the folder by an earlier, longer render were read
+      by the studio as part of the new sequence (it lists every
+      numbered file). Frames 00000-99999.png are cleared first.
+   b. a canvas of 100000 px, or a file of 1e9 frames, started a
+      browser and ran on; now refused before a browser starts (sides
+      at most 8192, at most 36000 frames drawn).
+   c. a file of under one frame said "asked for undefined frames";
+      now says so in words.
+   Tests: tests/lottie/render.test.ts (7 added; 5 failed before).
+3. cm-vb-lottie-out, pathToBeziers: after a quadratic, a smooth S
+   mirrored the quadratic's handle (SVG: the current point); after a
+   cubic, a smooth T mirrored the cubic's handle; a stray or doubled Z
+   wrote an empty path. Also: easing curves, step frames and canvas
+   size/rate that are NaN or infinite are refused in words.
+   Tests: outline.test.ts (6 added), keep.test.ts (3 added).
+4. cm-vb-alpha-out:
+   a. openRenderer left Chromium running when a page failed to open.
+   b. renderFile left its stage folder and the half-made
+      "<out>.video.webm" when any step failed.
+   Both fixed; tests in tests/alpha-mux.test.ts (4), which also
+   proves sound muxed into a webm and a ProRes file keeps the alpha
+   (it does; no bug there).
+5. cm-b-alpha:
+   a. packWebAlpha refused loops were left on disk (webm, sequence),
+      and an earlier run's files stayed beside a new run's; cleared.
+   b. a frame pattern with regex characters ("a(1)+b_%04d.png", a dot)
+      matched wrongly; now escaped.
+   c. a matte with fewer frames than the colour frames was cut short
+      or failed late with a confusing message; refused up front.
+   d. width, crf, sequence cap, fps=Infinity and a name like "../x"
+      were not checked; now refused before any encode.
+   e. the loop's IntersectionObserver read the oldest report, so a
+      loop that scrolled in and out together kept playing; reads the
+      latest. sourcesFromManifest with base "" sent names to the root.
+   Tests: edit web-alpha-review.test.ts (6), site-runtime
+   web-b-alpha-review.test.ts (3).
+6. cm-b-hls:
+   a. a film marked as turned (a phone held upright) was laddered at
+      its stored shape, so rungs were the wrong shape; read from the
+      display matrix.
+   b. a file that is not a film threw an ffprobe error instead of
+      returning { ok: false, reason }.
+   c. segments of an earlier, longer film stayed in a rung folder.
+   d. mountHls: an engine that finished loading after dispose(), or
+      after a fatal error, was never destroyed (hls.js kept
+      fetching); a film that fell to the poster restarted on the next
+      scroll; a relative base threw "Invalid URL".
+   Tests: edit hls-pack-review.test.ts (4), site-runtime
+   web-b-hls-review.test.ts (4; 4 failed before the fix).
+
+LIVE PROOFS (re-run, no spend) AGAINST THE FILED NUMBERS
+- cm-vb-dialogue-shot (paid; not re-run, filed log compared): log has
+  speech 5100 + video 640000 = 645100 millionths USD, a 4 s take
+  (voice 2.9257 s + padding, model's least take 4 s), 9 of 9 words,
+  last word ends 2.72 s; the verification file says USD 0.0051 +
+  0.64 = 0.6451, 4 s, 9 of 9, 2.72 s. They agree. The proof proves
+  words and timing only, not the mouth or likeness.
+- cm-vb-lottie-in (run.mts re-run): probe 400x400, 30 fps, 60 frames;
+  render 60 frames at 540x540; alpha corners 0, centre 255; solid
+  pixels frame 1/30/60 = 32029/154472/157235; composite 160972 pixels
+  changed inside the box, 0 outside. All equal the filed numbers. Film
+  size 1404976 B against 1426297 B filed (encoder run to run).
+- cm-vb-lottie-out (live/run.ts re-run): loader 1813, tick 1637, word
+  14928 bytes, all validate; files identical to the filed JSON.
+  PLAYED THROUGH cm-vb-lottie-in's render-lottie: loader 60 frames
+  200x200, opaque px min 2229 max 2263 last 2231, 60 distinct; tick 45
+  frames, min 0 max 12052 last 9989, 33 distinct; word 60 frames
+  400x160, min 0 max 13656 last 13656, 49 distinct; no unsupported
+  item listed. These equal the filed lottie-web figures exactly, so
+  the output plays through render-lottie.
+- cm-vb-alpha-out: its filed numbers are ffprobe tags of a made file
+  (lt.webm alpha_mode=1, lt.mov yuva444p12le); the tests that make
+  both kinds and read alpha back pass (corner alpha 0).
+- cm-b-alpha, cm-b-hls: proofs run in a browser with throttling; their
+  own test files (web-alpha, hls-pack, and browser tests) pass again.
+  Not re-run here: the browser tests with network throttling.
+
+PACKAGE COUNTS (after the fixes; whole package, tsc --noEmit clean for
+every config of media-gen, studio, lottie-kit, edit, site-runtime)
+- media-gen: 574 passed + 1 skipped; 1 failed (take-check silence test
+  timed out at 5.3 s with five suites running together; passes alone
+  13 of 13).
+- studio: 1647 passed, 26 skipped; 2 failed: families "are the eight
+  folders" (known, left alone) and the stylise frame budget (17.5 s
+  under load; passes alone 42 of 42).
+- lottie-kit: 46 passed. edit: 150 passed, 2 skipped.
+- site-runtime: 604 passed, 2 skipped.
+- node tools/check-lines.mjs: ok.

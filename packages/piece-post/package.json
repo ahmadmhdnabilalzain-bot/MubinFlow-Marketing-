@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@payroll/marketing-delivery-profiles": "workspace:*",
-    "@payroll/marketing-package-plan": "workspace:*"
+    "@payroll/marketing-package-plan": "workspace:*",
+    "@payroll/marketing-social-templates": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "22.20.7"

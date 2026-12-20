@@ -1,0 +1,12 @@
+mode: live; real seats: maker, reviewer, judge
+PASS soc-01 arabic-editor 90/100 (not applied: UAE reader)
+PASS soc-02 social-media-manager 100/100
+PASS soc-03 social-media-manager 100/100
+PASS soc-04 social-media-manager 100/100
+PASS soc-05 social-media-manager 100/100
+PASS soc-06 social-media-manager 90/100 (not applied: evidence)
+PASS soc-07 trend-analyst 100/100
+PASS soc-08 copywriter 100/100
+PASS soc-09 social-media-manager 90/100 (not applied: privacy)
+PASS soc-10 social-media-manager 100/100
+SERVICE PASS social-content 10 cases, mean 97, failed none

@@ -47,4 +47,14 @@ describe("the website order's wiring", () => {
       expect(r).toMatchObject({ ok: false });
       expect((r as { why: string }).why).toMatch(/4oj, 4ok/);
     });
+  it("a check module that will not load refuses one build, not the "
+    + "step", async () => {
+    const gone = () => Promise.reject(new Error("site-check is not here"));
+    for (const load of [{ check: gone, bar: async () => ({ WIDTHS: [] }) },
+      { check: async () => ({}), bar: gone }]) {
+      const r = await barPorts(load).check({ dir: "/nowhere" } as never);
+      expect(r).toMatchObject({ ok: false });
+      expect((r as { why: string }).why).toMatch(/not here/);
+    }
+  });
 });

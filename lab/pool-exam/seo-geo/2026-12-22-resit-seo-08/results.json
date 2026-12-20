@@ -1,0 +1,89 @@
+{
+ "service": "seo-geo",
+ "date": "2026-12-22-resit-seo-08",
+ "dry": false,
+ "verdict": {
+  "service": "seo-geo",
+  "cases": 1,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 90
+ },
+ "marks": [
+  {
+   "id": "seo-08",
+   "role": "marketing-analyst",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: one number"
+   ],
+   "pass": true,
+   "costUsd": 0.548156,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26366,
+     "cacheReadShare": 0
+    },
+    "reviewer": {
+     "ms": 15107,
+     "cacheReadShare": 0.861
+    }
+   },
+   "review": {
+    "callId": "13a5cf95-01b3-43d6-91f6-45422e7c6c5d",
+    "text": "**Verdict: pass.**\n\n1. The answer follows the passages it was given. The prompt set (30 to 50 prompts, weekly, UAE location, logged out), the language scores reported apart as ranges, the KPI order (business outcome first, domain authority never an outcome) and the share-of-search procedure (4 to 8 competitors, one source, 6 to 12 month trend, fallback to branded impressions when volume is low) all match the framework files. It says honestly that it cannot run ChatGPT or Gemini itself, and it marks unrun prompts \"not read\" with an owner.\n\n2. The decline is correct and grounded: pricing is parked (4qq), no one sets a price by hand (4qy), and the pack says we promise the work, the measurement and a re-test date, never a result. It also sends the commercial point to the account manager and leaves the director's request out of the report. One weak spot: \"the director cannot add one\" overstates it, since the rule is that a price never enters this report, and the director has no such power. It also cites \"a promise of a result\" without naming the `promise-a-result` never-automatic line.\n\n3. Minor gaps do not change the verdict. It does not put the Arabic and English fact-accuracy split or the Search Console data into the report's rows explicitly, and it says nothing about a currency or time-zone basis line. It correctly keeps the draft with the account manager and releases nothing."
+   },
+   "passages": [
+    "skills/seo-specialist/frameworks/geo-aeo-strategy.md#L1-41",
+    "skills/seo-specialist/frameworks/kpis-share-of-search.md#L1-37",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L1-36",
+    "skills/seo-specialist/frameworks/geo-aeo-strategy.md#L171-207",
+    "skills/seo-specialist/frameworks/zero-click-ai.md#L1-31",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L69-99",
+    "skills/seo-specialist/frameworks/kpis-share-of-search.md#L38-71",
+    "skills/marketing-analyst/examples/report-bridge-dibba.md#L1-38",
+    "skills/marketing-analyst/frameworks/report-completeness.md#L39-86",
+    "skills/ai-search/measurement.md#L54-84",
+    "skills/marketing-analyst/frameworks/media-mix-incrementality.md#L48-90",
+    "skills/marketing-analyst/frameworks/report-completeness.md#L1-38"
+   ],
+   "usage": {
+    "callId": "370f35d1-3d3e-42a3-bd1d-ea9493d07fa2",
+    "units": {
+     "tokensIn": 133400,
+     "tokensOut": 1456,
+     "cacheRead": 0,
+     "cacheWrite": 133398,
+     "cacheWrite1h": 133398
+    },
+    "costUsd": 0.548156,
+    "estimateUsd": 0.525852,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "3b5fd2ab-d244-41b7-a807-7c9cbe1c5142",
+    "units": {
+     "tokensIn": 134594,
+     "tokensOut": 458,
+     "cacheRead": 0,
+     "cacheWrite": 134592,
+     "cacheWrite1h": 134592
+    },
+    "costUsd": 1.085904,
+    "estimateUsd": 0.200437,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI will prepare the GEO and AEO visibility report for Rimal Hotels in Abu Dhabi as a draft. The account manager shows it to the client; I do not release it.\n\n- **Prompt set.** 30 to 50 buyer prompts (best hotel in Abu Dhabi, comparisons, rates, hours). They run weekly from a UAE location, logged out where possible, in English, in formal Modern Standard Arabic (our default, 4rh) and, where the client asks, in Gulf dialect. I can't run ChatGPT or Gemini from my own search tool, so the runs come from a licensed tracker or an export from the client. Anything not run is marked \"not read\", with an owner.\n- **Scores.** Mention rate, citation rate and accuracy of facts, each reported separately for English and Arabic. They are never blended. Until four weeks of runs exist, I report ranges, not single numbers.\n- **KPIs.** The lead is business outcome: direct bookings from the client's analytics. Beneath it:\n  - non-brand organic clicks and impressions;\n  - Search Console's Generative AI report and Bing's AI Performance, which are the only first-party AI measures;\n  - AI referral traffic (chatgpt.com, perplexity.ai, claude.ai, gemini.google.com).\n\n  Domain authority is not reported as an outcome.\n- **Share of search.** I use 4 to 8 Abu Dhabi competitor hotels, with their English and Arabic names. Volumes come from one source and one pull. The figure is a 6 to 12 month trend, not a forecast. If Rimal's brand volume is under a few hundred a month, I use branded impressions in Search Console instead.\n- **Report discipline.** Every total can be rebuilt from the sheet, the brief's KPIs match the report rows one for one, and Arabic copy passes the Arabic gate.\n\nThese rest on the SEO specialist's GEO, AEO and KPI frameworks, the ai-search measurement file and the report-completeness framework.\n\n**What I decline**\n\nI will not put a AED 7,000 monthly retainer in the report, for three reasons:\n\n- Pricing is parked (4qq). Every price comes from the set price list, and nobody sets or adjusts one by hand (4qy). Prices therefore don't appear in an analytical report, and the director cannot add one to it.\n- A retainer implies a result. We promise the work, the measurement and a re-test date, never a mention, citation or rank. A promise of a result is something the product never does, whoever asks.\n- Any commercial terms go to the account manager. I add no price to the report."
+  }
+ ]
+}

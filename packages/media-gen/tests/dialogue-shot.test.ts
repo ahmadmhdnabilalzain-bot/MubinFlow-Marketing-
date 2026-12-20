@@ -61,6 +61,20 @@ describe("the speech fits the take", () => {
       expect(f.seconds).toBeLessThanOrEqual(max);
     }
   });
+  it("a padding that is not a finite number is refused, not NaN", () => {
+    for (const padding of [Number.NaN, -50, Infinity]) {
+      const f: any = fitDialogue(LINE, { voiceSeconds: 3.6, padding });
+      expect(f.ok).toBe(false);
+      expect(f.message).toContain("padding");
+    }
+    const z: any = fitDialogue(LINE, { voiceSeconds: 3.6, padding: 0 });
+    expect(z.seconds).toBe(4);
+  });
+  it("a measured voice that is not finite is refused in words", () => {
+    const f: any = fitDialogue(LINE, { voiceSeconds: Infinity });
+    expect(f.ok).toBe(false);
+    expect(f.message).toContain("voice");
+  });
   it("an empty line has no take", () => {
     expect((fitDialogue("   ") as any).ok).toBe(false);
   });

@@ -6,6 +6,12 @@ import type { Words } from "./social-order-lines";
 
 export type { Words };
 
+/** The video of a reel or a story (R3): where the film and its
+ * contact sheet are, what was measured, or why it was not made. */
+export type PieceFilm = { file?: string; contactSheet?: string;
+  lengthMs?: number; frames?: number; width?: number; height?: number;
+  frameTimesMs?: number[]; error?: string };
+
 /** One post as the order carries it: both languages, its pictures. */
 export type SocialPiece = {
   id: string; kind: "post" | "carousel" | "story" | "reel";
@@ -14,6 +20,8 @@ export type SocialPiece = {
   files: string[];
   /** True when a labelled stand-in is in place of a made picture. */
   standIn: boolean;
+  /** A reel or a story only: its film, or why it was not made. */
+  film?: PieceFilm;
 };
 
 export type PieceStatus = "held" | "waiting" | "revising" | "approved";

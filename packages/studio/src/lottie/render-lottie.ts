@@ -51,31 +51,54 @@ const PAGE = (w: number, h: number): string => `<!doctype html><html><body
  style="margin:0;background:transparent"><div id="a"
  style="width:${w}px;height:${h}px;overflow:hidden"></div></body></html>`;
 
+/** The longest side a frame may have, and the most frames a file may
+ * hold: a file asking for more is refused before a browser starts. */
+export const MAX_SIDE = 8192;
+export const MAX_FRAMES = 36000;
+
 /** Output size: the file's own, or the asked width at the same shape. */
 export function outputSize(p: LottieProbe, width?: number)
   : { width: number; height: number } {
-  if (width === undefined) return { width: Math.round(p.width),
-    height: Math.round(p.height) };
-  if (!Number.isInteger(width) || width < 1 || width > 4096) {
+  if (width !== undefined
+    && (!Number.isInteger(width) || width < 1 || width > 4096)) {
     throw new Error('width must be a whole number from 1 to 4096, '
       + `got ${width}`);
   }
-  return { width, height: Math.max(1, Math.round(width * p.height / p.width)) };
+  const w = width ?? Math.max(1, Math.round(p.width));
+  const h = Math.max(1, Math.round(w * p.height / p.width));
+  if (w > MAX_SIDE || h > MAX_SIDE) {
+    throw new Error(`the frames would be ${w} by ${h} pixels, too large: `
+      + `at most ${MAX_SIDE} on a side; pass a smaller width`);
+  }
+  return { width: w, height: h };
 }
 
 export async function renderLottie(o: LottieRenderOptions)
   : Promise<LottieRender> {
   const doc = JSON.parse(fs.readFileSync(o.file, 'utf8')) as object;
   const probe = probeLottie(doc);
+  if (probe.frames < 1) {
+    throw new Error('the file holds less than one frame: its last frame '
+      + 'is under one frame after its first');
+  }
   const count = o.frames ?? probe.frames;
   if (!Number.isInteger(count) || count < 1 || count > probe.frames) {
     throw new Error(`asked for ${o.frames} frames; the file holds `
       + `${probe.frames}`);
   }
+  if (count > MAX_FRAMES) {
+    throw new Error(`the file holds ${probe.frames} frames; at most `
+      + `${MAX_FRAMES} frames are drawn: ask for fewer with frames`);
+  }
   const { width, height } = outputSize(probe, o.width);
   const exe = findChromium();
   if (!exe) throw new Error('no Chromium found (MARKETING_STUDIO_CHROMIUM)');
   fs.mkdirSync(o.outDir, { recursive: true });
+  // frames of an earlier, longer render would be read as part of this
+  // sequence (the studio lists every numbered file in the folder)
+  for (const f of fs.readdirSync(o.outDir)) {
+    if (/^\d{5}\.png$/.test(f)) fs.rmSync(path.join(o.outDir, f));
+  }
   const browser = await chromium.launch({ executablePath: exe, args: ARGS });
   try {
     const page = await browser.newPage({ viewport: { width, height } });

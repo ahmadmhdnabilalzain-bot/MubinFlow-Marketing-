@@ -35,6 +35,19 @@ describe("carousel and picture", () => {
     }
   });
 
+  it("lays text without a run mark and logs none (cm-ss-runs)", async () => {
+    const dir = work("marks");
+    const marked = { ...PICTURE, beats: PICTURE.beats.map((b) =>
+      ({ ...b, text: "**Shop** the ==sale==" })) };
+    const net = "instagram.feed-image";
+    const r = await makePiece(marked, sheetOf(marked, net),
+      refs(marked, dir, { network: net }, 1080, 1350), seams(marked));
+    if (!r.ok) throw new Error(`${r.stage}: ${r.reason} ${r.fixes}`);
+    const notes = r.log.map((l) => l.note).join("\n");
+    expect(notes).toContain('"Shop the sale" drawn');
+    expect(notes).not.toMatch(/\*\*|==/);
+  });
+
   it("makes a single picture and reads its words back", async () => {
     const dir = work("picture");
     const net = "instagram.feed-image";

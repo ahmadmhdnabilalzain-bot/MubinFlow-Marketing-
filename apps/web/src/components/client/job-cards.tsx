@@ -114,6 +114,8 @@ export async function JobMotion({ job, card }: { job: string;
       {...(card.chosen ? {} : { hint: a("motionLead") })} />
     {card.chosen ? <p data-testid="motion-chosen" className="app-t-body">
       {a("motionChosen", { motion: label[card.chosen] })}</p>
+      : !card.canChoose ? <p data-testid="motion-owner-only"
+        className="app-t-body">{a("motionOwnerOnly")}</p>
       : <form action={chooseMotionAction} className="grid gap-3">
         <Hidden job={job} />
         <fieldset className="m-0 grid gap-2 border-0 p-0">

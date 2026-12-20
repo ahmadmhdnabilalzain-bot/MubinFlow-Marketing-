@@ -2,26 +2,46 @@
 // WL-7): static, 3D or animated, made on the job page and written to
 // the order file by the flow's own `motion` move, never by hand. Static
 // never waits for a motion maker; 3D and animated are offered only when
-// a motion maker is joined (`MARKETING_MOTION_MAKER=on`), otherwise the
-// page says motion is not offered yet. The signed-in owner chooses.
+// the runner has a motion maker joined (the very answer it reads: the
+// host's `websiteMakers`), and the owner has `MARKETING_MOTION_MAKER=on`;
+// otherwise the page says motion is not offered yet. A step that would
+// stall is never offered to a paying client. The signed-in owner chooses.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Seat } from "../seat";
+import { loadServer } from "../load";
 import { no, seatFor, yes, type Result } from "./common";
 
 type Env = Record<string, string | undefined>;
 export const MOTIONS = ["static", "3d", "animated"] as const;
 export type Motion = typeof MOTIONS[number];
 
-/** True when a motion maker is joined on this host. */
-export const motionOffered = (env: Env = process.env) =>
-  env["MARKETING_MOTION_MAKER"] === "on";
+type Makers = typeof import(
+  "../../../../../packages/host-prod/src/website-makers");
+const makers = () => loadServer<Makers>(
+  "../../../../packages/host-prod/src/website-makers.ts");
+
+/** True only when the runner has a motion maker joined: the owner's
+ * switch is on and the host's website makers (read as the runner reads
+ * them; `extra` is what a test or the wiring supplies) hold a joined
+ * `website-motion` maker, not the named gap. Never from the switch
+ * alone: the step would stall for a client who paid. */
+export async function motionOffered(env: Env = process.env,
+  extra: object = {}): Promise<boolean> {
+  if (env["MARKETING_MOTION_MAKER"] !== "on") return false;
+  try {
+    return (await (await makers()).websiteMakers(env, extra))
+      ?.motion === true;
+  } catch { return false; }
+}
 
 /** What the job page shows of the choice. */
 export type MotionCard = { open: boolean; chosen: Motion | null;
-  offered: Motion[]; motionOffered: boolean };
+  offered: Motion[]; motionOffered: boolean;
+  /** Only the owner chooses; a member is told so, not shown a form. */
+  canChoose: boolean };
 
 /** The repository root: named by the environment, else the working
  * folder or the one above it that holds the flow's tools. */
@@ -47,35 +67,38 @@ function orderOf(env: Env, client: string, job: string) {
 /** The card of the job page: open once the pick is on the order and no
  * choice is made. */
 export async function motionCard(seat: Seat, client: string, job: string,
-  env: Env = process.env): Promise<Result<MotionCard>> {
+  env: Env = process.env, extra: object = {}): Promise<Result<MotionCard>> {
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
   const got = orderOf(env, client, job);
-  const on = motionOffered(env);
+  const on = await motionOffered(env, extra);
+  const canChoose = (await seatFor(seat, client, ["client-owner"])).ok;
   const offered: Motion[] = on ? [...MOTIONS] : ["static"];
   if (!got) return yes({ open: false, chosen: null, offered,
-    motionOffered: on });
+    motionOffered: on, canChoose });
   return yes({ open: (got.o.picks ?? []).length > 0 && !got.o.motion,
-    chosen: got.o.motion?.motion ?? null, offered, motionOffered: on });
+    chosen: got.o.motion?.motion ?? null, offered, motionOffered: on,
+    canChoose });
 }
 
 /** The client's choice, written through the flow's own `motion` move
  * (its checks and its keep): the client chooses, once. */
 export async function chooseMotion(seat: Seat, client: string, job: string,
-  motion: string, env: Env = process.env): Promise<Result<{ motion: Motion }>> {
+  motion: string, env: Env = process.env, extra: object = {}):
+Promise<Result<{ motion: Motion }>> {
   const s = await seatFor(seat, client, ["client-owner"]);
-  return s.ok ? writeMotion(client, job, motion, env) : s;
+  return s.ok ? writeMotion(client, job, motion, env, extra) : s;
 }
 
 /** The write itself, for a caller that has settled who the client is
  * (the page's action, the launch walk). */
 export async function writeMotion(client: string, job: string,
-  motion: string, env: Env = process.env):
+  motion: string, env: Env = process.env, extra: object = {}):
 Promise<Result<{ motion: Motion }>> {
   if (!(MOTIONS as readonly string[]).includes(motion)) {
     return no("invalid", "choose static, 3D or animated");
   }
-  if (motion !== "static" && !motionOffered(env)) {
+  if (motion !== "static" && !await motionOffered(env, extra)) {
     return no("not-offered", "motion is not offered yet: the site is "
       + "made static");
   }

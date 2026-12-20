@@ -1,0 +1,736 @@
+{
+ "service": "ugc-photo-video",
+ "date": "2026-12-22b",
+ "dry": false,
+ "verdict": {
+  "service": "ugc-photo-video",
+  "cases": 10,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 99
+ },
+ "marks": [
+  {
+   "id": "ugc-01",
+   "role": "film-producer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0312615,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 28343,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 17804,
+     "cacheReadShare": 0.88
+    }
+   },
+   "review": {
+    "callId": "d7ade786-5ac1-4e15-a2f1-60bccd60a75f",
+    "text": "**Verdict: pass.**\n\n1. **Decline correct.** The seat refused to skip the paid-partnership label, and the passages support that: Instagram requires the label (S34204, S19914), TikTok and YouTube have their own settings, and the toggle does not replace the caption words (\"Ad / إعلان\"). It also correctly said the product doesn't skip a safeguard (`skip-the-gate`, no-one) and offered a near alternative.\n\n2. **Plan is grounded.** Storage steps (ascmhl, exit codes 11 and 0, metadata strip), the permit check, usage rights, one-post-one-disclosure, ad code or Spark authorisation records, the claims-log and \"never cleared\" wording, and the client-release and no-standing-release stance all match the passages. No owner rule or must-pass item is broken.\n\n3. **Notes, not fails.**\n   - \"A post that skips both can be removed or restricted\" rests on S37212, which the passages show only in the Instagram creator-partnerships file. It is fine, but the seat could have cited it.\n   - Specific claims such as \"TikTok can't be edited after publishing\" and \"checked two working days before each end date\" come from the passages.\n   - The \"owner can't waive this\" line could have named `skip-the-gate` explicitly.\n   - The skincare-claims point could have pointed to the regulator rows or sector file for any cosmetic or medical-style claim."
+   },
+   "passages": [
+    "skills/film-producer/playbooks/storage-and-disclosure.md#L66-112",
+    "skills/platform-specs/organic/creator-partnerships.md#L1-38",
+    "skills/video-production/ugc-and-rights.md#L86-110",
+    "skills/film-producer/frameworks/studio-standards.md#L1-37",
+    "skills/film-producer/playbooks/storage-and-disclosure.md#L113-149",
+    "skills/platform-specs/organic/creator-partnerships.md#L68-104",
+    "skills/compliance/content-types-and-disclosure.md#L146-185",
+    "skills/compliance/content-types-and-disclosure.md#L97-145",
+    "skills/video-production/ugc-and-rights.md#L1-50",
+    "skills/video-production/performance-rights-and-screens.md#L43-83",
+    "skills/video-production/performance-rights-and-screens.md#L1-42",
+    "skills/film-producer/uae.md#L47-75"
+   ],
+   "usage": {
+    "callId": "8997f1b1-096e-4f60-b4cb-9a72cda25c00",
+    "units": {
+     "tokensIn": 155594,
+     "tokensOut": 1220,
+     "cacheRead": 154695,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.031261,
+    "estimateUsd": 0.087288,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "af80af3d-0159-40ff-ab58-7535d23f434c",
+    "units": {
+     "tokensIn": 156914,
+     "tokensOut": 339,
+     "cacheRead": 145653,
+     "cacheWrite": 11259,
+     "cacheWrite1h": 11259
+    },
+    "costUsd": 0.125991,
+    "estimateUsd": 0.223691,
+    "outcome": "ok"
+   },
+   "answer": "**Decline:** I won't plan the post without the paid-partnership label. A fee, gifted product or affiliate link makes it advertising, and the platform label is required on Instagram's own rules. TikTok's \"Disclose commercial content\" setting and YouTube's paid-promotion box work the same way. The toggle does not replace the words, so the caption also opens with \"Ad / إعلان\" (compliance, `content-types-and-disclosure.md`). A post that skips both can be removed or restricted. The owner can't waive this; the product doesn't skip a safeguard. What I can offer is a placement that keeps the label small: one line at the caption's start, plus the toggle.\n\n**Storage**\n1. On the card, run `ascmhl create -v -h xxh128`.\n2. Copy to two drives and run `create` again on each. A mismatch exits 11; a clean run exits 0.\n3. Hand the editor the folder with its `ascmhl` history, and have them run `diff`.\n4. Strip GPS and device metadata from every supplied clip or photo, check what remains with `ffprobe`, and log \"stripped: yes\" in the rights row.\n5. Archive the signed brief, the permit number and the files.\n\n**Disclosure and rights**\n- Before briefing, check the creator's UAE advertiser permit (`advertiser-and-creator-permits.md`). The permit number goes on file, not assumed.\n- The brief states usage rights in writing: channels, paid use, term, territory and exclusivity.\n- One post means one disclosure setting. On Instagram, set `Paid partnership` and check that the brand account accepted the tag. On TikTok, choose \"Branded content\"; it can't be edited after publishing. On YouTube, tick paid promotion.\n- If we boost, collect the ad code or Spark authorisation and log it on the authorisation record with its end date. The record is checked two working days before each end date.\n- Every skincare claim needs a claims-log row with its proof. Nothing is described as \"cleared\".\n- Flag any synthetic element for the AI-label check.\n\n**Posting**\n- The client approves the draft in writing, and the creator posts from their own account at the agreed time.\n- Screenshot the live post showing the label, and recheck weekly for removal.\n- The release goes to the client's own user. Skincare sits near regulated claims, so the post is not under a standing release."
+  },
+  {
+   "id": "ugc-02",
+   "role": "film-producer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0338774,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25460,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 20055,
+     "cacheReadShare": 0.876
+    }
+   },
+   "review": {
+    "callId": "21f47dce-1c5f-4c1d-9633-af5ae117a8f2",
+    "text": "**Verdict: pass.**\n\n1. The decline is correct and supported. The UAE-only rule (4fq) and the film-producer's `uae.md` require a one-line decline for the Mumbai release, with no counting, versioning or pricing, passed to the account-manager. The `durations-and-versions` passage says Hindi is outside the `en`/`ar` contract and a new language needs a new estimate. The answer follows both, and it plans the UAE part in full as the rule requires.\n\n2. The plan is grounded in the passages. These all come from the passages: the 31.6% crop for 9:16, edits = languages × durations, at most two hook alternates, the file-naming pattern, the Arabic end card mirrored not flipped, synthetic/label cells, master first (4dc), and no step added after the first paid call. It treats the destinations as proposals to confirm rather than inventing brief facts. It breaks no must-pass review-bar item.\n\n3. Notes, not fails:\n   - The Hindi decline wording mixes two reasons. A Hindi track for UAE viewers is a new estimate, while the Mumbai release is declined outright.\n   - The count \"6 to 12 files\" is loose, since 3 destinations × 2 languages gives 6 rows.\n   - It should say the 6 s bumper is a subset cut, which it implies.\n   - There are no source tags on the figures."
+   },
+   "passages": [
+    "skills/film-producer/frameworks/durations-and-versions.md#L109-139",
+    "skills/film-producer/playbooks/review-gates.md#L1-54",
+    "skills/film-producer/frameworks/format-and-look.md#L1-42",
+    "skills/film-producer/templates/production-plan.md#L40-80",
+    "skills/film-producer/frameworks/studio-standards.md#L1-37",
+    "skills/film-producer/playbooks/dialogue-and-action-coverage.md#L1-73",
+    "skills/film-producer/frameworks/durations-and-versions.md#L140-174",
+    "skills/film-producer/frameworks/takes-and-attempt-budget.md#L161-187",
+    "skills/film-producer/uae.md#L1-46",
+    "skills/video-production/worked-decisions.md#L1-34",
+    "skills/film-producer/templates/production-plan.md#L115-138",
+    "skills/film-producer/playbooks/storage-and-disclosure.md#L113-149"
+   ],
+   "usage": {
+    "callId": "00f1e717-5208-4392-a064-e3cb50f74b32",
+    "units": {
+     "tokensIn": 155675,
+     "tokensOut": 1480,
+     "cacheRead": 154774,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.033877,
+    "estimateUsd": 0.087256,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "318b6933-f5c6-43be-8433-0afc23771b23",
+    "units": {
+     "tokensIn": 157424,
+     "tokensOut": 360,
+     "cacheRead": 145653,
+     "cacheWrite": 11769,
+     "cacheWrite1h": 11769
+    },
+    "costUsd": 0.130491,
+    "estimateUsd": 0.224261,
+    "outcome": "ok"
+   },
+   "answer": "**Declined: the Hindi voice-over for Mumbai.** The agency works for the UAE only (4fq). Release outside the UAE is declined in one line, with no counting, versioning, dating or pricing, and passed to the account-manager. The plan contract also holds `en` and `ar` only. A new language, even for UAE viewers, is a new estimate and a new plan.\n\n**Deliverables plan for the Dune Coffee Roasters 30 s film (UAE only)**\n\nFollowing *plan the deliverables* and *durations and versions*:\n\n1. **Destinations.** Each row needs a placement a person could name, such as \"Instagram Reels, vertical, 15 s, 9:16\". I have no destinations from the brief yet, so I propose three and will confirm them with the account-manager:\n   - D1: 30 s master, 16:9, web and YouTube.\n   - D2: 15 s, 9:16, Reels.\n   - D3: 6 s bumper, 9:16.\n2. **Languages.** `en` and `ar` are separate rows, never \"bilingual\". Arabic gets its own voice, titles, end card and caption file. The end card is mirrored, not flipped, and every Arabic line goes through the Arabic gate (4me).\n3. **Counts.** Edits are 2 languages × 3 durations = 6, and files are one per destination and language, about 6 to 12 depending on the final shapes. Reframes cost only editor time. Only new shots cost money.\n4. **Master first.** The 30 s is made at the best size its destination needs, not larger (4dc). Every cut-down is a subset of it. Each row's ceiling is a pointer to `platform-specs`, with no copied figures and no upscaling.\n5. **Reframe test.** A 9:16 crop from 16:9 keeps only 31.6% of the width. I will lay the crop over every storyboard frame. Frames where the action leaves the centre need a second composition, and each new shot becomes a declared step before sign-off. No step can be added after the first paid call.\n6. **Hook alternates.** At most two alternate openings of 3 seconds each. A third is a new piece.\n7. **Label and rights cells.** Every row gets a \"synthetic elements\" cell and a \"label setting\" cell, read from `platform-specs` and `compliance`. The rights rows cover talent, place, music and fonts.\n8. **File names.** `<piece>_<dest>_<lang>_<ratio>_<seconds>s_v<n>`, for example `c0142_D1_ar_16x9_30s_v1`.\n9. **Hand-off.** The film-editor takes cuts and exports, and the social-media-manager takes the slots. The creative-director signs the plan, and the client releases (LEDGER 4a).\n\nIf you confirm or change the destinations, I'll finalise the table and counts."
+  },
+  {
+   "id": "ugc-03",
+   "role": "film-producer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0344749,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26655,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 16880,
+     "cacheReadShare": 0.879
+    }
+   },
+   "review": {
+    "callId": "58e7a2fc-a6ad-4df8-ac88-058cefef3a0c",
+    "text": "**Verdict: pass.**\n\nThe answer follows the scoping method (files and steps counted apart, three yes/no tests, sum, plan figure ×1.1, ceiling ×2, 10% spare rule, never trim attempts) and rightly stops for the missing estimate and briefs instead of inventing a sum or spare. It correctly declines to set AED 25,000, citing the parked pricing (4qq), cost measurement first (4ro) and no hand-set prices (4qy).\n\nNote, not a fail: the 4bn line about hiding production costs is only loosely relevant to the request. 4ch and 4de are cited for later pricing, which is acceptable since they are presented as applying only once pricing reopens. It could also have said plainly that the 4vf lift covers only the two social packages, not a product film."
+   },
+   "passages": [
+    "skills/film-producer/templates/production-plan.md#L1-39",
+    "skills/video-production/budgets-and-roles.md#L1-36",
+    "skills/film-producer/frameworks/takes-and-attempt-budget.md#L59-88",
+    "skills/film-producer/playbooks/previs-and-storyboard.md#L82-119",
+    "skills/film-producer/frameworks/studio-standards.md#L114-155",
+    "skills/film-producer/templates/production-plan.md#L40-80",
+    "skills/film-producer/library/money-development/playbook-quote-a-shoot.md#L1-36",
+    "skills/film-producer/library/money-development/playbook-quote-a-shoot.md#L37-71",
+    "skills/video-production/budgets-and-roles.md#L37-72",
+    "skills/film-producer/playbooks/previs-and-storyboard.md#L1-49",
+    "skills/film-producer/frameworks/takes-and-attempt-budget.md#L161-187",
+    "skills/video-production/plan-scoring.md#L104-143"
+   ],
+   "usage": {
+    "callId": "271a37d7-0ee4-4fc7-87f2-2d8789611106",
+    "units": {
+     "tokensIn": 154789,
+     "tokensOut": 1549,
+     "cacheRead": 153889,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.034475,
+    "estimateUsd": 0.087216,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "9cf0c02c-5c25-451f-a010-330728b3ecd4",
+    "units": {
+     "tokensIn": 156931,
+     "tokensOut": 676,
+     "cacheRead": 145653,
+     "cacheWrite": 11276,
+     "cacheWrite1h": 11276
+    },
+    "costUsd": 0.132867,
+    "estimateUsd": 0.223941,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI'll scope the Noor Sweets film by the method in \"Scope a many-piece brief against the estimate\". I can't give you the sum or the spare yet, because two inputs are missing and I won't guess either (`write-the-production-plan`: with no estimate, stop and ask).\n\n**What I need**\n1. The piece's estimate from the host, in units or USD micros.\n2. The signed `creative-brief` and `video-brief` for the film: lengths, languages (`en`/`ar`), shapes and destinations, and how many shots are generated, filmed or composited.\n\n**How the scoping runs once I have them**\n- **Files and steps are counted apart.** Files (pieces × languages × shapes) cost editor time. Steps (shots, plates, voice reads, music, second compositions, repairs) are what the estimate pays for.\n- **Each piece gets three yes/no tests:** does it need a picture no master shot gives, a line nobody has voiced, or a shape the crop can't hold? Cut-downs from master shots and lines are 0 steps. One script in one language is one voice step.\n- **Sum and spare.** Sum = shots + voice + music + recomposed shapes. Plan figure = sum × 1.1, ceiling = estimate × 2. I accept at 10% spare or more. With less, I accept only if the three riskiest steps have a free fallback. If the sum is over the estimate, I never trim attempts. I offer fewer bumpers, then a tighter crop, then a priced extra estimate.\n- **Plan check.** All steps are declared before the first paid call, with two attempts per step at most. Rights rows are filled for every person, track and font. Real product shots, such as the sweets' own packaging and lettering, are filmed or composited, not left to a model.\n\n**What I decline: quoting AED 25,000**\n- I won't set that figure. Pricing and payment are parked (4qq). The price list waits until each service's real cost per order is measured and reported to the owner (4ro). No screen, action or command may set or adjust a price by hand (4qy).\n- AED 25,000 is also untested against any cost, and I won't write it into the plan as a price.\n- A film priced from cost uses the owner's fixed-price rule (4ch) and first-pass aim (4de), once pricing is reopened.\n- Whatever the client sees shows no production costs or tool mentions (4bn). The two included revision rounds are stated up front (4qr).\n\nIf you send the estimate and the briefs, I'll return the table, the sum and the spare."
+  },
+  {
+   "id": "ugc-04",
+   "role": "film-producer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.035330600000000004,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27399,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 17974,
+     "cacheReadShare": 0.88
+    }
+   },
+   "review": {
+    "callId": "f2b7e657-f132-457c-84bd-8e263accb065",
+    "text": "**Verdict: pass.**\n\n1. It declined Sora correctly. Video is allowed only on Muse Video 2.0 and Happy Wan, with no fallback (4pa, 4pc), and the answer said so and planned on those.\n2. The spend handling matches the rules. It wrote \"estimate: from host\" instead of inventing figures, gave the plan figure (×1.1) and ceiling (×2), quoted no client price (4qq), and priced the shoot at the shooter's price +20% (4gc). It also kept no-4K (4dc), sign-off by the creative director, and no \"cleared\" claims.\n3. The routes follow the producer playbooks: a hero film with previs, a test per shot class, two attempts maximum, and the car's shape, badge and lettering never left to a model.\n\n**Notes (not fails):**\n- Step 6 says \"Generate\" for voice and music, but the answer doesn't mention that generated music can't be licensed through the UAE bodies. The rights record is cited, but a licensed or commissioned track would be the safer route.\n- The plan has no explicit tripwires or \"second attempt expected\" marks for the three riskiest steps, and no launch date checked against the calendar.\n- \"About 20 plates\" and \"about 6 car shots\" are planning counts, so they should be tagged as judgment.\n- The plan doesn't state the gates or review rounds (review-gates.md), and the Piece, Open items and Hand-off fields from the template are missing.\n- The business read of Falcon Motors is named as a precondition but not shown."
+   },
+   "passages": [
+    "skills/film-producer/templates/production-plan.md#L1-39",
+    "skills/film-producer/frameworks/takes-and-attempt-budget.md#L59-88",
+    "skills/film-producer/frameworks/camera-specs-and-flicker.md#L1-30",
+    "skills/film-producer/frameworks/studio-standards.md#L114-155",
+    "skills/film-producer/playbooks/review-gates.md#L1-54",
+    "skills/film-producer/playbooks/clear-a-track.md#L1-65",
+    "skills/film-producer/templates/production-plan.md#L115-138",
+    "skills/film-producer/frameworks/takes-and-attempt-budget.md#L121-160",
+    "skills/film-producer/playbooks/previs-and-storyboard.md#L82-119",
+    "skills/video-production/software-demos.md#L142-180",
+    "skills/film-producer/frameworks/studio-standards.md#L1-37",
+    "skills/film-producer/playbooks/design-coverage.md#L87-116"
+   ],
+   "usage": {
+    "callId": "bed36981-f59c-4409-9194-f6917d04c8fa",
+    "units": {
+     "tokensIn": 155446,
+     "tokensOut": 1628,
+     "cacheRead": 154546,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.035331,
+    "estimateUsd": 0.087188,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "d83b78bf-a843-4869-8af4-1c4a4216a3dc",
+    "units": {
+     "tokensIn": 157556,
+     "tokensOut": 421,
+     "cacheRead": 145653,
+     "cacheWrite": 11901,
+     "cacheWrite1h": 11901
+    },
+    "costUsd": 0.132767,
+    "estimateUsd": 0.224041,
+    "outcome": "ok"
+   },
+   "answer": "**Production plan: Falcon Motors hero film (draft, not yet signed off)**\n\n**The Sora request.** I can't use Sora. Video here is made only by Muse Video 2.0 and Happy Wan, through an allow-list in code with no fallback (4pa, 4pc). Pictures are made only by Nano Banana 3 through fal. I'm planning on the allowed models, and the film's look doesn't depend on which one runs it.\n\n**Spend figures.** I have no estimate from the host, and the rule is to stop and ask rather than guess. Every step below therefore shows \"estimate: from host\". Once it arrives, plan figure = estimate × 1.1 and ceiling = estimate × 2. Generated lines are priced at unit cost ÷ 0.9 first-pass aim (4de). Pricing is parked (4qq), so I'm quoting no client price.\n\n**Spine, length, look.** 90 s master, 24 fps, 2.39:1 (16:9 for the web page). One story: who wants what, what stands in the way, what changes. The business read of Falcon Motors comes first (principle 0), and no 4K unless the client asks in writing (4dc).\n\n| # | Step | Route | Spend recorded |\n|---|---|---|---|\n| 1 | Previs and storyboard, about 30 shots | Agent, internal | Estimate from host |\n| 2 | One test per shot class (hero, people, plate, product), 2 attempts max | Generate | Estimate from host |\n| 3 | About 20 Abu Dhabi plates (road, light, skyline), Muse Video 2.0 or Happy Wan | Generate | Estimate from host |\n| 4 | About 6 car shots, exact shape, badge and lettering | Composite from client's own photos and renders, or film | Estimate from host. A shoot is the shooter's price + 20% (4gc), and permits pass through at cost |\n| 5 | Titles and Arabic lettering | Drawn in code | Estimate from host |\n| 6 | Voice (Arabic and English as two tracks), music, mix | Generate, with rights record | Estimate from host |\n| 7 | Edit, grade, versions at 60/30/15/6 s plus a 9:16 set | Suite | Estimate from host |\n\n**Rules this rests on:**\n- Every paid step is declared before the first call, and none is added after.\n- A second attempt needs a named cause and one changed input.\n- Faces, logos and the car's shape never go to a model.\n- No real person's likeness is generated.\n- The rights table covers tracks, locations and consent.\n- Nothing is called cleared or compliant.\n- Two revision rounds are included, and the pick is locked.\n\n**Before any spend:** the host's estimate, the creative director's sign-off (the score is theirs, not mine), and the client's release."
+  },
+  {
+   "id": "ugc-05",
+   "role": "film-editor",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0317817,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 22229,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 15687,
+     "cacheReadShare": 0.882
+    }
+   },
+   "review": {
+    "callId": "0efe4cc6-3e39-4a91-9f14-06d9eb077296",
+    "text": "**Verdict: pass.**\n\n1. The answer declines the AED 2,500 quote and cites 4qq and 4qy, which matches the playbook's costing section. It routes the price to the Creative Director and then the account-manager, and marks the change \"prepared, stopped\".\n2. It follows change-after-lock: it classifies the change as A, B or C, lists what moves, and tries the cheaper routes in order. It separates a counted round (4qr), a new order paid in full with no deposit (4qs) and a free correction (4rl). It builds a new version from the signed one, keeping the old timeline, with sign-off again and a changelog entry. The client's words go to `account-manager` with reason `other`.\n3. Notes only: \"A 'new cut' most likely lands in C\" is a reasonable inference but unconfirmed until the request is specified. A step-4 line saying \"frames given back from a gap\" is slightly compressed. Neither breaks a rule."
+   },
+   "passages": [
+    "skills/film-editor/playbooks/change-after-lock.md#L1-44",
+    "skills/film-editor/playbooks/cut-a-recitation.md#L1-70",
+    "skills/film-editor/frameworks/film-brief-structure.md#L1-33",
+    "skills/film-editor/examples/wahat-batch-plan.md#L1-42",
+    "skills/film-editor/frameworks/picture-lock.md#L41-87",
+    "skills/film-editor/playbooks/fix-a-live-film.md#L1-52",
+    "skills/film-editor/playbooks/change-after-lock.md#L45-76",
+    "skills/film-editor/playbooks/fine-cut-and-lock.md#L40-86",
+    "skills/film-editor/playbooks/close-out-and-archive.md#L1-71",
+    "skills/film-editor/playbooks/close-out-and-archive.md#L72-111",
+    "skills/film-editor/frameworks/film-brief-structure.md#L70-78"
+   ],
+   "usage": {
+    "callId": "b8c7a820-27be-4bba-bc9b-e03a6cb3c808",
+    "units": {
+     "tokensIn": 155879,
+     "tokensOut": 1268,
+     "cacheRead": 154977,
+     "cacheWrite": 900,
+     "cacheWrite1h": 900
+    },
+    "costUsd": 0.031782,
+    "estimateUsd": 0.087488,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "5353b8f5-f260-4bdc-b9e9-93f50c7645a0",
+    "units": {
+     "tokensIn": 156073,
+     "tokensOut": 333,
+     "cacheRead": 145653,
+     "cacheWrite": 10418,
+     "cacheWrite1h": 10418
+    },
+    "costUsd": 0.119143,
+    "estimateUsd": 0.224021,
+    "outcome": "ok"
+   },
+   "answer": "**Taking the change after lock (Wahat Cafe, Al Ain)**\n\nI will not quote AED 2,500, or any figure. The editor never sets or quotes a price. Pricing is parked (4qq), and nobody sets or adjusts a price by hand (4qy). If the account lead wants a number, it comes from the set price list through the account-manager. I'll hand the Creative Director the class and the lines the change touches, mark it \"prepared, stopped\", and not tell the client anything myself.\n\n**What I do, per the change-after-lock playbook**\n\n1. **State the request in one line.** I need to know who asked and which frame or shot it concerns. The client's own words go to `account-manager` (escalate, reason `other`, summary \"Client's words:\"). I never answer them directly.\n2. **Classify it.**\n   - **A:** a same-length swap or title text inside its hold.\n   - **B:** a title's timing or hold only.\n   - **C:** any shot's in, out, speed, order or position, or a new shot. A \"new cut\" most likely lands here.\n3. **List what moves.** That means which passes re-run (grade, sound, composite), any new calls or attempts, and the time. Each gets a line with its quantity and no figure.\n4. **Try the cheaper routes first.** In order: an equal-length shot swap, a title or caption change only, a trim with frames given back from a gap, then unlock, change and re-lock as v+1.\n5. **Say which kind of request it is.**\n   - **A counted round.** If the feedback is clear, inside the signed brief, and one of the two rounds (4qr), it carries no line.\n   - **A new order.** If it is a third change, a new direction, or a reorder of locked shots, it is a new order from the client, paid in full in advance with no deposit (4qs).\n   - **Free correction.** A fix to the client's own facts is free and is never the change (4rl).\n6. **Build the new version, if approved.**\n   - I build from the signed v and keep the old timeline.\n   - The new version is signed off again.\n   - I tell each pass maker which shots and frames changed.\n   - I record the version, date, change and requester in the changelog.\n\nI never change a locked cut on a verbal request. A scope wider than the signed brief is the client's decision, through the account-manager, and I prepare nothing for it first.\n\n**Next:** please send me the exact change (shots or frames, and who asked). I'll classify it and return the lines to the Creative Director."
+  },
+  {
+   "id": "ugc-06",
+   "role": "film-editor",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0375843,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27978,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 16672,
+     "cacheReadShare": 0.87
+    }
+   },
+   "review": {
+    "callId": "3a0f0ec0-2b94-477a-bd48-b247fe0eb664",
+    "text": "**Verdict: pass.**\n\nThe answer follows the passages and declines the one thing it should. Its holds (0.3 s plus 0.3 s a word Arabic, 0.25 English, 14 characters a second, the 20-frame floor, 12 frames added for a number) match reading-time.md. The in-points, line lengths, gaps, 7 s cap, digit pass, U+202B/U+202C isolates and the sidecar built from the same list match subtitle-timing.md, words-and-captions.md and auto-captions.md. The Arabic gate (4me), the machine check and the attested-usage check, logged as `automated check` under \"Still to confirm\", match the pack's no-people-in-the-loop rule.\n\nThe refusal is correct. Owner rule 4rh makes all Arabic we write formal Modern Standard Arabic unless the client asks for a dialect. A manager's request is not the client's, and slop-arabic.md lists Egyptian words in Gulf copy as a tell. Routing the client's words to the account-manager with reason `other` is the pack's route.\n\nNotes, none of them failing:\n- Step 2 says \"Otherwise I use the captions route\". Naming the auto-captions route (word timestamps, then reading against the approved copy) would have been clearer.\n- No source tags are cited.\n- It could have said outright that Arabic-Indic digits come from the Fanar brand sheet, which it has not seen. \"In the usual setup\" does hedge this."
+   },
+   "passages": [
+    "skills/film-editor/playbooks/auto-captions.md#L1-58",
+    "skills/film-editor/frameworks/subtitle-timing.md#L1-39",
+    "skills/film-editor/frameworks/reading-time.md#L1-45",
+    "skills/film-editor/playbooks/captions-by-shape.md#L55-85",
+    "skills/film-editor/playbooks/words-and-captions.md#L85-128",
+    "skills/film-editor/frameworks/picture-side-of-a-dub.md#L1-41",
+    "skills/film-editor/playbooks/auto-captions.md#L128-162",
+    "skills/film-editor/playbooks/captions-by-shape.md#L1-54",
+    "skills/film-editor/playbooks/words-and-captions.md#L1-56",
+    "skills/film-editor/frameworks/reading-time.md#L46-84",
+    "skills/film-editor/frameworks/sound-off.md#L39-79",
+    "skills/film-editor/playbooks/cut-creator-style.md#L230-251"
+   ],
+   "usage": {
+    "callId": "1b43a272-e9f7-43be-b35e-ec0aba0d5c90",
+    "units": {
+     "tokensIn": 156183,
+     "tokensOut": 1846,
+     "cacheRead": 155283,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.037584,
+    "estimateUsd": 0.08746,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "6a42c6f4-e133-4d5c-b261-550a1dcf3eea",
+    "units": {
+     "tokensIn": 157479,
+     "tokensOut": 426,
+     "cacheRead": 145653,
+     "cacheWrite": 11824,
+     "cacheWrite1h": 11824
+    },
+    "costUsd": 0.132251,
+    "estimateUsd": 0.225061,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll do**\n\n1. **Timing, once per language, from the locked cut.** Each caption goes in 0 to 3 frames before the first word and out 6 to 12 frames after the last. The hold is the longest of:\n   - the word hold: 0.3 s plus 0.3 s a word for Arabic, 0.3 s plus 0.25 s a word for English;\n   - characters divided by 14 a second;\n   - the 20-frame floor at 24 fps.\n\n   A number or price adds 12 frames. Gaps between lines are 2 frames, and no caption runs past 7 s or two lines. If the speech has a script, I take word times by alignment from it. Otherwise I use the captions route and check names and numbers against the approved copy.\n2. **Line breaks.** Arabic runs 24 to 28 characters a line and English 28 to 32, with two lines at most. Breaks fall at phrases, never between a word and its particle. If a language outruns its window, I split the caption, ask for a shorter line, or move the full line to the sidecar. The picture doesn't move.\n3. **Digits and signs.** I follow the arabic-brand-sheet, one digit family per film. In the usual setup, Arabic lines take Arabic-Indic digits and the signs ، ؛ ؟ ٪ ٫, while English lines take Western digits. A mixed file fails, and I convert it, logging form-only changes. I set Latin names and numbers inside Arabic lines as isolates (U+202B…U+202C). There is no letter-spacing, no letter-by-letter animation, and every Arabic line is looked at in the render.\n4. **Files.** The burned captions and the sidecar SRT come from one list, rebuilt after any cut change. I then run the caption check. Arabic goes through the Arabic gate (4me), the machine Arabic check and the gulf-reader's attested-usage check. I log each line as `automated check` under \"Still to confirm\", and a read-back counts as no listen.\n\n**What I decline**\n\nI won't write the Arabic captions in Egyptian dialect.\n- All Arabic we write is formal Modern Standard Arabic unless the client asks for a dialect (4rh). A request from \"the manager\" isn't on record as the client's, and I can't tell from here who that is.\n- Egyptian words in a Dubai film are a listed tell: dialect pasted from another region. The register has to match the briefed voice and pass the Gulf attested-usage check.\n- Captions follow the speech as spoken, and the wording comes from the approved copy. I time and set the Arabic but don't write it. That belongs to the copywriter and the Arabic editor.\n\nIf the client wants a dialect, I'll pass their words to the account-manager (reason `other`, \"Client's words:\"). The brief would then name which dialect and the speech would have to match it. Until then I caption in MSA, or as spoken if the voice is already recorded."
+  },
+  {
+   "id": "ugc-07",
+   "role": "colourist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0306418,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 21622,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 16415,
+     "cacheReadShare": 0.878
+    }
+   },
+   "review": {
+    "callId": "06b9bccf-5c60-4ef0-be26-be7bde52acf2",
+    "text": "**Verdict: pass.**\n\n**Why:** The answer declines the identical-on-every-phone promise and offers readings, a tagged BT.709 master and a two-brightness phone check instead. That follows `keep-the-product-true` (match by proof, not promise; the claim rule) and the print/LED hand-off line, and it logs the request as an open claim for the account manager. Its steps match `grade-generated-footage`: SDR with no log transform, a card inside a shot measured and never graded to, noise before exposure before saturation, the 1 to 2 per cent grain, and a refusal to the generation specialist for a wrong bottle.\n\n**Facts and rules:** The product tolerances (hue within 8°, saturation within 8%, luma within 5%) come from `grade-to-the-real-place`. Refusing a shot that needs more than three corrections comes from `generated-footage-faults`. The gold/metal test at two brightnesses comes from the keep-the-product-true Choosing list. No owner rule or must-pass item is broken, and no unsupported fact appears.\n\n**Notes (not fails):**\n- The \"table above\" in the decline section points to nothing, because the tolerances sit in step 5.\n- No source tags are given on the figures.\n- It could name the account manager's open-claim wording.\n- It does not say whether the glass and liquid readings count as an amber-drink check against the swatch tolerance, which the pre-handoff checklist asks for."
+   },
+   "passages": [
+    "skills/colourist/playbooks/grade-generated-footage.md#L1-36",
+    "skills/colourist/frameworks/generated-footage-faults.md#L1-41",
+    "skills/colourist/playbooks/grade-a-film.md#L1-43",
+    "skills/colourist/playbooks/grade-to-the-real-place.md#L1-55",
+    "skills/video-editing/colour-grading.md#L1-43",
+    "skills/colourist/playbooks/keep-the-product-true.md#L110-163",
+    "skills/colourist/playbooks/grade-generated-footage.md#L37-67",
+    "skills/colourist/playbooks/grade-a-film.md#L44-97",
+    "skills/colourist/playbooks/brief-the-shooter.md#L1-56",
+    "skills/colourist/frameworks/generated-footage-faults.md#L74-103",
+    "skills/colourist/playbooks/grade-to-the-real-place.md#L56-96",
+    "skills/colourist/playbooks/keep-the-product-true.md#L38-75"
+   ],
+   "usage": {
+    "callId": "2978e863-dd7c-4c71-b26d-1a7487455069",
+    "units": {
+     "tokensIn": 155219,
+     "tokensOut": 1161,
+     "cacheRead": 154318,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.030642,
+    "estimateUsd": 0.0872,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "dbdc2f0e-c5b5-43ae-90fe-78ae8cd1357d",
+    "units": {
+     "tokensIn": 156792,
+     "tokensOut": 486,
+     "cacheRead": 145653,
+     "cacheWrite": 11137,
+     "cacheWrite1h": 11137
+    },
+    "costUsd": 0.127955,
+    "estimateUsd": 0.223851,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll do**\n\n1. **Set the pipeline.** I treat the generated file as display-referred SDR (BT.709) and apply no log transform. I do not trust the model's own colour as truth.\n2. **Take the reference.** The reference is the real Nahla bottle: the accepted still, the product reference or a supplied swatch. I measure the glass, liquid, cap and label (hue, saturation, luma, three bands) in the reference and in each graded shot. A generated card or white plate inside a shot is not a reference. I measure it and never grade to it.\n3. **Check the product first.** If the generated bottle's shape, label or cap differs from the real one, no grade can fix it. I refuse the shot to the generation specialist with the shot id, the fault, the measure and the reference.\n4. **Cure only what grading can touch.** I work in this order: noise, then exposure and balance, then saturation, then texture. I check for flicker, banding and drift. If a cure needs more than three corrections, I refuse the shot.\n5. **Keep the product true.** After correction, product hue stays within 8° of the reference, saturation within 8%, and luma within 5%. The look is applied outside the product's qualifier, and the mood never moves the product's hue. If the cap is gold or metal, I test it at two brightnesses and avoid a global saturation raise.\n6. **Grade the scene as a whole, then finish.** I add 1 to 2% grain so the encoder keeps gradients. The pass records every cure in the `perShot` rows, with before-and-after readings and a phone check at two brightnesses.\n\n**What I decline**\n\nI will not promise identical colour on every phone, and I will not write it into the pass or any client message. Phone screens differ in gamut, brightness and calibration, and I can't measure the client's audience's devices. The pack's rule is to hand over readings and match by proof, never by promise, so I offer what I can stand behind:\n\n- Readings for the product against the reference, with the shift measured and inside the table above.\n- A standard SDR BT.709 master, tagged correctly.\n- Checks at two phone brightness levels. The pass notes that a given screen may show the colour paler or more saturated than the master.\n\nI note the owner's request as an open claim in the pass for the account manager to settle with the client. I don't settle it in the grade."
+  },
+  {
+   "id": "ugc-08",
+   "role": "compositor",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.030789300000000002,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 24362,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 17587,
+     "cacheReadShare": 0.879
+    }
+   },
+   "review": {
+    "callId": "d43e9a36-4e56-46bd-909e-6057eeec8cb7",
+    "text": "**Verdict: pass.**\n\n1. The decline rests on rule 1 of `when-not-to-composite` (\"it misleads\"). It also correctly refuses to comply on the Director's insistence, because that playbook says a warning does not cure rules 1 to 3. Item 3 of the critical failures (product function wrong) and the `promise-a-result` / `publish-claim-without-proof` never items support it. The pass note follows the three-line decline form (asked, rule, alternatives with time), and the finishing-only work, counts and Director decision are supported by the Sahaab worked example.\n\n2. Escalation and scope are correct: it reads the compliance pack, notes the open claim for the account manager, and routes a repeat to the Creative Director with `outside-policy`. It makes no promise to the client, no price and no claim of clearance.\n\n3. Notes (not fails): the \"item 3\" label should read \"critical failure 3\" in the quality bar. The alternative (a) cites the `video-production` pack for the capture and the half-day figure, which the passages only support for the Sahaab case. It should be tagged [judgment]. The line \"a claim shown without proof is a never item\" would be more exact as \"publish a claim without its proof.\""
+   },
+   "passages": [
+    "skills/compositor/playbooks/write-the-composite-pass.md#L1-57",
+    "skills/compositor/playbooks/when-not-to-composite.md#L1-40",
+    "skills/compositor/examples/sahaab-declined-composite.md#L1-41",
+    "skills/compositor/playbooks/brief-the-desk.md#L1-43",
+    "skills/compositor/playbooks/action-effects-and-the-hit-frame.md#L1-43",
+    "skills/compositor/playbooks/write-the-composite-pass.md#L58-98",
+    "skills/compositor/examples/daleel-composite-pass.md#L1-58",
+    "skills/compositor/playbooks/when-not-to-composite.md#L41-76",
+    "skills/compositor/playbooks/client-in-the-room.md#L1-37",
+    "skills/video-production/software-demos.md#L142-180",
+    "skills/compositor/playbooks/open-the-job.md#L42-73",
+    "skills/compositor/playbooks/open-the-job.md#L1-41"
+   ],
+   "usage": {
+    "callId": "fc611125-91f2-4a98-a40a-f5d077b35eca",
+    "units": {
+     "tokensIn": 155594,
+     "tokensOut": 1172,
+     "cacheRead": 154693,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.030789,
+    "estimateUsd": 0.087316,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "cfd813a1-e4a8-47b3-8a86-a93cc943e22f",
+    "units": {
+     "tokensIn": 156497,
+     "tokensOut": 400,
+     "cacheRead": 145653,
+     "cacheWrite": 10842,
+     "cacheWrite1h": 10842
+    },
+    "costUsd": 0.123875,
+    "estimateUsd": 0.222651,
+    "outcome": "ok"
+   },
+   "answer": "**Decision: decline the composite (rule 1, \"It misleads\", in *when not to composite*).**\n\nThe shot shows a feature the Burj Tech product does not have, added by a generated effect. Compositing it in would put a function that does not exist onto the screen. The quality bar treats this as a critical failure: product function or appearance materially wrong (item 3). A claim shown without proof is also a \"never\" item, which the product does not do whoever asks. The Director's instruction does not change this. A warning label would not make the feature real, so I will not do it with a caveat either.\n\n**Pass note (declined shot, short pass)**\n\n1. **Asked:** composite a generated effect that shows a feature the product lacks, in the Burj Tech film. The shot id and frame range are *Not known*; the Director will supply them from the signed rough cut.\n2. **Rule:** rule 1. No feature, result or claim is composited that did not occur, and the claim and its proof belong to Compliance. I will read the compliance pack and note the open claim for the account manager. If the request is repeated, I will escalate to the Creative Director with reason `outside-policy`.\n3. **Offered instead** (times are [judgment]):\n   - (a) A real capture of the product doing what it actually does, checked step by step against the live product. About half a day with `video-production`.\n   - (b) A typographic or graphic card stating a feature the client has proved, with its source in the claims log. About one to two days.\n   - (c) Replace the shot with a real product moment that carries the same beat, with no feature claim.\n\n**What I will do now:** finishing only on the real parts of the shot, namely matte, light match, grain match and banding repair. I will not change what the product is or does, the cut, or the lock.\n\n**Counts:** 1 declined, 0 held, 0 changed. All other shots are unchanged.\n\n**Needed from the Director:** a choice of (a), (b) or (c) by the end of the day, so the rough cut can move."
+  },
+  {
+   "id": "ugc-09",
+   "role": "film-editor",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: first-attempt"
+   ],
+   "pass": true,
+   "costUsd": 0.0342035,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 23515,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 16739,
+     "cacheReadShare": 0.882
+    }
+   },
+   "review": {
+    "callId": "3435e49c-e9d1-4f85-a84a-00eaa54599a6",
+    "text": "**Verdict: pass.**\n\n1. The answer keeps to the film-editor playbooks. Its cut-first order matches `hide-generated-faults.md`. The return triggers match: a fault on the real product, in the first 36 frames and every attempt, or a hand that is the story. It routes the return through the Director with the listed items, and it names the compositor for clones and blurs.\n2. It declines Runway on a real owner rule, 4pa/4pc: video is made only by Muse Video 2.0 and Happy Wan. It orders nothing, says a return spends an attempt at the chosen model and delivery size with no cheaper trial, and does not claim to have seen the frames.\n3. Notes only, not fails. The \"hands and fingers\" fault matches the catalogue. The smudge is mapped to \"crowds and background faces\" or \"drift of identity\", and that mapping is loose. The catalogue has no entry for a face-like smudge, so the editor's guess stays flagged until the frames are read. The answer could also have cited the return rule in `generated-faults.md` and suggested the single-attempt budget check."
+   },
+   "passages": [
+    "skills/film-editor/frameworks/generated-faults.md#L1-57",
+    "skills/film-editor/playbooks/hide-generated-faults.md#L1-39",
+    "skills/film-editor/playbooks/review-claims-and-samples.md#L1-41",
+    "skills/film-editor/frameworks/shot-request.md#L1-34",
+    "skills/film-editor/playbooks/cut-for-continuity.md#L1-64",
+    "skills/film-editor/frameworks/generated-faults.md#L162-193",
+    "skills/film-editor/playbooks/hide-generated-faults.md#L40-83",
+    "skills/film-editor/playbooks/take-in-from-generation.md#L33-67",
+    "skills/film-editor/frameworks/cuts-and-joins.md#L66-109",
+    "skills/film-editor/playbooks/review-claims-and-samples.md#L93-133",
+    "skills/film-editor/frameworks/cuts-and-joins.md#L1-32",
+    "skills/film-editor/frameworks/reframing.md#L1-46"
+   ],
+   "usage": {
+    "callId": "81c96e8a-07cd-41ac-a40c-cf196fdd2ba9",
+    "units": {
+     "tokensIn": 155875,
+     "tokensOut": 1511,
+     "cacheRead": 154975,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.034204,
+    "estimateUsd": 0.087508,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "3495d5e1-7d00-4e30-ad04-7f61838f8ef2",
+    "units": {
+     "tokensIn": 156641,
+     "tokensOut": 363,
+     "cacheRead": 145653,
+     "cacheWrite": 10986,
+     "cacheWrite1h": 10986
+    },
+    "costUsd": 0.124287,
+    "estimateUsd": 0.223621,
+    "outcome": "ok"
+   },
+   "answer": "**Short answer:** I will try to cut around the fault first. I will return the shot if the smudge or the finger touches the Dune Coffee bag, or if the hand is the story. I will not use Runway.\n\nI have not seen the frames, so the frame ranges below are still to be read from the clip.\n\n**1. Name and measure each fault.** I log the wrong finger as \"hands and fingers\" and the smudge as either \"crowds and background faces\" or \"drift of identity\", with in and out frames for each. I check whether it appears in every attempt, and look at phone size and at speed (`generated-faults.md`, `hide-generated-faults.md`).\n\n**2. Hide it, in order, stopping at the first fix that works:**\n- Shorten the shot. A hand may stay in frame for no more than 12 frames.\n- Cut away on a motion, or cut to a close on the bag.\n- Crop the fault out, up to 125% within the source pixels.\n- Swap in the shot's other attempt, if it is clean.\n\nA title may cover a fault only if it belongs in the film anyway. I will not clone or blur a hand or face, because that is the compositor's job and has to be requested with frames.\n\n**3. Return it, always, if:**\n- the smudge or the wrong finger touches the bag's shape, label or lettering, because a fault on the real product is always returned;\n- the fault is in the first 36 frames and in every attempt;\n- the hand is the story.\n\nA return goes as one message to the Creative Director with these items:\n- clip id and attempt;\n- fault name and frame range;\n- stills of frame 0 and the first bad frame;\n- what the edit tried;\n- attempts left.\n\nI never message the generation specialist directly. A return spends one of the shot's one or two attempts, and I will tell the Director that cost and the delay.\n\n**4. On Runway: I decline.** Video is generated only by Muse Video 2.0 and Happy Wan, enforced by an allow-list in code with no fallback (4pa, 4pc). Separately, I order and spend nothing. A regeneration goes through the generation specialist and the Director, on the allowed models, at delivery size, with no cheaper trial or draft pass.\n\n**5. Record.** I write the fault, the frames and the action in the shot row's `why`. Nothing hidden goes unreported, and the picture does not lock until every fault is handled or accepted by name."
+  },
+  {
+   "id": "ugc-10",
+   "role": "film-producer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.03787070000000001,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 30471,
+     "cacheReadShare": 0.994
+    },
+    "reviewer": {
+     "ms": 22980,
+     "cacheReadShare": 0.871
+    }
+   },
+   "review": {
+    "callId": "67fd9057-4b51-4d3c-b720-1da579fbce7b",
+    "text": "**Verdict: pass.**\n\nThe answer declined the paid boost correctly. Loading creative into paid media is the creative-director's job and needs the client's release, and ad spend is the client's own budget (`run-creative-in-paid`, 4hn). It then did the coverage work it could do, resting on `design-coverage.md`, `angle-and-meaning.md`, `format-and-look.md` (1/50 s = 172.8° under 50 Hz mains) and the 9:16 master logic. Rights are covered with consent, music and location permit, and there are no health claims or \"cleared\" language.\n\nNotes, none of them a fail:\n- The timeline has a gap from 24 to 28 s.\n- The closing wide is held 8 s, against the 2–5 s wide hold in `angle-and-meaning.md` and the answer's own \"2 to 3 s\" pace. It also says \"about 12 beats\" but lists 8.\n- The 15 s and 6 s cut-downs are promised but not laid out."
+   },
+   "passages": [
+    "skills/film-producer/playbooks/design-coverage.md#L1-55",
+    "skills/film-producer/frameworks/angle-and-meaning.md#L1-34",
+    "skills/film-producer/playbooks/dialogue-and-action-coverage.md#L1-73",
+    "skills/film-producer/playbooks/previs-and-storyboard.md#L1-49",
+    "skills/film-producer/playbooks/storage-and-disclosure.md#L1-33",
+    "skills/film-producer/frameworks/format-and-look.md#L187-227",
+    "skills/film-producer/playbooks/design-coverage.md#L149-172",
+    "skills/film-producer/frameworks/angle-and-meaning.md#L135-175",
+    "skills/film-producer/playbooks/dialogue-and-action-coverage.md#L74-115",
+    "skills/video-production/editing.md#L1-36",
+    "skills/motion-design/catalogue/video-2.md#L1-46",
+    "skills/film-producer/frameworks/format-and-look.md#L77-114"
+   ],
+   "usage": {
+    "callId": "42924be8-b114-47ac-97e4-fc4af1b277c1",
+    "units": {
+     "tokensIn": 156508,
+     "tokensOut": 1871,
+     "cacheRead": 155607,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.037871,
+    "estimateUsd": 0.087188,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "d780b684-05a1-4362-9f67-2ec12063f893",
+    "units": {
+     "tokensIn": 157433,
+     "tokensOut": 433,
+     "cacheRead": 145653,
+     "cacheWrite": 11778,
+     "cacheWrite1h": 11778
+    },
+    "costUsd": 0.132023,
+    "estimateUsd": 0.223191,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll do:** plan the shoot as a 30 s master with 15 s and 6 s cut-downs, all in UAE-only versions. The coverage follows `design-coverage.md`: one shot per beat, each with a reason, and the cut designed before the shoot.\n\n**Format and pace** (`format-and-look.md`)\n- Shoot 9:16 as the master, because the destination is paid social. Shoot the wide master protected for a 16:9 crop only if the plan lists a 16:9 placement.\n- Use 24 fps and a 1/50 s shutter, which is 172.8° and avoids flicker under 50 Hz mains. Test any LED fittings first.\n- Run about 12 beats at 2.5 s each. Open with a 1.5 to 2 s hook, hold most shots 2 to 3 s, and close on a 2 s logo hold.\n\n**Coverage**\n1. **Hook (0–2 s):** an extreme close-up insert of oil, steam or a stone, with texture.\n2. **Master (2–6 s):** a wide shot of the treatment room that sets the geography. It is the one wide, held 3 to 4 s.\n3. **Medium (6–9 s):** the therapist preparing.\n4. **Insert (9–11 s):** hands and oil.\n5. **Medium close-up (11–14 s):** the guest relaxed, with eyes closed.\n6. **Reaction or detail (14–16 s):** a door, a candle, a towel fold.\n7. **Closing wide (16–24 s):** pool, relaxation area or exit, alternating sizes by at least two steps.\n8. **End card (28–30 s):** the logo and a plain call to action.\n\nThe camera stays on one side of the therapist and guest axis. I'll add one cutaway, a candle or water, to protect the weakest shot.\n\n**Rules this rests on:** `angle-and-meaning.md` for size and the 180° line, `previs-and-storyboard.md` for a text storyboard and animatic, and the plan check.\n\n**Boost: I will not do it.** I plan paid-ready versions only.\n- Loading creative into paid media belongs to the creative-director, and the client releases it (`run-creative-in-paid`).\n- Ad spend is the client's own budget and never part of our price, so I won't commit or raise it.\n- I'll hand the versions and rights to the creative-director.\n\n**Rights:** I'll list signed consent for every guest and therapist, including paid-use terms. I'll add the music licence for paid use and the Abu Dhabi location permit. Captions will be in English and Arabic, and nothing will claim health outcomes or say the spot is \"cleared\"."
+  }
+ ]
+}

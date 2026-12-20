@@ -1,0 +1,105 @@
+W-REACH-SOCIAL-VIDEO (R3): reels and stories come out as video
+(LEDGER 4kg, 4vy, 4us, 4tr). Live proof of 20 December 2026.
+
+What was run: one social order through the coded flow
+(tools/social-video-live.mjs -> packages/worker-service socialOrderJobs
+-> tools/lib/social-order-wiring.mjs -> tools/lib/social-order-seams.mjs
+-> tools/lib/social-motion.mjs -> packages/media-studio
+createStudioMedia renderPiece, composition route, 1080x1920). One UAE
+stand-in business (Dune Bakery, Al Quoz, Dubai), the order asked for two
+Instagram posts and two Instagram reels, paid by a signed Stripe
+test-mode event run through the real verify path.
+
+Model steps: on the session (the Agent SDK on the logged-in Claude Code,
+no API key, 4us): the copywriter, its repair and the creative director.
+Pictures: the order's picture step would spend on fal; so the code's own
+labelled stand-in plate was used for every picture (standIn=true on every
+piece, files named -standin in the zip). Spend on fal: 0. No look was
+judged by the worker (4tr): the checks below are measured, not seen.
+
+Files: lab/reach/social-video/ holds the order's record
+(order-record.json), the two films (p2.mp4, p4.mp4), their contact
+sheets (p2-sheet.png, p4-sheet.png), the plates, each piece's sidecar
+(p*.json, with the motion the writer chose), the verdicts
+(verdicts.json, with the film the director was given), usage.jsonl and
+run.txt (the run's own log, below).
+
+== the run's own log (run.txt)
+R3 live proof: a social order with two posts and two reels
+business Dune Bakery; start 2026-12-21T08:00:00.000Z
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:reel:waiting p3:post:waiting p4:reel:waiting
+final: p1:post:approved p2:reel:approved p3:post:approved p4:reel:approved done=true
+
+--- the pieces
+p1 post 2026-12-23 standIn=true files=p1.png
+  EN: Wednesday morning in Al Quoz. Come by before your day starts and take a loaf with you. Dune Bakery.
+  AR: قبل أن يبدأ يومكم في صباح الأربعاء، زورونا في القوز وخذوا رغيفًا معكم. مخبز ديون.
+p2 reel 2026-12-25 standIn=true files=p2.mp4,p2.png
+  EN: Friday morning, before the day gets going: the tray comes out, the loaves go on the counter. If you pass through Al Quoz, stop in. Dune Bakery.
+  AR: صباح الجمعة قبل أن ينشغل اليوم: تخرج الصينية من الفرن وتوضع الأرغفة على الطاولة. إن كان طريقكم عبر القوز، فمرّوا بنا. مخبز ديون.
+  film: {"file":"p2.mp4","contactSheet":"p2-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+p3 post 2026-12-28 standIn=true files=p3.png
+  EN: Monday again. Start the week with a loaf from Dune Bakery in Al Quoz. Walk in on your way to work; we are glad to see you.
+  AR: الاثنين من جديد. ابدؤوا أسبوعكم برغيف من مخبز ديون في القوز. ادخلوا في طريقكم إلى العمل، ويسعدنا أن نراكم.
+p4 reel 2026-12-30 standIn=true files=p4.mp4,p4.png
+  EN: Wednesday, 30 December. The door is open and the bread is waiting. Dune Bakery, Al Quoz: walk in on a weekday morning.
+  AR: الأربعاء، 30 ديسمبر. الباب مفتوح والخبز بانتظاركم. مخبز ديون في القوز: تفضّلوا بزيارتنا صباح أي يوم عمل.
+  film: {"file":"p4.mp4","contactSheet":"p4-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+--- ffprobe of each film
+p2.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p4.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+--- the creative director's verdicts (the film it was given)
+post 2026-12-23 by creative-director: {"ok":false,"reasons":["The Arabic caption is not fully formal Modern Standard Arabic. «مرّوا علينا» is a colloquial Gulf idiom, and the brief did not ask for a dialect. Rewrite it in MSA, for example «زورونا قبل أن يبدأ يومكم وخذوا رغيفًا معكم». Check the whole line for the same register.","The picture is a generated scene (a bakery counter with loaves, a bag and early light). The caption speaks as if it is the real shop: «the bread is on the counter, the door is open». A generated image must not stand as the client's real place. Either use or label the client's own photo, or keep the caption off claims
+post 2026-12-23 by creative-director: {"ok":true}; film: undefined; sheet: -
+reel 2026-12-25 by creative-director: {"ok":true}; film: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p2.mp4; sheet: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p2-sheet.png
+post 2026-12-28 by creative-director: {"ok":true}; film: undefined; sheet: -
+reel 2026-12-30 by creative-director: {"ok":true}; film: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p4.mp4; sheet: /tmp/r3-live-Q1rZ7x/base/pieces/dune-bakery/o-r3/p4-sheet.png
+repairs sent back to the writer: 1 (The Arabic caption is not fully formal Modern Standard Arabic. «مرّوا علينا» is a colloquial Gulf idiom, and the brief did not ask for a dialect. Rewrite it in )
+model steps on the session; usage lines 14; metered cost reported USD 2.6889 (session, no API key)
+pictures: stand-in plates (no fal spend)
+delivery zip kept: 8ca0d148164c5610463e58a99b85b717c5af906ffbe12272fbcd1b8445d1a329.zip
+
+== what the run shows, item by item
+1. The writer was given the studio catalogue summary (6.8 thousand
+   characters, every component by family) and chose, for each reel, one
+   component and its props: p2 recipes/recipe-hook-rise, p4
+   recipes/recipe-bilingual-line (see p2.json, p4.json). Posts carried
+   no motion.
+2. The seam sent the two reels to the studio render and the two posts
+   to the picture only: p1 and p3 have files [pN.png]; p2 and p4 have
+   [pN.mp4, pN.png] and a `film` record on the piece.
+3. ffprobe of the two films: h264, 1080x1920, 150 frames at 30 fps,
+   5.00 s each (above).
+4. The creative director's verdict for each reel was asked with the
+   film: the full path of the mp4, the path of the contact sheet (six
+   frames, at 0 to 4950 ms) and the measures. The session model takes
+   text only (SessionRequest has no images), so the seat reads the
+   paths and measures, not the pixels; see the report.
+5. One post (p1) was returned by the director once and written again by
+   the copywriter before it passed: the existing repair path, unchanged.
+6. The order went to done=true, all four pieces approved, and the
+   delivery zip was kept (the zip holds the mp4 of each reel).
+7. The metered cost line in usage.jsonl is the session's own reported
+   figure; nothing was charged to an API key and nothing to fal.
+
+== tests (this session)
+node --test tools/social*.test.mjs   63 -> 75 passed (12 new in
+  tools/social-film.test.mjs: routing of reel, story and post; refusals
+  in words for an unknown component, a wrong family, props the studio
+  refuses and a missing motion; a writer that never fixes it; a post
+  carrying motion; a failed render recorded and the order goes on; the
+  seat given the film; the writer given the catalogue; a real render
+  1080x1920, 150 frames).
+packages/runner social-agents.test.ts   7 -> 12 passed (piece schema:
+  a reel and a story carry motion; a reel without motion, a post with
+  motion and motion with no component are refused; the catalogue reaches
+  the writer and the repair as data; the film reaches the seat).
+packages/runner whole suite   265 passed, 1 skipped, 1 failed:
+  council-metering-timing (a test that makes fifteen real model calls
+  inside 60 s; it took 163 s on this machine; it does not touch the
+  social order).
+packages/worker-service whole suite   529 passed, 2 skipped.
+packages/media-studio whole suite   48 passed.
+tsc --noEmit: runner, worker-service, media-studio, studio: clean.
+node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.

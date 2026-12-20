@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveProps } from '../../../../packages/studio/src/component';
 import { physics2d } from '../../../../packages/studio/src/families/physics2d';
-import { bake, stats } from '../../../../packages/studio/src/families/physics2d/bake';
+import { bake, engineReady, stats } from '../../../../packages/studio/src/families/physics2d/bake';
 import { configOf } from '../../../../packages/studio/src/families/physics2d';
 import { renderPng } from '../../../../packages/vector-kit/src/render';
 import type { StudioNode } from '../../../../packages/studio/src/node';
@@ -22,6 +22,7 @@ function svgOf(n: StudioNode): string {
   return `<${n.tag} ${a.join(' ')}>${kids}</${n.tag}>`;
 }
 
+await engineReady;
 mkdirSync(OUT, { recursive: true });
 const b = bake(configOf(props, ctx(0)));
 writeFileSync(new URL('./bake.json', import.meta.url).pathname,

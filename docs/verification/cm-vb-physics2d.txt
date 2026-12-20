@@ -44,3 +44,10 @@ Spend: USD 0. No fal call, no model step.
 Rows closed (for the lead): t26.
 Left open: icons are plain shapes, not supplied icon art; no picture is
 judged.
+
+Registered run (fix-studio-families-n)
+- Listing the family made the page bundle fail: top-level await in
+  bake.ts is refused by the IIFE bundle. Replaced by a started init
+  (rapierReady) and a guard in bake(). The bundle now builds. The
+  full-renderer proof of physics2d itself is NOT yet run, and node
+  callers must await rapierReady first (see the unit report).

@@ -54,16 +54,18 @@ export function hevcAlphaEncoder(listing: string): string | null {
 
 type Frames = { count: number; start: number; pattern: string };
 
-function listFrames(s: WebAlphaSource): Frames {
+const escaped = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function listFrames(s: WebAlphaSource, dir = s.dir): Frames {
   const pattern = s.pattern ?? "%04d.png";
   const hole = /%0?(\d*)d/.exec(pattern);
   if (!hole) return refuse(`pattern ${pattern} has no frame number`);
   const [head, tail] = pattern.split(hole[0]) as [string, string];
-  const num = new RegExp(`^${head}(\\d+)${tail.replace(/\./g, "\\.")}$`);
-  const nums = fs.readdirSync(s.dir).map((n) => num.exec(n)?.[1])
+  const num = new RegExp(`^${escaped(head)}(\\d+)${escaped(tail)}$`);
+  const nums = fs.readdirSync(dir).map((n) => num.exec(n)?.[1])
     .filter((n): n is string => n !== undefined).map(Number)
     .sort((a, b) => a - b);
-  if (!nums.length) return refuse(`no frames match ${pattern} in ${s.dir}`);
+  if (!nums.length) return refuse(`no frames match ${pattern} in ${dir}`);
   const start = nums[0] as number;
   if (nums.some((n, i) => n !== start + i)) {
     return refuse("frame numbers have a gap");
@@ -172,13 +174,68 @@ async function check(o: WebAlphaOptions, f: Frames, webm: string,
   return compareAlpha(src, dec, cw, ch);
 }
 
+function whole(v: number | undefined, lo: number, hi: number) {
+  return v === undefined || (Number.isInteger(v) && v >= lo && v <= hi);
+}
+
+/** Options that cannot work, refused before any file is touched. */
+function checkOptions(o: WebAlphaOptions): void {
+  if (!(o.fps > 0) || !Number.isFinite(o.fps)) {
+    refuse("fps must be above zero");
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(o.name)) {
+    refuse("the name must be letters, digits, dot, dash or underscore, "
+      + "starting with a letter or digit");
+  }
+  if (!whole(o.maxWidth, 2, 16384)) {
+    refuse("maxWidth must be a whole number from 2 to 16384");
+  }
+  if (!whole(o.crf, 0, 63)) refuse("crf must be a whole number from 0 to 63");
+  if (!whole(o.maxSequence, 1, 10000)) {
+    refuse("the sequence cap (maxSequence) must be a whole number of 1 or "
+      + "more");
+  }
+}
+
+/** The matte must have the colour frames' numbers, none fewer. */
+function checkMatte(o: WebAlphaOptions, f: Frames): void {
+  if (!o.source.matteDir) return;
+  const m = listFrames(o.source, o.source.matteDir);
+  if (m.count !== f.count || m.start !== f.start) {
+    refuse(`the matte has ${m.count} frames numbered from ${m.start}; `
+      + `the colour frames have ${f.count} from ${f.start}: they must `
+      + "match");
+  }
+}
+
+/** What one run writes, so a refused or failed run leaves none of it
+ * and an earlier run's files are never taken for this one's. */
+function clear(o: WebAlphaOptions): void {
+  for (const n of [`${o.name}.webm`, `${o.name}.mov`,
+    `${o.name}.alpha.json`, `${o.name}-seq`]) {
+    fs.rmSync(path.join(o.outDir, n), { recursive: true, force: true });
+  }
+}
+
 /** Makes the web forms of one cut-out loop and proves its edges. */
 export async function packWebAlpha(o: WebAlphaOptions):
   Promise<WebAlphaResult> {
-  if (!(o.fps > 0)) refuse("fps must be above zero");
+  checkOptions(o);
   const f = listFrames(o.source);
+  checkMatte(o, f);
   await needAlpha(o, f);
   fs.mkdirSync(o.outDir, { recursive: true });
+  clear(o);
+  try {
+    return await pack(o, f);
+  } catch (e) {
+    clear(o);
+    throw e;
+  }
+}
+
+async function pack(o: WebAlphaOptions, f: Frames):
+  Promise<WebAlphaResult> {
   const webm = path.join(o.outDir, `${o.name}.webm`);
   await encodeWebm(o, f, webm);
   const { w, h } = await size(webm);
