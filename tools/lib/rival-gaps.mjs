@@ -1,0 +1,117 @@
+// The rival gap list (LEDGER 4sl, 4sn, 4so, 4sq): one file per launch
+// service under org/rival-gaps/. A row says what a rival does best, what
+// ours is, and the gap. A service launches only when no row is open.
+import fs from 'node:fs';
+
+const root = new URL('../../', import.meta.url).pathname;
+export const GAPS_DIR = `${root}org/rival-gaps`;
+
+export const SERVICES = ['website', 'logo', 'social-content', 'seo-geo',
+  'social-campaigns'];
+/** What a client meets (4sl); every rival has a row for each. */
+export const ASPECTS = ['work', 'speed', 'experience', 'arabic',
+  'after-sale', 'delivery', 'price'];
+export const STATUSES = ['open', 'building', 'closed-with-proof',
+  'exception'];
+/** The only exceptions to 4sn (4so). */
+export const EXCEPTIONS = ['domains-hosting', 'outside-uae',
+  'ugc-shoots'];
+/** Rivals beyond the org/*-rivals.json files (4iq showcases, 4ip). */
+export const EXTRA = { website: [
+  { id: 'obys-agency', url: 'https://obys.agency' },
+  { id: 'apple-siri', url: 'https://www.apple.com/siri/' },
+  { id: 'overrrides', url: 'https://overrrides.com' },
+  { id: 'lovable', url: 'https://lovable.dev' },
+  { id: 'figma', url: 'https://www.figma.com/sites/' },
+  { id: 'wix', url: 'https://www.wix.com' }] };
+
+const json = (f) => JSON.parse(fs.readFileSync(`${root}org/${f}`, 'utf8'));
+const urlOf = (r) => r.url ?? (r.host ? `https://${r.host}` : r.id);
+const ids = (f) => json(f).rivals.map((r) => ({ id: r.id, url: urlOf(r) }));
+
+/** The rivals a service must be compared with. */
+export function rivalsOf(service) {
+  const own = {
+    website: () => ids('design-rivals.json'),
+    logo: () => ids('brand-rivals.json'),
+    'social-content': () => ids('social-rivals.json'),
+    'social-campaigns': () => ids('social-rivals.json'),
+    'seo-geo': () => ids('seo-rivals.json'),
+  }[service]();
+  const all = [...own, ...(EXTRA[service] ?? [])];
+  return [...new Map(all.map((r) => [r.id, r])).values()];
+}
+
+export function readGaps(service) {
+  return JSON.parse(fs.readFileSync(`${GAPS_DIR}/${service}.json`, 'utf8'));
+}
+
+const str = (v) => typeof v === 'string' && v.trim().length > 0;
+
+/** Problems in one row, in plain words. */
+export function rowProblems(row, known) {
+  const p = [], at = `row ${row?.id ?? '?'}`;
+  for (const k of ['id', 'rival', 'ours', 'gap', 'unit']) {
+    if (!str(row[k])) p.push(`${at}: ${k} is empty`);
+  }
+  if (!known.has(row.rival)) p.push(`${at}: unknown rival ${row.rival}`);
+  const a = row.aspect, c = row.capability;
+  if (str(a) === str(c)) p.push(`${at}: give an aspect or a capability`);
+  if (str(a) && !ASPECTS.includes(a)) p.push(`${at}: aspect ${a}`);
+  const t = row.theirBest;
+  if (!t || !str(t.url) || !str(t.what) || !str(t.evidence)) {
+    p.push(`${at}: theirBest needs url, what and evidence`);
+  }
+  if (!STATUSES.includes(row.status)) p.push(`${at}: status`);
+  if (row.status === 'closed-with-proof' && !str(row.proof)) {
+    p.push(`${at}: closed without proof`);
+  }
+  if (row.status === 'closed-with-proof' && str(row.proof)
+    && !row.proof.startsWith('private:')
+    && !fs.existsSync(`${root}${row.proof}`)) {
+    p.push(`${at}: proof ${row.proof} is not a file`);
+  }
+  const x = row.exception;
+  if ((row.status === 'exception') !== (x !== undefined)) {
+    p.push(`${at}: status exception and an exception go together`);
+  }
+  if (x !== undefined && (x.ledger !== '4so'
+    || !EXCEPTIONS.includes(x.kind) || !str(x.why))) {
+    p.push(`${at}: an exception names 4so, a kind and why`);
+  }
+  return p;
+}
+
+/** Problems in a whole file: schema, then coverage of every rival. */
+export function fileProblems(service, data) {
+  const p = [];
+  if (data.service !== service) p.push(`service is not ${service}`);
+  if (!Array.isArray(data.rows)) return [...p, 'rows is not a list'];
+  const rivals = rivalsOf(service), known = new Set(rivals.map((r) => r.id));
+  const seen = new Set();
+  for (const row of data.rows) {
+    if (seen.has(row.id)) p.push(`duplicate row ${row.id}`);
+    seen.add(row.id);
+    p.push(...rowProblems(row, known));
+  }
+  for (const r of rivals) for (const a of ASPECTS) {
+    const hit = data.rows.some((x) => x.rival === r.id && x.aspect === a);
+    if (!hit) p.push(`no row: ${r.id} / ${a}`);
+  }
+  return p;
+}
+
+/** The launch gate: refuses a service with any open or building row. */
+export function launchGate(service, data) {
+  const problems = fileProblems(service, data);
+  const open = data.rows.filter((r) =>
+    r.status === 'open' || r.status === 'building').map((r) => r.id);
+  return { ok: problems.length === 0 && open.length === 0,
+    open, problems };
+}
+
+export function counts(data) {
+  const n = { open: 0, building: 0, 'closed-with-proof': 0, exception: 0 };
+  for (const r of data.rows) n[r.status] = (n[r.status] ?? 0) + 1;
+  return n;
+}

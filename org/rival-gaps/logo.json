@@ -1,0 +1,888 @@
+{
+ "note": "Rival gaps of logo (LEDGER 4sl, 4sn, 4so, 4sq).",
+ "service": "logo",
+ "rows": [
+  {
+   "id": "logo.looka.com.work",
+   "rival": "looka.com",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.looka.com.speed",
+   "rival": "looka.com",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.looka.com.experience",
+   "rival": "looka.com",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.looka.com.arabic",
+   "rival": "looka.com",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.looka.com.after-sale",
+   "rival": "looka.com",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.looka.com.delivery",
+   "rival": "looka.com",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.looka.com.price",
+   "rival": "looka.com",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandmark.io.work",
+   "rival": "brandmark.io",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://brandmark.io",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandmark.io.speed",
+   "rival": "brandmark.io",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://brandmark.io",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandmark.io.experience",
+   "rival": "brandmark.io",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://brandmark.io",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandmark.io.arabic",
+   "rival": "brandmark.io",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://brandmark.io",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandmark.io.after-sale",
+   "rival": "brandmark.io",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://brandmark.io",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandmark.io.delivery",
+   "rival": "brandmark.io",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://brandmark.io",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandmark.io.price",
+   "rival": "brandmark.io",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://brandmark.io",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandcrowd.com.work",
+   "rival": "brandcrowd.com",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.brandcrowd.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandcrowd.com.speed",
+   "rival": "brandcrowd.com",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.brandcrowd.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandcrowd.com.experience",
+   "rival": "brandcrowd.com",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.brandcrowd.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandcrowd.com.arabic",
+   "rival": "brandcrowd.com",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.brandcrowd.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandcrowd.com.after-sale",
+   "rival": "brandcrowd.com",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.brandcrowd.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandcrowd.com.delivery",
+   "rival": "brandcrowd.com",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.brandcrowd.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.brandcrowd.com.price",
+   "rival": "brandcrowd.com",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.brandcrowd.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.blinq.me.work",
+   "rival": "blinq.me",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://blinq.me",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.blinq.me.speed",
+   "rival": "blinq.me",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://blinq.me",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.blinq.me.experience",
+   "rival": "blinq.me",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://blinq.me",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.blinq.me.arabic",
+   "rival": "blinq.me",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://blinq.me",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.blinq.me.after-sale",
+   "rival": "blinq.me",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://blinq.me",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.blinq.me.delivery",
+   "rival": "blinq.me",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://blinq.me",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.blinq.me.price",
+   "rival": "blinq.me",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://blinq.me",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.work",
+   "rival": "hihello.com",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.hihello.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.speed",
+   "rival": "hihello.com",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.hihello.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.experience",
+   "rival": "hihello.com",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.hihello.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.arabic",
+   "rival": "hihello.com",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.hihello.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.after-sale",
+   "rival": "hihello.com",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.hihello.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.delivery",
+   "rival": "hihello.com",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.hihello.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.price",
+   "rival": "hihello.com",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.hihello.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.work",
+   "rival": "skyne.com",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.speed",
+   "rival": "skyne.com",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.experience",
+   "rival": "skyne.com",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.arabic",
+   "rival": "skyne.com",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.after-sale",
+   "rival": "skyne.com",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.delivery",
+   "rival": "skyne.com",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.price",
+   "rival": "skyne.com",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.work",
+   "rival": "marrow.red",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.marrow.red",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.speed",
+   "rival": "marrow.red",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.marrow.red",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.experience",
+   "rival": "marrow.red",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.marrow.red",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.arabic",
+   "rival": "marrow.red",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.marrow.red",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.after-sale",
+   "rival": "marrow.red",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.marrow.red",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.delivery",
+   "rival": "marrow.red",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.marrow.red",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.price",
+   "rival": "marrow.red",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.marrow.red",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.vowels.ae.work",
+   "rival": "vowels.ae",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://vowels.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.vowels.ae.speed",
+   "rival": "vowels.ae",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://vowels.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.vowels.ae.experience",
+   "rival": "vowels.ae",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://vowels.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.vowels.ae.arabic",
+   "rival": "vowels.ae",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://vowels.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.vowels.ae.after-sale",
+   "rival": "vowels.ae",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://vowels.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.vowels.ae.delivery",
+   "rival": "vowels.ae",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://vowels.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.vowels.ae.price",
+   "rival": "vowels.ae",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://vowels.ae",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.aimstyle.com.work",
+   "rival": "aimstyle.com",
+   "aspect": "work",
+   "theirBest": {
+    "url": "https://www.aimstyle.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.aimstyle.com.speed",
+   "rival": "aimstyle.com",
+   "aspect": "speed",
+   "theirBest": {
+    "url": "https://www.aimstyle.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.aimstyle.com.experience",
+   "rival": "aimstyle.com",
+   "aspect": "experience",
+   "theirBest": {
+    "url": "https://www.aimstyle.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.aimstyle.com.arabic",
+   "rival": "aimstyle.com",
+   "aspect": "arabic",
+   "theirBest": {
+    "url": "https://www.aimstyle.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.aimstyle.com.after-sale",
+   "rival": "aimstyle.com",
+   "aspect": "after-sale",
+   "theirBest": {
+    "url": "https://www.aimstyle.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.aimstyle.com.delivery",
+   "rival": "aimstyle.com",
+   "aspect": "delivery",
+   "theirBest": {
+    "url": "https://www.aimstyle.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  },
+  {
+   "id": "logo.aimstyle.com.price",
+   "rival": "aimstyle.com",
+   "aspect": "price",
+   "theirBest": {
+    "url": "https://www.aimstyle.com",
+    "what": "not studied yet",
+    "evidence": "none yet"
+   },
+   "ours": "none",
+   "gap": "not studied yet",
+   "unit": "unassigned",
+   "status": "open"
+  }
+ ]
+}
