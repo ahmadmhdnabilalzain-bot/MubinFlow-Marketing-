@@ -2107,5 +2107,13 @@
    "tools/rival-gaps.test.mjs"
   ],
   "why": "Four rival rows are owner exceptions; 4ue is for those ids only."
+ },
+ {
+  "id": "4uf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": "",
+  "why": "no email marketing; only order service mail is sent",
+  "note": "test due: email-and-messaging unavailable, connect-email unwired"
  }
 ]
