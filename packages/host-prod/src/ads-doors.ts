@@ -101,6 +101,29 @@ const GOAL = { enquiries: "LEAD_GENERATION", bookings: "LEAD_GENERATION",
 const LANG = { english: "en", "modern-standard-arabic": "ar",
   "emirati-arabic": "ar" } as const;
 
+/** The form's destination as Meta's own plan names it (pixel, instant
+ * form, store page). An instant form's ads are made from words and a
+ * stored picture, not from a post: each creative needs the picture's
+ * hash kept in `ads-images`; one without is a named hold. */
+function destinationOf(f: MarketingAdsForm, creatives: { id: string;
+  text: { en: string } }[], images: Record<string, string>):
+{ ok: true; destination?: Record<string, unknown> }
+  | { ok: false; why: string } {
+  const d = f.destination;
+  if (!d) return { ok: true };
+  if (d.kind === "pixel") return { ok: true, destination: {
+    kind: "website-sales", pixelId: d.pixelId, event: d.event } };
+  if (d.kind === "app") return { ok: true, destination: { kind: "app",
+    appId: d.appId, store: d.store, storeUrl: d.storeUrl } };
+  const none = creatives.find((c) => !images[c.id]);
+  if (none) return { ok: false, why: `the ad ${none.id} has no stored `
+    + "picture for the instant form to be made from" };
+  return { ok: true, destination: { kind: "instant-form",
+    pageId: d.pageId, link: d.link, form: { id: d.formId },
+    copy: Object.fromEntries(creatives.map((c) => [c.id, {
+      message: c.text.en.slice(0, 500), imageHash: images[c.id]! }])) } };
+}
+
 /** The start day kept with the order (its period), or undefined for
  * an order that was never opened. */
 async function storedStart(h: ProdHost, client: string, order: string):
@@ -126,6 +149,9 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     const none = creatives.find((c) => !posts[c.id]);
     if (none) return { ok: false, why: `the ad ${none.id} has no `
       + "Facebook post of the client's to be made from" };
+    const where = destinationOf(f, creatives, await rec.get<Record<string,
+      string>>("ads-images", `${client}/${order}`) ?? {});
+    if (!where.ok) return where;
     const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
     // The order's stored start, never the clock: a retry of the build
     // must carry the same key.
@@ -134,6 +160,7 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     return { ok: true, objective: OBJECTIVE[f.goal],
       start: `${day}T04:00:00.000Z`, posts, placements: ["feed"],
       optimizationGoal: GOAL[f.goal], billingEvent: "IMPRESSIONS",
+      ...(where.destination ? { destination: where.destination } : {}),
       audience: { id: uuid("audience", client, order), client,
         platform: "meta-ads", name: "UAE audience", source: "targeting",
         targeting: { locations: f.emirates, interests: [], languages: [

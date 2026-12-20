@@ -89,6 +89,14 @@ export interface JobPorts {
   /** The ads management orders (LEDGER 4un): the machine, the daily
    * run and the month's report read these doors; absent: none run. */
   adsOrders?: import("./ads-ports").AdsPorts;
+  /** The ads order's weekly listening digest door (collector, setup,
+   * labeller); absent: no digest. */
+  adsListen?: import("./ads-listen").ListenDeps;
+  /** The ads order's catalogue ads doors (shop feed, platform door);
+   * absent: none. */
+  adsCommerce?: Omit<import("./ads-commerce").CommerceDeps, "ports">;
+  /** The ads order's comment crisis watch doors; absent: none. */
+  adsCrisis?: import("./ads-crisis").CrisisDeps;
 }
 
 /** Where a website order stands, as the order's own records say. */

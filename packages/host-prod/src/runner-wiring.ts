@@ -15,6 +15,9 @@ import { reportMail } from "./runner-mail";
 import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
+import { askOf, REPO } from "./model-ask";
+
+export { askOf };
 
 type Env = Record<string, string | undefined>;
 
@@ -92,8 +95,6 @@ Promise<RunnerWiring["social"]> {
     briefOf: briefOfBook(h) })).ports;
 }
 
-const REPO = path.resolve(import.meta.dirname, "../../..");
-
 /** The rules of the search order's approval, from org/approvals.json:
  * the matter's seat, who it is escalated to, and the returns allowed. */
 export function searchRules(root = REPO) {
@@ -104,45 +105,6 @@ export function searchRules(root = REPO) {
   const seat = a.matters["performance"]!.seat;
   return { seat, escalateTo: a.escalation[seat]!,
     maxReturns: a.maxReturns };
-}
-
-/** One model call by a seat through the knowledge door and the usage
- * gateway (LEDGER 4sk, 4kg): a job of its own under the jobs root with
- * a cap in USD, refused past it. Model: Sonnet 5.5. */
-export async function askOf(env: Env): Promise<Ask | null> {
-  const root = env.MF_JOBS_ROOT;
-  if (!root || !fs.existsSync(path.join(REPO, "tools/lib/claude-ask.mjs"))) {
-    return null;
-  }
-  const u = await import(pathToFileURL(path.join(REPO,
-    "tools/lib/usage.mjs")).href) as { withUsage: Function;
-    jobDir: (r: string, j: string) => string | null;
-    writeCap: (d: string, c: number) => void; readCap:
-    (d: string) => number | null };
-  const c = await import(pathToFileURL(path.join(REPO,
-    "tools/lib/claude-ask.mjs")).href) as { claudeAsk: (a: {
-    model: string; system: string; task: string }) =>
-    Promise<{ text: string }> };
-  const job = env.MARKETING_SEARCH_JOB ?? "INT-search-orders";
-  const dir = path.join(root, "internal", job);
-  if (u.readCap(dir) === null) {
-    u.writeCap(dir, Number(env.MARKETING_SEARCH_CAP_USD ?? "1"));
-  }
-  const g = await import(pathToFileURL(path.join(REPO,
-    "tools/lib/gen-loop-ports.mjs")).href) as { generateWith: (j: unknown,
-    a: (c: Record<string, unknown>) => Promise<unknown>) =>
-    Promise<{ held: boolean; content: string }> };
-  // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
-  // (4ts) it stops at the draft and throws, so nothing is final
-  return async ({ role, system, task }) => {
-    const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
-      service: "seo-geo", task: `${system}\n\n${task}` }, (q) =>
-      u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
-        c.claudeAsk({ ...q, model: q.model as string,
-          system: q.system as string, task: q.task as string })));
-    if (r.held) throw new Error("review held (4ts): the draft is not final");
-    return r.content;
-  };
 }
 
 /** The search orders of a client not yet whole, each with the moment

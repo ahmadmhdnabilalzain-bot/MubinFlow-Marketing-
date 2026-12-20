@@ -51,3 +51,30 @@ export const held = (): Words => ({
     + "Nothing is spent beyond what you approved.",
   ar: "لم نتمكن من إتمام خطوة في إعداد إعلاناتكم ونعمل على إصلاحها. "
     + "لن يُصرف شيء يتجاوز ما وافقتم عليه." });
+
+/** A paid order with no form: asked once, so the hold is not silent. */
+export const needForm = (): Words => ({
+  en: "Your payment is received, but your ads form is not filled in yet. "
+    + "Please fill it in, so we can start your ads service.",
+  ar: "وصلنا دفعكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى "
+    + "نتمكن من بدء خدمة إعلاناتكم." });
+
+const NAME: Record<string, Words> = {
+  meta: { en: "Facebook and Instagram", ar: "فيسبوك وإنستغرام" },
+  tiktok: { en: "TikTok", ar: "تيك توك" },
+  google: { en: "Google", ar: "غوغل" },
+  snapchat: { en: "Snapchat", ar: "سناب شات" },
+  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
+  x: { en: "X", ar: "إكس" },
+  pinterest: { en: "Pinterest", ar: "بنترست" } };
+
+/** A linked account that is not the client's own: told at once. */
+export const notYours = (platform: string): Words => {
+  const n = NAME[platform] ?? { en: platform, ar: platform };
+  return {
+    en: `The ${n.en} ad account you linked is not one of your own, so `
+      + "we have not used it and nothing is started or spent. Please "
+      + "link an ad account that belongs to you.",
+    ar: `حساب إعلانات ${n.ar} الذي ربطتموه ليس حساباً خاصاً بكم، لذلك `
+      + "لم نستخدمه ولم يبدأ أو يُصرف شيء. يرجى ربط حساب إعلانات يخصكم." };
+};

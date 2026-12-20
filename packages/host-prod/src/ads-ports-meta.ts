@@ -26,7 +26,9 @@ export type MetaInputs = { ok: true; objective: Objective;
   start: string; audience: MarketingAudienceSpec;
   /** Each creative's existing Facebook post (`page_post`). */
   posts: Record<string, string>; placements: string[];
-  optimizationGoal?: string; billingEvent?: string }
+  optimizationGoal?: string; billingEvent?: string;
+  /** Where Meta sends people, for leads, sales and installs. */
+  destination?: Record<string, unknown> }
   | { ok: false; why: string };
 /** The account as the connector's `ads.account` answers. */
 export type MetaAccount = { ok: true; account: { id: string; currency: string;
@@ -97,6 +99,7 @@ MarketingCampaignSpec {
       specialAdCategories: ["NONE"], posts: i.posts,
       ...(i.optimizationGoal ? { optimizationGoal: i.optimizationGoal }
         : {}), ...(i.billingEvent ? { billingEvent: i.billingEvent }
+        : {}), ...(i.destination ? { destination: i.destination }
         : {}) } } } as MarketingCampaignSpec;
 }
 
@@ -137,7 +140,13 @@ async function buildMeta(d: MetaAdsDeps, client: string, order: string,
     [ids[n]!, i.posts[c.id] ?? ""]));
   if (!ids.length || Object.values(posts).some((x) => !x)) return no(
     "every creative needs its Facebook post");
-  const spec = specOf(client, order, p, { ...i, posts }, ids, key);
+  const copy = i.destination?.["copy"] as Record<string, unknown>
+    | undefined;
+  // the connector names a creative by its made id, not the order's own
+  const destination = copy ? { ...i.destination, copy: Object.fromEntries(
+    creatives.map((c, n) => [ids[n]!, copy[c.id]])) } : i.destination;
+  const spec = specOf(client, order, p, { ...i,
+    ...(destination ? { destination } : {}), posts }, ids, key);
   return create(d, client, spec, key, p);
 }
 

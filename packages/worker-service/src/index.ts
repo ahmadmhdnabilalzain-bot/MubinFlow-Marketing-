@@ -83,6 +83,17 @@ export { adsReportJobs, REPORT as ADS_REPORT, type MonthReport as
 export { adsCloseJobs, pauseClosed, CLOSED as ADS_CLOSED }
   from "./ads-close";
 export { ADS_JOBS } from "./ads-jobs";
+export { adsFiguresJobs, FIGURES as ADS_FIGURES, figuresWords }
+  from "./ads-figures";
+export { adsListenJobs, type ListenDeps } from "./ads-listen";
+export { adsCommerceJobs, type CommerceDeps } from "./ads-commerce";
+export {
+  adsCrisisJobs, CRISIS as ADS_CRISIS, guardReplies, guardSpend,
+  type CrisisDeps, type CrisisLift,
+} from "./ads-crisis";
+export {
+  adviceFor, preflightMaker, type PanelRead, type PreflightAdvice,
+} from "./ads-preflight";
 export {
   ACTS as ADS_ACTS, adsPreviewLink, adsPreviewOver, recordAdsAct,
   SHOWN as ADS_SHOWN, standInCreatives, type CreativeMaker,

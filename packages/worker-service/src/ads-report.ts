@@ -31,6 +31,12 @@ const pct = (before: number | undefined, now: number): number | null =>
   before === undefined || before <= 0 ? null
     : Math.round((now - before) * 100 / before);
 
+/** The month the report covers is the plan's own: it starts on the
+ * plan's first day and runs as long as its longest platform (WLA-04),
+ * never the order's period, which begins earlier. */
+export const planWindow = (s: AdsState) => ({ start: s.plan!.startDate,
+  days: Math.max(...s.plan!.platforms.map((x) => x.days)) });
+
 /** The month's report: the baseline read before the first start (kept
  * in the order's state) beside the month's figures read now. */
 export async function monthReport(p: AdsPorts, client: string,
@@ -48,7 +54,7 @@ export async function monthReport(p: AdsPorts, client: string,
     rows.push({ platform: x, before, now, change });
   }
   return { client, order, from: period.start, to,
-    before: { from: addDays(period.start, -30),
+    before: s.baselineRange ?? { from: addDays(period.start, -30),
       to: addDays(period.start, -1) }, rows,
     spentAed: rows.reduce((t, r) => t + r.now.spendAed, 0),
     approvedAed: s.money?.totalAed ?? s.plan!.totalAed,
@@ -131,7 +137,7 @@ async function due(e: JobEnv, p: AdsPorts, client: string, order: string,
     return null;
   }
   const cfg = await p.order.config(client, order);
-  const period = { start: cfg.periodStart, days: cfg.periodDays };
+  const period = planWindow(s);
   if (cfg.closed || gulfDate(at) < addDays(period.start, period.days)) {
     return null;
   }
