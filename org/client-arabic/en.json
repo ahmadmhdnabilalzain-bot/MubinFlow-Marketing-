@@ -489,20 +489,20 @@
       "over these pages."
     ],
     "title.ai-robots-unreachable": [
-      "robots.txt cannot be read, so AI crawlers ",
+      "robots.txt cannot be read, so smart-search crawlers ",
       "stay out"
     ],
     "fix.ai-robots-unreachable": [
       "Make /robots.txt answer 200 or 404 so answer ",
       "engines may read the site."
     ],
-    "title.ai-crawler-blocked": "An AI search crawler is blocked",
+    "title.ai-crawler-blocked": "A smart-search crawler is blocked",
     "fix.ai-crawler-blocked": [
       "Let the crawlers that fetch pages for answers ",
       "read the public pages."
     ],
     "title.ai-crawler-partly": [
-      "An AI search crawler is blocked on some pages"
+      "A smart-search crawler is blocked on some pages"
     ],
     "fix.ai-crawler-partly": [
       "Open the pages that should be quoted to the ",
@@ -563,7 +563,7 @@
     "sec.local": [
       "Local search in the UAE (English and Arabic)"
     ],
-    "sec.geo": "Visibility in AI answer engines",
+    "sec.geo": "Visibility in smart answer engines",
     "level.high": "High",
     "level.medium": "Medium",
     "level.low": "Low",
@@ -572,7 +572,7 @@
     "owner.cro-specialist": "Conversion specialist",
     "owner.arabic-editor": "Arabic editor",
     "set.title": [
-      "Your search and AI-answer visibility change set"
+      "Your search and smart-answer visibility change set"
     ],
     "set.lead": [
       "Each change below is written for your site, ",
@@ -593,7 +593,7 @@
       "read the site again."
     ],
     "report.title": [
-      "Search and AI-answer visibility report"
+      "Search and smart-answer visibility report"
     ],
     "pack.readme": [
       "Everything in this pack, and how to use it."

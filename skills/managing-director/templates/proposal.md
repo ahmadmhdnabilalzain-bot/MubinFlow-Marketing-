@@ -86,13 +86,13 @@ Valid until: <YYYY-MM-DD> (30 days from issue).
 How extra work is raised, estimated, approved and billed: a new order, paid
 first; the client's named approver.
 
-## Governance and AI use
+## Governance and smart-tool use
 Contacts: named person and role on each side, one per line; the role is
 the job (an agent id or a title), never how often they act.
 Meeting rhythm: who meets (agent ids and named people), minutes, and
 how often.
 Report date and escalation route.
-AI use: which work AI agents do, that automated readers check it
+Smart-tool use: which work smart agents do, that automated readers check it
 (the `reader-panel` package), the release level for this client, and
 that no person works in the loop: the client may hold any item
 before release.

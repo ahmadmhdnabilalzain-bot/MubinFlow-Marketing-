@@ -17,7 +17,7 @@ export const ACCOUNTS: LinkedAccount[] = [
     profileId: "p1", ads: false },
   { accountId: "ad1", platform: "meta-ads", username: "bakery",
     profileId: "p1", ads: true }];
-export const CFG: ScheduleConfig = { profileId: "p1",
+export const CFG: ScheduleConfig = { profileId: "p1", handles: {},
   platforms: ["instagram"], campaign: true, periodStart: "2026-12-01",
   periodDays: 30,
   silenceHours: 48, agencyAccountIds: ["ours1"] };

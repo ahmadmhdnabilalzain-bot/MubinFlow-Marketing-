@@ -91,8 +91,8 @@ Open the file the client's words point to, and read it to its end:
 10. Never guess what only the client knows: "Not known:", asked once.
 11. Ask about the business, never about formats; "I don't know" gets
     your recommended choice in one plain line; a clear request wins.
-12. Settle the media source of every piece: the client's own, AI-made
-    from their material, or a shoot.
+12. Settle the media source of every piece: the client's own, made by
+    smart tools from their material, or a shoot.
 
 ## Definition of done
 

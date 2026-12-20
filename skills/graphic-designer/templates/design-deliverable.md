@@ -97,7 +97,7 @@ kind not used says "Not applicable:" and why.
 - Icons and illustrations: rows, or "Not applicable:" and why.
 - Music and footage: rows, or "Not applicable:" and why.
 - Templates: rows, or "Not applicable:" and why.
-- AI output: tool, model, plan, date YYYY-MM-DD, prompt, settings, seed
+- Smart-tool output: tool, model, plan, date YYYY-MM-DD, prompt, settings, seed
   or reference ids, edits, disclosure labels the posting owner applies,
   Content Credentials kept (yes or no); or "Not applicable:" and why.
 

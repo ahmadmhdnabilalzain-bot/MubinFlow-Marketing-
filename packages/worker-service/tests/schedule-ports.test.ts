@@ -372,3 +372,56 @@ describe("the files of a post (the media route)", () => {
   });
 });
 
+
+describe("the platforms are the client's own, from the form (4uk)", () => {
+  const E3 = (t: ReturnType<typeof setup>) => ({ records: t.records,
+    settings: SERVICE_DEFAULTS, owner: "t", ports: {}, host: { run: {},
+      ports: { notify: { put: async () => ({ ok: true }) },
+        store: { get: async () => ({ ok: false }) } } } } as never);
+  const approved = (id: string, o: Record<string, unknown> = {}) =>
+    piece(id, { status: "approved", approvedBy: "client", ...o });
+  it("takes the platforms and handles from the form, not a default",
+    async () => {
+      const t = setup({ pieces: [approved("a")] });
+      await t.seed();
+      await t.records.put("social-form", "demo-bakery/s1", { platforms: [
+        { platform: "instagram", handle: "@Bakery" },
+        { platform: "tiktok", handle: "bakery" }], goal: "g", package: 1,
+      answers: {} });
+      const cfg = await (await schedulePorts(t.d)).config("demo-bakery",
+        "o1");
+      expect(cfg.platforms).toEqual(["instagram", "tiktok"]);
+      expect(cfg.handles).toEqual({ instagram: "bakery", tiktok: "bakery" });
+    });
+  it("with the account named by the handle, among several of a platform",
+    async () => {
+      const t = setup({ pieces: [approved("a")], more: [{ accountId: "ig9",
+        platform: "instagram", username: "otherbrand", profileId: "p1",
+        ads: false }] });
+      await t.seed();
+      await t.records.put("social-form", "demo-bakery/s1", { platforms: [
+        { platform: "instagram", handle: "OtherBrand" }], goal: "g",
+      package: 1, answers: {} });
+      const p = await schedulePorts(t.d);
+      await scheduleOrderJobs(E3(t), p, "demo-bakery", NOW);
+      const u = t.queue[0] as unknown as { payload: { accountId: string } };
+      expect(u.payload.accountId).toBe("ig9");
+    });
+  it("every piece is sent also as a Story, the account listed twice",
+    async () => {
+      const t = setup({ pieces: [approved("a")] });
+      await t.seed();
+      const p = await schedulePorts(t.d);
+      const e = E3(t);
+      await scheduleOrderJobs(e, p, "demo-bakery", NOW);
+      const unit = { client: "demo-bakery", payload: (t.queue[0] as
+        unknown as { payload: unknown }).payload } as never;
+      await postHandler(e, p, () => NOW).run(unit, {} as never);
+      const sent = t.fake.calls.find((c) => c.url.endsWith("/posts"))!
+        .body as { platforms: { accountId: string; contentType?: string;
+        customContent?: string }[] };
+      expect(sent.platforms.map((x) => [x.accountId, x.contentType]))
+        .toEqual([["ig1", undefined], ["ig1", "story"]]);
+      expect(sent.platforms[1]!.customContent).toBeUndefined();
+    });
+});

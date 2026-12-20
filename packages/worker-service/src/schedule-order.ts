@@ -70,7 +70,10 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
   const taken = Object.values(r.s.planned).map((x) => new Date(x.publishAt));
   let made = 0;
   for (const x of pieces.filter((y) => !r.s.planned[y.id])) {
-    const acc = r.s.linked.find((a) => a.platform === x.platform);
+    const mine = r.s.linked.filter((a) => a.platform === x.platform);
+    const want = r.cfg.handles[x.platform];
+    const acc = mine.find((a) => want !== undefined && a.username
+      .replace(/^@/, "").toLowerCase() === want) ?? mine[0];
     const from = x.approval ? Date.parse(r.at) : Math.max(Date.parse(r.at),
       Date.parse(x.shownAt) + windowHours(r) * HOUR);
     const [t] = freeInstants(STARTING_SLOTS, new Date(from), 1, taken);
