@@ -1345,7 +1345,8 @@
         "delivered": "Delivered",
         "closed": "Closed"
       },
-      "openJob": "See progress"
+      "openJob": "See progress",
+      "closedNew": "Closed: no reply for 30 days. Please place a new order."
     },
     "account": {
       "profile": "Your profile",

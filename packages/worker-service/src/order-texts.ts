@@ -23,20 +23,6 @@ export function needsYou(step: string, by: string): Words {
     + `${by}.` };
 }
 
-export const remind = (step: string, n: 1 | 2): Words => {
-  const a = asked(step);
-  return { en: `A friendly reminder${n === 2 ? " (our second)" : ""}: `
-    + `we are waiting for you to ${a.en}.`,
-  ar: `تذكير لطيف${n === 2 ? " (الثاني)" : ""}: ننتظر منك: ${a.ar}.` };
-};
-
-export const parked = (): Words => ({
-  en: "We have paused your website order because we have not heard from "
-    + "you. Reply whenever you are ready and we will pick up where we "
-    + "left off.",
-  ar: "أوقفنا طلب موقعك مؤقتًا لأننا لم نسمع منك. ردّ علينا متى كنت "
-    + "جاهزًا وسنكمل من حيث توقفنا." });
-
 export const finished = (): Words => ({
   en: "Your website is complete. Thank you for working with us.",
   ar: "اكتمل موقعك. شكرًا لتعاونك معنا." });
