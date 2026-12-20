@@ -38,6 +38,7 @@ export const RULES = [
   'owner-terms gate detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
+  I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),
   Q(/^packages\/(page-templates|ui-library)\//,
     'site templates and samples'),

@@ -149,7 +149,7 @@ The method (read in this order on a new job):
 - [Open the job](playbooks/open-the-kit-job.md): read first, any kit job.
 - [Find the direction](playbooks/find-the-direction.md): before any layout.
 - Nearest study: [profiles](frameworks/studied-profiles.md),
-  [cards](frameworks/studied-cards.md).
+  [cards](frameworks/studied-cards.md); [owner terms](owner-terms.md).
 - [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md): read
   before setting any Arabic text, and to read the read-back. Playbooks, by job:
 - [Data sheet](playbooks/build-the-data-sheet.md): collect facts.

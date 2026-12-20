@@ -227,7 +227,7 @@ Template, examples, checklists:
   [offer and VAT](examples/furniture-offer-vat.md),
   [implied defects](examples/optician-implied-defects.md),
   [promise check](examples/gym-promise-check.md),
-  [radio route](examples/car-wash-radio.md).
+  [radio route](examples/car-wash-radio.md); [owner terms](owner-terms.md).
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
   [Claims check](checklists/claims-and-policy.md): defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.

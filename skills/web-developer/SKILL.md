@@ -32,6 +32,7 @@ one item on a page fails it. It is the one never list; its item ids
 
 ## Start here: a client's words, then the entry (named as in the Router)
 
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 - "time", "booking", "another country": UAE specifics, then [UAE scope](
   ../uae-market/scope.md): decline the foreign part in a line, pass it on.
 - "client insists", "ship it anyway": Never ship, may bend "The written record".
