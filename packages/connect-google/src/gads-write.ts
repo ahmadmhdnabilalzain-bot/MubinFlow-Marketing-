@@ -201,6 +201,9 @@ async function send(http: Http, url: string,
   if (res.status === 401 || res.status === 403) return refuse(
     "not-connected", `${said}; the sign-in, the developer token or the `
     + "access to the account was not accepted");
+  if ([500, 502, 503, 504].includes(res.status)) return refuse(
+    "provider-error", `google ads answered, try again: ${said
+      .replace(/^google ads: /, "")}`);
   return refuse(res.status === 429 ? "rate-limited"
     : res.status === 400 ? "invalid-input" : "provider-error", said);
 }
@@ -208,14 +211,16 @@ async function send(http: Http, url: string,
 async function create(o: WriteOptions, post: Post, kept: Kept,
   plan: Plan, limit: WriteLimit, key: string, validateOnly: boolean) {
   const seen = kept.get(key);
-  if (seen === "unknown") return refuse("provider-error", "the earlier "
-    + "request with this key got no answer; check the account before "
-    + "trying again");
+  if (seen === "unknown") return refuse("provider-error", "outcome "
+    + "unknown: the earlier request with this key got no clear answer; "
+    + "check the account before trying again");
   if (seen) return marketingOk({ written: seen, repeat: true });
   const dry = (o.build ?? buildPlan)(plan);
   const ops = toOps(plan.customer, dry.changes);
   const why = [...dry.problems, ...(plan.currency === limit.currency ? []
     : ["the plan's currency is not the limit's"]),
+  ...(plan.currency === "AED" ? []
+    : ["the plan's money is in dirhams (AED)"]),
   ...(dry.ready ? mutateWhy(ops, limit) : [])];
   if (why.length > 0) return refuse("invalid-input",
     `nothing was sent: ${why.join("; ")}`);
