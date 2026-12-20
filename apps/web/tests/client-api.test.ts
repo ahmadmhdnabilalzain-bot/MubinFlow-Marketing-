@@ -9,6 +9,9 @@ import { CLIENT, jobWorld } from "./job-world";
 // LEDGER 4qu, 4qw: the client API. E-mailed code in, tokens out;
 // every read and act as a bearer; one client never sees another.
 process.env["MARKETING_AUTH"] = "scripted";
+// push is on for the run: the key route answers only with keys set
+Object.assign(process.env, { VAPID_PUBLIC_KEY: "BKEY-test",
+  VAPID_PRIVATE_KEY: "test", VAPID_SUBJECT: "https://x.test" });
 process.env["MARKETING_OPERATOR_EMAILS"] = "ops@agency.example";
 const OWNER = "owner@kestrel.example";
 const OTHER = "boss@olive.example";
