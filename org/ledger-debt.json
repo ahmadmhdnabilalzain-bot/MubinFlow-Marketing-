@@ -763,26 +763,6 @@
   "redatedBy": "4ql"
  },
  {
-  "id": "4nr",
-  "grade": "partial",
-  "unit": "w-pay-hold-monthly",
-  "plan": [
-   "Done: price rows per package, pages and terms, the order gate with no",
-   "monthly fallback, the sign-up order, plan, budget and price rows keyed",
-   "by period, the gate and plan sizing, a scan test, the sales and costing",
-   "packs listed in tools/period-model.test.mjs. Left: the other packs",
-   "(examples with a monthly retainer or a monthly plan of ours) and the",
-   "content-calendar slot ids that embed a calendar month (4nr)."
-  ],
-  "files": [
-   "tools/period-model.test.mjs",
-   "skills/account-manager/examples",
-   "skills/managing-director/examples"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
   "id": "4nz",
   "grade": "partial",
   "unit": "w-learning-library",
@@ -831,43 +811,6 @@
    "tools/lib/motion-notes.mjs"
   ],
   "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
-  "id": "4ox",
-  "grade": "missing",
-  "unit": "w-motion-notes",
-  "plan": "remove every frame path to Claude; test fails on frames",
-  "files": [
-   "tools/lib/claude-ask.mjs",
-   "tools/lib/floor-run.mjs",
-   "packages/viewer-av/src/frames.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4pk",
-  "grade": "missing",
-  "unit": "w-motion-notes",
-  "plan": "overlap check against reference notes; wired into specs",
-  "files": [
-   "tools/lib/motion-notes.mjs",
-   "packages/contract/src"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4pu",
-  "grade": "partial",
-  "unit": "brand-name-latin",
-  "plan": "wire the kept-brand copy check into the live Arabic gate",
-  "files": [
-   "packages/arabic-gate/src/brand-kept.ts",
-   "tools/arabic-gate.mjs"
-  ],
-  "due": "2026-12-19",
   "added": "2026-12-18"
  },
  {

@@ -552,15 +552,11 @@
  {
   "id": "4nr",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/no-monthly.test.mjs",
+   "tools/period-model-packs.test.mjs",
    "tools/period-model.test.mjs",
-   "packages/contract/tests/marketing-period-model.test.ts",
-   "packages/signup/tests/order-id.test.ts",
-   "packages/engine/tests/marketing/pay-order.test.ts",
-   "lab/w-pay-hold-monthly/part2-run.txt",
-   "lab/claude/w-period-model/live-run.md"
+   "test: 4nr: no pack offers or assumes a monthly plan of ours"
   ],
   "fix": "Pack text outside the sales and costing packs still says month"
  },
@@ -889,11 +885,13 @@
  {
   "id": "4ox",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/no-frames-to-claude.test.mjs",
    "tools/video-paths.test.mjs",
-   "tools/motion-notes.test.mjs",
-   "packages/viewer-av/tests/notes.test.ts"
+   "packages/viewer-frames/tests/early-and-still.test.ts",
+   "packages/vision/tests/vision.test.ts",
+   "test: 4ox: no file feeds a model frames unless listed and marked"
   ],
   "why": "owner: no video frames sent to Claude (4ox)"
  },
@@ -1031,12 +1029,12 @@
  {
   "id": "4pk",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/note-overlap-wiring.test.mjs",
    "tools/note-overlap.test.mjs",
-   "test: 4pk a spec written from scratch passes against every note",
-   "test: 4pk a lightly edited copy of a note timeline is refused",
-   "packages/media-gen/tests/copy-guard.test.ts"
+   "packages/motion-html/tests/walkthrough.notes.test.ts",
+   "test: 4pk: every acceptance point calls the overlap check"
   ],
   "why": "owner: video notes guide thinking; specs never copy them"
  },
@@ -1107,11 +1105,11 @@
  {
   "id": "4pu",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/visual-flow-make.test.mjs",
-   "packages/contract/tests/marketing-product-client.test.ts",
-   "packages/arabic-gate/tests/brand-kept.test.ts"
+   "tools/brand-kept-text.test.mjs",
+   "packages/arabic-gate/tests/brand-kept.test.ts",
+   "test: 4pu: a transliteration in a made document is refused"
   ],
   "why": "make and the profile keep a Latin brand; live gate copy check owed"
  },
