@@ -1,11 +1,22 @@
 // Vendors that charge per call, in the usage meter (LEDGER 4ro): Mailgun
-// (an email sent), X (a post read or written) and ScrapeCreators (one
-// credit a request). The price rows are in usage-prices.json, read on
+// (an email sent) and X (a post read or written); ScrapeCreators is on
+// hold (4ic). The price rows are in usage-prices.json, read on
 // the dates and pages they name. Pure: no file, no network.
 export const VENDOR_HOSTS = {
   "api.mailgun.net": "mailgun", "api.eu.mailgun.net": "mailgun",
   "api.x.com": "x", "api.scrapecreators.com": "scrapecreators",
 };
+
+/** Vendors the owner has put on hold: no call, so no price row is kept
+ * (LEDGER 4ic: no TikTok data purchase until the owner raises it). */
+export const HELD_VENDORS = { scrapecreators: "4ic" };
+
+/** Why a request to a held vendor is refused, or null. */
+export function heldReason(r) {
+  const held = HELD_VENDORS[r.provider];
+  return held ? `${r.provider} is on hold (LEDGER ${held}): no call is `
+    + "sent and no price is kept until the owner lifts it" : null;
+}
 
 /** The price row a request is held at, or null when it is free. */
 export function vendorRow(r) {
@@ -15,7 +26,6 @@ export function vendorRow(r) {
       ? "mailgun/foundation-50k:email" : null;
     case "x": return r.method === "GET" ? "x/post-read"
       : r.method === "POST" ? "x/post-create" : null;
-    case "scrapecreators": return "scrapecreators/request";
     default: return null;
   }
 }
