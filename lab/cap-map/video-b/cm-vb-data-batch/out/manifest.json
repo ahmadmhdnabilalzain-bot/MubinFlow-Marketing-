@@ -1,0 +1,60 @@
+{
+  "template": "template.json",
+  "placeholders": [
+    "city",
+    "lang",
+    "name",
+    "thanks"
+  ],
+  "total": 5,
+  "done": 5,
+  "refused": 0,
+  "failed": 0,
+  "rows": [
+    {
+      "index": 0,
+      "id": "mariam-dubai",
+      "file": "mariam-dubai.mp4",
+      "status": "done",
+      "frames": 90,
+      "bytes": 36515,
+      "seconds": 6.1
+    },
+    {
+      "index": 1,
+      "id": "khalid-sharjah",
+      "file": "khalid-sharjah.mp4",
+      "status": "done",
+      "frames": 90,
+      "bytes": 31866,
+      "seconds": 5.2
+    },
+    {
+      "index": 2,
+      "id": "noura-abudhabi",
+      "file": "noura-abudhabi.mp4",
+      "status": "done",
+      "frames": 90,
+      "bytes": 43716,
+      "seconds": 5.1
+    },
+    {
+      "index": 3,
+      "id": "omar-ajman",
+      "file": "omar-ajman.mp4",
+      "status": "done",
+      "frames": 90,
+      "bytes": 30587,
+      "seconds": 5.2
+    },
+    {
+      "index": 4,
+      "id": "layla-fujairah",
+      "file": "layla-fujairah.mp4",
+      "status": "done",
+      "frames": 90,
+      "bytes": 31943,
+      "seconds": 5.2
+    }
+  ]
+}

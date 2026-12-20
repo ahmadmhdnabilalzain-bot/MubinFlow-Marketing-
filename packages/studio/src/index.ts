@@ -38,3 +38,4 @@ export {
   geoRoute as marketingStudioGeoRoute,
 } from './families/geo';
 export { family as MARKETING_STUDIO_JOINS_FX } from './families/joins-fx';
+export * as marketingStudioBatch from './batch';
