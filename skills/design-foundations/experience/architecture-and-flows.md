@@ -42,7 +42,7 @@ Verified: 2026-12-14
 - Short flow: 3 steps or fewer for booking an appointment; checkout
   about 5 steps in the average e-commerce site [S61] but fewer is better.
 - Guest checkout by default; account creation after the order.
-- Show total cost (including VAT, delivery, fees in AED) before the last
+- Show total cost (delivery and fees in AED) before the last
   step; surprise cost is a leading reason to abandon. [judgment]
 - Every step: a single primary action, a way back, progress shown.
 - Entry points: ads and social links land on the page for that offer,

@@ -107,8 +107,8 @@ client's; no invented proof in any module. [judgment]
 - **Comparison**: job, help a choice. A real table (`th` with `scope`),
   limits and exclusions in a visible note; on a phone, label and value
   rows. Fails when the rival column is a straw man.
-- **Pricing**: job, remove price doubt. Holds price, period, VAT
-  stated, setup fee, renewal and cancellation terms in one view. Fails
+- **Pricing**: job, remove price doubt. Holds price, period,
+  setup fee, renewal and cancellation terms in one view. Fails
   with a price that grows at checkout. See compliance pack.
 - **Team**: job, show who does the work. Holds real names, roles,
   photos supplied. Fails with stock people or invented staff.

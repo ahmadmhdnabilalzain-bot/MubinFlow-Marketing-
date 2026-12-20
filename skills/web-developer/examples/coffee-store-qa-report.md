@@ -113,7 +113,7 @@
 - Secrets check: none in the theme files: pass.
 
 ## Content match
-- Price: VAT-inclusive; cart, checkout and email totals identical on 3
+- Price: final AED; cart, checkout and email totals identical on 3
   test orders (one at AED 138): pass.
 - Offer: the gift-box offer text matches the copy: pass.
 - Phone: matches the copy: pass.

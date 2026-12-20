@@ -88,15 +88,15 @@ Part two: [gateways, messaging and the rest](integrations-more.md).
    checkout) [S20645]; Shopify's checkout keeps
    discounts, tax, shipping and wallets as set in the client's admin.
    We never touch card data. [S219]
-6. **Markets for the UAE.** AED, VAT-inclusive prices and Arabic are
-   set in the client's admin; a headless front end controls
-   `dir="rtl"` and fonts itself. Test the hosted checkout in Arabic.
-   [judgment] The client sets the tax registration and rates.
+6. **Markets for the UAE.** AED prices (VAT only if the client is registered)
+   and Arabic are set in the client's admin; a headless front end controls
+   `dir="rtl"` and fonts itself. Test the hosted checkout in Arabic. [judgment]
+   The client sets the tax registration and rates.
 7. **Cache reads** 60 seconds to 5 minutes; copy to our own catalogue
    only when search or filters need an index. [judgment]
 8. **Test log**: product list, collection, add to cart, cart edit,
    checkout redirect in English and Arabic, one test order on each
-   payment method, order email with VAT and AED, a refund. Done when
+   payment method, order email with the AED total, a refund. Done when
    every line has a screenshot in the `qa-report`.
 
 The client does: open the store and pick a plan, connect payments,

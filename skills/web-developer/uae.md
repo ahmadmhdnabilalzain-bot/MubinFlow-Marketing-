@@ -59,14 +59,10 @@ What changes in this role in the UAE. General market facts live in the
 
 ## Money and tax
 
-- Show prices in AED. The standard VAT rate is 5% [S104]; the mandatory
-  registration threshold is AED 375,000 of taxable supplies in 12
-  months and the voluntary one AED 187,500. [S103]
-- Price tax treatment: the compliance pack (its consumer-protection
-  file) reads Law 15 of 2020 as not setting VAT-inclusive or exclusive
-  display. Advise consumer prices that show the final payable amount,
-  as agency practice, and "excl. VAT" for business buyers; the client's
-  accountant confirms invoice contents. [judgment] See
+- Show prices in AED. We charge no VAT on our own work and write no VAT
+  line, rate or wording for it (4ru). A client's shop shows VAT only if
+  the client says they are VAT registered; the client's accountant
+  confirms invoice contents. [judgment] See
   [compliance](../compliance/SKILL.md) and
   [UAE commerce](frameworks/gulf-commerce.md) settings.
 - The consumer protection law is Federal Law 15 of 2020 with executive
@@ -119,7 +115,7 @@ What changes in this role in the UAE. General market facts live in the
 ## Payments and delivery
 
 Checkout in one line: cards and Apple Pay, pay later (Tabby, Tamara),
-cash on delivery with confirmation and a cap, VAT-inclusive AED prices.
+cash on delivery with confirmation and a cap, final AED prices.
 On Arabic pages keep Western digits for prices and phones unless the
 client's brand says otherwise; see
 [bilingual RTL](playbooks/bilingual-rtl-pages.md) for the numeral rule.
