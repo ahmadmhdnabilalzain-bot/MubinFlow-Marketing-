@@ -6,9 +6,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { register } from 'tsx/esm/api';
 import { floorVerdict } from './floor-gate.mjs';
 import { cacheKey } from './lib/capture-cache.mjs';
 
+// the verdict loads the marketing package, which is TypeScript
+register();
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-cache-'));
 process.env.MF_CAPTURE_CACHE = path.join(tmp, 'cache');
 const PIC = path.resolve(path.dirname(new URL(import.meta.url).pathname),
