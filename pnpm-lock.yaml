@@ -2619,6 +2619,9 @@ importers:
       '@payroll/marketing-connect-zernio':
         specifier: workspace:*
         version: link:../connect-zernio
+      '@payroll/marketing-listening':
+        specifier: workspace:*
+        version: link:../listening
       '@payroll/marketing-pilot':
         specifier: workspace:*
         version: link:../pilot
