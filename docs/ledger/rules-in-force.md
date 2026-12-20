@@ -1599,3 +1599,11 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4ve: "I don't mind if you send one Fable subsession that would actually
   analyze the code and review it deeply and tell you if this code, along with
   the coming upgrades, will let us reach that stage or...
+- 4vf: the social media content order's two packages carry their prices (package
+  1 AED 5,000 a month, package 2 AED 8,000 a month, as 4uk), shown last on the
+  order page. This is the only lift of 4ro: every other price stays held until
+  each service's real cost per order is measured and reported.
+- 4vg: nothing is applied for with any platform yet; the lead first reports,
+  from each platform's current public docs, what access the ads and Search
+  Console connections need, whether an intermediary (Zernio) or the client's own
+  partner grant avoids it, the criteria and the time, and the owner decides.
