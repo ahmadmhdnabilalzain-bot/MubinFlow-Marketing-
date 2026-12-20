@@ -1,0 +1,41 @@
+review-combo-arabic: independent review (LEDGER 4vd), 2026-12-20
+=================================================================
+Scope: combo-order.ts, combo-chat.ts and their tests; the Arabic gate
+code (extract-groups, apply-record, claude-seat scope, gated.json rule).
+
+Bugs found, each with a failing test first, then fixed at its cause:
+1. combo-chat.ts PRICE: a price said as "دراهم", "Dhs 500", "500 Dh",
+   "٥٠٠ د.إ", "pricing", "charge", "كلفة", "$500" passed the chat
+   (4ro). Test: review-combo-chat.test.ts (8 cases).
+2. combo-chat.ts judgeChange: a change whose matter was neither taste
+   nor fact was filed and spent no round (4rl). Same test file.
+3. combo-order.ts openCombo: one order id for both services; blank
+   order ids; a client or id holding "/" (c/x + k = c + x/k) reached
+   another client's records. Test: review-combo-order.test.ts.
+4. arabic-tools-gate.mjs passingGroups: a tools-tier record copied into
+   the seat-tier file (or the reverse) made a group "gated" with one
+   tier only (4vr). Test: tools/review-arabic-gate.test.mjs.
+5. arabic-apply-record.mjs: a line of another group, or a key the store
+   lacks, was written to a new key. Now refused, nothing written.
+6. claude-seat.mjs: the arabic-gate scope opened for ANY call with the
+   job flag (any step, any --work drafting). Now: gate steps only.
+7. arabic-extract-groups.mjs: --check passed when a client message
+   could not be extracted (never gated); a destructured argument gave
+   "undefined" in the text. Now both are listed and --check fails.
+
+Test counts: marketing 2873 -> 2883 (244 -> 245 files); worker-service
+510 -> 513 (+2 skipped as before; 59 -> 61 files after the split);
+tools review file 10 tests; arabic tool tests 20 pass, 0 fail.
+tsc --noEmit clean in both packages; check-lines ok (max 80).
+combo-order.test.ts (410 lines) split: 237 + 195 (live run kept).
+
+Live proof (4kg): the combined order live run, re-run after the fixes
+(COMBO_OUT set; scripted agents, 4sm), printed story:
+sign-up by e-mail code; logo order demo-bakery-2fa875-2026-12-20-45d
+website order demo-bakery-2fa875-2026-12-21-45d, paid by a signed event as well
+combined order opened over both orders; it asks for concept: Your logo and your website share one idea. Choose the concept you like: it is used for both.
+one concept fixed for both: Concept 1.2 (c1-2); logo and website direction are the same: c1-2
+logo order picked the same concept; now {"step":"logo:review","ahead":["logo:delivery","website:council-record"]}
+logo rounds: 0 left (the logo order says: two revision rounds are used (4rl)); website rounds: 2 left
+combined order now {"step":"logo:review","ahead":["logo:delivery","website:council-record"]}
+the client's lines: Your concept is set: Concept 1.2. Your logo and your website both follow it. | The changes for your logo are used. Your website keeps its own changes.

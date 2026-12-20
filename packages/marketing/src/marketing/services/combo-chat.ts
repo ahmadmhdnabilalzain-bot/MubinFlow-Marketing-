@@ -68,8 +68,10 @@ type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
 const MAX_CHANGE = 600;
 const ASKS = /[?؟]/;
 // money words and figures, English and Arabic: the chat never says one
-const PRICE = new RegExp("\\b(aed|dirhams?|prices?|costs?|fees?|usd)\\b"
-  + "|\\d\\s*(aed|د\\.إ)|درهم|سعر|أسعار|رسوم|تكلفة|ثمن", "i");
+const PRICE = new RegExp("\\b(aed|dhs?|dirhams?|prices?|priced|pricing"
+  + "|costs?|costing|fees?|usd|charges?|charged)\\b|[$€£]"
+  + "|\\d\\s*(aed|د\\.إ)|د\\.إ|درهم|دراهم|سعر|أسعار|اسعار|رسوم|تكلفة"
+  + "|تكاليف|كلفة|ثمن|تسعير", "i");
 
 /** The rounds each service of the order has left. */
 export function comboRoundsLeft(c: ComboRecord,
@@ -128,6 +130,11 @@ function judgeConcept(t: ComboAgentTurn, say: string,
 function judgeChange(t: ComboAgentTurn, say: string,
   i: ComboAgentInput): string | null {
   const ch = t.change!;
+  // the agent's word is not trusted: a matter that is neither would
+  // file a change that spends no round
+  if (ch.matter !== "taste" && ch.matter !== "fact") {
+    return "the change is a matter of taste or a fact: say which";
+  }
   const text = marketingChatClean(ch.text, MAX_CHANGE + 1);
   if (text === "" || text.length > MAX_CHANGE) {
     return `the change is 1 to ${MAX_CHANGE} characters`;
