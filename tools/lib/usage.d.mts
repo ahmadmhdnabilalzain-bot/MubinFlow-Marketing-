@@ -69,7 +69,8 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
   requestId?: string }>(spec: { provider: string; model: string;
   estimateUsd: number | ((k: DoorKnowledge) => number);
   expectTokensIn?: number | ((k: DoorKnowledge) => number);
-  query?: string; stepKind?: string; plan?: unknown },
+  query?: string | undefined; stepKind?: string | undefined;
+  plan?: unknown },
 run: (knowledge: DoorKnowledge) => Promise<T>): Promise<T>;
 
 /** What the knowledge door hands a call (LEDGER 4sk): the text to put
