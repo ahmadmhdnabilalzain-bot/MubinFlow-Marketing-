@@ -58,3 +58,17 @@ export function clicheRubric(root = ROOT) {
     + 'fails; name each number it commits in your reason:',
   ...clicheItems(root).map((i) => `${i.n}. ${i.text}`)].join('\n');
 }
+
+/** Ruling 8: the brief's sector decides the exceptions and is recorded
+ * on the route, as one word of the list below or `general`. */
+export const SECTORS = ['general', 'security-hardware', 'eco-hardware',
+  'outdoor-hardware', 'artisanal-craft'];
+
+/** A route with no sector, or one outside the list, is refused: an
+ * exception is never assumed. */
+export function routeSectorFaults(route) {
+  if (!route?.sector) return [fault(9, 'sector-missing', 'the route does '
+    + 'not record the client\'s sector (ruling 8)')];
+  return SECTORS.includes(route.sector) ? [] : [fault(9, 'sector-unknown',
+    `sector "${route.sector}" is not one of ${SECTORS.join(', ')}`)];
+}

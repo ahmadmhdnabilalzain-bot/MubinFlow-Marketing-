@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { assemble, REPO } from './lib/agent-door.mjs';
-import { bannedFor, clicheFaults, clicheItems, clicheRubric, vocabulary }
-  from './lib/logo-ban-cliche.mjs';
+import { bannedFor, clicheFaults, clicheItems, clicheRubric,
+  routeSectorFaults, vocabulary } from './lib/logo-ban-cliche.mjs';
+import { logoPairTask } from './lib/logo-pair.mjs';
 import { cleanDelivery, GUIDE, kitFiles, MARK, MARK_DARK, svg, WORD_EN }
   from './lib/logo-ban-fixture.mjs';
 import { guideFaults, kitFaults, sha } from './lib/logo-ban-kit.mjs';
@@ -41,7 +42,10 @@ test('planted 108 and 109: wordmark in the icon, bad padding', async () => {
 });
 test('planted 142: the Arabic wordmark lighter than the English', async () => {
   const f = kit();
-  f['wordmark-ar.svg'] = svg('0 0 200 40', '<path d="M0 0H60V40H0Z"/>');
+  f['wordmark-ar.svg'] = svg('0 0 200 40', '<path d="M0 0H60V28H0Z"/>');
+  has(await lockupFaults(f), 'ban-142 arabic-shorter');
+  f['wordmark-ar.svg'] = svg('0 0 200 40', '<path d="M0 0H200V8H0Z"/>'
+    + '<path d="M0 32H200V40H0Z"/>');
   has(await lockupFaults(f), 'ban-142 arabic-lighter');
   f['wordmark-ar.svg'] = svg('0 0 200 50', '<path d="M0 0H60V40H0Z"/>');
   has(await lockupFaults(f), 'ban-89 line-height');
@@ -97,6 +101,16 @@ test('clichés: the sector exceptions are 9, 14 and 44 only', () => {
     .map(([, v]) => v.ban);
   assert.deepEqual([...new Set(kept)].sort((a, b) => a - b), [9, 14, 44]);
   assert.ok(bannedFor('eco-hardware').includes('padlock'));
+});
+test('planted ruling 8: a route that records no sector', () => {
+  has(routeSectorFaults({}), 'ban-9 sector-missing');
+  has(routeSectorFaults({ sector: 'cafe' }), 'ban-9 sector-unknown');
+  assert.deepEqual(routeSectorFaults({ sector: 'general' }), []);
+});
+test('the held logo judge reads the cliché rubric', () => {
+  const files = { A: ['a.png'], B: ['b.png'] };
+  assert.match(logoPairTask(files, 'logo'), /Cliché ban/);
+  assert.doesNotMatch(logoPairTask(files, 'pack'), /Cliché ban/);
 });
 test('the judges\' rubric carries the 25 clichés from the standard', () => {
   const items = clicheItems();

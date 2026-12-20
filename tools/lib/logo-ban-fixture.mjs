@@ -32,11 +32,16 @@ export const PALETTE = [
 const DOS = ['Keep clear space', 'Use the supplied files', 'Use the dark '
   + 'version on dark', 'Keep the colours', 'Scale together'];
 const list = (a) => a.map((x) => `- ${x}`).join('\n');
-const AR_DO = (x) => `استخدم الملفات المعتمدة ${x}`;
-const AR_NO = (x) => `لا تمدد الشعار أو تغير ألوانه ${x}`;
+const AR_DO = (x) => `\u0627\u0633\u062a\u062e\u062f\u0645 `
+  + `\u0627\u0644\u0645\u0644\u0641\u0627\u062a `
+  + `\u0627\u0644\u0645\u0639\u062a\u0645\u062f\u0629 ${x}`;
+const AR_NO = (x) => `\u0644\u0627 \u062a\u0645\u062f\u062f `
+  + `\u0627\u0644\u0634\u0639\u0627\u0631 \u0623\u0648 `
+  + `\u062a\u063a\u064a\u0631 \u0623\u0644\u0648\u0627\u0646\u0647 ${x}`;
 export const GUIDE = {
   en: `# Do\n${list(DOS)}\n# Don't\n${list(DOS.map((x) => `Never ${x}`))}`,
-  ar: `# افعل\n${list(DOS.map(AR_DO))}\n# لا تفعل\n${list(DOS.map(AR_NO))}`,
+  ar: `# \u0627\u0641\u0639\u0644\n${list(DOS.map(AR_DO))}\n`
+    + `# \u0644\u0627 \u062a\u0641\u0639\u0644\n${list(DOS.map(AR_NO))}`,
 };
 
 /** The kit's files, with a PNG og image drawn by the canvas library. */

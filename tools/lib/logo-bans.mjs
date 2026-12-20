@@ -3,7 +3,7 @@
 // listed in GATES (and in org/logo-bans.json, which a test keeps in
 // step). A fault is a string "ban-<item> <code>: <why>". The judges'
 // rubric covers the rest of the 150 (docs/standards/logo-bans.md).
-import { clicheFaults } from './logo-ban-cliche.mjs';
+import { clicheFaults, routeSectorFaults } from './logo-ban-cliche.mjs';
 import { colourFaults } from './logo-ban-colour.mjs';
 import { guideFaults, kitFaults } from './logo-ban-kit.mjs';
 import { lockupFaults } from './logo-ban-lockup.mjs';
@@ -46,7 +46,8 @@ export async function logoBansGate(d) {
     surface: () => surfaceFaults({ light: d.light, dark: d.dark }),
     kit: () => kitFaults(files, d.manifest),
     guide: () => guideFaults(d.guide),
-    cliche: () => clicheFaults(d.mark ?? {}, d.route),
+    cliche: () => [...routeSectorFaults(d.route),
+      ...clicheFaults(d.mark ?? {}, d.route)],
     reuse: () => reuseFaults({ svg: none(d.master), client: d.client,
       spec: d.spec }, d.library, d.delivered),
   };

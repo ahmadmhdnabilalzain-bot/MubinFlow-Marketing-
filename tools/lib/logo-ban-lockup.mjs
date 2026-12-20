@@ -52,20 +52,35 @@ export async function appIconFaults(svg) {
   return out;
 }
 
-/** Item 142 (and 89): the two wordmarks share one line height and the
- * Arabic carries at least 95 % of the English ink. */
+/** Presence of a wordmark: the height of its ink and the mean height
+ * of ink per column (so a short word is not judged by its length). */
+async function presence(svg, vb) {
+  const m = inkMask(await render(svg, Math.round(vb.w * 4),
+    Math.round(vb.h * 4)));
+  const b = bboxOf(m);
+  return b ? { h: b.y1 - b.y0 + 1, mean: area(m) / (b.x1 - b.x0 + 1) }
+    : { h: 0, mean: 0 };
+}
+
+/** Item 142 (and 89): the two wordmarks share one line box; the
+ * Arabic ink is at least 95 % of the English in height and at least
+ * 70 % in mean ink per column (a short Arabic word with tall, thin
+ * joins carries less ink per column; calibrated on Noto Sans Bold
+ * against Noto Sans Arabic Bold, where the matched pair reads 76 %). */
 export async function presenceFaults(en, ar) {
   if (!en || !ar) return [];
   const [a, b] = [viewBoxOf(en), viewBoxOf(ar)];
   if (!a || !b) return [fault(142, 'no-viewbox', 'a wordmark has no viewBox')];
   if (Math.abs(a.h - b.h) > 0.01 * a.h) return [fault(89, 'line-height',
-    'the two wordmarks are not cut to one line height')];
-  const px = (v, vb) => render(v, Math.round(vb.w * 4), Math.round(vb.h * 4));
-  const [ie, ia] = [area(inkMask(await px(en, a))), area(inkMask(await px(ar,
-    b)))];
-  return ia < 0.95 * ie ? [fault(142, 'arabic-lighter', `the Arabic wordmark `
-    + `carries ${(ia / ie * 100).toFixed(0)}% of the English ink (needs 95%)`)]
-    : [];
+    'the two wordmarks are not cut to one line box height')];
+  const [pe, pa] = [await presence(en, a), await presence(ar, b)];
+  const out = [];
+  if (pa.h < 0.95 * pe.h) out.push(fault(142, 'arabic-shorter', `the Arabic `
+    + `ink is ${(pa.h / pe.h * 100).toFixed(0)}% of the English height`));
+  if (pa.mean < 0.7 * pe.mean) out.push(fault(142, 'arabic-lighter',
+    `the Arabic carries ${(pa.mean / pe.mean * 100).toFixed(0)}% of the `
+    + 'English ink per column'));
+  return out;
 }
 
 /** Every lockup fault of a kit's files. */

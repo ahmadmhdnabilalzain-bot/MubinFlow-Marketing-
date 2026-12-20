@@ -34,9 +34,13 @@ export function kitFaults(files, manifest) {
   return out;
 }
 
+const DO_AR = '\u0627\u0641\u0639\u0644|\u0645\u0627 \u064a\u062c\u0628';
+const NO_AR = '\u0644\u0627\\s*\u062a\u0641\u0639\u0644|'
+  + '\u0645\u0627 \u0644\u0627 \u064a\u062c\u0628';
 const heads = {
-  en: [/^#+\s*do(?:'|’)?s?\b/im, /^#+\s*don(?:'|’)?t/im],
-  ar: [/^#+\s*(?:افعل|ما يجب)/m, /^#+\s*(?:لا\s*تفعل|ما لا يجب)/m],
+  en: [/^#+\s*do(?:'|\u2019)?s?\b/im, /^#+\s*don(?:'|\u2019)?t/im],
+  ar: [new RegExp(`^#+\\s*(?:${DO_AR})`, 'm'),
+    new RegExp(`^#+\\s*(?:${NO_AR})`, 'm')],
 };
 const bullets = (t, h) => {
   const at = t.search(h);
