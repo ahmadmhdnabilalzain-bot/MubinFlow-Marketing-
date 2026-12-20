@@ -450,9 +450,9 @@
  },
  {
   "id": "4ef",
-  "class": "superseded",
+  "class": "fact",
   "grade": "n/a",
-  "why": "Marked superseded in the 4lc audit; later entries govern",
+  "why": "owner sources list; in force, see 4ef-c",
   "evidence": [],
   "fix": "none"
  },

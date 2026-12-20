@@ -25057,6 +25057,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/claude-uncapped.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// LEDGER 4ui: no money cap stops or refuses a Claude ",
+    "call, ever (it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/client-record.ts",
    "rules": 1,
    "kinds": "all",
@@ -25625,9 +25640,11 @@
    "words": [
     "/** A request holds 20 MB at most; far less is asked. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30650,12 +30667,12 @@
   },
   {
    "id": "packages/runner/src/budget.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// one, so that an estimate is never low for want of a ",
-    "name. ⏎ /** What the next turn will cost at most, in ",
-    "micro-dollars. */"
+    "// never a limit: no money cap stops or refuses a Claude ",
+    "run (4ui). A run ⏎ // one, so that an estimate is never ",
+    "low for want of a name."
    ],
    "check": "code",
    "evidence": [
@@ -40305,6 +40322,22 @@
    ]
   },
   {
+   "id": "skills/business-kit-designer/owner-terms.md",
+   "rules": 5,
+   "kinds": "logo-and-identity",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/business-kit-designer/playbooks/build-the-data-sheet.md",
    "rules": 6,
    "kinds": "logo-and-identity",
@@ -44420,6 +44453,22 @@
     "4. Notice: one change, its date, what the member must do, ",
     "where to ask. ⏎ halves, never a blend in one sentence ",
     "[judgment]. When to depart:"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/community-manager/owner-terms.md",
+   "rules": 5,
+   "kinds": "social-content social-campaigns",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48554,6 +48603,22 @@
    "kinds": "website social-content seo-geo",
    "words": [
     "Never send copy in a message body without the field names."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/copywriter/owner-terms.md",
+   "rules": 5,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59491,6 +59556,22 @@
    ]
   },
   {
+   "id": "skills/film-editor/owner-terms.md",
+   "rules": 5,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/film-editor/playbooks/ai-assisted-post.md",
    "rules": 2,
    "kinds": "ugc-photo-video",
@@ -62061,6 +62142,22 @@
     "Read when a generated clip or set must be accepted on a ",
     "number as well as ⏎ on the eye, or when a redo must ",
     "reproduce an earlier result. The eye pass"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/generation-specialist/owner-terms.md",
+   "rules": 5,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -67997,6 +68094,22 @@
     "used in a sentence. This file holds the part a logo ",
     "designer must hand ⏎ default and never flips an axis ",
     "[judgment]. A funny brand that makes"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/logo-designer/owner-terms.md",
+   "rules": 5,
+   "kinds": "logo-and-identity",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78201,6 +78314,22 @@
    ]
   },
   {
+   "id": "skills/performance-lead/owner-terms.md",
+   "rules": 5,
+   "kinds": "social-campaigns",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "skills/performance-lead/playbooks/accept-or-constrain-au",
     "tomation.md"
@@ -80775,6 +80904,22 @@
    "words": [
     "release level. Pause, never delete: history feeds bidding. ",
     "⏎ never reached the count [judgment]."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/ppc-specialist/owner-terms.md",
+   "rules": 5,
+   "kinds": "social-campaigns",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85747,6 +85892,22 @@
     "release a batch only if every page passes the same test ",
     "and a sample ⏎ (4.6.6); raters' marks do not directly set ",
     "rankings. [S10201]"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/seo-specialist/owner-terms.md",
+   "rules": 5,
+   "kinds": "seo-geo",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97699,6 +97860,22 @@
     "MB. [S724] Do not copy that: the budget above stands for ",
     "client sites. ⏎ Rule: KTX2 at 4096 on a side is still ",
     "large; 2048 at most, and one"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/owner-terms.md",
+   "rules": 5,
+   "kinds": "website",
+   "words": [
+    "keep a client. Pricing is parked: never quote or hint at a ",
+    "price (4qq, 4qy). ⏎ pieces, social included, get one free ",
+    "change per piece (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",

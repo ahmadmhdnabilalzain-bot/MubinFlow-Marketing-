@@ -74,7 +74,10 @@ test('a dry maker plans from the concept and files no layout', async () => {
   assert.equal(r.ok, false);
   assert.equal(r.records, undefined);
   assert.match(r.plan.task, /one idea/);
-  assert.doesNotMatch(r.plan.task, /template/i);
+  // The carried bans may name templates ("- No ... template cards");
+  // the task itself must not point the maker at one.
+  const own = r.plan.task.split('\n').filter((l) => !/^- No /.test(l));
+  assert.doesNotMatch(own.join('\n'), /template/i);
 });
 
 test('planted: the scan would catch a template import', () => {

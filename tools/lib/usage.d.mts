@@ -59,13 +59,18 @@ export function gatedHttp(r: {
   body?: string | undefined; bytes?: Uint8Array | undefined;
 }): Promise<{ status: number; headers: Record<string, string>;
   body: Uint8Array }>;
-/** One metered call of a command-line model (LEDGER 4mm): the cap is
- * held against `estimateUsd` before `run`; the line is added whether the
- * call worked or not. `run` returns the cost it reports. */
+/** One metered call of a command-line model (LEDGER 4mm, 4ui): the line
+ * is added whether the call worked or not, with `estimateUsd` as its
+ * expected cost beside the actual one (no cap refuses a Claude call; one
+ * over its expectation is flagged). `expectTokensIn` is the step's norm
+ * for the input, for the flag's reason. `run` returns the cost it
+ * reports. */
 export function gatedCommand<T extends { costUsd: number; units?: object;
   requestId?: string }>(spec: { provider: string; model: string;
-  estimateUsd: number }, run: (knowledge: DoorKnowledge) =>
-  Promise<T>): Promise<T>;
+  estimateUsd: number | ((k: DoorKnowledge) => number);
+  expectTokensIn?: number | ((k: DoorKnowledge) => number);
+  query?: string; stepKind?: string; plan?: unknown },
+run: (knowledge: DoorKnowledge) => Promise<T>): Promise<T>;
 
 /** What the knowledge door hands a call (LEDGER 4sk): the text to put
  * into its system prompt, and the record of what it carries. */

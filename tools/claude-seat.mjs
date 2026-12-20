@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
 import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
-import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
+import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
@@ -69,24 +69,21 @@ function claude(alias, system, task) {
 /** The door's prefix and whether the API's cache holds it now. */
 const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
 
-/** One metered call through the usage gateway; `cap` is the call's
- * own spend cap (a seat's reply the small one). */
-async function oneCall(a, { model, system, task, cap, step, base }) {
+/** One metered call through the usage gateway. No cap holds it
+ * (LEDGER 4ui): its expected and actual cost are logged, and a call
+ * over its expectation is flagged. */
+async function oneCall(a, { model, system, task, step }) {
   const alias = aliasOf(model);
   const r = await withUsage({ job: a.job, step: step ?? a.step,
     role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
     provider: "anthropic", model, query: task,
+    stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, 0, warmth(k)) }, async (k) => {
+      task, 0, warmth(k)),
+    expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
+      task) }, async (k) => {
     const full = withKnowledge(system, k);
-    // every call has a cap, held before it is made (4td)
-    // what the loop adds (4ty: pool segments, its form) is not counted
-    // in the seat's reply cap; the run's budget holds it
-    const over = seatCostProblem(alias, base
-      ? withKnowledge(base.system, k) : full, base?.task ?? task, cap, 0,
-    warmth(k));
-    if (over) throw new Error(`seat spend refused: ${over}`);
     const j = JSON.parse(await claude(alias, full, task));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix);
@@ -116,9 +113,7 @@ async function generated(a, system, task, d = {}) {
     ?? cfg.workServices?.[a.work];
   const r = await generateWith({ id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
-    step: `${a.step}-${c.step}`, base: { system, task },
-    cap: c.model === cfg.models.review ? callCapUsd()
-      : seatCapUsd() }),
+    step: `${a.step}-${c.step}` }),
   { config: d.config ?? cfg });
   fs.writeFileSync(`${a.out}.loop.json`, JSON.stringify(r.record, null, 1));
   return r;
@@ -180,8 +175,7 @@ export async function main(argv, d = {}) {
       + `USD ${r.costUsd.toFixed(4)}`);
     return;
   }
-  const r = await oneCall(a, { model: a.model, system, task,
-    cap: callCapUsd() });
+  const r = await oneCall(a, { model: a.model, system, task });
   fs.writeFileSync(a.out, r.text);
   fileDraft(a, r.text);
   console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);

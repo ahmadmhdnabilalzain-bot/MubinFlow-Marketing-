@@ -16,6 +16,7 @@ import { marketingOpenJob, marketingRaiseNoHost } from
 import { runScheduler, writeBuild } from
   '../packages/site-deploy/src/index.ts';
 import { schedulerDeps } from './lib/scheduler-wiring.mjs';
+import { gatedFetch } from './lib/usage.mjs';
 
 const DAY = 86_400_000, OP = 'operator-own';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sched-run-'));

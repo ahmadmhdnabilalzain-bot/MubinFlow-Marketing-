@@ -21,9 +21,6 @@ import { writeCap } from "../lib/usage.mjs";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-live-"));
 process.env.MF_JOBS_ROOT = path.join(tmp, "jobs");
-process.env.MF_CLAUDE_UNCAPPED_FILE = path.join(tmp, "uncapped.json");
-fs.writeFileSync(process.env.MF_CLAUDE_UNCAPPED_FILE, JSON.stringify({
-  CLAUDE_UNCAPPED_DURING_BUILD: true }));
 const calls = [];
 useSpawn(fakeClaude(calls));
 const say = (s = "") => console.log(s);

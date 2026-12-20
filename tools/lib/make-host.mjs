@@ -138,9 +138,10 @@ function metered(inner, spec, deps, lc) {
     step: spec.name ?? spec.artifact, role: spec.agent,
     root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
   async () => {
-    const model = lc.modelFor(r.model);
+    const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      estimateUsd: estimateUsdOf(limits) }, async (k) => {
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
+    async (k) => {
       const end = await inner.run({ ...r, model,
         system: withKnowledge(r.system, k) });
       return { costUsd: end.costMicros / 1e6, units: {},
@@ -175,7 +176,8 @@ export async function runStep(w, spec, deps = {}) {
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
-    shared: lc.shared(spec.shared),
+    ...(spec.shared ? { shared: spec.shared } : {}),
+    ...(deps.loop ? { loop: deps.loop } : {}),
     ...(deps.jobsRoot ? { jobsRoot: deps.jobsRoot } : {}) });
   const tools = w.tools.forRun({ client: w.client, agent: spec.agent,
     task, step });

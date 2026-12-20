@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { planned } from
   "../../marketing/tests/marketing/services/w1-kit";
 import { seedClient } from "../../pilot/src/seed";
-import { answerAll } from "../../pilot/tests/kit";
+import { answerAll, tempRun } from "../../pilot/tests/kit";
 import { queuedMessages } from "../src/client-messages";
 import { memoryRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
@@ -27,9 +27,10 @@ type Decs = ReturnType<typeof decisionsOf>["decisions"];
 /** A pilot whose client has approved its plan and every document before
  * the pieces: the person's part is played by the decisions file, as the
  * pilot's own proofs play it, and the pieces then wait for the client. */
-async function atThePieces(regulated: boolean) {
+async function build(regulated: boolean) {
+  const folder = tempRun();
   const c = movingClock(NOW);
-  const p = await open({ clock: c.clock });
+  const p = await open({ clock: c.clock, folder });
   const profile = regulated ? { profile: { regulated: { verdict:
     "regulated", value: true, source: "client-stated", sectors: [],
     decidedAt: "2026-12-06T08:00:00Z" } } } : {};
@@ -46,7 +47,20 @@ async function atThePieces(regulated: boolean) {
     if (more.length === have.length) break;
     have = more;
   }
-  return { p, c };
+  await p.close();
+  return folder;
+}
+
+// The walk to the pieces is the same for every test: it is made once for
+// each kind of client, and each test opens its own copy of the folder.
+const built = new Map<boolean, Promise<string>>();
+
+async function atThePieces(regulated: boolean) {
+  if (!built.has(regulated)) built.set(regulated, build(regulated));
+  const copy = tempRun();
+  fs.cpSync(await built.get(regulated)!, copy, { recursive: true });
+  const c = movingClock(NOW);
+  return { p: await open({ clock: c.clock, folder: copy }), c };
 }
 
 const piece = async (p: Awaited<ReturnType<typeof open>>) => {

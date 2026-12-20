@@ -26,6 +26,28 @@ in ledger order:
 
 ## First-pass moved bullets
 
+Full originals by entry id (second 4uh pass)
+
+The whole text of every entry the second pass shortened is in these files,
+in ledger order:
+
+- `docs/ledger/readings/part-01.md`: 3a to 4j
+- `docs/ledger/readings/part-02.md`: 4k to 4ac
+- `docs/ledger/readings/part-03.md`: 4ad to 4au
+- `docs/ledger/readings/part-04.md`: 4av to 4bs
+- `docs/ledger/readings/part-05.md`: 4bt to 4dh
+- `docs/ledger/readings/part-06.md`: 4di to 4ep
+- `docs/ledger/readings/part-07.md`: 4eq to 4fv
+- `docs/ledger/readings/part-08.md`: 4fw to 4hm
+- `docs/ledger/readings/part-09.md`: 4hn to 4ix
+- `docs/ledger/readings/part-10.md`: 4iy to 4kk
+- `docs/ledger/readings/part-11.md`: 4kl to 4lt
+- `docs/ledger/readings/part-12.md`: 4lu to 4ox
+- `docs/ledger/readings/part-13.md`: 4oy to 4sg
+- `docs/ledger/readings/part-14.md`: 4sh to 4uh
+
+## First-pass moved bullets
+
 4ab
 
 <!-- history -->

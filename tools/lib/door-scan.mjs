@@ -25,6 +25,9 @@ export const NOT_CALLS = {
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
 };
 
+/** Door callers that send no task text to retrieve from (and why). */
+export const NO_QUERY = {};
+
 /** Files that pass a caller's usage context on: the caller names the
  * service (LEDGER 4tz). */
 export const SERVICE_FROM_CALLER = {
@@ -64,6 +67,10 @@ export function fileProblems(name, text) {
   if (bare.length && !door && !/^packages\/runner\/src\//.test(name)) {
     out.push(`${name}: runs a model session with sdkSession outside `
       + "doorSession");
+  }
+  if (CMD.test(t) && !/\bquery\b/.test(t) && !NO_QUERY[name]) {
+    out.push(`${name}: calls through gatedCommand without a \`query\`: `
+      + "the door retrieves passages from the task it sends (4tz)");
   }
   if (CMD.test(t) && !CARRIES.test(t)) {
     out.push(`${name}: calls through gatedCommand but never puts the `

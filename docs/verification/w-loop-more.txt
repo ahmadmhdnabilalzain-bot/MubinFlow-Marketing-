@@ -1,0 +1,20 @@
+W-LOOP more sites live scenario (LEDGER 4ty, 4kg, 4ua), 2026-12-20, USD 0.
+Command: node --import tsx tools/fixtures/gen-loop-more-scenario.mjs
+Real: chatAsk over claudeAsk (liveAsk's path), the gateway and door, the
+package plan's liveWriter, makeModel3d, the pre-make gate (unpaused in a
+test kit), the pool. Fake: the model command and the renders.
+Part B opens the review hold in a test config only.
+----------------------------------------------------------------------
+PART A: the shipped hold
+TALK held: draft@claude-sonnet-5-5; answer "DRAFT v1 for:  as the door pac"
+  record: chat-draft, pool website/rules,website/order-steps
+PLAN held: model calls draft; not made: review held (4ts): the plan is not final
+3D held: renders nano-banana-3,hunyuan-3d; held: no model is final
+
+PART B: hold open (test config only)
+TALK open: draft@claude-sonnet-5-5 review@claude-opus-5-5 draft@claude-sonnet-5-5; answer "DRAFT v1 for: e\\\":\\\"quality-ba"
+  record: final, pool website/rules,website/order-steps
+PLAN open: model calls draft,review; plan made: Sleep safe tonight
+3D open: renders nano-banana-3,hunyuan-3d,nano-banana-3,hunyuan-3d; final model, record final
+
+FLOOR record: final, steps pool:done draft:done review:done adjust:done final:done, models claude-sonnet-5-5/claude-opus-5-5

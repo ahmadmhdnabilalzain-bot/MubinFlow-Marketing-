@@ -160,11 +160,6 @@ video editor that the content agents must hold.
 The owner's words are in
 `docs/direction/2026-12-06-owner-direction-7.md`.
 
-### 4g. Boosting money and the margin (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-8.md`.
-
 ### 4h. What the client is shown to expect (owner, 2026-12-06)
 
 The owner's words are in
@@ -295,20 +290,6 @@ work must meet, and decides:
 
 ### 4aa. Rules the second round of reviews settled (lead, 2026-12-06)
 
-### 4ab. Publishable by the leader of the category (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-28.md`. He scored the
-second sample 2 out of 10 and asked whether a leading coffee brand
-would publish it. It would not, and the lead's own score was wrong.
-
-### 4ac. A full toolbox for making video (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-29.md`. The media agents
-are to have HyperFrames, Remotion and the other tools of that kind,
-and to master them.
-
 ### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
 
 The owner's words are in
@@ -389,11 +370,6 @@ The owner's words are in
 
 The owner's words are in
 `docs/direction/2026-12-06-owner-direction-40.md`.
-
-### 4av. More agents, and editing software of the first rank (owner, 2026-12-06)
-
-The owner's words are in
-`docs/direction/2026-12-06-owner-direction-41.md`.
 
 ### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
 
@@ -911,10 +887,7 @@ The owner's words are in
 
   - **Owner, also**: "Logo & Brand Identity"
 
-### 4ea. No cancellations; one free revision (owner, 2026-12-11)
-
-- **Owner's words**: "There is no cancellations. He gets one revision free that
-  has to have clear feedback that is workable, not a full rework"
+### 4ea. No cancellations (owner, 2026-12-11)
 
 - **Owner, same day**: "There is nothing called we cant deliver. Literally no
   excuse at all"
@@ -1416,10 +1389,8 @@ The owner's words are in
 
 ### 4gl. Content and campaigns are two packages (owner, 13 Dec)
 
-- **Owner**: social media is two packages. Content: the agency makes
-  the posts and reels; once paid, the client downloads them from the
-  app as one zip, organised for any scheduling tool, and the agency
-  says plainly that it does not post. No account is connected.
+- **Content** (replaced by 4un): the content package now makes and
+  schedules the pieces; see 4uk, 4ul, 4un.
 
 - **Owner**: campaigns: the client connects Instagram and Meta (and
   other platforms) through the platforms' official, most complete
@@ -1590,14 +1561,6 @@ The owner's words are in
   own website; then the owner shares material and tests the product
   as a normal customer with his own apps, which is the real test.
 
-### 4hd. A quotation within minutes, work in parallel (owner, 14 Dec)
-
-- **Owner**: an enquiry (for example a Dubai clinic) gets its
-  quotation in 5 to 10 minutes, and 10 is already too long. The work
-  runs in parallel: one agent reads the client's website and social
-  accounts while others prepare; the team agrees and the quote goes
-  out. With 50 clinics the agency cannot answer a week later.
-
 ### 4he. The flow to a quotation, restated (owner, 14 Dec)
 
 - **Owner** (restating 4q direction-43, 4ci, 4fu, 4gj): any business comes in
@@ -1652,14 +1615,6 @@ The owner's words are in
 
 - **Owner**: package 1 is AED 5,000 a month; package 2 is AED 8,000
   a month.
-
-### 4hk. Quote on the worst case; test a cheaper footage model (owner, 14 Dec)
-
-- **Owner**: the quote stays on the worst case (Seedance 2.5 at USD 1
-  a second, 4hi). For making the footage, a cheaper Alibaba model may
-  match or beat Seedance. Before choosing, run the same prompt on both
-  (a 15-second sample) and learn where each is stronger; the agency
-  may use a mix.
 
 ### 4hl. A stored rivals study for every sector; a case study (owner, 14 Dec)
 
@@ -1793,11 +1748,6 @@ The owner's words are in
 
   - **Owner, also**: "what the client must give"
 
-### 4hx. Three names on the cards (owner, 14 Dec)
-
-- **Owner**: the logo package covers business cards for three
-  names.
-
 ### 4hy. Editable card template for more names (owner, 14 Dec)
 
 - **Owner**: the agency readies cards for three names and shares the
@@ -1818,14 +1768,6 @@ The owner's words are in
 
 - **Owner**: there is no native Gulf Arabic reviewer. The lead finds
   a tool or method to verify Gulf Arabic without one.
-
-### 4ia. Meta data through the owner's company accounts (owner, 14 Dec)
-
-- **Owner**: no new accounts for this product. All the owner's apps
-  sit under the owner's existing company social accounts (Instagram,
-  Facebook, TikTok, LinkedIn, YouTube). The owner opens a local
-  session on the laptop and the lead drives the browser there to
-  finish the Meta set-up.
 
 ### 4ib. The website is the web-developer agent's test (owner, 14 Dec)
 
@@ -1850,21 +1792,10 @@ The owner's words are in
   looks. The agent also upgrades the owner's own website
   (mubinflow.ae), not the HR app.
 
-### 4ie. MubinFlow becomes a brand of sector products (owner, 14 Dec)
-
-- **Owner**: mubinflow.ae started as HR and payroll; an insurance
-  app was then built on it. The brand stays MubinFlow, with one app
-  per sector: MubinFlow - Insurance Broker, MubinFlow - Marketing,
-  MubinFlow - Legal, and more sectors later.
-
 ### 4if. Logo and colour palette stay the same (owner, 14 Dec)
 
 - **Owner**: the MubinFlow logo and colour palette remain as they
   are.
-
-### 4ig. Where mubinflow.ae lives (owner, 14 Dec)
-
-- **Owner**: the mubinflow.ae source is in the platform repository.
 
 ### 4ih. mubinflow.ae is a full rework: the product family (owner, 14 Dec)
 
@@ -1881,20 +1812,6 @@ The owner's words are in
   recommendations.
 
   - **Owner, also**: "smartest agency in the UAE"
-
-### 4ij. A tagline in place of "smartest"; sector descriptions (owner, 14 Dec)
-
-- **Owner**: replace "the smartest agency in the UAE" with a catchy,
-  professional line, written by us. Every product gets a description
-  for its sector, and each product is the all-in-one system for that
-  sector:
-  - F&B: everything a venue needs, from ERP and CRM to table
-    bookings, customer service and purchasing.
-  - Legal: everything a law office needs: cases, follow-up with the
-    courts, CRM.
-  - Projects: construction projects, every part of a project; being
-    built in its own repository, due about a week from now.
-  - Event Management and later sectors: the same concept.
 
 ### 4ik. Agents decide copy and design by best practice (owner, 14 Dec)
 
@@ -2246,11 +2163,6 @@ The owner's words are in
   director judging against premium references before page use; three picture
   calls, about 0.21 USD.
 
-### 4kn. The owner's own Gemini heroes are the bar (owner, 16 Dec)
-
-- **Owner**: "i meant still the random pictures i shared from gemini look much
-  better."
-
 ### 4ko. The owner's R1 picture is the base (owner, 16 Dec)
 
 - **Owner**: ran the lead's R1 prompt in Gemini and shared the result ("thats
@@ -2277,11 +2189,6 @@ The owner's words are in
 
 - **Owner**: "what is the agent building. we already said what is done already
   is bad".
-
-### 4kt. As many pictures as the site needs (owner, 16 Dec)
-
-- **Owner**: "not only three. whatever is needed to have the perfect looking
-  website".
 
 ### 4ku. Five concepts, five pictures, then the set (owner, 16 Dec)
 
@@ -2681,6 +2588,7 @@ The owner's words are in
   delivered our end of the deal". Meaning: no agent, flow or policy issues a
   credit or a refund, on any service; the master plan's credit and refund line
   (4nn) does not apply.
+  Rule: no credits or refunds on any service. Revision rounds are two (4qr).
 - **4np** (2026-12-17) Owner: "the backup method for all those PDF guides is
   that we ask the client for username and password credentials, and the agent
   would open the browser, log in, and do everything ... if someone is saying
@@ -2747,6 +2655,9 @@ The owner's words are in
   "so all the previous judgement was wrong since they never check if the post is
   actually logical" and "how would the agent generate such picture at the first
   place?".
+  Rule: every judged piece must make sense: each picture shows the business and
+  subject named in its copy, and a judge fails any piece where it does not,
+  whatever its other scores.
 - **4oh** (2026-12-18) Owner proposed a creative-director rubric (hook and big
   idea, narrative arc, brand distinctiveness and art direction, copy punch and
   voice, proof and risk reversal, editorial restraint; deductions for a template
@@ -2760,6 +2671,10 @@ The owner's words are in
   in a loop communication and wiring?" and "the standards that the judge is
   following need to be applied to the agent generating and who ever is involved
   cause that would reduce the amount of errors".
+  Rule: in the live flow, a piece the judge sends back goes back to the agent
+  that made it, with the judge's reasons, per-aspect shortfalls and
+  creative-director notes in its next input, and is judged again, up to the
+  round limit, then held for the operator.
 - **4oj** (2026-12-18) Owner: "i think we need to hold on judging for a while".
   Building and fixture tests go on; work that needs a judged round stops at
   "ready to judge".
@@ -2768,6 +2683,9 @@ The owner's words are in
   judge parameters and benchmark".
 - **4ol** (2026-12-18) Owner: "knowledge is shared, the only difference is that
   the judge is on opus which makes him a bit sharper in notes and reviews".
+  Rule: the judge and the agents who make and review a piece draw on the same
+  knowledge (the same packs, standards, references and benchmark); the judge
+  differs only in running on the Opus seat.
 - **4om** (2026-12-18) Owner: "once all currents builds are passed, green and
   merged update me again. no more judging till i say so" and "current builds
   wont hold their job for judging. instead the skip that part". Current units
@@ -2832,6 +2750,9 @@ The owner's words are in
 - **4pa** (2026-12-18) Owner: "the only models for videos that we will use from
   now on are: the new muse from meta, the new happy wan from ali baba. these are
   the best in terms of cost to value."
+  Rule: video is made only by Muse Video 2.0 and Happy Wan (not Prime), enforced
+  by an allow-list in code with no fallback; footage costing moves from Seedance
+  (4hi) to the dearer of the two.
 - **4pb** (2026-12-18) Owner, on 4oz and 4pa: the live-action sheet and the two
   video models are "for ugc / cinematic / live action videos / multi shot
   narratives"; "for vector ui motion design tools, and customised work with walk
@@ -2842,6 +2763,10 @@ The owner's words are in
   briefed with sheet A.
 - **4pc** (2026-12-18) Owner: "and for images just nano banana 3. anything else
   in the code remove it".
+  Rule: pictures are made only by Nano Banana 3; every other picture model, and
+  every video model but the two of 4pa, is removed from the code (adapters,
+  routing rows, prices, prompt dialects), not just blocked, and a test fails if
+  a model off the two lists is named in a generation path.
 - **4pd** (2026-12-18) Owner: each generation model is reached through the API
   that gives the most control and functions over it. Per model the richest
   provider is chosen by reading the real input schemas (fal.ai, Higgsfield, the
@@ -2946,13 +2871,14 @@ The owner's words are in
   live", then chose "Keep names, mark Live".
   Owner, also: "MubinFlow for Insurance Brokers"
   Owner, also: "MubinFlow Marketing"
+  Rule: the live products keep the names in the signed brief ("MubinFlow for
+  Insurance Brokers", "MubinFlow Marketing"); the six coming-soon products keep
+  the "MubinFlow - X" names (4ir).
 - **4qb** (2026-12-18) Owner: "No cap", then "For anything till we finish".
 - **4qc** (2026-12-18) Owner: "Yea contact page is better".
 - **4qd** (2026-12-18) Owner: "Yea of course", to the lead's plan to run the
   mubinflow.ae concept step again after the am-25 fix (one run, stop at the
   owner's pick).
-- **4qe** (2026-12-19) Owner: "The concepts should have a visual
-  representation".
 - **4qf** (2026-12-19) Owner, on the lead's plan for coded preview pages:
   "Previews are not codes. Basically each concept need to be transformed into an
   image generation prompt that exactly represents the concept. Thats it. So 5
@@ -2965,10 +2891,13 @@ The owner's words are in
   understand how the landing page will look like. Cause thats the main reason
   the concepts are important. If they just words that wont be applied then they
   are not concepts anymore".
+  Rule: a concept binds the build.
 - **4qi** (2026-12-19) Owner: "Stay on fal". Nano Banana 3 previews (4qf) are
   made through fal, as 4pd chose for the model, not through Google's own API.
 - **4qj** (2026-12-19) Owner, with five sample images: "The concepts preview
   should be in similar style".
+  Rule: each 4qf preview is the landing page's first screen as a desktop shot,
+  in that style.
 - **4qk** (2026-12-19) Owner: "Yea" to the lead starting the paid preview run
   (4qf, 4qj) as soon as the free checks and the free preflight pass, without
   asking again. Estimate: about USD 2.54 at most for five concepts.
@@ -2998,17 +2927,30 @@ The owner's words are in
   agency in the UAE ... I can name a lot of people, a lot of agents, companies,
   even random chats that can do better outputs than this ... I've injected so
   much ... and yet I'm getting trash."
+  Rule: the way agents make work changes, not one output: quality of the idea
+  and the craft comes first and is measured against the best (leaders and a
+  fresh model), and compliance rules check the work after it is made instead of
+  shaping it.
 - **4qp** (2026-12-20) Owner: "audit the whole workflow ... This is a fully
   automated company that there won't be any human interface in terms of the
   operation or anything ... If there's anything that doesn't make sense, or you
   can upgrade to make the customer experience ... smoother and better, do it.
   I'm giving you green light." Then: "Yea client interaction is definitely
   needed. But i mean there is no human from the app side."
+  Rule: no step of an order waits on a person from our side (operator, owner,
+  lead, managing director): every such step is done by an agent or by the code,
+  with a fallback when it fails.
 - **4qq** (2026-12-20) Owner: "Yeah, the prices, I didn't set them up because I
   didn't know the actual cost till now, so I couldn't set the pricing. So don't
   worry about the pricing and anything related to payment now."
+  Rule: pricing and payment are parked: no work on prices, payment, deposits,
+  receipts, change-order pricing or billing until the owner reopens them; the
+  flow must not block on them meanwhile.
 - **4qr** (2026-12-20) Owner: "Yeah, 2 rounds of revisions. That's the maximum
   that we can do."
+  Rule: every client order includes two revision rounds and no more; the client
+  is told this up front, the flow counts the rounds, and a third request is not
+  taken as a revision round.
 - **4qs** (2026-12-20) Owner: "No, there isn't a deposit. They pay the full
   amount in advance, which I'm gonna set later once I know the actual costing."
   Rule: no deposit; the client pays the full price before work starts; the
@@ -3025,6 +2967,10 @@ The owner's words are in
   hosted on the same website "mubinflow.ae" so when someones presses "start" for
   mubinflow - marketing, the app should launch. Later also I will build a mobile
   map based on it."
+  Rule: the client app for MubinFlow Marketing is built now, served under
+  mubinflow.ae (it must feel like the same website); the Start button for
+  MubinFlow Marketing on the site opens it; every screen's data comes through
+  one API so a mobile app can be built on it later.
 - **4qv** (2026-12-20) Owner: "You can use the knowledge we have and tools in
   the repo. I am expecting to see an astonishing Result in the visuals and user
   experience. It has to feel like a big company made it such as "anthropic" or
@@ -3038,9 +2984,16 @@ The owner's words are in
   action or command lets anyone mark an order paid.
 - **4qy** (2026-12-20) Owner: "Change orders as well is not applicable, prices
   will be set and no manual adjustments".
+  Rule: there are no change orders and no manual price setting or adjustment
+  anywhere: every price comes from the set price list (when the owner sets it,
+  4qq); no screen, action or command lets anyone set or change a price on an
+  order.
 - **4qz** (2026-12-20) Owner: "Live checks are automated as well. It should
   require human intervention" (read, from "automated as well" and 4qp, as
   "should not require").
+  Rule: the check that a client's site is live runs automatically (fetch the
+  domain, match the delivered build, record the result as the system); no person
+  confirms it and the live-check screen goes.
 - **4ra** (2026-12-20) Owner: "For the read only, thats a dashboard that i can
   open and check the status of the app in all its aspects and generate reports
   accordingly in all types needed."
@@ -3048,8 +3001,14 @@ The owner's words are in
   ambition. every client would like to have the best thing. we can treat small
   business like they are weak and doesnt deserve a professional top notch
   quality" (read as "can't").
+  Rule: every order's vision is written big and ambitious, whatever the client's
+  size; no read, brief, concept or copy frames a client as small, modest or
+  limited, or lowers the bar for it.
 - **4rc** (2026-12-20) Owner: "i think you should open sub sessions instead of
   more tasks here".
+  Rule: new units of work go to full sub-sessions on their own machines
+  (Sonnet), each on its own branch, not to in-session workers on the lead's
+  machine; the lead's machine keeps integration and review only.
 - **4rd** (2026-12-20) Owner: "yea it should not require. operation of the app
   should be fully automated and senior agents in the organization chart should
   approve stuff depending on the matter itself. agents should act like a real
@@ -3134,6 +3093,9 @@ The owner's words are in
   with gaps. everything has to be closed fully and merged in green ... when you
   say something is done, am assuming its perfect and we wont end up with bugs
   later".
+  Rule: a unit is done only when every gap its worker reported is closed, the
+  full check set is green on the integration branch (not only the unit's own
+  tests), and a live run is filed.
 - **4rw** (2026-12-20) Owner, the services of the module: "website / logo
   including (business cards, email signatures, stamps) / social media content
   creation / SEO, GEO AND RELATED SERVICES / social media scheduling and
@@ -3150,6 +3112,11 @@ The owner's words are in
   email with the preview link should be shared with the customer with 48 hours
   reminder. they have to log in and approve or share comments for a one free
   revision".
+  Rule: every content piece made for a client (social and the other content
+  services) is emailed to the sign-up address with a preview link at once; the
+  client signs in to approve it or comment.
+  Rule: silence on social posts approves after 48 hours. Revision rounds are
+  two (4qr).
 - **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how to host".
   Rule: we never sell, register or resell domains, and never host (4qt); our
   help with going live is guidance only: the zip guides (4rx) and answers in the
@@ -3166,9 +3133,6 @@ The owner's words are in
   unchanged.
   Owner, also: "the app visuals and pictures you shared with me earlier are 100%
   rejected and no where near my vision"
-- **4sb** (2026-12-20) Owner: "you can generate pictures using nano banana using
-  google api you have and animate them as well. and in terms of my logo and
-  brand identity you have to follow".
 - **4sc** (2026-12-20) Owner sent two app mock-ups: "at least something like
   this".
 - **4sd** (2026-12-20) Owner: "all our agents should have this as a rule: BANNED
@@ -3183,6 +3147,11 @@ The owner's words are in
   was made with ai in 2 minutes'; I want them to have a premium feel of what we
   deliver".
   Owner, also: "would a viewer guess this was generated?"
+  Rule: the lead's ruling on each clash, the anti-cheap list and the
+  machine-made list are kept in docs/standards/ui-bans-2.md (text in
+  docs/briefs/w-k-ui-bans-2.md) and bind every agent like 4sd; every picture and
+  page faces a "would a viewer guess this was generated?" judge, and a yes fails
+  it.
 - **4sf** (2026-12-20) Owner: "ARTWORK, ILLUSTRATION & MEDIA RULES (ZERO
   TOLERANCE)": no hand-coded SVG illustration (inline SVG only for 16-24 px
   one-colour UI icons at 1.25 px), no flat geometric or Corporate Memphis art,
@@ -3197,6 +3166,9 @@ The owner's words are in
   sessions only. they are for the repo code. my agents need to follow the
   guidelines fully." and "we always generate pictures with nano banana 3 so we
   have no issues."
+  Rule: 4sd, 4se and 4sf are coded into the product: every MubinFlow agent that
+  designs, writes, reviews or judges carries them in its prompt and its checks,
+  and a test fails if one does not.
 - **4sh** (2026-12-20) Owner sent 200 banned patterns in ten groups (layout,
   type, colour, artwork, icons, motion, forms and flows, copy and bilingual
   craft, performance and engineering, brand polish): "check these and add them
@@ -3221,10 +3193,17 @@ The owner's words are in
   that to the owner and the owner lifts it.
 - **4sn** (2026-12-20) Owner, the most important part of 4sl: "there isnt a
   thing that they can do and we cant".
+  Rule: for each launch service, every capability each filed rival offers (read
+  from their public pages, with the source) is listed and matched to ours; a
+  capability we lack blocks that service's launch until built and proven, and is
+  reported to the owner.
 - **4so** (2026-12-20) Owner, on the exceptions to 4sn: "for domains and market
   outside UAE i am fine as i have no plans for those. for ugc and shoots, we
   will [need] time to register enough people thats why i simply cant launch them
   at the same time".
+  Rule: the only exceptions to 4sn are selling domains or hosting (4rz), markets
+  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
+  enough talent is registered (4rw).
 - **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we serve all size.
   small, mid and big companies." Rule: MubinFlow's audience is UAE businesses of
   every size, small, mid-sized and large; no page, brief or pack for our own
@@ -3238,17 +3217,28 @@ The owner's words are in
   studied piece by piece (for websites, horizonx.so and the 4iq showcases).
 - **4sr** (2026-12-20) Owner, as client zero, on the mubinflow.ae read-back with
   amendment 3: "its correct and feel free to upgrade it".
+  Rule: the read-back is confirmed with those words; our writers and the concept
+  council may raise the copy and ideas above the summary, within its facts and
+  every rule; no fact changes.
 - **4ss** (2026-12-20) Owner showed two designs (an app screen set and a
   business-kit company profile) that broke 4sd-4sh and asked why. Cause found by
   the lead: the rules reached the workers as briefs before they reached the
   code; the rules module, the code checker and the door binding for 4se-4sh were
   not yet merged, so nothing stopped a breach, and the lead's own review did not
   catch them first.
+  Rule: no screen, page, document or picture is shown to the owner or a client
+  until the code checker passes on it, the agent door shows it carried every
+  bound rule, and the lead has reviewed it against the full list; work made
+  before a rule was added is re-checked against it.
 - **4st** (2026-12-20) Owner, after the two failing designs: "i dont want
   similar issues to pop up later. i said dont consider something is done unless
   its proven".
 - **4su** (2026-12-20) Owner: "its not just who makes the design. everyone
   involved need to have the same guidelines and brief".
+  Rule: every agent that touches an order (intake, strategy, writing, pictures,
+  design, build, review, approval, judging, account and support seats) carries
+  the same full rule set (4sd-4st, the whole standard, not a per-role slice) and
+  the same signed brief with its amendments.
 - **4sv** (2026-12-20) Owner, on the mubinflow.ae read-back: "summary is fine,
   just make sure all apps are labeled this way: mubinflow - insurance brookers,
   mubinflow - marketing, mubinflow - Event Management, mubinflow - project
@@ -3272,6 +3262,10 @@ The owner's words are in
   flow and the agent door (a side door, 4lc), and the code checker that would
   stop a breach (check-ui-bans, W-K) is still not on keen, so each worker only
   self-audits.
+  Rule: no visual work proceeds until check-ui-bans is on keen and wired into
+  `npm run check` over lab/ and apps/; every visual commit runs it; a visual
+  made outside the flow is never a deliverable, only an input the flow's own
+  agents may use.
 - **4ta** (2026-12-20) Owner gave "for logos guidelines: 150 THINGS TOP BRANDS
   NEVER DO IN LOGO DESIGN (FLAGSHIP BLACKLIST)" in five groups (clichés 1-25,
   geometry 26-50, colour 51-75, wordmark and bilingual craft 76-105, scale and
@@ -3404,12 +3398,17 @@ The owner's words are in
 - **4uf** (2026-12-20) Owner, on email: "We don't do marketing campaigns for
   emails ... We don't have that service ... I don't want to get involved in
   email marketing campaigns ... I have already an email."
+  Rule: no email marketing service; no campaign or bulk email for anyone. The
+  only mail sent is the order service mail to the person who ordered.
 - **4ug** (2026-12-20) Owner, on the sending mailbox: "It's a Microsoft email
   ... I can link it to you later." Rule: the order service mail of 4uf is sent
   from the owner's existing Microsoft mailbox, linked by the owner himself
   later; its address is never written in the repository.
 - **4uh** (2026-12-20) Owner, on the ledger: "if there are contradicting stuff
   that we updated them later, then you can remove the old version of it."
+  Rule: when a later entry replaces an earlier one, the earlier one is removed
+  from LEDGER.md (git history keeps it), and the ledger holds only rules in
+  force; the lead's technical readings and history move out of it to docs/.
 - **4ui** (2026-12-20) Owner, on spend caps: "Don't put any cap on anything
   now. Anything we're doing now here in Claude sessions ... Don't put caps,
   because in many cases I've realized that an interruption happened because of
@@ -3423,7 +3422,7 @@ The owner's words are in
   feel when I talk to you here ... I talk, I share attachment, I get feedback,
   it's interactive communication ... for social media, you will need to
   propose to me what is the most suitable workflow." Rule: every client
-  service runs as a chat conversation; the lead proposes the social workflow.
+  service runs as a chat conversation; the social order's shape is 4uk.
 - **4uk** (2026-12-20) Owner, on the social media content order: "social
   media is different. So there should be ... a sort of a form with
   checkboxes ... they select the social media platforms ... a logo of every
@@ -3442,7 +3441,73 @@ The owner's words are in
   Instagram ... approve, then we have the full access." Rule: the social
   content order opens with a form (platform tick-boxes with logos and
   handles, preset goals, package 1 = four pieces a week, package 2 = seven),
-  then a public-profile study with a rotating loading screen, one round of
-  questions, prices shown last (AED 5,000 and 8,000, same for any number of
-  platforms), payment on the same page, then account connection. Open with
-  the owner: client passwords (4rz), posting (4gl), billing period.
+  then a public-profile study with a rotating loading screen, the briefing
+  conversation (4ul), prices shown last (AED 5,000 and 8,000, same for any
+  number of platforms), payment on the same page, then account connection.
+  Story reuse, scheduling and the briefing are set by 4ul and 4um.
+- **4ul** (2026-12-20) Owner, correcting 4uk: "the package will include
+  scheduling as well, and that's why we need to connect to the API ... If you
+  are able to manage this connect button to be really smooth, then yeah ...
+  it's not only these questions ... Maybe this client, he has some actual
+  pictures ... it has to be an open conversation ... it's not a code chat,
+  it's LLM ... as if he is actually talking to a real person in a marketing
+  agency ... he's not reading text. He's checking visually as if someone is
+  browsing the Instagram page ... Every content, so even if it was a post, we
+  will share it as a story as well ... maybe this client is a bit religious,
+  he doesn't want music ... maybe he doesn't want music with words, maybe he
+  wants very chilled music ... ask also about the voiceovers ... male or
+  female? And if they want it in Arabic ... which dialect ... Is it Emirati?
+  Is it Egyptian? ... All the questions that we might need, the agent should
+  be ready to ask them." Rule: the social package schedules and publishes
+  through the connected accounts (one-click connect buttons, the owner's
+  choice if smooth); after the form, the question round is an open model-led
+  conversation like a real agency briefing, not a fixed list; the profile
+  study looks at the pages visually; every piece, post or reel, is also shared
+  as a story; the agent asks about the client's own photos and material, music
+  (none, no lyrics, calm, other) and voiceover (male or female, language, and
+  for Arabic the dialect the client picks).
+- **4um** (2026-12-20) Owner, correcting 4ul: "it's not just Egyptian. You
+  will just ask him. He might say, I wanted Lebanese, I wanted Syrian.
+  Whatever he says, we have to do ... you're literally just repeating what
+  I said. You have to add from your own ... I cannot mention every
+  scenario. So you have to be creative and make sure the AI agent is ready
+  for whatever ... if Google API will read the profile better than our
+  model, like Sonnet, for example, then use Google, because you will have
+  to open the reels as well ... the agent has to check ... what content did
+  he make, and you generate a report out of that, the same way when we do a
+  reference study ... to make sure that what we are making is much better
+  than what he did, and much better than all the competitors ... about the
+  part where logged in ... you have to find a solution. I don't know why we
+  need scrape creators if we can build something that can actually check
+  ... If no, then we have to maybe do the scrape creator thing ... make
+  sure that we're not keeping junk in the ledger." Rule: voiceover in any
+  Arabic dialect the client asks for; the briefing agent is ready for any
+  scenario beyond the owner's examples; the profile study opens the posts
+  and reels, uses whichever model reads them best by a measured comparison,
+  and files a study report like a reference study, setting the bar above
+  the client's own page and every competitor; first try our own way to read
+  public profiles, ScrapeCreators only if that fails; replaced ledger text
+  is removed.
+- **4un** (2026-12-20) Owner, on splitting social services: "since the
+  scheduling is now part of this package, the other one that we have for
+  the account management ... we keep that separate, but that one will be
+  ads campaign management service purely. So it's not about scheduling
+  anymore. So social media services are split into two parts. One is
+  content creation and scheduling, and the other is ads management ... if
+  it's Meta, if it's TikTok, whatever, we have to be having access on
+  everything. We have to be ready for everything." Rule: social is two
+  separate services: (1) content creation and scheduling (4uk, 4ul, 4um);
+  (2) paid ads campaign management only, on every ad platform (Meta,
+  TikTok and the rest), with full access through official connections.
+  Neither service is folded into the other.
+- **4uo** (2026-12-20) Owner, on 4un: "replying to comments and DMs, no,
+  that will go with the other package, because that package will be about
+  ads ... That will have a separate form as well, workflow for someone to
+  start it. And yes, we bill them monthly and they pay the whole amount in
+  advance. And about scrape creators, let's finish all the builds and
+  everything ... what matters is actually the code is ready. Till now you
+  didn't finish the pool ... Finish the pool first." Rule: replies to
+  comments and DMs belong to the ads management service, which has its own
+  order form and workflow; the content and scheduling service does not
+  reply; both bill monthly, paid in full in advance; ScrapeCreators and
+  account set-ups wait until the builds are done; the pool comes first.

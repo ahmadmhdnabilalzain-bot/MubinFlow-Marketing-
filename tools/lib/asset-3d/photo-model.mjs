@@ -5,6 +5,7 @@
 // (blender-clean.py) and checked (glb-check.mjs). Needs
 // NODE_USE_ENV_PROXY=1 where a proxy adds the fal key.
 import { gatedFetch } from "../../lib/usage.mjs";
+import { generateWith } from "../gen-loop-ports.mjs";
 
 export const PICTURE = 'google/nano-banana-3';
 export const MESH = 'fal-ai/hunyuan-3d/v3.1/pro/image-to-3d';
@@ -65,4 +66,30 @@ export async function download(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`download ${r.status}`);
   return Buffer.from(await r.arrayBuffer());
+}
+
+/** A model of `what` through the five-step loop (LEDGER 4ty): Sonnet
+ * writes the plan (the product picture's description), the approved
+ * path renders it (a Nano Banana 3 picture, then the image-to-3D mesh;
+ * the pre-make gate asks first), Opus reviews the picture and the model
+ * against the segments, Sonnet adjusts the plan, and the final is made
+ * from it. `d`: { ask, config, premake, call, get } replace the seams
+ * (tests). Returns { held, content (the raw glb), record }; the mesh is
+ * cleaned in Blender after, as before. */
+export async function makeModel3d(what, job, d) {
+  const call = d.call ?? falCall;
+  const get = d.get ?? download;
+  const render = async ({ plan }) => {
+    const pic = await makePicture(plan, call);
+    const glb = await get(await makeMesh(pic, call));
+    return { content: glb, files: [{ name: 'picture.png',
+      bytes: await get(pic) }], note: 'the picture and its model',
+    model: 'hunyuan-3d-v3.1', route: 'fal' };
+  };
+  return generateWith({ id: job, kind: '3d', service: d.service ?? 'website',
+    madeBy: 'gateway-picture+image-to-3d+blender-clean',
+    premakeKind: 'models-3d', premakeConfig: d.premake,
+    task: 'Write the description of one product for a studio picture '
+      + `that a 3D model is made from. Answer with it only.\n\n${what}` },
+  d.ask, { config: d.config, render });
 }

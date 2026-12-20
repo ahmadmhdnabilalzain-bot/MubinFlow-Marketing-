@@ -38,10 +38,27 @@ export function parseRemoved(text) {
   return rows;
 }
 
+/** The outermost quoted spans of a text. It throws, never skips, on a
+ * quote mark it cannot pair; `\"` is an escaped mark, not a quote. */
 export function quotes(body) {
-  const re = /(?<![A-Za-z0-9])"([^"]{8,600})"(?![A-Za-z0-9])/g;
-  const all = flat(body).matchAll(re);
-  return new Set([...all].map((m) => m[1].trim()));
+  const t = flat(body);
+  const out = new Set();
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] !== '"' || t[i - 1] === '\\') continue;
+    const open = /[\s(\[]/.test(t[i - 1] || ' ') && !/\s/.test(t[i + 1] || ' ');
+    if (open) {
+      if (depth === 0) start = i + 1;
+      depth++;
+    } else {
+      if (depth === 0) throw new Error(`closing quote with no opening at ${i}`);
+      depth--;
+      if (depth === 0) out.add(t.slice(start, i).trim());
+    }
+  }
+  if (depth !== 0) throw new Error('a quote is opened and never closed');
+  return out;
 }
 
 export function currentErrors({ ledger, removed, mapIds, frozen }) {
@@ -79,12 +96,22 @@ export function thaw(frozen) {
 function quoteErrors({ texts, frozen, gone }) {
   const e = [];
   const words = thaw(frozen);
+  for (const [id, body] of texts) {
+    try {
+      quotes(body);
+    } catch (err) {
+      e.push(`${id}: owner quote cannot be read: ${err.message}`);
+    }
+  }
   for (const [id, qs] of Object.entries(words)) {
     if (!texts.has(id)) {
       if (!gone.has(id)) e.push(`${id}: entry with owner words is missing`);
       continue;
     }
-    const now = quotes(texts.get(id));
+    let now;
+    try {
+      now = quotes(texts.get(id));
+    } catch { continue; }
     for (const q of qs) {
       if (!now.has(q)) e.push(`${id}: quoted words lost: "${q.slice(0, 50)}"`);
     }
@@ -165,4 +192,31 @@ test('4uh: changed, lost or missing owner words fail', () => {
   assert.match(errs({ ledger: none }).join(), /quoted words lost/);
   assert.match(errs({ ledger: '', removed: [] }).join(),
     /9aa: entry with owner words/);
+});
+
+test('4uh: an unreadable quote fails loudly, naming the entry', () => {
+  const ledger = '### 9aa. Kept (owner, 2026-12-20)\n\n- Owner: "open\n';
+  assert.match(errs({ ledger }).join(),
+    /9aa: owner quote cannot be read: a quote is opened/);
+  const stray = '### 9aa. Kept (owner, 2026-12-20)\n\n- Owner: stray" x\n';
+  assert.match(errs({ ledger: stray }).join(), /9aa: owner quote cannot/);
+});
+
+test('4uh: a very long quote is frozen and checked, not skipped', () => {
+  const words = Array.from({ length: 900 }, (_, i) => `w${i}`).join(' ');
+  assert.ok(words.length > 3000);
+  const chunks = words.match(/.{1,60}(\s|$)/g).map((c) => c.trim());
+  const ledger = `### 9aa. Long (owner, 2026-12-20)\n\n- Owner: "${words}"\n`;
+  const frozen = { '9aa': [chunks] };
+  const ok = { ledger, removed: [], mapIds: new Set(['9aa']), frozen };
+  assert.deepEqual(currentErrors(ok), []);
+  const bad = ledger.replace('w450', 'w450x');
+  assert.match(currentErrors({ ...ok, ledger: bad }).join(),
+    /9aa: quoted words (changed|lost)/);
+});
+
+test('4uh: the nested quotes of the real ledger are read', () => {
+  const q = quotes('- Owner: "a client like "nike" and "starbucks" fits"');
+  assert.deepEqual([...q],
+    ['a client like "nike" and "starbucks" fits']);
 });

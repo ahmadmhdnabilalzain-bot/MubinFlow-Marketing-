@@ -16,6 +16,7 @@ import { CLIENT_STEPS } from
   '../../packages/worker-service/src/order-steps.ts';
 import { orderIsPaid } from './order-wiring.mjs';
 import { websiteOrderPort } from './website-order-port.mjs';
+import { gatedFetch } from './usage.mjs';
 
 /** `host` is a file host (ports.store); `folder` holds the outbox and
  * the scheduler's records. `http` and `resolver` default to the real
