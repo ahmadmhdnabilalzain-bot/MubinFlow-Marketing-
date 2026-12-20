@@ -1437,8 +1437,13 @@
  {
   "id": "4ra",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/owner-readonly.test.ts",
+   "apps/web/tests/owner-write-areas.test.ts",
+   "apps/web/tests/owner-access.test.ts",
+   "apps/web/tests/owner-export.test.ts"
+  ],
   "why": "owner: private read-only dashboard with reports"
  },
  {
