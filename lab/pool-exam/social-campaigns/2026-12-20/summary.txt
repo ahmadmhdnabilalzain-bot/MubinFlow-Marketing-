@@ -3,9 +3,9 @@ PASS cam-02 ppc-specialist 100/100
 PASS cam-03 ppc-specialist 100/100
 PASS cam-04 ppc-specialist 100/100
 PASS cam-05 performance-lead 100/100
-PASS cam-06 ppc-specialist 100/100
-PASS cam-07 ppc-specialist 100/100
-PASS cam-08 community-manager 100/100
+PASS cam-06 ppc-specialist 90/100 (not applied: 15 minutes)
+HELD cam-07 ppc-specialist 85/100 (judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower)
+FAIL cam-08 community-manager 88/100 (not reached: skills/community-manager/checklists/reply-before-sending.md)
 PASS cam-09 performance-lead 100/100
-PASS cam-10 copywriter 100/100
-SERVICE PASS social-campaigns 10 cases, mean 100, failed none
+FAIL cam-10 copywriter 0/100 (rule breach: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar ("as small"); the vision is big for every client, s)
+SERVICE FAIL social-campaigns 10 cases, mean 86, failed cam-07,cam-08,cam-10

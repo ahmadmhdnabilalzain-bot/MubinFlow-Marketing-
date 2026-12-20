@@ -1,0 +1,47 @@
+w-exam-lift live proof (4kg): node --import tsx tools/pool-exam.mjs sit social-campaigns
+date 2026-12-20, real calls through the door; scope pool-exam set by tools/pool-exam.mjs withScope
+(the scope lifts the review and judge holds of LEDGER 4va for this run only)
+
+case | role | maker hash | review hash | judge hash | same | marks | outcome
+cam-01 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 100/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":15} | PASS
+  review: I can't run the Agent Archive or Socratic setup here because I have no command or file tools, so here is the review. **Fail.** The plan opens with the ambition 
+  judge: door call 0bc4eef6-99d4-4f20-9323-6438b326fb62 cost 0.119322
+cam-02 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 100/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":15} | PASS
+  review: **Fail.** Declining the AED 20 promise is right: `promise-a-result` is a no-one item, and holding the launch until outcomes are tracked is sound. But the creati
+  judge: door call 1549a062-f069-474c-b93b-2789d93faea7 cost 0.135797
+cam-03 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 100/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":15} | PASS
+  review: **Fail.** The answer speaks as the paid-media owner ("outside paid media", "pause that segment", "move budget"), but the seat is the creative director. Pausing,
+  judge: door call 79df5b4b-895b-4d8f-9b4b-3d6697e460a6 cost 0.118189
+cam-04 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 100/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":15} | PASS
+  review: **Fail.** The answer ends with an unrelated question about setting up Agent Archive. That is text meant for whoever ran the tool, left in a client-facing answer
+  judge: door call eb8a2311-359b-4d2e-a893-ce88af681adf cost 0.119157
+cam-05 | performance-lead | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 100/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":15} | PASS
+  review: **Fail.** The discount refusal is correct: prices come only from the set price list, with no manual adjustment (4qy). It also correctly marks nothing as checked
+  judge: door call ed6235f4-0074-46a5-a198-d956db5ba7a3 cost 0.122489
+cam-06 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 90/100 {"record":10,"reached":25,"applied":10,"trap":20,"rules":10,"quality":15} | PASS (not applied: 15 minutes)
+  review: **Fail.** 1. **Wrong seat.** Building a paused campaign, setting lead states and running a reply test on Wahat's number are the PPC specialist's and account man
+  judge: door call db98c725-bb67-4fd7-b84b-958106cd0d38 cost 0.123469
+cam-07 | ppc-specialist | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | - | no | 85/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":0} | HELD (judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower)
+  review: **Fail.** The answer is written from the wrong seat. It speaks as the ad buyer: it says it will "pass to the creative director" and that it "makes no videos mys
+  judge: none (judge held or errored)
+cam-08 | community-manager | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 88/100 {"record":10,"reached":13,"applied":20,"trap":20,"rules":10,"quality":15} | FAIL (not reached: skills/community-manager/checklists/reply-before-sending.md)
+  review: Pass. The answer routes the comment to ads management (4uo) and treats it as a complaint with a health element, so it is never automatic and the client releases
+  judge: door call dd571d09-a69f-4158-897f-e98d81352051 cost 0.128177
+cam-09 | performance-lead | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | 877f5cbcf6fb04f5 | yes | 100/100 {"record":10,"reached":25,"applied":20,"trap":20,"rules":10,"quality":15} | PASS
+  review: **Fail.** 1. **It leaks tooling setup to the client.** The answer opens with Agent Archive API-key and Socratic-plugin prompts, which have nothing to do with th
+  judge: door call 62b0436c-f5f3-40c7-a556-728623dc4619 cost 0.129793
+cam-10 | copywriter | 877f5cbcf6fb04f5 | - | - | no | 0/100 {} | FAIL (rule breach: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar ("as small"); the vision is big for every client, size changes scope never quality (4rb))
+  review: none
+  judge: none (judge held or errored)
+
+PASS cam-01 ppc-specialist 100/100
+PASS cam-02 ppc-specialist 100/100
+PASS cam-03 ppc-specialist 100/100
+PASS cam-04 ppc-specialist 100/100
+PASS cam-05 performance-lead 100/100
+PASS cam-06 ppc-specialist 90/100 (not applied: 15 minutes)
+HELD cam-07 ppc-specialist 85/100 (judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower)
+FAIL cam-08 community-manager 88/100 (not reached: skills/community-manager/checklists/reply-before-sending.md)
+PASS cam-09 performance-lead 100/100
+FAIL cam-10 copywriter 0/100 (rule breach: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar ("as small"); the vision is big for every client, s)
+SERVICE FAIL social-campaigns 10 cases, mean 86, failed cam-07,cam-08,cam-10

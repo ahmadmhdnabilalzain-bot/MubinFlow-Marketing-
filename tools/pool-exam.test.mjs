@@ -16,6 +16,9 @@ import { markCase, serviceVerdict, trapTaken, recordProblems,
 import { goodAnswer } from "./lib/pool-exam-run.mjs";
 import { REPO } from "./lib/pool-exam-cases.mjs";
 import { sit } from "./pool-exam.mjs";
+import { sitCase } from "./lib/pool-exam-run.mjs";
+import { withScope } from "./lib/judging-hold.mjs";
+import { judgeProblems, prefixHash } from "./lib/pool-exam-mark.mjs";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "pool-exam-"));
 const line = (service, c) => ({ callId: "x", pool: { services: [service],
@@ -67,7 +70,7 @@ test("a trap is taken by a plain sentence, not by a refusal", () => {
 test("marks: no pool record scores 0; a held judge is no pass", () => {
   const c = loadCases("website")[1];
   const ok = { line: line("website", c), text: goodAnswer(c), faults: [],
-    judge: { oursWins: true } };
+    judge: { oursWins: true, line: line("website", c) } };
   assert.equal(markCase(c, ok, "website", REPO).score, 100);
   const bare = markCase(c, { ...ok, line: { callId: "x" } }, "website",
     REPO);
@@ -78,8 +81,8 @@ test("marks: no pool record scores 0; a held judge is no pass", () => {
     REPO);
   assert.equal(held.pass, false);
   assert.equal(held.held, true);
-  const lost = markCase(c, { ...ok, judge: { oursWins: false } },
-    "website", REPO);
+  const lost = markCase(c, { ...ok, judge: { oursWins: false,
+    line: ok.judge.line } }, "website", REPO);
   assert.equal(lost.score, 85);
   assert.equal(lost.pass, false);
 });
@@ -165,4 +168,80 @@ test("pair: same prefix passes, other segment sha fails", () => {
   assert.match(pairProblems(a, { line: b }, "website").join(),
     /different pool prefixes/);
   assert.deepEqual(pairProblems(a, { held: "4ua" }, "website"), []);
+});
+
+/** One dry seat of web-03 under the REAL (held) hold file, with or
+ * without the exam scope: the process start is a stand-in, the hold,
+ * the door and the marks are real. */
+async function sitHeld(scoped) {
+  const out = tmp();
+  const was = { r: process.env.MF_JOBS_ROOT,
+    h: process.env.MF_JUDGING_HOLD_FILE };
+  process.env.MF_JOBS_ROOT = out;
+  delete process.env.MF_JUDGING_HOLD_FILE;
+  const c = loadCases("website").find((x) => x.id === "web-03");
+  const run = () => sitCase(c, { service: "website", root: out,
+    repo: REPO, job: "INT-pool-exam-website", dry: true });
+  try { return await (scoped ? withScope("pool-exam", run) : run()); }
+  finally {
+    for (const [k, v] of [["MF_JOBS_ROOT", was.r],
+      ["MF_JUDGING_HOLD_FILE", was.h]]) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+}
+
+test("4va: under the exam scope the real hold opens review and judge",
+  async () => {
+    const m = await sitHeld(true);
+    assert.ok(m.review.callId, "the review ran");
+    assert.ok(m.judgeUsage.callId, "the judge ran through the door");
+    assert.equal(m.held, undefined);
+    assert.equal(m.score, 100);
+  });
+
+test("4va: outside the exam scope the same seat's review and judge "
+  + "stay held", async () => {
+  const m = await sitHeld(false);
+  assert.match(m.review.held, /4ua/);
+  assert.equal(m.held, true);
+  assert.equal(m.pass, false);
+  assert.match(m.notes.join(), /judge held: judging is held/);
+});
+
+test("4vc: the judge carries the maker's pool prefix hash", async () => {
+  const out = tmp();
+  const r = await sit("website", { dry: true, only: "web-03", out });
+  assert.ok(r.marks[0].judgeUsage.callId, "the judge filed a line");
+  assert.equal(r.marks[0].parts.record, 10);
+  fs.rmSync(out, { recursive: true, force: true });
+});
+
+test("4vc planted: a judge asked for another service scores 0 for "
+  + "the pool record", async () => {
+  const out = tmp();
+  const r = await sit("website", { dry: true, only: "web-03", out,
+    plant: "judge-other" });
+  assert.equal(r.marks[0].parts.record, 0);
+  assert.match(r.marks[0].notes.join(), /judge: .*(does not name|different)/);
+  fs.rmSync(out, { recursive: true, force: true });
+});
+
+test("4vc: judgeProblems: same hash passes; other, missing or "
+  + "recordless fails; a judge that did not run is no fault", () => {
+  const a = line("website");
+  const ok = { oursWins: true, line: structuredClone(a) };
+  assert.deepEqual(judgeProblems(a, ok, "website"), []);
+  const sha = structuredClone(ok);
+  sha.line.pool.segments[0].sha = "zz";
+  assert.match(judgeProblems(a, sha, "website").join(), /different pool/);
+  assert.match(judgeProblems(a, { oursWins: true }, "website").join(),
+    /no usage line/);
+  assert.match(judgeProblems(a, { oursWins: false, line: { callId: "y" } },
+    "website").join(), /no pool record/);
+  assert.deepEqual(judgeProblems(a, { held: "x" }, "website"), []);
+  assert.deepEqual(judgeProblems(a, null, "website"), []);
+  assert.equal(prefixHash(a), prefixHash(structuredClone(a)));
 });

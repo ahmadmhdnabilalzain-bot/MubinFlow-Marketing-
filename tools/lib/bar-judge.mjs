@@ -125,5 +125,5 @@ export async function barJudge(input, d = {}) {
     throw new Error(`the judge seat is ${model}; answered by ${r.model}`);
   }
   return { ...verdictOf(readRanks(r.text, blind), key),
-    costUsd: r.costUsd ?? 0, answer: r.text, task };
+    costUsd: r.costUsd ?? 0, answer: r.text, task, callId: r.callId };
 }
