@@ -74,7 +74,8 @@ const PICTURE_SHARE: Record<ReflowShape, number> = { "1:1": 0.44,
 const SIDE = new Set<ReflowShape>(["1.91:1", "16:9"]);
 const SIDE_PANEL = 0.56;
 
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const clamp = (v: number) => Number.isFinite(v)
+  ? Math.min(1, Math.max(0, v)) : 0.5;
 const pct = (v: number) => Math.round(clamp(v) * 1000) / 10;
 
 function art(t: Tokens): string {
@@ -171,15 +172,16 @@ export async function reflowSlide(i: ReflowInput, out: string,
   const b = browser ?? await launch();
   try {
     const page = await b.newPage({ viewport: { width: w, height: h } });
-    await page.setContent(html, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(REFLOW_FIT);
-    const overflow = await page.evaluate(REFLOW_AUDIT) as string[];
-    const jpg = /\.jpe?g$/i.test(out);
-    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
-      ...(jpg ? { quality: 93 } : {}) });
-    await page.close();
-    return { file: out, width: w, height: h, overflow, shape: i.shape };
+    try {
+      await page.setContent(html, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(REFLOW_FIT);
+      const overflow = await page.evaluate(REFLOW_AUDIT) as string[];
+      const jpg = /\.jpe?g$/i.test(out);
+      await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
+        ...(jpg ? { quality: 93 } : {}) });
+      return { file: out, width: w, height: h, overflow, shape: i.shape };
+    } finally { await page.close(); }
   } finally {
     if (!browser) await b.close();
   }
