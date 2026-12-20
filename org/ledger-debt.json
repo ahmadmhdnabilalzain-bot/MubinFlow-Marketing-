@@ -1419,5 +1419,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tz",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "service on every seat call; refusal and scan",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
