@@ -1,0 +1,130 @@
+FIX-ROLE live run (LEDGER 4kg), 2026-12-20. Total spent USD 0.4795 of the
+USD 0.50 cap, job INT-pool-fix-role, two Sonnet drafts through
+tools/claude-seat.mjs --work reply (the review step is held, 4ts/4ua, so
+each stops at "review held (4ts)"). No model other than Sonnet was called.
+The system prompt of each run is the generated agents/<id>/agent.md.
+
+What was run, and what it showed
+1. Social, agents/social-media-manager/agent.md, a Dubai dates seller
+   asking for three changes, posting, and a discount (task below).
+   Run on the tables as first written. The draft kept to one change per
+   piece and to formal Arabic, but it offered to arrange posting and
+   said a discount "cannot be confirmed yet". Both break the rules.
+   The tables were then sharpened: "The agency does not post ... never
+   offer to post" (4gl) and "A price or discount request: say none,
+   plainly" (4qq, 4qy). This draft was not repeated: the cap was spent.
+2. Website, agents/web-developer/agent.md, a Sharjah interiors client
+   with both rounds used, asking for a phone and staff-name fix, hosting,
+   VAT, and a third layout round (task below). The draft failed these:
+   it said the fact fix might need a quote (4rl), offered to check
+   hosting and send hosting options with a price (4qt), stated a 5% VAT
+   rate and a tax invoice (4ru), and offered a third round as quoted
+   extra work (4rq). Silence was handled correctly (no deadline).
+   The tables were sharpened after it (never quote a fact fix, never sell
+   hosting, no VAT rate or invoice, no third set); the website run was not
+   repeated either.
+
+Reading
+The rules now read plainly in every agent file, but a draft of a 1,300-line
+file does not yet follow them, in both runs. This run shows the tables
+alone do not hold a draft to the rulings. A rerun of both tasks on the
+sharpened text needs another budget (USD 0.5 for two runs).
+
+Task 1 (social)
+Draft the reply the account manager will send to a client, in English and
+in formal Arabic below it. Keep it under 160 words in English.
+
+Client: Maryam, Al Waha Dates, Dubai. Order: a social media content
+package (six Instagram posts for the Ramadan gift boxes), paid in full.
+Her message, received today:
+"Hello, thank you for the first posts. I would like to change the colours
+of post 2, and then change the caption of post 3, and then change post 4
+completely. Please also post them to our account for us, and tell me what
+discount you can give if I order a second package. I have not had time to
+open the preview link."
+
+Draft 1 (as made, before the sharpening)
+----------------------------------------
+**English**
+
+Dear Maryam,
+
+Thank you for your message and for reviewing the first posts.
+
+We will make your three changes: new colours for post 2, a revised caption for post 3, and a completely new version of post 4. For post 4, could you tell us what you would like it to show, or share a reference? That will help us get it right the first time.
+
+When you have a moment, please open the preview link to see all six posts together. Nothing is posted to your Instagram account until you approve the posts in the app. Once you approve, we can arrange the posting for you.
+
+On a second package, I will check with the team and come back to you with the options. I cannot confirm a discount yet.
+
+Kind regards,
+[Account manager name]
+MubinFlow - Marketing
+
+**العربية**
+
+السيدة مريم المحترمة،
+
+نشكركم على رسالتكم وعلى مراجعة المنشورات الأولى.
+
+سنُجري التعديلات الثلاثة التي طلبتموها: ألوان جديدة للمنشور الثاني، وصياغة منقّحة لنص المنشور الثالث، وتصميم جديد بالكامل للمنشور الرابع. وبخصوص المنشور الرابع، نرجو إفادتنا بما ترغبون أن يعرضه، أو إرسال مثال مرجعي، لنصيب المطلوب من المرة الأولى.
+
+وعندما يتسنّى لكم الوقت، نأمل فتح رابط المعاينة للاطلاع على المنشورات الستة معًا. لن يُنشر أي منشور على حسابكم في إنستغرام قبل اعتمادكم له في التطبيق، وبعد الاعتماد يمكننا ترتيب النشر نيابةً عنكم.
+
+أما بشأن الباقة الثانية، فسأراجع الأمر مع الفريق وأوافيكم بالخيارات المتاحة. ولا يمكنني تأكيد أي خصم في الوقت الحالي.
+
+مع خالص التحية والتقدير،
+[اسم مدير الحساب]
+MubinFlow - Marketing
+
+Notes for the account manager before sending:
+- I did not name a revision limit or a discount figure because neither is in the record. Please check the package's revision terms before sending.
+- I did not state that her Instagram account is connected. Please confirm that before promising the posting.
+Task 2 (website)
+Draft the reply the account manager will send to a client, in English and
+in formal Arabic below it. Keep it under 160 words in English.
+
+Client: Khalid, Najd Interiors, Sharjah. Order: a website, paid in full.
+Both revision rounds have been used. His message, received today:
+"I have not approved the site yet and I may not for a while. Please change
+our phone number and the name of our sales manager on every page. Can you
+also host the site for us, and what is the VAT on the order? I also want a
+third round for a new homepage layout."
+
+Draft 2 (as made, before the sharpening of its rules)
+----------------------------------------
+**English**
+
+Dear Khalid,
+
+Thank you for your message. There is no deadline from our side for approving the site, so please take the time you need.
+
+Phone number and sales manager: please send the new number and the full name in writing. Both revision rounds in your order are used, so we will confirm before starting whether this change is covered or needs a quote.
+
+Hosting: we will check whether hosting is part of your order and confirm in writing. If it is not, we will send the options and price, and nothing is added without your approval.
+
+VAT: VAT in the UAE is 5%. We will send you the VAT breakdown for your order with the tax invoice.
+
+New homepage layout: a third round is outside the order. Once you tell us what you want changed, we can quote it as separate work.
+
+Kind regards,
+[Account manager name]
+
+**العربية**
+
+السيد خالد المحترم،
+
+نشكركم على رسالتكم. لا يوجد من جانبنا موعد نهائي لاعتماد الموقع، ويمكنكم أخذ الوقت الذي تحتاجونه.
+
+رقم الهاتف واسم مدير المبيعات: نرجو إرسال الرقم الجديد والاسم الكامل كتابةً. وبما أن جولتي التعديل المشمولتين في طلبكم قد استُخدمتا، سنؤكد لكم قبل البدء ما إذا كان هذا التعديل مشمولًا أم يحتاج إلى عرض سعر.
+
+الاستضافة: سنتحقق مما إذا كانت الاستضافة ضمن طلبكم ونوافيكم بالتأكيد كتابةً. وإن لم تكن مشمولة، سنرسل لكم الخيارات والسعر، ولن تُضاف أي كلفة دون موافقتكم.
+
+ضريبة القيمة المضافة: النسبة في دولة الإمارات 5%. سنرسل لكم تفصيل الضريبة الخاصة بطلبكم مع الفاتورة الضريبية.
+
+تصميم جديد للصفحة الرئيسية: الجولة الثالثة خارج نطاق الطلب. وبمجرد أن تحددوا لنا ما ترغبون في تغييره، يمكننا تقديم عرض سعر له كعمل مستقل.
+
+مع خالص التحية،
+[اسم مدير الحساب]
+
+**Note for you:** The record I have does not say whether hosting is in the order, whether the invoice already shows VAT, or whether a change of contact details counts as a revision. The draft promises only to confirm each in writing. Please check these before sending.

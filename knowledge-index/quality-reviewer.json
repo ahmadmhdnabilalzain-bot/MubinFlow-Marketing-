@@ -16,14 +16,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e63a6bab29",
+   "hash":"ba50915b94",
    "tags":[
-   "round","client","work","never","order","payment","refund","account"
+   "round","work","client","never","terms","hours","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
-   [11,2,"The terms"],
-   [32,2,"For a reviewer"],
-   [40,2,"Worked case (fictional)"]
+   [14,2,"The terms"],
+   [39,2,"For a reviewer"],
+   [47,2,"Worked case (fictional)"]
   ]},
   {"file":
    "sources.md",

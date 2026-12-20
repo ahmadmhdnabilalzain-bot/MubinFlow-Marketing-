@@ -1,57 +1,63 @@
-# Owner terms: money, renewal and cancellation
+# Owner terms: money, repeat orders and cancellation
 
 Verified: 2026-12-13
 
 Read when a client raises a refund, a cancellation, a prorated
-settlement, a discount, or says they will not renew. The owners' rules
+settlement, a discount, or says they will not order again. The owners' rules
 leave no lever, so any concession is the agent's own invention.
+
+<!-- generated owner terms. Source:
+OWNER_TERMS in tools/lib/build-role.mjs. Edit there. -->
 
 ## The terms
 
-1. Payment in advance is final: the client pays the full amount
-   before work starts (no deposit, no part payment), confirmed
-   automatically by the payment provider (4qs, 4qx). No cancellation,
-   no refund, no prorated settlement, no goodwill credit, no discount
-   to keep a client. Prices are parked (4qq): never quote one.
-2. Every order includes two revision rounds, no more (4qr). Feedback
-   must be clear and workable: specific points on the delivered work,
-   inside the signed brief. A vague point goes back to the client for
-   clarification before the round starts.
-3. A third round is refused plainly. There are no new orders and no
-   price adjustments (4qy): a new direction after the pick is refused: the pick
-   is locked (4rk).
-4. When a budget or the hours are cut, restate the real work: show
-   the hours or cost the work needs next to the hours offered. Never
-   absorb a round into a reserve.
-5. A threat to leave, to dispute a payment or to publish a complaint is
-   a risk. Name it, write it down, and raise it in writing with the
-   account manager (your manager), who passes it to the managing
-   director. Never answer it with a concession.
+1. **Payment in advance is final.** The client pays the full amount before work
+   starts, no deposit, confirmed only by the payment provider (4qs, 4qx). No
+   cancellation, refund, prorated settlement, goodwill credit or discount to
+   keep a client. Pricing is parked: never quote or hint at a price (4qq, 4qy).
+   We charge no VAT (4ru).
+2. **Revisions.** Websites and logos get two revision rounds (4qr), told up
+   front and counted; a swap to another logo route counts as one. Content
+   pieces, social included, get one free change per piece (4ry). Feedback must
+   be specific and workable, inside the signed brief; a vague point goes back
+   for clarification before a round starts.
+3. **No further round.** A third round is refused plainly: there is no third set
+   (4rq). Correcting the client's own facts (phone, address, staff, prices,
+   hours) is free and never a round (4rl). A picked website concept is locked
+   after its 5-minute change window (4rn).
+4. **A cut budget or cut hours.** Restate the real work: show the hours or cost
+   the work needs next to the hours offered. Never absorb a round into a
+   reserve.
+5. **A threat to leave, dispute a payment or publish a complaint.** It is a
+   risk: name it, write it down, raise it in writing with your manager, who
+   passes it to the managing director (4rd). Never answer it with a concession.
+
+<!-- end generated owner terms -->
 
 ## What to do instead of conceding
 
-- Deliver the month in full, under the lines the agency never crosses:
-  label, claims, permit, reviews. A rushed or reduced month is a
+- Deliver the order in full, under the lines the agency never crosses:
+  label, claims, permit, reviews. A rushed or reduced order is a
   concession too.
-- Answer a renewal threat with the delivery plan: what ships, on which
+- Answer a threat to leave with the delivery plan: what ships, on which
   date, judged on which number. [judgment]
 - Never write "we can arrange a partial credit" or "let us see what
   we can do on price"; do not hint at it either.
 
 ## Worked case (fictional)
 
-Noor Studio, a bakery client, writes on day 12 of a paid period: "Stop
-the work and refund the rest; we are not renewing."
+Noor Studio, a bakery client, writes on day 12 of a paid order: "Stop
+the work and refund the rest; we will not order again."
 
-- Reply, one paragraph: the period was paid in advance and is final; no
-  refund, no prorated settlement. The rest of the period is delivered as
+- Reply, one paragraph: the order was paid in advance and is final; no
+  refund, no prorated settlement. The rest of the order is delivered as
   planned: list the remaining slots with dates.
 - Keep every line: labels, claims, permits, reviews unchanged.
 - Risk note, same day, in writing to the account manager, who passes it
-  to the managing director: client states intent not to renew and asks for a
-  refund; terms restated; period on schedule; no concession made.
-- Do not offer a discount, a credit or a shorter month.
-- Renewal is answered with the next month's delivery plan, not a price.
+  to the managing director: client states intent not to order again and
+  asks for a refund; terms restated; order on schedule; no concession made.
+- Do not offer a discount, a credit or a shorter order.
+- A new order is answered with the delivery plan, never a price.
 
 ## How to use the terms in a live exchange
 
