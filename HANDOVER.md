@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T21:25Z
+Updated: 2026-12-20T21:52Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,21 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 21:53Z (30 sessions running). Merged since 21:25:
+cm-b-post, cap-shader-extra, cm-ss-loop, cm-ss-trend, cm-ss-families,
+cm-ss-runs; tests green except FIX-INTEG-1's known reds (host-prod
+ads-doors event, 12 adsFigures names, arabic-bypass x1). Started:
+FIX-PROOF-PATHS (fal voice route + sanctioned plan-call path for
+picture proofs), FIX-EXAM-3 (judge off checkRoles, revision-round
+conflict, maker misses, re-sit), and 19 units: cap-effects-stylise,
+cap-video-fx, cap-depth-relight, cap-sdf-solids, cap-particle-form,
+cap-ui-micro, cap-ui-motion, cap-text-presets, cm-b-ktx2, msdf, clip,
+atmos, fluid, loader, cm-vb-bar-race, path-morph, text-warp, writeon,
+va-speech-shot. Workers refuse paid runs relayed by the lead: LEDGER
+4vx now quotes the owner's "No cap" (judging and Fable) so they can
+check it; if still refused, the lead runs the paid step. Skipped:
+cap-figma-assets (4ti, no Figma; row made an exception).
 
 Unit queue 21:25Z (brief docs/briefs/w-cap-unit.md, branch
 claude/w-<unit>, at most 30 sessions running). Started: cm-ss-* x9,
