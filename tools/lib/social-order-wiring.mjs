@@ -21,8 +21,9 @@ const root = path.resolve(import.meta.dirname, '../..');
  * `jobsRoot` holds the metered job folders and the signed briefs.
  * `catalogue` is the studio catalogue summary the writer is given for
  * a reel or a story (R3; built from the studio when not given, until
- * the knowledge pool carries it, unit R4); `motion` and `pictures` replace the studio's
- * render and the picture maker (a trial that must not spend). */
+ * the knowledge pool carries it, unit R4); `motion` and `pictures`
+ * replace the studio's render and the picture maker (a trial that
+ * must not spend). */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures }) {
