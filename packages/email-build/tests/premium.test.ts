@@ -34,7 +34,7 @@ describe("premium blocks", () => {
   it("sets Arabic right to left with no letter-spacing", () => {
     const r = renderEmail(spec("ar"), sidra);
     expect(r.html).toContain('dir="rtl"');
-    expect(r.html).toMatch(/text-align:right[^>]*>[^<]*<div[^>]*>Autumn/);
+    expect(r.html).toMatch(/text-align:start[^>]*>[^<]*<div[^>]*>Autumn/);
     expect(r.html).not.toContain("letter-spacing:2px");
     expect(failures(checkEmail(r))).toEqual([]);
   });
@@ -77,5 +77,24 @@ describe("premium blocks", () => {
     expect(() => renderEmail({ lang: "en", subject: "x", blocks: [
       { type: "hero", image: "http://a.b/c.jpg", alt: "", headline: "H" },
     ] }, sidra)).toThrow(/refused/);
+  });
+  it("keeps the house look: type, voids, sizes and logical sides", () => {
+    const sized = spec("en");
+    (sized.blocks[1] as { imageHeight?: number }).imageHeight = 402;
+    const en = renderEmail(sized, sidra).html;
+    const ar = renderEmail(spec("ar"), sidra).html;
+    expect(en).toContain("font-family:Inter Display, SF Pro Display");
+    expect(ar).toContain("font-family:IBM Plex Sans Arabic, SF Arabic");
+    for (const h of [en, ar]) {
+      expect(h).not.toContain("outline:none");
+      expect(h).not.toMatch(/text-align:(left|right)/);
+      expect(h).not.toMatch(/(padding|border)-(left|right)/);
+      expect(h).toContain("#08080A");
+      expect(h).toContain("padding-inline-start:20px");
+    }
+    expect(en).toMatch(/<img [^>]*width="600" height="402"/);
+    expect(en).toMatch(/<img [^>]*width="144" height="36"/);
+    const dark = tokensFrom(sidra).dark;
+    expect([dark.backdrop, dark.canvas]).toEqual(["#08080A", "#0A0A0E"]);
   });
 });

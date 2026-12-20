@@ -1,7 +1,7 @@
 // Depth of field with a rack focus: the focal plane slides from the
 // skyline to the middle dunes as the camera dollies in.
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame } from './r3f';
 import { DepthOfField, EffectComposer } from '@react-three/postprocessing';
 import { MathUtils } from 'three';
 import { FOCUS_Z, REST_Z, END_Z } from './layers';

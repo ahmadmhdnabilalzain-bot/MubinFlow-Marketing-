@@ -21,7 +21,7 @@ html[dir="rtl"] .line { padding-block: 0.3em; margin-block: -0.3em; }
 .wrong { background: var(--ink); color: var(--cream); }
 .right { background: var(--tomato); color: var(--cream); }
 .ar-h {
-  margin: 0; font-weight: 800; font-size: min(8.2vw, 130px); line-height: 1.25;
+  margin: 0; font-weight: 800; font-size: min(8.2vw, 130px); line-height: 1.6;
   font-stretch: 100%;
 }
 .ch { display: inline-block; }

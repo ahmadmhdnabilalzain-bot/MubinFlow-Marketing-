@@ -54,8 +54,10 @@ All journeys: 43 open, 63 proven.
 - **WEB-08** making: open, unit w-website-flow
   - code: tools/lib/website-steps.mjs:runBound
   - test: tools/website-steps.test.mjs:a filed step is not run again
-  - gap: held (4sm): judging is held by the owner: the journey stops at
-    "ready to judge" and cannot file a live making run until the hold lifts
+  - gap: held (4sm, 4tr): judging is held, and visual making is paused by
+    the pre-make gate (premake: 4tr) until the lead lifts it on the owner's
+    word; the website-concepts journey shows the gate refusing the concept
+    step and nothing made
 - **WEB-09** senior approval: open, unit w-senior-bar
   - code: tools/lib/approval-run.mjs:approve
   - test: tools/approval-run.test.mjs:4rd: a seat sends it back with
@@ -114,9 +116,9 @@ All journeys: 43 open, 63 proven.
   - code: packages/host-prod/src/runner-wiring.ts:wiringOf
   - test: packages/host-prod/tests/runner-orders.test.ts:is put on the order
     once, however often it is told
-  - gap: the paid, jobs, delivery and order-rule steps run only when
-    MARKETING_ORDERS_DIR is set and the flow tools load; without it no order
-    ticks and no reminder or close runs
+  - gap: wiringOf joins the website machine only when MARKETING_ORDERS_DIR
+    is set; without it no website order ticks and no reminder or close runs,
+    and the host's report does not say so (journey step fails on it)
 - **WEB-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -556,12 +558,14 @@ All journeys: 43 open, 63 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SUP-05** the answer reaches the client by e-mail: open, unit w-s-support
+- **SUP-05** the answer reaches the client by e-mail: open, unit W-F2 (mail
+    sender) + owner (account)
   - code: packages/worker-service/src/client-messages.ts:queueClientMessage
   - test: packages/worker-service/tests/support-answer.test.ts:
-  - gap: the answer is queued as an outbox message; the sender that mails it
-    needs the owner's e-mail account (4ry fix note); the live send is not
-    filed
+  - gap: no runner step or process sends the outbox: every client e-mail
+    (preview, reminder, 7-day question, support answer, delivery, hand-over)
+    is a row in host_kv area outbox that no sender takes; needs a mail sender
+    and the owner's mail account (journey step fails on it)
 - **SUP-06** an answer written by the model: open, unit s-support (held 4sm)
   - code: packages/worker-service/src/support-draft.ts:
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
@@ -665,6 +669,6 @@ All journeys: 43 open, 63 proven.
 - w-seo-beat: 1
 - w-card-redesign: 1
 - unowned: 1
-- w-s-support: 1
+- W-F2 (mail sender) + owner (account): 1
 - s-support (held 4sm): 1
 - mubinflow.ae site order (brief v7): 1

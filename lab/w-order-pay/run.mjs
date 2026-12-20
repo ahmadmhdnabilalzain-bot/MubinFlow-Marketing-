@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import {
   gatedFetch, jobDir, withUsage, writeCap,
 } from '../../tools/lib/usage.mjs';
+import { GEMINI_V1BETA } from '../../tools/lib/gemini-door.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -98,8 +99,7 @@ globalThis.fetch = async () => new Response(JSON.stringify({
   responseId: 'stand-in', usageMetadata: { promptTokenCount: 2000,
     candidatesTokenCount: 400 } }), { status: 200,
   headers: { 'content-type': 'application/json' } });
-const G = 'https://mf-gemini-relay.mubinflow.workers.dev/'
-  + 'generativelanguage.googleapis.com/v1beta/models/';
+const G = `${GEMINI_V1BETA}/models/`;
 const call = (model, step) => withUsage({ job: 'INT-order-pay', step,
   role: 'web-developer', root: jobs, order: 'acme-site-1' }, () =>
   gatedFetch(`${G}${model}:generateContent`, { method: 'POST',

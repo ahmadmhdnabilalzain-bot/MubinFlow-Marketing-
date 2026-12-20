@@ -19,6 +19,8 @@ export const cafeSheet = () => ({
       ar: 'دائرة الاقتصاد والسياحة في دبي', status: 'confirmed' } },
   address: { en: 'Warehouse 4, Street 8, Al Quoz Industrial Area 3, Dubai',
     ar: 'مستودع 4، شارع 8، القوز الصناعية 3، دبي', status: 'confirmed' },
+  // a cafe people walk into: its street address may be shown (ban 43)
+  store: true,
   phones: ['+971 4 555 0182'],
   whatsapp: '+971 50 555 0147',
   email: 'hello@zaytoon-cafe-dubai.com',

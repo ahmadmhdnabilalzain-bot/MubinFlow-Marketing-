@@ -37,6 +37,37 @@ function briefOpenItems(wait) {
   } catch { return []; }
 }
 
+const words = (k) => k.replace(/([a-z])([A-Z])/g, '$1 $2')
+  .replace(/^./, (c) => c.toUpperCase());
+
+/** The brief's body as plain indented lines: a heading for each
+ * section, each fact on a line. */
+export function flatten(v, name = '', depth = 0, out = []) {
+  const pad = '  '.repeat(depth);
+  if (v === null || v === undefined || v === '') return out;
+  if (typeof v !== 'object') {
+    out.push(`${pad}${name ? `${words(name)}: ` : ''}${v}`);
+  } else if (Array.isArray(v)) {
+    if (v.every((x) => typeof x !== 'object' || x === null)) {
+      if (v.length > 0) out.push(`${pad}${words(name)}: ${v.join('; ')}`);
+    } else v.forEach((x) => flatten(x, name, depth, out));
+  } else {
+    if (name) out.push(`${pad}${words(name)}`);
+    for (const [k, x] of Object.entries(v)) {
+      flatten(x, k, name ? depth + 1 : depth, out);
+    }
+  }
+  return out;
+}
+
+/** The whole text of the brief waiting for the word. */
+function briefText(wait) {
+  try {
+    const d = read(path.resolve(wait.doc));
+    return flatten(d.body).join('\n').slice(0, 60_000);
+  } catch { return ''; }
+}
+
 /** What the card shows: the brief waiting for the typed word, or the
  * read-back page, in the client's language and the other; else none. */
 export function ownerView(file) {
@@ -51,7 +82,7 @@ export function ownerView(file) {
     next, brief: wait ? { version: wait.version ?? 1, since: wait.since,
       changes: (order.amendments ?? []).map((a, i) => ({ n: i + 1,
         said: String(a.said ?? '').slice(0, 700) })),
-      open: briefOpenItems(wait) } : null,
+      open: briefOpenItems(wait), text: briefText(wait) } : null,
     readBack: rb ? { status: rb.status, lang: clientLangOf(order),
       en: rb.summary?.en ?? '', ar: rb.summary?.ar ?? '' } : null };
 }

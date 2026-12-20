@@ -53,6 +53,9 @@ export const sheetSchema = z.object({
     expiry: fact.optional() }).strict().optional(),
   trn: fact.optional(),
   address: bothFact,
+  /** A shop or clinic that people visit: only then may a card, a
+   * card page or a signature show the street address (card ban 43). */
+  store: z.boolean().default(false),
   phones: z.array(text).min(1),
   whatsapp: text.optional(),
   email: z.string().email(),

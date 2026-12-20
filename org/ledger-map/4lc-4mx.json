@@ -2049,10 +2049,15 @@
  {
   "id": "4ty",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "tools/gen-loop-scan.test.mjs",
+   "tools/gen-loop-live.test.mjs"
+  ],
   "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip.",
-  "note": "Five-step generation loop (W-LOOP)."
+  "note": "Loop built; the seat command and social pictures routed.",
+  "fix": "Route the sites in org/gen-loop-sites.json open; real pool."
  },
  {
   "id": "4tz",
@@ -2093,5 +2098,14 @@
   "evidence": [],
   "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
   "note": "Generation pack still teaches other models; pool fix unit."
+ },
+ {
+  "id": "4ue",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "Four rival rows are owner exceptions; 4ue is for those ids only."
  }
 ]

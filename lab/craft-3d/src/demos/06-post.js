@@ -4,11 +4,12 @@ import {
   BlendFunction,
 } from 'postprocessing';
 import {
-  Group, HalfFloatType, Mesh, MeshStandardMaterial, SphereGeometry, Vector3,
+  Group, HalfFloatType, Mesh, MeshStandardMaterial, Vector3,
 } from 'three';
 import { studio } from '../lib/scene-kit.js';
 import { materialSet } from '../lib/materials.js';
 import { buildStillLife } from '../lib/hero.js';
+import { puck } from '../lib/shapes.js';
 import { run, note } from '../lib/run.js';
 import { fitBelowCopy } from '../lib/fit.js';
 
@@ -18,7 +19,7 @@ const { renderer, scene, camera, shadows, tier } = s;
 const hero = buildStillLife(materialSet());
 scene.add(hero);
 // A lamp: emissive above 1.0 is the only thing allowed to bloom.
-const lamp = new Mesh(new SphereGeometry(0.22, 32, 16),
+const lamp = new Mesh(puck(0.16, 0.3, 0.07),
   new MeshStandardMaterial({ color: '#000', emissive: '#7fb2ff',
     emissiveIntensity: 6 }));
 lamp.position.set(-0.4, 2.2, 1.6);

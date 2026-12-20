@@ -9,7 +9,7 @@
   --lime: #c8f23a;
   --gutter: clamp(16px, 3vw, 40px);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --flex: "Roboto Flex", system-ui, sans-serif;
+  --flex: "Noto Sans Arabic", system-ui, sans-serif;
   --serif: "Fraunces", Georgia, serif;
   --ar: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
 }

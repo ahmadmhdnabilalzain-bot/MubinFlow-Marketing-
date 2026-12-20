@@ -1,69 +1,98 @@
 {
   "note": [
     "The card gates (LEDGER 4tb): each gate (tools/lib/card-ban-*.mjs)",
-    "and the owner's items it enforces; a test keeps this equal to GATES in",
-    "tools/lib/card-bans.mjs. The rest of the 100 is the judges' rubric."
+    "and the owner's items it enforces; a test keeps this equal to GATES and",
+    "SURFACE_GATES in tools/lib/card-bans.mjs. The rest of the 100 is the",
+    "judges' rubric. \"gates\" is the printed card (two faces); \"digital\" is",
+    "the card page and \"signature\" the email signature (ruling 1 of",
+    "docs/standards/card-bans.md): only items that fit a screen.",
+    "\"surfaces\" says which of print, digital and signature binds each item."
   ],
   "gates": {
     "layout": [
-      1,
-      2,
-      3,
-      6,
-      7,
-      9,
-      11,
-      12,
-      13,
-      15,
-      16,
-      17,
-      20,
-      22,
-      26,
-      27,
-      53,
-      74,
-      91,
-      92,
-      96,
-      97
+      1, 2, 3, 6, 7, 9, 11, 12, 13, 15, 16, 17, 20, 22, 26, 27, 53, 74, 91, 92,
+      96, 97
     ],
     "text": [
-      29,
-      33,
-      34,
-      35,
-      36,
-      37,
-      41,
-      42,
-      43,
-      44,
-      49,
-      50,
-      51,
-      52,
-      55,
-      58,
-      63,
-      71,
-      72,
-      76,
-      79,
-      80,
-      88,
-      93,
-      98
+      29, 33, 34, 35, 36, 37, 41, 42, 43, 44, 49, 50, 51, 52, 55, 58, 63, 71,
+      72, 76, 79, 80, 88, 93, 98
     ],
     "pair": [
-      8,
-      56,
-      60,
-      62,
-      68,
-      69,
-      87
+      8, 56, 60, 62, 68, 69, 87
     ]
+  },
+  "digital": {
+    "page": [
+      2, 33, 34, 35, 36, 37, 41, 42, 43, 44, 49, 50, 51, 52, 53, 55, 58, 62, 63,
+      71, 72, 79, 80, 88, 91, 93
+    ],
+    "pair": [
+      60, 68, 69, 87
+    ]
+  },
+  "signature": {
+    "page": [
+      3, 12, 13, 16, 17, 22, 29, 33, 34, 35, 36, 37, 41, 42, 43, 44, 49, 50, 51,
+      52, 55, 58, 62, 63, 71, 72, 76, 79, 80, 88, 93, 96, 97
+    ],
+    "pair": [
+      60, 68, 87
+    ]
+  },
+  "surfaces": {
+    "1": ["print"],
+    "2": ["print", "digital"],
+    "3": ["print", "signature"],
+    "6": ["print"],
+    "7": ["print"],
+    "8": ["print"],
+    "9": ["print"],
+    "11": ["print"],
+    "12": ["print", "signature"],
+    "13": ["print", "signature"],
+    "15": ["print"],
+    "16": ["print", "signature"],
+    "17": ["print", "signature"],
+    "20": ["print"],
+    "22": ["print", "signature"],
+    "26": ["print"],
+    "27": ["print"],
+    "29": ["print", "signature"],
+    "33": ["print", "digital", "signature"],
+    "34": ["print", "digital", "signature"],
+    "35": ["print", "digital", "signature"],
+    "36": ["print", "digital", "signature"],
+    "37": ["print", "digital", "signature"],
+    "41": ["print", "digital", "signature"],
+    "42": ["print", "digital", "signature"],
+    "43": ["print", "digital", "signature"],
+    "44": ["print", "digital", "signature"],
+    "49": ["print", "digital", "signature"],
+    "50": ["print", "digital", "signature"],
+    "51": ["print", "digital", "signature"],
+    "52": ["print", "digital", "signature"],
+    "53": ["print", "digital"],
+    "55": ["print", "digital", "signature"],
+    "56": ["print"],
+    "58": ["print", "digital", "signature"],
+    "60": ["print", "digital", "signature"],
+    "62": ["print", "digital", "signature"],
+    "63": ["print", "digital", "signature"],
+    "68": ["print", "digital", "signature"],
+    "69": ["print", "digital"],
+    "71": ["print", "digital", "signature"],
+    "72": ["print", "digital", "signature"],
+    "74": ["print"],
+    "76": ["print", "signature"],
+    "79": ["print", "digital", "signature"],
+    "80": ["print", "digital", "signature"],
+    "87": ["print", "digital", "signature"],
+    "88": ["print", "digital", "signature"],
+    "91": ["print", "digital"],
+    "92": ["print"],
+    "93": ["print", "digital", "signature"],
+    "96": ["print", "signature"],
+    "97": ["print", "signature"],
+    "98": ["print"]
   }
 }

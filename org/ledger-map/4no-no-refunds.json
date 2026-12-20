@@ -12,6 +12,7 @@
       "packages/marketing/tests/marketing/services/billing-more.test.ts",
       "packages/signup/tests/terms-plain.test.ts",
       "apps/web/tests/terms-plain.test.ts",
+      "apps/web/tests/support-page.test.tsx",
       "packages/host-prod/tests/hw1.test.ts",
       "packages/marketing/src/marketing/services/paid-request.ts",
       "packages/signup/src/terms-plain.ts",
@@ -19,6 +20,9 @@
       "lab/w-no-refunds/planted-faults.txt",
       "lab/w-no-refunds/live-run.txt"
     ],
-    "fix": "The lead files the Arabic record of signup.terms (arabic-gate)"
+    "fix": [
+      "The lead files the Arabic record of signup.terms (arabic-gate).",
+      "Arabic pending gate: support.faq.refund in apps/web ar.json (4me)."
+    ]
   }
 ]

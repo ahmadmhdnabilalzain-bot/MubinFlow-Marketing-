@@ -198,9 +198,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-20T11:11:34.499+04:00",
-      "finished": "2026-12-20T11:13:47.103+04:00",
-      "costUsd": 0.6643,
+      "started": "2026-12-20T11:19:50.524+04:00",
+      "finished": "2026-12-20T11:22:53.115+04:00",
+      "costUsd": 0.886789,
       "orderFileVersion": 1
     },
     {
@@ -217,9 +217,9 @@
       "returns": 0,
       "decidedBy": "account-manager",
       "done": true,
-      "started": "2026-12-20T11:13:47.269+04:00",
-      "finished": "2026-12-20T11:14:05.319+04:00",
-      "costUsd": 0.282441,
+      "started": "2026-12-20T11:22:53.249+04:00",
+      "finished": "2026-12-20T11:23:13.068+04:00",
+      "costUsd": 0.339168,
       "orderFileVersion": 1,
       "verdict": "approved"
     }
@@ -250,8 +250,8 @@
   "awaiting": [
     {
       "artifact": "client-brief",
-      "version": 7,
-      "since": "2026-12-20T11:14:05.341+04:00",
+      "version": 8,
+      "since": "2026-12-20T11:23:13.081+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
     }
   ],
@@ -317,6 +317,13 @@
       "version": 6,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-14-05-332Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-14-05-332Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-20T07:23:13.076Z",
+      "artifact": "client-brief",
+      "version": 7,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-23-13-076Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-23-13-076Z-client-brief.records.json"
     }
   ],
   "amendments": [
@@ -545,6 +552,18 @@
           "was": "Sector-specific CRM and ERP business systems"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "by": "MubinFlow owner",
+      "said": "about the AI its fine for that purpose (LEDGER 4to: a product page may say AI where it states that the product integrates with AI tools; everywhere else smart stays, 4kl)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "The word AI: a product page may say AI (and its Arabic) only where it states that the product integrates with AI tools; everywhere else on the site the word is smart, and AI never describes our agency's own work to clients (LEDGER 4to, 4kl)"
+        }
+      ]
     }
   ],
   "spend": {
@@ -751,6 +770,14 @@
       "decidedBy": "account-manager",
       "via": "make",
       "at": "2026-12-20T11:14:05.341+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-20T11:23:13.081+04:00"
     }
   ]
 }

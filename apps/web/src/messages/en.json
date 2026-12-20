@@ -1588,6 +1588,13 @@
         "a2": "There is no refund. You start a new order",
         "a3": "if you still want the work."
       },
+      "refund": {
+        "q": "Can I get a refund or a credit?",
+        "a1": "No. We give no credits and no refunds, because the",
+        "a2": "cost of making your work is spent once we begin.",
+        "a3": "Your chat keeps what you chose and asked for, and",
+        "a4": "we deliver that."
+      },
       "signin": {
         "q": "How do I sign in?",
         "a1": "With a one-time code that we send to your email.",
@@ -1639,7 +1646,9 @@
       "confirm-readback": "Confirm the page",
       "readback-pending": "We are writing the page",
       "none": "Nothing to do"
-    }
+    },
+    "fullBrief": "The whole brief",
+    "inEnglish": "The brief is written in English."
   },
   "decide": {
     "title": "Decisions for the owner",

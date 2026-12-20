@@ -161,12 +161,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.feedbird.delivery",
@@ -379,12 +379,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.mixbloom.delivery",
@@ -595,12 +595,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.lyfemarketing.delivery",
@@ -818,12 +818,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.99dollarsocial.delivery",
@@ -1032,12 +1032,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.superside.delivery",
@@ -1242,12 +1242,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.vaynermedia.delivery",
@@ -1452,12 +1452,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.wearesocial.delivery",
@@ -1661,12 +1661,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.jellyfish.delivery",
@@ -1862,12 +1862,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.monks.delivery",
@@ -2066,12 +2066,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.whalar.delivery",
@@ -2272,12 +2272,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.viralnation.delivery",
@@ -2485,12 +2485,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.ignitesocialmedia.delivery",
@@ -2690,12 +2690,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.ogilvy.delivery",
@@ -2891,12 +2891,12 @@
     "refund or money-back (owner ruling 4no)."
    ],
    "gap": [
-    "No support page (4rm, 4rt); the owner's one free change per",
-    "piece is fewer rounds than a rival that offers two; the owner",
-    "declined refunds (4no)."
+    "Support page with FAQ, form and no-refund answer is built",
+    "(apps/web/src/app/support; 4rm, 4rt, 4no). Open for the owner:",
+    "one free change per piece against the two rounds rivals offer."
    ],
    "unit": "support page unit (4rm, 4rt)",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "social-content.edelman.delivery",

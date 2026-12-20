@@ -1,8 +1,7 @@
 // A self-made charging case and two pods: no third-party model.
 import {
-  CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, Group, Mesh,
-  MeshPhysicalMaterial, MeshStandardMaterial, SphereGeometry,
-  TorusGeometry,
+  CircleGeometry, Color, CylinderGeometry, Group, LatheGeometry, Mesh,
+  MeshPhysicalMaterial, MeshStandardMaterial, Vector2,
 } from 'three';
 import { RoundedBoxGeometry } from '@add/geometries/RoundedBoxGeometry.js';
 
@@ -26,11 +25,18 @@ function box(w, h, d, r, mat) {
   return m;
 }
 
+// A flat glowing band: a lathe over a thin rectangle, off the axis.
+function band(inner, outer, h) {
+  const p = [[inner, 0], [outer, 0], [outer, h], [inner, h], [inner, 0]];
+  return new LatheGeometry(p.map(([x, y]) => new Vector2(x, y)), 64);
+}
+
 function makePod(m, side) {
   const g = new Group();
-  const head = new Mesh(new SphereGeometry(0.34, 48, 32), m.shell);
-  head.scale.set(1, 0.92, 1.05);
-  const stem = new Mesh(new CapsuleGeometry(0.1, 0.62, 12, 24), m.shell);
+  const head = new Mesh(new RoundedBoxGeometry(0.62, 0.56, 0.64, 6, 0.2),
+    m.shell);
+  const stem = new Mesh(new RoundedBoxGeometry(0.2, 0.74, 0.2, 5, 0.09),
+    m.shell);
   stem.position.set(0, -0.48, 0.08);
   const tip = new Mesh(new CylinderGeometry(0.1, 0.1, 0.05, 24), m.metal);
   tip.position.set(0, -0.86, 0.08);
@@ -46,8 +52,7 @@ export function buildProduct() {
   const base = box(W, BASE, D, 0.1, m.shell);
   const upper = box(W, UPPER, D, 0.1, m.shell);
   const body = box(W, BASE + UPPER, D, 0.1, m.shell);
-  const core = new Mesh(new TorusGeometry(0.55, 0.09, 24, 64), m.glow);
-  core.rotation.x = Math.PI / 2;
+  const core = new Mesh(band(0.46, 0.64, 0.06), m.glow);
   const hinge = new Group();
   const lid = box(W, LID, D, 0.12, m.shell);
   lid.position.set(0, LID / 2, D / 2);
@@ -59,8 +64,8 @@ export function buildProduct() {
     w.userData.side = s;
     return w;
   });
-  const led = new Mesh(new CapsuleGeometry(0.03, 0.22, 6, 12), m.glow);
-  led.rotation.z = Math.PI / 2;
+  const led = new Mesh(new RoundedBoxGeometry(0.28, 0.06, 0.04, 3, 0.018),
+    m.glow);
   led.position.set(0, BASE * 0.5, D / 2 + 0.002);
   base.add(led);
   led.position.set(0, 0, D / 2 + 0.002);

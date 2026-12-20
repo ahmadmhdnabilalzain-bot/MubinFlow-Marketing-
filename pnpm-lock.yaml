@@ -44,6 +44,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../../packages/marketing
+      '@payroll/marketing-ai-visibility':
+        specifier: workspace:*
+        version: link:../../packages/ai-visibility
       '@payroll/marketing-arabic-gate':
         specifier: workspace:*
         version: link:../../packages/arabic-gate
@@ -71,9 +74,18 @@ importers:
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../../packages/runner
+      '@payroll/marketing-schema-ld':
+        specifier: workspace:*
+        version: link:../../packages/schema-ld
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../../packages/signup
+      '@payroll/marketing-site-audit':
+        specifier: workspace:*
+        version: link:../../packages/site-audit
+      '@payroll/marketing-site-check':
+        specifier: workspace:*
+        version: link:../../packages/site-check
       '@payroll/marketing-site-deploy':
         specifier: workspace:*
         version: link:../../packages/site-deploy
