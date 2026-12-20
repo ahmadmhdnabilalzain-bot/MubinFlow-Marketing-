@@ -101,9 +101,9 @@
   {
     "id": "4vt",
     "class": "rule",
-    "grade": "enforced",
+    "grade": "partial",
     "evidence": [
-      "docs/briefs/w-invoice-design.md"
+      "tools/ledger-map.test.mjs"
     ],
     "why": "the invoice brief carries the HELD line until the pool is done"
   }
