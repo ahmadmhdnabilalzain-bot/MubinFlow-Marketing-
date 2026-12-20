@@ -7,6 +7,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { marketingSiteAddressCheck } from "@payroll/contract";
+import { shutOut } from "@payroll/marketing-web-read";
 import {
   describeAll, recordScroll, robotsVerdict,
 } from "./extra-steps";
@@ -147,6 +148,8 @@ function notes(views: ViewResult[]): string[] {
 /** Captures one page into a folder and returns its manifest. */
 export async function capture(url: string, opts: CaptureOptions = {}):
   Promise<CaptureResult> {
+  const shut = shutOut(url);
+  if (shut !== null) return { ok: false, status: "refused", why: shut };
   const a = opts.allowLocal ? { ok: true as const, url }
     : marketingSiteAddressCheck(url);
   if (!a.ok) return { ok: false, status: "refused", why: a.why };

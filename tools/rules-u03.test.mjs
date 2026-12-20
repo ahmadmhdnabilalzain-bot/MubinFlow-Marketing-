@@ -171,25 +171,41 @@ test('4af: the key-pattern scan is part of the tool tests', () => {
     /"test:tools": "node --test tools\/\*\.test\.mjs"/);
 });
 
-// ---- 4cc: every agent has a senior bar; the three that lack one are
-// named, and the list may only shrink.
-const NO_BAR = ['business-kit-designer', 'film-producer', 'logo-designer'];
+// ---- 4cc: every agent has a senior bar: a list of capabilities.
+const BARS = 'docs/assessment/bars';
 
 export function agentsWithoutBar(agents, files) {
   return agents.filter((a) => !files.includes(`${a}.md`)).sort();
 }
 
-test('4cc: no agent beyond the three known lacks a bar', () => {
+/** What a bar lacks: at least 15 listed capabilities (the shortest bar
+ * holds 15). */
+export function barGaps(text) {
+  const miss = [];
+  const items = (text.match(/^(\*|-|\d+\.) /gm) ?? []).length;
+  if (items < 15) miss.push(`${items} capabilities`);
+  return miss;
+}
+
+test('4cc: every agent has a bar in docs/assessment/bars', () => {
   const agents = JSON.parse(read('org/org.json')).agents.map((a) => a.id);
-  const files = fs.readdirSync('docs/assessment/bars');
-  const miss = agentsWithoutBar(agents, files);
-  assert.deepEqual(miss.filter((a) => !NO_BAR.includes(a)), [],
-    'a new agent has no docs/assessment/bars/<id>.md');
-  assert.ok(miss.length <= NO_BAR.length);
+  assert.deepEqual(agentsWithoutBar(agents, fs.readdirSync(BARS)), [],
+    'an agent has no docs/assessment/bars/<id>.md');
 });
 
-test('4cc: a planted agent with no bar is found', () => {
+test('4cc: every bar has 15 or more capabilities', () => {
+  const bad = {};
+  for (const f of fs.readdirSync(BARS).filter((x) => x.endsWith('.md'))) {
+    const g = barGaps(read(`${BARS}/${f}`));
+    if (g.length) bad[f] = g;
+  }
+  assert.deepEqual(bad, {});
+});
+
+test('4cc: a planted agent with no bar, or a thin bar, is found', () => {
   assert.deepEqual(agentsWithoutBar(['a', 'b'], ['a.md']), ['b']);
+  assert.deepEqual(barGaps('# T\n\n## One\n* A: x\n'),
+    ['1 capabilities']);
 });
 
 // ---- 4ef-c, 4et: a site that shuts out AI agents is a source of no
@@ -220,19 +236,34 @@ test('4ef-c, 4et: shut-out sites are recorded as not relied on', () => {
     + '\n- tier: S\n'), [{ id: 'S1', tier: 'S' }]);
 });
 
+test('4ef-c, 4et: the code refuses every host the sources file shuts out',
+  () => {
+    const deny = read('packages/web-read/src/deny.ts');
+    for (const h of ['behance.net', 'envato.com', 'designrush.com',
+      'magnific.com']) {
+      assert.ok(SHUT.test(`https://${h}/`), `${h} is in the sources scan`);
+      assert.ok(deny.includes(`"${h}"`), `${h} is not refused in code`);
+    }
+    assert.match(deny, /host: "dribbble\.com", path: "\/search"/);
+    assert.match(read('packages/web-read/src/read.ts'), /shutOut\(url\)/);
+    assert.match(read('packages/web-capture/src/capture.ts'),
+      /shutOut\(url\)/);
+  });
+
 // ---- 4gx: a technique file says what it fits and what it does not.
-// Files of the motion catalogue and the Blender genres that lacked one
-// or both on 2026-12-17; the numbers may only fall (the rest of the
-// list is fixed by the pack units, which own those files).
+// org/fit-baseline.json lists the files of the motion catalogue and the
+// Blender genres that lacked one or both on 2026-12-20. A file may leave
+// the list when it gains the lines; none may join it, so a new file with
+// no fit and misfit line fails even while an old one is fixed.
 const FIT = /\b(fits?|suits?|suited|serves|right for|use (it )?when)\b/i;
 const MISFIT = new RegExp('(does not fit|do(es)? not suit|not fit|when not'
   + '|misfit|depart when|do not use|not for|wrong (for|when)|avoid'
   + '|unsuited|instead)', 'i');
 const TECHNIQUE_FILES = {
-  'the motion catalogue': { max: 17,
+  'the motion catalogue': {
     re: /^skills\/motion-design\/[^/]+\.md$/,
     skip: /(SKILL|sources|worked-decisions|scoring-sheet|feedback-notes)/ },
-  'the Blender genres': { max: 46,
+  'the Blender genres': {
     re: /^skills\/blender\/(library\/[^/]+\/)?[^/]+\.md$/,
     skip: /(SKILL|sources|index|README)/ },
 };
@@ -243,13 +274,20 @@ export function withoutFit(files) {
     .map((f) => f.path);
 }
 
+const BASELINE = JSON.parse(read('org/fit-baseline.json'));
+
 for (const [name, t] of Object.entries(TECHNIQUE_FILES)) {
-  test(`4gx: ${name}: files with no fit and misfit line never grow`, () => {
+  test(`4gx: ${name}: no new file lacks a fit and misfit line`, () => {
     const files = tracked().filter((f) => t.re.test(f) && !t.skip.test(f))
       .map((f) => ({ path: f, text: read(f) }));
     assert.ok(files.length > 40, 'the technique files were not found');
-    assert.ok(withoutFit(files).length <= t.max,
-      `${name}: a technique file states no fit and no misfit`);
+    const fresh = withoutFit(files).filter((f) => !BASELINE[name]
+      .includes(f));
+    assert.deepEqual(fresh, [], `${name}: a technique file states no fit `
+      + 'and no misfit');
+    const stale = BASELINE[name].filter((f) => !files.some(
+      (x) => x.path === f));
+    assert.deepEqual(stale, [], 'a baseline file is gone: drop it');
   });
 }
 

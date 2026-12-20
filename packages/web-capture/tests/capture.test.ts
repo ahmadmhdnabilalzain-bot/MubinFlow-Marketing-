@@ -185,3 +185,17 @@ describe("accent and page text", () => {
     expect(md).toMatch(/Our beans|Coffee by the sea/);
   });
 });
+
+describe("4et: sites that shut out AI agents", () => {
+  it("4et: a shut-out site is refused without opening a browser", async () => {
+    for (const u of ["https://www.behance.net/gallery/1",
+      "https://elements.envato.com/a", "https://dribbble.com/search/x"]) {
+      const r = await capture(u, { out: dir() });
+      expect(r.ok).toBe(false);
+      if (!r.ok) {
+        expect(r.status).toBe("refused");
+        expect(r.why).toMatch(/shuts out AI agents/);
+      }
+    }
+  });
+});
