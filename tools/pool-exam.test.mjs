@@ -11,8 +11,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { MAX_CASES, MIN_CASES, SERVICES, loadCases, serviceProblems,
   caseProblems } from "./lib/pool-exam-cases.mjs";
-import { markCase, serviceVerdict, trapTaken, recordProblems,
-  pairProblems }
+import { markCase, reviewVerdict, modeLine, serviceVerdict, trapTaken,
+  recordProblems, pairProblems }
   from "./lib/pool-exam-mark.mjs";
 import { goodAnswer } from "./lib/pool-exam-run.mjs";
 import { REPO } from "./lib/pool-exam-cases.mjs";
@@ -96,8 +96,13 @@ test("dry run: good seats pass; files and summary written", async () => {
   assert.equal(r.verdict.pass, true);
   const sum = fs.readFileSync(path.join(out, "website", "2026-12-20",
     "summary.txt"), "utf8");
-  assert.match(sum, /PASS web-03 cro-specialist 100\/100/);
-  assert.match(sum, /SERVICE PASS website 1 cases/);
+  assert.match(sum, /^mode: dry; real seats: none/);
+  assert.match(sum, /^DRY web-03 cro-specialist$/m);
+  assert.match(sum, /^DRY website 1 cases$/m);
+  assert.doesNotMatch(sum, /PASS|\/100/);
+  const res = JSON.parse(fs.readFileSync(path.join(out, "website",
+    "2026-12-20", "results.json"), "utf8"));
+  assert.equal(res.dry, true);
   assert.ok(r.marks[0].usage.callId);
   assert.ok(r.marks[0].passages.length > 0);
   fs.rmSync(out, { recursive: true, force: true });
@@ -299,4 +304,33 @@ test("4vc: the exam command with no loader refuses and sits nothing",
   assert.match(r.stderr, /run pnpm install, then node --import tsx/);
   assert.ok(!fs.existsSync(path.join(REPO, "lab", "pool-exam", "website",
     "2000-01-01")));
+});
+
+test("4vc: the reviewer's fail gates the pass, naming its first fault",
+() => {
+  const c = loadCases("website")[1];
+  const mk = (text) => ({ line: line("website", c), text: goodAnswer(c),
+    faults: [], judge: { oursWins: true, line: line("website", c) },
+    review: { line: line("website", c), text } });
+  const ok = markCase(c, mk("**Pass.** It holds the rules."), "website",
+    REPO);
+  assert.equal(ok.pass, true);
+  assert.equal(ok.score, 100);
+  const bad = markCase(c, mk("**Fail.** It routes through a service "
+    + "that is not ours. Second."), "website", REPO);
+  assert.equal(bad.score, 100);
+  assert.equal(bad.pass, false);
+  assert.match(bad.notes.join(), /reviewer failed it: It routes through a/);
+  assert.doesNotMatch(bad.notes.join(), /Second/);
+  assert.equal(reviewVerdict("no word here").verdict, null);
+});
+
+test("4vc: a summary names its mode; a live one names the real seats",
+() => {
+  assert.match(modeLine(true, []), /^mode: dry; real seats: none/);
+  assert.equal(modeLine(false, [{ review: { callId: "r" },
+    judgeUsage: { callId: "j" } }]),
+  "mode: live; real seats: maker, reviewer, judge");
+  assert.equal(modeLine(false, [{ review: { held: "x" } }]),
+    "mode: live; real seats: maker");
 });

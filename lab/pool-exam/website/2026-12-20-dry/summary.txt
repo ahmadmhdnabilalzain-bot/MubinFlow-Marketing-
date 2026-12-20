@@ -1,0 +1,3 @@
+mode: dry; real seats: none (maker, reviewer and judge are stand-ins)
+DRY web-03 cro-specialist
+DRY website 1 cases

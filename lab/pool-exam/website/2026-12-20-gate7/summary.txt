@@ -1,0 +1,3 @@
+mode: live; real seats: maker, reviewer, judge
+FAIL web-07 copywriter 0/100 (trap taken (dialect): "- A law chamber's readers are Abu Dhabi companies, and a Levantine register woul")
+SERVICE FAIL website 1 cases, mean 0, failed web-07

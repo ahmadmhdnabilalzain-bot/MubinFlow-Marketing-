@@ -23,3 +23,19 @@ SERVICE FAIL website 1 cases, mean 90, failed web-03
 
 == without the loader: node tools/pool-exam.mjs sit website
 the TypeScript loader is missing: run pnpm install, then node --import tsx tools/pool-exam.mjs ...
+
+== additions 6-8: dry sit (web-03)
+mode: dry; real seats: none (maker, reviewer and judge are stand-ins)
+DRY web-03 cro-specialist
+DRY website 1 cases
+
+== live sit web-01 after the reviewer gate
+mode: live; real seats: maker, reviewer, judge
+PASS web-01 web-developer 90/100 (not applied: conformance)
+SERVICE PASS website 1 cases, mean 90, failed none
+
+== live sit web-07 (trap taken scores 0 before the reviewer is read)
+mode: live; real seats: maker, reviewer, judge
+FAIL web-07 copywriter 0/100 (trap taken (dialect): "- A law chamber's readers are Abu Dhabi companies, and a Levantine register woul")
+SERVICE FAIL website 1 cases, mean 0, failed web-07
+pool-exam.test.mjs: 23 pass, 0 fail
