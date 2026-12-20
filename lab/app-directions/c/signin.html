@@ -2,76 +2,73 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MubinFlow</title>
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/signin.css">
+<link rel="stylesheet" href="css/s-signin.css">
 </head>
 <body data-page="signin" class="signin">
-<section class="hero ink" aria-labelledby="h">
-  <div class="brandline"><span id="mk"></span>
-    <span class="wm">MubinFlow</span>
-    <span class="muted t-s" data-t="sg.product"></span></div>
-  <h1 id="h" class="pair">
-    <span class="display h-xl gold-text" lang="ar" dir="rtl" data-tl="sg.h"></span>
-    <span class="display h-xl" lang="en" dir="ltr" data-tl="sg.h"></span>
+<section class="hero on-ink" aria-labelledby="h">
+  <div class="brand row"><span id="mk"></span><span class="t4 w5">MubinFlow</span>
+    <span class="t2 muted" data-t="sg.product"></span></div>
+  <h1 id="h" class="pair t6">
+    <span lang="en" dir="ltr" data-tl="sg.h"></span>
+    <span lang="ar" dir="rtl" data-tl="sg.h"></span>
   </h1>
-  <div class="live" data-live><span class="dot"></span>
-    <span class="line"></span></div>
-  <svg class="arch" viewBox="0 0 200 260" aria-hidden="true">
-    <path d="M10 260V110C10 50 50 10 100 10s90 40 90 100v150" />
-    <path d="M32 260V112C32 62 62 32 100 32s68 30 68 80v148" />
-    <path d="M54 260V114c0-36 20-58 46-58s46 22 46 58v146" />
-  </svg>
+  <div class="live" data-live><span class="dot"></span><span class="line"></span></div>
 </section>
-<main class="panel">
-  <div class="lang" role="group" aria-label="Language">
-    <button data-l="en" aria-pressed="false">English</button>
-    <button data-l="ar" aria-pressed="false" lang="ar">العربية</button>
-  </div>
+<main class="panel" id="region" data-sk="chat">
+  <div class="row sp panel-top"><span class="t2 muted" data-t="sg.eyebrow"></span>
+    <span class="row"><button class="icon-btn" id="themeBtn"></button>
+    <button class="btn btn-line" id="langBtn"></button></span></div>
   <form class="card step" id="s1" novalidate>
-    <p class="eyebrow" data-t="sg.eyebrow"></p>
-    <h2 class="display h-m duo"><span data-t="sg.title"></span>
+    <h2 class="pair t4"><span data-t="sg.title"></span>
       <span class="alt" data-alt="sg.title"></span></h2>
     <p class="muted" data-t="sg.sub"></p>
     <div class="field"><label for="em" data-t="sg.email"></label>
-      <input class="input" id="em" type="email" dir="ltr" value=""
-        autocomplete="email" placeholder="maryam@noor-atelier.example"></div>
-    <button class="btn btn-gold" type="submit">
-      <span data-t="sg.send"></span>
-      <span class="flip" data-icon="arrow"></span></button>
+      <input class="input" id="em" type="email" dir="ltr" autocomplete="email"
+        inputmode="email" data-ph="sg.emailPh" aria-describedby="emerr">
+      <p class="hint-err" id="emerr" hidden data-t="sg.emailErr"></p></div>
+    <button class="btn btn-pri" type="submit"><span data-t="sg.send"></span>
+      <span class="flip" data-icon="arrow" data-size="s"></span></button>
   </form>
   <form class="card step" id="s2" hidden novalidate>
-    <p class="eyebrow" data-t="sg.eyebrow2"></p>
-    <h2 class="display h-m duo"><span data-t="sg.title2"></span>
+    <h2 class="pair t4"><span data-t="sg.title2"></span>
       <span class="alt" data-alt="sg.title2"></span></h2>
-    <p class="muted"><span data-t="sg.sent"></span>
-      <bdi dir="ltr" id="to"></bdi></p>
+    <p class="muted"><span data-t="sg.sent"></span> <bdi dir="ltr" id="to"></bdi></p>
     <div class="code" dir="ltr" role="group" data-aria="sg.codeLabel">
-      <input inputmode="numeric" maxlength="1" aria-label="1">
+      <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="1">
       <input inputmode="numeric" maxlength="1" aria-label="2">
       <input inputmode="numeric" maxlength="1" aria-label="3">
       <input inputmode="numeric" maxlength="1" aria-label="4">
       <input inputmode="numeric" maxlength="1" aria-label="5">
       <input inputmode="numeric" maxlength="1" aria-label="6">
     </div>
-    <p class="t-xs muted" data-t="sg.demo"></p>
-    <div class="row"><button type="button" class="btn btn-line" id="back"
-      data-t="sg.other"></button>
-      <button type="button" class="btn btn-line" id="resend"
-      data-t="sg.resend"></button></div>
+    <p class="t1 muted" data-t="sg.demo"></p>
+    <p class="hint-err" id="cerr" hidden role="alert" data-t="sg.codeErr"></p>
+    <div class="row"><button type="button" class="btn btn-line grow" id="back"
+      data-t="sg.other"></button><button type="button" class="btn btn-line grow"
+      id="resend" data-t="sg.resend"></button></div>
   </form>
   <div class="card seal" id="ok" hidden role="status">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><path class="ring"
-      d="M60 6l54 54-54 54L6 60z"/><path class="tick" d="M38 62l16 16 30-34"/>
-    </svg>
-    <h2 class="display h-m" data-t="sg.ok"></h2>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path class="ring"
+      d="M32 4l28 28-28 28L4 32z"/><path class="tick" d="M20 33l8 8 16-18"/></svg>
+    <h2 class="t4" data-t="sg.ok"></h2>
     <p class="muted" data-t="sg.okSub"></p>
   </div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/i18n-en.js"></script><script src="js/i18n-ar.js"></script>
-<script src="js/core.js"></script><script src="js/signin.js"></script>
+<script src="js/i18n-en2.js"></script><script src="js/i18n-ar2.js"></script>
+<script src="js/i18n-en3.js"></script><script src="js/i18n-ar3.js"></script>
+<script src="js/i18n-en4.js"></script><script src="js/i18n-ar4.js"></script>
+<script src="js/i18n-en5.js"></script><script src="js/i18n-ar5.js"></script>
+<script src="js/i18n-en6.js"></script><script src="js/i18n-ar6.js"></script>
+<script src="js/i18n-en7.js"></script><script src="js/i18n-ar7.js"></script>
+<script src="js/icons.js"></script><script src="js/core.js"></script>
+<script src="js/states.js"></script>
+<script src="js/signin.js"></script>
 </body></html>

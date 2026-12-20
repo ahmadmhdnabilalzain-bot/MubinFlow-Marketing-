@@ -1,12 +1,12 @@
-.art{font-family:"Display",serif;transform-origin:0 0;position:absolute;top:0;
+.art{font-family:var(--font);transform-origin:0 0;position:absolute;top:0;
   left:0;direction:ltr;text-align:start}
 .art .b{display:block;border-radius:6px;margin-block:10px}
 .art .nav{display:flex;align-items:center;gap:36px;padding:22px 48px;
   height:76px}
 .art .nav .b{margin:0}.art .nav .mk{margin-inline-end:auto}
-.art .mk{font-size:76px;font-weight:600;letter-spacing:.16em;line-height:1;
+.art .mk{font-size:72px;font-weight:500;letter-spacing:.2em;line-height:1;
   display:block}
-.art .mk.sm{font-size:22px}.art .mk.thin{font-weight:500;letter-spacing:.3em}
+.art .mk.sm{font-size:22px}.art .mk.thin{font-weight:300;letter-spacing:.3em}
 .art .hero{position:relative;height:760px;overflow:hidden;display:grid;
   place-items:center}
 .art .hero .mid{display:grid;gap:4px;justify-items:center;width:520px;

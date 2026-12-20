@@ -1,68 +1,68 @@
-# Direction C: UAE modern luxe
+# Direction C: UAE modern luxe (v2, raised bar)
 
-Clickable prototype, plain HTML, CSS and JS. Open `signin.html` from
-`file://`; no build step. Switch language with the toggle (EN, AR).
+Clickable prototype, plain HTML, CSS and JS, no build step. Open
+`signin.html` from `file://`. Language and theme toggles sit in every
+header; both are remembered.
 
 ## The idea in three lines
 
-1. Deep sand, ink and one precious accent (gilt), with architecture
-   drawn from the arch and the joined eight-point star, never kitsch.
-2. Glass layers over sand; ink panels carry the moments of decision.
-3. Arabic is a hero in both languages: each title is set in both, the
-   active language large and the other beside it as an equal. The
-   client always feels a senior team at work (live line, specialists).
+1. A neutral warm base, ink for decisions, one gilt accent. Colour
+   carries meaning only; the joined eight-point star and the arch
+   appear as structure (avatars, concept thumbnails, progress), not
+   decoration.
+2. A bilingual pair on every title: the active language large, the
+   other beside it as an equal, in one font family pair.
+3. A senior team is always visibly on the order: a live line, people
+   with presence dots, activity with times.
 
-## Screens
+## Screens (EN and AR, phone 390 and desktop 1440, light and dark)
 
-`signin.html` (email, six-digit code), `home.html` (live progress
-ring, team, jobs), `concepts.html` (the pick: five full-page
-concepts, confirm sheet, seal), `job.html` (website preview as hero,
-stage, change request with round counter, hold-to-approve),
-`messages.html`. State flags for shots: `?step=code`, `?state=confirm`,
-`?scroll=chg|appr`, `?state=approved`, `?still=1` (no auto-scroll).
+`signin.html`, `home.html`, `messages.html` (service chat),
+`concepts.html` (five concepts, the pick, the seal), `pay.html`,
+`job.html` (live progress, change rounds, hold to approve),
+`approve.html` (content approval), `delivery.html`, `support.html`.
 
-## References and what was taken
+States on every screen with `?state=loading|empty|error|offline`.
+Others: `signin.html?step=code|bad`, `pay.html?pay=ready|waiting|
+confirmed|failed`, `concepts.html?state=confirm|sealed`,
+`job.html?state=approved`, `approve.html?state=approved`,
+`delivery.html?state=downloaded`, `support.html?state=sent`.
+Add `&theme=dark`, `&lang=ar`, `&grid=1` (8 pt overlay).
 
-- Pentagram, Instrument: type as the picture; a bilingual headline
-  that is the page, not a label above it.
-- Locomotive, Active Theory: one orchestrated moment (the seal after
-  the pick, the ring), not scattered effects.
-- Linear: calm density, one accent, state shown in the component.
-- Arc: glass bars floating over content (the phone tab bar).
-- Revolut: a held press for an irreversible act (hold to approve).
-- Apple: restraint, large type, motion that confirms an action.
-- Stripe: considered gradients, soft depth on cards, clear hierarchy.
+The payment screen shows no amount: a skeleton stands where the
+figure from the price list will go.
 
-## Fonts (all SIL Open Font License 1.1, bundled in `fonts/`)
+## System
 
-| Role | Font | Licence file |
-|---|---|---|
-| Display, Latin | Cormorant Garamond | `LICENSE-Cormorant.txt` |
-| Display, Arabic | Amiri | `LICENSE-Amiri.txt` |
-| Interface, both scripts | IBM Plex Sans Arabic | `LICENSE-IBMPlex.txt` |
+- Type: IBM Plex Sans (Latin) with IBM Plex Sans Arabic, one pair,
+  both SIL OFL 1.1, bundled in `fonts/` with licences. Six sizes per
+  breakpoint (12, 14, 16, 24, 40 or 32, 64 or 48), tabular figures,
+  Western digits.
+- Grid: 8 pt; 4 pt for the 44 px touch size and hairline detail.
+  Radius 8, 16, 24, pill. Elevation e1 to e3.
+- Colour: light and dark token sets in `css/tokens.css`; contrast in
+  `tokens.json`.
+- Icons: one set in `js/icons.js`, 1.5 stroke, sizes 16, 20, 24.
+- Motion: 150 to 250 ms ease-out only for state changes; everything
+  off under `prefers-reduced-motion`.
+- RTL: logical properties throughout; the progress ring, trail,
+  carousel, swipe direction, icons and number placement mirror.
 
-`css/fonts.css` joins Cormorant and Amiri into one family `Display`
-with `unicode-range`, so a mixed line picks the right face.
+## References
+
+Linear (calm density), Stripe (hierarchy, depth), Apple (restraint),
+Arc (glass bars), Revolut (held press for an irreversible act),
+Pentagram and Instrument (type as the picture).
 
 ## How it maps to the Next.js app
 
-- `tokens.json` becomes `theme.extend` in Tailwind (colour, font,
-  radius, ease) plus CSS variables for glass and shadow.
-- Fonts load with `next/font/local`, same files, same ranges.
-- `dir` and `lang` on `<html>`; layout uses logical properties only,
-  so RTL needs no second stylesheet.
-- Components to build: `Shell` (rail and tab bar), `LiveLine`,
-  `Ring`, `Octagon` avatar, `Trail`, `Rounds`, `HoldButton`,
-  `ConceptFrame`, `Sheet`, `Seal`. Strings move from `js/i18n-*.js`
-  to the existing message files.
-- The five concept pictures are placeholder art made in CSS and SVG;
-  in the app they are the real concept previews.
+`tokens.json` becomes Tailwind `theme.extend` plus CSS variables for
+light and dark. Fonts via `next/font/local` with the same files.
+Components to build: Shell, LiveLine, Ring, Octagon, Trail, Rounds,
+HoldButton, ConceptFrame, Sheet, Seal, StateBlock (skeleton, empty,
+error, offline), Toast. Strings move from `js/i18n-*.js` to the
+existing message files.
 
-## Motion and access
-
-All motion sits behind `prefers-reduced-motion`: no line rotation,
-no stroke draws, no spin; states appear at once. Focus rings are
-visible; the hold button also works by keyboard (hold Space or Enter).
-
-`shoot.cjs` writes the screenshots (Playwright, 2x) into `shots/`.
-Content is fictional; no claim of compliance or certification.
+`shoot.cjs` writes `shots/` (Playwright, 2x); `sheets/` holds
+same-size sheets of these screens. Content is fictional; no claim of
+compliance or certification.

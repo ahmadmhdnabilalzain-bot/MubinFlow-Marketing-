@@ -1,0 +1,23 @@
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:var(--sp-4);align-items:start}
+.bar{margin-bottom:var(--sp-2);min-height:var(--tap)}
+.device{padding:0;overflow:hidden;gap:0;margin-inline:auto;max-width:100%;
+  transition:max-width var(--d3) var(--ease)}
+.device.phone{max-width:390px}
+.device .viewport{height:min(720px,calc(100vh - 320px));min-height:440px}
+.side{display:grid;gap:var(--sp-3)}
+.row.wrap{flex-wrap:wrap}
+.hold{position:relative;overflow:hidden;min-height:56px;user-select:none;touch-action:none}
+.hold .fill{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);
+  transform-origin:left}
+[dir=rtl] .hold .fill{transform-origin:right}
+.hold .lbl{position:relative;z-index:1;transition:color var(--d1)}
+.hold.going .lbl,.hold.ok .lbl{color:#E0B25A}
+.card.done{box-shadow:0 0 0 2px var(--accent)}
+.stamp{display:flex;align-items:center;gap:var(--sp-2);color:var(--accent-text);font-weight:600}
+.stamp svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2}
+.stamp .ring,.stamp .tick{stroke-dasharray:80;stroke-dashoffset:80;
+  animation:draw var(--d3) var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.list time{font-size:var(--fs-1);color:var(--text-2);white-space:nowrap}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+@media(max-width:900px){.device.phone{max-width:300px}.device .viewport{height:416px;min-height:0}}

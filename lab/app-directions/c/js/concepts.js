@@ -8,10 +8,9 @@ document.addEventListener('mfready', function () {
   function T(k, i) { return MF.t('cn.' + k + (i + 1)); }
   function drawThumbs() {
     thumbs.innerHTML = ART.palettes.map(function (p, i) {
-      return '<button class="thumb" role="tab" data-i="' + i + '" aria-selected="' +
+      return '<button class="thumb" role="tab" aria-label="' + T('nm', i) + '" data-i="' + i + '" aria-selected="' +
         (i === cur) + '"><span class="arch">' + ART.html(i) + '</span>' +
-        '<span><span class="n">' + (i + 1) + '</span> <b>' + T('nm', i) +
-        '</b></span></button>'; }).join('');
+        '<span class="nm">' + (i + 1) + '<span class="nn"> ' + T('nm', i) + '</span></span></button>'; }).join('');
     thumbs.querySelectorAll('.thumb').forEach(function (b) {
       b.onclick = function () { cur = +b.dataset.i; show(true); }; });
   }
@@ -49,6 +48,7 @@ document.addEventListener('mfready', function () {
       (MF.lang() === 'ar' ? '؟' : '?'); document.getElementById('yes').focus(); }
   function close() { sheet.hidden = scrim.hidden = true; }
   document.getElementById('pick').onclick = open;
+  document.getElementById('pick2').onclick = open;
   document.getElementById('no').onclick = close;
   scrim.onclick = close;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });

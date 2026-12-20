@@ -2,79 +2,79 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MubinFlow</title>
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/art.css">
-<link rel="stylesheet" href="css/concepts.css">
+<link rel="stylesheet" href="css/s-concepts.css">
 </head>
-<body data-page="concepts">
+<body data-page="concepts" class="">
 <div class="shell">
 <aside class="rail" id="rail"></aside>
-<main class="main" id="main">
+<main class="main">
   <header class="topbar" id="topbar"></header>
-  <section class="head">
-    <h1 class="display h-l duo"><span data-t="cn.h"></span>
-      <span class="alt" data-alt="cn.h"></span></h1>
+<nav class="subnav" aria-label="Work">
+  <a class="chip-link" href="job.html" data-t="sub.progress"></a>
+  <a class="chip-link" href="concepts.html" aria-current="page" data-t="sub.concepts"></a>
+  <a class="chip-link" href="approve.html" data-t="sub.content"></a>
+  <a class="chip-link" href="delivery.html" data-t="sub.delivery"></a></nav>  <div id="region" data-sk="cards">
+  <section class="page-head">
+    <h1 class="pair t5"><span data-t="cn.h"></span><span class="alt" data-alt="cn.h"></span></h1>
     <p class="muted lead" data-t="cn.sub"></p>
   </section>
   <div class="thumbs" id="thumbs" role="tablist" data-aria="cn.list"></div>
   <div class="stage2">
     <div class="frame card">
-      <div class="chrome"><i></i><i></i><i></i>
-        <span class="url" dir="ltr">noor-atelier.example</span>
-        <span class="hint t-xs muted" data-t="cn.scroll"></span></div>
-      <div class="viewport" id="vp" tabindex="0" data-aria="cn.frame">
-        <div class="sizer" id="sizer"></div></div>
+      <div class="chrome"><i></i><i></i><i></i><span class="url" dir="ltr">noor-atelier.example</span></div>
+      <div class="viewport" id="vp" tabindex="0" data-aria="cn.frame"><div class="sizer" id="sizer"></div></div>
     </div>
-    <aside class="panel card ink" id="panel" aria-live="polite">
-      <div class="top"><span class="chip gold" id="rec" hidden
-        data-t="cn.rec"></span><span class="num display" id="num"></span></div>
-      <h2 class="display h-l duo"><span id="nm"></span>
-        <span class="alt" id="nma"></span></h2>
-      <div class="moods" id="moods"></div>
-      <div class="note">
-        <span class="oct" style="--sz:40px">L</span>
-        <div><b data-t="tm.cdN"></b>
-          <span class="muted t-xs" data-t="tm.cd"></span>
-          <p id="nt"></p></div>
-      </div>
-      <div class="dots" id="dots" aria-hidden="true"></div>
-      <button class="btn btn-gold" id="pick"><span data-t="cn.pick"></span>
-        <span class="flip" data-icon="arrow"></span></button>
-      <a class="btn btn-line" href="messages.html" data-t="cn.ask"></a>
+    <aside class="panel card ink lat" id="panel" aria-live="polite">
+      <div class="row sp"><span class="chip acc" id="rec" hidden data-t="cn.rec"></span>
+        <span class="t5 num" id="num"></span></div>
+      <h2 class="pair t5"><span id="nm"></span><span class="alt" id="nma"></span></h2>
+      <div class="row" id="moods"></div>
+      <div class="note"><span class="oct">L</span>
+        <div><b class="w5" data-t="tm.cdN"></b> <span class="t2 muted" data-t="tm.cd"></span>
+          <p class="t2" id="nt"></p></div></div>
+      <div class="row" id="dots" aria-hidden="true"></div>
+      <div class="cta-desk grid2"><button class="btn btn-pri" id="pick"><span data-t="cn.pick"></span>
+        <span class="flip" data-icon="arrow" data-size="s"></span></button>
+        <a class="btn btn-line" href="messages.html" data-t="cn.ask"></a></div>
     </aside>
+  </div>
   </div>
 </main>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="dock"><button class="btn btn-pri" id="pick2"><span data-t="cn.pick"></span></button>
+  <a class="icon-btn" href="messages.html" data-aria="cn.ask" data-icon="chat"></a></div>
 <div class="scrim" id="scrim" hidden></div>
-<div class="sheet card" id="sheet" role="dialog" aria-modal="true"
-  aria-labelledby="sh" hidden>
-  <p class="eyebrow" data-t="cn.confirm"></p>
-  <h2 id="sh" class="display h-m"></h2>
+<div class="sheet card" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden>
+  <p class="t2 acc" data-t="cn.confirm"></p><h2 id="sh" class="t4"></h2>
   <p class="muted" data-t="cn.confirmP"></p>
-  <div class="row2"><button class="btn btn-gold" id="yes"
-    data-t="cn.yes"></button><button class="btn btn-line" id="no"
-    data-t="cn.no"></button></div>
+  <button class="btn btn-pri" id="yes" data-t="cn.yes"></button>
+  <button class="btn btn-line" id="no" data-t="cn.no"></button>
 </div>
-<section class="sealed ink" id="sealed" role="status" hidden>
-  <svg viewBox="0 0 200 200" aria-hidden="true" fill="none">
-    <path class="r1" d="M100 8l92 92-92 92L8 100z"/>
-    <rect class="r2" x="38" y="38" width="124" height="124"/>
-    <path class="tk" d="M66 104l22 22 48-52"/></svg>
-  <h2 class="display h-l duo"><span id="sdn"></span>
-    <span class="alt" id="sda"></span></h2>
+<section class="sealed on-ink" id="sealed" role="status" hidden>
+  <svg viewBox="0 0 96 96" aria-hidden="true" fill="none"><path class="r1" d="M48 4l44 44-44 44L4 48z"/>
+    <rect class="r2" x="20" y="20" width="56" height="56"/><path class="tk" d="M32 50l11 11 22-26"/></svg>
+  <h2 class="pair t5"><span id="sdn"></span><span class="alt" id="sda"></span></h2>
   <p class="muted" data-t="cn.doneP"></p>
-  <a class="btn btn-gold" href="job.html"><span data-t="cn.open"></span>
-    <span class="flip" data-icon="arrow"></span></a>
+  <a class="btn btn-pri" href="job.html"><span data-t="cn.open"></span><span class="flip" data-icon="arrow" data-size="s"></span></a>
 </section>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/i18n-en.js"></script><script src="js/i18n-ar.js"></script>
 <script src="js/i18n-en2.js"></script><script src="js/i18n-ar2.js"></script>
 <script src="js/i18n-en3.js"></script><script src="js/i18n-ar3.js"></script>
-<script src="js/core.js"></script><script src="js/art.js"></script>
+<script src="js/i18n-en4.js"></script><script src="js/i18n-ar4.js"></script>
+<script src="js/i18n-en5.js"></script><script src="js/i18n-ar5.js"></script>
+<script src="js/i18n-en6.js"></script><script src="js/i18n-ar6.js"></script>
+<script src="js/i18n-en7.js"></script><script src="js/i18n-ar7.js"></script>
+<script src="js/icons.js"></script><script src="js/core.js"></script>
+<script src="js/states.js"></script>
+<script src="js/art.js"></script>
 <script src="js/concepts.js"></script>
 </body></html>

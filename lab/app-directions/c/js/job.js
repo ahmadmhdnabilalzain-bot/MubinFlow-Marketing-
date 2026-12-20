@@ -19,7 +19,7 @@ document.addEventListener('mfready', function () {
         n === cur ? 'now' : '';
         if (state.appr && n === 7) c = 'done';
         return '<li class="' + c + '"><span class="node">' + (c === 'done' ?
-          '✓' : n) + '</span><div><b>' + MF.t('st.' + n) + '</b>' + (n === cur ?
+          MF.icon('check') : n) + '</span><div><b>' + MF.t('st.' + n) + '</b>' + (n === cur ?
           '<small>' + MF.t(state.appr ? 'jo.nowL' : 'jo.nowR') + '</small>' :
           '') + '</div></li>'; }).join('');
   }
@@ -33,7 +33,7 @@ document.addEventListener('mfready', function () {
     document.getElementById('sl').textContent = MF.t(left ? 'jo.send' : 'jo.sendX');
     var send = document.getElementById('send'); send.disabled = !left;
     document.getElementById('areas').innerHTML = AREAS.map(function (k) {
-      return '<button aria-pressed="' + !!state.areas[k] + '" data-k="' + k +
+      return '<button class="chip" aria-pressed="' + !!state.areas[k] + '" data-k="' + k +
         '">' + MF.t(k) + '</button>'; }).join('');
     document.querySelectorAll('#areas button').forEach(function (b) {
       b.onclick = function () { state.areas[b.dataset.k] = !state.areas[b.dataset.k];
@@ -51,9 +51,12 @@ document.addEventListener('mfready', function () {
     card.insertAdjacentHTML('beforeend', '<div class="stamp"><svg viewBox=' +
       '"0 0 44 44"><path class="ring" d="M22 3l19 19-19 19L3 22z"/><path ' +
       'class="tick" d="M13 23l7 7 12-15"/></svg><b>' + MF.t('jo.approved') +
-      '</b></div>');
+      '</span></div>');
   }
-  function all() { document.getElementById('dirn').textContent =
+  function acts() { var A = [['L', 'ac1', '10:42'], ['Y', 'ac2', '10:31'], ['S', 'ac3', '09:58']];
+    document.getElementById('acts').innerHTML = A.map(function (a) {
+      return '<div><span class="oct sm">' + (MF.lang() === 'ar' ? {L:'ل',Y:'ي',S:'س'}[a[0]] : a[0]) + '</span><span class="grow"><span class="t2">' + MF.t('jo.' + a[1]) + '</span></span><time>' + a[2] + '</time></div>'; }).join(''); }
+  function all() { acts(); document.getElementById('dirn').textContent =
       MF.t('cn.nm' + (pick + 1)); art(); trail(); rounds(); appr(); }
   document.getElementById('send').onclick = function () {
     if (state.used >= 3) return;
@@ -85,6 +88,8 @@ document.addEventListener('mfready', function () {
   hold.addEventListener('keydown', function (e) { if ((e.key === ' ' ||
     e.key === 'Enter') && !e.repeat) { e.preventDefault(); begin(); } });
   hold.addEventListener('keyup', stop); hold.addEventListener('blur', stop);
+  document.getElementById('goappr').onclick = function () { document.getElementById('appr')
+    .scrollIntoView({ behavior: MF.reduce ? 'auto' : 'smooth', block: 'center' }); };
   all(); document.addEventListener('langchange', all);
   window.addEventListener('resize', fit);
   var sc = qs.get('scroll'); if (sc) setTimeout(function () {

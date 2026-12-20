@@ -2,50 +2,55 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MubinFlow</title>
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/messages.css">
+<link rel="stylesheet" href="css/s-chat.css">
 </head>
-<body data-page="messages">
+<body data-page="messages" class="">
 <div class="shell">
 <aside class="rail" id="rail"></aside>
 <main class="main">
   <header class="topbar" id="topbar"></header>
-  <section class="head">
-    <h1 class="display h-l duo"><span data-t="ms.h"></span>
-      <span class="alt" data-alt="ms.h"></span></h1>
-    <div class="live" data-live><span class="dot"></span>
-      <span class="line"></span></div>
+  <div id="region" data-sk="chat">
+  <section class="page-head">
+    <h1 class="pair t5"><span data-t="ms.h"></span><span class="alt" data-alt="ms.h"></span></h1>
+    <div class="live" data-live><span class="dot"></span><span class="line"></span></div>
   </section>
   <div class="chat card">
-    <nav class="people" id="ppl" data-aria="ms.who"></nav>
+    <nav class="svc" id="svc" data-aria="ms.who"></nav>
     <section class="thread" aria-labelledby="who">
       <header class="th">
-        <span class="oct busy" style="--sz:46px" id="av"></span>
-        <div><b id="who" class="display h-s"></b>
-          <span class="muted t-s" id="role"></span></div>
-        <span class="chip gold" data-t="ms.online"></span>
+        <div class="row stack" id="avs"></div>
+        <div class="grow"><h2 id="who" class="t3 w6"></h2><p class="t2 muted" id="role"></p></div>
+        <span class="chip ok" data-t="ms.online"></span>
       </header>
       <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
       <form class="composer" id="form">
-        <button type="button" class="ic" data-aria="ms.attach"
-          data-icon="clip"></button>
+        <button type="button" class="icon-btn" id="att" data-aria="ms.attach" data-icon="clip"></button>
         <label class="sr" for="txt" data-t="ms.label"></label>
         <input class="input" id="txt" data-ph="ms.ph" autocomplete="off">
-        <button class="btn btn-gold send" data-aria="ms.send">
-          <span class="flip" data-icon="send"></span></button>
+        <button class="btn btn-pri send" data-aria="ms.send"><span class="flip" data-icon="send"></span></button>
       </form>
     </section>
   </div>
+  </div>
 </main>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/i18n-en.js"></script><script src="js/i18n-ar.js"></script>
 <script src="js/i18n-en2.js"></script><script src="js/i18n-ar2.js"></script>
+<script src="js/i18n-en3.js"></script><script src="js/i18n-ar3.js"></script>
+<script src="js/i18n-en4.js"></script><script src="js/i18n-ar4.js"></script>
 <script src="js/i18n-en5.js"></script><script src="js/i18n-ar5.js"></script>
-<script src="js/core.js"></script><script src="js/messages.js"></script>
+<script src="js/i18n-en6.js"></script><script src="js/i18n-ar6.js"></script>
+<script src="js/i18n-en7.js"></script><script src="js/i18n-ar7.js"></script>
+<script src="js/icons.js"></script><script src="js/core.js"></script>
+<script src="js/states.js"></script>
+<script src="js/chat.js"></script>
 </body></html>
