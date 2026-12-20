@@ -8104,3 +8104,11 @@ The owner's words are in
   start, only Contact for a demo booking or an inquiry, with the
   product preselected. Filed on the mubinflow.ae order as an
   amendment with 4sv.
+- **4sx** (2026-12-20) Owner: "marketing app should launch soon so
+  keep it "live" and its linked to the app you are building now".
+  Rule: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its
+  Start links to the MubinFlow - Marketing client app built in this
+  repo (sign-in and start), not to Contact. Replaces the "until
+  launch, Start opens Contact" part of 4sw and the read-back line
+  "The Marketing app is not live". A check fails if the site marks
+  Marketing as not live or points its Start anywhere but the app.

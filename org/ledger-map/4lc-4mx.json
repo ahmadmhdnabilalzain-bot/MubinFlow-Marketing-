@@ -1805,5 +1805,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: only Marketing is self-serve; others go to Contact"
+ },
+ {
+  "id": "4sx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Marketing shows Live and links to our client app"
  }
 ]

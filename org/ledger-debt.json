@@ -1109,5 +1109,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sx",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "Marketing card Live, Start links to the client app",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
