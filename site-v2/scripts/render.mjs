@@ -4,9 +4,26 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { page } from "../src/render/page.js";
-import { wrap } from "../src/render/wrap.js";
 import { en } from "../src/content/en.js";
 import { ar } from "../src/content/ar.js";
+
+// Every line stays within 80 characters (repo rule). A space in HTML may
+// always become a newline, so long lines are broken at a space.
+function wrap(html, max = 80) {
+  return html.split("\n").map((line) => {
+    const out = [];
+    let rest = line;
+    while (rest.length > max) {
+      let at = rest.lastIndexOf(" ", max);
+      if (at < 1) at = rest.indexOf(" ", max);
+      if (at < 1) break;
+      out.push(rest.slice(0, at));
+      rest = rest.slice(at + 1);
+    }
+    out.push(rest);
+    return out.join("\n");
+  }).join("\n");
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 for (const t of [en, ar]) {

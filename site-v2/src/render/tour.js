@@ -42,11 +42,9 @@ export function tour(t) {
 <div class="tour" id="tour">
   <div class="stage" aria-hidden="false">
     <picture class="poster">
-      <source media="(max-width: 699px)"
-        srcset="/posters/mubinflow-products-hall-tall${sfx}.webp">
-      <img src="/posters/mubinflow-products-hall-wide${sfx}.webp"
-        alt="${esc(h.still)}" width="1600" height="1000"
-        fetchpriority="high"></picture>
+      <source media="(max-width: 699px)" srcset="/posters/hero-tall${sfx}.webp">
+      <img src="/posters/hero-wide${sfx}.webp" alt="${esc(h.still)}"
+        width="1600" height="1000" fetchpriority="high"></picture>
     <canvas class="gl" id="gl" aria-hidden="true"></canvas>
     <p class="stage__index" aria-hidden="true" dir="ltr"><b data-index>1</b>
       <span>/ ${t.tour.length + 1}</span></p>

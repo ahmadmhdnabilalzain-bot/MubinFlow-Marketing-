@@ -46,7 +46,7 @@ export function closer(t) {
   return `
 <section class="closer" aria-labelledby="h-close">
   <img class="closer__mark" src="/brand/mubinflow-wordmark-paper.svg"
-    alt="" role="presentation" width="1600" height="222" loading="lazy"
+    alt="" width="1600" height="222" loading="lazy"
     data-depth>
   <div class="closer__body reveal">
     <h2 id="h-close">${esc(c.h)}</h2>

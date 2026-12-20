@@ -17,6 +17,8 @@ import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
 import { withUsage } from './usage.mjs';
 import { dirOf, uae } from './make-util.mjs';
+import { applyTechnicalLayer } from './site-layer-apply.mjs';
+import { specFromPage } from './site-layer-spec.mjs';
 
 const ROLE = 'web-developer';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -103,8 +105,17 @@ export function buildMaker(deps = {}) {
       return { ok: false, code: 'failed', message: 'website-build: the '
         + `page is not kept: ${bad.slice(0, 6).join('; ')}` };
     }
+    // 4tc: every build gets the technical layer; the flow's build
+    // command then runs the SEO and GEO gates over the folder
+    const made = specFromPage(ctx.order, fs.readFileSync(file, 'utf8'),
+      deps);
+    const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
     return { records: [{ artifact: 'website-build', role: ROLE,
       kind: 'make', model: said.model ?? model, round: 1,
+      buildDir: path.relative(path.dirname(ctx.file), out),
+      ...(made.spec ? { origin: made.spec.origin } : {}),
+      layer: layer ? { files: layer.files, pages: layer.pages.length,
+        renamed: layer.renamed.length } : { skipped: made.why },
       files: [path.relative(process.cwd(), file)], findings: 0,
       points: [], returns: 0, decidedBy: null, done: true,
       started: uae(started), finished: uae(Date.now()),

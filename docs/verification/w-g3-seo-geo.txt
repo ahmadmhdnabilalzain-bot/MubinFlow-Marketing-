@@ -1,6 +1,6 @@
 W-G3: the SEO and GEO blacklist as code (LEDGER 4tc)
-Run on 2026-12-20T07:01:40Z by the worker on branch claude/w-g-seo-geo.
-Commit: 7c9ded61
+Run on 2026-12-20T07:09:59Z by the worker on branch claude/w-g-seo-geo.
+Commit: 9f33278a
 
 == 1. Line length ==
 
@@ -11,75 +11,75 @@ line length ok (max 80)
    planted fault, the brief's items are covered, live probes work ==
 
 $ node --test --test-reporter=spec tools/seo-geo-gates.test.mjs
-✔ the good site passes every gate (43.499831ms)
-✔ every gate has a planted fault (0.261549ms)
-✔ every item the brief names is covered by a gate (0.083195ms)
-✔ gate robots-bots fails on its planted fault (18.484252ms)
-✔ gate robots-assets fails on its planted fault (13.970236ms)
-✔ gate served-html fails on its planted fault (12.086631ms)
-✔ gate core-in-dom fails on its planted fault (11.386205ms)
-✔ gate top-of-dom fails on its planted fault (11.945384ms)
-✔ gate llms-present fails on its planted fault (13.21253ms)
-✔ gate llms-curated fails on its planted fault (12.7672ms)
-✔ gate llms-dated fails on its planted fault (12.044537ms)
-✔ gate canonical-self fails on its planted fault (11.329422ms)
-✔ gate canonical-lang fails on its planted fault (10.607013ms)
-✔ gate preview-noindex fails on its planted fault (10.690549ms)
-✔ gate hash-routes fails on its planted fault (11.915864ms)
-✔ gate click-depth fails on its planted fault (12.310991ms)
-✔ gate sitemap-clean fails on its planted fault (11.729759ms)
-✔ gate no-login-wall fails on its planted fault (10.323129ms)
-✔ gate slugs fails on its planted fault (12.075382ms)
-✔ gate crawl-traps fails on its planted fault (11.34654ms)
-✔ gate real-404 fails on its planted fault (10.320852ms)
-✔ gate bluf fails on its planted fault (10.152155ms)
-✔ gate chunking fails on its planted fault (10.729266ms)
-✔ gate html-tables fails on its planted fault (10.205335ms)
-✔ gate faq-short fails on its planted fault (10.662137ms)
-✔ gate article-dates fails on its planted fault (10.229912ms)
-✔ gate duplicate-copy fails on its planted fault (10.314314ms)
-✔ gate pagination fails on its planted fault (10.102848ms)
-✔ gate jsonld-valid fails on its planted fault (9.416294ms)
-✔ gate org-complete fails on its planted fault (10.620737ms)
-✔ gate faq-schema fails on its planted fault (10.235458ms)
-✔ gate offer-schema fails on its planted fault (10.412849ms)
-✔ gate ld-linked fails on its planted fault (10.962462ms)
-✔ gate ld-visible fails on its planted fault (11.136564ms)
-✔ gate article-type fails on its planted fault (12.617238ms)
-✔ gate person-schema fails on its planted fault (11.038375ms)
-✔ gate nap fails on its planted fault (12.257153ms)
-✔ gate breadcrumbs fails on its planted fault (9.849818ms)
-✔ gate in-language fails on its planted fault (10.493982ms)
-✔ gate ratings-visible fails on its planted fault (10.048905ms)
-✔ gate social-tags fails on its planted fault (10.523902ms)
-✔ gate locale-paths fails on its planted fault (11.339868ms)
-✔ gate hreflang-pairs fails on its planted fault (10.16722ms)
-✔ gate hreflang-targets fails on its planted fault (10.880573ms)
-✔ gate lang-dir fails on its planted fault (9.864208ms)
-✔ gate arabic-metadata fails on its planted fault (11.728646ms)
-✔ gate mixed-copy fails on its planted fault (10.206472ms)
-✔ gate image-names fails on its planted fault (10.908295ms)
-✔ gate image-alt fails on its planted fault (10.146989ms)
-✔ gate anchors fails on its planted fault (15.484775ms)
-✔ gate orphans fails on its planted fault (13.653648ms)
-✔ gate unique-meta fails on its planted fault (12.413628ms)
-✔ gate meta-lengths fails on its planted fault (12.955673ms)
-✔ gate broken-links fails on its planted fault (12.369208ms)
-✔ gate public-content fails on its planted fault (10.209337ms)
-✔ gate snippets-open fails on its planted fault (12.252141ms)
-✔ gate stale-stats fails on its planted fault (13.74622ms)
-✔ gate footprint fails on its planted fault (12.569083ms)
-✔ gate no-claims fails on its planted fault (12.637752ms)
-✔ gate uae-currency fails on its planted fault (13.977541ms)
-✔ gate redirects-301 fails on its planted fault (13.372341ms)
-✔ gate pdf-summary fails on its planted fault (13.327762ms)
-✔ gate key-takeaways fails on its planted fault (12.248301ms)
-✔ the lab vitals gate fails over budget and passes inside it (30.51026ms)
-✔ the live address passes when it answers as a good site (18.733716ms)
-✔ a missing page that answers 200 fails on the live address (15.278836ms)
-✔ a bot the firewall refuses fails on the live address (15.872948ms)
-✔ http that does not redirect to https fails live (14.275877ms)
-✔ the command prints failures and exits 1; a pass exits 0 (27.510287ms)
+✔ the good site passes every gate (44.162529ms)
+✔ every gate has a planted fault (0.301359ms)
+✔ every item the brief names is covered by a gate (0.130161ms)
+✔ gate robots-bots fails on its planted fault (17.478626ms)
+✔ gate robots-assets fails on its planted fault (15.748259ms)
+✔ gate served-html fails on its planted fault (15.292815ms)
+✔ gate core-in-dom fails on its planted fault (15.823499ms)
+✔ gate top-of-dom fails on its planted fault (11.718703ms)
+✔ gate llms-present fails on its planted fault (11.8484ms)
+✔ gate llms-curated fails on its planted fault (12.253549ms)
+✔ gate llms-dated fails on its planted fault (12.719123ms)
+✔ gate canonical-self fails on its planted fault (12.167175ms)
+✔ gate canonical-lang fails on its planted fault (10.715631ms)
+✔ gate preview-noindex fails on its planted fault (10.55632ms)
+✔ gate hash-routes fails on its planted fault (10.51677ms)
+✔ gate click-depth fails on its planted fault (12.71353ms)
+✔ gate sitemap-clean fails on its planted fault (11.034345ms)
+✔ gate no-login-wall fails on its planted fault (10.188666ms)
+✔ gate slugs fails on its planted fault (11.207106ms)
+✔ gate crawl-traps fails on its planted fault (11.003743ms)
+✔ gate real-404 fails on its planted fault (10.201433ms)
+✔ gate bluf fails on its planted fault (10.091447ms)
+✔ gate chunking fails on its planted fault (10.913915ms)
+✔ gate html-tables fails on its planted fault (10.855252ms)
+✔ gate faq-short fails on its planted fault (10.637352ms)
+✔ gate article-dates fails on its planted fault (10.465428ms)
+✔ gate duplicate-copy fails on its planted fault (10.093277ms)
+✔ gate pagination fails on its planted fault (9.842538ms)
+✔ gate jsonld-valid fails on its planted fault (9.624753ms)
+✔ gate org-complete fails on its planted fault (10.526257ms)
+✔ gate faq-schema fails on its planted fault (9.972989ms)
+✔ gate offer-schema fails on its planted fault (10.260064ms)
+✔ gate ld-linked fails on its planted fault (9.629774ms)
+✔ gate ld-visible fails on its planted fault (10.744918ms)
+✔ gate article-type fails on its planted fault (11.127475ms)
+✔ gate person-schema fails on its planted fault (11.823121ms)
+✔ gate nap fails on its planted fault (10.705984ms)
+✔ gate breadcrumbs fails on its planted fault (12.604162ms)
+✔ gate in-language fails on its planted fault (9.943105ms)
+✔ gate ratings-visible fails on its planted fault (11.117745ms)
+✔ gate social-tags fails on its planted fault (9.855832ms)
+✔ gate locale-paths fails on its planted fault (10.654919ms)
+✔ gate hreflang-pairs fails on its planted fault (10.12616ms)
+✔ gate hreflang-targets fails on its planted fault (9.99427ms)
+✔ gate lang-dir fails on its planted fault (10.624033ms)
+✔ gate arabic-metadata fails on its planted fault (10.135059ms)
+✔ gate mixed-copy fails on its planted fault (11.237349ms)
+✔ gate image-names fails on its planted fault (12.163724ms)
+✔ gate image-alt fails on its planted fault (10.25176ms)
+✔ gate anchors fails on its planted fault (9.478355ms)
+✔ gate orphans fails on its planted fault (10.893387ms)
+✔ gate unique-meta fails on its planted fault (12.172991ms)
+✔ gate meta-lengths fails on its planted fault (12.779105ms)
+✔ gate broken-links fails on its planted fault (12.839091ms)
+✔ gate public-content fails on its planted fault (9.313193ms)
+✔ gate snippets-open fails on its planted fault (12.717804ms)
+✔ gate stale-stats fails on its planted fault (12.19597ms)
+✔ gate footprint fails on its planted fault (13.262052ms)
+✔ gate no-claims fails on its planted fault (12.406876ms)
+✔ gate uae-currency fails on its planted fault (13.183811ms)
+✔ gate redirects-301 fails on its planted fault (13.311345ms)
+✔ gate pdf-summary fails on its planted fault (13.137922ms)
+✔ gate key-takeaways fails on its planted fault (12.560907ms)
+✔ the lab vitals gate fails over budget and passes inside it (25.464508ms)
+✔ the live address passes when it answers as a good site (17.362138ms)
+✔ a missing page that answers 200 fails on the live address (15.683351ms)
+✔ a bot the firewall refuses fails on the live address (14.008384ms)
+✔ http that does not redirect to https fails live (14.376316ms)
+✔ the command prints failures and exits 1; a pass exits 0 (25.631555ms)
 ℹ tests 69
 ℹ suites 0
 ℹ pass 69
@@ -87,68 +87,68 @@ $ node --test --test-reporter=spec tools/seo-geo-gates.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 971.596656
+ℹ duration_ms 943.595919
 
 $ node --test tools/seo-geo-all.test.mjs tools/seo-geo-standard.test.mjs
 TAP version 13
 # Subtest: the ratchet names open, new and stale gates
 ok 1 - the ratchet names open, new and stale gates
   ---
-  duration_ms: 1.301438
+  duration_ms: 1.142891
   type: 'test'
   ...
 # Subtest: job builds are found in jobs/<job>/build
 ok 2 - job builds are found in jobs/<job>/build
   ---
-  duration_ms: 0.502376
+  duration_ms: 0.404599
   type: 'test'
   ...
 # Subtest: a job build is held to every gate, a good one passes
 ok 3 - a job build is held to every gate, a good one passes
   ---
-  duration_ms: 56.753452
+  duration_ms: 54.452616
   type: 'test'
   ...
 # Subtest: gaps may be a string or lines; the shipped file reads
 ok 4 - gaps may be a string or lines; the shipped file reads
   ---
-  duration_ms: 0.58882
+  duration_ms: 0.497173
   type: 'test'
   ...
 # Subtest: the repository check passes with its named gaps only
 ok 5 - the repository check passes with its named gaps only
   ---
-  duration_ms: 32.801854
+  duration_ms: 13.777154
   type: 'test'
   ...
 # Subtest: the owner list is in the standard word for word
 ok 6 - the owner list is in the standard word for word
   ---
-  duration_ms: 1.070251
+  duration_ms: 1.420489
   type: 'test'
   ...
 # Subtest: every item has a row and every gate is named
 ok 7 - every item has a row and every gate is named
   ---
-  duration_ms: 1.889765
+  duration_ms: 2.368873
   type: 'test'
   ...
 # Subtest: the rulings are filed
 ok 8 - the rulings are filed
   ---
-  duration_ms: 0.133646
+  duration_ms: 0.240789
   type: 'test'
   ...
 # Subtest: the agent door carries the standard to site and content agents
 ok 9 - the agent door carries the standard to site and content agents
   ---
-  duration_ms: 82.095582
+  duration_ms: 104.397346
   type: 'test'
   ...
-# Subtest: the registry names real roster agents only
-ok 10 - the registry names real roster agents only
+# Subtest: both modules go to every role, in the stable registry order
+ok 10 - both modules go to every role, in the stable registry order
   ---
-  duration_ms: 0.420743
+  duration_ms: 2.149736
   type: 'test'
   ...
 1..10
@@ -159,208 +159,117 @@ ok 10 - the registry names real roster agents only
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 174.232347
+# duration_ms 188.38644
 
 == 3. Wiring: the flow's build step, the door, the standard ==
 
 $ node --test tools/order-wiring.test.mjs tools/delivery-cli.test.mjs tools/agent-door.test.mjs
 TAP version 13
-# usage refused: job INT-door: door refused: role "not-an-agent" is not a roster agent and has no alias in org/agent-door.json
-# Subtest: every roster agent assembles its packs and rules
-ok 1 - every roster agent assembles its packs and rules
-  ---
-  duration_ms: 180.427568
-  type: 'test'
-  ...
-# Subtest: a design agent carries the UI bans, whole
-ok 2 - a design agent carries the UI bans, whole
-  ---
-  duration_ms: 2.387996
-  type: 'test'
-  ...
-# Subtest: a role that is not a roster agent is refused
-ok 3 - a role that is not a roster agent is refused
-  ---
-  duration_ms: 0.427393
-  type: 'test'
-  ...
-# Subtest: planted: a missing pack refuses the call
-ok 4 - planted: a missing pack refuses the call
-  ---
-  duration_ms: 32.401432
-  type: 'test'
-  ...
-# Subtest: planted: an empty pack card refuses the call
-ok 5 - planted: an empty pack card refuses the call
-  ---
-  duration_ms: 29.439594
-  type: 'test'
-  ...
-# Subtest: planted: an empty rules module refuses the call
-ok 6 - planted: an empty rules module refuses the call
-  ---
-  duration_ms: 47.942157
-  type: 'test'
-  ...
-# Subtest: planted: a missing rules file refuses the call
-ok 7 - planted: a missing rules file refuses the call
-  ---
-  duration_ms: 40.82582
-  type: 'test'
-  ...
-# Subtest: the scan finds no call site that bypasses the door
-ok 8 - the scan finds no call site that bypasses the door
-  ---
-  duration_ms: 119.015939
-  type: 'test'
-  ...
-# Subtest: planted: a raw call to a model host is named
-ok 9 - planted: a raw call to a model host is named
-  ---
-  duration_ms: 0.457905
-  type: 'test'
-  ...
-# Subtest: planted: a door call that never carries its knowledge
-ok 10 - planted: a door call that never carries its knowledge
-  ---
-  duration_ms: 0.35179
-  type: 'test'
-  ...
-# Subtest: a call files its agent, pack hashes and rules version
-ok 11 - a call files its agent, pack hashes and rules version
-  ---
-  duration_ms: 20.194728
-  type: 'test'
-  ...
-# Subtest: a call with no roster role is refused, unsent and logged
-ok 12 - a call with no roster role is refused, unsent and logged
-  ---
-  duration_ms: 1.429728
-  type: 'test'
-  ...
-# Subtest: planted breach: an output that breaks a carried rule is stopped
-ok 13 - planted breach: an output that breaks a carried rule is stopped
-  ---
-  duration_ms: 5.445628
-  type: 'test'
-  ...
-# Subtest: a clean output passes the judge for its rules
-ok 14 - a clean output passes the judge for its rules
-  ---
-  duration_ms: 1.089269
-  type: 'test'
-  ...
-# Subtest: an HTTP model call carries the door's text in its system part
-ok 15 - an HTTP model call carries the door's text in its system part
-  ---
-  duration_ms: 22.158409
-  type: 'test'
-  ...
 # Subtest: our own site opens a job; launch lists every open record
-ok 16 - our own site opens a job; launch lists every open record
+ok 1 - our own site opens a job; launch lists every open record
   ---
-  duration_ms: 5240.755079
+  duration_ms: 4959.662251
   type: 'test'
   ...
 # Subtest: hosting: none yet shows the steps, a named host needs a domain
-ok 17 - hosting: none yet shows the steps, a named host needs a domain
+ok 2 - hosting: none yet shows the steps, a named host needs a domain
   ---
-  duration_ms: 11464.948318
+  duration_ms: 11020.495763
   type: 'test'
   ...
 # Subtest: an adjustment is recorded, one round at a time
-ok 18 - an adjustment is recorded, one round at a time
+ok 3 - an adjustment is recorded, one round at a time
   ---
-  duration_ms: 10729.959469
+  duration_ms: 10487.562439
   type: 'test'
   ...
 # Subtest: a failed live check is filed and keeps the launch refused
-ok 19 - a failed live check is filed and keeps the launch refused
+ok 4 - a failed live check is filed and keeps the launch refused
   ---
-  duration_ms: 31242.044853
+  duration_ms: 28210.989867
   type: 'test'
   ...
 # Subtest: the concept needs the intake and a council record
-ok 20 - the concept needs the intake and a council record
+ok 5 - the concept needs the intake and a council record
   ---
-  duration_ms: 1.31895
+  duration_ms: 1.263344
   type: 'test'
   ...
 # Subtest: an upgrade also needs the website study; a new site does not
-ok 21 - an upgrade also needs the website study; a new site does not
+ok 6 - an upgrade also needs the website study; a new site does not
   ---
-  duration_ms: 0.417142
+  duration_ms: 0.180177
   type: 'test'
   ...
 # Subtest: strategy, brand and brief are cited, never required
-ok 22 - strategy, brand and brief are cited, never required
+ok 7 - strategy, brand and brief are cited, never required
   ---
-  duration_ms: 0.311811
+  duration_ms: 0.174639
   type: 'test'
   ...
 # Subtest: a council needs three members, two models, five, five minutes
-ok 23 - a council needs three members, two models, five, five minutes
+ok 8 - a council needs three members, two models, five, five minutes
   ---
-  duration_ms: 0.525374
+  duration_ms: 0.488168
   type: 'test'
   ...
 # Subtest: motion is made only for 3D or animated, never for static
-ok 24 - motion is made only for 3D or animated, never for static
+ok 9 - motion is made only for 3D or animated, never for static
   ---
-  duration_ms: 0.292059
+  duration_ms: 0.252962
   type: 'test'
   ...
 # Subtest: the build needs the motion only when the client chose it
-ok 25 - the build needs the motion only when the client chose it
+ok 10 - the build needs the motion only when the client chose it
   ---
-  duration_ms: 0.125773
+  duration_ms: 0.097547
   type: 'test'
   ...
 # Subtest: the pick is binding: every later step builds the picked design
-ok 26 - the pick is binding: every later step builds the picked design
+ok 11 - the pick is binding: every later step builds the picked design
   ---
-  duration_ms: 0.245501
+  duration_ms: 0.195097
   type: 'test'
   ...
 # Subtest: the director's shortlist gates what the client may pick
-ok 27 - the director's shortlist gates what the client may pick
+ok 12 - the director's shortlist gates what the client may pick
   ---
-  duration_ms: 0.217513
+  duration_ms: 0.109891
   type: 'test'
   ...
 # Subtest: the motion choice follows the pick and its chooser
-ok 28 - the motion choice follows the pick and its chooser
+ok 13 - the motion choice follows the pick and its chooser
   ---
-  duration_ms: 0.429341
+  duration_ms: 0.303039
   type: 'test'
   ...
 # Subtest: payment gates the build, our own site only by its stand-in
-ok 29 - payment gates the build, our own site only by its stand-in
+ok 14 - payment gates the build, our own site only by its stand-in
   ---
-  duration_ms: 0.513829
+  duration_ms: 0.390298
   type: 'test'
   ...
 # Subtest: the flow tool refuses the build until paid, then records it
-ok 30 - the flow tool refuses the build until paid, then records it
+ok 15 - the flow tool refuses the build until paid, then records it
   ---
-  duration_ms: 12751.584567
+  duration_ms: 12201.451353
   type: 'test'
   ...
 # Subtest: 4lm: the whole order is walked in order, both cases
-ok 31 - 4lm: the whole order is walked in order, both cases
+ok 16 - 4lm: the whole order is walked in order, both cases
   ---
-  duration_ms: 2.292558
+  duration_ms: 2.001265
   type: 'test'
   ...
-1..31
-# tests 31
+1..16
+# tests 16
 # suites 0
-# pass 31
+# pass 16
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 58753.172278
+# duration_ms 54738.58184
 
 == 4. Deploy step: pre-launch check seo-geo (site-deploy package) ==
  Test Files  17 passed (17)
@@ -392,110 +301,58 @@ Summary
   examples that are not artifacts: 0
 RESULT: PASS
 
-== 6. The mubinflow.ae build (site-v2 home pages in English and Arabic)
-   The checker, before and after the technical layer ==
+== 6. Technical layer inside the website build maker (LEDGER 4lc, 4tc)
+   (the hand-made site-v2 change was reverted; the layer is now made by
+   the maker for every build) ==
+✔ a bare build fails the technical gates (28.123735ms)
+✔ after the layer, the technical gates pass (26.552922ms)
+✔ a second run changes nothing (4.927463ms)
+✔ wrapping never cuts a JSON-LD string (0.380201ms)
+✔ nothing is invented: missing facts stay missing (20.420959ms)
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+✔ 4tc: the build maker gives every build the technical layer (35.630666ms)
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
 
-BEFORE (site-v2 at the lead's base, commit c7666c62), gates failing and
-problems per gate (same checker, run on that base's rendered pages):
-{"robots-bots":1,"llms-present":2,"sitemap-clean":1,"real-404":1,"bluf":16,"jsonld-valid":2,"org-complete":1,"faq-schema":2,"offer-schema":1,"in-language":2,"social-tags":10,"image-names":2,"image-alt":8,"public-content":2}
-51 problems in 14 gates.
+== 7. Door: merged with keen, modules in org/model-door.json for every role ==
+# pass 41
+# fail 0
 
-AFTER (this branch), the real vite build (site-v2/dist) and the stage
-give the same result. Every problem, from the build folder:
-$ node tools/check-seo-geo.mjs site-v2/dist --origin https://mubinflow.ae --brand ...
-FAIL [21 bluf] https://mubinflow.ae/ar/ h1 "اسم واحد. كل القطاعات.": the answer block is 14 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/ar/ h2 "التسويق، بموافقتك": the answer block is 66 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/ar/ h2 "الوسطاء في نظام واحد": the answer block is 20 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/ar/ h2 "ستة أنظمة قادمة": the answer block is 7 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/ar/ h2 "العائلة": the answer block is 4 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/ar/ h2 "من يقف خلفها؟": the answer block is 6 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/ar/ h2 "الأسئلة": no answer paragraph directly under the heading
-FAIL [21 bluf] https://mubinflow.ae/ar/ h2 "شاهده يعمل": the answer block is 8 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/en/ h1 "One name. Every sector.": the answer block is 16 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/en/ h2 "Marketing, approved by you": the answer block is 76 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/en/ h2 "Brokers, in one system": the answer block is 19 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/en/ h2 "Six more are coming": the answer block is 11 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/en/ h2 "The family": the answer block is 6 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/en/ h2 "Who stands behind it": the answer block is 6 words, want 40 to 60
-FAIL [21 bluf] https://mubinflow.ae/en/ h2 "Questions": no answer paragraph directly under the heading
-FAIL [21 bluf] https://mubinflow.ae/en/ h2 "See it running": the answer block is 12 words, want 40 to 60
-FAIL [47 org-complete] https://mubinflow.ae/ar/: Organization lacks foundingDate
-FAIL [47 org-complete] https://mubinflow.ae/ar/: Organization lacks founder
-FAIL [47 org-complete] https://mubinflow.ae/ar/: Organization lacks contactPoint
-FAIL [47 org-complete] https://mubinflow.ae/en/: Organization lacks foundingDate
-FAIL [47 org-complete] https://mubinflow.ae/en/: Organization lacks founder
-FAIL [47 org-complete] https://mubinflow.ae/en/: Organization lacks contactPoint
-FAIL [49 offer-schema] site: no Service, Product or SoftwareApplication JSON-LD
-FAIL [99 public-content] /en/: 1 public page, want at least 4: a thin landing page is not a public site
-FAIL [99 public-content] /ar/: 1 public page, want at least 4: a thin landing page is not a public site
-GAP [9 vitals-lab] no lab run given: Core Web Vitals not measured (pass --lighthouse <json or folder>); field data has no source yet
-GAP [7,19 live-only] folder mode cannot see http to https, www, the 404 status or bot answers: run the checker on the live address
-seo-geo: 25 problems
-
-$ node tools/check-seo-geo-all.mjs   (this is what npm run seo runs)
-mubinflow.ae build: 25 problems in 4 gates; 4 named open gaps
-  OPEN GAP bluf: item 21: every H1 and H2 needs a 40 to 60 word answer block in English and Arabic. That is new public copy: it is made by the website-build step with the owner's approval, not hand-wr
-  OPEN GAP org-complete: item 47: Organization lacks foundingDate, founder and contactPoint. The owner has not given these facts; none is invented (ruling 5).
-  OPEN GAP offer-schema: item 49: no Service or SoftwareApplication offer. No pricing model for MubinFlow - Marketing is released (ruling 6, 4ii); the owner releases it.
-  OPEN GAP public-content: item 99: one page per language. Contact, products and company pages come with the website-build step; no link is shown to a page not built (4kl).
+== 8. mubinflow.ae: the check over the unbuilt site-v2 ==
+mubinflow.ae build: 51 problems in 14 gates; 14 named open gaps
+  OPEN GAP robots-bots: item 1: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build- 
+  OPEN GAP llms-present: item 4: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build-
+  OPEN GAP sitemap-clean: item 13: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-buil
+  OPEN GAP real-404: item 19: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build- ma
+  OPEN GAP bluf: item 21: every H1 and H2 needs a 40 to 60 word answer block in English and Arabic. That is new public copy: it is made by the website
+  OPEN GAP jsonld-valid: item 46 and 52: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/websit
+  OPEN GAP org-complete: item 47: Organization lacks foundingDate, founder and contactPoint. The owner has not given these facts; none is invented (ru
+  OPEN GAP faq-schema: item 48: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build- 
+  OPEN GAP offer-schema: item 49: no Service or SoftwareApplication offer. No pricing model for MubinFlow - Marketing is released (ruling 6, 4ii); the
+  OPEN GAP in-language: item 57: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build-
+  OPEN GAP social-tags: item 60: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build-
+  OPEN GAP image-names: item 76: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build-
+  OPEN GAP image-alt: item 77: not on the hand-made site-v2 build; until the flow builds the site: the website build maker (tools/lib/website-build- m
+  OPEN GAP public-content: item 99: one page per language. Contact, products and company pages come with the website-build step; no link is shown to a
 GAP item 9: no lab run inside npm run check (it needs Lighthouse and Chrome): run tools/site-vitals.mjs, then check-seo-geo.mjs --lighthouse
 seo-geo: no new failure
-exit code: 0
+exit: 0
 
-== 7. Where the mubinflow.ae order stands in the flow ==
-$ node tools/visual-flow.mjs next jobs/mubinflow-ae-site/order.json
+== 9. Order state ==
 {"step":"held","held":"website-concept","why":"held-by-read-back: the client has not yet confirmed the page; website-concept waits | unpaid-order: website-concept is concept work and starts only when the order mubinflow-ae-site is paid in full by the verified Stripe event (LEDGER 4re)"}
 
-== 8. Item 9, the lab run: real Lighthouse on the real vite build
-   (site-v2/dist served on this machine; three runs, median; sandbox CPU,
-   software GL: a lab reading, not field data) ==
-/en/ LCP 1965.0465 TBT 31 CLS 0.03994366458435962
-/ar/ LCP 2408.487 TBT 0 CLS 0.003452681540213775
-$ node tools/check-seo-geo.mjs site-v2/dist --origin https://mubinflow.ae --lighthouse <readings>
-FAIL [9 vitals-lab] lighthouse: https://mubinflow.ae/ar/: first-contentful-paint 1803.955 is over the budget 1800
-seo-geo: 26 problems
-Reading: LCP, CLS and total blocking time (the lab stand-in for INP) are
-inside the owner's thresholds on both pages. The repo's own stricter
-first-contentful-paint budget (1800 ms, 4nj) is missed by 4 ms on /ar/ in
-this sandbox: a failing lab reading, not a pass. No field data exists
-yet (ruling 8): a named gap.
-
-== 9. URL mode on a real site (read-only GETs, 25 pages at most): the
-   CURRENT production mubinflow.ae, which is the OLD site, not this build.
-   Shown only to prove the live probes work on the real web. ==
-{"llms-present":2,"hash-routes":28,"bluf":88,"jsonld-valid":4,"org-complete":1,"offer-schema":1,"breadcrumbs":2,"in-language":4,"locale-paths":2,"mixed-copy":15,"image-names":28,"image-alt":6,"no-claims":1,"public-content":1}
-183 problems; gaps: vitals-lab
-robots-bots (the bot answers) and real-404 (a missing address) PASS on production.
-
-== 10. Claims, proofs and every gap (LEDGER 4st)
-CLAIM  1  the standard is filed: docs/standards/seo-geo-bans.md holds the
-          owner's list word for word (test: seo-geo-standard.test.mjs), the
-          rulings, and a row for each of the 100 items.
-CLAIM  2  every checkable item is a gate with a planted fault: section 2
-          (69 tests, 0 fail). Items covered: 1-13, 15-19, 21, 23, 28, 34,
-          35, 38, 40, 42, 44-64, 66, 68-70, 76, 77, 83, 84, 86-90, 97-99.
-CLAIM  3  wired: the flow's build step refuses a failing build and a
-          record with no buildDir (section 3, order-wiring test); the
-          deploy step refuses go-live without the pre-launch check
-          seo-geo (section 4); npm run check runs npm run seo (package.json
-          check:a) over jobs/*/build and the mubinflow.ae build.
-CLAIM  4  the rest is in the seo-specialist pack (checklists/
-          seo-geo-rubric.md, pack validates, section 5) and bound to the
-          judges and makers through the agent door (module seo-geo-rubric).
-NOT DONE  5  the live run. The order stands at the held website-concept
-          (section 7: read-back not confirmed, order unpaid), and the
-          website-build maker is a named gap (no web-developer toolchain
-          wired), so the site could not be built through the flow. The
-          checker ran on the existing build (site-v2) instead.
-GAPS      mubinflow.ae still fails 4 gates, named in site-v2/seo-geo-open-gaps.json:
-          bluf (item 21): new public copy in two languages;
-          org-complete (47): founder, founding date, contact: facts not given;
-          offer-schema (49): no released pricing model;
-          public-content (99): one page per language.
-          Item 9 lab: FCP over the repo budget by 4 ms on /ar/ (section 8).
-          Items 7 and 19 can only be proved on the live address: they pass on
-          the old production site and are untested on this build.
-          Arabic quality of copy (65, 67), off-site work (71-82, 92), and the
-          rest of the rubric are judged by people, not code.
-          Pre-existing failures on the lead's base, not touched: arabic-bypass
-          (9 files), build-agents index out of date, flow-map stale.
+== 10. Claims and gaps (LEDGER 4st)
+NOT DONE: the live run (item 5). The order is held at website-concept
+(unpaid, read-back unconfirmed), so the flow cannot build the site. The
+gates ran on site-v2 only to name its gaps (14 gates, each with a reason in
+site-v2/seo-geo-open-gaps.json); they close when the flow builds the site.
+Item 9: a lab run on the earlier hand-made layer gave LCP 1965/2408 ms, CLS
+0.04/0.003, TBT 31/0 ms, FCP 1804 ms on /ar/ (4 ms over the repo's 1800 ms
+budget). That layer is reverted, so those readings do not describe the
+current build. No field data exists.
+Items 7 and 19 are proved only on a live address (a URL-mode test uses a
+stand-in fetch; on the old production site they pass).
+Pre-existing, not touched: arabic-bypass (9 files), stale flow-map.

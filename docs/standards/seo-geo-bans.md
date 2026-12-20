@@ -435,6 +435,11 @@ node tools/check-seo-geo.mjs <site folder or https address>
 - The website-build step: the flow's `build` command refuses a build
   record whose `buildDir` fails a gate, or names none
   (`tools/lib/build-seo-gate.mjs`).
+- The website-build maker (`tools/lib/website-build-maker.mjs`): every
+  build it makes gets the technical layer (`tools/lib/site-layer*.mjs`):
+  robots, sitemap, llms, llms-full, 404, OpenGraph, Twitter, JSON-LD,
+  descriptive picture names and the 80-column wrap, from facts in the
+  order and the page only. The build command then runs the gates.
 - The deploy step: `packages/site-deploy` refuses to go live without the
   pre-launch check `seo-geo` passed; the caller runs
   `seoGeoPreLaunch(buildDir)` (`tools/lib/seo-geo-gates.mjs`).

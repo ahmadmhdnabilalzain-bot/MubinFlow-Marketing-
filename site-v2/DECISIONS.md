@@ -178,18 +178,3 @@ G52 n/a.
   the Arabic page shows the English screens.
 - No throttled phone trace; LCP and CLS come from site-bar-check only.
 - Marketing link `/marketing/` and contact links are placeholders.
-
-## Search and answer layer (LEDGER 4tc, unit W-G3)
-- Added without changing what a visitor sees: `src/render/seo.js`
-  (OpenGraph, Twitter card, JSON-LD for Organization, Brand, WebSite,
-  WebPage and FAQPage), `public/` robots.txt, sitemap.xml, llms.txt,
-  llms-full.txt, 404.html, descriptive picture file names, and
-  `role="presentation"` on decorative pictures.
-- Facts only from `source.js` and the page: no founder, founding date,
-  phone or price is invented (ruling 5 and 6). They are named open
-  gaps in `seo-geo-open-gaps.json`, with the new copy and pages the
-  website-build step has to make (answer blocks, contact and company
-  pages). `node tools/check-seo-geo-all.mjs` runs the gates here.
-- JSON-LD has its spaces written as `\u0020` so the line wrapper in
-  `src/render/wrap.js` can never cut a string; the wrapper is shared
-  with the checker's stage.
