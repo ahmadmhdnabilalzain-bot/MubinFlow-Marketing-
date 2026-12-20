@@ -778,7 +778,7 @@
    "tools/order-context.test.mjs",
    "test: 4ol: the judge and the makers read the brief one way"
   ],
-  "why": "per-order brief gate (4px) fails today on one call site"
+  "why": "last need of the judging hold: enforcing lifts paid judging"
  },
  {
   "id": "4om",
@@ -1133,12 +1133,13 @@
  {
   "id": "4px",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/order-context.test.mjs",
-   "test: 4px: every file that asks Claude is an order call site"
+   "tools/lib/order-call-sites.mjs",
+   "test: 4px: an approval seat call carries the order context (4rd)"
   ],
-  "why": "gate test exists; one call site unlisted"
+  "fix": "None needed"
  },
  {
   "id": "4py",
@@ -1528,5 +1529,61 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: concept pick can change for 5 minutes, then locks"
+ },
+ {
+  "id": "4ro",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: price list waits; real cost per order measured first"
+ },
+ {
+  "id": "4rp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: concepts made and shown straight after payment"
+ },
+ {
+  "id": "4rq",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no third concept set; chat agent adjusts one concept"
+ },
+ {
+  "id": "4rr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: we write and rework all site text; skills in code"
+ },
+ {
+  "id": "4rs",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every site comes in English and Arabic"
+ },
+ {
+  "id": "4rt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every support-form entry is emailed to management"
+ },
+ {
+  "id": "4ru",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no VAT anywhere"
+ },
+ {
+  "id": "4rv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: a unit is done only with every gap closed, all green"
  }
 ]
