@@ -28,7 +28,7 @@ import { pgKeyValue } from "./kv";
 import { operatorService, type OperatorService } from "./operator";
 import { ledgerService } from "./ledger";
 import { migrateAll } from "./migrate";
-import { partBook, type PartReport } from "./parts";
+import { partBook, type PartReport, type PartState } from "./parts";
 import {
   resyncPlatform, withCapabilities, type LimitOf,
 } from "./capabilities";
@@ -104,6 +104,9 @@ export type ProdHost = Omit<PgHost, "close"> & {
     ReturnType<typeof healthPort> };
   /** Every part, on, off or not connected, and why. */
   report(): PartReport;
+  /** Sets one part of the report after the host is built (what the
+   * runner's wiring finds out: a folder unset, mail with no provider). */
+  setPart(id: string, state: PartState, note: string): void;
   close(): Promise<void>;
 };
 
@@ -255,7 +258,9 @@ Promise<ProdHost> {
   const { close: _c, ...rest } = pg;
   const host = { ...rest, ports, config, db, pg, vault, built, vendors,
     time: d.time,
-    ...inner, report: () => parts.report(d.time.iso()), close: async () => {
+    ...inner, report: () => parts.report(d.time.iso()),
+    setPart: (id: string, state: PartState, note: string) =>
+      parts.set(id, state, note), close: async () => {
       await pg.close(); if (!d.db) await db.close();
     } } as ProdHost;
   host.openClient = (client, by) => openClient(host, client, by);

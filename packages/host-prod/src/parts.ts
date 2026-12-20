@@ -24,6 +24,11 @@ export function partBook() {
       add(id, "off", note),
     notConnected: (id: string, note: string) =>
       add(id, "not-connected", note),
+    /** Puts a part in place of the one of the same id (or adds it). */
+    set: (id: string, state: PartState, note: string) => {
+      const at = parts.findIndex((p) => p.id === id);
+      if (at < 0) add(id, state, note); else parts[at] = { id, state, note };
+    },
     find: (id: string) => parts.find((p) => p.id === id),
     report: (at: string): PartReport => ({ at, parts: [...parts] }),
   };
