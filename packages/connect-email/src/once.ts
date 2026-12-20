@@ -23,6 +23,8 @@ type Done = Result & { replayed?: boolean };
 const repeatable = (r: { code: Code }) =>
   ["rate-limited", "token-lapsed", "not-connected"].includes(r.code);
 
+/** The shape each running call was started with. */
+const shapes = new WeakMap<Promise<unknown>, string>();
 /** The first outcome, if the key has one for this very call. */
 export async function replay(ctx: EmailCtx, client: string, key: string,
   op: string, input: unknown): Promise<Done | undefined> {
@@ -39,13 +41,16 @@ export async function replay(ctx: EmailCtx, client: string, key: string,
 export async function once(ctx: EmailCtx, client: string, key: string,
   op: string, input: unknown, act: (s: Steps) => Promise<Result>):
   Promise<Done> {
-  const id = `${client}\n${key}`;
+  const id = `${client}\n${key}`, shape = shapeOf(op, input);
   const running = ctx.flying.get(id);
   if (running) {
+    if (shapes.get(running) !== shape) return marketingRefuse(
+      "idempotency-conflict", "that key was used for something else");
     const r = await running as Result;
     return r.ok ? { ...r, replayed: true } : r;
   }
   const job = run(ctx, client, key, op, input, act);
+  shapes.set(job, shape);
   ctx.flying.set(id, job);
   try { return await job; } finally { ctx.flying.delete(id); }
 }
