@@ -1,0 +1,166 @@
+{
+  "scroll": {
+    "viewport": "800x600",
+    "stops": [
+      {
+        "stop": 0,
+        "ink": 19411,
+        "height": 187
+      },
+      {
+        "stop": 0.25,
+        "ink": 22351,
+        "height": 221
+      },
+      {
+        "stop": 0.5,
+        "ink": 25053,
+        "height": 328
+      },
+      {
+        "stop": 0.75,
+        "ink": 27272,
+        "height": 436
+      },
+      {
+        "stop": 1,
+        "ink": 28800,
+        "height": 480
+      }
+    ],
+    "diffs": {
+      "0-1": 12007,
+      "0-2": 31007,
+      "0-3": 36949,
+      "0-4": 38735,
+      "1-2": 31924,
+      "1-3": 40755,
+      "1-4": 42725,
+      "2-3": 33535,
+      "2-4": 35764,
+      "3-4": 14001
+    },
+    "backToZeroDiffering": 0
+  },
+  "labels": [
+    {
+      "part": "part_base",
+      "text": "Base",
+      "dir": "ltr",
+      "lang": "en",
+      "left": 753.4375,
+      "right": 784,
+      "opacity": 1
+    },
+    {
+      "part": "part_bowl",
+      "text": "Bowl",
+      "dir": "ltr",
+      "lang": "en",
+      "left": 753.765625,
+      "right": 784,
+      "opacity": 1
+    },
+    {
+      "part": "part_grate",
+      "text": "Grate",
+      "dir": "ltr",
+      "lang": "en",
+      "left": 749.984375,
+      "right": 784,
+      "opacity": 1
+    },
+    {
+      "part": "part_lid",
+      "text": "Lid",
+      "dir": "ltr",
+      "lang": "en",
+      "left": 765.328125,
+      "right": 784,
+      "opacity": 1
+    }
+  ],
+  "outline": {
+    "offVsOnPixels": 1662,
+    "offAgainstOff": 0
+  },
+  "rtl": {
+    "en": [
+      {
+        "part": "part_base",
+        "text": "Base",
+        "dir": "ltr",
+        "lang": "en",
+        "left": 753.4375,
+        "right": 784,
+        "opacity": 1
+      },
+      {
+        "part": "part_bowl",
+        "text": "Bowl",
+        "dir": "ltr",
+        "lang": "en",
+        "left": 753.765625,
+        "right": 784,
+        "opacity": 1
+      },
+      {
+        "part": "part_grate",
+        "text": "Grate",
+        "dir": "ltr",
+        "lang": "en",
+        "left": 749.984375,
+        "right": 784,
+        "opacity": 1
+      },
+      {
+        "part": "part_lid",
+        "text": "Lid",
+        "dir": "ltr",
+        "lang": "en",
+        "left": 765.328125,
+        "right": 784,
+        "opacity": 1
+      }
+    ],
+    "ar": [
+      {
+        "part": "part_base",
+        "text": "القاعدة",
+        "dir": "rtl",
+        "lang": "ar",
+        "left": 16,
+        "right": 55.515625,
+        "opacity": 1
+      },
+      {
+        "part": "part_bowl",
+        "text": "الوعاء",
+        "dir": "rtl",
+        "lang": "ar",
+        "left": 16,
+        "right": 48.125,
+        "opacity": 1
+      },
+      {
+        "part": "part_grate",
+        "text": "الشبك",
+        "dir": "rtl",
+        "lang": "ar",
+        "left": 16,
+        "right": 50.0625,
+        "opacity": 1
+      },
+      {
+        "part": "part_lid",
+        "text": "الغطاء",
+        "dir": "rtl",
+        "lang": "ar",
+        "left": 16,
+        "right": 50.59375,
+        "opacity": 1
+      }
+    ]
+  },
+  "refused": "failed: no parts named part_*: name each part in the model before it can open"
+}

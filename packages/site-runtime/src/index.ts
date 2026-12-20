@@ -88,3 +88,5 @@ export * as webBAtmos from "./web-b/atmos";
 export * as webBLoader from "./web-b/loader";
 // web-b msdf
 export * as webBMsdf from "./web-b/msdf";
+// web-b explode
+export * as webBExplode from "./web-b/explode";
