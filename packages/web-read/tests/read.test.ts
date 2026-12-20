@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { forgetRobots, read } from "../src";
+import { forgetRobots, read, shutOut } from "../src";
 import { hits, site } from "./kit";
 
 const o = { allowLocal: true, gapMs: 0 };
@@ -78,5 +78,21 @@ describe("read", () => {
     const r = await read(`${base}/article`, { ...o, maxChars: 50 });
     expect(r.markdown.length).toBe(50);
     expect(hits.length).toBeGreaterThan(0);
+  });
+});
+
+describe("4ef-c: sites that shut out AI agents", () => {
+  const shut = [
+    "https://www.behance.net/search/projects?search=profile",
+    "https://elements.envato.com/x", "https://www.designrush.com/a",
+    "https://magnific.com/vectors", "https://dribbble.com/search/x",
+  ];
+  it.each(shut)("4ef-c: %s is refused before any request", async (u) => {
+    await expect(read(u, o)).rejects.toThrow(/shuts out AI agents/);
+  });
+  it("4ef-c: the rest of dribbble and other sites are not caught", () => {
+    expect(shutOut("https://dribbble.com/tags/logo")).toBeNull();
+    expect(shutOut("https://example.com/behance.net")).toBeNull();
+    expect(shutOut("not a url")).toBeNull();
   });
 });

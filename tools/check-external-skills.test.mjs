@@ -279,3 +279,34 @@ test('4gw: the allowed files each say why', () => {
     assert.ok(a.why.length > 10, a.file);
   }
 });
+
+// ---- 4ev: open-source skills are adopted across every group, not one.
+// Groups holding none on 2026-12-20; a group may leave the list by
+// adopting a vetted skill, none may join it, and the list is the debt.
+const UNADOPTED = ['leadership', 'operations', 'performance'];
+
+/** Groups of the org none of whose agents holds an external skill. */
+export function groupsWithoutExternal(agents, skills) {
+  const held = new Set(skills.flatMap((s) => s.agents ?? []));
+  const groups = [...new Set(agents.map((a) => a.group))];
+  return groups.filter((g) => !agents.some(
+    (a) => a.group === g && held.has(a.id))).sort();
+}
+
+test('4ev: no group beyond the three known lacks an external skill', () => {
+  const agents = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'org/org.json'), 'utf8')).agents;
+  const skills = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'org/external-skills.json'), 'utf8')).skills;
+  const miss = groupsWithoutExternal(agents, skills);
+  assert.deepEqual(miss.filter((g) => !UNADOPTED.includes(g)), [],
+    'a group that held an external skill holds none now');
+  assert.ok(miss.length <= UNADOPTED.length);
+});
+
+test('4ev: a group with no external skill is found', () => {
+  const agents = [{ id: 'a', group: 'x' }, { id: 'b', group: 'y' }];
+  assert.deepEqual(groupsWithoutExternal(agents, [{ agents: ['a'] }]),
+    ['y']);
+  assert.deepEqual(groupsWithoutExternal(agents, []), ['x', 'y']);
+});

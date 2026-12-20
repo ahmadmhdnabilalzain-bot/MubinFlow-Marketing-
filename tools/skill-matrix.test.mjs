@@ -105,6 +105,18 @@ test('4gt: built rows without a dated run file never grow', () => {
   assert.ok(builtWithoutRun(ALL).length <= BUILT_WITHOUT_RUN,
     'a built row is backed by no dated run file under lab/');
 });
+// The rows themselves are pinned in org/built-without-run.json ("matrix
+// name/row id"): a row may leave the list by gaining a dated run; none may
+// join it, so trading one row for another is caught too.
+const PINNED = JSON.parse(fs.readFileSync('org/built-without-run.json',
+  'utf8')).rows;
+
+test('4gt: no built row outside the pinned list lacks a dated run', () => {
+  const now = builtWithoutRun(ALL).map((r) => `${r.name}/${r.id}`);
+  assert.deepEqual(now.filter((x) => !PINNED.includes(x)), [],
+    'a built row is backed by no dated run file under lab/');
+  assert.ok(PINNED.length <= BUILT_WITHOUT_RUN);
+});
 test('4gt: a built row with no dated run is found', () => {
   const mk = (state, by) => ({ f: { State: state, 'Backed by': by } });
   const rows = [mk('built', 'a.ts'), mk('built', 'lab/x/run-2026-12-17.md'),
