@@ -1,0 +1,41 @@
+# w-deploy-ready verification, 2026-12-20
+# base: origin/claude/magical-wright-yhgtbn (dd8b7e19)
+
+## install (clean checkout, no node_modules)
+pnpm install --frozen-lockfile: ok (10.6s)
+
+## build (rm -rf apps/web/.next first)
+pnpm --filter @payroll/marketing-web build: exit 0
+✓ Compiled successfully in 12.1s
+✓ Generating static pages using 3 workers (25/25) in 211ms
+build warnings: 32 x dynamic filesystem tracing (not errors)
+
+## typecheck
+pnpm --filter @payroll/marketing-web typecheck: exit 0
+
+## next start (NODE_ENV=production, base path /marketing)
+- Local:         http://localhost:3101
+✓ Ready in 158ms
+
+## smoke: node tools/smoke-web.mjs http://127.0.0.1:3101
+PASS en / -> /marketing/sign-in (200)
+PASS en /sign-up -> /marketing/sign-up (200)
+PASS en /support -> /marketing/support (200)
+PASS en /start -> /marketing/sign-up (200)
+PASS en /sign-in -> /marketing/sign-in (200)
+PASS ar / -> /marketing/sign-in (200)
+PASS ar /sign-up -> /marketing/sign-up (200)
+PASS ar /support -> /marketing/support (200)
+PASS ar /start -> /marketing/sign-up (200)
+PASS ar /sign-in -> /marketing/sign-in (200)
+smoke: 10 passed, 0 failed
+
+## what the smoke does not prove
+- It ran on the file host with an empty run folder, signed out. No
+  PostgreSQL, no Supabase, no Stripe, no worker were in play.
+- Live check on the same build: /sign-in says "Sign-in is not yet
+  connected" (no Supabase settings); submitting an address on /sign-up
+  shows "Sign-up has no real e-mail provider wired yet: the scripted
+  one is off in production." Both are listed as missing in
+  docs/plan/deploy-runbook.md.
+- apps/web vitest: no test covers next.config.ts; none run for it.
