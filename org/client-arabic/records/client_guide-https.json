@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "subject": "client:guide-https",
+ "textHash": [
+  "a45a96dbcb5a204bd5fcb625fbcbcda4d90dc68b0f95cef60b53",
+  "583bddb345d6"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-https.title",
+   "ar": "‏HTTPS: القفل الذي يحمي زوّارك",
+   "en": "HTTPS: the padlock that keeps visitors safe"
+  },
+  {
+   "id": "client.guide-https.intro",
+   "ar": [
+    "يشفّر HTTPS ما يرسله الزوّار إلى موقعك، ويعرض ",
+    "المتصفح قفلًا بجانب العنوان. وتمنحك معظم جهات ",
+    "الاستضافة شهادة مجانية من تلقاء نفسها متى عملت ",
+    "سجلات DNS."
+   ],
+   "en": [
+    "HTTPS encrypts what visitors send to your website, ",
+    "and the browser shows a padlock beside the address. ",
+    "Most hosts give you a free certificate by ",
+    "themselves once your DNS records are working."
+   ]
+  },
+  {
+   "id": "client.guide-https.s1",
+   "ar": [
+    "أنهِ سجلات DNS أولًا؛ فلا تُصدَر الشهادة إلا بعد أن ",
+    "يشير اسم نطاقك إلى جهة الاستضافة."
+   ],
+   "en": [
+    "Finish the DNS records first. A certificate can ",
+    "only be issued once your domain name points to your ",
+    "host."
+   ]
+  },
+  {
+   "id": "client.guide-https.s2",
+   "ar": [
+    "‏Netlify: تنشئ شهادة مجانية لاسم نطاقك وتجدّدها ",
+    "تلقائيًا. راجع «Domain management» لمعرفة حالة ",
+    "الشهادة."
+   ],
+   "en": [
+    "Netlify: it creates and renews a free certificate ",
+    "for your domain name automatically. Check `Domain ",
+    "management` for the certificate status."
+   ]
+  },
+  {
+   "id": "client.guide-https.s3",
+   "ar": [
+    "‏Vercel: تحاول إنشاء شهادة لكل اسم نطاق يُضاف إلى ",
+    "مشروع، وتنجح متى أُضيفت سجلات DNS وانتشرت."
+   ],
+   "en": [
+    "Vercel: it tries to create a certificate for every ",
+    "domain name added to a project. It works once the ",
+    "DNS records are added and have spread."
+   ]
+  },
+  {
+   "id": "client.guide-https.s4",
+   "ar": [
+    "‏Cloudflare: تُصدَر الشهادات المجانية تلقائيًا ",
+    "لأسماء النطاقات المضافة إلى Cloudflare والمفعّلة ",
+    "فيها."
+   ],
+   "en": [
+    "Cloudflare: free certificates are issued ",
+    "automatically for domain names added to and active ",
+    "on Cloudflare."
+   ]
+  },
+  {
+   "id": "client.guide-https.s5",
+   "ar": [
+    "‏GitHub Pages: بعد أن تعمل سجلات DNS افتح ",
+    "«Settings» للمستودع ثم «Pages»، واختر «Enforce ",
+    "HTTPS»."
+   ],
+   "en": [
+    "GitHub Pages: after the DNS records work, open the ",
+    "repository `Settings`, then `Pages`, and select ",
+    "`Enforce HTTPS`."
+   ]
+  },
+  {
+   "id": "client.guide-https.s6",
+   "ar": [
+    "استضافة cPanel: افتح `SSL/TLS Status` لترى أسماء ",
+    "النطاقات المؤمَّنة، وشغّل «AutoSSL» إذا وفّرته جهة ",
+    "الاستضافة. وإذا ظهر اسم نطاق بحالة «Unsecured» ",
+    "فاطلب المساعدة من جهة الاستضافة."
+   ],
+   "en": [
+    "cPanel hosting: open `SSL/TLS Status` to see which ",
+    "domain names are secured, and run `AutoSSL` if your ",
+    "host offers it. If a domain name shows `Unsecured`, ",
+    "ask your host to help."
+   ]
+  },
+  {
+   "id": "client.guide-https.s7",
+   "ar": "افتح موقعك بالبادئة `https://` وابحث عن القفل.",
+   "en": [
+    "Open your website with `https://` and look for the ",
+    "padlock."
+   ]
+  },
+  {
+   "id": "client.guide-https.n1",
+   "ar": [
+    "إذا حذّر المتصفح من الاتصال فانتظر قليلًا ثم أعد ",
+    "المحاولة؛ فقد تستغرق الشهادة وقتًا بعد بدء عمل ",
+    "سجلات DNS."
+   ],
+   "en": [
+    "If the browser warns about the connection, wait a ",
+    "little and try again. A certificate can take a ",
+    "while after the DNS records start to work."
+   ]
+  },
+  {
+   "id": "client.guide-https.n2",
+   "ar": [
+    "لا تشترِ شهادة ما لم تطلب منك جهة الاستضافة ذلك؛ ",
+    "فالجهات المذكورة أعلاه تصدر شهادات مجانية."
+   ],
+   "en": [
+    "Do not buy a certificate unless your host asks you ",
+    "to. The hosts above issue free ones."
+   ]
+  }
+ ],
+ "date": "2026-12-20T22:08:50.809Z",
+ "verdict": "held",
+ "heldBecause": "the languagetool checker did not run",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "a45a96dbcb5a204bd5fcb625fbcbcda4d90dc68b0f95cef60b53",
+    "583bddb345d6"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": false,
+     "why": "fetch failed",
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-https.intro",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-https.s4",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-https.s6",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-https.n1",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}
