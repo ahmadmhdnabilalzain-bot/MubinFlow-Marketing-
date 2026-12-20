@@ -2111,9 +2111,10 @@
  {
   "id": "4uf",
   "class": "rule",
-  "grade": "missing",
-  "evidence": "",
-  "why": "no email marketing; only order service mail is sent",
-  "note": "test due: email-and-messaging unavailable, connect-email unwired"
+  "grade": "enforced",
+  "evidence": [
+   "tools/no-email-marketing.test.mjs"
+  ],
+  "why": "no email marketing; only order service mail is sent"
  }
 ]
