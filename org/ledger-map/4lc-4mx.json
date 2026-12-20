@@ -1521,14 +1521,15 @@
  {
   "id": "4rm",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "apps/web/tests/support-page.test.tsx",
    "apps/web/tests/support-file.test.ts",
    "packages/marketing/tests/marketing/support-answer.test.ts",
+   "packages/site-deploy/tests/order-rules.test.ts",
    "packages/client-api/tests/api.test.ts"
   ],
-  "why": "page, form, routing, replies enforced; 7-day email not built"
+  "why": "support page, routing, seat replies and the 7-day email"
  },
  {
   "id": "4rn",
