@@ -199,18 +199,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ek",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u07.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ef-c",
   "grade": "partial",
   "unit": "U03",
@@ -221,18 +209,6 @@
   "files": [
    "packages/web-read/tests/read.test.ts",
    "org/external-deny.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4em",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u07.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -260,18 +236,6 @@
   "files": [
    "tools/check-external-skills.test.mjs",
    "org/external-deny.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ex",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "film-producer stretch paper (evals/film-producer, not U07's)"
-  ],
-  "files": [
-   "tools/rules-u07.test.mjs"
   ],
   "due": "2026-12-20"
  },

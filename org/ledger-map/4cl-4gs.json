@@ -509,9 +509,9 @@
   {
     "id": "4ek",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md"
+      "tools/rules-u07-b.test.mjs"
     ],
     "fix": "none"
   },
@@ -528,12 +528,13 @@
   },
   {
     "id": "4em",
-    "class": "rule",
-    "grade": "text only",
+    "class": "superseded",
+    "grade": "n/a",
     "evidence": [
       "HANDOVER.md"
     ],
-    "fix": "none"
+    "fix": "none",
+    "why": "Overtaken by 4ky (client zero opened) and 4pq (judging lifted)"
   },
   {
     "id": "4en",
@@ -640,11 +641,9 @@
   {
     "id": "4ex",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "evals/film-editor/questions-bar.md",
-      "evals/gulf-reader/scenarios-stretch.md",
-      "tools/rules-u07.test.mjs: 4ex every agent has a stretch paper"
+      "tools/rules-u07.test.mjs"
     ],
     "fix": "film-producer stretch paper (evals/film-producer, not U07's)"
   },
@@ -663,10 +662,9 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "packages/social-chain/tests/chain.test.ts",
-      "packages/social-chain/tests/stops.test.ts",
-      "packages/e2e-agency/tests/agency.test.ts",
-      "packages/social-chain/tests/chain.test.ts: 4ez step 9 extra takes"
+      "packages/social-chain/tests/ez.test.ts",
+      "packages/engine/tests/marketing/ez-gate-revisions.test.ts",
+      "tools/rules-u07-b.test.mjs"
     ],
     "fix": "wire chain into host (packages/marketing, not U07's)"
   },
@@ -712,10 +710,9 @@
   {
     "id": "4fe",
     "class": "rule",
-    "grade": "text only",
+    "grade": "partial",
     "evidence": [
-      "HANDOVER.md",
-      "tools/landed-fix-0.test.mjs"
+      "tools/rules-u07-b.test.mjs"
     ],
     "fix": "none"
   },
