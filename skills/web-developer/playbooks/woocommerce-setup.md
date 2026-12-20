@@ -56,7 +56,7 @@ batch of 25, one batch). [S34005][S34006]
    `event_id`; see [tracking](tracking-implementation.md); test with
    real orders.
 9. **Emails and invoices**: branded, bilingual if the store is,
-   VAT shown.
+   VAT shown only if the client is VAT registered.
 10. **QA** per [pre-launch QA](pre-launch-qa.md): guest and account
     checkout, coupon, refund, failed payment, COD, stock change.
 

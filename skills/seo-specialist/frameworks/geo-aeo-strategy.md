@@ -26,11 +26,12 @@ SEO method that sits above it.
 ## The position a senior takes
 
 - Google says its AI features rest on core ranking and quality
-  systems, need no special markup, text file or `llms.txt`, and that
-  its own advice for them is foundational SEO, not "AEO or GEO hacks".
-  [S12203][S46130] So: GEO is SEO foundations plus three extras that
-  the search service owns: entity clarity, citable content, and
-  third-party sources. Sell no secret tactic.
+  systems, need no special markup for Google, and that its own advice
+  for them is foundational SEO, not "AEO or GEO hacks". [S12203][S46130]
+  Our rule still makes `llms.txt` and `llms-full.txt` for every site
+  (4tc), for the assistants that read them. So: GEO is SEO foundations
+  plus three extras that the search service owns: entity clarity,
+  citable content, and third-party sources. Sell no secret tactic.
 - Nobody controls a citation. Promise the work, the measurement and a
   re-test date, never a mention or a rank. [S12203]
 - The wins that already pay: crawlable and indexed pages, a clear
@@ -147,8 +148,10 @@ here, because assistants draw on them:
   pages clearer for people. [S12203] The 2023-24 research on adding
   sourced statistics and quotations is one lab setup; treat as a test,
   not a rule (`evidence-table.md` in ai-search).
-- `llms.txt`, chunking into tiny pieces, special schema for AI: not
-  needed per Google; do not sell them. [S12203]
+- `llms.txt` and `llms-full.txt`, dated and curated, and content chunked
+  into self-contained passages with the schema the owner list names
+  (4tc items 4 to 6, 23, 46 to 60) are part of every site. Google
+  needs none of them [S12203]; do not sell them as a Google tactic.
 - Block training crawlers? A business choice, signed by the client;
   blocking them does not remove a site from Google Search. See the
   access decision file.

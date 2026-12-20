@@ -8,7 +8,7 @@ One fullscreen triangle, one `ShaderMaterial`, no textures unless the
 effect needs a real image. Starter code for the first pattern is in
 `templates/cap-shaders-starter/`: copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and Lenis, nothing else. Four patterns below: hero backdrop, hover
+and native scroll, nothing else. Four patterns below: hero backdrop, hover
 reveal and transition, cursor fluid, glass over a real screen. Each has
 a phone tier and a poster for reduced motion.
 Finish every shader with the same two lines: film grain, then
@@ -146,7 +146,7 @@ owner's rule bans blob and primitive-sphere subjects.
 
 ## Page chrome (all four)
 
-`src/lib/chrome.js`, no GSAP. Lenis (`autoRaf`) feeds a scroll state
+`src/lib/chrome.js`, no GSAP. Native scroll feeds a scroll state
 `{p, v}`; `ease()` smooths it once per frame.
 
 - Scroll uniforms: the backdrop offsets the field and time; the transition

@@ -11,9 +11,9 @@ plan. The stricter rule wins where two overlap (4se).
 Scope: every site and piece of content made for a client, our own
 mubinflow.ae, and every agent on them (4su). UAE only (4fq): every
 regional word in the owner's items 42, 65 and 70 reads as the UAE, and
-Arabic copy is UAE Arabic. Sample names in the list ("Mubeen Flow",
-"mubeenflow.com", "yourdomain.com") read as the client's own; ours is
-"MubinFlow - Marketing" (4sv).
+Arabic copy is formal Modern Standard Arabic (4rh). Sample names in the
+list ("Mubeen Flow", "mubeenflow.com", "yourdomain.com") read as the
+client's own; ours is "MubinFlow - Marketing" (4sv).
 
 ## On the page: taste and strategy
 
@@ -56,7 +56,8 @@ Arabic copy is UAE Arabic. Sample names in the list ("Mubeen Flow",
 - 94 Human first. A page that reads as if a robot wrote it for robots
   fails, whatever the gates say.
 - 95 Specifics over buzzwords. Name the capability and the number.
-- 96 Page-level trust. Real team photos, a verifiable UAE address and
+- 96 Page-level trust. Team photos the client supplied (we make no
+  portrait of a real person, 4sg), a verifiable UAE address and
   registration the client gave, a stated method, case studies with real
   figures the client released.
 - 100 One brand, two audiences. The design and the discoverability work
@@ -65,9 +66,10 @@ Arabic copy is UAE Arabic. Sample names in the list ("Mubeen Flow",
 
 ## Arabic craft
 
-- 65 UAE Arabic. Slugs and copy are written for UAE readers by the
-  Arabic editor, not machine-translated; phrasing matches how UAE
-  executives prompt an assistant in Arabic.
+- 65 Formal Arabic for UAE readers. Slugs and copy are written in
+  Modern Standard Arabic (4rh), not machine-translated, and go through
+  the Arabic gate (4me); phrasing matches how UAE executives prompt an
+  assistant in Arabic. A dialect only when the client asks.
 - 67 Arabic prompts tested on their own. Buyer prompts are tried in
   Arabic and in English separately, and the cited sources compared.
 

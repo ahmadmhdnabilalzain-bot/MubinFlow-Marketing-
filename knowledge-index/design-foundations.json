@@ -16,9 +16,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"1f90e1c53a",
+   "hash":"b807632d05",
    "tags":[
-   "supports","publisher","title","https","published","retrieved","tier",
+   "supports","https","published","publisher","retrieved","tier","title",
    "docs"
   ],"sections":[
    [1,1,"Sources"],
@@ -72,99 +72,96 @@
    [430,2,"S48"],
    [439,2,"S49"],
    [448,2,"S50"],
-   [457,2,"S51"],
-   [466,2,"S52"],
-   [475,2,"S53"],
-   [484,2,"S54"],
-   [493,2,"S55"],
-   [502,2,"S56"],
-   [511,2,"S57"],
-   [520,2,"S58"],
-   [529,2,"S59"],
-   [538,2,"S60"],
-   [547,2,"S61"],
-   [556,2,"S62"],
-   [565,2,"S63"],
-   [574,2,"S64"],
-   [583,2,"S65"],
-   [592,2,"S66"],
-   [601,2,"S67"],
-   [610,2,"S68"],
-   [619,2,"S69"],
-   [628,2,"S70"],
-   [637,2,"S71"],
-   [646,2,"S72"],
-   [655,2,"S73"],
-   [664,2,"S74"],
-   [673,2,"S75"],
-   [682,2,"S76"],
-   [691,2,"S77"],
-   [700,2,"S78"],
-   [709,2,"S79"],
-   [718,2,"S80"],
-   [727,2,"S81"],
-   [736,2,"S82"],
-   [745,2,"S83"],
-   [754,2,"S84"],
-   [763,2,"S12500"],
-   [775,2,"S12501"],
-   [785,2,"S12502"],
-   [795,2,"S12503"],
-   [805,2,"S12516"],
-   [814,2,"S16000"],
-   [824,2,"S16001"],
-   [833,2,"S16002"],
-   [842,2,"S16003"],
-   [851,2,"S16004"],
-   [860,2,"S16005"],
-   [869,2,"S16006"],
-   [878,2,"S16007"],
-   [887,2,"S16008"],
-   [896,2,"S16009"],
-   [905,2,"S16010"],
-   [914,2,"S16011"],
-   [924,2,"S17800"],
-   [935,2,"S17801"],
-   [946,2,"S17802"],
-   [956,2,"S17803"],
-   [966,2,"S17804"],
-   [976,2,"S17805"],
-   [986,2,"S17806"],
-   [996,2,"S17807"],
-   [1006,2,"S19200"],
-   [1016,2,"S19201"],
-   [1026,2,"S20700"],
-   [1036,2,"S20701"],
-   [1046,2,"S31000"],
-   [1058,2,"S31005"],
-   [1068,2,"S31006"],
-   [1078,2,"S31007"],
-   [1088,2,"S31008"],
-   [1098,2,"S31011"],
-   [1108,2,"S31012"],
-   [1118,2,"S31013"],
-   [1128,2,"S31015"],
-   [1137,2,"S31016"],
-   [1146,2,"S40800"],
-   [1160,2,"S40801"],
-   [1172,2,"S40802"],
-   [1185,2,"S45300"],
-   [1195,2,"S45301"],
-   [1205,2,"S45302"],
-   [1215,2,"S45303"],
-   [1225,2,"S45304"],
-   [1235,2,"S45305"],
-   [1244,2,"S45306"],
-   [1254,2,"S45307"],
-   [1264,2,"S45308"],
-   [1274,2,"S45309"],
-   [1284,2,"S45310"]
+   [457,2,"S54"],
+   [466,2,"S55"],
+   [475,2,"S56"],
+   [484,2,"S57"],
+   [493,2,"S58"],
+   [502,2,"S59"],
+   [511,2,"S60"],
+   [520,2,"S61"],
+   [529,2,"S62"],
+   [538,2,"S63"],
+   [547,2,"S64"],
+   [556,2,"S65"],
+   [565,2,"S66"],
+   [574,2,"S67"],
+   [583,2,"S68"],
+   [592,2,"S69"],
+   [601,2,"S70"],
+   [610,2,"S71"],
+   [619,2,"S72"],
+   [628,2,"S73"],
+   [637,2,"S74"],
+   [646,2,"S75"],
+   [655,2,"S76"],
+   [664,2,"S77"],
+   [673,2,"S78"],
+   [682,2,"S79"],
+   [691,2,"S80"],
+   [700,2,"S81"],
+   [709,2,"S82"],
+   [718,2,"S83"],
+   [727,2,"S84"],
+   [736,2,"S12500"],
+   [748,2,"S12501"],
+   [758,2,"S12502"],
+   [768,2,"S12503"],
+   [778,2,"S12516"],
+   [787,2,"S16000"],
+   [797,2,"S16001"],
+   [806,2,"S16002"],
+   [815,2,"S16003"],
+   [824,2,"S16004"],
+   [833,2,"S16005"],
+   [842,2,"S16006"],
+   [851,2,"S16007"],
+   [860,2,"S16008"],
+   [869,2,"S16009"],
+   [878,2,"S16010"],
+   [887,2,"S16011"],
+   [897,2,"S17800"],
+   [908,2,"S17801"],
+   [919,2,"S17802"],
+   [929,2,"S17803"],
+   [939,2,"S17804"],
+   [949,2,"S17805"],
+   [959,2,"S17806"],
+   [969,2,"S17807"],
+   [979,2,"S19200"],
+   [989,2,"S19201"],
+   [999,2,"S20700"],
+   [1009,2,"S20701"],
+   [1019,2,"S31000"],
+   [1031,2,"S31005"],
+   [1041,2,"S31006"],
+   [1051,2,"S31007"],
+   [1061,2,"S31008"],
+   [1071,2,"S31011"],
+   [1081,2,"S31012"],
+   [1091,2,"S31013"],
+   [1101,2,"S31015"],
+   [1110,2,"S31016"],
+   [1119,2,"S40800"],
+   [1133,2,"S40801"],
+   [1145,2,"S40802"],
+   [1158,2,"S45300"],
+   [1168,2,"S45301"],
+   [1178,2,"S45302"],
+   [1188,2,"S45303"],
+   [1198,2,"S45304"],
+   [1208,2,"S45305"],
+   [1217,2,"S45306"],
+   [1227,2,"S45307"],
+   [1237,2,"S45308"],
+   [1247,2,"S45309"],
+   [1257,2,"S45310"]
   ]}
  ]},
  {"dir":"experience","files":[
   {"file":
    "architecture-and-flows.md",
-   "hash":"e54d958c0f",
+   "hash":"884551e34f",
    "tags":[
    "page","flows","steps","labels","task","entry","fields","test"
   ],"sections":[
@@ -180,9 +177,9 @@
   ]},
   {"file":
    "feedback-and-trust.md",
-   "hash":"a97f05070d",
+   "hash":"322dd82458",
    "tags":[
-   "feedback","proof","trust","never","page","real","business","channel"
+   "feedback","proof","trust","client","never","number","page","real"
   ],"sections":[
    [1,1,"Feedback and trust signals"],
    [11,2,"Feedback"],
@@ -263,15 +260,15 @@
   ]},
   {"file":
    "choose-by-register.md",
-   "hash":"30081aefd8",
+   "hash":"b7a6c91657",
    "tags":[
-   "arabic","sans","face","latin","body","noto","luxury","phone"
+   "arabic","inter","body","plex","sans","judgment","weight","display"
   ],"sections":[
    [1,1,"Choosing fonts by register"],
    [12,2,"Registers"],
-   [53,2,"Tests"],
-   [67,2,"Fails"],
-   [82,2,"Choosing"]
+   [50,2,"Tests"],
+   [64,2,"Fails"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "google-fonts-read.md",
@@ -335,18 +332,18 @@
  {"dir":"interface","files":[
   {"file":
    "buttons-and-forms.md",
-   "hash":"f3a99a60d8",
+   "hash":"8489482df7",
    "tags":[
-   "buttons","label","never","form","text","controls","field","error"
+   "buttons","label","never","form","controls","field","text","error"
   ],"sections":[
    [1,1,"Buttons and form controls"],
-   [16,2,"Buttons"],
-   [39,2,"Inputs"],
-   [54,2,"Choice"],
-   [67,2,"States"],
-   [74,2,"Components and feedback"],
-   [107,2,"Build"],
-   [125,2,"Choosing"]
+   [15,2,"Buttons"],
+   [37,2,"Inputs"],
+   [52,2,"Choice"],
+   [65,2,"States"],
+   [72,2,"Components and feedback"],
+   [105,2,"Build"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "colour-roles-dark-focus.md",
@@ -437,7 +434,7 @@
   ]},
   {"file":
    "forms-and-keyboards.md",
-   "hash":"92d1a315cf",
+   "hash":"e01b46c308",
    "tags":[
    "field","forms","text","input","keyboards","errors","number","phone"
   ],"sections":[
@@ -468,9 +465,9 @@
   ]},
   {"file":
    "thumb-zones-and-targets.md",
-   "hash":"7ba0dcb119",
+   "hash":"4279057c90",
    "tags":[
-   "targets","buttons","bottom","action","thumb","judgment","page",
+   "targets","buttons","bottom","action","judgment","thumb","page",
    "close"
   ],"sections":[
    [1,1,"Thumb zones and tap targets"],
@@ -485,17 +482,17 @@
  {"dir":"space","files":[
   {"file":
    "breakpoints-and-containers.md",
-   "hash":"caeb2b7848",
+   "hash":"55eee702ff",
    "tags":[
    "breakpoints","container","queries","card","width","component","host",
    "media"
   ],"sections":[
    [1,1,"Breakpoints and container queries"],
    [13,2,"Breakpoints"],
-   [33,2,"Containers"],
-   [59,2,"Floors"],
-   [74,2,"Method"],
-   [84,2,"Choosing"]
+   [32,2,"Containers"],
+   [58,2,"Floors"],
+   [73,2,"Method"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "density-alignment-optical.md",
@@ -513,17 +510,17 @@
   ]},
   {"file":
    "grids-and-widths.md",
-   "hash":"7630a88121",
+   "hash":"b23986ff6c",
    "tags":[
-   "columns","grids","card","widths","page","media","text","gutters"
+   "columns","grids","card","widths","page","judgment","text","media"
   ],"sections":[
    [1,1,"Grids, columns and content widths"],
-   [12,2,"Columns"],
-   [34,2,"Widths"],
-   [49,2,"Card grids"],
-   [68,2,"Ratios"],
-   [75,2,"Right to left"],
-   [82,2,"Choosing"]
+   [11,2,"Columns"],
+   [33,2,"Widths"],
+   [47,2,"Card grids"],
+   [66,2,"Ratios"],
+   [73,2,"Right to left"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "rtl-mirroring.md",
@@ -542,22 +539,22 @@
   ]},
   {"file":
    "spacing-scale.md",
-   "hash":"b76b08d1c7",
+   "hash":"c329538226",
    "tags":[
-   "steps","page","space","tokens","scale","clamp","inside","list"
+   "steps","scale","space","page","tokens","clamp","inside","list"
   ],"sections":[
    [1,1,"Spacing scale"],
-   [14,2,"Scale"],
-   [38,2,"Roles"],
-   [56,2,"Rhythm"],
-   [79,2,"Traps"],
-   [89,2,"Fluid space (advanced)"],
-   [110,2,"Choosing"],
-   [133,2,"Test"]
+   [12,2,"Scale"],
+   [34,2,"Roles"],
+   [52,2,"Rhythm"],
+   [75,2,"Traps"],
+   [85,2,"Fluid space (advanced)"],
+   [106,2,"Choosing"],
+   [126,2,"Test"]
   ]},
   {"file":
    "widths-and-dimensions.md",
-   "hash":"eae1d4c363",
+   "hash":"44593e2860",
    "tags":[
    "widths","page","files","phone","heights","image","iphone","desktop"
   ],"sections":[

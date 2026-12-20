@@ -62,7 +62,6 @@ Bundled with esbuild, minified, then gzipped, on 2026-12-13:
 - Core plus ScrollTrigger: 113.0 KB, 44.5 KB gzipped.
 - Core plus SplitText: 77.0 KB, 30.3 KB gzipped.
 - Core plus Flip: 94.1 KB, 35.9 KB gzipped.
-- Lenis: 21.7 KB, 6.1 KB gzipped, for comparison. [S608]
 
 Decision rule: ScrollTrigger earns its 17 KB over core only for a
 scene with pin, scrub or snap. A plain reveal on scroll is CSS
@@ -122,12 +121,11 @@ the story into two pins with plain content between. [judgment]
 Default: `start: 'top top'`, `end: '+=300%'` (three screens of
 scroll), `pin: true`, `anticipatePin: 1`, `scrub: true`. [S601]
 
-Smooth-scroll sync: Lenis drives the scroll position; GSAP's ticker
-drives Lenis, so the scrub reads the position Lenis just wrote. Turn
-lag smoothing off, as the Lenis README says. [S608]
+Scroll: the page keeps its native scroll and ScrollTrigger reads it;
+nothing takes the scroll over (4sh item 103). Turn lag smoothing off so
+the scrub reads the position of the frame it draws.
 
 ```js
-import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -135,10 +133,6 @@ gsap.registerPlugin(ScrollTrigger);
 const mm = gsap.matchMedia();
 
 mm.add('(prefers-reduced-motion: no-preference)', () => {
-  const lenis = new Lenis({ autoRaf: false });
-  lenis.on('scroll', ScrollTrigger.update);
-  const tick = (t) => lenis.raf(t * 1000);
-  gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
   gsap.timeline({
     scrollTrigger: {
@@ -149,24 +143,20 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     .to('.story .a', { autoAlpha: 0, y: -40 })
     .from('.story .b', { autoAlpha: 0, y: 40 }, '<0.2')
     .to('.story .bar', { scaleX: 1, ease: 'none' }, 0);
-  return () => {
-    gsap.ticker.remove(tick);
-    lenis.destroy();
-  };
+  return () => {};
 });
 ```
 
-Measured: eight wheel steps of 300 px moved the progress bar from
-0.16 to 1 in order, the section stayed `position: fixed` while pinned
-and released at the end, and the page ended at the full scroll
-length. Reduced motion: no Lenis class on the page, no pin, normal
-scroll. Frame rate held at 60 with no console error.
+Measured: eight wheel steps of 300 px moved the progress bar from 0.16 to 1 in
+order, the section stayed `position: fixed` while pinned and released at the
+end, and the page ended at the full scroll length. Reduced motion: no pin,
+normal scroll. Frame rate held at 60 with no console error.
 
 Rules for the scrub:
 
-- One source of smoothing. Lenis already eases the position, so use
-  `scrub: true`. Add a number (`scrub: 0.6`) only without Lenis; both
-  together stack two lags and the scene trails the wheel. [judgment]
+- One source of smoothing. Use `scrub: true` for a scene that should
+  follow the wheel exactly, or a number (`scrub: 0.6`) for one eased
+  lag, never both stacked. [judgment]
 - Animate `transform` and `opacity` only; the story above moves
   `autoAlpha`, `y` and `scaleX`. Never animate `top`, `width` or
   `margin` in a scrub. [S601]
@@ -258,7 +248,7 @@ default (LEDGER 4gx).
 
 - GSAP and a second animation engine on one page. One engine.
 - Hidden content with no CSS guard for reduced motion or no script.
-- ScrollTrigger inside a container that Lenis also scrolls, with the
-  trigger reading the wrong scroller. Give the page one scroller.
+- ScrollTrigger inside a container that also scrolls, with the trigger
+  reading the wrong scroller. Give the page one scroller.
 - A scrub driving layout properties on a mid phone: frames drop.
 - A pin with no keyboard path. Tab through the page before sign-off.

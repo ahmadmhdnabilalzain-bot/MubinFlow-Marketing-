@@ -14,7 +14,7 @@ Verified: 2026-12-14
   1. a real WebGL scene (three.js, or React Three Fiber on a React
      app), one object or world with a job;
   2. scroll-driven choreography: camera, type and sections moved by
-     scroll, with smooth scroll on the 3D page (Lenis);
+     scroll, native scroll with a scene that reads it;
   3. a designed static fallback: a poster made for the hero, not a
      grey box.
 - **Never downgrade on taste.** A client who asks for 3D, "premium"
@@ -34,7 +34,7 @@ Verified: 2026-12-14
 ## Motion tools
 
 Scroll choreography is GSAP ScrollTrigger or an open equal. The
-default is the open stack (Motion, Lenis, Theatre.js, CSS
+default is the open stack (Motion, Theatre.js, CSS
 scroll-driven animation; [open motion stack](open-motion-stack.md),
 [GSAP map](gsap-to-open-map.md)). GSAP only where the client holds
 the licence. Either way one animation library per page.

@@ -5,8 +5,8 @@ Verified: 2026-12-11
 **Trigger**: a site moves to a new platform, host or URL pattern and
 real traffic must follow without loss.
 **Inputs**: baseline crawl, Search Console export, the 1:1 redirect
-map, a staging site, the client's own host and registrar access,
-approval from the client's owner.
+map, a staging site, the client's own host and registrar, the
+client's own go-ahead.
 **Output**: a cut-over with times, a rollback with a decision time,
 14 days of monitoring and a written close.
 
@@ -51,8 +51,8 @@ protected pages. [S209]
   final crawl diff.
 - **T-24 h** (operations-manager): go or no-go; rollback owner named;
   ads frozen.
-- **T-1 h** (you): full backup of the old site; DNS export copied;
-  access confirmed.
+- **T-1 h** (you): full backup of the old site; the client's DNS export
+  copied.
 - **T0** (client's user): switch at the client's own provider with the
   owner's approval.
 - **T+15 min** (you): smoke test home, forms, checkout, login,
@@ -81,10 +81,11 @@ raise it again. [S118][judgment]
 
 ## Registrar and DNS access
 
-DNS changes only at the client's own provider with access the client
-gave through the secure form and the owner's approval; copy every
-record before any change. Never use a former agency's login, and never
-ask for or hold an authorisation code or touch ownership or contacts. If the
+We never edit DNS (4rz). The client makes each change at their own
+provider from our change list; copy every record before any change.
+Never use a former agency's login, never take, store or use a client
+password, and never ask for or hold an authorisation code or touch
+ownership or contacts. If the
 login belongs to a former agency, the client's authorised user
 recovers or transfers the account by the registrar's own process, and
 that comes before any date is fixed. [judgment]

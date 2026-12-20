@@ -15,7 +15,7 @@ slots with `media_make`, verify with `site_check`.
 2. One fixed `<canvas>` (z-index above tiles, below captions,
    `pointer-events: none`, `aria-hidden`) draws every image as a
    segmented plane at that tile's rectangle.
-3. A single loop each frame: step Lenis, read every tile's
+3. A single loop each frame: read scroll, read every tile's
    `getBoundingClientRect()` in one batch, convert to centred y-up
    pixels, set each mesh, render. No cached positions, so resize and
    any scroll speed cannot drift.
@@ -55,7 +55,7 @@ y = -(r.top + r.height / 2 - vh / 2);   // y up
 mesh.position.set(x, y, z);  mesh.scale.set(r.width, r.height, 1);
 ```
 
-One clock (`src/lib/scroll.js`): Lenis with `autoRaf: false`, stepped
+One clock (`src/lib/scroll.js`): native scroll read
 by our own `requestAnimationFrame` before the rect read. Scroll is then
 set by JS in the same frame as the draw, so DOM captions and canvas move
 together.
@@ -79,7 +79,7 @@ on both.
 - Cover fit in the fragment: `s = vec2(min(pa/ia,1.), min(ia/pa,1.))`,
   `uv = (vUv - .5) * s + .5`. Any plane shape, incl. full screen, fits.
 - Scroll warp, vertex: `z = uVel * 160 * (1 - 4y^2)` px plus shear
-  `x += y * uVel * .12`. `uVel` is Lenis velocity / 40, clamped to
+  `x += y * uVel * .12`. `uVel` is scroll velocity / 40, clamped to
   -1..1 and smoothed (`v += (t - v) * .15`).
 - Hover ripple: ring `sin(r*26 - t*5) * exp(-r*4.5)` times `uHover`,
   in the pointer's uv, aspect corrected. It moves z by 34 px, offsets
@@ -103,7 +103,7 @@ on both.
 
 ## Click to hero
 
-`lib/hero.js`: lock Lenis, tween the tile's rect to the overscanned
+`lib/hero.js`: lock scroll, tween the tile's rect to the overscanned
 viewport rect with `lerp`, add the arc, fade the other planes to 0,
 animate the corner radius to 0. At the end show the DOM `h2` and close
 button (they hold focus: `role=dialog`, Escape closes). Close reverses
@@ -137,7 +137,7 @@ if it is ever added: it declares no `position`, `uv` or matrices.
   re-encodes. Leave the default.
 - Letting the browser scroll natively while GL reads rects makes the
   canvas lag the DOM by a frame on compositor scroll. Drive scroll
-  from our loop (Lenis) and read rects after it.
+  from our loop and read rects after it.
 - Hiding images with `display:none` removes layout. Use opacity 0, and
   only after the first draw.
 - Rotating a full-screen plane shows its edges; overscan 10%.

@@ -245,7 +245,7 @@ tool it cannot run.
 - Does not: type, log in, send a form, buy, or read a page behind a
   sign-in. A site that bars it in `robots.txt` is not read.
 - Arabic is never scored. It reports machine signs only; `arabic-check`
-  (OCR read-back, shaping) and the three-reader panel read those
+  (OCR read-back, shaping) and the Arabic gate (4me) read those
   pages.
 - Also reads: broken links, soft 404s, orphan pages, redirect chains
   and loops, and hreflang between English and Arabic pairs (return

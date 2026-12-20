@@ -78,8 +78,8 @@ says "not checked".
   single column of tall cards on phone (about 1260 px each).
 - Navigation: desktop bar as above; on phone a burger sits top left
   with the logo beside it. Opening the phone menu: not checked (our
-  tool did not find it). Footer: dark, four office columns for Dubai,
-  Abu Dhabi and Riyadh with phone and email, plus the parent logo.
+  tool did not find it). Footer: dark, office columns with phone and
+  email, plus the parent logo.
 - Imagery: real project and site photographs (towers, plant rooms,
   hard hats), a dusk skyline for "Iconic projects" with a slider.
 - Motion: typed hero line, scroll progress, slides for projects; 142

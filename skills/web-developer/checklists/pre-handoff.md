@@ -104,7 +104,7 @@ risk written in the `qa-report`. Never name a person as an owner.
       before the change is saved and every non-web record is intact.
 - [ ] SSL valid, HTTP redirects to HTTPS, no mixed content.
 - [ ] Arabic and right-to-left pass on a phone; each Arabic line in a
-      scene passed `packages/arabic-check` and the three-reader panel
+      scene passed `packages/arabic-check` and the Arabic gate (4me)
       (`packages/reader-panel`): checked by automated readers.
 - [ ] Fallbacks shown: no WebGL, slow phone, reduced motion.
 - [ ] No registrar ownership, contact, transfer or authorisation-code
