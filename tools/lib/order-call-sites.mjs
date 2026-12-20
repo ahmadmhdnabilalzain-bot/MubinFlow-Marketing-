@@ -29,6 +29,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(raw, fs.existsSync(orderFile)' },
   { file: 'tools/lib/social-pictures.mjs', call: 'picture prompt writer',
     needle: 'orderAsk(claudeAsk, d.order)' },
+  { file: 'tools/social-order-live.mjs', call: 'social copywriter (loop)',
+    needle: 'orderAsk(claudeAsk, orderFile)' },
   { file: 'tools/logo-live-run.mjs', call: 'logo order agents',
     needle: 'orderAsk(raw, orderFile)' },
   { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
