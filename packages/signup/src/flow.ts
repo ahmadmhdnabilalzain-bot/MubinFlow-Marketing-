@@ -14,7 +14,9 @@ import { ensureInvoice, type Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
 import { marketingPayAsk } from "./pay-ask";
-import { dayPeriod, periodOfChoice, type PeriodChoice } from "./period";
+import {
+  dayPeriod, isMonthly, periodOfChoice, type PeriodChoice,
+} from "./period";
 import { MARKETING_PRICE_TABLE, type PriceTable } from "./prices";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -182,7 +184,10 @@ export function createFlow(d: FlowDeps) {
         .includes(service ?? "")) {
         return refuse("service-coming", "That service is coming soon.");
       }
-      const period = periodOfChoice(choice);
+      // a social service is a month in full whatever days came with it
+      // (LEDGER 4uo): the gate decides, not the page that sent the form
+      const period = periodOfChoice(isMonthly(service)
+        ? { start: choice.start, month: true } : choice);
       if (!period) return refuse("bad-period",
         "Give the day the plan starts and how many days it runs.");
       const picked = serviceOf(service);
@@ -208,7 +213,12 @@ export function createFlow(d: FlowDeps) {
         && (!study.creditedTo || study.creditedTo === id);
       const creditFils = free ? Math.min(study.grossFils,
         draft.grossFils) : 0;
-      const order: Order = { ...draft, id, client, period,
+      // a payment page already made for the same sum stays this order's:
+      // a payment on it must still find the order
+      const owed = draft.grossFils - creditFils;
+      const open = had?.session && had.grossFils - had.creditFils === owed
+        ? { session: had.session } : {};
+      const order: Order = { ...draft, id, client, period, ...open,
         ...(picked ? { service: picked } : {}), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
         state: "awaiting-payment", notices: [],
