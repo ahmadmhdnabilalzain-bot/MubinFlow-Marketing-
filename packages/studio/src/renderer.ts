@@ -182,11 +182,17 @@ export async function openRenderer(
   // A draft is captured at full size and shrunk by the encoder: a
   // fractional capture scale is not bit-stable under load.
   const scale = opts.draft === undefined ? pre.composition.render.scale : 1;
-  const pages = await Promise.all(Array.from({ length: workers },
-    () => openPage(browser, pre, url, scale, opts.transparent)));
-  const shooters = await Promise.all(pages.map((p) => (opts.reference
-    ? playwrightShooter(p)
-    : cdpShooter(p, pre.composition.canvas, scale))));
-  return new PageRenderer(browser, pages, shooters, pre,
-    opts.draft ?? null, opts.transparent === true);
+  try {
+    const pages = await Promise.all(Array.from({ length: workers },
+      () => openPage(browser, pre, url, scale, opts.transparent)));
+    const shooters = await Promise.all(pages.map((p) => (opts.reference
+      ? playwrightShooter(p)
+      : cdpShooter(p, pre.composition.canvas, scale))));
+    return new PageRenderer(browser, pages, shooters, pre,
+      opts.draft ?? null, opts.transparent === true);
+  } catch (e) {
+    // a page that will not open must not leave the browser running
+    await browser.close().catch(() => undefined);
+    throw e;
+  }
 }

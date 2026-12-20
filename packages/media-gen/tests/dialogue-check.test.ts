@@ -50,4 +50,17 @@ describe("the clip is read back against the script", () => {
       + "1s] have been in my family for generations." }, say(LINE));
     expect(r.verdict).toBe("passed");
   });
+  it("reads an Arabic line, with diacritics and Arabic digits", async () => {
+    const script = "تمرُنا طازجٌ منذ ٣ أجيال";
+    const text = "تمرنا طازج منذ 3 اجيال";
+    const heard = { async transcribe() { return { text,
+      words: ["تمرنا", "طازج", "منذ", "3", "اجيال"].map((word, k) => ({
+        word, start: k * 0.5, end: k * 0.5 + 0.4 })) }; } };
+    const r = await checkDialogue({ file: "c.mp4", script, lang: "ar",
+      seconds: 5 }, heard);
+    expect(r.verdict).toBe("passed");
+    const bad = await checkDialogue({ file: "c.mp4", script, lang: "ar",
+      seconds: 5 }, say("hello there friend"));
+    expect(bad.verdict).toBe("failed");
+  });
 });

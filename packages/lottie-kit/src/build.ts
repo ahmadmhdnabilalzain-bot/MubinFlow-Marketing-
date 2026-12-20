@@ -17,8 +17,13 @@ export function shapeLayer(spec: LayerSpec, ind: number,
 
 /** The file. The first layer listed is drawn on top, as in Lottie. */
 export function animation(c: Canvas, layers: LayerSpec[]): Lottie {
-  if (c.frames < 2 || c.fps <= 0) {
+  if (!(c.frames >= 2) || !(c.fps > 0) || !Number.isFinite(c.frames)
+    || !Number.isFinite(c.fps)) {
     throw new Error("An animation needs at least two frames and a frame rate");
+  }
+  if (!(c.width > 0) || !(c.height > 0) || !Number.isFinite(c.width)
+    || !Number.isFinite(c.height)) {
+    throw new Error("An animation needs a size above zero in both ways");
   }
   return { v: "5.7.0", nm: c.name, fr: c.fps, ip: 0, op: c.frames,
     w: c.width, h: c.height, ddd: 0, assets: [],

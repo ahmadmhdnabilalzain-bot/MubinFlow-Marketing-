@@ -19,6 +19,9 @@ export type Ease = EaseName | Curve;
 export function curveOf(e: Ease): Curve {
   const c = typeof e === "string" ? CURVES[e] : e;
   if (!c) throw new Error(`Unknown easing "${String(e)}"`);
+  if (!Array.isArray(c) || c.length !== 4 || !c.every(Number.isFinite)) {
+    throw new Error("An easing curve is four finite numbers");
+  }
   if (c[0] < 0 || c[0] > 1 || c[2] < 0 || c[2] > 1) {
     throw new Error("An easing curve keeps its two x values from 0 to 1");
   }
@@ -49,6 +52,9 @@ export function still<V>(v: V): Prop<V> { return { a: 0, k: v }; }
 export function move<V>(steps: Step<V>[]): Prop<V> {
   if (steps.length < 2) throw new Error("A moving property needs two steps");
   steps.forEach((s, n) => {
+    if (!Number.isFinite(s.t)) {
+      throw new Error("Every step needs a frame that is a number");
+    }
     if (n > 0 && s.t <= steps[n - 1]!.t) {
       throw new Error("Steps must rise in frame order, no two on one frame");
     }

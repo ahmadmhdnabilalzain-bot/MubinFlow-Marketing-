@@ -30,6 +30,45 @@ function opaque(r: { rgba: Uint8Array }): number {
   return n;
 }
 
+describe('renderLottie refuses what it cannot draw, before a browser', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lottie-big-'));
+  afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const write = (name: string, doc: object) => {
+    const f = path.join(tmp, name);
+    fs.writeFileSync(f, JSON.stringify(doc));
+    return f;
+  };
+  it('a canvas far larger than a screen is refused in words', async () => {
+    const f = write('wide.json', badge({ w: 100000, h: 100000 }));
+    await expect(renderLottie({ file: f, outDir: `${tmp}/w` }))
+      .rejects.toThrow(/too large|at most/);
+    expect(fs.existsSync(`${tmp}/w`)).toBe(false);
+  });
+  it('a very tall file at a set width is refused, not drawn', async () => {
+    const f = write('tall.json', badge({ w: 10, h: 100000 }));
+    await expect(renderLottie({ file: f, outDir: `${tmp}/t`, width: 4000 }))
+      .rejects.toThrow(/too large|at most/);
+  });
+  it('a film of absurd length is refused in words', async () => {
+    const f = write('long.json', badge({ op: 1e9 }));
+    await expect(renderLottie({ file: f, outDir: `${tmp}/l` }))
+      .rejects.toThrow(/frames/);
+    expect(fs.existsSync(`${tmp}/l`)).toBe(false);
+  });
+  it('less than one whole frame is refused with a clear message',
+    async () => {
+      const f = write('short.json', badge({ op: 0.5 }));
+      await expect(renderLottie({ file: f, outDir: `${tmp}/s` }))
+        .rejects.toThrow(/less than one frame|no whole frame/);
+    });
+  it('a frames count that is not a whole number names the number',
+    async () => {
+      const f = write('ok.json', badge());
+      await expect(renderLottie({ file: f, outDir: `${tmp}/n`,
+        frames: 2.5 })).rejects.toThrow('2.5');
+    });
+});
+
 describe.skipIf(reason !== null)('renderLottie', () => {
   let dir = '';
   const file = () => path.join(dir, 'badge.json');
@@ -121,4 +160,30 @@ describe.skipIf(reason !== null)('renderLottie', () => {
         await without.close();
       }
     }, 180_000);
+
+  it('leaves no frame of an earlier, longer render in the folder',
+    async () => {
+      const out = `${dir}/reuse`;
+      await renderLottie({ file: file(), outDir: out, frames: 6,
+        width: 100 });
+      await renderLottie({ file: file(), outDir: out, frames: 2,
+        width: 100 });
+      expect(fs.readdirSync(out).sort()).toEqual(['00001.png', '00002.png']);
+    }, 120_000);
+
+  it('starts at the first frame of the work area, not at frame 0',
+    async () => {
+      const doc = badge({ ip: 30, op: 90 }) as { layers: { op: number }[] };
+      doc.layers[0]!.op = 90;
+      const f = path.join(dir, 'late.json');
+      fs.writeFileSync(f, JSON.stringify(doc));
+      const r = await renderLottie({ file: f, outDir: `${dir}/late`,
+        frames: 2, width: 200 });
+      expect(r.probe.inFrame).toBe(30);
+      const one = decodePng(fs.readFileSync(`${dir}/late/00001.png`));
+      // the disc has grown to full size by frame 30: about 3/4 of 200^2
+      // is not it; a full 150 radius disc at width 200 fills ~0.39 of
+      // the canvas, a half-size one ~0.10
+      expect(opaque(one) / (200 * 200)).toBeGreaterThan(0.3);
+    }, 120_000);
 });
