@@ -1,0 +1,39 @@
+# fix-cuts live proof
+
+## node tools/pool-exam.mjs check (all six services)
+cases ok
+
+## node tools/pool-exam.mjs reach website
+web-01 2/2 (6 passages)
+web-02 2/2 (6 passages)
+web-03 2/2 (6 passages)
+web-04 2/2 (6 passages)
+web-05 2/2 (6 passages)
+web-06 2/2 (6 passages)
+web-07 2/2 (6 passages)
+web-08 2/2 (6 passages)
+web-09 2/2 (6 passages)
+web-10 2/2 (6 passages)
+
+## audit --full: checks 1, 2, 4, 5, 6, 7 and 8 (after)
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 104859 tokens; logo-and-identity 108116 tokens; social-content 115491 tokens; seo-geo 83945 tokens; social-campaigns 82880 tokens; ugc-photo-video 99300 tokens
+
+check 8 door size before (base):
+check 8 door size: INFO website 101235 tokens; logo-and-identity 102327 tokens; social-content 110182 tokens; seo-geo 77631 tokens; social-campaigns 76776 tokens; ugc-photo-video 93621 tokens
+check 3 scoping: before FAIL 112, after FAIL 112 (pack-text lines, not this unit)
+
+## after merge of integration, audit --full (all checks 0)
+check 1 coverage: PASS 0
+check 2 duplication: PASS 0
+check 3 scoping: PASS 0
+check 4 contradictions: PASS 0
+check 5 model call paths: PASS 0
+check 6 staleness: PASS 0
+check 7 owner rules: PASS 0
+check 8 door size: INFO website 105078 tokens; logo-and-identity 108336 tokens; social-content 115711 tokens; seo-geo 84164 tokens; social-campaigns 83099 tokens; ugc-photo-video 99519 tokens

@@ -1,43 +1,62 @@
-// What each service's copy of the rules digest drops (LEDGER 4ut, 4tx):
-// a service carries whole only the owner rules that govern it. The
-// digest keeps one line for every entry of LEDGER.md; the copies cut,
-// as `scoped` items of the map, the lines that are not for agents (a
-// fact, a rule of the lead's conduct or of the repository: the
-// pseudo-service "lead") and the lines that name other services only.
-// The classes are those of org/ledger-map/; the words are those the
-// audit reads (pool-audit-ledger.mjs), so the two always agree.
+// What each service's copy of the rules digest drops (LEDGER 4ut, 4uy):
+// every entry reaches every agent service, unless it is cut for a
+// stated reason. The digest keeps one line for every entry of
+// LEDGER.md; the copies cut, as `scoped` items of the map, only:
+//  - an entry that is a fact or superseded, by its record in
+//    org/ledger-map/ (unless the reviewed file `carry`s it), or a
+//    rule of the lead's conduct or of the repository: the
+//    pseudo-service "lead";
+//  - an entry the reviewed file org/pool-rule-scope.json limits to
+//    some services, with the owner's ruling as its why.
+// An entry with no record is carried by every service.
 import fs from "node:fs";
 import path from "node:path";
 import { DIGEST_FILE, ledgerRows } from "./ledger-digest.mjs";
-import { ruleRecords, isLeadRule, governs } from "./pool-audit-ledger.mjs";
-import { SERVICES } from "./pool-packs.mjs";
+import { recordClasses, isLeadRule } from "./pool-audit-ledger.mjs";
+import { scopeRows, carriedIds } from "./pool-rule-scope.mjs";
 
 export const LEAD = "lead";
 
+/** The record class of a ledger row: rule, fact, ... or undefined. */
+export const classOf = (row, classes) => classes.get(row.id)
+  ?? classes.get(`${row.id}-c`);
+
 /** { services, why } for a row the agents do not all carry, or null. */
-export function cutOf(row, recs) {
-  const text = `${row.title} ${row.rule}`;
-  const rec = recs.get(row.id) ?? recs.get(`${row.id}-c`);
-  if (!rec && recs.size) return { services: [LEAD],
-    why: "a fact or a record: for the lead (4ut)" };
-  if (isLeadRule(text)) return { services: [LEAD],
+export function cutOf(row, classes, scope = new Map(),
+  carry = new Set()) {
+  const cls = classOf(row, classes);
+  if (cls && cls !== "rule" && !carry.has(row.id)) return { services: [LEAD],
+    why: `a ${cls} entry, not a rule: for the lead (4ut)` };
+  if (!carry.has(row.id) && isLeadRule(`${row.title} ${row.rule}`)) return {
+    services: [LEAD],
     why: "the lead's conduct or the repository (4ut)" };
-  const mine = SERVICES.filter((s) => governs(text, s));
-  if (mine.length === SERVICES.length) return null;
-  return { services: mine, why: "names other services' work "
-    + "(4tw)" };
+  const s = scope.get(row.id);
+  return s ? { services: s.services, why: s.why } : null;
 }
 
 /** The scoped items of the digest copies, in ledger order. */
 export function ledgerCuts(root) {
   const f = path.join(root, "LEDGER.md");
   if (!fs.existsSync(f)) return [];
-  const recs = ruleRecords(root), seen = new Set(), out = [];
+  const classes = recordClasses(root), seen = new Set(), out = [];
+  const scope = new Map(scopeRows(root).map((r) => [r.id, r]));
+  const carry = carriedIds(root);
   for (const row of ledgerRows(fs.readFileSync(f, "utf8"))) {
     if (seen.has(row.id)) continue;
     seen.add(row.id);
-    const cut = cutOf(row, recs);
+    const cut = cutOf(row, classes, scope, carry);
     if (cut) out.push({ file: DIGEST_FILE, item: `- ${row.id}:`, ...cut });
   }
   return out;
 }
+
+const idOf = (item) => item.replace(/^- /, "").replace(/:$/, "");
+
+/** Ids the reviewed rules cut from one service's digest copy. */
+export const expectedCuts = (root, svc) => new Set(ledgerCuts(root)
+  .filter((c) => !c.services.includes(svc)).map((c) => idOf(c.item)));
+
+/** Ids the map's scoped items cut from one service's digest copy. */
+export const mappedCuts = (map, svc) => new Set((map?.scoped ?? [])
+  .filter((c) => c.file === DIGEST_FILE && !c.services.includes(svc))
+  .map((c) => idOf(c.item)));

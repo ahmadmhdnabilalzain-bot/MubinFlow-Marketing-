@@ -1,0 +1,43 @@
+{
+  "note": [
+    "Reviewed list of owner rules the rules digest copies of the",
+    "services do not carry whole. Default: every entry reaches every agent",
+    "service (LEDGER 4ut, 4uy). `rows` limit a rule to the services that",
+    "it governs: id, services, why (the owner's ruling that limits it).",
+    "A boundary rule (what a service does not do, what is parked or held,",
+    "prices, UAE only, the judging and making holds) never gets a row.",
+    "`carry` lists entries whose ledger-map record says fact but whose",
+    "text is such a boundary: every service carries them (id, why)."
+  ],
+  "rows": [],
+  "carry": [
+    {
+      "id": "4qq",
+      "why": "owner ruling 4qq: pricing and payment are parked"
+    },
+    {
+      "id": "4qs",
+      "why": "owner ruling 4qs: no deposit, full price first"
+    },
+    {
+      "id": "4oj",
+      "why": "owner ruling 4oj: judging is on hold"
+    },
+    {
+      "id": "4po",
+      "why": "owner ruling 4po: package prices are reviewed later"
+    },
+    {
+      "id": "4ri",
+      "why": "owner ruling 4ri: no partial launch of the module"
+    },
+    {
+      "id": "4pe",
+      "why": "owner ruling 4pe: paid generation waits for a real job"
+    },
+    {
+      "id": "4om",
+      "why": "owner ruling 4om: no more judging till the owner says"
+    }
+  ]
+}

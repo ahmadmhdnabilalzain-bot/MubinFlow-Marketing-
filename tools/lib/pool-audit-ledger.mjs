@@ -39,6 +39,20 @@ export function ledgerList(root) {
     text: `${r.title} ${r.rule}` }));
 }
 
+/** The class of every ledger-map record: Map(id -> rule|fact|...). */
+export function recordClasses(root) {
+  const dir = path.join(root, "org/ledger-map"), by = new Map();
+  if (!fs.existsSync(dir)) return by;
+  for (const f of fs.readdirSync(dir).sort()) {
+    if (!f.endsWith(".json")) continue;
+    const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    for (const r of Array.isArray(j) ? j : j.rows ?? []) {
+      if (r.id && r.class && !by.has(r.id)) by.set(r.id, r.class);
+    }
+  }
+  return by;
+}
+
 /** The ledger-map rows of class rule: Map(id -> row). */
 export function ruleRecords(root) {
   const dir = path.join(root, "org/ledger-map"), by = new Map();
