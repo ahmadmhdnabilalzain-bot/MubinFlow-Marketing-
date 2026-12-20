@@ -97,6 +97,19 @@ export function judgeProblems(maker, judge, service) {
   return out;
 }
 
+/** The reviewer's verdict on a case (4vc): "pass" or "fail", read as
+ * the first such word of its reply, and its first fault (the words
+ * that follow). `{ verdict: null }` when the reply names neither. */
+export function reviewVerdict(text) {
+  const m = /\b(pass|fail)\b/i.exec(String(text ?? ""));
+  if (!m) return { verdict: null, fault: "" };
+  const rest = String(text).slice(m.index + m[0].length)
+    .replace(/^[\s*_:.\-]+/, "");
+  const fault = (sentences(rest)[0] ?? "").replace(/[*_`]/g, "")
+    .slice(0, 140);
+  return { verdict: m[1].toLowerCase(), fault };
+}
+
 const share = (n, of) => of === 0 ? 1 : n / of;
 
 /** One case's marks. `r` is { line, text, faults, judge, error }:
@@ -133,13 +146,18 @@ export function markCase(c, r, service, root) {
       .map((e) => e.file).join(", "));
   if (used.length < c.applies.length) notes.push("not applied: "
     + c.applies.filter((t) => !used.includes(t)).join(", "));
+  const rv = r.review?.held ? { verdict: null }
+    : reviewVerdict(r.review?.text);
+  if (rv.verdict === "fail") notes.push("reviewer failed it: "
+    + rv.fault);
   if (r.review?.held) notes.push(`review held: ${r.review.held}`);
   if (r.judge?.held) notes.push(`judge held: ${r.judge.held}`);
   else if (!r.judge?.oursWins) notes.push("the judge preferred the "
     + "generic answer");
   const score = Object.values(parts).reduce((a, b) => a + b, 0);
   return { id: c.id, role: c.role, score, parts, notes,
-    pass: score >= PASS && !r.judge?.held && !jp.length,
+    pass: score >= PASS && !r.judge?.held && !jp.length
+      && rv.verdict !== "fail",
     ...(r.judge?.held ? { held: true } : {}) };
 }
 
@@ -153,7 +171,19 @@ export function serviceVerdict(service, marks) {
     / marks.length) : 0 };
 }
 
-/** The summary line of a case. */
-export const lineOf = (m) => `${m.pass ? "PASS" : m.held ? "HELD"
-  : "FAIL"} ${m.id} ${m.role} ${m.score}/100${m.notes.length ? ` (${
-  m.notes.join("; ").slice(0, 160)})` : ""}`;
+/** The summary line of a case. A dry sit's line is DRY and carries
+ * no mark: a stand-in seat proves nothing about the pool (4vc). */
+export const lineOf = (m, dry = false) => dry ? `DRY ${m.id} ${m.role}`
+  : `${m.pass ? "PASS" : m.held ? "HELD"
+    : "FAIL"} ${m.id} ${m.role} ${m.score}/100${m.notes.length ? ` (${
+    m.notes.join("; ").slice(0, 160)})` : ""}`;
+
+/** The first line of a summary: the mode and which seats were real. */
+export function modeLine(dry, marks) {
+  if (dry) return "mode: dry; real seats: none (maker, reviewer and "
+    + "judge are stand-ins)";
+  const real = ["maker", ...(marks.some((m) => m.review?.callId)
+    ? ["reviewer"] : []), ...(marks.some((m) => m.judgeUsage?.callId)
+    ? ["judge"] : [])];
+  return `mode: live; real seats: ${real.join(", ")}`;
+}

@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { REPO, SERVICES, loadCases, serviceProblems }
   from "./lib/pool-exam-cases.mjs";
-import { lineOf, serviceVerdict } from "./lib/pool-exam-mark.mjs";
+import { lineOf, modeLine, serviceVerdict } from "./lib/pool-exam-mark.mjs";
 import { openHoldFile, sitCase } from "./lib/pool-exam-run.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { loaderProblem, loaderState } from "./lib/pool-exam-loader.mjs";
@@ -67,10 +67,12 @@ export async function sit(service, o = {}, repo = REPO) {
   fs.writeFileSync(path.join(dir, "results.json"), `${JSON.stringify({
     service, date: o.date ?? today(), dry: !!o.dry, verdict, marks }, null,
   1)}\n`);
-  fs.writeFileSync(path.join(dir, "summary.txt"), `${[...marks.map(lineOf),
-    `${verdict.pass ? "SERVICE PASS" : "SERVICE FAIL"} ${service} `
+  const end = o.dry ? `DRY ${service} ${verdict.cases} cases`
+    : `${verdict.pass ? "SERVICE PASS" : "SERVICE FAIL"} ${service} `
     + `${verdict.cases} cases, mean ${verdict.mean}, failed `
-    + `${verdict.failed.join(",") || "none"}`].join("\n")}\n`);
+    + `${verdict.failed.join(",") || "none"}`;
+  fs.writeFileSync(path.join(dir, "summary.txt"), `${[modeLine(!!o.dry,
+    marks), ...marks.map((m) => lineOf(m, !!o.dry)), end].join("\n")}\n`);
   return { verdict, marks, dir };
 }
 
