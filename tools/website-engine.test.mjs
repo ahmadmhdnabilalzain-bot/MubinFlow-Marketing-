@@ -65,7 +65,8 @@ test('runs the picture step, then waits on the client for the pick',
     assert.equal(out.at(-1).state, 'waiting-client');
   });
 
-test('a re-tick files nothing twice and sends the reminders once',
+// LEDGER 4rg: the order job sends no reminder; the scheduler owns them
+test('a re-tick files nothing twice and sends no reminder itself',
   async () => {
     const r = rig({ spend: { cap: 'none' } });
     await r.tick();
@@ -74,11 +75,10 @@ test('a re-tick files nothing twice and sends the reminders once',
     assert.deepEqual(r.calls, ['maker', 'step']);
     assert.equal((await queuedMessages(r.records)).length, first);
     await r.tick('2026-12-10T05:00:00Z');
+    await r.tick('2026-12-30T06:00:00Z');
     const kinds = (await queuedMessages(r.records)).map((m) => m.kind);
-    assert.equal(kinds.filter((k) => k === 'reminder').length, 1);
-    await r.tick('2026-12-10T06:00:00Z');
-    assert.equal((await queuedMessages(r.records))
-      .filter((m) => m.kind === 'reminder').length, 1);
+    assert.equal(kinds.filter((k) => k === 'reminder').length, 0);
+    assert.equal((await queuedMessages(r.records)).length, first);
   });
 
 test('without an allowance the paid step is held and the client told',

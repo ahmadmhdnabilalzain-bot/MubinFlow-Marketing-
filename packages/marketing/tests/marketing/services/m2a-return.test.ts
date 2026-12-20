@@ -59,7 +59,8 @@ describe("a returned document is revised as the next version", () => {
       expect(task!.state).not.toBe("blocked");
       const docs = await stateOf(r);
       expect(docs).toContain(`${ART}@1 changes-requested`);
-      expect(docs).toContain(`${ART}@2 signed-off`);
+      // LEDGER 4qp: the document's own seat releases it, no person waits
+      expect(docs).toContain(`${ART}@2 released`);
     }, 120_000);
 
   it("a reviewer's change is written into the revision's task",
