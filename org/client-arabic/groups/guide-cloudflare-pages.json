@@ -41,7 +41,7 @@
     ]
   },
   "ar": {
-    "title": "Cloudflare Pages: نشر موقعك وإضافة اسم نطاقك",
+    "title": "‏Cloudflare Pages: نشر موقعك وإضافة اسم نطاقك",
     "intro": [
       "تنشر Cloudflare Pages مجلد موقع جاهزًا بالسحب والإفلات. ",
       "ويُقدَّم الموقع على عنوان ينتهي باللاحقة `pages.dev`، ثم يمكنك ",
@@ -53,17 +53,17 @@
     ],
     "s2": "في لوحة تحكم Cloudflare انتقل إلى `Workers & Pages`.",
     "s3": [
-      "اختر `Create application`، ثم `Get started`، ثم `Drag and drop ",
-      "your files`."
+      "اختر «Create application»، ثم «Get started»، ثم «Drag and drop ",
+      "your files»."
     ],
-    "s4": "اكتب اسم المشروع، واسحب مجلدك وأفلته، ثم اختر `Deploy site`.",
+    "s4": "اكتب اسم المشروع، واسحب مجلدك وأفلته، ثم اختر «Deploy site».",
     "s5": [
       "يُقدَّم موقعك على العنوان `<project name>.pages.dev`. افتحه وتحقق ",
       "من الصفحات."
     ],
     "s6": [
-      "لاستخدام اسم نطاقك افتح مشروعك ثم `Custom domains`. اختر `Set up ",
-      "a custom domain`، واكتب اسم النطاق، ثم اختر `Continue`."
+      "لاستخدام اسم نطاقك افتح مشروعك ثم «Custom domains». اختر «Set ",
+      "up a custom domain»، واكتب اسم النطاق، ثم اختر «Continue»."
     ],
     "s7": [
       "للاسم الرئيس يجب أن يكون النطاق منطقة (zone) في حسابك لدى ",
@@ -71,7 +71,7 @@
       "Cloudflare سجل `CNAME` نيابةً عنك."
     ],
     "s8": [
-      "أما العنوان الفرعي مثل `www` فيمكنك إبقاء DNS الحالي لديك: أضف ",
+      "أما النطاق الفرعي مثل `www` فيمكنك إبقاء DNS الحالي لديك: أضف ",
       "سجل `CNAME` يشير إلى `<project name>.pages.dev`."
     ],
     "n1": [
@@ -79,7 +79,7 @@
       "ميغابايت."
     ],
     "n2": [
-      "لنشر تحديث اختر `Create a new deployment` ثم اسحب المجلد الجديد ",
+      "لنشر تحديث اختر «Create a new deployment» ثم اسحب المجلد الجديد ",
       "وأفلته."
     ]
   }

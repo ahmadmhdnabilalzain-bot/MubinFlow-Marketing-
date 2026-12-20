@@ -1,6 +1,5 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:hosting",
  "textHash": [
   "261bee0b5b9cf5259b7ccec0b668c767e303f04cb2816ab27fcf",
@@ -39,51 +38,110 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:25:56.901Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 1
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "261bee0b5b9cf5259b7ccec0b668c767e303f04cb2816ab27fcf",
+    "8e15752ec46f"
    ],
-   "ran": true,
-   "findings": 1
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.hosting.zip",
-   "excerpt": "الجاهز",
-   "message": [
-    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
-    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
-    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
-    "أي ذو جهاز"
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.hosting.zip",
+       "excerpt": "الجاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "المُعدّ",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.hosting.access-title",
+       "excerpt": "امنحنا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      }
+     ]
+    }
    ],
-   "fix": "المُعدّ",
-   "clearedBecause": "correct, current Arabic; a purist rule"
-  },
-  {
-   "tool": "camel",
-   "line": "client.hosting.access-title",
-   "excerpt": "امنحنا",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"الجاهز\" is correct Modern Standard Arabic for ",
+        "\"finished\", and the checker's etymological ",
+        "objection is not a fault. The suggested \"المُعدّ\" ",
+        "would only be a different phrasing, not a ",
+        "correction."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"امنحنا\" is the correct imperative of \"منح\" plus ",
+        "the pronoun \"نا\", so it is valid. The lexicon gap ",
+        "does not make it a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:25:31.171Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" meaning \"ready\" or \"finished\" is standard ",
+        "Modern Standard Arabic and is accepted in current ",
+        "usage. The tool's objection is an old purist ",
+        "ruling. A UAE reader would not notice it or be ",
+        "misled, and it matches the English \"finished\"."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "This is the correct imperative of منح with the ",
+        "object suffix نا (\"grant us\"). It is spelled ",
+        "correctly and is plain Modern Standard Arabic. The ",
+        "lexicon only failed to split off the attached ",
+        "pronoun."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:25:56.901Z"
+    }
+   ]
   }
  ]
 }

@@ -18,6 +18,7 @@ import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
+import { withScope } from "./lib/judging-hold.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
   gateClientText, OwnerTermsRefusal,
@@ -156,8 +157,18 @@ export function fileDraft(a, text, record, env = process.env) {
   return f;
 }
 
+/** The one job the owner's arabic-gate scope covers (4vr). The scope
+ * does not cross a process, so the seat that the gate starts enters it
+ * itself, for this job only; every other job stays held. */
+export const ARABIC_GATE_JOB = "INT-arabic-gate";
+
 export async function main(argv, d = {}) {
   const a = parse(argv);
+  return a.job === ARABIC_GATE_JOB
+    ? withScope("arabic-gate", () => seat(a, d)) : seat(a, d);
+}
+
+async function seat(a, d) {
   // `--work reply` names a seat's own drafting (LEDGER 4td), not
   // judging: only a step org/seat-work.json names passes the hold.
   if (a.work) {

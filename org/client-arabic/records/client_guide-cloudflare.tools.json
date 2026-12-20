@@ -3,14 +3,14 @@
  "tier": "tools",
  "subject": "client:guide-cloudflare",
  "textHash": [
-  "864d639d8291758d97deacef12c08c45e551cf83e282a0083c38",
-  "192a9b0b0eae"
+  "e3bc4015d6ae84880d702ba516f7afa55958d87fc62c3641d77c",
+  "2ef1f2915bee"
  ],
  "lines": [
   {
    "id": "client.guide-cloudflare.title",
    "ar": [
-    "Cloudflare Registrar: توجيه اسم النطاق إلى موقعك ",
+    "‏Cloudflare Registrar: توجيه اسم النطاق إلى موقعك ",
     "الإلكتروني"
    ],
    "en": [
@@ -44,7 +44,7 @@
   },
   {
    "id": "client.guide-cloudflare.s2",
-   "ar": "افتح الصفحة `DNS Records` ثم اختر `Add record`.",
+   "ar": "افتح الصفحة `DNS Records` ثم اختر «Add record».",
    "en": "Open the `DNS Records` page and select `Add record`."
   },
   {
@@ -63,7 +63,7 @@
   {
    "id": "client.guide-cloudflare.s4",
    "ar": [
-    "اختر `Save`. ثم أضف سجلًا ثانيًا: النوع `CNAME` ",
+    "اختر «Save». ثم أضف سجلًا ثانيًا: النوع `CNAME` ",
     "والاسم `www` والوجهة هي الاسم الذي زوّدتك به جهة ",
     "الاستضافة."
    ],
@@ -75,10 +75,10 @@
   {
    "id": "client.guide-cloudflare.s5",
    "ar": [
-    "انظر إلى `Proxy status`؛ فهو يحدد ما إذا كانت حركة ",
+    "انظر إلى «Proxy status»؛ فهو يحدد ما إذا كانت حركة ",
     "الزوّار تمر عبر Cloudflare. وإذا طلبت تعليمات جهة ",
     "الاستضافة أن يشير السجل إليها مباشرة فاختر `DNS ",
-    "only`. ثم اختر `Save`."
+    "only`. ثم اختر «Save»."
    ],
    "en": [
     "Look at `Proxy status`. It decides whether ",
@@ -91,8 +91,8 @@
   {
    "id": "client.guide-cloudflare.n1",
    "ar": [
-    "لتعديل سجل لاحقًا اختر `Edit` عليه، وأجرِ التغيير، ",
-    "ثم اختر `Save`."
+    "لتعديل سجل لاحقًا اختر «Edit» عليه، وأجرِ التغيير، ",
+    "ثم اختر «Save»."
    ],
    "en": [
     "To change a record later, select `Edit` on it, make ",

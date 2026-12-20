@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:hosting",
+ "textHash": [
+  "261bee0b5b9cf5259b7ccec0b668c767e303f04cb2816ab27fcf",
+  "8e15752ec46f"
+ ],
+ "lines": [
+  {
+   "id": "client.hosting.access-title",
+   "ar": "امنحنا صلاحية الوصول إلى الاستضافة",
+   "en": "Give us access to your hosting"
+  },
+  {
+   "id": "client.hosting.zip",
+   "ar": [
+    "نسلّم موقعك الجاهز في ملف مضغوط (zip) مع ملاحظة ",
+    "بالعربية والإنجليزية."
+   ],
+   "en": [
+    "We deliver your finished website as a zip file, ",
+    "with a note in English and Arabic."
+   ]
+  },
+  {
+   "id": "client.hosting.link-up",
+   "ar": [
+    "يضم الملف المضغوط مجلد الدليل: افتح ",
+    "guide/index.html. تشتري أنت اسم نطاقك واستضافتك من ",
+    "الجهة التي تختارها، ويرشدك الدليل خطوة بعد خطوة في ",
+    "ذلك."
+   ],
+   "en": [
+    "Your zip holds a guide folder: open ",
+    "guide/index.html. You buy your own domain name and ",
+    "hosting from the provider you choose, and the guide ",
+    "takes you through it step by step."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.hosting.zip",
+   "excerpt": "الجاهز",
+   "message": [
+    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+    "أي ذو جهاز"
+   ],
+   "fix": "المُعدّ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "camel",
+   "line": "client.hosting.access-title",
+   "excerpt": "امنحنا",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  }
+ ]
+}

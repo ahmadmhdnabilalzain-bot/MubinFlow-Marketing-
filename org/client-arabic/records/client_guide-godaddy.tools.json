@@ -3,13 +3,13 @@
  "tier": "tools",
  "subject": "client:guide-godaddy",
  "textHash": [
-  "e39cd011cfef0c0cdd8353b72e2f2af74e87244512d093c36f9c",
-  "ae65ac9308fa"
+  "eeb32f9fcd0ff5e6ad8a1f69b7b0bf3c911b08e93693f9dc03db",
+  "d54471640517"
  ],
  "lines": [
   {
    "id": "client.guide-godaddy.title",
-   "ar": "GoDaddy: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "ar": "‏GoDaddy: توجيه اسم النطاق إلى موقعك الإلكتروني",
    "en": "GoDaddy: point your domain name to your website"
   },
   {
@@ -30,7 +30,7 @@
   {
    "id": "client.guide-godaddy.s1",
    "ar": [
-    "سجّل الدخول إلى `Domain Portfolio` في حسابك لدى ",
+    "سجّل الدخول إلى «Domain Portfolio» في حسابك لدى ",
     "GoDaddy."
    ],
    "en": "Sign in to your GoDaddy `Domain Portfolio`."
@@ -38,7 +38,7 @@
   {
    "id": "client.guide-godaddy.s2",
    "ar": [
-    "اختر اسم النطاق لفتح `Domain Settings`، ثم اختر ",
+    "اختر اسم النطاق لفتح «Domain Settings»، ثم اختر ",
     "`DNS`."
    ],
    "en": [
@@ -61,9 +61,9 @@
   {
    "id": "client.guide-godaddy.s4",
    "ar": [
-    "اختر `Add New Record` ثم اختر النوع `A`. أدخل `@` ",
-    "في خانة `Name` والعنوان الذي زوّدتك به جهة ",
-    "الاستضافة في خانة `Value`."
+    "اختر «Add New Record» ثم اختر النوع `A`. أدخل `@` ",
+    "في خانة «Name» والعنوان الذي زوّدتك به جهة ",
+    "الاستضافة في خانة «Value»."
    ],
    "en": [
     "Select `Add New Record` and choose `A` as the ",
@@ -74,9 +74,9 @@
   {
    "id": "client.guide-godaddy.s5",
    "ar": [
-    "اختر `Add New Record` مرة أخرى ثم اختر `CNAME`. ",
-    "أدخل `www` في خانة `Name` والاسم الذي زوّدتك به جهة ",
-    "الاستضافة في خانة `Value`."
+    "اختر «Add New Record» مرة أخرى ثم اختر `CNAME`. ",
+    "أدخل `www` في خانة «Name» والاسم الذي زوّدتك به جهة ",
+    "الاستضافة في خانة «Value»."
    ],
    "en": [
     "Select `Add New Record` again and choose `CNAME`. ",
@@ -87,7 +87,7 @@
   {
    "id": "client.guide-godaddy.s6",
    "ar": [
-    "اختر `Save`. وإذا طلبت GoDaddy رمز تحقق فأدخل الرمز ",
+    "اختر «Save». وإذا طلبت GoDaddy رمز تحقق فأدخل الرمز ",
     "الذي ترسله إليك."
    ],
    "en": [

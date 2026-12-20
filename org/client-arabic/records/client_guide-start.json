@@ -1,10 +1,9 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:guide-start",
  "textHash": [
-  "637837e082938d7321573180b184bf10744f64dbdcfb0fd12b95",
-  "b6d65b31418d"
+  "342476a0d924961e4c0f8cc28523e80e68df5fbdd3b6bf363e73",
+  "5589ebc61ccd"
  ],
  "lines": [
   {
@@ -86,9 +85,9 @@
   {
    "id": "client.guide-start.h_t",
    "ar": [
-    "الاستضافة هي الشركة التي تحفظ ملفات موقعك وتعرضها ",
-    "للزوّار. اختر إحدى الجهات أدناه. وتبيّن كل صفحة ",
-    "أيضًا ما يلزم تغييره في اسم نطاقك."
+    "جهة الاستضافة هي الشركة التي تحفظ ملفات موقعك ",
+    "وتعرضها للزوّار. اختر إحدى الجهات أدناه. وتبيّن كل ",
+    "صفحة أيضًا ما يلزم تغييره في اسم نطاقك."
    ],
    "en": [
     "A host is the company that keeps your website files ",
@@ -254,204 +253,1562 @@
    "en": "Check your website"
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:33:08.063Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 10
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "637837e082938d7321573180b184bf10744f64dbdcfb0fd12b95",
+    "b6d65b31418d"
    ],
-   "ran": true,
-   "findings": 11
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.intro",
-   "excerpt": "جاهز",
-   "message": [
-    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
-    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
-    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
-    "أي ذو جهاز"
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.intro",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.intro",
+       "excerpt": "تبيّن لك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"لك تبيّن\"\n\n      "
+       ],
+       "fix": "لك تبيّن",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.d_t",
+       "excerpt": "نطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافات",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.d_t",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.c_t",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.reg_h",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.own",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_ae",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_https",
+       "excerpt": "بروتوكول",
+       "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+       "fix": "عرف",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_check",
+       "excerpt": "تحقق من موقعك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من موقعك تحقق\"\n\n    ",
+        "  "
+       ],
+       "fix": "من موقعك تحقق",
+       "ref": "F10"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-start.intro",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.before2",
+       "excerpt": "هذه الملفات",
+       "message": "agreement: number does not agree",
+       "ref": "F12"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.d_t",
+       "excerpt": "نطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F13"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.d_t",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F14"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.c_t",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F15"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.reg_h",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F16"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.disclaimer",
+       "excerpt": "هذه الأدلة",
+       "message": "agreement: number does not agree",
+       "ref": "F17"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.own",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F18"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.own",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F19"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.n_ae",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F20"
+      }
+     ]
+    }
    ],
-   "fix": "مُعدّ",
-   "clearedBecause": "correct, current Arabic; a purist rule"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.intro",
-   "excerpt": "تبيّن لك",
-   "message": [
-    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
-    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
-    "تصبح \"عندك كتابان\" : \"لك تبيّن\""
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is a correct, ordinary word for \"ready\"; the ",
+        "tool's etymological objection is not a fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"تبيّن لك هذه الصفحات\" is a verb-first sentence ",
+        "with \"هذه الصفحات\" as its subject. It is the ",
+        "transitive form «تُبيِّن», so the tool's ",
+        "noun-initial rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نطاقات\" is the standard Modern Standard Arabic ",
+        "plural of \"نطاق\" (domain), and the spelling is ",
+        "correct. The tool's dictionary suggestion is wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"النطاقات\" is spelled correctly (dictionary gap), ",
+        "as in F3."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"النطاقات\" is spelled correctly (dictionary gap), ",
+        "as in F3."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"النطاقات\" is spelled correctly (dictionary gap), ",
+        "as in F3."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"النطاقات\" is spelled correctly (dictionary gap), ",
+        "as in F3."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "\"النطاقات\" is spelled correctly (dictionary gap), ",
+        "as in F3."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"بروتوكول\" is the accepted standard Arabic term in ",
+        "technical writing, and the \"Darja\" label does not ",
+        "apply."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "\"تحقق من موقعك\" is an imperative heading mirroring ",
+        "\"Check your website\", not a noun-initial clause, so ",
+        "the tool's rule does not apply."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "\"هذه الصفحات\" is correct. A non-human plural takes ",
+        "the feminine singular demonstrative, so the ",
+        "agreement is right."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": "\"هذه الملفات\" is correct for the same reason as F11."
+      },
+      {
+       "ref": "F13",
+       "because": [
+        "\"نطاقات\" is a valid word missing from the tool's ",
+        "lexicon, as in F3."
+       ]
+      },
+      {
+       "ref": "F14",
+       "because": [
+        "\"النطاقات\" is a valid word missing from the tool's ",
+        "lexicon, as in F3."
+       ]
+      },
+      {
+       "ref": "F15",
+       "because": [
+        "\"النطاقات\" is a valid word missing from the tool's ",
+        "lexicon, as in F3."
+       ]
+      },
+      {
+       "ref": "F16",
+       "because": [
+        "\"النطاقات\" is a valid word missing from the tool's ",
+        "lexicon, as in F3."
+       ]
+      },
+      {
+       "ref": "F17",
+       "because": "\"هذه الأدلة\" is correct for the same reason as F11."
+      },
+      {
+       "ref": "F18",
+       "because": [
+        "\"النطاقات\" is a valid word missing from the tool's ",
+        "lexicon, as in F3."
+       ]
+      },
+      {
+       "ref": "F19",
+       "because": "\"هذه الصفحات\" is correct for the same reason as F11."
+      },
+      {
+       "ref": "F20",
+       "because": [
+        "\"النطاقات\" is a valid word missing from the tool's ",
+        "lexicon, as in F3."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:28:00.057Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-start.intro",
+       "fault": [
+        "F1 was neither cleared nor put right: ",
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ"
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F3 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "نطافات"
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F4 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.c_t",
+       "fault": [
+        "F5 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.reg_h",
+       "fault": [
+        "F6 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.own",
+       "fault": [
+        "F7 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.n_ae",
+       "fault": [
+        "F8 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.n_https",
+       "fault": [
+        "F9 was neither cleared nor put right: ",
+        "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية"
+       ],
+       "fix": "عرف"
+      },
+      {
+       "line": "client.guide-start.n_check",
+       "fault": [
+        "F10 was neither cleared nor put right: ",
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من موقعك تحقق\"\n\n    ",
+        "  "
+       ],
+       "fix": "من موقعك تحقق"
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F13 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F14 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.c_t",
+       "fault": [
+        "F15 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.reg_h",
+       "fault": [
+        "F16 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.own",
+       "fault": [
+        "F18 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.n_ae",
+       "fault": [
+        "F20 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F2",
+       "because": [
+        "the verb comes first and its subject \"هذه الصفحات\" ",
+        "is definite. The rule against opening with an ",
+        "indefinite subject does not apply, and the ",
+        "suggested \"لك تبيّن\" is ungrammatical. CLEAR F3 ",
+        "[client.guide-start.d_t] \"نطاقات\" is the correct ",
+        "plural of \"نطاق\", the established Arabic term for ",
+        "an internet domain. The dictionary simply lacks it, ",
+        "and \"نطافات\" is a wrong word. CLEAR F4 ",
+        "[client.guide-start.d_t] \"النطاقات\" is correctly ",
+        "spelled. Same term as F3, and \"النطافات\" would be a ",
+        "misspelling. CLEAR F5 [client.guide-start.c_t] ",
+        "\"النطاقات\" is correctly spelled, as in F3; \"شركة ",
+        "تسجيل النطاقات\" is the standard term for a ",
+        "registrar. CLEAR F6 [client.guide-start.reg_h] ",
+        "\"النطاقات\" is correctly spelled, as in F3. CLEAR F7 ",
+        "[client.guide-start.own] \"النطاقات\" is correctly ",
+        "spelled, as in F3. CLEAR F8 ",
+        "[client.guide-start.n_ae] \"النطاقات\" is correctly ",
+        "spelled, as in F3. CLEAR F9 ",
+        "[client.guide-start.n_https] \"بروتوكول\" is the ",
+        "established Modern Standard Arabic loanword for a ",
+        "network protocol. The suggested \"عرف\" (custom) ",
+        "would change the meaning, and HTTPS stays in Latin ",
+        "as the name of the technology. CLEAR F10 ",
+        "[client.guide-start.n_check] \"تحقق من موقعك\" is an ",
+        "imperative verb with its prepositional object. It ",
+        "is not a nominal sentence with an indefinite ",
+        "subject, and the suggested \"من موقعك تحقق\" is wrong."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "a non-human plural takes the feminine singular ",
+        "demonstrative."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "a non-human plural takes \"هذه\". CLEAR F13 ",
+        "[client.guide-start.d_t] \"نطاقات\" is a standard ",
+        "Modern Standard Arabic word (plural of \"نطاق\") that ",
+        "is missing from the tool's lexicon. It is not a ",
+        "spelling error. CLEAR F14 [client.guide-start.d_t] ",
+        "\"النطاقات\" is a standard word missing from the ",
+        "lexicon, as in F13. CLEAR F15 ",
+        "[client.guide-start.c_t] \"النطاقات\" is a standard ",
+        "word missing from the lexicon, as in F13. CLEAR F16 ",
+        "[client.guide-start.reg_h] \"النطاقات\" is a standard ",
+        "word missing from the lexicon, as in F13."
+       ]
+      },
+      {
+       "ref": "F17",
+       "because": [
+        "\"الأدلة\" is a non-human plural and takes \"هذه\". ",
+        "CLEAR F18 [client.guide-start.own] \"النطاقات\" is a ",
+        "standard word missing from the lexicon, as in F13."
+       ]
+      },
+      {
+       "ref": "F19",
+       "because": [
+        "a non-human plural takes \"هذه\", as in F11. CLEAR ",
+        "F20 [client.guide-start.n_ae] \"النطاقات\" is a ",
+        "standard word missing from the lexicon, as in F13."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:29:00.210Z"
+    }
    ],
-   "fix": "لك تبيّن",
-   "clearedBecause": "misfire: an imperative verb, not a subject"
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "languagetool",
-   "line": "client.guide-start.d_t",
-   "excerpt": "نطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "نطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.d_t",
-   "excerpt": "النطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "النطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.c_t",
-   "excerpt": "النطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "النطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.reg_h",
-   "excerpt": "النطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "النطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.own",
-   "excerpt": "النطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "النطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.n_ae",
-   "excerpt": "النطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "النطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.n_https",
-   "excerpt": "بروتوكول",
-   "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
-   "fix": "عرف",
-   "clearedBecause": "correct, standard word for protocol"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.guide-start.n_check",
-   "excerpt": "تحقق من موقعك",
-   "message": [
-    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
-    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
-    "تصبح \"في البيت كتاب\" : \"من موقعك تحقق\""
+   "n": 1,
+   "textHash": [
+    "637837e082938d7321573180b184bf10744f64dbdcfb0fd12b95",
+    "b6d65b31418d"
    ],
-   "fix": "من موقعك تحقق",
-   "clearedBecause": "misfire: an imperative verb, not a subject"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.intro",
-   "excerpt": "هذه الصفحات",
-   "message": "agreement: number does not agree",
-   "clearedBecause": "correct: a non-human plural takes هذه"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.before2",
-   "excerpt": "هذه الملفات",
-   "message": "agreement: number does not agree",
-   "clearedBecause": "correct: a non-human plural takes هذه"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.d_t",
-   "excerpt": "نطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.d_t",
-   "excerpt": "النطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.c_t",
-   "excerpt": "النطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.reg_h",
-   "excerpt": "النطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.disclaimer",
-   "excerpt": "هذه الأدلة",
-   "message": "agreement: number does not agree",
-   "clearedBecause": "correct: a non-human plural takes هذه"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.own",
-   "excerpt": "النطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.own",
-   "excerpt": "هذه الصفحات",
-   "message": "agreement: number does not agree",
-   "clearedBecause": "correct: a non-human plural takes هذه"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-start.lang",
-   "excerpt": "العربية",
-   "message": [
-    "dialect: reads as Nile Basin Arabic, not Gulf or ",
-    "Modern Standard Arabic"
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.intro",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.intro",
+       "excerpt": "تبيّن لك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"لك تبيّن\"\n\n      "
+       ],
+       "fix": "لك تبيّن",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.d_t",
+       "excerpt": "نطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافات",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.d_t",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.c_t",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.reg_h",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.own",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_ae",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_https",
+       "excerpt": "بروتوكول",
+       "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+       "fix": "عرف",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_check",
+       "excerpt": "تحقق من موقعك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من موقعك تحقق\"\n\n    ",
+        "  "
+       ],
+       "fix": "من موقعك تحقق",
+       "ref": "F10"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-start.intro",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.before2",
+       "excerpt": "هذه الملفات",
+       "message": "agreement: number does not agree",
+       "ref": "F12"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.d_t",
+       "excerpt": "نطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F13"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.d_t",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F14"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.c_t",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F15"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.reg_h",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F16"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.disclaimer",
+       "excerpt": "هذه الأدلة",
+       "message": "agreement: number does not agree",
+       "ref": "F17"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.own",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F18"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.own",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F19"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.n_ae",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F20"
+      }
+     ]
+    }
    ],
-   "clearedBecause": "a language's own name shows no dialect"
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is the standard word for \"finished/ready\" ",
+        "(here \"ready to publish\"). The checker's note about ",
+        "a root meaning is not a fault in modern usage, and ",
+        "\"مُعدّ\" would be a preference only."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"تبيّن لك هذه الصفحات\" is a verb-first sentence ",
+        "(\"these pages show you\"). The subject is \"هذه ",
+        "الصفحات\", not an indefinite noun starting the ",
+        "sentence, so the rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نطاقات\" is the standard Arabic term for \"domains\" ",
+        "in the UAE and the Gulf. The suggestion \"نطافات\" is ",
+        "a false spelling alert from the dictionary."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": "Same as F3. \"النطاقات\" is correctly spelled."
+      },
+      {
+       "ref": "F5",
+       "because": "Same as F3. \"النطاقات\" is correctly spelled."
+      },
+      {
+       "ref": "F6",
+       "because": "Same as F3. \"النطاقات\" is correctly spelled."
+      },
+      {
+       "ref": "F7",
+       "because": "Same as F3. \"النطاقات\" is correctly spelled."
+      },
+      {
+       "ref": "F8",
+       "because": "Same as F3. \"النطاقات\" is correctly spelled."
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"بروتوكول\" is the established MSA form for ",
+        "\"protocol\". The checker's objection to its Greek ",
+        "origin is not a fault."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "\"تحقق من موقعك\" is a title-style imperative (\"Check ",
+        "your website\"), not a nominal sentence starting ",
+        "with an indefinite noun. The checker's rewrite ",
+        "would be wrong."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "\"هذه\" is the correct demonstrative for a non-human ",
+        "plural (\"الصفحات\"). The agreement is correct."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": "\"هذه الملفات\" is correct, as in F11."
+      },
+      {
+       "ref": "F13",
+       "because": [
+        "\"نطاقات\" is a lexicon gap in the tool. The word is ",
+        "standard and correctly formed."
+       ]
+      },
+      {
+       "ref": "F14",
+       "because": "Same as F13. \"النطاقات\" is correct."
+      },
+      {
+       "ref": "F15",
+       "because": "Same as F13. \"النطاقات\" is correct."
+      },
+      {
+       "ref": "F16",
+       "because": "Same as F13. \"النطاقات\" is correct."
+      },
+      {
+       "ref": "F17",
+       "because": "\"هذه الأدلة\" is correct for a non-human plural."
+      },
+      {
+       "ref": "F18",
+       "because": "Same as F13. \"النطاقات\" is correct."
+      },
+      {
+       "ref": "F19",
+       "because": "\"هذه الصفحات\" is correct, as in F11."
+      },
+      {
+       "ref": "F20",
+       "because": "Same as F13. \"النطاقات\" is correct."
+      }
+     ],
+     "at": "2026-12-20T20:30:33.009Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-start.h_t",
+       "fault": [
+        "جهة الاستضافة هي الشركة التي تحفظ ملفات موقعك ",
+        "وتعرضها للزوّار. اختر إحدى الجهات أدناه. وتبيّن كل ",
+        "صفحة أيضًا ما يلزم تغييره في إعدادات اسم نطاقك. ",
+        "CLEAR F1 [client.guide-start.intro] \"جاهز\" is the ",
+        "standard MSA word for \"ready\" and finished, in ",
+        "dictionaries and in common use. The tool's note on ",
+        "a rare sense of the root has no bearing here. CLEAR ",
+        "F2 [client.guide-start.intro] \"تبيّن\" is a verb, so ",
+        "this is a verbal sentence, not a subject that opens ",
+        "on an indefinite noun. The rule does not apply. ",
+        "CLEAR F3 [client.guide-start.d_t] \"نطاقات\" is the ",
+        "correct plural of \"نطاق\", the established Arabic ",
+        "term for a domain. The tool's suggestion \"نطافات\" ",
+        "is a different word. CLEAR F4 ",
+        "[client.guide-start.d_t] \"النطاقات\" is spelled ",
+        "correctly, for the same reason as F3. CLEAR F5 ",
+        "[client.guide-start.c_t] \"النطاقات\" is spelled ",
+        "correctly, for the same reason as F3. CLEAR F6 ",
+        "[client.guide-start.reg_h] \"النطاقات\" is spelled ",
+        "correctly, for the same reason as F3. CLEAR F7 ",
+        "[client.guide-start.own] \"النطاقات\" is spelled ",
+        "correctly, for the same reason as F3. CLEAR F8 ",
+        "[client.guide-start.n_ae] \"النطاقات\" is spelled ",
+        "correctly, for the same reason as F3. CLEAR F9 ",
+        "[client.guide-start.n_https] \"بروتوكول\" is the ",
+        "established MSA technical term for \"protocol\". The ",
+        "suggestion \"عرف\" would change the meaning. CLEAR ",
+        "F10 [client.guide-start.n_check] \"تحقق\" is an ",
+        "imperative verb here, not an indefinite subject, so ",
+        "the rule does not apply."
+       ]
+      },
+      {
+       "line": "client.guide-start.intro",
+       "fault": [
+        "F1 was neither cleared nor put right: ",
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ"
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F3 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "نطافات"
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F4 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.c_t",
+       "fault": [
+        "F5 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.reg_h",
+       "fault": [
+        "F6 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.own",
+       "fault": [
+        "F7 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.n_ae",
+       "fault": [
+        "F8 was neither cleared nor put right: ",
+        "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل"
+       ],
+       "fix": "النطافات"
+      },
+      {
+       "line": "client.guide-start.n_https",
+       "fault": [
+        "F9 was neither cleared nor put right: ",
+        "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية"
+       ],
+       "fix": "عرف"
+      },
+      {
+       "line": "client.guide-start.n_check",
+       "fault": [
+        "F10 was neither cleared nor put right: ",
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من موقعك تحقق\"\n\n    ",
+        "  "
+       ],
+       "fix": "من موقعك تحقق"
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F13 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.d_t",
+       "fault": [
+        "F14 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.c_t",
+       "fault": [
+        "F15 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.reg_h",
+       "fault": [
+        "F16 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.own",
+       "fault": [
+        "F18 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      },
+      {
+       "line": "client.guide-start.own",
+       "fault": [
+        "F19 was neither cleared nor put right: agreement: ",
+        "number does not agree"
+       ]
+      },
+      {
+       "line": "client.guide-start.n_ae",
+       "fault": [
+        "F20 was neither cleared nor put right: unknown to ",
+        "the lexicon of Modern Standard Arabic"
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F11",
+       "because": [
+        "a plural that does not name people takes the ",
+        "feminine singular demonstrative \"هذه\". CLEAR F12 ",
+        "[client.guide-start.before2] \"هذه الملفات\" is ",
+        "correct, by the same rule as F11. CLEAR F13 ",
+        "[client.guide-start.d_t] \"نطاقات\" is a standard MSA ",
+        "word that the lexicon does not list. A gap in the ",
+        "lexicon is not an error in the text. CLEAR F14 ",
+        "[client.guide-start.d_t] \"النطاقات\" is the same ",
+        "lexicon gap as F13. CLEAR F15 ",
+        "[client.guide-start.c_t] \"النطاقات\" is the same ",
+        "lexicon gap as F13. CLEAR F16 ",
+        "[client.guide-start.reg_h] \"النطاقات\" is the same ",
+        "lexicon gap as F13."
+       ]
+      },
+      {
+       "ref": "F17",
+       "because": [
+        "a plural of a thing takes \"هذه\". CLEAR F18 ",
+        "[client.guide-start.own] \"النطاقات\" is the same ",
+        "lexicon gap as F13. CLEAR F19 ",
+        "[client.guide-start.own] \"هذه الصفحات\" is correct, ",
+        "by the same rule as F11. CLEAR F20 ",
+        "[client.guide-start.n_ae] \"النطاقات\" is the same ",
+        "lexicon gap as F13."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "the verb comes first and \"هذه الصفحات\" is its ",
+        "subject. No indefinite subject opens a nominal ",
+        "sentence, so the rule does not apply. The suggested ",
+        "\"لك تبيّن\" would be ungrammatical. CLEAR F3 ",
+        "[client.guide-start.d_t] \"نطاقات\" is the correct ",
+        "plural of \"نطاق\", the standard Arabic term for ",
+        "\"domain\" (أسماء النطاقات). The suggested \"نطافات\" ",
+        "is a different, wrong word. CLEAR F4 ",
+        "[client.guide-start.d_t] \"النطاقات\" is correctly ",
+        "spelled. Same term as F3; the spelling checker's ",
+        "dictionary does not contain it. CLEAR F5 ",
+        "[client.guide-start.c_t] \"النطاقات\" is correct, for ",
+        "the same reason as F3. CLEAR F6 ",
+        "[client.guide-start.reg_h] \"النطاقات\" is correct, ",
+        "for the same reason as F3. CLEAR F7 ",
+        "[client.guide-start.own] \"النطاقات\" is correct, for ",
+        "the same reason as F3. CLEAR F8 ",
+        "[client.guide-start.n_ae] \"النطاقات\" is correct, ",
+        "for the same reason as F3. CLEAR F9 ",
+        "[client.guide-start.n_https] \"بروتوكول\" is an ",
+        "established loanword in technical Arabic for a ",
+        "network protocol, and it is not a Gulf spoken word. ",
+        "The suggested \"عرف\" means \"custom\" and would ",
+        "mislead the reader. CLEAR F10 ",
+        "[client.guide-start.n_check] \"تحقق من موقعك\" is an ",
+        "imperative verb with a prepositional phrase, not a ",
+        "nominal sentence with an indefinite subject. The ",
+        "suggested reordering \"من موقعك تحقق\" would be ",
+        "unnatural."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "a plural of things that are not people takes a ",
+        "feminine singular demonstrative."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "a non-human plural takes the feminine singular ",
+        "\"هذه\". CLEAR F13 [client.guide-start.d_t] \"نطاقات\" ",
+        "is correct Modern Standard Arabic. The lexicon ",
+        "simply lacks the word (see F3). CLEAR F14 ",
+        "[client.guide-start.d_t] \"النطاقات\" is correct. The ",
+        "lexicon lacks the word (see F3). CLEAR F15 ",
+        "[client.guide-start.c_t] \"النطاقات\" is correct. The ",
+        "lexicon lacks the word (see F3). CLEAR F16 ",
+        "[client.guide-start.reg_h] \"النطاقات\" is correct. ",
+        "The lexicon lacks the word (see F3)."
+       ]
+      },
+      {
+       "ref": "F17",
+       "because": [
+        "a non-human plural takes the feminine singular ",
+        "demonstrative. CLEAR F18 [client.guide-start.own] ",
+        "\"النطاقات\" is correct. The lexicon lacks the word ",
+        "(see F3). CLEAR F19 [client.guide-start.own] \"هذه ",
+        "الصفحات\" is correct, by the same rule as F11. CLEAR ",
+        "F20 [client.guide-start.n_ae] \"النطاقات\" is ",
+        "correct. The lexicon lacks the word (see F3)."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:31:41.225Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "camel",
-   "line": "client.guide-start.n_ae",
-   "excerpt": "النطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+   "n": 2,
+   "textHash": [
+    "342476a0d924961e4c0f8cc28523e80e68df5fbdd3b6bf363e73",
+    "5589ebc61ccd"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.intro",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.intro",
+       "excerpt": "تبيّن لك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"لك تبيّن\"\n\n      "
+       ],
+       "fix": "لك تبيّن",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.d_t",
+       "excerpt": "نطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "نطافات",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.d_t",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.c_t",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.reg_h",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.own",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_ae",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_https",
+       "excerpt": "بروتوكول",
+       "message": "AR_DARJA_REPLACE: لأن البروتوكول كلمة إغريقية",
+       "fix": "عرف",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.guide-start.n_check",
+       "excerpt": "تحقق من موقعك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من موقعك تحقق\"\n\n    ",
+        "  "
+       ],
+       "fix": "من موقعك تحقق",
+       "ref": "F10"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-start.intro",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.before2",
+       "excerpt": "هذه الملفات",
+       "message": "agreement: number does not agree",
+       "ref": "F12"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.d_t",
+       "excerpt": "نطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F13"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.d_t",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F14"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.c_t",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F15"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.reg_h",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F16"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.disclaimer",
+       "excerpt": "هذه الأدلة",
+       "message": "agreement: number does not agree",
+       "ref": "F17"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.own",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F18"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.own",
+       "excerpt": "هذه الصفحات",
+       "message": "agreement: number does not agree",
+       "ref": "F19"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-start.n_ae",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F20"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is the ordinary, correct word for ",
+        "\"finished/ready\". The suggested replacement is a ",
+        "pedantic style preference, not an error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"تبيّن لك هذه الصفحات\" is verb-first, with \"هذه ",
+        "الصفحات\" as the subject. No indefinite noun starts ",
+        "the clause, so the rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"نطاقات\" is the correct plural of \"نطاق\" (domain), ",
+        "the standard term. The spell-check suggestion ",
+        "\"نطافات\" is wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"النطاقات\" is correct, the same word with the ",
+        "article. The suggested \"النطافات\" is wrong."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": "\"النطاقات\" is correct, as in F4."
+      },
+      {
+       "ref": "F6",
+       "because": "\"النطاقات\" is correct, as in F4."
+      },
+      {
+       "ref": "F7",
+       "because": "\"النطاقات\" is correct, as in F4."
+      },
+      {
+       "ref": "F8",
+       "because": "\"النطاقات\" is correct, as in F4."
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"بروتوكول\" is the standard, accepted MSA word. The ",
+        "\"Darja\" flag has no basis."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "\"تحقق من موقعك\" is an imperative verb phrase, not a ",
+        "noun-initial clause. The reordering rule does not ",
+        "apply."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "\"هذه الصفحات\" is correct. A non-human plural takes ",
+        "feminine singular \"هذه\"."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "\"هذه الملفات\" is correct, for the same reason as ",
+        "F11."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": [
+        "\"نطاقات\" is a valid word missing from the tool's ",
+        "lexicon. It is not an error."
+       ]
+      },
+      {
+       "ref": "F14",
+       "because": "\"النطاقات\" is valid, as in F13."
+      },
+      {
+       "ref": "F15",
+       "because": "\"النطاقات\" is valid, as in F13."
+      },
+      {
+       "ref": "F16",
+       "because": "\"النطاقات\" is valid, as in F13."
+      },
+      {
+       "ref": "F17",
+       "because": "\"هذه الأدلة\" is correct, for the same reason as F11."
+      },
+      {
+       "ref": "F18",
+       "because": "\"النطاقات\" is valid, as in F13."
+      },
+      {
+       "ref": "F19",
+       "because": [
+        "\"هذه الصفحات\" is correct, for the same reason as ",
+        "F11."
+       ]
+      },
+      {
+       "ref": "F20",
+       "because": "\"النطاقات\" is valid, as in F13."
+      }
+     ],
+     "at": "2026-12-20T20:32:41.085Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "standard MSA for \"ready/finished\" and established ",
+        "in modern usage; the checker's etymological ",
+        "objection is not a reader-facing error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "this is a verbal sentence (verb تبيّن + subject هذه ",
+        "الصفحات), not a nominal sentence that opens with an ",
+        "indefinite noun, so the rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "a correct plural of نطاق and the established Arabic ",
+        "term for domains; the spelling suggestion نطافات is ",
+        "a dictionary gap."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "correct spelling of the established term; ",
+        "dictionary gap."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": "correct spelling; dictionary gap."
+      },
+      {
+       "ref": "F6",
+       "because": "correct spelling; dictionary gap."
+      },
+      {
+       "ref": "F7",
+       "because": "correct spelling; dictionary gap."
+      },
+      {
+       "ref": "F8",
+       "because": "correct spelling; dictionary gap."
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "the established MSA loanword in technical Arabic; ",
+        "it is not Darija, and the suggested replacement ",
+        "\"عرف\" would mislead the reader."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "an imperative verb phrase, not a nominal sentence, ",
+        "so the rule does not apply."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "a non-human plural correctly takes the singular ",
+        "feminine demonstrative هذه."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": "a non-human plural correctly takes هذه."
+      },
+      {
+       "ref": "F13",
+       "because": [
+        "a valid MSA word missing from the lexicon; it is ",
+        "the standard term."
+       ]
+      },
+      {
+       "ref": "F14",
+       "because": "valid MSA; lexicon gap."
+      },
+      {
+       "ref": "F15",
+       "because": "valid MSA; lexicon gap."
+      },
+      {
+       "ref": "F16",
+       "because": "valid MSA; lexicon gap."
+      },
+      {
+       "ref": "F17",
+       "because": "a non-human plural correctly takes هذه."
+      },
+      {
+       "ref": "F18",
+       "because": "valid MSA; lexicon gap."
+      },
+      {
+       "ref": "F19",
+       "because": "a non-human plural correctly takes هذه."
+      },
+      {
+       "ref": "F20",
+       "because": "valid MSA; lexicon gap."
+      }
+     ],
+     "at": "2026-12-20T20:33:08.062Z"
+    }
+   ]
   }
  ]
 }
