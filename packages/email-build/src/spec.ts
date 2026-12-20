@@ -51,13 +51,18 @@ const header = z.object({
 }).strict();
 const hero = z.object({
   type: z.literal("hero"), image: pic, alt: z.string(),
+  // The picture's height at 600 px wide, to hold its space.
+  imageHeight: z.number().int().positive().optional(),
   eyebrow: z.string().min(1).optional(), headline: z.string().min(1),
   text: z.string().min(1).optional(),
   button: z.object({ text: z.string().min(1), url }).optional(),
 }).strict();
 const feature = z.object({
   type: z.literal("feature"), image: pic.optional(), alt: z.string()
-    .default(""), eyebrow: z.string().min(1).optional(),
+    .default(""),
+  // The picture's height at 240 px wide, to hold its space.
+  imageHeight: z.number().int().positive().optional(),
+  eyebrow: z.string().min(1).optional(),
   title: z.string().min(1), text: z.string().min(1),
   link: z.object({ text: z.string().min(1), url }).optional(),
   // Picture on the reading end instead of the start.

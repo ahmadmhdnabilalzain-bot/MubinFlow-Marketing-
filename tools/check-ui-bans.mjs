@@ -8,6 +8,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GATES } from './lib/ui-bans.mjs';
+import {
+  EXEMPT_RULE, fixtureProblems, isFixture, readFixtures,
+} from './lib/ui-bans-fixtures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const BASELINE = path.join(ROOT, 'org', 'ui-bans-baseline.json');
@@ -45,7 +48,7 @@ export function unminify(text) {
   return text.replace(/([>;{}])(?=[^\n])/g, '$1\n');
 }
 
-export function scanText(relPath, text) {
+export function scanText(relPath, text, fixtures = readFixtures()) {
   text = unminify(text);
   const ext = path.extname(relPath);
   const lines = text.split('\n');
@@ -54,6 +57,7 @@ export function scanText(relPath, text) {
     if (!g.exts.includes(ext)) continue;
     for (const f of g.detect({ rel: relPath, ext, text })) {
       const here = `${lines[f.line - 1] ?? ''}${lines[f.line - 2] ?? ''}`;
+      if (g.id === EXEMPT_RULE && isFixture(relPath, fixtures)) continue;
       if (new RegExp(`ui-bans-allow:\\s*${g.id}\\b`).test(here)) continue;
       out.push({ rule: g.id, line: f.line, why: f.why, file: relPath });
     }
@@ -155,6 +159,12 @@ function main(argv) {
   const update = argv.includes('--update');
   const list = argv.includes('--list');
   const given = argv.filter((a) => !a.startsWith('--'));
+  const bad = fixtureProblems(readFixtures(), (r) => {
+    const f = path.join(ROOT, r);
+    return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+  });
+  bad.forEach((b) => console.error(`FIXTURE ${b}`));
+  if (bad.length) return 1;
   const targets = listTargets(given.length ? given : DEFAULT_ROOTS);
   const findings = scanFiles(targets);
   const found = countBy(findings);

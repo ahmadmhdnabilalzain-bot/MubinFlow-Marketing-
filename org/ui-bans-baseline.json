@@ -310,23 +310,6 @@
      }
     }
    },
-   "claude-w-social-templates": {
-    "make-photos.mjs": {
-     "image-gateway": 1
-    }
-   },
-   "claude": {
-    "w-kit-visual": {
-     "make-pictures.mjs": {
-      "image-gateway": 1
-     }
-    },
-    "w-meter-interactions": {
-     "live.mjs": {
-      "image-gateway": 1
-     }
-    }
-   },
    "craft-3d": {
     "14-frost.html": {
      "off-band-void": 1,
@@ -402,114 +385,6 @@
     },
     "3-screens.html": {
      "img-dims": 4
-    }
-   },
-   "w-card-redesign": {
-    "gen-images.mjs": {
-     "image-gateway": 1
-    }
-   },
-   "w-editor": {
-    "beams-export.html": {
-     "webgl-budget": 1
-    },
-    "gallery-export.html": {
-     "webgl-budget": 1
-    },
-    "orb-export.html": {
-     "webgl-budget": 1
-    }
-   },
-   "w-effects-lift": {
-    "sheets.mjs": {
-     "pure-black": 1
-    }
-   },
-   "w-gap-shaders": {
-    "editor.html": {
-     "webgl-budget": 1,
-     "viewport-100vh": 1,
-     "physical-direction": 1,
-     "machine-words": 1
-    }
-   },
-   "w-intake-stages": {
-    "assets": {
-     "pearl-logo.svg": {
-      "svg-art": 1
-     }
-    }
-   },
-   "w-motion-email-visual": {
-    "make-images.mjs": {
-     "image-gateway": 1
-    },
-    "emails": {
-     "campaign-ar.html": {
-      "off-band-void": 3,
-      "banned-fonts": 22,
-      "outline-none": 1,
-      "img-dims": 5,
-      "physical-direction": 9
-     },
-     "campaign-en.html": {
-      "off-band-void": 3,
-      "banned-fonts": 14,
-      "outline-none": 1,
-      "img-dims": 5,
-      "physical-direction": 9
-     }
-    }
-   },
-   "w-order-pay": {
-    "run.mjs": {
-     "image-gateway": 1
-    }
-   },
-   "w-brand-beat": {
-    "sample": {
-     "1-ar.html": {
-      "svg-art": 2,
-      "arabic-body": 4,
-      "viewport-100vh": 1
-     },
-     "1-en.html": {
-      "svg-art": 2,
-      "viewport-100vh": 1
-     }
-    },
-    "shots": {
-     "card-ar.html": {
-      "svg-art": 2,
-      "arabic-body": 4,
-      "viewport-100vh": 1
-     },
-     "card-en.html": {
-      "svg-art": 2,
-      "viewport-100vh": 1
-     }
-    }
-   },
-   "w-component-library": {
-    "gallery.html": {
-     "machine-words": 1
-    }
-   },
-   "w-gap-mockups": {
-    "laptop-embed.html": {
-     "decorative-3d": 2,
-     "console-log": 1
-    }
-   },
-   "w-gap-props": {
-    "index.html": {
-     "img-dims": 2,
-     "physical-direction": 1
-    },
-    "scenes": {
-     "index.html": {
-      "img-dims": 20
-     }
     }
    }
   }
