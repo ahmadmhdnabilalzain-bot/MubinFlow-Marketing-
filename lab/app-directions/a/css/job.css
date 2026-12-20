@@ -30,3 +30,7 @@
   .col{gap:24px}
   .col+.col{position:sticky;top:96px;align-self:start}
 }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

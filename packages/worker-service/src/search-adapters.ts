@@ -87,11 +87,20 @@ export const folderStore = (dir: string) => async (o: SearchOrder,
   }
 };
 
+/** The delivery zip kept beside the pack. */
+export const folderZip = (dir: string) => async (o: SearchOrder,
+  name: string, bytes: Uint8Array) => {
+  const d = path.join(dir, o.client, o.id);
+  mkdirSync(d, { recursive: true });
+  writeFileSync(path.join(d, name), bytes);
+};
+
 /** The ports the job needs, over a folder for the packs. */
 export function searchJobPorts(o: { packs: string; rules: Rules;
   audit?: Partial<AuditOptions> }): SearchJobPorts {
   return { audit: siteAuditPort(o.audit), approve: gateApprover(),
-    store: folderStore(o.packs), rules: o.rules };
+    store: folderStore(o.packs), storeZip: folderZip(o.packs),
+    rules: o.rules };
 }
 
 /** The approval rules from org/approvals.json (LEDGER 4rd): the matter

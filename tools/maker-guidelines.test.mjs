@@ -68,3 +68,12 @@ test('planted: a reviewer without a maker pack is named', () => {
   assert.deepEqual(reviewerGaps(drop('quality-reviewer', 'web-library'),
     'quality-reviewer'), ['web-library']);
 });
+
+// The door text goes to the model as one --system-prompt argument, and
+// Linux caps one argument at 131072 bytes (E2BIG). Keep clear of it.
+test('the door text of every agent stays under 120000 bytes', () => {
+  for (const a of fs.readdirSync(`${REPO}/agents`)) {
+    const n = Buffer.byteLength(assemble(a).text);
+    assert.ok(n < 120000, `${a}: ${n} bytes`);
+  }
+});

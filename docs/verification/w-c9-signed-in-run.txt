@@ -1,0 +1,51 @@
+W-C9 part 2, 2026-12-20: the signed-in client pages, judged
+Method: apps/web/scripts/w-c9-signed-in.ts builds a made-up bakery
+(throwaway run folder, nothing committed), starts the app, signs the
+development client seat in, and runs tools/app-judge.mjs with that
+session's cookie: rtl, 44 px / 24 px targets, overflow, contrast,
+a11y, layout shift. Pages: /client (home and thread), /client/chat,
+/client/brief, /client/job/<job>, its /concepts, /client/orders,
+/client/account (settings), /client/questions, /client/waiting,
+/client/plan. (There is no /client/messages or /client/settings
+route: the thread is the home page, settings is /client/account.)
+40 runs: 10 pages x phone, desktop x EN, AR.
+
+Found and fixed on the way:
+ 1. All these pages showed a Next.js build error: chat-run reached
+    search-start, which loads the whole worker service (queue, host-pg,
+    a SQL folder the bundler cannot follow). The search order is now
+    filed through loadServer (Node loads it, unbundled), as the other
+    server-only files are; chat.ts takes its records the same way. The
+    tests (search-chat, chat) still pass.
+ 2. First run on the pages: 52 fails, all one cause: the tick boxes
+    (form.tsx Tick) were 20 px, under the 24 px floor. Now 24 px; the
+    whole row is still the 44 px label.
+Result after the fixes: 40 runs, 0 fail.
+
+Warnings left (not failures; named, not fixed, no visual redesign):
+     26 - warn tap input.size-6: 24x24px, 44 is the app standard
+      8 - warn a11y headings: h1 to h3 skips a level
+      6 - warn rtl h1.text-3xl: Arabic line height 1.20 is tight
+      3 - warn rtl span.hidden: Arabic at 11px is small
+      2 - warn rtl summary.flex: Arabic line height 1.43 is tight
+      2 - warn rtl span.mt-1: Arabic at 12px is small
+      2 - warn rtl span.mb-1: Arabic line height 1.43 is tight
+      2 - warn rtl span.inline-flex: Arabic line height 1.33 is tight
+      2 - warn rtl span.inline-flex: Arabic at 12px is small
+      2 - warn rtl p.mb-4: Arabic line height 1.43 is tight
+      2 - warn rtl p.mb-3: Arabic line height 1.43 is tight
+      1 - warn perf page: LCP 4340ms over 2500ms (dev server, indicative)
+ - tap 24x24 px on tick boxes: the judge counts the input, the touch
+   target the client uses is the 44 px label row around it.
+ - headings h1 to h3 on 4 pages (8 runs): a heading level is skipped.
+ - Arabic line height 1.2 on the page title, 1.33 to 1.43 on small
+   text, and Arabic at 11 to 12 px on tags: below the Arabic body floor.
+ - LCP on a dev server is indicative only.
+These stay open until the owner's visual judge reads them.
+
+Part 2 and 3 of this unit:
+ - /sign-up with MARKETING_RUN_FOLDER or NODE_OPTIONS missing: the page
+   now says what to set (role=alert) and answers 200, never a bare 500;
+   npm run dev and start set NODE_OPTIONS=--import=tsx. Test:
+   tests/signup-startup.test.ts.
+ - tools/lib/claude-ask.d.mts added: measure-picture-tokens.ts compiles.
