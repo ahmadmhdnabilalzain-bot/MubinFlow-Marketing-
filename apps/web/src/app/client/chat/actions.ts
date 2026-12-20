@@ -50,6 +50,12 @@ export async function confirmChat(f: FormData) {
     text: text(f, "text") }));
 }
 
+/** One click: the client approves the list above. */
+export async function approveChat() {
+  const seat = await requireClientPerson();
+  back(await runChat({ kind: "approve", client: seat.client }));
+}
+
 export async function handOverChat() {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "hand-over", client: seat.client }));
