@@ -13,8 +13,8 @@ you signed up with, once every 24 hours until you reply.
 **If you go quiet before you pay.** Nothing is closed. We keep
 reminding you every 24 hours, and your order waits for you.
 
-**If you go quiet after you pay.** If we hear nothing from you for 30
-days after you have paid, your order is closed. The closed order is not
+**If you go quiet after you pay.** Once you have paid, if we hear
+nothing from you for 30 days in a row, your order is closed. The closed order is not
 refunded, and its request is no longer valid. We will tell you by
 e-mail, and you will need to place a new order.
 
@@ -35,9 +35,9 @@ made on request at any time and are not a round of changes.
 **عند الانقطاع قبل الدفع.** لا يُغلق الطلب. نواصل إرسال التذكير كل 24
 ساعة، ويبقى طلبك في انتظارك.
 
-**عند الانقطاع بعد الدفع.** إذا لم نتلقَّ منك أي رد خلال 30 يومًا من
-تاريخ الدفع، يُغلق الطلب. لا يُسترد المبلغ عن الطلب المغلق، ولا يعود
-الطلب سارٍ المفعول. سنُعلمك بذلك عبر البريد الإلكتروني، ويتعيّن عليك
+**عند الانقطاع بعد الدفع.** إذا انقطع تواصلك معنا بعد الدفع 30 يومًا
+متتالية، يُغلق الطلب. لا يُسترد المبلغ عن الطلب المغلق، ولا يعود
+الطلب ساريَ المفعول. سنُعلمك بذلك عبر البريد الإلكتروني، ويتعيّن عليك
 عندئذٍ تقديم طلب جديد.
 
 **الاعتماد.** يشمل طلبك جولتين من التعديلات. إذا مضت 7 أيام على آخر
