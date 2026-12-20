@@ -15,6 +15,7 @@ import { heldNeeds } from './lib/order-wiring.mjs';
 import { conceptLoopProblems } from './lib/step-loop.mjs';
 import { refusals } from './visual-flow.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
+import { confirmedReadBack } from './lib/readback-testkit.mjs';
 import {
   brandConditions, brandKept, brandStartProblems, conceptBrandProblems,
   designBrandProblems, logoFiles, logoJobProblems, nextStep,
@@ -197,6 +198,7 @@ test('none records a linked logo order; the next step is the logo job',
     run(['init', o, '--brand', 'none', '--logo-order', 'L-1',
       '--signed', 'client-brief,council-record', '--intake',
       file('in1.json', signedIntake())]);
+    confirmedReadBack(o);
     const order = JSON.parse(fs.readFileSync(o, 'utf8'));
     assert.deepEqual(order.logoOrder, { id: 'L-1', status: 'waiting' });
     assert.equal(nextStep(order).step, 'logo-job');
