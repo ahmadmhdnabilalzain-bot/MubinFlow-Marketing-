@@ -1,6 +1,6 @@
 # Example: service-level sheet for Manar Utilities Company
 
-Invented client. Fee AED 55,000 a month; delivery margin 48 per cent
+Invented client. Fee AED 55,000 per period; delivery margin 48 per cent
 (AED 26,400). Procurement asked for one hour, 24/7, 99.9 per cent, a
 10 per cent credit per miss with no cap, and Arabic prevailing.
 

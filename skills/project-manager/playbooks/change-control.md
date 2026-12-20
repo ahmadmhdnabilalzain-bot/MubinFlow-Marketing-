@@ -142,7 +142,7 @@ changed" line at the top. Worked case:
 
 - Silent absorption: the agent adds the extra work and the plan does
   not change. The buffer disappears, then the date.
-- Scope creep by courtesy: yes to everything; the retainer stretches.
+- Scope creep by courtesy: yes to everything; the package stretches.
 - Change by chat message without a record.
 - Re-planning only the schedule; the risk register stays stale.
 

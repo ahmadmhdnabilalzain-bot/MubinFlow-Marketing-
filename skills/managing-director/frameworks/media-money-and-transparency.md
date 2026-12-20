@@ -16,7 +16,7 @@ bank account unless counsel has set up a client-money arrangement.
 
 ## Why
 
-- Cash: media is several times the monthly fee. Floating AED 35,000 of
+- Cash: media is several times the package price. Floating AED 35,000 of
   media on a AED 11,000 fee puts three months of fee at risk on one
   late payment. See [pipeline and cash flow](pipeline-and-cash-flow.md).
 - Liability: the party billed by the platform is liable. TikTok's

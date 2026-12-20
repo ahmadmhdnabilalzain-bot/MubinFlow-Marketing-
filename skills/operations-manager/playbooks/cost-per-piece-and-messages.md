@@ -1,6 +1,6 @@
 # Cost per approved piece, and WhatsApp message cost
 
-**Trigger:** monthly close; a new retainer is priced; a client asks
+**Trigger:** monthly close; a new package is priced; a client asks
 what output costs; a WhatsApp programme starts or changes.
 **Inputs:** run logs, time entries, tool inventory, freelancer
 invoices, the community manager's message volumes.

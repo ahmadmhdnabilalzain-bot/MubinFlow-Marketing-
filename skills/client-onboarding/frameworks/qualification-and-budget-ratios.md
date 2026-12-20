@@ -1,7 +1,7 @@
 # Budget ratios and fit
 
 Use when an enquiry arrives, when a goal and a budget have both been
-stated, and before any retainer is accepted. Do not use it to price
+stated, and before any package is accepted. Do not use it to price
 the agency fee; the account manager owns pricing.
 
 ## The decision-maker test

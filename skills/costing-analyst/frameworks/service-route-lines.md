@@ -57,7 +57,7 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 - No generation, no files, no content: the client's content is
   checked by the Quality Reviewer inside the content step, not here.
 - Month rule: the line repeats each month; the sheet is one month.
-- The price is the owner's fixed AED 800 a month (LEDGER 4ho). The
+- The price is the owner's fixed AED 800 per period (LEDGER 4ho). The
   sheet shows the margin and flags a cost over AED 400. A dear sheet
   says why: the account band, the account count, the number of pieces.
   The price does not move.

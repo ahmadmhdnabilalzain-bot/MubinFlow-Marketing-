@@ -21,7 +21,7 @@ it in the room from the product page." 40 products, mostly phones.
 - Result to report: what ran, what did not, the weight, the fallback.
 
 Near options rejected: a native app (cost, install), a paid AR SaaS
-(needs the managing-director agent; monthly fee).
+(needs the managing-director agent; recurring fee).
 
 ## Choosing
 

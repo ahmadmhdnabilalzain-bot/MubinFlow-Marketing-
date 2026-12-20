@@ -19,7 +19,7 @@ the lead time [judgment, from the first maps; check yours].
 ## The method (six steps)
 
 1. Pick one stream and one item type: "monthly social calendar for a
-   retainer client", never "all work".
+   package client", never "all work".
 2. Walk it backwards from the client's receipt to the order. Write
    each step on a card: who or which agent, tool, input, output.
 3. Pull 10 real items from the work log and read their timestamps.

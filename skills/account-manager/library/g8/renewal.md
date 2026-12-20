@@ -2,12 +2,12 @@
 
 Verified: 2026-12-14
 
-Read when a retainer, a licence or a project-based relationship nears
+Read when a package, a licence or a project-based relationship nears
 its end, or when you plan the year's accounts. Renewal is won in the
 months before it, not at the date; a series of reviews in which the
 client agrees it is getting results makes renewal a non-event [S6328].
 
-## Renewal calendar (retainers)
+## Renewal calendar (packages)
 
 - T-120 days: health check against
   [account health](../../playbooks/account-health.md);
@@ -54,7 +54,7 @@ A renewal review shows five things, one page each at most [judgment]:
 5. What is needed from the client (approvals, access, a decision).
 Gainsight's guide quotes research that B2B customers with strong
 executive engagement are 2.5 times more likely to renew [S12172]. It
-is software-vendor research, not agency retainers and not this market:
+is software-vendor research, not agency packages and not this market:
 read it as a direction, and get the sponsor in the room.
 
 ### Forecasting a renewal

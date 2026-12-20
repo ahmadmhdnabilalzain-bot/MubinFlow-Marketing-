@@ -67,7 +67,7 @@ trusts.
 ## 5. Budget
 - Media budget per month: AED 25,000.
 - VAT basis: Not known: Faisal confirms by 2026-12-09.
-- Agency fee per month: AED 12,000, per the proposal.
+- Agency fee per period: AED 12,000, per the proposal.
 - Who pays the platforms: client card, on the client's accounts.
 - Results the media buys at the ceiling: 25,000 / 260 = 96 booked
   consultations a month.

@@ -63,7 +63,7 @@ benchmark ranges, capacity, seasonality index.
    [Tamr Meal Box](../examples/forecast-gates-tamr-meal-box.md).
 5. **Apply seasonality.** Multiply by the monthly index
    ([seasonality](../frameworks/seasonality-planning.md)) so spend follows
-   demand and capacity. Done when the monthly plan sums to the budget.
+   demand and capacity. Done when the period plan sums to the budget.
 6. **Compute payback on contribution.** Use the definitions and worked
    examples in the [measurement](../../measurement/SKILL.md) pack (its
    unit economics file): contribution per order is revenue less every

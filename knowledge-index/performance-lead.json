@@ -266,7 +266,7 @@
  {"dir":"checklists","files":[
   {"file":
    "agency-vendor-contract.md",
-   "hash":"fc109c62d5",
+   "hash":"f03f383591",
    "tags":[
    "client's","data","client","platform","agency","accounts","media",
    "contracts"
@@ -537,7 +537,7 @@
   ]},
   {"file":
    "blended-vs-platform.md",
-   "hash":"cb5bc5e904",
+   "hash":"288f04cec9",
    "tags":[
    "platform","count","orders","claimed","clicked","window","report",
    "ratio"
@@ -607,9 +607,9 @@
   ]},
   {"file":
    "forecasting-ranges.md",
-   "hash":"5a8deb68a1",
+   "hash":"4824efdbf0",
    "tags":[
-   "weeks","band","rates","forecasting","cent","month","cost","history"
+   "weeks","band","rates","forecasting","cent","cost","month","history"
   ],"sections":[
    [1,1,"Forecasting with ranges"],
    [9,2,"Method: three cases from the client's own history"],
@@ -678,7 +678,7 @@
   ]},
   {"file":
    "ltv-and-payback.md",
-   "hash":"53de41b731",
+   "hash":"47efefd672",
    "tags":[
    "cohorts","months","order","contribution","client","payback","value",
    "days"
@@ -729,7 +729,7 @@
   ]},
   {"file":
    "our-fee.md",
-   "hash":"2c37fd515f",
+   "hash":"7a832a1a44",
    "tags":[
    "advice","bonus","offers","price","asks","checklist","client",
    "client's"
@@ -1328,7 +1328,7 @@
   ]},
   {"file":
    "team-and-commercial.md",
-   "hash":"68b58a05a7",
+   "hash":"e1489f6664",
    "tags":[
    "client","media","bonus","count","fits","read","results","spend"
   ],"sections":[
@@ -1758,15 +1758,15 @@
  {"dir":"worked","files":[
   {"file":
    "dental-clinic-fee-case.md",
-   "hash":"7d722c294c",
+   "hash":"f8a029be19",
    "tags":[
-   "price","month","sheet","booked","costing","paid","bonus","buys"
+   "price","sheet","booked","costing","month","paid","bonus","buys"
   ],"sections":[
    [1,1,"Fee case: a dental clinic offers a bonus (fictional)"],
    [7,2,"The request"],
    [13,2,"Step 1: the price, from the sheet"],
-   [29,2,"Step 2: the answer, in four lines"],
-   [43,2,"What this case does not do"]
+   [30,2,"Step 2: the answer, in four lines"],
+   [44,2,"What this case does not do"]
   ]},
   {"file":
    "sahaab-diagnosis.md",

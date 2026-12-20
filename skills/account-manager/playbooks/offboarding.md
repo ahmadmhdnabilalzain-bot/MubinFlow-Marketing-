@@ -2,7 +2,7 @@
 
 ## Trigger
 
-A client says they are leaving, pauses the retainer, or the paid term
+A client says they are leaving, pauses the package, or the paid term
 ends (there is no notice period and no auto-renewal). Also when the health score
 shows a leave signal and the
 managing-director agent decides to prepare a close ([account

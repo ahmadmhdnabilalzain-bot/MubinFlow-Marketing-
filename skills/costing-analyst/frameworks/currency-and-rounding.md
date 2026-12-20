@@ -19,9 +19,9 @@ dirhams, with no VAT charged.
    cost sheet never carries it.
 
 ## Over several months
-Round once a month, on that month's sheet. The package figure is
-the sum of the monthly prices; a single sheet rounded once over the
-summed cost can differ by up to AED 10 a month and is shown only as a
+Round once a period, on that period's sheet. The package figure is
+the sum of the period prices; a single sheet rounded once over the
+summed cost can differ by up to AED 10 a period and is shown only as a
 note ([multi-month](../playbooks/cost-a-multi-month-package.md)).
 
 ## Worked

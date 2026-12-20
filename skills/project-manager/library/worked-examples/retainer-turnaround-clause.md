@@ -1,8 +1,8 @@
 # Example: a two-day turnaround clause (invented)
 
-Client: Marina Physio Group, retainer tender. The draft contract says
+Client: Marina Physio Group, package tender. The draft contract says
 "turnaround within two working days, with a service credit of five per
-cent of the monthly fee for each late item".
+cent of the package price for each late item".
 
 ## Method (a): commit at the 85th percentile
 

@@ -66,7 +66,7 @@ week's holidays, and queue the Monday briefs.
 
 - A week with a holiday or Eid break: plan Thursday as the real
   deadline for the week, and brief the week before ([UAE](../uae.md)).
-- Report cadence: weekly for 90-day retainers; twice a week during a
+- Report cadence: weekly for 90-day packages; twice a week during a
   launch fortnight; daily one-line during an incident
   [judgment].
 - Nothing changed: still send the short form (three lines); silence

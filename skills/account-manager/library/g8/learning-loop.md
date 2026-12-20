@@ -9,7 +9,7 @@ what did not, agree actions with owners [S6319].
 
 ## Trigger
 
-A project closes, a campaign ends, or twelve months of a retainer pass.
+A project closes, a campaign ends, or twelve months of a package pass.
 
 ## Steps
 

@@ -130,7 +130,7 @@ the frame you rejected and why in the deliverable (4gx).
 - Daleel annual plan: anchor on the call-out price, then the plan.
 - Sahaab programme: price and what is included; no was-price, no
   anchor on treatment results.
-- Tharwa retainer: a monthly figure with the scope list; no unit price.
+- Tharwa package: a monthly figure with the scope list; no unit price.
 
 ## Worked example
 

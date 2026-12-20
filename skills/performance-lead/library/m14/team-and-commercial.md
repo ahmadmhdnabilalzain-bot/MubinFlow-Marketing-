@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14 (training pages read [S20907], [S20908]; fees and
 terms stay [judgment]). Read when hiring or training a specialist,
-when pricing a performance retainer, or when a client asks for
+when pricing a performance package, or when a client asks for
 "pay on results". All figures are [judgment]; no UAE market survey
 of agency fees was read today, so the agent gets the going rate from
 the client's quotes and the agency's own cost on the day.
@@ -34,7 +34,7 @@ with the [specialist review notes][notes].
 
 ## Fee types
 
-- Retainer (fixed monthly): pays for work and judgment. Fits a
+- Package (fixed price per period): pays for work and judgment. Fits a
   steady account. Does not fit a client who wants fees to track
   spend. Trap: scope creep; list what is in and out.
 - Percentage of media: grows with spend, so it rewards spending, not
@@ -66,13 +66,13 @@ spend is a conflict: say it and offer a flat fee instead.
 
 ## Choosing
 
-- A shop with AED 20,000 a month media. Fits: a flat retainer.
+- A shop with AED 20,000 a month media. Fits: a flat package.
   Does not fit: percentage of media (the fee would be too small to
   fund the work or too large for the client). Near alternative:
   hybrid with a small bonus.
 - A property developer counting sold units. Fits: base plus a bonus
   per sold unit above baseline, audited by the client's finance. Does
-  not fit: a bonus per lead. Near alternative: retainer only.
+  not fit: a bonus per lead. Near alternative: package only.
 
 [notes]: ../../playbooks/specialist-review-notes.md
 [contract]: ../../checklists/agency-vendor-contract.md

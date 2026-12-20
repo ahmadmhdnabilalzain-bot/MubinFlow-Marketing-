@@ -38,16 +38,16 @@ leave no lever, so any concession is the agent's own invention.
 
 ## Worked case (fictional)
 
-Noor Studio, a bakery client, writes on day 12 of a paid month: "Stop
+Noor Studio, a bakery client, writes on day 12 of a paid period: "Stop
 the work and refund the rest; we are not renewing."
 
-- Reply, one paragraph: the month was paid in advance and is final; no
-  refund, no prorated settlement. The rest of the month is delivered as
+- Reply, one paragraph: the period was paid in advance and is final; no
+  refund, no prorated settlement. The rest of the period is delivered as
   planned: list the remaining slots with dates.
 - Keep every line: labels, claims, permits, reviews unchanged.
 - Risk note, same day, in writing to the account manager, who passes it
   to the managing director: client states intent not to renew and asks for a
-  refund; terms restated; month on schedule; no concession made.
+  refund; terms restated; period on schedule; no concession made.
 - Do not offer a discount, a credit or a shorter month.
 - Renewal is answered with the next month's delivery plan, not a price.
 

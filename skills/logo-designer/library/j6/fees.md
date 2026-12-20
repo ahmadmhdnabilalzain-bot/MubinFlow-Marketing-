@@ -28,7 +28,7 @@ delivered and rights granted. A change to any is a change order.
    from cost [S8216][judgment]. It needs a number for value (a chain of 40
    shops weighs differently from one), and is the right frame for
    a group brand or a long-life mark.
-4. Retainer: after delivery, for roll-out and guardians; hours per
+4. Package: after delivery, for roll-out and guardians; hours per
    month, a response time and a list of what is outside it.
 
 The agency tool is the cost sheet; use the models for the scope note,
@@ -76,7 +76,7 @@ first. Another: forgetting rights and fonts in the price
   buyer who wants certainty.
 - Value-based: fits a large brand; does not fit a start-up with no
   figures. Nearest alternative: fixed fee.
-- Retainer: fits after a system launch; not for a one-off logo.
+- Package: fits after a system launch; not for a one-off logo.
 
 ## Worked example (invented)
 

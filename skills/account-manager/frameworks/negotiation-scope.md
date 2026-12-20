@@ -49,7 +49,7 @@ cost shows as hidden hours.
 - Hours are a capacity signal, never a price: if hours worked run well above
   the plan, the account is over-serviced [judgment]; the fix is a swap or a
   change order at the owner's price, not a comparison with a rate card.
-- Pooled retainer hours: track hours used against the pool weekly. At 80 percent
+- Pooled package hours: track hours used against the pool weekly. At 80 percent
   used with 40 percent of the month left, tell the client the options.
 - Over-servicing is a margin and a quality problem: tired teams make errors on
   the work that matters.
@@ -57,9 +57,10 @@ cost shows as hidden hours.
   when extra asks are a regular request type [judgment]. Present the three
   months of data and two options: a change order or a narrower scope.
 
-## Retainer, project and performance fees
+## Package, project and performance fees
 
-- Retainer: pays for capacity. Protect it with a stated scope and a monthly cap
+- Package: pays for capacity. Protect it with a stated scope and a
+  cap per period
   on revisions.
 - Project: pays for a defined output. Protect with change control.
 - Performance fee: pays for results the agency does not control alone. Agree the
@@ -128,7 +129,8 @@ Never say "that is not in the contract" first. Lead with the path.
 Tharwa's partner asks for a weekly LinkedIn newsletter on top of the agreed
 monthly one, at no extra cost. Interest: stay visible through tax season.
 Options: weekly during the filing weeks only (swap with two blog posts), or a
-paid newsletter add-on at AED 4,500 a month. She picks the swap for two months;
+paid newsletter add-on at AED 4,500 per period. She picks the swap
+for two periods;
 the review decides after.
 
 ## Failure modes

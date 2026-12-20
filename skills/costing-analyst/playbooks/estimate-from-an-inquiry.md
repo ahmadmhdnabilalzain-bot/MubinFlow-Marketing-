@@ -65,7 +65,7 @@ About thirty minutes for a new inquiry, ten for a change order.
 
 ## Choosing
 - Fits: a standalone service paid in full before work starts, with
-  every scope variable known. Does not fit: a monthly package
+  every scope variable known. Does not fit: a package per period
   ([estimate a package](estimate-a-package.md)) or a client who has
   not given counts (ask; do not price).
 - Near alternative, a quoted range from a thin inquiry: refused; a

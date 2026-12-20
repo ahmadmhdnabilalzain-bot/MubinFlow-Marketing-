@@ -32,9 +32,9 @@ The calendar was planned once, for the 24-piece month. You do not
 re-plan. You offer two packages, each per week, a month being four
 weeks, at fixed prices (plain AED, no VAT is charged, LEDGER 4io):
 
-- **Package 1, AED 5,000 a month, 16 pieces**: each week a static
+- **Package 1, AED 5,000 per period, 16 pieces**: each week a static
   post, a carousel, a motion-graphics reel and a cinematic reel.
-- **Package 2, AED 8,000 a month, 24 pieces**: each week a static
+- **Package 2, AED 8,000 per period, 24 pieces**: each week a static
   post, a carousel, two motion-graphics reels and two cinematic
   reels.
 

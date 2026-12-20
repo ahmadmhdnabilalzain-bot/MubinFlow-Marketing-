@@ -306,9 +306,9 @@
   ]},
   {"file":
    "pricing-and-cost.md",
-   "hash":"4e4e4f3ddf",
+   "hash":"90ec20a6db",
    "tags":[
-   "accounts","cost","client","counts","price","bills","month","client's"
+   "accounts","cost","client","counts","price","bills","client's","band"
   ],"sections":[
    [1,1,"Pricing and the cost of a client's month"],
    [5,2,"When to read"],

@@ -37,7 +37,7 @@ the scope as written, [pitch qualification](
    - Team and references 30%: win these; they cost no margin.
    Done when each weighted line shows the points you expect and why.
 5. **Price from the sheet, then test the invitation's own fee form.**
-   The owner's fixed price, per month and per
+   The owner's fixed price, per period and per
    year. If the buyer asks for a percentage of media, show your fee as
    a percentage of media beside theirs: fee over media. Then show the
    rival's number beside yours: its fee less your sheet cost over its
@@ -90,7 +90,7 @@ the scope as written, [pitch qualification](
 
 ## Numbers
 
-The owner's fixed price per month and per year; fee over media; rival fee less
+The owner's fixed price per period and per year; fee over media; rival fee less
 your cost over its fee; share of concentration after the win;
 float (see [media money](
 ../frameworks/media-money-and-transparency.md)). Worked example:

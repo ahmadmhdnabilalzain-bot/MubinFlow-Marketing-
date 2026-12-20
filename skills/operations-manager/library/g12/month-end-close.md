@@ -17,7 +17,7 @@ month; correct in the next, with a note.
 1. Cut-off: stop at midnight on the last day; every invoice and bill
    dated in the month is in the month.
 2. Revenue: all delivered work invoiced; work done but not invoiced
-   accrued; deferred revenue for prepaid retainers.
+   accrued; deferred revenue for prepaid packages.
 3. Costs: supplier bills in; accrue received but not billed; check
    freelancers and media against purchase orders
    ([procure to pay](procure-to-pay.md)).

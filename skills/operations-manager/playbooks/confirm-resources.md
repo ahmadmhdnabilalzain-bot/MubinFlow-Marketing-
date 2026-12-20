@@ -44,7 +44,7 @@ Operations Manager confirms; the project manager schedules from it.
 6. Start date: the earliest date at which steps 1 to 5 are all true,
    plus the client's own approval time. Done when it is a date, not
    "as soon as possible".
-7. Margin check: cost to serve against the retainer, using the
+7. Margin check: cost to serve against the package, using the
    client's margin context if given. Done when the Managing Director
    has seen the number.
 8. Issue the confirmation. Done when the project manager confirms it can

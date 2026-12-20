@@ -207,7 +207,7 @@ the account manager signs off for client use.
 
 No shoot. Design in the client's brand kit. No AI imagery. Fonts and
 icons from the logged open set. Cap: AED 0 of external spend; the work
-sits inside the retainer.
+sits inside the package.
 
 ## Open items
 

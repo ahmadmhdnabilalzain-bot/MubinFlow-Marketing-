@@ -78,7 +78,7 @@ client or an agent can pick: request type, who may raise it, inputs
 required, owner, target response and target completion, and any
 approval or cost.
 
-Request types for a retainer (starting set):
+Request types for a package (starting set):
 - standard change (new post copy, a banner resize): pre-agreed, fast
 - information (a number, a file): response only
 - access (add or remove a user, ad account): see

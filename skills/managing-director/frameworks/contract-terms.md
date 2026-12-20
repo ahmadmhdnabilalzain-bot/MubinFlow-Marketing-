@@ -96,12 +96,12 @@ alternatives do not fit.
   Fits: no repeat work expected. Misfit: any client likely to return;
   each new paper reopens every term.
 - **MSA plus SOWs**: a client buying two or more services or any
-  retainer. Fits: terms agreed once, work added fast. Misfit: a
+  package. Fits: terms agreed once, work added fast. Misfit: a
   first-time client who will not sign a long paper before a small job;
   start with one SOW and offer the MSA at the second order.
-- **Retainer SOW (fixed term, counted monthly deliverables)**: steady
+- **Package SOW (fixed term, counted monthly deliverables)**: steady
   content, reporting, community work. Fits: predictable load. Misfit:
-  uncertain scope; a retainer with uncounted work becomes a free-for-all.
+  uncertain scope; a package with uncounted work becomes a free-for-all.
 - **Project SOW with milestones**: build work with an end (website,
   campaign, film). Fits: fee tied to dated deliverables, change orders
   clean. Misfit: ongoing management.
@@ -175,7 +175,7 @@ and no refund of work in progress (4ea). That shapes every clause:
   about fees: the client's accounts are never hostage, and the agency
   never accepts accounts it would have to hold in its name.
 
-Trap: a client who asks to "pause" the retainer. A pause is a change to
+Trap: a client who asks to "pause" the package. A pause is a change to
 the term: sign an amended SOW with new dates and a new sheet, or the
 fixed term runs on and fees stay due.
 

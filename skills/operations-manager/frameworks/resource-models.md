@@ -70,7 +70,7 @@ the designer decides.
 
 - Do not give the constraint stage to an agent if its approver is the
   real queue: the work will arrive faster and wait longer.
-- Do not use freelancers to hide an under-priced retainer; fix the
+- Do not use freelancers to hide an under-priced package; fix the
   scope.
 - Do not use an agent for anything where a wrong word is a legal or
   medical claim without a qualified reviewer.

@@ -136,7 +136,7 @@ upsell since bookings are on track.
 
 - Under five accounts: skip the score; read each account in the weekly
   review. A score on five accounts is false precision.
-- Retainer clients with a monthly report: the 0 to 100 score monthly.
+- Package clients with a monthly report: the 0 to 100 score monthly.
 - Project clients: health is the next-project signal (reply speed,
   approval time), not a monthly score.
 - A score and a gut feeling disagree: believe the signal that is a fact

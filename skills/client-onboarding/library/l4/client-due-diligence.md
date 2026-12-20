@@ -64,7 +64,7 @@ apply
 
 - Full four checks: any new client with paid media, any client who
   pays in cash or via a third party, any regulated sector.
-- Light check (identity, TRN, adverse media): a small retainer for a
+- Light check (identity, TRN, adverse media): a small package for a
   known local business with a clear owner. Not for a third-party payer.
 - Skip nothing for a referral: a referral raises trust, not
   evidence. Near alternative, "trust the introducer": fails when the
@@ -74,7 +74,7 @@ apply
   offshore layers; the adviser sets the rule.
 
 Trap: screening once and filing it. Names are added to lists after
-signing; a retainer needs the date of the last screen.
+signing; a package needs the date of the last screen.
 
 Sources: [S9302] TRN verification page; the UAE list pages and the
 ownership register were not readable in this run (see sources.md).

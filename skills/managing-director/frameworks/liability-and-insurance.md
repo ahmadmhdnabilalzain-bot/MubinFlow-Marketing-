@@ -115,7 +115,7 @@ hold. Tie the cap to fees, and to cover only if cover is held.
 ## Choosing the position
 
 - **Cap at 12 months' fees, waive consequential loss**: fits a content,
-  social or design retainer where the worst error is a corrected post.
+  social or design package where the worst error is a corrected post.
   Misfit: a client holding customer data in the agency's tools.
 - **Cap at 12 months' fees plus a separate data cap**: fits CRM,
   email, lead forms. Misfit: a one-off logo, where it adds length.
@@ -129,7 +129,7 @@ hold. Tie the cap to fees, and to cover only if cover is held.
   nearest alternative: a higher cap.
 
 Worked case: Bayt Al Ward Interiors (fictional) asks for unlimited
-liability on a AED 11,000 a month social retainer. Twelve months'
+liability on a AED 11,000 per period social package. Twelve months'
 fees are AED 132,000. Counter: cap 132,000, consequential loss waived,
 carve-out for fraud and gross fault, replace-or-remove in 2 working
 days for a claimed infringement, and a clause that the client confirms

@@ -31,7 +31,7 @@ re-read; its hosting and extension ranges stand.
   month for most stores) and extensions (USD 29 to 299 a year each).
   You choose and change payment processors freely. [S6]
 - Cost sits in build, maintenance, security and speed. Budget a
-  developer retainer; a cheap host is the usual cause of slow pages.
+  developer package; a cheap host is the usual cause of slow pages.
   [judgment]
 
 ## Webflow, Framer, Wix, Squarespace, Adobe Commerce, BigCommerce
@@ -85,7 +85,7 @@ date read before acting.
 Build one sheet per option: plan fees x 24, card fees at the client's
 monthly sales and mix (card, wallet, pay later, COD), gateway
 surcharge if a third-party gateway is used, apps, theme, developer
-retainer, and the credit the platform gives back. Compare the totals
+package, and the credit the platform gives back. Compare the totals
 and the break-even sales where the cheaper plan overtakes
 [judgment, arithmetic from [S1]]. Worked at AED 210,000 a month on
 Shopify Basic at 2.9 per cent: about AED 6,090 in percentage fees
@@ -97,7 +97,7 @@ dominates, so test Grow (2.8 per cent) once sales justify its USD 69.
   start: Shopify Basic. Not WooCommerce; the hosting and security
   work is a cost the founder will not carry.
 - Content-led store with a WordPress blog that already ranks:
-  WooCommerce, with a speed budget and a developer retainer.
+  WooCommerce, with a speed budget and a developer package.
 - Marketplace-only seller (noon, Amazon.ae): no store yet; build one
   when repeat customers justify owning the relationship.
 - B2B store with price lists and approvals: neither by default; test

@@ -85,7 +85,7 @@ export to BigQuery where the client has a cloud project. [S101][S109]
 2. Forecast leads from clicks: clicks x organic conversion rate x
    qualified share, with scenarios from the ranking forecast (low, base,
    high) and the 3 to 6 month delay for new content. [judgment]
-3. Show cost: retainer plus content, design and development hours;
+3. Show cost: package plus content, design and development hours;
    payback = cost / monthly contribution from organic leads.
 4. State the lead lag: with a 30 to 60 day cycle, report revenue by
    cohort of enquiry month, not by close month.

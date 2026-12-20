@@ -61,7 +61,7 @@ Printing 50 flyers (invented): three dated quotes, AED 900, 1,100 and
   printer's quote": it takes three dated sources.
 
 ## When the standard move is wrong
-Ad spend in the package fee (a managed-spend retainer): refused. The
+Ad spend in the package fee (a managed-spend package): refused. The
 client pays the platform direct (4gr); the fee holds none of it.
 
 Guidance for marketers, not legal advice; check the primary source and note the

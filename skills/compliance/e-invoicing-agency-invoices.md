@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 Use when the agency or a client asks when electronic invoicing starts,
-who must comply, or what it changes for retainers, media pass-through,
+who must comply, or what it changes for packages, media pass-through,
 credit notes and supplier invoices. This is an invoicing-process rule
 from the Ministry of Finance, not VAT advice: VAT treatment stays out
 of scope for this pack. Dates below are from the decisions themselves

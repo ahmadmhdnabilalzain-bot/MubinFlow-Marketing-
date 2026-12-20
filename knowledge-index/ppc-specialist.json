@@ -1938,9 +1938,10 @@
   ]},
   {"file":
    "example-noor-scorecard.md",
-   "hash":"0dd39cddd9",
+   "hash":"c2edbbb497",
    "tags":[
-   "test","agency","ceiling","days","lead","month","scorecard","against"
+   "test","agency","ceiling","days","lead","scorecard","against",
+   "evidence"
   ],"sections":[
    [1,1,"Worked example: Noor Interiors, Abu Dhabi (invented)"],
    [24,2,"Choosing, here"],

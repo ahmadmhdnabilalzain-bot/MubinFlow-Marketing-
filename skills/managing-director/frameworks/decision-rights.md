@@ -74,7 +74,7 @@ the check is on the sum.
    position yourself.
 6. Record the decision in four lines and reset the agent's limit.
 
-Worked (invented): a Dubai cafe client, fee AED 24,000 a month, limit
+Worked (invented): a Dubai cafe client, fee AED 24,000 per period, limit
 5% = AED 1,200. In one week three agents send concessions: AED 500 on
 7 December, AED 450 on 9 December, AED 400 on 11 December. Tally:
 AED 1,350 on the third, over the limit: control failure, the third is
