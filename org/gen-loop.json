@@ -1,0 +1,29 @@
+{
+  "note": [
+    "The generation loop (LEDGER 4ty): every generation, of any kind,",
+    "runs five steps in tools/lib/gen-loop.mjs `generate(job)`: pool,",
+    "draft on Sonnet, review on Opus, adjust on Sonnet, final.",
+    "'reviewHold.held' is the one switch of 4ts: while true, step 3 is",
+    "held and nothing becomes final. The lead flips it, and only on the",
+    "owner's word. 'routes' lists every file that makes a generation",
+    "call; a scan test fails on one that is not listed."
+  ],
+  "version": 1,
+  "models": {
+    "draft": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5"
+  },
+  "reviewHold": {
+    "held": true,
+    "rule": "4ts",
+    "flippedBy": "the lead, on the owner's word",
+    "since": "2026-12-20"
+  },
+  "kinds": [
+    "text", "picture", "film", "voice", "sound", "3d", "website",
+    "logo", "social", "seo", "campaign"
+  ],
+  "mediaKinds": ["picture", "film", "voice", "sound", "3d", "logo"],
+  "routes": [],
+  "notGeneration": {}
+}
