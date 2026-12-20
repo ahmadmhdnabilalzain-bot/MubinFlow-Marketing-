@@ -1,25 +1,23 @@
-// Checks for the form elements, in a real browser (Chromium): names,
-// targets and contrast (the library audit), sideways overflow, Arabic
-// reading rules, and reduced motion. Also the ui-bans scan of the
-// sources. One result per element and check: "pass" or the reasons.
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync,
-  writeFileSync } from "node:fs";
+// The generic browser checks for a set of elements (every unit uses
+// them): names, targets and contrast (the library audit), sideways
+// overflow, Arabic reading rules, and reduced motion, in real Chromium.
+// A unit gives the entry of its gallery page (a tsx file that renders
+// its elements as [data-spec] sections and exposes marketingAudit).
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright-core";
 import type { MarketingIssue } from "../../audit";
 
-const here = dirname(fileURLToPath(import.meta.url));
 export type Result = Record<string, string[]>;
 
 const chromePath = () => ["/opt/pw-browsers/chromium",
   process.env["CHROMIUM_PATH"] ?? ""].find((p) => p && existsSync(p))
   ?? (() => { throw new Error("no Chromium; set CHROMIUM_PATH"); })();
 
-export async function buildPage(): Promise<string> {
-  const r = await build({ entryPoints: [join(here, "gallery-page.tsx")],
+export async function buildPage(entry: string): Promise<string> {
+  const r = await build({ entryPoints: [entry],
     bundle: true, write: false, minify: true, format: "iife",
     platform: "browser", jsx: "automatic", target: "es2022",
     define: { "process.env.NODE_ENV": '"production"' } });
@@ -42,6 +40,7 @@ async function open(b: Browser, file: string, v: View): Promise<Page> {
   await page.addInitScript("window.__name = (f) => f");
   await page.goto(`file://${file}?lang=${v.lang}&mode=${v.mode}`);
   await page.waitForSelector("[data-spec]");
+  if (!v.reduced) await page.waitForTimeout(500); // pop-in and shake end
   return page;
 }
 
@@ -91,9 +90,9 @@ const merge = (into: Result, from: Record<string, string[]>, tag: string) => {
   }
 };
 
-export async function runBrowserChecks(): Promise<
+export async function runBrowserChecks(entry: string): Promise<
   { responsive: Result; arabic: Result; motion: string[] }> {
-  const file = await buildPage();
+  const file = await buildPage(entry);
   const b = await chromium.launch({ executablePath: chromePath(),
     args: ["--no-sandbox"] });
   const responsive: Result = {}, arabic: Result = {};
@@ -127,8 +126,8 @@ export async function runBrowserChecks(): Promise<
 
 /** Plants a bad element on the page (no name, a 20 px target, a wide
  * box) and says what the checks find: proof that they can fail. */
-export async function plantedFaults(): Promise<string[]> {
-  const file = await buildPage();
+export async function plantedFaults(entry: string): Promise<string[]> {
+  const file = await buildPage(entry);
   const b = await chromium.launch({ executablePath: chromePath(),
     args: ["--no-sandbox"] });
   const p = await open(b, file, { lang: "en", mode: "light", width: 390 });
@@ -144,10 +143,5 @@ export async function plantedFaults(): Promise<string[]> {
   await b.close();
   return out;
 }
-
-export const sources = (): { name: string; text: string }[] =>
-  readdirSync(here).filter((f) => /\.(tsx?|ts)$/.test(f)
-    && !/check|test|records|gallery-page|verdicts|sheet/.test(f))
-    .map((f) => ({ name: f, text: readFileSync(join(here, f), "utf8") }));
 
 export type { MarketingIssue };

@@ -8150,7 +8150,8 @@ The owner's words are in
 - **4tb** (2026-12-20) Owner gave "for business cards: 100 THINGS
   TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN" in
   four groups (layout 1-25, typography 26-55, bilingual 56-75, colour
-  76-100). Full text in docs/briefs/w-n-card-bans-list.md, rulings in
+  76-100). Full text in
+  docs/briefs/attachments/w-n-card-bans-list.md, rulings in
   docs/briefs/w-n-card-bans.md, filed as docs/standards/card-bans.md.
   Rulings: client cards and every agent on them (4su); client palette
   leads, near-black never #000000, gold only an example; two faces,
@@ -8327,3 +8328,50 @@ The owner's words are in
   the map, then only the segments its task needs; nothing loads the
   whole pool. Every file sits in exactly one segment; a test fails on
   an orphan file, an empty segment or a segment with no entry (W-POOL).
+- **4tv** (2026-12-20) Owner: "from now one anything that is related
+  to the pool will be injected directly there. once the pool is fully
+  done, you are going to audit it fully for conflicts and upgrades.
+  and once its done, you will give me a confirmation that is perfect".
+  Rule: the pool (4tt, 4tu) is the one home for knowledge. Every new
+  rule, list, standard, study, reference or taste item lands in a
+  pool segment in the same change; a check fails a knowledge file
+  added outside the map. When the pool is built the lead audits all
+  of it: conflicting rules, duplicates, stale or weaker versions,
+  gaps and upgrades, each settled at its source. The lead confirms to
+  the owner only on evidence (the audit filed, every check green);
+  anything not yet perfect is named, never glossed.
+- **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
+  want this way. split the pool as per our services breakdown". Rule:
+  the pool's top level is the services of 4rw: website; logo and
+  identity (business cards, email signatures, stamps); social media
+  content creation; SEO, GEO and related; social media scheduling and
+  campaign management; and UGC, photography and videography (later
+  launch, held). Each service section holds everything for that
+  service in the same segments: rules and bans, craft, taste, studies
+  and references, review bar, order steps. Knowledge used by more
+  than one service sits once in a shared section, and each service's
+  entry points to the shared segments it uses (links, never copies).
+- **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if
+  the same thing applies on multiples services then you duplicate it".
+  Rule: no shared section. Each service section is complete on its
+  own: anything that applies to several services is copied into each.
+  To keep the copies from drifting, each item has one source file;
+  the copies in the services are generated from it, and a test fails
+  when any copy differs from its source or a source lacks a copy in a
+  service it applies to. Edits are made at the source only.
+- **4ty** (2026-12-20) Owner, the workflow before any generation: "1-
+  prior any generation, the agent will go the related part of pool 2-
+  generate on sonnet 3- review by opus 4- apply adjustment 5- final
+  version generated. this applies to every type of generation wether
+  it was media or text or whatever". Rule: every generation, of any
+  kind, runs one loop in code: (1) the seat opens its service's pool
+  segments (4tt-4tx) and the call carries them; (2) Sonnet writes the
+  draft, or for media the full plan and prompt the media model renders
+  from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4) Sonnet
+  applies every adjustment; (5) the final version is made from the
+  adjusted draft or plan. No step can be skipped; a generation that
+  did not pass all five is refused and not delivered. Media models
+  stay as approved per kind (Nano Banana 3 for pictures, 4sg); the
+  pre-make gate (4tp) runs before any spend; the 4tr pause and the
+  4ts judging hold stay until the owner lifts them.
