@@ -23,7 +23,7 @@ const PLANS = "schedule-campaign";
 const APPROVALS = "schedule-campaign-approval";
 
 /** The record of one scheduling order, written when it is paid. */
-export type ScheduleOrderRecord = { profileId: string; platforms: string[];
+export type ScheduleOrderRecord = { profileId?: string; platforms: string[];
   campaign: boolean; periodStart: string; periodDays: number;
   /** The social content order whose approved pieces are scheduled. */
   contentOrder: string; closed?: boolean;
@@ -145,6 +145,14 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     if (!r) throw new Error(`no scheduling order ${o} for ${c}`);
     return r;
   };
+  /** The client's profile at Zernio, made once and kept on the order. */
+  const profile = async (c: string, o: string) => {
+    const r = await need(c, o);
+    if (r.profileId) return r.profileId;
+    const id = await zernio.createProfile({ name: c, externalId: `${c}/${o}` });
+    await d.records.put(ORDERS, keyOf(c, o), { ...r, profileId: id });
+    return id;
+  };
   return { zernio,
     orders: async (client) => (await d.records.list<ScheduleOrderRecord>(
       ORDERS)).filter((x) => x.key.startsWith(`${client}/`)
@@ -152,7 +160,8 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     config: async (client, order): Promise<ScheduleConfig> => {
       const r = await need(client, order);
       const rules = await rulesOf(d.records, client);
-      return { profileId: r.profileId, platforms: r.platforms,
+      return { profileId: await profile(client, order),
+        platforms: r.platforms,
         campaign: r.campaign, periodStart: r.periodStart,
         periodDays: r.periodDays, silenceHours: rules.silenceHours,
         agencyAccountIds: d.settings.agencyAccountIds,
@@ -168,7 +177,7 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     },
     connectUrl: async (client, order, platform) => zernio.connect({
       platform: zernioPlatform(platform),
-      profileId: (await need(client, order)).profileId,
+      profileId: await profile(client, order),
       redirectUrl: d.settings.zernio.redirectUrl }),
     enqueue: async (u) => { await d.enqueue(u); },
     proposeCampaign: async (client, order, linked, posted) => {

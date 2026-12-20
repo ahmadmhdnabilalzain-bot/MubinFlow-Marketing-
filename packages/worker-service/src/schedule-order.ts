@@ -313,12 +313,18 @@ const STEPS: [Step, (r: Run) => Promise<"next" | "wait">][] = [
 
 async function one(e: JobEnv, p: SchedulePorts, client: string,
   order: string, at: string): Promise<JobRan | null> {
-  const cfg = await p.config(client, order);
+  const job = `schedule-order:${order}`;
+  let cfg: ScheduleConfig;
+  try { cfg = await p.config(client, order); } catch (x) {
+    // a failed read of the order never stops the other jobs of the client
+    await e.records.put("schedule-config-fault", `${client}/${order}`,
+      { at, why: String((x as Error).message).slice(0, 200) });
+    return { job, slot: "config", state: "retrying" };
+  }
   if (cfg.closed) return null;
   const key = `${client}/${order}`;
   const s = await e.records.get<ScheduleState>(COLL, key) ?? fresh(at);
   const r: Run = { e, p, client, order, at, cfg, s };
-  const job = `schedule-order:${order}`;
   let waiting: Step | "" = "";
   try {
     await syncPosts(r);

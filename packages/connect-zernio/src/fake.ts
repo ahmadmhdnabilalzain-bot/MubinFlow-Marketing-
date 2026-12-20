@@ -20,6 +20,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const posts = new Map<string, unknown>();
   const campaigns: FakeZernio["campaigns"] = new Map();
   const totals = new Map<string, Totals>();
+  const profiles = new Map<string, string>();
   const fails = new Map<string, number[]>();
   const http: Http = async (r) => {
     const u = new URL(r.url);
@@ -32,6 +33,11 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     if (path === "/accounts") return { status: 200, body: { accounts:
       accounts.filter((a) => a.profileId === u.searchParams.get(
         "profileId")) } };
+    if (path === "/profiles") {
+      const key = r.headers["idempotency-key"] ?? "";
+      if (!profiles.has(key)) profiles.set(key, `prof-${profiles.size + 1}`);
+      return { status: 201, body: { id: profiles.get(key) } };
+    }
     if (path === "/posts") {
       const key = r.headers["idempotency-key"] ?? "";
       const id = `post-${posts.size + 1}`;

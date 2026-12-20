@@ -157,3 +157,59 @@ describe("with live off the order runs and only the send is refused", () => {
       expect(fake.calls.some((c) => c.method === "POST")).toBe(false);
     }, 60_000);
 });
+
+describe("the order's machine and its watch (CAM-06, CAM-15, CAM-16)", () => {
+  const paid = { client: "demo-bakery", order: "o9", at: "2026-12-07T09:00:00Z",
+    event: { id: "ev1" } };
+  it("owns only the scheduling service; paid, it writes the record once "
+    + "and tells the client in both languages, waiting if no connector",
+  async () => {
+    const { scheduleMachine } = await import(
+      "@payroll/marketing-worker-service");
+    const { queuedMessages } = await import(
+      "../../worker-service/src/client-messages");
+    const h = await host(await freshDb());
+    const ran: string[] = [];
+    const m = scheduleMachine(jobsEnv(h, { env: {} } as never, "t"), false,
+      async () => { ran.push("x"); return ["calendar"]; });
+    expect(m.owns("c", "o", "paid-social")).toBe(true);
+    expect(m.owns("c", "o", "logo-identity")).toBe(false);
+    const r = await m.paid(paid);
+    expect(r).toMatchObject({ ok: true });
+    expect(r.message).toMatch(/waits/);
+    await m.paid(paid); // the same payment twice: still one record
+    const recs = pgRecords(h.db, h.time.iso);
+    expect((await recs.list(SCHEDULE_ORDERS)).length).toBe(1);
+    expect(ran).toEqual([]); // not joined: no jobs run
+    const msgs = await queuedMessages(recs, "demo-bakery");
+    expect(msgs).toHaveLength(1);
+    expect(msgs[0]!.en.length).toBeGreaterThan(20);
+    expect(/[؀-ۿ]/.test(msgs[0]!.ar)).toBe(true);
+  }, 60_000);
+  it("joined, it runs the clock at once for the plan and the calendar",
+    async () => {
+      const { scheduleMachine } = await import(
+        "@payroll/marketing-worker-service");
+      const h = await host(await freshDb());
+      const ran: string[] = [];
+      const m = scheduleMachine(jobsEnv(h, { env: {} } as never, "t"), true,
+        async (c) => { ran.push(c); return ["calendar"]; });
+      expect(await m.paid(paid)).toMatchObject({ ok: true,
+        first: "calendar" });
+      expect(ran).toEqual(["demo-bakery"]);
+    }, 60_000);
+  it("the watch sees the order, and its close stops it", async () => {
+    const { scheduleMachine } = await import(
+      "@payroll/marketing-worker-service");
+    const { allOrderWatch } = await import("../src");
+    const h = await host(await freshDb());
+    await scheduleMachine(jobsEnv(h, { env: {} } as never, "t"), false,
+      async () => []).paid(paid);
+    const watch = allOrderWatch(h, { env: {} } as never)!;
+    const f = await watch.facts("demo-bakery");
+    expect(f.some((x) => x.order === "o9")).toBe(true);
+    await watch.close("demo-bakery", "o9", paid.at);
+    const after = await watch.facts("demo-bakery");
+    expect(after.some((x) => x.order === "o9")).toBe(false);
+  }, 60_000);
+});

@@ -1,6 +1,6 @@
 // The seam: one function sends a request. A test scripts it; a live
 // run uses `fetch`. No other place sends anything out of the package.
-import { accountsRequest, readAccounts } from "./accounts";
+import { accountsRequest, profileRequest, readAccounts } from "./accounts";
 import { analyticsRequest, readTotals } from "./insights";
 import {
   campaignRequest, pauseRequest, readSpend, spendRequest,
@@ -41,6 +41,15 @@ export function createZernio(o: { apiKey: string; http?: Http }) {
       const r = await http(accountsRequest(o.apiKey, profileId));
       if (r.status !== 200) throw new Error(`accounts failed: ${r.status}`);
       return readAccounts(r.body);
+    },
+    /** The client's profile, made once (a second call finds it). */
+    async createProfile(i: { name: string; externalId: string }) {
+      const r = await http(profileRequest(o.apiKey, i));
+      const id = (r.body as { id?: unknown } | null)?.id;
+      if (r.status !== 200 && r.status !== 201 || typeof id !== "string") {
+        throw new Error(`profile failed: ${r.status}`);
+      }
+      return id;
     },
     async setQueue(i: { profileId: string; name: string;
       slots: readonly QueueSlot[] }) {

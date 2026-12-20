@@ -10,7 +10,7 @@
 import {
   recordLogoPayment, recordSearchStep, runJobs,
   type SearchRules as Rules, type SearchPorts, type ServiceRecords,
-  markSocialPaid, socialOrderOpen,
+  markSocialPaid, scheduleMachine, socialOrderOpen,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
@@ -111,7 +111,10 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
   if (w.search) out.push(searchMachine(records, run));
   out.push(w.logo ?? logoMachine(records, w.jobs?.logoOrders !== undefined,
     run));
-  if (w.campaigns) out.push(w.campaigns);
+  // the scheduling and campaigns order (4rw): joined with or without its
+  // connector; without it the order is paid and waits, and says so
+  out.push(w.campaigns ?? scheduleMachine(jobsEnv(h, w, owner),
+    w.schedule !== undefined, run));
   return out;
 }
 
