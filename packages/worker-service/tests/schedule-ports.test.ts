@@ -29,7 +29,8 @@ const piece = (id: string, o: Record<string, unknown> = {}) => ({ id,
 
 function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
   pieces?: unknown[]; regulated?: boolean;
-  more?: LinkedAccount[]; platforms?: string[] } = {}) {
+  more?: LinkedAccount[]; platforms?: string[];
+  files?: ScheduleDoors["files"] | null } = {}) {
   const records = memoryRecords();
   const fake = fakeZernio([...ACCOUNTS, ...(o.more ?? [])]);
   const seen: { auth: string; method: string }[] = [];
@@ -41,6 +42,8 @@ function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
       redirectUrl: "https://app.example/linked", live: o.live ?? true } },
     secrets: { get: async (n) => n === "zernio-key"
       ? ("key" in o ? o.key : "sekret-123") : undefined },
+    ...(o.files === null ? {} : { files: o.files ?? { read: async () =>
+      new Uint8Array(8).fill(3) } }),
     socialFacts: async () => ({ regulated: o.regulated ?? false }),
     maySpend: async () => o.pay === false ? { ok: false, reason: "unpaid" }
       : { ok: true },
@@ -101,6 +104,7 @@ describe("the real doors, over fakes", () => {
       const p = await schedulePorts(t.d);
       await expect(p.zernio.post({ content: "x", idempotencyKey: "k",
         platforms: [{ platform: "instagram", accountId: "ig1" }],
+        mediaItems: [{ type: "image", url: "https://cdn.test/a" }],
         scheduledFor: "2026-12-22T15:30:00Z" })).rejects.toThrow(/live/);
       await expect(p.zernio.pauseCampaign("c")).rejects.toThrow(/live/);
       expect(t.seen.some((x) => x.method === "POST")).toBe(false);
@@ -250,3 +254,121 @@ describe("the chain: social order to clock to handler to the account",
         is_aigc: true });
     });
   });
+
+describe("the files of a post (the media route)", () => {
+  const ENV2 = (t: ReturnType<typeof setup>) => ({ records: t.records,
+    settings: SERVICE_DEFAULTS, owner: "t", ports: {}, host: { run: {},
+      ports: { notify: { put: async () => ({ ok: true }) },
+        store: { get: async () => ({ ok: false }) } } } } as never);
+  const approved = (id: string, o: Record<string, unknown> = {}) =>
+    piece(id, { status: "approved", approvedBy: "client", ...o });
+  const run = async (t: ReturnType<typeof setup>, p: Awaited<ReturnType<
+    typeof schedulePorts>>, at = NOW) => {
+    const e = ENV2(t);
+    await scheduleOrderJobs(e, p, "demo-bakery", at);
+    const h = postHandler(e, p, () => at);
+    const outs = [];
+    for (const u of t.queue.splice(0)) outs.push(await h.run({ client:
+      "demo-bakery", payload: (u as unknown as { payload: unknown })
+        .payload } as never, {} as never));
+    return outs;
+  };
+  it("uploads the bytes once, attaches them, names the upload in the "
+    + "record", async () => {
+    const t = setup({ pieces: [approved("a"), approved("b")] });
+    await t.seed();
+    const p = await schedulePorts(t.d);
+    const outs = await run(t, p);
+    expect(outs).toHaveLength(2);
+    expect(t.fake.uploads.size).toBe(1); // the same bytes, one upload
+    const posts = t.fake.calls.filter((c) => c.url.endsWith("/posts"))
+      .map((c) => c.body as { mediaItems: { type: string; url: string }[] });
+    expect(posts.every((b) => b.mediaItems[0]!.url
+      === "https://cdn.fake/m1")).toBe(true);
+    const rec = await t.records.get<{ uploads: { sha256: string }[] }>(
+      "schedule-post", "demo-bakery/o1/a");
+    expect(rec!.uploads[0]!.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect([...t.fake.uploads.values()][0]!.auth).toBeUndefined();
+  });
+  it("planted: bytes swapped after the piece was first seen are refused, "
+    + "the name is the same", async () => {
+    let bytes = new Uint8Array(8).fill(3);
+    const t = setup({ pieces: [approved("a")], files: { read: async () =>
+      bytes } });
+    await t.seed();
+    const p = await schedulePorts(t.d);
+    const e = ENV2(t);
+    await scheduleOrderJobs(e, p, "demo-bakery", NOW);
+    bytes = new Uint8Array(8).fill(4);
+    const out = await postHandler(e, p, () => NOW).run({ client:
+      "demo-bakery", payload: (t.queue[0] as unknown as { payload:
+      unknown }).payload } as never, {} as never);
+    expect(out).toMatchObject({ ok: false });
+    expect(String((out as { cause: string }).cause)).toMatch(
+      /file-changed/);
+    expect(t.fake.posts.size).toBe(0);
+    expect(t.fake.uploads.size).toBe(0);
+  });
+  it("planted: files that cannot be read hold the piece, nothing queued",
+    async () => {
+      for (const files of [null, { read: async () => null }] as const) {
+        const t = setup({ pieces: [approved("a")], files });
+        await t.seed();
+        const p = await schedulePorts(t.d);
+        await run(t, p);
+        const s = await t.records.get<{ held: Record<string, string[]> }>(
+          "schedule-order", "demo-bakery/o1");
+        expect(s!.held.a).toEqual(["media"]);
+        expect(t.fake.posts.size).toBe(0);
+      }
+    });
+  it("planted: a file over the platform's limit holds the piece", async () => {
+    const t = setup({ pieces: [approved("a")], files: { read: async () =>
+      new Uint8Array(9 * 1024 * 1024) } });
+    await t.seed();
+    await run(t, await schedulePorts(t.d));
+    const s = await t.records.get<{ held: Record<string, string[]> }>(
+      "schedule-order", "demo-bakery/o1");
+    expect(s!.held.a).toEqual(["media"]);
+  });
+  const TT = { platforms: ["instagram", "tiktok"], more: [{ accountId: "tt1",
+    platform: "tiktok", username: "b", profileId: "p1", ads: false }] };
+  it("TikTok: creator-info, then a dry run, then the post with its "
+    + "required settings", async () => {
+    const t = setup({ ...TT, pieces: [approved("a", { platform: "tiktok",
+      files: ["a.mp4"] })] });
+    await t.seed();
+    await run(t, await schedulePorts(t.d));
+    const urls = t.fake.calls.map((c) => `${c.method} ${new URL(c.url)
+      .pathname.replace(/^\/v\d+/, "")}`);
+    const i = urls.indexOf("GET /accounts/tt1/tiktok/creator-info");
+    expect(i).toBeGreaterThan(-1);
+    const posts = t.fake.calls.filter((c) => c.url.endsWith("/posts"))
+      .map((c) => c.body as { dryRun?: boolean; tiktokSettings: Record<
+        string, unknown>; mediaItems: { type: string }[] });
+    expect(posts.map((b) => b.dryRun === true)).toEqual([true, false]);
+    expect(posts[1]!.tiktokSettings).toMatchObject({
+      content_preview_confirmed: true, express_consent_given: true,
+      privacy_level: "PUBLIC_TO_EVERYONE", allow_duet: false });
+    expect(posts[1]!.mediaItems[0]!.type).toBe("video");
+    expect(t.fake.posts.size).toBe(1); // the dry run saved nothing
+  });
+  it("planted: no public level, no TikTok post", async () => {
+    const t = setup({ ...TT, pieces: [approved("a", { platform: "tiktok",
+      files: ["a.mp4"] })] });
+    await t.seed();
+    const inner = t.d.http!;
+    t.d.http = async (r) => r.url.includes("creator-info")
+      ? { status: 200, body: { privacyLevels: ["SELF_ONLY"] } } : inner(r);
+    const p = await schedulePorts(t.d);
+    const e = ENV2(t);
+    await scheduleOrderJobs(e, p, "demo-bakery", NOW);
+    const out = await postHandler(e, p, () => NOW).run({ client:
+      "demo-bakery", payload: (t.queue[0] as unknown as { payload:
+      unknown }).payload } as never, {} as never);
+    expect(String((out as { cause: string }).cause)).toMatch(
+      /tiktok-settings/);
+    expect(t.fake.posts.size).toBe(0);
+  });
+});
+

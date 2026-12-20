@@ -7,7 +7,7 @@
 // is sent while `live` is off.
 import {
   schedulePorts, schedulePostHandler, spendGates, serviceSettings,
-  type JobPorts, type SchedulePorts, type UnitGate,
+  type JobPorts, type ScheduleDoors, type SchedulePorts, type UnitGate,
 } from "@payroll/marketing-worker-service";
 import type { Http } from "@payroll/marketing-connect-zernio";
 import type { Handler } from "@payroll/marketing-queue";
@@ -29,7 +29,10 @@ async function regulated(h: ProdHost, client: string): Promise<boolean> {
 
 /** Seams for tests and for a host that sends through its own proxy. */
 export type ScheduleSeams = { owner?: string; http?: Http;
-  maySpend?: UnitGate };
+  maySpend?: UnitGate;
+  /** Where the content order's files are read from; none is built yet
+   * on this host, so without it no piece with files is sent. */
+  files?: ScheduleDoors["files"] };
 
 /** The order's ports and its queue handler, or why it is off. */
 export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
@@ -51,6 +54,7 @@ export async function scheduleWiringOf(h: ProdHost, o: ScheduleSeams = {}):
       socialFacts: async (c) => ({ regulated: await regulated(h, c) }),
       maySpend: o.maySpend ?? spendGates(h.ports.store, h.time.ms).unit,
       ...(o.http ? { http: o.http } : {}),
+      ...(o.files ? { files: o.files } : {}),
       enqueue: (u) => h.queue.enqueue({ client: u.client, kind: u.kind,
         ...(u.uniqueKey ? { key: u.uniqueKey } : {}), payload: u.payload,
         ...(u.notBeforeMs ? { notBeforeMs: u.notBeforeMs } : {}) }) });

@@ -94,7 +94,8 @@ describe("the order on the host, end to end on fakes", () => {
       ...ON.vendors.zernio, live: true } } };
     const h = await host(await freshDb(), WITH_KEY, live);
     const ports = (await registerSchedule(h, { http: fake.http,
-      maySpend: async () => ({ ok: true }) }))!;
+      maySpend: async () => ({ ok: true }), files: { read: async () =>
+        new Uint8Array(8).fill(3) } }))!;
     const rec = pgRecords(h.db, h.time.iso);
     await rec.put(SCHEDULE_ORDERS, "demo-bakery/o1", { profileId: "p1",
       platforms: ["instagram"], campaign: false, periodStart: "2026-12-01",
@@ -137,7 +138,8 @@ describe("with live off the order runs and only the send is refused", () => {
         username: "b", profileId: "p1", ads: false }]);
       const h = await host(await freshDb(), WITH_KEY, ON);
       const ports = (await registerSchedule(h, { http: fake.http,
-        maySpend: async () => ({ ok: true }) }))!;
+        maySpend: async () => ({ ok: true }), files: { read: async () =>
+        new Uint8Array(8).fill(3) } }))!;
       const rec = pgRecords(h.db, h.time.iso);
       await rec.put(SCHEDULE_ORDERS, "demo-bakery/o1", { profileId: "p1",
         platforms: ["instagram"], campaign: false, periodStart:

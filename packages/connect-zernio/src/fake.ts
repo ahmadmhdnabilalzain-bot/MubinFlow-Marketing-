@@ -12,6 +12,9 @@ export type FakeZernio = { http: Http;
     spent: number; body: Record<string, unknown> }>;
   /** Totals the analytics answer gives for a range, by `from` date. */
   totals: Map<string, Totals>;
+  /** What was PUT to the upload address: type, size, and any auth. */
+  uploads: Map<string, { type: string; bytes: number;
+    auth: string | undefined }>;
   /** The next calls to `path` answer with these statuses. */
   failNext: (path: string, statuses: number[]) => void };
 
@@ -21,6 +24,10 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const campaigns: FakeZernio["campaigns"] = new Map();
   const totals = new Map<string, Totals>();
   const profiles = new Map<string, string>();
+  const uploads: FakeZernio["uploads"] = new Map();
+  const tiktokInfo = { privacyLevels: ["PUBLIC_TO_EVERYONE"],
+    postingLimits: { allow_comment: { enabled: true }, allow_duet: {
+      enabled: false }, allow_stitch: { enabled: false } } };
   const fails = new Map<string, number[]>();
   const http: Http = async (r) => {
     const u = new URL(r.url);
@@ -33,6 +40,20 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     if (path === "/accounts") return { status: 200, body: { accounts:
       accounts.filter((a) => a.profileId === u.searchParams.get(
         "profileId")) } };
+    if (path === "/media/presign") {
+      const n = uploads.size + 1;
+      return { status: 200, body: { uploadUrl: `https://upload.fake/u${n}`,
+        publicUrl: `https://cdn.fake/m${n}`, key: `temp/m${n}`,
+        expiresIn: 3600 } };
+    }
+    if (u.hostname === "upload.fake" && r.method === "PUT") {
+      uploads.set(u.pathname, { type: r.headers["content-type"] ?? "",
+        bytes: r.bytes?.length ?? 0, auth: r.headers.authorization });
+      return { status: 200, body: null };
+    }
+    if (/\/accounts\/[^/]+\/tiktok\/creator-info$/.test(path)) {
+      return { status: 200, body: tiktokInfo };
+    }
     if (path === "/profiles") {
       const key = r.headers["idempotency-key"] ?? "";
       if (!profiles.has(key)) profiles.set(key, `prof-${profiles.size + 1}`);
@@ -41,6 +62,8 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     if (path === "/posts") {
       const key = r.headers["idempotency-key"] ?? "";
       const id = `post-${posts.size + 1}`;
+      if (body?.dryRun === true) return { status: 200, body: {
+        canPublish: true } };
       if (posts.has(key)) return { status: 200, body: posts.get(key) };
       posts.set(key, { id, status: "scheduled" });
       return { status: 201, body: posts.get(key) };
@@ -61,6 +84,6 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     }
     return { status: 404, body: null };
   };
-  return { http, calls, posts, campaigns, totals,
+  return { http, calls, posts, campaigns, totals, uploads,
     failNext: (p, s) => { fails.set(p, s); } };
 }

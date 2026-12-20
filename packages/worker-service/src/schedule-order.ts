@@ -10,8 +10,9 @@
 import {
   change, freeInstants, monitorAction, periodBefore, periodRange,
   STARTING_SLOTS,
-  targetFault, totalOf, zernioPlatform, type CampaignApproval,
-  type CampaignPlan, type LinkedAccount, type Totals,
+  targetFault, tiktokSettingsFor, totalOf, zernioPlatform,
+  type CampaignApproval,
+  type CampaignPlan, type LinkedAccount, type MediaFile, type Totals,
 } from "@payroll/marketing-connect-zernio";
 import type { createZernio } from "@payroll/marketing-connect-zernio";
 import {
@@ -24,11 +25,12 @@ import {
   postUnitOf, type NewUnit, type PostPayload,
 } from "@payroll/marketing-queue";
 import { queueClientMessage } from "./client-messages";
+import { attach, tiktokReady, type Uploaded } from "./schedule-media";
 import type { JobEnv, JobRan } from "./jobs";
 import * as say from "./schedule-order-texts";
 
 export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
-  & { caption: string };
+  & { caption: string; media?: MediaFile[] };
 export type ScheduleConfig = { profileId: string; platforms: string[];
   campaign: boolean; periodStart: string; periodDays: number;
   silenceHours: number | "never";
@@ -66,6 +68,9 @@ export type ScheduleState = { step: Step; since: string;
   failures: Record<string, number>; held: Record<string, string[]>;
   /** Times a post was sent back to the queue after a refusal. */
   attempts: Record<string, number>; asked: string[];
+  /** The fingerprint of each piece when it was first seen: what the
+   * client was shown, to be the file that is sent. */
+  shown: Record<string, string>;
   reminded: string[]; campaign?: { plan: CampaignPlan; id?: string;
     warned?: boolean; stopped?: boolean }; reports: string[] };
 
@@ -74,7 +79,7 @@ const COLL = "schedule-order";
 const MAX_TRIES = 3;
 const fresh = (at: string): ScheduleState => ({ step: "link", since: at,
   linked: [], planned: {}, approvals: {}, sent: {}, failures: {}, held: {},
-  attempts: {}, asked: [],
+  attempts: {}, asked: [], shown: {},
   reminded: [], reports: [] });
 
 type Run = { e: JobEnv; p: SchedulePorts; client: string; order: string;
@@ -118,6 +123,7 @@ async function link(r: Run): Promise<"next" | "wait"> {
 async function calendar(r: Run): Promise<"next" | "wait"> {
   const pieces = await r.p.content(r.client, r.order);
   if (pieces.length === 0) return "wait";
+  for (const x of pieces) r.s.shown[x.id] ??= x.fingerprint;
   const gone = (id: string) => !r.s.sent[id] && Date.parse(
     r.s.planned[id]!.publishAt) <= Date.parse(r.at);
   for (const x of pieces) if (r.s.planned[x.id] && gone(x.id)) {
@@ -155,15 +161,19 @@ async function approve(r: Run): Promise<"next" | "wait"> {
   const pieces = await r.p.content(r.client, r.order);
   for (const x of pieces) {
     if (!r.s.planned[x.id] || r.s.approvals[x.id]) continue;
-    if (x.approval) { r.s.approvals[x.id] = x.approval; continue; }
+    const seen = r.s.shown[x.id] ?? x.fingerprint;
+    if (x.approval) {
+      r.s.approvals[x.id] = { ...x.approval, fingerprint: seen };
+      continue;
+    }
     if (x.regulated) continue;
     const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
       step: "client-approve", shownAt: x.shownAt, now: r.at,
       window: r.cfg.silenceHours, regulated: false });
     const age = Date.parse(r.at) - Date.parse(x.shownAt);
     if (v.approved) {
-      r.s.approvals[x.id] = await r.p.approveBySilence(r.client, r.order,
-        x.id, r.at);
+      r.s.approvals[x.id] = { ...await r.p.approveBySilence(r.client,
+        r.order, x.id, r.at), fingerprint: seen };
     } else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
       && !r.s.reminded.includes(x.id)) {
       r.s.reminded.push(x.id);
@@ -284,6 +294,7 @@ async function report(r: Run): Promise<void> {
 
 const POSTS = "schedule-post";
 export type PostResult = { state: "posted" | "failed"; at: string;
+  uploads?: Uploaded[];
   postId?: string; reasons?: string[] };
 const postKey = (r: { client: string; order: string }, piece: string) =>
   `${r.client}/${r.order}/${piece}`;
@@ -324,6 +335,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   if (cfg.closed) return null;
   const key = `${client}/${order}`;
   const s = await e.records.get<ScheduleState>(COLL, key) ?? fresh(at);
+  s.shown ??= {};
   const r: Run = { e, p, client, order, at, cfg, s };
   let waiting: Step | "" = "";
   try {
@@ -393,14 +405,31 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     gateCtx({ ...r, s: { ...s, sent: Object.fromEntries(Object.entries(
       s.sent).filter(([id]) => id !== body.piece)) } }))[0]!;
   if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
-  const got = await p.zernio.post({ content: x.caption, idempotencyKey:
+  const m = await attach(e.records, p.zernio, client, x.media ?? []);
+  const base = { content: x.caption, idempotencyKey:
     `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
       zernioPlatform(body.platform), accountId: body.accountId }],
-  scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade });
+  scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,
+  mediaItems: m.items };
+  let settings: Record<string, unknown> | undefined;
+  if (body.platform === "tiktok") {
+    const dry = async (ts: Record<string, unknown>) => {
+      const r = await p.zernio.post({ ...base, tiktokSettings: ts,
+        dryRun: true, idempotencyKey: `${base.idempotencyKey}:dry` });
+      return (r.body as { canPublish?: boolean } | null)?.canPublish
+        === true;
+    };
+    const t = await tiktokReady(p.zernio, body.accountId, dry);
+    if ("refused" in t) return refuse([t.refused]);
+    settings = t.settings;
+  }
+  const got = await p.zernio.post({ ...base, ...(settings ? {
+    tiktokSettings: settings } : {}) });
   if (got.outcome === "retry") throw new Error("busy: try again");
   if (got.outcome !== "posted") return refuse([`zernio-${got.outcome}`]);
   const id = (got.body as { id?: string } | null)?.id;
-  await put({ state: "posted", at, ...(id ? { postId: id } : {}) });
+  await put({ state: "posted", at, uploads: m.uploads,
+    ...(id ? { postId: id } : {}) });
   await tell(r, `posted/${body.piece}`, say.posted(body.piece,
     gulf(s.planned[body.piece]!.publishAt)));
   return "posted";

@@ -113,6 +113,7 @@ describe("the fake address and the figures", () => {
       .toEqual(["ig1", "ad1"]);
     const post = { content: "Fresh bread", idempotencyKey: "k1",
       platforms: [{ platform: "instagram", accountId: "ig1" }],
+      mediaItems: [{ type: "image" as const, url: "https://cdn.fake/m1" }],
       scheduledFor: "2026-12-21T15:30:00Z" };
     expect((await z.post(post)).outcome).toBe("posted");
     expect((await z.post(post)).outcome).toBe("posted");

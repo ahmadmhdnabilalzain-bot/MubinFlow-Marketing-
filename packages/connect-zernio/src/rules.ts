@@ -14,8 +14,8 @@ export const POSTING_ONLY: readonly ZernioArea[] = ["posting"];
 export const SCOPE_REFUSING =
   ["bluesky", "telegram", "discord", "snapchat", "whatsapp"] as const;
 
-export type Req = { method: "GET" | "POST"; url: string;
-  headers: Record<string, string>; body?: string };
+export type Req = { method: "GET" | "POST" | "PUT"; url: string;
+  headers: Record<string, string>; body?: string; bytes?: Uint8Array };
 
 export type ConnectIn = { platform: string; profileId: string;
   redirectUrl: string; areas?: readonly ZernioArea[];
@@ -64,6 +64,10 @@ export type PostIn = { content: string; idempotencyKey: string;
     platformSpecificData?: Record<string, unknown> }[];
   /** The post is AI-made: each platform that takes a label is sent it. */
   aiGenerated?: boolean;
+  /** Uploaded files, by their public address (media.ts). */
+  mediaItems?: { type: "image" | "video"; url: string; altText?: string }[];
+  /** TikTok's required settings (tiktok.ts); a dry run saves nothing. */
+  tiktokSettings?: Record<string, unknown>; dryRun?: boolean;
   scheduledFor?: string; publishNow?: boolean; isDraft?: boolean;
   queuedFromProfile?: string };
 
