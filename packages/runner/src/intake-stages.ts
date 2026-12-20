@@ -162,6 +162,8 @@ export function stagedChatRules(
     "Keep each turn short: one stage, at most 5 sentences and 3 "
     + "questions, no running summary until the read-back before you set "
     + "`ready`. Keep the draft brief itself in `brief`, not in `say`. "
+    + "Never write a \"Still to settle\" section: the system lists what "
+    + "is unanswered. "
     + "When the client will check something, record it in the brief "
     + "with who checks it and by when.", ""].filter((x) => x !== "")
     .join("\n");
