@@ -281,6 +281,30 @@ describe("the token flow", () => {
   });
 });
 
+describe("limits answer 429 with a wait", () => {
+  it("says how long to wait, on codes and on writes", async () => {
+    const raw = (path: string, init: RequestInit) => handleApi(
+      new Request(`${URL0}${path}`, init), path.split("/").filter(Boolean));
+    let r!: Response;
+    for (let i = 0; i < 10; i++) {
+      r = await raw("/auth/code", { method: "POST", headers: {
+        "content-type": "application/json", "x-forwarded-for": "10.5.5.5" },
+      body: JSON.stringify({ email: "spam2@x.example" }) });
+    }
+    expect(r.status).toBe(429);
+    expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
+    const t = (await login(OWNER, "10.5.5.6")).body;
+    for (let i = 0; i < 40; i++) {
+      r = await raw("/messages", { method: "POST", headers: {
+        authorization: `Bearer ${t.accessToken}`,
+        "content-type": "application/json", "x-forwarded-for": "10.5.5.6" },
+      body: JSON.stringify({ text: "hello" }) });
+    }
+    expect(r.status).toBe(429);
+    expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
+  });
+});
+
 describe("the web cookie", () => {
   it("reads as the same person, and needs JSON to act", async () => {
     const k = w.owner.session;
