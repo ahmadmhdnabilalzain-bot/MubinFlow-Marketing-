@@ -46,7 +46,10 @@ export function readGaps(service) {
   return JSON.parse(fs.readFileSync(`${GAPS_DIR}/${service}.json`, 'utf8'));
 }
 
-const str = (v) => typeof v === 'string' && v.trim().length > 0;
+/** Text is a string, or a list of lines (JSON lines stay under 80). */
+export const flat = (v) => (Array.isArray(v) ? v.join(' ') : v);
+const str = (v) => typeof flat(v) === 'string' && flat(v).trim().length > 0
+  && (!Array.isArray(v) || v.every((x) => typeof x === 'string'));
 
 /** Problems in one row, in plain words. */
 export function rowProblems(row, known) {

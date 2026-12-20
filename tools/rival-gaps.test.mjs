@@ -110,6 +110,15 @@ test('planted: both or neither of aspect and capability', () => {
   assert.match(fileProblems('logo', d).join(), /aspect or a capability/);
 });
 
+test('text may be a list of lines; a list of non-text is refused', () => {
+  const d = closed(readGaps('logo'));
+  d.rows[0].gap = ['a gap told', 'over two lines'];
+  d.rows[1].gap = ['fine', 7];
+  const p = fileProblems('logo', d).join('\n');
+  assert.ok(!p.includes(d.rows[0].id));
+  assert.match(p, new RegExp(`row ${d.rows[1].id}: gap is empty`));
+});
+
 test('docs/plan/rival-gaps.md is the generated index', () => {
   const f = new URL('../docs/plan/rival-gaps.md', import.meta.url);
   assert.equal(fs.readFileSync(f, 'utf8'), indexText());
