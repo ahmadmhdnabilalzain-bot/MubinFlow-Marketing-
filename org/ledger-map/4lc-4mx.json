@@ -2049,10 +2049,15 @@
  {
   "id": "4ty",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "tools/gen-loop-scan.test.mjs",
+   "tools/gen-loop-live.test.mjs"
+  ],
   "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip.",
-  "note": "Five-step generation loop (W-LOOP)."
+  "note": "Loop built; the seat command and social pictures routed.",
+  "fix": "Route the sites in org/gen-loop-sites.json open; real pool."
  },
  {
   "id": "4tz",
