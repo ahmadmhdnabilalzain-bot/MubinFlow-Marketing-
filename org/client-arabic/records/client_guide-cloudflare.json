@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "subject": "client:guide-cloudflare",
+ "textHash": [
+  "e3bc4015d6ae84880d702ba516f7afa55958d87fc62c3641d77c",
+  "2ef1f2915bee"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-cloudflare.title",
+   "ar": [
+    "‏Cloudflare Registrar: توجيه اسم النطاق إلى موقعك ",
+    "الإلكتروني"
+   ],
+   "en": [
+    "Cloudflare Registrar: point your domain name to ",
+    "your website"
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare.intro",
+   "ar": [
+    "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+    "Cloudflare Registrar. وتُعدَّل سجلات DNS الخاصة به ",
+    "في لوحة تحكم Cloudflare."
+   ],
+   "en": [
+    "Use this page when your domain name is registered ",
+    "with Cloudflare Registrar. Its DNS records are ",
+    "edited in your Cloudflare dashboard."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare.s1",
+   "ar": [
+    "سجّل الدخول إلى لوحة تحكم Cloudflare واختر اسم ",
+    "نطاقك."
+   ],
+   "en": [
+    "Sign in to the Cloudflare dashboard and choose your ",
+    "domain name."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare.s2",
+   "ar": "افتح الصفحة `DNS Records` ثم اختر «Add record».",
+   "en": "Open the `DNS Records` page and select `Add record`."
+  },
+  {
+   "id": "client.guide-cloudflare.s3",
+   "ar": [
+    "اختر `A` نوعًا، وأدخل `@` اسمًا (وهو الاسم الرئيس)، ",
+    "وأدخل العنوان الذي زوّدتك به جهة الاستضافة في خانة ",
+    "المحتوى."
+   ],
+   "en": [
+    "Choose `A` as the `Type`, enter `@` as the name ",
+    "(your main name) and the address from your host as ",
+    "the content."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare.s4",
+   "ar": [
+    "اختر «Save». ثم أضف سجلًا ثانيًا: النوع `CNAME` ",
+    "والاسم `www` والوجهة هي الاسم الذي زوّدتك به جهة ",
+    "الاستضافة."
+   ],
+   "en": [
+    "Select `Save`. Add a second record: type `CNAME`, ",
+    "name `www`, target the name your host gave you."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare.s5",
+   "ar": [
+    "انظر إلى «Proxy status»؛ فهو يحدد ما إذا كانت حركة ",
+    "الزوّار تمر عبر Cloudflare. وإذا طلبت تعليمات جهة ",
+    "الاستضافة أن يشير السجل إليها مباشرة فاختر `DNS ",
+    "only`. ثم اختر «Save»."
+   ],
+   "en": [
+    "Look at `Proxy status`. It decides whether ",
+    "visitors' traffic goes through Cloudflare. If your ",
+    "host's instructions ask for the record to point ",
+    "straight to it, choose `DNS only`. Then select ",
+    "`Save`."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare.n1",
+   "ar": [
+    "لتعديل سجل لاحقًا اختر «Edit» عليه، وأجرِ التغيير، ",
+    "ثم اختر «Save»."
+   ],
+   "en": [
+    "To change a record later, select `Edit` on it, make ",
+    "the change and select `Save`."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare.n2",
+   "ar": [
+    "تجدّد Cloudflare Registrar اسم نطاقك تلقائيًا بشكل ",
+    "افتراضي. أبقِ بيانات الدفع في حسابك محدّثة."
+   ],
+   "en": [
+    "Cloudflare Registrar renews your domain name ",
+    "automatically by default. Keep the payment details ",
+    "in your account up to date."
+   ]
+  }
+ ],
+ "date": "2026-12-20T22:07:21.732Z",
+ "verdict": "held",
+ "heldBecause": "the languagetool checker did not run",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "e3bc4015d6ae84880d702ba516f7afa55958d87fc62c3641d77c",
+    "2ef1f2915bee"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": false,
+     "why": "fetch failed",
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}
