@@ -1563,6 +1563,7 @@
       "motionAnimated": "متحرك",
       "motionSave": "احفظ اختياري",
       "motionNotOffered": "الحركة المتحركة غير متاحة بعد. سيُصنع موقعك ثابتًا.",
+      "motionOwnerOnly": "يختار مالك الحساب وحده الحركة، فاطلب منه ذلك.",
       "motionChosen": "اخترت: {motion}.",
       "roundsUsedUp": "استخدمت الجولتين كلتيهما.",
       "hostingTag": "للإرشاد فقط",

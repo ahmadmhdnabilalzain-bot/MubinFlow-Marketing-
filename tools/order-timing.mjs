@@ -43,9 +43,11 @@ export function timeJob(job, paid = {}) {
     minutes: round1((first.t - p) / 60000) };
 }
 
-/** Every job of a table (a client record's `orders` reads the same). */
+/** Every job of a table (a client record's `orders` reads the same; so
+ * does a file that is a bare JSON array of jobs). */
 export function timeTable(table) {
-  const jobs = table?.jobs ?? table?.orders ?? [];
+  const jobs = Array.isArray(table) ? table
+    : table?.jobs ?? table?.orders ?? [];
   return jobs.map((j) => timeJob(j, table?.paid ?? {}));
 }
 
@@ -105,9 +107,14 @@ export function extractTables(text) {
   return tables;
 }
 
-/** A file: JSON as a table, any other text as a filed run. */
+/** A file: JSON as a table (an object, or a top-level array of jobs),
+ * any other text as a filed run. A file that cannot be read is a named
+ * fault in its place, never a throw: the others are still read. */
 export function readFile(path) {
-  const text = fs.readFileSync(path, 'utf8');
+  let text;
+  try { text = fs.readFileSync(path, 'utf8'); } catch (e) {
+    return [{ fault: `${path}: unreadable (${e.code ?? e.message})` }];
+  }
   try { return [JSON.parse(text)]; } catch { return extractTables(text); }
 }
 
@@ -117,12 +124,15 @@ function main(argv) {
     console.error('usage: order-timing.mjs <table.json|run.txt>... [--json]');
     return 2;
   }
-  const results = files.flatMap((f) => readFile(f).flatMap(timeTable));
+  const tables = files.flatMap(readFile);
+  const faults = tables.filter((t) => t?.fault).map((t) => t.fault);
+  const results = tables.filter((t) => !t?.fault).flatMap(timeTable);
+  for (const f of faults) console.error(`fault: ${f}`);
   const groups = perService(results);
   if (argv.includes('--json')) console.log(JSON.stringify(groups, null, 1));
   else for (const g of groups) console.log(line(g));
   if (groups.length === 0) console.log('no job table found');
-  return 0;
+  return faults.length > 0 ? 1 : 0;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

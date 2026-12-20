@@ -170,19 +170,30 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
   return async (client: string, order: string): Promise<Started> => {
     const o = await h.ports.store.get(client, "signup-order", order);
     const service = o.ok ? o.record.service ?? "" : "";
-    // only the verified event the call-back settled counts (4qx): its
-    // record is the one `signup-payment`; with none, nothing is paid
+    // only the verified events the call-back settled count (4qx): the
+    // record is `signup-payment`; with none, nothing is paid. An order
+    // may be paid in more than one event (a part, then the rest): each
+    // distinct event is applied, once, by its id.
     const pays = await h.ports.store.list(client, "signup-payment",
       (x) => x.order === order && x.kind === "paid");
-    const ev = pays.ok ? pays.records[0]?.record : undefined;
+    const seen = new Set<string>();
+    const events = (pays.ok ? pays.records : []).map((r) => r.record)
+      .filter((e) => !seen.has(e.id) && !!seen.add(e.id));
     for (const m of machines) {
       if (!await m.owns(client, order, service)) continue;
-      if (!ev) return { ok: true, message: "no verified payment event "
-        + "is on record for this order: nothing is paid" };
-      const r = await m.paid({ client, order, at: h.time.iso(),
-        event: { id: ev.id, amountFils: ev.amountFils } });
-      return r.ok ? { ok: true, ...(r.message ? { message: r.message }
-        : {}) } : { ok: false, message: r.message ?? "not started" };
+      if (events.length === 0) return { ok: true, message: "no verified "
+        + "payment event is on record for this order: nothing is paid" };
+      let first: string | undefined;
+      const said: string[] = [];
+      for (const ev of events) {
+        const r = await m.paid({ client, order, at: h.time.iso(),
+          event: { id: ev.id, amountFils: ev.amountFils } });
+        if (!r.ok) return { ok: false, message: r.message ?? "not started" };
+        first ??= r.first;
+        if (r.message) said.push(r.message);
+      }
+      return { ok: true, ...(first ? { first } : {}),
+        ...(said.length ? { message: said.join("; ") } : {}) };
     }
     return { ok: true, message: `${service || order}: no order machine `
       + "is joined for it on this host" };

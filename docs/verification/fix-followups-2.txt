@@ -1,0 +1,21 @@
+FIX-FOLLOWUPS-2 live runs (one block per item that is a flow)
+
+item 3, live 4:5 loop (postLoop through renderPiece, real ffmpeg render):
+item 3 live 4:5 loop: 1080x1350, 120 frames, 4s, first-vs-last frame diff 0.112 (limit 1.5)
+item 1: caption/alt text of a piece whose hook and beats carry run marks:
+  caption: "A cot that is safe and calm" ... 
+  altText: "Cot glow. Slide 1: a cot in a room. Slide 2: the bed."
+items 1,2: Arabic poster cover with a ==marker== run, rendered in Chromium (1080x1350)
+  render audit findings: []
+  marker: {"fontPx":116,"lineBoxes":[[135,355],[283,503]],"bandPx":133.4,"bandEm":1.15} (the band is 1.15em of the glyph run; the line boxes the font gives are 1.9em and overlapped by 72 px before the fix)
+item 1: reflowed headline shows: "A slow afternoon tea"
+item 4: motionOffered through the host's real website makers (tools/lib/website-makers.mjs)
+  switch on, no maker joined (the runner has the named gap): false
+  switch on, a maker joined at seams.website: true
+  switch off, a maker joined: false
+item 7: rename failed mid-write: "disk went away"; order.json untouched: true; folder holds ["order.json"]
+  next tick: payments [["e1",true,100],["e2",true,250]]; folder ["order.json"]
+item 12: orderStarter with two paid events (one told twice) gave the machine ["e1:100","e2:250"]
+
+item 13: the shared chain is proved with the three.js passes standing in (tests/post-chain.test.ts); the WebGL browser test is not run here (no GPU browser run).
+items 5, 6, 8, 9, 10, 11: each has a failing-before test; none is a flow that spends or contacts anyone.

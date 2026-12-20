@@ -108,4 +108,19 @@ describe("variantsOf", () => {
       }
     }
   });
+
+  it("shows a client no run mark in labels, rows or the count", () => {
+    const r = variantsOf(brief({ axes: { ...brief().axes,
+      hooks: ["One **glass** is ==enough=="] } }));
+    const rows = labelRows(r.variants).join("\n");
+    expect(rows).not.toMatch(/[*=]/);
+    expect(r.variants[0]!.labels.hook).toBe("One glass is enough");
+    expect(r.variants[0]!.plan.slides[0]!.copy.headline)
+      .toBe("One **glass** is ==enough==");
+    // the marks do not count against the 70-character limit
+    const pad = "a".repeat(66);
+    const ok = variantsOf(brief({ axes: { ...brief().axes,
+      hooks: [`**${pad}**`] } }));
+    expect(ok.dropped).toEqual([]);
+  });
 });

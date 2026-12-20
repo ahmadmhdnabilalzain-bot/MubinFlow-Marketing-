@@ -1,5 +1,7 @@
 import { checkCopyFor, getCopyLimit } from
   "@payroll/marketing-delivery-profiles";
+import { marketingVisibleOf as seen } from
+  "@payroll/marketing-social-templates";
 import type { PieceSpec } from "@payroll/marketing-package-plan";
 import type { Network, Piece } from "./types";
 
@@ -25,8 +27,9 @@ const LIMIT: Record<Network, string> = { instagram: "instagram.caption",
 
 /** What the picture says to someone who cannot see it. */
 function altOf(s: PieceSpec): string {
-  const pics = s.beats.map((b) => b.picture.trim()).filter(Boolean);
-  const lead = s.cover.trim();
+  const pics = s.beats.map((b) => seen(b.picture).trim())
+    .filter(Boolean);
+  const lead = seen(s.cover).trim();
   const body = s.kind === "carousel"
     ? pics.map((x, i) => `Slide ${i + 1}: ${x}.`).join(" ")
     : (pics[0] ?? "") + ".";
@@ -40,15 +43,16 @@ export function wordsOf(p: Piece): Words {
     // Instagram takes no caption on a story (connect-meta refuses one).
     return { caption: "", hashtags: [], altText: altOf(s), title: null };
   }
-  const last = s.beats.at(-1)?.text.trim() ?? "";
-  const lines = [s.hook.trim(), last && last !== s.hook.trim() ? last
+  const hook = seen(s.hook).trim();
+  const last = seen(s.beats.at(-1)?.text ?? "").trim();
+  const lines = [hook, last && last !== hook ? last
     : ""].filter(Boolean);
   const hashtags = tagsOf(p);
   const body = lines.join("\n\n");
   const caption = p.network === "youtube" ? body
     : `${body}\n\n${hashtags.join(" ")}`;
   return { caption, hashtags, altText: altOf(s),
-    title: p.network === "youtube" ? s.hook.trim() : null };
+    title: p.network === "youtube" ? hook : null };
 }
 
 /** The first published limit the words break, or undefined. */

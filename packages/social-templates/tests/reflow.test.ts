@@ -103,6 +103,14 @@ const FULL_AR: SlideCopy = {
       expect(ar).toContain("٤٩ درهم");
     });
 
+    it("shows no run mark in a reflowed headline (cm-ss-runs)", () => {
+      const copy = { ...EN, headline: "A **slow** ==afternoon== ~tea~" };
+      const html = reflowPage({ ...base, shape: "2:3", copy });
+      expect(html).toContain("A slow afternoon tea");
+      const h1 = /<h1>(.*?)<\/h1>/s.exec(html)![1]!;
+      expect(h1).toBe("A slow afternoon tea");
+    });
+
     it("holds the focal point in the crop", () => {
       const f = reflowPage({ ...base, shape: "4:3",
         focus: { x: 0.2, y: 0.75 } });

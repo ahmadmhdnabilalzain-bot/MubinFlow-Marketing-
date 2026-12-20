@@ -3,6 +3,8 @@
 // size (a cover-fit crop, never a stretch) and checked against the
 // delivery profile.
 import path from "node:path";
+import { marketingVisibleOf as seen } from
+  "@payroll/marketing-social-templates";
 import { checkFile } from "@payroll/marketing-delivery-profiles";
 import { pictureCount } from "@payroll/marketing-spec-cost";
 import { ffmpeg } from "./ff";
@@ -69,7 +71,8 @@ export async function makeStills(c: Ctx): Promise<PieceMade> {
   if (c.refs.social) files = await laidSocial(c, raws);
   else {
     for (const [i, raw] of raws.entries()) {
-      files.push(await laid(c, raw, c.spec.beats[i]?.text ?? "", i));
+      files.push(await laid(c, raw,
+        seen(c.spec.beats[i]?.text ?? ""), i));
     }
   }
   for (const f of files) {
@@ -93,7 +96,7 @@ async function readStills(c: Ctx, files: string[]): Promise<void> {
     await import("./readback");
   const { wordsOf } = await import("./ocr-local");
   for (const [i, f] of files.entries()) {
-    const text = c.spec.beats[i]?.text;
+    const text = seen(c.spec.beats[i]?.text ?? "");
     if (!text) continue;
     const want = wordsOf(text);
     const read = c.refs.social ? readWhole : readBand;

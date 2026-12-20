@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
   marketingMixArgs, marketingPlaceCues, marketingRenderWalkthrough,
-  probe, formatNames, formats, type Format,
+  probe, formats, type Format,
 } from "../src";
 import { mixCues } from "../src/walkthrough/mix";
 import { brand } from "./fixtures";
@@ -28,8 +28,12 @@ const hashes = (file: string): string => execFileSync("ffmpeg",
   .split("\n").filter((l) => l && !l.startsWith("#"))
   .map((l) => l.split(",").pop()!.trim()).join("\n");
 
+// A walkthrough is drawn for three canvases (its spec says which); the
+// 4:5 format is the post loop's.
+const WALK_FORMATS: Format[] = ["16:9", "9:16", "1:1"];
+
 describe("a six-second walkthrough in each format", () => {
-  it.each(formatNames)("%s has 180 frames, 6 s and its size", async (f) => {
+  it.each(WALK_FORMATS)("%s has 180 frames, 6 s and its size", async (f) => {
     const info = probe(await render(`wt-${f.replace(":", "x")}`, f));
     expect(info.frames).toBe(180);
     expect(info.duration).toBeCloseTo(6, 1);

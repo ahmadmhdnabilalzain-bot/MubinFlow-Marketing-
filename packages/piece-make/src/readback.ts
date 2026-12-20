@@ -1,6 +1,8 @@
 // Text read back from the finished film: a frame mid-beat is saved and
 // read by the OCR; every word that was drawn must come back. An Arabic
 // line that was set unjoined or reversed does not read back.
+import { marketingVisibleOf as seen } from
+  "@payroll/marketing-social-templates";
 import path from "node:path";
 import type { PieceSpec } from "@payroll/marketing-spec-cost";
 import { ffmpeg } from "./ff";
@@ -74,14 +76,15 @@ export async function readBack(spec: PieceSpec, secs: number[],
   film: string, ocr: Ocr, dir: string, log: Log): Promise<Seen[]> {
   const out: Seen[] = [];
   for (const [i, b] of spec.beats.entries()) {
-    if (!b.text) continue;
+    const text = seen(b.text);
+    if (!text) continue;
     const at = b.t + (secs[i] as number) * 0.5;
     const png = await frameAt(film, at, path.join(dir, `read-${i}.png`));
-    const lang = isArabic(b.text) ? "ar" : "en";
-    const want = wordsOf(b.text);
+    const lang = isArabic(text) ? "ar" : "en";
+    const want = wordsOf(text);
     const got = await readBand(png, lang, ocr, dir);
     const ok = matched(want, got) >= need(want.length, lang);
-    out.push({ beat: i, text: b.text, lang, want, got, ok });
+    out.push({ beat: i, text, lang, want, got, ok });
     log.add("readback", `beat ${i + 1} (${lang}): read ${matched(want,
       got)} of ${want.length} words back${ok ? "" : ": FAILED"}`);
   }

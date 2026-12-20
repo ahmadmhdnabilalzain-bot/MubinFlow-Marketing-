@@ -14,7 +14,7 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
   if (r.ok && r.url) redirect(r.url);
   const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code ?? "other",
     m: String(r.message ?? "").slice(0, 200) });
-  redirect(`/client/job/${job}?${u}`);
+  redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
 }
 
 export const saveHosting = async (f: FormData) =>
@@ -50,5 +50,5 @@ export async function chooseMotionAction(f: FormData) {
     String(f.get("motion") ?? ""));
   const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code,
     m: r.message.slice(0, 200) });
-  redirect(`/client/job/${job}?${u}`);
+  redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
 }
