@@ -52,6 +52,11 @@ export type RunnerConfig = {
    * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
   services?: readonly string[]
     | ((t: MarketingTask) => Promise<readonly string[]>);
+  /** The services whose pool the call carries (LEDGER 4tz), when they
+   * are not the job's: a council sitting, which may open every pack,
+   * carries the rules once and the pool of the service in question
+   * only. Unset, the job's services. `[]` is refused by the door. */
+  doorServices?: readonly string[];
   /** The generation loop's config (a test's own); else org/gen-loop.json. */
   loop?: unknown;
   /** Text put before the first message of every run (the pool segments
@@ -205,7 +210,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
       role: t.agent, root: cfg.jobsRoot,
-      services: [...services], kind: t.step }, () => session.run({
+      services: [...(cfg.doorServices ?? services)],
+      kind: t.step }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       ...(marketingBatchable(t.artifact, tools.length, native.length)

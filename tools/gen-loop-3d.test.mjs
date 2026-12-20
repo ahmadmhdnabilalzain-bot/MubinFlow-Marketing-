@@ -25,7 +25,8 @@ test("picture, review on Opus, adjusted plan, final picture and mesh",
     const ask = async (c) => model({ ...c, segments: [...String(
       c.carried).matchAll(/## segment (\S+)/g)].map((m) => ({
         id: m[1] })) });
-    const r = await makeModel3d("a baby cot", "J-3d:1", { ...seams(log),
+    const r = await makeModel3d("a baby cot", "J-3d:1", {
+    service: "website", ...seams(log),
       ask, config: config(false), premake: openGate() });
     assert.equal(r.held, false);
     assert.equal(r.record.status, "final");
@@ -44,7 +45,8 @@ test("picture, review on Opus, adjusted plan, final picture and mesh",
 test("held (4ts): the draft picture is made, no model is final",
   async () => {
     const log = [];
-    const r = await makeModel3d("a baby cot", "J-3d:2", { ...seams(log),
+    const r = await makeModel3d("a baby cot", "J-3d:2", {
+    service: "website", ...seams(log),
       ask: async (c) => fakeModel()({ ...c, segments: [] }),
       config: config(true), premake: openGate() });
     assert.equal(r.held, true);
@@ -55,6 +57,7 @@ test("held (4ts): the draft picture is made, no model is final",
 test("the pre-make pause refuses before any render call", async () => {
   const log = [];
   await assert.rejects(() => makeModel3d("a baby cot", "J-3d:3", {
+    service: "website",
     ...seams(log), ask: async (c) => fakeModel()({ ...c, segments: [] }),
     config: config(false),
     premake: { ...openGate(), visualMaking: { paused: true } } }),

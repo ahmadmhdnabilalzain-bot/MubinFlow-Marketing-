@@ -86,7 +86,7 @@ export async function makeModel3d(what, job, d) {
       bytes: await get(pic) }], note: 'the picture and its model',
     model: 'hunyuan-3d-v3.1', route: 'fal' };
   };
-  return generateWith({ id: job, kind: '3d', service: d.service ?? 'website',
+  return generateWith({ id: job, kind: '3d', service: d.service,
     madeBy: 'gateway-picture+image-to-3d+blender-clean',
     premakeKind: 'models-3d', premakeConfig: d.premake,
     task: 'Write the description of one product for a studio picture '

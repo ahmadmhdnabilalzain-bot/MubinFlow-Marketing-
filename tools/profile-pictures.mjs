@@ -39,7 +39,7 @@ const BRIEF_RULES = 'Write the art direction for two photographs for the '
   + 'JSON only: {"hero":"...","detail":"..."} each 60 to 120 words.';
 
 /** The loop's render port (LEDGER 4ty): one Nano Banana 3 picture. */
-async function imageOf(prompt, step, d) {
+async function imageOf(prompt, step, d, planId) {
   const m = await import(new URL('packages/media-gen/src/index.ts',
     here).href);
   const { motionNoteCheck } = await import(new URL(
@@ -54,8 +54,8 @@ async function imageOf(prompt, step, d) {
   const ctx = { client: 'agency', key: 'x', http: d.http ?? gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
-  const got = await withUsage({ job: JOB, step, role: 'graphic-designer' },
-    () => m.runFalOp(ctx, op));
+  const got = await withUsage({ job: JOB, step, role: 'graphic-designer',
+    planId }, () => m.runFalOp({ ...ctx, planId }, op));
   if (got.ok === false) throw new Error(`image call failed: ${got.message}`);
   if (!got.files?.[0]) throw new Error('no picture came back');
   const bytes = Buffer.from(got.files[0]);
@@ -75,8 +75,8 @@ function pictureLoop(k, direction, ask, d) {
       + `prompt only.\n\n${direction}` },
   (c) => withUsage({ job: JOB, step: step(c.step), role:
     'graphic-designer' }, () => ask(c)),
-  { config: d.config, render: ({ plan, stage }) => imageOf(plan,
-    step(`render-${stage}`), d) });
+  { config: d.config, render: ({ plan, stage, planId }) => imageOf(plan,
+    step(`render-${stage}`), d, planId) });
 }
 
 export async function main() {

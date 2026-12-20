@@ -17,6 +17,9 @@ export type UsageCaller = {
   /** The guideline files the plan lists answers for (4tn, 4tp). */
   checklist?: string[] | undefined;
   premake?: unknown;
+  /** A render's plan: the id of the pool-carrying call that wrote its
+   * prompt (LEDGER 4tz). */
+  planId?: string | undefined;
   /** The services the step serves, and its step kind: carried with
    * the caller (the runner sets both); the gateway does not price on them. */
   services?: string[] | undefined; kind?: string | undefined;
@@ -36,6 +39,8 @@ export const USAGE_FILE: string;
 export const CAP_FILE: string;
 export function lastRefusal(): string | null;
 export function withUsage<T>(c: UsageCaller, fn: () => T): T;
+export function serviceOfJob(root: string | undefined, job: string):
+  string | string[] | undefined;
 export function jobDir(root: string, job: string): string | null;
 export function nowUae(d?: Date): string;
 export function readUsage(dir: string): UsageLine[];

@@ -10,9 +10,9 @@ const req = (path, body) => readRequest(
 const body = { model: "claude-sonnet-5-5", max_tokens: 1000,
   messages: [{ role: "user", content: "x".repeat(400) }] };
 
-test("the Messages route is paid, the batch and count routes are not", () => {
+test("the Messages route and a batch submission are paid, count is not", () => {
   assert.equal(isPaid(req("/v1/messages", body)), true);
-  assert.equal(isPaid(req("/v1/messages/batches", body)), false);
+  assert.equal(isPaid(req("/v1/messages/batches", body)), true);
   assert.equal(isPaid(req("/v1/messages/count_tokens", body)), false);
 });
 
@@ -80,11 +80,10 @@ const results = (rows) => rows.map((m) => JSON.stringify({
 const getRes = () => readRequest("https://api.anthropic.com/v1/messages"
   + "/batches/msgbatch_a1/results", "GET", undefined);
 
-test("batch results are paid, the batch status and create are not", () => {
+test("batch results are paid, the batch status is not", () => {
   assert.equal(isPaid(getRes()), true);
   assert.equal(isPaid(readRequest("https://api.anthropic.com/v1/"
     + "messages/batches/msgbatch_a1", "GET")), false);
-  assert.equal(isPaid(req("/v1/messages/batches", body)), false);
   assert.equal(modelOf(getRes()), "batch");
 });
 
@@ -133,4 +132,20 @@ test("the gateway files a batch's results with model and cost",
   assert.equal(l.model, "claude-opus-5-5");
   assert.equal(l.costUsd, (2000 * 2 + 100 * 10) / 1e6);
   assert.equal(l.order, "o-1");
+});
+
+test("a batch submission is held at half price, cost read at results", () => {
+  const one = { model: "claude-sonnet-5-5", max_tokens: 1000, messages: [
+    { role: "user", content: "x".repeat(400) }] };
+  const r = req("/v1/messages/batches", { requests: [
+    { custom_id: "a", params: one }, { custom_id: "b", params: one }] });
+  assert.equal(modelOf(r), "claude-sonnet-5-5");
+  const e = estimateCall(r);
+  const p = (k) => priceRow(k).micros;
+  assert.equal(e.micros, 0.5 * 2 * (101 * p("anthropic/claude-sonnet-5-5:in")
+    + 1000 * p("anthropic/claude-sonnet-5-5:out")));
+  const a = readAnswer(r, e, 200, { "content-type": "application/json" },
+    Buffer.from(JSON.stringify({ id: "msgbatch_a1" })));
+  assert.equal(a.micros, 0);
+  assert.equal(a.basis, "batch-submitted");
 });

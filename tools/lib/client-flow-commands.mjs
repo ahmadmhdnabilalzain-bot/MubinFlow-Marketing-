@@ -28,10 +28,11 @@ export function liveAsk(job, service) {
     const { chatAsk } = await import('./gen-loop-chat.mjs');
     // a talk to the client is a generation (4ty) that must not stop:
     // the loop, not held; the Opus review waits for the owner's hold
+    // the call names its service, or the door refuses it (4tz)
     const talk = chatAsk((a) => withUsage({ job, step: `client-talk-${
-      a.step ?? 'ask'}`, role: seat, service: service ?? 'website' },
-    () => claudeAsk(a)), { services: [service ?? 'website'],
-      usage: { job, role: seat, service: service ?? 'website' } });
+      a.step ?? 'ask'}`, role: seat, service }, () => claudeAsk(a)),
+    { services: [].concat(service ?? []),
+      usage: { job, role: seat, service } });
     return talk({ model: 'claude-sonnet-5-5', system, task });
   };
 }

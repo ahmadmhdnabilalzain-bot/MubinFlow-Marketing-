@@ -116,6 +116,9 @@ export type GeneratingMediaOptions = {
 
 /** What an adapter is given for one call. */
 export type CallContext = {
+  /** The id of the pool-carrying plan call that wrote the prompt of this
+   * render; a render with none is refused (LEDGER 4tz). */
+  planId?: string;
   /** Joins a queued film to the fault and callback parts. */
   join?: import("./job-join").QueueJoin;
   client: string; key: string; http: Http; timeoutMs: number;
