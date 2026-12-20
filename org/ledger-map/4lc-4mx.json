@@ -1387,7 +1387,13 @@
    "packages/client-api/tests/api.test.ts",
    "apps/web/tests/client-api.test.ts",
    "test: 4qw: the client record keeps the phone; no phone sign-in path exists",
-   "test: takes no phone number as a way in"
+   "test: takes no phone number as a way in",
+   "apps/web/tests/sign-in-security.test.ts: its tries are limited",
+   "apps/web/tests/limit-store.test.ts: limits in memory, Postgres",
+   "apps/web/tests/sign-in-code.test.ts: a code lapses",
+   "apps/web/tests/safe.test.ts: frames only on named hosts",
+   "packages/signup/tests/parts.test.ts: finish needs the own proof",
+   "docs/verification/live-security-2026-12-20.md"
   ],
   "why": "owner: email OTP only; phone kept in the client record"
  },
