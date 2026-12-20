@@ -56,4 +56,11 @@ describe("a spec that copies a reference note is refused (4pk)", () => {
     expect(text).toContain("Book in minutes");
     expect(text).toContain("brushed aluminium");
   });
+
+  it("4pk: a spec with no note check supplied is refused", () => {
+    const skip = marketingWalkthrough as unknown as
+      (...a: unknown[]) => unknown;
+    expect(() => skip(brand, spec(), undefined, undefined))
+      .toThrow(/no reference-note check/);
+  });
 });
