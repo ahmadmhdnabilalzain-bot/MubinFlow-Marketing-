@@ -81,3 +81,4 @@ export * as webBPost from "./web-b/post";
 export * as webBFluid from "./web-b/fluid";
 // web-b clip
 export * as webBClip from "./web-b/clip";
+export * as webBKtx2 from "./web-b/ktx2";
