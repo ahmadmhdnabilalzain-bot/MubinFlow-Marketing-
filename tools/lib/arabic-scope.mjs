@@ -37,8 +37,6 @@ export const RULES = [
   'read at load through marketingGatePairs: English until a record'),
   Q(['org/services.json', 'packages/contract/src/marketing-product.ts'],
     'service names (generated)'),
-  Q(['tools/lib/client-questions.mjs', 'tools/lib/watermark.mjs'],
-    'messages the flow tools write'),
   M(['packages/page-templates/src/', 'packages/proof-cafe/src/',
     'packages/proof-clinic/src/', 'packages/proof-gpu/src/',
     'packages/proof-scroll/src/', 'packages/ui-library/src/samples.ts',
@@ -49,7 +47,7 @@ export const RULES = [
     'packages/proof-law/src/', 'packages/ui-library/src/samples-ar.ts',
     'packages/brand-kit/src/guide-ar.ts', 'packages/signup/src/',
     'org/product-names.json', 'tools/lib/product-names.mjs',
-    'tools/lib/read-back-facts.mjs'],
+    'tools/lib/read-back-facts.mjs', 'tools/lib/client-questions.mjs'],
   'digits, language names, match vocabulary and detectors; the '
     + 'text itself moved to the store'),
   S('tools/lib/readback-testkit.mjs', 'a test kit'),
