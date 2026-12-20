@@ -315,3 +315,21 @@ test("fal without NODE_USE_ENV_PROXY is refused with a clear message", () => {
   assert.equal(proxyProblem("google", { HTTPS_PROXY: "x" }, native), null);
   assert.equal(proxyProblem("fal", { HTTPS_PROXY: "x" }, () => 1), null);
 });
+
+test("planted: an SDK query outside the door is named", () => {
+  const bad = 'import { query } from "@anthropic-ai/claude-agent-sdk";\n'
+    + "const q = query({ prompt });";
+  assert.match(fileProblems("packages/x/src/y.ts", bad)[0],
+    /outside the door/);
+  assert.deepEqual(fileProblems("packages/x/src/y.ts", bad
+    + "\ngatedCommand(s, async (k) => k.text);"), []);
+});
+
+test("every expected standard is a module the door attaches", () => {
+  const reg = registry(REPO);
+  const files = reg.modules.flatMap((m) => m.files);
+  for (const f of reg.expectedStandards) assert.ok(files.includes(f), f);
+  const k = assemble("copywriter");
+  assert.deepEqual(reg.expectedStandards.map((f) => path.basename(f,
+    ".md")).filter((id) => !k.rules.modules.some((m) => m.id === id)), []);
+});
