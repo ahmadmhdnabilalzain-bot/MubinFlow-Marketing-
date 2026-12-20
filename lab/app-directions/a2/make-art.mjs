@@ -1,37 +1,48 @@
-// node make-art.mjs   Writes assets/art/c1..c5.jpg through the image door.
-// Needs a key behind the relay. Without one it stops: nothing is spent.
-// Cap: USD 8 for the whole job. English prompts, no text in the pictures.
+// node --import tsx make-art.mjs [n..]
+// Writes assets/art/c1..c5.jpg: Nano Banana 3 on fal, through the
+// repo's typed, metered path (tools/lib/preview-image.mjs). No key in
+// this session: the proxy adds it. Cap USD 8 for the job. English
+// prompts only, no letters in the picture. Each stand-in render is
+// the composition reference; the prompt asks for a real photograph.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GEMINI_V1BETA, geminiFetch } from '../../../tools/lib/gemini-door.mjs';
-import { jobDir, withUsage, writeCap } from '../../../tools/lib/usage.mjs';
+import { makeImage } from '../../../tools/lib/preview-image.mjs';
+import { gatedHttp, jobDir, withUsage, writeCap }
+  from '../../../tools/lib/usage.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
-const JOB = 'INT-a2-art', MODEL = 'gemini-2.5-flash-image';
-const base = 'Studio photograph of a perfume bottle, soft window light, '
-  + 'real glass and metal, shallow depth of field, no text, no letters, ';
+const JOB = 'INT-a2-art';
+const BASE = 'Real studio photograph of a luxury perfume bottle on a '
+  + 'surface, shot on a medium format camera, natural imperfections, '
+  + 'soft falloff, fine glass reflections, shallow depth of field, '
+  + 'quiet and expensive, no text, no letters, no logo. Keep the '
+  + 'composition and colour of the reference but make it a photograph. ';
 const SCENES = [
-  'warm sandstone surface, amber evening light',
-  'dark lacquered wood, a single warm rim light',
-  'deep green velvet, gold highlights',
-  'pale stone, cool pearl light',
-  'black marble, copper reflections',
+  'Warm sandstone surface, amber evening light.',
+  'Dark lacquered wood, one warm rim light.',
+  'Deep green velvet, gold highlights.',
+  'Pale stone, cool pearl light.',
+  'Black marble, copper reflections.',
 ];
+// The proxy swaps the key; fal wants the id:secret shape, so a dummy.
+const DUMMY = 'Key 00000000-0000-0000-0000-000000000000:'
+  + '00000000000000000000000000000000';
+const http = (r) => gatedHttp(r.headers?.authorization
+  ? { ...r, headers: { ...r.headers, authorization: DUMMY } } : r);
+const want = process.argv.slice(2).map(Number);
 const dir = jobDir(root, JOB);
+fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 8);
-await withUsage({ root, job: JOB, dir }, async () => {
-  for (const [i, s] of SCENES.entries()) {
-    const url = `${GEMINI_V1BETA}models/${MODEL}:generateContent`;
-    const res = await geminiFetch(url, { method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: base + s }] }] }) });
-    if (!res.ok) { console.error('stopped:', res.status, await res.text());
-      process.exit(1); }
-    const j = await res.json();
-    const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-    if (!part) { console.error('no image returned'); process.exit(1); }
-    fs.writeFileSync(path.join(here, `assets/art/c${i + 1}.jpg`),
-      Buffer.from(part.inlineData.data, 'base64'));
-  }
-});
+await withUsage({ root, job: JOB, dir, step: 'art', role: 'worker' },
+  async () => {
+    for (const [i, s] of SCENES.entries()) {
+      if (want.length && !want.includes(i + 1)) continue;
+      const file = path.join(here, `assets/art/c${i + 1}.jpg`);
+      const bytes = fs.readFileSync(file);
+      const r = await makeImage({ prompt: BASE + s,
+        refs: [{ label: 'composition', bytes }] }, { http });
+      fs.writeFileSync(file.replace('.jpg', '-photo.png'), r.png);
+      console.log(i + 1, 'cost USD', r.costUsd);
+    }
+  });

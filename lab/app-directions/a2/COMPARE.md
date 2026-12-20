@@ -19,5 +19,4 @@ is real and recorded.
 Still behind: the owner's picture has a real lit scene around the glass
 (a plinth, a bright rim glow, true depth) so the panel reads as an
 object. Mine is a flat gradient behind a full-width deck, so it reads
-as a screen. The concept pictures are stand-ins too. This is the next
-thing to fix.
+as a screen. This is the next thing to fix.

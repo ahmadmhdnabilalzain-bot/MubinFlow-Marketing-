@@ -17,9 +17,9 @@
 | No idle bouncing, pulsing, spinning | Nothing animates at rest. Rings turn slowly only as state rings, and stop under reduced motion. |
 | Press feedback under 50 ms | `.press` lifts brightness and scales 0.985 with a 40 ms transition. |
 | Thin scrollbars | Styled in `base.css`; page scroll stays native. |
-| No neon, no stock 3D clip art, no avatars | Palette is ink and slate with one yellow; initials chip only. **Gap:** the five concept stills are stand-in renders. |
+| No neon, no stock 3D clip art, no avatars | Palette is ink and slate with one yellow; initials chip only. The five pictures are generated photographs. |
 | No inline SVG over 28 px, no SVG art | Icons are 20 px; the wordmark is an `<img>` of the supplied file. |
-| No flat shape art, no wireframe previews | Previews are pictures. **Gap:** they are stand-ins until real renders exist. |
+| No flat shape art, no wireframe previews | Previews are pictures. Previews are photographs, not wireframes. |
 | Obsidian glass, heavy blur, 0.5 px edges | Void #08080a, 40 px blur, specular inset edge. |
 | Accent about 10 % or less | Yellow only on status dots, the active label, the main pill text and rings. |
 | Three radii | 12, 20, 32 px, plus the pill. |

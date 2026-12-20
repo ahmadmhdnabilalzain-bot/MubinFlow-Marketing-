@@ -14,14 +14,15 @@ the recording. Score 1 to 5. Anything under 4 is fixed or named as a gap.
 | Iridescent light on metallic edges | 3 | Conic edge glide on the deck and a sheen on the rings. Metal reads weakly; needs a real environment reflection. |
 | 60 fps | 3 | Frame-stepped recording is exact 60. Live trace under throttle is in `perf/`. Software GL only. |
 | Ultra-clean big-tech reveal | 3 | Layout and type are clean. The picture content is the weak part. |
-| Octane-render finish | 2 | Not reached. The five concept pictures are stand-in WebGL renders and read as CG. |
+| Octane-render finish | 3 | Real photographs now; glass reads well. Same bottle in all five, and the deck itself is not yet a lit object. |
 
-## The blocker
+## Imagery
 
-Real photographs need Nano Banana through the image door. It answered
-"no key" from this sandbox, so nothing was generated or spent. Until
-that is fixed the pass mark ("Apple, Meta or OpenAI would ship it
-unchanged") is not met and I will not claim it.
+Pictures are now Nano Banana 3 photographs (see README). They read as a
+studio set, clearly better than the stand-in renders, but still show the
+smooth, centred look of generated images and share one bottle shape. A
+fair viewer may still guess they were generated, so the Octane line is
+scored 3, not higher, and the pass mark is not claimed.
 
 ## Loop used
 
@@ -34,8 +35,8 @@ space (deck fills the viewport).
 
 ## Part C self-audit (no "AI look")
 
-Waxy or plastic surfaces: only in the stand-in pictures (named gap).
-Default generator look: none, nothing was generated. Glowing orbs, mesh
+Waxy or plastic surfaces: the caps and glass are a little too clean.
+Default generator look: partly, centred product on a glow (named gap). Glowing orbs, mesh
 or aurora blobs: none; rings are thin arcs. Fake dashboards: none, the
 rings carry real order state. Every block fading up: only the first
 paint staggers, once. Stock landing order: not a landing page.
