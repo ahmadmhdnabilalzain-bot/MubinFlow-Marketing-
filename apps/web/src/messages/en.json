@@ -1287,7 +1287,8 @@
     "toChat": "Go to the chat",
     "noneTitle": "No brief yet",
     "none": "Start the chat and we will write your brief together.",
-    "err": "That could not be approved now. Open the chat and try again."  },
+    "err": "That could not be approved now. Open the chat and try again."
+  },
   "app": {
     "skip": "Skip to the content",
     "home": {
@@ -1296,7 +1297,11 @@
       "needsAction": "See what waits",
       "clearTitle": "You are all caught up",
       "clearLead": "Nothing needs you now. We will tell you when it does.",
-      "places": "Your places"
+      "places": "Jump to",
+      "orderTitle": "Where your order is",
+      "noOrderTitle": "Your first order starts here",
+      "noOrderLead": "Choose a plan and work begins. You approve every piece.",
+      "heroLead": "Here is your work at a glance."
     },
     "orders": {
       "period": "Period",
