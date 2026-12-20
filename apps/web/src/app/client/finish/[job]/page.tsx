@@ -1,0 +1,106 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { getLocale } from "next-intl/server";
+import Link from "next/link";
+import {
+  FINISH_CONTROLS, finishAdjust, finishExport, finishValues,
+  ownPictures, pictureOf, readPicture, type OrderStore,
+} from "@payroll/marketing-finish-editor";
+import {
+  marketingExportAt, marketingJpeg,
+} from "@payroll/marketing-image-effects";
+import { Refusal } from "../../../../components/refusal";
+import { idParam } from "../../../../lib/params";
+import { kit } from "../../../../server/host";
+import { requireClientPerson } from "../../../../server/seat";
+
+const SIZES = [1080, 1440];
+const uri = (b: Uint8Array) => "data:image/jpeg;base64,"
+  + Buffer.from(b).toString("base64");
+
+/** The client's own store, asked for their own records only. */
+async function storeOf(): Promise<OrderStore> {
+  const k = await kit();
+  return {
+    hasJob: async (c, j) => (await k.ports.store.get(c, "job", j)).ok,
+    postMedia: async (c) => {
+      const l = await k.ports.store.list(c, "post");
+      return l.ok ? l.records.map((r) => r.record.media) : [];
+    } };
+}
+
+async function fileOf(client: string, ref: string): Promise<string> {
+  const k = await kit();
+  const g = await k.ports.files.read(client, ref);
+  if (!g.ok) throw new Error("the picture could not be read");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "finish-"));
+  const file = path.join(dir, "source." + (ref.split(".").pop() ?? "png"));
+  fs.writeFileSync(file, g.bytes);
+  return file;
+}
+
+/** The finishing page of a client's own order: pick a picture, set
+ * the controls, see it, export it at two sizes. No look, no pack. */
+export default async function Finish({ params, searchParams }: {
+  params: Promise<{ job: string }>;
+  searchParams: Promise<Record<string, string | undefined>> }) {
+  const seat = await requireClientPerson();
+  const job = idParam((await params).job);
+  const q = await searchParams;
+  const ar = (await getLocale()) === "ar";
+  const store = await storeOf();
+  const all = await ownPictures(store, seat.client, job);
+  if (!all.ok) return <Refusal code={all.code} message={all.message} />;
+  const chosen = q.ref ? await pictureOf(store, seat.client, job, q.ref)
+    : null;
+  if (chosen && !chosen.ok) {
+    return <Refusal code={chosen.code} message={chosen.message} />;
+  }
+  const values = finishValues(q);
+  const pic = chosen?.ok ? chosen.pictures[0]! : null;
+  let preview = ""; let links: { size: string; href: string }[] = [];
+  if (pic) {
+    const src = await readPicture(await fileOf(seat.client, pic.ref), 2048);
+    preview = uri(marketingJpeg(marketingExportAt(
+      finishAdjust(src, values), 720), 88));
+    if (q.export === "1") {
+      const out = fs.mkdtempSync(path.join(os.tmpdir(), "finish-out-"));
+      const r = await finishExport({ picture: src, values, brand: [],
+        sizes: SIZES, out, name: "finished" });
+      links = r.files.map((f) => ({ size: `${f.width}x${f.height}`,
+        href: uri(fs.readFileSync(f.file)) }));
+    }
+  }
+  return <div className="rise mx-auto grid max-w-2xl gap-4"
+    dir={ar ? "rtl" : "ltr"}>
+    <h1 className="text-xl font-semibold">{ar ? "لمسات أخيرة على صورك"
+      : "Finish your pictures"}</h1>
+    <ul className="flex flex-wrap gap-2">{all.pictures.map((p) =>
+      <li key={p.ref}><Link className="underline"
+        href={`?ref=${encodeURIComponent(p.ref)}`}>{p.ref}</Link></li>)}
+    </ul>
+    {pic ? <form method="get" className="grid gap-3">
+      <input type="hidden" name="ref" value={pic.ref} />
+      {FINISH_CONTROLS.map((c) => <label key={c.key} className="grid">
+        <span>{ar ? c.ar : c.en}</span>
+        <input type="range" name={c.key} min={c.min} max={c.max}
+          step={c.step}
+          defaultValue={values[c.key as keyof typeof values] as number} />
+      </label>)}
+      <label><input type="checkbox" name="autoLevel" value="1"
+        defaultChecked={values.autoLevel} />
+      {ar ? " ضبط المستويات تلقائياً" : " Auto level"}</label>
+      <button className="min-h-11 rounded border px-4" type="submit">
+        {ar ? "عرض" : "Show"}</button>
+      <button className="min-h-11 rounded border px-4" type="submit"
+        name="export" value="1">{ar ? "تصدير بحجمين"
+          : "Export at two sizes"}</button>
+    </form> : null}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    {preview ? <img src={preview} alt={pic?.ref ?? ""}
+      className="w-full rounded" /> : null}
+    {links.map((l) => <a key={l.size} href={l.href} download={
+      `finished-${l.size}.jpg`} className="underline">{l.size}</a>)}
+  </div>;
+}
