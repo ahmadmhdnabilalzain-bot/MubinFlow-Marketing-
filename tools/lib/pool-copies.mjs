@@ -6,8 +6,8 @@
 // stale, hand-edited or has no source.
 import fs from "node:fs";
 import path from "node:path";
-import { POOL_DIR, header, parseCopy, sha16, isJson, sidecar }
-  from "./pool-map.mjs";
+import { POOL_DIR, header, parseCopy, sha16, isJson, sidecar,
+  stripScoped } from "./pool-map.mjs";
 
 const want = (root, entries) => {
   const m = new Map();
@@ -20,11 +20,22 @@ const want = (root, entries) => {
   return m;
 };
 
-const bytesOf = (root, c, e) => {
+/** The body of a service's copy: the source without the items that
+ * bind other services only (the map's `scoped`, LEDGER 4tz). */
+const bodyOf = (root, c, e) => {
   const src = fs.readFileSync(path.join(root, e.source));
+  if (!e.cuts?.length || isJson(e.source)) return src;
+  const svc = c.split("/")[1];
+  const text = stripScoped(src.toString("utf8"), e.source, [svc],
+    { scoped: e.cuts });
+  return Buffer.from(text);
+};
+
+const bytesOf = (root, c, e) => {
   if (e.side) return Buffer.from(sidecar(e.source, e.sha));
-  return isJson(e.source) ? src
-    : Buffer.concat([Buffer.from(header(e.source, e.sha)), src]);
+  const body = bodyOf(root, c, e);
+  return isJson(e.source) ? body
+    : Buffer.concat([Buffer.from(header(e.source, e.sha)), body]);
 };
 
 function walkFiles(dir, out = []) {
@@ -81,7 +92,7 @@ export function copyFaults(root, entries) {
       faults.push(`${c}: header does not name ${e.source}`);
     } else if (cp.sha !== e.sha) {
       faults.push(`${c}: stale, source changed`);
-    } else if (sha16(Buffer.from(cp.body)) !== e.sha) {
+    } else if (!Buffer.from(cp.body).equals(bodyOf(root, c, e))) {
       faults.push(`${c}: differs from its source (hand edit)`);
     }
   }

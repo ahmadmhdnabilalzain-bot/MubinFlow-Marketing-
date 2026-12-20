@@ -125,12 +125,11 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
-    w.order) } : {}), ...(w.social ? { socialOrders: w.social } : {}),
-  ...(w.search ? { searchOrders: { ...w.search.ports,
+    w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
     rules: w.search.rules } } : {}),
   ...(w.schedule ? { scheduleOrders: w.schedule } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
-    ports: { ...serviceJobs(h), ...orders, ...w.jobs } as JobPorts,
+    ports: { ...serviceJobs(h, w.social), ...orders, ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
 }
 

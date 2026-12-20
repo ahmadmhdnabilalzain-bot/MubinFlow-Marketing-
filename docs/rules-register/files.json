@@ -21067,6 +21067,19 @@
    ]
   },
   {
+   "id": "packages/e2e-agency/src/run.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// run must say so for each piece, never stall without a ",
+    "word."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/e2e-agency/tests/agency.test.ts"
+   ]
+  },
+  {
    "id": "packages/edit-remote/src/runpod.ts",
    "rules": 1,
    "kinds": "all",
@@ -24156,6 +24169,35 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/social-form.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* days over seven, floored, and at least one. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/social-ports.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// verified payment event) and the client-brief document, ",
+    "never from a ⏎ // the order waits. Nothing here posts: the ",
+    "content package never posts."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/social-live.test.ts",
+    "packages/host-prod/tests/social-ports.test.ts"
    ]
   },
   {
@@ -30711,10 +30753,12 @@
   },
   {
    "id": "packages/runner/src/council-member.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* for a task is an error, never cut short. */"
+    "* pool, not every service's. None: the door refuses the ",
+    "sitting. */ ⏎ * for a task is an error, never cut short. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [

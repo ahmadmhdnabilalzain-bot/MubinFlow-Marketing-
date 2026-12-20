@@ -7,6 +7,10 @@
 // never a guess.
 const MAX_OUT = 8192;
 export const BATCH_RESULTS = /^\/v1\/messages\/batches\/\w+\/results$/;
+/** The route that submits a batch (W-DOOR): a paid call that carries
+ * the pool in each request's params; its cost is read from the results. */
+export const BATCH_CREATE = /^\/v1\/messages\/batches$/;
+const BATCH_RATE = 0.5;
 
 const chars = (v) => typeof v === "string" ? v.length
   : Array.isArray(v) ? v.reduce((a, x) => a + chars(x), 0)
@@ -21,6 +25,7 @@ const key = (m, part) => `anthropic/${m}:${part}`;
 export function anthropicEstimate(r, model, priceRow) {
   if (BATCH_RESULTS.test(r.path)) return { micros: null, units: {},
     rows: [], basis: "no-row" };
+  if (BATCH_CREATE.test(r.path)) return batchEstimate(r, model, priceRow);
   const pin = priceRow(key(model, "in"));
   const pout = priceRow(key(model, "out"));
   const tIn = Math.ceil(chars(r.json?.messages) / 4
@@ -32,6 +37,31 @@ export function anthropicEstimate(r, model, priceRow) {
   const micros = tIn * pin.micros + tOut * pout.micros;
   return { micros, worstMicros: micros, units,
     rows: [key(model, "in"), key(model, "out")], basis: "estimate" };
+}
+
+/** A batch submission held at half the price of its requests, each one
+ * at its prompt and its own `max_tokens`. */
+function batchEstimate(r, model, priceRow) {
+  const reqs = r.json?.requests ?? [];
+  const pin = priceRow(key(model, "in"));
+  const pout = priceRow(key(model, "out"));
+  const tIn = reqs.reduce((a, x) => a + Math.ceil(
+    (chars(x?.params?.messages) + chars(x?.params?.system)) / 4), 0);
+  const tOut = reqs.reduce((a, x) => a + (x?.params?.max_tokens
+    ?? MAX_OUT), 0);
+  const units = { tokensIn: tIn, tokensOut: tOut, requests: reqs.length };
+  if (!pin || !pout) return { micros: null, units, rows: [],
+    basis: "no-row" };
+  const micros = BATCH_RATE * (tIn * pin.micros + tOut * pout.micros);
+  return { micros, worstMicros: micros, units, rows: [key(model, "in"),
+    key(model, "out")], basis: "estimate" };
+}
+
+/** What the submission of a batch cost: nothing yet. The cost is read,
+ * and filed, when the results are read (the GET of `BATCH_RESULTS`). */
+export function anthropicBatchSubmitted(j) {
+  return { micros: 0, units: { requests: j?.request_counts?.processing
+    ?? 0 }, basis: "batch-submitted" };
 }
 
 /** The tokens and tools of one reply's `usage`, by price part. */

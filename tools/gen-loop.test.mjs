@@ -175,7 +175,7 @@ test("media: pre-make runs before any render, final renders the plan",
 test("the loop opens W-POOL's real pool when no stub is named", () => {
   assert.equal(fs.existsSync(POOL_MODULE), true);
   const p = openPool({ id: "j", service: "logo" });
-  assert.deepEqual(p.services, ["logo"]);
+  assert.deepEqual(p.services, ["logo-and-identity"]);
   assert.equal(p.segments[0].id, "logo-and-identity/rules");
   assert.match(p.segments[0].sha, /^[0-9a-f]{16}$/);
   assert.match(p.segments[0].text, /system text/);

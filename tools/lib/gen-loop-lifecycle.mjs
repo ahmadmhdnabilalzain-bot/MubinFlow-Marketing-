@@ -34,7 +34,7 @@ export function lifecycleOf(spec, deps, services) {
       : (isSonnet(asked) ? asked : cfg.models.draft)),
     /** The record of this step. */
     record: (out) => ({ version: 1, job: `${spec.jobNumber}:${spec.artifact}`,
-      kind: "text", service: services.join(","), stage: STAGE[spec.kind],
+      kind: "text", service: pool.services.join(","), stage: STAGE[spec.kind],
       step: spec.kind, pool: { segments: pool.segments.map((s) => ({
         id: s.id, sha: s.sha })) }, draftModel: cfg.models.draft,
       reviewModel: cfg.models.review, model: out.model,

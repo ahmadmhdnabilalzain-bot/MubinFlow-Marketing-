@@ -316,24 +316,45 @@ export async function checkOutput(k, text, root = REPO) {
 
 const IMAGE_MODEL = /banana|image|imagen|veo|video/i;
 
+/** The anthropic system part of one request's params, the door's
+ * text around the request's own. */
+function anthropicSystem(params, k) {
+  // the stable prefix is a block of its own, marked for the cache
+  const own = params.system === undefined ? []
+    : Array.isArray(params.system) ? params.system : [{ type: "text",
+      text: params.system }];
+  return [{ type: "text", text: k.prefix, cache_control: {
+    type: "ephemeral" } }, ...own, { type: "text", text: k.tail }];
+}
+
 /** Puts the door's text into the system part of a model request body
- * (a JSON string); returns { body, delivered }. A request that cannot
- * carry a system text (a picture or film model, a body that is not
- * JSON) is left as it is and reported as not delivered. */
+ * (a JSON string); returns { body, delivered, why? }. A batch body
+ * ({ requests: [{ params }] }) carries it in EACH request's params,
+ * never at the envelope's top (W-DOOR). A request that cannot carry a
+ * system text is left as it is and reported as not delivered: a
+ * picture or film model is the one listed exception (`exempt`); every
+ * other case has a `why`, and the gateway refuses the call. */
 export function inject(provider, body, k) {
-  if (typeof body !== "string") return { body, delivered: false };
+  if (typeof body !== "string") return { body, delivered: false,
+    why: "the body is not text, so it cannot carry the pool" };
   let j;
-  try { j = JSON.parse(body); } catch { return { body, delivered: false }; }
+  try { j = JSON.parse(body); } catch {
+    return { body, delivered: false,
+      why: "the body is not JSON, so it cannot carry the pool" };
+  }
   if (IMAGE_MODEL.test(String(j.model ?? ""))) {
-    return { body, delivered: false };
+    return { body, delivered: false, exempt: "image-model" };
   }
   if (provider === "anthropic") {
-    // the stable prefix is a block of its own, marked for the cache
-    const own = j.system === undefined ? []
-      : Array.isArray(j.system) ? j.system : [{ type: "text",
-        text: j.system }];
-    j.system = [{ type: "text", text: k.prefix, cache_control: {
-      type: "ephemeral" } }, ...own, { type: "text", text: k.tail }];
+    if (Array.isArray(j.requests)) {
+      const bad = j.requests.findIndex((x) => !x?.params
+        || typeof x.params !== "object");
+      if (bad >= 0 || j.requests.length === 0) return { body,
+        delivered: false, why: "a batch request has no params to carry "
+          + "the pool" };
+      for (const x of j.requests) x.params.system = anthropicSystem(
+        x.params, k);
+    } else j.system = anthropicSystem(j, k);
   } else if (provider === "google") {
     const key = j.systemInstruction ? "systemInstruction"
       : "system_instruction";
@@ -341,7 +362,8 @@ export function inject(provider, body, k) {
     const own = typeof cur === "string" ? [{ text: cur }]
       : cur?.parts ?? [];
     j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail }] };
-  } else return { body, delivered: false };
+  } else return { body, delivered: false,
+    why: `no way to carry the pool in a ${provider} request` };
   return { body: JSON.stringify(j), delivered: true };
 }
 

@@ -167,7 +167,12 @@ export async function makeImage(i, d = {}) {
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
   const seen = { refusal: null };
-  const got = await (d.run ?? m.runFalOp)(await contextOf(d, seen), op);
+  const ctx = { ...await contextOf(d, seen), planId: i.planId };
+  // the caller's context stays whole: its job, step and service (4tz)
+  const u = await import('./usage.mjs');
+  const now = u.usageContext();
+  const got = await u.withUsage({ ...now, service: now.service,
+    planId: i.planId }, () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false && seen.refusal) throw new Error(`image call `
     + `failed: ${seen.refusal.message}; nothing was sent`);
   if (got.ok === false) throw new Error(`image call failed: ${

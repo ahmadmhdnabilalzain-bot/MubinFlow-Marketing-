@@ -8,14 +8,15 @@ import { createRunner } from "../src";
 import { ALL_SERVICES, ROOT, TASK, clock, fakeHost, scripted }
   from "./kit";
 
-const URL = "https://api.elevenlabs.io/v1/text-to-speech/v1?output_format="
-  + "mp3_22050_32";
+// a paid call that is not a render from a prompt (4tz: a render names
+// its plan call), so the gateway's job, step and role are what is read
+const URL = "https://api.elevenlabs.io/v1/audio-isolation";
 const JOB = "C-0001-J001";
 const real = globalThis.fetch;
 let jobs: string, dir: string, sent: number;
 
-const call = () => gatedFetch(URL, { method: "POST", body: JSON.stringify(
-  { text: "Hi", model_id: "eleven_v4_turbo" }) });
+const call = () => gatedFetch(URL, { method: "POST",
+  body: JSON.stringify({}) });
 const run = (task = { ...TASK, jobNumber: JOB }, root: string | undefined =
   jobs) => {
   const session = scripted(async () => { await call(); });
@@ -32,7 +33,7 @@ beforeEach(() => {
   dir = path.join(jobs, "clients", "C-0001", "jobs", `${JOB}-website`);
   mkdirSync(path.join(dir, "order-file"), { recursive: true });
   writeFileSync(path.join(dir, "order-file", "cap.json"),
-    JSON.stringify({ capUsd: 0.05 }));
+    JSON.stringify({ capUsd: 0.5 }));
   sent = 0;
   globalThis.fetch = (async () => {
     sent++;

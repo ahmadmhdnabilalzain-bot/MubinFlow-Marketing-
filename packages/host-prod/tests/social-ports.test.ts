@@ -1,0 +1,183 @@
+// The social content order on the production host (LEDGER 4re, 4qx,
+// 4ry): the order machine runs on the clock's jobs table with its facts
+// read from the sign-up book and the client-brief document, and the
+// client's acts (the app's own act source) reach it. SOC-07, 11, 12.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  fileRecords, JOBS, recordSocialAct, socialOrderJobs, type SocialPiece,
+  type SocialSeams,
+} from "@payroll/marketing-worker-service";
+import { pgRecords } from "../src/kv";
+import { jobsEnv } from "../src/runner-steps";
+import { briefOfBook, socialBookPorts } from "../src/social-ports";
+import { CLIENT, type host } from "./kit";
+import { pay, world } from "./social-world";
+
+const FOLDER = fs.mkdtempSync(path.join(os.tmpdir(), "sf-"));
+process.env["MARKETING_SERVICE_FOLDER"] = FOLDER;
+const T0 = Date.parse("2026-12-21T08:00:00Z");
+const HOUR = 3_600_000;
+const iso = (h: number) => new Date(T0 + h * HOUR).toISOString();
+const piece = (id: string): SocialPiece => ({ id, kind: "post",
+  platform: "instagram", day: "2026-12-28", files: [`${id}.png`],
+  standIn: false, caption: { en: `Bread ${id}`, ar: `خبز ${id}` } });
+
+function seams() {
+  const calls = { make: 0, revise: [] as string[], deliver: 0 };
+  const s: SocialSeams = {
+    makeSet: async (_c, _o, n) => { calls.make++; return { ok: true,
+      pieces: Array.from({ length: n }, (_x, i) => piece(`p${i + 1}`)) }; },
+    senior: async () => ({ ok: true }),
+    repair: async (_c, _o, p) => p,
+    revise: async (_c, _o, p, req) => { calls.revise.push(req); return p; },
+    deliver: async () => { calls.deliver++; return { ok: true,
+      ref: "zips/x.zip", sha256: "a".repeat(64) }; } };
+  return { s, calls };
+}
+
+const job = JOBS.find((j) => j.id === "social-order")!;
+const clock = (h: Awaited<ReturnType<typeof host>>, k: SocialSeams) => {
+  const env = jobsEnv(h, { env: {}, social: k as never }, "w");
+  return (at: string) => socialOrderJobs(env as never, job, CLIENT, at,
+    "Asia/Dubai");
+};
+const act = (order: string, a: Parameters<typeof recordSocialAct>[3],
+  at: string) => recordSocialAct(fileRecords(path.join(FOLDER, "service")),
+  CLIENT, order, a, at);
+
+describe("SOC-07: facts come from the sign-up book and the brief", () => {
+  it("reads the order, its brief, its payment and its size", async () => {
+    const w = await world({ pay: true });
+    const p = socialBookPorts(w.h);
+    expect(await p.orders(CLIENT)).toEqual([w.order]);
+    expect(await p.orders("someone-else")).toEqual([]);
+    expect(await p.facts(CLIENT, w.order)).toMatchObject({
+      briefConfirmed: true, paid: true, business: "Demo Bakery",
+      regulated: true });
+    expect((await p.facts(CLIENT, w.order)).count).toBeGreaterThan(0);
+    await w.h.close();
+  }, 60_000);
+  it("planted: no signed brief, or no verified event, is not "
+    + "confirmed or paid", async () => {
+    const a = await world({ brief: false });
+    const f = await socialBookPorts(a.h).facts(CLIENT, a.order);
+    expect(f).toMatchObject({ briefConfirmed: false, paid: false });
+    // a paid state typed onto the order, with no verified event
+    const o = await a.h.ports.store.get(CLIENT, "signup-order", a.order);
+    if (!o.ok) throw new Error("no order");
+    await a.h.ports.store.replace(CLIENT, "signup-order",
+      { ...o.record, state: "paid" }, o.version);
+    expect((await socialBookPorts(a.h).facts(CLIENT, a.order)).paid)
+      .toBe(false);
+    await a.h.close();
+  }, 60_000);
+  it("the clock's jobs table runs it: nothing is made before the "
+    + "payment, the first set is made after", async () => {
+    const w = await world();
+    const k = seams(), tick = clock(w.h, k.s);
+    await tick(iso(0));
+    expect(k.calls.make).toBe(0);
+    await pay(w.h, w.s, w.order);
+    await tick(iso(1));
+    expect(k.calls.make).toBe(1);
+    const rec = pgRecords(w.h.db, w.h.time.iso);
+    expect((await rec.list<{ pieces: unknown[] }>("social-order"))[0]!
+      .value.pieces.length).toBe(12);
+    await w.h.close();
+  }, 60_000);
+});
+
+const profile = (client: string) => ({ client, names: { en: "Demo Bakery",
+  ar: "مخبز تجريبي" }, sector: "Food and beverage", regulated: { verdict:
+  "not-regulated", value: false, source: "licence-activity",
+  tableVersion: 1, sectors: [], decidedAt: "2026-12-06T09:00:00Z" },
+languages: ["en", "ar"], links: [{ kind: "website",
+  url: "https://demo.example" }], cameBy: "proposal", sample: true });
+
+describe("SOC-07: the writer's brief is the signed document", () => {
+  it("is read from the client-brief document; none signed, none read",
+    async () => {
+      const w = await world();
+      const b = await briefOfBook(w.h)(CLIENT, w.order);
+      expect(b.business.length).toBeGreaterThan(0);
+      expect(b.goals.length).toBeGreaterThan(0);
+      const n = await world({ brief: false });
+      await expect(briefOfBook(n.h)(CLIENT, n.order))
+        .rejects.toThrow(/no confirmed brief/);
+      await w.h.close(); await n.h.close();
+    }, 60_000);
+});
+
+describe("the order's form sets the size of the package", () => {
+  it("package 1 is four pieces a week, package 2 seven; no form, "
+    + "the smallest package of the book", async () => {
+    const w = await world({ pay: true });
+    const p = socialBookPorts(w.h);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(12);
+    const rec = pgRecords(w.h.db, w.h.time.iso);
+    const put = (pkg: number) => rec.put("social-form",
+      `${CLIENT}/${w.order}`, { platforms: [{ platform: "instagram",
+        handle: "demo" }], goal: "orders", package: pkg, answers: {
+        music: "calm", voiceover: { voice: "female", language: "ar",
+          dialect: "Lebanese" } } });
+    await put(1);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(25);
+    await put(2);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(45);
+    await w.h.close();
+  }, 60_000);
+});
+
+describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {
+  it("approve and comment come from the app's act source; one free "
+    + "change runs on a real comment, a second is refused", async () => {
+    const w = await world({ pay: true });
+    const k = seams(), tick = clock(w.h, k.s);
+    await tick(iso(0));
+    await act(w.order, { piece: "p1", kind: "approve" }, iso(1));
+    await act(w.order, { piece: "p2", kind: "comment",
+      text: "Please make the headline shorter" }, iso(1));
+    await tick(iso(2));
+    expect(k.calls.revise).toEqual(["Please make the headline shorter"]);
+    await act(w.order, { piece: "p2", kind: "comment",
+      text: "And again please" }, iso(3));
+    await tick(iso(4));
+    expect(k.calls.revise).toHaveLength(1);
+    const rec = await pgRecords(w.h.db, w.h.time.iso)
+      .list<{ pieces: { id: string; status: string; approvedBy?: string }[]
+      }>("social-order");
+    const ps = rec[0]!.value.pieces;
+    expect(ps.find((x) => x.id === "p1")).toMatchObject({
+      status: "approved", approvedBy: "client" });
+    await w.h.close();
+  }, 60_000);
+  it("silence approves at 48 hours, not before, for a client that is "
+    + "not regulated", async () => {
+    const w = await world({ pay: true });
+    const made = await w.h.ports.store.create(CLIENT, "profile",
+      profile(CLIENT) as never);
+    expect(made.ok ? "" : made.message).toBe("");
+    const k = seams(), tick = clock(w.h, k.s);
+    await tick(iso(0));
+    await tick(iso(47));
+    expect(k.calls.deliver).toBe(0);
+    await tick(iso(49)); await tick(iso(50));
+    expect(k.calls.deliver).toBe(1);
+    await w.h.close();
+  }, 60_000);
+  it("planted: a client whose sector cannot be read is counted "
+    + "regulated, and silence approves nothing", async () => {
+    const w = await world({ pay: true });
+    const k = seams(), tick = clock(w.h, k.s);
+    await tick(iso(0));
+    await tick(iso(47));
+    expect(k.calls.deliver).toBe(0);
+    await tick(iso(60));
+    // the profile cannot be read: counted regulated, a person releases
+    expect(k.calls.deliver).toBe(0);
+    await w.h.close();
+  }, 60_000);
+});

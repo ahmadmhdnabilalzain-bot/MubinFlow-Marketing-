@@ -4,7 +4,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { MarketingAgentRun } from "@payroll/contract";
 import { createRunner } from "../src";
-import { END, TASK, clock, fakeHost, make, scripted } from "./kit";
+import { loopConfig } from "../../../tools/lib/gen-loop-config.mjs";
+import { END, ROOT, TASK, clock, fakeHost, make, scripted } from "./kit";
 
 describe("the prompt and tools", () => {
   it("builds the prompt only from the agent's file and its packs",
@@ -296,4 +297,38 @@ describe("the port", () => {
     expect(s.seen).toEqual([]);
     expect(events).toEqual([]);
   });
+});
+
+describe("the pool boundary (LEDGER 4tz)", () => {
+  // the shipped config, the real pool: no stub segments
+  const real = (services: readonly string[]) => {
+    const s = scripted(async () => undefined);
+    const runner = createRunner({ root: ROOT, session: s, limits: {
+      maxTurns: 10, maxSeconds: 30, maxCostMicros: 5_000_000 }, clock,
+    services, loop: loopConfig(), sink: { event: () => undefined },
+    ids: () => "00000000-0000-4000-8000-000000000001" });
+    return { s, runner };
+  };
+  it("drops pack scopes such as 'always' and still opens the pool",
+    async () => {
+      const { s, runner } = real(["always", "website"]);
+      const r = await runner.run(TASK.client, { task: TASK,
+        tools: fakeHost().host });
+      expect(r.ok).toBe(true);
+      expect(s.seen[0]!.first).toContain("website/rules");
+      expect(s.seen[0]!.first).not.toContain("always/");
+    });
+  it("refuses an unknown service loudly, as a failed run, not a retry",
+    async () => {
+      const { s, runner } = real(["no-such-service"]);
+      const r = await runner.run(TASK.client, { task: TASK,
+        tools: fakeHost().host });
+      expect(r.ok).toBe(false);
+      if (!r.ok) {
+        expect(r.code).toBe("pool-refused");
+        expect(r.code).not.toBe("unavailable");
+        expect(r.message).toContain("no-such-service");
+      }
+      expect(s.seen).toHaveLength(0);
+    });
 });

@@ -7,12 +7,14 @@ import {
 } from "@payroll/marketing/marketing";
 import {
   figuresJobs, spendGates, unjoinedJobs, type JobPorts, type ServiceHost,
+  type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { budgetWait } from "./budget";
 import { opened } from "./open-client";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
+import { socialBookPorts } from "./social-ports";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -78,10 +80,12 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
 /** The clock's jobs: a read is a unit of the queue, put once for its
  * day or its mark; the rest keep saying "not connected" until their
  * own units are joined. */
-export function serviceJobs(h: ProdHost): JobPorts {
+export function serviceJobs(h: ProdHost, social?: SocialSeams):
+JobPorts {
   const f = figuresJobs({ store: h.ports.store, read: (c, i) =>
     h.ports.connector.read(c, i), now: async () => h.time.iso() });
-  return { ...unjoinedJobs(), ...studyJobs(h), platforms: f.platforms,
+  return { ...unjoinedJobs(), ...studyJobs(h),
+    socialOrders: socialBookPorts(h, social), platforms: f.platforms,
     posts: f.posts,
     readDay: async (client, platform, day) => {
       await h.queue.enqueue({ client, kind: "daily-read",

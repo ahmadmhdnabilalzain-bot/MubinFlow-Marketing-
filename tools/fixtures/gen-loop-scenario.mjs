@@ -46,7 +46,8 @@ function textJob(name, config) {
   const out = path.join(dir, "o.md");
   const argv = ["--model", "claude-sonnet-5-5", "--task", t, "--out", out,
     "--job", `INT-${name}`, "--step", "support-managing-director-r1",
-    "--role", "managing-director", "--work", "reply"];
+    "--role", "managing-director", "--work", "reply",
+    "--service", "social-content"];
   return { run: () => main(argv, { config }), out };
 }
 

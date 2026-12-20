@@ -13,6 +13,7 @@ import {
 import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
+import { socialOf } from "./runner-wiring";
 import { registerSchedule } from "./schedule-doors";
 import { serviceHost, serviceJobs } from "./service-host";
 
@@ -44,8 +45,10 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   const host = serviceHost(h);
   await registerSchedule(h).catch((e) => o.log?.(String(e)));
   const root = path.resolve(import.meta.dirname, "../../..");
+  const social = await socialOf(h, process.env).catch(() => undefined);
   const service = createService({ host,
-    jobs: serviceJobs(h), records: pgRecords(h.db, h.time.iso), owner: id,
+    jobs: serviceJobs(h, social), owner: id,
+    records: pgRecords(h.db, h.time.iso),
     support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
       ?? path.join(root, "jobs") }),
     ...(o.log ? { log: o.log } : {}) });

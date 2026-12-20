@@ -403,8 +403,8 @@ test("the rules come in the registry's order, every call", () => {
     .filter((id) => mine.has(id));
   const k = assemble("web-developer");
   assert.deepEqual(k.rules.modules.map((m) => m.id), ids);
-  const at = ids.filter((i) => k.prefix.includes(`### ${i}`)).map((i) =>
-    k.prefix.indexOf(`### ${i}`));
+  const at = ids.filter((i) => k.prefix.includes(`\n### ${i}\n`)).map((i) =>
+    k.prefix.indexOf(`\n### ${i}\n`));
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
 });
 

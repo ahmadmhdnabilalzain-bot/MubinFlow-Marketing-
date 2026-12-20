@@ -118,7 +118,7 @@ export async function barJudge(input, d = {}) {
   });
   const { withUsage } = await import('./usage.mjs');
   const r = await withUsage({ job: input.job, step: 'bar-judge',
-    service: input.service ?? 'website',
+    service: input.service,
     role: 'creative-director' }, () => ask({ model,
     system: JUDGE_SYSTEM, task }));
   if (r.model && r.model !== model) {

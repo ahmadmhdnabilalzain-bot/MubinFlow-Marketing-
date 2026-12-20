@@ -1,0 +1,138 @@
+// The social content order on the production host (LEDGER 4re, 4qx,
+// 4ry, 4gl). `SocialOrderPorts` made over the host's own stores: the
+// orders and their facts are read from the sign-up book (the order, the
+// verified payment event) and the client-brief document, never from a
+// record the order keeps of itself; the client's approve and comment
+// acts come from the app's own act source (`social-acts`, written by
+// the client's screen), the same records the job settles. The maker,
+// the senior seat, the repair, the revision and the zip are the seams
+// the runner's wiring brings; with none, they say "not connected" and
+// the order waits. Nothing here posts: the content package never posts.
+import { storeBriefConfirmed } from "@payroll/marketing-signup";
+import {
+  fileRecords, recordsPorts, type ServiceRecords, type SocialFacts,
+  type SocialOrderPorts, type SocialSeams,
+} from "@payroll/marketing-worker-service";
+import type { ProdHost } from "./build";
+import { pgRecords } from "./kv";
+import { piecesForPackage, readSocialForm } from "./social-form";
+import path from "node:path";
+
+/** The service id of the content package at sign-up. */
+export const SOCIAL_SERVICE = "organic-social";
+
+type Env = Record<string, string | undefined>;
+
+/** Where the client's acts are: the folder the app writes them to
+ * (the app's `social-view-node`), else the host's database. */
+export function socialActRecords(h: ProdHost, env: Env = process.env):
+ServiceRecords {
+  const f = env["MARKETING_SERVICE_FOLDER"] ?? env["MARKETING_RUN_FOLDER"];
+  return f ? fileRecords(path.join(f, "service"))
+    : pgRecords(h.db, h.time.iso);
+}
+
+const off = (what: string) => async () => ({ ok: false as const,
+  message: `${what} is not connected on this host` });
+
+/** The seams of a host with no model wiring: the order waits. */
+export const NO_SEAMS: SocialSeams = {
+  makeSet: off("making"), deliver: off("delivery"),
+  senior: async () => ({ ok: false, reasons: ["the senior seat is not "
+    + "connected on this host"] }),
+  repair: async (_c, _o, p) => p, revise: async (_c, _o, p) => p };
+
+/** The pieces of a paid order: its `content` lines when the tier priced
+ * them; else the smallest package, twice a week (4ci), over the days of
+ * the order's period, and never fewer than one. */
+export function piecesOf(o: { lines: { kind: string; quantity: number }[];
+  period: { days: number } }): number {
+  const n = o.lines.filter((l) => l.kind === "content")
+    .reduce((t, l) => t + l.quantity, 0);
+  if (n > 0) return n;
+  return Math.max(1, Math.floor(2 * o.period.days / 7));
+}
+
+/** Whether a client's sector is regulated, as the profile says; a
+ * profile that cannot be read counts as regulated (a person releases). */
+const regulatedIn = (p: { regulated?: { verdict?: string } } | undefined) =>
+  p?.regulated?.verdict !== "not-regulated";
+
+type BriefBody = { sectorWords?: string; snapshot?: { tradeName?: string;
+  serviceLines?: string[] }; businessGoal?: { quote?: string };
+  brandAndAssets?: { toneOfVoiceObserved?: string } };
+
+/** The brief the writer and the seats are given, read from the order's
+ * signed-off client-brief document (not from a record of the order). */
+export function briefOfBook(h: ProdHost) {
+  return async (c: string, o: string) => {
+    const jobs = await h.ports.store.list(c, "job",
+      (j) => j.order === o);
+    const job = jobs.ok ? jobs.records[0]?.record : undefined;
+    const docs = job ? await h.ports.store.list(c, "document", (d) =>
+      d.jobNumber === job.number && d.envelope.artifact === "client-brief"
+      && d.envelope.status === "signed-off") : undefined;
+    const doc = docs?.ok ? docs.records[docs.records.length - 1]?.record
+      : undefined;
+    if (!doc) throw new Error(`order ${o}: no confirmed brief`);
+    const b = doc.body as BriefBody;
+    return { business: b.snapshot?.tradeName ?? c,
+      sector: b.sectorWords ?? (b.snapshot?.serviceLines ?? []).join("; "),
+      goals: b.businessGoal?.quote ?? "",
+      tone: b.brandAndAssets?.toneOfVoiceObserved ?? "" };
+  };
+}
+
+/** The runner's wiring: the seams, and (an older wiring) its own reader
+ * of orders opened by the chat's hand-over, kept as a second source. */
+type Wiring = SocialSeams & Partial<Pick<SocialOrderPorts, "orders"
+  | "facts">>;
+
+/** The production ports. `base` holds the seams (the runner's social
+ * wiring), else none; `acts` and `settle` are over the act source. */
+export function socialBookPorts(h: ProdHost, base?: Wiring,
+  env: Env = process.env): SocialOrderPorts {
+  const store = h.ports.store;
+  const confirmed = storeBriefConfirmed(store);
+  const seams: SocialSeams = base ?? NO_SEAMS;
+  const acts = recordsPorts(socialActRecords(h, env), seams);
+  const orderOf = async (c: string, o: string) => {
+    const r = await store.get(c, "signup-order", o);
+    return r.ok && r.record.service === SOCIAL_SERVICE
+      ? r.record : undefined;
+  };
+  return { makeSet: seams.makeSet, senior: seams.senior,
+    repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
+    acts: acts.acts, settle: acts.settle,
+    orders: async (c) => {
+      const r = await store.list(c, "signup-order",
+        (x) => x.service === SOCIAL_SERVICE);
+      const book = r.ok ? r.records.map((x) => x.record.id) : [];
+      return [...new Set([...book, ...await base?.orders?.(c) ?? []])];
+    },
+    facts: async (c, o): Promise<SocialFacts> => {
+      const order = await orderOf(c, o);
+      // the chat's hand-over files its own record (size, sector flag);
+      // its brief and paid marks are set by the confirm and the
+      // verified call-back only, so either source may say yes
+      const hand = await base?.facts?.(c, o).catch(() => undefined);
+      if (!order && hand) return hand;
+      if (!order) throw new Error(`no social order ${o}`);
+      // only a verified event the call-back settled pays (4qx)
+      const pays = await store.list(c, "signup-payment",
+        (x) => x.order === o && x.kind === "paid");
+      const acct = await store.get(c, "signup-account", c);
+      const prof = await store.get(c, "profile", c);
+      const form = await readSocialForm(pgRecords(h.db, h.time.iso), c, o);
+      return { briefConfirmed: hand?.briefConfirmed === true
+          || await confirmed(c, { id: o }),
+        paid: hand?.paid === true || (pays.ok && pays.records.length > 0
+          && order.state === "paid"),
+        regulated: hand?.regulated ?? regulatedIn(prof.ok
+          ? prof.record as never : undefined),
+        count: hand?.count ?? (form ? piecesForPackage(form.package,
+          order.period.days) : piecesOf(order)),
+        business: hand?.business ?? (acct.ok ? acct.record.business
+          : c) };
+    } };
+}
