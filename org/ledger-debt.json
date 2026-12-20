@@ -905,5 +905,23 @@
   "files": [],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sa",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "design tokens and a judge test for the app look",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sb",
+  "grade": "missing",
+  "unit": "app-directions",
+  "plan": "brand-token test: app colours and wordmark match the brand",
+  "files": [],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
