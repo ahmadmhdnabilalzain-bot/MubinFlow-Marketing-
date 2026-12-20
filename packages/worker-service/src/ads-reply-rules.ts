@@ -66,7 +66,8 @@ const HOLDS: [HoldWhy, RegExp][] = [
   ["complaint", T("complain", "terrible", "worst", "disappoint",
     "bad service", "rude", "damaged", "broken", "scam", "fraud",
     "never again", "awful", "disgust", "not happy", "unacceptable",
-    "شكوي", "اشتكي", "سيء", "اسوا", "محبط", "نصب", "احتيال",
+    "شكوي", "اشتكي", "سيء", "سيئ", "رديء", "رديئ", "اسوا", "محبط", "نصب",
+    "احتيال",
     "غير راضي", "تالف", "مكسور", "ما عجبني", "مب زين", "مو زين",
     "خايس", "تاخير")],
   ["health", T("allerg", "pregnan", "diabet", "medicat", "symptom",
@@ -127,18 +128,27 @@ export function planReply(text: string, f: ReplyFacts): Plan {
     : { kind: "hold", why: "unsure" };
 }
 
-const CLAIMS = T("approved", "licen[cs]ed", "certified", "accredited",
-  "guarantee", "regulator", "\\bcure", "diagnos", "\\bprofit", "returns",
-  "معتمد", "مرخص", "شهاده", "ضمان", "مضمون", "علاج", "ارباح", "عائد");
+const CLAIMS = T("approv", "licen[cs]", "certif", "accredit", "warrant",
+  "guarantee", "regulat", "\\bcure", "diagnos", "\\bprofit", "returns",
+  "معتمد", "اعتماد", "مرخص", "رخصه", "ترخيص", "شهاده", "ضمان", "مضمون",
+  "نضمن", "اضمن", "يضمن", "علاج", "ارباح", "عائد");
+/** An offer of something free is a figure of its own (nil). */
+const FREE = /\bfree\b|complimentary|no charge|مجان|بدون مقابل|بلا مقابل/u;
 
-/** True when words must not go out: a claim of approval or a result, a
- * figure nobody approved, a "never" phrase, or nothing at all. */
+/** True when words must not go out: a claim of approval, licence or a
+ * result, a figure nobody approved (each number is judged whole, so 5
+ * is not hidden inside an approved 50), a free offer the client never
+ * made, a "never" phrase, or nothing at all. */
 export function unsafeReply(text: string, f: ReplyFacts): boolean {
   const t = plain(text);
   if (!t.trim() || t.length > 600 || CLAIMS.test(t)) return true;
   if (f.never.some((n) => n.trim() && t.includes(plain(n)))) return true;
   const known = plain(f.approved.map((a) => `${a.en} ${a.ar}`).join(" "));
-  return (t.match(/\d+/g) ?? []).some((n) => !known.includes(n));
+  const figures = new Set(known.match(/\d+/g) ?? []);
+  if ((t.match(/\d+/g) ?? []).some((n) => !figures.has(n))) return true;
+  // A sentence that offers something free must be the client's own.
+  return t.split(/[.!?؟\n]+/u).some((x) => FREE.test(x)
+    && !known.includes(x.trim()));
 }
 
 /** The note kept for a held message: safe to send as it stands, or

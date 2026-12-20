@@ -22,7 +22,7 @@ export type CreativeMaker = (client: string, order: string,
 
 type Env = Pick<JobEnv, "host" | "records">;
 type Rounds = { piece: string; kind: "minor" | "full"; note: string;
-  at: string }[];
+  at: string; act?: string }[];
 
 /** The recorded stand-in for the creative model: fixed wording for each
  * platform, in English and in Modern Standard Arabic (4sm, 4fq). */
@@ -41,10 +41,20 @@ export const adsPreviewLink = (order: string, plan: string) =>
 export async function recordAdsAct(records: Env["records"],
   client: string, order: string, act: AdsAct): Promise<void> {
   const key = `${client}/${order}`;
-  const now = await records.get<AdsAct[]>(ACTS, key) ?? [];
-  if (now.some((a) => a.id === act.id)) return;
-  await records.put(ACTS, key, [...now, act]);
+  // Acts written together queue up: none is lost to another's write.
+  const before = QUEUE.get(key) ?? Promise.resolve();
+  const mine = before.then(async () => {
+    const now = await records.get<AdsAct[]>(ACTS, key) ?? [];
+    if (now.some((a) => a.id === act.id)) return;
+    await records.put(ACTS, key, [...now, act]);
+  });
+  const tail = mine.catch(() => undefined);
+  QUEUE.set(key, tail);
+  try { await mine; } finally {
+    if (QUEUE.get(key) === tail) QUEUE.delete(key);
+  }
 }
+const QUEUE = new Map<string, Promise<void>>();
 
 const NAMES: Record<AdsPlatform, { en: string; ar: string }> = {
   meta: { en: "Meta", ar: "ميتا" }, tiktok: { en: "TikTok", ar: "تيك توك" },
@@ -98,9 +108,10 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
       if (!shown) {
         const creatives = await make(client, order, plan);
         shown = { link: adsPreviewLink(order, plan.id), creatives };
-        await e.records.put(SHOWN, key, shown);
+        // The count first: a shown plan always has its pieces known.
         await e.records.put(PIECES, `${client}/${order}`,
           creatives.length);
+        await e.records.put(SHOWN, key, shown);
       }
       await mail(client, `${order}/${plan.id}/shown`,
         planWords(plan, shown.creatives), shown.link);
@@ -109,12 +120,20 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
     async acts(client, order) {
       const all = await e.records.get<AdsAct[]>(ACTS,
         `${client}/${order}`) ?? [];
-      return [...all].sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1
-        : 0);
+      // By the instant (an offset may differ); equal ones keep order.
+      const t = (a: AdsAct) => Date.parse(a.at);
+      return [...all].sort((a, b) => Number.isNaN(t(a) - t(b)) ? 0
+        : t(a) - t(b));
     },
-    async revise(client, order, creative, note) {
+    async revise(client, order, creative, note, actId) {
       const key = `${client}/${order}`;
       const used = await e.records.get<Rounds>(ROUNDS, key) ?? [];
+      // The same act again (a tick that failed after this write) is
+      // the round it already is, never another.
+      const done = actId === undefined ? -1
+        : used.findIndex((u) => u.act === actId);
+      if (done >= 0) return { ok: true, round: used.slice(0, done + 1)
+        .filter((u) => u.piece === used[done]!.piece).length };
       const pieces = Math.max(1, await e.records.get<number>(PIECES,
         key) ?? 1);
       const kind = classifyByRules(note) === "full" ? "full" : "minor";
@@ -127,7 +146,8 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
         return { ok: false, why: d.message };
       }
       await e.records.put(ROUNDS, key, [...used, { piece: creative,
-        kind, note, at: now() }]);
+        kind, note, at: now(), ...(actId === undefined ? {}
+          : { act: actId }) }]);
       await mail(client, `${order}/${creative}/round-${n + 1}`,
         roundWords(true, n + 1));
       return { ok: true, round: n + 1 };

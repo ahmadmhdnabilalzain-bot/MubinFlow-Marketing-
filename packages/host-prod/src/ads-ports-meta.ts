@@ -126,6 +126,8 @@ async function buildMeta(d: MetaAdsDeps, client: string, order: string,
   if (f) return no(f);
   const i = await d.inputs(client, order, p, creatives);
   if (!i.ok) return no(i.why);
+  if (Number.isNaN(Date.parse(i.start))) return no("the first day of the "
+    + "run is not a date");
   const bad = await keepAudience(d, client, i.audience);
   if (bad) return no(bad);
   const key = `${client}/${order}/${p.adAccountId}/${p.dailyAed}`

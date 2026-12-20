@@ -81,9 +81,10 @@ export interface AdsPreviewPort {
   show(client: string, order: string, plan: AdsPlan): Promise<AdsShown>;
   /** The client's acts on the order so far, oldest first. */
   acts(client: string, order: string): Promise<AdsAct[]>;
-  /** One revision asked on a creative (`decideRevision`). */
-  revise(client: string, order: string, creative: string, note: string):
-  Promise<AdsRevision>;
+  /** One revision asked on a creative (`decideRevision`). `actId` is
+   * the client's act: the same act again is the same round. */
+  revise(client: string, order: string, creative: string, note: string,
+    actId?: string): Promise<AdsRevision>;
 }
 
 /** The approval of the money: the client's signed-in act only. */

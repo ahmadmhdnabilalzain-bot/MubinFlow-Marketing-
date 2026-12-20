@@ -102,19 +102,30 @@ export type RepliesRun = { sent: number;
 
 /** The step: reads each platform's inbox, answers what may be answered
  * once, and records what is held for the client. A message already
- * seen is never answered twice. */
+ * seen is never answered twice: it is marked `sending` before the
+ * write, so a failure after the write never brings a second one. A
+ * door that throws holds that message; it never stops the others. */
 export async function runReplies(port: AdsRepliesPort,
   rec: ServiceRecords, client: string, order: string,
   platforms: AdsPlatform[], since: string): Promise<RepliesRun> {
   const run: RepliesRun = { sent: 0, held: [], skipped: 0 };
   for (const platform of platforms) {
-    for (const m of await port.inbox(client, order, platform, since)) {
+    const inbox = await port.inbox(client, order, platform, since)
+      .catch(() => [] as AdsInbound[]);
+    for (const m of inbox) {
       const key = `${client}/${order}/${platform}/${m.id}`;
       if (await rec.get("ads-reply", key)) { run.skipped++; continue; }
-      const d = await port.draft(client, order, m);
-      const sent = d.hold ? undefined : await port.send(client, order, m,
-        d.text);
-      const why = d.hold ?? (sent && !sent.ok ? sent.why : undefined);
+      const d = await port.draft(client, order, m)
+        .catch(() => undefined);
+      if (!d) continue;
+      let why: string | undefined = d.hold;
+      if (!why) {
+        await rec.put("ads-reply", key, { from: m, text: d.text,
+          state: "sending" });
+        const sent = await port.send(client, order, m, d.text)
+          .catch((): AdsSent => ({ ok: false, why: "refused" }));
+        why = sent.ok ? undefined : sent.why;
+      }
       await rec.put("ads-reply", key, { from: m, text: d.text,
         state: why ? "held" : "sent", ...(why ? { why } : {}) });
       if (why) run.held.push({ id: m.id, why }); else run.sent++;

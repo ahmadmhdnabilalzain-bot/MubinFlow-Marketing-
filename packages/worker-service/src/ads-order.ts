@@ -101,7 +101,7 @@ async function acts(r: AdsRun): Promise<void> {
       Object.assign(c, { status: "approved", how: "client-signed-in" });
     } else if (a.kind === "revise" && c) {
       const v = await r.p.preview.revise(r.client, r.order, a.creative,
-        a.note);
+        a.note, a.id);
       if (v.ok) { Object.assign(c, { rounds: v.round, status: "shown",
         shownAt: a.at }); r.s.lastRoundAt = a.at; }
       else r.s.held[a.creative] = [v.why];
