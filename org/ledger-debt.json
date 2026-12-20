@@ -1463,5 +1463,17 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4uh",
+  "grade": "missing",
+  "unit": "W-LEDGER",
+  "plan": "consolidate LEDGER.md; test that no replaced entry stands",
+  "files": [
+   "LEDGER.md",
+   "tools/ledger-current.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
