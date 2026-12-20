@@ -15,16 +15,6 @@ export function fromFils(f: Fils): string {
   return `${whole}.${String(f % 100).padStart(2, "0")}`;
 }
 
-/** The agency's own VAT rate in basis points. The agency charges no
- * VAT (LEDGER 4io): 0. If it registers, set 500 here and nowhere
- * else; every order, invoice and page follows. */
-export const AGENCY_VAT_BP = 0;
-
-/** The tax on a net sum at a rate in basis points. */
-export function taxOn(net: Fils, rateBp: number): Fils {
-  return Math.floor((net * rateBp + 5_000) / 10_000);
-}
-
 /** "AED 1,234.50". */
 export function showAed(f: Fils): string {
   const [w, p] = fromFils(f).split(".") as [string, string];

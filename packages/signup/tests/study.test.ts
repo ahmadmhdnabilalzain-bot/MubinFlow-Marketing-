@@ -58,7 +58,7 @@ describe("a study fee of AED 250.00", () => {
       const s = await w.flow.startStudy(client);
       if (!s.ok || !s.order) throw new Error("no study order");
       expect(s.order.netFils).toBe(25_000);
-      expect(s.order.vat.amountFils).toBe(0);
+      expect("vat" in s.order).toBe(false);
       expect(s.order.grossFils).toBe(25_000);
       expect(await mayStudy(w.book, client, 25_000))
         .toMatchObject({ ok: false, code: "unpaid" });

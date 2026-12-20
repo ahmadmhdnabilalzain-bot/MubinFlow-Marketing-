@@ -37,7 +37,7 @@ export const MarketingOperatorSettings = z.strictObject({
   minViewerConfidence: unit,
   transcriptThresholds: z.strictObject({ fail: unit }),
   operatorClient: MarketingClientId,
-  /** What sign-up takes (AED, net of VAT) before the study of a new
+  /** What sign-up takes (AED, plain price) before the study of a new
    * client starts, credited to its first order. Absent: no fee, and
    * the study starts at sign-up. The owner's decision. */
   studyFee: Money.refine((v) => Number(v) > 0,

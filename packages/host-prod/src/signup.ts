@@ -7,7 +7,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
   scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
   storeTiers, studyProgress,
@@ -52,7 +52,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "packages", "signup",
     "texts", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier, texts, now, vatBp: AGENCY_VAT_BP, studyFee, prices,
+    supplier, texts, now, studyFee, prices,
     briefConfirmed: storeBriefConfirmed(h.ports.store),
     paymentsOn: o.paymentsOn ?? paymentsOn,
     tiers: storeTiers(h.ports.store, now) });

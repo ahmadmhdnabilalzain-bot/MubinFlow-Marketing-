@@ -73,9 +73,8 @@ Fees: plain amounts in AED; no VAT is charged.
 At cost, not multiplied: permits, third-party licences, printing, or
 Not applicable. Ad spend is the client's own, never on this page's
 totals.
-VAT: none is charged; write "No VAT is charged" once, no VAT line.
-Deposit: set-up or advance in AED, invoiced when.
-Billing date, payment term in days, method.
+Billing date (the full amount is paid in advance, no deposit, 4qs),
+payment term in days, method.
 Media: budget in AED a month, paid by the client direct to the platform.
 Performance element: base, bonus, trigger, cap, data source, or Not
 applicable.

@@ -905,3 +905,10 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   service, which has its own order form and workflow; the content and scheduling
   service does not reply; both bill monthly, paid in full in advance;
   ScrapeCreators and...
+- 4up: Owner, after the weekly limit ran out on the old account: "I dont know
+  why suddenly... | sessions are run lean. Replaces the count of 4fn and 4sq and
+  the 5 minutes of 4bz. - At most 6 sub-sessions run at once (was 30, 4fn and
+  4sq). - The lead checks running workers every 15 to 20 minutes (was 5), and
+  sooner only...
+- 4uq: Owner: "Try to find a way to optimize the tokens usage without affecting
+  the output"....

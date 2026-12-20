@@ -1,14 +1,14 @@
 // A client's chosen tier made into an order of lines. The tier's own
 // lines reach this file through `TierLines` and `tierLinesFrom`, the
 // one place that knows the shape of a tier row of the agency
-// recommendation. Prices are net; VAT is a line of its own. Money
+// recommendation. Prices are plain AED; nothing is added. Money
 // passed to a platform for boosting is its own line, passed on at
 // cost: it is left out of the VAT base until the owner's accountant
 // says how it is treated.
 import type {
   MarketingSignupLine, MarketingSignupOrder, MarketingSignupService,
 } from "@payroll/contract";
-import { taxOn, toFils } from "./money";
+import { toFils } from "./money";
 
 /** The pieces of a line in a period of this many days: its pieces a
  * week times days/7, floored (the host rule of the tiers). */
@@ -27,9 +27,9 @@ export type TierLines = {
   services: TierService[];
 };
 
-/** An order before it is stored: lines, VAT, sums. */
+/** An order before it is stored: lines and sums. */
 export type OrderDraft = Pick<MarketingSignupOrder,
-  "tier" | "lines" | "netFils" | "vat" | "grossFils">
+  "tier" | "lines" | "netFils" | "grossFils">
   & { service?: MarketingSignupService };
 
 const PRESENT = {
@@ -86,25 +86,20 @@ MarketingSignupLine[] | null {
 }
 
 /** The order of a tier for a period of `days`, or null when a price is
- * not an amount or the order is empty. VAT is added to the net at
- * `rateBp`. */
-export function buildOrder(t: TierLines, rateBp: number, days: number):
+ * not an amount or the order is empty. Nothing is added to the net
+ * (LEDGER 4ru). */
+export function buildOrder(t: TierLines, days: number):
 OrderDraft | null {
   const ls = lines(t, days);
   if (!ls || ls.length === 0) return null;
   const netFils = ls.reduce((a, l) => a + l.netFils, 0);
-  const boosting = ls.filter((l) => l.kind === "boosting")
-    .reduce((a, l) => a + l.netFils, 0);
-  const amountFils = taxOn(netFils - boosting, rateBp);
-  return { tier: t.tier, lines: ls, netFils,
-    vat: { rateBp, amountFils }, grossFils: netFils + amountFils };
+  return { tier: t.tier, lines: ls, netFils, grossFils: netFils };
 }
 
-/** The order of the study fee: one line, with VAT added to it. */
-export function studyOrder(feeFils: number, rateBp: number): OrderDraft {
-  const amountFils = taxOn(feeFils, rateBp);
+/** The order of the study fee: one line, the fee. */
+export function studyOrder(feeFils: number): OrderDraft {
   return { tier: "study", lines: [{ kind: "study", quantity: 1,
     description: "Study of your business and its recommendation",
     unitFils: feeFils, netFils: feeFils }], netFils: feeFils,
-  vat: { rateBp, amountFils }, grossFils: feeFils + amountFils };
+  grossFils: feeFils };
 }

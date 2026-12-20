@@ -1,9 +1,9 @@
 // An invoice: a record with a number in sequence and the fields the
 // compliance pack lists for an invoice (supplier name, address and
 // contact, date, description, quantity and price in dirhams, the
-// registration and tax numbers if any). The agency charges no VAT,
-// so none shows; with a rate set, VAT is a line of its own. It is
-// a record the product keeps, not a claim that it meets any rule.
+// registration number if any). Nothing is added to the price and no
+// tax line shows (LEDGER 4ru). It is a record the product keeps, not
+// a claim that it meets any rule.
 import type { Book, Invoice, Order } from "./book";
 import { fromFils } from "./money";
 
@@ -39,12 +39,11 @@ export async function ensureInvoice(i: {
       ...(s.taxNumber ? { taxNumber: s.taxNumber } : {}) },
     customer: { name: a?.business ?? o.client,
       ...(a ? { contact: a.email } : {}) },
-    lines: o.lines, netFils: o.netFils, vat: o.vat,
+    lines: o.lines, netFils: o.netFils,
     grossFils: o.grossFils, creditFils: o.creditFils,
     ...(o.creditFrom ? { creditFrom: o.creditFrom } : {}),
     currency: "AED",
-    title: s.taxNumber && o.vat.rateBp > 0
-      ? "Tax invoice" : "Invoice" };
+    title: "Invoice" };
   await i.book.saveInvoice(inv);
   return inv;
 }
@@ -59,8 +58,7 @@ export type Row = { en: string; ar: string; value?: string;
 export function invoiceRows(v: Invoice): Row[] {
   const s = v.supplier;
   const rows: Row[] = [
-    { en: v.title, ar: v.title === "Tax invoice" ? "فاتورة ضريبية"
-      : "فاتورة" },
+    { en: v.title, ar: "فاتورة" },
     { en: "Number", ar: "الرقم", value: v.number },
     { en: "Date", ar: "التاريخ", value: v.issuedOn },
     { en: "From", ar: "من", value: s.name },
@@ -70,8 +68,6 @@ export function invoiceRows(v: Invoice): Row[] {
       value: s.contact }] : []),
     ...(s.commercialRegistration ? [{ en: "Registration number",
       ar: "رقم السجل", value: s.commercialRegistration }] : []),
-    ...(s.taxNumber ? [{ en: "Tax number", ar: "الرقم الضريبي",
-      value: s.taxNumber }] : []),
     { en: "To", ar: "إلى", value: v.customer.name }];
   for (const l of v.lines) {
     rows.push({ en: l.description, ar: lineAr(l.kind),

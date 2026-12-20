@@ -623,51 +623,51 @@
  "segments": {
   "website/rules": {
    "files": 31,
-   "bytes": 483713
+   "bytes": 485843
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 488134
+   "bytes": 490264
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 481689
+   "bytes": 483819
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 442838
+   "bytes": 444968
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 456805
+   "bytes": 458935
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 453111
+   "bytes": 455241
   },
   "website/studies": {
    "files": 2732,
-   "bytes": 14552844
+   "bytes": 14552785
   },
   "logo-and-identity/studies": {
    "files": 2233,
-   "bytes": 11105693
+   "bytes": 11105634
   },
   "social-content/studies": {
    "files": 2482,
-   "bytes": 12724662
+   "bytes": 12724603
   },
   "social-campaigns/studies": {
    "files": 2599,
-   "bytes": 13372436
+   "bytes": 13372377
   },
   "ugc-photo-video/studies": {
    "files": 974,
-   "bytes": 5490714
+   "bytes": 5490655
   },
   "seo-geo/studies": {
    "files": 823,
-   "bytes": 4521392
+   "bytes": 4521333
   },
   "website/review-bar": {
    "files": 238,
@@ -695,27 +695,27 @@
   },
   "website/craft": {
    "files": 2016,
-   "bytes": 13349719
+   "bytes": 13349656
   },
   "logo-and-identity/craft": {
    "files": 1030,
-   "bytes": 6912249
+   "bytes": 6912186
   },
   "social-content/craft": {
    "files": 1937,
-   "bytes": 12598976
+   "bytes": 12598913
   },
   "seo-geo/craft": {
    "files": 1166,
-   "bytes": 7813821
+   "bytes": 7813758
   },
   "social-campaigns/craft": {
    "files": 2064,
-   "bytes": 13401384
+   "bytes": 13401321
   },
   "ugc-photo-video/craft": {
    "files": 1678,
-   "bytes": 11145996
+   "bytes": 11145933
   },
   "website/order-steps": {
    "files": 48,
@@ -770,9 +770,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "36a8cd118b995518",
+   "15dc3d8194f016fe",
    "rules",
-   179997
+   181697
   ],
   "docs": {
    "benchmarks": {
@@ -10790,9 +10790,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "98a0f0b7653d897b",
+     "750b8ec62666a685",
      "rules",
-     56292
+     56722
     ]
    },
    "references": {
@@ -29192,9 +29192,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "ffae1a340e2053d0",
+      "b5b76e3a1e178e1c",
       "studies",
-      6154
+      6095
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -29787,9 +29787,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`. Producer: Managing Directo...",
-      "41edf0a1e71f3dbd",
+      "6f14a674abb53631",
       "craft",
-      5109
+      5046
      ]
     },
     "tools.md": [

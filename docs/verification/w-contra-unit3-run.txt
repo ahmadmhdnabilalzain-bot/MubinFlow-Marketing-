@@ -1,0 +1,66 @@
+W-CONTRA unit 3 live run (2026-12-20T13:13Z): a signup with payment, and a proposal; no deposit, no VAT field
+
+== signup: sign up, brief, pay (scripted payment event), invoice (packages/signup)
+ ✓ tests/pay-first.test.ts > 4re: payment is asked only after the brief is confirmed > refuses while the brief is not confirmed, and makes no page 40ms
+ ✓ tests/pay-first.test.ts > 4re: payment is asked only after the brief is confirmed > asks once the brief is confirmed, for the full price at once 6ms
+ ✓ tests/pay-first.test.ts > 4re: payment is asked only after the brief is confirmed > the brief is named first, before payments off or a price 5ms
+ ✓ tests/pay-first.test.ts > 4qq 4qs: the price table is empty and nothing runs past it > the table of the product holds no price 1ms
+ ✓ tests/pay-first.test.ts > 4qq 4qs: the price table is empty and nothing runs past it > waits at payment with no price, brief confirmed or not 4ms
+ ✓ tests/pay-first.test.ts > 4qq 4qs: the price table is empty and nothing runs past it > waits at payment while payments are off, price set 4ms
+ ✓ tests/pay-first.test.ts > 4qq 4qs: the price table is empty and nothing runs past it > a price that is not an amount is no price 0ms
+ ✓ tests/pay-first.test.ts > 4qx: paid only by the signed event > the signed event pays the order in full, with no deposit 11ms
+ ✓ tests/pay-first.test.ts > 4qx: paid only by the signed event > an event with a wrong signature pays nothing 4ms
+ ✓ tests/pay-first.test.ts > 4rp: a verified payment starts the concept run at once > calls onPaid once, for the signed paid event only 4ms
+ ✓ tests/pay-first.test.ts > 4rp: a verified payment starts the concept run at once > is not called for a failed payment 5ms
+ ✓ tests/study.test.ts > no study fee (the default) > starts the study at sign-up and credits nothing 46ms
+ ✓ tests/study.test.ts > a study fee of AED 250.00 > holds the study until paid, then credits the first order 24ms
+ ✓ tests/study.test.ts > a study fee of AED 250.00 > an order the credit covers whole is paid by it 7ms
+ ✓ tests/study.test.ts > the study's progress > counts the brief, nine assessments and the recommendation 1ms
+ ✓ tests/study.test.ts > the study's progress > reads it from the Store 3ms
+ ✓ tests/proof.test.ts > sign-up to open work, on the scripted provider > signs up, chooses, pays, and work opens 173ms
+ ✓ tests/proof.test.ts > sign-up to open work, on the scripted provider > a failed payment holds spending work and tells the client 8ms
+ ✓ tests/proof.test.ts > sign-up to open work, on the scripted provider > a repeated call-back does nothing 5ms
+ ✓ tests/proof.test.ts > sign-up to open work, on the scripted provider > a forged call-back is refused and changes nothing 4ms
+ ✓ tests/proof.test.ts > sign-up to open work, on the scripted provider > a call-back for another sum is refused 4ms
+ ✓ tests/proof.test.ts > sign-up to open work, on the scripted provider > two clients' invoices take numbers in one sequence 7ms
+ ✓ tests/proof.test.ts > nothing but the verified event opens the gate > offers no flow call that marks an order paid 0ms
+ ✓ tests/proof.test.ts > nothing but the verified event opens the gate > stays shut for credit, notices, a session or a failed payment 6ms
+ ✓ tests/proof.test.ts > nothing but the verified event opens the gate > stays shut with no order at all 1ms
+ ✓ tests/proof.test.ts > the provider's invoice > is kept on the order after a paid event 4ms
+ ✓ tests/proof.test.ts > the provider's invoice > is absent when the event has none 3ms
+ ✓ tests/no-vat.test.ts > 4ru: no VAT in what the client sees > the payment page lines and the order carry none 45ms
+ ✓ tests/no-vat.test.ts > 4ru: no VAT in what the client sees > the invoice of a paid order carries none 11ms
+ ✓ tests/no-vat.test.ts > 4ru: no VAT in what the client sees > a tier order made with a rate set carries none either 6ms
+ ✓ tests/no-vat.test.ts > 4ru: no VAT in what the client sees > an old record that holds a vat field is read without it 2ms
+      Tests  31 passed (31)
+
+== a stored order and invoice that still hold a vat field are read without it
+ ✓ tests/no-vat.test.ts > 4ru: no VAT in what the client sees > an old record that holds a vat field is read without it 2ms
+
+== proposal: contract, fixture and shape have no deposit and no vat
+ ✓ tests/marketing-art-proposal.test.ts > proposal > accepts the pack's example 27ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects no deliverables, at its path 3ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects a fee that is not Money, at its path 2ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects an unknown fee model, at its path 2ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects a validity that is not a date, at its path 2ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects a missing exclusions list, at its path 1ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects a missing situation goal, at its path 2ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects a review by a non-reviewer, at its path 3ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal > rejects two moves where three to five are asked 4ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > takes "not set" at body.situation.goal 2ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > takes "not set" at body.situation.constraints 1ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > takes "not set" at body.assumptions.accessAndAssets 1ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > takes "not set" at body.assumptions.approvals 3ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > takes "not set" at body.feesAndBilling.media 1ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > takes "not set" at body.governanceAndAiUse.contacts.client 1ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > refuses an empty guess in its place 2ms
+ ✓ tests/marketing-art-proposal.test.ts > proposal: a field the client did not give > shows "not set" on the page, never a blank or a guess 0ms
+ ✓ tests/marketing-template-map.test.ts > template headings and section maps > has artifacts to check 1ms
+ ✓ tests/marketing-template-map.test.ts > template headings and section maps > cost-model: the template and the entry agree both ways 1ms
+ ✓ tests/marketing-template-map.test.ts > template headings and section maps > logo-brief: the template and the entry agree both ways 0ms
+
+== the live pay-first journey and host flow on fakes
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/journeys/logo-run.test.ts > runs one logo order from sign-up to the zip
+ FAIL  tests/journeys/website.test.ts > website journey (ar) > runs from sign-up to the concepts, or names the missing step
+ Test Files  2 failed | 9 passed | 1 skipped (12)

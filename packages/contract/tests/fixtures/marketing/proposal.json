@@ -274,10 +274,6 @@
           "per": "month"
         }
       ],
-      "deposit": {
-        "amount": "12000.00",
-        "invoiced": "the set-up fee, invoiced on signature"
-      },
       "billing": {
         "date": "first working day of each month in advance",
         "paymentTermDays": 30,

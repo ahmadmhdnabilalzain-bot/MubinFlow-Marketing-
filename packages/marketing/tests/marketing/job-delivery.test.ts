@@ -32,7 +32,7 @@ function order(id: string, state: "paid" | "awaiting-payment") {
     days: 31 }, tier: "website",
     lines: [{ kind: "service", description: "Website", quantity: 1,
       unitFils: 100, netFils: 100 }], netFils: 100,
-    vat: { rateBp: 0, amountFils: 0 }, grossFils: 100, creditFils: 0,
+    grossFils: 100, creditFils: 0,
     state, notices: [], createdAt: "2026-12-16T08:00:00.000Z" };
 }
 

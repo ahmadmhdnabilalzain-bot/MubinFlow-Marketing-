@@ -11,7 +11,7 @@ import { SeoGeoNote } from "./seo-geo-note";
 import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
 
-type Sums = { lines: PricedLine[]; netFils: number; vatFils: number;
+type Sums = { lines: PricedLine[]; netFils: number;
   grossFils: number; creditFils?: number };
 
 export async function PricedLines({ s }: { s: Sums }) {

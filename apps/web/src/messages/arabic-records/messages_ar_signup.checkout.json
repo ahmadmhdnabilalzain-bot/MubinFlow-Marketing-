@@ -51,11 +51,6 @@
    "en": "Total (AED)"
   },
   {
-   "id": "signup.checkout.vat",
-   "ar": "ضريبة القيمة المضافة {rate}٪",
-   "en": "VAT {rate}%"
-  },
-  {
    "id": "signup.checkout.net",
    "ar": "الصافي (درهم)",
    "en": "Net (AED)"

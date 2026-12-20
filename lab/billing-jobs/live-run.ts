@@ -12,7 +12,7 @@ import {
 import { MARKETING_SERVICES, MarketingOperatorSettings }
   from "../../packages/contract/src";
 import {
-  AGENCY_VAT_BP, createFlow, loadTexts, scriptedPay, scriptedProof,
+  createFlow, loadTexts, scriptedPay, scriptedProof,
   storeBook, storeStudyFee, storeTiers,
 } from "../../packages/signup/src";
 import { openFileHost, writeClientFolder }
@@ -42,7 +42,7 @@ async function signUp(email: string, business: string) {
   const flow = createFlow({
     book: storeBook(host.ports.store, host.capabilities.billing),
     proof: proof.port, pay: scriptedPay().port, supplier, texts,
-    now: clock, vatBp: AGENCY_VAT_BP,
+    now: clock,
     tiers: storeTiers(host.ports.store, clock),
     studyFee: storeStudyFee(host.ports.store, supplier.issuer) });
   const s = await flow.start(email);

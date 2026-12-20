@@ -6,7 +6,7 @@
 // host-file.ts, so the bundler never reads the workspace packages.
 import path from "node:path";
 import {
-  AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
   scriptedProof,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
@@ -90,7 +90,7 @@ async function open(k: HostKit) {
     ?? path.join(process.cwd(), "..", "..", "packages", "signup",
       "texts", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier: SUPPLIER, texts, now, vatBp: AGENCY_VAT_BP,
+    supplier: SUPPLIER, texts, now,
     tiers: tiersOf(k, now), studyFee, prices,
     briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn() });
   // LEDGER 4rp: a verified payment puts a unit that starts the order

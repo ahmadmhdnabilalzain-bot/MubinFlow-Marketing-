@@ -61,9 +61,9 @@ const line = (description: string, kind = "content") => ({ kind,
 const order = { id: "o-1", tier: "standard",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
-  netFils: 48_000, vatFils: 0, grossFils: 48_000, creditFils: 0 };
+  netFils: 48_000, grossFils: 48_000, creditFils: 0 };
 const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
-  line("SEO and GEO", "service")], netFils: 96_000, vatFils: 0,
+  line("SEO and GEO", "service")], netFils: 96_000,
 grossFils: 96_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 

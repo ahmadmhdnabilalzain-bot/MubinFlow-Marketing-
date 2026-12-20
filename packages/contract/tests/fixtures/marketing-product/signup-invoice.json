@@ -12,8 +12,7 @@
       "quantity": 12, "unitFils": 803, "netFils": 9636 }
   ],
   "netFils": 9636,
-  "vat": { "rateBp": 500, "amountFils": 482 },
-  "grossFils": 10118,
+  "grossFils": 9636,
   "currency": "AED",
-  "title": "Tax invoice"
+  "title": "Invoice"
 }

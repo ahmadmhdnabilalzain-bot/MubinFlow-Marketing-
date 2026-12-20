@@ -20128,6 +20128,19 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-product-signup.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* read and never written (no record carries VAT). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-period-model.test.ts",
+    "packages/contract/tests/marketing-product-signup.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-product-sitebar.ts",
    "rules": 1,
    "kinds": "website",
