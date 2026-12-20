@@ -1,0 +1,34 @@
+LIB-3a first batch, 2026-12-20 (10 models: 5 products, 5 devices)
+
+Made by: procedural three.js models in tools/lib/asset-3d, exported to glb with budgets. No paid call: gateway spend USD 0 (no usage.jsonl line).
+
+$ node tools/check-lines.mjs
+line length ok (max 80)
+
+$ node tools/check-ui-bans.mjs
+ui-bans: 1107 files, 139 breaches, 0 new, 0 stale
+
+$ node --test tools/refused.test.mjs tools/element-library.test.mjs
+not ok 4 - the recorded counts match a fresh recount (no drift)
+# tests 17
+# pass 16
+# fail 1
+
+$ node tools/element-library.mjs status (models-3d row)
+kind              theirs  exists  passed  target  short
+models-3d            520      31       0     600    600
+
+Records: org/element-library/models-3d.json, 10 records, checks: ui-bans pass, record pass, not-copied pass, responsive pass, arabic pass, quality held (judging held, 4sm).
+Budget (each within 40000 tris, 1.5 MB, 8 materials):
+  lipstick-plinth          672 tris   86472 B 3 materials
+  candle-jar-plinth        992 tris   45088 B 5 materials
+  attar-bottle-plinth     1760 tris  177732 B 3 materials
+  shopping-bag-plinth     2244 tris  229308 B 4 materials
+  coffee-bag-plinth        996 tris  147096 B 4 materials
+  smartwatch-round         836 tris  117960 B 5 materials
+  desktop-monitor          900 tris  150788 B 5 materials
+  pos-terminal            2088 tris  218780 B 6 materials
+  headphones-stand        3936 tris  244712 B 5 materials
+  mirrorless-camera       2308 tris  315404 B 5 materials
+
+Look: docs/verification/w-lib-3a-batch1.jpg (front and side views rendered in the asset viewer).
