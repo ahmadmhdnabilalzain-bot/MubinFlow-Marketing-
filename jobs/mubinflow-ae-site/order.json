@@ -305,9 +305,11 @@
   "businessRead": {
     "file": "jobs/mubinflow-ae-site/docs/business-read.md",
     "version": 1,
+    "briefVersion": 2,
+    "amendmentsSeen": 2,
     "writtenBy": "marketing-strategist",
     "signedBy": "account-manager",
-    "costUsd": 0.245827
+    "costUsd": 0.614975
   },
   "awaiting": [],
   "remakes": [
@@ -330,6 +332,12 @@
       "artifact": "business-read",
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-18T11-33-12-873Z-business-read.md"
+    },
+    {
+      "at": "2026-12-20T03:53:30.103Z",
+      "artifact": "business-read",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T03-53-30-103Z-business-read.md"
     }
   ],
   "amendments": [
