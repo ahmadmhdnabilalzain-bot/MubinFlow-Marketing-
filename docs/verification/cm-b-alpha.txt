@@ -18,7 +18,7 @@ assets/ with the made ring.webm, ring.alpha.json and ring-seq/*.webp).
 
 Before: the three test files fail on the base (module not found, no
 tests ran). After: 12, 9 and 5 pass; whole edit package 18 files 129
-tests (2 skipped), whole site-runtime package 34 files 375 tests (2
+tests (2 skipped), whole site-runtime package (after merging the base) 46 files 536 tests (2
 skipped); tsc --noEmit passes for both (both configs); check-lines and
 pool ingest-check pass.
 
