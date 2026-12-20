@@ -3,6 +3,7 @@
 // thread, opens the post, approves or asks one change; the delivered
 // package is theirs alone. Planted faults: another client, a member,
 // a post not waiting.
+import { paymentRecord } from "@payroll/marketing-signup";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -56,8 +57,8 @@ beforeAll(async () => {
     business: "Kestrel Bakery", count: 2, regulated: false });
   await confirmSocialBrief(rec, CLIENT, ORDER, { business: "K",
     sector: "food", goals: "orders", tone: "warm", days: [] });
-  await markSocialPaid(rec, CLIENT, ORDER, { event: "evt_1",
-    amount: 90000, currency: "AED", at });
+  await markSocialPaid(rec, CLIENT, ORDER, paymentRecord(ORDER,
+    { id: "evt_1", amountFils: 90000 }, at));
   const dir = path.join(folder, "pieces", CLIENT, ORDER);
   mkdirSync(dir, { recursive: true });
   for (const id of ["p1", "p2"]) writeFileSync(path.join(dir,
