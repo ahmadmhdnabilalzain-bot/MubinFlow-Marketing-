@@ -11,6 +11,7 @@ import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople,
 } from "./chat-run";
+import { withUsage } from "../../../../tools/lib/usage.mjs";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople> };
 
@@ -33,9 +34,14 @@ async function people(): Promise<Partial<ChatPeople>> {
 
 export async function runChat(a: ChatAct) {
   const p = await people();
-  return chatAct((await kit()).ports, { agent: p.agent ?? noChatAgent,
-    reviewer: p.reviewer ?? noChatReviewer,
-    ...(p.reader ? { reader: p.reader } : {}) }, a);
+  // the call names its job, step and role: the door (4sk) needs them
+  const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
+  return withUsage({ job, step: "intake-chat", role: "client-onboarding",
+      preBrief: true },
+    async () => chatAct((await kit()).ports, { agent: p.agent
+      ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
+    ...(p.reader ? { reader: p.reader } : {}) }, a));
 }
 
 export async function viewChat(client: string) {

@@ -1,11 +1,12 @@
 // LEDGER 4sk: every model call goes through the one knowledge door.
 import test from "node:test";
+import { plantBrief } from "./lib/brief-fixture.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { agentOf, assemble, checkOutput, DoorRefusal, packIds, REPO,
-  RuleBreach } from "./lib/agent-door.mjs";
+import { agentOf, assemble, checkOutput, DoorRefusal, packIds, registry,
+  REPO, RuleBreach } from "./lib/agent-door.mjs";
 import { fileProblems, scan } from "./lib/door-scan.mjs";
 import { gatedCommand, readUsageRaw, withUsage, writeCap } from
   "./lib/usage.mjs";
@@ -108,6 +109,7 @@ function job(role) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "doorjob-"));
   const dir = path.join(root, "internal", "INT-door");
   fs.mkdirSync(dir, { recursive: true });
+  plantBrief(root, "o-door");
   writeCap(dir, 1);
   const ctx = { job: "INT-door", step: "s", role, root, order: "o-door" };
   return { dir, run: (fn) => withUsage(ctx, fn) };
@@ -188,3 +190,128 @@ test("an HTTP model call carries the door's text in its system part",
     assert.equal(l.agent, "creative-director");
     assert.equal(l.delivered ?? l.packs.length > 0, true);
   });
+
+// ---- LEDGER 4su: the same rules and the same brief for every agent ----
+
+const withBrief = (over) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "brief-"));
+  plantBrief(root, "o-same", over);
+  return root;
+};
+
+test("every agent carries the same rule set, not a slice", () => {
+  const sets = roster.map((a) => assemble(a).rules.version);
+  assert.equal(new Set(sets).size, 1);
+});
+
+test("planted: a rule module bound to some roles is a refused slice", () => {
+  const d = plant((r) => {
+    const f = path.join(r, "org/agent-door.json");
+    const j = JSON.parse(fs.readFileSync(f, "utf8"));
+    j.modules[1].roles = ["creative-director"];
+    fs.writeFileSync(f, JSON.stringify(j));
+  });
+  assert.throws(() => assemble("copywriter", d), /whole rule set/);
+});
+
+test("planted: no ui-bans module in the set is refused", () => {
+  const d = plant((r) => {
+    const f = path.join(r, "org/agent-door.json");
+    const j = JSON.parse(fs.readFileSync(f, "utf8"));
+    j.modules = j.modules.filter((m) => m.id !== "ui-bans");
+    fs.writeFileSync(f, JSON.stringify(j));
+  });
+  assert.throws(() => assemble("copywriter", d), /no ui-bans/);
+});
+
+test("a call on an order carries the signed brief in full", () => {
+  const jobsRoot = withBrief();
+  const k = assemble("web-developer", REPO, { order: "o-same", jobsRoot });
+  assert.match(k.text, /The signed brief of order o-same/);
+  assert.match(k.text, /a bakery site/);
+  assert.match(k.brief.sha256, /^[0-9a-f]{64}$/);
+  const other = assemble("copywriter", REPO, { order: "o-same", jobsRoot });
+  assert.equal(other.brief.sha256, k.brief.sha256);
+  assert.equal(other.rules.version, k.rules.version);
+});
+
+test("planted: an order with no brief refuses the call", () => {
+  const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "nobrief-"));
+  assert.throws(() => assemble("copywriter", REPO, { order: "o-none",
+    jobsRoot }), /has no client brief/);
+});
+
+test("planted: an unsigned brief refuses the call", () => {
+  const jobsRoot = withBrief({ envelope: { status: "draft" } });
+  assert.throws(() => assemble("copywriter", REPO, { order: "o-same",
+    jobsRoot }), /not signed/);
+});
+
+test("planted: a brief older than its latest amendment is refused", () => {
+  const jobsRoot = withBrief({ amendments: [{ date: "2026-12-20" }] });
+  assert.throws(() => assemble("copywriter", REPO, { order: "o-same",
+    jobsRoot }), /older than its latest amendment/);
+});
+
+test("a brief amended after signing changes the hash", () => {
+  const a = assemble("copywriter", REPO, { order: "o-same",
+    jobsRoot: withBrief() });
+  const b = assemble("copywriter", REPO, { order: "o-same",
+    jobsRoot: withBrief({ amendments: [{ date: "2026-12-18",
+      said: "more" }] }) });
+  assert.notEqual(a.brief.sha256, b.brief.sha256);
+});
+
+test("the expected standards are all present (W-K lands the rest)", () => {
+  const want = registry(REPO).expectedStandards;
+  const missing = want.filter((f) => !fs.existsSync(path.join(REPO, f)));
+  assert.deepEqual(missing, [], "standards not on this branch yet");
+});
+
+test("planted: a model session outside the door is named", () => {
+  const bad = "const s = sdkSession(process.env.X);";
+  assert.match(fileProblems("apps/web/src/server/x.ts", bad)[0],
+    /outside doorSession/);
+  assert.deepEqual(fileProblems("apps/web/src/server/x.ts",
+    "const s = doorSession(sdkSession(), { estimateUsd: 1 });"), []);
+});
+
+test("a call that makes the brief may go without one, and says so", () => {
+  const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "prebrief-"));
+  const k = assemble("client-onboarding", REPO, { order: "o-new", jobsRoot,
+    preBrief: true });
+  assert.deepEqual(k.brief, { pending: true });
+  assert.throws(() => assemble("client-onboarding", REPO, { order:
+    "o-new", jobsRoot }), /has no client brief/);
+});
+
+import { rawHostProblems, scanRaw } from "./lib/door-scan.mjs";
+import { proxyProblem } from "./lib/usage.mjs";
+
+test("no file in the repository, lab and scripts included, calls a "
+  + "fal or model host outside the gateway", () => {
+  assert.deepEqual(scanRaw(REPO), []);
+});
+
+test("planted: a raw fal or Gemini call in lab or scripts is named", () => {
+  const fal = 'await fetch("https://queue.fal.run/fal-ai/x", { method: '
+    + '"POST" });';
+  assert.deepEqual(rawHostProblems("lab/w-x/run.mjs", fal), [
+    "lab/w-x/run.mjs: calls a fal or model host outside the usage "
+    + "gateway"]);
+  const g = 'fetch(`${R}/generativelanguage.googleapis.com/v1beta/m`)';
+  assert.equal(rawHostProblems("packages/p/scripts/s.ts", g).length, 1);
+  assert.deepEqual(rawHostProblems("lab/w-x/run.mjs", fal.replace(
+    "fetch(", "gatedFetch(")), []);
+});
+
+test("fal without NODE_USE_ENV_PROXY is refused with a clear message", () => {
+  const native = globalThis.fetch;
+  const msg = proxyProblem("fal", { HTTPS_PROXY: "http://p:1" }, native);
+  assert.match(msg, /NODE_USE_ENV_PROXY=1/);
+  assert.equal(proxyProblem("fal", { HTTPS_PROXY: "http://p:1",
+    NODE_USE_ENV_PROXY: "1" }, native), null);
+  assert.equal(proxyProblem("fal", {}, native), null);
+  assert.equal(proxyProblem("google", { HTTPS_PROXY: "x" }, native), null);
+  assert.equal(proxyProblem("fal", { HTTPS_PROXY: "x" }, () => 1), null);
+});

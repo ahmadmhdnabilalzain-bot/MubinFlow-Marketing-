@@ -6,7 +6,7 @@
 // Live runs need MARKETING_VISITOR_LIVE=1: they call a model.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { sdkSession } from "@payroll/marketing-runner";
+import { doorSession, sdkSession } from "@payroll/marketing-runner";
 import { runPanel } from "./panel";
 import { table } from "./report";
 import type { Goal } from "./types";
@@ -48,7 +48,8 @@ async function main() {
   const n = num("--n"), line = num("--pass"), steps = num("--steps");
   const secs = num("--seconds");
   const r = await runPanel({
-    session: sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]),
+    session: doorSession(sdkSession(
+      process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2 }),
     model: flag("--model") ?? "sonnet", out,
     task: { words, goal: g, ...(flag("--start")
       ? { startPath: flag("--start")! } : {}) },

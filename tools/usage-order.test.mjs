@@ -1,6 +1,7 @@
 // A metered call carries its order id (LEDGER 4la, 4lt): a job belongs
 // to one order, a kind says what the call was for.
 import assert from "node:assert/strict";
+import { plantBrief } from "./lib/brief-fixture.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -24,6 +25,7 @@ const as = (fn, over = {}) => withUsage({ job: "INT-test", step: "review",
 
 beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "usage-order-"));
+  plantBrief(root, "acme-site");
   dir = path.join(root, "internal", "INT-test");
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 1);
