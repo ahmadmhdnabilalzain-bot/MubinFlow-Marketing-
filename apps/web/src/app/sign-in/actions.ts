@@ -15,7 +15,7 @@ const emailOf = (f: FormData) => cleanEmail(f.get("email"));
 export async function sendSignInCode(form: FormData) {
   const email = emailOf(form);
   const r = await sendCode(email, clientIp(await headers()));
-  if (r === "limited") redirect("/sign-in?error=too-many");
+  if (typeof r === "object") redirect("/sign-in?error=too-many");
   if (r === "no-provider") redirect("/sign-in?error=no-provider");
   if (r === "bad-email") redirect("/sign-in?error=bad-email");
   redirect(`/sign-in?${new URLSearchParams({ sent: "1", for: email })}`);
