@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7aa68abaa9",
+   "hash":"3bdf44fd75",
    "tags":[
    "frameworks","reads","playbooks","briefs","client","signing",
    "creative","review"
@@ -2458,6 +2458,25 @@
    [69,2,"Effort"],
    [73,2,"Choosing"],
    [85,2,"More traps"]
+  ]},
+  {"file":
+   "the-ambition-bar.md",
+   "hash":"45d97a6c84",
+   "tags":[
+   "tests","concept","rules","check","company","fails","first","idea"
+  ],"sections":[
+   [1,1,"Playbook: the ambition bar"],
+   [7,2,"Trigger"],
+   [15,2,"Why this playbook exists"],
+   [25,2,"The bar"],
+   [37,2,"The three tests"],
+   [64,2,"Telling a concept from a rule-follower"],
+   [71,2,"Sending work back"],
+   [97,2,"Make first, check second"],
+   [114,2,"Fresh-chat comparison"],
+   [124,2,"Failure modes"],
+   [134,2,"Output"],
+   [140,2,"Effort"]
   ]},
   {"file":
    "website-concept-pictures.md",

@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"44f4552783",
+   "hash":"648679f7cd",
    "tags":[
-   "read","frameworks","playbooks","examples","test","plan","strategy",
+   "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
   ],"sections":[
    [14,1,"Marketing Strategist"],
@@ -2138,6 +2138,24 @@
    [191,2,"Quality gate"],
    [204,2,"Failure modes"],
    [216,2,"Effort"]
+  ]},
+  {"file":
+   "capture-the-client-vision.md",
+   "hash":"bf7398b912",
+   "tags":[
+   "client","business","client's","read","company","line","main","agency"
+  ],"sections":[
+   [1,1,"Playbook: capturing the client's vision"],
+   [7,2,"Trigger"],
+   [16,2,"Why this playbook exists"],
+   [26,2,"Rules"],
+   [41,2,"What to record"],
+   [58,2,"Two things, kept apart"],
+   [78,2,"Steps"],
+   [92,2,"Quality gate"],
+   [103,2,"Failure modes"],
+   [115,2,"Output"],
+   [121,2,"Effort"]
   ]},
   {"file":
    "choose-for-a-non-marketer.md",

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"55632e5c6a",
+   "hash":"1ef7bd6643",
    "tags":[
    "frameworks","playbooks","read","pages","library","checklists","build",
    "sites"
@@ -5860,6 +5860,24 @@
    [129,2,"Quality gate"],
    [136,2,"Failure modes"],
    [150,2,"Effort"]
+  ]},
+  {"file":
+   "first-screen-category-leader.md",
+   "hash":"182004246b",
+   "tags":[
+   "products","screen","headline","buttons","first","live","hero","lines"
+  ],"sections":[
+   [1,1,"Playbook: the first screen of a category leader"],
+   [7,2,"Trigger"],
+   [15,2,"Principle"],
+   [24,2,"Anatomy"],
+   [54,2,"Product visual rules"],
+   [66,2,"Coming soon, without weakening the hero"],
+   [84,2,"Decision points"],
+   [95,2,"Quality gate"],
+   [110,2,"Failure modes"],
+   [118,2,"Output"],
+   [124,2,"Effort"]
   ]},
   {"file":
    "forms-crm-whatsapp.md",
