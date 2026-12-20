@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T17:23Z
+Updated: 2026-12-20T17:50Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -57,14 +57,23 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   gu-ads-machine, gu-soc-wire ui fix, w-rules-30 (4vd in CLAUDE.md).
   POOL AUDIT: checks 1-7 at 0 on all six services. Baseline written
   (org/pool-baseline.json); from now knowledge enters only by ingest.
-- Running now (17:25), cloud: W-EXAM-LIFT, FIX-SPLITS, W-REVIEW x3,
-  W-LIVE-HARNESS, W-RIVAL-PLAN (483 rival rows into units),
-  gu-ads-accounts, gu-ads-meta, gu-ads-preview, gu-ads-run,
-  gu-ads-replies; in-session: fix-seat-hooks (seat calls ran the
-  machine's plugin hooks: noise and tokens).
-  After FIX-SPLITS: W-REVIEW of connect-google, tiktok, x, pinterest
-  and signup period.
-  Next wave after gu-ads-form: gu-ads-machine.
+- Merged 17:50: fix-splits (big files split; pinterest-ads platform
+  id; one month maths), w-review-snap-linkedin (4 bugs fixed: same-key
+  race, non-AED account, doubled audience, 5xx as final), gu-ads-
+  accounts (CAM-17), fix-seat-hooks (seat calls skip plugin hooks via
+  --setting-sources local: about 3,000 tokens a call saved, cache read
+  intact). Lead re-ran: connectors x/pinterest/tiktok/snapchat/
+  linkedin/zernio, host-prod 209, marketing 2846, signup 89, worker-
+  service 248, tools 94+42, all pass.
+- Running now (17:50), cloud: W-EXAM-LIFT, W-REVIEW social-host and
+  orders-billing, W-LIVE-HARNESS, W-RIVAL-PLAN (483 rival rows into
+  units), gu-ads-meta, gu-ads-preview, gu-ads-run, gu-ads-replies,
+  FIX-ONCE (same-key race in 10 connector ledgers), FIX-ADS-GUARD
+  (snap/linkedin review findings applied to pinterest, tiktok, x,
+  google), W-REVIEW signup-intake, W-REVIEW ads-host.
+  Waiting: gu-ads-wire after the four ads units; connect-meta guard
+  after gu-ads-meta; CAM-17 and CAM-03 row edits; en/ar key for the
+  ads consent wording; Zernio connect names need a live read.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge
   it. FIX-4FQ closed with no change (the flag was stale).
