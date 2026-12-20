@@ -11,12 +11,14 @@ const pad = (v, n) => String(v).padStart(n);
 
 export function statusLines(cat = catalogue(), rows = standing(cat),
   have = {}, refused = []) {
-  const out = ['kind              theirs  exists  passed  target  short'];
+  const out = ['kind              theirs  exists   ready  passed  target'
+    + '  short'];
   for (const k of cat.kinds) {
     const s = rows.find((r) => r.id === k.id);
-    out.push(`${k.id.padEnd(16)} ${pad(k.theirs, 7)} ${pad(have[k.id] ?? 0, 7)}`
-      + ` ${pad(s.passed, 7)} ${pad(k.target, 7)} ${pad(
-        Math.max(0, k.target - s.passed), 6)}`);
+    const short = Math.max(0, k.target - s.passed);
+    out.push(`${k.id.padEnd(16)} ${pad(k.theirs, 7)} `
+      + `${pad(have[k.id] ?? 0, 7)} ${pad(s.ready ?? 0, 7)} `
+      + `${pad(s.passed, 7)} ${pad(k.target, 7)} ${pad(short, 6)}`);
   }
   const short = rows.filter((r) => r.passed < r.target).length;
   out.push(`${short} of ${rows.length} kinds short of target`);

@@ -8,7 +8,7 @@ export const signin = {
   rings: () => [0, 1, 2, 3, 4].map((i) => ({ i, seg: 1, lit: [0] })),
   render(ctx) {
     const el = h(`<div class="body signin">
-      <img src="brand/mubinflow-wordmark-paper.svg" alt="MubinFlow"
+      <img src="brand/mubinflow-wordmark-paper.png" alt="MubinFlow"
         class="wm">
       <div class="title"><h1 class="fs5" id="h1">${t("sg.title")}</h1>
         <p class="sub" id="sub">${t("sg.sub")}</p></div>

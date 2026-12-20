@@ -7,6 +7,7 @@
 import { shapesOf } from './logo-svg.mjs';
 import { LIB } from './logo-lib.mjs';
 import { stampFiles } from './logo-stamp.mjs';
+import { cardBansGate } from './card-bans.mjs';
 
 const BKK = await import(new URL(
   '../../packages/brand-kit/src/index.ts', import.meta.url).href);
@@ -94,12 +95,14 @@ export const slugOf = (s) => String(s).toLowerCase()
 /** Builds the kit: files (both languages, cards, signatures, stamps) and
  * the checks it passed. Throws KitRefused, naming every gap, when the
  * sheet is short or any check fails: nothing is then made. */
-export async function makeKit(route, sheet) {
+export async function makeKit(route, sheet, pictures = {}) {
   const identity = fitIdentity(route, sheet);
   if (!identity) throw new KitRefused([`the mark ${route.mark} is too `
     + 'fine to pass the legibility gate at any size']);
   const kit = await KIT.buildBusinessKit({ identity, sheet,
-    langs: ['en', 'ar'] });
+    langs: ['en', 'ar'],
+    ...(pictures.hero ? { photo: pictures.hero } : {}),
+    ...(pictures.detail ? { detail: pictures.detail } : {}) });
   const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
   // the logo itself: English, Arabic, bilingual, stacked and mark-only,
   // in colour, one colour, reversed and black, as svg, pdf and png
@@ -108,6 +111,11 @@ export async function makeKit(route, sheet) {
   const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
     ...stamps, ...logo,
     { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) }];
-  return { files, checks: kit.checks.map((c) => ({ name: c.name,
-    ok: c.ok })), manifest: kit.manifest };
+  // the card bans (LEDGER 4tb): every face of every card, every fault
+  const bans = cardBansGate(KIT.cardRecords(identity, KIT.parseSheet(sheet)));
+  const ban = (f) => ({ name: `card bans: ${f}`, ok: false });
+  const checks = [...kit.checks.map((c) => ({ name: c.name, ok: c.ok })),
+    ...(bans.faults.length ? bans.faults.map(ban)
+      : [{ name: 'card bans: every card face passes', ok: true }])];
+  return { files, checks, manifest: kit.manifest };
 }

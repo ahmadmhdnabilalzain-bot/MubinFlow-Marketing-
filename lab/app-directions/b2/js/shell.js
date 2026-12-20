@@ -81,7 +81,7 @@
   function build() {
     bar = document.getElementById('chrome');
     bar.innerHTML = '<header class="bar"><img class="mark" alt="MubinFlow" '
-      + 'src="mubinflow-wordmark-paper.svg"><span class="sp"></span>'
+      + 'src="mubinflow-wordmark-paper.png"><span class="sp"></span>'
       + '<div class="sw glass" role="group"><span class="thumb"></span>'
       + '<button data-l="en">English</button><button data-l="ar">'
       + 'العربية</button></div><span class="avatar" '

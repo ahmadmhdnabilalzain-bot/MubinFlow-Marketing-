@@ -7,7 +7,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CHECKS, KINDS, catalogue, catalogueProblems, passedCount, passes,
-  existing, recount, recordProblems, sellingHits, standing,
+  existing, isReady, recordFiles, records, recount, recordProblems,
+  sellingHits, standing,
 } from './lib/element-library.mjs';
 import { statusLines } from './element-library.mjs';
 
@@ -89,6 +90,37 @@ test('the status command lists every kind and says how many are short', () => {
   const rows = standing(full).map((r) => ({ ...r, passed: r.target }));
   assert.ok(statusLines(full, rows).some((l) =>
     /^0 of 11 kinds short/.test(l)));
+});
+
+test('each unit has its own record file, read by kind', () => {
+  const f = recordFiles('ui-elements');
+  assert.ok(f.includes('ui-elements-lib2a.json'), f.join());
+  assert.ok(records('ui-elements').records.length >= 10);
+  assert.ok(records('ui-elements').records.every((r) =>
+    r.kind === 'ui-elements'));
+  // a kind never swallows the files of another kind
+  for (const id of KINDS) {
+    for (const file of recordFiles(id)) {
+      assert.ok(file === `${id}.json` || file.startsWith(`${id}-`), file);
+    }
+  }
+  assert.deepEqual(recordFiles('worlds-3d'), ['worlds-3d.json']);
+});
+
+test('ready means every check but quality passes and quality is held', () => {
+  const r = good('a', 'cursors');
+  assert.equal(isReady(r), false); // quality passed: it counts as passed
+  r.checks.quality = 'held';
+  assert.equal(isReady(r), true);
+  for (const c of CHECKS.filter((x) => x !== 'quality')) {
+    const x = clone(r); x.checks[c] = 'fail';
+    assert.equal(isReady(x), false, c);
+  }
+  const rows = standing(catalogue(), (id) => ({ records: id === 'cursors'
+    ? [r, good('b', 'cursors')] : [] }));
+  const row = rows.find((x) => x.id === 'cursors');
+  assert.equal(row.ready, 1);
+  assert.equal(row.passed, 1);
 });
 
 test('never sold: no order-facing code reads the library', () => {

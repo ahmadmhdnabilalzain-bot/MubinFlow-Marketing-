@@ -28,10 +28,7 @@
     {
       "id": "ui-bans",
       "files": [
-        "docs/standards/ui-bans.md",
-        "docs/standards/ui-bans-2.md",
-        "docs/standards/ui-bans-3.md",
-        "docs/standards/ui-bans-judge.md"
+        "docs/standards/ui-bans.md"
       ],
       "roles": "*",
       "inline": "whole"
@@ -53,6 +50,22 @@
       "inline": "whole"
     },
     {
+      "id": "logo-bans",
+      "files": [
+        "docs/standards/logo-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "card-bans",
+      "files": [
+        "docs/standards/card-bans.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
       "id": "seo-geo-bans",
       "files": [
         "docs/standards/seo-geo-bans.md"
@@ -64,6 +77,22 @@
       "id": "seo-geo-rubric",
       "files": [
         "skills/seo-specialist/checklists/seo-geo-rubric.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "ui-bans-judge",
+      "files": [
+        "docs/standards/ui-bans-judge.md"
+      ],
+      "roles": "*",
+      "inline": "whole"
+    },
+    {
+      "id": "review-bar",
+      "files": [
+        "skills/creative-director/checklists/review-bar.md"
       ],
       "roles": "*",
       "inline": "whole"
@@ -105,6 +134,8 @@
     "docs/standards/ui-bans.md",
     "docs/standards/ui-bans-2.md",
     "docs/standards/ui-bans-3.md",
-    "docs/standards/seo-geo-bans.md"
+    "docs/standards/logo-bans.md",
+    "docs/standards/seo-geo-bans.md",
+    "docs/standards/card-bans.md"
   ]
 }

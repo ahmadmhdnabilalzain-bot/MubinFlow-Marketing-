@@ -141,7 +141,8 @@ test('direct image-model calls fail outside the gateway', () => {
     'image-gateway');
   has('a.mjs', "const u = 'https://api.openai.com/v1/images/generations'",
     'image-gateway');
-  has('a.mjs', "const u = 'https://generativelanguage.googleapis.com/'\n"
+  const host = 'generative' + 'language.' + 'googleapis.com';
+  has('a.mjs', `const u = 'https://${host}/'\n`
     + "const m = 'gemini-2.5-flash-image'", 'image-gateway');
   clean('a.mjs', "import { generate } from '@mubinflow/media-gen';",
     'image-gateway');

@@ -14,11 +14,23 @@ const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 export const CHECKS = ['ui-bans', 'record', 'not-copied', 'responsive',
   'arabic', 'quality'];
 export const KINDS = ['ui-elements', 'shaders', 'image-looks', 'cursors',
-  'logo-marks', 'icons', 'mockups', 'models-3d', 'environments-3d',
+  'logo-marks', 'icons', 'mockups', 'models-3d', 'worlds-3d',
   'sounds', 'svg-to-3d'];
 
 export const catalogue = () => J('org/element-library.json');
-export const records = (kind) => J(`org/element-library/${kind}.json`);
+/** The record files of a kind: `<kind>.json` and one file per unit,
+ * `<kind>-<unit>.json`, so units never edit the same file. */
+export function recordFiles(kind) {
+  const dir = path.join(ROOT, 'org/element-library');
+  const own = new RegExp(`^${kind}(-[a-z0-9]+)*\\.json$`);
+  const other = KINDS.filter((k) => k !== kind && k.startsWith(`${kind}-`));
+  return fs.readdirSync(dir).filter((f) => own.test(f)
+    && !other.some((k) => f.startsWith(k))).sort();
+}
+
+/** All the records of a kind, from all its files. */
+export const records = (kind) => ({ kind, records: recordFiles(kind)
+  .flatMap((f) => J(`org/element-library/${f}`).records) });
 
 const flat = (v) => (Array.isArray(v) ? v.join(' ') : v);
 const text = (v) => typeof flat(v) === 'string' && flat(v).trim() !== '';
@@ -27,6 +39,9 @@ const text = (v) => typeof flat(v) === 'string' && flat(v).trim() !== '';
  * while judging is held, 4sm) is not a pass. */
 export const passes = (r) => CHECKS.every((c) => r.checks?.[c] === 'pass');
 export const passedCount = (recs) => recs.filter(passes).length;
+/** Ready to judge: every check but quality passes, quality is held. */
+export const isReady = (r) => CHECKS.every((c) => (c === 'quality'
+  ? r.checks?.[c] === 'held' : r.checks?.[c] === 'pass'));
 
 /** Kinds whose element is a glb that is read and checked (4tn). */
 export const GLB_KINDS = ['models-3d', 'mockups'];
@@ -113,9 +128,12 @@ export function refusals(cat = catalogue(), read = records, ctx = {}) {
 export function standing(cat, read = records, ctx = null) {
   const off = ctx ? new Set(refusals(cat, read, ctx).map((x) =>
     `${x.kind}/${x.id}`)) : new Set();
-  return cat.kinds.map((k) => ({ id: k.id, target: k.target,
-    theirs: k.theirs, passed: passedCount(read(k.id).records.filter((r) =>
-      !off.has(`${k.id}/${r.id}`))) }));
+  return cat.kinds.map((k) => {
+    const live = read(k.id).records.filter((r) =>
+      !off.has(`${k.id}/${r.id}`));
+    return { id: k.id, target: k.target, theirs: k.theirs,
+      passed: passedCount(live), ready: live.filter(isReady).length };
+  });
 }
 
 /** What exists in code today, counted from the sources (not checked,
@@ -143,7 +161,7 @@ export async function recount() {
       .MARKETING_MODELS.length,
     'models-3d': models.reduce((n, m) => n + Object.values(m)
       .reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0), 0),
-    'environments-3d': (await ts('tools/lib/asset-3d/envs.mjs'))
+    'worlds-3d': (await ts('tools/lib/asset-3d/envs.mjs'))
       .MARKETING_ENVIRONMENTS.length,
     sounds: sound.count ?? sound.rows.length,
     'svg-to-3d': 0,

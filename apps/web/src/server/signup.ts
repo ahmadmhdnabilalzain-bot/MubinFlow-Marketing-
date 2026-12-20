@@ -1,7 +1,7 @@
 // Opens the sign-up world over the host, by file address, once, and
 // refuses it where it must not run: the scripted e-mail proof is for
 // development and the browser tests, never production.
-import { kit } from "./host";
+import { ConfigError, kit } from "./host";
 import { loadServer } from "./load";
 import type { SignupWorld } from "./signup-world";
 
@@ -14,6 +14,14 @@ export async function signupWorld(): Promise<SignupWorld> {
       + "the scripted one is off in production.");
   }
   const mod = await loadServer<{ world(k: Awaited<ReturnType<
-    typeof kit>>): Promise<SignupWorld> }>("signup-world.ts");
+    typeof kit>>): Promise<SignupWorld> }>("signup-world.ts")
+    .catch((e: unknown) => {
+      if ((e as { code?: string }).code === "ERR_MODULE_NOT_FOUND") {
+        throw new ConfigError("Sign-up loads TypeScript files as Node "
+          + "does: start the app with NODE_OPTIONS=--import=tsx "
+          + "(npm run dev and npm run start set it).");
+      }
+      throw e;
+    });
   return mod.world(await kit());
 }

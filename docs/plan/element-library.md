@@ -39,29 +39,17 @@ Not ours to match: game assets (4tk); design systems, branding packs,
 code and vibe-coding packs (sold packs, 4tj). Open for the lead:
 sounds (4,853 entries, not in the owner's list for 4tl).
 
-## 2. What we have (recounted from source by LIB-0, 20 December)
+## 2. What we have (computed, never stored)
 
-The recount is `recount()` in `tools/lib/element-library.mjs`; the
-numbers are in `org/element-library.json` (`existing`) and a test fails
-if they drift. They are counted, not checked, so none counts as passed.
-
-- UI elements: 51 specs in `packages/ui-library/src/specs`, in eight
-  families. Theirs: 354.
-- Shader looks: 251 (`packages/shader-library`, on 32 base shaders).
-- Image effect looks: 84. Cursors: 41. Logo marks: 75.
-- Icon sets: 1 (about 44 icons). Theirs: 12 sets.
-- Mockup scenes: 46 models in `packages/mockup-studio`.
-- 3D models: 31 in `tools/lib/asset-3d`. Theirs: 520.
-- 3D environments: 5. Theirs: 33.
-- Sounds: 154, made in code (`tools/sound-library.mjs`, eight kinds,
-  loudness-checked). Theirs: 4,853. Sound made in code is our own and
-  is allowed, as is the gateway sound model; the 154 are kept and count
-  once they pass the six checks.
-- SVG to 3D: none.
+Run `node tools/element-library.mjs status`. It scans the sources for
+what exists (`recount()`), adds the records of each kind, and shows
+`ready` (every check passes but quality, which is held while judging
+is held, 4sm), `passed` and `target`. No count of ours is written in
+this plan or in `org/element-library.json`, so none can go stale.
 
 Count is not quality: no look has a valid verdict (4tl). The real gaps
-are UI elements, 3D models, 3D environments, icon sets, sounds and
-one place that lists everything (now `org/element-library.json`).
+are the kinds where the scan finds far fewer than HorizonX's: UI
+elements, 3D models, 3D environments, icon sets and sounds.
 
 ## 3. Targets, by kind
 
@@ -184,7 +172,7 @@ lead sets. Judging stays held (4sm).
 ## 9. LIB-0 (built)
 
 - `org/element-library.json`: the kinds, theirs, targets, made-by path,
-  unit and recount. `org/element-library/<kind>.json`: the records of
+  unit and recount. `org/element-library/<kind>-<unit>.json`: the records of
   elements; each unit owns its kind's file, so branches do not meet.
 - `tools/lib/element-library.mjs` and `tools/element-library.test.mjs`:
   schema, recount with no drift, targets above theirs, never sold, and

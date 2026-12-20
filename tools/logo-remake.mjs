@@ -5,13 +5,13 @@
 //   node --import tsx tools/logo-remake.mjs <order-folder>
 import fs from 'node:fs';
 import path from 'node:path';
-import { currentRoute, orderStore } from './lib/logo-run.mjs';
+import { currentRoute, orderStore, picturesOf } from './lib/logo-run.mjs';
 import { makeKit } from './lib/logo-kit.mjs';
 import { buildLogoZip } from './lib/logo-zip.mjs';
 
 const st = orderStore(path.resolve(process.argv[2]));
 const sheet = st.get('sheet.json');
-const kit = await makeKit(currentRoute(st), sheet);
+const kit = await makeKit(currentRoute(st), sheet, picturesOf(st));
 const zip = buildLogoZip(sheet.tradeName.en, kit.files);
 fs.rmSync(path.join(st.dir, 'kit'), { recursive: true, force: true });
 for (const f of kit.files) st.save(`kit/${f.path}`, f.bytes);
