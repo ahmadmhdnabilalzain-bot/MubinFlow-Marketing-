@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T21:52Z
+Updated: 2026-12-20T22:16Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,23 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 22:18Z. Merged: w-cap-intake (all six groups' rows are
+in the gap lists: social-content 45 capability rows, website 41),
+cap-layer-stack, cm-vb-3d-glb, review wire-green (8 bugs fixed),
+w-door-split. Door split (4vn) A/B done by the lead: B won 3 of 6, so
+the rule (4 of 6) is not met and active stays false. B lost on rules the
+split door dropped (bilingual hooks, 4ul). Hand that to the Fable pool
+session. Every new LEDGER id needs an entry in org/ledger-scope.json, or
+tools/ledger-scope.test.mjs fails. Arabic seat tier: lead runs
+/tmp/claude-0/s/010914413934/scratchpad/ag-drive.sh in the worktree
+wt-ag (branch claude/w-arabic-gate, pushes per group). It needs
+LanguageTool on :8081 (/opt/arabic-tools); merge the branch when done.
+FIX-PROOF-PATHS is built: its live voice and picture proofs wait for the
+hold to lift (4vx: once all builds are merged and green). Started:
+cap-fx-blur-lens, cap-fx-distort, cm-vb-3d-type, FIX-FOLLOWUPS-2 (13
+items from reports) and reviews cap-web, cap-social, cap-video (brief
+docs/briefs/w-review-cap.md).
 
 Night state 21:53Z (30 sessions running). Merged since 21:25:
 cm-b-post, cap-shader-extra, cm-ss-loop, cm-ss-trend, cm-ss-families,
