@@ -118,7 +118,7 @@ export const MARKETING_SERVICES = [
   {
     id: "search-optimisation",
     name: "SEO, GEO, AEO, AIO and SXO",
-    available: false,
+    available: true,
     nameAr: "SEO وGEO وAEO وAIO وSXO",
     description: [
       ["SEO: Ranking in Google search results."],

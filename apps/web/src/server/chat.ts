@@ -5,7 +5,10 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
-import { kit } from "./host";
+import path from "node:path";
+import { fileRecords } from "@payroll/marketing-worker-service";
+import { config, kit } from "./host";
+import { startSearchFromChat } from "./search-start";
 import { loadServer } from "./load";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
@@ -33,9 +36,18 @@ async function people(): Promise<Partial<ChatPeople>> {
 
 export async function runChat(a: ChatAct) {
   const p = await people();
-  return chatAct((await kit()).ports, { agent: p.agent ?? noChatAgent,
+  const ports = (await kit()).ports;
+  const said = await chatAct(ports, { agent: p.agent ?? noChatAgent,
     reviewer: p.reviewer ?? noChatReviewer,
     ...(p.reader ? { reader: p.reader } : {}) }, a);
+  // a signed search chat becomes a search order (LEDGER 4rw): the
+  // clock takes it from there; the file host keeps it beside the rest.
+  const c = config().host;
+  if (said.ok && a.kind === "hand-over" && c.kind === "file") {
+    await startSearchFromChat(ports,
+      fileRecords(path.join(c.folder, "service")), a.client);
+  }
+  return said;
 }
 
 export async function viewChat(client: string) {
