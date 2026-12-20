@@ -7821,3 +7821,10 @@ The owner's words are in
   never in this public repository.
 - **4ru** (2026-12-20) Owner: "we are not vat registered so ignore vat
   totally". Rule: no VAT anywhere: no VAT line, rate or wording.
+- **4rv** (2026-12-20) Owner: "make sure not a single sub session is
+  left out with gaps. everything has to be closed fully and merged in
+  green ... when you say something is done, am assuming its perfect
+  and we wont end up with bugs later". Rule: a unit is done only when
+  every gap its worker reported is closed, the full check set is green
+  on the integration branch (not only the unit's own tests), and a live
+  run is filed. No unit is reported done with a known gap.
