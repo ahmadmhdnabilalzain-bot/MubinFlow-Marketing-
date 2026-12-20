@@ -7898,3 +7898,31 @@ The owner's words are in
   Every agent that designs, builds, reviews or judges a screen, site,
   app or visual works to it, for clients and for us, and every check
   that can be made by code fails the work that breaks it.
+- **4se** (2026-12-20) Owner, on 4sd against older guidance: "which
+  2 contradicts, pick what is better"; "add more guidelines that would
+  prevent cheap and basic designs"; "anything that looks like it was
+  made with AI we also need to avoid it"; "no one should look at any
+  design we made and say 'it was made with ai in 2 minutes'; I want
+  them to have a premium feel of what we deliver". Rule: the lead's
+  ruling on each clash, the anti-cheap list and the machine-made list
+  are kept in docs/standards/ui-bans-2.md (text in
+  docs/briefs/w-k-ui-bans-2.md) and bind every agent like 4sd; every
+  picture and page faces a "would a viewer guess this was generated?"
+  judge, and a yes fails it.
+- **4sf** (2026-12-20) Owner: "ARTWORK, ILLUSTRATION & MEDIA RULES
+  (ZERO TOLERANCE)": no hand-coded SVG illustration (inline SVG only
+  for 16-24 px one-colour UI icons at 1.25 px), no flat geometric or
+  Corporate Memphis art, no wireframe-block previews, no flat
+  beige template cards; brand and content previews are studio-lit
+  editorial photographs or photoreal 3D renders, site previews are
+  live styled frames with real type and assets, ambient elements are
+  WebGL shaders, 3D scenes or soft light with film grain; a self-audit
+  before any UI ships deletes SVG over 28 px and solid decorative divs
+  and turns flat light card layouts into dark obsidian glass (08080A
+  void, heavy backdrop blur, 0.5 px hairlines). Full text in
+  docs/standards/ui-bans-2.md part E. Lead's reading: the obsidian
+  conversion binds our app and every in-app preview frame; a client's
+  own site keeps the palette of the concept the client chose, but
+  never flat template cards. 08080A is the deepest void; the brand
+  inks sit above it. Photographs from free libraries are allowed only
+  if editorial, licence-clear and free of the 4se stock cliches.

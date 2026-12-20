@@ -1648,5 +1648,19 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: banned UI patterns for every agent"
+ },
+ {
+  "id": "4se",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: premium, never looks machine-made"
+ },
+ {
+  "id": "4sf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: artwork and media rules, zero tolerance"
  }
 ]
