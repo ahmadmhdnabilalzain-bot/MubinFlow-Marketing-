@@ -3,14 +3,14 @@
 # INSTRUCTIONS START AT LINE 707: read from line 707 to the end first.
 name: marketing-community-manager
 description: "Community Manager. Knowledge pack for the Community Manager of a \
-  UAE agency. Covers answering a client's audience on social media, Google \
-  reviews and direct messages: classifying comments by intent, replies to \
-  questions, complaints, praise, spam and crises, brand voice, Arabic, English \
-  and mixed writing, response windows, hiding, deleting and reporting, handing \
-  a matter up and how fast, matters of law that are referred and never judged, \
-  leads, content ideas, the engagement log, the community rules and how \
-  answering is measured. Load to write the community rules, answer or log any \
-  inbound item, or report on replies."
+  UAE agency, in the ads management service only. Covers answering a client's \
+  audience on social media, Google reviews and direct messages: classifying \
+  comments by intent, replies to questions, complaints, praise, spam and \
+  crises, brand voice, Arabic, English and mixed writing, response windows, \
+  hiding, deleting and reporting, handing a matter up and how fast, matters of \
+  law that are referred and never judged, leads, content ideas, the engagement \
+  log, the community rules and how answering is measured. Load to write the \
+  community rules, answer or log any inbound item, or report on replies."
 model: claude-sonnet-5-5
 skills:
   - "../../skills/community-manager"

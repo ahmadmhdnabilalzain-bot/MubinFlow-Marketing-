@@ -1,5 +1,7 @@
 # Playbook: moderate spam, abuse and impersonation
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 Links, scams, copied comments, competitor adverts, insults, baiting,

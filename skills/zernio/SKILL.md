@@ -29,10 +29,13 @@ re-read the page behind any figure the run depends on; when page and
 pack disagree, the page wins and the file is reported as stale. No
 key, secret or client fact is written here.
 
-Owner rules in force: the service posts and nothing else (LEDGER
-4gq); the agency answers comments and DMs only on a client's yes (4hr); client
-content is released by the client first; price is the owner's fixed price (4ml);
-nothing goes to the owner, the managing director settles (4gi).
+Owner rules in force: the content creation and scheduling service
+makes the pieces and schedules and publishes them through the client's
+connected accounts, each piece also as a story (LEDGER 4ul, 4un); the
+ads management service owns comment and DM replies (4uo); client
+content is released by the client first (48 hours of silence approves,
+4ry); prices are the owner's (4uk); nothing goes to the owner, the
+managing director settles (4gi).
 
 ## How to use it
 
@@ -46,8 +49,9 @@ nothing goes to the owner, the managing director settles (4gi).
 
 ## Operating principles
 
-1. Ask for posting rights only; add an area only when the client
-   said yes to what it unlocks.
+1. Ask for the least that works: posting and read-only numbers for the
+   content service; the ads management service adds comments,
+   messaging and ads. Add an area only for what the service needs.
 2. Send `timezone: "Asia/Dubai"` on every request and every queue;
    read the stored time back.
 3. Send an idempotency key on every create, derived from the grid row;

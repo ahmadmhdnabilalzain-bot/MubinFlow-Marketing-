@@ -1,5 +1,7 @@
 # Platform steps: reply, hide, delete, report and limits per platform
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Verified: 2026-12-14 (Instagram, Google Business and WhatsApp lines
 re-read; Facebook, TikTok, X and LinkedIn menus as marked)
 

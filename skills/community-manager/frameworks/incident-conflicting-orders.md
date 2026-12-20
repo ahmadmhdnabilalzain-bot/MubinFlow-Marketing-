@@ -1,5 +1,7 @@
 # Incident: conflicting instructions and the public line
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Read inside a level 3 or 4 incident when two people with authority give

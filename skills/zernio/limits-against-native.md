@@ -44,8 +44,8 @@ X, Pinterest, Snapchat, Google Business. Then the route-wide limits.
 - Content moderation is stricter through the API than in the app
   [S25].
 - No edit of a published post; analytics are limited [S9][S25].
-- Direct messages are replies only [S25]; the agency answers them on
-  the client's yes (4hr).
+- Direct messages are replies only [S25]; the ads management service
+  answers them (4uo), not the content service.
 
 ## LinkedIn
 

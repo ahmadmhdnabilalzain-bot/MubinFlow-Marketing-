@@ -4,11 +4,12 @@ Technical questions from the files deepened on 2026-12-14. Q8 to Q14
 are expert depth; selection questions are marked (select).
 
 ### Q1
-A client says "no" to comment replies. Which scope do you leave off
-the Connect link, and what stays possible?
+A client on the content service asks for comment replies. Which scope
+stays off the Connect link, and what stays possible?
 
-Expected answer: `comments`. The account is posting-only; posting
-works, the comments routes and a first comment do not (LEDGER 4gj).
+Expected answer: `comments`. Replies belong to the ads management service
+(LEDGER 4uo); the content account posts, the comments routes and a first
+comment do not work.
 File: `comments-api.md`
 
 ### Q2

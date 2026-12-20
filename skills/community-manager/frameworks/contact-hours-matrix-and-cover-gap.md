@@ -1,5 +1,7 @@
 # Out-of-hours matrix from contact hours, and the cover gap
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read when a client gives its contact hours and wants night and weekend
 answers, or asks for 24/7 cover it has not funded. It extends
 [out-of-hours cover](out-of-hours-and-night-cover.md); the figures here

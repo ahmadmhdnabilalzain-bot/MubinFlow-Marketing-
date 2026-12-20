@@ -1,5 +1,7 @@
 # Write every reply set, greeting and holding line
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Read before a launch. A promise of replies is not a reply: judges
 found the sets missing, and the crisis line only a draft. Write each
 one, in Arabic and English, and show it for approval before the first

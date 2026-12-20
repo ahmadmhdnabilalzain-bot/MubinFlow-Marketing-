@@ -67,12 +67,12 @@ compliance pack's rules on claims and patient images apply, and the
 clinic's own regulator-facing approvals are the client's to confirm
 (no claim of approval is made here).
 
-**Access.** Posting only on all three until the clinic says yes. The
-reception wants replies to comments and messages: on its yes the
-link adds `comments` and `messaging` and the agency answers only
-from the clinic's confirmed reply sheet (4hr). Health questions,
-prices and complaints go to the clinic and the account manager,
-unanswered. Google reviews are not part of this service [S2].
+**Access.** Posting and read-only numbers on all three. The
+reception wants replies to comments and messages: that is the ads
+management service (4uo), a separate order with its own form. The
+content service never asks for `comments` or `messaging`. Health
+questions, prices and complaints go to the clinic and the account
+manager, unanswered. Google reviews are not part of this service [S2].
 
 **Links.** The clinic's booking link cannot go in an Instagram
 caption as a link, and a posting-only account cannot post a first
@@ -104,9 +104,10 @@ range assumes five platforms [judgment].
 the pre-publish check returns it to the client with the reason (the
 compliance pack's rule) and a date. The post is not queued [judgment].
 
-## Example 3: Sidra Roastery says yes to replies (added 2026-12-14)
+## Example 3: Sidra Roastery orders ads management with replies
 
-Same café, one month later. The owner answers the straight question:
+Same café, one month later, on the ads management service (4uo). The
+owner answers the reply question on that service's form:
 "reply to comments about opening hours and the Dubai address only; no
 prices, no bookings in comments". The client confirmed two details:
 hours 7 am to 11 pm daily, and the address.
@@ -139,9 +140,10 @@ hours 7 am to 11 pm daily, and the address.
   month with reels, offers and several platforms; the clinic for a
   sober, regulated month where captions come from the client's
   approved text only.
-- Replies on or off: off by default; on only after the client's yes
-  to named details (Example 3), by a new connect that adds the comments
-  scope.
+- Replies on or off: replies belong to the ads management service
+  (4uo); never on the content service. On that service they start
+  from named details (Example 3), by a new connect that adds the
+  comments scope.
 - Draft first or queue at once: the first post as a draft, read back
   against the artwork, then the rest.
 - What not to copy: the counts, prices and times, which are the

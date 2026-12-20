@@ -1,5 +1,7 @@
 # Incident run sheet: the first 90 minutes, minute by minute
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## When to use
 
 Use the moment a level 3 or 4 incident opens: a safety event, a quoted

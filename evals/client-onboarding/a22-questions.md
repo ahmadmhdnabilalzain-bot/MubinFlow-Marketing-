@@ -41,9 +41,10 @@ File: frameworks/access-limits-and-states.md
 ### A22-Q5 (selection)
 A bakery says "I don't know" to packages. What do you send?
 
-Expected: the packages are not offered at intake; names the two (16 pieces
-  AED 5,000, 24 pieces AED 8,000, no VAT charged) only if asked, says the quote
-  follows the study, one line on what they get, and "you download the zip
-  and post it; we do not post".
+Expected: the packages are not offered at intake; names the two (4 pieces
+  a week AED 5,000, 7 pieces a week AED 8,000, billed monthly in advance, no
+  VAT charged) only if asked, says the quote follows the study, one line on
+  what they get, and "we schedule and publish it through your connected
+  accounts".
 
 File: frameworks/plain-word-intake.md

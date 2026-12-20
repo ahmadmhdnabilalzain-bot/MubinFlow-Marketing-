@@ -316,6 +316,12 @@
    "files": [
     "tools/fixtures/gen-loop-more-scenario.mjs"
    ]
+  },
+  {
+   "why": "a live proof: asks the door six questions, makes no piece",
+   "files": [
+    "tools/fixtures/socpack-live.mjs"
+   ]
   }
  ]
 }

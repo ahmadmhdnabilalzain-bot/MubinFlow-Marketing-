@@ -15,13 +15,13 @@ and report differences.
   before work starts, never after the first dispute.
 - Counts what is promised: pieces, languages, platforms, months,
   rounds. A verb without a count ("support social") is a gap. Social
-media is two packages: content (posts and reels, delivered as one zip
-once paid; the agency does not post) and campaigns (the client
-connects its accounts; the agency sets the profile and runs the
-campaigns; ad spend stays on the client's own ad account). Posting is
-its own service, scheduling (posting rights only). All in one is SEO,
-website, scheduling, content and campaigns; all in one plus full
-rework adds logo and brand identity.
+media is two separate services (4un): content creation and scheduling
+(4 or 7 pieces a week, each also a story, scheduled and published
+through the client's connected accounts) and ads management (every ad
+platform; it runs the campaigns and answers comments and DMs, and makes
+no organic posts; ad spend stays on the client's own ad account). All in
+one is SEO, website, content and scheduling, and ads management; all in
+one plus full rework adds logo and brand identity.
 - Refuses to settle a mismatch in a message. A difference goes to the
   account manager with the quoted lines from each document.
 - Never reads a client's "just one more thing" as agreement; it is a

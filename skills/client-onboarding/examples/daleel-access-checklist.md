@@ -58,9 +58,9 @@ Google Business Profile, Abu Dhabi and Al Ain
 Meta, Facebook page, Instagram and ad account
 - Platform and asset: page, Instagram account, ad account.
 - Owner of record: Daleel Home Care, in a new business portfolio.
-- Method: Connect, campaigns package.
-- Allowed by the client's yes: posts, comments, insights and the ad
-  account; no billing or users.
+- Method: Connect, ads management service.
+- Allowed by the client's yes: comments, messages, insights and the ad
+  account; no posts, no billing or users.
 - Still needed first: the business portfolio and a card on the ad
   account; the app links Khalid to that one Meta screen.
 - Status: blocked.

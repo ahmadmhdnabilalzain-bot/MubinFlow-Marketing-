@@ -26,21 +26,22 @@ creative that worked; audiences already tested; how leads are
 followed up; who approves creative.
 SEO: pages that bring customers today; terms you want to own; site
 platform and who edits it; Arabic version status; past migrations.
-Social media content package: tone examples; what staff can appear on
-camera; content you can show; any special offer this month and its
-price; approval needed per post. No account is connected and the
-agency does not post.
-Social media campaigns package: something in mind to promote, else the
-agency picks the post or reel and the aim; booking through Instagram
-or WhatsApp, so the right link goes on each reel; reply to comments
-and DMs (yes or no) and, if yes, which details may be confirmed, such
-as the location (the reply sheet, 4hr). WhatsApp stays out.
-Social media scheduling (the agency posts the client's content):
-which platforms; is the content the agency's package or the client's
-own files; who releases each month's grid; reply to comments (yes or
-no, as for campaigns); the connection allows posting only. Stated as
-straight questions, never an open chat (LEDGER 4gj, 4gq).
-All in one (SEO, website, scheduling, content, campaigns): answer the
+Social media content creation and scheduling: asked in an open briefing
+conversation after the form and the visual profile study, not from a
+fixed list (LEDGER 4ul, 4um): tone examples; what staff can appear on
+camera; the client's own photos and material; content you can show; any
+special offer this month and its price; music (none, no lyrics, calm,
+other); voiceover (male or female, language, and the dialect the client
+asks for, any Arabic dialect); approval needed per piece. Every piece is
+also shared as a story. The client connects each platform with one click.
+Social media ads management (its own form and workflow, LEDGER 4un, 4uo):
+which platforms (Meta, TikTok, Snapchat, LinkedIn, Google or YouTube, X);
+something in mind to promote, else the agency picks the offer and the
+aim; booking through Instagram or WhatsApp, so the right link goes on
+each ad; the reply sheet for comments and DMs: which details may be
+confirmed, such as the location. WhatsApp stays out. It makes no
+organic posts.
+All in one (SEO, website, content and scheduling, ads management): answer the
 question of each of its services above, once. All in one plus full
 rework (all in one plus logo and brand identity, a full rebrand): add
 the logo and identity questions; what stays of the current brand.

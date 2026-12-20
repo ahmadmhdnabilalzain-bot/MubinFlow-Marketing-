@@ -40,14 +40,16 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   (LEDGER 4hn): never in the cost or the price. The reporting APIs of Meta,
   TikTok and Google carry no fee [unverified, not read]. The per-ad and daily
   runs are shorter than a counted run: USD 0.50 and 0.30 Fable [estimate].
-- **Price (LEDGER 4hq)**: paid ads management with the daily comment and
-  DM replies of section 5 is one service at AED 3,000 a month, ad spend
-  apart. Cost = sections 4 + 5: Fable AED 892 (USD 242.93), mix AED 325;
-  margin AED 2,108 (70.3%) worst case, AED 2,675 (89.2%) on the mix. Half
-  the price is AED 1,500: cost is under it, **no flag**. Set-up once
-  (4 + 5): Fable AED 63, mix AED 16; no set-up fee is named, so it is the
-  agency's. The earlier 4ho split (2,500, replies 800, bundle 4,300) is
-  replaced.
+- **Price (LEDGER 4un, 4uo)**: the ads management service (every ad
+  platform: Meta, TikTok, Snapchat, LinkedIn, Google or YouTube, X) with
+  the comment and DM replies of section 5 is one service whose price is
+  not set: it is quoted. It is billed monthly, paid in full in advance,
+  no VAT, ad spend apart. Cost = sections 4 + 5: Fable AED 892
+  (USD 242.93), mix AED 325. No margin or half-price flag is worked
+  until the owner sets a price. Set-up once (4 + 5): Fable AED 63, mix
+  AED 16; no set-up fee is named, so it is the agency's [judgment]. It
+  makes no organic posts: those are the content creation and scheduling
+  service.
 - Files: ppc-specialist playbooks `optimisation`, `testing`, `tracking-check`,
   `meta-campaign-build`, `tiktok-campaign-build`, `google-ads-build`,
   `paid-media-plan`. All run counts [estimate].
@@ -79,11 +81,11 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - **Monthly total**: Fable worst case USD 64.05 (AED 235); 4hg mix USD 16.09
   (AED 59).
 - **One-off**: Fable USD 5.71 (AED 21); mix USD 1.43 (AED 5).
-- Sold only inside the ads service (4hq), with no price of its own; its
-  cost is added to section 4 above.
-- Not in either content package (4hi lists posts, carousels and reels; the
-  agency replies to comments only if the client says yes, 4gj): a separate
-  service at this cost.
+- Sold only inside the ads management service (4hq, 4uo), with no price
+  of its own; its cost is added to section 4 above.
+- Not in either content package (4uk: 4 or 7 pieces a week; the content
+  service does not reply to comments or DMs, 4uo): it belongs to the ads
+  management service at this cost.
 - Zernio Inbox: 10,000 outbound messages a month included, then USD 1 per
   10,000 [S23, read 2026-12-14]; replies stay far under. Files:
   community-manager `triage-the-shift`, `write-community-rules`,

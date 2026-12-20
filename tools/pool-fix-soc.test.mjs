@@ -107,7 +107,7 @@ test('the reply window figure is stated once, in the community skill', () => {
   const s = fs.readFileSync(
     path.join(ROOT, 'skills/community-manager/SKILL.md'), 'utf8');
   assert.match(s, /reply window is 15 minutes/);
-  assert.match(s, /Owner rule \(4gj, 4hq, 4hr\)/);
+  assert.match(s, /Owner rule \(4gj, 4hq, 4hr, 4uo\)/);
 });
 
 test('scrapecreators is marked held and the social packs say so', () => {

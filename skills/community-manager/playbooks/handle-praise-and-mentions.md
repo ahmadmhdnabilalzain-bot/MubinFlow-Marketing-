@@ -1,5 +1,7 @@
 # Playbook: praise, tags and shared content
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 ## Trigger
 
 Thanks, stars, an emoji, a story that tags the brand, a customer photo,

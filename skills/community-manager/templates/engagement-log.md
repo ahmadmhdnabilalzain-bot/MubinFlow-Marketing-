@@ -1,5 +1,7 @@
 # Template: engagement-log
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+
 Produced by you on every shift and closed each week. It records every
 reply, hide, block, report and hand-up so that another person can
 rebuild what happened and the Account Manager and the Marketing Analyst

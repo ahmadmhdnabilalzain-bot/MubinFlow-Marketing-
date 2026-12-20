@@ -1443,7 +1443,7 @@
   {
    "match": "skills/community-manager",
    "services": [
-    "social-content"
+    "social-campaigns"
    ]
   },
   {
@@ -1821,7 +1821,8 @@
   {
    "match": "skills/zernio",
    "services": [
-    "social-content"
+    "social-content",
+    "social-campaigns"
    ]
   },
   {
