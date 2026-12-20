@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { assemble, REPO } from './lib/agent-door.mjs';
+import { assemble, REPO } from './lib/model-door.mjs';
 import { build, OUT } from './gen-ui-bans-judge.mjs';
 import {
   allItems, GATES, GATE_BY_ID, GENERATED_QUESTION, judgeCriteria,

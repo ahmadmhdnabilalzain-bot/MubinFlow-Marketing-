@@ -87,9 +87,12 @@ const hasAttr = (n) => (t) => new RegExp(`\\b${n}\\s*=`, 'i').test(t)
 const sized = (t) => /\bwidth\s*=/i.test(t) && /\bheight\s*=/i.test(t)
   || /\{\s*\.\.\./.test(t) || /\b(?:fill|aspect)/.test(t);
 
-// Scripts in lab/ are tools, not shipped code.
-const shipped = (fn) => (c) => (c.rel.startsWith('apps/')
-  || c.ext !== '.ts' ? fn(c) : []);
+// Scripts in lab/ and the command-line run scripts of an app
+// (apps/<app>/scripts/) are tools, not shipped code: their output is
+// the point. Nothing in an app's src imports them (a test says so).
+export const TOOL_SCRIPT = /^apps\/[^/]+\/scripts\//;
+const shipped = (fn) => (c) => ((c.rel.startsWith('apps/')
+  && !TOOL_SCRIPT.test(c.rel)) || c.ext !== '.ts' ? fn(c) : []);
 
 export const MORE = [
   { id: 'fonts-max-two', items: [21], exts: STYLE, detect: fontsMaxTwo,

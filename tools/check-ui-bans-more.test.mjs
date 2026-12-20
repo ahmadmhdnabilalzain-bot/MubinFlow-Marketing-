@@ -76,3 +76,27 @@ test('every gate from the 200 has a planted-fault case', () => {
     .filter((id) => !base.has(id) && !CASES[id]);
   assert.deepEqual(missing, []);
 });
+
+test('console.log: app run scripts are tools, src is shipped code', () => {
+  assert.ok(hit('console-log', 'apps/web/src/a.tsx', 'console.log(x)'));
+  assert.ok(!hit('console-log', 'apps/web/scripts/run.ts',
+    'console.log(x)'));
+});
+
+test('no app source imports a run script (they never ship)', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const root = path.resolve(import.meta.dirname, '..', 'apps');
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true })
+    .flatMap((e) => e.name === 'node_modules' || e.name.startsWith('.')
+      ? [] : e.isDirectory() ? walk(path.join(d, e.name))
+        : /\.(ts|tsx)$/.test(e.name) ? [path.join(d, e.name)] : []);
+  for (const app of fs.readdirSync(root)) {
+    const src = path.join(root, app, 'src');
+    if (!fs.existsSync(src)) continue;
+    for (const f of walk(src)) {
+      assert.doesNotMatch(fs.readFileSync(f, 'utf8'),
+        /from\s+["'](?:\.\.\/)+scripts\//, f);
+    }
+  }
+});
