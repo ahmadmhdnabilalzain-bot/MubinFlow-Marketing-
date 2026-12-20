@@ -1882,5 +1882,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: Factories almost built; facts from its repo"
+ },
+ {
+  "id": "4ti",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no Figma or ChatGPT apps; unfinished never live"
  }
 ]

@@ -8206,3 +8206,10 @@ The owner's words are in
   its facts only from that repository; the repository's own name and
   any company or client name in it never appear on our site; it
   leads to Contact (4sw).
+- **4ti** (2026-12-20) Owner, on the rival plug-in apps: "figma is a
+  competitor for us. of course we wont connect to it. and no about
+  chat gpt of course". We build no Figma or ChatGPT app or plug-in
+  and connect to neither; those rival rows are exceptions, not gaps.
+  Also on 4tf-4th: products not finished are never shown as live;
+  their repositories are background for us, and pages may describe
+  them only as coming soon.

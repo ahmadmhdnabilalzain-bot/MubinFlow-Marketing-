@@ -1234,5 +1234,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4ti",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "rival rows for Figma/ChatGPT apps marked exception; test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
