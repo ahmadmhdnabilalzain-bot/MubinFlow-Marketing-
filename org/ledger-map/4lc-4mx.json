@@ -1986,5 +1986,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: CD review bar is perfection"
+ },
+ {
+  "id": "4tr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: past visuals garbage; making paused"
  }
 ]
