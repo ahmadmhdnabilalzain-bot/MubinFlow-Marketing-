@@ -46,7 +46,7 @@ export const blenderRenderer: ShotRenderer = {
     if (!py) throw new Error((await this.available()).reason);
     const shot = validateShot(input);
     mkdirSync(o.outDir, { recursive: true });
-    const c = compileShot(shot);
+    const c = compileShot(shot, { assetDir: o.textureDir });
     const jobFile = path.join(o.outDir, "job.json");
     writeFileSync(jobFile, JSON.stringify({ ...c,
       textureDir: path.resolve(o.textureDir ?? ".") }));

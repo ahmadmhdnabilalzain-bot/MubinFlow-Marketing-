@@ -18,6 +18,8 @@ const engineDir = path.join(here, "../engines/three");
 // The package's entry file sits in its build folder.
 const threeDir = path.dirname(createRequire(import.meta.url)
   .resolve("three"));
+// Loaders that ship beside Three (a supplied GLB needs GLTFLoader).
+const addonsDir = path.join(threeDir, "../examples/jsm");
 const TYPES: Record<string, string> = { ".js": "text/javascript",
   ".html": "text/html", ".png": "image/png", ".json": "application/json" };
 
@@ -32,6 +34,11 @@ Promise<{ server: Server; port: number }> {
       body = readFileSync(path.join(engineDir, path.basename(url)));
     } else if (!body && url.startsWith("/vendor/three/")) {
       body = readFileSync(path.join(threeDir, path.basename(url)));
+    } else if (!body && url.startsWith("/vendor/three-addons/")) {
+      const f = path.join(addonsDir, url.slice(21));
+      if (f.startsWith(addonsDir + path.sep) && existsSync(f)) {
+        body = readFileSync(f);
+      }
     } else if (!body && url.startsWith("/tex/")) {
       const f = path.join(texDir, path.basename(url));
       if (existsSync(f)) body = readFileSync(f);
@@ -60,7 +67,7 @@ export const threeRenderer: ShotRenderer = {
   async render(input: ShotInput, o: RenderOptions): Promise<RenderResult> {
     const shot = validateShot(input);
     mkdirSync(o.outDir, { recursive: true });
-    const c = compileShot(shot);
+    const c = compileShot(shot, { assetDir: o.textureDir });
     const t0 = Date.now();
     const tracks = o.tracks ?? await simulateRapier(c);
     const simSeconds = (Date.now() - t0) / 1000;
