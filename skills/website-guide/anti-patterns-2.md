@@ -91,7 +91,7 @@ Item ids are quoted in reports.
 - Why: Arabic readers see the break at once ([Arabic slop](
   ../../taste/slop-arabic.md)).
 - Instead: designed right to left first; the Arabic gate passed.
-- Checked: mechanical: arabic; the Arabic gate scripts; three readers.
+- Checked: mechanical: arabic; the Arabic gate scripts (4me).
 
 ## Tech
 

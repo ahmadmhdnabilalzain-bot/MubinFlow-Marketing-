@@ -93,7 +93,7 @@ What changes in this role in the UAE. General market facts live in the
   restricted to specific customer scenarios and need an access
   request [unverified: which of the two is restricted]. [S16118]
   Google Cloud's locations page names no UAE region. [S121][S16118]
-- Cloudflare lists Dubai among 19 Middle East cities, so a CDN can
+- Cloudflare lists a Dubai city location, so a CDN can
   serve from in country; Shopify's own CDN is also backed by
   Cloudflare. [S122][S16104] Test time to first byte from a UAE mobile
   network, not just from a lab in Europe. [S3]

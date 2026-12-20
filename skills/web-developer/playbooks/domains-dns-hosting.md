@@ -76,13 +76,12 @@ change (4rz).
      crm-email-specialist.
    Done when a test message to a Gmail inbox shows SPF, DKIM and DMARC
    as pass.
-9. **Hosting location.** Choose near visitors: UAE regions exist at
-   AWS (me-central-1, opt-in) and Azure (UAE North Dubai, UAE Central
-   Abu Dhabi restricted); Google Cloud lists no UAE region (the
-   nearest is outside the UAE). [S119][S120][S121] A CDN with a Dubai
-   city location covers static assets. [S122] AWS's regions table,
-   read 2026-12-14, lists Middle East (UAE) `me-central-1` beside
-   Bahrain `me-south-1`. [S18920] Measure from UAE mobile.
+9. **Hosting location.** Choose near visitors: UAE regions exist at AWS
+   (me-central-1, opt-in) and Azure (UAE North Dubai, UAE Central Abu Dhabi
+   restricted); Google Cloud lists no UAE region (the nearest is outside the
+   UAE). [S119][S120][S121] A CDN with a Dubai city location covers static
+   assets. [S122] AWS's regions table, read 2026-12-14, lists Middle East (UAE)
+   `me-central-1`. [S18920] Measure from UAE mobile.
 10. **Verify.** Check the live site from two networks, the
     certificate chain, the redirect from `www` to apex (or the reverse),
     email tests, and the old host kept for a week as fallback.

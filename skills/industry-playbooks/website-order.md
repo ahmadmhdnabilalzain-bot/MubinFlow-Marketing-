@@ -20,6 +20,11 @@ Verified: 2026-12-16. No client is named here. The flow is defined in
 - No person on our side waits or releases: the senior agent for the
   matter approves (4qp, 4rd). Nothing goes to the owner.
 - Pricing is parked (4qq): no step here quotes or hints at a price.
+- Our own words: "smart", never "AI", for our own work (4kl); "AI" only
+  on a product page that states AI integration (4to) and when naming the
+  search engines' AI answers (4ip). MubinFlow products are all-in-one
+  systems, never "only CRM or ERP" (4tm). Names are written "MubinFlow -
+  <Product>" (4sv); only Marketing is live and self-serve (4sw, 4sx).
 - The gulf-reader reviews a website only when it holds Arabic copy.
 - UAE only: no other country's law, calendar, regulator or market.
 - No claim of compliance, certification or regulator acceptance.

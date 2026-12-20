@@ -83,7 +83,7 @@ pages. If question 1 fails, do not build; the set is a doorway.
 
 1. **Pilot of 20 to 50 pages**, picked to cover the weakest data, not the best.
    Every page is read by automated readers; the Arabic ones go through
-   `arabic-check` (OCR, shaping) and the three-reader panel. Index them.
+   `arabic-check` (OCR, shaping) and the Arabic gate (4me). Index them.
    [judgment]
 2. Wait 4 to 6 weeks. Read in Search Console: share indexed, impressions
    and clicks per page, and the page-indexing reasons. [judgment]

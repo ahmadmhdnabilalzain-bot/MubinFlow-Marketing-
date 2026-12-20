@@ -134,7 +134,7 @@ Under `prefers-reduced-motion: reduce`: [S192]
 6. **Length**: Arabic often runs longer; test the motion with the real
    strings and the font file's licence recorded.
 7. **Every Arabic word passes the automated checks** before launch:
-   OCR read-back, glyph shaping and the three-reader panel (attested
+   OCR read-back, glyph shaping and the Arabic gate (4me) (attested
    usage). Done when the result is logged beside the string.
 
 Guidance for builders, not legal advice; accessibility claims are
