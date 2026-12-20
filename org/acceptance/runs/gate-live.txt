@@ -1,11 +1,13 @@
 filed: 2026-12-20
-head: fa0981f0
+head: 59846f16
 cmd: node tools/done-gate.mjs org/acceptance
 done-gate: org/acceptance ok
 exit: 0
 
-register:
+W-B3 not done gaps: 3
+W-C5 not done gaps: 3
 W-F2 not done gaps: 3
 W-H3 not done gaps: 3
 w-j-readback done gaps: 0
-W-T2 not done gaps: 3
+W-T2 not done gaps: 1
+W-W2 not done gaps: 2

@@ -1,5 +1,5 @@
 filed: 2026-12-20
-head: fa0981f0
+head: 59846f16
 cmd: node tools/check-lines.mjs
 line length ok (max 80)
 exit: 0
