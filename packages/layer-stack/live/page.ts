@@ -1,7 +1,8 @@
 // The page harness: builds stacks from small descriptions (pictures
 // named, not passed), mounts them with the real code and reads the
 // canvas back. Exposed as window.LIVE for the tests and the proof run.
-import { mountStack, registerEffect, ensureBuiltins, type Mounted,
+import { mountStack, registerEffect, getEffect, ensureBuiltins,
+  type Mounted,
   type MountOptions, type SourceSpec, type StackSpec, type LayerSpec,
   type MaskSpec } from "../src/index";
 import { duskScene, halfMask, movie, quad, ramp, spot } from "./scenes";
@@ -71,10 +72,66 @@ function mountAfterGl(d: DStack) {
   ensureBuiltins();
   const c = document.createElement("canvas");
   document.body.appendChild(c);
-  c.getContext("webgl2");
+  c.id = "hero"; c.className = "banner wide";
+  c.setAttribute("style", "border: 3px solid red");
+  c.setAttribute("aria-label", "Dubai");
+  const gl = c.getContext("webgl2")!;
   const m = mountStack(c, toStack(d), { forceStill: true });
   return { mode: m.mode, replaced: m.canvas !== c,
-    attached: document.body.contains(m.canvas), px: pixels(m.canvas) };
+    attached: document.body.contains(m.canvas), px: pixels(m.canvas),
+    id: m.canvas.id, cls: m.canvas.className,
+    style: m.canvas.getAttribute("style"),
+    label: m.canvas.getAttribute("aria-label"),
+    lost: gl.isContextLost() };
+}
+
+/** A plugged-in effect whose GLSL does not compile. */
+function mountBroken(d: DStack) {
+  ensureBuiltins();
+  if (!getEffect("page-broken")) registerEffect({ id: "page-broken",
+    label: "Broken", params: [], glsl: `vec4 fx(vec4 c, vec2 uv) {
+  return nowhere(c);
+}` });
+  const c = document.createElement("canvas");
+  document.body.appendChild(c);
+  let threw: string | null = null, m: Mounted | null = null;
+  try { m = mountStack(c, toStack(d)); m.draw(0); }
+  catch (e) { threw = (e as Error).message; }
+  return { threw, mode: m?.mode ?? null, reason: m?.reason ?? null,
+    px: m && m.mode !== "refused" ? pixels(m.canvas) : [] };
+}
+
+/** Counts GL objects made and deleted across a mount and dispose. */
+function mountDispose(d: DStack) {
+  const P = WebGL2RenderingContext.prototype as unknown as
+    Record<string, (...a: unknown[]) => unknown>;
+  const kinds = ["Texture", "Program", "Framebuffer", "Shader"];
+  const made: Record<string, number> = {}, gone: Record<string, number> = {};
+  const orig: Record<string, (...a: unknown[]) => unknown> = {};
+  for (const k of kinds) {
+    made[k] = 0; gone[k] = 0;
+    orig[`create${k}`] = P[`create${k}`]!;
+    orig[`delete${k}`] = P[`delete${k}`]!;
+    P[`create${k}`] = function (this: unknown, ...a: unknown[]) {
+      made[k]!++; return orig[`create${k}`]!.apply(this, a); };
+    P[`delete${k}`] = function (this: unknown, ...a: unknown[]) {
+      gone[k]!++; return orig[`delete${k}`]!.apply(this, a); };
+  }
+  try {
+    ensureBuiltins();
+    const c = document.createElement("canvas");
+    document.body.appendChild(c);
+    const m = mountStack(c, toStack(d));
+    m.draw(0);
+    m.dispose();
+    m.dispose();
+    return { mode: m.mode, made, gone };
+  } finally {
+    for (const k of kinds) {
+      P[`create${k}`] = orig[`create${k}`]!;
+      P[`delete${k}`] = orig[`delete${k}`]!;
+    }
+  }
 }
 
 /** Mounts and returns the frame as a PNG, not pixels (big canvases). */
@@ -133,5 +190,5 @@ async function loadMovie(): Promise<boolean> {
 }
 
 (globalThis as unknown as { LIVE: unknown }).LIVE = { mount, mountNoGl,
-  mountAfterGl, mountPng, meanDiff, png, addFlipRed,
+  mountAfterGl, mountBroken, mountDispose, mountPng, meanDiff, png, addFlipRed,
   loadMovie };

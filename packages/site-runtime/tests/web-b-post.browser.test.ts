@@ -127,6 +127,22 @@ describe("the passes compose without a second render of the scene", () => {
   });
 });
 
+describe("the mirror and dispose, as a page uses them", () => {
+  it("the mirror target is sized when built, before any setSize",
+    async () => {
+      const r = await call<{ width: number; want: number }>("mirrorSize",
+        false);
+      expect(r.width).toBe(r.want);
+    });
+  it("dispose gives back every texture and shader program", async () => {
+    const r = await call<{ during: number; left: number;
+      progs: string[] }>("leak");
+    expect(r.during).toBeGreaterThan(5);
+    expect(r.left).toBe(0);
+    expect(r.progs).toEqual([]);
+  });
+});
+
 describe("pictures for the record", () => {
   it("draws each pass on and off and files a picture of each", async () => {
     const all = { bloom: true, dof: true, lut: true, dither: true,
