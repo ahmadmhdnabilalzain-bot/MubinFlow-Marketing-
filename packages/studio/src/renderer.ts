@@ -52,16 +52,29 @@ export interface OpenOptions {
   draft?: number;
   /** Capture with Playwright's own screenshot (the reference path). */
   reference?: boolean;
+  /** Transparent: the page background is clear and frames keep their
+   * alpha. One sample per frame (no blur) and no finish chain, since
+   * both flatten alpha. */
+  transparent?: boolean;
 }
+
+const CLEAR = 'html,body,#root{background:transparent !important;}';
 
 async function openPage(
   browser: Browser, pre: Prepared, url: string, scale: number,
+  transparent = false,
 ): Promise<Page> {
   const { width, height } = pre.composition.canvas;
   const page = await browser.newPage({ viewport: { width, height },
     deviceScaleFactor: scale });
   page.on('pageerror', (e) => { throw e; });
   await page.goto(url);
+  if (transparent) {
+    await page.addStyleTag({ content: CLEAR });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setDefaultBackgroundColorOverride',
+      { color: { r: 0, g: 0, b: 0, a: 0 } });
+  }
   await page.evaluate(() => window.__studio.ready());
   return page;
 }
@@ -74,6 +87,7 @@ class PageRenderer implements MarketingStudioRenderer {
     private shooters: Shooter[],
     private pre: Prepared,
     private draft: number | null,
+    private transparent = false,
   ) {}
 
   /** An output frame: the blurred, downscaled picture, then the finish
@@ -81,7 +95,7 @@ class PageRenderer implements MarketingStudioRenderer {
    * plain picture at its own size. */
   private async frame(lane: number, f: number): Promise<Buffer> {
     const shooter = this.shooters[lane] as Shooter;
-    if (this.draft !== null) return shooter.shot(f);
+    if (this.draft !== null || this.transparent) return shooter.shot(f);
     const blurred = await this.blurred(shooter, f);
     const t = Date.now();
     const done = finishFrame(this.pre.composition, f, blurred);
@@ -169,10 +183,10 @@ export async function openRenderer(
   // fractional capture scale is not bit-stable under load.
   const scale = opts.draft === undefined ? pre.composition.render.scale : 1;
   const pages = await Promise.all(Array.from({ length: workers },
-    () => openPage(browser, pre, url, scale)));
+    () => openPage(browser, pre, url, scale, opts.transparent)));
   const shooters = await Promise.all(pages.map((p) => (opts.reference
     ? playwrightShooter(p)
     : cdpShooter(p, pre.composition.canvas, scale))));
   return new PageRenderer(browser, pages, shooters, pre,
-    opts.draft ?? null);
+    opts.draft ?? null, opts.transparent === true);
 }
