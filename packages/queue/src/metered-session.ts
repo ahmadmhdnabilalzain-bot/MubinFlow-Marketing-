@@ -163,8 +163,8 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       if (next === "finished") return fin("finished", turns, usage, cost);
       if (next === "cut") return fin("error", turns, usage, cost,
         "the reply was cut at max_tokens");
-      if (cost > r.limits.maxCostMicros) return fin("max-cost", turns,
-        usage, cost);
+      // no money limit on a Claude run (LEDGER 4ui): the cost is
+      // reported on each turn and flagged in the end record
     }
   } };
 }
