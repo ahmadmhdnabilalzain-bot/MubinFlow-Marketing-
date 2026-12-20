@@ -1,0 +1,132 @@
+{
+  "en": {
+    "title": "Put your website online: start here",
+    "intro": [
+      "Your website is finished and sits in this folder. These pages ",
+      "show, step by step, how to put it on the internet under your own ",
+      "domain name. Pick the path that matches where you are."
+    ],
+    "before_h": "Before you start",
+    "before1": "Unzip this file on your computer.",
+    "before2": [
+      "Your website is every file and folder except `guide` and ",
+      "`README.txt`. Upload those only."
+    ],
+    "before3": [
+      "Keep the `guide` folder for yourself: it is not part of the ",
+      "website and visitors should not see it."
+    ],
+    "d_h": "1. I do not have a domain name yet",
+    "d_t": [
+      "A domain name is your address on the internet, such as ",
+      "`yourbusiness.ae`. You buy it from a registrar. Choose one below, ",
+      "or read the page on `.ae` names."
+    ],
+    "h_h": "2. I have a domain name but no host yet",
+    "h_t": [
+      "A host is the company that keeps your website files and shows ",
+      "them to visitors. Choose one below. Each page also says what to ",
+      "change at your domain name."
+    ],
+    "c_h": "3. I have both and need to connect them",
+    "c_t": [
+      "Open the page of your registrar to find where the DNS records are ",
+      "edited, then follow the DNS records page, the HTTPS page and the ",
+      "check page."
+    ],
+    "reg_h": "Registrars: where the domain name is bought and managed",
+    "host_h": "Hosts: where the website files live",
+    "point_h": "Connecting and checking",
+    "disclaimer": [
+      "These guides are written from each provider's own help pages. We ",
+      "do not endorse any provider named here: they are listed only so ",
+      "you can find your way. Names belong to their owners. Screens ",
+      "change: if a step looks different, follow the provider's own page ",
+      "listed under Sources."
+    ],
+    "help": [
+      "Stuck? Tell us which step you reached and we will help you ",
+      "connect it."
+    ],
+    "back": "Back to start",
+    "next": "Next:",
+    "steps_h": "Steps",
+    "notes_h": "Good to know",
+    "sources_h": "Sources: the provider's own help pages, read on {date}",
+    "other": "Arabic version",
+    "lang": "English",
+    "pending": [
+      "The Arabic text of this page is still being checked, so the ",
+      "English is shown here."
+    ],
+    "n_ae": ".ae domain names",
+    "n_cpanel": "cPanel shared hosting",
+    "n_dns": "DNS records",
+    "n_https": "HTTPS",
+    "n_check": "Check your website"
+  },
+  "ar": {
+    "title": "انشر موقعك الإلكتروني: ابدأ من هنا",
+    "intro": [
+      "موقعك الإلكتروني جاهز وهو في هذا المجلد. تبيّن لك هذه الصفحات، ",
+      "خطوة بعد خطوة، كيف تنشره على الإنترنت باسم نطاقك الخاص. اختر ",
+      "المسار الذي يناسب وضعك الحالي."
+    ],
+    "before_h": "قبل أن تبدأ",
+    "before1": "فُكَّ ضغط هذا الملف على حاسوبك.",
+    "before2": [
+      "موقعك هو كل ملف ومجلد باستثناء المجلد `guide` والملف ",
+      "`README.txt`. ارفع هذه الملفات وحدها."
+    ],
+    "before3": [
+      "احتفظ بالمجلد `guide` لنفسك؛ فهو ليس جزءاً من الموقع، ولا ينبغي ",
+      "أن يراه الزوّار."
+    ],
+    "d_h": "1. ليس لدي اسم نطاق بعد",
+    "d_t": [
+      "اسم النطاق هو عنوانك على الإنترنت، مثل `yourbusiness.ae`. تشتريه ",
+      "من شركة تسجيل نطاقات. اختر إحدى الشركات أدناه، أو اقرأ صفحة أسماء ",
+      "النطاقات `.ae`."
+    ],
+    "h_h": "2. لدي اسم نطاق ولكن ليس لدي استضافة بعد",
+    "h_t": [
+      "الاستضافة هي الشركة التي تحفظ ملفات موقعك وتعرضها للزوّار. اختر ",
+      "إحدى الجهات أدناه. وتبيّن كل صفحة أيضاً ما يلزم تغييره في اسم ",
+      "نطاقك."
+    ],
+    "c_h": "3. لدي الاثنان وأحتاج إلى ربطهما",
+    "c_t": [
+      "افتح صفحة شركة تسجيل النطاقات لديك لتعرف أين تُعدَّل سجلات DNS، ",
+      "ثم اتبع صفحة سجلات DNS وصفحة HTTPS وصفحة التحقق."
+    ],
+    "reg_h": "شركات تسجيل النطاقات: حيث يُشترى اسم النطاق ويُدار",
+    "host_h": "جهات الاستضافة: حيث تُحفظ ملفات الموقع",
+    "point_h": "الربط والتحقق",
+    "disclaimer": [
+      "كُتبت هذه الأدلة اعتماداً على صفحات المساعدة الخاصة بكل جهة. ولا ",
+      "نزكّي أي جهة مذكورة هنا؛ إذ وردت أسماؤها لتسهيل الطريق عليك فقط. ",
+      "والأسماء ملك لأصحابها. وتتغير الشاشات؛ فإن بدت خطوة مختلفة فاتبع ",
+      "صفحة الجهة نفسها المذكورة ضمن المصادر."
+    ],
+    "help": [
+      "هل تعثرت؟ أخبرنا بالخطوة التي وصلت إليها وسنساعدك على إتمام ",
+      "الربط."
+    ],
+    "back": "العودة إلى البداية",
+    "next": "التالي:",
+    "steps_h": "الخطوات",
+    "notes_h": "معلومات مفيدة",
+    "sources_h": "المصادر: صفحات المساعدة الخاصة بالجهة، قُرئت بتاريخ {date}",
+    "other": "النسخة الإنجليزية",
+    "lang": "العربية",
+    "pending": [
+      "لا يزال النص العربي لهذه الصفحة قيد المراجعة، لذلك يظهر هنا النص ",
+      "الإنجليزي."
+    ],
+    "n_ae": "أسماء النطاقات `.ae`",
+    "n_cpanel": "استضافة cPanel المشتركة",
+    "n_dns": "سجلات DNS",
+    "n_https": "بروتوكول HTTPS",
+    "n_check": "تحقق من موقعك"
+  }
+}
