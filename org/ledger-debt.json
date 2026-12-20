@@ -1267,5 +1267,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tl",
+  "grade": "missing",
+  "unit": "W-LIB",
+  "plan": "element library plan and first set; verdicts marked void",
+  "files": [
+   "org/effects-verdicts.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

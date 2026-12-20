@@ -8225,3 +8225,20 @@ The owner's words are in
   courses", then "newsletter and labs skipped also". We make no game
   assets, sell no courses, and run no labs page or newsletter of our
   own; those rival rows are exceptions, not gaps (as 4so).
+- **4tl** (2026-12-20) Owner, typed by mistake in the W-W session
+  (confirmed to the lead: "i was texting w-w sub session by mistake
+  instead of you"): "for websites to me horizonx has the strongest
+  library and kits and models. so if you beat them, most of the
+  others will be beaten already i think"; "its true we dont do
+  templates, but the elements they have is massive, so they have many
+  options when it comes to designs and creativity thats why i want to
+  have a stronger library"; "forget about previous judgement. it was
+  all wrong"; "yea by previous judgement i meant that score were you
+  said we won. its absolutely not true"; "i think you didnt browse
+  horizonx.so and thats why you dont understand how strong in the
+  visuals they are". Rules: HorizonX is the website bar; we build an
+  element library (shapes, 3D models, textures, icons, effects,
+  cursors) broader than theirs, made by us, drawn on by our makers
+  for bespoke designs and never sold as a pack (4tj); every earlier
+  "we won" verdict is void and no such claim stands until a fresh
+  side by side under the lifted judging (4sm).
