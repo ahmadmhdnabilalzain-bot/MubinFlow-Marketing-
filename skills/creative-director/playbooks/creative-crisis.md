@@ -108,8 +108,8 @@ Check every other asset live or scheduled, one row each, by 13:30.
 
 Columns: asset id; platform; status (live or scheduled); Arabic and
 religious-text check at 200 per cent; hands; products; lookalikes;
-second automated reader; Arabic editor's dated line; verdict pass,
-fix or pull. Any row with no Arabic editor line is a pull until it
+second automated reader; Arabic gate record (4me); verdict pass,
+fix or pull. Any row with no Arabic gate record is a pull until it
 has one. Report the counts: "11 checked: 8 pass, 2 fix, 1 pull". The total
 equals the number of other assets, counted before the audit starts.
 
@@ -119,7 +119,7 @@ equals the number of other assets, counted before the audit starts.
   only service and safety notices run.
 - **Hours 48 to 72: rebuild.** Real store and staff photography with
   consent; no generated religious setting; all Arabic type set by
-  hand; each piece signed with the Arabic editor's dated line.
+  hand; each piece signed with the Arabic gate record (4me).
 - Honest labels stay; do not strip content credentials.
 - Re-launch only with the client's written go and the audit closed.
 - The skipped check is recorded internally, never published.
@@ -127,7 +127,7 @@ equals the number of other assets, counted before the audit starts.
 ## The process fix
 
 The pack's own records change the same day: no Arabic or
-religious-subject asset ships without the Arabic editor's dated line
+religious-subject asset ships without the Arabic gate record (4me)
 ([pre-handoff](../checklists/pre-handoff.md),
 [sign-off](../checklists/signoff-review.md)); a skipped line blocks
 release; the 200 per cent test that would have caught it is run and
@@ -158,7 +158,7 @@ logged. Rush is not a reason to skip.
 - UAE law on rumours, cybercrimes and data protection and the media
   content standards can apply to a wrong or harmful post
   [S33][S32][S31]; the studio gives no legal view.
-- Misuse of the flag or emblem and AI depictions of national symbols are
+- Misuse of the flag or emblem and smart depictions of national symbols are
   regulated [S27][S28][S30].
 
 ## More traps

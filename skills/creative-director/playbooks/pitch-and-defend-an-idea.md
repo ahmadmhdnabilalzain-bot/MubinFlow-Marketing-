@@ -120,9 +120,9 @@ fix that breaks the idea. Do not defend; diagnose.
   concept frame or animatic until it passes the review and the rights
   check ([smart assets](../frameworks/ai-asset-direction.md),
   [honest picture](../frameworks/honest-picture.md)).
-- Say what the final will cost if made for real, and what the AI
+- Say what the final will cost if made for real, and what the smart
   version cannot show (real product, real person, real result).
-- Name the risk: a client who loves an AI frame that cannot be
+- Name the risk: a client who loves an smart frame that cannot be
   produced to that quality is a worse problem than a rough sketch.
 - Disclosure rules for published work: `ai-generated-content.md` in
   [compliance](../../compliance/SKILL.md).

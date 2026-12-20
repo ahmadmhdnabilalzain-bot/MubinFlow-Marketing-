@@ -20,7 +20,7 @@ Continues [formats 1 to 11](ad-format-library.md).
     news or a real outlet; label it or avoid it
     ([rejections](ad-rejections.md)).
 16. **Illustration, 3D, smart-made.** One visual metaphor for the
-    problem in one consistent style. Flag: AI people and scenes need
+    problem in one consistent style. Flag: smart people and scenes need
     the label rules in `compliance` and the AI file in this pack
     ([smart assets](ai-asset-direction.md)).
 17. **App or product demo.** Screenshot the one screen that delivers

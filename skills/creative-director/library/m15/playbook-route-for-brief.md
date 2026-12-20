@@ -10,7 +10,7 @@ that goes into the creative direction.
 
 ## Inputs
 
-The chosen idea, the brief, the media plan, the budget band, the days to
+The chosen idea, the brief, the media plan, the size of the budget, the days to
 air, the list of things that must be exact.
 
 ## Steps
@@ -25,7 +25,7 @@ air, the list of things that must be exact.
    generation specialist, in-house).
 5. Check the misfit column: the route must not be the one the table
    marks as a misfit for this brief shape.
-6. Run `scripts/budget-gap.mjs` on the first quote against the band.
+6. Run `scripts/budget-gap.mjs` on the first plan against the limit.
 7. Put the note in the creative direction with the reason.
 
 ## Quality gate
@@ -39,10 +39,10 @@ air, the list of things that must be exact.
 ## Worked example (invented)
 
 Hamra Dates, a seller in Fujairah (invented), wants a Ramadan launch in
-10 days with AED 18,000 all in and 14 packs. Exact? yes, the pack
+10 days with a small budget and 14 packs. Exact? yes, the pack
 photographs must be real. Seen where? vertical, sound off. Versions?
 14 packs on one layout: a template and data job. Days: 10, so one
-half-day shoot of the packs and the template. Budget: under AED 25,000,
+half-day shoot of the packs and the template. Budget: small,
 so [small budgets](../../frameworks/small-budget-ideas.md) applies.
 Route: half-day product shoot plus template. Fallback: customer photos
 from the shop, retouched, if the shoot slips. Misfit avoided: a
@@ -53,8 +53,8 @@ generated pack image.
 - This playbook: fits a chosen idea with no route; does not fit a
   client who has named the route.
 - Ask the producer: fits a hero film; this note first still fits.
-Why not the nearest alternative (4gx): jumping to a quote with no route
-note makes the quote answer the wrong question.
+Why not the nearest alternative (4gx): jumping to a plan with no route
+note makes the plan answer the wrong question.
 
 ## Traps and sources, read 14 Dec 2026
 

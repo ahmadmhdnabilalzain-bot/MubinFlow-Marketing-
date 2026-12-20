@@ -49,7 +49,7 @@ wait on a person of its own.
 - Images of rulers and leaders: never used without written permission.
   A request goes to the managing director and, by the client, to its
   counsel before any concept work; until permission is on file, no concept,
-  mock-up or AI image shows a ruler. No official page on commercial
+  mock-up or smart image shows a ruler. No official page on commercial
   use was found, so this is the pack's own hard rule [judgment].
 
 ## Religion

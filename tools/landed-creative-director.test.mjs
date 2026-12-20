@@ -43,9 +43,8 @@ test('F1 brief: Latin run, budget, question order, route reasons', () => {
 test('F2 crop width section, platform step 5, router, example', () => {
   has('frameworks/production-quotes.md', 'crop width', 'crop method');
   has('frameworks/production-quotes.md', 'scripts/crop-check.mjs', 'script');
-  has('frameworks/production-quotes.md', 'share of the cost-sheet total',
-    'reserve share');
-  has('frameworks/production-quotes.md', 'VAT basis', 'VAT as a question');
+  has('frameworks/production-quotes.md', 'what it adds to the effort',
+    'effort stated, no price (4qq)');
   has('frameworks/platform-native-creative.md', 'production-quotes.md',
     'step 5 must point to the crop check');
   assert.ok(!flat(read('frameworks/platform-native-creative.md'))
@@ -137,14 +136,11 @@ test('budget-gap: refused line stays; refused only; sunk', () => {
   const lines = [{ cost: 40000, status: 'kept' },
     { cost: 12000, status: 'cut' }, { cost: 8000, status: 'refused' },
     { cost: 5000, status: 'sunk' }];
-  const g = gap(lines, 50000, 'ex');
+  const g = gap(lines, 50000);
   assert.equal(g.gap, 3000);
-  assert.equal(g.inc.gap, 3150);
-  const only = gap([{ cost: 6000, status: 'refused' }], 5000, 'ex');
+  assert.equal(g.inc, undefined, 'no VAT basis (4ru)');
+  const only = gap([{ cost: 6000, status: 'refused' }], 5000);
   assert.equal(only.gap, 1000);
-  const inc = gap([{ cost: 10500, status: 'kept' }], 10500, 'inc');
-  assert.equal(inc.ex.total, 10000);
-  assert.equal(inc.gap, 0);
   assert.throws(() => gap([{ cost: 1, status: 'maybe' }], 1));
 });
 

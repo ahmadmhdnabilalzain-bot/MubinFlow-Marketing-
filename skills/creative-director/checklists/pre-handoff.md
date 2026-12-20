@@ -11,11 +11,10 @@ evidence.
   judgment.
 - [ ] Arabic text goes through the Arabic gate (4me), with an English
   gloss attached.
-- [ ] No Arabic or religious-subject asset ships without the Arabic
-  editor's dated line (name, date, version, what was read). A missing
-  or skipped line blocks release, in a rush too. The asset is also
-  rendered at 200 per cent and every Arabic letter read against the
-  artwork; a mismatch fails.
+- [ ] No Arabic or religious-subject asset ships without the Arabic gate
+      record (4me). A missing or skipped line blocks release, in a rush too.
+      The asset is also rendered at 200 per cent and every Arabic letter read
+      against the artwork; a mismatch fails.
 - [ ] Arabic you wrote yourself has zero flags on the machine Arabic
   check for stretched letters, Latin punctuation and invisible
   controls (see `tools.md`).
