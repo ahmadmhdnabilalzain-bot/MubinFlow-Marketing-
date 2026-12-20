@@ -55,6 +55,15 @@ describe("a 3D LUT from a .cube file", () => {
     expect(sampleLut(l, 1, 1, 1)[0]).toBeCloseTo(0.5, 6);
   });
 
+  it("refuses a domain whose top is not above its bottom", () => {
+    // the shader divides by (max - min): 0 or less is not a grade
+    const rows = "0 0 0\n".repeat(8);
+    for (const dom of ["DOMAIN_MIN 0 0 0\nDOMAIN_MAX 0 1 1",
+      "DOMAIN_MIN 1 0 0\nDOMAIN_MAX 0 1 1", "DOMAIN_MAX -1 -1 -1"])
+      expect(() => parseCube(`LUT_3D_SIZE 2\n${dom}\n${rows}`))
+        .toThrow(/DOMAIN_MAX/);
+  });
+
   it("refuses a 1D table, a short file and bad numbers", () => {
     expect(() => parseCube("LUT_1D_SIZE 4\n0 0 0\n1 1 1")).toThrow(/1D/);
     expect(() => parseCube("LUT_3D_SIZE 2\n0 0 0\n1 1 1")).toThrow(/8/);
@@ -73,6 +82,23 @@ describe("a 3D LUT from a .cube file", () => {
     a.forEach((v, i) => expect(c[i]!).toBeCloseTo(v, 3));
     expect(capLut(small, 33)).toBe(small);
     expect(identityLut(4).size).toBe(4);
+  });
+});
+
+describe("a smaller table keeps a table's own domain", () => {
+  it("the same grade for a table over 0 to 2 (and one over -1 to 1)", () => {
+    for (const [lo, hi] of [[0, 2], [-1, 1]] as const) {
+      const dom = `DOMAIN_MIN ${lo} ${lo} ${lo}\nDOMAIN_MAX ${hi} ${hi} ${hi}`;
+      const big = parseCube(cube(33, (r, g, b) => [r * r, g, b * 0.5], dom));
+      const small = capLut(big, 17);
+      expect(small.min).toEqual(big.min);
+      expect(small.max).toEqual(big.max);
+      for (const t of [0.1, 0.4, 0.75, 1]) {
+        const x = lo + t * (hi - lo);
+        const a = sampleLut(big, x, x, x), c = sampleLut(small, x, x, x);
+        a.forEach((v, i) => expect(c[i]!).toBeCloseTo(v, 2));
+      }
+    }
   });
 });
 

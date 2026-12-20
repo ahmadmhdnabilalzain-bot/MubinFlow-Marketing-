@@ -1,0 +1,26 @@
+cap-scene-variables (web-a, T33) - live proof, 20 December 2026
+Real code: packages/shader-library marketingMountShader (WebGL2,
+headless Chromium, software GL) driven through createSceneVariables,
+bindSceneToShader, bindClock, bindAudio. Shader: curtain-aurora.
+No model step, no fal call: spend USD 0.
+
+Variables: glow (0-1.5), tint (colour), drift (0-2).
+Variants: dawn, dusk, night. Mean canvas RGB after each setVariant:
+  dawn  55.2 57.4  68.3
+  dusk  70.1 70.8 103.8
+  night 72.0 98.6 118.3
+Three variants, three different pictures:
+  lab/cap-map/web-a/cap-scene-variables/{dawn,dusk,night}.png
+Clock bound to glow, six ticks: 0.75 1.11 1.381 1.498 1.432 1.199.
+Level reader (stand-in analyser, all bytes 128) bound to drift: 1.0039.
+Every change was reported to the "*" listener (7 events).
+Full output: lab/cap-map/web-a/cap-scene-variables/run.json
+Re-run: pnpm --filter @payroll/marketing-shader-library exec tsx
+  live/variables.ts
+
+Tests: packages/shader-library/tests/variables.test.ts
+  without the export line: 9 failed; with: 9 passed.
+Whole package: 6 files, 342 tests passed. tsc --noEmit (both configs)
+clean.
+Note: the map section names no files; the unit's files were chosen by
+the worker (see report).

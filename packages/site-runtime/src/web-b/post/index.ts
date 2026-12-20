@@ -82,6 +82,8 @@ export interface GradedPost {
 type Composer = InstanceType<typeof import(
   "three/addons/postprocessing/EffectComposer.js").EffectComposer>;
 type Toggle = { enabled: boolean };
+type Leaky = { dispose?: () => void;
+  materialHighPassFilter?: { dispose: () => void } };
 type Focus = { uniforms: Record<string, { value: number }> };
 
 const table = (kind: DitherKind): DitherTable =>
@@ -112,6 +114,8 @@ async function addGrade(composer: Composer, plan: GradePlan, lut?: Lut3D) {
   const { ShaderPass } =
     await import("three/addons/postprocessing/ShaderPass.js");
   const passes: Partial<Record<PassName, Toggle>> = {};
+  // A pass clones the textures it is given, so free both the original
+  // and the copy the pass uploads.
   const owned: Array<{ dispose: () => void }> = [];
   if (plan.lutSize && lut) {
     const l = capLut(lut, plan.lutSize), tex = lutTexture(l);
@@ -119,7 +123,8 @@ async function addGrade(composer: Composer, plan: GradePlan, lut?: Lut3D) {
       tLut: { value: tex }, uSize: { value: l.size }, uAmount: { value: 1 },
       uMin: { value: l.min }, uMax: { value: l.max } },
     vertexShader: LUT_VERT, fragmentShader: LUT_FRAG });
-    composer.addPass(pass); passes.lut = pass; owned.push(tex);
+    composer.addPass(pass); passes.lut = pass;
+    owned.push(tex, pass.uniforms["tLut"]!.value);
   }
   if (plan.dither) {
     const t = table(plan.dither), tex = ditherTexture(t);
@@ -127,7 +132,8 @@ async function addGrade(composer: Composer, plan: GradePlan, lut?: Lut3D) {
       tDither: { value: tex }, uTable: { value: t.size },
       uLevels: { value: 255 }, uAmount: { value: 1 } },
     vertexShader: LUT_VERT, fragmentShader: DITHER_FRAG });
-    composer.addPass(pass); passes.dither = pass; owned.push(tex);
+    composer.addPass(pass); passes.dither = pass;
+    owned.push(tex, pass.uniforms["tDither"]!.value);
   }
   return { passes, owned };
 }
@@ -152,7 +158,9 @@ export async function buildGradedPost(renderer: WebGLRenderer, scene: Scene,
   const { passes, owned } = await addGrade(composer, plan, assets.lut);
   const mirror = plan.reflect ? createMirror({ ...plan.reflect,
     ...assets.floor }) : null;
-  let mirrorOn = true;
+  const px = renderer.getSize(new Vector2());
+  mirror?.setSize(px.x, px.y);
+  let mirrorOn = true, gone = false;
   const strength = assets.floor?.strength ?? 0.7;
   return {
     plan, mirror,
@@ -168,6 +176,13 @@ export async function buildGradedPost(renderer: WebGLRenderer, scene: Scene,
       } else if (passes[pass]) passes[pass]!.enabled = on;
     },
     dispose() {
+      if (gone) return;
+      gone = true;
+      // the composer frees its own targets, not the passes added to it
+      for (const p of composer.passes as Leaky[]) {
+        p.dispose?.();
+        p.materialHighPassFilter?.dispose(); // bloom forgets this one
+      }
       composer.dispose(); mirror?.dispose();
       owned.forEach((t) => t.dispose());
     },
