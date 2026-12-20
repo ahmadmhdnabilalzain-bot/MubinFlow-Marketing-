@@ -12,7 +12,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { seatWorkProblem } from "./lib/seat-work.mjs";
-import { callCapUsd, seatCapUsd, seatCostProblem } from
+import { callCapUsd, estimateSeatUsd, seatCapUsd, seatCostProblem } from
   "./lib/seat-cost.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
@@ -75,7 +75,9 @@ export async function main(argv) {
   const r = await withUsage({ job: a.job, step: a.step,
     role: a.role ?? "arabic-seat" }, () => gatedCommand({
     provider: "anthropic", model: a.model,
-    estimateUsd: ESTIMATE_USD[alias] }, async (k) => {
+    // what the door packed decides it, so a run's budget is kept honest
+    estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
+      task) }, async (k) => {
     const full = withKnowledge(system, k);
     // every call has a cap, held before it is made (4td): a seat's
     // reply the small one, any other seat call the larger

@@ -8,23 +8,27 @@ import { buildBusinessKit } from "../../packages/business-kit/src/index";
 import { identity, rawSheet } from "../../packages/business-kit/tests/fixtures";
 import { serviceJobs } from "../../packages/host-prod/src";
 import { LANGS, Trail, wired, type Lang } from "./kit";
-import { signUp, world } from "./world";
+import { payAndStart, signUp, world } from "./world";
 
 describe.each(LANGS)("logo journey (%s)", (lang: Lang) => {
   it("runs from sign-up on, or names the missing step", async () => {
     const t = new Trail("logo", lang, "LOGO-AR");
     const w = await world();
-    const up = await signUp(w, "logo");
+    const up = await signUp(w, "logo-identity");
     if (!up.order) {
       t.stop("sign-up", "LOGO-01", `the order cannot be started: `
         + `${up.refused?.code} "${up.refused?.message}" (sign-up lists `
         + "only the website in MARKETING_SIGNUP_SERVICES)");
     }
     t.did("sign-up");
-    wired(t, serviceJobs(w.h), "logoOrders", "making", "LOGO-06",
-      "no order machine exists for the logo service: nothing takes a "
-      + "paid logo order to concepts, the pick, the cards, the "
-      + "signatures and the stamps");
+    const unit = await payAndStart(w, t, up as Required<typeof up>);
+    if (unit.includes("no order machine")) {
+      t.stop("making", "LOGO-06", "the paid unit ended with no machine "
+        + "joined for the service ("
+        + "the logo-order hook is pending with W-N"
+        + `): ${unit.slice(0, 160)}`);
+    }
+    t.did("making");
     t.end();
   });
 });

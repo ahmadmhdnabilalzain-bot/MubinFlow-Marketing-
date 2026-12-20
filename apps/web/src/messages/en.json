@@ -1594,5 +1594,79 @@
         "a2": "There are no passwords."
       }
     }
+  },
+  "orderConfirm": {
+    "title": "Confirm what we will build",
+    "lead": {
+      "sign-brief": "Read the brief again, then type the confirming word.",
+      "confirm-readback": "This is the page we read back. Is it right?",
+      "readback-pending": "Your brief is signed. We are writing the page now.",
+      "none": "Nothing is waiting for your word."
+    },
+    "briefTitle": "Your brief, version {version}",
+    "briefBody": "Signing it says this is what you want built.",
+    "pageTitle": "What we will build",
+    "wordLabel": "Your confirming word",
+    "signBrief": "Sign the brief",
+    "confirmPage": "Confirm this page",
+    "done": "Thank you. Your word is recorded.",
+    "errWord": "That is not the confirming word. Nothing was signed.",
+    "errNotReady": "That step is not ready for your word yet.",
+    "empty": {
+      "readback-pending": {
+        "title": "We are writing the page",
+        "body": "It will appear here, ready for your word."
+      },
+      "none": {
+        "title": "Nothing to confirm",
+        "body": "When something needs your word, it is here."
+      },
+      "sign-brief": {
+        "title": "-",
+        "body": "-"
+      },
+      "confirm-readback": {
+        "title": "-",
+        "body": "-"
+      }
+    },
+    "changes": "What changed since you last read it",
+    "open": "Still open",
+    "listTitle": "Orders waiting for your word",
+    "noOrders": "No orders found.",
+    "state": {
+      "sign-brief": "Sign the brief",
+      "confirm-readback": "Confirm the page",
+      "readback-pending": "We are writing the page",
+      "none": "Nothing to do"
+    }
+  },
+  "decide": {
+    "title": "Decisions for the owner",
+    "lead": "What the last specialist could not settle: money or an exception.",
+    "none": "Nothing is waiting for you.",
+    "open": "Waiting",
+    "wrote": "What they wrote",
+    "told": "What the client was told",
+    "wordLabel": "Your decision, typed",
+    "wordHint": "Type approve, decline or reply. A reply needs both texts.",
+    "replyEn": "Your reply in English",
+    "replyAr": "Your reply in Arabic",
+    "send": "Send my decision",
+    "done": "Sent. The client has your answer.",
+    "errWord": "Type approve, decline or reply.",
+    "errOther": "That could not be sent. A reply needs both languages.",
+    "topic": {
+      "complaint": "A complaint",
+      "payment": "Payment",
+      "delivery": "Delivery",
+      "account": "Account",
+      "other": "Something else"
+    },
+    "answered": {
+      "approve": "Approved",
+      "decline": "Declined",
+      "reply": "Replied"
+    }
   }
 }

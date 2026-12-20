@@ -1,0 +1,7 @@
+(node:12420) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12420) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+RECORDED client-brief make by client-onboarding (USD 0.6643)
+RECORDED client-brief sign-off by account-manager (approved) (USD 0.2824)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)

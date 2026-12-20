@@ -16,3 +16,7 @@
   .grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
   .col{gap:24px}
 }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

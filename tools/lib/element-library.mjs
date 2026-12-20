@@ -3,6 +3,8 @@
 // Never sold: nothing order-facing reads it as a download.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathProblems, usageLine, usageProblems } from './element-paths.mjs';
+import { modelProblems } from './model-checks.mjs';
 
 export const ROOT = path.resolve(path.dirname(
   new URL(import.meta.url).pathname), '..', '..');
@@ -12,11 +14,23 @@ const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 export const CHECKS = ['ui-bans', 'record', 'not-copied', 'responsive',
   'arabic', 'quality'];
 export const KINDS = ['ui-elements', 'shaders', 'image-looks', 'cursors',
-  'logo-marks', 'icons', 'mockups', 'models-3d', 'environments-3d',
+  'logo-marks', 'icons', 'mockups', 'models-3d', 'worlds-3d',
   'sounds', 'svg-to-3d'];
 
 export const catalogue = () => J('org/element-library.json');
-export const records = (kind) => J(`org/element-library/${kind}.json`);
+/** The record files of a kind: `<kind>.json` and one file per unit,
+ * `<kind>-<unit>.json`, so units never edit the same file. */
+export function recordFiles(kind) {
+  const dir = path.join(ROOT, 'org/element-library');
+  const own = new RegExp(`^${kind}(-[a-z0-9]+)*\\.json$`);
+  const other = KINDS.filter((k) => k !== kind && k.startsWith(`${kind}-`));
+  return fs.readdirSync(dir).filter((f) => own.test(f)
+    && !other.some((k) => f.startsWith(k))).sort();
+}
+
+/** All the records of a kind, from all its files. */
+export const records = (kind) => ({ kind, records: recordFiles(kind)
+  .flatMap((f) => J(`org/element-library/${f}`).records) });
 
 const flat = (v) => (Array.isArray(v) ? v.join(' ') : v);
 const text = (v) => typeof flat(v) === 'string' && flat(v).trim() !== '';
@@ -25,9 +39,18 @@ const text = (v) => typeof flat(v) === 'string' && flat(v).trim() !== '';
  * while judging is held, 4sm) is not a pass. */
 export const passes = (r) => CHECKS.every((c) => r.checks?.[c] === 'pass');
 export const passedCount = (recs) => recs.filter(passes).length;
+/** Ready to judge: every check but quality passes, quality is held. */
+export const isReady = (r) => CHECKS.every((c) => (c === 'quality'
+  ? r.checks?.[c] === 'held' : r.checks?.[c] === 'pass'));
 
-/** Problems in one record, in plain words. */
-export function recordProblems(r, kind) {
+/** Kinds whose element is a glb that is read and checked (4tn). */
+export const GLB_KINDS = ['models-3d', 'mockups'];
+const readGlb = (f) => fs.readFileSync(path.join(ROOT, f));
+
+/** Problems in one record, in plain words. `ctx` (catalogue, usage
+ * reader, glb reader) turns on the made-by path, the usage proof and
+ * the model checks; without it only the shape is checked. */
+export function recordProblems(r, kind, ctx = null) {
   const p = [], at = `record ${r?.id ?? '?'}`;
   for (const k of ['id', 'family', 'madeBy']) {
     if (!text(r[k])) p.push(`${at}: ${k} is empty`);
@@ -45,6 +68,19 @@ export function recordProblems(r, kind) {
       p.push(`${at}: check ${c} is not pass, fail or held`);
     }
   }
+  if (ctx) p.push(...deepProblems(r, kind, ctx));
+  return p;
+}
+
+export function deepProblems(r, kind, ctx) {
+  const k = ctx.cat.kinds.find((x) => x.id === kind);
+  const p = [...pathProblems(r, k),
+    ...usageProblems(r, ctx.cat.steps, ctx.usage ?? usageLine)];
+  if (!GLB_KINDS.includes(kind)) return p;
+  if (typeof r.file !== 'string') return [...p, `record ${r.id}: no glb file`];
+  try { p.push(...modelProblems((ctx.glb ?? readGlb)(r.file))
+    .map((m) => `record ${r.id}: ${m}`)); }
+  catch (e) { p.push(`record ${r.id}: glb unreadable: ${e.message}`); }
   return p;
 }
 
@@ -59,9 +95,6 @@ export function catalogueProblems(cat, read = records) {
       if (!Number.isInteger(k[f]) || k[f] < 1) p.push(`${k.id}: ${f}`);
     }
     const broader = k.single ? k.target >= k.theirs : k.target > k.theirs;
-    if (!Number.isInteger(k.existing) || k.existing < 0) {
-      p.push(`${k.id}: existing`);
-    }
     if (!broader) p.push(`${k.id}: target must be above theirs`);
     for (const f of ['madeBy', 'unit', 'theirsFrom']) {
       if (!text(k[f])) p.push(`${k.id}: ${f} is empty`);
@@ -79,10 +112,28 @@ export function catalogueProblems(cat, read = records) {
   return p;
 }
 
-/** Where each kind stands: passed against target. */
-export function standing(cat, read = records) {
-  return cat.kinds.map((k) => ({ id: k.id, target: k.target,
-    theirs: k.theirs, passed: passedCount(read(k.id).records) }));
+/** Records the guidelines refuse (4tn): the wrong made-by path, no
+ * usage proof, a glb that floats or is a handful of primitives. They
+ * are named here and in `status`, never a failure of the suite, and a
+ * refused record does not count. */
+export function refusals(cat = catalogue(), read = records, ctx = {}) {
+  return cat.kinds.flatMap((k) => read(k.id).records.map((r) => ({
+    kind: k.id, id: r.id,
+    reasons: deepProblems(r, k.id, { cat, ...ctx }) })))
+    .filter((x) => x.reasons.length > 0);
+}
+
+/** Where each kind stands: passed against target. With `ctx` (even an
+ * empty one) refused records do not count. */
+export function standing(cat, read = records, ctx = null) {
+  const off = ctx ? new Set(refusals(cat, read, ctx).map((x) =>
+    `${x.kind}/${x.id}`)) : new Set();
+  return cat.kinds.map((k) => {
+    const live = read(k.id).records.filter((r) =>
+      !off.has(`${k.id}/${r.id}`));
+    return { id: k.id, target: k.target, theirs: k.theirs,
+      passed: passedCount(live), ready: live.filter(isReady).length };
+  });
 }
 
 /** What exists in code today, counted from the sources (not checked,
@@ -110,11 +161,21 @@ export async function recount() {
       .MARKETING_MODELS.length,
     'models-3d': models.reduce((n, m) => n + Object.values(m)
       .reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0), 0),
-    'environments-3d': (await ts('tools/lib/asset-3d/envs.mjs'))
+    'worlds-3d': (await ts('tools/lib/asset-3d/envs.mjs'))
       .MARKETING_ENVIRONMENTS.length,
     sounds: sound.count ?? sound.rows.length,
     'svg-to-3d': 0,
   };
+}
+
+/** What exists per kind, computed (never stored): the source scan plus
+ * the records of the kind (elements made through the flow). Not checked,
+ * so not "passed". `scan` and `read` can be given by a test. */
+export async function existing(cat = catalogue(), read = records,
+  scan = recount) {
+  const n = await scan();
+  return Object.fromEntries(cat.kinds.map((k) =>
+    [k.id, (n[k.id] ?? 0) + read(k.id).records.length]));
 }
 
 /** Order-facing places that must never offer the library as a pack. */

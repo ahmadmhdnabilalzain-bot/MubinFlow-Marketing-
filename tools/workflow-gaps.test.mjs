@@ -106,16 +106,15 @@ test('a step with no code is an open row saying so', () => {
   assert.equal(refProblem(root, null, 'code'), null);
 });
 
-test('every row a journey test names is an open row of the list', () => {
+test('every row a journey test names is a row of the list', () => {
   const dir = path.join(root, 'tests/journeys');
-  const open = new Set(data().rows.filter((r) => r.status === 'open')
-    .map((r) => r.id));
+  const open = new Set(data().rows.map((r) => r.id));
   let named = 0;
   for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.ts'))) {
     const src = fs.readFileSync(path.join(dir, f), 'utf8');
     for (const m of src.matchAll(/"((?:WEB|SOC|SEO|LOGO|CAM)-(?:\d\d|AR))"/g)) {
       named += 1;
-      assert.ok(open.has(m[1]), `${f} names ${m[1]}, not an open row`);
+      assert.ok(open.has(m[1]), `${f} names ${m[1]}, not a row of the list`);
     }
   }
   assert.ok(named >= 10, 'the journey tests name their open rows');

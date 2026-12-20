@@ -143,5 +143,11 @@
 .ringarea .ringcap{inset-inline-start:50%;top:50%;width:34%;
   transform:translate(-50%,-50%)}
 [dir=rtl] .ringarea .ringcap{transform:translate(50%,-50%)}
-.miniring .ringcap{inset-inline:-60px;top:100%;margin-top:6px;
-  white-space:nowrap}
+.miniring{margin-bottom:56px}
+.miniring .ringcap{inset-inline-end:0;inset-inline-start:auto;top:100%;
+  margin-top:6px;width:max-content;max-width:230px;justify-items:end;
+  text-align:end}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

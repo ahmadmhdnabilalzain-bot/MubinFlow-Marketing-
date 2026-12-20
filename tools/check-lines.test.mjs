@@ -178,3 +178,29 @@ test('root-level site folders are checked, node_modules is not', () => {
   assert.match(r.stderr, /site\/b\.css:1/);
   assert.ok(!/node_modules|dist|package-lock|other/.test(r.stderr));
 });
+
+test('every tests folder is checked: root, apps, packages, tools', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cl-'));
+  const long = `${'a'.repeat(81)}\n`;
+  const files = ['tests/journeys/a.test.ts', 'apps/web/tests/b.test.ts',
+    'packages/p/tests/c.test.ts', 'tools/d.test.mjs', 'vitest.x.config.ts'];
+  for (const f of files) {
+    fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
+    fs.writeFileSync(path.join(root, f), long);
+  }
+  const r = spawnSync(process.execPath, [SCRIPT, '--root', root],
+    { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  for (const f of files) assert.match(r.stderr, new RegExp(`${f}:1 `), f);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test('the same folders pass when every line fits', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cl-'));
+  fs.mkdirSync(path.join(root, 'tests'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'tests/a.test.ts'), 'ok\n');
+  const r = spawnSync(process.execPath, [SCRIPT, '--root', root],
+    { encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  fs.rmSync(root, { recursive: true, force: true });
+});

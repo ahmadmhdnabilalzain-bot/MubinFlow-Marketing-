@@ -3,9 +3,9 @@
 Drawn from org/workflow-gaps.json by tools/workflow-gaps.mjs; do not
 edit by hand. LEDGER 4sy: no gaps means no open row.
 
-All journeys: 67 open, 39 proven.
+All journeys: 49 open, 57 proven.
 
-## Website (website): 9 open, 10 proven
+## Website (website): 7 open, 12 proven
 
 - **WEB-01** sign-up: proven, unit w-order-pay
   - code: packages/signup/src/flow.ts:createFlow
@@ -41,15 +41,11 @@ All journeys: 67 open, 39 proven.
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
   - live: docs/verification/w-z-journeys.txt
-- **WEB-06** concepts at once after payment: open, unit W-F2
-  - code: packages/host-prod/src/signup.ts:signupOf
-  - test: packages/host-prod/tests/order-start.test.ts:queues a start unit
-    for a paid service order
-  - gap: W-F2's orderStarter now runs the paid unit (started), but the
-    payment does not reach the order file: filesIn keys files by client, while
-    applyPayments looks up files(client)[order id]; a real order id is never
-    the client id, so order.json shows no payment and the concept steps still
-    wait (journey stops here)
+- **WEB-06** concepts at once after payment: proven, unit W-F2
+  - code: packages/host-prod/src/order-machines.ts:orderStarter
+  - test: tests/journeys/website-concepts.test.ts:a signed paid event puts
+    the payment on the order's file
+  - live: docs/verification/w-z-journeys.txt
 - **WEB-07** the 5-minute pick lock: proven, unit w-order-wiring
   - code: tools/lib/pick-lock.mjs:takeLockedPick
   - test: tools/pick-lock.test.mjs:the order waits for the lock; then the
@@ -76,11 +72,13 @@ All journeys: 67 open, 39 proven.
   - test: packages/worker-service/tests/silence.test.ts:silence never
     approves a website delivery
   - live: docs/verification/w-z-journeys.txt
-- **WEB-12** two revision rounds, fact edits free: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ROUNDS_INCLUDED
-  - test: tools/site-rounds.test.mjs:
-  - gap: no journey step drives a revision round on a website order end to
-    end; the rule is unit-tested only
+- **WEB-12** two revision rounds, fact edits free: proven, unit W-Z4
+  - code:
+    packages/marketing/src/marketing/services/job-adjust.ts:marketingAdjustmen
+    tRefusal
+  - test: tests/journeys/website-rounds.test.ts:round 1: asked, said back,
+    confirmed, made, reviewed, back to the client
+  - live: docs/verification/w-z-journeys.txt
 - **WEB-13** delivery, the zip with guides: proven, unit w-wire-delivery
   - code:
     packages/marketing/src/marketing/services/zip-deliver.ts:marketingDeliverZ
@@ -128,21 +126,19 @@ All journeys: 67 open, 39 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Logo, cards, signatures, stamps (logo): 15 open, 2 proven
+## Logo, cards, signatures, stamps (logo): 11 open, 6 proven
 
-- **LOGO-01** sign-up: open, unit W-C6
+- **LOGO-01** sign-up: proven, unit W-Z3
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: sign-up lists only "website"; "logo" is refused as bad-service (its
-    intake id is "logo-identity") (journey: first missing step)
-- **LOGO-02** service chat: open, unit W-C6
+  - test: apps/web/tests/service-chats.test.ts:opens exactly the services a
+    client can order at sign-up
+  - live: docs/verification/w-z-journeys.txt
+- **LOGO-02** service chat: proven, unit W-Z3
   - code: apps/web/src/app/client/chat/page.tsx:Messages
-  - test: apps/web/tests/service-chats.test.ts:lists the five that launch
-    together, then those that come later
-  - gap: org/service-chats.json has open:false for this service the chat
-    page filters orders to "website" and posts service "website"
+  - test: apps/web/tests/service-chats.test.ts:starts for the service named,
+    not only the website
+  - live: docs/verification/w-z-journeys.txt
 - **LOGO-03** brief: open, unit w-card-redesign
   - code:
     packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
@@ -150,18 +146,16 @@ All journeys: 67 open, 39 proven.
     does not offer
   - gap: the question set "logo-identity" exists; no filed run shows a brief
     written for it
-- **LOGO-04** read-back and the client's confirm: open, unit w-j-readback
+- **LOGO-04** read-back and the client's confirm: proven, unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
   - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
     not confirmed
-  - gap: the read-back gate is the website job's; the logo job has no order
-    that reaches it
-- **LOGO-05** payment (Stripe, verified event): open, unit w-order-pay
+  - live: docs/verification/w-z-journeys.txt
+- **LOGO-05** payment (Stripe, verified event): proven, unit W-Z3
   - code: packages/signup/src/callback.ts:handleCallback
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
-  - gap: payment works for a signed-up order; a logo order cannot be signed
-    up, and no price exists for "logo" in the price table
+  - live: docs/verification/w-z-journeys.txt
 - **LOGO-06** concepts at once after payment: open, unit W-N2
   - code: org/logo-package.json:steps
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
@@ -213,17 +207,20 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **LOGO-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler reads website order files only
-- **LOGO-16** 24-hour reminders and the 30-day close: open, unit
-    w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: the scheduler reads website order files only
+- **LOGO-15** 7-day silence: ask the exact issue: open, unit W-N2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
+- **LOGO-16** 24-hour reminders and the 30-day close: open, unit W-N2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
+    social and a search order, and the website's
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
 - **LOGO-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -235,21 +232,17 @@ All journeys: 67 open, 39 proven.
 
 ## Social media content (social-content): 9 open, 8 proven
 
-- **SOC-01** sign-up: open, unit W-C6
+- **SOC-01** sign-up: proven, unit W-Z3
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: sign-up lists only "website"; "social-content" is refused as
-    bad-service, so a client cannot start this order (journey: first missing
-    step)
-- **SOC-02** service chat: open, unit W-C6
+  - test: apps/web/tests/service-chats.test.ts:opens exactly the services a
+    client can order at sign-up
+  - live: docs/verification/w-z-journeys.txt
+- **SOC-02** service chat: proven, unit W-Z3
   - code: apps/web/src/app/client/chat/page.tsx:Messages
-  - test: apps/web/tests/service-chats.test.ts:lists the five that launch
-    together, then those that come later
-  - gap: org/service-chats.json has open:false for this service, so its chat
-    route shows the coming-soon page the chat page filters orders to "website"
-    and posts service "website"
+  - test: apps/web/tests/service-chats.test.ts:starts for the service named,
+    not only the website
+  - live: docs/verification/w-z-journeys.txt
 - **SOC-03** brief: open, unit w-social-beat
   - code:
     packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
@@ -289,25 +282,35 @@ All journeys: 67 open, 39 proven.
     reasons, then approves
   - gap: held (4sm): the senior seat's judgement is a model call, stood in
     by a rule in the journey
-- **SOC-10** previews by email at once: proven, unit w-social-beat
-  - code: packages/worker-service/src/piece-mail.ts:mailPiece
+- **SOC-10** previews by email at once: open, unit W-F2
+  - code: packages/worker-service/src/social-order.ts:previewOf
   - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
     at once, reminder at 24 h, approval after 48
-  - live: docs/verification/w-z-journeys.txt
-- **SOC-11** 48 h reminder and auto-approval: proven, unit w-social-beat
+  - gap: BUG: the preview and delivery mails link to /client/messages and
+    /client/messages?piece=..., which are no page of the app (messages has
+    only a download route; the piece page is /client/piece/[id] and reads
+    store posts, not the order's pieces), so a client cannot open a preview to
+    approve or comment; journey SOC-10 fails on it
+- **SOC-11** 48 h reminder and auto-approval: open, unit W-F2
   - code: packages/worker-service/src/social-order-rules.ts:silenceApproves
   - test: packages/worker-service/tests/silence.test.ts:4ry: one piece: mail
     at once, reminder at 24 h, approval after 48
-  - live: docs/verification/w-z-journeys.txt
-- **SOC-12** one free revision: proven, unit w-social-beat
+  - gap: the machine approves by silence at 48 h (tested), but no source of
+    client approve or comment acts exists in production: acts() has no
+    implementation, so a client cannot approve or ask the free change; see
+    SOC-07
+- **SOC-12** one free revision: open, unit W-F2
   - code: packages/engine/src/marketing/revisions.ts:decideRevision
   - test: packages/engine/tests/marketing/revisions.test.ts:4ry: one free
     revision per piece
-  - live: docs/verification/w-z-journeys.txt
-- **SOC-13** delivery and the zip with guides: proven, unit w-social-beat
+  - gap: the free change is tested on the machine; no production source of
+    the client's comment reaches it; see SOC-07
+- **SOC-13** delivery and the zip with guides: open, unit W-F2
   - code: apps/web/src/server/content-zip.ts:contentZip
   - test: apps/web/tests/content-zip.test.ts:
-  - live: docs/verification/w-z-journeys.txt
+  - gap: the zip is made with its guide, but the delivery mail links to
+    /client/messages, which is no page of the app, and nothing hands the kept
+    zip to the client; the same link bug as SOC-10
 - **SOC-14** after-sale and support: proven, unit w-s-support
   - code:
     packages/marketing/src/marketing/services/support-answer.ts:marketingAnswe
@@ -315,20 +318,16 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SOC-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler's order rules read website order files only
-    (tools/lib/scheduler-wiring.mjs flowWatch); a social order is never seen
-    by them
-- **SOC-16** 24-hour reminders and the 30-day close: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: social-order waits on the client with one message; the daily
-    reminder and the 30-day close are the scheduler's, which does not read
-    social orders, so a silent client is never closed
+- **SOC-15** 7-day silence: ask the exact issue: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - live: docs/verification/w-z-journeys.txt
+- **SOC-16** 24-hour reminders and the 30-day close: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:closes the paid
+    social order, once, with no refund, and tells its own machine
+  - live: docs/verification/w-z-journeys.txt
 - **SOC-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -338,21 +337,19 @@ All journeys: 67 open, 39 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## SEO, GEO and related services (seo-geo): 12 open, 6 proven
+## SEO, GEO and related services (seo-geo): 8 open, 10 proven
 
-- **SEO-01** sign-up: open, unit W-C6
+- **SEO-01** sign-up: proven, unit W-Z3
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: sign-up lists only "website"; "seo-geo" is refused as bad-service
-    (its intake id is "search-optimisation") (journey: first missing step)
-- **SEO-02** service chat: open, unit W-C6
+  - test: apps/web/tests/service-chats.test.ts:opens exactly the services a
+    client can order at sign-up
+  - live: docs/verification/w-z-journeys.txt
+- **SEO-02** service chat: proven, unit W-Z3
   - code: apps/web/src/app/client/chat/page.tsx:Messages
-  - test: apps/web/tests/service-chats.test.ts:lists the five that launch
-    together, then those that come later
-  - gap: org/service-chats.json has open:false for this service the chat
-    page filters orders to "website" and posts service "website"
+  - test: apps/web/tests/service-chats.test.ts:starts for the service named,
+    not only the website
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-03** brief: open, unit w-seo-beat
   - code:
     packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
@@ -424,18 +421,16 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **SEO-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler reads website order files only; a search order is
-    never seen by it
-- **SEO-16** 24-hour reminders and the 30-day close: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: the scheduler reads website order files only; a silent search
-    client is never reminded or closed
+- **SEO-15** 7-day silence: ask the exact issue: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - live: docs/verification/w-z-journeys.txt
+- **SEO-16** 24-hour reminders and the 30-day close: proven, unit W-Z2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:closes the paid
+    social order, once, with no refund, and tells its own machine
+  - live: docs/verification/w-z-journeys.txt
 - **SEO-17** monthly report when sold: proven, unit w-seo-beat
   - code: packages/worker-service/src/search-order.ts:tick
   - test: packages/worker-service/tests/search-order.test.ts:runs the
@@ -450,21 +445,19 @@ All journeys: 67 open, 39 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## Social scheduling and campaigns (social-campaigns): 14 open, 2 proven
+## Social scheduling and campaigns (social-campaigns): 10 open, 6 proven
 
-- **CAM-01** sign-up: open, unit W-C6
+- **CAM-01** sign-up: proven, unit W-Z3
   - code:
     packages/contract/src/marketing-intake-chat.ts:MARKETING_SIGNUP_SERVICES
-  - test: packages/signup/tests/parts.test.ts:refuses a service the agency
-    does not offer
-  - gap: sign-up lists only "website"; "social-campaigns" is refused as
-    bad-service (its intake id is "paid-social") (journey: first missing step)
-- **CAM-02** service chat: open, unit W-C6
+  - test: apps/web/tests/service-chats.test.ts:opens exactly the services a
+    client can order at sign-up
+  - live: docs/verification/w-z-journeys.txt
+- **CAM-02** service chat: proven, unit W-Z3
   - code: apps/web/src/app/client/chat/page.tsx:Messages
-  - test: apps/web/tests/service-chats.test.ts:lists the five that launch
-    together, then those that come later
-  - gap: org/service-chats.json has open:false for this service the chat
-    page filters orders to "website" and posts service "website"
+  - test: apps/web/tests/service-chats.test.ts:starts for the service named,
+    not only the website
+  - live: docs/verification/w-z-journeys.txt
 - **CAM-03** brief: open, unit unowned
   - code:
     packages/contract/src/marketing-intake-stages.ts:MARKETING_INTAKE_SERVICES
@@ -472,16 +465,16 @@ All journeys: 67 open, 39 proven.
     does not offer
   - gap: the question set "paid-social" exists; no filed run shows a brief
     written for it
-- **CAM-04** read-back and the client's confirm: open, unit unowned
+- **CAM-04** read-back and the client's confirm: proven, unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
   - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
     not confirmed
-  - gap: no campaign order reaches the read-back gate
-- **CAM-05** payment (Stripe, verified event): open, unit w-order-pay
+  - live: docs/verification/w-z-journeys.txt
+- **CAM-05** payment (Stripe, verified event): proven, unit W-Z3
   - code: packages/signup/src/callback.ts:handleCallback
   - test: packages/signup/tests/pay-first.test.ts:an event with a wrong
     signature pays nothing
-  - gap: no price exists for the service and it cannot be signed up
+  - live: docs/verification/w-z-journeys.txt
 - **CAM-06** plan and calendar at once after payment: open, unit W-J2
   - code: packages/package-plan/src/plan.ts:planPackage
   - test: packages/signup/tests/parts.test.ts:refuses a service the agency
@@ -530,16 +523,20 @@ All journeys: 67 open, 39 proven.
   - test: packages/marketing/tests/marketing/support-answer.test.ts:gives
     the entry to its seat and queues the reply to the sender
   - live: docs/verification/w-z-journeys.txt
-- **CAM-15** 7-day silence: ask the exact issue: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:ISSUE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:sends once, files
-    it for the senior seat, never accepts
-  - gap: the scheduler reads website order files only
-- **CAM-16** 24-hour reminders and the 30-day close: open, unit w-site-mubinflow
-  - code: packages/site-deploy/src/scheduler-orders.ts:CLOSE_AFTER_MS
-  - test: packages/site-deploy/tests/order-rules.test.ts:files a system
-    close record, no refund, one closing email
-  - gap: the scheduler reads website order files only
+- **CAM-15** 7-day silence: ask the exact issue: open, unit W-J2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:asks once after
+    the last round with no approval
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
+- **CAM-16** 24-hour reminders and the 30-day close: open, unit W-J2
+  - code: packages/site-deploy/src/scheduler-orders-multi.ts:combineWatches
+  - test: packages/site-deploy/tests/order-rules-all.test.ts:reminds a
+    social and a search order, and the website's
+  - gap: the rules read every watch joined through RunnerWiring.watches
+    (tested); this service has no machine yet, so it adds its watch when the
+    machine lands
 - **CAM-AR** client lines in Arabic: open, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
@@ -593,7 +590,7 @@ All journeys: 67 open, 39 proven.
     names each line it met. Needs the Arabic gate run (live model) for each
     group
 
-## The owner's dashboard (dashboard): 2 open, 3 proven
+## The owner's dashboard (dashboard): 0 open, 5 proven
 
 - **DASH-01** owner sign-in only, never shown to clients: proven, unit
     w-owner-dashboard
@@ -612,35 +609,31 @@ All journeys: 67 open, 39 proven.
   - test: apps/web/tests/owner-export.test.ts:is a workbook: a summary and a
     sheet for each table
   - live: docs/verification/w-z-journeys.txt
-- **DASH-04** every view as PDF, EN and AR: open, unit w-owner-dashboard
+- **DASH-04** every view as PDF, EN and AR: proven, unit W-Z3
   - code: apps/web/src/owner/pdf.ts:
-  - test: apps/web/tests/owner-export.test.ts:holds Arabic and keeps a
-    formula from running
-  - gap: the test covers CSV Arabic; a PDF with shaped Arabic is not proven
-    by a filed run in this unit
-- **DASH-05** the ledger map shows 4ra as missing: open, unit lead
+  - test: apps/web/tests/owner-export.test.ts:holds Arabic text, set right
+    to left
+  - live: docs/verification/w-z-journeys.txt
+- **DASH-05** the ledger map grades 4ra enforced: proven, unit lead
     (org/ledger-map)
   - code: org/ledger-map/4lc-4mx.json:
-  - test: tools/ledger-map.test.mjs:
-  - gap: org/ledger-map/4lc-4mx.json grades 4ra "missing" although the
-    dashboard and its tests exist; out of scope here: the lead owns
-    org/ledger-*
+  - test: apps/web/tests/owner-readonly.test.ts:4ra: the owner dashboard
+    changes nothing
+  - live: docs/verification/w-z-journeys.txt
 
-## mubinflow.ae (site): 3 open, 4 proven
+## mubinflow.ae (site): 1 open, 6 proven
 
 - **SITE-01** Marketing shows as Live (4sx): proven, unit w-site-mubinflow
   - code: site-v2/src/content/products.js:PRODUCTS
   - test: site-v2/tests/site.test.mjs:4ih/4ir: the eight products, live
     flags, no HR product
   - live: docs/verification/w-z-journeys.txt
-- **SITE-02** Start links to the client app, not Contact (4sx): open, unit
-    w-site-mubinflow
+- **SITE-02** Start links to the client app, not Contact (4sx): proven, unit
+    W-Z2
   - code: site-v2/src/content/products.js:hrefFor
-  - test: site-v2/tests/site.test.mjs:4il/4is: Marketing leads to its home,
-    others to contact
-  - gap: hrefFor sends Marketing to "/marketing/", a placeholder, not to the
-    app's sign-in and start no check fails when the target is anything but the
-    app (4sx)
+  - test: site-v2/tests/site.test.mjs:4sx: Marketing is Live and its Start
+    opens the client app
+  - live: docs/verification/w-z-journeys.txt
 - **SITE-03** other products offer Contact only (4sw): proven, unit
     w-site-mubinflow
   - code: site-v2/src/content/products.js:hrefFor
@@ -658,40 +651,34 @@ All journeys: 67 open, 39 proven.
     flags, no HR product
   - live: docs/verification/w-z-journeys.txt
 - **SITE-07** contact, terms and privacy pages exist in both languages: open,
-    unit w-site-mubinflow
+    unit mubinflow.ae site order (brief v7)
   - code: site-v2/src/content/en.js:
   - test: site-v2/tests/site.test.mjs:4kl: contact, terms, privacy pages
     exist in both languages
-  - gap: the test is marked TODO (LEDGER 4ky) and fails: /en/contact/ is not
-    built here; the pages are to come through the site job every other product
-    sends its visitor to Contact (4sw), so the demo-booking page must exist
-    before launch
-- **SITE-06** the app's sign-up page reachable from the site: open, unit
-    w-site-mubinflow
-  - code: apps/web/src/app/sign-up/page.tsx:
-  - test: apps/web/tests/start.test.ts:
-  - gap: no journey test follows the site's Start link to the app's sign-up;
-    the link target is the 4sx gap above
+  - gap: waits for owner sign-off of brief v7: the Privacy, Terms and
+    Contact pages belong to the mubinflow.ae site order and are made by that
+    order, not by hand (4ky, 4lc)
+- **SITE-06** the app's sign-up page reachable from the site: proven, unit W-Z3
+  - code: site-v2/src/content/products.js:hrefFor
+  - test: tests/journeys/site.test.ts:a visitor lands on sign-up with the
+    language kept
+  - live: docs/verification/w-z-journeys.txt
 
 ## Open rows by owning unit
 
-- w-site-mubinflow: 12
-- W-C6: 9
+- W-N2: 8
+- W-J2: 8
+- W-F2: 7
 - W-M2: 6
-- W-N2: 6
-- W-J2: 6
 - w-seo-beat: 5
-- W-F2: 4
 - w-senior-bar: 4
 - w-social-beat: 2
-- w-order-pay: 2
-- unowned: 2
+- W-C6: 1
 - w-intake-chat: 1
 - w-website-flow: 1
 - owner (4ro): 1
 - w-card-redesign: 1
-- w-j-readback: 1
+- unowned: 1
 - w-s-support: 1
 - s-support (held 4sm): 1
-- w-owner-dashboard: 1
-- lead (org/ledger-map): 1
+- mubinflow.ae site order (brief v7): 1

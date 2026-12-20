@@ -48,6 +48,14 @@ describe("the owner's support view", () => {
     expect(row[4]).toBe(2);
     expect(show("ar", "text", row[1]!)).toBe("مخبز كستريل");
   });
+  it("shows a decision as decided once the owner's answer is filed", () => {
+    const d = decisionFact("kestrel", { id: "od-1", topic: "payment",
+      at: "2026-12-20T08:01:00.000Z", promisedDays: 2, message: "x" },
+    [{ decision: "od-1", kind: "approve" }]);
+    expect(d.state).toBe("decided");
+    expect(decisionFact("kestrel", { id: "od-2" }, [{ decision: "od-1" }])
+      .state).toBe("open");
+  });
   it("shows where each entry stands: open, answered, with the owner",
     () => {
       const t = tableOf("support-entries");

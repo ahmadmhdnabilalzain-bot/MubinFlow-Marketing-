@@ -7,8 +7,8 @@ import type {
 
 /** The record kinds the owner's screens read. */
 export const KINDS = ["signup-order", "agent-run", "cost-entry",
-  "help-ticket", "support-entry", "support-reply", "owner-decision"] as
-  const;
+  "help-ticket", "support-entry", "support-reply", "owner-decision",
+  "owner-answer"] as const;
 export type Kind = (typeof KINDS)[number];
 
 type Rec = Record<string, unknown>;
@@ -66,7 +66,10 @@ EntryFact {
         : "open" };
 }
 
-export const decisionFact = (client: string, r: Rec): DecisionFact =>
+/** A decision of the owner's queue; decided once an answer is filed. */
+export const decisionFact = (client: string, r: Rec,
+  answers: Rec[] = []): DecisionFact =>
   ({ id: str(r["id"]), client, topic: str(r["topic"]), at: str(r["at"]),
     promisedDays: num(r["promisedDays"]), subject: cut(str(r["message"])),
-    state: str(r["state"]) || "open" });
+    state: answers.some((a) => a["decision"] === r["id"]) ? "decided"
+      : "open" });
