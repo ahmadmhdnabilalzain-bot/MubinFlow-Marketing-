@@ -7638,3 +7638,8 @@ The owner's words are in
   revision rounds and no more; the client is told this up front, the
   flow counts the rounds, and a third request is not taken as a
   revision round.
+- **4qs** (2026-12-20) Owner: "No, there isn't a deposit. They pay
+  the full amount in advance, which I'm gonna set later once I know
+  the actual costing." Rule: no deposit; the client pays the full
+  price before work starts; the amount is set later by the owner
+  (payment work stays parked under 4qq).

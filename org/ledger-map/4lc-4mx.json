@@ -1310,5 +1310,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: two revision rounds per order, no more"
+ },
+ {
+  "id": "4qs",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "owner: full payment in advance, no deposit; parked (4qq)"
  }
 ]
