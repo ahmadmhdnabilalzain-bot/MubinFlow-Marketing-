@@ -203,7 +203,7 @@ test("the playbooks keep the house words and the package facts", () => {
   assert.ok(!/\b(color|center|optimi[sz]e|organi[sz]e|behavior)\b/i
     .test(text), "American spelling");
   for (const w of ["5,000", "8,000", "four pieces", "seven pieces",
-    "48 hours", "one free change", "password", "dialect", "must-haves"]) {
+    "48 hours", "two revision rounds", "password", "dialect", "must-haves"]) {
     assert.ok(text.includes(w), `playbooks lack "${w}"`);
   }
   for (const f of PLAYBOOKS) {

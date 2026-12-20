@@ -36,6 +36,8 @@ export const RULES = [
     'packages/marketing/src/marketing/owner-terms-gate.ts',
     'packages/marketing/src/marketing/owner-terms-table.ts'],
   'owner-terms gate detectors'),
+  M(['tools/lib/briefing-gate.mjs', 'tools/social-briefing-check.mjs'],
+    'briefing output check detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
   I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),

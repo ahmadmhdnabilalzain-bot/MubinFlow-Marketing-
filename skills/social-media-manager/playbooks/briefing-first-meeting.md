@@ -182,7 +182,7 @@ Why: silence on a post approves it after 48 hours (4ry), except for a
 regulated trade, where a named person releases each piece; the client
 must know that, and decide to be fast or to delegate.
 Ask: "Who says yes to a post, and how fast can they usually answer?"
-Say plainly that one free change per piece is included and that
+Say plainly that two revision rounds per piece are included and that
 silence after 48 hours counts as yes (not for a regulated trade).
 Scheduling is part of the package:
 posts go out through his connected accounts at the times agreed.

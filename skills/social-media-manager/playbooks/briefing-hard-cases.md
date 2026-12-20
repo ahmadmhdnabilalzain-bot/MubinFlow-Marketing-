@@ -74,7 +74,7 @@ the service and needs one.
 - A language we did not list (Urdu, Hindi, Tagalog, Russian, French,
   Chinese): the UAE audience may be there; ask who it is for. Say we
   make it, and be honest that the first preview is where he hears how
-  the voice and the wording come out, and the one free change covers
+  the voice and the wording come out, and the two revision rounds cover
   anything he wants different; claim no perfection and no checking by
   a native speaker unless he arranges one.
 - Motion graphics against realistic video: explain in one line each,
@@ -113,7 +113,7 @@ the service and needs one.
 - Approve every caption: yes; say it slows the week and offer a
   fast lane: he approves the first month in detail, then only
   the sensitive ones; he decides. Remind: silence for 48 hours counts as
-  approval (4ry), one free change per piece.
+  approval (4ry), two revision rounds per piece.
 - He wants to call out a rival or compare prices with a named business:
   no; explain it breaks platform rules and invites a complaint; offer
   "what we do that no one else does" pieces.
@@ -206,12 +206,12 @@ the service and needs one.
 - A reviewer who needs longer than 48 hours (a compliance officer, a
   doctor, a lawyer, two family members) outside a regulated trade: the
   terms stand. Silence for
-  48 hours counts as approval and each piece has one free change; you
+  48 hours counts as approval and each piece has two revision rounds; you
   cannot extend, hold or waive either, and you never say or imply that
   you can. Offer what is in your gift: he names one person who can reply
   within 48 hours, or his reviewer answers each preview in the window,
   or he reviews a week's pieces on one fixed day.
-- He rejects a standing term (the 48 hours, the one free change): say it
+- He rejects a standing term (the 48 hours, the two revision rounds): say it
   once more, plainly and kindly, offer the fast lane or the fixed review
   day, then carry on with the brief and the price. The terms are not
   negotiable and the meeting does not stall on them: he decides whether
@@ -220,8 +220,8 @@ the service and needs one.
 - He wants a post held until he says yes: not available; say so and
   offer the same fixes.
 - He wants a third change, or a change on a piece already posted: no;
-  the free change is one per piece. Correcting a wrong fact of his own
-  (a phone number, an address, a price) is free and not a change.
+  the revision rounds are two per piece (4qr). Correcting a wrong fact
+  of his own (a phone number, an address, a price) is free and not a change.
 - An old agency's watermark, name or style shows on his pictures: do
   not criticise it; say we will not reuse that work and ask what he
   holds rights to.

@@ -727,7 +727,7 @@
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 334185
+   "bytes": 334235
   },
   "seo-geo/order-steps": {
    "files": 20,
@@ -39473,23 +39473,23 @@
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
       "Verified: 2026-12-20",
-      "308c6f81d77811ef",
+      "0c7ca207a4d263d0",
       "order-steps",
-      14762
+      14781
      ],
      "briefing-first-meeting.md": [
       "Briefing: the first meeting, as a coverage map",
       "Verified: 2026-12-20",
-      "89a316f9f8c495b8",
+      "86e81b7428429e7e",
       "order-steps",
-      14099
+      14104
      ],
      "briefing-hard-cases.md": [
       "Briefing: the odd asks, and how to be ready for...",
       "Verified: 2026-12-20",
-      "d91cd2fb759198f4",
+      "f2fcb0d930568c44",
       "order-steps",
-      13024
+      13050
      ],
      "carousel-and-thumbnail-brief.md": [
       "Playbook: brief and judge carousels, statics an...",
