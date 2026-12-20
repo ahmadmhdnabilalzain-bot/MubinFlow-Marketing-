@@ -56,8 +56,8 @@ beforeAll(async () => {
     business: "Kestrel Bakery", count: 2, regulated: false });
   await confirmSocialBrief(rec, CLIENT, ORDER, { business: "K",
     sector: "food", goals: "orders", tone: "warm", days: [] });
-  await markSocialPaid(rec, CLIENT, ORDER, { event: "evt_1",
-    amount: 90000, currency: "AED", at });
+  await markSocialPaid(rec, CLIENT, ORDER, { order: ORDER,
+    paid: true, event: { id: "evt_1", amount: 90000, currency: "AED", at } });
   const dir = path.join(folder, "pieces", CLIENT, ORDER);
   mkdirSync(dir, { recursive: true });
   for (const id of ["p1", "p2"]) writeFileSync(path.join(dir,
