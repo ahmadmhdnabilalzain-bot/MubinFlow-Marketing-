@@ -86,3 +86,5 @@ export * as webBKtx2 from "./web-b/ktx2";
 export * as webBAtmos from "./web-b/atmos";
 // web-b loader
 export * as webBLoader from "./web-b/loader";
+// web-b msdf
+export * as webBMsdf from "./web-b/msdf";
