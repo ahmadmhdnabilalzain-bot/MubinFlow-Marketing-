@@ -4,6 +4,7 @@
 // missing; the text it hands over is added to the call's system
 // prompt, and the usage line records what the call carried. The caller
 // names its job, step and role with `withUsage`.
+import { runUnits, systemWith } from "../../../tools/lib/prompt-cache.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { ModelSession } from "./types";
 
@@ -11,8 +12,9 @@ import type { ModelSession } from "./types";
  * rules first (so a call can cache them), the call's own system, then
  * the agent's pack list. */
 export const knowledgeSystem = (system: string,
-  k: { prefix: string; tail: string; passageBlock?: string }): string =>
-  `${k.prefix}\n\n${system}\n\n${k.tail}`;
+  k: { prefix: string; tail: string; order?: string;
+    passageBlock?: string }): string =>
+  systemWith(k, system);
 
 /** The call's own message with this call's passages in front: the only
  * per-call part of the door's text, so it rides after the cached system
@@ -33,11 +35,7 @@ export function doorSession(inner: ModelSession,
       end = await inner.run({ ...r,
         system: knowledgeSystem(r.system, k),
         first: knowledgeMessage(r.first, k) });
-      return { costUsd: end.costMicros / 1e6, units: {
-        tokensIn: end.usage.inputTokens + end.usage.cachedTokens,
-        tokensOut: end.usage.outputTokens,
-        cacheRead: end.usage.cachedTokens,
-        cacheWrite: end.usage.cacheWriteTokens ?? 0 } };
+      return { costUsd: end.costMicros / 1e6, units: runUnits(end.usage) };
     });
     return end;
   } };

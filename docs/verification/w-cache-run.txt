@@ -1,0 +1,95 @@
+W-CACHE live proof, 20 Dec 2026 (LEDGER 4tz, 4ut). Real Claude calls,
+model claude-sonnet-5-5, through the door and the usage gateway, both
+call paths. Fixture: tools/fixtures/w-cache-live.mjs. "hit" is cache
+read / input tokens; "reported" is the cost the command reports,
+"meter" is the cost from the usage meter's own price rows
+(tools/lib/usage-prices.json, 1 hour cache-write row).
+
+Door size per service (rules whole + map = the cache prefix, unchanged;
+Part B was dropped by the lead, so before = after):
+  website            394,573 chars
+  logo-and-identity  412,627 chars
+  social-content     396,350 chars
+Measured in tokens by the API: about 151,000 to 156,000 per prefix.
+
+Layout (stable first): pool prefix | boundary | role's own words | pack
+list | order brief | message (passages, then the task). The command line
+and the SDK take one cache mark at the boundary and one at the end of
+the system text and the message.
+
+== Path 1: tools/lib/claude-ask.mjs (Claude command line) ==
+== 1 cold + 5 warm, service social-content, 6 roles in one order ==
+s1 account-manager   in  171374 read       0 write  171372 hit   0.0% reported USD 0.6940 meter USD 0.6940
+s2 copywriter        in  173316 read  151909 write   21405 hit  87.6% reported USD 0.1082 meter USD 0.1234
+s3 account-manager   in  171376 read  161259 write   10115 hit  94.1% reported USD 0.0669 meter USD 0.0831
+s4 web-developer     in  171406 read  151909 write   19495 hit  88.6% reported USD 0.1016 meter USD 0.1167
+s5 creative-director in  172946 read  151909 write   21035 hit  87.8% reported USD 0.1070 meter USD 0.1222
+s6 copywriter        in  173317 read  161343 write   11972 hit  93.1% reported USD 0.0743 meter USD 0.0904
+total: 778329 of 1033735 input tokens read from the cache
+
+== Path 1 again, service website, 8 steps of one order ==
+(run before the brief was written as compact JSON; same pattern)
+s1 account-manager   in  170243 read       0 write  170241 hit   0.0% reported USD 0.6891 meter USD 0.6891
+s2 copywriter        in  172511 read  151464 write   21045 hit  87.8% reported USD 0.1083 meter USD 0.1234
+s3 account-manager   in  170244 read  162632 write    7610 hit  95.5% reported USD 0.0552 meter USD 0.0715
+s4 web-developer     in  172586 read  151464 write   21120 hit  87.8% reported USD 0.1077 meter USD 0.1228
+s5 creative-director in  171369 read  151464 write   19903 hit  88.4% reported USD 0.1035 meter USD 0.1187
+s6 copywriter        in  172513 read  162716 write    9795 hit  94.3% reported USD 0.0654 meter USD 0.0817
+s7 web-developer     in  172587 read  162689 write    9896 hit  94.3% reported USD 0.0628 meter USD 0.0791
+s8 account-manager   in  170244 read  162632 write    7610 hit  95.5% reported USD 0.0546 meter USD 0.0708
+total: 1105061 of 1372297 input tokens read from the cache
+
+== Path 2: packages/runner (Agent SDK, doorSession), logo-and-identity ==
+s1 account-manager   in  171923 read       0 write  171921 hit   0.0% reported USD 0.6895 meter USD 0.6888
+s2 copywriter        in  173862 read  156225 write   17635 hit  89.9% reported USD 0.0890 meter USD 0.1037
+s3 account-manager   in  171924 read  165575 write    6347 hit  96.3% reported USD 0.0438 meter USD 0.0596
+s4 web-developer     in  172713 read  156225 write   16486 hit  90.5% reported USD 0.0864 meter USD 0.1012
+total: 478025 of 690422 input tokens read from the cache
+
+== What was wrong, measured before the fix ==
+- Command line path: two roles of one service, same prefix, different
+  role words: second call read 0, wrote 161,350 (a full rewrite). The
+  command line takes the system prompt as one text and marks only its
+  end, so the role's words after the prefix voided the shared prefix.
+- SDK path: the same, new role read 0 and wrote 173,894.
+- The committed usage lines showed 0 cache reads partly because no line
+  carried the cache fields before 20 Dec, and 123 of 219 lines of the
+  mubinflow.ae order had empty units (sorter, reader, floor seats).
+Fix: the pool prefix is followed by the cache boundary
+(__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__, which the command line removes
+before the model sees it: checked live, the model reports no such
+line); the SDK is given the system as blocks split at it; the order
+brief moved out of the prefix to after the role words, so the pool is
+shared by every role and every order of the service.
+
+== Hit rates, warm calls (pool already in the cache) ==
+Path 1, social-content: first call of a new role in the order 87.6 to
+88.6 per cent, every repeat of a role 93.1 to 94.1; whole order after
+the cold call 90.3 per cent. Website order: 87.8 to 88.4 new role, 94.3
+to 95.5 repeat, 91.9 per cent after the cold call.
+Path 2 (SDK), logo-and-identity: new role 89.9 and 90.5, repeat 96.3;
+92.2 per cent after the cold call.
+Honest gap: the first call of each new role in an order is at or just
+under 90 per cent on path 1 (and 89.9 on path 2): that call writes the
+order brief (about 11,000 tokens) and the retrieved passages (about
+6,000 to 10,000) once for that role. The command line has one mark
+besides the end of the system text (a second boundary was tried live:
+only the pool was read), so the brief cannot be shared between roles
+without moving it before the boundary, which would stop two orders of
+one service sharing the pool. Chosen: share the pool across orders
+(the 4ut layout). The Messages API path (gatedFetch) marks the pool,
+the role block and the order block separately (3 marks, ttl 1h).
+
+== Cache lifetime (TTL) ==
+1 hour. Prices (usage-prices.json, per million tokens, Sonnet): input 2,
+cache read 0.2, write 5 minutes 2.5, write 1 hour 4. One real order
+(jobs/mubinflow-ae-site, 221 Claude calls over 48.8 hours; 185 gaps
+under 5 minutes, 29 between 5 and 60, 6 over 60) priced on a 160,000
+token prefix: 5 minute cache 36 writes, USD 20.32; 1 hour cache 7
+writes, USD 11.33. The 1 hour cache costs less (44 per cent) and is
+set explicitly (ENABLE_PROMPT_CACHING_1H for every Claude process and
+the SDK; ttl 1h on the API mark) because the sign-in's own default
+differs. The usage line records cacheWrite1h to show it.
+
+== Call count ==
+About 45 Claude calls in all, including 14 small probes.

@@ -15,6 +15,7 @@ import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { isWarm, markWarm } from "./prefix-warmth.mjs";
+import { claudeUnits } from "./prompt-cache.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./seat-cost.mjs";
 
@@ -97,13 +98,7 @@ export async function claudeAsk({ model, system = "", task, files = [],
     const served = Object.keys(j.modelUsage ?? {});
     const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);
-    const u = j.usage ?? {};
     return { text: j.result, costUsd: j.total_cost_usd ?? 0, model: at,
-      requestId: j.session_id, units: { tokensIn: (u.input_tokens ?? 0)
-        + (u.cache_creation_input_tokens ?? 0)
-        + (u.cache_read_input_tokens ?? 0),
-      tokensOut: u.output_tokens ?? 0,
-      cacheRead: u.cache_read_input_tokens ?? 0,
-      cacheWrite: u.cache_creation_input_tokens ?? 0 } };
+      requestId: j.session_id, units: claudeUnits(j.usage) };
   });
 }

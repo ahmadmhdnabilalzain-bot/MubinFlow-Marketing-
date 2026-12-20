@@ -223,7 +223,8 @@ test("an HTTP model call carries the door's text in its system part",
     const sys = JSON.stringify(sent.system);
     assert.match(sys, /You judge\./);
     assert.match(sys, /Banned UI, UX and visual patterns/);
-    assert.deepEqual(sent.system[0].cache_control, { type: "ephemeral" });
+    assert.deepEqual(sent.system[0].cache_control, { type: "ephemeral",
+      ttl: "1h" });
     const l = readUsageRaw(j.dir).at(-1);
     assert.equal(l.agent, "creative-director");
     assert.equal(l.delivered ?? l.packs.length > 0, true);
@@ -408,14 +409,16 @@ test("the rules come in the registry's order, every call", () => {
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
 });
 
-test("the prefix carries the brief; the agent's own packs come last", () => {
+test("the brief is the order's block after the pool and the packs", () => {
   const jobsRoot = withBrief();
   const a = assemble("copywriter", REPO, { order: "o-same", jobsRoot });
   const b = assemble("web-developer", REPO, { order: "o-same", jobsRoot });
   assert.equal(a.prefix, b.prefix);
-  assert.match(a.prefix, /The signed brief of order o-same/);
+  assert.doesNotMatch(a.prefix, /The signed brief of order/);
+  assert.match(a.order, /The signed brief of order o-same/);
+  assert.equal(a.order, b.order);
   assert.notEqual(a.tail, b.tail);
-  assert.ok(a.text.endsWith(a.tail));
+  assert.ok(a.text.endsWith(a.order));
 });
 
 test("planted: a rules block that changes order between calls differs", () => {

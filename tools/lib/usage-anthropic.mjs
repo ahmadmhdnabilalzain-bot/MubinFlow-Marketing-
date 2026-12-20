@@ -103,6 +103,8 @@ const unitsOf = (u) => ({ tokensIn: u.input_tokens ?? 0,
   ...(u.cache_read_input_tokens || u.cache_creation_input_tokens
     ? { cacheTokens: (u.cache_read_input_tokens ?? 0)
       + (u.cache_creation_input_tokens ?? 0) } : {}),
+  cacheRead: u.cache_read_input_tokens ?? 0,
+  cacheWrite: u.cache_creation_input_tokens ?? 0,
   ...(u.server_tool_use?.web_search_requests
     ? { searches: u.server_tool_use.web_search_requests } : {}) });
 

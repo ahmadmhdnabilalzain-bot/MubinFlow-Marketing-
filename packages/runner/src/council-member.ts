@@ -21,6 +21,8 @@ import {
 } from "@payroll/marketing/marketing";
 import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
+import { CACHE_ENV, claudeUnits, runUnits, sdkSystem }
+  from "../../../tools/lib/prompt-cache.mjs";
 import { cleanEnv } from "./env";
 import { serviceIds } from "./pack-scope";
 import { createRunner } from "./runner";
@@ -141,23 +143,26 @@ async function plain(c: MarketingClaudeMemberConfig,
   const home = mkdtempSync(path.join(tmpdir(), "council-home-"));
   let text = "";
   let cost = 0;
+  let units = claudeUnits({});
   const ctl = abortOn(a.signal);
   const hang = setTimeout(() => ctl.abort(),
     askLimits(c, a.phase).maxSeconds * 1000);
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
-      systemPrompt: a.system, tools: [], maxTurns: 1,
+      systemPrompt: sdkSystem(a.system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
       settings: { disableBundledSkills: true },
       abortController: ctl,
-      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home }),
+      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
+        ...CACHE_ENV }),
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}) } });
     for await (const m of q) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
         text = String(x["result"] ?? "");
         cost = Number(x["total_cost_usd"] ?? 0);
+        units = claudeUnits(x["usage"]);
       }
     }
   } finally {
@@ -165,7 +170,7 @@ async function plain(c: MarketingClaudeMemberConfig,
     rmSync(home, { recursive: true, force: true });
   }
   if (text === "") throw new Error(`${c.id}: no answer`);
-  return { text, costUsd: cost };
+  return { text, costUsd: cost, units } as MarketingCouncilAnswer;
 }
 
 const abortOn = (s: AbortSignal) => {
@@ -226,7 +231,9 @@ export function marketingClaudeCouncilMember(
         + `ended as ${r.run.state}: ${r.run.errorData ?? "no reason"}`);
       return { text: lastMessage(events),
         costUsd: end?.kind === "end" ? end.costMicros / 1e6 : 0,
-        filesRead: end?.kind === "end" ? end.packFilesRead : [] };
+        filesRead: end?.kind === "end" ? end.packFilesRead : [],
+        ...(end?.kind === "end" ? { units: runUnits(end.usage) } : {}),
+      } as MarketingCouncilAnswer;
     },
   };
 }

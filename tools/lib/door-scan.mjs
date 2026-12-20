@@ -79,6 +79,12 @@ export function fileProblems(name, text) {
     out.push(`${name}: calls through gatedCommand but never puts the `
       + "door's knowledge into the call");
   }
+  // a path that files empty units drops the cache read and write from
+  // the meter (W-CACHE): the call must say what it read and wrote
+  if (CMD.test(t) && /\bunits:\s*\{\s*\}/.test(t)) {
+    out.push(`${name}: files a call with empty units, so the cache read `
+      + "and write are not in the meter");
+  }
   // a wrapper is not trusted by its name: the CALL SITE of a council
   // member must meter it itself (W-DOOR, 4tz)
   if (/marketingClaudeCouncilMember\(/.test(t)

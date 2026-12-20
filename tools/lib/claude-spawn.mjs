@@ -7,6 +7,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { CACHE_ENV } from "./prompt-cache.mjs";
 
 /** The directory the command runs in, and whether it is ours to remove. */
 export function claudeCwd({ repo = false, cwd } = {}) {
@@ -70,8 +71,9 @@ export function fileArgs(args, limit = ARG_LIMIT) {
 export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
   const { dir, temp } = claudeCwd(opts);
   const made = fileArgs(opts.repo ? args : leanArgs(args));
-  const p = start("claude", made.args,
-    { stdio: ["pipe", "pipe", "pipe"], cwd: dir });
+  // the 1 hour prompt cache, whatever the sign-in's own default
+  const p = start("claude", made.args, { stdio: ["pipe", "pipe", "pipe"],
+    cwd: dir, env: { ...process.env, ...CACHE_ENV } });
   const clean = () => {
     if (temp) fs.rmSync(dir, { recursive: true, force: true });
     for (const f of made.files) {

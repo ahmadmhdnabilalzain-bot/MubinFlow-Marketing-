@@ -17,6 +17,7 @@ import { open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { retrieve, passageBlock } from "./pool-retrieve.mjs";
+import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
@@ -216,7 +217,8 @@ export function briefOf(order, jobsRoot, root = REPO) {
   return { sha256: sha(body), version: env.version ?? null,
     amendments: amendments.length, text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
-    raw.trim(), "", "### Amendments", JSON.stringify(amendments, null, 1),
+    JSON.stringify(JSON.parse(raw)), "", "### Amendments",
+    JSON.stringify(amendments),
     "", ...(sources ? [sources] : [])].join("\n") };
 }
 
@@ -273,7 +275,10 @@ export function assemble(role, root = REPO, opts = {}) {
     ...files.flatMap((f) => [`### ${f.path}`, f.text, ""]),
     ...mods.filter((x) => x.text && !x.dup).flatMap((x) => [
       `### ${x.m.id}`, x.text, ""]), poolNotice(services, root), "",
-    ...(brief?.text ? [brief.text, ""] : [])].join("\n");
+  ].join("\n");
+  // the order's brief comes after the role's own words (stable first:
+  // the service's pool, the role, the order, the message; W-CACHE)
+  const order = brief?.text ?? "";
   // the passages of this task come after the stable prefix, so the
   // prefix stays one cacheable block (4tz); their ids go on the record
   const passages = opts.query ? retrieve({ services, role: agent,
@@ -285,9 +290,9 @@ export function assemble(role, root = REPO, opts = {}) {
   // all of it: the per-call passages go in the MESSAGE (`withPassages`)
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
     `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
-  return { agent, packs, rules, pool, prefix, tail, passages,
+  return { agent, packs, rules, pool, prefix, tail, order, passages,
     passageBlock: passageBlock(passages),
-    text: `${prefix}\n${tail}`,
+    text: `${prefix}\n${tail}${order ? `\n${order}` : ""}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
         amendments: brief.amendments } } : {}),
@@ -308,8 +313,7 @@ export const withPassages = (text, k) => k.passageBlock
   ? `${k.passageBlock}\n\n${text}` : text;
 
 /** The system prompt with the door's text appended. */
-export const withKnowledge = (system, k) => [k.prefix, "", system ?? "",
-  "", k.tail].join("\n").trim();
+export const withKnowledge = (system, k) => systemWith(k, system);
 
 /** Judges an output against the rules the call carried: the faults,
  * [] when it passes. The checks are existing gate functions. */
@@ -332,8 +336,11 @@ function anthropicSystem(params, k) {
   const own = params.system === undefined ? []
     : Array.isArray(params.system) ? params.system : [{ type: "text",
       text: params.system }];
-  return [{ type: "text", text: k.prefix, cache_control: {
-    type: "ephemeral" } }, ...own, { type: "text", text: k.tail }];
+  const mark = (b) => ({ ...b, cache_control: cacheMark() });
+  return [mark({ type: "text", text: k.prefix }),
+    ...own.map((b, i) => i === own.length - 1 ? mark(b) : b),
+    { type: "text", text: k.tail },
+    ...(k.order ? [mark({ type: "text", text: k.order })] : [])];
 }
 
 /** Puts the door's text into the system part of a model request body
@@ -364,13 +371,16 @@ export function inject(provider, body, k) {
       for (const x of j.requests) x.params.system = anthropicSystem(
         x.params, k);
     } else j.system = anthropicSystem(j, k);
+    const bad = cacheMarkProblems(j);
+    if (bad.length) return { body, delivered: false, why: bad[0] };
   } else if (provider === "google") {
     const key = j.systemInstruction ? "systemInstruction"
       : "system_instruction";
     const cur = j[key];
     const own = typeof cur === "string" ? [{ text: cur }]
       : cur?.parts ?? [];
-    j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail }] };
+    j[key] = { parts: [{ text: k.prefix }, ...own, { text: k.tail },
+      ...(k.order ? [{ text: k.order }] : [])] };
   } else return { body, delivered: false,
     why: `no way to carry the pool in a ${provider} request` };
   return { body: JSON.stringify(j), delivered: true };
