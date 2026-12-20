@@ -78,7 +78,7 @@
     },
     {
       "order": 2,
-      "id": "in-take",
+      "id": "intake",
       "title": "Intake chat gathers the brief, site studied",
       "inCode": true,
       "status": "proven",
