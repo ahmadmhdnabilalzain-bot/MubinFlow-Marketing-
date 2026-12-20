@@ -1,0 +1,38 @@
+rv-tuner live proof, 20 December 2026 (rule 4kg)
+
+What ran: the real tuner route of an order
+(apps/web/src/app/client/tune/[job]/route.ts, called as Next calls it)
+behind a local HTTP adapter, the real order tuner
+(packages/site-editor/src/order-export.ts), the real shader exporter
+(packages/site-shaders), and headless Chromium with software WebGL.
+Case: a UAE cafe order (made-up client "al-noor-cafe", job J-007) whose
+build holds the "orb" hero shader and three brand tokens
+#10151c, #c8553d, #f4efe6. Command:
+  pnpm --filter @payroll/marketing-web exec vitest run \
+    tests/tune.test.ts --reporter verbose
+
+Steps the run took (tests/tune.test.ts, "in a headless browser"):
+1. Opened /marketing/client/tune/J-007 as the cafe's own person: 200,
+   page ready (body[data-ready=1]) with the orb drawing live.
+2. Set colour slot 1 to the brand token #c8553d through the panel.
+3. Pressed Export: the textarea held the client's own piece.
+4. Loaded that export alone in a new headless page: it started and
+   reported data-fx="live" (the effect runs on its own).
+
+Result lines:
+  PROOF {"job":"J-007","preset":"orb","exportBytes":11254,
+         "exportedRuns":"live","colourSet":"#c8553d"}
+  tests/tune.test.ts: 7 passed (own order opens; another client's job
+  number and a bad job number give 404; no sign-in redirects; Arabic
+  right to left; an off-brand colour gives 400; the headless run above).
+  packages/site-editor/tests/order-export.test.ts: 17 passed (record
+  read from the client's own folder only; colours kept to the tokens;
+  reduced motion and the 1.5 density cap in the snippet and the section
+  page; export flagged pack:false with the client's file name; English
+  and Arabic pages; bad inputs give 400 with the reason).
+  packages/site-editor, all test files: 3 files, 57 tests passed.
+  tsc --noEmit: site-editor and apps/web clean.
+  node tools/check-lines.mjs: line length ok (max 80).
+
+Not shown in this run: the picture is not judged (4tr); the order's
+record (tune.json) is made up for the run; no real client or person.

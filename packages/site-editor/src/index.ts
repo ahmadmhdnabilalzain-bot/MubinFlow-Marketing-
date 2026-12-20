@@ -11,3 +11,8 @@ export { marketingEditorPage, type MarketingEditorPageOptions }
 export { MARKETING_EDITOR_WORDS, MARKETING_EDITOR_LANGS,
   type MarketingEditorLang } from "./i18n";
 export { marketingEditorServe } from "./server";
+export { marketingOrderTuneRead, marketingOrderSchema,
+  marketingOrderNormalise, marketingOrderExport, marketingOrderPage,
+  marketingOrderServe, MARKETING_ORDER_MAX_DPR,
+  type MarketingOrderTune, type MarketingOrderExported,
+  type MarketingOrderReply } from "./order-export";
