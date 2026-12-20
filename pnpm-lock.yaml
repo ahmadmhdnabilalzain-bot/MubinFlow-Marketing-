@@ -2432,6 +2432,22 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/text-presets:
+    dependencies:
+      '@payroll/marketing-motion-html':
+        specifier: workspace:*
+        version: link:../motion-html
+      '@payroll/marketing-site-runtime':
+        specifier: workspace:*
+        version: link:../site-runtime
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/topics:
     dependencies:
       zod:

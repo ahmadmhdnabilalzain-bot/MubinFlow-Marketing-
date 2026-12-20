@@ -1,0 +1,75 @@
+Verification: cap-text-presets (map web-a, closes T27)
+Run on 2026-12-20 through our own code.
+
+What ran
+- packages/text-presets: 20 presets (rise, drop, fade, blur, pop, spin,
+  slide, wave, zoom, wipe; each in and out), per glyph for Latin text,
+  per word for Arabic and other joined scripts.
+- Each preset built by textPiece() and rendered by motion-html
+  renderPiece() (HyperFrames and ffmpeg), 1:1, 30 fps, draft quality.
+  English "Dubai Marina Grand Opening", Arabic the same line in Arabic.
+  English set in Inter Bold, Arabic in Noto Sans Arabic Bold (both from
+  packages/brand-kit/fonts). No model, no fal call, no spend (USD 0).
+- Command: pnpm --filter @payroll/marketing-text-presets prove
+- Clips: lab/cap-map/web-a/cap-text-presets/<preset>-<en|ar>.mp4
+  (40 files); the same lines in results.txt there.
+
+Checks per clip, all 1080x1080 (ffprobe frame count, length against the piece, and a
+grey 64 by 64 sample of the first and last frame must differ)
+  PASS rise-in-en 76 frames 2.53 s start-to-end 8.64 start-to-mid 0.77
+  PASS rise-in-ar 54 frames 1.80 s start-to-end 5.31 start-to-mid 2.37
+  PASS rise-out-en 96 frames 3.20 s start-to-end 8.67 start-to-mid 1.21
+  PASS rise-out-ar 73 frames 2.43 s start-to-end 5.32 start-to-mid 3.95
+  PASS drop-in-en 78 frames 2.60 s start-to-end 8.64 start-to-mid 0.57
+  PASS drop-in-ar 53 frames 1.77 s start-to-end 5.32 start-to-mid 1.81
+  PASS drop-out-en 98 frames 3.27 s start-to-end 8.67 start-to-mid 1.01
+  PASS drop-out-ar 72 frames 2.40 s start-to-end 5.32 start-to-mid 3.32
+  PASS fade-in-en 80 frames 2.67 s start-to-end 8.62 start-to-mid 0.03
+  PASS fade-in-ar 51 frames 1.70 s start-to-end 5.30 start-to-mid 0.08
+  PASS fade-out-en 99 frames 3.30 s start-to-end 8.67 start-to-mid 0.01
+  PASS fade-out-ar 71 frames 2.37 s start-to-end 5.32 start-to-mid 0.04
+  PASS blur-in-en 86 frames 2.87 s start-to-end 8.65 start-to-mid 0.36
+  PASS blur-in-ar 57 frames 1.90 s start-to-end 5.31 start-to-mid 1.21
+  PASS blur-out-en 105 frames 3.50 s start-to-end 8.67 start-to-mid 0.53
+  PASS blur-out-ar 77 frames 2.57 s start-to-end 5.32 start-to-mid 1.74
+  PASS pop-in-en 73 frames 2.43 s start-to-end 8.68 start-to-mid 0.41
+  PASS pop-in-ar 51 frames 1.70 s start-to-end 5.33 start-to-mid 1.36
+  PASS pop-out-en 93 frames 3.10 s start-to-end 8.67 start-to-mid 1.02
+  PASS pop-out-ar 70 frames 2.33 s start-to-end 5.32 start-to-mid 3.32
+  PASS spin-in-en 86 frames 2.87 s start-to-end 8.65 start-to-mid 0.42
+  PASS spin-in-ar 57 frames 1.90 s start-to-end 5.32 start-to-mid 1.40
+  PASS spin-out-en 105 frames 3.50 s start-to-end 8.67 start-to-mid 0.69
+  PASS spin-out-ar 77 frames 2.57 s start-to-end 5.32 start-to-mid 3.17
+  PASS slide-in-en 76 frames 2.53 s start-to-end 8.66 start-to-mid 0.73
+  PASS slide-in-ar 54 frames 1.80 s start-to-end 5.32 start-to-mid 2.35
+  PASS slide-out-en 96 frames 3.20 s start-to-end 8.67 start-to-mid 1.10
+  PASS slide-out-ar 73 frames 2.43 s start-to-end 5.32 start-to-mid 3.51
+  PASS wave-in-en 86 frames 2.87 s start-to-end 8.64 start-to-mid 0.43
+  PASS wave-in-ar 57 frames 1.90 s start-to-end 5.31 start-to-mid 1.42
+  PASS wave-out-en 105 frames 3.50 s start-to-end 8.67 start-to-mid 0.75
+  PASS wave-out-ar 77 frames 2.57 s start-to-end 5.32 start-to-mid 2.64
+  PASS zoom-in-en 86 frames 2.87 s start-to-end 8.64 start-to-mid 8.80
+  PASS zoom-in-ar 57 frames 1.90 s start-to-end 5.31 start-to-mid 5.83
+  PASS zoom-out-en 105 frames 3.50 s start-to-end 8.67 start-to-mid 8.42
+  PASS zoom-out-ar 77 frames 2.57 s start-to-end 5.32 start-to-mid 6.11
+  PASS wipe-in-en 80 frames 2.67 s start-to-end 8.66 start-to-mid 0.00
+  PASS wipe-in-ar 51 frames 1.70 s start-to-end 5.32 start-to-mid 0.01
+  PASS wipe-out-en 99 frames 3.30 s start-to-end 8.67 start-to-mid 0.00
+  PASS wipe-out-ar 71 frames 2.37 s start-to-end 5.32 start-to-mid 0.01
+
+Result: 40 of 40 clips pass. One frame of the Arabic rise-in clip was
+opened to confirm the letters are joined and read right to left.
+
+Tests (packages/text-presets, vitest)
+- Before the package source existed: 4 files fail, no tests run.
+- After: 4 files, 86 tests pass. Covers 20 unique names (10 in, 10 out),
+  per-glyph timing in reading order, retime (total, speed, each, dur,
+  start, order), Arabic words never cut, no letter spacing on joined
+  text, slide and wipe flip for right to left, reduced motion shows the
+  end state at every moment and in page CSS.
+- tsc --noEmit clean; node tools/check-lines.mjs ok;
+  node tools/pool.mjs ingest-check ok.
+
+Not covered here: a browser run of the page CSS (toCss, unitStyle). The
+clip path uses the motion-html runtime, which was run; the page CSS is
+tested as text only.
