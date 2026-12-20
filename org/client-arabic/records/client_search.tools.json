@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:search",
  "textHash": [
-  "09102f4b9baa06b4729a65efa8d79c67f14566ad430ba1c78f71",
-  "43ada8ca037c"
+  "5291bbdaa58c84b0b6d19a0a4634b9b11499a9e8a61076683621",
+  "5c498566453a"
  ],
  "lines": [
   {
@@ -125,7 +125,7 @@
   },
   {
    "id": "client.search.title.orphan-page",
-   "ar": "صفحات في خريطة الموقع لا تربط بها صفحة",
+   "ar": "صفحات في خريطة الموقع لا تشير إليها أي صفحة",
    "en": "Pages in the sitemap no page links to"
   },
   {
@@ -454,7 +454,7 @@
   },
   {
    "id": "client.search.title.hreflang-no-return",
-   "ar": "hreflang بلا رابط عودة",
+   "ar": "‏hreflang بلا رابط عودة",
    "en": "hreflang with no link back"
   },
   {
@@ -493,7 +493,7 @@
   },
   {
    "id": "client.search.title.hreflang-lang-mismatch",
-   "ar": "hreflang يذكر لغة والصفحة بلغة أخرى",
+   "ar": "‏hreflang يذكر لغة والصفحة بلغة أخرى",
    "en": "hreflang says one language, the page another"
   },
   {
@@ -686,7 +686,7 @@
   },
   {
    "id": "client.search.title.phone-overflow",
-   "ar": "صفحة الهاتف تتمرر أفقيًا",
+   "ar": "يمكن تمرير صفحة الهاتف أفقيًا",
    "en": "The phone page scrolls sideways"
   },
   {
@@ -1602,7 +1602,7 @@
   {
    "id": "client.search.report.gsc.empty",
    "ar": [
-    "Google Search Console، من {from} إلى {to}: لم يظهر ",
+    "‏Google Search Console، من {from} إلى {to}: لم يظهر ",
     "موقعك في أي بحث بعد."
    ],
    "en": [
@@ -1613,7 +1613,7 @@
   {
    "id": "client.search.report.gsc.none",
    "ar": [
-    "Google Search Console غير مربوط بحسابك، لذلك لا ",
+    "‏Google Search Console غير مربوط بحسابك، لذلك لا ",
     "توجد نقرات أو ظهور أو ترتيب لعرضها. اربطه من حسابك ",
     "وسيتضمنها تقرير الشهر القادم."
    ],
@@ -1627,7 +1627,7 @@
   {
    "id": "client.search.report.gsc.failed",
    "ar": [
-    "Google Search Console مربوط لكن تعذّرت قراءته هذا ",
+    "‏Google Search Console مربوط لكن تعذّرت قراءته هذا ",
     "الشهر، لذلك لا نعرض أي أرقام. سنحاول مرة أخرى الشهر ",
     "القادم."
    ],
@@ -1743,6 +1743,17 @@
    ],
    "fix": "في صفحات",
    "clearedBecause": "misfire: a heading phrase, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.search.title.orphan-page",
+   "excerpt": "لا تشير",
+   "message": [
+    "grammar_0010_jazem_la_nahia: الفعل المضارع بعد \"لا ",
+    "الناهية\" يأتي مجزوما. أتقصد؟ \"لا تشر\""
+   ],
+   "fix": "لا تشر",
+   "clearedBecause": "misfire: لا negates a relative clause, not a ban"
   },
   {
    "tool": "languagetool",
@@ -1990,14 +2001,6 @@
    "message": "verb_256_SlH_AkhTA2: يفضل أن يقال: \"أصحّح\"",
    "fix": "أصحّح",
    "clearedBecause": "correct, current Arabic; a style choice"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.search.title.phone-overflow",
-   "excerpt": "تتمرر",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "تتكرر",
-   "clearedBecause": "correct word, name or loan the dictionary lacks"
   },
   {
    "tool": "languagetool",
@@ -2328,9 +2331,9 @@
   {
    "tool": "camel",
    "line": "client.search.title.phone-overflow",
-   "excerpt": "تتمرر",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct word or loan; not in the lexicon"
+   "excerpt": "الهاتف أفقيًا",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "misread: أفقيًا is an adverb, not an adjective"
   },
   {
    "tool": "camel",

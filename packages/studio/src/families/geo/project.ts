@@ -128,3 +128,10 @@ export function labelNode(
     style: { ...textStyle(ctx, lang, px, { color }), position: 'absolute',
       left: x, top: at[1] - px * 1.9, transform: 'translateX(-50%)' } };
 }
+
+/** Refusals for a box that runs past the safe zone. */
+export const boxFault = (
+  pr: { x: number; y: number; w: number; h: number },
+): string[] => pr.x + pr.w > 1 || pr.y + pr.h > 1 ? [
+  'property "w": the box runs past the safe zone; keep x + w and '
+  + 'y + h within 1'] : [];

@@ -1,0 +1,90 @@
+review-cap-batch3: independent review of seven units, 2026-12-20
+Branch claude/w-review-cap-batch3 (base: origin/claude/magical-wright-yhgtbn).
+Units: cap-scene-sequence, cap-embed-targets, cm-vb-loop-check,
+cm-vb-liquid, cm-vb-stylise, cm-vb-geo-motion, cm-vb-particles.
+No model step, no fal call: spend USD 0.00.
+
+Faults found, each with a test that failed first, then the fix
+-----------------------------------------------------------------
+cap-scene-sequence (tests/review.test.ts, 8 failed before, 9 pass after)
+- A cut followed by a transition (fade, cut, wipe) made ffmpeg refuse
+  the graph: the join after a cut had a different timebase. Fixed in
+  xfade.ts (fps filter after concat). Frame counts then matched the plan
+  across 12, 15, 24, 30 and 60 fps, shots of 0.7 to 2.3 s, joins of 0.1
+  to 0.7 s: 0 mismatches, 0 errors.
+- An aspect of zero, negative, NaN, infinite, or one that rounds a side
+  to nothing was accepted. Now refused in words (limits.ts checkAspect),
+  also for stills; each side must be 2 to 8192 px.
+- A track start or end, or a look start, that is not a number was
+  accepted and gave NaN settings. Now refused.
+- A single-shot still was not checked like a sequence shot: an unknown
+  easing threw a TypeError; a time of infinity was drawn. Now both are
+  refused with SequenceRefused.
+
+cap-embed-targets (tests/review.test.ts, 3 failed before, 4 pass after)
+- A scene name could close the markup comment early in the html, webflow
+  and svelte targets. Names are now cleaned for a comment (names.ts);
+  Arabic names stay readable. A name that is not text is refused.
+- The runtime did not check its options: a Webflow data attribute that
+  is not a number, or a value outside the builder's ranges, gave a blank
+  canvas or no frames. The runtime now keeps the default for any option
+  that is not a number inside the range the builder enforces.
+- A shader that failed to link left its WebGL context open. The runtime
+  now loses the context on failure and on stop.
+
+cm-vb-loop-check (tests/loop-check.test.ts, 1 failed before, 6 pass)
+- A relative file name starting with a dash was read by the probe as an
+  option. The file is resolved to an absolute path before it is read.
+
+cm-vb-geo-motion (tests/families/geo/review.test.ts, 5 failed before,
+7 pass after)
+- A globe arc from a city to itself, a chain "a>b>c" (later legs were
+  dropped without a word) and a name with no arrow were accepted or gave
+  a confusing message. Now refused: "each arc needs two different
+  cities" and '"..." is not one arc; write "from>to"'.
+- A map or globe box with x + w or y + h over 1 ran past the safe zone
+  and was not refused (the callout step refuses it). Both components now
+  refuse it.
+
+cm-vb-liquid: no fault found. Added tests/liquid.test.ts cases: the 12 s
+loop closes (first and last frame within 3 per channel) and the picture
+is neither black nor white at the lowest and highest value of each
+look's own slider (4 tests, pass).
+cm-vb-stylise: no fault found. Probed every step on frames of 1x1, 1x50,
+50x1, 2x2, 3x5, 17x9 and 1080x8 at the lowest and highest value of every
+numeric prop: no throw, every value finite and in range, alpha kept.
+cm-vb-particles: no fault found. Probed all three kinds at the lowest and
+highest value of every numeric prop, loop and clamp on and off, three
+canvas shapes: every position, size, angle and strength finite, alpha
+inside 0 to 1.
+
+Live proofs re-run (no paid call)
+---------------------------------
+- cap-scene-sequence (pnpm live): 1080p mp4 240 frames, sha256 equal to
+  the filed a365c185...; 120 fps mp4 600 frames, sha256 equal to the
+  filed c1b10b04...; 3840 still sha256 equal to the filed ae46534d...;
+  720p webm 240 frames 1280x720, bytes differ from the filed hash
+  (59058efc... filed, aa607de1... now: VP9 with row-mt is not byte
+  stable between runs; frame count, size and duration equal). Refusals
+  as filed.
+- cap-embed-targets (pnpm live): all eight targets in shader mode, 19 to
+  20 frames, the two screenshots differ, canvas 240x135 (components) and
+  260x160 (html, webflow, json) as filed. Size gate: runtime 1642 gzip
+  bytes (1561 filed, +81 for the option check and context release), every
+  target under 4096; the planted bloat of 10249 fails the gate.
+- cm-vb-loop-check (node --import tsx run.mts): both files fail the seam
+  and pass direction with the filed numbers (10.05% and 7.30% against
+  0.32% and 0.38%).
+- cm-vb-liquid, stylise, geo, particles: the live proof is the unit's
+  own test file (Chromium for liquid); all re-run, counts below.
+
+Package counts (tests and tsc --noEmit)
+---------------------------------------
+- scene-sequence: 5 files, 47 passed (38 before); tsc clean.
+- embed-targets: 6 files, 48 passed; tsc clean.
+- video-tools: 7 files passed, 2 skipped; 44 passed, 12 skipped (43
+  before); tsc clean.
+- shader-library: 7 files, 361 passed; tsc clean (both configs).
+- studio: 71 files passed; 994 passed, 519 skipped, 1 failed: the known
+  tests/families.test.ts "are the eight folders" (families not yet
+  registered; another unit does that). tsc clean.

@@ -90,15 +90,16 @@ export async function renderSlide(inp: SlideInput, out: string,
   const b = browser ?? await launch();
   try {
     const page = await b.newPage({ viewport: { width: w, height: h } });
-    await page.setContent(fam ? pageOf(inp, fam) : pageOf(inp),
-      { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    const overflow = await page.evaluate(AUDIT) as string[];
-    const jpg = /\.jpe?g$/i.test(out);
-    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
-      ...(jpg ? { quality: 93 } : {}) });
-    await page.close();
-    return { file: out, width: w, height: h, overflow };
+    try {
+      await page.setContent(fam ? pageOf(inp, fam) : pageOf(inp),
+        { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(AUDIT) as string[];
+      const jpg = /\.jpe?g$/i.test(out);
+      await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
+        ...(jpg ? { quality: 93 } : {}) });
+      return { file: out, width: w, height: h, overflow };
+    } finally { await page.close(); }
   } finally {
     if (!browser) await b.close();
   }

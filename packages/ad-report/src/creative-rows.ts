@@ -26,7 +26,9 @@ export const CreativeRow = z.strictObject({
   conversions: Count,
   /** Average times one person saw the ad; null when not reported. */
   frequency: z.number().nonnegative().nullable(),
-});
+}).refine((r) => r.impressions === null || r.clicks === null
+  || r.clicks <= r.impressions,
+{ message: "clicks are more than impressions" });
 export type CreativeRow = z.infer<typeof CreativeRow>;
 
 export type CreativeNotRead = { what: string; why: string };
