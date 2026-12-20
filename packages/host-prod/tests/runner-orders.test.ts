@@ -44,6 +44,28 @@ describe("a verified payment", () => {
   });
 });
 
+describe("a payment for an order whose id the file does not name", () => {
+  it("lands on the client's only file when it has no order id yet",
+    async () => {
+      const db = await dbOf(), { dir, f } = orderIn();
+      fs.writeFileSync(f, JSON.stringify({ client: "c1" }));
+      await recordVerifiedPayment(db, { client: "c1", order: "ord-9",
+        event: "evt_9", at });
+      expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
+      const o = JSON.parse(fs.readFileSync(f, "utf8"));
+      expect(o.orderId).toBe("ord-9");
+      expect(o.payments).toEqual([{ order: "ord-9", paid: true,
+        event: "evt_9", at }]);
+    });
+  it("never lands on a file that names another order", async () => {
+    const db = await dbOf(), { dir, f } = orderIn();
+    await recordVerifiedPayment(db, { client: "c1", order: "ord-9",
+      event: "evt_9", at });
+    expect(await applyPayments(db, filesIn(dir))).toEqual([]);
+    expect(JSON.parse(fs.readFileSync(f, "utf8")).payments).toBeUndefined();
+  });
+});
+
 describe("a page's place in the zip", () => {
   it("maps an address to a file", () => {
     expect(zipPath("/")).toBe("index.html");

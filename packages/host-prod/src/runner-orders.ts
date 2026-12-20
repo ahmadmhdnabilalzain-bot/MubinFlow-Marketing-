@@ -84,10 +84,17 @@ Promise<string[]> {
     const e = JSON.parse(String(r.value)) as { client: string;
       order: string; event: string; at: string };
     const all = files(e.client);
-    const file = all[e.order] ?? Object.values(all).find((f) => {
-      try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId
-        === e.order; } catch { return false; }
-    });
+    const idOf = (f: string): string | undefined => {
+      try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId; }
+      catch { return undefined; }
+    };
+    const mine = Object.values(all);
+    // the file named by the order, or the one whose order id it is, or
+    // the client's only file when that file has no order id yet (the
+    // folder is one per client): the payment then gives it its id
+    const file = all[e.order] ?? mine.find((f) => idOf(f) === e.order)
+      ?? (mine.length === 1 && idOf(mine[0]!) === undefined
+        ? mine[0] : undefined);
     if (file) {
       const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
         orderId?: string; payments?: { order: string; event?: string }[] };
