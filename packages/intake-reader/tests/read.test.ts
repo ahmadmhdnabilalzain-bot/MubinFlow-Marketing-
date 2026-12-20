@@ -148,11 +148,11 @@ describe("limits", () => {
     expect(r.ok && r.truncated).toBe(true);
     expect(got[0]?.leftOut[0]).toContain("page limit");
   });
-  it("limits the pages seen and the cost of one intake", async () => {
+  it("limits the pages seen in one intake, not the cost (4ui)", async () => {
     const m = scripted((r) => answerFor(r, { 1: ["x"], 2: ["y"] }),
       { cost: 900 });
     const { reader, newIntake } = createIntakeReader({ see: m.see,
-      limits: { maxSeenPagesPerIntake: 1, maxCostMicrosPerIntake: 1000 } });
+      limits: { maxSeenPagesPerIntake: 1, maxCostMicrosPerIntake: 1 } });
     const pdf = await pdfOf([null, null]);
     const r = await reader({ bytes: pdf, extension: "pdf",
       purpose: "other" });

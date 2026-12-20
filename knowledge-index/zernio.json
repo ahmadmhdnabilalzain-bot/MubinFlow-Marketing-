@@ -270,7 +270,7 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"4e69686704",
+   "hash":"952ab63cc6",
    "tags":[
    "posts","client","platforms","done","time","account","client's",
    "first"
@@ -279,13 +279,13 @@
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Steps"],
-   [65,2,"Decision points"],
-   [82,2,"Choosing"],
-   [99,2,"Safe-stop"],
-   [105,2,"Quality gate"],
-   [114,2,"Output"],
-   [120,2,"Failure modes"],
-   [128,2,"Effort"]
+   [66,2,"Decision points"],
+   [83,2,"Choosing"],
+   [100,2,"Safe-stop"],
+   [106,2,"Quality gate"],
+   [115,2,"Output"],
+   [121,2,"Failure modes"],
+   [129,2,"Effort"]
   ]},
   {"file":
    "posting-request.md",

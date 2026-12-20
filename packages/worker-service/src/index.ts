@@ -64,3 +64,11 @@ export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
   from "./logo-acts";
 export { stampFiles, type Licence } from "./logo-stamp";
+export {
+  approveCampaign, ORDERS as SCHEDULE_ORDERS, schedulePorts,
+  type ScheduleDoors, type ScheduleOrderRecord, type ScheduleSettings,
+} from "./schedule-ports";
+export { postHandler as schedulePostHandler } from "./schedule-post-handler";
+export type { SchedulePorts } from "./schedule-order";
+export { scheduleOrderJobs } from "./schedule-order";
+export { openScheduling } from "./schedule-machine";

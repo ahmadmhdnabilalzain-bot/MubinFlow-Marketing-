@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Budget, OUT_TOKENS, priceOf } from "../src/budget";
+import { Budget, costFlag, OUT_TOKENS, priceOf } from "../src/budget";
 import { TASK, fakeHost, make, scripted } from "./kit";
 
 const limits = (maxCostMicros: number) => ({ maxTurns: 20, maxSeconds: 60,
@@ -27,64 +27,52 @@ describe("the cost estimate", () => {
       expect(second).toBeLessThan(first);
       expect(b.spentMicros()).toBe(10_000 * 3 + 100 * 15);
     });
-  it("says a turn would pass the limit before it is paid for", () => {
+  it("holds the expected cost of a run, and refuses nothing (4ui)", () => {
     const b = new Budget(limits(100_000), "claude-opus-5-5", 90_000);
-    expect(b.wouldPass()).toBe(true);
-    expect(b.why()).toMatch(/^limit: cost estimate/);
-    const ok = new Budget(limits(10_000_000), "claude-opus-5-5", 90_000);
-    expect(ok.wouldPass()).toBe(false);
+    expect(b.expectedMicros()).toBe(100_000);
+    expect("wouldPass" in b).toBe(false);
   });
 });
 
-describe("a run past its limit is stopped before the turn", () => {
-  const task = { ...TASK, agent: "copywriter", artifact: "website-copy" };
-  it("does not start a run whose first turn would pass the limit",
-    async () => {
-      const s = scripted(async () => undefined);
-      const { runner, events } = make(s, limits(1_000));
-      const r = await runner.run(task.client, { task: task as never,
-        tools: fakeHost().host });
-      expect(s.seen).toHaveLength(0);
-      expect(r.ok && r.run.state).toBe("failed");
-      const end = events.find((e) => e.kind === "end");
-      expect(end).toMatchObject({ state: "failed",
-        reason: expect.stringContaining("limit: cost estimate") });
+describe("a run over its expected cost is flagged, never stopped (4ui)",
+  () => {
+    const task = { ...TASK, agent: "copywriter", artifact: "website-copy" };
+    it("flags a cold cache write with its reason", () => {
+      const f = costFlag(100_000, 400_000, 1, usage(2_000, 100, 0), 30_000);
+      expect(f).toMatch(/cold cache write/);
+      expect(f).toMatch(/over the expected 100000/);
     });
-  it("stops between turns when the next one would pass the limit",
-    async () => {
-      let calls = 0;
-      const s = scripted(async (r) => {
-        for (let i = 0; i < 6; i += 1) {
-          r.emit({ kind: "turn", turns: i + 1, costMicros: 0,
-            usage: usage(20_000 * (i + 1), 300 * (i + 1), 0) });
-          await r.dispatch("read", { path: "copywriter/SKILL.md" });
-          calls += 1;
-          if (r.signal.aborted) return { reason: "aborted" as const };
-        }
+    it("flags long output, and says nothing within half over", () => {
+      expect(costFlag(100_000, 400_000, 1, usage(500, 9_000, 0)))
+        .toMatch(/output longer than expected/);
+      expect(costFlag(100_000, 149_000, 1, usage(500, 9_000, 0)))
+        .toBeUndefined();
+      expect(costFlag(Number.POSITIVE_INFINITY, 9e9, 1,
+        usage(1, 1, 0))).toBeUndefined();
+    });
+    it("runs to the end past its expected cost, and files the flag",
+      async () => {
+        let turns = 0;
+        const s = scripted(async (r) => {
+          for (let i = 0; i < 6; i += 1) {
+            turns += 1;
+            r.emit({ kind: "turn", turns: i + 1, costMicros: 9_000_000,
+              usage: usage(20_000 * (i + 1), 300 * (i + 1), 0) });
+            await r.dispatch("read", { path: "copywriter/SKILL.md" });
+          }
+          return { reason: "finished" as const, turns: 6,
+            costMicros: 9_000_000, usage: usage(120_000, 1_800, 0) };
+        });
+        const { runner, events } = make(s, limits(1_000));
+        await runner.run(task.client, { task: task as never,
+          tools: fakeHost().host });
+        expect(turns).toBe(6);
+        const end = events.find((e) => e.kind === "end");
+        expect(end).toMatchObject({ state: "done", reason: "finished",
+          expectedCostMicros: 1_000,
+          costFlag: expect.stringContaining("over the expected 1000") });
       });
-      // enough for the first turn, then not for the third
-      const { runner, events } = make(s, limits(250_000));
-      await runner.run(task.client, { task: task as never,
-        tools: fakeHost().host });
-      expect(calls).toBeGreaterThan(0);
-      expect(calls).toBeLessThan(6);
-      const end = events.find((e) => e.kind === "end");
-      expect(end).toMatchObject({ state: "failed",
-        reason: expect.stringContaining("limit: cost estimate") });
-    });
-  it("lets a run inside its limit finish", async () => {
-    const s = scripted(async (r) => {
-      r.emit({ kind: "turn", turns: 1, costMicros: 0,
-        usage: usage(1_000, 100, 0) });
-      await r.dispatch("read", { path: "copywriter/SKILL.md" });
-    });
-    const { runner, events } = make(s, limits(5_000_000));
-    await runner.run(task.client, { task: task as never,
-      tools: fakeHost().host });
-    expect(events.find((e) => e.kind === "end")).toMatchObject({
-      state: "done", reason: "finished" });
   });
-});
 
 describe("the price of a model that is not Claude (LEDGER 4na, 4nb)", () => {
   it("is the top price: no other model runs a seat", () => {

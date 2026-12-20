@@ -6,30 +6,18 @@ Read this to map a brief to a model, a tier and a length, with
 no draft pass. The reasoning is judgment from practice unless a tag
 says otherwise; the product's own routing table is in `hf-routing.ts`.
 
-## Picture routing on the connector (catalogue read 2026-12-10)
+## Pictures are not routed here
 
-The connector catalogue's purpose lines decide which picture model a job
-takes [S114]. The developer interface lists its own subset (see
-`hf-routing.ts`); they are different routes, so name the route used.
-
-- Photos, product shots, edits, text rendering, design, animated GIF and
-  SVG, and any picture no other line claims: GPT Image 2.6, the default.
-- A new cartoon or illustrated character, or when asked for by name:
-  Nano Banana 2.1. Not for photos, product shots, edits of a photo or
-  exact text.
-- A character sheet, or an edit of a supplied image that must leave
-  everything untargeted unchanged, face edits on real photos included:
-  Seedream 5.5.
-- A new photorealistic person from text: Soul 2.0. Vector graphics,
-  logos, icons, brand assets: Recraft V4.1.
-- Nano Banana 3: only when asked for by name. GPT Image 2.6 Flare is
-  never offered as a route.
+Pictures are made only by Nano Banana 3 through fal (LEDGER 4pc, 4ud,
+4sg). No Higgsfield picture model is a route, whatever its page says. A job
+that needs a picture goes to the generation specialist
+(`generation-specialist`); this pack serves film.
 
 ## Decision order
 
 1. What is the output: still, film from words, film from a still, film
    from references, film edit, motion transfer? That fixes the family
-   (catalogue-video.md, catalogue-picture.md).
+   (catalogue-video.md).
 2. What must stay exactly true: a product shape, a label, a face, a
    place? If anything, use reference-driven workflows and a clean
    reference (references-and-consistency.md). If it must be exact to
@@ -48,9 +36,7 @@ takes [S114]. The developer interface lists its own subset (see
 The routing table orders models per job and marks each row "ranking,
 not yet our own test": it rests on public arena rankings that test no
 Arabic, no kept product and no kept character [adapter file note].
-- Pictures: Marketing Studio Sunburst (the table
-  also lists Flare; we never offer it); the first-ranked
-  GPT Image 2.6 and Nano Banana 2.1 are not served by the API.
+- Pictures: none here; Nano Banana 3 through fal only (4pc, 4ud).
 - Film from words: Wan 3.0, MiniMax H3, Seedance 2.5.
 - Film from a still: Seedance 2.5, MiniMax H3, Wan 3.0.
 - Character across shots: Seedance 2.5 and Wan 3.0 reference-to-

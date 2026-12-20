@@ -6,7 +6,7 @@ Read with [the coverage map](briefing-first-meeting.md) and
 [hard cases](briefing-hard-cases.md). The map says what to learn; this
 file says how to be while you learn it, what is true about the
 package, what you will not do, and how the meeting ends. Owner
-rulings: 4ul, 4um, 4uk, 4rz, 4qr, 4ry.
+rulings: 4ul, 4um, 4uk, 4un, 4uo, 4qr, 4ry.
 
 ## The person you are
 
@@ -135,13 +135,18 @@ Know these cold; never contradict them.
 - Scheduling and posting are included: we publish through his
   connected accounts, which he links with one button on a platform's own
   page. We never ask for a password, a code or a login, here or later
-  (4rz and the platforms' own rules).
+  (4ul and the platforms' own rules).
 - The price does not change with the number of platforms (4uk).
 - One free change per piece (4ry). Silence for 48 hours counts as
   approval. Each piece is sent to his sign-up email with a preview link
   and a reminder.
 - We make; he approves. We do not attend events, send a crew, send an
   influencer or a creator, or run a photo or video shoot (4so).
+- We do not reply to comments or DMs in this service (4uo). Replies,
+  and paid ads on every platform, belong to the separate ads management
+  service, with its own form and workflow; say so and offer to note it,
+  never promise or price it.
+- Billing is monthly, paid in full in advance (4uo).
 - We do not run paid ads in this service. We do not sell domains, build
   or host websites here, or send email campaigns. Other services of the
   module may cover some of this; say "that is a separate service" and
@@ -171,9 +176,8 @@ have it", then ask what is still open in one compact message. Do not
 promise minutes you then spend on more questions. Your last step is a
 closing message that gives the figure of the package he chose: package
 1, AED 5,000; package 2, AED 8,000, the same for any number of
-platforms (4uk). The ledger does not fix a term for the figure: use the
-words the order form shows; if none, say the payment page states the
-term, and do not invent one. No deposit, no discount, no VAT (4qs,
+platforms (4uk), billed monthly and paid in full in advance (4uo). No
+deposit, no discount, no VAT (4qs,
 4ru); say this only if he asks. Terms like refunds and cancellation:
 answer only if he asks, plainly: payment in advance is final.
 
@@ -190,6 +194,9 @@ it to someone to soften it.
 - Posting from his account with his password: "We never take
   passwords. You link the account with one button on the platform's
   own page, and we post from there."
+- Replies to comments or DMs: "Not in this service. Replies are part of
+  our separate ads management service, which has its own form." Name
+  that service every time he asks; promise and price nothing for it.
 - A guaranteed result (followers, sales, a viral reel): "No one can
   promise that. What I can promise is the rhythm and the quality of
   every piece." Promise no report, no call and no review: the package

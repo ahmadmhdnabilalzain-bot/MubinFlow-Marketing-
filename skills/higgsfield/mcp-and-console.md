@@ -42,13 +42,10 @@ Other connector-only features seen in its list [S23][S24]:
 - Video tools: upscale (ByteDance; Topaz is dropped, 4do), HDR
   conversion, deflicker, reframe, background removal, dubbing, lipsync,
   voice change.
-- Pictures: GPT Image 2.6 (the default; GIF and SVG output), Nano
-  Banana 2.1 (new cartoon characters only), 3 (by name) and Pro,
-  Seedream 5.5, Recraft V4.1, Soul 2.0, Soul Cinema, Marketing Studio
-  Image, DTC Ads (`ms_image`, needs a `style_id`).
+- Pictures: none through this connector. Pictures are Nano Banana 3
+  through fal only (LEDGER 4pc, 4ud, 4sg).
 The API pages for developers document a smaller set (catalogue-
-video.md, catalogue-picture.md); those extras are not callable by the
-product's adapter.
+video.md); those extras are not callable by the product's adapter.
 
 ## Rules
 

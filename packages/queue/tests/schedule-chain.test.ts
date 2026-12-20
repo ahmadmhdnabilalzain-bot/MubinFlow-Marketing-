@@ -27,6 +27,9 @@ describe("the scheduling chain on the real queue", () => {
       await records.put(ORDERS, "demo-co/o1", { profileId: "p1",
         platforms: ["instagram"], campaign: false, periodStart:
         "2026-12-01", periodDays: 30, contentOrder: "s1" });
+      await records.put("social-form", "demo-co/s1", { platforms: [{
+        platform: "instagram", handle: "" }], goal: "g", package: 1,
+      answers: {} });
       await records.put("social-order", "demo-co/s1", { step: "x",
         since: NOW, pieces: [{ id: "a", kind: "post", platform: "instagram",
           day: "2026-12-23", caption: { en: "Fresh", ar: "طازج" },
@@ -38,6 +41,7 @@ describe("the scheduling chain on the real queue", () => {
         now: () => NOW, settings: { agencyAccountIds: ["ours1"], zernio: {
           keySecret: "zernio-key", redirectUrl: "https://app.example/ok",
           live: true } }, secrets: { get: async () => "k" },
+        files: { read: async () => new Uint8Array(8).fill(3) },
         socialFacts: async () => ({ regulated: false }),
         maySpend: async () => ({ ok: true }),
         enqueue: (u) => enqueue(db, clock, u) });

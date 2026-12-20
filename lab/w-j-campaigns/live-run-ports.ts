@@ -54,6 +54,8 @@ await records.put(ORDERS, "demo-bakery/o1", { profileId: "p1", platforms:
   ["instagram"], campaign: true, periodStart: "2026-12-01", periodDays: 30,
 contentOrder: "s1", campaignBudget: { dailyAed: 50, days: 4, sendsTo:
   "https://bakery.example/menu", objective: "engagement" } });
+await records.put("social-form", "demo-bakery/s1", { platforms: [{
+  platform: "instagram", handle: "" }], goal: "g", package: 1, answers: {} });
 await records.put("social-order", "demo-bakery/s1", { step: "x", since: T0,
   pieces: [piece("reel-1", { status: "approved", approvedBy: "client" }),
     piece("post-2", { status: "approved", approvedBy: "silence",
@@ -67,6 +69,7 @@ const ports = await schedulePorts({ records, http: fake.http,
     keySecret: "zernio-key", redirectUrl: "https://app.example/linked",
     live: true } },
   secrets: { get: async (n) => { secretReads.push(n); return "k-live"; } },
+  files: { read: async () => new Uint8Array(16).fill(5) },
   socialFacts: async () => ({ regulated: false }),
   maySpend: async () => ({ ok: true }),
   enqueue: (u) => enqueue(db, clock, u) });
@@ -119,6 +122,12 @@ say(`   the client's tap:  ${JSON.stringify(await approveCampaign(records, {
 await tick("2026-12-21T08:00:00Z", "campaign started as approved");
 say(`   campaigns at the fake: ${fake.campaigns.size}`);
 const calls = JSON.stringify(fake.calls);
+const bodies = fake.calls.filter((c) => c.url.endsWith("/posts")).map(
+  (c) => c.body as { mediaItems?: { type: string; url: string }[] });
+say(`   files uploaded once for the same bytes: ${fake.uploads.size} upload `
+  + `for ${bodies.length} posts; attached: ${JSON.stringify(
+    bodies.map((b) => b.mediaItems?.[0]?.url))}`);
+say(`   what storage was sent: ${JSON.stringify([...fake.uploads.values()])}`);
 say(`   any call naming an account of ours: ${calls.includes("ours1")}`);
 const live = await schedulePorts({ records, http: fake.http, now: () => now,
   settings: { agencyAccountIds: [], zernio: { keySecret: "zernio-key",

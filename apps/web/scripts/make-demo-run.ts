@@ -11,7 +11,8 @@ import { CLIENT, ROOT, operatorCosts, scripted } from
 const ONLY = ["client-brief", "research-dossier", "assessment-social",
   "assessment-copy", "assessment-design", "assessment-arabic",
   "assessment-search", "assessment-paid", "assessment-conversion",
-  "assessment-lifecycle", "assessment-website", "win-plan",
+  "assessment-lifecycle", "assessment-website", "marketing-strategy",
+  "content-pillars", "arabic-brand-sheet", "brand-guidelines", "win-plan",
   "agency-recommendation"];
 const OWNER = { userId: "u-owner-9", name: "Noor Owner",
   role: "client-owner" as const };
@@ -40,7 +41,13 @@ export function decisions(): Decisions {
       { kind: "approve-document", id: "a-brief", by: "owner", at: at(),
         artifact: "client-brief", version: 1 },
       { kind: "release-document", id: "r-brief", by: "owner", at: at(),
-        artifact: "client-brief", version: 1 }],
+        artifact: "client-brief", version: 1 },
+      ...["marketing-strategy", "arabic-brand-sheet", "brand-guidelines"]
+        .flatMap((artifact) => [
+          { kind: "approve-document", id: `a-${artifact}`, by: "owner",
+            at: at(), artifact, version: 1 },
+          { kind: "release-document", id: `r-${artifact}`, by: "owner",
+            at: at(), artifact, version: 1 }])],
   } as Decisions;
 }
 
@@ -54,6 +61,12 @@ async function main(folder: string) {
   if (!o.ok) throw new Error(o.message);
   const s = await drive(o.pilot, d);
   console.log(s.state, s.waiting.map((w) => w.artifact).join(","));
+  if (process.env.DEMO_LINES) console.log(s.lines.join("\n"));
+  // the browser tests rely on this stop: say so when the flow moves on
+  if (!s.waiting.some((w) => w.artifact === "agency-recommendation")) {
+    throw new Error("the demo run did not reach the agency's "
+      + `recommendation (${s.state}: ${s.lines.join(" ")})`);
+  }
   await o.pilot.close();
 }
 

@@ -29,4 +29,13 @@ describe("an Arabic reply in the chat", () => {
     expect(s.ok && s.state.turns.at(-1)!.text).toBe(
       "Hello, what do you sell?");
   });
+  it("is not judged as Arabic when English only quotes an Arabic name",
+    async () => {
+      const say = "Thank you, Noor. Your name in Arabic, مخبز الباز, is "
+        + "noted, and I will use it on the sign, cards, and van.";
+      const rig = await chatRig([() => ({ say })]);
+      const s = await rig.chat.start(OPEN);
+      expect(rig.seen).toHaveLength(1);
+      expect(s.ok && s.state.turns.at(-1)!.text).toBe(say);
+    });
 });

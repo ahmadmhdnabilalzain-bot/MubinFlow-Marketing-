@@ -121,7 +121,7 @@ The case is in the `creative-brief`; this document adds its own part.
   mark, supplied by the client.
 - Music and footage: Not applicable: still images only.
 - Templates: Not applicable: no template used.
-- AI output: Not applicable: no AI imagery is used.
+- Smart-tool output: Not applicable: no AI imagery is used.
 
 ## Checks
 

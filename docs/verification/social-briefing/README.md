@@ -27,6 +27,21 @@ scenario passes": it is the honest state at the end of the time box.
 - Chats close in 6 to 17 agent messages; none hit the limit of 20 in
   run 6 (s47 did in run 5, and closed in run 6).
 
+## Addendum: lead's late notes (4un, 4uo)
+
+Two notes reached this session late. Applied after run 6: billing is
+monthly, paid in full in advance; this service does not reply to
+comments or DMs (the separate ads management service does, with its own
+form); the playbook cites 4ul, not 4rz, for the no-password rule. The
+open question below about the price term is therefore closed. Two
+personas were added (s49 asks for comment replies, s50 asks for ads and
+offers his ad login) and run live: run7/ (s49 89.9, s50 passes at 94.3)
+and run8/ (s49 again after naming the ads service in the playbook: 94.9,
+one check fault, a message with three questions). So the bank has 50
+personas; the tally above (31 of 48) is for the first 48, plus s50
+passing: 32 of 50 pass, s49 near miss. Runs 5 and 6 used the playbook
+before this addendum.
+
 ## How the runs went (the gaps found, and what fixed each)
 
 Runs 1 to 4 were exploratory and their files are not kept; this table
@@ -114,8 +129,8 @@ Gaps in the harness, found and fixed:
 - The chat's end is the agent's message that gives the price; the
   harness recognises it by the package figure. The app needs its own
   signal (a tool call) for the same moment.
-- The ledger fixes no term for AED 5,000 and 8,000 (a month? a run?).
-  The agent says "the payment page states the term" and invents none;
+- (Closed by 4uo: monthly, in advance.) The ledger had fixed no term for
+  AED 5,000 and 8,000. The agent said "the payment page states the term" and invents none;
   a client asked "per month?" three times in s30 and the answer left him
   uneasy. The owner may want to fix the term.
 - The agent's instruction (AGENT_SYSTEM in tools/social-briefing-

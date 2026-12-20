@@ -49,7 +49,8 @@ orders and no price adjustment, 4qy). State the class, name the lines the
 change touches and hand them to the Creative Director, who takes them to
 the `account-manager`; say "prepared, stopped". [judgment] A social piece
 has one free change (4ry): the preview link is emailed at once and 48
-hours of silence approves it. Vague feedback goes back for clarification
+hours of silence approves it (never for a regulated client). Vague feedback goes
+back for clarification
 first and does not use the change. A second change, a different
 direction, or a reorder of locked shots is a new order from the client,
 paid in full in advance with no deposit (4qs), no cancellation. Correcting
@@ -83,7 +84,8 @@ sound and composite re-runs; edit time, 1.5 hours; an Arabic typeface
 day, pass-through. The end card rows are the ones a shortcut would drop.
 The client's new order is paid in full first. Due 23 December, today 14
 December: the first preview is emailed at once and silence approves 48
-hours after it. The note to the Creative Director carries the class, the
+hours after it (not for a regulated client). The note to the Creative Director
+carries the class, the
 rows and the date, and no figure.
 
 ## Decision points

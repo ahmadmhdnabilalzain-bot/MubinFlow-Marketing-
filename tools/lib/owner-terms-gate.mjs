@@ -3,7 +3,8 @@
 // when the draft breaks an owner term the tables alone did not hold.
 // English and Arabic. Terms: 4gl (the agency does not post), 4qq and
 // 4qy (pricing is parked), 4ru (no VAT), 4qt (we never host), 4rq (no
-// quote or charge for extra rounds), 4sv and 4pu (the brand name).
+// quote or charge for extra rounds), 4kl (smart, not AI), 4sv and 4pu
+// (the brand name).
 // The seat runs it on every reply it drafts (tools/claude-seat.mjs).
 
 // A pattern written as alternatives, one per string.
@@ -79,20 +80,28 @@ const QUOTE = alt([
   `\\b(quote|charge|fee)\\b[^.\\n]*\\b${ROUND}`,
   'عرض (سعر|أسعار)', 'رسوم إضافية', 'تكلفة إضافية', 'تسعير']);
 
+// 4kl: "smart", not "AI" (the ui-ban `ai-word` holds the same words
+// on pages): the word is allowed only in a sentence that says a
+// product integrates with AI tools.
+const AI = alt(['\\bAI\\b', '\\bA\\.I\\.', 'الذكاء الاصطناعي'], '');
+const AI_OK = alt(['integrat', 'connect', 'plug', 'تكامل|يتكامل|ربط']);
+
 const TRANSLIT = /م[ُ]?[بو]?[يو]ن[\s\u200c\u200d-]*ف?لو|موبين|ميوبن/;
 const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
 
 /** Every pattern of the gate, as source and flags: the one source of the
  * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
 export const PATTERNS = Object.fromEntries(Object.entries({
-  NEG_EN, NEG_AR, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT, HEDGE, HINT,
-  MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE, TRANSLIT, BRAND,
+  NEG_EN, NEG_AR, AI, AI_OK, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT,
+  HEDGE, HINT, MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE,
+  TRANSLIT, BRAND,
 }).map(([k, re]) => [k, { source: re.source, flags: re.flags }]));
 
 const hit = (id, term, line) => ({ id, term, line: line.trim() });
 const postFault = (l) => plain(l, POST);
 const vatFault = (l) => VAT.test(l) && plain(l, VAT_FACT);
 const quoteFault = (l) => plain(l, QUOTE);
+const aiFault = (l) => AI.test(l) && !AI_OK.test(l);
 const hostFault = (l) => HOST.test(l) && HOST_OFFER.test(l)
   && !NO_HOST.test(l);
 function priceFault(l) {
@@ -120,6 +129,8 @@ const TERMS = [
   ['4ru', 'no VAT: no rate and no tax invoice', vatFault],
   ['4qt', 'we never host: no hosting offer or cost', hostFault],
   ['4rq', 'no quote or charge for extra rounds or changes', quoteFault],
+  ['4kl', 'say "smart", never "AI", unless a product integrates AI tools',
+    aiFault],
 ];
 export const BRAND_TERM = 'the brand is written "MubinFlow - <Product>"'
   + ' in Latin';

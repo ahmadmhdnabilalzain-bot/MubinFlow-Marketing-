@@ -18,13 +18,13 @@ playbook changes size.
 - Creative Director review 0.580; Arabic Editor, written copy 0.361;
   Gulf Arabic Reader 0.448; Quality Reviewer, accept a picture 0.498.
 - Claude total 6.277. Stills: 3 route stills and 3 mock-up stills,
-  2 credits at USD 0.049, / 0.9: 6 x 0.109 = 0.653. Files: exports
+  Nano Banana 3 at USD 0.133, / 0.9: 6 x 0.148 = 0.888. Files: exports
   none paid.
-- Sheet USD 6.93, AED 25.45. The price is the owner's fixed AED 1,500
-  for the logo and full identity (4ho); the margin is AED 1,474.55.
+- Sheet USD 7.17, AED 26.31. The price is the owner's fixed AED 1,500
+  for the logo and full identity (4ho); the margin is AED 1,473.69.
 - Round (two revision rounds, shown apart): Logo Designer revision run
-  0.338, Quality Reviewer 0.498, 3 stills 0.327 = USD 1.16, AED
-  4.27. The round is on the agency, with no line in the price.
+  0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28, AED
+  4.70. The round is on the agency, with no line in the price.
 - A logo with no Arabic drops the Arabic Editor and Reader runs
   (0.809). A mark with a second language edition adds them again.
 
@@ -36,9 +36,9 @@ bilingual RTL build 0.944 for a site in two languages. Total
 USD 5.985.
 Per page: Web Developer page build 2.060; page copy (Copywriter 0.863
 a language, Arabic Editor 0.361, Gulf Arabic Reader 0.448) 2.535;
-one hero still 0.109. Page USD 4.704.
-Worked: five pages in Arabic and English: 5.985 + 5 x 4.704 =
-USD 29.50, AED 108.36, price **AED 550**. A page type repeated (ten
+one hero still 0.148. Page USD 4.743.
+Worked: five pages in Arabic and English: 5.985 + 5 x 4.743 =
+USD 29.70, AED 109.07, price **AED 550**. A page type repeated (ten
 product pages from one template) is one page build plus a copy run
 and a still each; say the count on the sheet. The client's domain,
 host, gateway and shop are never a line.
@@ -52,11 +52,11 @@ bilingual editions 0.863; confirm gate 0.371; hand-off to print
 Arabic Editor 0.361; Gulf Arabic Reader 0.448. Total USD 5.13.
 Per item: business card 1.016; stationery 0.490; invoice and
 quotation 0.484; email signature 0.474; stamp artwork 0.368; one
-still each, 0.109.
+still each, 0.148.
 Profile: write the profile 1.291, then per page a Graphic Designer
-plan 0.590, a still 0.109 and copy 0.863 = 1.562.
-Worked: five items and a four-page profile: 5.131 + 2.832 + 7.543
-+ 0.544 = USD 16.05, AED 58.93, price **AED 300**. Printing and paper
+plan 0.590, a still 0.148 and copy 0.863 = 1.601.
+Worked: five items and a four-page profile: 5.131 + 2.832 + 7.695
++ 0.740 = USD 16.40, AED 60.22, price **AED 300**. Printing and paper
 are a line kept apart at cost.
 
 ## When a playbook has no counted run

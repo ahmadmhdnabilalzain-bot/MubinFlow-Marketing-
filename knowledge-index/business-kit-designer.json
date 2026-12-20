@@ -257,16 +257,16 @@
  {"dir":"examples","files":[
   {"file":
    "hadaf-book-plan.md",
-   "hash":"73b68faf0e",
+   "hash":"f30285b914",
    "tags":[
    "pages","proof","method","foil","november","ribbon","slipcase","base"
   ],"sections":[
    [1,1,"Example: printed book plan, Hadaf Foundation"],
-   [8,2,"Printer's sheet (invented)"],
-   [15,2,"Pages and spine"],
-   [26,2,"Dates"],
-   [37,2,"Spend"],
-   [52,2,"Proof and foil"]
+   [9,2,"Printer's sheet (invented)"],
+   [16,2,"Pages and spine"],
+   [27,2,"Dates"],
+   [38,2,"Spend"],
+   [51,2,"Proof and foil"]
   ]},
   {"file":
    "instruction-in-a-brief.md",
@@ -281,7 +281,7 @@
   ]},
   {"file":
    "lamsa-printed-error.md",
-   "hash":"b6bc521769",
+   "hash":"6011013fad",
    "tags":[
    "page","sheet","matches","method","printed","number","opens","client"
   ],"sections":[
@@ -353,19 +353,19 @@
   ]},
   {"file":
    "wahat-fleet-and-facade-sizing.md",
-   "hash":"cd2e1e0008",
+   "hash":"defe94828c",
    "tags":[
    "side","days","facade","rear","method","read","august","plus"
   ],"sections":[
    [1,1,"Example: sizing a fleet and a facade, Wahat Ice Cream"],
-   [10,2,"Money"],
+   [11,2,"Money"],
    [22,2,"Distance, speed and letters"],
    [36,2,"Language placement"],
    [43,2,"Schedule"]
   ]},
   {"file":
    "warda-small-budget-triage.md",
-   "hash":"7060ac9788",
+   "hash":"2f8601a74b",
    "tags":[
    "method","printer","days","sprig","stickers","bags","cards","free"
   ],"sections":[
@@ -2005,7 +2005,7 @@
   ]},
   {"file":
    "plan-large-format-and-fleet.md",
-   "hash":"8ba7b0f5a2",
+   "hash":"9ab549958b",
    "tags":[
    "read","side","date","letters","budget","colour","fleet","sign"
   ],"sections":[
@@ -2023,14 +2023,14 @@
   ]},
   {"file":
    "plan-the-book-print.md",
-   "hash":"8d5afe6161",
+   "hash":"ac909aceae",
    "tags":[
-   "pages","date","printers","proof","spine","printer's","budget","book"
+   "pages","date","printer's","printers","proof","spine","budget","book"
   ],"sections":[
    [1,1,"Playbook: plan the printed book"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
-   [18,2,"Steps"],
+   [19,2,"Steps"],
    [93,2,"Decision points"],
    [101,2,"Quality gate"],
    [107,2,"Output"],
@@ -2112,7 +2112,7 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"116b0a5695",
+   "hash":"da428782ce",
    "tags":[
    "item","budget","idea","number","never","price","carries","finishes"
   ],"sections":[

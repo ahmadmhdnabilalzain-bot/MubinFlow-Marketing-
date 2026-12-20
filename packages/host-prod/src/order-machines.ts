@@ -10,13 +10,14 @@
 import {
   recordLogoPayment, recordSearchStep, runJobs,
   type SearchRules as Rules, type SearchPorts, type ServiceRecords,
-  markSocialPaid, socialOrderOpen,
+  markSocialPaid, openScheduling, socialOrderOpen,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
+import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
 
 /** What a machine says of a verified payment. */
@@ -96,8 +97,10 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
-  if (w.social) out.push({ id: "social",
-    owns: async (c, o) => (await w.social!.orders(c)).includes(o),
+  const book = socialBookPorts(h, w.social);
+  out.push({ id: "social",
+    owns: async (c, o) => (await book.orders(c)).includes(o)
+      || (await w.social?.orders(c) ?? []).includes(o),
     async paid(p) {
       // the verified payment pays the order (LEDGER 4qx), then the job
       // runs at once: the first set is made in minutes (4rp)
@@ -105,12 +108,17 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
         await markSocialPaid(records, p.client, p.order,
           paymentRecord(p.order, p.event, p.at));
       }
+      // the package includes scheduling (4ul): its record starts here
+      await openScheduling(jobsEnv(h, w, owner), p,
+        w.schedule !== undefined);
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
   if (w.search) out.push(searchMachine(records, run));
   out.push(w.logo ?? logoMachine(records, w.jobs?.logoOrders !== undefined,
     run));
+  // the ads management service (4un) has its own form and machine: its
+  // hook stays here, parked until that service is designed
   if (w.campaigns) out.push(w.campaigns);
   return out;
 }

@@ -85,6 +85,8 @@ export function scopeInput(over: Partial<MarketingScopeInput> = {}):
       offered: true }],
     choice: { client: CLIENT, mode: "experts" },
     paidAdvertising: "allowed",
+    // the client has bought the launch services that are bought alone
+    purchased: ["search-optimisation", "logo-identity"],
     ...over };
 }
 

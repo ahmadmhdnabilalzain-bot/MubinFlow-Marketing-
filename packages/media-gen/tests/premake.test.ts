@@ -12,7 +12,8 @@ const live: any = { ...config(), visualMaking: { paused: false } };
 async function run(prompt: string, premake: unknown) {
   const s = falQueue("image");
   const op: any = planFalOp("nano_banana_3", "generate", { prompt }, CK);
-  const out: any = await runFalOp({ client: CLIENT, key: "id:secret",
+  const out: any = await runFalOp({ client: CLIENT, planId: "plan-call-1",
+    key: "id:secret",
     http: s.http, timeoutMs: 60_000, filmDelivery: "inline",
     sleep: async () => {}, ceilings: {}, references: [], premake,
     checklist: live.requiredGuidelines } as any,

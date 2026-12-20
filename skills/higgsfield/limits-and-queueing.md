@@ -21,8 +21,8 @@ Read this when planning many generations at once or handling a 429.
 - Some models carry their own limits; the pages do not list them, so
   read the console [S8].
 - Non-generation endpoints reject rather than queue. The one named:
-  `POST /v1/custom-references`, limited by the number of Soul ID
-  trainings at once; the example body says a maximum of 2 [S8].
+  `POST /v1/custom-references`, limited by the number of trainings at
+  once; the example body says a maximum of 2 [S8].
 - Successful responses carry no rate-limit headers of remaining
   capacity [S8]. Track your own in-flight count.
 
@@ -56,7 +56,7 @@ Beyond them, from the vendor's rate-limit page [S14606]:
 - A brief `503` with `code: admission_control_unavailable` and
   `retryable: true` means the queue could not take the job: retry
   with backoff and the same idempotency key.
-- The queue `429` is coded `account_queue_full`; the Soul ID training
+- The queue `429` is coded `account_queue_full`; the training
   limit answers with a plain `detail` string and no code, so parse
   both shapes.
 - Polling is the recovery path; a webhook is the primary signal.

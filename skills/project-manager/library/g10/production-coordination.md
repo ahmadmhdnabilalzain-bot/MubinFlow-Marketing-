@@ -44,7 +44,8 @@ whether the plan still holds when the day moves.
    report lists shots done and not done, overtime, damage, release
    forms, and the pick-up shots needed; update the plan the same day.
 9. Post: the dependency view turns to rounds: selects within two
-   working days, one round of consolidated feedback, a named decider
+   working days, a consolidated list per round (two rounds, 4qr), a
+   named decider
    ([consolidate feedback](../../playbooks/consolidate-feedback.md)).
 
 ## Day arithmetic, a worked example

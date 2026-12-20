@@ -28,17 +28,9 @@ Done when the sheet states route and reason in one line.
 
 ## Step 2: choose by shot type
 
-- Product on a clean background, or product in a scene: an image
-  model that edits from the client's photo. Marketing Studio Image
-  takes up to 16 reference images for editing and 1k, 2k or 4k
-  tiers [S22][S17607]. Grok Image takes up to ten references and
-  returns one image [S14][S17616].
-- Portrait, fashion or editorial look with no real person's
-  likeness: Soul 2, which offers seven aspect ratios, 720p or 1080p
-  and a seed [S21][S17606]. A trained character reference is a likeness: see
-  references-consistency.md.
-- Abstract background, texture, mood plate: any image model; choose
-  the cheapest that reaches the needed size. [judgment]
+- A still of any kind (a product on a clean background or in a scene, a
+  portrait, a plate): Nano Banana 3 through fal, made by the generation
+  specialist (LEDGER 4pc, 4ud, 4sg). No other picture model is a route.
 - Short clip from a still: Seedance 2.0 image to video (4 to 15
   seconds, 480p to 4k, optional last frame) [S15][S17600], or Kling 3.0
   image to video (3 to 15 seconds, optional last frame) [S19][S17604].
@@ -121,8 +113,7 @@ used (continuity). [judgment]
 - The brief names a real product or person: not this file; the route
   table decides first (route-decision.md), and a model is chosen only
   for a route that generates.
-- A still will do: an image model, the cheapest that reaches the size.
-  Soul 2 only for portrait or fashion looks with no real likeness.
+- A still will do: Nano Banana 3 through fal, at the size ordered.
 - Motion from the client's photograph: Seedance 2.0 image to video when
   the destination is a master up to 1080p and sound is a separate
   decision; Kling 3.0 when a multi-shot sequence from one start image

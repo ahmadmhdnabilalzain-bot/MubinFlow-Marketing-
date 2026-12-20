@@ -14,7 +14,9 @@ import { assemble, missingRules, poolNotice, DoorRefusal, registry,
 import { loadMap, parseCopy } from "./lib/pool-map.mjs";
 import { retrieve, termsOf, passagesOf, passageBlock }
   from "./lib/pool-retrieve.mjs";
-import { stripScoped } from "./lib/knowledge-pool.mjs";
+import { stripScoped, resolveServices, poolRecord }
+  from "./lib/knowledge-pool.mjs";
+import { openPool as loopPool } from "./lib/gen-loop-pool.mjs";
 
 const put = (root, rel, text) => {
   fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
@@ -359,15 +361,46 @@ test("retrieval: top passages of the service for the task, with ids", () => {
   assert.match(passageBlock(got), /### skills\//);
 });
 
-test("the passages ride the tail and the record, never the prefix", () => {
+test("the passages ride the message and the record, never the system", () => {
   const base = assemble("logo-designer", REPO,
     { service: "logo-and-identity" });
   const k = assemble("logo-designer", REPO, { service: "logo-and-identity",
     query: "five routes for a bakery logo wordmark sign avatar" });
   assert.equal(k.prefix, base.prefix);
-  assert.ok(k.tail.includes("## Passages of your service's pool"));
+  assert.ok(k.passageBlock.includes("## Passages of your service's pool"));
+  assert.ok(!k.tail.includes("## Passages"));
   assert.equal(k.pool.passages.length, k.passages.length);
   assert.ok(k.pool.passages.every((p) => p.id && p.sha));
   assert.equal(base.pool.passages, undefined);
   assert.equal(recordOf(k).pool.passages.length, k.passages.length);
+});
+
+test("pack scopes are dropped at the pool boundary; unknown refuses", () => {
+  assert.deepEqual(resolveServices(["always", "website"]), ["website"]);
+  assert.deepEqual(resolveServices(["logo", "website", "logo"]),
+    ["logo-and-identity", "website"]);
+  assert.deepEqual(poolRecord(["always", "agency-only", "seo-geo"]).services,
+    ["seo-geo"]);
+  assert.throws(() => resolveServices(["always"]), /names no service/);
+  assert.throws(() => resolveServices(["website", "zzz"]),
+    /no service "zzz"/);
+  assert.throws(() => resolveServices([]), /names no service/);
+});
+
+test("the loop's real pool takes pack scopes too, refuses unknown", () => {
+  const p = loopPool({ id: "j", services: ["always", "website"] },
+    undefined, {});
+  assert.deepEqual(p.services, ["website"]);
+  assert.throws(() => loopPool({ id: "j", services: ["always", "zzz"] },
+    undefined, {}), /no service "zzz"/);
+});
+
+test("every pack-scope id of org/services.json resolves or is ignored", () => {
+  const ids = JSON.parse(fs.readFileSync(path.join(REPO,
+    "org/services.json"), "utf8")).services.map((s) => s.id);
+  for (const id of ids) {
+    const map = loadMap(REPO);
+    if (map.ignore.includes(id)) continue;
+    assert.equal(resolveServices([id]).length, 1, id);
+  }
 });

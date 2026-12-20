@@ -1,7 +1,7 @@
 // The five steps at the lifecycle level (LEDGER 4ty, the lead's ruling):
 // a runner step of a document is already draft -> review -> adjust ->
 // final, host-validated, so the loop wraps it, never buffers it:
-//   1 pool    the services' segments go into the maker's shared block
+//   1 pool    the services' segments go before the maker's first message
 //   2 draft   the maker's `start`, filed for review, on Sonnet
 //   3 review  the signer's `sign-off`, on Opus
 //   4 adjust  the maker's `submit` after a return, on Sonnet
@@ -26,22 +26,23 @@ export function lifecycleOf(spec, deps, services) {
   const sign = spec.kind === "sign-off";
   return { cfg, pool,
     held: sign && reviewHeld(cfg),
-    /** The shared block with the segments of the pool in it. */
-    shared: (own) => `${own ?? ""}\n\n[pool segments (4ty, 4tz)]\n${block}`
-      .trim(),
+    /** The segments of the pool, to go before the first message. */
+    block: `[pool segments (4ty, 4tz)]\n${block}`,
     /** A trial's own model wins; else a maker is Sonnet, a signer Opus. */
     modelFor: (asked) => deps.model ?? (sign
       ? (isOpus(asked) ? asked : cfg.models.review)
       : (isSonnet(asked) ? asked : cfg.models.draft)),
-    /** The record of this step, beside its run. */
-    write: (dir, out) => {
-      const rec = { version: 1, job: `${spec.jobNumber}:${spec.artifact}`,
-        kind: "text", service: services.join(","), stage: STAGE[spec.kind],
-        step: spec.kind, pool: { segments: pool.segments.map((s) => ({
-          id: s.id, sha: s.sha })) }, draftModel: cfg.models.draft,
-        reviewModel: cfg.models.review, model: out.model,
-        status: out.ok ? (sign ? "signed-off" : "filed-for-review")
-          : "failed" };
+    /** The record of this step. */
+    record: (out) => ({ version: 1, job: `${spec.jobNumber}:${spec.artifact}`,
+      kind: "text", service: pool.services.join(","), stage: STAGE[spec.kind],
+      step: spec.kind, pool: { segments: pool.segments.map((s) => ({
+        id: s.id, sha: s.sha })) }, draftModel: cfg.models.draft,
+      reviewModel: cfg.models.review, model: out.model,
+      status: out.ok ? (sign ? "signed-off" : "filed-for-review")
+        : "failed" }),
+    /** The record, filed beside the step's run. */
+    write(dir, out) {
+      const rec = this.record(out);
       fs.writeFileSync(path.join(dir, `${spec.artifact}-${spec.agent}-`
         + `${spec.kind}.loop.json`), JSON.stringify(rec, null, 1));
       return rec;

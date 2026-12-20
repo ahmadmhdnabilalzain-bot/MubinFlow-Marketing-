@@ -16,7 +16,14 @@ import {
 } from "../../packages/worker-service/src";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 
-type Svc = { name: string; service: string; prefix: string; rows: {
+/** A journey parked by the owner's ruling, named with its ledger ids so
+ * that it is seen in every run and never skipped silently. */
+const PARKED_ADS = "the ads management service has its own form and "
+  + "workflow, not yet designed; scheduling is part of the content "
+  + "service (4ul)";
+
+type Svc = { name: string; service: string; prefix: string;
+  parked?: string; rows: {
   machine: string; pick?: string; preview: string; delivery: string;
   reminders: string; close: string } };
 const SERVICES: Svc[] = [
@@ -24,7 +31,8 @@ const SERVICES: Svc[] = [
     machine: "LOGO-06", pick: "LOGO-07", preview: "LOGO-10",
     delivery: "LOGO-13", reminders: "LOGO-15", close: "LOGO-16" } },
   { name: "social-campaigns", service: "paid-social", prefix: "CAM",
-    rows: { machine: "CAM-06", preview: "CAM-10", delivery: "CAM-08",
+    parked: PARKED_ADS, rows: { machine: "CAM-06", preview: "CAM-10",
+      delivery: "CAM-08",
       reminders: "CAM-15", close: "CAM-16" } },
 ];
 
@@ -61,6 +69,11 @@ async function driveLogo(w: World, client: string, order: string) {
 
 describe.each(SERVICES)("$name: the steps after payment", (s) => {
   describe.each(LANGS)("(%s)", (lang: Lang) => {
+    if (s.parked) {
+      it.skip(`PARKED (LEDGER 4un, 4uo): ${s.parked}: ${
+        Object.values(s.rows).join(", ")}`, () => {});
+      return;
+    }
     const setup = async () => {
       const t = new Trail(s.name, lang, `${s.prefix}-AR`);
       const w = await world();

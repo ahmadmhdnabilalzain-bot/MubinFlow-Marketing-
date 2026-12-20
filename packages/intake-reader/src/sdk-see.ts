@@ -9,7 +9,8 @@ import {
   query, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
 import { randomUUID } from "node:crypto";
-import { cleanEnv, knowledgeSystem } from "@payroll/marketing-runner";
+import { cleanEnv, knowledgeMessage, knowledgeSystem }
+  from "@payroll/marketing-runner";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
 
@@ -46,9 +47,10 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   return (r) => gatedCommand({ provider: "anthropic", model,
-    estimateUsd: 0.15 }, async (k) => {
+    query: r.prompt, estimateUsd: 0.15 }, async (k) => {
     const got = await seeOnce({ ...r,
-      system: knowledgeSystem(r.system, k) });
+      system: knowledgeSystem(r.system, k),
+      prompt: knowledgeMessage(r.prompt, k) });
     return { costUsd: got.costMicros / 1_000_000, units: {},
       requestId: randomUUID(), ...got };
   });
@@ -62,7 +64,6 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
         systemPrompt: r.system, tools: [], maxTurns: 1,
         permissionMode: "dontAsk", settingSources: [],
         persistSession: false, skills: [], agents: {}, cwd: home,
-        maxBudgetUsd: r.maxCostMicros / 1_000_000,
         abortController: abort,
         settings: { disableBundledSkills: true },
         env: cleanEnv(process.env, { HOME: home,

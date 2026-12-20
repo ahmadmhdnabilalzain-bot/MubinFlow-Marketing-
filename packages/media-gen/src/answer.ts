@@ -1,6 +1,13 @@
 // The adapters' refusals and failures, as data, with no key in them.
 import type { CostBasis, Failure, HttpResponse } from "./types";
 
+/** A render names the pool-carrying plan call that wrote its prompt
+ * (LEDGER 4tz); null when it does, else the refusal. */
+export const noPlan = (planId: string | undefined): Failure | null =>
+  typeof planId === "string" && planId !== "" ? null : refuse("a render "
+    + "carries the id of the pool-carrying plan call that produced its "
+    + "prompt; none was given (LEDGER 4tz)");
+
 /** An adapter's own refusal of a request: nothing was sent. */
 export const refuse = (message: string): Failure =>
   ({ ok: false, code: "invalid-input", message });

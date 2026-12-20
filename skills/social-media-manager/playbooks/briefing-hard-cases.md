@@ -15,8 +15,9 @@ in your head, in this order, then answer in plain words.
 
 1. Is it inside this service? Four, seven or a steady weekly rhythm of
    posts, carousels and reels, stories, scheduling, our own writing,
-   voice, music and design: yes. A crew, a creator, ads, a website, a
-   logo, email, a domain, a legal ruling, a refund: no.
+   voice, music and design: yes. A crew, a creator, ads, replies to
+   comments or DMs, a website, a logo, email, a domain, a legal ruling,
+   a refund: no.
 2. Is it safe? Does it break a client-side limit (his religion, his
    sector's rules, his privacy) or a limit of ours (a password, a
    guarantee, a claim of approval, an attack on a rival, another

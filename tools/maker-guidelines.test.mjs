@@ -34,7 +34,7 @@ test('the review bar is current and reaches every agent whole', () => {
   for (const a of WHO) {
     const t = assemble(a).text;
     assert.match(t, /The creative director's review bar/, a);
-    assert.match(t, /Pass mark 80 of 100/, a);
+    assert.match(t, /Pass mark 90 of 100/, a);
     assert.match(t, /Sign-off: must pass/, a);
   }
 });

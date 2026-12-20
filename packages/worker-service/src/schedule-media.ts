@@ -1,0 +1,45 @@
+// A post's files and settings, made ready at the moment of sending: each
+// file uploaded once (the same bytes are never uploaded twice, whatever
+// the platform), the public address attached as `mediaItems`, and for
+// TikTok the creator's allowed settings with a dry run first. The upload
+// ids come back so the post's record names the file that was posted.
+import {
+  mediaItem, sha256, tiktokSettingsFor, type createZernio, type MediaFile,
+} from "@payroll/marketing-connect-zernio";
+import type { ServiceRecords } from "./records";
+
+type Zernio = ReturnType<typeof createZernio>;
+const MEDIA = "schedule-media";
+export type Uploaded = { name: string; sha256: string; key: string };
+
+/** Uploads what has not been uploaded; the items to attach. */
+export async function attach(records: ServiceRecords, z: Zernio,
+  client: string, files: readonly MediaFile[]) {
+  const items: ReturnType<typeof mediaItem>[] = [];
+  const uploads: Uploaded[] = [];
+  for (const f of files) {
+    const sha = sha256(f.bytes);
+    const key = `${client}/${sha}`;
+    let kept = await records.get<{ publicUrl: string; key: string }>(
+      MEDIA, key);
+    if (!kept) {
+      const up = await z.upload(f);
+      kept = { publicUrl: up.publicUrl, key: up.key };
+      await records.put(MEDIA, key, kept);
+    }
+    items.push(mediaItem(kept.publicUrl, f));
+    uploads.push({ name: f.name, sha256: sha, key: kept.key });
+  }
+  return { items, uploads };
+}
+
+/** TikTok's settings for an account, and the dry run that says whether
+ * the post can be published; or why not. */
+export async function tiktokReady(z: Zernio, accountId: string,
+  dry: (settings: Record<string, unknown>) => Promise<boolean>):
+  Promise<{ settings: Record<string, unknown> } | { refused: string }> {
+  const s = tiktokSettingsFor(await z.tiktokInfo(accountId));
+  if ("refused" in s) return { refused: "tiktok-settings" };
+  return (await dry({ ...s })) ? { settings: { ...s } }
+    : { refused: "tiktok-dry-run" };
+}

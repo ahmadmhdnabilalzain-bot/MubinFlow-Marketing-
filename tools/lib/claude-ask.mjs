@@ -12,10 +12,10 @@ import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
-import { withKnowledge } from "./model-door.mjs";
+import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { isWarm, markWarm } from "./prefix-warmth.mjs";
-import { callCapUsd, estimateSeatUsd, seatCostProblem } from
+import { estimateSeatTokens, estimateSeatUsd } from
   "./seat-cost.mjs";
 
 /** What one call is held at against the cap, by model (the first runs:
@@ -78,18 +78,20 @@ const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
 
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. */
-export async function claudeAsk({ model, system = "", task, files = [] }) {
+export async function claudeAsk({ model, system = "", task, files = [],
+  step }) {
   const alias = aliasOf(model);
-  const content = contentOf(task, files);
   return gatedCommand({ provider: "anthropic", model, query: task,
+    stepKind: step === "review" ? "review" : "make",
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, files.length, warmth(k)) }, async (k) => {
+      task, files.length, warmth(k)),
+    expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
+      task, files.length) }, async (k) => {
     const full = withKnowledge(system, k);
-    // the cap of a call, held before it is made (LEDGER 4td)
-    const over = seatCostProblem(alias, full, task, callCapUsd(),
-      files.length, warmth(k));
-    if (over) throw new Error(`seat spend refused: ${over}`);
-    const j = await run(alias, full, content);
+    // no cap holds a call (LEDGER 4ui): its cost is logged against the
+    // estimate and a call over it is flagged
+    const j = await run(alias, full, contentOf(withPassages(task, k),
+      files));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix);
     const served = Object.keys(j.modelUsage ?? {});

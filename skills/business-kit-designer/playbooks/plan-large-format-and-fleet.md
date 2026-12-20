@@ -13,8 +13,8 @@ budget. Output is artwork and a brief for the maker, never the sign.
 
 The maker's written sheet and templates per vehicle model, the count of
 each model, the facade drawing and any landlord or authority limit, the
-nearest viewing point and the traffic speed, quotes (before VAT), the
-budget (with VAT or not), the date it must be on, the signed mark and
+nearest viewing point and the traffic speed, quotes and the budget on
+one stated basis, the date it must be on, the signed mark and
 its variants.
 
 ## Steps
@@ -62,7 +62,7 @@ its variants.
    Creative Director and a maker's sample; ask the maker about heat on
    vinyl and laminate.
 7. Fleet plan. Count vehicles by model and panel; price each package
-   per vehicle x count; sum; add VAT; compare with the budget. Show
+   per vehicle x count; sum; compare with the budget. Show
    every package against the budget and mark pass or fail: a full
    wrap for the whole fleet may fail where side and rear graphics
    pass. Add the facade option the same way, illuminated against not.
@@ -93,7 +93,7 @@ its variants.
 ## Quality gate
 
 Distance and read time per panel; letter size with rule; templates
-used; budget table with VAT; back-timed date; claims handled.
+used; budget table; back-timed date; claims handled.
 
 ## Output
 

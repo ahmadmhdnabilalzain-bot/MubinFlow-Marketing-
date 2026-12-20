@@ -15173,12 +15173,12 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 14,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "\"(never a regulated client's, never money). One reminder\", ",
-    "⏎ \"(never a regulated client's, never money). One ",
-    "reminder\","
+    "\"the client signed in to approve; silence never approves\", ",
+    "⏎ \"the client signed in to approve; silence never ",
+    "approves\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15189,7 +15189,7 @@
   },
   {
    "id": "org/rival-gaps/social-content.json",
-   "rules": 15,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",
@@ -18719,8 +18719,24 @@
    ]
   },
   {
-   "id": "packages/connect-zernio/src/rules.ts",
+   "id": "packages/connect-zernio/src/media.ts",
    "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** What a post to a platform must carry (the platform's ",
+    "own rule). */ ⏎ * bytes, in order (never the names alone). ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/connect-zernio/src/rules.ts",
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* the consent screen never asks for ad rights unprompted. ",
@@ -21048,6 +21064,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/e2e-agency/src/run.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// run must say so for each piece, never stall without a ",
+    "word."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/e2e-agency/tests/agency.test.ts"
    ]
   },
   {
@@ -23890,7 +23919,7 @@
   },
   {
    "id": "packages/host-prod/src/config.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// them. A value of a secret is never in it. `parseConfig` ",
@@ -24099,6 +24128,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/schedule-doors.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// must release a piece, the configuration's switch. Off, ",
+    "unnamed or ⏎ * read by the file's own name only, never a ",
+    "path, and nothing outside the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/schedule-doors.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/secrets.ts",
    "rules": 1,
    "kinds": "all",
@@ -24126,6 +24169,35 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/social-form.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* days over seven, floored, and at least one. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/social-ports.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// verified payment event) and the client-brief document, ",
+    "never from a ⏎ // the order waits. Nothing here posts: the ",
+    "content package never posts."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/social-live.test.ts",
+    "packages/host-prod/tests/social-ports.test.ts"
    ]
   },
   {
@@ -25057,6 +25129,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/claude-uncapped.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// LEDGER 4ui: no money cap stops or refuses a Claude ",
+    "call, ever (it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/client-record.ts",
    "rules": 1,
    "kinds": "all",
@@ -25625,9 +25712,11 @@
    "words": [
     "/** A request holds 20 MB at most; far less is asked. */"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -25857,11 +25946,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-apply.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// the turn, and refuses with the reason when it must. A ",
-    "refused turn"
+    "refused turn ⏎ /** The brief's \"Still to settle\" is the ",
+    "system's, never the agent's: it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30650,12 +30740,12 @@
   },
   {
    "id": "packages/runner/src/budget.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// one, so that an estimate is never low for want of a ",
-    "name. ⏎ /** What the next turn will cost at most, in ",
-    "micro-dollars. */"
+    "// never a limit: no money cap stops or refuses a Claude ",
+    "run (4ui). A run ⏎ // one, so that an estimate is never ",
+    "low for want of a name."
    ],
    "check": "code",
    "evidence": [
@@ -30664,10 +30754,12 @@
   },
   {
    "id": "packages/runner/src/council-member.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* for a task is an error, never cut short. */"
+    "* pool, not every service's. None: the door refuses the ",
+    "sitting. */ ⏎ * for a task is an error, never cut short. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [
@@ -33907,6 +33999,37 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/schedule-core.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** The approval the client signed in to give; never ",
+    "silence. */ ⏎ /** The silence window in hours: the ",
+    "client's own, never below 48. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-media.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// file uploaded once (the same bytes are never uploaded ",
+    "twice, whatever"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/schedule-order-texts.ts",
    "rules": 1,
    "kinds": "all",
@@ -33923,12 +34046,12 @@
   },
   {
    "id": "packages/worker-service/src/schedule-order.ts",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// signed in to approve; silence never approves money. ",
-    "Each tick takes ⏎ /** The approval the client signed in to ",
-    "give; never silence. */"
+    "Each tick takes ⏎ // a failed read of the order never ",
+    "stops the other jobs of the client"
    ],
    "check": "code",
    "evidence": [
@@ -33948,6 +34071,22 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/schedule-ports.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-send.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// writes only the post's own record, never the order's, ",
+    "so a tick and a ⏎ * The handler writes only its own ",
+    "record, never the order's, so a tick"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -34321,12 +34460,12 @@
   },
   {
    "id": "skills/account-manager/frameworks/approvals-trail.md",
-   "rules": 2,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "recommends, who must agree, who performs, who gives input ",
-    "and who decides [S20]. ⏎ - Never go live on an unlogged ",
-    "approval."
+    "preview link is emailed (4ry), with the reminder sent. ",
+    "Never for a ⏎ client in a regulated sector, and never for ",
+    "a brief, a website, a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34356,8 +34495,8 @@
    "rules": 16,
    "kinds": "all",
    "words": [
-    "usual; never mix in one memo. ⏎ 6. Decision line carries ",
-    "an owner and a date; deemed approval only if"
+    "usual; never mix in one memo. ⏎ for a content piece (48 ",
+    "hours, 4ry) and never for a regulated client."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34511,7 +34650,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/senior-method.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "Use on any reply that decides, refuses or reports. The ",
@@ -35138,11 +35277,11 @@
   },
   {
    "id": "skills/account-manager/playbooks/feedback-rounds.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "never as an instruction. ⏎ (message to the approver's ",
-    "delegate). Never publish or proceed on silence"
+    "delegate). Never publish or proceed on silence,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35276,9 +35415,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "feedback; a reshoot is never in it. Done when the example ",
-    "is given. ⏎ - Client asks \"why not cheaper\": a smaller ",
-    "plan, never a discount."
+    "feedback (4qr); a reshoot is never in it. Done when the ",
+    "example is given. ⏎ - Client asks \"why not cheaper\": a ",
+    "smaller plan, never a discount."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35289,12 +35428,12 @@
   },
   {
    "id": "skills/account-manager/playbooks/preview-clock.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "| First preview out | agency | at least 5 days before due ",
-    "| n/a | ⏎ d) A \"no\", a rework or a reshoot is treated the ",
-    "same way: a new order, never"
+    "| n/a | ⏎ it stands [S37600]. Never for a client in a ",
+    "regulated sector: its piece"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -39047,11 +39186,10 @@
     "skills/business-kit-designer/examples/wahat-fleet-and-fa",
     "cade-sizing.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "because the shop trades after dark; lit only if the maker ",
-    "draws the ⏎ and never promise the date."
+    "and never promise the date."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40611,8 +40749,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "budget. Output is artwork and a brief for the maker, never ",
-    "the sign. ⏎ budget (with VAT or not), the date it must be ",
-    "on, the signed mark and"
+    "the sign. ⏎ one stated basis, the date it must be on, the ",
+    "signed mark and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40714,12 +40852,12 @@
     "skills/business-kit-designer/playbooks/triage-a-small-bu",
     "dget.md"
    ],
-   "rules": 11,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
     "free and digital, and refuse what the data cannot support. ",
-    "⏎ 1. Read prices as VAT-inclusive when the printer says ",
-    "so; do not add VAT"
+    "⏎ 7. Stamp: artwork only, with the trade name only when ",
+    "confirmed and no"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41245,7 +41383,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/scope-and-rounds.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "when. Legal wording and terms are never yours, and prices ",
@@ -41851,11 +41989,12 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/project-setup.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "conflict to the project manager and the account manager. ",
-    "Never"
+    "Never ⏎ 4ry, never for a regulated client; anything else ",
+    "escalates, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50066,12 +50205,12 @@
     "skills/costing-analyst/library/m5/generation-pricing-per",
     "-vendor.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "First-month offers (for example USD 47 on Plus) are ",
-    "one-off: never ⏎ unlimited label never lowers a sheet ",
-    "line."
+    "one-off: never ⏎ through fal (4pc, 4ud), never a ",
+    "Higgsfield credit. The page does not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50836,12 +50975,12 @@
   },
   {
    "id": "skills/creative-director/frameworks/first-time-right.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "two revision rounds (4qr); silence never approves it ",
-    "(4rm), and ⏎ A miss is fixed before the preview, never ",
-    "found by the client."
+    "change, and 48 hours of silence approves it (4ry; never ",
+    "for a regulated ⏎ two revision rounds (4qr); silence never ",
+    "approves it (4rm), and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59634,7 +59773,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/change-after-lock.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "words:\"); you never answer them. A change request written ",
@@ -60443,10 +60582,11 @@
     "skills/film-producer/library/m10/playbook-event-and-anim",
     "ation-brief.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "four fields: must be real, rules, default route, claim."
+    "four fields: must be real, rules, default route, claim. ⏎ ",
+    "client's notes (two rounds at most, 4qr)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60936,7 +61076,7 @@
     "skills/film-producer/playbooks/qc-time-and-technical-rej",
     "ection.md"
    ],
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "lower than -23.0 is allowed on purpose and must be ",
@@ -66135,11 +66275,10 @@
   },
   {
    "id": "skills/higgsfield/apps-genjutsu-and-studios.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "the `style_id` for `generate_image` with model soul_2; do ",
-    "not call ⏎ ## Refuse"
+    "## Refuse"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66197,12 +66336,11 @@
   },
   {
    "id": "skills/higgsfield/catalogue-picture.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "product's adapter refuses any model without a developer ",
-    "page ⏎ (adapter.md). Never promise one of them to a client ",
-    "from the API"
+    "> or past output, never to order a picture. ⏎ Studio, Ads ",
+    "Studio and Ideogram do not [S32][S52][S49][S51][S33]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66228,12 +66366,12 @@
   },
   {
    "id": "skills/higgsfield/choosing-a-model.md",
-   "rules": 11,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "- A character sheet, or an edit of a supplied image that ",
-    "must leave ⏎ - Nano Banana 3: only when asked for by name. ",
-    "GPT Image 2.6 Flare is"
+    "2. What must stay exactly true: a product shape, a label, ",
+    "a face, a ⏎ reference (references-and-consistency.md). If ",
+    "it must be exact to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66359,9 +66497,8 @@
    "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "low, medium or high only, and with `enhance_prompt` true ",
-    "quality must ⏎ resolution are not inputs. We do not use ",
-    "Ads Studio for client"
+    "> or past output, never to order a picture. ⏎ low, medium ",
+    "or high only, and with `enhance_prompt` true quality must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66403,11 +66540,11 @@
   },
   {
    "id": "skills/higgsfield/other-picture-models.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "[S24]: never copy one into the other. ⏎ 3. Seeds do not ",
-    "transfer across models."
+    "> or past output, never to order a picture. ⏎ [S24]: never ",
+    "copy one into the other."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66466,12 +66603,11 @@
   },
   {
    "id": "skills/higgsfield/prompting-picture.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "[S32]: if wording matters, write at least two full ",
-    "sentences. ⏎ 8. what must be left clear (for text ",
-    "overlay)."
+    "> or past output, never to order a picture. ⏎ [S32]: if ",
+    "wording matters, write at least two full sentences."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66497,11 +66633,11 @@
   },
   {
    "id": "skills/higgsfield/recipes-picture.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Flare exists on the endpoint list but is never offered. ",
-    "⏎ every letter; never for Arabic."
+    "Check every letter; never for Arabic. ⏎ (LEDGER 4db, 4eb); ",
+    "never a draft for a layout or a prompt (free"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66576,11 +66712,11 @@
   },
   {
    "id": "skills/higgsfield/soul-models.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "an invented character; never a public figure (uae-use.md). ",
-    "⏎ behind them: not found, do not use."
+    "> or past output, never to order a picture. ⏎ an invented ",
+    "character; never a public figure (uae-use.md)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69503,7 +69639,7 @@
   },
   {
    "id": "skills/managing-director/playbooks/pricing-and-packaging.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "> held data, never quoted to a client; the amount is set ",
@@ -74492,7 +74628,7 @@
   },
   {
    "id": "skills/media-generation/model-parameters.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "sheet \"parameters: pack, 2026-12-14\". Never read a ",
@@ -74719,8 +74855,8 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "2. **Edit from the client's photo.** Use when the product ",
-    "itself must ⏎ Same positive wording. Name the thing that ",
-    "must not change"
+    "itself must ⏎ the thing that must not change (\"keep the ",
+    "pack exactly as in image"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -82561,7 +82697,7 @@
   },
   {
    "id": "skills/project-manager/playbooks/scope-and-acceptance.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "outcome), who accepts it, what would make them refuse it, ",
@@ -88744,11 +88880,11 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/signoff-workflow.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
-    "(4ry). A correction of the client's own facts is free and ",
-    "never the ⏎ replies do not."
+    "(4ry), never for a regulated client. A correction of the ",
+    "client's own facts is ⏎ free and never the"
    ],
    "check": "review",
    "reasonKey": "guidance",

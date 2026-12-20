@@ -26,7 +26,8 @@ tied to this pack's other files. [judgment]
    the measured inputs support, write `viewer-or-check`, and the line
    stays provisional until confirmed under rule 7.
 5. Total: the sum of the eleven lines, 110 at most.
-6. Go to sign-off only when: the total is at least 85; no line is
+6. Go to sign-off only when: the total is at least 99 of 110 (the 90 of 100
+   pass mark, LEDGER 4uc); no line is
    below 6; no line is `not scored`; no line is still provisional.
    Otherwise return the cut with notes. [judgment] A Hook, Story or
    Clarity line below the floor is a structural return to the creative

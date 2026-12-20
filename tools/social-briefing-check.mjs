@@ -1,4 +1,4 @@
-// Code checks of one briefing chat (LEDGER 4kg, 4uk, 4um, 4rz): what a
+// Code checks of one briefing chat (LEDGER 4kg, 4uk, 4um, 4ul): what a
 // regex can prove about the agent's messages. The grader (a Sonnet
 // with a written rubric) judges the rest. Each check returns faults.
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";

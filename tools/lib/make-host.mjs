@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
-import { withKnowledge } from './model-door.mjs';
+import { withKnowledge, withPassages } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
@@ -134,21 +134,29 @@ function sinkOf(dir, spec, events) {
 function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
-    service: spec.service ?? 'website',
+    service: spec.service,
     step: spec.name ?? spec.artifact, role: spec.agent,
     root: deps.jobsRoot, preBrief: spec.artifact === 'client-brief' },
   async () => {
-    const model = lc.modelFor(r.model);
+    const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      estimateUsd: estimateUsdOf(limits) }, async (k) => {
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
+    async (k) => {
       const end = await inner.run({ ...r, model,
-        system: withKnowledge(r.system, k) });
-      return { costUsd: end.costMicros / 1e6, units: {},
+        system: withKnowledge(r.system, k),
+        first: withPassages(r.first, k) });
+      return { costUsd: end.costMicros / 1e6, units: unitsOf(end),
         requestId: randomUUID(), answer: end };
     });
     return got.answer;
   }) };
 }
+
+/** What a run's usage line records, with the cache figures. */
+const unitsOf = (end) => ({ tokensIn: (end.usage?.inputTokens ?? 0)
+  + (end.usage?.cachedTokens ?? 0), tokensOut: end.usage?.outputTokens ?? 0,
+cacheRead: end.usage?.cachedTokens ?? 0,
+cacheWrite: end.usage?.cacheWriteTokens ?? 0 });
 
 /** Runs one agent step: `spec` { agent, kind ('start'|'sign-off'|
  * 'submit'), artifact, version, name, todo, builtFrom, period, shared,
@@ -160,7 +168,12 @@ export async function runStep(w, spec, deps = {}) {
     pkg('runner/src/index.ts'));
   const step = { kind: spec.kind, artifact: spec.artifact,
     version: spec.version, by: spec.agent };
-  const lc = lifecycleOf(spec, deps, SERVICES);
+  let lc;
+  try { lc = lifecycleOf(spec, deps, SERVICES); } catch (e) {
+    // a refused pool is a failed step with its reason (LEDGER 4tz)
+    return { ok: false, events: [], text: '', costUsd: 0,
+      why: `pool-refused: ${e.message}` };
+  }
   if (lc.held) return { ok: false, held: true, events: [], text: '',
     costUsd: 0, why: 'review held (4ua): the document waits for its '
       + 'review, nothing is signed off' };
@@ -175,7 +188,8 @@ export async function runStep(w, spec, deps = {}) {
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
-    shared: lc.shared(spec.shared),
+    ...(spec.shared ? { shared: spec.shared } : {}),
+    ...(deps.loop ? { loop: deps.loop } : {}),
     ...(deps.jobsRoot ? { jobsRoot: deps.jobsRoot } : {}) });
   const tools = w.tools.forRun({ client: w.client, agent: spec.agent,
     task, step });

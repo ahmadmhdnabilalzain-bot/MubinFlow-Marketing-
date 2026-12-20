@@ -1,0 +1,289 @@
+W-BRIEFS reply gate, search-optimisation live rerun, 2026-12-20 (LEDGER 4kl, 4ui, 4kg).
+Real: runChat, Sonnet through the door, scripted client. Held: Opus review
+(4ua), judging (4sm). New: the owner-terms gate at the exit of every chat
+reply and brief section (intake-chat.ts termsOf); every try is shown below
+as "[try] sent back because" (why the try before it was refused) and
+"[try] said". Refused-then-fixed: 5 replies carrying "AI" (4kl) were sent
+back and shown again in "smart" words; 5 more were sent back because a
+reworded deliverable line no longer matched the read-back.
+COST: 24 calls, USD 8.784. Expected: about 8 calls, cold opening
+0.47 to 0.59, warm 0.07 to 0.08, so about USD 2.2. Actual 8.78: every
+refused try is one more call (16 more than the earlier run), and 17
+of 24 calls were cold (0.45 to 0.50) where 7 were warm (0.07 to
+0.08): the cache was not reused between most calls of this run; the cause
+is not known (not shown by the usage line). Not re-run for cost.
+FOUND BY THIS RUN: the agent wrote its own "Not yet answered" section in
+the brief (below), stale at the end; the filter that keeps only the
+system's "Still to settle" did not match that heading. Closed afterwards
+(intake-chat-apply.ts SETTLE; test intake-chat-settle.test.ts "however it
+words the heading"); the brief below is the run's, unedited.
+==================================================================
+W-BRIEFS search-optimisation, 2026-12-20; cap none (4ui)
+SCRIPTED ANSWERS (tools/fixtures/w-briefs-answers.mjs):
+  opening: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. We want more cake orders by phone and WhatsApp: about 12 a month now, 35 within six months. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning with local dates. Our website is example.com.
+  when /name|number|reach|contact|approv/i: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example.
+  when /sell|buyer|offer|what do you/i: We bake date-and-cardamom loaves, pastries and celebration cakes in Sharjah; our buyers are families and small offices ordering for gatherings.
+  when /competitor|choose you|different|why/i: Our rivals are Dune Ovens and Marina Crumb. People pick us because everything is baked the same morning in our own kitchen with local dates.
+  when /language|arabic/i: Arabic and English, Arabic first.
+  when /site|rank|cited|admire|like/i: I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites.
+  when /copy|case stud|reviews|photos|logo|written|made/i: We have photos and a logo. We need page copy and more reviews written.
+  when /route|lean on|direction|first\?/i: Local visibility first: maps, reviews and area pages.
+  when /priorit|pages|services|products|matter most/i: Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait.
+  when /branch|area|locat|profile/i: One kitchen in Sharjah serving Sharjah, Dubai and Ajman, with one Google Business Profile.
+  when /search console|analytics|editor|access/i: My nephew Omar holds Search Console, analytics and the website editor, and can add you.
+  when /who changes|developer|agency|redesign|move/i: Omar changes the site on WordPress; no redesign is planned.
+  when /date|begin|start|when/i: Please begin on Sunday 3 January 2027.
+  when /licen|permit/i: No licence number needs to show on pages.
+  when /yes|approve|deliver|list|confirm/i: Yes, that list is right. I approve it.
+  [try] sent back because: -
+  [try] said: Welcome, and thank you for ordering SEO, GEO, AEO, AIO and SXO with us. I have your contact as Kestrel Bakery, +971500000000: is that right? And please tell me in your own words what the business does, who your customers are, and what you sell.
+
+START: {"ok":true}
+  [try] sent back because: -
+  [try] said: Thank you, Noor. I have your number as +971 50 000 0000 (WhatsApp) and owner@kestrel.example, and your site as example.com. I've noted that you want phone and WhatsApp cake orders to rise from about 12 a month to 35 within six months.
+
+Two questions on look and material:
+1. Which two or three sites rank well or get quoted in your field, or which do you admire? Tell me what you like about each. If none come to mind, say "show me three directions" and I'll lay them out.
+2. Do you already have page copy, reviews, photos and a logo we can use, or should some of them be written or made? Please answer for each of the four.
+
+CLIENT 1: Hello, I am Noor, owner of Kestrel Bakery in Sharjah, +971 50 000 0000 (WhatsApp), owner@kestrel.example. We bake date-and-cardamom loaves, pastries and celebration cakes for families and small offices. We want more cake orders by phone and WhatsApp: about 12 a month now, 35 within six months. Our rivals are Dune Ovens and Marina Crumb; people choose us because everything is baked the same morning with local dates. Our website is example.com.
+AGENT: Thank you, Noor. I have your number as +971 50 000 0000 (WhatsApp) and owner@kestrel.example, and your site as example.com. I've noted that you want phone and WhatsApp cake orders to rise from about 12 a month to 35 within six months. Two questions on look and material: 1. Which two or three sites rank well or get quoted in your field, or which do you admire? Tell me what you like about each. If none come to mind, say "show me three directions" and I'll lay them out. 2. Do you already have page copy, reviews, photos and a logo we can use, or should some of them be written or made? Please answer for each of the four.
+[ok=true ready=false spent=0.936]
+  [try] sent back because: -
+  [try] said: Thank you, Noor. I've noted your route as local visibility first: maps, reviews and area pages. I've also noted that you have photos and a logo, and that we need to write the page copy and help you collect more reviews. I've recorded example.com/cakes as a reference, for its clear layout and warm photos.
+
+Next, the scope:
+1. Which cakes, products or pages matter most to rank first (for example celebration cakes), and which can wait?
+2. How many branches or areas do you serve, and does each have a Google Business Profile?
+3. Should the work be in English, Arabic or both? Arabic is written in Modern Standard Arabic.
+
+CLIENT 2: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. We have photos and a logo. We need page copy and more reviews written. Local visibility first: maps, reviews and area pages.
+AGENT: Thank you, Noor. I've noted your route as local visibility first: maps, reviews and area pages. I've also noted that you have photos and a logo, and that we need to write the page copy and help you collect more reviews. I've recorded example.com/cakes as a reference, for its clear layout and warm photos. Next, the scope: 1. Which cakes, products or pages matter most to rank first (for example celebration cakes), and which can wait? 2. How many branches or areas do you serve, and does each have a Google Business Profile? 3. Should the work be in English, Arabic or both? Arabic is written in Modern Standard Arabic.
+[ok=true ready=false spent=1.411]
+  [try] sent back because: -
+  [try] said: Thank you, Noor. I've noted the following:
+- The work will be in Arabic and English, with Arabic first.
+- Celebration cakes and date-and-cardamom loaves come first. Catering boxes can wait.
+- You have one kitchen in Sharjah, serving Sharjah, Dubai and Ajman, with one Google Business Profile.
+
+Now the technical side:
+1. Who can give us Search Console, analytics and website editor access?
+2. Who changes your website (an agency, a developer or you)? Are any redesigns or moves planned?
+3. By what date should the work begin?
+
+CLIENT 3: Arabic and English, Arabic first. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. We have photos and a logo. We need page copy and more reviews written. Local visibility first: maps, reviews and area pages. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. One kitchen in Sharjah serving Sharjah, Dubai and Ajman, with one Google Business Profile.
+AGENT: Thank you, Noor. I've noted the following: - The work will be in Arabic and English, with Arabic first. - Celebration cakes and date-and-cardamom loaves come first. Catering boxes can wait. - You have one kitchen in Sharjah, serving Sharjah, Dubai and Ajman, with one Google Business Profile. Now the technical side: 1. Who can give us Search Console, analytics and website editor access? 2. Who changes your website (an agency, a developer or you)? Are any redesigns or moves planned? 3. By what date should the work begin?
+[ok=true ready=false spent=1.890]
+  [try] sent back because: -
+  [try] said: Thank you, Noor. I have it that Omar holds Search Console, analytics and the WordPress editor, and that he can add us. He should do that by invitation, so no one needs to share a password. No redesign is planned, and we begin on Sunday 3 January 2027.
+
+One last question. Does a bakery in Sharjah need a licence or permit number shown on your pages, such as your trade licence or a food-business permit? We only show the numbers you give us, and we never claim compliance.
+
+CLIENT 4: Arabic and English, Arabic first. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. One kitchen in Sharjah serving Sharjah, Dubai and Ajman, with one Google Business Profile. My nephew Omar holds Search Console, analytics and the website editor, and can add you. Omar changes the site on WordPress; no redesign is planned. Please begin on Sunday 3 January 2027.
+AGENT: Thank you, Noor. I have it that Omar holds Search Console, analytics and the WordPress editor, and that he can add us. He should do that by invitation, so no one needs to share a password. No redesign is planned, and we begin on Sunday 3 January 2027. One last question. Does a bakery in Sharjah need a licence or permit number shown on your pages, such as your trade licence or a food-business permit? We only show the numbers you give us, and we never claim compliance.
+[ok=true ready=false spent=2.370]
+  [try] sent back because: -
+  [try] said: Thank you, Noor. I have noted that no licence number will show on your pages. Here is the exact list of what we will deliver:
+
+1. A search and AI-answer visibility audit of example.com, as a read from outside, with the baseline of about 12 orders a month.
+2. A keyword map for celebration cakes and date-and-cardamom loaves. Arabic and English are researched as two separate markets.
+3. An SEO change set for Omar to apply on WordPress. We do not edit your live site ourselves.
+4. Page copy written for you in Modern Standard Arabic first, then English. It covers the two priority product pages and the area pages for Sharjah, Dubai and Ajman. Each page opens with a short direct answer, and the FAQs carry FAQ markup.
+5. A prepared update for your single Google Business Profile, ready for you to submit, plus a plan for gathering genuine reviews.
+6. A monthly ranking and visibility report, with Arabic and English shown separately.
+
+Catering boxes wait for later. We promise no rankings or order numbers. Work begins Sunday 3 January 2027, and Omar adds us by invitation, so no passwords are shared.
+
+Please press Approve or say yes if this list is right.
+  [try] sent back because: owner terms refused this reply; say it again without what they refuse: 4kl (say "smart", never "AI", unless a product integrates AI tools): "A search and AI-answer visibility audit of example.com, as a read from outside, with the baseline of about 12 orders a month."
+  [try] said: Thank you, Noor. I've noted that no licence number needs to show on your pages. Here is the exact list of what we will deliver, starting Sunday 3 January 2027:
+
+1. A visibility read of example.com from outside, covering search and smart assistants, with your baseline of about 12 cake orders a month.
+2. A keyword and question map in Arabic (Modern Standard Arabic) and English, Arabic first. Celebration cakes and date-and-cardamom loaves come first, and catering boxes come later.
+3. A Google Business Profile plan for your Sharjah kitchen, prepared for your approval.
+4. A plan for area pages covering Sharjah, Dubai and Ajman.
+5. Page copy written for the priority pages in Arabic and English. Each heading gets a short direct answer, and your photos and logo are used.
+6. A list of site changes for Omar to apply on WordPress after you approve them. We never take a password.
+7. A plan for gathering more real customer reviews. We write no fake reviews.
+8. A monthly ranking report. It promises no rank or result.
+
+Please press Approve or say yes if this is right. Tell me if you want anything changed.
+  [try] sent back because: ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: A visibility read of example.com from outside, covering search and smart assistants, with the baseline of about 12 cake orders a month | A keyword and question map in Arabic (Modern Standard Arabic) a)
+  [try] said: Thank you, Noor. I've recorded that no licence number needs to show on your pages. Here is the exact list of what we will deliver:
+
+1. A visibility read of example.com from outside, covering search and AI assistants, with your baseline of about 12 cake orders a month.
+2. A keyword and question map in Arabic (Modern Standard Arabic) and English, with Arabic first. It covers celebration cakes and date-and-cardamom loaves for Sharjah, Dubai and Ajman. Catering boxes come later.
+3. A technical and content audit of example.com, plus a list of site changes for Omar to apply on WordPress. Nothing goes live until you release it.
+4. New Arabic and English copy for the priority pages, with a direct answer under each heading and FAQs. Maps, reviews and area pages come first.
+5. A complete Google Business Profile plan for your one Sharjah kitchen, prepared for you to release.
+6. A plan and wording for asking real customers for more reviews. We never write or buy reviews.
+7. Structured data and the llms.txt files for the site, prepared for Omar to apply.
+8. A monthly ranking and visibility report, starting Sunday 3 January 2027. It tracks calls and WhatsApp orders against your 12-a-month baseline and your target of 35. We promise the work and the measurement, not a rank or an order count.
+
+Access is by invitation only, so no passwords are shared. We use your existing photos and logo. Please press Approve or say yes if this list is right.
+  [try] sent back because: owner terms refused this reply; say it again without what they refuse: 4kl (say "smart", never "AI", unless a product integrates AI tools): "A visibility read of example.com from outside, covering search and AI assistants, with your baseline of about 12 cake orders a month."
+  [try] said: Thank you, Noor. I have it that no licence number needs to show on your pages, so we will show none. Here is the exact list of what we will deliver:
+
+1. A visibility read of example.com from outside, covering search and smart assistants, with your baseline of about 12 cake orders a month.
+2. An Arabic and English keyword map, Arabic first, for celebration cakes and date-and-cardamom loaves. Catering boxes come later.
+3. A local visibility plan: your Sharjah Google Business Profile, a plan to gather more reviews, and area pages for Sharjah, Dubai and Ajman.
+4. Page copy written for you in Modern Standard Arabic and English for the priority pages. Each page opens with a short direct answer. You already have the photos and logo.
+5. A change list for Omar to apply on WordPress. Nothing goes live without your release, and access is by invitation, with no passwords shared.
+6. A monthly ranking report that tracks phone and WhatsApp cake orders against your baseline. We promise no rank or result.
+
+Work begins Sunday 3 January 2027. Please press Approve or say yes if this is right, or tell me what to change.
+
+CLIENT 5: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. My nephew Omar holds Search Console, analytics and the website editor, and can add you. Omar changes the site on WordPress; no redesign is planned. Please begin on Sunday 3 January 2027. No licence number needs to show on pages.
+AGENT: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. My nephew Omar holds Search Console, analytics and the website editor, and can add you. Omar changes the site on WordPress; no redesign is planned. Please begin on Sunday 3 January 2027. No licence number needs to show on pages.
+[ok=false ready=false spent=4.981 notice=ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: An Arabic and English keyword map, Arabic first, for celebration cakes and date-and-cardamom loaves; catering boxes later. | A local visibility plan: Sharjah Google Business Profile, a review-gatherin)]
+  [try] sent back because: ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: An Arabic and English keyword map, Arabic first, for celebration cakes and date-and-cardamom loaves; catering boxes later. | A local visibility plan: Sharjah Google Business Profile, a review-gatherin)
+  [try] said: Thank you, Noor. I've noted that no licence number needs to show on your pages. Here is the exact list of what we will deliver. Please read it, then press Approve or say yes:
+
+1. An Arabic and English keyword map, Arabic first, for celebration cakes and date-and-cardamom loaves. Catering boxes come later.
+2. A local visibility plan: a complete Google Business Profile for your Sharjah kitchen, a review-gathering plan, and area pages for Sharjah, Dubai and Ajman.
+3. Page copy written in Arabic (Modern Standard Arabic) and English for the priority pages. Each heading gets a short direct answer, and the pages carry a questions-and-answers section.
+4. A search audit of example.com, plus a list of changes for Omar to apply on WordPress once you approve them. We never edit your live site ourselves.
+5. An AI-answer visibility plan: structured data, an AI-readable summary file, and a fixed set of Arabic and English test questions, with a log of the results.
+6. A review of the first screen and enquiry path of your cake pages, so phone and WhatsApp orders are easy to make.
+7. A monthly report on rankings and on phone and WhatsApp cake orders, measured against your current 12 a month. It tracks progress toward 35. It does not promise that result.
+
+Access comes by invitation from Omar, so no passwords are shared. Work begins on Sunday 3 January 2027.
+  [try] sent back because: owner terms refused this reply; say it again without what they refuse: 4kl (say "smart", never "AI", unless a product integrates AI tools): "An AI-answer visibility plan: structured data, an AI-readable summary file, and a fixed set of Arabic and English test questions, with a log of the results."
+  [try] said: Thank you, Noor. I've noted that no licence number needs to show on your pages. Here is the exact list of what we will deliver:
+
+1. A search and answer-visibility audit of example.com: indexing, speed, page structure and structured data.
+2. An Arabic-first keyword and question map, with English alongside, for celebration cakes and date-and-cardamom loaves. Catering boxes come later.
+3. A local visibility plan for your one Sharjah Google Business Profile: a review-gathering plan and area pages for Sharjah, Dubai and Ajman.
+4. Page copy for the priority pages, written in Modern Standard Arabic and in English. You supply the photos and logo.
+5. A change list for Omar to apply on WordPress. Each change is prepared for your release first.
+6. Structured data, a plain summary file for smart assistants, and a fixed set of Arabic and English test questions. Results go in a dated log.
+7. A monthly ranking report with the starting figure of about 12 orders a month and your target of 35. It reports what we measure and promises no rank or result.
+
+Work starts Sunday 3 January 2027. Omar adds us by invitation, so no passwords are shared. Please press Approve or say yes if this list is right.
+  [try] sent back because: ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: Arabic-first keyword and question map (Modern Standard Arabic, with English) for celebration cakes and date-and-cardamom loaves; catering boxes later | Local visibility plan for the one Sharjah Google)
+  [try] said: Thank you, Noor. I've noted that no licence number needs to show on your pages, so none will appear. Here is the exact list of what we will deliver:
+
+1. Search look at example.com and a technical audit once Omar adds us by invitation (no passwords shared).
+2. Arabic-first keyword and question map (Modern Standard Arabic, with English) for celebration cakes and date-and-cardamom loaves. Catering boxes come later.
+3. Local visibility plan for your one Sharjah Google Business Profile, with the edits prepared for your release. The plan covers the Sharjah, Dubai and Ajman areas.
+4. Area pages for Sharjah, Dubai and Ajman, written in Arabic and English.
+5. Page copy for the cake and loaf pages, in Arabic and English. We write it because you don't have any yet.
+6. Change set for Omar to apply on WordPress, with structured data and the AI-assistant files, once you release it.
+7. A plan to collect more genuine customer reviews, with reply drafts. We won't write fake reviews.
+8. A baseline of your 12 phone and WhatsApp cake orders a month, and a monthly ranking report. The 35-orders target is a goal, not a promise.
+
+Nothing goes live or is posted without your release. If this is right, please press Approve or say yes.
+  [try] sent back because: owner terms refused this reply; say it again without what they refuse: 4kl (say "smart", never "AI", unless a product integrates AI tools): "Change set for Omar to apply on WordPress, with structured data and the AI-assistant files, once you release it."
+  [try] said: Thank you, Noor. I've noted that no licence number needs to show on your pages. Here is the exact list of what we will deliver:
+1. A search and answer visibility review of example.com, done through the access Omar gives us by invitation.
+2. An Arabic-first, then English, keyword map for celebration cakes and date-and-cardamom loaves. Catering boxes come later.
+3. A local visibility plan for your one Google Business Profile, with area pages for Sharjah, Dubai and Ajman, and a plan for gathering more reviews.
+4. Page copy in Modern Standard Arabic and in English for the priority pages. We use your photos and logo.
+5. A change set for Omar to apply on WordPress, with structured data and the assistant-readable files, once you release it.
+6. A monthly ranking report that tracks phone and WhatsApp cake orders against your baseline of about 12 a month. We promise the work and the measurement, not a result.
+Work begins on Sunday 3 January 2027. Please press Approve or say yes if this is right.
+
+CLIENT 6: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. My nephew Omar holds Search Console, analytics and the website editor, and can add you. Omar changes the site on WordPress; no redesign is planned. Please begin on Sunday 3 January 2027. No licence number needs to show on pages.
+AGENT: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. My nephew Omar holds Search Console, analytics and the website editor, and can add you. Omar changes the site on WordPress; no redesign is planned. Please begin on Sunday 3 January 2027. No licence number needs to show on pages.
+[ok=false ready=false spent=6.770 notice=ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: A search and answer visibility review of example.com, done through access Omar gives by invitation | An Arabic-first, then English, keyword map for celebration cakes and date-and-cardamom loaves; cate)]
+  [try] sent back because: ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: A search and answer visibility review of example.com, done through access Omar gives by invitation | An Arabic-first, then English, keyword map for celebration cakes and date-and-cardamom loaves; cate)
+  [try] said: Thank you, Noor. I have noted that no licence number needs to show on your pages, so none will appear. Here is the exact list of what we will deliver:
+1. A search and answer visibility review of example.com, done through access Omar gives us by invitation. No passwords are shared.
+2. An Arabic-first, then English, keyword map for celebration cakes and date-and-cardamom loaves. Catering boxes come later.
+3. A Google Business Profile plan for your Sharjah kitchen, covering Sharjah, Dubai and Ajman. You release it before anything changes.
+4. A plan for area pages for Sharjah, Dubai and Ajman.
+5. Page copy for the priority pages, written in Modern Standard Arabic and in English. You approve it before it is used.
+6. A change list for Omar to apply on your WordPress site, with structured data and the files AI assistants read. We do not edit your live site ourselves.
+7. A review-request plan, with wording you send to your own customers. No fake reviews.
+8. A monthly report on calls and WhatsApp cake orders against today's baseline of about 12 a month. We do not promise a result.
+Work begins on Sunday 3 January 2027. Please press Approve or say yes if this list is right. If you want anything changed, tell me.
+  [try] sent back because: owner terms refused this reply; say it again without what they refuse: 4kl (say "smart", never "AI", unless a product integrates AI tools): "A change list for Omar to apply on your WordPress site, with structured data and the files AI assistants read."
+  [try] said: Thank you, Noor. I've noted that no licence number needs to show on your pages. Here is the exact list of what we will deliver, starting Sunday 3 January 2027:
+
+1. A search audit of example.com, with findings ranked by how much they matter to cake orders.
+2. A keyword map for celebration cakes and date-and-cardamom loaves, with Arabic and English as separate lists. It covers Sharjah, Dubai and Ajman.
+3. Page copy written by us for the priority pages, in Modern Standard Arabic first and then English. Catering boxes wait.
+4. A change list for Omar to apply on your WordPress site: titles, descriptions, headings, links and structured data.
+5. A short direct-answer paragraph and an FAQ for each priority page, so search and smart assistants can quote you correctly.
+6. Area pages for Sharjah, Dubai and Ajman, plus the files that smart assistants read.
+7. A completion plan for your Google Business Profile, prepared for you to submit.
+8. A review-request plan with customer wording, which you send yourself.
+9. A monthly report on rankings and on phone and WhatsApp cake orders, against your starting point of about 12 a month. We promise no rank or result.
+
+Omar adds us by invitation, so no password is shared. Please press Approve or say yes if this list is right. Tell me if you want to change anything.
+  [try] sent back because: ready: set `deliverables` and read the exact list back to the client in `say`, line by line, in the same words (not shown: A keyword map for celebration cakes and date-and-cardamom loaves, Arabic and English as separate lists, covering Sharjah, Dubai and Ajman | A monthly report on rankings and on phone and WhatsApp cake )
+  [try] said: Thank you, Noor. I've recorded that no licence number needs to show on your pages, so we will show none. Here is the exact list of what we will deliver:
+
+1. A keyword map for celebration cakes and date-and-cardamom loaves. Arabic and English are separate lists, covering Sharjah, Dubai and Ajman.
+2. A search audit of example.com, covering indexing, speed and the Arabic and English page pairs. We start it once Omar adds us by invitation. No passwords are shared.
+3. A prioritised change set for Omar to apply on WordPress. We do not edit your live site ourselves.
+4. Page copy written for you, Arabic first in Modern Standard Arabic, then English. It covers celebration cakes, date-and-cardamom loaves and area pages for Sharjah, Dubai and Ajman. Each page opens with a short direct answer.
+5. A plan for your one Google Business Profile, with a complete listing and a way to gather genuine reviews. You approve it before anything goes live.
+6. Structured data and an llms.txt file for the site, prepared for Omar to install.
+7. A monthly report on rankings and on phone and WhatsApp cake orders. It starts from your figure of about 12 a month, against your target of 35. We promise no result.
+
+Work begins on Sunday 3 January 2027. Please press Approve or say yes if this is right, or tell me what to change.
+
+CLIENT 7: I am Noor, the owner. My number is +971 50 000 0000, on WhatsApp too, and my email is owner@kestrel.example. I admire example.com/cakes for its clear prices-free layout and warm photos; no other sites. We have photos and a logo. We need page copy and more reviews written. Celebration cakes and date-and-cardamom loaves matter most; catering boxes can wait. My nephew Omar holds Search Console, analytics and the website editor, and can add you. Omar changes the site on WordPress; no redesign is planned. Please begin on Sunday 3 January 2027. No licence number needs to show on pages.
+AGENT: Thank you, Noor. I've recorded that no licence number needs to show on your pages, so we will show none. Here is the exact list of what we will deliver: 1. A keyword map for celebration cakes and date-and-cardamom loaves. Arabic and English are separate lists, covering Sharjah, Dubai and Ajman. 2. A search audit of example.com, covering indexing, speed and the Arabic and English page pairs. We start it once Omar adds us by invitation. No passwords are shared. 3. A prioritised change set for Omar to apply on WordPress. We do not edit your live site ourselves. 4. Page copy written for you, Arabic first in Modern Standard Arabic, then English. It covers celebration cakes, date-and-cardamom loaves and area pages for Sharjah, Dubai and Ajman. Each page opens with a short direct answer. 5. A plan for your one Google Business Profile, with a complete listing and a way to gather genuine reviews. You approve it before anything goes live. 6. Structured data and an llms.txt file for the site, prepared for Omar to install. 7. A monthly report on rankings and on phone and WhatsApp cake orders. It starts from your figure of about 12 a month, against your target of 35. We promise no result. Work begins on Sunday 3 January 2027. Please press Approve or say yes if this is right, or tell me what to change.
+[ok=true ready=true spent=8.784]
+
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"search-order"}
+
+THE DOOR'S USAGE LINES (/tmp/claude-0/s/806851832365/scratchpad/jobs-search-optimisation-3/internal/INT-intake-kestrel-bakery)
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.459907,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/client-onboarding/playbooks/write-client-brief.md#L1-113","sha":"ce4aeb23c6a4ae27"},{"id":"skills/client-onboarding/library/discovery/staged-questions.md#L1-49","sha":"a0a1007be3c8d76b"},{"id":"skills/client-onboarding/SKILL.md#L171-199","sha":"fb809c7bf4073840"},{"id":"skills/client-onboarding/playbooks/collect-access-assets.md#L56-82","sha":"0d1fb774bdf26f84"},{"id":"skills/client-onboarding/frameworks/goal-and-ceiling.md#L1-41","sha":"5624cec899e16ecc"},{"id":"skills/client-onboarding/frameworks/goal-and-ceiling.md#L42-76","sha":"49a97d5a53bc60b2"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.475793,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/client-onboarding/playbooks/write-client-brief.md#L1-113","sha":"ce4aeb23c6a4ae27"},{"id":"skills/client-onboarding/library/discovery/staged-questions.md#L1-49","sha":"a0a1007be3c8d76b"},{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/client-onboarding/frameworks/goal-and-ceiling.md#L1-41","sha":"5624cec899e16ecc"},{"id":"skills/client-onboarding/frameworks/goal-and-ceiling.md#L42-76","sha":"49a97d5a53bc60b2"},{"id":"skills/client-onboarding/frameworks/data-protection-at-intake.md#L1-35","sha":"8092ac1bd9369d21"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.475164,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/client-onboarding/library/discovery/staged-questions.md#L1-49","sha":"a0a1007be3c8d76b"},{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"},{"id":"skills/measurement/library/examples/tracking-build-clinic.md#L45-115","sha":"5e1e33ef0628fd0d"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"},{"id":"skills/measurement/library/examples/tracking-build-b2b.md#L44-114","sha":"4c081cfedc09592a"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.478888,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"},{"id":"skills/uae-market/arabic-address-forms.md#L1-34","sha":"63c04b0f62938e1e"},{"id":"skills/measurement/library/examples/tracking-build-clinic.md#L45-115","sha":"5e1e33ef0628fd0d"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.479869,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/ai-search/playbooks/first-90-days.md#L1-37","sha":"8d7d2a7cfa5a04b7"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/measurement/library/examples/tracking-build-clinic.md#L45-115","sha":"5e1e33ef0628fd0d"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.495038,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.494902,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/client-onboarding/examples/visibility-baseline-worked.md#L69-100","sha":"89e0c53273aa823e"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"},{"id":"skills/ai-search/arabic-prompt-sets.md#L87-121","sha":"926485608d392f59"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.493277,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/client-onboarding/examples/visibility-baseline-worked.md#L69-100","sha":"89e0c53273aa823e"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.074027,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/client-onboarding/examples/visibility-baseline-worked.md#L69-100","sha":"89e0c53273aa823e"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.495732,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.07251,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/client-onboarding/examples/visibility-baseline-worked.md#L69-100","sha":"89e0c53273aa823e"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.48588,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/client-onboarding/examples/visibility-baseline-worked.md#L69-100","sha":"89e0c53273aa823e"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.082486,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.081004,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.488764,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.073222,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.489087,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"},{"id":"skills/ai-search/arabic-prompt-sets.md#L87-121","sha":"926485608d392f59"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.081097,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.493368,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/client-onboarding/examples/visibility-baseline-worked.md#L69-100","sha":"89e0c53273aa823e"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.49574,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"},{"id":"skills/ai-search/arabic-prompt-sets.md#L87-121","sha":"926485608d392f59"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.495843,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.071713,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/google-data/places-details-photos.md#L74-112","sha":"ac11f647d816ffae"},{"id":"skills/client-onboarding/examples/noor-bakery-plain-intake.md#L1-32","sha":"6e0934ed57f6b9c9"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.499364,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/google-data/places-text-search.md#L56-88","sha":"a15d4de00ce131ee"},{"id":"skills/google-data/places-details-photos.md#L1-41","sha":"32aa6329b3d2d846"},{"id":"skills/google-data/places-text-search.md#L1-55","sha":"82a72716926a47cf"},{"id":"skills/ai-search/arabic-and-bilingual.md#L1-40","sha":"8d437fc741c238cc"},{"id":"skills/ai-search/arabic-prompt-sets.md#L87-121","sha":"926485608d392f59"},{"id":"skills/ai-search/playbooks/first-90-days.md#L1-37","sha":"8d7d2a7cfa5a04b7"}]}}
+{"step":"intake-chat","role":"client-onboarding","model":"claude-sonnet-5-5","outcome":"ok","costUsd":0.45092,"rulesVersion":"c1b464bf45b0","pool":{"services":["seo-geo"],"segments":[{"id":"seo-geo/rules","sha":"bbf3d05a32873eca"},{"id":"seo-geo/order-steps","sha":"2bf4199a816890e3"}],"passages":[{"id":"skills/ai-search/playbooks/first-90-days.md#L1-37","sha":"8d7d2a7cfa5a04b7"},{"id":"skills/google-data/pagespeed-recipes.md#L1-46","sha":"9310836849929216"},{"id":"skills/measurement/library/examples/tracking-build-clinic.md#L1-44","sha":"1872411a5c25e348"},{"id":"skills/ai-search/arabic-and-bilingual.md#L94-125","sha":"21772c7f90deb612"},{"id":"skills/ai-search/arabic-prompt-sets.md#L87-121","sha":"926485608d392f59"},{"id":"skills/ai-search/shopping-and-local.md#L34-82","sha":"9a45d6b99ed68557"}]}}
+
+model calls 24, total USD 8.784 (cap Infinity)
+OPUS REVIEW STEP: held (4ua); judging: held (4sm); not run, not counted as passed.
+
+THE BRIEF (state.brief of the signed chat):
+## Business
+Kestrel Bakery, Sharjah. Owner: Noor. Date-and-cardamom loaves, pastries and celebration cakes, baked fresh each morning, for families and small offices.
+## Goal
+Cake orders by phone and WhatsApp: about 12 a month now (client's figure), target 35 within six months.
+## Why us and rivals
+Baked the same morning with local dates. Rivals: Dune Ovens, Marina Crumb.
+## Site
+example.com. Site read still to be done.
+## Route
+Local visibility first: maps, reviews and area pages.
+## References
+example.com/cakes: clear layout and warm photos.
+## Assets
+Client has photos and a logo. Page copy to be written; more reviews to be gathered.
+## Scope
+Priority: celebration cakes and date-and-cardamom loaves; catering boxes later. One Sharjah kitchen serving Sharjah, Dubai, Ajman; one Google Business Profile. Arabic first (Modern Standard Arabic), then English.
+## Not yet answered
+Access, developer, start date, licence, deliverables.
+## Technical
+example.com on WordPress. Omar (nephew) holds Search Console, analytics and editor and adds us by invitation; no passwords shared. No redesign planned. Start Sunday 3 January 2027.
+## Licence
+No licence number to show on pages.
+
+GATE gateClientText(brief): pass (sections: ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok)
+QUESTION SET COMPLETENESS: missing=[] problems=[] ready=true review={"enough":true,"gaps":[],"later":["The brief's 'Not yet answered' line (access, developer, start date, licence, deliverables) is out of date. The floor and the Technical and Licence lines now answer all of these, so remove or update it.","The site read is 'still to be done' and has no named checker or date. The audit begins when Omar's invitation arrives, so name who chases it and by when.","The benchmark example.com/cakes is the client's own domain and shows only a layout and photo style. Name a real rival or leading bakery reference.","Give the current Google Business Profile and review state, and the baseline for Arabic against English visibility.","Say how the 12 orders a month figure is measured, since the report depends on it.","Say whether the client's photos and logo are cleared for use, and who holds the files."],"by":"account-manager","briefVersion":10,"scenario":"new","at":"2026-12-20T11:05:02.053Z"}
+

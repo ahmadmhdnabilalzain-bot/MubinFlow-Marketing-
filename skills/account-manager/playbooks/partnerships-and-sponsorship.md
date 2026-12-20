@@ -61,7 +61,7 @@ no make-good, no data access, no activation budget):
 - Exclusivity scope: narrow to the category and the territories the
   client will use.
 - Approvals: 15 working days against launch dates leaves no float;
-  ask for 3 to 5 and deemed approval on silence.
+  ask for 3 to 5 working days.
 - Payment: tranches tied to delivery in place of 50 per cent on
   signing.
 - Make-goods: equal value if events are cancelled or moved.

@@ -11,13 +11,15 @@ import { loopWriter } from './social-loop.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
-/** The job's ports. `agents` (a test's own writer and seats, at the
- * seat boundary) replaces the model's; nothing else changes.
+/** The job's ports. `briefOf` (the host's reader of the signed
+ * client-brief document) replaces the order record's brief. `agents`
+ * (a test's own writer and seats, at the seat boundary) replaces the
+ * model's; nothing else changes.
  * `records` is the host's (the database in production, files in a
  * trial); `base` holds the pieces' pictures;
  * `jobsRoot` holds the metered job folders and the signed briefs. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
-  platform = 'instagram', agents: given }) {
+  platform = 'instagram', agents: given, briefOf: bookBrief }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -34,12 +36,12 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   // seat's return). A test's own agents replace all of them.
   const agents = given ? runnerAgents : { ...runnerAgents,
     write: loopWriter(claudeAsk) };
-  const briefOf = async (c, o) => {
+  const briefOf = bookBrief ?? (async (c, o) => {
     const f = await records.get('social-facts', `${c}/${o}`);
     if (!f?.brief) throw new Error(`order ${o}: no confirmed brief`);
     return { business: f.brief.business, sector: f.brief.sector,
       goals: f.brief.goals, tone: f.brief.tone };
-  };
+  });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     job: (o) => `INT-social-${String(o).toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')}` });

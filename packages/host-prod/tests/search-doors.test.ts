@@ -10,6 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { newSearchOrder, tickSearchOrder }
   from "@payroll/marketing-worker-service";
 import { searchDoors, verdictOf, type Ask } from "../src";
+import { clientApprove } from "../../worker-service/src/search-client";
 
 let server: Server, site = "";
 beforeAll(async () => {
@@ -63,6 +64,13 @@ describe("the search order over its production doors", () => {
         if (step === "payment") o.paid = true;
         void proof;
       }
+      // LEDGER 4sy, 4ry: the change set is shown to the client and the
+      // order waits for their approval before the hand-over
+      const shown = await tickSearchOrder(o, ports, "2026-12-20", rules);
+      expect(shown.waitingFor).toBe("client-approval");
+      expect(o.done).toContain("preview");
+      expect(o.done).not.toContain("handover");
+      expect(clientApprove(o).ok).toBe(true);
       const r = await tickSearchOrder(o, ports, "2026-12-20", rules);
       expect(r.waitingFor).toBeNull();
       expect(o.done).toEqual(expect.arrayContaining(["audit-technical",

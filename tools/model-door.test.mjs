@@ -119,9 +119,9 @@ test("planted: a raw call to a model host is named", () => {
 test("planted: a door call that never carries its knowledge", () => {
   const bad = "await gatedCommand({ provider: 'anthropic' }, "
     + "async () => ask(system));";
-  assert.match(fileProblems("tools/y.mjs", bad)[0], /never puts/);
-  assert.deepEqual(fileProblems("tools/y.mjs", "gatedCommand(s, "
-    + "async (k) => ask(withKnowledge(sys, k)));"), []);
+  assert.match(fileProblems("tools/y.mjs", bad).join(), /never puts/);
+  assert.deepEqual(fileProblems("tools/y.mjs", "gatedCommand({ query: t "
+    + "}, async (k) => ask(withKnowledge(sys, k)));"), []);
 });
 
 function job(role, service) {
@@ -403,8 +403,8 @@ test("the rules come in the registry's order, every call", () => {
     .filter((id) => mine.has(id));
   const k = assemble("web-developer");
   assert.deepEqual(k.rules.modules.map((m) => m.id), ids);
-  const at = ids.filter((i) => k.prefix.includes(`### ${i}`)).map((i) =>
-    k.prefix.indexOf(`### ${i}`));
+  const at = ids.filter((i) => k.prefix.includes(`\n### ${i}\n`)).map((i) =>
+    k.prefix.indexOf(`\n### ${i}\n`));
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
 });
 

@@ -86,25 +86,15 @@ Sheets cost each kind on the dearer of the allowed models.
   framing [S19]. Priced per output second at 0.6518 `[unverified]`,
   x 1 / 0.9, 2026-12-11.
 
-## Higgsfield pictures: GPT Image 2.6
-- Not in the API catalogue [S2]. Quoted in credits: 2 credits for a 2K
-  picture at high quality, 0.75 at the default, 2026-12-10 (the
-  host's cost estimate for the request, [S3]). Sheets use 2 credits.
+## Higgsfield credits: film only
+- No Higgsfield picture model has a rate on this card. Pictures are Nano
+  Banana 3 through fal, the only route (4pc, 4ud, 4sg); see above.
 - Credit price, plan page read 2026-12-14 [S3], monthly billing at the
   list price (the first-month price is never used): Plus USD 59 a month
   for 1,200 credits = USD 0.0492 a credit; Ultra USD 129 for 3,000 =
   USD 0.0430; Ultra 6,000 for USD 250 = 0.0417; Ultra 9,000 for USD 375
-  = 0.0417. Annual billing: Plus USD 360 a year = 0.025 a credit. A
-  2-credit still = USD 0.098 on Plus monthly. Use the door the agency
-  pays.
-- 2026-12-11, earlier: Plus USD 49 for 1,000 credits = 0.049; Ultra
-  USD 129 for 3,000 = 0.043. 2026-12-10, earlier: USD 59 for 1,200 =
-  0.0492; annual 0.0375. Today's page matches the 2026-12-10 monthly
-  figure, so the 2026-12-11 Plus line was a transient reading.
-- The 2 credits for a 2K high-quality GPT Image 2.6 picture was read
-  2026-12-10 from the host's request estimate [S3] and not re-read
-  today (the estimate needs the account); it stands, `[unverified]`
-  for today.
+  = 0.0417. Annual billing: Plus USD 360 a year = 0.025 a credit. Use
+  the door the agency pays.
 
 ## Gemini (Google AI Studio, paid tier)
 - Gemini 4 Carbon, per million tokens, used for film reads: input USD
@@ -115,7 +105,7 @@ Sheets cost each kind on the dearer of the allowed models.
   requests route to Carbon, so no sheet names Argon.
 - Film input is 100 tokens a second at the default resolution [S5].
 - Reference only: Hydrogen 1.50 / 7.50, Omni 1.2 Flash per second
-  720p about 0.07, Nano Banana 2.1 1K 0.0336 [S5].
+  720p about 0.07 [S5].
 
 ## ElevenLabs (API)
 - Eleven v4 speech, per 1,000 characters, USD 0.08, 2026-12-14 [S4];
@@ -263,11 +253,11 @@ of the total)
   marked `[unverified]` when the page cannot be read, never an empty
   guess. Over 30 days, treat as unreadable.
 ## Higgsfield tiers: attempts, 2026-12-14
-The Seedance 2.5 tier rates and the 2-credit GPT Image figure were tried
-again through a browser render of the pricing page and the model docs
-(the page shows a sale banner and no per-second tiers; the docs show
-parameters, not prices). The estimate endpoint needs the account key.
-The 2026-12-10 readings stand, tagged `[unverified]`.
+The Seedance 2.5 tier rates were tried again through a browser render
+of the pricing page and the model docs (the page shows a sale banner
+and no per-second tiers; the docs show parameters, not prices). The estimate
+endpoint needs the account
+key. The 2026-12-10 readings stand, tagged `[unverified]`.
 
 ## Readings of 2026-12-14
 Page text saved as plain text; SHA-256 of that text; read by the Costing

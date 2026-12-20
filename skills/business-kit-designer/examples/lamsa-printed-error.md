@@ -39,14 +39,14 @@ By 12:30 v9 from the corrected sheet, with the owner's written
 confirmation of the number and a working page; digital proof 14:00;
 the client's authorised person approves and orders before the 16:00
 cut-off. Reprint AED 780 plus a 50 per cent express uplift is AED
-1,170 before VAT (AED 1,228.50 with VAT). Normal turnaround is two
+1,170. Normal turnaround is two
 days and misses opening; express delivers Wednesday by 17:00. New QR
 decoded and scanned on two phones.
 
 ## Remedy table
 
 Method: every option costed, the refused one beside its price. Printer
-figures are the quote; dirhams before VAT, rounded.
+figures are the quote; dirhams, rounded.
 
 Each row: option; what it fixes; cost; delivery; risk.
 - Full reprint, normal: all 1,200; AED 780; Thu after 10:00, too late;

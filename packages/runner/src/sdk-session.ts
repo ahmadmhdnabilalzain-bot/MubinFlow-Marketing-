@@ -33,7 +33,8 @@ function content(r: ToolReply) {
 function usageOf(u: Record<string, number> | undefined): RunUsage {
   return { inputTokens: u?.["input_tokens"] ?? 0,
     outputTokens: u?.["output_tokens"] ?? 0,
-    cachedTokens: u?.["cache_read_input_tokens"] ?? 0 };
+    cachedTokens: u?.["cache_read_input_tokens"] ?? 0,
+    cacheWriteTokens: u?.["cache_creation_input_tokens"] ?? 0 };
 }
 
 /** An in-process tool server that shows the model each tool's JSON
@@ -78,9 +79,7 @@ function options(r: SessionRequest, seen: string[]): Options {
   permissionMode: "dontAsk", settingSources: [], persistSession: false,
   skills: [], agents: {}, settings: { disableBundledSkills: true },
   maxTurns: r.limits.maxTurns,
-  // no money limit when none is set (LEDGER 4nd)
-  ...(Number.isFinite(r.limits.maxCostMicros)
-    ? { maxBudgetUsd: r.limits.maxCostMicros / 1e6 } : {}),
+  // no money limit on a Claude run (LEDGER 4ui)
   abortController: ctl };
 }
 
@@ -120,9 +119,10 @@ export class Follow {
     this.paid.set(id, { ...usageOf(u), inputTokens:
       (u?.["input_tokens"] ?? 0) + (u?.["cache_creation_input_tokens"] ?? 0) });
     const all = [...this.paid.values()];
-    const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + x[k], 0);
+    const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + (x[k] ?? 0), 0);
     return { inputTokens: sum("inputTokens"),
-      outputTokens: sum("outputTokens"), cachedTokens: sum("cachedTokens") };
+      outputTokens: sum("outputTokens"), cachedTokens: sum("cachedTokens"),
+      cacheWriteTokens: sum("cacheWriteTokens") };
   }
 
   private call(b: Msg): void {
@@ -168,7 +168,7 @@ export class Follow {
     const sub = msg["subtype"] as string;
     const reason = sub === "success" ? "finished"
       : sub === "error_max_turns" ? "max-turns"
-        : sub === "error_max_budget_usd" ? "max-cost" : "error";
+        : "error";
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),

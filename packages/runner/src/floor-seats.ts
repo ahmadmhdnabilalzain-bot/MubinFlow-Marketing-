@@ -27,7 +27,7 @@ export type MarketingFloorSeatsConfig = { root: string;
 export function marketingMeteredSeat(inner: MarketingCouncilMember,
   c: { job: string; step: string; role: string; estimateUsd: number;
     /** The service(s) of the job: the door (4tz) refuses a call with none. */
-    service?: string | readonly string[];
+    service?: string | readonly string[] | undefined;
     /** What an ask may cost at most, when it is not one figure. */
     estimateOf?: (a: Parameters<MarketingCouncilMember["ask"]>[0]) =>
       number }):
@@ -36,6 +36,7 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     const r = await withUsage({ job: c.job, step: c.step, role: c.role,
       service: c.service },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,
+        stepKind: a.phase === "review" ? "review" : "make",
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
           ?? c.estimateUsd }, async (k) => {
         // the door's knowledge and rules go into the seat's system

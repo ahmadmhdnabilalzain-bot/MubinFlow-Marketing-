@@ -67,7 +67,8 @@ describe("client", () => {
     const z = createZernio({ apiKey: "k", http });
     expect(await z.connect(IN)).toBe("https://x.test/auth");
     const out = await z.post({ content: "a", idempotencyKey: "k",
-      publishNow: true,
+      publishNow: true, mediaItems: [{ type: "image", url:
+        "https://cdn.test/a.jpg" }],
       platforms: [{ platform: "instagram", accountId: "a" }] });
     expect(out.outcome).toBe("partial");
     expect(seen.every((r) => r.url.startsWith(

@@ -6,7 +6,7 @@ The proof that the briefing agent of the social content service (LEDGER
 4ul, 4um) is ready for whatever a UAE client brings, not only for the
 examples the owner gave. It has three parts:
 
-- `scenarios.json`: 48 fictional client personas. No real person or
+- `scenarios.json`: 50 fictional client personas. No real person or
   business. Each has a sector, an emirate, a language, a mood, facts the
   client reveals only when asked, things he raises on his own, the
   areas of the first meeting his case needs (`needs`), what the agent

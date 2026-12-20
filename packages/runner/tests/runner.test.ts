@@ -4,7 +4,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { MarketingAgentRun } from "@payroll/contract";
 import { createRunner } from "../src";
-import { END, TASK, clock, fakeHost, make, scripted } from "./kit";
+import { loopConfig } from "../../../tools/lib/gen-loop-config.mjs";
+import { END, ROOT, TASK, clock, fakeHost, make, scripted } from "./kit";
 
 describe("the prompt and tools", () => {
   it("builds the prompt only from the agent's file and its packs",
@@ -25,11 +26,10 @@ describe("the prompt and tools", () => {
         expect(r.system).toContain(`\`${id}\``);
       }
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
-      // The model is the one the agent's file names (LEDGER 4hg).
-      const file = readFileSync(new URL(
-        "../../../agents/client-onboarding/agent.md", import.meta.url),
-      "utf8");
-      expect(r.model).toBe(/^model: (\S+)$/m.exec(file)![1]);
+      // A maker's step runs on Sonnet (LEDGER 4ty), whatever the agent's
+      // file names; the pool segments go before the first message.
+      expect(r.model).toBe("claude-sonnet-5-5");
+      expect(r.first).toContain("## segment ");
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");
     });
@@ -193,13 +193,12 @@ describe("the run", () => {
       expect(r.ok && r.run).toMatchObject({ state: "failed",
         errorData: "limit: more than 10 turns" });
     });
-  it("ends past the cost limit as failed", async () => {
+  it("does not fail a run for its cost (LEDGER 4ui)", async () => {
     const { runner } = make(scripted(async () => ({
-      costMicros: 6_000_000 })));
+      reason: "finished" as const, costMicros: 6_000_000 })));
     const r = await runner.run(TASK.client, { task: TASK,
       tools: fakeHost().host });
-    expect(r.ok && r.run.state).toBe("failed");
-    expect(r.ok && r.run.errorData).toBe("limit: past the cost limit");
+    expect(r.ok && r.run.state).toBe("done");
   });
   it("aborts the session when time runs out", async () => {
     const s = scripted(async (r) => {
@@ -298,4 +297,38 @@ describe("the port", () => {
     expect(s.seen).toEqual([]);
     expect(events).toEqual([]);
   });
+});
+
+describe("the pool boundary (LEDGER 4tz)", () => {
+  // the shipped config, the real pool: no stub segments
+  const real = (services: readonly string[]) => {
+    const s = scripted(async () => undefined);
+    const runner = createRunner({ root: ROOT, session: s, limits: {
+      maxTurns: 10, maxSeconds: 30, maxCostMicros: 5_000_000 }, clock,
+    services, loop: loopConfig(), sink: { event: () => undefined },
+    ids: () => "00000000-0000-4000-8000-000000000001" });
+    return { s, runner };
+  };
+  it("drops pack scopes such as 'always' and still opens the pool",
+    async () => {
+      const { s, runner } = real(["always", "website"]);
+      const r = await runner.run(TASK.client, { task: TASK,
+        tools: fakeHost().host });
+      expect(r.ok).toBe(true);
+      expect(s.seen[0]!.first).toContain("website/rules");
+      expect(s.seen[0]!.first).not.toContain("always/");
+    });
+  it("refuses an unknown service loudly, as a failed run, not a retry",
+    async () => {
+      const { s, runner } = real(["no-such-service"]);
+      const r = await runner.run(TASK.client, { task: TASK,
+        tools: fakeHost().host });
+      expect(r.ok).toBe(false);
+      if (!r.ok) {
+        expect(r.code).toBe("pool-refused");
+        expect(r.code).not.toBe("unavailable");
+        expect(r.message).toContain("no-such-service");
+      }
+      expect(s.seen).toHaveLength(0);
+    });
 });

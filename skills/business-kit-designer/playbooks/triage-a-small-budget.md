@@ -8,14 +8,14 @@ free and digital, and refuse what the data cannot support.
 
 ## Inputs
 
-The signed mark, the printer's price list (say whether VAT is in it),
+The signed mark, the printer's price list as quoted,
 the total budget, the date it is needed, the printer's turnaround, what
 the data sheet holds (licence, certificate, company number).
 
 ## Steps
 
-1. Read prices as VAT-inclusive when the printer says so; do not add VAT
-   again. Done when each price is marked in or out.
+1. Read prices exactly as the printer states them; add nothing. Done
+   when each price is as quoted.
 2. Find the idea in the mark and the trade (a teapot, a leaf, a hand),
    not in decoration. One printed object carries it; every other item
    is free and digital. Done when the idea is one sentence.
@@ -84,7 +84,7 @@ same checks, payment in advance.
 
 ## Quality gate
 
-Within budget with VAT read correctly; reserve kept; idea in one object;
+Within budget with prices read as quoted; reserve kept; idea in one object;
 no claim, number or face without a source; hand-off note carries the
 client-responsibility words.
 
@@ -96,7 +96,7 @@ Kit plan, spend table, free digital items and four answers, in
 ## Failure modes
 
 - Spending the reserve on a finish; a typo then has no cure.
-- Treating a quoted price as ex-VAT and overshooting.
+- Adding charges to a quoted price and overshooting.
 
 ## Effort
 

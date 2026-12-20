@@ -44,6 +44,8 @@ async function ask(ctx, step, model, task, files = []) {
     segments: ctx.pool.segments, job: ctx.job });
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
+  // a render made from this text names this call as its plan (4tz)
+  ctx.planId = a.callId;
   ctx.record.calls.push({ step, model: a.model ?? model,
     segments: ctx.pool.segments.map((s) => s.sha) });
   return a.text;
@@ -60,7 +62,7 @@ async function draftStep(ctx, media) {
     madeBy: ctx.job.madeBy, inputs: ctx.job.inputs ?? [], prompt: text },
   { config: ctx.job.premakeConfig });
   const render = await ctx.ports.render({ plan: text, stage: "draft",
-    job: ctx.job });
+    job: ctx.job, planId: ctx.planId });
   noteRender(ctx.record, render);
   return { text, render };
 }
@@ -99,7 +101,7 @@ async function finalStep(ctx, adjusted, media) {
   let content = adjusted;
   if (media) {
     const r = await ctx.ports.render({ plan: adjusted, stage: "final",
-      job: ctx.job });
+      job: ctx.job, planId: ctx.planId });
     noteRender(ctx.record, r);
     content = r.content;
   }

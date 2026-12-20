@@ -11,7 +11,8 @@ import {
   VENDOR_HOSTS, vendorEstimate, vendorRow,
 } from "./usage-vendors.mjs";
 import {
-  anthropicActual, anthropicBatchActual, anthropicEstimate, BATCH_RESULTS,
+  anthropicActual, anthropicBatchActual, anthropicBatchSubmitted,
+  anthropicEstimate, BATCH_CREATE, BATCH_RESULTS,
 } from "./usage-anthropic.mjs";
 import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
@@ -86,6 +87,7 @@ export function isPaid(r) {
   }
   if (r.provider === "anthropic") {
     return r.method === "POST" ? r.path === "/v1/messages"
+      || BATCH_CREATE.test(r.path)
       : r.method === "GET" && BATCH_RESULTS.test(r.path);
   }
   if (r.method !== "POST") return false;
@@ -104,6 +106,9 @@ export function isPaid(r) {
 /** The model a request names. */
 export function modelOf(r) {
   if (r.provider === "anthropic") {
+    if (BATCH_CREATE.test(r.path)) {
+      return r.json?.requests?.[0]?.params?.model ?? "unknown";
+    }
     return BATCH_RESULTS.test(r.path) ? "batch" : r.json?.model ?? "unknown";
   }
   if (r.provider === "google") {
@@ -360,7 +365,8 @@ export function readAnswer(r, e, status, headers, body) {
   if (r.provider === "anthropic") {
     const a = BATCH_RESULTS.test(r.path)
       ? anthropicBatchActual(Buffer.from(body).toString("utf8"), priceRow)
-      : anthropicActual(e, j, priceRow);
+      : BATCH_CREATE.test(r.path) ? anthropicBatchSubmitted(j)
+        : anthropicActual(e, j, priceRow);
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {

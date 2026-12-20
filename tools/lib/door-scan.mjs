@@ -25,6 +25,12 @@ export const NOT_CALLS = {
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
 };
 
+/** Door callers that send no task text to retrieve from (and why). */
+export const NO_QUERY = {
+  "packages/runner/src/floor-seats.ts": "a council question holds 2,000 "
+    + "characters, so no passages ride in it; its rules ride in the system",
+};
+
 /** Files that pass a caller's usage context on: the caller names the
  * service (LEDGER 4tz). */
 export const SERVICE_FROM_CALLER = {
@@ -39,7 +45,7 @@ export const SDK_WRAPPED = {
   "packages/runner/src/council-member.ts": "marketingMeteredSeat",
 };
 
-const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/
+export const code = (t) => t.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/
   .test(l)).join("\n");
 
 /** The problems of one file, given its repo-relative name and text. */
@@ -65,9 +71,21 @@ export function fileProblems(name, text) {
     out.push(`${name}: runs a model session with sdkSession outside `
       + "doorSession");
   }
+  if (CMD.test(t) && !/\bquery\b/.test(t) && !NO_QUERY[name]) {
+    out.push(`${name}: calls through gatedCommand without a \`query\`: `
+      + "the door retrieves passages from the task it sends (4tz)");
+  }
   if (CMD.test(t) && !CARRIES.test(t)) {
     out.push(`${name}: calls through gatedCommand but never puts the `
       + "door's knowledge into the call");
+  }
+  // a wrapper is not trusted by its name: the CALL SITE of a council
+  // member must meter it itself (W-DOOR, 4tz)
+  if (/marketingClaudeCouncilMember\(/.test(t)
+    && !/marketingMeteredSeat\(/.test(t)
+    && !/council-member\.ts$/.test(name)) {
+    out.push(`${name}: builds a council member and never meters it `
+      + "(marketingMeteredSeat) at this call site");
   }
   if (/(?<![.\w])(\w+\.)?withUsage\(/.test(t) && !/service/i.test(t)
     && !SERVICE_FROM_CALLER[name]) {
@@ -76,7 +94,7 @@ export function fileProblems(name, text) {
   return out;
 }
 
-function walk(dir, out = []) {
+export function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (/^(node_modules|dist|tests?|lab|\.)/.test(e.name)) continue;

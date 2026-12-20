@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   campaignFault, campaignRequest, change, createZernio, fakeZernio,
-  freeInstants, instantsAfter, monitorAction, periodBefore, periodRange,
-  readAccounts,
-  setSlotsRequest, STARTING_SLOTS, targetFault, totalOf,
+  freeInstants, instantsAfter, LABEL_FIELDS, monitorAction, periodBefore,
+  periodRange, postRequest, readAccounts, sendsAiLabel, setSlotsRequest,
+  STARTING_SLOTS, targetFault, totalOf,
   type CampaignApproval, type CampaignPlan, type LinkedAccount,
 } from "../src";
 
@@ -113,6 +113,7 @@ describe("the fake address and the figures", () => {
       .toEqual(["ig1", "ad1"]);
     const post = { content: "Fresh bread", idempotencyKey: "k1",
       platforms: [{ platform: "instagram", accountId: "ig1" }],
+      mediaItems: [{ type: "image" as const, url: "https://cdn.fake/m1" }],
       scheduledFor: "2026-12-21T15:30:00Z" };
     expect((await z.post(post)).outcome).toBe("posted");
     expect((await z.post(post)).outcome).toBe("posted");
@@ -127,5 +128,80 @@ describe("the fake address and the figures", () => {
     expect(periodRange("2026-12-01", 30)).toEqual({ from: "2026-12-01",
       to: "2025-12-30".replace("2025", "2026") });
     expect(periodBefore("2026-12-01", 30)).toBe("2026-11-01");
+  });
+});
+
+describe("the AI label is sent at creation, where the platform takes one",
+  () => {
+    const entry = (platform: string, ai?: boolean) => JSON.parse(
+      postRequest("k", { content: "x", idempotencyKey: "k1",
+        platforms: [{ platform, accountId: "a" }],
+        scheduledFor: "2026-12-22T15:30:00Z",
+        ...(ai === undefined ? {} : { aiGenerated: ai }) }).body!)
+      .platforms[0];
+    it("labels instagram, facebook, tiktok and youtube when AI-made", () => {
+      expect(entry("instagram", true).platformSpecificData)
+        .toEqual({ isAiGenerated: true });
+      expect(entry("facebook", true).platformSpecificData)
+        .toEqual({ isAiGenerated: true });
+      expect(entry("tiktok", true).platformSpecificData)
+        .toEqual({ is_aigc: true });
+      expect(entry("youtube", true).platformSpecificData)
+        .toEqual({ containsSyntheticMedia: true });
+    });
+    it("planted: no label when the post is not AI-made, none invented",
+      () => {
+        expect(entry("tiktok", false).platformSpecificData).toBeUndefined();
+        expect(entry("tiktok").platformSpecificData).toBeUndefined();
+        expect(entry("snapchat", true).platformSpecificData)
+          .toBeUndefined(); // no field: never claimed as labelled
+        expect(sendsAiLabel("snapchat")).toBe(false);
+        expect(sendsAiLabel("tiktok")).toBe(true);
+      });
+    it("says which field names are not yet read in the live reference",
+      () => {
+        expect(LABEL_FIELDS.instagram!.verified).toBe(true);
+        expect(LABEL_FIELDS.tiktok!.verified).toBe(false);
+        expect(LABEL_FIELDS.youtube!.verified).toBe(false);
+      });
+  });
+
+describe("every piece is also a Story where the platform has them", () => {
+  const body = (platform: string, items: number, alsoStory = true) =>
+    JSON.parse(postRequest("k", { content: "x", idempotencyKey: "k1",
+      alsoStory, scheduledFor: "2026-12-22T15:30:00Z",
+      platforms: [{ platform, accountId: "a", customContent: "cap" }],
+      mediaItems: Array.from({ length: items }, (_, n) => ({ type:
+        "image" as const, url: `https://cdn.fake/m${n}` })) }).body!);
+  it("lists the account twice: the feed post, then the Story", () => {
+    const p = body("instagram", 1).platforms;
+    expect(p).toHaveLength(2);
+    expect(p[0].contentType).toBeUndefined();
+    expect(p[1].contentType).toBe("story");
+    expect(p[1].customContent).toBeUndefined(); // no caption on a Story
+    expect(body("facebook", 1).platforms).toHaveLength(2);
+  });
+  it("a carousel's Story carries its first item only", () => {
+    const p = body("instagram", 3).platforms;
+    expect(p[0].customMedia).toBeUndefined();
+    expect(p[1].customMedia).toEqual([{ type: "image", url:
+      "https://cdn.fake/m0" }]);
+  });
+  it("planted: no Story where there are none, or no media, or not asked",
+    () => {
+      expect(body("tiktok", 1).platforms).toHaveLength(1);
+      expect(body("linkedin", 1).platforms).toHaveLength(1);
+      expect(body("instagram", 0).platforms).toHaveLength(1);
+      expect(body("instagram", 1, false).platforms).toHaveLength(1);
+    });
+  it("the AI label goes on the Story entry too", () => {
+    const p = JSON.parse(postRequest("k", { content: "x", idempotencyKey:
+      "k1", alsoStory: true, aiGenerated: true, scheduledFor:
+      "2026-12-22T15:30:00Z", platforms: [{ platform: "instagram",
+        accountId: "a" }], mediaItems: [{ type: "image", url:
+        "https://cdn.fake/m0" }] }).body!).platforms;
+    expect(p.map((e: { platformSpecificData: unknown }) =>
+      e.platformSpecificData)).toEqual([{ isAiGenerated: true },
+      { isAiGenerated: true }]);
   });
 });

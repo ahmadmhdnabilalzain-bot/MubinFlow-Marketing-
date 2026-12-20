@@ -17,7 +17,7 @@ export const ACCOUNTS: LinkedAccount[] = [
     profileId: "p1", ads: false },
   { accountId: "ad1", platform: "meta-ads", username: "bakery",
     profileId: "p1", ads: true }];
-export const CFG: ScheduleConfig = { profileId: "p1",
+export const CFG: ScheduleConfig = { profileId: "p1", handles: {},
   platforms: ["instagram"], campaign: true, periodStart: "2026-12-01",
   periodDays: 30,
   silenceHours: 48, agencyAccountIds: ["ours1"] };
@@ -28,7 +28,9 @@ startDate: "2026-12-24", sendsTo: "https://bakery.example/menu" };
 export const piece = (o: Partial<ContentPiece> = {}): ContentPiece => ({
   id: "s1", platform: "instagram", caption: "Fresh bread today",
   fingerprint: "f1", shownAt: "2026-12-20T08:00:00Z", regulated: false,
-  aiMade: false, aiLabelSet: false, approval: undefined, ...o });
+  aiMade: false, aiLabelSet: false, approval: undefined,
+  media: [{ name: "a.jpg", contentType: "image/jpeg",
+    bytes: new Uint8Array(8).fill(1) }], ...o });
 
 export type Rig = ReturnType<typeof rig>;
 

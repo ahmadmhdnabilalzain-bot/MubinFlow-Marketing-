@@ -1,0 +1,73 @@
+# Study Report: @restaurant-b (Instagram)
+
+## Facts
+
+**Profile**
+- Handle: restaurant-b, verified (blue badge)
+- Name: restaurant B
+- Followers: 87.9K
+- Posts: 1,004
+- Bio, link, highlights: not visible in the capture.
+
+**Grid (6 pieces visible, top-left to bottom-right). Likes are as shown on each post view.**
+
+| # | Format | Hook | On-screen text (exact) | Language | Likes |
+|---|---|---|---|---|---|
+| 1 | Reel (play icon) | Fireworks over the Burj Al Arab, two men seen from behind with arm around shoulder | "Celebrate New beginnings" (two lines) | English | 74 (partly cut off in the capture, so confirm) |
+| 2 | Reel, collab with [collab account] (credit line reads "Abdul Majeed Abdullah · Aalent Lk Hobi") | Woman in abaya pouring tea; claim of being one of the UAE's best breakfast spots | "من سنة 1997.." / "واحد من أجمل أماكن الفطور اللي لازم تجربوها بالإمارات ✨" | Arabic (Gulf dialect) | 317 (cut off, confirm) |
+| 3 | Image, carousel indicator visible (dot under image) | Table spread of grilled meats, mezze, salad, teapot | "Special Dinner Offer" (with logo above) | English | 78 (cut off, confirm) |
+| 4 | Reel | Costumed female mascot in red dress and gold face mask, waving, holding a basket of sweets | None visible. Wall signage is part of the location, not an overlay. Audio credit: "Rashed Al Majid, RedOne · Ya Salam Ya Dubai" | No text. Audio is music. | 133 (cut off, confirm) |
+| 5 | Static image (designed graphic) | National Day greeting; building with UAE flag | "عيد الاتحاد / EID AL ETIHAD" with "DEC 02" in small print (I read it as DEC 02, but it is small); "United in Strength, We Rise Together"; "55"; "restaurant B celebrates the spirit of unity, resilience, progress, and pride that define the great nation of the UAE." | English plus Arabic and English title lockup | 36 |
+| 6 | Reel | Staff lined up in front of the venue with UAE flags | None visible beyond the player prompt. Audio credit: "The hidden musician · Uae National Anthem Oud" | No text. Audio is music. | 139 (cut off, confirm) |
+
+Comments and shares are not visible. Views are not visible on any reel. Posting dates are not visible.
+
+## Hooks
+- **Event or occasion tie-in** (fireworks, National Day): 3 of 6 pieces (1, 5, 6). Piece 4 (mascot with sweets) also looks occasion-linked, but nothing in the capture confirms it.
+- **Superlative claim plus heritage** (piece 2): "since 1997… one of the most beautiful places to have breakfast in the UAE." This is the only piece with a clear spoken-to-viewer promise.
+- **Offer label** (piece 3): a plain title, with no price, date or call to action visible.
+- **Character** (piece 4): the mascot carries the hook visually, with no text.
+- Pieces 4 and 6 have no text hook at all. I cannot tell from stills whether there is a spoken or audio hook.
+
+## Visual quality
+- **Piece 1:** Strong, with warm fireworks and a recognisable skyline, but a vertical video sits in a pillarboxed frame. The text is centred, clean and legible. The footage looks like phone capture.
+- **Piece 2:** Good tight food and tea styling. The Arabic caption sits in grey pill boxes and is readable, but the frame is soft and low in contrast. It looks like a collab or repost from a third-party creator.
+- **Piece 3:** Bright, well-styled table with the brand's floral china and blue-white teapot, which are distinctive. The maroon title with logo is tidy. No price or detail is shown.
+- **Piece 4:** The mascot is eye-catching and the location is clear. Sunlit and sharp, but pillarboxed.
+- **Piece 5:** Polished design with gold "55" and the building illustration. Fine print is small for mobile.
+- **Piece 6:** Weakest. The frame is dim and greyish, the group is small in frame, and the cover is flat.
+
+## Cadence and formats
+- Cadence cannot be measured. No dates are visible.
+- Mix in the grid: 4 reels, 2 static or carousel images. Reels dominate the top of the grid.
+- Language: English-led, with one Arabic piece.
+- 1,004 posts shows a long-running account, but I cannot calculate a rate.
+
+## What performs
+Likes only, from a six-piece sample, with several numbers clipped:
+1. Piece 2 (Arabic "since 1997" reel, collab): 317, the highest by a wide margin.
+2. Piece 6 (staff and anthem reel): 139.
+3. Piece 4 (mascot reel): 133.
+4. Piece 3 (dinner offer): 78.
+5. Piece 1 (fireworks reel): 74.
+6. Piece 5 (National Day graphic): 36.
+
+Reading: the collab with a creator in Arabic, with a place-based claim, beat everything else. Reels with people or characters beat both static pieces. The formal designed greeting scored lowest. All of this is a small sample, and likes are 0.04% to 0.36% of 87.9K followers, so reach is low.
+
+## Weaknesses
+- Engagement is very low for the follower count: the best piece is about 0.36% of followers, and the median is about 0.1%.
+- The offer post has no price, date, or call to action visible.
+- Most reels have no on-screen text, so there is no hook for silent viewing.
+- Arabic is used in just one of the six pieces, in a market where Arabic copy was the top performer.
+- Piece 6 is dark and low in impact.
+- The designed National Day post is generic and low on likes.
+- The best piece came from a third party, not from the brand's own production.
+- Not visible, so I cannot judge: captions, hashtags, comments, reply handling.
+
+## The bar we must beat
+- Beat roughly 300 likes on a single piece (317 is the ceiling in this sample) and a median of about 100.
+- Use an Arabic, place-led, first-person claim with a clear text hook in the first frame.
+- Make offers concrete: price, dates, call to action.
+- Keep the brand's visual signature (floral china, blue-white teapot, heritage building) but shoot brighter and tighter than piece 6.
+- Add on-screen hooks to every reel.
+- Caveat: confirm the clipped like counts before presenting these numbers to the client.

@@ -1,0 +1,88 @@
+// The send of one approved post (LEDGER 4rw): what a queue worker does
+// with a post unit, and how the order takes its result in. The send
+// writes only the post's own record, never the order's, so a tick and a
+// send cannot overwrite each other.
+import { zernioPlatform } from "@payroll/marketing-connect-zernio";
+import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
+import type { PostPayload } from "@payroll/marketing-queue";
+import {
+  COLL, gateCtx, gateOf, gulf, POSTS, postKey, tell,
+  type PostResult, type Run, type ScheduleState, type SchedulePorts,
+} from "./schedule-core";
+import type { JobEnv } from "./jobs";
+import { attach, tiktokReady } from "./schedule-media";
+import * as say from "./schedule-order-texts";
+
+/** What the queue's post handler found, taken into the order's state.
+ * The handler writes only its own record, never the order's, so a tick
+ * and a send cannot overwrite each other. */
+export async function syncPosts(r: Run): Promise<void> {
+  for (const [id, sent] of Object.entries(r.s.sent)) {
+    if (sent.postId) continue;
+    const got = await r.e.records.get<PostResult>(POSTS, postKey(r, id));
+    if (!got) continue;
+    if (got.state === "posted") sent.postId = got.postId ?? id;
+    else {
+      delete r.s.sent[id];
+      r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
+      r.s.held[id] = got.reasons ?? ["refused"];
+      await tell(r, `held/${id}/${r.s.attempts[id]}`, say.held(id,
+        "it did not pass our checks"));
+    }
+  }
+}
+
+/** What a queue worker does with one post unit: the gate again, now,
+ * on the order as it stands; then one send to the client's own account.
+ * It writes only the post's own record. A busy answer is thrown, so the
+ * queue tries again later; a refusal is recorded and thrown. */
+export async function runPostUnit(e: JobEnv, p: SchedulePorts,
+  client: string, order: string, body: PostPayload, at: string):
+  Promise<"posted"> {
+  const put = (v: PostResult) => e.records.put(POSTS, postKey(
+    { client, order }, body.piece), v);
+  const refuse = async (reasons: string[]): Promise<never> => {
+    await put({ state: "failed", at, reasons });
+    throw new Error(`post refused: ${reasons.join(", ")}`);
+  };
+  const cfg = await p.config(client, order);
+  const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
+  const x = (await p.content(client, order)).find((c) => c.id === body.piece);
+  if (!s || !x || !s.planned[body.piece] || !s.approvals[body.piece]) {
+    return refuse(["not-approved"]);
+  }
+  const r: Run = { e, p, client, order, at, cfg, s: { ...s, sent: {} } };
+  const gate = marketingSchedulePrepublish([gateOf(r, x)],
+    gateCtx({ ...r, s: { ...s, sent: Object.fromEntries(Object.entries(
+      s.sent).filter(([id]) => id !== body.piece)) } }))[0]!;
+  if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
+  const m = await attach(e.records, p.zernio, client, x.media ?? []);
+  const base = { content: x.caption, idempotencyKey:
+    `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
+      zernioPlatform(body.platform), accountId: body.accountId }],
+  scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,
+  alsoStory: true,
+  mediaItems: m.items };
+  let settings: Record<string, unknown> | undefined;
+  if (body.platform === "tiktok") {
+    const dry = async (ts: Record<string, unknown>) => {
+      const r = await p.zernio.post({ ...base, tiktokSettings: ts,
+        dryRun: true, idempotencyKey: `${base.idempotencyKey}:dry` });
+      return (r.body as { canPublish?: boolean } | null)?.canPublish
+        === true;
+    };
+    const t = await tiktokReady(p.zernio, body.accountId, dry);
+    if ("refused" in t) return refuse([t.refused]);
+    settings = t.settings;
+  }
+  const got = await p.zernio.post({ ...base, ...(settings ? {
+    tiktokSettings: settings } : {}) });
+  if (got.outcome === "retry") throw new Error("busy: try again");
+  if (got.outcome !== "posted") return refuse([`zernio-${got.outcome}`]);
+  const id = (got.body as { id?: string } | null)?.id;
+  await put({ state: "posted", at, uploads: m.uploads,
+    ...(id ? { postId: id } : {}) });
+  await tell(r, `posted/${body.piece}`, say.posted(body.piece,
+    gulf(s.planned[body.piece]!.publishAt)));
+  return "posted";
+}

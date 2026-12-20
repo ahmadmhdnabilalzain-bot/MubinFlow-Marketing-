@@ -11,6 +11,8 @@ import { CLIENT } from "../../../packages/pilot/tests/kit";
 type Store = {
   create(c: string, k: string, r: never): Promise<
     { ok: true } | { ok: false; message: string }>;
+  list(c: string, k: string): Promise<{ ok: true; records:
+    { record: Record<string, unknown> }[] } | { ok: false }>;
 };
 
 const id = (n: number) =>
@@ -32,6 +34,15 @@ export async function payPeriodOf(store: Store, dueAt: string,
   const both = [["charge", charge], ["plan-approval", plan]] as const;
   for (const [kind, rec] of both) {
     const w = await store.create(CLIENT, kind, rec as never);
+    if (!w.ok) throw new Error(w.message);
+  }
+  // the queue reads documents under the period just paid: it needs the
+  // scope the run was worked out for, under that period too
+  const own = await store.list(CLIENT, "scope");
+  const scope = own.ok ? own.records[0]?.record : undefined;
+  if (scope !== undefined && scope["period"] !== period) {
+    const w = await store.create(CLIENT, "scope",
+      { ...scope, period } as never);
     if (!w.ok) throw new Error(w.message);
   }
   return period;

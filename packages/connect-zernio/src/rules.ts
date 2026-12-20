@@ -14,8 +14,8 @@ export const POSTING_ONLY: readonly ZernioArea[] = ["posting"];
 export const SCOPE_REFUSING =
   ["bluesky", "telegram", "discord", "snapchat", "whatsapp"] as const;
 
-export type Req = { method: "GET" | "POST"; url: string;
-  headers: Record<string, string>; body?: string };
+export type Req = { method: "GET" | "POST" | "PUT"; url: string;
+  headers: Record<string, string>; body?: string; bytes?: Uint8Array };
 
 export type ConnectIn = { platform: string; profileId: string;
   redirectUrl: string; areas?: readonly ZernioArea[];
@@ -60,7 +60,19 @@ export const auth = (key: string): Record<string, string> =>
 
 export type PostIn = { content: string; idempotencyKey: string;
   platforms: { platform: string; accountId: string;
-    customContent?: string }[];
+    customContent?: string; contentType?: "story";
+    customMedia?: { type: string; url: string }[];
+    platformSpecificData?: Record<string, unknown> }[];
+  /** Also share it as a Story where the platform has Stories (LEDGER
+   * 4ul): the account is listed twice, once as a feed post and once with
+   * `contentType: "story"`, one media item, no caption. */
+  alsoStory?: boolean;
+  /** The post is AI-made: each platform that takes a label is sent it. */
+  aiGenerated?: boolean;
+  /** Uploaded files, by their public address (media.ts). */
+  mediaItems?: { type: "image" | "video"; url: string; altText?: string }[];
+  /** TikTok's required settings (tiktok.ts); a dry run saves nothing. */
+  tiktokSettings?: Record<string, unknown>; dryRun?: boolean;
   scheduledFor?: string; publishNow?: boolean; isDraft?: boolean;
   queuedFromProfile?: string };
 
@@ -81,7 +93,20 @@ export function postFault(i: PostIn): string | null {
 export function postRequest(key: string, i: PostIn): Req {
   const bad = postFault(i);
   if (bad) throw new Error(`post refused: ${bad}`);
-  const { idempotencyKey, ...body } = i;
+  const { idempotencyKey, aiGenerated, alsoStory, ...rest } = i;
+  const one = (p: PostIn["platforms"][number]) => {
+    const d = withLabel(p.platform, aiGenerated, p.platformSpecificData);
+    return d ? { ...p, platformSpecificData: d } : p;
+  };
+  const items = i.mediaItems ?? [];
+  const story = (p: PostIn["platforms"][number]) => {
+    const { customContent: _c, ...bare } = p;
+    return one({ ...bare, contentType: "story", ...(items.length > 1
+      ? { customMedia: [items[0]!] } : {}) });
+  };
+  const body = { ...rest, platforms: i.platforms.flatMap((p) =>
+    alsoStory && items.length > 0 && takesStory(p.platform)
+      ? [one(p), story(p)] : [one(p)]) };
   return { method: "POST", url: `${ZERNIO_API}/posts`,
     headers: { ...auth(key), "content-type": "application/json",
       "idempotency-key": idempotencyKey },
@@ -99,4 +124,37 @@ export function postOutcome(status: number, body: unknown):
     return "retry";
   }
   return "refused";
+}
+
+// --- The AI label on a post (LEDGER 4sd; the platforms' own rules in
+// marketing/prepublish-rules): set at creation, in the entry's
+// `platformSpecificData`, because Meta and TikTok cannot add it later.
+// Only the platforms listed here are sent a label by the connector; a
+// platform that is not listed is never claimed as labelled (the gate then
+// holds an AI-made piece for it). `verified` is true where the field is
+// in skills/zernio; false where it is the platform's own API name and not
+// yet read in Zernio's live reference.
+export type LabelField = { key: string; verified: boolean };
+
+export const LABEL_FIELDS: Readonly<Record<string, LabelField>> = {
+  instagram: { key: "isAiGenerated", verified: true },
+  facebook: { key: "isAiGenerated", verified: true },
+  tiktok: { key: "is_aigc", verified: false },
+  youtube: { key: "containsSyntheticMedia", verified: false },
+};
+
+/** Whether the connector sends the AI label to this platform. */
+/** The platforms that have Stories, by our name. */
+export const takesStory = (platform: string): boolean =>
+  platform === "instagram" || platform === "facebook";
+
+export const sendsAiLabel = (platform: string): boolean =>
+  Object.hasOwn(LABEL_FIELDS, platform);
+
+/** The entry's platform data with the label, when one is asked for. */
+export function withLabel(platform: string, aiGenerated: boolean | undefined,
+  data: Record<string, unknown> | undefined): Record<string, unknown>
+  | undefined {
+  const f = aiGenerated ? LABEL_FIELDS[platform] : undefined;
+  return f ? { ...data, [f.key]: true } : data;
 }

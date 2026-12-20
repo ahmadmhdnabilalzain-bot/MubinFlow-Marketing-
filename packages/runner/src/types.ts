@@ -17,6 +17,9 @@ export type RunEvent =
      * run: the proof that the stable prefix is reused (usage.cachedTokens
      * is the same read figure). */
     cacheReadTokens: number; cacheWriteTokens: number;
+    /** What the run was expected to cost, and, when it cost over half
+     * more, why (LEDGER 4ui): nothing stops the run on its cost. */
+    expectedCostMicros?: number; costFlag?: string;
     /** The run went through the batch endpoint, at its half price
      * (LEDGER 4ma): the cost line says so. */
     batch?: true;
@@ -25,13 +28,18 @@ export type RunEvent =
 /** Where a run is recorded. The runner writes no file itself. */
 export type RunSink = { event(e: RunEvent): void | Promise<void> };
 
-/** The caller's limits for one run; a run past one ends as failed. */
+/** The caller's limits for one run; a run past the turns or the time
+ * ends as failed. `maxCostMicros` is not a limit (LEDGER 4ui): no money
+ * cap stops a Claude run; it is the cost the run is expected to have,
+ * and a run over it by half is flagged in its end record. */
 export type RunLimits = {
   maxTurns: number; maxSeconds: number; maxCostMicros: number;
 };
 
 export type RunUsage = {
   inputTokens: number; outputTokens: number; cachedTokens: number;
+  /** What this run wrote to the prompt cache (counted in inputTokens). */
+  cacheWriteTokens?: number;
 };
 
 /** One tool the model may call: its name, words and input schema. */
@@ -68,7 +76,7 @@ export type SessionRequest = {
 
 /** How a session ended. */
 export type SessionEnd = {
-  reason: "finished" | "max-turns" | "max-cost" | "aborted" | "error";
+  reason: "finished" | "max-turns" | "aborted" | "error";
   turns: number; usage: RunUsage; costMicros: number; error?: string;
   /** Tokens written to the prompt cache, where the session knows. */
   cacheWriteTokens?: number;

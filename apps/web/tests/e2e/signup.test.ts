@@ -2,7 +2,8 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, signInAs, startApp, type Server } from "./kit";
+import { chromium, pickTierForOrder, signInAs, startApp, type Server }
+  from "./kit";
 
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
@@ -20,21 +21,21 @@ type Page = import("playwright").Page;
 async function signUp(p: Page, email: string, business: string) {
   await p.goto(`${app.url}/sign-up`);
   await p.fill("#email", email);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#email) button[type=submit]");
   const note = await p.locator("[data-testid=scripted-note]").innerText();
   const code = /\d{6}/.exec(note)![0];
   await p.fill("#code", code);
-  await p.click("button[type=submit]");
+  await p.click("form:has(#code) button[type=submit]");
   await p.fill("#business", business);
   await p.fill("#mobile", "050 000 0001");
   await p.check("input[name=accept]");
-  await p.click("button[type=submit]");
+  await p.click("form:has(#business) button[type=submit]");
   await p.waitForURL(/\/checkout\/[^/?]+$/);
   return p.url().split("/checkout/")[1]!;
 }
 
 async function pay(p: Page, tier: string, result: "paid" | "failed") {
-  await p.click(`button[name=tier][value=${tier}]`);
+  await pickTierForOrder(p, tier);
   await p.waitForSelector("[data-testid=order]");
   await p.click("form:has(input[name=order]) button");
   await p.waitForURL(/\/checkout\/hosted\//);
@@ -48,7 +49,7 @@ describe("sign-up, tier, payment, invoice", () => {
         height: 844 } });
       const p = await ctx.newPage();
       const client = await signUp(p, "owner@example.test", "Rimal Cafe");
-      await p.click("button[name=tier][value=standard]");
+      await pickTierForOrder(p, "standard");
       await p.waitForSelector("[data-testid=order]");
       expect(await p.locator("[data-testid=vat]").count()).toBe(0);
       expect(await p.locator("[data-testid=order]").innerText())
@@ -66,7 +67,7 @@ describe("sign-up, tier, payment, invoice", () => {
         .toContain("INV-operator-own-");
       await p.screenshot({ path: path.join(tmpdir(), "invoices.png") });
       const pdf = await ctx.request.get(`${app.url}/invoices/${client}/`
-        + (await p.locator("li span").first().innerText())
+        + (await p.locator("main li span").first().innerText())
           .split(" ")[0]);
       expect(pdf.status()).toBe(200);
       expect(pdf.headers()["content-type"]).toBe("application/pdf");
@@ -95,7 +96,7 @@ describe("sign-up, tier, payment, invoice", () => {
       const cb = await signUp(pb, "b@example.test", "Beta Foods");
       await pay(pb, "lean", "paid");
       await pb.waitForURL(/\/invoices\//);
-      const inv = (await pb.locator("li span").first().innerText())
+      const inv = (await pb.locator("main li span").first().innerText())
         .split(" ")[0]!;
       for (const url of [`/checkout/${cb}`, `/invoices/${cb}`]) {
         const r = await a.request.get(`${app.url}${url}`);

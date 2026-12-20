@@ -22,7 +22,9 @@ import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
+import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
+import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
@@ -150,6 +152,13 @@ export function readService(dir) {
   return o.services ?? o.service;
 }
 
+/** The service(s) of a job's order, from the order's own record
+ * (undefined when none: the door then refuses the call). */
+export function serviceOfJob(root, job) {
+  const dir = root ? jobDir(root, job) : null;
+  return dir ? readService(dir) : undefined;
+}
+
 /** Records the job's order. A job belongs to one order: a second,
  * different id is refused. */
 export function writeOrderId(dir, orderId, service) {
@@ -199,7 +208,7 @@ export function recordCap(dir) {
 }
 
 /** What is held against the cap: Claude's spend is metered and
- * reported but not held while Claude runs uncapped (LEDGER 4nd). */
+ * reported but never held (LEDGER 4ui). */
 export const heldUsd = (lines) => spentUsd(lines.filter((l) =>
   !isUncapped(l.provider)));
 
@@ -221,16 +230,17 @@ function capOf(c, dir) {
 
 /** A run's own budget: a caller that sets one (`budgetUsd` in
  * `withUsage`, or MF_RUN_BUDGET_USD) asks the gateway to keep a live run
- * inside it, for every provider, Claude too. It is the caller's choice
- * for one run, not the owner's money cap (LEDGER 4nd, 4qb: none is set
- * on Claude by default). The call is refused before it starts when what
- * the job has spent, with this call's estimate, would cross it. */
-function budgetOf(c) {
+ * inside it, for every provider but Claude: no budget stops or refuses a
+ * Claude call (LEDGER 4ui; the spend is watched, not capped). The call
+ * is refused before it starts when what the job has spent, with this
+ * call's estimate, would cross it. */
+function budgetOf(c, provider) {
+  if (isUncapped(provider)) return null; // LEDGER 4ui: no budget on Claude
   const n = Number(c.budgetUsd ?? process.env.MF_RUN_BUDGET_USD);
   return Number.isFinite(n) && n > 0 ? n : null;
 }
-function budgetReason(c, dir, next) {
-  const budget = budgetOf(c);
+function budgetReason(c, dir, next, provider) {
+  const budget = budgetOf(c, provider);
   if (budget === null) return null;
   const spent = spentUsd(readUsage(dir));
   return spent + next > budget + 1e-9
@@ -242,9 +252,9 @@ function budgetReason(c, dir, next) {
 /** The reason a paid call to `provider` of up to `next` USD is refused
  * by the cap, or null. Sends nothing, writes nothing. */
 function capReason(c, dir, provider, next) {
-  const run = budgetReason(c, dir, next);
+  const run = budgetReason(c, dir, next, provider);
   if (run) return run;
-  if (isUncapped(provider)) return null; // LEDGER 4nd: no cap for Claude
+  if (isUncapped(provider)) return null; // LEDGER 4ui: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
   if (rec !== null && rec !== cap) return `job ${c.job}: the order record `
@@ -287,6 +297,7 @@ function toLine(c, r, e, o) {
     priceTable: PRICE_FILE, priceRows: o.rows ?? e.rows,
     costUsd: o.micros == null ? "unknown" : usd(o.micros),
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
+    ...(e.expectTokensIn ? { expectedTokensIn: e.expectTokensIn } : {}),
     outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
     ...(o.door ?? {}),
@@ -341,9 +352,17 @@ function lost(e, r, status) {
     basis: "likely-full" } : { micros: null };
 }
 
+/** Appends a line. A closing line of a Claude call over its expected
+ * cost carries a `flag` with the reasons (LEDGER 4ui); nothing refuses. */
 function append(dir, line) {
+  let out = line;
+  if (line.provider === "anthropic" && line.outcome !== "pending") {
+    const before = readUsage(dir).filter((l) => l.step === line.step
+      && l.job === line.job && l.callId !== line.callId).length;
+    out = withFlag(line, before);
+  }
   fs.appendFileSync(path.join(dir, USAGE_FILE),
-    `${JSON.stringify(line)}\n`);
+    `${JSON.stringify(out)}\n`);
 }
 
 /** The model a request names: in its path, or in its body. */
@@ -424,13 +443,30 @@ export async function gatedFetch(url, init = {}) {
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
-  const k = DOOR_PROVIDERS.has(r.provider) ? doorOf(c, dir) : null;
+  // a render names the pool-carrying plan call that made its prompt
+  const render = isRender(r);
+  if (render) {
+    const why = planProblem(c.planId, readUsage(dir));
+    if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
+  }
+  // only a call that SENDS text can carry the pool: reading a batch's
+  // results sends none, and its line files no pool (W-DOOR)
+  const sends = r.method === "POST";
+  const k = DOOR_PROVIDERS.has(r.provider) && sends ? doorOf(c, dir)
+    : null;
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
+  // a call that cannot carry the pool is refused, never sent; a picture
+  // or film model is the one listed exception (LEDGER 4tz)
+  if (k && !put.delivered && !put.exempt) {
+    fail(`job ${c.job ?? "none"}: the call cannot carry the pool: `
+      + `${put.why ?? "it was not delivered"}`);
+  }
   // the cap is held on the request as made, before the door's text
   if (put.delivered) init = { ...init, body: put.body };
-  const door = k ? { ...recordOf(k), delivered: put.delivered }
-    : undefined;
+  const door = render ? { planId: c.planId } : !k ? undefined
+    : put.delivered ? { ...recordOf(k), delivered: true }
+      : { delivered: false, exempt: put.exempt };
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
@@ -489,8 +525,11 @@ export async function gatedCommand(spec, run) {
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
+  const norm = typeof spec.expectTokensIn === "function"
+    ? spec.expectTokensIn(k) : spec.expectTokensIn;
   const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
-    micros: Math.round(est * 1e6) };
+    micros: Math.round(est * 1e6),
+    ...(norm > 0 ? { expectTokensIn: Math.round(norm) } : {}) };
   const r = { provider: spec.provider };
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
@@ -509,5 +548,7 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
     units: a.units, requestId: a.requestId, basis: "reported", order,
     callId, outcome: "ok", status: 200, door }));
-  return a;
+  // the call's id goes back to the caller: a render names it as its plan
+  return a && typeof a === "object" && !Array.isArray(a)
+    ? Object.assign(a, { callId }) : a;
 }

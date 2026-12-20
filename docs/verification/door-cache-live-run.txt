@@ -1,0 +1,15 @@
+Live cache proof, 2026-12-20, keen d885a9cf3
+command: MF_JOBS_ROOT=<scratch> node tools/fixtures/door-cache-live.mjs
+service logo-and-identity, role account-manager, 6 turns, Sonnet
+
+expected: cold USD 0.661, warm USD 0.090; prefix 412162 chars
+turn 1: cacheRead 0, cacheWrite 163744, tokensIn 163746, cost USD 0.6631
+turn 2: cacheRead 156313, cacheWrite 10626, tokensIn 166941, cost USD 0.0605
+turn 3: cacheRead 156313, cacheWrite 11123, tokensIn 167438, cost USD 0.0638
+turn 4: cacheRead 156313, cacheWrite 11498, tokensIn 167813, cost USD 0.0680
+turn 5: cacheRead 156313, cacheWrite 11677, tokensIn 167992, cost USD 0.0677
+turn 6: cacheRead 156313, cacheWrite 12318, tokensIn 168633, cost USD 0.0715
+total USD 0.9946; expected about USD 1.11
+
+Result: pass. Turns 2-6 read the 156k-token prefix from the cache;
+the 10-12k written each turn is the growing message, not the prefix.

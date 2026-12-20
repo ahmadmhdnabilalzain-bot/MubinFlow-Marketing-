@@ -18,7 +18,6 @@ import {
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
   type MarketingCouncilMember, type MarketingToolHost,
-  MARKETING_CLAUDE_UNCAPPED_DURING_BUILD as CLAUDE_UNCAPPED_DURING_BUILD,
 } from "@payroll/marketing/marketing";
 import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
@@ -33,6 +32,9 @@ export type MarketingClaudeMemberConfig = {
   client: string; clock: MarketingClock; ids: () => string;
   maxTurns: number; maxCostUsd: number; maxSeconds: number;
   exe?: string;
+  /** The service the sitting is for (LEDGER 4tz): the door carries its
+   * pool, not every service's. None: the door refuses the sitting. */
+  service?: string;
   /** Hold each ask to the limits of its phase and model in
    * org/council-claude-limits.json, not to `maxTurns`/`maxSeconds`. */
   perPhaseLimits?: boolean;
@@ -49,13 +51,13 @@ export const askCeilingUsd = (c: { maxCostUsd: number; model?: string },
   phase: string, own?: number) => own ?? (perPhase[phase]?.ceilingUsd
   ?? c.maxCostUsd) * (/opus/i.test(c.model ?? "") ? ceilings.opusFactor : 1);
 
-/** The cost limit of a Claude ask: none while Claude runs uncapped
- * (LEDGER 4nd, one switch in org/claude-uncapped.json), else the
- * ceiling above. The turns and the time stay limited. */
+/** What a Claude ask is expected to cost, in micro-dollars: the figure
+ * above, kept as an expectation only (LEDGER 4ui): no cost limit stops
+ * the ask; one over its expectation by half is flagged. The turns and
+ * the time stay limited. */
 const askLimitMicros = (c: { maxCostUsd: number; model?: string },
-  phase: string, own?: number): number => CLAUDE_UNCAPPED_DURING_BUILD
-  ? Number.POSITIVE_INFINITY
-  : Math.round(askCeilingUsd(c, phase, own) * 1e6);
+  phase: string, own?: number): number =>
+  Math.round(askCeilingUsd(c, phase, own) * 1e6);
 
 
 /** The wall-clock and turn limits of an ask: by phase and model from
@@ -144,8 +146,6 @@ async function plain(c: MarketingClaudeMemberConfig,
     askLimits(c, a.phase).maxSeconds * 1000);
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
-      ...(CLAUDE_UNCAPPED_DURING_BUILD ? {}
-        : { maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd) }),
       systemPrompt: a.system, tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
@@ -208,6 +208,7 @@ export function marketingClaudeCouncilMember(
       // a sitting is the agency's own work, in no job: every service
       const runner = createRunner({ root: c.root, clock: c.clock,
         services: serviceIds(c.root),
+        doorServices: c.service ? [c.service] : [],
         ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { ...askLimits(c, a.phase),

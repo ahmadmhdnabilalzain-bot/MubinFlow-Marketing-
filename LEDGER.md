@@ -1389,10 +1389,8 @@ The owner's words are in
 
 ### 4gl. Content and campaigns are two packages (owner, 13 Dec)
 
-- **Owner**: social media is two packages. Content: the agency makes
-  the posts and reels; once paid, the client downloads them from the
-  app as one zip, organised for any scheduling tool, and the agency
-  says plainly that it does not post. No account is connected.
+- **Content** (replaced by 4un): the content package now makes and
+  schedules the pieces; see 4uk, 4ul, 4un.
 
 - **Owner**: campaigns: the client connects Instagram and Meta (and
   other platforms) through the platforms' official, most complete
@@ -3448,26 +3446,26 @@ The owner's words are in
   number of platforms), payment on the same page, then account connection.
   Story reuse, scheduling and the briefing are set by 4ul and 4um.
 - **4ul** (2026-12-20) Owner, correcting 4uk: "the package will include
-  scheduling as well, and that's why we need to connect to the API ... If
-  you are able to manage this connect button to be really smooth, then
-  yeah ... it's not only these questions ... Maybe this client, he has some
-  actual pictures ... it has to be an open conversation ... it's not a code
-  chat, it's LLM ... as if he is actually talking to a real person in a
-  marketing agency ... he's not reading text. He's checking visually as if
-  someone is browsing the Instagram page ... Every content, so even if it
-  was a post, we will share it as a story as well ... maybe this client is
-  a bit religious, he doesn't want music ... maybe he doesn't want music
-  with words, maybe he wants very chilled music ... ask also about the
-  voiceovers ... male or female? And if they want it in Arabic ... which
-  dialect ... Is it Emirati? Is it Egyptian? ... All the questions that we
-  might need, the agent should be ready to ask them." Rule: the social
-  package schedules and publishes through the connected accounts (one-click
-  connect, no passwords); after the form, the question round is an open
-  model-led conversation like a real agency briefing, not a fixed list; the
-  profile study looks at the pages visually; every piece, post or reel, is
-  also shared as a story; the agent asks about the client's own photos and
-  material, music (none, no lyrics, calm, other) and voiceover (male or
-  female, language, and for Arabic the dialect the client picks).
+  scheduling as well, and that's why we need to connect to the API ... If you
+  are able to manage this connect button to be really smooth, then yeah ...
+  it's not only these questions ... Maybe this client, he has some actual
+  pictures ... it has to be an open conversation ... it's not a code chat,
+  it's LLM ... as if he is actually talking to a real person in a marketing
+  agency ... he's not reading text. He's checking visually as if someone is
+  browsing the Instagram page ... Every content, so even if it was a post, we
+  will share it as a story as well ... maybe this client is a bit religious,
+  he doesn't want music ... maybe he doesn't want music with words, maybe he
+  wants very chilled music ... ask also about the voiceovers ... male or
+  female? And if they want it in Arabic ... which dialect ... Is it Emirati?
+  Is it Egyptian? ... All the questions that we might need, the agent should
+  be ready to ask them." Rule: the social package schedules and publishes
+  through the connected accounts (one-click connect buttons, the owner's
+  choice if smooth); after the form, the question round is an open model-led
+  conversation like a real agency briefing, not a fixed list; the profile
+  study looks at the pages visually; every piece, post or reel, is also shared
+  as a story; the agent asks about the client's own photos and material, music
+  (none, no lyrics, calm, other) and voiceover (male or female, language, and
+  for Arabic the dialect the client picks).
 - **4um** (2026-12-20) Owner, correcting 4ul: "it's not just Egyptian. You
   will just ask him. He might say, I wanted Lebanese, I wanted Syrian.
   Whatever he says, we have to do ... you're literally just repeating what
@@ -3490,3 +3488,26 @@ The owner's words are in
   the client's own page and every competitor; first try our own way to read
   public profiles, ScrapeCreators only if that fails; replaced ledger text
   is removed.
+- **4un** (2026-12-20) Owner, on splitting social services: "since the
+  scheduling is now part of this package, the other one that we have for
+  the account management ... we keep that separate, but that one will be
+  ads campaign management service purely. So it's not about scheduling
+  anymore. So social media services are split into two parts. One is
+  content creation and scheduling, and the other is ads management ... if
+  it's Meta, if it's TikTok, whatever, we have to be having access on
+  everything. We have to be ready for everything." Rule: social is two
+  separate services: (1) content creation and scheduling (4uk, 4ul, 4um);
+  (2) paid ads campaign management only, on every ad platform (Meta,
+  TikTok and the rest), with full access through official connections.
+  Neither service is folded into the other.
+- **4uo** (2026-12-20) Owner, on 4un: "replying to comments and DMs, no,
+  that will go with the other package, because that package will be about
+  ads ... That will have a separate form as well, workflow for someone to
+  start it. And yes, we bill them monthly and they pay the whole amount in
+  advance. And about scrape creators, let's finish all the builds and
+  everything ... what matters is actually the code is ready. Till now you
+  didn't finish the pool ... Finish the pool first." Rule: replies to
+  comments and DMs belong to the ads management service, which has its own
+  order form and workflow; the content and scheduling service does not
+  reply; both bill monthly, paid in full in advance; ScrapeCreators and
+  account set-ups wait until the builds are done; the pool comes first.

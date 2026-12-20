@@ -117,7 +117,7 @@ different, smaller film with its own hook line, signed with the master.
     Roastery; desktop and web.
   - REF-box-2027: client-supplied product photographs for the real box;
     holder Rimal Roastery; paid and organic use.
-- AI use:
+- Smart-tool use:
 
 | Part | Provider | Model | Step |
 |---|---|---|---|

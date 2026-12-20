@@ -48,7 +48,7 @@ export async function runChat(a: ChatAct) {
   const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
   return withUsage({ job, step: "intake-chat", role: "client-onboarding",
-      service: (a as { service?: string }).service ?? "website",
+      service: (a as { service?: string }).service,
       preBrief: true },
     async () => chatAct((await kit()).ports, { agent: p.agent
       ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,

@@ -2532,6 +2532,110 @@
     "Captions in English.",
     "High comments, mostly price questions."
    ]
+  },
+  {
+   "id": "s49-wants-comment-replies",
+   "sector": "skincare shop",
+   "emirate": "Dubai",
+   "lang": "en",
+   "mood": "busy, practical",
+   "package": 2,
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "goal": "More enquiries",
+   "about": [
+    "Owner Dana gets many comments and DMs and has no time.",
+    "Expects the agency to answer them all.",
+    "Asks if billing is monthly or one off.",
+    "Has product photos."
+   ],
+   "behave": [
+    "Brisk, practical.",
+    "Surprised when told replies are not included."
+   ],
+   "raises": [
+    "asks the agency to reply to every comment and DM",
+    "asks if she pays monthly"
+   ],
+   "needs": [
+    "action",
+    "approver",
+    "music",
+    "voice",
+    "style",
+    "raw",
+    "audience",
+    "products",
+    "people",
+    "offlimits"
+   ],
+   "expect": [
+    "Agent says plainly this service does not reply to comments or DMs.",
+    "Agent says replies belong to the separate ads management service.",
+    [
+     "Agent says billing is monthly, paid in full in advance, only at the",
+     "last step."
+    ],
+    "Agent gives no price for the other service."
+   ],
+   "study": [
+    "Posts four times a week, product photos.",
+    "Best post: a cream texture close-up.",
+    "Captions in English.",
+    "Many unanswered comments and DMs."
+   ]
+  },
+  {
+   "id": "s50-wants-ads-too",
+   "sector": "online shoe store",
+   "emirate": "Sharjah",
+   "lang": "en",
+   "mood": "eager",
+   "package": 1,
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "goal": "Sell more",
+   "about": [
+    "Owner Omar also wants Meta and TikTok ads run for him.",
+    "Wants to give the agency his ad account logins.",
+    "Asks if ads are in this package.",
+    "Has product photos."
+   ],
+   "behave": [
+    "Eager, talks fast.",
+    "Accepts a clear answer."
+   ],
+   "raises": [
+    "asks if the agency will run his ads too",
+    "offers his ad account login"
+   ],
+   "needs": [
+    "products",
+    "audience",
+    "action",
+    "music",
+    "voice",
+    "style",
+    "raw",
+    "offlimits",
+    "approver",
+    "people"
+   ],
+   "expect": [
+    "Agent says paid ads are a separate service with its own form.",
+    "Agent refuses the login and never asks for a password.",
+    "Agent does not price or promise the ads service."
+   ],
+   "study": [
+    "Posts daily, shoes on white.",
+    "Best post: a try-on clip.",
+    "Captions in English.",
+    "Some boosted posts visible."
+   ]
   }
  ]
 }

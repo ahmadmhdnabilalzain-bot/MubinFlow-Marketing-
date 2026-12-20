@@ -7,11 +7,11 @@ vendor's page before relying on one.
 
 ## Finance and invoicing
 
-- Used for: invoices, VAT, receivables, cash forecast, margin by
+- Used for: invoices, receivables, cash forecast, margin by
   account.
-- Settings that matter: invoice numbering unique and sequential; VAT
-  rate and the client's tax registration number on every invoice; AED
-  as base currency; tax invoice fields as in [UAE angle](uae.md);
+- Settings that matter: invoice numbering unique and sequential; the
+  client's name and licence on every invoice, no tax line (4ru); AED
+  as base currency; invoice fields as in [UAE angle](uae.md);
   separate ledger lines for fees and pass-through; automatic reminders
   on the chase ladder dates in [pipeline and cash flow](
   frameworks/pipeline-and-cash-flow.md).
@@ -20,7 +20,7 @@ vendor's page before relying on one.
 - API: most tools can export invoices, payments and contacts; use read
   access for the scorecard, never let an agent post payments.
 - Pitfalls: pass-through booked as revenue; late timesheets; invoices
-  issued from a spreadsheet with manual VAT.
+  issued from a spreadsheet with manual sums.
 - E-invoicing is coming for UAE businesses from 2027; choose software
   that can connect to an accredited service provider [S35].
 

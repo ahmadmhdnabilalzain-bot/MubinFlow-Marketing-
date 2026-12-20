@@ -644,21 +644,21 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Run the Arabic check and the reader panel over these pages.
   AR: شغّل فحص العربية ولجنة القراءة على هذه الصفحات.
 - `search.title.ai-robots-unreachable`
-  EN: robots.txt cannot be read, so AI crawlers stay out
-  AR: تعذّرت قراءة robots.txt فتبقى زواحف الذكاء خارج الموقع
+  EN: robots.txt cannot be read, so smart-search crawlers stay out
+  AR: تعذّرت قراءة robots.txt فتبقى زواحف البحث الذكية خارج الموقع
 - `search.fix.ai-robots-unreachable`
   EN: Make /robots.txt answer 200 or 404 so answer engines may read the site.
   AR: اجعل /robots.txt يردّ بالرمز 200 أو 404 ليتمكّن محركا الإجابة من قراءة
   الموقع.
 - `search.title.ai-crawler-blocked`
-  EN: An AI search crawler is blocked
-  AR: زاحف بحث بالذكاء الاصطناعي محجوب
+  EN: A smart-search crawler is blocked
+  AR: زاحف بحث ذكي محجوب
 - `search.fix.ai-crawler-blocked`
   EN: Let the crawlers that fetch pages for answers read the public pages.
   AR: اسمح للزواحف التي تجلب الصفحات للإجابات بقراءة الصفحات العامة.
 - `search.title.ai-crawler-partly`
-  EN: An AI search crawler is blocked on some pages
-  AR: زاحف بحث بالذكاء الاصطناعي محجوب عن بعض الصفحات
+  EN: A smart-search crawler is blocked on some pages
+  AR: زاحف بحث ذكي محجوب عن بعض الصفحات
 - `search.fix.ai-crawler-partly`
   EN: Open the pages that should be quoted to the crawlers that fetch for
   answers.
@@ -727,8 +727,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Local search in the UAE (English and Arabic)
   AR: البحث المحلي في الإمارات (بالإنجليزية والعربية)
 - `search.sec.geo`
-  EN: Visibility in AI answer engines
-  AR: الظهور في محركات الإجابة بالذكاء الاصطناعي
+  EN: Visibility in smart answer engines
+  AR: الظهور في محركات الإجابة الذكية
 - `search.level.high`
   EN: High
   AR: مرتفع
@@ -751,8 +751,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Arabic editor
   AR: محرّر العربية
 - `search.set.title`
-  EN: Your search and AI-answer visibility change set
-  AR: حزمة تغييرات البحث والظهور في الذكاء الاصطناعي
+  EN: Your search and smart-answer visibility change set
+  AR: حزمة تغييرات البحث والظهور في الإجابات الذكية
 - `search.set.lead`
   EN: Each change below is written for your site, ranked by impact, with where
   it was seen.
@@ -772,8 +772,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: When you are done, tell us in the chat and we read the site again.
   AR: عند الانتهاء أخبرنا في المحادثة ونقرأ الموقع من جديد.
 - `search.report.title`
-  EN: Search and AI-answer visibility report
-  AR: تقرير البحث والظهور في الذكاء الاصطناعي
+  EN: Search and smart-answer visibility report
+  AR: تقرير البحث والظهور في الإجابات الذكية
 - `search.pack.readme`
   EN: Everything in this pack, and how to use it.
   AR: كل ما في هذه الحزمة وكيف تستخدمها.
@@ -2330,7 +2330,7 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (49 strings in 4 files)
+### notices and reminders to clients (52 strings in 4 files)
 
 - `packages/notify/src/words.ts`: 28 strings
     Your team has written to you. | تصاميمك جاهزة
@@ -2382,7 +2382,7 @@ Large site sets are gated per site, not per string.
     pick your logo | اختيار شعارك
     approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
     إخبارنا بما نغيّره
-- `packages/worker-service/src/schedule-order-texts.ts`: 8 strings
+- `packages/worker-service/src/schedule-order-texts.ts`: 11 strings
     To start, link your own accounts with one tap each: | للبدء، اربطوا
     حساباتكم الخاصة بنقرة واحدة لكل حساب: 
     is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
@@ -2396,6 +2396,11 @@ Large site sets are gated per site, not per string.
     approved. It stops at the full amount. | ستتوقف عند المبلغ كاملاً.
     before we started | لا توجد فترة سابقة للمقارنة
     before we started | سبقت بدايتنا
+    now and will ask you to link your accounts. | وصلنا دفعكم. نجهّز الآن جدول
+    النشر وسنطلب منكم ربط حساباتكم.
+    as the connection to your accounts is ready; we will tell you. | وصلنا
+    دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، 
+    as the connection to your accounts is ready; we will tell you. | وسنخبركم.
 
 ### printed deliverables (266 strings in 10 files)
 

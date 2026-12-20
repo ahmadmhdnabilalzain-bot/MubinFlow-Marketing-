@@ -70,20 +70,10 @@ Credits per generation (a 5-second film unless stated) [S35]:
   second: USD 0.05, 0.10, 0.20 (480p, 720p, 1080p), Prime 0.068, 0.14,
   0.28, so 45 s at 1080p is USD 9.00, Prime USD 12.60 (alibaba page).
   Under load Prime may bill as the standard model (`served_model`).
-- Pictures, the Generate button at default settings on the public
-  model pages, read 2026-12-11 (the button, nothing generated; the
-  host's quote at plan time decides): GPT Image 2.6 2 at 2K `high`
-  (the 1.75 read on 2026-12-10 from the plan page [S35] gave no
-  quality or size, and is superseded); Soul 2.0 0.125 (3:4, 2k);
-  Seedream 5.5 1.5 (2K); Seedream 5.0 Pro 3 and 2.5; Nano Banana 3
-  1.25 and 0.5; Nano Banana Pro 2 (1K; 4K read as 4 on 2026-12-10);
-  Flux.2 Pro 1 (2026-12-10). Source:
-  docs/benchmarks/higgsfield/credits-at-defaults.md.
-- Picture sums: a still at 2K `high` on GPT Image 2.6 is 2 credits,
-  USD 0.098 at USD 0.049 a credit (derived). Twenty-one keepers at
-  1.5 tries each is 31.5 pictures, 63 credits, then 20 per cent
-  reserve, 76 credits, provisional until the quote [judgment]. Every
-  picture-cost line in the pack uses these figures.
+- Pictures: no Higgsfield credit price is used. Pictures are Nano Banana
+  3 through fal only (LEDGER 4pc, 4ud, 4sg); their rate is on the
+  costing card (`costing-analyst` rate-card.md), in dollars, not
+  credits.
 - Audio on Higgsfield (read 2026-12-11): Music v2.5 (3 to 600 s),
   video Dubbing and sound-effect download show no credit cost on the
   pages read: not found. Do not carry a dollar rate from ElevenLabs

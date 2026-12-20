@@ -164,6 +164,24 @@ describe("the download route serves the social order's own zip", () => {
       expect((await call(ORDER, "olive")).status).toBe(404);
       expect((await call("o2", "owner")).status).toBe(404);
     });
+  it("SOC-13 planted: two orders of one client each get their own "
+    + "zip, and an order with no delivery gets none", async () => {
+    const other = Buffer.from("PK-other-order");
+    const rec = fileRecords(path.join(folder, "service"));
+    await rec.put("social-delivery", `${CLIENT}/o2`, { client: CLIENT,
+      order: "o2", name: "o2-content.zip", ref: keepZip(CLIENT, other),
+      sha256: createHash("sha256").update(other).digest("hex"),
+      bytes: other.length, at: new Date().toISOString() });
+    const a = await call(ORDER, "owner"), b = await call("o2", "owner");
+    expect(Buffer.from(await a.arrayBuffer()).toString())
+      .toBe("PK-social");
+    expect(Buffer.from(await b.arrayBuffer()).toString())
+      .toBe("PK-other-order");
+    expect(b.headers.get("content-disposition")).toContain("o2-content");
+    expect((await call("o3", "owner")).status).toBe(404);
+    // the other client cannot reach either one by the order's name
+    expect((await call("o2", "olive")).status).toBe(404);
+  });
   it("planted: a zip that no longer matches its record is refused",
     async () => {
       const d = await socialDelivery(CLIENT, ORDER);

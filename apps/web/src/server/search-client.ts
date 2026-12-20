@@ -1,16 +1,16 @@
 // The client app's side of the search order (LEDGER 4ry, 4sy): the
 // change set shown in the client's language, the two acts, and the
-// client's own message list. Thin over search-doors.ts, which a file
+// client's own message list. Thin over search-doors-node.ts, which a file
 // address loads so the bundler never reads the workspace packages.
 import { getLocale } from "next-intl/server";
 import { kit } from "./host";
 import { records } from "./chat";
 import { loadServer } from "./load";
-import type { SearchAct } from "./search-doors";
+import type { SearchAct } from "./search-doors-node";
 import { requireClientPerson } from "./seat";
 
-const doors = () => loadServer<typeof import("./search-doors")>(
-  "search-doors.ts");
+const doors = () => loadServer<typeof import("./search-doors-node")>(
+  "search-doors-node.ts");
 const lang = async () => ((await getLocale()) === "ar" ? "ar" : "en");
 
 export const searchIdOf = async (piece: string | undefined) =>

@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { briefOfBook } from "./social-ports";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { filesIn, loadTools } from "./runner-orders";
@@ -11,6 +12,7 @@ import type { RunnerWiring } from "./runner-steps";
 import { logoWiring } from "./logo-wiring";
 import { httpsMailTransport } from "./mail-transport";
 import { reportMail } from "./runner-mail";
+import { registerSchedule } from "./schedule-doors";
 
 type Env = Record<string, string | undefined>;
 
@@ -70,7 +72,7 @@ W & { supportLink?: string } {
  * over the host's records, the agents through the knowledge door. Only
  * when `MARKETING_SOCIAL_MODEL` and the folder for the pictures
  * (`MARKETING_SOCIAL_DIR`) are set, and the wiring is there. */
-async function socialOf(h: ProdHost, env: Env):
+export async function socialOf(h: ProdHost, env: Env):
 Promise<RunnerWiring["social"]> {
   const model = env.MARKETING_SOCIAL_MODEL;
   const base = env.MARKETING_SOCIAL_DIR;
@@ -80,10 +82,12 @@ Promise<RunnerWiring["social"]> {
   if (!fs.existsSync(file)) return undefined;
   const w = await import(pathToFileURL(file).href) as {
     socialOrderWiring(o: { records: unknown; model: string; base: string;
-      jobsRoot: string }): Promise<{ ports: RunnerWiring["social"] }> };
+      jobsRoot: string; briefOf?: unknown }):
+    Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
   return (await w.socialOrderWiring({ records: pgRecords(h.db,
-    h.time.iso), model, base, jobsRoot })).ports;
+    h.time.iso), model, base, jobsRoot,
+    briefOf: briefOfBook(h) })).ports;
 }
 
 const REPO = path.resolve(import.meta.dirname, "../../..");
@@ -130,7 +134,7 @@ export async function askOf(env: Env): Promise<Ask | null> {
   // (4ts) it stops at the draft and throws, so nothing is final
   return async ({ role, system, task }) => {
     const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
-      service: "seo", task: `${system}\n\n${task}` }, (q) =>
+      service: "seo-geo", task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
           system: q.system as string, task: q.task as string })));
@@ -187,11 +191,13 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
+  const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);
   await sayWhat(h, env, tools, mail);
   const self: { w?: RunnerWiring } = {};
   const logo = logoWiring(h, () => self.w!, "runner");
   const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
+    ...(schedule ? { schedule } : {}),
     logo: logo.machine, jobs: logo.jobs,
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),

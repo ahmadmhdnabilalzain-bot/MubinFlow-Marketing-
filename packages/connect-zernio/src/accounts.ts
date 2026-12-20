@@ -17,6 +17,14 @@ export const canonPlatform = (p: string) =>
 /** Zernio's name of a platform, from ours. */
 export const zernioPlatform = (p: string) => TO_ZERNIO[p] ?? p;
 
+/** One profile for each client brand, made once: the external id is the
+ * agency's own client code and the key makes a second call the same. */
+export const profileRequest = (key: string, i: { name: string;
+  externalId: string }): Req => ({ method: "POST", url:
+  `${ZERNIO_API}/profiles`, headers: { ...auth(key), "content-type":
+  "application/json", "idempotency-key": `profile:${i.externalId}` },
+body: JSON.stringify(i) });
+
 export const accountsRequest = (key: string, profileId: string): Req =>
   ({ method: "GET", headers: auth(key),
     url: `${ZERNIO_API}/accounts?${new URLSearchParams({ profileId })}` });

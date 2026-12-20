@@ -13,12 +13,12 @@ across outputs. Limits are from the schemas; method is judgment.
 - Cinema Studio 4.0: the same 30, 10, 10 with prompt tokens [S27].
 - Genjutsu: 1 to 8 subject pictures and one motion video [S28].
 - Marketing Studio: up to 16 pictures [S33]. Ads Studio: up to 10
-  [S29]. Soul: a trained Soul ID by `custom_reference_id` [S32][S34].
+  [S29].
 - Happy Wan: up to 50 reference images, 10 videos, 10 audio clips
   (model catalogue, dated 2026-12-07 and 2026-12-10). Do not apply
   this cap to Wan 3.0 or other models; read each model's own page.
 - Ad Multiplier recreate: one source ad of 4 to 30 s and up to 20
-  images (model page, dated 2026-12-10). Marketing Studio Image
+  images (model page, dated 2026-12-10). Marketing Studio
   DTC Ads: up to 14 images and 4 products (same date).
 - There is no per-shot character limit on any page read. Do not write
   one. The limit that bites is the picture cap above and the prompt
@@ -40,15 +40,12 @@ across outputs. Limits are from the schemas; method is judgment.
 Done when every reference passes the checklist and a one-shot test
 (image-to-video on the product alone) keeps the label legible.
 
-## Turnaround sheet: which model makes it
+## Turnaround sheet
 
-Soul 2.0 makes the first anchor picture of a new person. It does not
-keep a face from a reference. The turnaround (front, three-quarter,
-profile, back, full body) is made from the approved anchor with
-Seedream 5.5, the catalogue's pick for a character sheet and a strict
-edit (dated 2026-12-10). Check the sheet against the anchor before
-any film shot uses it. Alternative for a trained face: Soul with the
-`custom_reference_id`.
+The turnaround (front, three-quarter, profile, back, full body) is made
+from the approved anchor picture by the generation specialist (Nano
+Banana 3 through fal, 4pc). Check the sheet against the anchor before
+any film shot uses it.
 
 ## Methods by need
 
@@ -56,7 +53,7 @@ any film shot uses it. Alternative for a trained face: Soul with the
   views; keep moves small.
 - Same character in many shots: a still of the character made once,
   then used as `start_image` or reference everywhere; for a long-run
-  character train a Soul ID and generate stills first, film second.
+  character make the stills first, film second.
 - Same look across a campaign: one style frame plus the same palette
   words; fix model and tier across the set.
 - Exact label: never trust the model; composite the real packshot over
@@ -91,8 +88,8 @@ date read before acting.
 
 Re-read 2026-12-14 [S17443][S17437]:
 
-- A person who must look the same across 20 shots: Soul ID trained on
-  up to 100 images, one family per `model_version`.
+- A person who must look the same across 20 shots: one anchor still
+  and its turnaround sheet, used as the reference in every shot.
 - A product with a logo: reference images in a reference-to-video
   route, up to 30 images on Seedance 2.5.
 - A scene where a prop must repeat: image-to-video from the same
