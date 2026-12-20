@@ -4,11 +4,12 @@
 // queue's. It returns per-day, per-endpoint totals (not per call), so
 // each charge is matched to the spend lines of the same day and model.
 import { readSpend, utcDay } from "./spend.mjs";
+import { gatedFetch } from "./usage.mjs";
 
 export const FAL_USAGE = "https://api.fal.ai/v1/models/usage";
 
 /** Every page of the usage endpoint as [{bucket, results}]. */
-export async function fetchUsage(from, f = fetch) {
+export async function fetchUsage(from, f = gatedFetch) {
   const out = [];
   let cursor = null;
   do {
@@ -52,6 +53,6 @@ export function compare(series, rows) {
   return out.join("\n") || "fal reports no usage in the range";
 }
 
-export async function reconcileFal({ from }, f = fetch) {
+export async function reconcileFal({ from }, f = gatedFetch) {
   return compare(await fetchUsage(from, f), readSpend());
 }
