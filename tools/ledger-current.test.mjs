@@ -39,7 +39,7 @@ export function parseRemoved(text) {
 }
 
 export function quotes(body) {
-  const re = /(?<![A-Za-z0-9])"([^"]{8,600})"(?![A-Za-z0-9])/g;
+  const re = /(?<![A-Za-z0-9])"([^"]{8,3000})"(?![A-Za-z0-9])/g;
   const all = flat(body).matchAll(re);
   return new Set([...all].map((m) => m[1].trim()));
 }
