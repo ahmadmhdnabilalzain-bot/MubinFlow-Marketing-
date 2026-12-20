@@ -31,6 +31,7 @@ export async function PieceFrame({ post, client }:
       className="w-full bg-ink object-cover" />
     // eslint-disable-next-line @next/next/no-img-element
     : <img key={ref} src={url(client, ref)} style={style}
+      width={1080} height={Math.round(1080 / shape.ratio)}
       alt={t("picture", { n: n + 1 })}
       className="w-full shrink-0 snap-center bg-wash object-cover" />;
   return <figure className={cn("mx-auto w-full overflow-hidden "

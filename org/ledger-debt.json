@@ -1331,5 +1331,60 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4tr",
+  "grade": "missing",
+  "unit": "W-T7",
+  "plan": "visual making refused until gate and CD review are wired",
+  "files": [
+   "tools/lib/pre-make.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ts",
+  "grade": "missing",
+  "unit": "W-A2",
+  "plan": "full npm run check green with zero failures",
+  "files": [
+   "package.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tt",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "pool index, search, rules by kind; tests green",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tu",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "segment map; orphan and entry tests",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tv",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "outside-map check; lead audit filed",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

@@ -1,0 +1,39 @@
+Tools suite, run 2026-12-20T07:19:42Z
+$ node --test tools/*.test.mjs (this branch, before regenerating docs/plan/rival-gaps.md)
+# tests 3896
+# pass 3867
+# fail 28
+$ node --test tools/*.test.mjs (keen tip, detached)
+# tests 3896
+# pass 3868
+# fail 27
+New against keen: docs/plan/rival-gaps.md is the generated index (fixed by node tools/rival-gaps-index.mjs; node --test tools/rival-gaps.test.mjs passes, in checks.txt)
+
+Failing on keen too:
+1a: every brief but the listed old ones carries the three
+4aw: no platform scraper tool, library or live use
+4dd: no course file, digest or long quotation is in the repo
+4fn: CLAUDE.md and HANDOVER.md hold the worker rules
+4ic: no TikTok data purchase or Meta set-up step in the org
+4me: no client-facing Arabic in code bypasses the gate
+4me: the queued list is the one the queue document names
+4pa, 4pc: no removed model is named in a generation path
+4px: every file that asks Claude is an order call site that builds its input from the order context,
+4px: the council packet gets the order context, the study hidden on a rework
+4qt: no client-facing path offers hosting by us
+4re: payment is asked only after the brief is confirmed
+6 index links every file; one router item at the end
+SEO, GEO and related: chat entry in the service map
+SEO, GEO and related: not listed as coming only
+every Google call site is a picture, film or speech route
+every source that reaches a Gemini address uses the door
+logo, cards, signatures, stamps: chat entry in the service map
+logo, cards, signatures, stamps: not listed as coming only
+no source calls a Gemini text route outside the allowed list
+social media content creation: chat entry in the service map
+social media content creation: not listed as coming only
+social scheduling and campaigns: chat entry in the service map
+social scheduling and campaigns: intake path
+social scheduling and campaigns: not listed as coming only
+the chat page offers a start for every signup service
+tools/social-order-pay.test.mjs

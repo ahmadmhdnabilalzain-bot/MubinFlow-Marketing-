@@ -19,6 +19,7 @@ export const NAV: [string, Subject | "reports", L][] = [
 export const UI = {
   nav: l("Owner dashboard", "لوحة المالك"),
   readOnly: l("Read only", "للقراءة فقط"),
+  decideLink: l("Decisions waiting for you", "قرارات بانتظارك"),
   asOf: l("As of", "حتى"),
   empty: l("Nothing to show yet.", "لا شيء لعرضه بعد."),
   from: l("From", "من"), to: l("To", "إلى"),

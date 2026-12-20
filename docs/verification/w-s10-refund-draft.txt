@@ -1,0 +1,11 @@
+entry sp-operator-own-0001: payment, seat managing-director, escalatesTo null
+pass: {"answered":0,"escalated":0,"held":0,"owner":1,"failed":0,"deferred":0}
+
+WHAT THE CLIENT READS (to client@placeholder.example):
+EN: Thank you for telling us. We understand you have changed your mind about the website and would like your money back. A refund is not something we can promise or decide here. To help, please send the name or email you ordered with, and tell us briefly what made you change your mind. If it is about the design or content, two rounds of changes are included, and corrections to your own details are free at any time. This needs a decision from MubinFlow's management; you will hear back within 2 working days.
+AR: شكرًا لإبلاغنا. فهمنا أنك غيّرت رأيك بشأن الموقع وترغب في استرداد المبلغ. لا نستطيع الوعد باسترداد المبلغ أو البتّ فيه هنا. لنساعدك، يرجى إرسال الاسم أو البريد الإلكتروني المستخدم في الطلب، وبيان سبب تغيير رأيك باختصار. وإن كان السبب يتعلق بالتصميم أو المحتوى، فجولتان من التعديلات مشمولتان، وتصحيح بياناتك الخاصة مجاني في أي وقت. يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال يومَي عمل.
+
+OWNER'S QUEUE: od-sp-operator-own-0001 | payment | promised 2 working days | open
+  they wrote: I changed my mind about the website. Please refund me.
+
+usage: support-managing-director-r1 USD 0.0897 (cap USD 0.10)

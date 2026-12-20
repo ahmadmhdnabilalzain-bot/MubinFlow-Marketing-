@@ -20,8 +20,8 @@ import { jobsEnv } from "./runner-steps";
 
 /** What a machine says of a verified payment. */
 export type Started = { ok: boolean; first?: string; message?: string };
-export type Paid = { client: string; order: string; event: string;
-  at: string };
+export type Paid = { client: string; order: string;
+  event: { id: string; amountFils: number }; at: string };
 
 /** One order machine: it says whether an order is its own (by the
  * records it keeps, or the service the sign-up order names), and takes a
@@ -36,6 +36,9 @@ export interface OrderMachine {
 /** The search order's doors: what the host knows of the order, the
  * machine's own ports and the approval rules. */
 export type SearchWiring = { ports: SearchPorts; rules: Rules;
+  /** The orders of a client not yet whole, and when each began to
+   * wait (the scheduler's reminders and close read them). */
+  open?(client: string): Promise<{ order: string; since: string }[]>;
   facts(client: string, order: string): Promise<{ site: string;
     monthly: boolean; briefDone: boolean; readbackDone: boolean } | null> };
 
@@ -74,7 +77,7 @@ Promise<string[]> {
   const records = pgRecords(h.db, h.time.iso), out: string[] = [];
   for (const { key, value } of await records.list<SearchOrder>(
     COLLECTION)) {
-    if (value.stuck || !value.paid) continue;
+    if (value.stuck || value.closed || !value.paid) continue;
     const r = await tick(value, s.ports, h.time.iso(), s.rules);
     await records.put(COLLECTION, key, value);
     out.push(...r.ran.map((x) => `${key}:${x}`));
@@ -116,10 +119,17 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
   return async (client: string, order: string): Promise<Started> => {
     const o = await h.ports.store.get(client, "signup-order", order);
     const service = o.ok ? o.record.service ?? "" : "";
+    // only the verified event the call-back settled counts (4qx): its
+    // record is the one `signup-payment`; with none, nothing is paid
+    const pays = await h.ports.store.list(client, "signup-payment",
+      (x) => x.order === order && x.kind === "paid");
+    const ev = pays.ok ? pays.records[0]?.record : undefined;
     for (const m of machines) {
       if (!await m.owns(client, order, service)) continue;
-      const r = await m.paid({ client, order, event: `paid:${order}`,
-        at: h.time.iso() });
+      if (!ev) return { ok: true, message: "no verified payment event "
+        + "is on record for this order: nothing is paid" };
+      const r = await m.paid({ client, order, at: h.time.iso(),
+        event: { id: ev.id, amountFils: ev.amountFils } });
       return r.ok ? { ok: true, ...(r.message ? { message: r.message }
         : {}) } : { ok: false, message: r.message ?? "not started" };
     }

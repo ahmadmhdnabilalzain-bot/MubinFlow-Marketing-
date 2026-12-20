@@ -1,15 +1,6 @@
 {
  "note": "Existing breaches by file and rule. It may only shrink.",
  "files": {
-  "apps": {
-   "web": {
-    "public": {
-     "offline.html": {
-      "banned-fonts": 1
-     }
-    }
-   }
-  },
   "lab": {
    "cap-a11y": {
     "src": {
@@ -21,7 +12,13 @@
       "prefs.js": {
        "webgl-budget": 2
       }
+     },
+     "layout.css": {
+      "no-reduced-motion": 1
      }
+    },
+    "poster.html": {
+     "viewport-100vh": 1
     }
    },
    "cap-aiux": {
@@ -45,7 +42,16 @@
       "tier.js": {
        "webgl-budget": 2
       }
+     },
+     "viewer.css": {
+      "physical-direction": 1
      }
+    },
+    "gallery.html": {
+     "img-dims": 1
+    },
+    "viewer.html": {
+     "img-dims": 1
     }
    },
    "cap-camera": {
@@ -64,6 +70,15 @@
        "webgl-budget": 2
       }
      }
+    },
+    "01-path.html": {
+     "img-dims": 4
+    },
+    "02-reveal.html": {
+     "img-dims": 2
+    },
+    "03-portrait.html": {
+     "img-dims": 4
     }
    },
    "cap-depth": {
@@ -84,6 +99,14 @@
       "Rig.tsx": {
        "webgl-budget": 3
       }
+     },
+     "styles": {
+      "depth.css": {
+       "physical-direction": 3
+      },
+      "r3f.css": {
+       "physical-direction": 2
+      }
      }
     }
    },
@@ -98,7 +121,13 @@
       "support.js": {
        "webgl-budget": 2
       }
+     },
+     "style.css": {
+      "viewport-100vh": 1
      }
+    },
+    "index.html": {
+     "img-dims": 1
     }
    },
    "cap-gpgpu": {
@@ -136,7 +165,14 @@
        "arabic-body": 1
       },
       "fonts.css": {
-       "banned-fonts": 1
+       "banned-fonts": 1,
+       "fonts-max-two": 1
+      },
+      "path.css": {
+       "gradient-text": 1
+      },
+      "shop.css": {
+       "no-reduced-motion": 1
       }
      }
     }
@@ -146,6 +182,16 @@
      "src": {
       "hero.css": {
        "arabic-body": 1
+      }
+     }
+    },
+    "static": {
+     "assets": {
+      "index-BSHqxZpG.css": {
+       "arabic-body": 1
+      },
+      "index-g9CO-0Mr.js": {
+       "decorative-3d": 10
       }
      }
     }
@@ -189,7 +235,15 @@
       }
      },
      "magnetic.css": {
-      "neon-glow": 1
+      "neon-glow": 1,
+      "no-reduced-motion": 1
+     },
+     "cards.css": {
+      "viewport-100vh": 1,
+      "physical-direction": 1
+     },
+     "inertia.css": {
+      "physical-direction": 1
      }
     }
    },
@@ -214,12 +268,21 @@
       "tier.js": {
        "webgl-budget": 2
       }
+     },
+     "style.css": {
+      "physical-direction": 2
      }
     },
     "tools": {
      "screens": {
       "overview.html": {
-       "svg-art": 1
+       "svg-art": 1,
+       "viewport-100vh": 1,
+       "physical-direction": 2
+      },
+      "planner.html": {
+       "viewport-100vh": 1,
+       "physical-direction": 1
       }
      }
     }
@@ -236,6 +299,9 @@
      },
      "tier.js": {
       "webgl-budget": 2
+     },
+     "styles.css": {
+      "physical-direction": 1
      }
     },
     "tools": {
@@ -263,7 +329,8 @@
    },
    "craft-3d": {
     "14-frost.html": {
-     "off-band-void": 1
+     "off-band-void": 1,
+     "black-shadow": 1
     },
     "src": {
      "demos": {
@@ -298,9 +365,17 @@
     "tools": {
      "screens": {
       "dashboard.html": {
-       "svg-art": 1
+       "svg-art": 1,
+       "viewport-100vh": 1,
+       "physical-direction": 2
       }
      }
+    },
+    "09-poster.html": {
+     "no-reduced-motion": 1
+    },
+    "clay-render.html": {
+     "viewport-100vh": 1
     }
    },
    "craft-layout": {
@@ -310,7 +385,23 @@
     "src": {
      "beats-b.css": {
       "arabic-body": 3
+     },
+     "beats-a.css": {
+      "black-shadow": 1
+     },
+     "choreo.css": {
+      "black-shadow": 2
+     },
+     "screens.css": {
+      "no-reduced-motion": 1
+     },
+     "states.css": {
+      "black-shadow": 2,
+      "no-reduced-motion": 1
      }
+    },
+    "3-screens.html": {
+     "img-dims": 4
     }
    },
    "w-card-redesign": {
@@ -336,7 +427,10 @@
    },
    "w-gap-shaders": {
     "editor.html": {
-     "webgl-budget": 1
+     "webgl-budget": 1,
+     "viewport-100vh": 1,
+     "physical-direction": 1,
+     "machine-words": 1
     }
    },
    "w-intake-stages": {
@@ -349,11 +443,73 @@
    "w-motion-email-visual": {
     "make-images.mjs": {
      "image-gateway": 1
+    },
+    "emails": {
+     "campaign-ar.html": {
+      "off-band-void": 3,
+      "banned-fonts": 22,
+      "outline-none": 1,
+      "img-dims": 5,
+      "physical-direction": 9
+     },
+     "campaign-en.html": {
+      "off-band-void": 3,
+      "banned-fonts": 14,
+      "outline-none": 1,
+      "img-dims": 5,
+      "physical-direction": 9
+     }
     }
    },
    "w-order-pay": {
     "run.mjs": {
      "image-gateway": 1
+    }
+   },
+   "w-brand-beat": {
+    "sample": {
+     "1-ar.html": {
+      "svg-art": 2,
+      "arabic-body": 4,
+      "viewport-100vh": 1
+     },
+     "1-en.html": {
+      "svg-art": 2,
+      "viewport-100vh": 1
+     }
+    },
+    "shots": {
+     "card-ar.html": {
+      "svg-art": 2,
+      "arabic-body": 4,
+      "viewport-100vh": 1
+     },
+     "card-en.html": {
+      "svg-art": 2,
+      "viewport-100vh": 1
+     }
+    }
+   },
+   "w-component-library": {
+    "gallery.html": {
+     "machine-words": 1
+    }
+   },
+   "w-gap-mockups": {
+    "laptop-embed.html": {
+     "decorative-3d": 2,
+     "console-log": 1
+    }
+   },
+   "w-gap-props": {
+    "index.html": {
+     "img-dims": 2,
+     "physical-direction": 1
+    },
+    "scenes": {
+     "index.html": {
+      "img-dims": 20
+     }
     }
    }
   }

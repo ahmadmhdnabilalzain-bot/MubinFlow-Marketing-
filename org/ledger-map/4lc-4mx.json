@@ -1986,5 +1986,43 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: CD review bar is perfection"
+ },
+ {
+  "id": "4tr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: past visuals garbage; making paused"
+ },
+ {
+  "id": "4ts",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no judging now; bugs first"
+ },
+ {
+  "id": "4tt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pool index, search for every seat, rules by kind of work.",
+  "note": "Knowledge pool (W-POOL)."
+ },
+ {
+  "id": "4tu",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Sections and segments; seats open only what they need.",
+  "note": "Pool as a map (W-POOL)."
+ },
+ {
+  "id": "4tv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "New knowledge lands in a segment; audit before confirmation.",
+  "note": "Pool is the one home; lead audit."
  }
 ]
