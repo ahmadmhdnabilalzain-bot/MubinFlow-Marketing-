@@ -65,7 +65,7 @@ describe("the owner's page for signing", () => {
       await signIn(p, OWNER);
       await p.goto(`${app.url}/sign/orders/${ID}`);
       await p.waitForSelector('[data-testid="order-confirm"]',
-        { timeout: 150_000 }).catch(async (e) => {
+        { timeout: 150_000 }).catch(async (e: unknown) => {
         await p.screenshot({ path: `${OUT}/failed-${name}.png` });
         throw new Error(`${e}\n${(await p.innerText("body")).slice(0, 400)}`);
       });
