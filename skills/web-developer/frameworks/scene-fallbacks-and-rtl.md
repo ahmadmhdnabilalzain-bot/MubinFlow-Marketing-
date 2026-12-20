@@ -55,10 +55,10 @@ before the build, not a fallback found at QA. [judgment]
    headline: [S847], measured in [loading order](
    ../library/rich/loading-order.md), section 2; about 60 to 90 KB in AVIF with
    a WebP fallback). A muted `playsinline` loop of 1.5 MB or less (H.264 first,
-   AV1 where the view plays it) starts after load. No Lenis, no scroll-jacking,
-   no canvas. A web view shares memory with a feed that is already heavy, and
-   `webglcontextlost` fires when the GPU runs out of memory. [S243][judgment]
-   Done when the tier ships zero three.js bytes.
+   AV1 where the view plays it) starts after load. No smooth-scroll library, no
+   scroll-jacking, no canvas. A web view shares memory with a feed that is
+   already heavy, and `webglcontextlost` fires when the GPU runs out of memory.
+   [S243][judgment] Done when the tier ships zero three.js bytes.
 3. **Weight arithmetic on a slow link.** Slow 4G in lab throttling is
    about 1.6 Mbps, so 0.2 MB a second. First load 1.2 MB is about
    6 s of transfer, but LCP waits only for the 80 KB poster and the
@@ -89,7 +89,7 @@ before the build, not a fallback found at QA. [judgment]
 Under `prefers-reduced-motion: reduce`: [S192]
 
 - No autoplay camera moves, no scroll-hijack, no parallax; a still
-  pose, or at most a 2 to 4 degree sway. Lenis is off.
+  pose, or at most a 2 to 4 degree sway.
 - A scroll scene becomes a stack of stills, each with its words.
 - Anything moving over five seconds has a visible pause control
   (WCAG 2.2.2). [S225] No more than three flashes a second.

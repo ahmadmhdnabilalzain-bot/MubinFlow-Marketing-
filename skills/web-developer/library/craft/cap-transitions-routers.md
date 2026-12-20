@@ -15,7 +15,7 @@ const scene = createScene(canvas, { route });  // once per visit
 scene.setRoute(route);        // on click: the camera starts to fly
 await leave(oldMain);         // words rise out of their clips
 enter(newMain);               // words rise in, rules draw, small print
-jump(0);                      // Lenis: reset or restore scroll
+jump(0);                      // reset or restore scroll
 magnetise(document.querySelectorAll('nav.menu a, .snd'));
 ```
 
@@ -153,11 +153,11 @@ await leave(document.getElementById('main'));
 router.push(href);
 ```
 
-Needs `experimental.externalDir: true` to import shared code from a
-folder above the app. Next ships its own route announcer, so only move
-focus yourself (an effect keyed on the route). Back and forward restore
-scroll natively; call `jump(0)` on a forward navigation so Lenis
-agrees. Each app needs its own copy of the `public/` assets.
+Needs `experimental.externalDir: true` to import shared code from a folder above
+the app. Next ships its own route announcer, so only move focus yourself (an
+effect keyed on the route). Back and forward restore scroll natively; call
+`jump(0)` on a forward navigation. Each app needs its own copy of the `public/`
+assets.
 
 ## Tuned values (all four)
 

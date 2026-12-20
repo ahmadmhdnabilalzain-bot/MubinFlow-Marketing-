@@ -4629,16 +4629,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: npm licence field MIT; file not located
-## S8801
-- title: Lenis README, Reduced motion (package lenis 1.3.30)
-- publisher: darkroom.engineering
-- url: https://registry.npmjs.org/lenis/-/lenis-1.3.30.tgz
-- published: 2026-12-01
-- retrieved: 2026-12-14
-- tier: P
-- supports: respectReducedMotion defaults to true; with reduce, smoothing is
-  disabled (lerp forced to 1), programmatic scrolls are instant, Lenis keeps
-  running; prefersReducedMotion getter; MIT licence
 ## S8802
 - title: animation-timeline
 - publisher: MDN Web Docs
@@ -7046,14 +7036,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: EffectComposer, EffectPass, BloomEffect mipmapBlur,
   DepthOfFieldEffect, NoiseEffect, VignetteEffect, ToneMappingEffect
-## S39215
-- title: Lenis 1.3.30 README
-- publisher: darkroom.engineering
-- url: https://github.com/darkroomengineering/lenis
-- published: 2026
-- retrieved: 2026-12-14
-- tier: P
-- supports: autoRaf option, manual lenis.raf, scrollTo immediate, limit
 ## S39216
 - title: Observed live: lusion.co network and bundle
 - publisher: Lusion (observed, not copied)
