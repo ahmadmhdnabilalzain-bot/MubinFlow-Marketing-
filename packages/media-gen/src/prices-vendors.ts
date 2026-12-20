@@ -19,7 +19,6 @@ const WA = "https://developers.facebook.com/documentation/"
   + "business-messaging/whatsapp/pricing";
 const X = "https://docs.x.com/x-api/getting-started/pricing";
 const ST = "https://stripe.com/en-ae/pricing";
-const SC = "https://scrapecreators.com/pricing";
 const S3 = "https://aws.amazon.com/s3/pricing/";
 
 const wa = (micros: number, what: string): PriceRow => ({ micros,
@@ -59,11 +58,6 @@ export const VENDOR_PRICES: readonly VendorTable[] = [
       + "the sale (2.9%), UAE domestic cards",
     source: ST, note: "plus AED 1.00 a successful transaction (a "
       + "dirham figure, not USD); international cards: not read" },
-  }),
-  t("scrapecreators", {
-    "request": { micros: 1880, unit: "request (1 credit)", source: SC,
-      note: "USD 1.88 per 1,000 at the 25,000 credit pack; USD 0.99 "
-        + "per 1,000 at the 500,000 pack; empty results are billed" },
   }),
   t("s3", {
     "standard:gb-month": { micros: 23_000, unit: "GB a month, first "
