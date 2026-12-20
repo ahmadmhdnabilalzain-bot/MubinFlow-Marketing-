@@ -14919,7 +14919,7 @@
   },
   {
    "id": "org/client-arabic/en.json",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"Break the loop: each old address must end at \", ⏎ \"Each ",
@@ -24517,6 +24517,22 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/search-facts.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// that were read, never made up. Search Console's clicks, ",
+    "impressions ⏎ * UAE, the best of the sector there. At most ",
+    "`cap`. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/secrets.ts",
    "rules": 1,
    "kinds": "all",
@@ -31693,11 +31709,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ // a payment on it must still find the order"
+    "finish must ⏎ // a job is for its own price at every step, ",
+    "never the tier's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34989,17 +35006,16 @@
   },
   {
    "id": "packages/worker-service/src/logo-client.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "// approve it, never for a regulated client; the delivery ",
-    "is told with"
+    "is told with ⏎ // a regulated client's silence never ",
+    "approves: its line says so"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/logo-client.test.ts"
    ]
   },
   {
@@ -35012,8 +35028,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-events.test.ts",
-    "packages/worker-service/tests/logo-order.test.ts"
+    "packages/worker-service/tests/logo-client.test.ts",
+    "packages/worker-service/tests/logo-events.test.ts"
    ]
   },
   {
@@ -35233,12 +35249,12 @@
   },
   {
    "id": "packages/worker-service/src/search-order.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// approval, a hand-over pack with a guide (we guide, we ",
-    "do not host: ⏎ /** A regulated client's change set is ",
-    "never approved by silence. */"
+    "do not host: ⏎ /** What the month report was made from: ",
+    "read, never made up. */"
    ],
    "check": "code",
    "evidence": [
@@ -35247,12 +35263,28 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/search-set.ts",
+   "id": "packages/worker-service/src/search-report.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* the summary. We guide; we do not host or sell domains ",
-    "(LEDGER 4rz). */"
+    "// never made up. Search Console's clicks, impressions and ",
+    "position when"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/search-set.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* names the store lines it is written from (all must have ",
+    "Arabic). */ ⏎ * store has no words for is left out, never ",
+    "guessed. */"
    ],
    "check": "code",
    "evidence": [
