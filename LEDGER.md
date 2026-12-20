@@ -8166,3 +8166,22 @@ The owner's words are in
   client's approval; no fake reviews or accounts; only verified
   figures; prices only where released. Every checkable item is a
   gate in the website makers' preflight and in `npm run check`.
+- **4td** (2026-12-20) Owner, on the lead's question whether support
+  seats may draft while judging is held (4sm): "yes allow them to
+  draft". The hold now covers judge calls only: seats may draft (for
+  example support replies) through the door; no judge verdict runs
+  and nothing a judge must pass is called good or shown until the
+  owner lifts the hold under 4sm.
+- **4te** (2026-12-20) Owner on the mubinflow.ae summary: "pages
+  should have products and all apps should be there except the
+  marketing since its treated differently. and within it there is a
+  detailed explanation that is written professionally about every
+  product. for content written, the agents should upgrade." Lead's
+  reading: the site gets a Products section listing the seven
+  tailored products (all but Marketing), each with its own detailed,
+  professionally written page reached from it; MubinFlow - Marketing
+  keeps its own treatment (Live, Start opens our client app). All
+  copy is rewritten and upgraded by the copy agents through the flow,
+  not carried over; Privacy and Terms keep their legal substance.
+  The order takes this as amendments 6 and 7 and a new brief version,
+  and the owner confirms the new read-back in the app.

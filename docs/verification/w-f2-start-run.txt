@@ -1,0 +1,12 @@
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/host-prod
+ ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > queues a start unit for a paid service order, once, and the worker runs it 1945ms
+ ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > with no order runner joined the kind ends as not connected, never as a failure 69ms
+ ✓ tests/order-start.test.ts > 4rp: a verified payment starts the order at once > the call-back of a paid service order puts the start unit, and a forged one does not 142ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > website: the payment reaches order.json and the build step runs 2380ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > social: the payment runs the first set 74ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > search: the payment is recorded and the first audit runs 55ms
+ ✓ tests/order-machines.test.ts > a signed paid event reaches each order machine > logo: a hook is named; with none joined the unit ends as not connected, and a joined machine is called 123ms
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  06:30:01
+   Duration  6.33s (tests 40%, import 31%, transform 29%)
