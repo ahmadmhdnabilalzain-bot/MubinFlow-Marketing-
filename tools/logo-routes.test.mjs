@@ -1,22 +1,27 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LIB } from './lib/logo-lib.mjs';
+import {
+  makeRoutes, OFFERED, routeProblems, SET_SIZE,
+} from './lib/logo-routes.mjs';
 
-const { MARKETING_LOGOS } = LIB;
-import { makeRoutes, routeProblems, SET_SIZE } from './lib/logo-routes.mjs';
-
-const byFamily = {};
-for (const l of MARKETING_LOGOS) (byFamily[l.family] ??= []).push(l.id);
-const fams = Object.keys(byFamily);
+const pick = (taken) => {
+  const left = OFFERED.filter((l) => !taken.includes(l.id));
+  const byFam = {};
+  for (const l of left) (byFam[l.family] ??= []).push(l.id);
+  const firsts = Object.values(byFam).map((ids) => ids[0]);
+  const rest = left.map((l) => l.id).filter((i) => !firsts.includes(i));
+  return [...firsts, ...rest].slice(0, SET_SIZE);
+};
 const hues = ['#d62828', '#2a9d8f', '#3a0ca3', '#e9c46a', '#6a994e'];
 const faces = ['inter', 'dm-serif', 'bebas', 'script', 'archivo'];
 const ideas = ['saffron dawn over the dunes', 'a coffee cup as a lighthouse',
   'woven palm leaf craft heritage', 'bold monogram for a busy corner',
   'a quiet geometric tile garden'];
 
-export const good = (skip = 0) => Array.from({ length: SET_SIZE }, (_, i) => ({
+export const good = (taken = []) =>
+  Array.from({ length: SET_SIZE }, (_, i) => ({
   name: `Route ${i}`, idea: ideas[i], story: `${ideas[i]} story number ${i}`,
-  mark: byFamily[fams[i % fams.length]][skip + Math.floor(i / fams.length)],
+  mark: pick(taken)[i],
   font: faces[i], layout: 'side',
   palette: { ground: '#ffffff', ink: '#111111', primary: hues[i],
     secondary: '#888888', accent: '#cccccc' },
@@ -27,6 +32,10 @@ test('a set of five different routes passes', () => {
 });
 test('four routes, or six, is not a set', () => {
   assert.match(routeProblems(good().slice(0, 4))[0], /exactly 5/);
+});
+test('a mark the kit cannot draw is refused', () => {
+  const r = good(); r[0].mark = 'not-a-mark';
+  assert.ok(routeProblems(r).some((p) => /not in the library/.test(p)));
 });
 test('one mark twice is refused', () => {
   const r = good(); r[1].mark = r[0].mark;
@@ -48,7 +57,8 @@ test('a second set may not reuse a mark of the first', () => {
   const first = good();
   const again = routeProblems(first, first.map((r) => r.mark));
   assert.ok(again.some((p) => /first set/.test(p)));
-  assert.deepEqual(routeProblems(good(1), first.map((r) => r.mark)), []);
+  const used = first.map((r) => r.mark);
+  assert.deepEqual(routeProblems(good(used), used), []);
 });
 test('makeRoutes retries with the problems and draws real svg',
   async () => {

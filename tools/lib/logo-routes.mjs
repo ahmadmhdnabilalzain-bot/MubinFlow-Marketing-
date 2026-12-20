@@ -5,10 +5,15 @@
 // share no mark with the first. Code holds no route of its own (4le):
 // it only checks what the agent wrote and draws it.
 import { LIB } from './logo-lib.mjs';
+import { kitMark } from './logo-svg.mjs';
 import { overlap } from './concept-breadth.mjs';
 
-const { MARKETING_LOGOS, marketingLogo, marketingLogoRoles,
-  marketingLogoSvg } = LIB;
+const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
+
+/** The marks the kit can carry through cards, signatures and stamps:
+ * plain filled shapes only (tools/lib/logo-svg.mjs). */
+export const OFFERED = LIB.MARKETING_LOGOS.filter((l) =>
+  kitMark(l.draw, [...l.colours, '#000000']));
 
 export const SET_SIZE = 5;
 export const FONTS = ['inter', 'poppins', 'dm-serif', 'abril', 'bebas',
@@ -25,7 +30,7 @@ export const SYSTEM = 'You are a senior logo designer at a UAE agency. '
   + 'Reply with JSON only.';
 
 /** The marks the agent may choose, one line each (id, family, feeling). */
-export const catalogueLines = () => MARKETING_LOGOS
+export const catalogueLines = () => OFFERED
   .map((l) => `${l.id} | ${l.family} | ${l.about}`).join('\n');
 
 export function routesTask(brief, set = 1, earlier = []) {
@@ -73,7 +78,7 @@ const gap = (a, b) => {
 function one(r, i) {
   const out = [];
   const at = `route ${i + 1}`;
-  const logo = MARKETING_LOGOS.find((l) => l.id === r?.mark);
+  const logo = OFFERED.find((l) => l.id === r?.mark);
   if (!logo) out.push(`${at}: the mark "${r?.mark}" is not in the library`);
   if (!FONTS.includes(r?.font)) out.push(`${at}: unknown face`);
   if (!LAYOUTS.includes(r?.layout)) out.push(`${at}: unknown layout`);
