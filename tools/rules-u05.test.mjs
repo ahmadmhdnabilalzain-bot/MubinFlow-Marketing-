@@ -361,3 +361,15 @@ test('4cy: the gateway refuses the call that passes a USD 50 cap', async () => {
   assert.equal(sent, 5);
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+// ---- 4cg: the walk of any client but the owner's site is refused ----
+test('4cg: the service walk is gated on the owner-site flag', () => {
+  const g = JSON.parse(read('org/gate.json'));
+  assert.equal(g.ownerSiteFirst, 'building');
+  assert.ok(g.ownerSiteClient, 'the owner-site client is named');
+  const host = read('packages/host-prod/src/service-host.ts');
+  const at = host.indexOf('walk: async');
+  const call = host.indexOf('ownerSiteGate(r.client', at);
+  const open = host.indexOf('opened(h, r.client)', at);
+  assert.ok(call > at && call < open, 'the gate runs before the walk');
+});

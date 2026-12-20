@@ -161,11 +161,10 @@ export function phasesOf(md) {
   return out;
 }
 
-// Holes found on 2026-12-17 in docs/plan/phases.md, which this unit
-// does not own. Each is reported to the lead; the check fails if a
-// hole is closed without removing it here, or a new one opens.
-export const KNOWN_NO_PROOF = ['Phase 6'];
-export const KNOWN_NO_NEEDS = ['Phase 2', 'Phase 5'];
+// The holes of 2026-12-17 (Phase 6 proof, Phase 2 and 5 needs) are
+// closed; a phase may no longer be listed here.
+export const KNOWN_NO_PROOF = [];
+export const KNOWN_NO_NEEDS = [];
 
 export function phaseProblems(md, handover) {
   const out = [];
@@ -212,8 +211,29 @@ test('4bd, 4bj, 4bk: the phase check fails when the plan is cut', () => {
     'One film of 20 to 30 seconds for a stranger'), hand, 'Phase 4: the');
   has(md.replace('**Needs from the owner.** A Higgsfield key',
     '**Wants.** A Higgsfield key'), hand, 'Phase 3: no Needs');
-  has(md.replace(/\*\*Proof\.\*\*/g, '**Proof.**')
-    .replace('## Order of work', '**Proof.** The owner\'s company.\n\n## '
-    + 'Order of work'), hand, 'has a Proof now');
+  has(md.replace('**Proof.** The owner\'s company moved onto',
+    '**Result.** The owner\'s company moved onto'), hand,
+  'Phase 6: no Proof');
+  has(md.replace('**Needs from the owner.** The model provider\'s key,',
+    '**Wants.** The model provider\'s key,'), hand, 'Phase 2: no Needs');
   has(md, '', 'does not say which phases are accepted');
+});
+
+test('4bj: every phase proof names the owner\'s company, none a name',
+  () => {
+    const ph = phasesOf(read('docs/plan/phases.md'));
+    for (const n of Object.keys(ph)) {
+      assert.match(ph[n], /\*\*Proof\.\*\*[^]*?owner's\s+company/, n);
+    }
+    assert.equal(Object.keys(ph).length, 6);
+  });
+
+test('4bk: every phase lists what waits on a key, and builds on', () => {
+  const ph = phasesOf(read('docs/plan/phases.md'));
+  for (const [n, body] of Object.entries(ph)) {
+    assert.match(body, /\*\*Needs from the owner\.\*\*/, n);
+  }
+  const bad = phaseProblems(read('docs/plan/phases.md').replace(
+    /\*\*Needs from the owner\.\*\*/g, '**Wants.**'), read('HANDOVER.md'));
+  assert.equal(bad.filter((p) => p.endsWith('no Needs')).length, 6);
 });
