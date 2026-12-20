@@ -7828,3 +7828,19 @@ The owner's words are in
   every gap its worker reported is closed, the full check set is green
   on the integration branch (not only the unit's own tests), and a live
   run is filed. No unit is reported done with a known gap.
+- **4rw** (2026-12-20) Owner, the services of the module: "website /
+  logo including (business cards, email signatures, stamps) / social
+  media content creation / SEO, GEO AND RELATED SERVICES / social media
+  scheduling and campaigns management. for UGC, photography and
+  videography, we will need to start a campaign to collect talents and
+  influencers first then we can launch it". Rule: five services launch
+  together (4ri): website; logo with business cards, email signatures
+  and stamps; social media content creation; SEO, GEO and related
+  services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later,
+  after a talent and influencer recruiting campaign.
+- **4rx** (2026-12-20) Owner: "for the zip file it includes the full
+  delivery along with the guide for all possible domains in terms of
+  the set up guide". Rule: the delivery zip holds the full delivery
+  and a set-up guide that covers every common domain registrar and
+  host, step by step.
