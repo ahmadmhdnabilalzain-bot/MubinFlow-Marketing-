@@ -1,0 +1,137 @@
+{
+ "synthetic": true,
+ "note": "Made-up numbers for tests and proof. Not a live account.",
+ "rows": [
+  {
+   "adId": "a01",
+   "network": "meta",
+   "variantId": "v01",
+   "traits": {
+    "hook": "offer",
+    "cta": "book",
+    "picture": "people",
+    "family": "bold"
+   },
+   "spend": 900,
+   "currency": "AED",
+   "impressions": 42000,
+   "clicks": 1260,
+   "conversions": 63,
+   "frequency": 1.8
+  },
+  {
+   "adId": "a02",
+   "network": "meta",
+   "variantId": "v02",
+   "traits": {
+    "hook": "offer",
+    "cta": "visit",
+    "picture": "product",
+    "family": "bold"
+   },
+   "spend": 880,
+   "currency": "AED",
+   "impressions": 40000,
+   "clicks": 1000,
+   "conversions": 40,
+   "frequency": 2.1
+  },
+  {
+   "adId": "a03",
+   "network": "meta",
+   "variantId": "v03",
+   "traits": {
+    "hook": "question",
+    "cta": "book",
+    "picture": "people",
+    "family": "calm"
+   },
+   "spend": 700,
+   "currency": "AED",
+   "impressions": 30000,
+   "clicks": 600,
+   "conversions": 18,
+   "frequency": 2.4
+  },
+  {
+   "adId": "a04",
+   "network": "meta",
+   "variantId": "v04",
+   "traits": {
+    "hook": "question",
+    "cta": "visit",
+    "picture": "product",
+    "family": "calm"
+   },
+   "spend": 650,
+   "currency": "AED",
+   "impressions": 28000,
+   "clicks": 420,
+   "conversions": null,
+   "frequency": 3.6
+  },
+  {
+   "adId": "a05",
+   "network": "meta",
+   "variantId": "v05",
+   "traits": {
+    "hook": "offer",
+    "cta": "book",
+    "picture": "product",
+    "family": "calm"
+   },
+   "spend": 500,
+   "currency": "AED",
+   "impressions": 600,
+   "clicks": 30,
+   "conversions": 3,
+   "frequency": 1.1
+  },
+  {
+   "adId": "a06",
+   "network": "tiktok",
+   "variantId": "v06",
+   "traits": {
+    "hook": "proof",
+    "cta": "book",
+    "picture": "people",
+    "family": "bold"
+   },
+   "spend": 800,
+   "currency": "AED",
+   "impressions": 25000,
+   "clicks": 1000,
+   "conversions": 50,
+   "frequency": 3.2
+  },
+  {
+   "adId": "a07",
+   "network": "tiktok",
+   "variantId": "v07",
+   "traits": {
+    "hook": "proof",
+    "cta": "visit",
+    "picture": "people",
+    "family": "calm"
+   },
+   "spend": 580,
+   "currency": "AED",
+   "impressions": 24000,
+   "clicks": 720,
+   "conversions": 21,
+   "frequency": 2
+  },
+  {
+   "adId": "a08",
+   "network": "tiktok",
+   "variantId": null,
+   "traits": {},
+   "spend": 300,
+   "currency": "AED",
+   "impressions": 12000,
+   "clicks": 240,
+   "conversions": 6,
+   "frequency": 1.5
+  }
+ ]
+}
