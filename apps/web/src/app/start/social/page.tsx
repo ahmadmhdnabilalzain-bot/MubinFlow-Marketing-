@@ -11,13 +11,11 @@ import { sendSocialForm } from "./actions";
 type L = "en" | "ar";
 type Q = Record<string, string | undefined>;
 
-// A simple mark in each platform's colour; the name is always beside it.
-const MARK: Record<Posting, [string, string, string]> = {
-  instagram: ["#E4405F", "#fff", "Ig"], facebook: ["#1877F2", "#fff", "f"],
-  tiktok: ["#111", "#fff", "Tk"], youtube: ["#FF0000", "#fff", "▶"],
-  x: ["#111", "#fff", "X"], linkedin: ["#0A66C2", "#fff", "in"],
-  snapchat: ["#FFFC00", "#111", "Sc"],
-  "google-business-profile": ["#4285F4", "#fff", "G"] };
+// A short mark for each platform in the app's own tokens (one accent);
+// the name is always beside it.
+const MARK: Record<Posting, string> = { instagram: "Ig", facebook: "f",
+  tiktok: "Tk", youtube: "Yt", x: "X", linkedin: "in", snapchat: "Sc",
+  "google-business-profile": "G" };
 const NAME: Record<Posting, Record<L, string>> = {
   instagram: { en: "Instagram", ar: "إنستغرام" },
   facebook: { en: "Facebook", ar: "فيسبوك" },
@@ -73,11 +71,9 @@ const W: Record<string, Record<L, string>> = {
     ar: "تعذّر الحفظ. يرجى المحاولة مرة أخرى." } };
 
 function Mark({ p }: { p: Posting }) {
-  const [bg, fg, t] = MARK[p];
-  return <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden
-    data-logo={p}><rect width="32" height="32" rx="8" fill={bg} />
-    <text x="16" y="21" textAnchor="middle" fontSize="13" fontWeight="700"
-      fill={fg} fontFamily="sans-serif">{t}</text></svg>;
+  return <span aria-hidden data-logo={p} className={"inline-flex size-8 "
+    + "items-center justify-center rounded-lg bg-app-sunken "
+    + "text-xs font-bold text-app-ink"}>{MARK[p]}</span>;
 }
 
 /** The content order's form (SOC-17): platforms with handles, a preset
