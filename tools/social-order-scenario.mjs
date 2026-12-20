@@ -5,10 +5,13 @@
 // path), the first set is made at once, the senior seat judges each
 // piece, one piece is changed once, one is approved by the client and
 // two by silence, and the package is delivered with its guide.
-//   node --import tsx tools/social-order-scenario.mjs [--pictures]
+//   NODE_USE_ENV_PROXY=1 node --import tsx tools/social-order-scenario.mjs
+//     [--pictures]
+// (NODE_USE_ENV_PROXY=1 only where the key is added by an outbound
+// proxy, as in the cloud sessions.)
 // `--pictures` runs only the picture step again (when the key exists).
-// Writers, seats and the pictures' door are the product's seams: the
-// writer and seats here are scripted, the door is the real one.
+// The pictures are real (Nano Banana 3 on fal, metered, cap USD 3);
+// the writer and seats here are scripted seams.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -130,6 +133,15 @@ async function picturesOnly() {
   say(`pictures in ${work}`);
 }
 
+function spent() {
+  const f = path.join(process.env.MF_JOBS_ROOT, 'internal', JOB,
+    'usage.jsonl');
+  if (!fs.existsSync(f)) return 0;
+  return fs.readFileSync(f, 'utf8').trim().split('\n').map((l) =>
+    JSON.parse(l)).filter((l) => l.outcome === 'ok')
+    .reduce((n, l) => n + Number(l.costUsd || 0), 0);
+}
+
 function names(zip) {
   const out = [];
   let end = zip.length - 22;
@@ -227,8 +239,9 @@ function report(s) {
     void ref;
   }
   say('--- pictures');
+  say(`spent: USD ${spent().toFixed(4)} (cap 3)`);
   for (const p of pictureLog) say(`${p.piece}: ${p.standIn
-    ? `STAND-IN, door said: ${p.why}` : 'made by Nano Banana 3'}`);
+    ? `STAND-IN, said: ${p.why}` : 'made by Nano Banana 3'}`);
   say(`reads back from the kept folder: ${zip && readZip(C,
     fs.readdirSync(path.join(process.env.MARKETING_ZIPS_DIR, C))[0]
       ? `zips/${C}/${fs.readdirSync(path.join(
