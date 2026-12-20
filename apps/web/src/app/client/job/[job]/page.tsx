@@ -6,6 +6,9 @@ import { Card } from "../../../../components/ui/card";
 import { Area, Field, Input } from "../../../../components/client/form";
 import { jobOf } from "../../../../server/data/mine-job";
 import { requireClientPerson } from "../../../../server/seat";
+import { JobProgress } from "../../../../components/client/job-progress";
+import { JobQuality } from "../../../../components/client/job-quality";
+import { JobStaging } from "../../../../components/client/job-staging";
 import { AssistedPaths } from "../../../../components/client/assisted-paths";
 import { pageTitle } from "../../../../lib/page-title";
 import { amount2 } from "../../../../lib/format";
@@ -31,12 +34,21 @@ export default async function JobPage({ params, searchParams }: {
   const r = await jobOf(seat, seat.client, job, undefined, lang);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const v = r.value;
+  const ts = await getTranslations("me.jobProgress.staging");
+  const labels = Object.fromEntries(["title", "lead", "open", "phone",
+    "desktop", "english", "arabic", "frame", "note"].map((k) =>
+    [k, ts(k as never)])) as Parameters<typeof JobStaging>[0]["labels"];
   const hidden = <input type="hidden" name="job" value={job} />;
   return <div className="rise grid gap-4">
     <h1 className="text-3xl font-semibold tracking-tight">{v.job.title}</h1>
     {q.e ? <Refusal code={q.e} message={q.m ?? ""} /> : null}
     {q.r === "ok" ? <p role="status" className={
       "rounded-xl bg-wash px-4 py-3 text-sm"}>{t("saved")}</p> : null}
+    <JobProgress rows={v.stage.rows} expected={v.stage.expected}
+      paid={v.paid} />
+    {v.staging ? <JobStaging staging={v.staging} labels={labels} />
+      : null}
+    <JobQuality checks={v.quality} />
     <Card data-testid="pay">
       <h2 className="text-lg font-semibold">{t("pay.title")}</h2>
       {v.paid ? <p data-testid="paid">{t("pay.paid")}</p> : <>

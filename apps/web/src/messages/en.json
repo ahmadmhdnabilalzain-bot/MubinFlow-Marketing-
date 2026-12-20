@@ -747,6 +747,51 @@
         "start": "I have paid: start my change"
       }
     },
+    "jobProgress": {
+      "title": "Where your site is",
+      "done": "done",
+      "expected": "Expected by {date}",
+      "stage": {
+        "paid": "Paid",
+        "designing": "Designing",
+        "building": "Building",
+        "checking": "Checking",
+        "ready": "Ready for you",
+        "live": "Live"
+      },
+      "note": {
+        "paid": "Your order is paid. Thank you.",
+        "designing": "We are planning the pages, words and pictures.",
+        "building": "We are building your site now.",
+        "checking": "We are testing your site on phones and computers.",
+        "ready": "Your site is ready. Look at it, then ask for changes.",
+        "live": "Your site is live."
+      },
+      "staging": {
+        "title": "Your site on a private link",
+        "lead": "Only you can open this copy. It is not your live site.",
+        "open": "Open your site in a new tab",
+        "phone": "Phone",
+        "desktop": "Computer",
+        "english": "English",
+        "arabic": "Arabic",
+        "frame": "Preview of your site",
+        "note": "You may be asked for the review login. Or open the link."
+      },
+      "quality": {
+        "title": "Quality check",
+        "lead": "What we tested before showing you your site.",
+        "check": {
+          "devices": "Looks right on phones, tablets and computers",
+          "arabic": "Arabic and English pages read in the right direction",
+          "forms": "Forms send and reach us",
+          "speed": "Pages load quickly",
+          "links": "Links, phone and WhatsApp buttons work",
+          "mail": "Email records are set up",
+          "access": "Works with a keyboard, zoom and screen readers"
+        }
+      }
+    },
     "help": {
       "open": "Need help?",
       "title": "Help",
