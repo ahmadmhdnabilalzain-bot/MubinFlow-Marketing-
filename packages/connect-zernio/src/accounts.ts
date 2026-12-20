@@ -2,7 +2,9 @@
 // and runs ads only through accounts the client linked into the
 // client's own profile, never through an account of ours. Pure: the
 // requests and the reading of the answers; `client.ts` sends them.
-import { auth, ZERNIO_API, type Req } from "./rules";
+import {
+  auth, ZERNIO_API, type ConnectIn, type Req, type ZernioArea,
+} from "./rules";
 
 export type LinkedAccount = { accountId: string; platform: string;
   username: string; profileId: string; ads: boolean };
@@ -67,3 +69,41 @@ export function targetFault(targets: readonly Target[],
   }
   return null;
 }
+
+// --- The ads management service's accounts (LEDGER 4gm, 4un): one
+// connect for each platform the client ticked, asking for the rights
+// to ads, comments and messages and nothing else. No password is ever
+// asked: the client signs in on the platform's own page.
+export const ADS_AREAS: readonly ZernioArea[] =
+  ["ads", "comments", "messaging"];
+
+/** Zernio's connect name for each platform of the ads form. Only
+ * `metaads` is read in Zernio's reference today; the others are the
+ * platform's own name there and wait for a live read (4uo). */
+const ADS_CONNECT: Record<string, string> = { meta: "metaads",
+  tiktok: "tiktok", google: "googleads", snapchat: "snapchat",
+  linkedin: "linkedin", x: "twitter", pinterest: "pinterest" };
+const ADS_BACK: Record<string, string> = Object.fromEntries(
+  Object.entries(ADS_CONNECT).map(([a, z]) => [z, a]));
+
+/** The connect call of one ticked platform, with the ads rights. */
+export function adsConnectIn(i: { platform: string; profileId: string;
+  redirectUrl: string }): ConnectIn {
+  const platform = ADS_CONNECT[i.platform];
+  if (!platform) throw new Error(`no ads connect for ${i.platform}`);
+  return { platform, profileId: i.profileId,
+    redirectUrl: i.redirectUrl, areas: ADS_AREAS, welcome: true };
+}
+
+/** An account that can run ads, named by the ads form's platform. */
+export function adsPlatformOf(a: LinkedAccount): string | null {
+  const p = ADS_BACK[canonPlatform(a.platform)]
+    ?? ADS_BACK[zernioPlatform(a.platform)];
+  return p && (a.ads || /ads$/.test(a.platform)) ? p : null;
+}
+
+/** Whether an ad account is the client's own: in the client's profile
+ * and never one of the agency's. */
+export const ownsAds = (a: LinkedAccount, profileId: string,
+  agencyAccountIds: readonly string[] = []): boolean =>
+  a.profileId === profileId && !agencyAccountIds.includes(a.accountId);

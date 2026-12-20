@@ -1,0 +1,10 @@
+Recorded door; no real account touched (4uo). Order o-1, client c-1.
+meta      connect=metaads scopes=ads,comments,messaging password-asked=no
+tiktok    connect=tiktok scopes=ads,comments,messaging password-asked=no
+google    connect=googleads scopes=ads,comments,messaging password-asked=no
+snapchat  connect=snapchat scopes=null password-asked=no (platform fixes its own consent screen)
+linkedin  connect=linkedin scopes=ads,comments,messaging password-asked=no
+x         connect=twitter scopes=ads,comments,messaging password-asked=no
+pinterest connect=pinterest scopes=ads,comments,messaging password-asked=no
+linked: [{"platform":"meta","accountId":"m1","username":"client-own","owned":true},{"platform":"meta","accountId":"ag","username":"agency","owned":false},{"platform":"meta","accountId":"m2","username":"someone-else","owned":false}]
+other client: REFUSED: the order is another client's

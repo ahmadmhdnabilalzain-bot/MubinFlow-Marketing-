@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { withBase } from "../../../../lib/base-path";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Badge } from "../../../../components/ui/badge";
 import { Card } from "../../../../components/ui/card";
@@ -11,12 +12,62 @@ import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
 import { Button } from "../../../../components/ui/button";
 import { pageTitle } from "../../../../lib/page-title";
+import { ADS_PLATFORMS } from "@payroll/contract";
+import { loadServer } from "../../../../server/load";
+
+const ADS_DOOR = "../../../../packages/host-prod/src/ads-accounts.ts";
+type AdsDoor = { adsAccountsOver(h: unknown): Promise<
+  { off: string } | { buttons(c: string, o: string):
+  Promise<{ platform: string; url: string }[]> }> };
+
+/** The ads connect button of this platform for the order in the
+ * address: only where the client ticked it, with the ads, comments and
+ * messages rights; none when it is not ticked or the door is off. */
+async function adsButton(platform: string, order: string | undefined,
+  client: string): Promise<string | null> {
+  const prod = (await kit()).prod;
+  if (!order || !prod) return null;
+  try {
+    const m = await loadServer<AdsDoor>(ADS_DOOR);
+    const door = await m.adsAccountsOver(prod);
+    if ("off" in door) return null;
+    const all = await door.buttons(client, order);
+    return all.find((b) => b.platform === platform)?.url ?? null;
+  } catch { return null; }
+}
+
+/** The page of one ticked ads platform: the rights asked (ads, comments
+ * and messages), then one button to the platform's own sign-in. No
+ * password is asked here. A platform not ticked has no button. */
+async function adsPage(id: string, order: string | undefined) {
+  const seat = await requireClientPerson();
+  const t = await getTranslations("me.connect");
+  const url = await adsButton(id, order, seat.client);
+  if (!url) return notFound();
+  return <div className="rise mx-auto max-w-md">
+    <h1 className="text-3xl font-semibold tracking-tight">
+      {t("title", { p: id })}</h1>
+    <Card className="mt-4"><p className="text-sm" data-testid="consent">
+      {t("consent", { p: id })}</p></Card>
+    <a href={url} data-testid="agree-ads" className={
+      "mt-4 flex min-h-12 items-center justify-center rounded-xl "
+      + "bg-accent px-4 font-medium text-accent-ink"
+    }>{t("agree", { p: id })}</a>
+  </div>;
+}
 
 export const generateMetadata = pageTitle("clientConnectId");
 
-export default async function Connect({ params }:
-  { params: Promise<{ id: string }> }) {
-  const platform = platformParam((await params).id);
+export default async function Connect({ params, searchParams }:
+  { params: Promise<{ id: string }>;
+    searchParams?: Promise<{ order?: string }> }) {
+  const raw = (await params).id;
+  const order = (await searchParams)?.order;
+  // an ads platform of the ads order's form: its own page, one button
+  if ((ADS_PLATFORMS as readonly string[]).includes(raw)) {
+    return adsPage(raw, order);
+  }
+  const platform = platformParam(raw);
   const seat = await requireClientPerson();
   const t = await getTranslations("me.connect");
   const p = await getTranslations("me.setup.platform");
