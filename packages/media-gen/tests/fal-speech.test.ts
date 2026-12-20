@@ -97,7 +97,7 @@ describe("a dub through fal", () => {
       const c = { client: "x", planId: "p-1", key: "k", http: s.http,
         timeoutMs: 1000, sleep: async () => {}, ceilings: {},
         filmDelivery: "inline", references: [] } as CallContext;
-      const bad: any = await dubThenRelip(c, { film: enc("not a film"),
+      const bad: any = await dubThenRelip(c, { film: MP4,
         seconds: 4, language: "ar", via: "fal",
         check: { notes: [], sections: [] } });
       expect(bad.ok).toBe(false);

@@ -101,12 +101,16 @@ export type DubRelipArgs = DubAudioArgs & { check: NoteCheck };
 export async function dubThenRelip(c: CallContext, a: DubRelipArgs) {
   const bad = relipFilmCheck(a.seconds);
   if (bad) return bad;
+  // The second call's film upload is checked before the dub is paid for.
+  const film = makeUpload("video_urls", "film", a.film);
+  if ("ok" in film) return film;
   const dub = await dubAudio(c, a);
   if (!dub.ok) return dub;
   const plan = planRelip({ film: a.film, seconds: a.seconds,
     dub: dub.audio, check: a.check });
   if ("ok" in plan) return plan;
   const ran = await runFalOp(c, plan);
-  return ran.ok ? { ...ran, dub: { estimate: dub.estimate,
-    audio: dub.audio } } : ran;
+  // The dub is paid for either way: a failed second call keeps it, so
+  // the film can be tried again without buying the dub twice.
+  return { ...ran, dub: { estimate: dub.estimate, audio: dub.audio } };
 }

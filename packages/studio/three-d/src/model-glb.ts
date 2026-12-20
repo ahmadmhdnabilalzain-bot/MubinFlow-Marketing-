@@ -3,7 +3,7 @@
 // accept or the named clip is not in it; otherwise it becomes a mesh
 // (for Blender, physics and framing), its bounds and the facts the
 // Three.js page needs to load the same bytes with their clips.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { Mesh } from "./shapes";
 import type { GlbModel } from "./schema";
@@ -44,6 +44,14 @@ const BANNED: Record<string, string> = {
   KHR_mesh_quantization: "quantised",
 };
 
+function parseJson(body: Buffer): Json {
+  try {
+    return JSON.parse(body.toString("utf8"));
+  } catch {
+    throw new GlbRefused("the GLB's JSON chunk is not valid JSON");
+  }
+}
+
 /** Splits a GLB into its JSON and binary chunks; refuses what it cannot. */
 export function parseGlb(b: Buffer): Parsed {
   if (b.length < 20 || b.readUInt32LE(0) !== 0x46546c67) {
@@ -54,8 +62,12 @@ export function parseGlb(b: Buffer): Parsed {
   let bin: Buffer = Buffer.alloc(0);
   while (at + 8 <= b.length) {
     const len = b.readUInt32LE(at), kind = b.readUInt32LE(at + 4);
+    if (at + 8 + len > b.length) {
+      throw new GlbRefused("the GLB is cut short: a chunk runs past "
+        + "the end of the file");
+    }
     const body = b.subarray(at + 8, at + 8 + len);
-    if (kind === 0x4e4f534a) json = JSON.parse(body.toString("utf8"));
+    if (kind === 0x4e4f534a) json = parseJson(body);
     else if (kind === 0x004e4942) bin = body;
     at += 8 + len + ((4 - (len % 4)) % 4);
   }
@@ -82,11 +94,25 @@ function readAccessor(p: Parsed, index: number): number[] {
   const a = p.json.accessors?.[index];
   if (!a) throw new GlbRefused(`the model has no accessor ${index}`);
   if (a.sparse) throw new GlbRefused("sparse accessors are not read");
-  const n = WIDTH[a.type]!, size = SIZES[a.componentType]!;
+  const n = WIDTH[a.type], size = SIZES[a.componentType];
+  if (!n || !size || !Number.isInteger(a.count) || a.count < 0) {
+    throw new GlbRefused(`accessor ${index} has a type or count that `
+      + "cannot be read");
+  }
+  if (a.count * n > GLB_LIMITS.maxBytes) {
+    throw new GlbRefused(`accessor ${index} holds ${a.count * n} values, `
+      + "more than a model of this size can");
+  }
   if (a.bufferView === undefined) return new Array(a.count * n).fill(0);
-  const v = p.json.bufferViews[a.bufferView];
+  const v = p.json.bufferViews?.[a.bufferView];
+  if (!v) throw new GlbRefused(`accessor ${index} has no buffer view`);
   const stride = v.byteStride ?? n * size;
   const base = (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const end = a.count ? base + (a.count - 1) * stride + n * size : base;
+  if (!(base >= 0) || !(end <= p.bin.length)) {
+    throw new GlbRefused(`accessor ${index} reads past the end of the `
+      + "model's data");
+  }
   const dv = new DataView(p.bin.buffer, p.bin.byteOffset, p.bin.length);
   const get = (o: number): number => {
     switch (a.componentType) {
@@ -136,10 +162,22 @@ function gather(p: Parsed): { pos: number[]; nrm: number[]; uv: number[];
   idx: number[] } {
   const g = { pos: [] as number[], nrm: [] as number[], uv: [] as number[],
     idx: [] as number[] };
+  const open = new Set<number>();
   const walk = (i: number, parent: M4) => {
-    const n = p.json.nodes[i], m = mul(parent, local(n));
-    if (n.mesh !== undefined) addMesh(p, p.json.meshes[n.mesh], m, g);
+    const n = p.json.nodes?.[i];
+    if (!n) throw new GlbRefused(`the model names a node ${i} it lacks`);
+    if (open.has(i)) {
+      throw new GlbRefused(`the model's nodes loop back on node ${i}`);
+    }
+    open.add(i);
+    const m = mul(parent, local(n));
+    if (n.mesh !== undefined) {
+      const mesh = p.json.meshes?.[n.mesh];
+      if (!mesh) throw new GlbRefused(`node ${i} names a mesh it lacks`);
+      addMesh(p, mesh, m, g);
+    }
     for (const c of n.children ?? []) walk(c, m);
+    open.delete(i);
   };
   const scene = p.json.scenes?.[p.json.scene ?? 0];
   for (const r of scene?.nodes ?? []) walk(r, ident());
@@ -186,23 +224,43 @@ export function glbClips(p: Parsed): GlbClip[] {
 /** A supplied model, resolved: a mesh, hull points and the spec. */
 export function resolveGlb(model: GlbModel, assetDir: string):
 { mesh: Mesh; hull: number[]; spec: GlbSpec } {
-  const file = path.resolve(assetDir, model.file);
+  const root = path.resolve(assetDir);
+  const file = path.resolve(root, model.file);
+  const rel = path.relative(root, file);
+  if (!rel || rel === ".." || rel.startsWith(`..${path.sep}`)
+    || path.isAbsolute(rel)) {
+    throw new GlbRefused(`the model file ${model.file} is not inside the `
+      + "asset folder");
+  }
   if (!existsSync(file)) {
     throw new GlbRefused(`the model file ${model.file} was not found`);
   }
-  const bytes = readFileSync(file);
-  if (bytes.length > GLB_LIMITS.maxBytes) {
-    throw new GlbRefused(`the model is ${bytes.length} bytes; the limit is `
+  const size = statSync(file).size;
+  if (size > GLB_LIMITS.maxBytes) {
+    throw new GlbRefused(`the model is ${size} bytes; the limit is `
       + `${GLB_LIMITS.maxBytes} (20 MB)`);
   }
-  const p = parseGlb(bytes), g = gather(p);
+  const bytes = readFileSync(file);
+  return readModel(model, bytes);
+}
+
+function readModel(model: GlbModel, bytes: Buffer) {
+  let read: { p: Parsed; g: ReturnType<typeof gather>; clips: GlbClip[] };
+  try {
+    const p = parseGlb(bytes);
+    read = { p, g: gather(p), clips: glbClips(p) };
+  } catch (e) {
+    if (e instanceof GlbRefused) throw e;
+    throw new GlbRefused("the GLB is damaged and cannot be read: "
+      + `${String((e as Error).message).slice(0, 120)}`);
+  }
+  const { g, clips } = read;
   const tris = g.idx.length / 3;
   if (!tris) throw new GlbRefused("the model has no triangles");
   if (tris > GLB_LIMITS.maxTriangles) {
     throw new GlbRefused(`the model has ${tris} triangles; the limit is `
       + `${GLB_LIMITS.maxTriangles}`);
   }
-  const clips = glbClips(p);
   if (model.clip && !clips.some((c) => c.name === model.clip)) {
     const have = clips.map((c) => c.name).join(", ") || "no clips";
     throw new GlbRefused(`the model has no clip "${model.clip}"; it has: `

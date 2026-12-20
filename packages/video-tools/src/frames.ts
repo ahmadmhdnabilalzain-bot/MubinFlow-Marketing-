@@ -121,7 +121,12 @@ export async function frameAt(video: string, out: string, timeS: number,
       + `"${video}", which is ${durationS.toFixed(3)} s long`);
   }
   if (!(await grab(video, out, ["-ss", String(timeS)], true, o))) {
-    throw new VideoToolsError(`"${video}" has no frame at ${timeS} s`);
+    // Between the last frame's start and the clip's end the seek
+    // finds nothing; the last frame is the one showing then.
+    const last = await lastFrame(video, out, o).catch(() => null);
+    if (!last) {
+      throw new VideoToolsError(`"${video}" has no frame at ${timeS} s`);
+    }
   }
   return { path: out, timeS };
 }
