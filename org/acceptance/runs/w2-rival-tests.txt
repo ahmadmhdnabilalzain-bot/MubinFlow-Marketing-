@@ -1,0 +1,116 @@
+filed: 2026-12-20
+head: 59846f16
+cmd: node --test tools/rival-gaps.test.mjs
+TAP version 13
+# Subtest: website: the file is valid and covers every rival and aspect
+ok 1 - website: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 3.486202
+  type: 'test'
+  ...
+# Subtest: logo: the file is valid and covers every rival and aspect
+ok 2 - logo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 1.367382
+  type: 'test'
+  ...
+# Subtest: social-content: the file is valid and covers every rival and aspect
+ok 3 - social-content: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 1.891572
+  type: 'test'
+  ...
+# Subtest: seo-geo: the file is valid and covers every rival and aspect
+ok 4 - seo-geo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 0.390845
+  type: 'test'
+  ...
+# Subtest: social-campaigns: the file is valid and covers every rival and aspect
+ok 5 - social-campaigns: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 0.818777
+  type: 'test'
+  ...
+# Subtest: the rivals include the filed sources and the 4iq and 4ip picks
+ok 6 - the rivals include the filed sources and the 4iq and 4ip picks
+  ---
+  duration_ms: 0.817955
+  type: 'test'
+  ...
+# Subtest: the gate refuses a service with an open row
+ok 7 - the gate refuses a service with an open row
+  ---
+  duration_ms: 2.977977
+  type: 'test'
+  ...
+# Subtest: the gate opens when every row is closed with proof
+ok 8 - the gate opens when every row is closed with proof
+  ---
+  duration_ms: 1.800409
+  type: 'test'
+  ...
+# Subtest: planted: one open row blocks an otherwise closed service
+ok 9 - planted: one open row blocks an otherwise closed service
+  ---
+  duration_ms: 1.13505
+  type: 'test'
+  ...
+# Subtest: planted: a missing aspect for a rival is named
+ok 10 - planted: a missing aspect for a rival is named
+  ---
+  duration_ms: 1.175349
+  type: 'test'
+  ...
+# Subtest: planted: closed without proof, or with a missing file
+ok 11 - planted: closed without proof, or with a missing file
+  ---
+  duration_ms: 1.439552
+  type: 'test'
+  ...
+# Subtest: planted: an exception must name 4so and a listed kind
+ok 12 - planted: an exception must name 4so and a listed kind
+  ---
+  duration_ms: 3.958221
+  type: 'test'
+  ...
+# Subtest: planted: an exception status without an exception, and back
+ok 13 - planted: an exception status without an exception, and back
+  ---
+  duration_ms: 1.093054
+  type: 'test'
+  ...
+# Subtest: planted: unknown rival, bad aspect, duplicate id, empty gap
+ok 14 - planted: unknown rival, bad aspect, duplicate id, empty gap
+  ---
+  duration_ms: 1.15366
+  type: 'test'
+  ...
+# Subtest: planted: both or neither of aspect and capability
+ok 15 - planted: both or neither of aspect and capability
+  ---
+  duration_ms: 0.779804
+  type: 'test'
+  ...
+# Subtest: text may be a list of lines; a list of non-text is refused
+ok 16 - text may be a list of lines; a list of non-text is refused
+  ---
+  duration_ms: 1.042296
+  type: 'test'
+  ...
+# Subtest: docs/plan/rival-gaps.md is the generated index
+ok 17 - docs/plan/rival-gaps.md is the generated index
+  ---
+  duration_ms: 3.154388
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.197237
+exit: 0
