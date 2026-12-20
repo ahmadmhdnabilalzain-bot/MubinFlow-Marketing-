@@ -8,7 +8,8 @@ import {
 
 const BIG = '<svg width="320" height="200" viewBox="0 0 320 200"></svg>';
 const rules = (p, t, f) => scanText(p, t, f).map((x) => x.rule);
-const listed = [{ path: 'lab/x/logo.svg', reason: 'client input',
+const listed = [{ kind: 'supplied-fixture', path: 'lab/x/logo.svg',
+  reason: 'client input',
   usedBy: 'lab/x/run.ts' }];
 
 test('a listed supplied fixture is exempt from svg-art', () => {
@@ -44,4 +45,26 @@ test('the real list is valid', () => {
     : null);
   assert.ok(readFixtures().length > 0);
   assert.deepEqual(fixtureProblems(readFixtures(), read), []);
+});
+
+const SPHERE = 'new SphereGeometry(1, 32, 32)';
+const vend = [{ kind: 'vendored-bundle', path: 'lab/x/lib.js',
+  reason: 'library code' }];
+
+test('a vendored bundle is exempt from decorative-3d only', () => {
+  assert.ok(!rules('lab/x/lib.js', SPHERE, vend)
+    .includes('decorative-3d'));
+  assert.ok(rules('lab/x/other.js', SPHERE, vend)
+    .includes('decorative-3d'));
+  const t = SPHERE + '\nnew THREE.WebGLRenderer();';
+  assert.ok(rules('lab/x/lib.js', t, vend).includes('webgl-budget'));
+  assert.ok(rules('lab/x/lib.svg', BIG, vend).includes('svg-art'));
+});
+
+test('a vendored entry that does not exist fails', () => {
+  const none = () => null;
+  assert.equal(fixtureProblems(vend, none).length, 1);
+  assert.deepEqual(fixtureProblems(vend, () => 'x'), []);
+  assert.equal(fixtureProblems([{ ...vend[0], kind: 'other' }],
+    () => 'x').length, 1);
 });

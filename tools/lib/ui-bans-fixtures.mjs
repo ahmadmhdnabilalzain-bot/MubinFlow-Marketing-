@@ -9,25 +9,38 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURES_FILE = path.resolve(HERE, '..', '..', 'org',
   'ui-bans-fixtures.json');
-export const EXEMPT_RULE = 'svg-art';
+// kind -> the one rule it exempts. A supplied fixture is a client's own
+// input (.svg, named by a run); a vendored bundle is library code in a
+// committed build (.js or .css) whose source holds nothing of the kind.
+export const KINDS = {
+  'supplied-fixture': { rule: 'svg-art', ext: '.svg', needsUse: true },
+  'vendored-bundle': { rule: 'decorative-3d', ext: '.js', needsUse: false },
+};
 
 export function readFixtures(file = FIXTURES_FILE) {
   if (!fs.existsSync(file)) return [];
   return JSON.parse(fs.readFileSync(file, 'utf8')).fixtures ?? [];
 }
 
-export const isFixture = (rel, fixtures) => rel.endsWith('.svg')
-  && fixtures.some((f) => f.path === rel);
+/** Is `rule` exempt for `rel`? Only the entry's own kind's rule is. */
+export const exempt = (rule, rel, fixtures) => fixtures.some((f) => {
+  const k = KINDS[f.kind];
+  return k && f.path === rel && k.rule === rule && rel.endsWith(k.ext);
+});
 
 // Problems in the list itself. `read` returns a file's text or null.
 export function fixtureProblems(fixtures, read) {
   const out = [];
   for (const f of fixtures) {
-    if (!f.path?.endsWith('.svg') || !f.reason || !f.usedBy) {
-      out.push(`${f.path}: needs an .svg path, a reason and usedBy`);
+    const k = KINDS[f.kind];
+    if (!k || !f.path?.endsWith(k.ext) || !f.reason
+      || (k.needsUse && !f.usedBy)) {
+      out.push(`${f.path}: needs a known kind, a ${k?.ext ?? 'matching'} `
+        + 'path, a reason and (for a fixture) usedBy');
     } else if (read(f.path) === null) {
       out.push(`${f.path}: listed but the file does not exist`);
-    } else if (!(read(f.usedBy) ?? '').includes(path.basename(f.path))) {
+    } else if (k.needsUse
+      && !(read(f.usedBy) ?? '').includes(path.basename(f.path))) {
       out.push(`${f.path}: listed but not used by ${f.usedBy}`);
     }
   }
