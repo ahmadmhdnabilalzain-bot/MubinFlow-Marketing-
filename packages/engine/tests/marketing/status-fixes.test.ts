@@ -8,7 +8,7 @@ import {
   approvalOf, approver, clientOwned, coveringKind, entries, envelope, facts,
   noSigner,
   plain, reviewed, signer, unlessStanding, unreleasable, usedAsIs,
-  withApprover,
+  releaserOf, withApprover,
 } from "./helpers";
 import type { Entry } from "./helpers";
 import { recordOf } from "./outward-kit";
@@ -20,9 +20,17 @@ const D3 = "2026-12-06";
 const ca = { name: "Faisal", role: "Owner", date: D2, proof: "Email" };
 const rel = (o: object = {}): MarketingMove => ({ kind: "release",
   by: "Layla", date: D3, level: 1, ...o }) as MarketingMove;
+/** A release by the default person goes to the document's own
+ * releaser (4qp): the seat of an agent row, else the person. */
+const own = (e: Entry, m: unknown) => {
+  const k = (m ?? {}) as { kind?: string; by?: string };
+  return k.kind === "release" && k.by === "Layla"
+    ? { ...k, by: releaserOf(e) } : m;
+};
 const run = (e: Entry, status: string, move: unknown, f: object = {},
   patch: object = {}) => marketingApplyMove(
-  envelope(e, { status, ...patch }), move as MarketingMove, facts(e, f));
+  envelope(e, { status, ...patch }), own(e, move) as MarketingMove,
+  facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
 const rec = (over: object = {}) => recordOf(
@@ -129,9 +137,9 @@ describe("dates against every earlier step", () => {
 
 describe("a release is made by a person", () => {
   it("refuses an agent id", () => {
-    const e = plain();
+    const e = clientOwned();
     const r = run(e, "signed-off", rel({ by: "account-manager" }), {},
-      sOff(e));
+      { ...sOff(e), clientApproval: ca });
     expect(code(r)).toBe("not-a-person");
   });
   it("accepts a person's name", () => {
