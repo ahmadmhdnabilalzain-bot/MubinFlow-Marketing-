@@ -20,6 +20,7 @@ import { SERVICE_DEFAULTS } from
   '../packages/worker-service/src/settings.ts';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { flowWatch, schedulerDeps } from './lib/scheduler-wiring.mjs';
+import { testPayment } from './lib/social-order-pay.mjs';
 
 const DAY = 86_400_000, OP = 'operator-own';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'w-e3-'));
@@ -48,7 +49,8 @@ for (const [i, c] of mk.entries()) {
   fs.mkdirSync(path.join(orderDir, c), { recursive: true });
   fs.writeFileSync(path.join(orderDir, c, 'order.json'), JSON.stringify({
     orderId: id, job: jobs[c], client: c,
-    payments: paid ? [{ order: id, paid: true }] : [],
+    payments: paid ? [testPayment({ client: c, order: id, amount: 100,
+      id: `e3-${c}` })] : [],
     ...(c === 'rounds-no-approval' ? { signed: ['website-build'] }
       : {}) }));
 }

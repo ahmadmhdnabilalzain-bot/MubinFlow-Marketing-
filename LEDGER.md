@@ -8256,3 +8256,74 @@ The owner's words are in
   never as a promised result or a figure. The word for the
   integration follows 4kl ("smart", not "AI") unless the owner rules
   otherwise. Brief v7 and every product page carry this.
+- **4tn** (2026-12-20) Owner, on the first 3D model batch (code-made
+  primitive shapes, a floating lipstick): "so again for the 3rd time
+  they skip guidelines". Rule: a guideline is enforced in code before
+  any worker or agent makes the thing it governs. The element library
+  refuses a record whose made-by path is not the approved path for its
+  kind (3D models: gateway picture, image-to-3D through the gateway,
+  Blender clean-up; never code-drawn shapes); objects must touch
+  their base; every brief lists its guideline files and every report
+  answers each one. A batch that breaks one is not counted and the
+  check that let it through is fixed the same day.
+- **4to** (2026-12-20) Owner, on whether product pages may say "AI"
+  for the integration (4tm): "about the AI its fine for that purpose".
+  Rule: a product page may say "AI" (and its Arabic) where it states
+  that the product integrates with AI tools; everywhere else on the
+  site "smart" stays (4kl). The word never describes our agency's
+  own work to clients.
+- **4tp** (2026-12-20) Owner, on 4tn: "but the agent shouldnt even
+  generate them because there are guideliness. what is point if they
+  generate non accepted content and waste tokens and time while that
+  will be rejected anyway in the quality review". Rule: guidelines
+  are checked before making, not after. Every make tool first runs a
+  pre-make gate on the plan (kind, made-by path, inputs, prompt): a
+  plan that breaks a guideline is refused before any model, picture
+  or render call is made, and no tokens or money are spent on it.
+  Banned paths (code-drawn 3D shapes, raw model calls, stock, rival
+  inputs) are not offered by the tools at all. A worker's plan for a
+  new kind is checked the same way before its first batch.
+- **4tq** (2026-12-20) Owner: "the whole point of the quality review
+  part with the creative director who is on opus is to reach
+  "perfection" instead of "fine or good"". Rule: the creative
+  director's review (Opus seat) holds every piece to perfection; work
+  that is only fine or good is returned with what to change, and it
+  never counts as passed. Workers and makers aim at that bar from the
+  first batch; "ready to judge" is not "done".
+- **4tr** (2026-12-20) Owner: "but none of the stuff generated so
+  far before i comment even qualify for "good" they are abosulety
+  garbage". Rule: no visual made so far counts as accepted or as
+  "good"; workers and the lead do not call visual work good. All
+  visual making (library elements, app directions, site and logo
+  pictures) stops until the 4tp pre-make gate and the creative
+  director's perfection review (4tq) are wired into the make path;
+  until then workers build only the gate, the review path and its
+  rubric. Making resumes one pilot at a time, shown to the owner.
+- **4ts** (2026-12-20) Owner, on whether the creative director's
+  review may run now: "i dont want the judgement now. our code is
+  clearly full of bugs. there is no point to activate judgement".
+  Rule: the judging hold (4sm) stays, the creative director's review
+  included. The priority is bugs: every worker's unit is fixing
+  failures and wiring, proved by tests and live runs, until the full
+  check is green. Visual making stays paused (4tr).
+- **4tt** (2026-12-20) Owner, on agents missing knowledge others
+  hold: "what if you combine all the knowledge we have for everything
+  and kept it somewhere that its accesable by all agents. like a
+  knowledge pool" and "this we avoid the issue of missing knowledge
+  with some agents". Rule: one knowledge pool every agent can search
+  and read (all packs, standards and the taste library, indexed where
+  they live, never copied). Every rule that governs a kind of work is
+  given whole to every seat that makes or judges that kind, whatever
+  its role, so makers and the creative director share one set. A test
+  fails when any file is missing from the pool or any seat on a job
+  lacks a rule mapped to its kind (W-POOL).
+- **4tu** (2026-12-20) Owner, on the pool's shape: "that pool has to
+  be splitted into segments depending the sections it cover. it should
+  feel like an organized map where any agent can access what is needed
+  only instead of reading the whole pool". Rule: the pool (4tt) is a
+  map of sections and segments (for example design > logo > bans,
+  craft, taste, studies, references, review bar). Each segment has a
+  short entry saying what it holds and when to open it. A seat opens
+  the map, then only the segments its task needs; nothing loads the
+  whole pool. Every file sits in exactly one segment; a test fails on
+  an orphan file, an empty segment or a segment with no entry (W-POOL).

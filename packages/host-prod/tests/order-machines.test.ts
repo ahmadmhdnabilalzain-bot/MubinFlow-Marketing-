@@ -15,6 +15,7 @@ import {
 import { pgRecords } from "../src/kv";
 import { CLIENT, freshDb, host } from "./kit";
 
+const OID = "00000000-0000-4000-8000-0000000000a1";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pr-")),
   "prices.json");
 fs.writeFileSync(PRICES, JSON.stringify({ website: "2500.00",
@@ -76,8 +77,13 @@ async function paidOther(service: string, wiring: RunnerWiring) {
   const h = await host(await freshDb());
   h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "w")));
   const at = new Date().toISOString();
+  // the record the verified call-back settles for a paid order
+  const made = await h.ports.store.create(CLIENT, "signup-payment", {
+    id: "evt-o", client: CLIENT, order: OID, kind: "paid",
+    amountFils: 100, at } as never);
+  expect(made.ok ? "" : made.message).toBe("");
   await h.queue.enqueue({ client: CLIENT, kind: "website-order-start",
-    key: "order:o", payload: { order: "o" } });
+    key: `order:${OID}`, payload: { order: OID } });
   const round = () => workRound({ db: h.db, now: h.time.ms, handlers:
     h.queue.handlers, id: "w", slots: 1, settings: h.queue.settings });
   return { h, round };
@@ -111,7 +117,8 @@ describe("a signed paid event reaches each order machine", () => {
       await w.round();
       const o = JSON.parse(fs.readFileSync(file, "utf8"));
       expect(o.payments).toHaveLength(1);
-      expect(o.payments[0]).toMatchObject({ order: w.order, paid: true });
+      expect(o.payments[0]).toMatchObject({ order: w.order, paid: true,
+      event: { currency: "AED" } });
       expect(calls).toEqual(["website-build"]);
       await w.h.close();
     }, 60_000);
@@ -140,7 +147,8 @@ describe("a signed paid event reaches each order machine", () => {
     await w.round();
     expect(flowCalls.map((a) => a[2])).toEqual(["website-concept"]);
     const o = JSON.parse(fs.readFileSync(file, "utf8"));
-    expect(o.payments[0]).toMatchObject({ order: w.order, paid: true });
+    expect(o.payments[0]).toMatchObject({ order: w.order, paid: true,
+      event: { currency: "AED" } });
     const { queuedMessages } = await import(
       "../../worker-service/src/client-messages");
     const said = await queuedMessages(pgRecords(w.h.db, w.h.time.iso),
@@ -164,7 +172,7 @@ describe("a signed paid event reaches each order machine", () => {
     const piece = { id: "p1", kind: "post" as const, platform: "instagram",
       day: "2026-12-21", caption: { en: "Hello", ar: "مرحبا" }, files: [],
       standIn: true };
-    const social = { orders: async () => ["o"], facts: async () => ({
+    const social = { orders: async () => [OID], facts: async () => ({
       briefConfirmed: true, paid: true, regulated: false, count: 1,
       business: "Demo" }),
     makeSet: async (_c: string, o: string) => { made.push(o);
@@ -177,7 +185,7 @@ describe("a signed paid event reaches each order machine", () => {
       sha256: "a".repeat(64) }) };
     const w = await paidOther("social", { env: {}, social });
     await w.round();
-    expect(made).toEqual(["o"]);
+    expect(made).toEqual([OID]);
     await w.h.close();
   }, 60_000);
   it("search: the payment is recorded and the first audit runs",
@@ -200,7 +208,7 @@ describe("a signed paid event reaches each order machine", () => {
   it("logo: a hook is named; with none joined the unit ends as not "
     + "connected, and a joined machine is called", async () => {
     const got: string[] = [];
-    const logo: OrderMachine = { id: "logo", owns: (_c, o) => o === "o",
+    const logo: OrderMachine = { id: "logo", owns: (_c, o) => o === OID,
       paid: async (p) => { got.push(p.order); return { ok: true,
         first: "brief" }; } };
     const none = await paidOther("logo", { env: {} });
@@ -212,7 +220,7 @@ describe("a signed paid event reaches each order machine", () => {
     expect(JSON.stringify(rows.rows[0]!.result)).toContain("no order machine");
     const w = await paidOther("logo", { env: {}, logo });
     await w.round();
-    expect(got).toEqual(["o"]);
+    expect(got).toEqual([OID]);
     await w.h.close();
   }, 60_000);
 });

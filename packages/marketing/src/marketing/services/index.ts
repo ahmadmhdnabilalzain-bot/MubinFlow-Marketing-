@@ -72,6 +72,7 @@ export type { GatePiece, GatePorts, GateResult }
   from "./gate-types";
 export * from "./prepublish";
 export * from "./prepublish-rules";
+export * from "./prepublish-schedule";
 export * from "./intake-guard-secrets";
 export * from "./intake-guard-hold";
 export * from "./intake-guard-cost";
@@ -149,6 +150,7 @@ export * from "./concept-chat";
 export * from "./help-ticket";
 export * from "./support-entry";
 export * from "./support-answer";
+export * from "./support-decide";
 export * from "./support-seats";
 export * from "./job-launch-gate";
 export { marketingFloorGuidelines } from "./floor-guide";

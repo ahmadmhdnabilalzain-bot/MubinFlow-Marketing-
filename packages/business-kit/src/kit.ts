@@ -39,7 +39,9 @@ export type Input = { identity: unknown; sheet: unknown;
    *  CSS; "classic" keeps the outline writer. */
   writer?: Writer; forms?: FormRequest[];
   /** A JPEG for the deck's title slide and the profile's cover. */
-  photo?: Buffer };
+  photo?: Buffer;
+  /** A second JPEG, the strip at the foot of the profile page. */
+  detail?: Buffer };
 export type BusinessKit = { files: Made[]; checks: Check[];
   manifest: string; held: string[]; arabic: ArabicLine[] };
 
@@ -169,7 +171,8 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
       undefined : logoFor(id, v.lang), inp.photo));
     if (!useHtml) files.push(await classicProfile(id, v, date));
   }
-  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date, inp.photo),
+  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date,
+    inp.photo, inp.detail),
     ...await htmlLetterheads(id, vs, held, date));
   else files.push(...await letterheads(id, vs, notes));
   if (en) files.push(...contactFiles(id, en, ar, sheet, held));

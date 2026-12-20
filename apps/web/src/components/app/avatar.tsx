@@ -31,7 +31,8 @@ export function Avatar({ name, src, size = "md", className }: {
     "inline-grid shrink-0 place-items-center overflow-hidden rounded-full "
     + "font-semibold shadow-app-ring", SIZES[size], tintOf(name),
     className)}>
-    {src ? <img src={src} alt="" className="size-full object-cover" />
+    {src ? <img src={src} alt="" width={64} height={64}
+      className="size-full object-cover" />
       : <span aria-hidden dir="auto">{initials(name)}</span>}
   </span>;
 }

@@ -50,7 +50,14 @@ export function scoped(x: Facts, f: Filters): Facts {
     && inRange(t.createdAt, f) && (!f.agent || t.agent === f.agent));
   const support = x.support.filter((s: SupportFact) => mine(s.client)
     && inRange(s.at, f) && (!f.state || s.state === f.state));
-  return { ...x, orders, runs, costs, tasks, support,
+  const entries = (x.entries ?? []).filter((e) => mine(e.client)
+    && inRange(e.at, f));
+  const decisions = (x.decisions ?? []).filter((d) => mine(d.client)
+    && inRange(d.at, f));
+  const inbox = (x.inbox ?? []).filter((i) => mine(i.client)
+    && inRange(i.at, f));
+  return { ...x, orders, runs, costs, tasks, support, entries, decisions,
+    inbox,
     clients: x.clients.filter((c) => mine(c.client)),
     standing: x.standing.filter((s) => mine(s.client)) };
 }

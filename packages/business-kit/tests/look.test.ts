@@ -68,14 +68,15 @@ describe("deck look", () => {
 });
 
 describe("profile look", () => {
-  it("opens with a hero carrying the device, in both directions", () => {
+  it("carries no device pattern (a banned ornament, 4sh), in both "
+    + "directions", () => {
     for (const v of [en, ar]) {
       const html = pageHtml(identity, v, stats());
-      expect(html).toMatch(/background-image:url\(data:image\/png;base64,/);
+      expect(html).not.toMatch(/background-image/);
       expect(html).toContain(`dir="${v.dir}"`);
     }
   });
-  it("sets a supplied photograph beside the title", () => {
+  it("sets a supplied photograph edge to edge at the top", () => {
     const hero = "data:image/jpeg;base64," + JPEG.toString("base64");
     expect(pageHtml(identity, en, stats(), { hero })).toContain(
       `<img src="${hero}"`);

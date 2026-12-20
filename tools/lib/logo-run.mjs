@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { loadApprovals } from './approvals.mjs';
-import { makeRoutes, markPool, one as routeOne } from './logo-routes.mjs';
+import { FONTS, LAYOUTS, makeRoutes, one as routeOne } from
+  './logo-routes.mjs';
 import { makeKit, slugOf } from './logo-kit.mjs';
 import { kitBanFaults, libraryOf } from './logo-ban-adapter.mjs';
 import { cardRubric } from './card-ban-rubric.mjs';
@@ -20,6 +21,23 @@ const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const org = readJson(`${ROOT}org/org.json`);
 const AGENTS = org.agents.map((a) => a.id);
+
+/** The client's confirmed brief as the knowledge door reads it (LEDGER
+ * 4sk): a signed-off envelope with the client's typed approval, under
+ * the jobs root, by order. Called when the client confirms the brief. */
+export function writeSignedBrief(root, order, brief, name, date) {
+  const dir = path.join(root, order);
+  fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
+  const env = { artifact: 'client-brief', client: order, version: 1, date,
+    author: 'client-onboarding', status: 'signed-off',
+    signOff: { by: 'account-manager', date },
+    clientApproval: { name, role: 'client', date,
+      proof: 'typed Confirmed' } };
+  fs.writeFileSync(path.join(dir, 'docs', 'client-brief.json'),
+    JSON.stringify({ envelope: env, body: brief }));
+  fs.writeFileSync(path.join(dir, 'order.json'),
+    JSON.stringify({ orderId: order, amendments: [] }));
+}
 
 /** The events and facts of one order, in one folder. */
 export function orderStore(dir) {
@@ -38,6 +56,13 @@ export function orderStore(dir) {
 }
 
 const parseJson = (t) => JSON.parse(/\{[\s\S]*\}/.exec(t)[0]);
+
+/** The client's own pictures, when the order has them (JPEG files). */
+export function picturesOf(st) {
+  const f = (n) => path.join(st.dir, 'pictures', n);
+  const get = (n) => (fs.existsSync(f(n)) ? fs.readFileSync(f(n)) : undefined);
+  return { hero: get('hero.jpg'), detail: get('detail.jpg') };
+}
 
 /** The route the client has now: its pick, with any adjustment. */
 export function currentRoute(st) {
@@ -83,7 +108,8 @@ export function makers({ st, ask, seatAsk, readBack }) {
     },
     async kit() {
       try {
-        const k = await makeKit(currentRoute(st), st.get('sheet.json'));
+        const k = await makeKit(currentRoute(st), st.get('sheet.json'),
+          picturesOf(st));
         fs.rmSync(path.join(st.dir, 'kit'), { recursive: true, force: true });
         for (const x of k.files) st.save(`kit/${x.path}`, x.bytes);
         st.put('kit-checks.json', k.checks);
@@ -127,14 +153,23 @@ async function adjustRoute(st, ask, file) {
   const o = st.get('overrides.json', {});
   const now = { ...base, ...(o[base.id] ?? {}) };
   const task = `Current route:\n${JSON.stringify(strip(now))}\n\nClient `
-    + `feedback:\n${words}\n\nAdjust THIS ONE route to answer the feedback. `
-    + 'Keep the mark (same id). Reply with JSON: {"route":{...same fields}}.';
-  const r = parseJson(await ask(task));
-  const next = { ...now, ...r.route, mark: now.mark };
-  const bad = routeOne(next, 0, st.get('sheet.json').sector);
-  if (bad.length) return { ok: false, code: 'failed', message: bad.join('; ') };
-  st.put('overrides.json', { ...o, [base.id]: strip(next) });
-  return { ok: true };
+    + `feedback:\n${words}\n\nAdjust THIS ONE route to answer the `
+    + 'feedback. Keep the mark (same id). Faces: '
+    + `${FONTS.join(', ')}. Layouts: ${LAYOUTS.join(', ')}. Palette `
+    + 'values are #rrggbb. Reply with JSON: {"route":{...same fields}}.';
+  let notes = [];
+  for (let n = 0; n < 3; n++) {
+    const more = notes.length ? `\nFix these problems:\n${notes.join('\n')}`
+      : '';
+    const r = parseJson(await ask(task + more));
+    const next = { ...now, ...r.route, mark: now.mark };
+    notes = routeOne(next, 0, st.get('sheet.json').sector);
+    if (notes.length === 0) {
+      st.put('overrides.json', { ...o, [base.id]: strip(next) });
+      return { ok: true };
+    }
+  }
+  return { ok: false, code: 'failed', message: notes.join('; ') };
 }
 const strip = ({ svg: _s, id: _i, ...r }) => r;
 

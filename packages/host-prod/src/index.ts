@@ -42,3 +42,4 @@ export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
   from "./runner-orders";
 export { machinesOf, orderStarter, searchTick, type OrderMachine,
   type SearchWiring, type Started } from "./order-machines";
+export { allOrderWatch, socialWatch, searchWatch } from "./order-watch";

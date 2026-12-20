@@ -12,5 +12,15 @@ export const CLAUDE_UNCAPPED_DURING_BUILD = JSON.parse(
   fs.readFileSync(file, 'utf8')).CLAUDE_UNCAPPED_DURING_BUILD === true;
 
 /** Whether this provider's calls run with no money cap (4nd). */
-export const isUncapped = (provider) => CLAUDE_UNCAPPED_DURING_BUILD
+export const isUncapped = (provider) => uncappedNow()
   && provider === 'anthropic';
+
+/** The flag as the file says now (read each time, so a test can plant
+ * another file with MF_CLAUDE_UNCAPPED_FILE; it is for tests only). */
+export function uncappedNow(env = process.env) {
+  const f = env.MF_CLAUDE_UNCAPPED_FILE || file;
+  try {
+    return JSON.parse(fs.readFileSync(f, 'utf8'))
+      .CLAUDE_UNCAPPED_DURING_BUILD === true;
+  } catch { return CLAUDE_UNCAPPED_DURING_BUILD; }
+}
