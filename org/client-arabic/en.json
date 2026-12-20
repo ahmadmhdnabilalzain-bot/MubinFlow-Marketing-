@@ -156,5 +156,446 @@
       "it or send your comments. After {hours} hours of silence we ",
       "approve it."
     ]
+  },
+  "search": {
+    "title.home-unreachable": "The home page could not be read",
+    "fix.home-unreachable": [
+      "Restore the home page; nothing else can be ",
+      "judged until it loads."
+    ],
+    "title.page-error": "Pages that return an error",
+    "fix.page-error": [
+      "Restore each page, or redirect it to the page ",
+      "that replaced it."
+    ],
+    "title.broken-link": "Internal links that lead nowhere",
+    "fix.broken-link": [
+      "Fix or remove each link, or redirect the old ",
+      "address."
+    ],
+    "title.redirect-chain": [
+      "Redirect chains of two or more hops"
+    ],
+    "fix.redirect-chain": [
+      "Link straight to the final address; make old ",
+      "addresses redirect once."
+    ],
+    "title.redirect-loop": "Redirects that loop forever",
+    "fix.redirect-loop": [
+      "Break the loop: each old address must end at ",
+      "one live page."
+    ],
+    "title.redirect-temporary": [
+      "Temporary redirects (302, 303, 307)"
+    ],
+    "fix.redirect-temporary": [
+      "Use a 301 or 308 where the move is permanent."
+    ],
+    "title.soft-404": "Missing pages that answer 200",
+    "fix.soft-404": [
+      "Return a real 404 or 410, or restore or ",
+      "redirect the page."
+    ],
+    "title.soft-404-probe": "Any address answers 200",
+    "fix.soft-404-probe": [
+      "Make unknown addresses return 404; the server ",
+      "hides every error."
+    ],
+    "title.orphan-page": [
+      "Pages in the sitemap no page links to"
+    ],
+    "fix.orphan-page": [
+      "Link to each from a page that fits, or drop ",
+      "it from the sitemap."
+    ],
+    "title.no-https-redirect": [
+      "The http address does not move to https"
+    ],
+    "fix.no-https-redirect": [
+      "Redirect every http address to its https twin ",
+      "with a 301."
+    ],
+    "title.robots-blocks-all": "robots.txt blocks every crawler",
+    "fix.robots-blocks-all": [
+      "Remove the blanket Disallow unless the site ",
+      "is meant to be hidden."
+    ],
+    "title.robots-unreachable": "robots.txt could not be read",
+    "fix.robots-unreachable": [
+      "Make /robots.txt answer 200 or 404; a server ",
+      "error bars crawlers."
+    ],
+    "title.robots-missing": "No robots.txt",
+    "fix.robots-missing": [
+      "Add a robots.txt that names the sitemap."
+    ],
+    "title.sitemap-missing": "No sitemap found",
+    "fix.sitemap-missing": [
+      "Publish /sitemap.xml and name it in ",
+      "robots.txt."
+    ],
+    "title.sitemap-problems": "The sitemap has faults",
+    "fix.sitemap-problems": [
+      "Fix the entries named so the sitemap follows ",
+      "the protocol."
+    ],
+    "title.sitemap-bad-urls": "Sitemap pages that fail or move",
+    "fix.sitemap-bad-urls": [
+      "List only live, final, indexable addresses in ",
+      "the sitemap."
+    ],
+    "title.title-missing": "Pages with no title",
+    "fix.title-missing": [
+      "Give every page a unique title that names ",
+      "what it is."
+    ],
+    "title.title-length": "Titles too short or too long",
+    "fix.title-length": [
+      "Keep titles between about 20 and 65 ",
+      "characters."
+    ],
+    "title.title-duplicate": "Pages that share a title",
+    "fix.title-duplicate": [
+      "Write a distinct title for each page."
+    ],
+    "title.desc-missing": "Pages with no meta description",
+    "fix.desc-missing": [
+      "Write a description of about 70 to 160 ",
+      "characters for each page."
+    ],
+    "title.desc-length": "Descriptions too short or too long",
+    "fix.desc-length": [
+      "Keep descriptions between about 70 and 160 ",
+      "characters."
+    ],
+    "title.desc-duplicate": "Pages that share a description",
+    "fix.desc-duplicate": [
+      "Write a distinct description for each page."
+    ],
+    "title.h1-missing": "Pages with no h1",
+    "fix.h1-missing": [
+      "Give each page one h1 that states its ",
+      "subject."
+    ],
+    "title.h1-multiple": "Pages with more than one h1",
+    "fix.h1-multiple": [
+      "Keep one h1 per page; use h2 and below for ",
+      "the rest."
+    ],
+    "title.canonical-missing": "Pages with no canonical link",
+    "fix.canonical-missing": [
+      "Add a self-referencing canonical link to each ",
+      "page."
+    ],
+    "title.canonical-offsite": "Canonical points to another site",
+    "fix.canonical-offsite": [
+      "Point the canonical at this site unless the ",
+      "page is a copy."
+    ],
+    "title.canonical-elsewhere": "Canonical points to another page",
+    "fix.canonical-elsewhere": [
+      "Check that each of these pages is meant to ",
+      "defer to its canonical."
+    ],
+    "title.noindex-home": [
+      "The home page tells search engines to skip it"
+    ],
+    "fix.noindex-home": "Remove noindex from the home page.",
+    "title.noindex": [
+      "Pages that tell search engines to skip them"
+    ],
+    "fix.noindex": [
+      "Remove noindex from pages that should be ",
+      "found."
+    ],
+    "title.no-structured-data": [
+      "No structured data on the home page"
+    ],
+    "fix.no-structured-data": [
+      "Add JSON-LD (Organization or LocalBusiness) ",
+      "to the home page."
+    ],
+    "title.jsonld-invalid": [
+      "Structured data that does not parse"
+    ],
+    "fix.jsonld-invalid": [
+      "Fix the JSON so the block can be read."
+    ],
+    "title.jsonld-issues": [
+      "Structured data missing required fields"
+    ],
+    "fix.jsonld-issues": [
+      "Add the fields named for each type."
+    ],
+    "title.hreflang-missing": "Arabic and English pages not tied",
+    "fix.hreflang-missing": [
+      "Add hreflang links between each English page ",
+      "and its Arabic twin."
+    ],
+    "title.hreflang-faults": "hreflang links with faults",
+    "fix.hreflang-faults": [
+      "Each version must list itself and all others, ",
+      "with full addresses."
+    ],
+    "title.hreflang-no-return": "hreflang with no link back",
+    "fix.hreflang-no-return": [
+      "Make each language version link back to the ",
+      "page that links to it."
+    ],
+    "title.hreflang-language-code": "hreflang codes that are wrong",
+    "fix.hreflang-language-code": [
+      "Use a two-letter language, then an optional ",
+      "region: en, ar-AE."
+    ],
+    "title.hreflang-no-x-default": [
+      "English and Arabic with no x-default"
+    ],
+    "fix.hreflang-no-x-default": [
+      "Add an x-default alternate naming the page ",
+      "for everyone else."
+    ],
+    "title.hreflang-lang-mismatch": [
+      "hreflang says one language, the page another"
+    ],
+    "fix.hreflang-lang-mismatch": [
+      "Make the html lang match the hreflang code."
+    ],
+    "title.viewport-missing": "Pages with no viewport meta",
+    "fix.viewport-missing": [
+      "Add <meta name=\"viewport\" ",
+      "content=\"width=device-width, ",
+      "initial-scale=1\">."
+    ],
+    "title.lang-missing": [
+      "Pages with no lang on the html element"
+    ],
+    "fix.lang-missing": [
+      "Set lang on html (en or ar) on every page."
+    ],
+    "title.mixed-content-active": "Scripts or styles loaded over http",
+    "fix.mixed-content-active": [
+      "Load every script, style and frame over ",
+      "https."
+    ],
+    "title.mixed-content": "Images or media loaded over http",
+    "fix.mixed-content": [
+      "Load every image and media file over https."
+    ],
+    "title.image-alt-missing": "Images with no alt attribute",
+    "fix.image-alt-missing": [
+      "Describe each meaningful image; use alt=\"\" ",
+      "for pure decoration."
+    ],
+    "title.image-no-size": "Images with no width and height",
+    "fix.image-no-size": [
+      "Set width and height so the page does not ",
+      "jump as images load."
+    ],
+    "title.image-heavy": "Images over 300 KB",
+    "fix.image-heavy": [
+      "Resize and compress; serve WebP or AVIF."
+    ],
+    "title.image-broken": "Images that do not load",
+    "fix.image-broken": "Fix or remove each image address.",
+    "title.no-contact-route": "No way to get in touch on home",
+    "fix.no-contact-route": [
+      "Put a phone number, WhatsApp link, email or ",
+      "form on the home page."
+    ],
+    "title.lcp-slow": [
+      "Slow Largest Contentful Paint on a phone"
+    ],
+    "fix.lcp-slow": [
+      "Find what is largest above the fold and make ",
+      "it load first."
+    ],
+    "title.cls-high": "Layout shifts while loading",
+    "fix.cls-high": [
+      "Reserve space for images, fonts and banners ",
+      "before they load."
+    ],
+    "title.inp-slow": "Slow response to taps and clicks",
+    "fix.inp-slow": [
+      "Break up long scripts; defer what is not ",
+      "needed at first paint."
+    ],
+    "title.page-heavy": "Heavy pages",
+    "fix.page-heavy": [
+      "Cut what is loaded: images, scripts, fonts ",
+      "and video."
+    ],
+    "title.fps-low": "Choppy scrolling",
+    "fix.fps-low": [
+      "Look for heavy effects and large paints ",
+      "(software rendering here)."
+    ],
+    "title.console-errors": "Script errors in the console",
+    "fix.console-errors": "Fix the errors named.",
+    "title.phone-overflow": "The phone page scrolls sideways",
+    "fix.phone-overflow": [
+      "Find the element wider than the screen and ",
+      "constrain it."
+    ],
+    "title.browser-failed": "A page could not be measured",
+    "fix.browser-failed": [
+      "Check the page loads for a visitor with ",
+      "scripts on."
+    ],
+    "title.arabic-missing": "No Arabic pages found",
+    "fix.arabic-missing": [
+      "Plan Arabic pages for the main journeys; have ",
+      "a person write them."
+    ],
+    "title.arabic-unlinked": [
+      "Arabic pages exist but are not linked"
+    ],
+    "fix.arabic-unlinked": [
+      "Add a visible language switch on every page ",
+      "to its twin."
+    ],
+    "title.arabic-lang": "Arabic pages not marked lang=ar",
+    "fix.arabic-lang": [
+      "Set lang=\"ar\" on the html element of Arabic ",
+      "pages."
+    ],
+    "title.arabic-dir": [
+      "Arabic pages not set to right to left"
+    ],
+    "fix.arabic-dir": [
+      "Set dir=\"rtl\" on the html element of Arabic ",
+      "pages."
+    ],
+    "title.arabic-mirror": [
+      "Arabic layout does not look mirrored"
+    ],
+    "fix.arabic-mirror": [
+      "Check the layout in right-to-left; fix ",
+      "elements that stay left."
+    ],
+    "title.arabic-digits": [
+      "Arabic pages mix two kinds of digits"
+    ],
+    "fix.arabic-digits": [
+      "Choose one digit style for the Arabic pages ",
+      "and apply it throughout."
+    ],
+    "title.arabic-unread": [
+      "The Arabic has not been read by a machine ",
+      "reader"
+    ],
+    "fix.arabic-unread": [
+      "Run the Arabic check and the reader panel ",
+      "over these pages."
+    ],
+    "title.ai-robots-unreachable": [
+      "robots.txt cannot be read, so AI crawlers ",
+      "stay out"
+    ],
+    "fix.ai-robots-unreachable": [
+      "Make /robots.txt answer 200 or 404 so answer ",
+      "engines may read the site."
+    ],
+    "title.ai-crawler-blocked": "An AI search crawler is blocked",
+    "fix.ai-crawler-blocked": [
+      "Let the crawlers that fetch pages for answers ",
+      "read the public pages."
+    ],
+    "title.ai-crawler-partly": [
+      "An AI search crawler is blocked on some pages"
+    ],
+    "fix.ai-crawler-partly": [
+      "Open the pages that should be quoted to the ",
+      "crawlers that fetch for answers."
+    ],
+    "title.ai-h1": "Pages without exactly one h1",
+    "fix.ai-h1": [
+      "Give each page one h1 that says what the page ",
+      "is about."
+    ],
+    "title.ai-thin-html": [
+      "Pages with very little text in the served ",
+      "HTML"
+    ],
+    "fix.ai-thin-html": [
+      "Put the main text in the HTML itself, not ",
+      "only in scripts."
+    ],
+    "title.ai-answer-first": [
+      "The first paragraph is too long to quote"
+    ],
+    "fix.ai-answer-first": [
+      "Open with a short direct answer of under 70 ",
+      "words."
+    ],
+    "title.ai-no-list": "No list or table on the page",
+    "fix.ai-no-list": [
+      "Set facts in a list or a table so they are ",
+      "easy to lift."
+    ],
+    "title.ai-lang": "No language set on the page",
+    "fix.ai-lang": [
+      "Set lang on the html element (en or ar)."
+    ],
+    "title.ai-dir": [
+      "An Arabic page without right to left"
+    ],
+    "fix.ai-dir": [
+      "Set dir=rtl on the html element of Arabic ",
+      "pages."
+    ],
+    "title.ai-no-jsonld": [
+      "The business is not stated in structured data"
+    ],
+    "fix.ai-no-jsonld": [
+      "Add JSON-LD that names the business, its ",
+      "address and its services."
+    ],
+    "title.ai-canonical": "No canonical link on the page",
+    "fix.ai-canonical": "Add a canonical link to each page.",
+    "title.ai-no-date": "No date on the page",
+    "fix.ai-no-date": [
+      "Show and mark up the date a page was last ",
+      "changed."
+    ],
+    "sec.technical": "Technical health",
+    "sec.onpage": "On-page search",
+    "sec.local": [
+      "Local search in the UAE (English and Arabic)"
+    ],
+    "sec.geo": "Visibility in AI answer engines",
+    "level.high": "High",
+    "level.medium": "Medium",
+    "level.low": "Low",
+    "owner.seo-specialist": "Search specialist",
+    "owner.web-developer": "Web developer",
+    "owner.cro-specialist": "Conversion specialist",
+    "owner.arabic-editor": "Arabic editor",
+    "set.title": [
+      "Your search and AI visibility change set"
+    ],
+    "set.lead": [
+      "Each change below is written for your site, ",
+      "ranked by impact, with where it was seen."
+    ],
+    "guide.title": "How to apply the changes",
+    "guide.intro": [
+      "We guide you; we do not host your site or ",
+      "sell domains. Give each change to whoever ",
+      "manages your site, in this order."
+    ],
+    "guide.step": [
+      "Apply the change, then open the page to check ",
+      "it."
+    ],
+    "guide.verify": [
+      "When you are done, tell us in the chat and we ",
+      "read the site again."
+    ],
+    "report.title": [
+      "Monthly search and AI visibility report"
+    ],
+    "pack.readme": [
+      "Everything in this pack, and how to use it."
+    ]
   }
 }
