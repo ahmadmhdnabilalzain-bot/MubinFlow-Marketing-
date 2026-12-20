@@ -13,7 +13,7 @@ const GATE = /gated(Fetch|Http|Command)\b/;
 /** Seams to a vendor that charges: where the raw call is, what is
  * charged, and the provider whose price rows (usage-prices.json) hold
  * its price. A seam with none is unpriced. Anything not listed is a
- * free or unpaid interface. Telr is not listed: it is being removed
+ * free or unpaid interface. Stripe is the only payment provider
  * (LEDGER 4rj). */
 export const PAID_SEAMS = [
   { file: "packages/public-provider/src/http.ts",
