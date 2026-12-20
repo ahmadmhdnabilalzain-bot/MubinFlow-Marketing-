@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Spatial WebGL starter: R3F, Lenis, Motion",
+  "description": "Spatial WebGL starter: R3F, Motion",
   "scripts": {
     "dev": "vite --port 4801",
     "build": "vite build",
