@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LoopRefusal } from "./gen-loop-config.mjs";
-import { segmentsFor, sha16 } from "./knowledge-pool.mjs";
+import { poolRecord } from "./knowledge-pool.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
@@ -59,12 +59,12 @@ export function poolBlock(services, cfg = {}, root = ROOT) {
       .join("\n\n") };
 }
 
-/** The real pool: the rules segment of each named service, whole. */
+/** The real pool: a record of what the door carries whole (the rules
+ * and the order steps of each service). The text is not repeated in the
+ * loop's messages: it is already in the call's system text, one block,
+ * so a chat or a loop step costs what a seat call costs. */
 function openReal(services, root) {
-  const segments = services.flatMap((svc) => segmentsFor(svc, "all",
-    { root }).map((g) => ({ id: g.segment,
-    sha: sha16(g.files.map((f) => f.sha).join("")),
-    text: g.files.filter((f) => f.text !== undefined).map((f) =>
-      `\n[${f.path}]\n${f.text}`).join("") })));
-  return { services, segments };
+  const r = poolRecord(services, { root });
+  return { services, segments: r.segments.map((s) => ({ ...s,
+    text: "(carried whole in your system text, as the door packs it)" })) };
 }

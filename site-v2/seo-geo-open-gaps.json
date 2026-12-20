@@ -69,5 +69,14 @@
     "item 77: not on the hand-made site-v2 build; until the flow builds",
     "the site: the website build maker (tools/lib/website-build-",
     "maker.mjs) adds this layer to every build (LEDGER 4lc, 4tc)."
+  ],
+  "bing-verify": [
+    "item 14: needs the verification code from the owner's Bing",
+    "Webmaster account; none is invented. It is added with the owner's",
+    "go, then the gate passes."
+  ],
+  "brand-hub": [
+    "item 32: no About page on the hand-made site-v2 build; the",
+    "website build step writes it from the owner's own facts (4lc, 4ss)."
   ]
 }

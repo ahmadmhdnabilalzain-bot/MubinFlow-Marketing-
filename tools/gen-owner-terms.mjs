@@ -10,15 +10,26 @@ import {
 } from './lib/build-role.mjs';
 import { PATTERNS, TERM_TEXTS } from './lib/owner-terms-gate.mjs';
 
+// Packs whose owner-terms.md has its own text around the block.
 export const TERMS_PACKS = ['social-media-manager', 'quality-reviewer',
   'sound-designer'];
+// Packs of a role that takes client orders: the file is only the block
+// and a short reading note; the link is a line of the pack's SKILL.md.
+export const ORDER_PACKS = ['community-manager', 'copywriter',
+  'ppc-specialist', 'performance-lead', 'generation-specialist',
+  'film-editor', 'logo-designer', 'business-kit-designer',
+  'web-developer', 'seo-specialist'];
+export const ALL_PACKS = [...TERMS_PACKS, ...ORDER_PACKS];
+export const LINK = '- [Owner terms](owner-terms.md): refund, cancel, one '
+  + 'more round, discount.';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 /** The file text with its generated block made current. A file with no
  * markers has its "## The terms" section replaced. */
 export function withBlock(text) {
   const block = ownerTermsBlock();
-  const a = text.indexOf(TERMS_BEGIN);
+  // the first start marker, whatever source name an older one gave
+  const a = text.indexOf('<!-- generated owner terms');
   if (a >= 0) {
     const e = text.indexOf(TERMS_END, a);
     if (e < 0) throw new Error('owner-terms block has no end marker');
@@ -63,6 +74,52 @@ export function tableText() {
     + `${terms.join('\n')}\n];\n`;
 }
 
+/** A new owner-terms.md: the block with a reading note. */
+export function newFile() {
+  return `# Owner terms for a client push
+
+Verified: 2026-12-20
+
+Read when a client raises a refund, a cancellation, another round, a
+discount or a threat to leave. These are the owner's rules; they leave
+no lever, so any concession is your own invention.
+
+${ownerTermsBlock()}
+
+Say the term in one sentence, then what the client can have instead
+(a decline always names the nearest workable alternative).
+`;
+}
+
+// A pack with no room for a line has the link added to a short linked
+// bullet, so the pack stays inside its length limits.
+function appendLink(lines) {
+  const add = '; [owner terms](owner-terms.md)';
+  for (let i = lines.length - 1; i > 0; i -= 1) {
+    const l = lines[i];
+    if (!l.startsWith('#') && /\]\([^)]*\)\.?$/.test(l)
+      && l.length + add.length <= 80) {
+      lines[i] = l.endsWith('.') ? `${l.slice(0, -1)}${add}.` : l + add;
+      return lines.join('\n');
+    }
+  }
+  throw new Error('no line has room for the owner-terms link');
+}
+
+/** SKILL.md with the owner-terms link added to its router, once. */
+export function withLink(text) {
+  if (text.includes('(owner-terms.md)')) return text;
+  const lines = text.split('\n');
+  if (lines.length > 248) return appendLink(lines);
+  const h = lines.findIndex((l) => /^## (Router|Start here)/.test(l));
+  if (h < 0) throw new Error('SKILL.md has no Router or Start here');
+  let at = h + 1;
+  while (lines[at] !== undefined && lines[at].trim() === '') at += 1;
+  if (lines[at] !== undefined && !lines[at].startsWith('-')) at += 1;
+  lines.splice(at, 0, LINK);
+  return lines.join('\n');
+}
+
 export function termsFile(id, root = ROOT) {
   return `${root}skills/${id}/owner-terms.md`;
 }
@@ -70,15 +127,20 @@ export function termsFile(id, root = ROOT) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
   let bad = 0;
-  for (const id of TERMS_PACKS) {
+  const mark = (what, file, next) => {
+    const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    if (next === old) return;
+    if (check) { bad += 1; console.error(`stale: ${what}`); }
+    else fs.writeFileSync(file, next);
+  };
+  for (const id of ALL_PACKS) {
     const f = termsFile(id);
-    const old = fs.readFileSync(f, 'utf8');
-    const next = withBlock(old);
-    if (next === old) continue;
-    if (check) {
-      bad += 1;
-      console.error(`stale: skills/${id}/owner-terms.md`);
-    } else fs.writeFileSync(f, next);
+    const have = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+    mark(`skills/${id}/owner-terms.md`, f,
+      have === null ? newFile() : withBlock(have));
+    const sk = `${ROOT}skills/${id}/SKILL.md`;
+    mark(`skills/${id}/SKILL.md`, sk,
+      withLink(fs.readFileSync(sk, 'utf8')));
   }
   const tf = `${ROOT}${TABLE_FILE}`;
   const want = tableText();

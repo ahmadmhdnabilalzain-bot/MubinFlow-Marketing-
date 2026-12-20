@@ -156,7 +156,10 @@ test('4fk: no mark sheet or marking key is tracked in this repository', () => {
 });
 test('4fk: HANDOVER.md records the Sonnet markers and the private repo', () => {
   assert.match(flat(read('HANDOVER.md')), /4fk/);
-  assert.match(flat(read('LEDGER.md')),
+  // The lead's text of 4fk sits in docs/ledger/readings (LEDGER 4uh).
+  const readings = fs.readdirSync('docs/ledger/readings')
+    .map((f) => read(`docs/ledger/readings/${f}`)).join('\n');
+  assert.match(flat(readings),
     /Marks and causes stay in the private `mubinflow-exams` repository/);
 });
 
@@ -207,8 +210,8 @@ function countryCounts() {
   const names = execFileSync('git', ['ls-files', 'skills', 'agents', 'org'],
     { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n')
     .filter((f) => /\.(md|json|mjs)$/.test(f)
-      && !/sources\.md$|templates\/|ledger-|taste\/library\/logos/
-        .test(f) && !/knowledge-pool/.test(f));
+      && !/sources\.md$|templates\/|ledger-|rules-register/.test(f)
+      && !/taste\/library\/logos|knowledge-pool/.test(f));
   const out = {};
   for (const n of names) {
     const c = (read(n).match(OTHER) || []).length;

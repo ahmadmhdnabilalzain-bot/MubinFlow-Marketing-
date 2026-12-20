@@ -104,7 +104,7 @@
     "id": "4hd",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4hf",
     "evidence": [],
     "fix": "None"
   },
@@ -168,7 +168,7 @@
     "id": "4hk",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4hj",
     "evidence": [],
     "fix": "None"
   },
@@ -299,15 +299,15 @@
     "id": "4hx",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4hy",
     "evidence": [],
     "fix": "None"
   },
   {
     "id": "4hy",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "editable card template; in force, see 4hz",
     "evidence": [],
     "fix": "None"
   },
@@ -325,7 +325,7 @@
     "id": "4ia",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ic",
     "evidence": [],
     "fix": "None"
   },
@@ -363,7 +363,7 @@
     "id": "4ie",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ir",
     "evidence": [],
     "fix": "None"
   },
@@ -383,7 +383,7 @@
     "id": "4ig",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ih",
     "evidence": [],
     "fix": "None"
   },
@@ -415,7 +415,7 @@
     "id": "4ij",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4ik",
     "evidence": [],
     "fix": "None"
   },
@@ -538,9 +538,9 @@
   },
   {
     "id": "4iu",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "no round limit; in force, restated by 4iv",
     "evidence": [],
     "fix": "None"
   },
@@ -703,7 +703,7 @@
     "id": "4jk",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the 4lc audit; later entries govern",
+    "why": "replaced by 4sg",
     "evidence": [],
     "fix": "None"
   },
@@ -735,17 +735,17 @@
   },
   {
     "id": "4jo",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "plan first; kept as process, see 4kz",
     "evidence": [],
     "fix": "None"
   },
   {
     "id": "4jp",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "concept first; kept as process, see 4kz",
     "evidence": [],
     "fix": "None"
   },
@@ -992,15 +992,15 @@
     "id": "4kn",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4ku",
     "evidence": [],
     "fix": "None"
   },
   {
     "id": "4ko",
-    "class": "superseded",
+    "class": "fact",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "R1 picture base; 4ks relies on it",
     "evidence": [],
     "fix": "None"
   },
@@ -1044,7 +1044,7 @@
     "id": "4kt",
     "class": "superseded",
     "grade": "n/a",
-    "why": "Marked superseded in the audit; 4ks retired site-v3",
+    "why": "replaced by 4ku",
     "evidence": [],
     "fix": "None"
   },

@@ -20,10 +20,7 @@ export async function AuthFrame({ brand, title, lead, children, narrow,
     + "lg:grid lg:grid-cols-[5fr_6fr] lg:rtl:grid-cols-[6fr_5fr]"}>
     <aside className={
       "relative isolate hidden flex-col justify-between overflow-hidden "
-      + "bg-app-ink p-12 text-app-on-ink lg:flex lg:rtl:order-last "
-      + "before:absolute before:-z-10 before:-top-32 before:-end-24 "
-      + "before:size-[28rem] "
-      + "before:rounded-full before:bg-app-mark/20 before:blur-3xl"}>
+      + "bg-app-ink p-12 text-app-on-ink lg:flex lg:rtl:order-last"}>
       <div className="flex items-center gap-3 text-[1.0625rem] font-semibold">
         {mark("bg-app-on-ink text-app-ink")}{brand}</div>
       <div>
@@ -56,10 +53,8 @@ export async function AuthFrame({ brand, title, lead, children, narrow,
         <div className={`app-rise mx-auto flex w-full flex-1 flex-col `
           + `justify-center gap-6 py-6 ${narrow ? "max-w-md" : "max-w-xl"}`}>
           <div className={"relative overflow-hidden rounded-app-sheet "
-            + "bg-app-ink p-6 text-app-on-ink shadow-app-float lg:hidden "
-            + "before:absolute before:-top-20 before:-end-12 "
-            + "before:size-56 before:rounded-full before:bg-app-mark/25 "
-            + "before:blur-3xl"} data-testid="auth-hero">
+            + "bg-app-ink p-6 text-app-on-ink shadow-app-float lg:hidden"}
+            data-testid="auth-hero">
             <p className={"relative m-0 text-[1.625rem] font-semibold "
               + "leading-[1.25] ar:leading-[1.6]"}>{t("brandLine")}</p>
           </div>

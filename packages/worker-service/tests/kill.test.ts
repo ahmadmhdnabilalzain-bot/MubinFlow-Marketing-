@@ -71,5 +71,5 @@ describe("a service killed in the middle of a step", () => {
         break;
       }
       expect(used).toBeGreaterThan(0);
-    }, 400_000);
+    }, 180_000);
 });

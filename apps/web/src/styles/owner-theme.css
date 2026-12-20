@@ -33,7 +33,8 @@
   background-attachment: fixed;
 }
 :where(.owner-scope) .shadow-app-ring {
-  box-shadow: 0 0 0 0.5px var(--app-line), var(--owner-spec);
+  box-shadow: 0 0 0 0.5px var(--app-line),
+    inset 0 0.5px 0 var(--app-line-strong), var(--owner-spec);
   backdrop-filter: blur(18px) saturate(1.1);
 }
 :where(.owner-scope) .shadow-app-ring-strong {
@@ -50,6 +51,7 @@
 .owner-scope table { font-variant-numeric: tabular-nums; }
 html[lang="ar"] .owner-scope .owner-fig { letter-spacing: 0; }
 @media (prefers-reduced-motion: no-preference) {
+  .owner-scope button:hover { filter: brightness(1.06); }
   .owner-scope a:active, .owner-scope button:active {
     transform: scale(0.985); }
 }

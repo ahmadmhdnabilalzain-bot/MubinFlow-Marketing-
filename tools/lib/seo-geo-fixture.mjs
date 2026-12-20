@@ -93,10 +93,23 @@ function body(pg, loc, bluf) {
     : 'فريق استوديو المثال أثناء العمل في دبي';
   const home = pg.key === 'home' ? `<p><a href="/${loc}/services/seo-geo/">${
     loc === 'en' ? 'SEO and GEO service' : 'خدمة تحسين البحث'}</a></p>` : '';
-  return `<h1>${h1}</h1><p>${bluf}</p>${pre}${home}
+  const pad = pg.key === 'home' ? '' : fill(loc, pg.slug.length);
+  return `<h1>${h1}</h1><p>${bluf}</p>${pre}${home}${pad}
 <img src="${IMG}" alt="${alt}" width="800" height="400">
 ${extra}`;
 }
+
+// Filler of distinct words so a page is not a thin stub (4tc 30) and no
+// phrase repeats (4tc 29): five short paragraphs, in the page's script.
+const AL = 'abcdefghijklmnopqrstuvwxyz';
+const AA = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+const fill = (loc, k) => Array.from({ length: 5 }, (_, p) => `<p>${
+  Array.from({ length: 45 }, (_, i) => {
+    const n = (p * 45 + i) * 7 + k;
+    const s = loc === 'en' ? AL : AA;
+    return s[n % s.length] + s[(n >> 3) % s.length] + s[(n >> 5) % s.length]
+      + s[(n >> 7) % s.length] + (loc === 'en' ? 'ing' : 'ون');
+  }).join(' ')}.</p>`).join('');
 
 const faqHtml = (loc) => FAQ[loc].map(([q, a]) => `<details><summary>${q}`
   + `</summary><p>${a}</p></details>`).join('');
@@ -121,6 +134,7 @@ export function pageHtml(pg, loc) {
   return `<!doctype html>
 <html lang="${loc}" dir="${loc === 'ar' ? 'rtl' : 'ltr'}"><head>
 <meta charset="utf-8"><title>${esc(title)}</title>
+<meta name="msvalidate.01" content="0000000000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${u}">${alts}
@@ -140,8 +154,10 @@ ${graph(pg, loc, bluf, faq)}
 </nav></header>
 <main>${pg.article ? '<article>' : ''}${body(pg, loc, bluf)}${
   pg.article ? '</article>' : ''}</main>
-<footer><p>Example Studio, Dubai, UAE. Tel +971 4 000 0000.
-Founder: Sara Example.</p></footer>
+<footer><p>Example Studio L.L.C., Dubai, UAE. Tel +971 4 000 0000.
+Founder: Sara Example.</p>
+<dl><dt>GEO</dt><dd>${loc === 'en' ? 'Being the source an AI answer cites.'
+  : 'أن تكون المصدر الذي تذكره إجابة الذكاء.'}</dd></dl></footer>
 </body></html>`;
 }
 

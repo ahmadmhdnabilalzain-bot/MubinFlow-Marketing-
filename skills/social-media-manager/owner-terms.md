@@ -7,7 +7,7 @@ settlement, a discount, or says they will not order again. The owners' rules
 leave no lever, so any concession is the agent's own invention.
 
 <!-- generated owner terms. Source:
-OWNER_TERMS in tools/lib/build-role.mjs. Edit there. -->
+OWNER_TERMS in build-role.mjs. Edit there. -->
 
 ## The terms
 

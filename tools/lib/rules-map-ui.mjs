@@ -1,0 +1,43 @@
+// Banned patterns 4sd (ui1) and 4se, 4sf (ui2): how each is held. The
+// spec language is explained in rules-map-ui3.mjs.
+export const UI1 = {
+  '01': 'c:nested-cards', '02': 'c:flat-light-card', '03': 'c:uniform-grid',
+  '04': 'c:harsh-border', '05': 'r:taste',
+  '06': 'c:neon-gradient,neon-glow,blue-glow', '07': 'c:heavy-shadow',
+  '08': 'c:flat-gradient', '09': 'c:pastel-badge', '10': 'c:banned-fonts',
+  '11': 'r:hierarchy', '12': 'c:logical-css', '13': 'c:tabular-nums',
+  '14': 'p:prompt:glossy-3d-icon', '15': 'c:icon-box',
+  '16': 'c:icon-stroke',
+  '17': 'p:prompt:flat-art,prompt:close-face,prompt:stock',
+  '18': 'c:easing', '19': 'r:motion', '20': 'c:bounce',
+  '21': 'c:hover-state',
+};
+
+export const UI2 = {
+  A1: 'c:harsh-border', A2: 'c:heavy-shadow',
+  A3: 'r:motion|easing,slow-ui', A4: 'c:pastel-badge',
+  A5: 'c:banned-fonts', A6: 'c:icon-stroke', A7: 'r:taste', A8: 'r:taste',
+  B01: 'r:hierarchy|font-families',
+  B02: 'c:display-tracking,line-measure,centred-paragraph',
+  B03: 'c:tabular-nums,date-format',
+  B04: 'r:taste|spacing-scale', B05: 'c:radius-scale',
+  B06: 'r:taste', B07: 'r:taste|pure-black,white-on-black',
+  B08: 'r:taste', B09: 'r:taste|site-states',
+  B10: 'c:icon-libs,emoji-icons,hover-state,focus-ring,site-vitals',
+  B11: 'c:vague-buttons', B12: 'r:picture-look|asset-dims,prompt:baked-text',
+  B13: 'p:prompt:cliche-people', B14: 'r:taste',
+  B15: 'c:favicon-ico,share-meta',
+  C01: 'r:picture-look', C02: 'r:picture-look', C03: 'r:picture-look',
+  C04: 'p:prompt:generator-look',
+  C05: 'p:prompt:cliche-people,prompt:close-face',
+  C06: 'p:prompt:smart-cliche', C07: 'r:picture-look',
+  C08: 'r:taste|sparkle,gradient-text,blob-bg',
+  C09: 'c:blob-bg', C10: 'c:gradient-text,sparkle', C11: 'r:facts',
+  C12: 'r:motion', C13: 'c:gimmick-libs', C14: 'c:machine-words',
+  C15: 'r:copy|exclamations', C16: 'r:arabic', C17: 'c:arabic-stock-phrases',
+  C18: 'c:dialect-markers',
+  E01: 'c:svg-art', E02: 'p:prompt:flat-art', E03: 'p:prompt:flat-art',
+  E04: 'c:flat-light-card', E05: 'p:planned:nb3-route',
+  E06: 'r:process', E07: 'r:taste|webgl-budget',
+  S1: 'c:svg-art', S2: 'r:taste', S3: 'c:flat-light-card',
+};

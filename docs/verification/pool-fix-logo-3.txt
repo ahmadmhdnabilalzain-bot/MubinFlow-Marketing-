@@ -1,0 +1,333 @@
+FIX-LOGO-3 live rerun, 2026-12-20 (LEDGER 4kg), after W-POOL (keen 80c694624)
+
+One logo-brief draft through the real seat, text only, no picture; the review
+hold on (4ts): "review held". Fictional client "Sunday Crumb", Al Quoz, Dubai.
+
+Command:
+  MF_JOBS_ROOT=<scratch> node tools/claude-seat.mjs --model claude-sonnet-5-5 \
+    --system <short instruction> --task <order> --out <draft> \
+    --job INT-pool-fix-logo-3 --step logo-brief-draft --work logo-brief \
+    --role logo-designer --service logo
+
+Usage line (cap USD 0.80, cold):
+  logo-brief-draft-draft: claude-sonnet-5-5 tokensIn 154490 tokensOut 11668 cost USD 0.7346
+
+Read against the rulings: five routes, recommended first; two revision rounds
+with a swap counting as one; a third round or a sixth route refused as a new
+order; no price or AED figure; Latin name kept Latin; UAE only; no change
+window; two card faces by default; licence asked for the stamp only; image
+models draw no logo.
+
+================ DRAFT ================
+
+SUNDAY CRUMB: LOGO ORDER, DRAFT 1
+
+# Part 1. logo-brief
+
+Client: Sunday Crumb (Latin trade name only), Al Quoz, Dubai
+Version: v1, 2026-12-20
+Author: logo-designer
+Status: draft
+Built from: client-brief (version: Not known: filled from the job record when
+this is filed)
+Client approval: Mariam K., owner. Not known: expected when she confirms this
+brief.
+Sign-off: Not known: Creative Director, to follow after the routes are built.
+
+Order terms on record: logo package paid in full in advance, with two revision
+rounds on clear, workable feedback. No cancellation.
+
+## Brief fields
+
+1. Approver: Mariam K., owner. She signs the brief, the route and the
+   acceptance. Other people's notes reach us only through her.
+
+2. Business: neighbourhood bakery with one shop in Al Quoz, Dubai. It sells
+   sourdough and date-and-cardamom loaves and has a small coffee corner. It has
+   twelve staff. A second branch in Jumeirah is planned.
+
+3. Name, as the client writes it: Sunday Crumb.
+   - Latin letters only.
+   - The trade licence shows no Arabic name.
+   - No Arabic wordmark or lockup is made, and the name is never transliterated.
+   - If the client later adopts an Arabic name, that is a change of brief,
+     handled through the Account Manager.
+   - The Arabic wording of the cards and signatures belongs to the business kit
+     stage.
+
+4. Old mark: none (stated by the client). This is a new mark, not a redraw, so
+   there is no existing mark to beat or keep.
+
+5. Colours, tagline, fonts already owned:
+   - Colours: asked, no answer.
+   - Tagline: asked, no answer. Writing one is a copy job and is not sold here.
+     No tagline is locked under the mark.
+   - Fonts: asked, no answer.
+
+6. Tone words: asked, no answer.
+
+7. Marks the client likes and dislikes, with reasons: asked, no answer.
+
+8. Rivals and nearest street look-alikes: asked, no answer. The field sheet has
+   not been made. See Part 2, section A.
+
+9. Domain and social handles: asked, no answer. We check public pages only and
+   never buy or register.
+
+10. Usage list. Sizes and grounds are asked, no answer except where the package
+    or the standards fix them.
+    - Business cards: size asked, no answer.
+    - Email signatures: size asked, no answer.
+    - Company stamp, blue and black vector: size asked, no answer.
+    - Favicon (16 px) and mobile navbar (32 px): fixed by the standards.
+    - Social avatar: asked, no answer.
+    - Invoice head: asked, no answer.
+    - Shop sign: asked, no answer.
+    - Bags, labels, aprons, packaging, loaf wrap and any embroidery: asked, no
+      answer.
+    Every use is tested on #FFFFFF and #08080A.
+
+11. Second branch: the mark carries no place name, so it serves Al Quoz and
+    Jumeirah alike.
+
+12. Sector flags: a food business. The name carries no regulated word. No halal,
+    municipality or award claim goes into the mark.
+
+13. Not in this order: motion, a tagline, printing, the physical stamp, trade
+    mark filing, a website, packaging design.
+
+14. Approver confirmation: Not known: awaiting Mariam K.
+
+## Open items
+| Item | Owner | Due |
+| Answers to fields 5 to 10 | client (Mariam K.), via account-manager | - |
+| Licence kind and Arabic wording of cards | client, via account-manager | - |
+
+## Hand-off
+| To | What they do next | By |
+| account-manager | Send this brief to Mariam K. for confirmation and collect
+the unanswered fields | - |
+| logo-designer | Read the field and write the field sheet once fields 6 to 9
+are answered | - |
+
+---
+
+# Part 2. Route plan draft (logo-routes, draft 1)
+
+Status: concept stage. Nothing is drawn yet. The weakest points below are
+predicted from the sentences. They are restated after the test sheet (16 px, one
+colour, reversed, blurred, beside rivals) has run on the drawn marks.
+
+## A. The field and its clichés
+
+The field sheet needs the client's answers and a dated read of 12 to 15 UAE
+bakery marks, at least half of them local. That read is not done, so the list
+below comes from knowledge of the category [judgment]. Look-alikes, domain and
+handles are marked "not yet checked".
+
+UAE bakery clichés, each a thing that can be drawn:
+- Wheat ear or stalk, alone or as a wreath. This also breaks the leaf and laurel
+  bans (items 14 and 15).
+- Chef's hat, rolling pin, whisk.
+- A loaf silhouette inside a circle or badge, with or without steam lines.
+- A croissant.
+- A rising sun or sun rays. This is the obvious reading of "Sunday".
+- Brown-and-cream kraft palette. Gold on black.
+- A "since 19xx" or "artisan" badge.
+- Date palm, crescent and star, dallah, dhow, falcon as shorthand for local.
+- A script face with a heart or flourish, or Lobster-style type (item 76).
+- A coffee bean for the coffee corner.
+- An Arabic line typeset under a Latin mark. Not applicable here, since there is
+  no Arabic name.
+
+## B. The default mark
+
+Any model or junior would make this: a wheat ear in a circle, a brown-and-cream
+palette, "Sunday Crumb" in a soft script, and a small sun above it.
+
+Why we leave it:
+- Wheat and sun are the first things every bakery in the row already uses.
+- A badge cannot be removed for a small form, which breaks item 49.
+- The name gives us a better source. A sourdough loaf is scored with one cut
+  before baking, and a date-and-cardamom loaf gives a real local detail.
+
+Move log line:
+2026-12-20 | logo | wheat ear in circle, kraft palette, script | one cut in the
+lettering as lead move; four other kinds of idea beside it | name and product
+
+## C. The routes the order delivers
+
+The order delivers five routes, recommendation first. Eight to twelve concept
+sentences were written and five picked, each a different kind of idea.
+
+Struck ideas:
+- Date stone with its groove. It reads as a coffee bean, which is on the cliché
+  list.
+- Sun on a loaf, as default.
+- Crumbs falling as dots. They would be orphan dots (item 140).
+
+Common rules for all five:
+- Vector shapes drawn here. No picture model touches the mark or the letters.
+- Any library mark is a starting geometry only. Each route gets a bespoke
+  optical cut and is never delivered to another client, or as a near copy.
+- At most two colours, flat, with a one-colour version, no gradient, no shadow,
+  no glow.
+- Latin lettering in one chosen face, outlined, with licence line, and kerned by
+  hand.
+- Each route has a stated small form.
+
+### Route 1: The Score (RECOMMENDED)
+- Idea: the mark is the wordmark with one scoring cut, the single slash a baker
+  makes in a sourdough loaf before it goes in the oven.
+- Name: "Sunday Crumb" in Title Case, drawn rather than typed. One letter
+  carries one diagonal cut, chosen when drawing. It is never A or E, to avoid
+  the missing-crossbar look (item 77), and the name must still read at once
+  (item 103). The rest of the lettering stays quiet.
+- Small form: the initial S alone with its cut, for the favicon, avatar and
+  stamp centre.
+- Why first, from this client:
+  - Sourdough is the product.
+  - The name is Latin only, so a lettering idea fits.
+  - A mark with no place name serves the Jumeirah branch.
+  - The cut survives as one flat colour, such as stamped on a bag.
+- Weakest point: at 16 px the cut can close up (item 27), so the small form
+  needs a wider cut than the full version. The cut could also read as a typo or
+  a damaged letter, for example "Crurnb".
+
+### Route 2: The Ligature
+- Idea: S and C fused into one drawn ligature, with the lower curve of the S
+  becoming the opening of the C.
+- Name: the full wordmark sits beside or beneath it in a lockup. The ligature is
+  the symbol and stands alone in the small form.
+- Weakest point: two-letter monograms are a category default (items 23 and 101),
+  so it only works if the fusion is truly bespoke. Of the five, it is the
+  closest to what a stock template would give.
+
+### Route 3: The Oven Mouth
+- Idea: a low rounded arch as the opening of an oven, drawn as a counter-form
+  with a loaf-shaped shadow of negative space.
+- Name: set stacked in two lines beside the arch. The arch can be removed for
+  the standalone icon (item 49).
+- Weakest point: an arch can read as a prayer niche or a generic door (item
+  133), and as a stock bakery shape. The meaning check in Arabic and as used in
+  the UAE must pass before this route is shown.
+
+### Route 4: The Crate Stencil
+- Idea: stacked capitals SUNDAY over CRUMB, built as if stencilled on a flour
+  sack or delivery crate. It is one colour first and designed for stamping on
+  paper bags.
+- Name: capitals, with tracking balanced by hand (item 91). Stencil gaps are cut
+  on purpose and kept wide enough for print.
+- Small form: a bridged S in a plain square cut.
+- Weakest point: all capitals in a stack can read as a generic stamp (item 145).
+  It loses the warmth of the name and may feel industrial for a neighbourhood
+  shop.
+
+### Route 5: The Pod
+- Idea: the cross-section of a cardamom pod, a rounded three-lobed shape. It
+  stands for the date-and-cardamom loaf without drawing a leaf or a bean.
+- Name: wordmark in a calm face beside the shape.
+- Small form: the shape alone, filled.
+- Weakest point: the three-lobed shape can read as a trefoil, a recycling-style
+  symbol or a flower. Cardamom is not instantly legible to every customer. It
+  also sits near coffee-bean shapes, so the beside-the-field test must show it
+  is distinct.
+
+## D. The package order
+
+- The logo first, then the full identity: colours with HEX, RGB, CMYK and a
+  nearest Pantone reference for the client to confirm on the swatch book, and
+  fonts.
+- Then business cards, email signatures and the company stamp. The business kit
+  designer takes these over once the client confirms the logo.
+
+## E. What the client receives after the signed route
+
+A folder `brand/sunday-crumb/` built by the brand kit from the signed decision
+data, with a manifest and hashes. It holds:
+- Lockups in three forms: horizontal, stacked and standalone icon.
+- Light and dark variants, plus one-colour and reversed versions, each as SVG.
+- PDF masters, PNG on and off ground, ICO and favicon set, app and social files,
+  and print PDFs.
+- A short guide with colours, clear space, minimum sizes, usage dos and don'ts,
+  and fonts.
+- The test sheet record.
+- Licence texts for every font, and the rights line (the client owns the mark
+  when paid; no generated picture is in the mark).
+- A trade mark note for the client's own step.
+- The hand-over is prepared and released to the client on the client's release.
+  We say nothing a person has checked.
+
+Not included:
+- Printing.
+- The physical stamp.
+- Trade mark filing.
+- Motion.
+- A tagline.
+- Native Illustrator source files. The SVG and PDF masters open in Illustrator.
+
+The trade mark line on every sheet reads: "A design aid to avoid copying. Not a
+trade mark search; the register has not been searched." We never say the mark is
+registrable, available or unique.
+
+## F. What the client must give for the cards, signatures and stamp
+
+Cards (three drafts, the client picks one):
+- Per person: name, title, one direct phone and an email on the bakery's own
+  domain, not a free-mail address.
+- A website. A street address is allowed, since the shop is a physical retail
+  store.
+- Face plan: two faces by default, English on one and Arabic on the other. Only
+  the Latin wordmark appears on both. The Arabic wording of names and titles is
+  confirmed with the client.
+- Whether a QR code is wanted, and its link. It stays small and monochrome.
+- Card size, and the printer's sheet if the client has a printer.
+
+Email signatures, per person:
+- Name, title, phone, website and the mail program in use.
+- The logo files from this order.
+
+Stamp:
+- A copy of the trade licence. This is the one item that needs it.
+- The stamp shape the client wants.
+- Name as it appears on the licence.
+- Delivered as blue and black vector files.
+
+The licence kind (mainland or free zone) is asked before any licence line is
+laid out.
+
+## G. Feedback and revision rounds
+
+- The order includes two revision rounds on clear, workable feedback inside the
+  brief.
+- Notes must come from Mariam K., the named approver, as one voice. Notes from
+  others go back through her.
+- Notes are logged word for word with date and sender, and passed to the Account
+  Manager as the client's words.
+- A vague note gets one consolidated question. A note that changes the brief is
+  a new order.
+- Accepted notes are applied to the chosen route once, and the test sheet and
+  checks are re-run. The client then sees a list of what changed, note by note,
+  and what was not applied and why.
+- Choosing a different route after the first showing counts as one round.
+- A third round, a sixth route or a new direction after the pick is refused
+  plainly. It is offered as a new order, paid in advance. No price is stated in
+  this document.
+- There is no cancellation and no refund of work in progress. Any legal right
+  the client has under the law stands.
+
+## Open items
+| Item | Owner | Due |
+| Field sheet: dated read of 12 to 15 UAE bakery marks, look-alikes, domain and
+handles | logo-designer | - |
+| Meaning check of each route's shapes in Arabic and English as used in the UAE
+| logo-designer, gulf-reader via creative-director | - |
+| Client answers to brief fields 5 to 10 | client, via account-manager | - |
+
+## Hand-off
+| To | What they do next | By |
+| logo-designer | Draw the five routes as vector shapes and run the test sheet
+on each | - |
+| creative-director | Review this plan and the built routes for sign-off | - |
+| account-manager | Request that the routes be shown to the client once signed
+off, and collect answers to the brief | - |

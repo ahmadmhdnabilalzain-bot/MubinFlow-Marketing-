@@ -82,6 +82,13 @@
    ],
    "kind": "picture",
    "why": "concept previews: writer, render, CD judge as review"
+  },
+  {
+   "files": [
+    "packages/runner/src/runner.ts"
+   ],
+   "kind": "text",
+   "why": "createRunner: the lifecycle loop of every runner step"
   }
  ],
  "open": [
@@ -137,12 +144,6 @@
    "needs": "3D from a picture: picture loop then image-to-3D render",
    "files": [
     "tools/lib/asset-3d/photo-model.mjs"
-   ]
-  },
-  {
-   "needs": "queue runner: lifecycleOf in createRunner (vitest)",
-   "files": [
-    "packages/host-prod/src/build.ts", "packages/pilot/src/host.ts"
    ]
   }
  ]
