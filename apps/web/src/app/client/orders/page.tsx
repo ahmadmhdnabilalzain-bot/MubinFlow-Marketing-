@@ -75,6 +75,8 @@ export default async function Orders() {
               live={o.stage === "in-progress"}>
               {a(`stage.${o.stage}` as never)}</Status>
           </div>
+          {o.stage === "closed" ? <p className="app-t-small m-0"
+            data-testid="order-closed-new">{a("closedNew")}</p> : null}
           {pay ? <p className="m-0"><Badge tone={PAY[o.state] ?? "neutral"}>
             {s(o.state as never)}</Badge></p> : null}
           {pay ? <details className="group">
