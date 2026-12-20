@@ -34,6 +34,27 @@ describe("the continuity sheet", () => {
   });
 });
 
+describe("the voice of a character", () => {
+  const voice = { id: "voice-noor-001", language: "ar" as const,
+    note: "calm, Gulf-sounding by the voice chosen" };
+  it("reads a character with a voice and a note", () => {
+    const c = kit(); c.characters[0]!.voice = voice;
+    const r = readContinuity(c);
+    expect(r.ok && r.sheet.characters[0]!.voice).toEqual(voice);
+  });
+  it("refuses a voice in a third language or with a short id", () => {
+    for (const v of [{ ...voice, language: "hi" }, { ...voice, id: "x" },
+      { ...voice, form: "gulf" }]) {
+      const c: any = kit(); c.characters[0].voice = v;
+      expect(readContinuity(c).ok).toBe(false);
+    }
+  });
+  it("gives a product or place no voice", () => {
+    const c: any = kit(); c.products[0].voice = voice;
+    expect(readContinuity(c).ok).toBe(false);
+  });
+});
+
 describe("planning a film", () => {
   it("gives every shot the references, identity and looks", () => {
     const r = planFilm(kit(), [{ ...base, id: "s1", characters: ["noor"],

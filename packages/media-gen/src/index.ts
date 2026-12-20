@@ -311,3 +311,5 @@ export {
   applyUploads, makeUpload, sniff, UPLOAD_CAPS, uploadRecords,
 } from "./fal-upload";
 export type { Upload, UploadKind, UploadRecord } from "./fal-upload";
+export { findSpeaker, lineLanguage, planVoices } from "./storyboard-voice";
+export type { VoiceJob, VoicePlan } from "./storyboard-voice";
