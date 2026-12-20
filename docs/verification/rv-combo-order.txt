@@ -1,0 +1,53 @@
+rv-combo-order: live run (LEDGER 4kg), 2026-12-20
+================================================
+What ran: one UAE bakery orders its logo and its website as one
+combined order. Both member orders are real: signed up by e-mail code,
+the intake chat run over the production store, the brief read back,
+and payment by a signed Stripe event, through the production door (the
+host over its database, the signed callback, the order unit
+website-order-start, the jobs table runJobs, the logo order's real
+events and act door logoAct). The combined layer
+(packages/worker-service/src/combo-order.ts) and its chat
+(packages/marketing/src/marketing/services/combo-chat.ts) join them.
+Recorded stand-ins only (4sm, 4tr, 4ts): the agents' words are scripted,
+the logo makers and the seat that judges are the stand-ins (no picture
+is made), and no real person was contacted. The test that runs it:
+packages/worker-service/tests/combo-order.test.ts ("live run"), run
+with COMBO_OUT set. Registration in the host waits for the lead.
+
+Named limits, said as they are:
+- The website half is run through the production door only to its
+  start unit (website-order-start: done) and payment. The base's
+  website walk has known breaks past that point (WL-1, WL-4 in
+  tests/journeys/website-launch.test.ts), so the website half's state
+  in this run is read from the order book (paid) and its own first
+  step after payment stands for it. The combined layer is what is
+  proved here; the website machine's own breaks are not touched.
+- The Arabic walk of the logo journey fails on the base for its open
+  Arabic gate row (LOGO-AR, 4me); that failure is not part of this unit.
+- The five concepts shown are the logo stand-in's (named Concept 1.n);
+  no concept is called good (4tr).
+
+Printed story of the run:
+
+sign-up by e-mail code; logo order demo-bakery-2f9937-2026-12-20-45d
+website order demo-bakery-2f9937-2026-12-21-45d, paid by a signed event as well
+combined order opened over both orders; it asks for concept: Your logo and your website share one idea. Choose the concept you like: it is used for both.
+one concept fixed for both: Concept 1.2 (c1-2); logo and website direction are the same: c1-2
+logo order picked the same concept; now {"step":"logo:review","ahead":["logo:delivery","website:council-record"]}
+logo rounds: 0 left (the logo order says: two revision rounds are used (4rl)); website rounds: 2 left
+combined order now {"step":"logo:review","ahead":["logo:delivery","website:council-record"]}
+the client's lines: Your concept is set: Concept 1.2. Your logo and your website both follow it. | The changes for your logo are used. Your website keeps its own changes.
+
+What each line proves:
+- one order: both real orders sit under one combined order, and while
+  no concept is fixed it asks the client for one, once, for both.
+- one concept for both: the chat said the concept back with its
+  headline, the client's yes filed it once; the direction of the logo
+  and of the website is the same concept. The logo order took it as its
+  pick through its own act door.
+- each service its own rounds: two logo changes were filed and made on
+  the logo order; the logo order itself refused the third (4rl), the
+  combined order agrees, and the website still has both of its rounds.
+- no price: no line of the story, the record or the client's words
+  holds a price (4ro); the test scans for one in both languages.

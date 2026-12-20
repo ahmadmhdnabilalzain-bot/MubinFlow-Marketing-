@@ -3364,9 +3364,16 @@
     ]
    },
    "ours": "logo service plus website service; no joint order.",
-   "gap": "A combined identity-and-website order with one concept.",
+   "gap": [
+    "Closed 2026-12-20: a combined identity-and-website order with",
+    "one concept for both (combo-order.ts, combo-chat.ts); tests",
+    "packages/worker-service/tests/combo-order.test.ts and",
+    "packages/marketing/tests/marketing/combo-chat.test.ts. Its",
+    "registration in the host waits."
+   ],
    "unit": "rv-combo-order",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-combo-order.txt"
   },
   {
    "id": "website.obys-agency.cap20",
