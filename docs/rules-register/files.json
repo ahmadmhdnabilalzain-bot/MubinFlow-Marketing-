@@ -18854,7 +18854,7 @@
   },
   {
    "id": "packages/connect-zernio/src/accounts.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// client's own profile, never through an account of ours. ",
@@ -24093,6 +24093,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-accounts.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// own page); an account that is not the client's own is ",
+    "never `owned`. ⏎ /** The agency's own accounts: never the ",
+    "client's. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-accounts.test.ts"
    ]
   },
   {
