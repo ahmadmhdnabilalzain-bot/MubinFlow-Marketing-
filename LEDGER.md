@@ -7926,3 +7926,13 @@ The owner's words are in
   never flat template cards. 08080A is the deepest void; the brand
   inks sit above it. Photographs from free libraries are allowed only
   if editorial, licence-clear and free of the 4se stock cliches.
+- **4sg** (2026-12-20) Owner: "these guidelines i am sharing are not
+  for the sub sessions only. they are for the repo code. my agents
+  need to follow the guidelines fully." and "we always generate
+  pictures with nano banana 3 so we have no issues." Rule: 4sd, 4se
+  and 4sf are coded into the product: every MubinFlow agent that
+  designs, writes, reviews or judges carries them in its prompt and
+  its checks, and a test fails if one does not. Every picture is made
+  with Nano Banana 3 through our Google door; no stock or free-library
+  photographs anywhere (this replaces the free-library allowance in
+  4sf).

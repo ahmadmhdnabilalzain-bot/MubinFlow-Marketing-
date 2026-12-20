@@ -177,9 +177,8 @@ Required instead
 - Brand and content previews ("Choose your direction", "Content
   approval"): studio-lit editorial photographs or photoreal 3D
   renders (real glass with caustic refraction, architectural shadow,
-  tactile paper and stone). Generated photoreal assets, or editorial
-  photographs from a free library that are licence-clear and free of
-  the stock cliches in part C. Never CSS or SVG drawings.
+  tactile paper and stone), always made with Nano Banana 3 (4sg).
+  No stock or free-library photographs. Never CSS or SVG drawings.
 - Website and app previews ("Your website"): live, styled viewport
   frames with real type, glass depth and real assets.
 - Ambient and decorative elements: WebGL or GLSL shaders, 3D scenes,

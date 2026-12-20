@@ -1662,5 +1662,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: artwork and media rules, zero tolerance"
+ },
+ {
+  "id": "4sg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: rules coded into our agents; Nano Banana 3 only"
  }
 ]
