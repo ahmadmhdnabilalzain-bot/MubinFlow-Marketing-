@@ -1,0 +1,50 @@
+# W-I4 live run, 2026-12-20T06:10Z
+
+## node tools/check-product-names.mjs --list-pending
+pending remake: jobs/mubinflow-ae-site/docs/website-concept-review-1.md
+pending remake: jobs/mubinflow-ae-site/docs/website-concept-review-2.md
+pending remake: jobs/mubinflow-ae-site/docs/website-concept-review-3.md
+pending remake: jobs/mubinflow-ae-site/docs/website-concept-sheet.md
+pending remake: jobs/mubinflow-ae-site/docs/website-concept.json
+pending remake: jobs/mubinflow-ae-site/docs/concept-preview/council-5/prompt.txt
+pending remake: jobs/mubinflow-ae-site/docs/concept-preview/council-4/prompt.txt
+pending remake: jobs/mubinflow-ae-site/docs/concept-preview/council-3/prompt.txt
+pending remake: jobs/mubinflow-ae-site/docs/concept-preview/council-2/prompt.txt
+pending remake: jobs/mubinflow-ae-site/docs/concept-preview/council-1/prompt.txt
+product names ok
+(10 superseded flow output(s) still to be remade, not failed)
+
+## node tools/check-product-names.mjs after the repo-wide scan: exit 0
+
+## Read-back summary after amendment 4 (not confirmed)
+status: awaiting-client | diff: [] | faults: []
+
+EN
+MubinFlow (mubinflow.ae), by QuotesDone Technologies, Dubai: upgrade of the brand site for tailored sector systems for UAE companies of every size.
+Live: MubinFlow - Insurance Brokers.
+Next: MubinFlow - Marketing.
+Coming soon: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.
+Pages: Home, Insurance Brokers, About, Contact, Privacy, Terms; English and Arabic, full right-to-left; email form only.
+Marketing Start opens Contact with Marketing preselected.
+Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white.
+Footer: DET Dubai Trader Licence No. 1633275; no TRN.
+Amendment 1: six coming-soon products added.
+Amendment 2: tone is big, ambitious, international technology leader.
+Amendment 3: audience is every company size.
+Amendment 4: one shared logo; only Marketing lives on the site; others lead to Contact, product preselected.
+No fixed launch date; client confirmed.
+
+AR
+MubinFlow (mubinflow.ae) من QuotesDone Technologies في دبي: ترقية موقع العلامة بأنظمة قطاعية مخصصة لشركات الإمارات من كل الأحجام.
+متاح: MubinFlow - Insurance Brokers.
+التالي: MubinFlow - Marketing.
+قريباً: MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories.
+الصفحات: الرئيسية، وسطاء التأمين، من نحن، تواصل، الخصوصية، الشروط؛ بالإنجليزية والعربية الفصحى، بتخطيط كامل من اليمين إلى اليسار؛ نموذج بريد فقط.
+زر ابدأ في التسويق يفتح التواصل مع التسويق محدداً.
+الألوان: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4، والتمييز #F7C948؛ ولا أبيض نقياً.
+التذييل: رخصة DET دبي رقم 1633275؛ بلا TRN.
+التعديل 1: أُضيفت ستة منتجات قادمة.
+التعديل 2: النبرة شركة تقنية دولية كبيرة وطموحة ورائدة.
+التعديل 3: الجمهور شركات بكل الأحجام.
+التعديل 4: شعار واحد مشترك؛ التسويق وحده على الموقع؛ والبقية تقود إلى صفحة التواصل مع المنتج محدداً.
+لا موعد إطلاق ثابت؛ العميل أكد.
