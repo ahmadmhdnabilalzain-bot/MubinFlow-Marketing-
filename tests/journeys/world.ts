@@ -6,7 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { workRound } from "../../packages/queue/src";
 import {
-  hostServices, machinesOf, orderStarter, wiringOf,
+  adsDoorsOf, hostServices, machinesOf, orderStarter, wiringOf,
+  type AdsSeams,
 } from "../../packages/host-prod/src";
 import { FULL, freshDb, hand, host } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
@@ -32,7 +33,7 @@ const stripeHttp = async (r: { method: string; url: string }) => {
 
 /** `social`: the production social machine joined, its seats scripted
  * at the seat boundary (no model call, no picture). */
-export async function world(o: { social?: boolean } = {}) {
+export async function world(o: { social?: boolean; ads?: AdsSeams } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
@@ -42,6 +43,9 @@ export async function world(o: { social?: boolean } = {}) {
     vendors: { stripe: { on: true, keySecret: "stripe-key",
       webhookSecret: "stripe-hook" } } });
   const s = await hostServices(h).signup();
+  // the ads order's doors are made once for the host: the recorded
+  // platform doors of a journey are joined here, before the wiring
+  if (o.ads) await adsDoorsOf(h, o.ads);
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir });

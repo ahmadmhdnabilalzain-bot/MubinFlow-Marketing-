@@ -48,7 +48,12 @@ async function adsPage(id: string, order: string | undefined) {
     <h1 className="text-3xl font-semibold tracking-tight">
       {t("title", { p: id })}</h1>
     <Card className="mt-4"><p className="text-sm" data-testid="consent">
-      {t("consent", { p: id })}</p></Card>
+      {t("adsConsent", { p: id })}</p>
+    <p className="mt-2 text-sm">{t("adsWhat")}</p>
+    <ul className="mt-1 list-disc ps-5 text-sm text-ink-2">
+      <li>{t("adsRightAds")}</li><li>{t("adsRightReads")}</li>
+      <li>{t("adsRightMessages")}</li></ul>
+    <p className="mt-2 text-sm">{t("adsEnd")}</p></Card>
     <a href={url} data-testid="agree-ads" className={
       "mt-4 flex min-h-12 items-center justify-center rounded-xl "
       + "bg-accent px-4 font-medium text-accent-ink"

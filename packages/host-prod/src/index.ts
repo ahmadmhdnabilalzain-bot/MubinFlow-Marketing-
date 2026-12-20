@@ -54,3 +54,9 @@ export { askOf, searchRules } from "./runner-wiring";
 export {
   registerSchedule, scheduleWiringOf, type ScheduleWiring,
 } from "./schedule-doors";
+export {
+  actAds, adsDoorsOf, adsOrderPort, adsViewOf, metaInputsOf,
+  type AdsActInput, type AdsDoors, type AdsSeams,
+} from "./ads-doors";
+export { briefGated, replyFactsOf, repliesStep } from "./ads-replies-door";
+export { adsFormStore } from "./ads-form";

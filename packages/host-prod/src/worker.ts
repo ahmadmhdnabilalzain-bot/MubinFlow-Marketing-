@@ -14,6 +14,7 @@ import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
 import { socialOf } from "./runner-wiring";
+import { adsDoorsOf } from "./ads-doors";
 import { registerSchedule } from "./schedule-doors";
 import { serviceHost, serviceJobs } from "./service-host";
 
@@ -46,8 +47,12 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   await registerSchedule(h).catch((e) => o.log?.(String(e)));
   const root = path.resolve(import.meta.dirname, "../../..");
   const social = await socialOf(h, process.env).catch(() => undefined);
+  // the ads order's machine, watch and step are made once per host
+  const ads = await adsDoorsOf(h).catch((e) => { o.log?.(String(e));
+    return undefined; });
   const service = createService({ host,
-    jobs: serviceJobs(h, social), owner: id,
+    jobs: { ...serviceJobs(h, social),
+      ...(ads ? { adsOrders: ads.ports } : {}) }, owner: id,
     records: pgRecords(h.db, h.time.iso),
     support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
       ?? path.join(root, "jobs") }),
