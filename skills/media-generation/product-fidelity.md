@@ -59,12 +59,6 @@ survives is not stated by any page: judge it in the frames [judgment].
 - Kling O3: first and last frame, image reference and video edit; a
   video edit takes up to four images and four elements
   [S20][S44][S34][S17612].
-- Marketing Studio Image: edits from up to 16 images; with enhancement
-  on, the product comes first and needs a preset [S22][S17607]. A good
-  choice for a plate or a product in a new scene.
-- Grok Image 2.0: up to ten references for editing [S47][S17616].
-- Soul 2: a character reference for a person, not a product
-  reference [S21].
 - Cinema Studio 4.0: up to 30 images, 10 videos, 10 audio files
   [S35]; references are named by tokens in the prompt.
 - Genjutsu object swap: replaces an object in a source video using

@@ -14,7 +14,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
-  marketingChatScenario,
+  marketingChatMissing, marketingChatScenario,
 } from "./intake-chat-fields";
 import { marketingIntakeKnown } from "./intake-chat-sets";
 import {
@@ -63,7 +63,7 @@ const arabicFaults = (say: string, v?: "msa" | "gulf") =>
 /** The share of a reply's letters that are Arabic: a reply in English
  * that only quotes an Arabic name is not an Arabic reply, and its Latin
  * commas are right. */
-export const arabicShare = (say: string): number => {
+const arabicShare = (say: string): number => {
   const letters = say.match(/\p{L}/gu)?.length ?? 0;
   const arabic = say.match(/[\u0621-\u064A]/g)?.length ?? 0;
   return letters === 0 ? 0 : arabic / letters;
@@ -221,8 +221,42 @@ export function marketingChatApply(st: MarketingIntakeChatState,
         : {}),
     briefVersion: st.briefVersion + (b.changed || s.changed ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
-  return { ok: true, state: next, site: f.site,
+  const kept = withSettle(next);
+  return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
+}
+
+const SETTLE = new RegExp("still\\s+(to\\s+)?(settle|open|confirm)|to\\s+"
+  + "settle|open\\s+(points|questions|items)|outstanding|unanswered|not"
+  + "\\s+yet\\s+(answered|settled)|to\\s+be\\s+(answered|settled|"
+  + "confirmed)", "i");
+
+/** What the client has not answered yet, from the state itself. */
+function owedOf(st: MarketingIntakeChatState): string[] {
+  const out = [...marketingChatMissing(st),
+    ...Object.keys(st.prefilled ?? {}).map((k) => `${k} (to confirm)`)];
+  if (st.assetsMissing === undefined) out.push("assets");
+  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
+    out.push("references");
+  }
+  if (st.deliverables === undefined) out.push("deliverables");
+  return [...new Set(out)];
+}
+
+/** The brief's "Still to settle" is the system's, never the agent's: it
+ * lists only what the state shows unanswered, and is gone when nothing
+ * is (the agent's own section of that kind is dropped). */
+function withSettle(st: MarketingIntakeChatState):
+MarketingIntakeChatState {
+  const brief = Object.fromEntries(Object.entries(st.brief)
+    .filter(([h]) => !SETTLE.test(h)));
+  const owed = owedOf(st);
+  if (owed.length > 0 && Object.keys(brief).length > 0) {
+    brief["Still to settle"] = `Not yet answered: ${
+    owed.join(", ")}.`;
+  }
+  const same = JSON.stringify(brief) === JSON.stringify(st.brief);
+  return same ? st : { ...st, brief, briefVersion: st.briefVersion + 1 };
 }
 
 /** The three guardrails of a turn, taken together. */

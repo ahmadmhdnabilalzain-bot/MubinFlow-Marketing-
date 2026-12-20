@@ -70,8 +70,8 @@ approval on record before release
 
 ## When the standard move is wrong
 
-- Urgent same-day posts: one round, creative director review inside
-  an hour, record kept afterwards.
+- Urgent same-day posts: the two rounds stand, both inside the day;
+  creative director review inside an hour, record kept afterwards.
 - A client who approves late and re-opens direction: put the approved
   direction in writing and cite it when notes contradict it.
 

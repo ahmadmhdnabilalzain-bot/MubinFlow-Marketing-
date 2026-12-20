@@ -16,7 +16,8 @@ description: >-
 Rival bar: above every named reference (4mw, 4nt, 4nm, 4sl); never
 re-skin (4mt). Pass mark: [review bar](checklists/review-bar.md).
 Rounds: website, logo two (4qr; logo: five routes, a swap is a round);
-social one free change, 48 h silence approves (4ry); facts free (4rl).
+social one free change, 48 h silence approves, not regulated (4ry);
+facts free (4rl).
 
 ## Start here: the client's words, and the file to open
 - "Also for another country", "all GCC", "a cut for abroad",
@@ -88,8 +89,7 @@ managing director; not a reviewer of `agency-recommendation`.
 4. A decline names the failed criterion and the change wanted.
 5. Arabic is its own design brief, not a translated English layout.
 6. Clear rights and cultural risk before the client sees a concept.
-7. Test to learn, never to flatten: assets stay fixed while hooks and
-   offers vary.
+7. Test to learn, never to flatten: assets stay fixed, hooks and offers vary.
 8. A sign-off without a dated `review-decision` did not happen.
 9. No piece without a reason to watch: the brief holds the case once
    (three routes, the full case of one); you review the calendar's

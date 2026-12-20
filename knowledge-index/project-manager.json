@@ -787,17 +787,17 @@
   ]},
   {"file":
    "production-coordination.md",
-   "hash":"6d0d54c137",
+   "hash":"c7f8565c50",
    "tags":[
    "shoots","permits","plan","call","location","minutes","shot","sheets"
   ],"sections":[
    [1,1,"Production coordination: shoots, call sheets and wrap"],
    [5,2,"Trigger"],
    [13,2,"Steps"],
-   [50,2,"Day arithmetic, a worked example"],
-   [60,2,"Wrap report fields"],
-   [70,2,"Quality gate"],
-   [80,2,"Choosing"]
+   [51,2,"Day arithmetic, a worked example"],
+   [61,2,"Wrap report fields"],
+   [71,2,"Quality gate"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "project-charter.md",
@@ -975,15 +975,15 @@
   ]},
   {"file":
    "rak-launch-date-cannot-hold.md",
-   "hash":"afc351a60c",
+   "hash":"46e614517d",
    "tags":[
    "days","april","preview","cost","date","film","hold","opens"
   ],"sections":[
    [1,1,"Example: Ras Al Khaimah launch, a date that cannot hold…"],
    [8,2,"Step 1: back-plan and compare"],
    [16,2,"Step 2: preview rule"],
-   [24,2,"Step 3: options, priced"],
-   [37,2,"Verdict first"]
+   [25,2,"Step 3: options, priced"],
+   [38,2,"Verdict first"]
   ]},
   {"file":
    "retainer-turnaround-clause.md",
@@ -1351,19 +1351,19 @@
   ]},
   {"file":
    "scope-and-acceptance.md",
-   "hash":"c679d12813",
+   "hash":"b8bb5711e4",
    "tags":[
-   "acceptance","baseline","client","scope","reviewed","accepts",
+   "acceptance","client","baseline","scope","reviewed","accepts",
    "against","assumptions"
   ],"sections":[
    [1,1,"Scope, requirements and acceptance"],
    [18,2,"1. Elicit before you plan"],
    [36,2,"2. The baseline"],
    [54,2,"3. Acceptance criteria that can be tested"],
-   [77,2,"4. Holding the line"],
-   [90,2,"Common failures and how to catch them"],
-   [101,2,"Worked example (Tharwa Advisory)"],
-   [116,2,"Choosing"]
+   [78,2,"4. Holding the line"],
+   [91,2,"Common failures and how to catch them"],
+   [102,2,"Worked example (Tharwa Advisory)"],
+   [117,2,"Choosing"]
   ]},
   {"file":
    "stakeholder-map-and-contact-report.md",
@@ -1444,7 +1444,7 @@
   ]},
   {"file":
    "service-update.md",
-   "hash":"1f96ea9fc2",
+   "hash":"b02915e8e6",
    "tags":[
    "yyyy-mm-dd","client","item","date","next","open","service-update",
    "least"

@@ -177,37 +177,37 @@
       "outcome": "no concerns"
     },
     "releaseScorecard": {
-      "passMark": 85,
+      "passMark": 90,
       "areas": [
         {
           "area": "objective-and-audience-fit",
           "weight": 10,
-          "points": 8.5
+          "points": 9.0
         },
         {
           "area": "concept-and-originality",
           "weight": 10,
-          "points": 8.0
+          "points": 9.0
         },
         {
           "area": "story-and-script",
           "weight": 10,
-          "points": 8.5
+          "points": 9.0
         },
         {
           "area": "visual-quality",
           "weight": 10,
-          "points": 8.0
+          "points": 9.0
         },
         {
           "area": "editing-and-pacing",
           "weight": 15,
-          "points": 13.5
+          "points": 14.0
         },
         {
           "area": "audio-and-sound",
           "weight": 10,
-          "points": 8.5
+          "points": 9.0
         },
         {
           "area": "brand-consistency",
@@ -222,7 +222,7 @@
         {
           "area": "technical-delivery",
           "weight": 10,
-          "points": 8.5
+          "points": 9.0
         },
         {
           "area": "rights-and-safety",
@@ -253,7 +253,7 @@
         }
       ],
       "feedersNotScored": [],
-      "total": 86.0
+      "total": 90.5
     },
     "criticalFailuresChecked": {
       "checks": [

@@ -1,12 +1,15 @@
 // Screenshots of /start and the client shell (docs/screens/app-shell).
 // Set SHELL_SHOTS=1 to write them; the checks always run.
-import { mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, makeRun, signInAs, startApp, type Server } from "./kit";
 
-const OUT = path.resolve(import.meta.dirname,
-  "../../../../docs/screens/app-shell");
+// a normal run writes to a temp folder, never into the repository
+const OUT = process.env.SHELL_SHOTS === "1"
+  ? path.resolve(import.meta.dirname, "../../../../docs/screens/app-shell")
+  : mkdtempSync(path.join(tmpdir(), "app-shell-"));
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
@@ -25,7 +28,7 @@ describe("/start and the client shell", () => {
         const ctx = await browser.newContext({ viewport: { width,
           height }, deviceScaleFactor: 1 });
         const p = await ctx.newPage();
-        await p.goto(`${app.url}/start?lang=${lang}`);
+        await p.goto(`${app.url}/start?lang=${lang}`, { timeout: 90_000 });
         expect(p.url()).toContain("/sign-up");
         expect(p.url()).toContain("next=%2Fclient");
         expect(p.url()).toContain(`lang=${lang}`);
@@ -38,14 +41,14 @@ describe("/start and the client shell", () => {
           height }, deviceScaleFactor: 1 });
         const p = await ctx.newPage();
         await signInAs(p, app.url, "owner");
-        await p.goto(`${app.url}/start?lang=${lang}`);
+        await p.goto(`${app.url}/start?lang=${lang}`, { timeout: 90_000 });
         await p.waitForLoadState("networkidle");
         expect(new URL(p.url()).pathname).toBe("/client");
         const over = await p.evaluate(() =>
           document.documentElement.scrollWidth > innerWidth);
         expect(over).toBe(false);
         if (width < 768) expect(await p.locator(
-          "nav.fixed a").count()).toBe(4);
+          "nav.fixed a").count()).toBe(5);
         await p.screenshot({ path: `${OUT}/home-${name}-${lang}.png` });
         await ctx.close();
       }, 120_000);

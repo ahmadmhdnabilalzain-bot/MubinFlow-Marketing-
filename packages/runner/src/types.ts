@@ -38,6 +38,8 @@ export type RunLimits = {
 
 export type RunUsage = {
   inputTokens: number; outputTokens: number; cachedTokens: number;
+  /** What this run wrote to the prompt cache (counted in inputTokens). */
+  cacheWriteTokens?: number;
 };
 
 /** One tool the model may call: its name, words and input schema. */

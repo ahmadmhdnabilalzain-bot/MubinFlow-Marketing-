@@ -26,7 +26,10 @@ export const NOT_CALLS = {
 };
 
 /** Door callers that send no task text to retrieve from (and why). */
-export const NO_QUERY = {};
+export const NO_QUERY = {
+  "packages/runner/src/floor-seats.ts": "a council question holds 2,000 "
+    + "characters, so no passages ride in it; its rules ride in the system",
+};
 
 /** Files that pass a caller's usage context on: the caller names the
  * service (LEDGER 4tz). */

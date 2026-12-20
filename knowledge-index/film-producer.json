@@ -118,7 +118,7 @@
  {"dir":"checklists","files":[
   {"file":
    "plan-check.md",
-   "hash":"2cf2f0cd66",
+   "hash":"950d9d17be",
    "tags":[
    "evidence","every","rows","names","plan","rights","item","line"
   ],"sections":[
@@ -491,7 +491,7 @@
   ]},
   {"file":
    "playbook-event-and-animation-brief.md",
-   "hash":"8135ea5e54",
+   "hash":"d931c8ed3b",
    "tags":[
    "plan","animated","event","film","sectors","animatic","camera","lock"
   ],"sections":[
@@ -500,7 +500,7 @@
    [15,2,"Steps"],
    [28,2,"Quality gate"],
    [35,2,"Worked example (invented firm: Marsa Dental, Dubai)"],
-   [46,2,"Choosing"]
+   [47,2,"Choosing"]
   ]},
   {"file":
    "playbook-plan-a-hybrid-film.md",
@@ -561,18 +561,18 @@
  {"dir":"library/money-development","files":[
   {"file":
    "budget-lines.md",
-   "hash":"fe8b19209d",
+   "hash":"c2b2edc38d",
    "tags":[
-   "cost","shoot","lines","rules","quote","sheet","total","crew"
+   "cost","lines","shoot","rules","quote","sheet","total","crew"
   ],"sections":[
    [1,1,"Budget lines: the full cost report for a shoot or a film"],
    [9,2,"When to use, and when not"],
    [16,2,"The layout"],
    [49,2,"Rules: rule, starting point, depart, trap"],
-   [75,2,"Choosing"],
-   [91,2,"Trap"],
-   [97,2,"Worked example (invented)"],
-   [106,2,"Run here"]
+   [74,2,"Choosing"],
+   [90,2,"Trap"],
+   [96,2,"Worked example (invented)"],
+   [105,2,"Run here"]
   ]},
   {"file":
    "concept-pitch-and-test.md",
@@ -592,7 +592,7 @@
   ]},
   {"file":
    "contingency-and-insurance.md",
-   "hash":"c090e2f67e",
+   "hash":"773c47b290",
    "tags":[
    "reserve","cover","line","shoot","risk","costs","drone","insurance"
   ],"sections":[
@@ -652,7 +652,7 @@
   ]},
   {"file":
    "look-book.md",
-   "hash":"39914f583f",
+   "hash":"49d82fce71",
    "tags":[
    "film","book","generation","frames","look","rules","frame","client"
   ],"sections":[
@@ -668,7 +668,7 @@
   ]},
   {"file":
    "playbook-develop-a-concept.md",
-   "hash":"e57853edab",
+   "hash":"df061852da",
    "tags":[
    "idea","client","brief","test","treatment","film","fits","write"
   ],"sections":[
@@ -682,7 +682,7 @@
   ]},
   {"file":
    "playbook-quote-a-shoot.md",
-   "hash":"53d083c736",
+   "hash":"f4978d09b4",
    "tags":[
    "lines","quote","shoot","client","dates","fits","number","price"
   ],"sections":[
@@ -1018,7 +1018,7 @@
   ]},
   {"file":
    "qc-time-and-technical-rejection.md",
-   "hash":"5e2d0641ea",
+   "hash":"367641007b",
    "tags":[
    "files","check","hours","approvals","fixed","loudness","time",
    "version"
@@ -1087,9 +1087,9 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"8d72121fb2",
+   "hash":"cec1edfa5e",
    "tags":[
-   "plan","steps","line","estimate","shot","attempt","every","piece"
+   "plan","steps","every","line","estimate","shot","attempt","piece"
   ],"sections":[
    [1,1,"Playbook: write the production plan"],
    [5,2,"Trigger"],
@@ -1108,7 +1108,7 @@
  {"dir":"templates","files":[
   {"file":
    "production-plan.md",
-   "hash":"476612e0da",
+   "hash":"9f65e71239",
    "tags":[
    "piece","items","line","plan","sheet","steps","applicable","call"
   ],"sections":[

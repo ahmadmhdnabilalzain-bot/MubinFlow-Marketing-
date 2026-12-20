@@ -1,8 +1,11 @@
 # Standard: the quality bar
 
 Version 2, 2026-12-06. It adds to `docs/standards/hand-offs.md` and
-holds the bar for finished media. The packs hold the craft; this file
-holds the pass mark, where each part is measured, and who scores.
+holds the area checklist for finished media. The packs hold the craft;
+this file holds where each part is measured and who scores. The one
+scorecard, its weights and its pass mark are in
+`skills/creative-director/checklists/review-bar.md` (from
+`org/cd-rubric.json`); this file has none of its own.
 Paths are under `skills/` unless they start `docs/`.
 
 ## 1. What the bar is for
@@ -16,18 +19,19 @@ standard also sits above the leading Dubai agencies (direction 21) and
 meets the creator specification (direction 27, the blueprint).
 
 The test: a reviewer who did not make the piece scores it at or above
-the pass mark, finds no critical failure, and holds evidence for every
-area, so two reviewers agree. The score is a gate, not a release.
+the pass mark of the review bar, finds no critical failure, and holds
+evidence for every area, so two reviewers agree. The score is a gate,
+not a release.
 
-## 2. The scorecard
+## 2. The area checklist
 
-One hundred points. Pass mark 85 for a routine piece, 90 for a
-campaign's leading piece (the creative brief names it). Weights:
-objective and audience fit 10; concept and originality 10; story and
-script 10; visual quality 10; editing and pacing 15; audio and sound
-10; brand 10; factual accuracy 10; technical delivery 10; rights 5.
+There is one scorecard: the six scores of the creative director's
+review bar (hook, arc, brand, copy, proof, restraint), their weights,
+the deductions and the pass mark of 90 (LEDGER 4uc). The ten areas
+below are a checklist that feeds those six scores. They carry no
+weights and no total of their own, and no second pass mark.
 
-### How an area is scored
+### How an area is checked
 
 Each area is fed by named pack lines, its feeders, each 0 to 10:
 
@@ -40,8 +44,19 @@ Each area is fed by named pack lines, its feeders, each 0 to 10:
   An item that does not apply to the kind of piece (`fc`, "Which items
   apply") is `not applicable: <reason>`: left out, not a failure.
 
-Area points = weight x mean of its scored feeders / 10, to one decimal.
-The total is their sum, never rounded up: 84.9 fails.
+An area's result is the mean of its scored feeders, to one decimal. The
+reviewer reads it as evidence for the review-bar scores it feeds:
+
+- hook: areas 1, 2.
+- arc: areas 3, 5.
+- brand: areas 2, 4, 7.
+- copy: areas 3, 6 (the spoken voice).
+- proof: areas 8, 10.
+- restraint: areas 4, 5, 6, 9.
+
+An area with no scored feeder is `not scored`, and so is every score it
+feeds. The recorded total is the review bar's, never rounded up: 89.9
+fails.
 
 Whatever the total: a feeder at 3 or below returns the piece for that
 line (`ps`; `mg`, "Reading the scores"); a critical failure (section 3)
@@ -60,56 +75,56 @@ motion-design `scoring-sheet.md` (motion pieces); `ae`: arabic-editor
 
 `vs` and `md` are the packs' own sheets: each line is a feeder as
 scored. Their totals and pass marks are not used; the release decision
-is this document's. Their own returns (a line under 6) also stand.
+is the review bar's. Their own returns (a line under 6) also stand.
 
-**1. Objective and audience fit (10).** `ps` gate 0, lines 3, 5, 6; `vs`
+**1. Objective and audience fit.** `ps` gate 0, lines 3, 5, 6; `vs`
 4, 10; `qc` A; generated: `mg` 1; motion: `md` 12.
 
-**2. Concept and originality (10).** creative-director
+**2. Concept and originality.** creative-director
 `frameworks/idea-evaluation.md`, four gates (each 0 to 3: ten times the
 sum over twelve; a gate at 0 returns the idea), `cultural-review.md`;
 video-production `finding-the-idea.md`, "Judging two candidate ideas".
 Blueprint 5.2: two or more directions, the choice reasoned, no copying
 of protected work: 10 or 0.
 
-**3. Story and script (10).** `vs` lines 1, 2; `ps` lines 1, 2; `cw`
+**3. Story and script.** `vs` lines 1, 2; `ps` lines 1, 2; `cw`
 `pre-handoff.md`, "Brief and fit", "Language"; timed transcript equals
 the approved script as strings: 10 or 0; motion: `md` 12; Arabic: `ae`
 `review-written-copy.md`, `-voice-script.md`, `-bilingual.md`,
 `-generated-speech.md`.
 
-**4. Visual quality (10).** `vs` lines 5, 6; `fc` items 6, 15, 16, 18;
+**4. Visual quality.** `vs` lines 5, 6; `fc` items 6, 15, 16, 18;
 graphic-designer `checklists/review-check.md`, "Craft"; `qc` B, picture
 items; generated: `mg` 3, 4, 10; motion: `md` lines 2, 4, 6, 11, with
 motion-design tests `vertical-composition.md`, `type-led-pieces.md`,
 `product-and-hook-frame.md`, `end-cards.md`; Arabic titles: `ae`
 `review-titles-and-graphics.md`.
 
-**5. Editing and pacing (15).** `vs` line 3; `fc` items 1 to 5, 7, item
+**5. Editing and pacing.** `vs` line 3; `fc` items 1 to 5, 7, item
 4 against `rhythm-by-format.md`; generated: `mg` 5, 9, 11 (viewer or
 person); motion: `md` lines 3, 9, with motion-design
 `holds-and-ambient-motion.md`.
 
-**6. Audio and sound (10).** `vs` line 7; `fc` items 8 to 14, loudness
+**6. Audio and sound.** `vs` line 7; `fc` items 8 to 14, loudness
 measured on the export against the destination's target
 (`loudness-standards.md`, "Choosing a target"); generated: `mg` 6;
 music: video-production `music-and-sound.md`.
 
-**7. Brand consistency (10).** `vs` line 9; `ps` line 4; `sr` "Must
+**7. Brand consistency.** `vs` line 9; `ps` line 4; `sr` "Must
 pass", brand assets and contrast; `fc` item 18; `qc` A, brand cue;
 motion: `md` line 5.
 
-**8. Factual and product accuracy (10).** `cw` `claims-and-policy.md`,
+**8. Factual and product accuracy.** `cw` `claims-and-policy.md`,
 "Claims", "Prices and offers", and `pre-handoff.md`, "Facts and claims";
 `fc` items 19, 20, 22, 31, 33; `qc` D; generated: `mg` 2; motion: `md`
 7. A product screen, compared with the live one at each step: 10 or 0.
 
-**9. Technical delivery (10).** `vs` lines 8, 11; `fc` items 7, 17, 25,
+**9. Technical delivery.** `vs` lines 8, 11; `fc` items 7, 17, 25,
 27 to 30; platform-specs `delivery-ceilings.md` (one master, files cut
 from it, none above its ceiling, none upscaled), `encoding-settings.md`;
 `qc` B (export), G; generated: `mg` 8; motion: `md` lines 8, 10.
 
-**10. Rights and safety (5).** `fc` items 23, 24, 26, 32; `qc` E, F;
+**10. Rights and safety.** `fc` items 23, 24, 26, 32; `qc` E, F;
 `sr` "Must pass", source log, consent, symbols; compliance
 `preflight-check.md` (result `pass`), `people-consent-in-media.md`,
 `licence-record.md`, `private-data-in-media.md`,
@@ -201,8 +216,9 @@ are `automated check`. Until they have run the area is `not scored`.
   watched or listened: it cites the viewer's report by question and
   sureness, else `held for machine check`. Question 10 is answered by the viewer
   and the measures.
-- **The record.** The review decision's scorecard: version, date, area
-  scores, feeders not scored, critical failures checked, check report.
+- **The record.** The review decision's scorecard: version, date, the
+  six review-bar scores, the area results behind them, feeders not
+  scored, critical failures checked, check report.
 
 ## 5. Against the market
 
@@ -248,9 +264,10 @@ sites; the social accounts of all six, behind sign-in (`s3-benchmark.md`,
 The blueprint's tests (26) show the bar can be met. Each begins with its
 reference sheet (critical failure 1), made before planning, and ends
 with the side-by-side judged by a viewer that did not make
-it; a test with no reference sheet is not a test. Pass: 90 or more, no
-critical failure, no area not scored. Clients (`fixture-clients.md`):
-food (A, D), service (E, F), regulated (B tax, C healthcare).
+it; a test with no reference sheet is not a test. Pass: the review bar's
+90 or more, no critical failure, no area not scored. Clients
+(`fixture-clients.md`): food (A, D), service (E, F), regulated (B tax,
+C healthcare).
 
 - **A. Short-form campaign: Rimal Roastery.** Sheet: leading coffee
   brands. Three vertical videos for the subscription; a person supplies

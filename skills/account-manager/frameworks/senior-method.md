@@ -38,7 +38,8 @@ A contract rule that stays in the contract protects no one. Put each rule
 that governs the message into the message, in the client's language.
 
 1. List the rules the reply touches: a counted round, the price of a
-   further round, the delivery clock, deemed approval, who may approve.
+   further round, the delivery clock, the 48-hour content approval, who may
+   approve.
 2. For each, write one sentence with its number: "two revision rounds are
    included; a third round is refused plainly".
 3. State the clock for what you send back: "the revised cut is deemed
@@ -52,10 +53,10 @@ that governs the message into the message, in the client's language.
 Worked case (fictional): Sahara Optics asks at 21:00 for another round
 "only the music". Reply: the two rounds are used; a third round is refused
 plainly, AED 1,150 on the sheet, paid first, and
-takes 2 working days from your yes; the revised cut is deemed approved
-after 3 working days of silence; reply "approved" to the new order to
-start. Next step: new order sent by 09:00; due date computed from the
-yes.
+takes 2 working days from your yes; the revised cut is approved
+by 48 hours of silence (4ry; never for a regulated client); reply
+"approved" to the new order to start. Next step: new order sent by
+09:00; due date computed from the yes.
 
 ## 4. When two senior instructions pull apart
 

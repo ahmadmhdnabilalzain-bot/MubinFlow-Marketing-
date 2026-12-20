@@ -151,6 +151,10 @@
    "reason": "the scan's own list of removed model names"
   },
   {
+   "path": "tools/lib/contra-pool.mjs",
+   "reason": "the pool text scan's list of picture models; no model call"
+  },
+  {
    "path": "packages/media-gen/src/fal-schemas.json",
    "reason": "records Prime's parameters as asked; not allowed"
   },

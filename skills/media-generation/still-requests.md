@@ -29,27 +29,19 @@ One working order for your own sheet: type of picture, subject,
 state or action, setting, light, camera, style, composition and
 clean space, exclusions, then size and aspect set as parameters.
 Reorder to the wording the chosen model's own page or guide uses;
-the sheet records which guide. For the models the operator can call:
+the sheet records which guide. For the one picture model the operator calls:
 
-- Soul 2 and Marketing Studio Image: the pages read give fields,
-  not a prompt guide. Use the plain order above. [judgment]
-- Borrowed craft [judgment]: Google's guide for its image models
-  gives type of shot, subject, setting, light, angle and lens
-  [S27]; Black Forest Labs asks for subject, setting, style,
-  lighting and composition and refers to inputs by position [S28].
-  Neither model can be called by the operator. They are borrowed
-  for the order only; take no wording rule from them.
+- Pictures are Nano Banana 3 through fal (4pc, 4ud, 4sg). Google's
+  guide for its image models gives type of shot, subject, setting,
+  light, angle and lens [S27]: use that order.
 
 ## Exclusions, by family
 
-- Soul 2: no negative or exclusion field in its schema [S21]. State
-  the wanted scene positively ("a clear, empty terracotta
-  surface") rather than naming unwanted objects in the request,
-  which invites them. [judgment]
-- Marketing Studio Image: no exclusion field in its schema [S22].
-  Same positive wording. Name the thing that must not change
-  ("keep the pack exactly as in image 1"), not a list of things to
-  avoid. [judgment]
+- No exclusion field is documented here for pictures [S27]. State the
+  wanted scene positively ("a clear, empty terracotta surface") rather
+  than naming unwanted objects in the request, which invites them. Name
+  the thing that must not change ("keep the pack exactly as in image
+  1"), not a list of things to avoid. [judgment]
 - If the host's list shows a negative field for a model, use it for
   the unwanted objects and use that model's own wording.
 - Text: do not name text at all in a picture request except to ask
@@ -125,9 +117,8 @@ fields; test on the first request only through judging. [judgment]
 
 ## Seeds
 
-Soul 2 takes a seed [S21]; Marketing Studio Image has none in its
-schema [S22]. Record it. A seed with an unchanged request reproduces
-a result; it is not a retry device. [judgment]
+Record the seed where the request has one. A seed with an unchanged
+request reproduces a result; it is not a retry device. [judgment]
 
 ## Worked piece: a plate for a vertical clip (fictional client)
 
@@ -136,12 +127,11 @@ real bag and the price. This is step 1 of the clip piece in
 video-from-image.md.
 
 - Route: plate and composite (the bag has print).
-- Model and mode: Marketing Studio Image, text to image,
-  enhancement off, `quality` medium, `aspect_ratio` 9:16,
-  `resolution` 2k [S22]. Why 2k: the start image should reach the
+- Model and mode: Nano Banana 3 through fal, text to image,
+  `aspect_ratio` 9:16, 2K. Why 2K: the start image should reach the
   clip's size (the vertical master in model-parameters.md, sizes);
-  the tier's pixels are not stated on the page, so 1k is not known to
-  reach it, and 2k is the next tier up, not 4k. [judgment]
+  1K is not known to reach it, and 2K is the next tier up, not 4K.
+  [judgment]
 - Request: "Photographic still, vertical. A matte terracotta
   tabletop with a white ceramic cup of black coffee on the right,
   a thin wisp of steam rising from the cup. Soft window light from

@@ -6,8 +6,9 @@
 // host hands in. Tests stand in for each door.
 import { createHash } from "node:crypto";
 import {
-  createZernio, fetchHttp, totalOf, zernioPlatform, type CampaignApproval,
-  type CampaignPlan, type Http, type Objective,
+  contentFingerprint, createZernio, fetchHttp, mediaFault, mediaNeedFault,
+  sendsAiLabel, totalOf, zernioPlatform, type MediaFile,
+  type CampaignApproval, type CampaignPlan, type Http, type Objective,
 } from "@payroll/marketing-connect-zernio";
 import type { NewUnit } from "@payroll/marketing-queue";
 import type { ServiceRecords } from "./records";
@@ -23,7 +24,7 @@ const PLANS = "schedule-campaign";
 const APPROVALS = "schedule-campaign-approval";
 
 /** The record of one scheduling order, written when it is paid. */
-export type ScheduleOrderRecord = { profileId: string; platforms: string[];
+export type ScheduleOrderRecord = { profileId?: string; platforms: string[];
   campaign: boolean; periodStart: string; periodDays: number;
   /** The social content order whose approved pieces are scheduled. */
   contentOrder: string; closed?: boolean;
@@ -45,6 +46,10 @@ export interface ScheduleDoors {
    * queue worker asks the same one before a unit that spends. */
   maySpend: UnitGate;
   enqueue(u: NewUnit): Promise<unknown>;
+  /** The bytes of a file of the content order, by its name; null when
+   * it cannot be read. Absent: no piece with files can be sent. */
+  files?: { read(client: string, order: string, name: string):
+    Promise<Uint8Array | null> };
   http?: Http; now(): string;
 }
 
@@ -52,6 +57,28 @@ export interface ScheduleDoors {
 const PLATFORMS = new Set(["instagram", "facebook", "threads", "tiktok",
   "youtube", "snapchat", "google-business-profile", "linkedin", "x",
   "pinterest", "whatsapp-channel"]);
+const TYPES: Record<string, string> = { jpg: "image/jpeg",
+  jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
+  gif: "image/gif", mp4: "video/mp4", mov: "video/quicktime",
+  webm: "video/webm" };
+
+/** The files of a piece, read by the door, and why they cannot go. */
+async function mediaOf(d: ScheduleDoors, client: string, order: string,
+  platform: string, names: readonly string[]):
+  Promise<{ media: MediaFile[]; fault?: string }> {
+  const media: MediaFile[] = [];
+  for (const name of names) {
+    const type = TYPES[name.split(".").pop()?.toLowerCase() ?? ""];
+    const bytes = type ? await d.files?.read(client, order, name) : null;
+    if (!type || !bytes) return { media, fault: `${name}: the file is not `
+      + "there or its type is not known" };
+    media.push({ name, contentType: type, bytes });
+  }
+  const f = media.map((m) => mediaFault(platform, m)).find(Boolean)
+    ?? mediaNeedFault(platform, media);
+  return { media, ...(f ? { fault: f } : {}) };
+}
+
 const sha = (v: unknown) => createHash("sha256").update(JSON.stringify(v))
   .digest("hex").slice(0, 32);
 const keyOf = (c: string, o: string) => `${c}/${o}`;
@@ -117,18 +144,25 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     keyOf(client, rec.contentOrder));
   if (!sr) return [];
   const { regulated } = await d.socialFacts(client, rec.contentOrder);
-  return sr.pieces.filter((p) => (p.status === "waiting"
-    || p.status === "approved") && p.shownAt !== undefined
-    && PLATFORMS.has(p.platform)).map((p): ContentPiece => {
-    const fingerprint = sha([p.caption, p.files]);
-    return { id: p.id, platform: p.platform as ContentPiece["platform"],
-      caption: `${p.caption.en}\n\n`
-      + p.caption.ar, fingerprint, shownAt: p.shownAt!, regulated,
-    aiMade: true, aiLabelSet: false, approval: p.approvedBy === "client"
-      ? { how: "client-signed-in", at: p.shownAt!, fingerprint }
-      : p.approvedBy === "silence" ? { how: "silence", at: d.now(),
-        fingerprint } : undefined };
-  });
+  const out: ContentPiece[] = [];
+  for (const p of sr.pieces) {
+    if (!(p.status === "waiting" || p.status === "approved")
+      || p.shownAt === undefined || !PLATFORMS.has(p.platform)) continue;
+    const { media, fault } = await mediaOf(d, client, rec.contentOrder,
+      p.platform, p.files);
+    const caption = `${p.caption.en}\n\n${p.caption.ar}`;
+    const fingerprint = fault && media.length < p.files.length
+      ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
+    out.push({ id: p.id, platform: p.platform as ContentPiece["platform"],
+      caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
+      aiLabelSet: sendsAiLabel(p.platform), media,
+      ...(fault ? { mediaFault: fault } : {}),
+      approval: p.approvedBy === "client"
+        ? { how: "client-signed-in", at: p.shownAt, fingerprint }
+        : p.approvedBy === "silence" ? { how: "silence", at: d.now(),
+          fingerprint } : undefined });
+  }
+  return out;
 }
 
 /** The ports of the order over the doors. Fails at once when the key's
@@ -144,6 +178,14 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     if (!r) throw new Error(`no scheduling order ${o} for ${c}`);
     return r;
   };
+  /** The client's profile at Zernio, made once and kept on the order. */
+  const profile = async (c: string, o: string) => {
+    const r = await need(c, o);
+    if (r.profileId) return r.profileId;
+    const id = await zernio.createProfile({ name: c, externalId: `${c}/${o}` });
+    await d.records.put(ORDERS, keyOf(c, o), { ...r, profileId: id });
+    return id;
+  };
   return { zernio,
     orders: async (client) => (await d.records.list<ScheduleOrderRecord>(
       ORDERS)).filter((x) => x.key.startsWith(`${client}/`)
@@ -151,11 +193,15 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     config: async (client, order): Promise<ScheduleConfig> => {
       const r = await need(client, order);
       const rules = await rulesOf(d.records, client);
-      return { profileId: r.profileId, platforms: r.platforms,
+      const sr = await d.records.get<SocialRecord>("social-order",
+        keyOf(client, r.contentOrder));
+      const shut = r.closed === true || sr?.closed === true;
+      return { profileId: await profile(client, order),
+        platforms: r.platforms,
         campaign: r.campaign, periodStart: r.periodStart,
         periodDays: r.periodDays, silenceHours: rules.silenceHours,
         agencyAccountIds: d.settings.agencyAccountIds,
-        ...(r.closed ? { closed: true } : {}) };
+        ...(shut ? { closed: true } : {}) };
     },
     content: async (client, order) => content(d, await need(client, order),
       client),
@@ -167,7 +213,7 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
     },
     connectUrl: async (client, order, platform) => zernio.connect({
       platform: zernioPlatform(platform),
-      profileId: (await need(client, order)).profileId,
+      profileId: await profile(client, order),
       redirectUrl: d.settings.zernio.redirectUrl }),
     enqueue: async (u) => { await d.enqueue(u); },
     proposeCampaign: async (client, order, linked, posted) => {

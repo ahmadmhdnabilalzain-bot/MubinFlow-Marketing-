@@ -11,7 +11,7 @@
     "definitions are lists of lines, joined by one space."
   ],
   "from": "2026-12-18T03:00:00.000Z",
-  "pass": 80,
+  "pass": 90,
   "headlineFail": 8,
   "focalMax": 3,
   "focalShare": 0.1,

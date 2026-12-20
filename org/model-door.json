@@ -100,7 +100,7 @@
     {
       "id": "ambition-copy",
       "files": [
-        "tools/lib/ambition-gate.mjs"
+        "docs/standards/ambition-copy.md"
       ],
       "roles": "*",
       "check": {

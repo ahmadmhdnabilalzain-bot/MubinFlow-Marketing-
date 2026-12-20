@@ -27745,6 +27745,116 @@
    ]
   },
   {
+   "id": "docs/standards/ambition-copy.md:16",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 16,
+   "words": [
+    "never quality."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/ambition-copy.md:21",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 21,
+   "words": [
+    "is allowed in a line that names the buyer. It is never the ",
+    "client's"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/ambition-copy.md:24",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 24,
+   "words": [
+    "checks run after writing, not the creative brief and never ",
+    "the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/ambition-copy.md:27",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 27,
+   "words": [
+    "## What the check refuses"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/ambition-copy.md:44",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 44,
+   "words": [
+    "size word that is denied (\"never read as small\") passes. A ",
+    "line that"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/ambition-copy.md:52",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 52,
+   "words": [
+    "client's own words where given. It is at least forty ",
+    "characters and"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/ambition-copy.md:53",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 53,
+   "words": [
+    "reads as a vision, not a guardrail. More than half of its ",
+    "\"must make"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/ambition-copy.md:68",
+   "file": "docs/standards/ambition-copy.md",
+   "line": 68,
+   "words": [
+    "that fails is rewritten from the Ambition, never explained ",
+    "away."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
    "id": "docs/standards/app-design-study.md:65",
    "file": "docs/standards/app-design-study.md",
    "line": 65,
@@ -33120,82 +33230,59 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:10",
+   "id": "docs/standards/quality-bar.md:13",
    "file": "docs/standards/quality-bar.md",
-   "line": 10,
+   "line": 13,
    "words": [
     "A piece passes only if the five leading companies of the ",
     "client's field"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:14",
+   "id": "docs/standards/quality-bar.md:17",
    "file": "docs/standards/quality-bar.md",
-   "line": 14,
+   "line": 17,
    "words": [
     "time) is the floor under that question, never the answer ",
     "to it. The"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:44",
+   "id": "docs/standards/quality-bar.md:58",
    "file": "docs/standards/quality-bar.md",
-   "line": 44,
+   "line": 58,
    "words": [
-    "The total is their sum, never rounded up: 84.9 fails."
+    "feeds. The recorded total is the review bar's, never ",
+    "rounded up: 89.9"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:48",
+   "id": "docs/standards/quality-bar.md:63",
    "file": "docs/standards/quality-bar.md",
-   "line": 48,
+   "line": 63,
    "words": [
     "refuses it; missing evidence is `not checked: <input>`, ",
     "the area is"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/quality-bar.md:98",
-   "file": "docs/standards/quality-bar.md",
-   "line": 98,
-   "words": [
-    "**7. Brand consistency (10).** `vs` line 9; `ps` line 4; ",
-    "`sr` \"Must"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -33203,157 +33290,151 @@
    "file": "docs/standards/quality-bar.md",
    "line": 113,
    "words": [
-    "`sr` \"Must pass\", source log, consent, symbols; compliance"
+    "**7. Brand consistency.** `vs` line 9; `ps` line 4; `sr` ",
+    "\"Must"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:120",
+   "id": "docs/standards/quality-bar.md:128",
    "file": "docs/standards/quality-bar.md",
-   "line": 120,
+   "line": 128,
+   "words": [
+    "`sr` \"Must pass\", source log, consent, symbols; compliance"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/quality-bar.md:135",
+   "file": "docs/standards/quality-bar.md",
+   "line": 135,
    "words": [
     "Any one refuses the piece whatever its total (blueprint ",
     "24.1). A check"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:133",
+   "id": "docs/standards/quality-bar.md:148",
    "file": "docs/standards/quality-bar.md",
-   "line": 133,
+   "line": 148,
    "words": [
     "or \"not judged\". Any \"below\" refuses the piece; any \"not ",
     "judged\""
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:152",
+   "id": "docs/standards/quality-bar.md:167",
    "file": "docs/standards/quality-bar.md",
-   "line": 152,
+   "line": 167,
    "words": [
     "`sr` \"Must pass\"; compliance `stop-rules.md`,"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:183",
+   "id": "docs/standards/quality-bar.md:198",
    "file": "docs/standards/quality-bar.md",
-   "line": 183,
+   "line": 198,
    "words": [
     "- **The maker's sheet reports measures only** and never ",
     "scores craft;"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:184",
+   "id": "docs/standards/quality-bar.md:199",
    "file": "docs/standards/quality-bar.md",
-   "line": 184,
+   "line": 199,
    "words": [
     "a maker's total is never the piece's score. **The recorded ",
     "score is"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:190",
+   "id": "docs/standards/quality-bar.md:205",
    "file": "docs/standards/quality-bar.md",
-   "line": 190,
+   "line": 205,
    "words": [
     "make the piece, never by the maker or the lead's eye ",
     "alone."
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:200",
+   "id": "docs/standards/quality-bar.md:215",
    "file": "docs/standards/quality-bar.md",
-   "line": 200,
+   "line": 215,
    "words": [
     "that is not a clear yes returns the cut. An agent never ",
     "says it"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:236",
+   "id": "docs/standards/quality-bar.md:252",
    "file": "docs/standards/quality-bar.md",
-   "line": 236,
+   "line": 252,
    "words": [
     "never drawn by a model; a bilingual piece is two ",
     "compositions when one"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:271",
+   "id": "docs/standards/quality-bar.md:288",
    "file": "docs/standards/quality-bar.md",
-   "line": 271,
+   "line": 288,
    "words": [
     "pictures. Deliver: requests, two attempts a component at ",
     "most, rejects"
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -38033,8 +38114,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/judge-standards.test.mjs",
-    "tools/verdict-void.test.mjs"
+    "tools/contra-pool.test.mjs",
+    "tools/judge-standards.test.mjs"
    ]
   },
   {
@@ -40166,7 +40247,7 @@
    "check": "code",
    "evidence": [
     "tools/card-bans.test.mjs",
-    "tools/logo-bans-b.test.mjs"
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -40219,7 +40300,8 @@
    "file": "org/packages.json",
    "line": 39,
    "words": [
-    "\"connected accounts only, never ours.\""
+    "\"only, never ours. Paid ads management is a separate ",
+    "service with\","
    ],
    "kinds": "all",
    "check": "code",
@@ -42429,7 +42511,7 @@
    "file": "skills/creative-director/checklists/review-bar.md",
    "line": 10,
    "words": [
-    "Pass mark 80 of 100. A headline of 8 words or more fails. ",
+    "Pass mark 90 of 100. A headline of 8 words or more fails. ",
     "At most 3 focal"
    ],
    "kinds": "all",

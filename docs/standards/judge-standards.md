@@ -1080,7 +1080,7 @@ References it is judged beside: feedbird, mixbloom, lyfemarketing,
 
 ## The creative director's rubric
 
-A ad passes only at 80 or more out of 100 after deductions, on top of beating
+A ad passes only at 90 or more out of 100 after deductions, on top of beating
 the references. Weights, with proof counted:
 
 - hook (25): Hook and big idea: in three seconds a stranger knows what is
@@ -1225,7 +1225,7 @@ References it is judged beside: brandcrowd.com, blinq.me, hihello.com,
 
 ## The creative director's rubric
 
-A card-page passes only at 80 or more out of 100 after deductions, on top of
+A card-page passes only at 90 or more out of 100 after deductions, on top of
 beating the references. Weights, with proof counted:
 
 - hook (25): Hook and big idea: in three seconds a stranger knows what is
@@ -2066,7 +2066,7 @@ References it is judged beside: granola.ai, baseten.co, voiceflow.com,
 
 ## The creative director's rubric
 
-A page passes only at 80 or more out of 100 after deductions, on top of
+A page passes only at 90 or more out of 100 after deductions, on top of
 beating the references. Weights, with proof counted:
 
 - hook (25): Hook and big idea: in three seconds a stranger knows what is
@@ -2212,7 +2212,7 @@ References it is judged beside: feedbird, mixbloom, lyfemarketing,
 
 ## The creative director's rubric
 
-A post passes only at 80 or more out of 100 after deductions, on top of
+A post passes only at 90 or more out of 100 after deductions, on top of
 beating the references. Weights, with proof counted:
 
 - hook (25): Hook and big idea: in three seconds a stranger knows what is
@@ -2470,7 +2470,7 @@ References it is judged beside: feedbird, mixbloom, lyfemarketing,
 
 ## The creative director's rubric
 
-A story passes only at 80 or more out of 100 after deductions, on top of
+A story passes only at 90 or more out of 100 after deductions, on top of
 beating the references. Weights, with proof counted:
 
 - hook (25): Hook and big idea: in three seconds a stranger knows what is

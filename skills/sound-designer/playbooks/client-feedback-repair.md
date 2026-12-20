@@ -36,7 +36,7 @@ a written reply for the person in the room.
    one sentence: the line is the offer.
 5. **Name the deadline cost.** Each round costs the re-measure, the
    Arabic editor's review (a day), the client's 48 hours on a preview
-   (silence is approval, ledger 4ft) and, for a broadcast spot, the
+   (silence is approval, 4ry; not regulated) and, for a broadcast spot, the
    station's clearance lead time. Write the date air-ready if the
    choice is made today, and the date if it is made after the
    weekend.
@@ -180,7 +180,8 @@ Ask before sending:
   quote; is a rework a new order, paid first?
 - Did each decline give its reason in one sentence and the nearest
   workable alternative in the same reply?
-- Is the preview window 48 hours, with silence as approval, and did I
+- Is the preview window 48 hours, with silence as approval (not for a
+  regulated client), and did I
   log the close with the version name?
 - Is a refund or stop raised in writing to the account manager and the
   managing director, not to the owner?

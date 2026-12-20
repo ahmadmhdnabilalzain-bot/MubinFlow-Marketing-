@@ -267,12 +267,15 @@ describe("every platform the rivals list, on the client's own accounts",
         const accounts = NAMES.map(([, z], i) => ({ accountId: `a${i}`,
           platform: z, username: "bakery", profileId: "p1", ads: false }));
         const pieces = NAMES.map(([m], i) => piece({ id: `s${i}`,
-          platform: m as never, approval: SIGNED }));
+          platform: m as never, approval: SIGNED, ...(m === "youtube" ? {
+            media: [{ name: "a.mp4", contentType: "video/mp4",
+              bytes: new Uint8Array(8) }] } : {}) }));
         const r = rig({ accounts, pieces, cfg: { platforms:
           NAMES.map(([m]) => m), campaign: false } });
         await r.tick(NOW);
         expect(await r.drain(NOW)).toEqual(NAMES.map(() => "posted"));
-        const sent = posts(r).map((c) => (c.body as { platforms: {
+        const sent = posts(r).filter((c) => !(c.body as { dryRun?: boolean })
+          .dryRun).map((c) => (c.body as { platforms: {
           platform: string; accountId: string }[] }).platforms[0]!);
         expect(sent.map((s) => s.platform).sort()).toEqual(
           NAMES.map(([, z]) => z).sort());

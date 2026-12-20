@@ -13,7 +13,7 @@ platforms). Done when each run has a token budget
 
 ## By post type
 - **Picture**: Graphic Designer and Generation Specialist runs; one
-  still on GPT Image 2.6 (Higgsfield).
+  still on Nano Banana 3 through fal.
 - **Carousel**: the same agents; five stills, one per slide.
 - **Story**: the picture route, one still, or the short-film route
   for a moving story; cost it as what it is.

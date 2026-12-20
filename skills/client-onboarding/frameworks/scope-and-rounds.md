@@ -64,9 +64,15 @@ additions to it [judgment].
 2. **What does not count**: fixing an error against the approved brief;
    a spelling error; a wrong fact from the agency.
 3. **When the clock starts and stops**: the clock starts when the
-   deliverable is sent and stops when the approver's feedback arrives;
-   silence beyond the stated window means nothing goes out, never
-   "approved" [judgment].
+   deliverable is sent and stops when the approver's feedback arrives.
+   A content piece (a social post or any other content made for the
+   client) is approved by 48 hours of silence after its preview link is
+   emailed (4ry), except for a client in a regulated sector: for that
+   client silence approves nothing and a person releases the piece.
+   Every other approval is never given by silence: the brief
+   sign-off, a website (4rm), a logo, payment, and anything that
+   publishes for a regulated client. Those get a reminder, a call and
+   an escalation, never "approved" [judgment].
 4. **Round limit reached**: two rounds per order; a third is refused plainly,
    not given as a favour. A senior says so at kick-off, in the client's tone,
    before

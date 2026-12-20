@@ -1,12 +1,17 @@
 // The seam: one function sends a request. A test scripts it; a live
 // run uses `fetch`. No other place sends anything out of the package.
-import { accountsRequest, readAccounts } from "./accounts";
+import { accountsRequest, profileRequest, readAccounts } from "./accounts";
 import { analyticsRequest, readTotals } from "./insights";
 import {
   campaignRequest, pauseRequest, readSpend, spendRequest,
   type CampaignApproval, type CampaignPlan,
 } from "./campaign";
 import { setSlotsRequest, type QueueSlot } from "./calendar";
+import {
+  postMediaFault, presignRequest, readPresign, sha256, uploadRequest,
+  type MediaFile,
+} from "./media";
+import { creatorInfoRequest, readCreatorInfo } from "./tiktok";
 import type { LinkedAccount } from "./accounts";
 import {
   connectRequest, postOutcome, postRequest, type ConnectIn, type PostIn,
@@ -18,7 +23,8 @@ export type Http = (r: Req) =>
 
 export const fetchHttp: Http = async (r) => {
   const res = await fetch(r.url, { method: r.method, headers: r.headers,
-    redirect: "error", ...(r.body ? { body: r.body } : {}) });
+    redirect: "error", ...(r.body ? { body: r.body } : r.bytes ? { body:
+      r.bytes as unknown as BodyInit } : {}) });
   return { status: res.status, body: await res.json().catch(() => null) };
 };
 
@@ -41,6 +47,15 @@ export function createZernio(o: { apiKey: string; http?: Http }) {
       const r = await http(accountsRequest(o.apiKey, profileId));
       if (r.status !== 200) throw new Error(`accounts failed: ${r.status}`);
       return readAccounts(r.body);
+    },
+    /** The client's profile, made once (a second call finds it). */
+    async createProfile(i: { name: string; externalId: string }) {
+      const r = await http(profileRequest(o.apiKey, i));
+      const id = (r.body as { id?: unknown } | null)?.id;
+      if (r.status !== 200 && r.status !== 201 || typeof id !== "string") {
+        throw new Error(`profile failed: ${r.status}`);
+      }
+      return id;
     },
     async setQueue(i: { profileId: string; name: string;
       slots: readonly QueueSlot[] }) {
@@ -71,7 +86,23 @@ export function createZernio(o: { apiKey: string; http?: Http }) {
       if (r.status !== 200) throw new Error(`spend failed: ${r.status}`);
       return readSpend(r.body);
     },
+    /** One upload per asset: presign, then the bytes with no key sent. */
+    async upload(f: MediaFile) {
+      const p = await http(presignRequest(o.apiKey, f));
+      const pre = p.status === 200 ? readPresign(p.body) : null;
+      if (!pre) throw new Error(`presign failed: ${p.status}`);
+      const u = await http(uploadRequest(pre.uploadUrl, f));
+      if (u.status !== 200) throw new Error(`upload failed: ${u.status}`);
+      return { publicUrl: pre.publicUrl, key: pre.key,
+        sha256: sha256(f.bytes) };
+    },
+    async tiktokInfo(accountId: string) {
+      const r = await http(creatorInfoRequest(o.apiKey, accountId));
+      return r.status === 200 ? readCreatorInfo(r.body) : null;
+    },
     async post(i: PostIn) {
+      const need = postMediaFault(i);
+      if (need) throw new Error(`post refused: ${need}`);
       const r = await http(postRequest(o.apiKey, i));
       return { outcome: postOutcome(r.status, r.body), body: r.body };
     },

@@ -2155,8 +2155,7 @@
    "segment": "order-steps",
    "inline": true,
    "services": [
-    "social-content",
-    "social-campaigns"
+    "social-content"
    ]
   },
   {
@@ -2172,14 +2171,8 @@
    "segment": "order-steps",
    "inline": true,
    "services": [
-    "social-content",
-    "social-campaigns"
-   ],
-   "in": {
-    "social-content": {
-     "inline": false
-    }
-   }
+    "social-content"
+   ]
   },
   {
    "match": "skills/marketing-strategist",
@@ -2206,9 +2199,6 @@
      "inline": false
     },
     "logo-and-identity": {
-     "inline": false
-    },
-    "social-content": {
      "inline": false
     },
     "seo-geo": {
@@ -2328,10 +2318,10 @@
     "logo-and-identity": {
      "inline": false
     },
-    "social-content": {
+    "seo-geo": {
      "inline": false
     },
-    "seo-geo": {
+    "social-campaigns": {
      "inline": false
     },
     "ugc-photo-video": {
@@ -2361,10 +2351,10 @@
     "logo-and-identity": {
      "inline": false
     },
-    "social-content": {
+    "seo-geo": {
      "inline": false
     },
-    "seo-geo": {
+    "social-campaigns": {
      "inline": false
     },
     "ugc-photo-video": {
@@ -2391,10 +2381,10 @@
     "logo-and-identity": {
      "inline": false
     },
-    "social-content": {
+    "seo-geo": {
      "inline": false
     },
-    "seo-geo": {
+    "social-campaigns": {
      "inline": false
     },
     "ugc-photo-video": {
@@ -2424,10 +2414,10 @@
     "logo-and-identity": {
      "inline": false
     },
-    "social-content": {
+    "seo-geo": {
      "inline": false
     },
-    "seo-geo": {
+    "social-campaigns": {
      "inline": false
     },
     "ugc-photo-video": {
@@ -2457,10 +2447,10 @@
     "logo-and-identity": {
      "inline": false
     },
-    "social-content": {
+    "seo-geo": {
      "inline": false
     },
-    "seo-geo": {
+    "social-campaigns": {
      "inline": false
     },
     "ugc-photo-video": {
@@ -2480,7 +2470,7 @@
     "social-campaigns"
    ],
    "in": {
-    "social-content": {
+    "social-campaigns": {
      "inline": false
     }
    }
@@ -2497,7 +2487,7 @@
     "social-campaigns"
    ],
    "in": {
-    "social-content": {
+    "social-campaigns": {
      "inline": false
     }
    }
@@ -2532,6 +2522,40 @@
    ],
    "in": {
     "social-campaigns": {
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/social-media-manager/playbooks/boost-handof",
+    "f.md"
+   ],
+   "segment": "order-steps",
+   "inline": true,
+   "services": [
+    "social-content",
+    "social-campaigns"
+   ],
+   "in": {
+    "social-content": {
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/social-media-manager/playbooks/inbox-and-dm",
+    "s.md"
+   ],
+   "segment": "order-steps",
+   "inline": true,
+   "services": [
+    "social-content",
+    "social-campaigns"
+   ],
+   "in": {
+    "social-content": {
      "inline": false
     }
    }
@@ -2797,6 +2821,16 @@
    "services": [
     "seo-geo",
     "website"
+   ],
+   "segment": "rules"
+  },
+  {
+   "match": "docs/standards/ambition-copy",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns"
    ],
    "segment": "rules"
   },

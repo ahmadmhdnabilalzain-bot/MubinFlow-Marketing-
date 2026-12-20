@@ -10,13 +10,20 @@ import {
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 
+/** The limits of one chat turn. `maxCostMicros` is what a turn is
+ * expected to cost, never a limit (LEDGER 4ui): the measured cold
+ * opening of a chat is USD 0.47 to 0.59 (docs/verification/w-briefs-*);
+ * a call over it is flagged, not stopped. */
+export const CHAT_LIMITS = { maxTurns: 12, maxSeconds: 240,
+  maxCostMicros: 590_000 };
+
 /** The agents on `model`, with the limits of one turn each. */
 export function runnerChatPeople(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   const stats = newStats();
   const cfg = { root, session: chatSession(doorSession(sdkSession(),
     { model, estimateUsd: 0.12 })), model,
-    limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } };
+    limits: CHAT_LIMITS };
   return { stats, agent: runnerIntakeAgent(cfg, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
@@ -27,7 +34,7 @@ export function runnerAdjustAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerAdjustAgent({ root, session: chatSession(
     doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
-    limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
+    limits: CHAT_LIMITS });
 }
 
 /** The account manager as the concept chat's agent (LEDGER 4rq). */
@@ -36,5 +43,5 @@ export function runnerConceptAgentOf(model: string,
   // through the knowledge door (LEDGER 4sk): packs and rules go in
   return runnerConceptAgent({ root, session: chatSession(
     doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
-    limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
+    limits: CHAT_LIMITS });
 }

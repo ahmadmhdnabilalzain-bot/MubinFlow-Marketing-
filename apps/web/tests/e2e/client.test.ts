@@ -1,7 +1,8 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, makeRun, signInAs, startApp, type Server } from "./kit";
+import { chromium, mainText, makeRun, signInAs, startApp, type Server }
+  from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
 const PIECE = "00000000-0000-4000-8000-000000b00001";
@@ -27,7 +28,7 @@ async function as(person: string, width = 390) {
   await signInAs(p, app.url, person);
   return { p, ctx };
 }
-const main = (p: import("playwright").Page) => p.locator("main").innerText();
+const main = mainText;
 
 describe("the client's side", () => {
   it("needs a signed-in person", async () => {
@@ -57,7 +58,7 @@ describe("the client's side", () => {
       await m.p.click("button:has-text('Choose Standard')");
       await m.p.waitForSelector("main [role=alert]");
       expect(await m.p.locator("main [role=alert]").innerText())
-        .toContain("Your role does not allow this.");
+        .toContain("Your account cannot do this.");
       await m.ctx.close();
       const o = await as("owner");
       await o.p.goto(`${app.url}/client/waiting`);
@@ -149,8 +150,9 @@ describe("the client's side", () => {
     async () => {
       const { p, ctx } = await as("owner");
       for (const u of ["/owner", "/owner/clients/demo-bakery"]) {
-        await p.goto(`${app.url}${u}`);
-        expect(p.url()).not.toContain("/owner");
+        // the owner's side is a 404 to a client's person (owner test)
+        const seen = await p.goto(`${app.url}${u}`);
+        expect(seen?.status()).toBe(404);
       }
       const get = (u: string) => ctx.request.get(`${app.url}${u}`);
       expect((await get("/api/file/other-shop/a.png")).status()).toBe(403);

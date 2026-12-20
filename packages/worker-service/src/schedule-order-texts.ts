@@ -69,3 +69,14 @@ export const report = (g: Range, r: Figures): Words => {
     ar: `تقريركم عن الفترة من ${g.from} إلى ${g.to}: ${r.posts} منشورات، `
       + `الوصول ${r.reach}، ${r.engagements} تفاعلاً؛ ${ar}.` };
 };
+
+export const paidAndStarting = (): Words => ({
+  en: "Your payment is received. We are setting up your posting calendar "
+    + "now and will ask you to link your accounts.",
+  ar: "وصلنا دفعكم. نجهّز الآن جدول النشر وسنطلب منكم ربط حساباتكم." });
+
+export const paidAndWaiting = (): Words => ({
+  en: "Your payment is received. Your scheduling service starts as soon "
+    + "as the connection to your accounts is ready; we will tell you.",
+  ar: "وصلنا دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، "
+    + "وسنخبركم." });
