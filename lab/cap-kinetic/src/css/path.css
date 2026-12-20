@@ -1,13 +1,21 @@
 .road { position: relative; height: 300svh; background: var(--ink); }
-#roadsvg {
-  position: sticky; top: 0; width: 100%; height: 100svh; display: block;
-  overflow: visible;
+#roadstage {
+  position: sticky; top: 0; height: 100svh; overflow: clip;
 }
-.onpath {
-  font: 900 118px var(--serif); text-transform: uppercase;
+/* A 1000 x 1000 box scaled to cover the screen; glyphs ride its path. */
+#roadbox {
+  position: absolute; inset-inline-start: 50%; top: 50%;
+  width: 1000px; height: 1000px;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+}
+.glyph {
+  position: absolute; inset: 0 auto auto 0; white-space: pre;
+  font: 900 118px/1 var(--serif); text-transform: uppercase;
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
-  fill: var(--lime); word-spacing: 0.3em;
+  color: var(--lime); visibility: hidden;
+  offset-path: var(--p); offset-rotate: auto; offset-anchor: 50% 78%;
 }
+.glyph.sp { padding-inline: 0.15em; }
 
 .stick {
   position: sticky;

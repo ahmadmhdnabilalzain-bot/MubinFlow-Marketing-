@@ -8,6 +8,8 @@
 // until the `order` group passes the Arabic gate (row WEB-AR). That is
 // a named gap, not a pass of the Arabic: when the group is gated the
 // same test then requires real Arabic.
+// @ts-expect-error plain module of the flow's tools
+import { allowance } from "../../tools/lib/website-steps.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -65,7 +67,16 @@ describe.each(LANGS)("website concepts after payment (%s)", (lang: Lang) => {
     const on = JSON.parse(fs.readFileSync(file, "utf8"));
     expect(on.payments).toHaveLength(1);
     expect(on.payments[0]).toMatchObject({ order: order.id, paid: true });
-    expect(asks.map((a) => a[2])).toEqual(["website-concept"]);
+    // LEDGER 4tr holds visual making until the owner's word: while the
+    // hold stands the concept step is refused by the pre-make gate and
+    // nothing is made (a held gate, not a bug); once it lifts the
+    // concept must run once, at once
+    const held = allowance(on, "website-concept");
+    if (!held.ok && /premake: 4tr/.test(held.reason ?? "")) {
+      expect(asks).toEqual([]);
+    } else {
+      expect(asks.map((a) => a[2])).toEqual(["website-concept"]);
+    }
     // the client is told, in this language as the store serves it
     const said = await queuedMessages(pgRecords(w.db, w.h.time.iso),
       client);

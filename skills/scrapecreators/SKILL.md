@@ -1,7 +1,9 @@
 ---
 name: scrapecreators
 description: >-
-  Shared mastery pack for ScrapeCreators, the paid API that reads public
+  HELD (4ic): no paid credits and no TikTok data purchase; competitor
+  research uses public pages only. Shared mastery pack for ScrapeCreators, the
+  paid API that reads public
   posts, reels, comments, profiles, transcripts and ads from Instagram,
   TikTok, Facebook, X, YouTube, LinkedIn and more, reached through the
   vendor's own API, plus the ad-library sources beside it. Covers every
@@ -14,14 +16,20 @@ description: >-
 
 # ScrapeCreators
 
+## Held (4ic)
+
+This pack is held. No paid credits are bought, no call to the API is
+made and no TikTok data is purchased. Competitor and trend research
+uses public pages only, read by hand or by `tools/web.mjs`. The
+material below stays as reference for when the hold is lifted.
+
 ## What this pack is for
 
 Used by the marketing analyst, the trend analyst and the community
 manager. Public social data is bought by the call: a wrong call costs
 credits and a wrong reading costs the client's trust. The pack makes
 the agent choose the cheapest endpoint that answers, read the answer
-for what it does not say, and stop where the client or owner must
-decide.
+for what it does not say, and stop where the client must decide.
 
 ## What the agent can and cannot do
 

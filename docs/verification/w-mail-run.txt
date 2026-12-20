@@ -1,0 +1,23 @@
+W-MAIL live run, 2026-12-20T08:37:40.281Z
+steps: scheduler, paid, jobs, delivery, mail-outbox, notify-watch
+report  runner:orders  not-connected  MARKETING_ORDERS_DIR is not set: no website order ticks, and no reminder or close runs
+report  mail           not-connected  mail not sent: no provider configured (MAIL_PROVIDER_URL is not set); 0 queued
+12-07T17:00Z (21h Gulf): queued prev-1 (preview): in the outbox
+12-07T18:30Z (22h Gulf): report  mail not-connected: mail not sent: no provider configured (MAIL_PROVIDER_URL is not set); 1 queued
+12-07T18:30Z (22h Gulf): a provider is switched on (the recorder; its first send is refused)
+12-07T19:00Z (23h Gulf): queued live-1 (site-live): in the outbox
+12-07T19:30Z (23h Gulf): SENT live-1 to #b4f48d95b8c6c816 "Your site is live"
+12-08T04:00Z (08h Gulf): SENT prev-1 to #b4f48d95b8c6c816 "Your preview"
+12-08T09:00Z (13h Gulf): SENT o1/nudge-1 to #b4f48d95b8c6c816 "A note from your marketing team"
+12-09T09:00Z (13h Gulf): SENT o1/nudge-2 to #b4f48d95b8c6c816 "A note from your marketing team"
+record  live-1/1         12-07T19:00Z failed to #b4f48d95b8c6c816 refused
+record  live-1/2         12-07T19:30Z sent   to #b4f48d95b8c6c816 rec-1
+record  o1/nudge-1/1     12-08T09:00Z sent   to #b4f48d95b8c6c816 rec-3
+record  o1/nudge-2/1     12-09T09:00Z sent   to #b4f48d95b8c6c816 rec-4
+record  prev-1/1         12-08T04:00Z sent   to #b4f48d95b8c6c816 rec-2
+outbox rows: prev-1, live-1, o1/nudge-1, o1/nudge-2; recorder sends: live-1, prev-1, o1/nudge-1, o1/nudge-2; provider calls 5 (1 refused)
+each id sent once: true
+sent in the quiet hours: live-1 (only site-live may be)
+report  mail on: mail goes through recorder; 0 queued, 4 sent
+no address in the records: true
+real e-mail sent: none (recorder only); cost: USD 0

@@ -94,8 +94,8 @@ each fee until the post is live and the label is checked [judgment].
 - Bought followers: refused. They lift a count, not reach, and put
   the account at risk; the cost of real reach is the paid line above
   ([rejected tactics](rejected-tactics.md)).
-- AI-made film or stills are disclosed on the post and in the log
-  ([brand safety](brand-safety.md), [AI production](ai-production.md)).
+- Generated film or stills are disclosed on the post and in the log
+  ([brand safety](brand-safety.md), [smart production](ai-production.md)).
 
 ## Settling a platform dispute by a data test
 

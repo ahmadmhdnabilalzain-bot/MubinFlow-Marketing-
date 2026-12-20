@@ -1,0 +1,17 @@
+(node:1798) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+SOC-07 live text run: the first set of a 2-post order
+makeSet: {"ok":false,"message":"review held (4ts)"}
+loop status: review-held (review held (4ts))
+pool: social: social/bar@9a71e66c
+steps: pool:done draft:done review:held adjust:held final:held
+models: draft claude-sonnet-5-5, review claude-opus-5-5
+calls: draft@claude-sonnet-5-5
+usage: 2 lines, 1 call(s) done; models: claude-sonnet-5-5; cost USD 0.0363 of cap 0.5
+door: 17 packs, rules a21c200d7346, brief b1f0f589daed
+order-consistency faults: []
+pictures: none (4tr; the gate refuses them)
+usage lines:
+  {"at":"2026-12-20T12:33:59.035+04:00","job":"INT-social-soc07-live","order":"soc07-live","step":"social-write","role":"copywriter","provider":"anthropic","model":"claude-sonnet-5-5","units":{},"kind":"models","priceTable":"tools/lib/usage-prices.json","priceRows":[],"costUsd":"unknown","estimateUsd":0.233976,"basis":"pending","outcome":"pending","status":null,"callId":"ac5baeb7-7750-40b7-94cd-7a07e0f3dcce","requestId":"local-a4b95c9a-8465-48b9-be4f-d441cac89c1c","agent":"copywriter","packs":[{"id":"copywriter","sha256":"cd1154662fd311e9"},{"id":"ai-search","sha256":"3df73d7edb382ac1"},{"id":"compliance","sha256":"f5c135da3297a461"},{"id":"design-foundations","sha256":"eaba20e7a04d3a12"},{"id":"document-shapes","sha256":"2976697eb26fd19c"},{"id":"ecommerce","sha256":"67d9c5ef596a25df"},{"id":"elevenlabs","sha256":"7f4d0a7c2a7575bf"},{"id":"industry-playbooks","sha256":"274d33452dd0b0cd"},{"id":"measurement","sha256":"affb1134c0d8eacb"},{"id":"media-generation","sha256":"1d15c61f8b1af741"},{"id":"out-of-home","sha256":"88ecc2c66dae5015"},{"id":"platform-specs","sha256":"eb370fdb4798e5bb"},{"id":"studio-catalogue","sha256":"2ae4a7c0a8031aff"},{"id":"taste","sha256":"9a837df56a76a5c5"}
+  {"at":"2026-12-20T12:34:16.376+04:00","job":"INT-social-soc07-live","order":"soc07-live","step":"social-write","role":"copywriter","provider":"anthropic","model":"claude-sonnet-5-5","units":{"tokensIn":55769,"tokensOut":1623,"cacheRead":52047,"cacheWrite":3720},"kind":"models","priceTable":"tools/lib/usage-prices.json","priceRows":[],"costUsd":0.036319,"estimateUsd":0.233976,"basis":"reported","outcome":"ok","status":200,"callId":"ac5baeb7-7750-40b7-94cd-7a07e0f3dcce","requestId":"b7b385c3-e052-4331-b1f4-c371c2d1181e","agent":"copywriter","packs":[{"id":"copywriter","sha256":"cd1154662fd311e9"},{"id":"ai-search","sha256":"3df73d7edb382ac1"},{"id":"compliance","sha256":"f5c135da3297a461"},{"id":"design-foundations","sha256":"eaba20e7a04d3a12"},{"id":"document-shapes","sha256":"2976697eb26fd19c"},{"id":"ecommerce","sha256":"67d9c5ef596a25df"},{"id":"elevenlabs","sha256":"7f4d0a7c2a7575bf"},{"id":"industry-playbooks","sha256":"274d33452dd0b0cd"},{"id":"measurement","sha256":"affb1134c0d8eacb"},{"id":"media-generation","sha256":"1d15c61f8b1af741"},{"id":"out-of-home","sha256":"88ecc2c66dae5015"},{"id":"platform-specs","sha256":"eb370fdb4798e5bb"},{"id":"studio-catalogue","sha256":"2ae4
+result: not made, "review held (4ts)"

@@ -1,12 +1,15 @@
 // A website job ready to deliver (LEDGER 4qt): the build, the floor,
 // the client's approval and the site bar, for the zip tests.
 import { expect } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import { REQUIRED_CHECKS } from "@payroll/marketing-site-check/bar";
 import {
   marketingFileSiteBar, marketingFinalApproval, marketingMemoryStore,
-  marketingOpenJob, marketingStartJobStep, type MarketingJobEnv,
-  type MarketingStore,
+  marketingOpenJob, marketingRecordAsset, marketingStartJobStep,
+  type AssetRightsContext, type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
 import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
@@ -19,17 +22,35 @@ export const SITE = [
   { path: "assets/app.css", bytes: Buffer.from("h1{color:#c60}") },
   { path: "assets/logo.svg", bytes: Buffer.from("<svg/>") }];
 
-/** The licence lines and reports a delivery needs (rival rows WU-6),
- * for the tests that deliver; the real ones come from the host. */
+/** The two reports a delivery needs, as text (the real ones come from
+ * the host's tools), the rights context a delivery reads licence lines
+ * with, and the records of the assets of SITE. */
 export const REPORT_TEXT = "# Report\n\nNo findings to act on in this "
   + "fixture. Written by the test kit so that a delivery has both "
   + "reports; the real tools make the real ones.\n";
-export const reportsFor = (files: readonly { path: string }[]) => ({
-  licences: files.filter((f) => /\.(svg|png|jpe?g|webp|woff2?)$/i
-    .test(f.path)).map((f) => ({ path: f.path, licence: "Made for this "
-    + "client; commercial use on the client's site",
-  holder: "the client" })),
-  scan: REPORT_TEXT, audit: REPORT_TEXT });
+export const reportsFor = (_files?: unknown) => ({ scan: REPORT_TEXT,
+  audit: REPORT_TEXT });
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
+  "..", "..", "..", "..");
+const CONFIG = JSON.parse(readFileSync(path.join(ROOT,
+  "org/asset-rights.json"), "utf8"));
+export const RIGHTS: AssetRightsContext = { config: CONFIG,
+  fontText: (font) => {
+    for (const d of CONFIG.fontDirs as string[]) {
+      const f = path.join(ROOT, d, `${font}-OFL.txt`);
+      if (existsSync(f)) return readFileSync(f, "utf8");
+    }
+    return null;
+  } };
+
+/** Records the one asset of SITE (assets/logo.svg) as made by a model. */
+export async function recordSite(w: W, job = w.job) {
+  const at = w.now();
+  return marketingRecordAsset(w.store, { client: C, jobNumber: job,
+    path: "assets/logo.svg", origin: "made", model: "nano_banana_3",
+    route: "fal", loop: "loop-0001", at });
+}
 
 export async function world(day = 16) {
   const store: MarketingStore = marketingMemoryStore();
@@ -53,7 +74,8 @@ export async function world(day = 16) {
 export type W = Awaited<ReturnType<typeof world>>;
 
 /** The build, the approval and the site bar: ready but for delivery. */
-export async function ready(w: W, between?: () => Promise<unknown>) {
+export async function ready(w: W, between?: () => Promise<unknown>,
+  assets = true) {
   const b = loadFixture("website-build");
   await w.store.create(C, "document", { client: C, jobNumber: w.job,
     envelope: { ...b["envelope"], client: C, version: V },
@@ -74,6 +96,7 @@ export async function ready(w: W, between?: () => Promise<unknown>) {
     cold: { sites: ["a", "b", "c"], scores: Object.fromEntries(win) },
   } as never);
   expect(bar.ok ? "" : bar.message).toBe("");
+  if (assets) expect((await recordSite(w)).ok).toBe(true);
 }
 
 /** The entries of a zip, read back. */

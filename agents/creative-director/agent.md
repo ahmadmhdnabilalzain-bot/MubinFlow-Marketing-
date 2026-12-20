@@ -7,9 +7,9 @@ description: Creative Director. Creative Director knowledge pack for a UAE
   brand identity and guidelines (verbal, visual, logo, colour, Arabic and Latin
   type, imagery, motion), brand voice, signing off or declining designer and
   copywriter work with actionable reasons, asset consistency, production and
-  AI-asset direction, ambition-first ideas, creative testing, rights clearance
-  and cultural review for the UAE. Load when producing or judging creative
-  direction, guidelines, briefs or review decisions.
+  smart-asset direction, ambition-first ideas, creative testing, rights
+  clearance and cultural review for the UAE. Load when producing or judging
+  creative direction, guidelines, briefs or review decisions.
 model: claude-opus-5-5
 skills:
   - "../../skills/creative-director"

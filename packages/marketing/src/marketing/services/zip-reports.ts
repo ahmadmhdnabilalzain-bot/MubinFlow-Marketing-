@@ -14,7 +14,9 @@ export type ZipLicenceLine = { path: string; licence: string;
 /** What a delivery carries besides the site: the licence lines and the
  * two report texts (Markdown) the host made from the finished site. */
 export type ZipReports = { licences: readonly ZipLicenceLine[];
-  scan: string; audit: string };
+  scan: string; audit: string;
+  /** The licence text of each font that ships, beside the font. */
+  licenceTexts?: readonly ZipEntry[] };
 
 export const MARKETING_LICENCE_PATH = "reports/LICENCE.txt";
 export const MARKETING_SCAN_PATH = "reports/scan-report.md";
@@ -66,7 +68,7 @@ export function marketingReportProblems(files: readonly ZipEntry[],
   if (miss.length) out.push(`no licence line for: ${miss.join(", ")}`);
   for (const [what, text] of [["scan report", r.scan],
     ["audit, AI-visibility and schema report", r.audit]] as const) {
-    if (text.trim().length < MARKETING_REPORT_MIN) {
+    if ((text ?? "").trim().length < MARKETING_REPORT_MIN) {
       out.push(`the ${what} is missing or empty`);
     }
   }
@@ -81,7 +83,19 @@ export function marketingReportFiles(name: string,
   return [{ path: MARKETING_LICENCE_PATH, bytes: text(
     marketingLicenceNote(name, files, r.licences)) },
   { path: MARKETING_SCAN_PATH, bytes: text(r.scan) },
-  { path: MARKETING_AUDIT_PATH, bytes: text(r.audit) }];
+  { path: MARKETING_AUDIT_PATH, bytes: text(r.audit) },
+  ...(r.licenceTexts ?? []).filter((t) =>
+    !files.some((f) => f.path === t.path))];
+}
+
+/** Our own fonts (`fonts`) with no licence text beside them in the zip:
+ * an `-OFL.txt` in the font's folder, in the site or added by the
+ * delivery. A client's own font is not ours to give a licence text. */
+export function marketingFontTextsMissing(paths: readonly string[],
+  fonts: readonly string[]): string[] {
+  const folder = (p: string) => p.slice(0, p.lastIndexOf("/") + 1);
+  const txt = paths.filter((p) => /-OFL\.txt$/.test(p)).map(folder);
+  return fonts.filter((f) => !txt.includes(folder(f)));
 }
 
 /** The report paths a listing of a zip lacks. */

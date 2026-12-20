@@ -77,7 +77,7 @@ Arabic and English; 10 musts. A first round exists.
   hours; fixed.
 - Back-translation: the Arabic price line reads "from" as "only": 0, a
   critical. Panel of five: three mark the same word as stiff.
-- Register: 12 of 16 with a 0 on steadiness. One change: white dialect
+- Register: 12 of 16 with a 0 on steadiness. One change: formal Arabic
   throughout.
 - Causes: three of the six faults trace to one cause, the price copied
   from a voice note ([defect root cause](defect-root-cause.md)).

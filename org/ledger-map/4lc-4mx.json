@@ -2107,5 +2107,22 @@
    "tools/rival-gaps.test.mjs"
   ],
   "why": "Four rival rows are owner exceptions; 4ue is for those ids only."
+ },
+ {
+  "id": "4uf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/no-email-marketing.test.mjs"
+  ],
+  "why": "no email marketing; only order service mail is sent"
+ },
+ {
+  "id": "4ug",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": "",
+  "why": "service mail from the owner's Microsoft mailbox, linked later",
+  "note": "no address in repo; outbox holds mail until linked"
  }
 ]

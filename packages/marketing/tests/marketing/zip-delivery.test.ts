@@ -11,7 +11,7 @@ import {
   marketingHostingAnswered, marketingLogEvent, marketingRecordHosting,
 } from "../../src/marketing";
 import {
-  agent, C, client, ready, readZip, reportsFor, SITE, W, world,
+  agent, C, client, ready, readZip, reportsFor, RIGHTS, SITE, W, world,
 } from "./zip-kit";
 
 // 4rz: we guide; we never connect, host, sell or register for a client.
@@ -24,7 +24,7 @@ const keep = (store: Map<string, Buffer>) =>
 const deliver = (w: W, kept = new Map<string, Buffer>()) =>
   marketingDeliverZip(w.env, agent, { client: C, job: w.job,
     version: 1, name: "Rimal Cafe", files: SITE,
-    reports: reportsFor(SITE), keep: keep(kept) });
+    reports: reportsFor(), rights: RIGHTS, keep: keep(kept) });
 const none = (w: W) => marketingRecordHosting(w.env, { client: C,
   jobNumber: w.job, host: "none-yet", registrar: "not yet chosen",
   dnsHolder: "unknown", at: w.now(), by: client });

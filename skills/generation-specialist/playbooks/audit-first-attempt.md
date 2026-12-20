@@ -81,7 +81,7 @@ sheet exists before the first paid request.
   the real failure; read the accepted ones against the bar (the five
   leaders' standard: `quality-reviewer`).
 - A model update lands (a new version): re-test the prompts of the top five
-  job kinds; guides change with versions [S23].
+  job kinds; guides change with versions [judgment].
 
 ## Quality gate
 

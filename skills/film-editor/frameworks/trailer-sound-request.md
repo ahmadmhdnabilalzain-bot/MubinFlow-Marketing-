@@ -11,8 +11,7 @@ for the picture. Fill each field; write "none" rather than leave blank.
 - Film, version, rate (24 fps), length in frames, picture lock status.
 - Track: title, BPM, time signature, frames in a bar, licence row
   (medium, territory, term). Whole bars only: say which bars to cut to.
-- Mix target by route: social at the loudness setting the pack names
-  (EBU R 128 as a provisional setting, -23 LUFS, -1 dBTP [S9]); cinema
+- Mix target by route: social at the platform's own loudness spec; cinema
   at the sales house's figure, measured as Leq(m) in the room (82 dB
   in the UAE rate card read [S31]); never one number for both.
 

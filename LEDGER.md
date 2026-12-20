@@ -8416,3 +8416,19 @@ The owner's words are in
   enterprise plans; we sell to UAE businesses directly) and
   website.figma.cap31 (a tool for leaving a product that ends on
   1 February 2027). The other Figma rows stay open as work.
+- **4uf** (2026-12-20) Owner, on email: "We don't do marketing
+  campaigns for emails ... We don't have that service ... I don't want
+  to get involved in email marketing campaigns ... I have already an
+  email." Rule: MubinFlow - Marketing offers no email marketing
+  service and sends no campaign or bulk email for anyone; the
+  email-and-messaging service stays unavailable and the client
+  campaign sender (packages/connect-email) is not wired to any order.
+  The only mail sent is the order's own service mail to the person who
+  placed the order (confirmations, sign-off links, delivery, support
+  replies). Which mailbox sends it is the owner's existing one; the
+  lead's Mailgun recommendation is withdrawn.
+- **4ug** (2026-12-20) Owner, on the sending mailbox: "It's a Microsoft
+  email ... I can link it to you later." Rule: the order service mail
+  of 4uf is sent from the owner's existing Microsoft mailbox, linked
+  by the owner himself later; its address is never written in the
+  repository. Until it is linked, mail stays queued in the outbox.

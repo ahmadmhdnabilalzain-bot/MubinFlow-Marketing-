@@ -13,12 +13,9 @@ Arabic text alone, and clear every flag before the brief goes out.
 
 ## Budget
 
-- Stated budget: AED 60,000, read as media plus the agency price.
-- Cost sheet for the creative: AED 7,000, shown with the margin only.
-  The creative is not in the owner's table, so it has no price: the
-  owner sets it. For this brief the owner set AED 35,000.
-- Left for media: 60,000 - 35,000 = AED 25,000, 42 per cent.
-- No discount or floor moves the price (4ch).
+- Pricing is parked (4qq, 4qy): the brief states no price, quote or fee.
+- The client's stated media budget is recorded as the client's own
+  figure and is not read as a price for our work.
 
 ## Questions for the client
 

@@ -30,7 +30,8 @@ compliance or certification is made anywhere in it. Rules:
    loudness as the plain version. Done when loudness and peak match the
    plain file's spec.
 7. **Captions with cues.** Speaker names and meaningful sounds; in the
-   film's language. Done when a native reader of that language has read it.
+   film's language. Done when Arabic has passed the Arabic gate (4me) and other
+   languages have been read back.
 8. **Hand in.** Plain film, described version or track, captions file,
    description text file, transcript, the gap list, the checks run and
    what was not. Done when the hand-over lists each file and its check.

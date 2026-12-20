@@ -13,6 +13,20 @@ record each card face makes of itself, `Piece.rec` in
 `org/card-bans.json`). The rest (balance, focal point, taste) is the
 held judges' rubric.
 
+The same gates bind the digital card page and the email signature
+where an item fits a screen (ruling 1). Each generator makes a record
+of itself (`packages/business-kit/src/surface-rec.ts`, built from the
+cells the markup is written from) and `tools/lib/card-ban-surface.mjs`
+reads it; the map says, item by item, which of print, digital and
+signature it binds (`surfaces` in `org/card-bans.json`). What does not
+fit a screen stays print-only: millimetre margins and sizes, the ink
+share, the QR in millimetres, CMYK and the two faces. On the digital
+page, which is where the owner puts photos, social links, services and
+the one-line about text (item 96), items 1, 3, 6, 7, 16, 17, 29, 76,
+96 and 97 do not bind. The digital page holds text to 4.5:1 and a 20 px
+side inset (the owner's 6 mm at screen scale); the signature holds two
+colours and two weights, and no rule, border or icon row.
+
 ## Part 1: the owner's list, word for word
 
 100 THINGS TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN

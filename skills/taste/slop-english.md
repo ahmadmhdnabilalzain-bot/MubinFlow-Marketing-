@@ -1,5 +1,8 @@
 # English writing slop
 
+The owner's list is in `docs/standards/ui-bans-2.md`, part C; this
+file keeps the method.
+
 Slop is a habit of writing by rule instead of by need. A single tell
 proves nothing; look for several together, or one with no reason.
 [S1] Each tell has a fix. After the fix, restore something specific:

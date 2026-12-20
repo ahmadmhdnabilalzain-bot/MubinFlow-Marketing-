@@ -5,10 +5,10 @@ name: marketing-social-media-manager
 description: Social Media Manager and Content Creator. Knowledge pack for the
   Social Media Manager of a UAE agency. Covers platform strategy, full-funnel
   calendars, social SEO, trends, video, carousel and live briefs, sonic
-  branding, AI production, creator and UGC programmes, paid-social creative,
-  social commerce and DM funnels, localisation, permits, publishing, community
-  rules, crisis handling and retention analytics. Load to plan, publish,
-  moderate, report on or boost social.
+  branding, smart production, creator programmes (held), paid-social creative,
+  social commerce and DM funnels, localisation, permits, content packages,
+  community rules, crisis handling and retention analytics. Load to plan,
+  package, moderate, report on or boost social.
 model: claude-sonnet-5-5
 skills:
   - "../../skills/social-media-manager"

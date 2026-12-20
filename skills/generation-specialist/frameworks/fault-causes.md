@@ -1,8 +1,7 @@
 # Fault causes: from what went wrong to the layer that caused it
 
-Dated 2026-12-11. Built from the 144 public samples in
-`docs/benchmarks/higgsfield/` (83 film, 61 picture, each with a fault line
-from the shot-by-shot viewing) and the pack's [fault catalogue](
+Dated 2026-12-20. Built from public samples read shot by shot and the
+pack's [fault catalogue](
 fault-catalogue.md). Nothing was generated to test a cause (`LEDGER.md`
 4cy), so every cause below is a reading, marked "stated" or "inferred".
 
@@ -77,29 +76,28 @@ Primary layer per sample (a sample with two faults takes the stronger).
 | Dialect | 4 | 14 | 18 |
 | Intent | 1 | 2 | 3 |
 
-Two samples (CI01, CI17) had no fault noted. Reading the table:
+Two samples had no fault noted. Reading the table:
 
 - **Film faults are mostly made in the shot.** Contact (31 mentions),
   morphing (28), jitter and repeats (13), cuts and pop-ins (13) and liquids
   (12) are what the shot put in frame or what changed with no beat. The
   fix is a smaller, simpler shot before it is a better sentence.
 - **Beats carry the long clips.** The 16 beats cases are clips with a cut,
-  a change of state or an entrance. The longest (CI19 at 29 s, HA01 at 44 s)
+  a change of state or an entrance. The longest clips
   fail at the joins, not inside shots.
 - **Picture faults split between grammar and the family.** Seams (20),
   smoothing (19), contact and shadow (14) and soft detail (13) lead. The
   "stated" cases (9 of the 15 in all) are mostly negatives ignored and
   details misread: wording faults a plain positive sentence can remove.
-- **Dialect is real but small.** Stop-motion cadence (OT06, OT10), skin
-  smoothing against a grain request (P12) and tier blur are where a
+- **Dialect is real but small.** Stop-motion cadence, skin
+  smoothing against a grain request and tier blur are where a
   family's default beats the prompt. The remedy is the choice of model.
 - **Intent faults are few and cannot be mended downstream.** Words asked
-  of a picture (P16), a three-change edit (P44) and a method-for-any-
-  image prompt (SE09): no later layer repairs them.
+  of a picture, a three-change edit and a method-for-any-
+  image prompt: no later layer repairs them.
 
 Fifteen cases are "stated": the sample's own notes name the gap between
-ask and result (CI07, CI23, CI24, OT06, OT10, VI10, P12, P22, P32, P38,
-P40, P42, P54, P60, P07). The rest are our reading.
+ask and result. The rest are our reading.
 
 ## The repair order
 
@@ -120,22 +118,20 @@ trace is done before the first call, which is the point of this file.
 - [Film faults](fault-causes-film.md): each film fault code, its cause
   chain, test, repair and accept row.
 - [Picture faults](fault-causes-pictures.md): the same for stills and edits.
-- [Film cases](fault-causes-cases-film.md) and
-  [picture cases](fault-causes-cases-pictures.md): one row per sample.
 
 ## What would turn a reading into a proof
 
 Run when generation is allowed, each as one change against a kept control:
 
-1. CI23: the same prompt with only the rise move, then only the push.
-2. P32 and P40: the same picture with the forbidden word removed and the
-   wanted state written positively.
-3. OT10: stepped-motion wording against a held-frame wording, same model.
-4. VI14: the same bite with the end of contact written.
-5. HA01: the same story as three clips of 15 s with a prop list each.
-6. CI24: the move written without the word "drone".
-7. P12: grain named on one area against a general grain request.
-8. SE09: the same still with one named camera move.
+1. The same prompt with only the rise move, then only the push.
+2. The same picture with the forbidden word removed and the wanted state
+   written positively.
+3. Stepped-motion wording against a held-frame wording, same model.
+4. The same bite with the end of contact written.
+5. The same story as three clips of 15 s with a prop list each.
+6. The move written without the word "drone".
+7. Grain named on one area against a general grain request.
+8. The same still with one named camera move.
 
 Until then the layer tags are a working model, not a measurement.
 
@@ -145,8 +141,7 @@ Until then the layer tags are a working model, not a measurement.
   resolution, strict and clustered. They are not a human review.
 - Prompts were shown in part (the feed truncates long ones); some causes
   rest on the shot breakdown alone.
-- Other families and tools without samples (Seedance Flash and Draft,
-  Wan 2.7, Gemini Omni, Intone, Marketing Studio) have no fault lines here.
+- Models and tools without samples have no fault lines here.
 
 ## Choosing
 

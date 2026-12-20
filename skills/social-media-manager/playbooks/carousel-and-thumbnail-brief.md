@@ -58,7 +58,8 @@ grid reads as one account; vary composition, not logo position.
 ## Review
 
 Use the designer's checks plus these: slide 1 passes the 1-second test
-(a colleague says what it promises); each slide stands on one line;
+(a second agent, reading cold, says what it promises); each slide stands on one
+line;
 text is the same in Arabic and English where the post is bilingual;
 brand colours and fonts from `brand-guidelines`; no stock image of a
 fake patient or customer.

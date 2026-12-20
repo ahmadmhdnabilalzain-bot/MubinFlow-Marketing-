@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { MarketingTask } from "@payroll/contract";
+import { MarketingContentKind, type MarketingTask }
+  from "@payroll/contract";
 import type { ModelSession } from "@payroll/marketing-runner";
 import { scriptOf } from
   "../../marketing/tests/marketing/services/m2a-kit";
@@ -23,13 +24,18 @@ function reading(said: string[]): (t: MarketingTask) => ModelSession {
     } };
 }
 
+/** The owner's price of a piece, set for these tests only (4ml; the
+ * product sets none while prices wait, 4ro): AED 40 of every kind. */
+const OWNER = Object.fromEntries(MarketingContentKind.options.map(
+  (k) => [k, 4_000]));
+
 const rich = { budgets: { contentCreating: "50000.00",
   boostingAndOthers: "0.00" } };
 
 async function calendarSaid(choices: Decisions["choices"]) {
   const said: string[] = [];
   const o = await openPilot({ folder: tempRun(), root: ROOT,
-    session: reading(said) });
+    ownerPriceFils: OWNER, session: reading(said) });
   if (!o.ok) throw new Error(o.message);
   let have = decisionsOf().decisions;
   for (let i = 0; i < 8 && said.length === 0; i += 1) {

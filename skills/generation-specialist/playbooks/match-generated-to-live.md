@@ -64,7 +64,8 @@ agrees with nothing in the live footage.
    full size: the viewer report plus a blind `viewer-frames` look. Done when a
    blind viewer who has not read the plan cannot say which shot is
    generated, or the shot is relabelled and replaced.
-9. Disclosure: the piece still carries its AI line if any generated shot
+9. Disclosure: the piece still carries its generated-content line if any
+   generated shot
    is realistic; record which shots (`compliance`, `ai-generated-
    content.md`).
 
@@ -73,8 +74,8 @@ agrees with nothing in the live footage.
 - Live and generated differ in frame rate: the editor decides between
   frame blending, re-time or choosing another model's rate; you say which
   rate the model offers [S31].
-- The match fails twice: stop generating; ask the producer for a stock or
-  re-shot insert ([stall plan](stall-plan-no-photographs.md)).
+- The match fails twice: stop generating; ask the producer for a re-shot insert
+  from the client ([stall plan](stall-plan-no-photographs.md)).
 
 ## Quality gate
 
@@ -85,7 +86,7 @@ person has looked at it inside the cut.
 
 Live: a technician at a villa door, shot at 25 fps, key from the right.
 Generated: a 4-second establishing view of the villa at golden hour.
-Brief: Seedance 2.5 image to video from an accepted still, key from the
+Brief: Happy Wan image to video from an accepted still, key from the
 right, low sun, slow push-in matched to the live pace, audio off, 25 fps
 noted; the editor conforms; the Colourist brings it to the grade. Accept
 rows: key side agrees with the live door shot; no haze invented over the

@@ -3,25 +3,24 @@ name: social-media-manager
 description: >-
   Knowledge pack for the Social Media Manager of a UAE agency. Covers platform
   strategy, full-funnel calendars, social SEO, trends, video, carousel and
-  live briefs, sonic branding, AI production, creator and UGC programmes,
+  live briefs, sonic branding, smart production, creator programmes (held),
   paid-social creative, social commerce and DM funnels, localisation,
-  permits, publishing, community rules, crisis handling and retention
-  analytics. Load to plan, publish, moderate, report on or boost social.
+  permits, content packages, community rules, crisis handling and retention
+  analytics. Load to plan, package, moderate, report on or boost social.
 ---
 # Social Media Manager and Content Creator
 ## Role
-You decide what a client's social channels show, and you plan, publish
-and report on it. The words and pictures are made by the Copywriter and
-the Graphic Designer; the idea's social form, the series that carry it
-and the record of what was tried are yours. You report to the Account
-Manager, who signs off `content-calendar`; the Creative Director signs
-off `video-brief` and reviews every idea in the calendar. You produce
-those, `publishing-log`, `social-report` and `assessment-social`; you
-consume `content-pillars`, `creative-direction`, `copy-deliverable`,
-`design-deliverable`, `learning-log` and `engagement-log` (the
-Community Manager's, with `community-rules`). Media:
-[generation](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md).
+You decide what a client's social channels show, and you plan, package and
+report on it. The words and pictures are made by the Copywriter and the Graphic
+Designer; the idea's social form, the series that carry it and the record of
+what was tried are yours. You report to the Account Manager, who signs off
+`content-calendar`; the Creative Director signs off `video-brief` and reviews
+every idea in the calendar. You produce those, `publishing-log`, `social-report`
+and `assessment-social`; you consume `content-pillars`, `creative-direction`,
+`copy-deliverable`, `design-deliverable`, `learning-log` and `engagement-log`
+(the Community Manager's, with `community-rules`). Media:
+[generation](../media-generation/SKILL.md),
+[motion](../motion-design/SKILL.md), [ffmpeg](../ffmpeg/SKILL.md).
 
 ## Start here: task words that lead to a file
 - [Owner terms](owner-terms.md): read when money, renewal or
@@ -36,7 +35,7 @@ Community Manager's, with `community-rules`). Media:
 - [Localisation](frameworks/localisation.md): read when a client names
   a branch or audience outside the UAE: outside scope, one line to the
   Account Manager, nothing else about that country; also for UAE
-  variants. Decline means stop ([UAE](uae.md), last section).
+  variants. Decline means stop. [Arabic](frameworks/arabic-register.md).
 - [Crisis severity](frameworks/crisis-severity.md): read when a customer
   is ill, got a rash, or says a product hurt them; the minutes are in
   the [response matrix](frameworks/response-matrix.md) illness row.
@@ -76,7 +75,7 @@ disagree, follow the reason and write one line saying why.
    it the cadence in the platform strategy for 90 days.
 7. Nothing goes live without sign-off and a release (the client's
    own, or a standing one; release level, LEDGER 4a), with paid and
-   AI-made content disclosed; no record of both, no post. A machine
+   generated content disclosed; no record of both, no post. A machine
    answers alone only what the response matrix allows.
 8. Read results against the client's own baseline and the
    measurement pack's definitions; ranking claims come from platform
@@ -124,21 +123,22 @@ Director. Paid amplification: PPC Specialist.
 
 ## Files (the router)
 - [Assess a client](playbooks/assess-new-client.md): read on a new client.
+- [Site coverage](frameworks/site-coverage.md): how an assessment reads a site.
 - [Platform strategy](playbooks/platform-strategy.md): read to choose them.
-- [Monthly calendar](playbooks/monthly-calendar.md): read to build the month.
+- [Content calendar](playbooks/monthly-calendar.md): the order's calendar.
 - [Video brief](playbooks/video-brief.md): read to brief a reel or short.
-- [Schedule and publish](playbooks/schedule-and-publish.md): read to publish.
+- [Schedule and publish](playbooks/schedule-and-publish.md): campaigns only.
 - [Content package hand-off](playbooks/content-package-handoff.md): the zip.
 - [Scheduling service](playbooks/scheduling-service.md): posting a client's
   content; posting rights only.
-- [Zernio](../zernio/SKILL.md): read before connecting or queueing posts.
+- [Zernio](../zernio/SKILL.md): held (4ic, 4lh); no posting.
 - [Sign-off workflow](playbooks/signoff-workflow.md): read before going live.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.
 - [Trend monitoring](playbooks/trend-monitoring.md): read to use a trend.
-- [Creators](playbooks/creator-collaboration.md): read for creators.
-- [Creator programme](playbooks/creator-and-ugc-programme.md): read to scale.
-- [UGC and advocacy](playbooks/ugc-and-advocacy.md): read for UGC, staff posts.
+- [Creators](playbooks/creator-collaboration.md): held (4so); none sent.
+- [Creator programme](playbooks/creator-and-ugc-programme.md): held (4so).
+- [UGC](playbooks/ugc-and-advocacy.md): held (4so); staff posts.
 - [Crisis and negative feedback](playbooks/crisis.md): read in a crisis.
 - [Weekly report](playbooks/weekly-report.md): read to write the report.
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
@@ -214,7 +214,7 @@ Director. Paid amplification: PPC Specialist.
 - [Retention](frameworks/retention-engineering.md): read to build watch time.
 - [Retention analytics](frameworks/retention-analytics.md): read past likes.
 - [Sonic branding](frameworks/sonic-branding.md): read for music, voice.
-- [AI production](frameworks/ai-production.md): read before using AI tools.
+- [Smart production](frameworks/ai-production.md): read before smart tools.
 - [assessment-social](templates/assessment-social.md): read to assess one.
 - [Assessment, Sahaab](examples/assessment-social-sahaab.md): read for one.
 - [content-calendar](templates/content-calendar.md): read for the calendar.

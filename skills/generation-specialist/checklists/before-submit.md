@@ -19,8 +19,8 @@ fail means do not submit.
   duration, quality, bitrate, audio, output format.
 - [ ] The aspect ratio is a field, not only a word in the prompt.
 - [ ] Audio is off where a bed or a voice will be laid.
-- [ ] The prompt follows the model's anatomy: spec for GPT Image 2.6,
-  narrative for a Nano Banana 2.1 cartoon, shot first for Seedance 2.5.
+- [ ] The prompt follows the model's anatomy: a described scene for Nano
+  Banana 3, shot first for the film model.
 - [ ] The prompt holds no words, logo, price, Arabic text or Arabic
   lettering to be drawn; clean areas are described by position.
 - [ ] One subject, one action, one camera move; no hands doing fine work,

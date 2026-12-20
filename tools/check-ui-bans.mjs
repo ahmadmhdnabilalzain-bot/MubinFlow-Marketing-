@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GATES } from './lib/ui-bans.mjs';
 import {
-  EXEMPT_RULE, fixtureProblems, isFixture, readFixtures,
+  exempt, fixtureProblems, readFixtures,
 } from './lib/ui-bans-fixtures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,7 +57,7 @@ export function scanText(relPath, text, fixtures = readFixtures()) {
     if (!g.exts.includes(ext)) continue;
     for (const f of g.detect({ rel: relPath, ext, text })) {
       const here = `${lines[f.line - 1] ?? ''}${lines[f.line - 2] ?? ''}`;
-      if (g.id === EXEMPT_RULE && isFixture(relPath, fixtures)) continue;
+      if (exempt(g.id, relPath, fixtures)) continue;
       if (new RegExp(`ui-bans-allow:\\s*${g.id}\\b`).test(here)) continue;
       out.push({ rule: g.id, line: f.line, why: f.why, file: relPath });
     }

@@ -7237,7 +7237,6 @@
         "elevenlabs",
         "ffmpeg",
         "gemini",
-        "higgsfield",
         "industry-playbooks",
         "judge-standards",
         "measurement",
@@ -7901,10 +7900,8 @@
         "frameworks": 0,
         "playbooks": 0,
         "named": {
-          "count": 1,
-          "files": [
-            "nano-banana.md"
-          ]
+          "count": 0,
+          "files": []
         }
       }
     },
@@ -7915,8 +7912,8 @@
       "validation": "PASS",
       "rules": {
         "checklists": 2,
-        "frameworks": 64,
-        "playbooks": 40,
+        "frameworks": 35,
+        "playbooks": 38,
         "named": {
           "count": 1,
           "files": [

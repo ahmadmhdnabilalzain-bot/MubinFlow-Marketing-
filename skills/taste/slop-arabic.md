@@ -1,11 +1,12 @@
 # Arabic writing slop
 
-For copy written in Arabic or translated into it. These tells come
-from our own practice and need the gulf-reader's attested-usage check
-(`../gulf-reader/frameworks/attested-usage.md`) to confirm; Arabic humanising is
-a small field and no published list covers Gulf copy.
-[S8][judgment] Read the brief for the register first: Gulf dialect,
-formal Arabic or a mix. Never mix inside one line without a reason.
+For copy written in Arabic or translated into it. These tells come from our
+own practice and need the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`) to confirm; Arabic humanising
+is a small field and no published list covers Gulf copy. [S8][judgment] Formal
+Arabic (Modern Standard) is the default; a dialect only when the client asks
+(4rh). Arabic goes through the Arabic gate (4me). The owner's list is in
+`docs/standards/ui-bans-2.md`, part C; this file keeps the method.
 
 ## Register
 

@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## Trigger
 
-QC notes or a client say any of: "fully AI-generated" (for the press
+QC notes or a client say any of: "fully generated" (for the press
 release, a caption, a pitch); a shot was repaired with a real photograph
 or a stock plate; a reviewer watched a handful of clips and wants a
 hard limit for every shot ("no clip holds past four seconds"). The
@@ -16,8 +16,10 @@ claim or a rule leaves the edit.
 ## Part A: what the film may be called
 
 1. List every shot with its source: generated clean, generated then
-   repaired, composited with real material (photograph, footage,
-   stock), filmed, drawn in code. Done when no shot has a blank source.
+   repaired, composited with real material (the client's own
+   photograph or footage), filmed, type or motion animated in code over
+   generated pictures (nothing is illustrated by code). Done when no shot has a
+   blank source.
 2. A film is "fully generated" only if every picture, every sound and
    every on-screen element in every delivered version came from the
    generator and nothing real was composited into it. One composite
@@ -25,7 +27,7 @@ claim or a rule leaves the edit.
    the claim for the whole film, whatever its share of the running time.
    [judgment]
 3. Name what is true instead, in the order of what is largest: "made
-   with AI-generated footage, finished with licensed stock and a
+   with generated footage, finished with licensed stock and a
    photograph" for the worked case below. The copywriter words it, the
    Creative Director and compliance confirm, the client releases; the
    editor does not.
@@ -56,7 +58,7 @@ claim or a rule leaves the edit.
 
 Worked case: tourism film, 14 shots (fictional). Shot 7's hand fixed
 with a composited real photograph; shot 12 a licensed stock skyline. The
-client wants "fully AI-generated" in the release. Answer: 12 shots are
+client wants "fully generated" in the release. Answer: 12 shots are
 clean generations, 1 composite, 1 stock; the claim is false. Offer the
 true line, ask for the stock licence row to confirm press use, and hold
 the release until the Creative Director signs the wording.
@@ -97,8 +99,8 @@ not adopted. A second sample of 10 mixed clips runs next.
 
 Nested rates (per clip, band, venue) are read as in generated faults,
 section Nested rates: denominators, a table, conditional multiplication,
-a venue table apart. The test plan uses the reader panel and
-`viewer-frames`, not human viewers.
+a venue table apart. The test plan uses the video note
+(4or, 4ox), not human viewers.
 
 ## Quality gate
 

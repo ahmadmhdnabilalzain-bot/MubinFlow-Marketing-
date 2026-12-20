@@ -2,9 +2,9 @@
 
 ## Trigger
 
-A package client (16 or 24 pieces a month) is about to have a plan
-made. Before any plan, the study reads the client's own account (the
-last 30 posts) in full, against the five rivals the agency already
+A social package client is about to have a plan made (4ez, 4fa).
+Before any plan, the study reads the client's own account (the last 30
+posts) in full, against the five rivals the agency already
 holds for the client's category. You do not search for rivals: they
 come from the stored file `org/category-rivals.json`, Dubai being the
 bar for every emirate. The assessment is the first look; this is the
@@ -31,16 +31,37 @@ public read of accounts and its video reader, the sizing.
    where the client's gap needs it. Write the client's gap against
    the five, not a new rival search.
 
+## Download the last 30 posts of each account
+
+The client's account and each of the five rivals: the 30 most recent
+posts by date, reels included; a pinned post older than those 30 is
+left out (4fa). The posts are downloaded and kept outside git, so each
+generated piece can later be compared side by side with the exact
+pieces it has to beat. The downloader reads public profiles signed
+out and paced, with no log-in and no workaround of a wall; a wall is
+recorded. Files are for study and comparison only, never republished.
+
+## A report per piece
+
+Each downloaded piece is watched once and gets its own report, kept by
+file fingerprint so nothing is watched twice: the reference (account,
+post address, date, fingerprint, stills at timecodes); what it is;
+shot-by-shot structure; effects; sound (track, voice, effects,
+loudness); text on screen; hook; cover; caption; visible results; what
+works, what is weak, and the direction to beat it. Planning comes from
+these reports, before anything is generated.
+
 ## Read everything, watch everything
 
-For the client, over its last 30 posts (and for a rival post you
+For each account, over its last 30 posts (and for a rival post you
 re-read, the same way):
 
 1. Read every post: date, format (reel, motion graphic, carousel,
    picture, story highlight), caption language, hook, call to action,
    product shown, visible counts, paid label.
-2. Watch every video through the host's video reader, which samples
-   frames and describes them. Where a video was not read, write "not
+2. Watch every video through the host's video reader: a Gemini Flash
+   note plus code-measured figures; no frames go to Claude (4or, 4ox). Where a
+   video was not read, write "not
    watched" and count it. Never write a quality verdict on an
    unwatched video.
 3. Take stills: the cover, the first frame, one mid frame and the last
@@ -76,8 +97,8 @@ Compute from the sheet, per account, and state the sample:
 - Gap: a content type, a language, a product or a customer question
   that the account never covers (list from the site profile and the
   customers' questions, and tick).
-- Repetition: three or more of the last 12 posts that share one hook
-  or one layout; the same product shown the same way twice in a month.
+- Repetition: three or more of the last 30 posts that share one hook
+  or one layout; the same product shown the same way twice in the 30.
 - Dullness: a first frame that does not move, or a first line that is
   the brand name; a feed where 70 per cent or more of posts are one
   format; no post a stranger would send to a friend.
@@ -107,8 +128,8 @@ write a bar for a type the account will not make.
 
 ## The plan from the study
 
-1. Plan the 24-piece package once; the 16-piece package is
-   a subset of its rows. See [the packages](monthly-calendar.md).
+1. Plan the package ordered once (package sizes wait for prices). See
+   [the content calendar](monthly-calendar.md).
 2. Give each piece its type, hook and cover, and the gap it fills.
 3. Hand each piece to scripting with its bar; the script says how it
    beats it.

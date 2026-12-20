@@ -115,7 +115,7 @@ orders.
 - **Arabic and English:** the client may want the pack in Arabic;
   the Arabic editor reviews it; numbers stay identical; right-to-left
   tables are rendered and read back by `packages/arabic-check`, and the
-  reader panel passes the Arabic (checked by automated readers).
+  Arabic gate (4me) passes the Arabic (checked by automated readers).
 
 ## Failure modes
 

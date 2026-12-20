@@ -67,7 +67,7 @@ import {
   marketingConceptAdjustKey, MarketingGuideDraft, MarketingGuideTask,
   MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
-  MarketingFollowUp,
+  MarketingFollowUp, MarketingAssetRecord, marketingAssetKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -291,6 +291,9 @@ export const MARKETING_COLLECTIONS = {
   // message to or from the client, and the follow-ups the flow raises.
   "job-delivery": def(MarketingJobDelivery, marketingDeliveryKey, true),
   "client-message": def(MarketingClientMessage, (r) => r.id, true),
+  // Where each asset of a site came from (WU-6): the delivery states
+  // its licence line from this record. Written once.
+  "asset-record": def(MarketingAssetRecord, marketingAssetKey, true),
   "client-followup": def(MarketingFollowUp, (r) => r.id),
   // The options a step showed and the pick (LEDGER 4nz): only added to.
   "shown-options": def(MarketingShownOptions, marketingShownOptionsKey,

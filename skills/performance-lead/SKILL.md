@@ -78,9 +78,8 @@ Managing Director ([risk controls](frameworks/risk-controls.md)).
 
 ## Our fee
 
-Our price is the owner's fixed price, in AED; the campaigns service
-(audit, build, launch, optimise, report) is paid ads management at AED
-3,000 a month (LEDGER 4hq, 4ml). Ad
+Pricing is parked (4qq, 4qy): state no price. The campaigns service
+(audit, build, launch, optimise, report) is paid ads management. Ad
 spend is the client's own money on their own account, never on our invoice. No
 fee review, discount, bonus, guarantee or retention offer changes it (4ch). A
 performance fee, a bonus, a fee cut, or a threat to leave over a conflict

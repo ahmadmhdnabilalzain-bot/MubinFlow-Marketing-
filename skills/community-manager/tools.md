@@ -87,8 +87,8 @@ not quoted. Windows and limits are in
   Set crisis alerts and judge spikes with the thresholds in the
   [social-listening](../social-listening/SKILL.md) pack (see
   crisis-thresholds.md).
-- To read public posts, comments or ads of other accounts, load
-  [scrapecreators](../scrapecreators/SKILL.md) first.
+- To read public posts, comments or ads of other accounts, read the
+  public page; [scrapecreators](../scrapecreators/SKILL.md) is held (4ic).
   Use only a tool the host has connected; never paste a customer's data
   into an outside service.
 - A translator is for reading a comment you cannot read, never for

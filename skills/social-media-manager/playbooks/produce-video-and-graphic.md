@@ -53,7 +53,7 @@ goes in the `publishing-log` row. The asset then follows the
      (tips, lists, offers) using the brand kit.
    - Edit: cut supplied footage with a video editor: hook first,
      captions on, one idea per beat, vertical safe areas.
-   - AI generation: only for abstract or illustrative shots, never for
+   - smart generation: only for abstract or illustrative shots, never for
      a realistic person, a patient, a technician or a product claim.
    - Programmatic: scripts that assemble clips, captions and voice from
      data (for example, rendering many store or branch variants from
@@ -87,19 +87,19 @@ goes in the `publishing-log` row. The asset then follows the
    reader. [S19]
 4. Export PNG or JPEG at the required size; keep the editable source.
 
-## AI generation rules
+## smart generation rules
 
-- Label realistic AI content on each platform: Meta's AI info
+- Label realistic generated content on each platform: Meta's AI info
   [S77][S78], TikTok's creator label and `is_aigc` flag [S82][S89],
   YouTube's AI use setting [S43], Pinterest's AI-modified toggle
   [S102][S107]. Record tool and prompt in the production note.
-- No AI-made patients, doctors, customers or "before and after" for a
+- No generated patients, doctors, customers or "before and after" for a
   clinic; no AI people presented as real staff or reviewers.
 - No AI imitation of a real person's face or voice without written
   consent; no AI logos or brand marks that replace the brand's.
 - Check output for text errors (Arabic lettering is often garbled),
   extra fingers, impossible products, cultural slips (dress, gestures).
-- Keep the Creative Director informed when a series is AI-assisted.
+- Keep the Creative Director informed when a series is smart-assisted.
 
 ## Quality gate
 

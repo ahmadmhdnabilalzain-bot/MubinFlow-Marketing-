@@ -7,8 +7,9 @@ import {
   MarketingScope,
   marketingKindsWithoutCatalogue,
 } from "@payroll/contract";
-import { marketingCanBoost, marketingScope }
-  from "../../src/marketing/scope";
+import {
+  MARKETING_NOT_BOUGHT, marketingCanBoost, marketingScope,
+} from "../../src/marketing/scope";
 import { scopeInput, CLIENT } from "./e4-kit";
 
 const run = (over = {}) => {
@@ -218,5 +219,19 @@ describe("4c: the scope uses the catalogue rule", () => {
     const choice = { client: CLIENT, mode: "boxes",
       kinds: ["image", "shoppable"] } as never;
     expect(run({ choice }).inScope).toContain("organic-social");
+  });
+});
+
+describe("4ri: a service on offer is in scope only when bought", () => {
+  it("search optimisation and logo identity need a purchase", () => {
+    const none = run();
+    for (const id of ["search-optimisation", "logo-identity"]) {
+      expect(none.inScope).not.toContain(id);
+      expect(reason(none, id)).toBe(MARKETING_NOT_BOUGHT);
+    }
+    const bought = run({ purchased: ["search-optimisation",
+      "logo-identity"] });
+    expect(bought.inScope).toEqual(expect.arrayContaining([
+      "search-optimisation", "logo-identity"]));
   });
 });

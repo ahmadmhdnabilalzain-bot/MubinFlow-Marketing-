@@ -7,6 +7,8 @@
 import { prerender } from "react-dom/static";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+afterEach(() => { vi.unstubAllEnvs(); }); // a failed test must not leak
+
 const hoisted = vi.hoisted(() => ({
   lang: { value: "en" as "en" | "ar" },
 }));
@@ -39,7 +41,7 @@ vi.mock("next-intl/server", async () => {
 
 vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "C-0042", person: "p-1",
-    role: "client-owner",
+    role: "client-owner", reader: "client" as const,
     signer: { name: "Noor Owner", role: "client-owner" } }),
 }));
 vi.mock("../src/app/client/actions", () => Object.fromEntries(
@@ -67,12 +69,32 @@ const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
 grossFils: 96_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 
+vi.mock("../src/server/api-call", async () => {
+  const { home, orders } = await import("@payroll/marketing-client-api");
+  return { readApi: async (run: unknown) => run === home
+    ? { ok: true as const, value: { firstName: "Noor", waiting: 1,
+      openQuestions: 1, setup: { done: 2, of: 6 }, targets: [] } }
+    : run === orders ? { ok: true as const, value: { orders: [{
+      id: "o-1", tier: "standard", period: { start: "2026-12-20",
+        end: "2027-02-02" }, state: "paid", stage: "in-progress",
+      job: "C-0042-J001" }] } }
+      : { ok: false as const, code: "refused", message: "x" } };
+});
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ok({ orders: [order],
     invoices: [{ number: "INV-2026-0001", issuedOn: "2026-12-01",
       grossFils: 48_000, order: "o-1" }] }),
   offeredTiers: async () => ok({ version: 1, tiers: [tier] }),
   priced: async () => [tier],
+}));
+vi.mock("../src/server/api-call", () => ({
+  readApi: async (route: unknown) => ({ ok: true as const,
+    value: route === (await import("@payroll/marketing-client-api")).home
+      ? { firstName: "Noor", waiting: 0,
+      openQuestions: 0, setup: { done: 1, of: 4 }, targets: [] }
+      : { orders: [{ id: "o-1", tier: "standard",
+        period: { start: "2026-12-20", end: "2027-02-02" },
+        state: "paid", stage: "in-progress", job: null }] } }),
 }));
 vi.mock("../src/server/data/mine-ask", () => ({
   asksOf: async () => ok([

@@ -1,0 +1,75 @@
+// The logo order's records (LEDGER 4rp, 4qx, 4rn): the events of an
+// order and its file, kept in the service's own records so the host
+// needs no folder. The order is paid only by the verified payment the
+// host hands to `markLogoPaid`; nothing else adds the `paid` event.
+import type { LogoEvent } from "./logo-order";
+import type { LogoEvents } from "./logo-ports";
+import type { ServiceRecords } from "./records";
+
+const EVENTS = "logo-events";
+const FILE = "logo-order-file";
+
+/** What the order file keeps: who, when opened, the verified payment's
+ * proof, and whether the client is regulated (silence never approves
+ * a regulated client's work). */
+export type LogoFile = { client: string; order: string; opened: string;
+  business?: string; regulated: boolean;
+  payment?: { event: string; amount: number; currency: string;
+    at: string } };
+
+/** The verified payment, as `paymentRecord` makes it. */
+export type VerifiedLogoPayment = { paid: boolean; event: { id: string;
+  amount: number; currency: string; at: string } };
+
+const key = (c: string, o: string) => `${c}/${o}`;
+
+/** The events of every logo order, over the service's records. */
+export function logoEvents(r: ServiceRecords): LogoEvents {
+  return {
+    async orders(client) {
+      return (await r.list<LogoFile>(FILE))
+        .filter((x) => x.value.client === client)
+        .map((x) => x.value.order);
+    },
+    async list(client, order) {
+      return await r.get<LogoEvent[]>(EVENTS, key(client, order)) ?? [];
+    },
+    async add(client, order, e) {
+      const was = await r.get<LogoEvent[]>(EVENTS, key(client, order))
+        ?? [];
+      await r.put(EVENTS, key(client, order), [...was, e]);
+    },
+  };
+}
+
+export const logoFileOf = (r: ServiceRecords, client: string,
+  order: string) => r.get<LogoFile>(FILE, key(client, order));
+
+/** Opens an order whose brief the client confirmed in the sign-up flow
+ * (the read-back); nothing is paid and nothing is made. Once. */
+export async function openLogoOrder(r: ServiceRecords, o: {
+  client: string; order: string; at: string; business?: string;
+  regulated: boolean }): Promise<LogoFile> {
+  const was = await logoFileOf(r, o.client, o.order);
+  if (was) return was;
+  const file: LogoFile = { client: o.client, order: o.order,
+    opened: o.at, regulated: o.regulated,
+    ...(o.business ? { business: o.business } : {}) };
+  await r.put(FILE, key(o.client, o.order), file);
+  const ev = logoEvents(r);
+  await ev.add(o.client, o.order, { kind: "intake" });
+  await ev.add(o.client, o.order, { kind: "brief-confirmed" });
+  return file;
+}
+
+/** The only door that pays a logo order: the verified event, once. */
+export async function markLogoPaid(r: ServiceRecords, client: string,
+  order: string, rec: VerifiedLogoPayment): Promise<boolean> {
+  const f = await logoFileOf(r, client, order);
+  if (!f || f.payment || rec.paid !== true) return false;
+  await r.put(FILE, key(client, order), { ...f, payment: {
+    event: rec.event.id, amount: rec.event.amount,
+    currency: rec.event.currency, at: rec.event.at } });
+  await logoEvents(r).add(client, order, { kind: "paid" });
+  return true;
+}

@@ -1777,39 +1777,6 @@ page was opened.
 - supports: not seen: the page answered 403 and its robots file
   disallows reading it; no claim rests on it
 
-## S185
-- title: Cannes Lions entry kit (page)
-- publisher: Cannes Lions
-- url: https://www.canneslions.com/awards/awards-support/entry-kit
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: two kits a year: one with each category's material
-  requirements and definitions, one with the rules and terms; the rules
-  kit for 2027 is due in January 2027, so read the year's kit before
-  any entry
-
-## S186
-- title: D&AD Awards (page)
-- publisher: D&AD
-- url: https://www.dandad.org/awards/d-ad-awards
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: Pencil tiers (Wood, Graphite, Yellow, Black; White in the
-  impact categories); the show calls its awards deliberately tough to
-  win
-
-## S187
-- title: Effie Worldwide (effectiveness framework pages)
-- publisher: Effie Worldwide
-- url: https://effie.org/about/effectiveness-framework
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: not seen: the address answered 404; no claim rests on it.
-  The case-note structure in the award-craft file is judgment
-
 ## S188
 - title: Meta conversion lift testing (page)
 - publisher: Meta
@@ -2502,18 +2469,6 @@ page was opened.
   partnership label and keep an approved-creator list; creators give
   permission per post to promote organic branded content as
   partnership ads
-
-## S15012
-- title: Judging (evaluation and scoring criteria)
-- publisher: Effie Worldwide
-- url: https://effie.org/judging/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: three judging rounds (first, final, grand); four scores per
-  case from the Effie Framework, weighted toward results; a category
-  can have zero or several winners; written case and creative work
-  both judged
 
 ## S15013
 - title: How to recover and secure a hacked Instagram profile

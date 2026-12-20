@@ -100,7 +100,7 @@ test("Router names the playbook for each task", () => {
 
 test("owner lines are corrected", () => {
   has("owner-terms.md", "two revision rounds", "4qr rounds");
-  has("frameworks/accept-rows.md", "part of every order", "4qr rounds");
+  has("frameworks/accept-rows.md", "two for a website or a logo", "4qr rounds");
   has("playbooks/write-a-refusal.md", "nearest workable route", "4gi");
 });
 
