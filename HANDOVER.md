@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T16:46Z
+Updated: 2026-12-20T16:55Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -43,9 +43,12 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   checks 1 to 7 at 0). Owner lifted review and judge for pool exams
   only (4va); maker, reviewer and judge share one pool (4vc); caching
   guarded (4vb).
-- Running now (16:50), cloud: W-CI-GREEN, FIX-REACH, FIX-CUTS,
-  gu-ads-form, W-EXAM-LIFT, W-CACHE-GUARD, gu-soc-wire, FIX-SPLITS;
-  in-session: fix-integ-1 (old pins, exports), fix-rows-1 (gap rows).
+- Merged 16:55: w-ci-green, gu-ads-form, fix-rows-1 (gaps 47 to 37
+  open), fix-integ-1. check:a red only on 2 ui-bans in
+  start/social/page.tsx (gu-soc-wire fixes). pool-map-3b test 5 open
+  (FIX-CUTS).
+- Running now (16:55), cloud: FIX-REACH, FIX-CUTS, W-EXAM-LIFT,
+  W-CACHE-GUARD, gu-soc-wire, FIX-SPLITS, gu-ads-machine.
   Next wave after gu-ads-form: gu-ads-machine.
   16:20: the lead-edit guard (4bw) wrongly blocked claude/gu-* and
   claude/fix-* workers; widened in 475bc1fa8, workers told to merge
