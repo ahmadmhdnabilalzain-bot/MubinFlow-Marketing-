@@ -80,6 +80,9 @@ importers:
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../../packages/watch
+      '@payroll/marketing-worker-service':
+        specifier: workspace:*
+        version: link:../../packages/worker-service
       '@radix-ui/react-slot':
         specifier: 1.5.2
         version: 1.5.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1038,6 +1041,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-ai-visibility':
+        specifier: workspace:*
+        version: link:../ai-visibility
       '@payroll/marketing-brand-kit':
         specifier: workspace:*
         version: link:../brand-kit
@@ -1101,9 +1107,6 @@ importers:
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../pay-stripe
-      '@payroll/marketing-pay-telr':
-        specifier: workspace:*
-        version: link:../pay-telr
       '@payroll/marketing-public-provider':
         specifier: workspace:*
         version: link:../public-provider
@@ -1116,6 +1119,9 @@ importers:
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../signup
+      '@payroll/marketing-site-audit':
+        specifier: workspace:*
+        version: link:../site-audit
       '@payroll/marketing-site-deploy':
         specifier: workspace:*
         version: link:../site-deploy
@@ -1484,19 +1490,6 @@ importers:
         version: 4.23.15
 
   packages/pay-stripe:
-    dependencies:
-      '@payroll/marketing':
-        specifier: workspace:*
-        version: link:../marketing
-      '@payroll/marketing-signup':
-        specifier: workspace:*
-        version: link:../signup
-    devDependencies:
-      '@types/node':
-        specifier: 22.20.7
-        version: 22.20.7
-
-  packages/pay-telr:
     dependencies:
       '@payroll/marketing':
         specifier: workspace:*
@@ -2539,9 +2532,15 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-connect-zernio':
+        specifier: workspace:*
+        version: link:../connect-zernio
       '@payroll/marketing-pilot':
         specifier: workspace:*
         version: link:../pilot
+      '@payroll/marketing-queue':
+        specifier: workspace:*
+        version: link:../queue
     devDependencies:
       '@types/node':
         specifier: 22.20.7

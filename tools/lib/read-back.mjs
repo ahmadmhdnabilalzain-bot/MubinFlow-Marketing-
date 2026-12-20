@@ -13,6 +13,15 @@ import crypto from 'node:crypto';
 import { languagesOf, launchDateOf } from './visual-flow-amend.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { amendmentsText } from './visual-flow-amend.mjs';
+import {
+  arabicNameFaults, listOf, marketingFaults,
+} from './product-names.mjs';
+import {
+  amendmentCount, missingFacts, requiredFacts,
+} from './read-back-facts.mjs';
+
+const NAMES = listOf(JSON.parse(fs.readFileSync(new URL(
+  '../../org/product-names.json', import.meta.url), 'utf8')));
 
 export const READ_BACK_SEAT = 'quality-reviewer';
 const FREE_STEPS = ['client-brief'];
@@ -78,7 +87,7 @@ export function factDiff(brief, back) {
 
 /** Faults of the page itself: one page, both languages, and the facts
  * it claims are on the page in words. */
-export function summaryProblems(s, facts) {
+export function summaryProblems(s, facts, signed) {
   const out = [];
   const words = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean)
     .length;
@@ -104,6 +113,16 @@ export function summaryProblems(s, facts) {
       }
     }
   }
+  for (const l of ['en', 'ar']) {
+    for (const f of marketingFaults(String(s?.[l] ?? ''), NAMES)) {
+      out.push(`the ${l} summary: ${f.rule} (${f.hit})`);
+    }
+  }
+  if (signed) out.push(...missingFacts(s, signed.required,
+    signed.amendments));
+  for (const f of arabicNameFaults(String(s?.ar ?? ''), NAMES)) {
+    out.push(`the ar summary writes a product name in Arabic (${f.hit})`);
+  }
   return out;
 }
 
@@ -117,7 +136,31 @@ export function taskOf(order) {
     + 'Name every colour hex and every product, each group as one compact '
     + 'line of names only (for example "Coming soon: A, B, C."), and '
     + 'restate each amendment in one short sentence, so every name fits '
-    + 'the word limit; count the words before you answer. '
+    + 'the word limit; count the words before you answer. Product names '
+    + 'stay in Latin letters everywhere, in the Arabic page too, as '
+    + '"MubinFlow - <Name>" or the bare name (write "Marketing", never an '
+    + 'Arabic word for the product). MubinFlow - Marketing is Live and '
+    + 'its Start opens our client app; only Marketing is self-serve, the '
+    + 'other products lead to Contact with the product preselected. '
+    + 'Keep every signed fact, in both languages, in this compact form: '
+    + 'the maker, the licence line, Privacy and Terms (carried over, or '
+    + 're-edited keeping their legal substance where an amendment says '
+    + 'so), copy '
+    + 'and pictures written and made by us with no placeholders, the '
+    + 'official logos, fonts ours, never pure white, the email form, the '
+    + 'pages, the launch, a Products section naming each of the seven '
+    + 'tailored products with its own detailed product page, the rule '
+    + 'that all copy is rewritten and upgraded, never carried over, '
+    + 'that every product is an all-in-one system for its sector (it '
+    + 'covers every part of a company\'s work, smooths workflow and '
+    + 'reporting, connects with smart tools; never only a CRM or ERP), '
+    + 'one line per filed product source ("Insurance Brokers: Live; '
+    + 'facts from the MubinFlow product repository"; Coming soon for '
+    + 'Projects Management and Factories; never the source\'s own name), '
+    + 'and one numbered line per amendment ("1.", '
+    + '"2."). One language per page: the English page names the buttons '
+    + 'Start and Book a demo, with no Arabic script at all; the Arabic '
+    + 'page names them ابدأ and احجز عرضاً, never in English. '
     + 'Answer with JSON only: '
     + '{"summary":{"en":"","ar":""},"facts":{"languages":["en","ar"],'
     + '"colours":["RRGGBB"],"brandKind":"","deliverableCount":0,'
@@ -154,13 +197,23 @@ export async function readBack(order, deps) {
   return recordReadBack(order, got, deps);
 }
 
+/** The signed facts the page must keep, and the amendments' count. */
+export function signedOf(order) {
+  const i = intakeOf(order) ?? {};
+  const text = JSON.stringify({ brief: i.brief ?? {}, d: i.deliverables
+    ?.list ?? [] });
+  return { required: requiredFacts(text, JSON.stringify(
+    order.amendments ?? []), order.materials ?? []),
+    amendments: amendmentCount(order) };
+}
+
 /** What the seat answered, checked and recorded: the same diff, page
  * faults and client queue whoever asked the seat (a model, or a test's
  * stub translator). `got` is { summary: {en, ar}, facts }. */
 export function recordReadBack(order, got, deps = {}) {
   const facts = factsOf(order);
   const diff = factDiff(facts, got.facts);
-  const faults = summaryProblems(got.summary, got.facts);
+  const faults = summaryProblems(got.summary, got.facts, signedOf(order));
   const at = deps.now ?? new Date().toISOString();
   const lang = clientLangOf(order);
   const held = diff.length > 0 || faults.length > 0;

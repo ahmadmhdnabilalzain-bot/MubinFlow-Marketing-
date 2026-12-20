@@ -1,0 +1,278 @@
+{
+  "note": [
+    "What a client of the social content order reads, in both",
+    "languages (LEDGER 4rs). Plain words: no id, no rule number, never",
+    "a person of ours who will answer (4qp). A line is one string or a",
+    "list of strings joined with nothing between. The Arabic is formal",
+    "Modern Standard Arabic and awaits its gate record (4me): it is",
+    "listed in apps/web/arabic-attest.md until then."
+  ],
+  "lines": {
+    "intake": {
+      "en": [
+        "Tell us about your business and what you want to post. Your ",
+        "brief is read back to you before anything is made."
+      ],
+      "ar": [
+        "أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل ",
+        "البدء بأي عمل."
+      ]
+    },
+    "payment": {
+      "en": [
+        "Your brief is confirmed. Pay for your content package to start: ",
+        "your first posts are ready minutes after payment."
+      ],
+      "ar": [
+        "تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك ",
+        "بعد دقائق من الدفع."
+      ]
+    },
+    "making": {
+      "en": [
+        "Payment received. We are writing and designing your first ",
+        "{count} posts now, in English and Arabic."
+      ],
+      "ar": [
+        "وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها {count}، ",
+        "بالإنجليزية والعربية."
+      ]
+    },
+    "preview": {
+      "en": [
+        "Your post for {day} on {platform} is ready. Sign in to approve ",
+        "it or tell us what to change. Posts with no answer in {hours} ",
+        "hours are approved for you."
+      ],
+      "ar": [
+        "منشورك ليوم {day} على {platform} جاهز. سجّل الدخول لاعتماده أو ",
+        "لإخبارنا بما تريد تغييره. المنشور الذي لا يصلنا ردٌّ عليه خلال ",
+        "{hours} ساعة نعتمده نيابةً عنك."
+      ]
+    },
+    "reminder": {
+      "en": [
+        "A reminder: your post for {day} on {platform} is waiting for ",
+        "you. With no answer it is approved for you in {left} hours."
+      ],
+      "ar": [
+        "تذكير: منشورك ليوم {day} على {platform} بانتظارك. إن لم يصلنا ",
+        "ردّ فسنعتمده نيابةً عنك بعد {left} ساعة."
+      ]
+    },
+    "silence": {
+      "en": [
+        "You did not answer in {hours} hours, so your post for {day} on ",
+        "{platform} was approved as agreed."
+      ],
+      "ar": [
+        "لم يصلنا ردّ خلال {hours} ساعة، فاعتمدنا منشورك ليوم {day} على ",
+        "{platform} كما هو متفق عليه."
+      ]
+    },
+    "revising": {
+      "en": [
+        "Thank you. We are changing your post for {day} on {platform} as ",
+        "you asked. This is your one free change for it."
+      ],
+      "ar": [
+        "شكرًا لك. نعدّل الآن منشورك ليوم {day} على {platform} كما طلبت. ",
+        "هذا تعديلك المجاني الوحيد عليه."
+      ]
+    },
+    "revised": {
+      "en": [
+        "Your changed post for {day} on {platform} is ready. Sign in to ",
+        "approve it. With no answer it is approved for you in {hours} ",
+        "hours."
+      ],
+      "ar": [
+        "منشورك المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول ",
+        "لاعتماده. إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة."
+      ]
+    },
+    "revision-used": {
+      "en": [
+        "This post has had its one free change. We would be glad to make ",
+        "you a new post instead."
+      ],
+      "ar": [
+        "استُخدم التعديل المجاني الوحيد على هذا المنشور. يسعدنا أن نصنع ",
+        "لك منشورًا جديدًا بدلاً منه."
+      ]
+    },
+    "delivery": {
+      "en": [
+        "All your posts are approved. Download your content package from ",
+        "your order page. It holds every post, its pictures, a schedule ",
+        "and a short guide on using them. We make your content; we do not ",
+        "post it."
+      ],
+      "ar": [
+        "اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل ",
+        "منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى ",
+        "ولا ننشره."
+      ]
+    },
+    "done": {
+      "en": "Your content order is complete. Thank you.",
+      "ar": "اكتمل طلب المحتوى الخاص بك. شكرًا لك."
+    },
+    "hold": {
+      "en": [
+        "We are polishing your post for {day} on {platform} before you ",
+        "see it. It will reach you shortly."
+      ],
+      "ar": "نصقل منشورك ليوم {day} على {platform} قبل أن تراه. سيصلك قريبًا."
+    }
+  },
+  "guide": {
+    "title": {
+      "en": "How to use your content package",
+      "ar": "كيف تستخدم باقة المحتوى"
+    },
+    "inside": {
+      "en": "What is inside",
+      "ar": "محتويات الباقة"
+    },
+    "folders": {
+      "en": [
+        "One folder for each post, named by its day and network. Each ",
+        "holds the caption in English (caption-en.txt) and in Arabic ",
+        "(caption-ar.txt), and the pictures."
+      ],
+      "ar": [
+        "مجلد لكل منشور باسم يومه وشبكته. يضم كل مجلد النص بالإنجليزية ",
+        "(caption-en.txt) وبالعربية (caption-ar.txt) والصور."
+      ]
+    },
+    "schedule": {
+      "en": [
+        "schedule.csv: every post with its day, network, folder and both ",
+        "captions, to load into any scheduling tool you use."
+      ],
+      "ar": [
+        "schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، لتحميله ",
+        "في أي أداة جدولة تستخدمها."
+      ]
+    },
+    "steps_title": {
+      "en": "To use a post",
+      "ar": "لاستخدام منشور"
+    },
+    "step1": {
+      "en": [
+        "1. Open the post's folder and copy the caption in the language ",
+        "you want to post."
+      ],
+      "ar": "1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر بها."
+    },
+    "step2": {
+      "en": [
+        "2. Upload the pictures from the same folder in the order of ",
+        "their names."
+      ],
+      "ar": "2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها."
+    },
+    "step3": {
+      "en": "3. Post it on its day, or schedule it in your tool for that day.",
+      "ar": "3. انشر المنشور في يومه، أو جدوله في أداتك لذلك اليوم."
+    },
+    "own": {
+      "en": [
+        "We make your content; we do not post it. Every post is yours to ",
+        "use as you wish."
+      ],
+      "ar": "نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما تشاء."
+    },
+    "changes": {
+      "en": [
+        "Want another post? Ask for it in your messages: we will make it ",
+        "for you."
+      ],
+      "ar": "تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك."
+    },
+    "standin": {
+      "en": [
+        "Files whose name ends in -standin hold a labelled stand-in, not ",
+        "a finished picture; ask us to make it again."
+      ],
+      "ar": [
+        "الملفات التي ينتهي اسمها بـ standin- صورة مؤقتة معلَّمة لا صورة ",
+        "نهائية؛ اطلب منا صنعها من جديد."
+      ]
+    }
+  },
+  "ui": {
+    "title": {
+      "en": "Your post for {day}",
+      "ar": "منشورك ليوم {day}"
+    },
+    "captionEn": {
+      "en": "Caption in English",
+      "ar": "النص بالإنجليزية"
+    },
+    "captionAr": {
+      "en": "Caption in Arabic",
+      "ar": "النص بالعربية"
+    },
+    "approve": {
+      "en": "Approve this post",
+      "ar": "اعتمد هذا المنشور"
+    },
+    "change": {
+      "en": "Ask for a change",
+      "ar": "اطلب تغييرًا"
+    },
+    "hint": {
+      "en": "Tell us what to change. Each post has one free change.",
+      "ar": "أخبرنا بما تريد تغييره. لكل منشور تعديل مجاني واحد."
+    },
+    "send": {
+      "en": "Send the change",
+      "ar": "أرسل التعديل"
+    },
+    "standIn": {
+      "en": "This picture is a placeholder; the final one is made for you.",
+      "ar": "هذه الصورة مؤقتة؛ تُصنع لك الصورة النهائية."
+    },
+    "waiting": {
+      "en": "Waiting for you",
+      "ar": "بانتظارك"
+    },
+    "approved": {
+      "en": "Approved",
+      "ar": "معتمد"
+    },
+    "revising": {
+      "en": "Being changed",
+      "ar": "قيد التعديل"
+    },
+    "held": {
+      "en": "Being polished",
+      "ar": "قيد الصقل"
+    },
+    "open": {
+      "en": "Open the post",
+      "ar": "افتح المنشور"
+    },
+    "done": {
+      "en": "Thank you. We have it.",
+      "ar": "شكرًا لك. وصلنا ردّك."
+    },
+    "noPicture": {
+      "en": "Picture",
+      "ar": "الصورة"
+    }
+  },
+  "labels": {
+    "piece": {
+      "en": "Your post",
+      "ar": "منشورك"
+    },
+    "notice": {
+      "en": "Your order",
+      "ar": "طلبك"
+    }
+  }
+}

@@ -102,7 +102,7 @@ const ChargeFor = z.discriminatedUnion("kind", [
     kind: z.literal("service"),
     order: MarketingId,
     serviceAmount: Money,
-    /** Set when the charge is a change order of that order. */
+    /** Set when the charge is a new order of that order. */
     change: MarketingId.optional(),
   }),
 ]);

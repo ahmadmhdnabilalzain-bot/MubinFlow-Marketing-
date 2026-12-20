@@ -1,0 +1,110 @@
+// The search order as a job of the clock (LEDGER 4rw, 4qp): each tick
+// it takes every open search order of a client as far as it goes, with
+// the real adapters of the host, keeps the order in the service's own
+// records, and queues one plain message when the order reaches a client
+// step, starts work, or is whole. No step waits on a person of ours.
+import { marketingClientLine } from "@payroll/contract";
+import { queueClientMessage } from "./client-messages";
+import type { JobEnv, JobRan } from "./jobs";
+import type { JobRow } from "./jobs-table";
+import type { ServiceRecords } from "./records";
+import { clientApprove, clientComment, type CommentAnswer }
+  from "./search-client";
+import {
+  clientStep, newOrder, nextStep, tick, type Rules, type SearchOrder,
+  type SearchPorts,
+} from "./search-order";
+
+const COLLECTION = "search-order";
+
+/** What the host gives the job: the adapters and the approval rules. */
+export type SearchJobPorts = SearchPorts & { rules: Rules };
+
+const keyOf = (client: string, id: string) => `${client}/${id}`;
+
+/** Starts an order (the chat calls this when the client chooses the
+ * service); the same id is never started twice. */
+export async function startSearchOrder(records: ServiceRecords,
+  client: string, id: string, site: string, monthly: boolean):
+  Promise<SearchOrder> {
+  const had = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+  if (had) return had;
+  const o = newOrder(id, client, site, monthly);
+  await records.put(COLLECTION, keyOf(client, id), o);
+  return o;
+}
+
+/** A step of the client's own, kept on the record (the chat and the
+ * payment event call this). */
+export async function recordClientStep(records: ServiceRecords,
+  client: string, id: string, step: string, proof?: string) {
+  const o = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+  if (!o) return { ok: false as const, why: "no such order" };
+  const r = clientStep(o, step, proof);
+  if (r.ok) await records.put(COLLECTION, keyOf(client, id), o);
+  return r;
+}
+
+/** The outbox as the machine's `tell` door. */
+const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
+  o, key, kind, line, at, link) => {
+  await queueClientMessage(e, { client: o.client, key, kind, at, ...line,
+    ...(link ? { link } : {}) });
+};
+
+/** The client's act on the preview: approve it, or send comments (the
+ * client app calls this; one free revision, then a new set is offered). */
+export async function recordClientAct(e: JobEnv, p: SearchPorts,
+  client: string, id: string, at: string, act: { kind: "approve" }
+    | { kind: "comment"; text: string }):
+  Promise<{ ok: true } | { ok: false; message: string }> {
+  const o = await e.records.get<SearchOrder>(COLLECTION, keyOf(client, id));
+  if (!o) return { ok: false, message: "no such order" };
+  const ports = { ...p, tell: outbox(e) };
+  let r: { ok: true } | CommentAnswer | { ok: false; why: string };
+  if (act.kind === "approve") r = clientApprove(o);
+  else r = await clientComment(o, ports, act.text, at);
+  await e.records.put(COLLECTION, keyOf(client, id), o);
+  if (r.ok) return { ok: true };
+  return { ok: false, message: "message" in r ? r.message : r.why };
+}
+
+const words = (id: string) => marketingClientLine(`search.${id}`);
+
+async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
+  const w = words(id);
+  await queueClientMessage(e, { client: o.client,
+    key: `search/${o.id}/${id}`, kind: "stage", at, en: w.en, ar: w.ar });
+}
+
+async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
+  at: string, out: JobRan[]) {
+  const was = o.done.length;
+  const r = await tick(o, { ...p, tell: outbox(e) }, at, p.rules);
+  const rec = (state: JobRan["state"], slot: string) =>
+    out.push({ job: `search-order:${o.id}`, slot, state });
+  // the preview mail already tells the client what to do
+  if (r.waitingFor && r.waitingFor !== "client-approval") {
+    await say(e, o, `msg.${r.waitingFor}`, at);
+  }
+  else if (o.done.length > was) await say(e, o, "msg.working", at);
+  if (!nextStep(o)) await say(e, o, "msg.done", at);
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  if (o.stuck) rec("gave-up", o.stuck);
+  else if (r.waitingFor) rec("waiting-client", r.waitingFor);
+  else rec("done", nextStep(o)?.id ?? "whole");
+}
+
+/** Takes each open search order of a client forward as far as it goes. */
+export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
+  at: string): Promise<JobRan[]> {
+  const p = e.ports.searchOrders;
+  if (!p) return [];
+  const out: JobRan[] = [];
+  for (const { value: o } of await e.records.list<SearchOrder>(
+    COLLECTION)) {
+    if (o.client !== client || o.stuck || !nextStep(o)) continue;
+    await one(e, p, o, at, out);
+  }
+  return out;
+}

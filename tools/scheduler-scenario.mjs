@@ -8,6 +8,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { gatedFetch } from './lib/usage.mjs';
 import { openFileHost } from '../packages/host-file/src/index.ts';
 import { marketingOpenJob, marketingRaiseNoHost } from
   '../packages/marketing/src/marketing/index.ts';

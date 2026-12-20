@@ -1,0 +1,54 @@
+// The support page's act (LEDGER 4rm): files an entry for a signed-in
+// client (their own e-mail and orders) or for a visitor (an e-mail they
+// give), routed by its topic to the senior agent for the matter
+// (LEDGER 4rd). The page and the API call this one function.
+import type { MarketingSupportTopic } from "@payroll/contract";
+import { marketingFileSupport } from "@payroll/marketing/marketing";
+import { kit } from "../host";
+import type { Seat } from "../seat";
+import { accountOf } from "./mine-api";
+import { moneyOf } from "./mine-money";
+import { no, yes, type Result } from "./common";
+
+export const SUPPORT_TOPICS: readonly MarketingSupportTopic[] =
+  ["complaint", "payment", "delivery", "account", "other"];
+export type SupportIn = { topic: string; email?: string | undefined;
+  order?: string | undefined; message: string; lang: "en" | "ar" };
+
+const operatorClient = () => process.env["MARKETING_OPERATOR_CLIENT"]
+  ?? "operator-own";
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+
+/** What a signed-in client sees prefilled: their e-mail and orders. */
+export async function supportPrefill(seat: Seat, client: string):
+Promise<{ email: string; orders: string[] }> {
+  const a = await accountOf(seat, client);
+  const m = await moneyOf(seat, client);
+  return { email: a.ok ? a.value?.email ?? "" : "",
+    orders: m.ok ? m.value.orders.map((o) => o.id) : [] };
+}
+
+/** Files the entry; the e-mail and the order of a client come from
+ * their own record, never from the form. */
+export async function fileSupport(seat: Seat | null, client: string | null,
+  i: SupportIn): Promise<Result<{ ref: string }>> {
+  const topic = SUPPORT_TOPICS.find((t) => t === i.topic);
+  if (!topic) return no("bad-input", "choose what this is about");
+  let email = (i.email ?? "").trim().toLowerCase();
+  let order = i.order?.trim() || undefined;
+  if (seat && client) {
+    const mine = await supportPrefill(seat, client);
+    if (order && !mine.orders.includes(order)) {
+      return no("bad-input", "that order is not yours");
+    }
+    email = mine.email;
+  } else order = undefined;
+  if (!EMAIL.test(email)) return no("bad-email", "give an e-mail address");
+  const k = await kit();
+  const r = await marketingFileSupport({ store: k.ports.store,
+    now: () => new Date().toISOString(), fallbackClient: operatorClient(),
+    forwardTo: process.env["SUPPORT_FORWARD_TO"] },
+  { client: seat ? client : null, topic, email, order,
+    message: i.message.trim(), lang: i.lang });
+  return r.ok ? yes({ ref: r.entry.id }) : no(r.code, r.message);
+}

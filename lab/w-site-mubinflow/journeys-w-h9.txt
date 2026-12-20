@@ -1,0 +1,33 @@
+# npm run journeys on 2026-12-20T07:01:46Z, after the applyPayments fix
+# Before: website (en) and (ar) both stopped at concepts-after-payment (WEB-06): the paid unit ran but the payment was not on the order file.
+# After: website (en) passes; website (ar) now reaches concepts-after-payment and stops at client-lines-in-arabic (WEB-AR, the Arabic gate record is not passed: held by the owner). The logo, SEO, social-content and social-campaigns journeys stop at sign-up (the sign-up lists only the website): not touched.
+     × runs from sign-up on, or names the missing step 1759ms
+     × runs from sign-up on, or names the missing step 78ms
+     × runs from sign-up on, or names the missing step 2206ms
+     × runs from sign-up on, or names the missing step 89ms
+     × runs from sign-up to the concepts, or names the missing step 149ms
+     × runs from sign-up on, or names the missing step 1938ms
+     × runs from sign-up on, or names the missing step 126ms
+     × runs from sign-up on, or names the missing step 2031ms
+     × runs from sign-up on, or names the missing step 122ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+MissingStep: journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey logo: first missing step "sign-up" (open row LOGO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey seo-geo: first missing step "sign-up" (open row SEO-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-campaigns: first missing step "sign-up" (open row CAM-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (en; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey social-content: first missing step "sign-up" (open row SOC-01): the order cannot be started: bad-service "That service cannot be ordered." (sign-up lists only the website in MARKETING_SIGNUP_SERVICES) (ar; reached: nothing)
+     53|     throw new MissingStep(this.journey, step, row,
+MissingStep: journey website: first missing step "client-lines-in-arabic" (open row WEB-AR): the walk is whole but its Arabic is not (ar; reached: sign-up > readback-confirm > payment-verified-event > concepts-after-payment; also: payment: the Arabic line is served in English (row WEB-AR); pick: the Arabic line is served in English (row WEB-AR); approve: the Arabic line is served in English (row W
+     53|     throw new MissingStep(this.journey, step, row,
+ Test Files  5 failed (5)
+      Tests  9 failed | 13 passed (22)

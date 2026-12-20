@@ -6,9 +6,11 @@ import { Submit } from "../../components/client/submit";
 import {
   Card, Field, Frame, Problem,
 } from "../../components/signup/frame";
+import { ConfigError } from "../../server/host";
 import { signupWorld } from "../../server/signup";
 import { checkCode, finish, sendCode } from "./actions";
 import { pageTitle } from "../../lib/page-title";
+import { signUpLanding } from "../../lib/start-route";
 
 export const generateMetadata = pageTitle("signUp");
 type Q = Record<string, string | undefined>;
@@ -18,12 +20,22 @@ const sheet = "rounded-app-control bg-app-sunken p-4 app-t-small";
 export default async function SignUp({ searchParams }:
   { searchParams: Promise<Q> }) {
   const q = await searchParams;
-  const w = await signupWorld();
   const t = await getTranslations("signup");
+  let w: Awaited<ReturnType<typeof signupWorld>>;
+  try { w = await signupWorld(); } catch (e) {
+    // a start-up fault says what to set; it is never a bare 500
+    return <Frame title={t("email.title")} lead={t("email.lead")}
+      step={{ n: 1, total: 3 }}>
+      <p role="alert" className={sheet}>{e instanceof ConfigError
+        ? e.message : String(e)}</p></Frame>;
+  }
   const a = await getTranslations("app.auth");
   const step = q.step === "code" && q.proof ? "code"
     : q.step === "business" && q.email && q.proof ? "business" : "email";
   const { terms, privacy } = w.texts;
+  const landing = signUpLanding(q.next);
+  const keepNext = landing ? <input type="hidden" name="next"
+    value={landing} /> : null;
   // the scripted code is shown in development only, never live
   const scripted = process.env.NODE_ENV === "production" ? undefined
     : w.proof.sent.find((s) => s.proof === q.proof);
@@ -33,6 +45,7 @@ export default async function SignUp({ searchParams }:
     {q.error ? <Problem code={q.error} /> : null}
     {step === "email" ? <Card>
       <form action={sendCode} className="flex flex-col gap-4">
+        {keepNext}
         <Field id="email" label={t("email.field")} type="email" required
           autoComplete="email" dir="ltr" />
         <Submit size="lg" block>{t("email.send")}</Submit>
@@ -43,6 +56,7 @@ export default async function SignUp({ searchParams }:
           {a("goSignIn")}</Link></p></Card> : null}
     {step === "code" ? <Card>
       <form action={checkCode} className="flex flex-col gap-4">
+        {keepNext}
         <input type="hidden" name="proof" value={q.proof} />
         <Field id="code" label={t("code.field")} inputMode="numeric"
           required autoComplete="one-time-code" dir="ltr" />
@@ -57,6 +71,7 @@ export default async function SignUp({ searchParams }:
           {a("otherEmail")}</Link></p></Card> : null}
     {step === "business" ? <Card>
       <form action={finish} className="flex flex-col gap-4">
+        {keepNext}
         <input type="hidden" name="email" value={q.email} />
         <input type="hidden" name="proof" value={q.proof} />
         <input type="hidden" name="terms" value={terms.version} />

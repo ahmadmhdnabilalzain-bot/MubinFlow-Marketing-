@@ -2,10 +2,13 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
+import { plantBrief } from './brief-fixture.mjs';
+import './gate-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { init } from './visual-flow-init.mjs';
+import { payOrder } from './paid-order.fixture.mjs';
 import { EXISTING_BRAND, signedIntake } from './intake-testkit.mjs';
 import { confirmedReadBack } from './readback-testkit.mjs';
 
@@ -37,11 +40,12 @@ export function workdir(name) {
   const jobs = path.join(dir, 'jobs');
   fs.mkdirSync(path.join(jobs, 'internal', 'INT-make-test'),
     { recursive: true });
+  plantBrief(jobs, 'demo-bakery-site');
   return { dir, jobs, job: 'INT-make-test' };
 }
 
 /** A fictional UAE bakery's order, opened as `init` opens one. */
-export function openOrder(dir, change = {}, opts = {}) {
+export function openOrder(dir, change = {}, { unpaid, ...opts } = {}) {
   const intake = path.join(dir, 'intake.json');
   const base = signedIntake();
   write(intake, signedIntake({ brandSource: EXISTING_BRAND,
@@ -60,6 +64,9 @@ export function openOrder(dir, change = {}, opts = {}) {
     'order-id': 'demo-bakery-site', ...opts });
   // the client confirms the read-back page, as the real flow does
   confirmedReadBack(order);
+  // LEDGER 4re: concept work needs a paid order; the verified event is
+  // stood for by the fixture, as in every tool test (4qx)
+  if (!unpaid) payOrder(order);
   return order;
 }
 
@@ -116,7 +123,8 @@ export const submits = (input) => session(async (r) => {
 
 /** A signer's session: reads the document to the end of every part
  * the host asks for, then passes (or returns) it. */
-export function signs(client, artifact, decision = 'pass', version = 1) {
+export function signs(client, artifact, decision = 'pass', version = 1,
+  held = []) {
   return session(async (r) => {
     const ref = { artifact, version };
     const out = await call(r, 'artifact_read', { client, artifact });
@@ -138,7 +146,9 @@ export function signs(client, artifact, decision = 'pass', version = 1) {
       }
     }
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      decision, openItems: decision === 'pass' ? []
+      decision, openItems: decision === 'pass' ? held.map((point) => ({
+        item: 'Carry on after the sign-off', owner: 'client-onboarding',
+        point, due: today() }))
         : [{ item: 'Say who is asked', owner: 'client-onboarding' }] });
   });
 }

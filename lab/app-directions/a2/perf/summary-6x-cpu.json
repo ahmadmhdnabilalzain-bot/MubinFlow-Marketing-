@@ -1,0 +1,11 @@
+{
+  "throttle": "6x CPU, 390x844, software GL",
+  "frames": 449,
+  "median_ms": 16.7,
+  "p95_ms": 33.4,
+  "p99_ms": 33.4,
+  "worst_ms": 66.7,
+  "over_16_7": 80,
+  "fps_median": 59.9,
+  "note": "Headless software GL, not a phone GPU: indicative only."
+}

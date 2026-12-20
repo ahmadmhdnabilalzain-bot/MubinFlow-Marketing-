@@ -11,6 +11,7 @@ import {
   marketingSiteOff, marketingTestClock, marketingViewerOff,
   type MarketingAnswer, type MarketingClock, type MarketingHostHands,
   type MarketingHostOptions, type MarketingMemoryHost, type MarketingPorts,
+  type MarketingSessionStore,
 } from "@payroll/marketing/marketing";
 import { pgAudit } from "./audit";
 import type { BlobStore } from "./blobs";
@@ -27,6 +28,9 @@ export type PgHostOptions = MarketingHostOptions & {
   clock?: MarketingClock;
   /** Where the bytes of files are kept; the database if none. */
   blobs?: BlobStore;
+  /** Where sessions are kept so every process sees them; memory if
+   * none. */
+  sessions?: MarketingSessionStore;
 };
 
 /** A host over a database. Same shape as the in-memory host. */
@@ -77,7 +81,8 @@ function build(options: PgHostOptions, clock: MarketingClock,
   own: Own): MarketingMemoryHost {
   const secrets = marketingMemorySecrets();
   const scriptFor = options.scriptFor ?? (() => undefined);
-  const identity = marketingMemoryIdentity(ids);
+  const identity = marketingMemoryIdentity(ids,
+    options.sessions ? { store: options.sessions } : {});
   const payments = marketingDemoPayments(clock);
   const connector = marketingDemoConnector({ store: own.store, secrets,
     clock, ids, adapter: capabilities.adapter,

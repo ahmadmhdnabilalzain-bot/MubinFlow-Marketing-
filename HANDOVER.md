@@ -1,5 +1,79 @@
 # Handover
 
+## State (lead, 20 December 2026, 08:17 UTC)
+
+- Integration branch `claude/keen-hawking-l3f8cw`; draft PR to main.
+  Owner rules this session: 4tb to 4ub in `LEDGER.md`, each mapped
+  in `org/ledger-map/` with a debt row naming its unit.
+- Visual making is paused (4tr) and judging is held (4ts, 4sm, 4ua):
+  every unit is bugs, wiring and enforcement. The pre-make gate
+  (`org/pre-make.json`) refuses picture work in code; no env var
+  opens it (tests open it in code only).
+- Knowledge pool (4tt to 4tz, W-POOL, `docs/briefs/w-pool.md`): built
+  on `claude/w-pool` (six services, six segments, copies with source
+  sha, door requires a service, pool record on every call). Not yet
+  merged: copies move out of git (built locally), the judges' rubric
+  moves to review-bar, and cost per call is measured cold and warm.
+  Three read-only audit workers (W-AUD-1/2/3) look for rule
+  conflicts, duplicates, stale rules and gaps per service; the lead
+  confirms to the owner only after that audit and the checks.
+- Workers (4ub, about 28): W-UB-A/B lab ui-bans fix-down, W-LOGO-M
+  logo order machine, W-RIVAL rival re-read, W-CARD2 digital card and
+  signature gates, plus the running units.
+- Generation loop (4ty, W-LOOP, `docs/briefs/w-loop.md`): pool,
+  Sonnet draft, Opus review, adjust, final. Review step held (4ua)
+  until all pending units are built and zero bugs is confirmed.
+- W-R builds the rules register over the whole repository.
+- On keen as code, units still open: W-N logo U6 (17d2208f2; its
+  two pictures made in the pause do not count), W-F notify and search
+  doors, W-S support, W-C pick and signed-in pages, W-H engine, W-K5
+  review bar, W-T7 pre-make gate with brief checklist, W-Xa lab
+  ui-bans fixes.
+- Waiting: W-I5 brief v8 (Arabic brief on the card, queued for the
+  held Arabic gate), W-D2, W-M2 re-merges. Owner signs v8 at
+  `/sign/orders/mubinflow-ae-site`; nobody types his word. Open
+  owner decisions: private preview host; Stripe live, email, VAPID,
+  phone tool, prices.
+- Tools suite (with tsx loader): 20 failures, each assigned (W-Xa:
+  scanner self-flags, PDFs, brief attachments, lab ui-bans,
+  test:tools gets `--import tsx`; W-M2 Arabic and queued list; W-Xc
+  flow-map and router; W-P4 4ic and gen:check; W-G rubric 4fq; W-I
+  apps/web seat word and 4qt).
+
+## Approvals by seat (4rd; 20 December 2026, worker `claude/w-p-approvals`)
+
+- Matrix: `org/approvals.json`. 10 matters (creative, copy, arabic,
+  brand, strategy, client-comms, build-qa, performance, money-scope,
+  governance), each with its seat (the artefact's sign-off seat), the
+  seats it may consult, and `decisions` that are not artefacts
+  (concept-go, support-entry, issue-reply, delivery-ready, launch-live,
+  scope-change, refund-request). Escalation is the org chart's
+  `reportsTo`; the managing director is final. `check-org` checks it.
+- Engine: `tools/lib/approval-run.mjs` (return, consult, doubt,
+  escalate, two returns, disagreement goes up), `approval-flow.mjs`
+  (ready steps start side by side; a seat pulls a step back; a client's
+  approved step is not ours), `approval-seats.mjs` (one metered call at
+  the seat's model, with the order context), `approval-gate.mjs` (the
+  order's `approvals` list and the trail), `approve-command.mjs`
+  (`visual-flow.mjs approve <order> <artefact|decision> [--about ..]`).
+- In the real flow: the make loop (`visual-flow-make.mjs`) sends a
+  document the signer returned twice to the seat above (the store,
+  engine `status.ts` and the contract envelope accept it only after two
+  returns); the final seat's own returns hold it (`make-held`). "A
+  person decides" is gone. A sign-off record of a matrix artefact needs
+  the seat's approval on the order (`trailProblems`), so none is written
+  by hand; only the client's typed word stands without one.
+  `step-loop.mjs` `decider` and `approvalProblems` read the matrix.
+  The 7-day issue replies use the matrix seat (the invented
+  "account-director" is now `account-manager`).
+- Kept, on purpose: the owner's go on our own site's five concepts is
+  the client's own pick (the owner is the client there).
+- Live run: `node tools/approvals-live.mjs`, filed in
+  `docs/verification/approvals-orders-run.txt` (every matter, one
+  send-back, one escalation after a consult that disagrees).
+- Not mine, still red on the integration branch: `tools/ledger-map.test`
+  (no records for 4ro to 4rv in `org/ledger-map/`: the lead's file).
+
 ## Latest (20 December 2026, 00:50 UTC)
 
 - Paid preview run 2 (`lab/w-site-mubinflow/preview/run2.txt`, USD
@@ -131,7 +205,8 @@ the keys with every later account.
   tools/app-art.mjs is stale (imports deleted files).
 - Older items: 4ox, 4ei, 4po (prices later), am-19 gates, 4py(b), 4pu.
 - Branch state: keen-hawking holds everything, including the order's
-  job folder merged from claude/w-site-mubinflow. PR 65 to main.
+  job folder brought in from claude/w-site-mubinflow (not proven
+  under 4st). PR 65 to main.
 
 ## Latest state (18 December 2026, 06:30 UTC)
 
@@ -215,7 +290,7 @@ squash-merged only (rival pictures sit in branch history, 4mg).
 - Relay `mf-gemini-relay` PAID binding switched on (4nv).
 - 4mg breach fixed: rival pictures untracked, `lab/*/*.sha256` lists
   read by check-visual-evidence, `tools/rival-pictures.test.mjs`.
-- Merged this afternoon: w-plan-gap, w-visual-evidence (first
+- Brought in, not proven under 4st: w-plan-gap, w-visual-evidence (first
   pass), w-social-beat, w-visual-audit, w-senior-bar, w-no-refunds,
   w-effects-beat, w-leftovers (FROZEN_DEBT 47), w-assisted-connect.
 - Card redesign round 3 rejected by eye (placeholder services,
@@ -249,7 +324,7 @@ not override them. Integration branch: `claude/keen-hawking-l3f8cw`.
   the ledger), 4no (no credits or refunds, ever; one minor revision;
   the paid order chat is the proof).
 - Rules units U01-U11 all merged: FROZEN_DEBT 173 -> 56.
-- Merged today also: chart 49 of 49 proven (w-chart-partials),
+- Brought in, not proven under 4st: chart 49 of 49 (w-chart-partials),
   masked plain domain guides (w-guide-pdf; PDFs built by
   `node tools/domain-connect.mjs guide-pdf`, not tracked, 4dd). Three
   screens still missing (Cloudflare CNAME form, Tasjeel Domains menu,
@@ -758,7 +833,8 @@ Reuse these; change only the round id, the pin and the agents.
   each cause as a generic topic, the source to read, the evals
   files, a time limit (120 minutes), the branch, the report.
 - One worker session per unit (Sonnet; never Opus, never fast mode;
-  up to 20 at once). Check every worker every 5 minutes with a
+  up to 30 at once, 4fn and 4sq). Check every worker every 5
+  minutes with a
   scheduled wake-up.
 - Accept a unit only after you read it and the checks below pass.
   Merge: `git fetch origin <branch>; git merge --no-edit FETCH_HEAD`.

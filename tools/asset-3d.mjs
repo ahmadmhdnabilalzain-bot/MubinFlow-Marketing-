@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertPremake } from './lib/pre-make.mjs';
 import {
   MARKETING_ITEMS,
   buildItem,
@@ -102,6 +103,8 @@ export function writeCatalogue(rows) {
 
 async function main(argv) {
   const [cmd = 'all', ...ids] = argv;
+  // the library mode no longer offers the procedural builders (4tn, 4tp)
+  assertPremake({ kind: 'models-3d', madeBy: 'procedural-shapes' });
   const items = pickItems(ids);
   let rows = null;
   if (['build', 'all', 'catalogue'].includes(cmd)) rows = await buildAll(items);

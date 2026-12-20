@@ -135,7 +135,7 @@ async function main() {
   calls.length = 0;
   await tick("before payment (the order waits at payment)");
   const ok = await recordVerifiedPayment(db, { client: C, order: C,
-    event: "evt_demo_1", at: at() });
+    event: { id: "evt_demo_1", amountFils: 250_000 }, at: at() });
   say(`verified payment event recorded: ${ok}`);
   await tick("the tick after the event");
 

@@ -132,7 +132,7 @@ The client's review switch sets the level: 1 by default, 2 when off.
 
 ## Router
 
-Playbooks:
+Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Triage and qualify](playbooks/triage-qualify-enquiry.md): read when
   an enquiry, form or booking arrives and you must qualify, redirect or
   decline.
@@ -243,7 +243,6 @@ Reference:
   [tracking audit](checklists/tracking-audit.md), examples
   [Marsa](examples/g1-setup-marsa-dental.md) and
   [Zaitoon](examples/g1-setup-zaitoon-bakery.md); DNS script.
-- [Website discovery](library/discovery/index.md): the discovery meeting
-  for a website: upgrade, new site, each site type, uploads.
+- [Website discovery](library/discovery/index.md): the website meeting.
 - [Intake risk and discovery](library/l4/index.md): due diligence,
   conflicts, data migration, workshops, brand audit, 90-day plan.

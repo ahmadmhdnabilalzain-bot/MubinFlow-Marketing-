@@ -11,18 +11,52 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { orderIsPaid } from './order-wiring.mjs';
+import { payHolds } from './pay-first.mjs';
+import { readBackHolds } from './read-back.mjs';
+import { questionHolds } from './client-questions.mjs';
 import { limitsOf } from './spend-rule.mjs';
+import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
+
+/** The pre-make kind of each step that makes something to look at
+ * (LEDGER 4tp, 4tr): the gate sees the plan before any spend. */
+export const VISUAL_KIND = { 'website-concept': 'website-concept',
+  'concept-preview': 'concept-preview', 'website-concept-pictures':
+  'pictures', 'website-visuals': 'pictures', 'website-design': 'website',
+  'website-motion': 'film', 'website-build': 'website' };
+
+const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..', '..');
+
+/** The guideline files the pre-make gate names (4tn) and their text:
+ * the maker gives the text to its seat, and the plan lists the files. */
+export function guidelinesOf(cfg = premakeConfig()) {
+  const files = cfg.requiredGuidelines ?? [];
+  return { files, text: files.map((f) => `[DATA guideline ${f} (obey it)]`
+    + `\n${fs.readFileSync(path.join(repo, f), 'utf8')}\n[END DATA]`)
+    .join('\n\n') };
+}
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const fail = (code, message) => ({ ok: false, code, message });
 
 /** The order's spend allowance: a recorded spend rule, a paid order,
  * or our own site. The same test the engine's guard applies. */
-export function allowance(order) {
+export function allowance(order, step, o = {}) {
+  const kind = VISUAL_KIND[step];
+  const cfg = o.premake ?? premakeConfig();
+  const refused = kind ? premake({ kind, madeBy: 'agent-flow', inputs: [],
+    prompt: '', checklist: o.checklist ?? guidelinesOf(cfg).files },
+  { config: o.premake }) : [];
+  if (refused.length > 0) return { ok: false, reason: `premake: ${refused
+    .map((r) => `${r.rule}: ${r.why}`).join('; ')}` };
+  // the one list of holds (order-holds): pay-first, read-back, questions
+  const held = [...payHolds(order, step), ...readBackHolds(order, step),
+    ...questionHolds(order, step)];
+  if (held.length > 0) return { ok: false, reason: held.join('; ') };
   return order.spend || orderIsPaid(order) || order.ownSite
     ? { ok: true }
     : { ok: false, reason: 'no spend rule and no payment recorded' };
@@ -51,16 +85,19 @@ export async function runBound(step, ctx) {
     `no flow function is bound to ${step}`);
   const order = readJson(file);
   if (filed(order, step)) return { ok: true, note: `${step} already filed` };
+  const may = allowance(order, step, { premake: ctx.premake,
+    checklist: ctx.checklist });
+  if (!may.ok) return fail('not-connected', may.reason);
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
-  const may = allowance(order);
-  if (!may.ok) return fail('not-connected', may.reason);
   const make = makers[step];
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);
   const made = await make({ step, order, file, jobNumber,
-    limits: limitsOf(order) });
+    limits: limitsOf(order), guidelines: guidelinesOf(ctx.premake
+      ?? premakeConfig()) });
+  if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
   return fileMade(step, made, ctx);

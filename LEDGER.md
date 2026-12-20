@@ -8061,3 +8061,337 @@ The owner's words are in
   and every known gap listed. A record with an open gap reads
   "not done". A worker's "done" is a claim until then. Work already
   called done without such a record is re-proved or re-opened.
+- **4su** (2026-12-20) Owner: "its not just who makes the design.
+  everyone involved need to have the same guidelines and brief".
+  Rule: every agent that touches an order (intake, strategy, writing,
+  pictures, design, build, review, approval, judging, account and
+  support seats) carries the same full rule set (4sd-4st, the whole
+  standard, not a per-role slice) and the same signed brief with its
+  amendments. The agent door attaches both to every call on an order
+  and refuses the call if either is missing or stale; the trace logs
+  the rules version and the brief hash; a test fails if two calls on
+  one order show different rules versions or brief hashes.
+- **4sv** (2026-12-20) Owner, on the mubinflow.ae read-back: "summary
+  is fine, just make sure all apps are labeled this way: mubinflow -
+  insurance brookers, mubinflow - marketing, mubinflow - Event
+  Management, mubinflow - project Management ... and so on". Rule:
+  every product is named "MubinFlow - <Product>" in every client-
+  and public-facing text, in both languages (the name stays in Latin
+  letters in Arabic): MubinFlow - Insurance Brokers, MubinFlow -
+  Marketing, MubinFlow - Projects Management, MubinFlow - Legal,
+  MubinFlow - F&B, MubinFlow - Event Management, MubinFlow -
+  Facilities Management, MubinFlow - Factories. The lead keeps the
+  official wordmark case "MubinFlow", the spelling "Brokers" and the
+  names as filed in amendment 1. No other form ("MubinFlow for ...",
+  "MubinFlow Marketing") appears in such text; a check fails on one.
+  Filed on the mubinflow.ae order as an amendment; the owner's own
+  confirm of the corrected summary still comes through the client
+  path (4ss, the relay refusal).
+  Owner, on why: "because they all share the same logo. the
+  extension after the dash is difference". So every product uses the
+  one official MubinFlow logo; no product gets its own mark, colour
+  variant or icon in place of it. A product lockup is that logo with
+  " - <Product>" after it; only the suffix differs.
+- **4sw** (2026-12-20) Owner: "all those apps will be tailored
+  systems that will be sold for related companies. only the marketing
+  app is what lives on our website. the rest are directed to contact
+  page for demo booking or any inquiry". Rule: MubinFlow - Marketing
+  is the only product a visitor uses on our site (sign up and order
+  there once it launches; until launch its Start opens Contact with
+  Marketing preselected). Every other product (Insurance Brokers and
+  the six coming) is a tailored system sold to companies in its
+  sector: its page and card offer no sign-up, price or self-serve
+  start, only Contact for a demo booking or an inquiry, with the
+  product preselected. Filed on the mubinflow.ae order as an
+  amendment with 4sv.
+- **4sx** (2026-12-20) Owner: "marketing app should launch soon so
+  keep it "live" and its linked to the app you are building now".
+  Rule: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its
+  Start links to the MubinFlow - Marketing client app built in this
+  repo (sign-in and start), not to Contact. Replaces the "until
+  launch, Start opens Contact" part of 4sw and the read-back line
+  "The Marketing app is not live". A check fails if the site marks
+  Marketing as not live or points its Start anywhere but the app.
+- **4sy** (2026-12-20) Owner: "make sure the workflow has no gaps
+  cause i am expecting 0 bugs". Rule: every service's journey (sign-up,
+  service chat, brief and read-back, payment, concepts, pick, making,
+  approval, previews, revision, delivery, after-sale and support, and
+  the owner's dashboard) is mapped step by step in a filed workflow
+  gap list: each step names its code, its test, its live run and its
+  owner unit. One end-to-end journey test per launch service runs the
+  real flow from sign-up to delivery in EN and AR. The lead reports
+  "no gaps" only when the list has no open row, the full
+  `npm run check` and every package suite are green with zero
+  failures and zero unexplained skips, and the done gate passes.
+- **4sz** (2026-12-20) Owner, after the C2 sphere: "so again the
+  agents skip the guidelines." Cause found by the lead: the three app
+  design drafts (W-Xa, W-Xb, W-Xc) are made by worker sessions from
+  hand-written briefs, outside the coded flow and the agent door
+  (a side door, 4lc), and the code checker that would stop a breach
+  (check-ui-bans, W-K) is still not on keen, so each worker only
+  self-audits. Rule: no visual work proceeds until check-ui-bans is
+  on keen and wired into `npm run check` over lab/ and apps/; every
+  visual commit runs it; a visual made outside the flow is never a
+  deliverable, only an input the flow's own agents may use.
+- **4ta** (2026-12-20) Owner gave "for logos guidelines: 150 THINGS
+  TOP BRANDS NEVER DO IN LOGO DESIGN (FLAGSHIP BLACKLIST)" in five
+  groups (clichés 1-25, geometry 26-50, colour 51-75, wordmark and
+  bilingual craft 76-105, scale and production 106-150). The full
+  text and the lead's rulings are in docs/briefs/w-n-logo-bans.md,
+  filed as docs/standards/logo-bans.md. Rulings: they bind every logo
+  made for a client and every agent in a logo order (4su), not the
+  owner's own MubinFlow logo; library marks are starting geometry
+  only, every delivered mark gets a bespoke cut and none is ever
+  delivered twice; no image model draws a logo or letters (4mn);
+  test surfaces are #FFFFFF and our void #08080A; UAE meanings only
+  (4fq); the stricter rule wins where two overlap (4se). Every
+  machine-checkable item is a gate with a planted fault; the rest is
+  the held judges' rubric.
+- **4tb** (2026-12-20) Owner gave "for business cards: 100 THINGS
+  TOP BRANDS NEVER DO IN BUSINESS CARD LAYOUT & GRAPHIC DESIGN" in
+  four groups (layout 1-25, typography 26-55, bilingual 56-75, colour
+  76-100). Full text in
+  docs/briefs/attachments/w-n-card-bans-list.md, rulings in
+  docs/briefs/w-n-card-bans.md, filed as docs/standards/card-bans.md.
+  Rulings: client cards and every agent on them (4su); client palette
+  leads, near-black never #000000, gold only an example; two faces,
+  EN and AR; Arabic sizes never smaller than English; no free-mail;
+  print sizes, not screen rules; UAE only; stricter rule wins.
+- **4tc** (2026-12-20) Owner gave "100 THINGS TOP BRANDS NEVER DO IN
+  SEO & GEO (FLAGSHIP BLACKLIST)" in five groups. Full text in
+  docs/briefs/w-g-seo-geo/list.md (sources beside it), rulings in
+  docs/briefs/w-g-seo-geo/brief.md, filed as
+  docs/standards/seo-geo-bans.md. Rulings: binds client sites and
+  content and our own mubinflow.ae and every agent on them (4su);
+  UAE only; nothing posted off-site or anyone contacted without the
+  client's approval; no fake reviews or accounts; only verified
+  figures; prices only where released. Every checkable item is a
+  gate in the website makers' preflight and in `npm run check`.
+- **4td** (2026-12-20) Owner, on the lead's question whether support
+  seats may draft while judging is held (4sm): "yes allow them to
+  draft". The hold now covers judge calls only: seats may draft (for
+  example support replies) through the door; no judge verdict runs
+  and nothing a judge must pass is called good or shown until the
+  owner lifts the hold under 4sm.
+- **4te** (2026-12-20) Owner on the mubinflow.ae summary: "pages
+  should have products and all apps should be there except the
+  marketing since its treated differently. and within it there is a
+  detailed explanation that is written professionally about every
+  product. for content written, the agents should upgrade." Lead's
+  reading: the site gets a Products section listing the seven
+  tailored products (all but Marketing), each with its own detailed,
+  professionally written page reached from it; MubinFlow - Marketing
+  keeps its own treatment (Live, Start opens our client app). All
+  copy is rewritten and upgraded by the copy agents through the flow,
+  not carried over; Privacy and Terms keep their legal substance.
+  The order takes this as amendments 6 and 7 and a new brief version,
+  and the owner confirms the new read-back in the app.
+- **4tf** (2026-12-20) Owner, on whether Insurance Brokers is live:
+  "its live of course. this repo has it
+  https://github.com/ahmadmhdnabilalzain-bot/MubinFlow". MubinFlow -
+  Insurance Brokers shows Live; like the other tailored products it
+  leads to Contact or Book a demo, never to self-serve sign-up (4sw).
+  Its product page draws its facts only from that repository (public;
+  docs/broker, docs/marketing, docs/catalogue), never invented; any
+  figure or claim not found there is left out. No client names or
+  demo-company names on our site.
+- **4tg** (2026-12-20) Owner: "project management is half way
+  built: https://github.com/ahmadmhdnabilalzain-bot/project.management".
+  MubinFlow - Projects Management stays Coming soon (half built); its
+  product page draws its facts only from that repository and says
+  nothing it does not show; it leads to Contact for a demo or early
+  interest (4sw).
+- **4th** (2026-12-20) Owner: "factories almost buitl
+  https://github.com/ahmadmhdnabilalzain-bot/Manar-One". MubinFlow -
+  Factories stays Coming soon (almost built); its product page draws
+  its facts only from that repository; the repository's own name and
+  any company or client name in it never appear on our site; it
+  leads to Contact (4sw).
+- **4ti** (2026-12-20) Owner, on the rival plug-in apps: "figma is a
+  competitor for us. of course we wont connect to it. and no about
+  chat gpt of course". We build no Figma or ChatGPT app or plug-in
+  and connect to neither; those rival rows are exceptions, not gaps.
+  Also on 4tf-4th: products not finished are never shown as live;
+  their repositories are background for us, and pages may describe
+  them only as coming soon.
+- **4tj** (2026-12-20) Owner, on rival sector sites: "no ready made
+  sites. the whole point is that we tailor designs for our clients as
+  per their need. if we do ready templates then what is special
+  about us? there are many established companies who does that". We
+  sell no templates, theme packs or ready-made sector sites; every
+  design is made for its client from their brief. Rival rows for
+  templates or ready-made sites are exceptions, not gaps; a sector's
+  knowledge may inform a bespoke design but never ships as a layout.
+- **4tk** (2026-12-20) Owner: "skip game assets" and "skip
+  courses", then "newsletter and labs skipped also". We make no game
+  assets, sell no courses, and run no labs page or newsletter of our
+  own; those rival rows are exceptions, not gaps (as 4so).
+- **4tl** (2026-12-20) Owner, typed by mistake in the W-W session
+  (confirmed to the lead: "i was texting w-w sub session by mistake
+  instead of you"): "for websites to me horizonx has the strongest
+  library and kits and models. so if you beat them, most of the
+  others will be beaten already i think"; "its true we dont do
+  templates, but the elements they have is massive, so they have many
+  options when it comes to designs and creativity thats why i want to
+  have a stronger library"; "forget about previous judgement. it was
+  all wrong"; "yea by previous judgement i meant that score were you
+  said we won. its absolutely not true"; "i think you didnt browse
+  horizonx.so and thats why you dont understand how strong in the
+  visuals they are". Rules: HorizonX is the website bar; we build an
+  element library (shapes, 3D models, textures, icons, effects,
+  cursors) broader than theirs, made by us, drawn on by our makers
+  for bespoke designs and never sold as a pack (4tj); every earlier
+  "we won" verdict is void and no such claim stands until a fresh
+  side by side under the lifted judging (4sm).
+- **4tm** (2026-12-20) Owner, on reading brief v5: "but those apps
+  are not just erp and crm. they go beyond that and they
+  significantly smoothen companies' workflow and reporting and could
+  lead into higher efficiency and possibility of less staff and they
+  integrate with AI and relative tools", "so my apps cover every
+  aspect that a company would require. its like an all in one
+  solution that will cover all their needs." Rule: the products are
+  never described as only CRM or ERP. Each is an all-in-one system
+  for its sector: it covers every part of a company's work, smooths
+  workflow and reporting, and connects with smart tools. Efficiency
+  and leaner staffing are stated as what the system makes possible,
+  never as a promised result or a figure. The word for the
+  integration follows 4kl ("smart", not "AI") unless the owner rules
+  otherwise. Brief v7 and every product page carry this.
+- **4tn** (2026-12-20) Owner, on the first 3D model batch (code-made
+  primitive shapes, a floating lipstick): "so again for the 3rd time
+  they skip guidelines". Rule: a guideline is enforced in code before
+  any worker or agent makes the thing it governs. The element library
+  refuses a record whose made-by path is not the approved path for its
+  kind (3D models: gateway picture, image-to-3D through the gateway,
+  Blender clean-up; never code-drawn shapes); objects must touch
+  their base; every brief lists its guideline files and every report
+  answers each one. A batch that breaks one is not counted and the
+  check that let it through is fixed the same day.
+- **4to** (2026-12-20) Owner, on whether product pages may say "AI"
+  for the integration (4tm): "about the AI its fine for that purpose".
+  Rule: a product page may say "AI" (and its Arabic) where it states
+  that the product integrates with AI tools; everywhere else on the
+  site "smart" stays (4kl). The word never describes our agency's
+  own work to clients.
+- **4tp** (2026-12-20) Owner, on 4tn: "but the agent shouldnt even
+  generate them because there are guideliness. what is point if they
+  generate non accepted content and waste tokens and time while that
+  will be rejected anyway in the quality review". Rule: guidelines
+  are checked before making, not after. Every make tool first runs a
+  pre-make gate on the plan (kind, made-by path, inputs, prompt): a
+  plan that breaks a guideline is refused before any model, picture
+  or render call is made, and no tokens or money are spent on it.
+  Banned paths (code-drawn 3D shapes, raw model calls, stock, rival
+  inputs) are not offered by the tools at all. A worker's plan for a
+  new kind is checked the same way before its first batch.
+- **4tq** (2026-12-20) Owner: "the whole point of the quality review
+  part with the creative director who is on opus is to reach
+  "perfection" instead of "fine or good"". Rule: the creative
+  director's review (Opus seat) holds every piece to perfection; work
+  that is only fine or good is returned with what to change, and it
+  never counts as passed. Workers and makers aim at that bar from the
+  first batch; "ready to judge" is not "done".
+- **4tr** (2026-12-20) Owner: "but none of the stuff generated so
+  far before i comment even qualify for "good" they are abosulety
+  garbage". Rule: no visual made so far counts as accepted or as
+  "good"; workers and the lead do not call visual work good. All
+  visual making (library elements, app directions, site and logo
+  pictures) stops until the 4tp pre-make gate and the creative
+  director's perfection review (4tq) are wired into the make path;
+  until then workers build only the gate, the review path and its
+  rubric. Making resumes one pilot at a time, shown to the owner.
+- **4ts** (2026-12-20) Owner, on whether the creative director's
+  review may run now: "i dont want the judgement now. our code is
+  clearly full of bugs. there is no point to activate judgement".
+  Rule: the judging hold (4sm) stays, the creative director's review
+  included. The priority is bugs: every worker's unit is fixing
+  failures and wiring, proved by tests and live runs, until the full
+  check is green. Visual making stays paused (4tr).
+- **4tt** (2026-12-20) Owner, on agents missing knowledge others
+  hold: "what if you combine all the knowledge we have for everything
+  and kept it somewhere that its accesable by all agents. like a
+  knowledge pool" and "this we avoid the issue of missing knowledge
+  with some agents". Rule: one knowledge pool every agent can search
+  and read (all packs, standards and the taste library, indexed where
+  they live, never copied). Every rule that governs a kind of work is
+  given whole to every seat that makes or judges that kind, whatever
+  its role, so makers and the creative director share one set. A test
+  fails when any file is missing from the pool or any seat on a job
+  lacks a rule mapped to its kind (W-POOL).
+- **4tu** (2026-12-20) Owner, on the pool's shape: "that pool has to
+  be splitted into segments depending the sections it cover. it should
+  feel like an organized map where any agent can access what is needed
+  only instead of reading the whole pool". Rule: the pool (4tt) is a
+  map of sections and segments (for example design > logo > bans,
+  craft, taste, studies, references, review bar). Each segment has a
+  short entry saying what it holds and when to open it. A seat opens
+  the map, then only the segments its task needs; nothing loads the
+  whole pool. Every file sits in exactly one segment; a test fails on
+  an orphan file, an empty segment or a segment with no entry (W-POOL).
+- **4tv** (2026-12-20) Owner: "from now one anything that is related
+  to the pool will be injected directly there. once the pool is fully
+  done, you are going to audit it fully for conflicts and upgrades.
+  and once its done, you will give me a confirmation that is perfect".
+  Rule: the pool (4tt, 4tu) is the one home for knowledge. Every new
+  rule, list, standard, study, reference or taste item lands in a
+  pool segment in the same change; a check fails a knowledge file
+  added outside the map. When the pool is built the lead audits all
+  of it: conflicting rules, duplicates, stale or weaker versions,
+  gaps and upgrades, each settled at its source. The lead confirms to
+  the owner only on evidence (the audit filed, every check green);
+  anything not yet perfect is named, never glossed.
+- **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
+  want this way. split the pool as per our services breakdown". Rule:
+  the pool's top level is the services of 4rw: website; logo and
+  identity (business cards, email signatures, stamps); social media
+  content creation; SEO, GEO and related; social media scheduling and
+  campaign management; and UGC, photography and videography (later
+  launch, held). Each service section holds everything for that
+  service in the same segments: rules and bans, craft, taste, studies
+  and references, review bar, order steps. Knowledge used by more
+  than one service sits once in a shared section, and each service's
+  entry points to the shared segments it uses (links, never copies).
+- **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if
+  the same thing applies on multiples services then you duplicate it".
+  Rule: no shared section. Each service section is complete on its
+  own: anything that applies to several services is copied into each.
+  To keep the copies from drifting, each item has one source file;
+  the copies in the services are generated from it, and a test fails
+  when any copy differs from its source or a source lacks a copy in a
+  service it applies to. Edits are made at the source only.
+- **4ty** (2026-12-20) Owner, the workflow before any generation: "1-
+  prior any generation, the agent will go the related part of pool 2-
+  generate on sonnet 3- review by opus 4- apply adjustment 5- final
+  version generated. this applies to every type of generation wether
+  it was media or text or whatever". Rule: every generation, of any
+  kind, runs one loop in code: (1) the seat opens its service's pool
+  segments (4tt-4tx) and the call carries them; (2) Sonnet writes the
+  draft, or for media the full plan and prompt the media model renders
+  from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4) Sonnet
+  applies every adjustment; (5) the final version is made from the
+  adjusted draft or plan. No step can be skipped; a generation that
+  did not pass all five is refused and not delivered. Media models
+  stay as approved per kind (Nano Banana 3 for pictures, 4sg); the
+  pre-make gate (4tp) runs before any spend; the 4tr pause and the
+  4ts judging hold stay until the owner lifts them.
+- **4tz** (2026-12-20) Owner: "so every agent has to refer to the pool
+  prior doing any action". Rule: not only generation (4ty) but every
+  agent action (a chat reply, a read-back, a triage, an approval, a
+  plan, a report, a message to a client) opens the pool first. Every
+  seat call names its service (from its order or chat, 4rk) and
+  carries that service's pool segments; a call that touches several
+  services carries each one's. A seat call without a pool record is
+  refused, and a scan test fails on any model call that bypasses it.
+- **4ua** (2026-12-20) Owner, on whether step 3 of the generation loop
+  (4ty, the Opus review) runs now: "yea the review step remains on
+  hold till we build everything pending and you confirm 0 bugs".
+  Rule: the loop's review step stays held (with 4ts and 4sm) until
+  every pending unit is built and the lead confirms zero bugs on
+  evidence (full checks green, live runs filed). Until then seats may
+  draft (steps 1-2) and nothing becomes final; the lead flips the
+  review switch in org/gen-loop.json only after the owner's word.
+- **4ub** (2026-12-20) Owner, on the pace of the build: "use more sub
+  sessions". Rule: the lead runs more workers in parallel, up to the
+  30 cap (4fn, 4sq), splitting work into units whose files do not
+  overlap; read-only audit workers report by message only.

@@ -5,6 +5,7 @@
 // for real) and the scheduler's own records as files.
 import fs from 'node:fs';
 import path from 'node:path';
+import { gatedFetch } from './usage.mjs';
 import { fileRecords } from
   '../../packages/worker-service/src/records.ts';
 import { marketingFolderChannel } from

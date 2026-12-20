@@ -107,7 +107,7 @@ research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
 Performed by: the client.
 Gesture: approve.
 Approve a change to scope, price or dates.
-Documents: change-order.
+Documents: request-routing.
 
 #### `library`
 Performed by: the client.
@@ -170,7 +170,7 @@ assessment-social, assessment-copy, assessment-design, assessment-arabic,
 agency-recommendation, win-plan, research-dossier, competitor-watch,
 marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
 budget-allocation, project-plan, status-report, task-log, work-request,
-change-order, brand-guidelines, creative-direction, creative-brief,
+request-routing, brand-guidelines, creative-direction, creative-brief,
 review-decision, disclosure-record, copy-deliverable, design-deliverable,
 production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
 composite-pass, video-deliverable, optimisation-plan, learning-log,
@@ -198,7 +198,7 @@ Part of: paid.
 Documents: none.
 
 #### `search-optimisation`
-SEO, GEO, AEO, AIO and SXO: not available yet.
+SEO, GEO, AEO, AIO and SXO: available.
 Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`
@@ -229,7 +229,7 @@ resource-confirmation, ops-review, agency-scorecard, account-plan,
 effectiveness-case.
 
 #### `logo-identity`
-Logo and identity: not available yet.
+Logo and identity: available.
 Documents: logo-brief, logo-routes, business-kit.
 
 #### `standalone`

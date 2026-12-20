@@ -7,7 +7,7 @@
     "task-log",
     "status-report",
     "work-request",
-    "change-order"
+    "request-routing"
   ],
   "artifacts": {
     "service-plan": {
@@ -59,7 +59,7 @@
       "clientApproval": "none",
       "release": false
     },
-    "change-order": {
+    "request-routing": {
       "needs": [
         { "artifact": "proposal", "status": "draft" },
         { "artifact": "roadmap-90d", "status": "signed-off" },

@@ -781,15 +781,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rm",
-  "grade": "missing",
-  "unit": "support-page",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rn",
   "grade": "missing",
   "unit": "W-C",
@@ -838,15 +829,6 @@
   "id": "4rs",
   "grade": "missing",
   "unit": "en-ar-default",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rt",
-  "grade": "missing",
-  "unit": "support-email",
   "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",
@@ -1090,6 +1072,372 @@
   "files": [
    "tools/lib/done-gate.mjs",
    "org/acceptance/"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4su",
+  "grade": "missing",
+  "unit": "W-T3",
+  "plan": "door attaches full rules and order brief to every call",
+  "files": [
+   "tools/lib/model-door.mjs",
+   "org/model-door.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sv",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "product-name check and rename in client-facing text",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sw",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "site CTAs: only Marketing self-serve, others Contact",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sx",
+  "grade": "missing",
+  "unit": "W-I4",
+  "plan": "Marketing card Live, Start links to the client app",
+  "files": [
+   "tools/check-product-names.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sy",
+  "grade": "missing",
+  "unit": "W-Z",
+  "plan": "workflow gap list and one journey test per service",
+  "files": [
+   "org/workflow-gaps.json",
+   "tools/workflow-gaps.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4sz",
+  "grade": "missing",
+  "unit": "W-K3",
+  "plan": "check-ui-bans over lab/ and apps/ in npm run check",
+  "files": [
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ta",
+  "grade": "missing",
+  "unit": "W-N3",
+  "plan": "logo-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/logo-bans.md",
+   "tools/lib/logo-gates.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tb",
+  "grade": "missing",
+  "unit": "W-N4",
+  "plan": "card-bans standard, gates, seat coverage",
+  "files": [
+   "docs/standards/card-bans.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tc",
+  "grade": "missing",
+  "unit": "W-G3",
+  "plan": "seo-geo standard, gates, preflight wiring",
+  "files": [
+   "docs/standards/seo-geo-bans.md",
+   "tools/lib/seo-geo-gates.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4te",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "amend order, new brief version, read-back test for products pages",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json",
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tf",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "product facts sourced from MubinFlow repo; read-back fact check",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tg",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "Projects Management facts from its repo; read-back fact",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4th",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "Factories facts from its repo; no names; read-back fact",
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ti",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "rival rows for Figma/ChatGPT apps marked exception; test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tj",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "template rival rows marked exception; no template output test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tk",
+  "grade": "missing",
+  "unit": "W-W3",
+  "plan": "game-asset and course rival rows marked exception; test",
+  "files": [
+   "org/rival-gaps/website.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tl",
+  "grade": "partial",
+  "unit": "W-LIB",
+  "plan": [
+   "Built: catalogue, recount, never-sold test, verdicts void.",
+   "Gap: no element has passed all six checks yet; see",
+   "node tools/element-library.mjs status. LIB-1 to LIB-12 fill it."
+  ],
+  "files": [
+   "org/element-library.json",
+   "tools/lib/element-library.mjs",
+   "tools/element-library.mjs",
+   "tools/element-library.test.mjs",
+   "tools/effects-void.test.mjs",
+   "org/effects-verdicts.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tm",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "brief v7 and a read-back fact: all-in-one, never only CRM/ERP",
+  "files": [
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tn",
+  "grade": "missing",
+  "unit": "W-LIB",
+  "plan": "made-by path refused per kind, ground contact test, brief checklist",
+  "files": [
+   "tools/lib/element-library.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4to",
+  "grade": "missing",
+  "unit": "W-I5",
+  "plan": "copy check allows AI only in product integration lines",
+  "files": [
+   "tools/lib/read-back-facts.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tp",
+  "grade": "missing",
+  "unit": "W-LIB",
+  "plan": "pre-make gate in every make tool; banned paths removed",
+  "files": [
+   "tools/lib/element-library.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tq",
+  "grade": "missing",
+  "unit": "W-LIB",
+  "plan": "CD seat rubric: perfection bar; fine or good returns",
+  "files": [
+   "org/approvals.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tr",
+  "grade": "missing",
+  "unit": "W-T7",
+  "plan": "visual making refused until gate and CD review are wired",
+  "files": [
+   "tools/lib/pre-make.mjs"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ts",
+  "grade": "missing",
+  "unit": "W-A2",
+  "plan": "full npm run check green with zero failures",
+  "files": [
+   "package.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tt",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "pool index, search, rules by kind; tests green",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tu",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "segment map; orphan and entry tests",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tv",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "outside-map check; lead audit filed",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tw",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "service map; one-home and link tests",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tx",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "generated copies; drift test",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ty",
+  "grade": "missing",
+  "unit": "W-LOOP",
+  "plan": "one loop in code; skip refused",
+  "files": [
+   "tools/gen-loop.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4tz",
+  "grade": "missing",
+  "unit": "W-POOL",
+  "plan": "service on every seat call; refusal and scan",
+  "files": [
+   "tools/knowledge-pool.test.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
+ },
+ {
+  "id": "4ua",
+  "grade": "missing",
+  "unit": "W-LOOP",
+  "plan": "review held switch; held test",
+  "files": [
+   "tools/gen-loop.test.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

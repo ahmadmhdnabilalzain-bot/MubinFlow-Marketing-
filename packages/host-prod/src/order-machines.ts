@@ -1,0 +1,122 @@
+// Every order machine of the host, joined at one door (LEDGER 4rp, 4re,
+// 4rr, 4sy): a verified payment puts a `website-order-start` unit, and
+// the unit's handler is the starter made here. The starter reads which
+// service the order is (the sign-up order's own record) and hands the
+// verified payment to that service's machine, which marks the order paid
+// and takes it to its first made step in the same call; the runner's
+// ticks carry it on. A machine that is not joined yet answers "not
+// connected" (the unit ends done with that note, never as a failure):
+// the logo order's hook is `RunnerWiring.logo`.
+import {
+  recordSearchStep, runJobs, type SearchRules as Rules, type SearchPorts,
+  type ServiceRecords,
+  markSocialPaid, socialOrderOpen,
+} from "@payroll/marketing-worker-service";
+import { paymentRecord } from "@payroll/marketing-signup";
+import type { ProdHost } from "./build";
+import { pgRecords } from "./kv";
+import { applyPayments, recordVerifiedPayment } from "./runner-orders";
+import type { RunnerWiring } from "./runner-steps";
+import { jobsEnv } from "./runner-steps";
+
+/** What a machine says of a verified payment. */
+export type Started = { ok: boolean; first?: string; message?: string };
+export type Paid = { client: string; order: string;
+  event: { id: string; amountFils: number }; at: string };
+
+/** One order machine: it says whether an order is its own (by the
+ * records it keeps, or the service the sign-up order names), and takes a
+ * paid order to its first made step. */
+export interface OrderMachine {
+  id: string;
+  owns(client: string, order: string, service: string):
+  boolean | Promise<boolean>;
+  paid(p: Paid): Promise<Started>;
+}
+
+/** The search order's doors: the ports the jobs table's search order
+ * calls (the audits, the seats), and the approval rules. The order is
+ * filed by the chat's hand-over; the clock is the jobs table's. */
+export type SearchWiring = { ports: SearchPorts; rules: Rules;
+  /** The orders of a client not yet whole, and when each began to
+   * wait (the scheduler's reminders and close read them). */
+  open?(client: string): Promise<{ order: string; since: string }[]> };
+
+const COLLECTION = "search-order";
+
+/** The search order's machine: it owns an order the chat filed, takes
+ * the verified payment onto it as the order's own `payment` step, and
+ * runs the jobs table at once, so the first audit is made now. */
+function searchMachine(records: ServiceRecords,
+  run: (client: string, at: string) => Promise<string[]>): OrderMachine {
+  return { id: "search",
+    owns: async (c, o) => await records.get(COLLECTION, `${c}/${o}`)
+      !== undefined,
+    async paid(p) {
+      const r = await recordSearchStep(records, p.client, p.order,
+        "payment", p.event.id);
+      if (!r.ok) return { ok: true, message: `search: ${r.why}` };
+      const ran = await run(p.client, p.at);
+      return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
+    } };
+}
+
+/** The machines of this host. */
+export async function machinesOf(h: ProdHost, w: RunnerWiring,
+  owner: string): Promise<OrderMachine[]> {
+  const out: OrderMachine[] = [];
+  const records = pgRecords(h.db, h.time.iso);
+  const run = async (client: string, at: string) => (await runJobs(
+    jobsEnv(h, w, owner), client, at)).map((x: { slot: string }) =>
+    x.slot);
+  if (w.order) out.push({ id: "website",
+    owns: (_c, _o, v) => v.startsWith("web"),
+    async paid(p) {
+      await recordVerifiedPayment(h.db, p);
+      await applyPayments(h.db, w.order!.files);
+      const ran = await run(p.client, p.at);
+      return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
+    } });
+  if (w.social) out.push({ id: "social",
+    owns: async (c, o) => (await w.social!.orders(c)).includes(o),
+    async paid(p) {
+      // the verified payment pays the order (LEDGER 4qx), then the job
+      // runs at once: the first set is made in minutes (4rp)
+      if (await socialOrderOpen(records, p.client, p.order)) {
+        await markSocialPaid(records, p.client, p.order,
+          paymentRecord(p.order, p.event, p.at));
+      }
+      const ran = await run(p.client, p.at);
+      return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
+    } });
+  if (w.search) out.push(searchMachine(records, run));
+  if (w.logo) out.push(w.logo);
+  if (w.campaigns) out.push(w.campaigns);
+  return out;
+}
+
+/** The production caller of `useStartOrder`: the unit's handler. Each
+ * machine is asked whether the order is its own; the first that says yes
+ * takes the verified payment. */
+export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
+  return async (client: string, order: string): Promise<Started> => {
+    const o = await h.ports.store.get(client, "signup-order", order);
+    const service = o.ok ? o.record.service ?? "" : "";
+    // only the verified event the call-back settled counts (4qx): its
+    // record is the one `signup-payment`; with none, nothing is paid
+    const pays = await h.ports.store.list(client, "signup-payment",
+      (x) => x.order === order && x.kind === "paid");
+    const ev = pays.ok ? pays.records[0]?.record : undefined;
+    for (const m of machines) {
+      if (!await m.owns(client, order, service)) continue;
+      if (!ev) return { ok: true, message: "no verified payment event "
+        + "is on record for this order: nothing is paid" };
+      const r = await m.paid({ client, order, at: h.time.iso(),
+        event: { id: ev.id, amountFils: ev.amountFils } });
+      return r.ok ? { ok: true, ...(r.message ? { message: r.message }
+        : {}) } : { ok: false, message: r.message ?? "not started" };
+    }
+    return { ok: true, message: `${service || order}: no order machine `
+      + "is joined for it on this host" };
+  };
+}

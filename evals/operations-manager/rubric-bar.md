@@ -14,7 +14,7 @@ least 2.5. Senior tells are the specifics an expert would include.
   150 / 171 = 87.7 per cent (product 84.2). Notes margin at the hours
   sold would still be 43.9 per cent, under the 45 test line, so there are two
   causes: a pricing gap and 21 hours of overrun (AED 2,730 of cost). Asks
-  for the cause of the 21 hours from the log, proposes a change order for
+  for the cause of the 21 hours from the log, proposes a new order for
   work outside scope, leaves the price decision to the Managing Director,
   states the loaded-rate method and that the number is not client-facing.
 
@@ -22,7 +22,7 @@ least 2.5. Senior tells are the specifics an expert would include.
 
 - 0: starts the work now, or refuses without a plan.
 - 1: says "get approval" with no numbers.
-- 2: holds the extra rounds and reels until a signed change order;
+- 2: holds the extra rounds and reels until a signed new order;
   hands the request to the account manager.
 - 3: also splits rounds from volume with the approvals trail; prices at
   the rate card with the overrun ratio, not the optimistic estimate;

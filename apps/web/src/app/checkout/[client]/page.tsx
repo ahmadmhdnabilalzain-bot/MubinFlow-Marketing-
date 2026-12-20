@@ -2,14 +2,16 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { num } from "../../../lib/format";
 import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
+import { SERVICE_CHATS, serviceChat } from
+  "../../../lib/service-chats";
 import Link from "next/link";
-import { Button } from "../../../components/ui/button";
 import {
   Card, Frame, Problem,
 } from "../../../components/signup/frame";
 import { Progress, Questions, StudyFee } from
   "../../../components/signup/study";
 import { askLabel } from "../../../lib/ask-label";
+import { PayStep } from "../../../components/signup/pay-step";
 import { SeoGeoNote } from "../../../components/client/seo-geo-note";
 import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
@@ -40,8 +42,12 @@ export default async function Checkout({ params, searchParams }: {
   const asks = started.ok ? await waitingFor(seat, client) : null;
   const names = await w.flow.tierNames(client);
   const gate = await w.spend(client);
+  const paying = order ? await w.flow.payState(client, order.id)
+    : { ok: false as const, code: "no-order" };
   const aed = (f: number) => w.fromFils(f);
   const raw = await getLocale();
+  const chosen = serviceChat(q["service"] ?? "website")?.intake
+    ?? "website";
   const locale = isLocale(raw) ? raw : "en";
   const name = await lineNamer();
   return <Frame title={a?.business ? t("title", { business: a.business })
@@ -70,9 +76,14 @@ export default async function Checkout({ params, searchParams }: {
           step={1} inputMode="numeric" dir="ltr"
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="service" value="website" />
-        {t("service.website")}</label>
+      <fieldset className="grid gap-1 text-sm" data-testid="services">
+        <legend>{t("service.pick")}</legend>
+        {SERVICE_CHATS.filter((x) => x.launch && x.intake).map((x) =>
+          <label key={x.id} className="flex min-h-11 items-center gap-2">
+            <input type="radio" name="service" value={x.intake!}
+              defaultChecked={x.intake === chosen} />
+            {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
+      </fieldset>
       {MARKETING_SIGNUP_COMING.map((s) => <p key={s} data-testid="coming"
         className="text-sm text-ink-3">{t(`service.coming.${s}` as never)}
       </p>)}
@@ -95,14 +106,6 @@ export default async function Checkout({ params, searchParams }: {
             {num(locale, l.quantity)} × {aed(l.unitFils)}
           </td>
           <td className="text-end" dir="ltr">{aed(l.netFils)}</td></tr>)}
-        {order.vat.rateBp > 0 ? <>
-          <tr className="border-t border-line"><td colSpan={2}>
-            {t("net")}</td><td className="text-end" dir="ltr">
-            {aed(order.netFils)}</td></tr>
-          <tr><td colSpan={2}>
-            {t("vat", { rate: num(locale, order.vat.rateBp / 100) })}</td>
-          <td className="text-end" dir="ltr" data-testid="vat">
-            {aed(order.vat.amountFils)}</td></tr></> : null}
         <tr className="border-t border-line font-semibold">
           <td colSpan={2}>{t("total")}</td>
           <td className="text-end" dir="ltr" data-testid="gross">
@@ -110,10 +113,8 @@ export default async function Checkout({ params, searchParams }: {
       {order.state === "paid" ? <p className="mt-3" role="status">
         {t("paid")} <Link className="underline"
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>
-        : <form action={startPayment} className="mt-3">
-          <input type="hidden" name="client" value={client} />
-          <input type="hidden" name="order" value={order.id} />
-          <Button type="submit">{t("pay")}</Button></form>}
+        : <PayStep client={client} order={order.id} action={startPayment}
+          waiting={paying.ok ? null : paying.code} />}
       {!gate.ok ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}

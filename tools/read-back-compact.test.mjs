@@ -24,3 +24,19 @@ test('a planted omission of a coming product is a fault', () => {
     ar: `${ar} 10151C` }, facts);
   assert.deepEqual(bad, ['the en summary does not state "MubinFlow - F&B"']);
 });
+
+test('the Arabic page may not name a product in Arabic words (4sv)', () => {
+  const en = page('Coming soon: MubinFlow - Legal, MubinFlow - F&B.');
+  const ar = 'ملخص عربي طويل بما يكفي لاجتياز فحص الطول 10151C زر ابدأ '
+    + 'في التسويق يفتح التواصل';
+  const bad = summaryProblems({ en, ar }, facts);
+  assert.ok(bad.some((b) => /product name in Arabic/.test(b)), bad.join());
+});
+
+test('the summary may not call Marketing next or send Start to Contact', () => {
+  const ar = 'ملخص عربي طويل بما يكفي لاجتياز فحص الطول الأدنى 10151C';
+  const en = page('Next: MubinFlow - Marketing. Coming soon: MubinFlow - '
+    + 'Legal, MubinFlow - F&B.');
+  const bad = summaryProblems({ en, ar }, facts);
+  assert.ok(bad.some((b) => /marketing-not-live/.test(b)), bad.join());
+});

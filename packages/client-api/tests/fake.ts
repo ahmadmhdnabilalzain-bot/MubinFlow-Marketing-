@@ -34,16 +34,22 @@ const pickRead = (p?: { concept: string; firstAt: number }) => p ? {
 export const fakePorts = (): ClientApiPorts & { said: string[];
   picks: { client: string; actor: string; concept: string;
     firstAt: number }[];
-  asked: string[];
+  asked: string[]; support: { client: string; email: string;
+    topic: string; order?: string | undefined }[];
   devices: { id: string; client: string; sub: unknown }[] } => {
   const said: string[] = [];
   const picks: { client: string; actor: string; concept: string;
     firstAt: number }[] = [];
   const asked: string[] = [];
+  const support: { client: string; email: string; topic: string;
+    order?: string | undefined }[] = [];
   const devices: { id: string; client: string; sub: unknown }[] = [];
   const guard = <T>(f: (c: string) => T) =>
     async (seat: ApiSeat, c: string) => mine(seat, c) ? ok(f(c)) : deny;
-  return { said, picks, asked, devices,
+  return { said, picks, asked, devices, support,
+    fileSupport: async (seat, c, e) => !mine(seat, c) ? deny
+      : (support.push({ client: c, email: e.email, topic: e.topic,
+        order: e.order }), ok({ ref: `sp-${c}-0001` })),
     concepts: async (seat, c, order) => !mine(seat, c) ? deny
       : order !== `ord-${c}` ? { ok: false as const, code: "not-found",
         message: "no such order" }
@@ -137,11 +143,11 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
       { id: "intake:intake:0", at: "2026-12-01T09:00:00Z",
         kind: "intake" as const, from: "agent" as const,
         text: { en: `Hello ${c}`, ar: `Hello ${c}` }, job: null,
-        unread: false, download: null },
+        unread: false, link: null, download: null },
       { id: "message:delivery", at: "2026-12-09T09:00:00Z",
         kind: "delivery" as const, from: "system" as const,
         text: { en: "Your site is ready", ar: "موقعك جاهز" },
-        job: `J-${c}`, unread: true, download: { job: `J-${c}`,
+        job: `J-${c}`, unread: true, link: null, download: { job: `J-${c}`,
           version: 1, name: `J-${c}-v1.zip`, bytes: 10,
           sha256: "a".repeat(64),
           url: `/client/messages/download/J-${c}/1` } }] })),

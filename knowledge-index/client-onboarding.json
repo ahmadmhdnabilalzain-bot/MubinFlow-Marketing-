@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"64b5bdcf9b",
+   "hash":"5cf580b540",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","examples",
    "baseline"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
-   [33,2,"Two checks before you write"],
-   [46,2,"Task words, then file"],
-   [74,2,"Operating principles"],
-   [97,2,"Definition of done"],
-   [104,2,"Acting alone"],
-   [124,2,"Escalate"],
-   [133,2,"Router"]
+   [34,2,"Two checks before you write"],
+   [47,2,"Task words, then file"],
+   [75,2,"Operating principles"],
+   [98,2,"Definition of done"],
+   [105,2,"Acting alone"],
+   [125,2,"Escalate"],
+   [134,2,"Router"]
   ]},
   {"file":
    "g1-index.md",
@@ -720,7 +720,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"8df2bf6f63",
+   "hash":"b22557b958",
    "tags":[
    "rounds","accounts","counts","proposal","client","manager","brief",
    "never"
@@ -730,14 +730,14 @@
    [30,2,"The scope grid"],
    [51,2,"Revision rounds: definitions to confirm"],
    [79,2,"Price and revision rules (owner rules; you state them, …"],
-   [94,3,"A new decision-maker reopens a signed brief"],
-   [108,2,"Regulated-sector rounds"],
-   [116,2,"Deliverable acceptance"],
-   [125,2,"Scope changes: pointer"],
-   [141,2,"Common failures and how to catch them"],
-   [152,2,"Worked example: Daleel Home Care"],
-   [163,2,"Choosing"],
-   [173,2,"Traps"]
+   [95,3,"A new decision-maker reopens a signed brief"],
+   [109,2,"Regulated-sector rounds"],
+   [117,2,"Deliverable acceptance"],
+   [126,2,"Scope changes: pointer"],
+   [142,2,"Common failures and how to catch them"],
+   [153,2,"Worked example: Daleel Home Care"],
+   [164,2,"Choosing"],
+   [174,2,"Traps"]
   ]},
   {"file":
    "setup-domain-email.md",

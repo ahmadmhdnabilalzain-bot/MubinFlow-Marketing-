@@ -2,7 +2,7 @@
 // event opens the order and issues its invoice; a failed one holds
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
-import type { Book } from "./book";
+import type { Book, Order } from "./book";
 import { ensureInvoice, type Supplier } from "./invoice";
 import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -13,6 +13,11 @@ export type CallbackCode = "bad-signature" | "bad-event" | "not-connected"
 
 export type CallbackDeps = {
   book: Book; pay: PayPort; supplier: Supplier; now: () => Date;
+  /** LEDGER 4rp: called once, at the moment the verified event opens
+   * the order, to start the concept run at once: no tick to wait for,
+   * no person, no cancel window. Never called for a repeat event, a
+   * forged one or a failed payment. */
+  onPaid?: (order: Order) => Promise<void>;
 };
 
 /** `applied` is false when the event had been handled before. */
@@ -38,6 +43,7 @@ export async function handleCallback(d: CallbackDeps, body: string,
       supplier: d.supplier, order: now, at });
     if (inv) await d.book.saveOrder({ ...now, invoice: inv.number });
   }
+  if (first && now.state === "paid" && d.onPaid) await d.onPaid(now);
   return { ok: true, applied: first };
 }
 
@@ -55,3 +61,16 @@ const failed = (o: Parameters<Book["saveOrder"]>[0], at: string) =>
     notices: [...o.notices, { kind: "payment-failed" as const, at,
       text: "Your payment did not go through. Work that spends is on "
         + "hold until it does." }] });
+
+/** What an order file holds for a payment (LEDGER 4qx): made here and
+ * nowhere else, from an event the provider signed and the call-back
+ * verified. Only this builder writes `paid: true`; the order file's
+ * own gate reads it as the payment of the order it names. */
+export type PaymentRecord = { order: string; paid: true; event: {
+  id: string; amount: number; currency: "AED"; at: string } };
+
+export function paymentRecord(order: string, event: { id: string;
+  amountFils: number }, at: string): PaymentRecord {
+  return { order, paid: true, event: { id: event.id,
+    amount: event.amountFils, currency: "AED", at } };
+}

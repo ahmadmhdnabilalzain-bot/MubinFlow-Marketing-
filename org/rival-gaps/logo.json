@@ -1,5 +1,10 @@
 {
- "note": "Rival gaps of logo (LEDGER 4sl, 4sn, 4so, 4sq).",
+ "note": [
+  "Rival gaps of logo (LEDGER 4sl, 4sn, 4so, 4sq). Built from the nine",
+  "rivals' public pages read on 2026-12-17 (org/brand-rivals.json) and",
+  "from the U6 runs; nothing was bought, signed up for or contacted.",
+  "Open rows stay open until a unit closes them with proof."
+ ],
  "service": "logo",
  "rows": [
   {
@@ -8,12 +13,32 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://looka.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "PNG, SVG, EPS and PDF files, 15+ logo versions, a brand kit",
+     "of 300+ templates (cards, social, signatures, letterheads,",
+     "invoices) and guidelines"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: looka.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Five different routes from 21 kit-ready marks, one more set",
+    "of five, one route adjusted from feedback; a kit from the",
+    "client's signed sheet in English and Arabic: logo set (svg,",
+    "pdf, png; English, Arabic, bilingual, stacked; colour, one",
+    "colour, reversed, black), icons, brand guide, cards,",
+    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "QR, four stamps."
+   ],
+   "gap": [
+    "We match the breadth of files and guidelines. Not in our",
+    "zip: EPS logo files, social profile pictures and covers, and",
+    "ready social post layouts (we make no templates, 4tj, and a",
+    "post is the social service's work)."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -22,12 +47,22 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://looka.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Instant: the logo appears as the page loads.",
+    "evidence": [
+     "org/brand-rivals.json: looka.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Routes are made straight after the verified payment (4rp);",
+    "the live run made two sets and an adjustment through real",
+    "agents in minutes, the kit in about a minute."
+   ],
+   "gap": [
+    "They are instant, we take minutes. The time from payment to",
+    "the five routes is not yet measured and filed as a figure."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -36,12 +71,26 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://looka.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "A self-serve generator: pick styles and colours, see many",
+     "logos at once, edit in a browser editor."
+    ],
+    "evidence": [
+     "org/brand-rivals.json: looka.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A guided chat order: brief read back, pay, five routes, a",
+    "pick that can change for five minutes, feedback, two",
+    "revision rounds (tests: logo-order, logo-ports)."
+   ],
+   "gap": [
+    "They let the client edit freely in an editor; we give two",
+    "rounds and free fact corrections (4rl). No self-serve",
+    "editor, by design."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -50,13 +99,22 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://looka.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not shown on their public pages.",
+    "evidence": [
+     "org/brand-rivals.json: looka.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "English and Arabic in every file: Arabic and bilingual",
+    "lockups, right-to-left cards, letterheads, profile with",
+    "kashida, Arabic signature, Arabic stamp wording, Arabic",
+    "guide."
+   ],
+   "gap": "None: they show no Arabic; ours is built in.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.looka.com.after-sale",
@@ -64,12 +122,22 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://looka.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Unlimited changes after purchase or on paid plans.",
+    "evidence": [
+     "org/brand-rivals.json: looka.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Two revision rounds, free corrections of the client's own",
+    "facts at any time, a reminder every 24 hours and a close",
+    "after 30 silent days (tests logo-scheduler)."
+   ],
+   "gap": [
+    "They allow unlimited changes; we cap taste rounds at two",
+    "(4rl, owner rule)."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -78,13 +146,22 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://looka.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Files downloaded at once from the account.",
+    "evidence": [
+     "org/brand-rivals.json: looka.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A zip with every file and a usage guide in English and",
+    "Arabic: print specifications, Gmail, Outlook and Apple Mail",
+    "signature set-up, stamp ordering; MubinFlow - Marketing",
+    "named in both languages."
+   ],
+   "gap": "None found: our zip carries the guide they lack in Arabic.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.looka.com.price",
@@ -92,12 +169,19 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://looka.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "logo only about $20 to $72 once; kit about $96 a year",
+    "evidence": [
+     "org/brand-rivals.json: looka.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Prices are not set yet (4qq, parked until all services are",
+    "done); payment is full amount by a verified Stripe event, no",
+    "deposit."
+   ],
+   "gap": "We cannot compare until the price list is set by the owner.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -106,12 +190,32 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://brandmark.io",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "PNG and vector files, source files, guidelines, a one-page",
+     "site, card, social and slide designs, up to 10 hand-crafted",
+     "concepts on the top package"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: brandmark.io, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Five different routes from 21 kit-ready marks, one more set",
+    "of five, one route adjusted from feedback; a kit from the",
+    "client's signed sheet in English and Arabic: logo set (svg,",
+    "pdf, png; English, Arabic, bilingual, stacked; colour, one",
+    "colour, reversed, black), icons, brand guide, cards,",
+    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "QR, four stamps."
+   ],
+   "gap": [
+    "We match the breadth of files and guidelines. Not in our",
+    "zip: EPS logo files, social profile pictures and covers, and",
+    "ready social post layouts (we make no templates, 4tj, and a",
+    "post is the social service's work)."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -120,12 +224,22 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://brandmark.io",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Instant: the logo appears as the page loads.",
+    "evidence": [
+     "org/brand-rivals.json: brandmark.io, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Routes are made straight after the verified payment (4rp);",
+    "the live run made two sets and an adjustment through real",
+    "agents in minutes, the kit in about a minute."
+   ],
+   "gap": [
+    "They are instant, we take minutes. The time from payment to",
+    "the five routes is not yet measured and filed as a figure."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -134,12 +248,26 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://brandmark.io",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "A self-serve generator: pick styles and colours, see many",
+     "logos at once, edit in a browser editor."
+    ],
+    "evidence": [
+     "org/brand-rivals.json: brandmark.io, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A guided chat order: brief read back, pay, five routes, a",
+    "pick that can change for five minutes, feedback, two",
+    "revision rounds (tests: logo-order, logo-ports)."
+   ],
+   "gap": [
+    "They let the client edit freely in an editor; we give two",
+    "rounds and free fact corrections (4rl). No self-serve",
+    "editor, by design."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -148,13 +276,22 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://brandmark.io",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not shown on their public pages.",
+    "evidence": [
+     "org/brand-rivals.json: brandmark.io, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "English and Arabic in every file: Arabic and bilingual",
+    "lockups, right-to-left cards, letterheads, profile with",
+    "kashida, Arabic signature, Arabic stamp wording, Arabic",
+    "guide."
+   ],
+   "gap": "None: they show no Arabic; ours is built in.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.brandmark.io.after-sale",
@@ -162,12 +299,22 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://brandmark.io",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Unlimited changes after purchase or on paid plans.",
+    "evidence": [
+     "org/brand-rivals.json: brandmark.io, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Two revision rounds, free corrections of the client's own",
+    "facts at any time, a reminder every 24 hours and a close",
+    "after 30 silent days (tests logo-scheduler)."
+   ],
+   "gap": [
+    "They allow unlimited changes; we cap taste rounds at two",
+    "(4rl, owner rule)."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -176,13 +323,22 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://brandmark.io",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Files downloaded at once from the account.",
+    "evidence": [
+     "org/brand-rivals.json: brandmark.io, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A zip with every file and a usage guide in English and",
+    "Arabic: print specifications, Gmail, Outlook and Apple Mail",
+    "signature set-up, stamp ordering; MubinFlow - Marketing",
+    "named in both languages."
+   ],
+   "gap": "None found: our zip carries the guide they lack in Arabic.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.brandmark.io.price",
@@ -190,12 +346,19 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://brandmark.io",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "prices on the live page only",
+    "evidence": [
+     "org/brand-rivals.json: brandmark.io, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Prices are not set yet (4qq, parked until all services are",
+    "done); payment is full amount by a verified Stripe event, no",
+    "deposit."
+   ],
+   "gap": "We cannot compare until the price list is set by the owner.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -204,12 +367,32 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://www.brandcrowd.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "logo templates in high resolution and vector, a card maker,",
+     "social covers and posts, matching brand assets, unlimited",
+     "edits on paid plans"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: brandcrowd.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Five different routes from 21 kit-ready marks, one more set",
+    "of five, one route adjusted from feedback; a kit from the",
+    "client's signed sheet in English and Arabic: logo set (svg,",
+    "pdf, png; English, Arabic, bilingual, stacked; colour, one",
+    "colour, reversed, black), icons, brand guide, cards,",
+    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "QR, four stamps."
+   ],
+   "gap": [
+    "We match the breadth of files and guidelines. Not in our",
+    "zip: EPS logo files, social profile pictures and covers, and",
+    "ready social post layouts (we make no templates, 4tj, and a",
+    "post is the social service's work)."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -218,12 +401,22 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://www.brandcrowd.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Instant: the logo appears as the page loads.",
+    "evidence": [
+     "org/brand-rivals.json: brandcrowd.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Routes are made straight after the verified payment (4rp);",
+    "the live run made two sets and an adjustment through real",
+    "agents in minutes, the kit in about a minute."
+   ],
+   "gap": [
+    "They are instant, we take minutes. The time from payment to",
+    "the five routes is not yet measured and filed as a figure."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -232,12 +425,26 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://www.brandcrowd.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "A self-serve generator: pick styles and colours, see many",
+     "logos at once, edit in a browser editor."
+    ],
+    "evidence": [
+     "org/brand-rivals.json: brandcrowd.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A guided chat order: brief read back, pay, five routes, a",
+    "pick that can change for five minutes, feedback, two",
+    "revision rounds (tests: logo-order, logo-ports)."
+   ],
+   "gap": [
+    "They let the client edit freely in an editor; we give two",
+    "rounds and free fact corrections (4rl). No self-serve",
+    "editor, by design."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -246,13 +453,22 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://www.brandcrowd.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not shown on their public pages.",
+    "evidence": [
+     "org/brand-rivals.json: brandcrowd.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "English and Arabic in every file: Arabic and bilingual",
+    "lockups, right-to-left cards, letterheads, profile with",
+    "kashida, Arabic signature, Arabic stamp wording, Arabic",
+    "guide."
+   ],
+   "gap": "None: they show no Arabic; ours is built in.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.brandcrowd.com.after-sale",
@@ -260,12 +476,22 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://www.brandcrowd.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Unlimited changes after purchase or on paid plans.",
+    "evidence": [
+     "org/brand-rivals.json: brandcrowd.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Two revision rounds, free corrections of the client's own",
+    "facts at any time, a reminder every 24 hours and a close",
+    "after 30 silent days (tests logo-scheduler)."
+   ],
+   "gap": [
+    "They allow unlimited changes; we cap taste rounds at two",
+    "(4rl, owner rule)."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -274,13 +500,22 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://www.brandcrowd.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Files downloaded at once from the account.",
+    "evidence": [
+     "org/brand-rivals.json: brandcrowd.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A zip with every file and a usage guide in English and",
+    "Arabic: print specifications, Gmail, Outlook and Apple Mail",
+    "signature set-up, stamp ordering; MubinFlow - Marketing",
+    "named in both languages."
+   ],
+   "gap": "None found: our zip carries the guide they lack in Arabic.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.brandcrowd.com.price",
@@ -288,12 +523,19 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://www.brandcrowd.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "from about $4 a month billed yearly; logo package $65 once",
+    "evidence": [
+     "org/brand-rivals.json: brandcrowd.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Prices are not set yet (4qq, parked until all services are",
+    "done); payment is full amount by a verified Stripe event, no",
+    "deposit."
+   ],
+   "gap": "We cannot compare until the price list is set by the owner.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -302,12 +544,28 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://blinq.me",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "a digital card by QR, tap, link or wallet, scan capture, AI",
+     "enrichment, CRM sync, team admin with locked fields,",
+     "signatures, an MCP link for AI tools"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: blinq.me, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A digital card page, vcard, NFC record and QR in both",
+    "languages, an e-mail signature, printed cards",
+    "(packages/business-kit tests card-page, vcard, qr)."
+   ],
+   "gap": [
+    "Not ours: wallet passes, CRM sync, lead capture, team",
+    "directory, scanning, AI enrichment. These are a card",
+    "platform, not a logo order; wallet passes and a team page",
+    "are the nearest we could add."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -316,12 +574,15 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://blinq.me",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Instant set-up by the user.",
+    "evidence": [
+     "org/brand-rivals.json: blinq.me, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Made with the order, in the zip within minutes of the pick.",
+   "gap": "They are self-serve and instant; ours arrives with the kit.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -330,13 +591,30 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://blinq.me",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "An app: the client edits the card, shares by tap or QR.",
+    "evidence": [
+     "org/brand-rivals.json: blinq.me, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A static page and files; nothing the client logs into (we",
+    "host nothing, 4qt)."
+   ],
+   "gap": [
+    "No app and no logged-in editing, by the owner's no-hosting",
+    "rule."
+   ],
+   "unit": "U6",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "domains-hosting",
+    "why": [
+     "we host nothing for clients (4qt);",
+     "a logged-in card app needs hosting"
+    ]
+   }
   },
   {
    "id": "logo.blinq.me.arabic",
@@ -344,13 +622,17 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://blinq.me",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not shown.",
+    "evidence": [
+     "org/brand-rivals.json: blinq.me, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "Arabic card page, Arabic vcard name, right-to-left layout.",
+   "gap": "None.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.blinq.me.after-sale",
@@ -358,12 +640,15 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://blinq.me",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Edits any time in the app; team admin.",
+    "evidence": [
+     "org/brand-rivals.json: blinq.me, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Free corrections of the client's facts at any time (4rl).",
+   "gap": "They edit live; we remake the file on request.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -372,13 +657,17 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://blinq.me",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Delivered inside the app; a link or QR.",
+    "evidence": [
+     "org/brand-rivals.json: blinq.me, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "A zip with the card page, NFC record, vcard, QR and a guide.",
+   "gap": "None.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.blinq.me.price",
@@ -386,12 +675,15 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://blinq.me",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Premium and Business plans; amounts not read.",
+    "evidence": [
+     "org/brand-rivals.json: blinq.me, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Prices not set yet (4qq).",
+   "gap": "Not comparable until the owner sets prices.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -400,12 +692,28 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://www.hihello.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "a digital card by QR, widget, email, SMS and WhatsApp, Apple",
+     "and Google Wallet, NFC, CRM integration, company directory,",
+     "event lead capture"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: hihello.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A digital card page, vcard, NFC record and QR in both",
+    "languages, an e-mail signature, printed cards",
+    "(packages/business-kit tests card-page, vcard, qr)."
+   ],
+   "gap": [
+    "Not ours: wallet passes, CRM sync, lead capture, team",
+    "directory, scanning, AI enrichment. These are a card",
+    "platform, not a logo order; wallet passes and a team page",
+    "are the nearest we could add."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -414,12 +722,15 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://www.hihello.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Instant set-up by the user.",
+    "evidence": [
+     "org/brand-rivals.json: hihello.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Made with the order, in the zip within minutes of the pick.",
+   "gap": "They are self-serve and instant; ours arrives with the kit.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -428,13 +739,30 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://www.hihello.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "An app: the client edits the card, shares by tap or QR.",
+    "evidence": [
+     "org/brand-rivals.json: hihello.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "A static page and files; nothing the client logs into (we",
+    "host nothing, 4qt)."
+   ],
+   "gap": [
+    "No app and no logged-in editing, by the owner's no-hosting",
+    "rule."
+   ],
+   "unit": "U6",
+   "status": "exception",
+   "exception": {
+    "ledger": "4so",
+    "kind": "domains-hosting",
+    "why": [
+     "we host nothing for clients (4qt);",
+     "a logged-in card app needs hosting"
+    ]
+   }
   },
   {
    "id": "logo.hihello.com.arabic",
@@ -442,13 +770,17 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://www.hihello.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not shown.",
+    "evidence": [
+     "org/brand-rivals.json: hihello.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "Arabic card page, Arabic vcard name, right-to-left layout.",
+   "gap": "None.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.hihello.com.after-sale",
@@ -456,12 +788,15 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://www.hihello.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Edits any time in the app; team admin.",
+    "evidence": [
+     "org/brand-rivals.json: hihello.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Free corrections of the client's facts at any time (4rl).",
+   "gap": "They edit live; we remake the file on request.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -470,13 +805,17 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://www.hihello.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Delivered inside the app; a link or QR.",
+    "evidence": [
+     "org/brand-rivals.json: hihello.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "A zip with the card page, NFC record, vcard, QR and a guide.",
+   "gap": "None.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.hihello.com.price",
@@ -484,12 +823,15 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://www.hihello.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "$5 to $8 per user a month.",
+    "evidence": [
+     "org/brand-rivals.json: hihello.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Prices not set yet (4qq).",
+   "gap": "Not comparable until the owner sets prices.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -498,12 +840,30 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://skyne.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "brand strategy, positioning, architecture, naming, identity,",
+     "rebranding, packaging and innovation consultancy"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: skyne.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Five different routes from 21 kit-ready marks, one more set",
+    "of five, one route adjusted from feedback; a kit from the",
+    "client's signed sheet in English and Arabic: logo set (svg,",
+    "pdf, png; English, Arabic, bilingual, stacked; colour, one",
+    "colour, reversed, black), icons, brand guide, cards,",
+    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "QR, four stamps. Plus a bilingual company profile."
+   ],
+   "gap": [
+    "Studios sell strategy, naming, packaging and spatial design;",
+    "we do none of these in the logo order. Ours is logo,",
+    "identity kit, profile and stamps."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -512,13 +872,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://skyne.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; studio projects take weeks.",
+    "evidence": [
+     "org/brand-rivals.json: skyne.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Minutes to routes, the whole order in a day by the",
+    "scheduler."
+   ],
+   "gap": "None known: ours is faster.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.skyne.com.experience",
@@ -526,12 +893,18 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://skyne.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "A studio brief and meetings.",
+    "evidence": [
+     "org/brand-rivals.json: skyne.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A chat that reads the brief back, a client pick with a five-",
+    "minute window, feedback adjusting one route."
+   ],
+   "gap": "They offer a person to talk to; ours is an agent chat.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -540,13 +913,20 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://skyne.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not detailed on their pages.",
+    "evidence": [
+     "org/brand-rivals.json: skyne.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Arabic throughout the kit, set right to left with",
+    "justification; Arabic wordmark and bilingual lockups."
+   ],
+   "gap": "None known.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.skyne.com.after-sale",
@@ -554,12 +934,18 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://skyne.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: skyne.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Two rounds, free fact corrections, 24-hour reminders, a",
+    "30-day close."
+   ],
+   "gap": "We cannot compare: their terms are not public.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -568,13 +954,17 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://skyne.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; usually a brand book and files.",
+    "evidence": [
+     "org/brand-rivals.json: skyne.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "A zip with every file and a bilingual guide.",
+   "gap": "None found.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.skyne.com.price",
@@ -582,12 +972,15 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://skyne.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: skyne.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Prices not set yet (4qq).",
+   "gap": "Not comparable until prices are set.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -596,12 +989,31 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://www.marrow.red",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "brand strategy and storytelling, branding, content,",
+     "packaging, e-commerce, performance marketing, PR, events,",
+     "campaigns and spatial design"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: marrow.red, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Five different routes from 21 kit-ready marks, one more set",
+    "of five, one route adjusted from feedback; a kit from the",
+    "client's signed sheet in English and Arabic: logo set (svg,",
+    "pdf, png; English, Arabic, bilingual, stacked; colour, one",
+    "colour, reversed, black), icons, brand guide, cards,",
+    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "QR, four stamps. Plus a bilingual company profile."
+   ],
+   "gap": [
+    "Studios sell strategy, naming, packaging and spatial design;",
+    "we do none of these in the logo order. Ours is logo,",
+    "identity kit, profile and stamps."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -610,13 +1022,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://www.marrow.red",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; studio projects take weeks.",
+    "evidence": [
+     "org/brand-rivals.json: marrow.red, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Minutes to routes, the whole order in a day by the",
+    "scheduler."
+   ],
+   "gap": "None known: ours is faster.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.marrow.red.experience",
@@ -624,12 +1043,18 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://www.marrow.red",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "A studio brief and meetings.",
+    "evidence": [
+     "org/brand-rivals.json: marrow.red, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A chat that reads the brief back, a client pick with a five-",
+    "minute window, feedback adjusting one route."
+   ],
+   "gap": "They offer a person to talk to; ours is an agent chat.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -638,13 +1063,20 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://www.marrow.red",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not detailed on their pages.",
+    "evidence": [
+     "org/brand-rivals.json: marrow.red, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Arabic throughout the kit, set right to left with",
+    "justification; Arabic wordmark and bilingual lockups."
+   ],
+   "gap": "None known.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.marrow.red.after-sale",
@@ -652,12 +1084,18 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://www.marrow.red",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: marrow.red, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Two rounds, free fact corrections, 24-hour reminders, a",
+    "30-day close."
+   ],
+   "gap": "We cannot compare: their terms are not public.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -666,13 +1104,17 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://www.marrow.red",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; usually a brand book and files.",
+    "evidence": [
+     "org/brand-rivals.json: marrow.red, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "A zip with every file and a bilingual guide.",
+   "gap": "None found.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.marrow.red.price",
@@ -680,12 +1122,15 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://www.marrow.red",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: marrow.red, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Prices not set yet (4qq).",
+   "gap": "Not comparable until prices are set.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -694,12 +1139,30 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://vowels.ae",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": [
+     "logo design, strategy, naming, guidelines, web design,",
+     "packaging, rebranding and a company profile"
+    ],
+    "evidence": [
+     "org/brand-rivals.json: vowels.ae, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Five different routes from 21 kit-ready marks, one more set",
+    "of five, one route adjusted from feedback; a kit from the",
+    "client's signed sheet in English and Arabic: logo set (svg,",
+    "pdf, png; English, Arabic, bilingual, stacked; colour, one",
+    "colour, reversed, black), icons, brand guide, cards,",
+    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "QR, four stamps. Plus a bilingual company profile."
+   ],
+   "gap": [
+    "Studios sell strategy, naming, packaging and spatial design;",
+    "we do none of these in the logo order. Ours is logo,",
+    "identity kit, profile and stamps."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -708,13 +1171,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://vowels.ae",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; studio projects take weeks.",
+    "evidence": [
+     "org/brand-rivals.json: vowels.ae, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Minutes to routes, the whole order in a day by the",
+    "scheduler."
+   ],
+   "gap": "None known: ours is faster.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.vowels.ae.experience",
@@ -722,12 +1192,18 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://vowels.ae",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "A studio brief and meetings.",
+    "evidence": [
+     "org/brand-rivals.json: vowels.ae, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A chat that reads the brief back, a client pick with a five-",
+    "minute window, feedback adjusting one route."
+   ],
+   "gap": "They offer a person to talk to; ours is an agent chat.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -736,13 +1212,20 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://vowels.ae",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not detailed on their pages.",
+    "evidence": [
+     "org/brand-rivals.json: vowels.ae, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Arabic throughout the kit, set right to left with",
+    "justification; Arabic wordmark and bilingual lockups."
+   ],
+   "gap": "None known.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.vowels.ae.after-sale",
@@ -750,12 +1233,18 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://vowels.ae",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: vowels.ae, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Two rounds, free fact corrections, 24-hour reminders, a",
+    "30-day close."
+   ],
+   "gap": "We cannot compare: their terms are not public.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -764,13 +1253,17 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://vowels.ae",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; usually a brand book and files.",
+    "evidence": [
+     "org/brand-rivals.json: vowels.ae, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "A zip with every file and a bilingual guide.",
+   "gap": "None found.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.vowels.ae.price",
@@ -778,12 +1271,15 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://vowels.ae",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: vowels.ae, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Prices not set yet (4qq).",
+   "gap": "Not comparable until prices are set.",
+   "unit": "owner",
    "status": "open"
   },
   {
@@ -792,12 +1288,27 @@
    "aspect": "work",
    "theirBest": {
     "url": "https://www.aimstyle.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "branding strategy, visual identity and digital experiences",
+    "evidence": [
+     "org/brand-rivals.json: aimstyle.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Five different routes from 21 kit-ready marks, one more set",
+    "of five, one route adjusted from feedback; a kit from the",
+    "client's signed sheet in English and Arabic: logo set (svg,",
+    "pdf, png; English, Arabic, bilingual, stacked; colour, one",
+    "colour, reversed, black), icons, brand guide, cards,",
+    "letterheads, profile, deck, signatures, vcards, NFC record,",
+    "QR, four stamps. Plus a bilingual company profile."
+   ],
+   "gap": [
+    "Studios sell strategy, naming, packaging and spatial design;",
+    "we do none of these in the logo order. Ours is logo,",
+    "identity kit, profile and stamps."
+   ],
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -806,13 +1317,20 @@
    "aspect": "speed",
    "theirBest": {
     "url": "https://www.aimstyle.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; studio projects take weeks.",
+    "evidence": [
+     "org/brand-rivals.json: aimstyle.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Minutes to routes, the whole order in a day by the",
+    "scheduler."
+   ],
+   "gap": "None known: ours is faster.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.aimstyle.com.experience",
@@ -820,12 +1338,18 @@
    "aspect": "experience",
    "theirBest": {
     "url": "https://www.aimstyle.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "A studio brief and meetings.",
+    "evidence": [
+     "org/brand-rivals.json: aimstyle.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "A chat that reads the brief back, a client pick with a five-",
+    "minute window, feedback adjusting one route."
+   ],
+   "gap": "They offer a person to talk to; ours is an agent chat.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -834,13 +1358,20 @@
    "aspect": "arabic",
    "theirBest": {
     "url": "https://www.aimstyle.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Arabic not detailed on their pages.",
+    "evidence": [
+     "org/brand-rivals.json: aimstyle.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": [
+    "Arabic throughout the kit, set right to left with",
+    "justification; Arabic wordmark and bilingual lockups."
+   ],
+   "gap": "None known.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-profile-run.txt"
   },
   {
    "id": "logo.aimstyle.com.after-sale",
@@ -848,12 +1379,18 @@
    "aspect": "after-sale",
    "theirBest": {
     "url": "https://www.aimstyle.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: aimstyle.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": [
+    "Two rounds, free fact corrections, 24-hour reminders, a",
+    "30-day close."
+   ],
+   "gap": "We cannot compare: their terms are not public.",
+   "unit": "U6",
    "status": "open"
   },
   {
@@ -862,13 +1399,17 @@
    "aspect": "delivery",
    "theirBest": {
     "url": "https://www.aimstyle.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public; usually a brand book and files.",
+    "evidence": [
+     "org/brand-rivals.json: aimstyle.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
-   "status": "open"
+   "ours": "A zip with every file and a bilingual guide.",
+   "gap": "None found.",
+   "unit": "U6",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-n2-logo-run.txt"
   },
   {
    "id": "logo.aimstyle.com.price",
@@ -876,12 +1417,15 @@
    "aspect": "price",
    "theirBest": {
     "url": "https://www.aimstyle.com",
-    "what": "not studied yet",
-    "evidence": "none yet"
+    "what": "Not public.",
+    "evidence": [
+     "org/brand-rivals.json: aimstyle.com, public facts read",
+     "2026-12-17 (nothing bought or signed up for)"
+    ]
    },
-   "ours": "none",
-   "gap": "not studied yet",
-   "unit": "unassigned",
+   "ours": "Prices not set yet (4qq).",
+   "gap": "Not comparable until prices are set.",
+   "unit": "owner",
    "status": "open"
   }
  ]

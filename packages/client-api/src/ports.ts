@@ -24,8 +24,9 @@ export type HistoryRow = { at: string; kind: string };
 
 export type ThreadRow = { id: string; at: string;
   kind: "intake" | "adjust" | "delivery" | "reminder" | "site-live"
-  | "site-waiting"; from: "agent" | "you" | "system";
+  | "site-waiting" | "piece" | "notice"; from: "agent" | "you" | "system";
   text: { en: string; ar: string }; job: string | null; unread: boolean;
+  link: string | null;
   download: { job: string; version: number; name: string; bytes: number;
     sha256: string; url: string } | null };
 
@@ -60,24 +61,26 @@ export type ClientApiPorts = {
   orders(seat: ApiSeat, client: string): Rd<OrderRow[]>;
   jobs(seat: ApiSeat, client: string): Rd<JobRow[]>;
   history(seat: ApiSeat, client: string, job: string): Rd<HistoryRow[]>;
-  chat(seat: ApiSeat, client: string): Promise<{ status: string;
+  chat(seat: ApiSeat, client: string, service?: string):
+  Promise<{ status: string;
     ready: boolean; notice: string | null;
     turns: { from: string; text: string }[] } | null>;
   /** Sends one word of the chat: a reply, or the confirming word. */
   say(seat: ApiSeat, client: string,
-    kind: "reply" | "confirm" | "approve", text: string):
-    Promise<{ ok: boolean; code?: string | undefined;
+    kind: "reply" | "confirm" | "approve", text: string,
+    service?: string): Promise<{ ok: boolean; code?: string | undefined;
     message?: string | undefined }>;
   /** The one thread: every entry in time order, where a reply may
    * go, and the chat's own state. */
-  thread(seat: ApiSeat, client: string): Rd<{
+  thread(seat: ApiSeat, client: string, service?: string): Rd<{
     entries: ThreadRow[]; unread: number;
     reply: { chat: "intake" | "adjust"; job: string | null } | null;
     intake: { status: string; ready: boolean;
       notice: string | null } | null }>;
   /** A reply to a chat that takes one now. */
   reply(seat: ApiSeat, client: string, to: { chat: "intake" | "adjust";
-    job?: string | undefined }, text: string): Rd<true>;
+    job?: string | undefined }, text: string,
+    service?: string): Rd<true>;
   /** The client opened the thread: its notices are read. */
   markThreadRead(seat: ApiSeat, client: string):
   Rd<{ marked: number }>;
@@ -103,6 +106,10 @@ export type ClientApiPorts = {
   /** Asks for one more set of five (once for an order). */
   moreConcepts(seat: ApiSeat, client: string, order: string,
     why: string): Rd<true>;
+  /** Files a support entry for this client; routed by its topic. */
+  fileSupport(seat: ApiSeat, client: string, entry: { topic: string;
+    email: string; order?: string | undefined; message: string;
+    lang: "en" | "ar" }): Rd<{ ref: string }>;
   /** The concept chat so far (LEDGER 4rq). */
   conceptChat(seat: ApiSeat, client: string, order: string): Rd<{
     turns: { from: string; text: string }[];
@@ -111,7 +118,8 @@ export type ClientApiPorts = {
   sayConcepts(seat: ApiSeat, client: string, order: string,
     text: string): Rd<{ say: string; adjustment?: number | undefined }>;
   /** The brief as the chat holds it, in plain words. */
-  brief(seat: ApiSeat, client: string): Rd<BriefRead>;
+  brief(seat: ApiSeat, client: string, service?: string):
+  Rd<BriefRead>;
 };
 
 export type ConceptsRead = { order: string; job: string | null;

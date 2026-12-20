@@ -4,6 +4,9 @@ export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
+export {
+  doorSession, knowledgeSystem, type DoorSessionSpec,
+} from "./door-session";
 export type * from "./types";
 export {
   modelSorter, readKinds, sdkAsk, sorterPrompt, type AskModel,
@@ -35,3 +38,6 @@ export {
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
+export {
+  runnerSocialAgents, type SeatAnswer, type SocialBrief, type WrittenPiece,
+} from "./social-agents";

@@ -81,9 +81,9 @@ that feels natural to TikTok, using its styles and features. [S87]
     uses unless it is a must-say. Done when each remaining line either
     appears in their sample or they have changed it.
 11. **State approvals and rounds in the creator brief.** Name the
-    approver and the lead time. One round of changes is included,
-    on clear workable feedback (`LEDGER.md` 4ea); a second is a change
-    order. The round covers the client's facts and claims and the
+    approver and the lead time. Two rounds of changes are included, on clear
+    workable feedback (`LEDGER.md` 4qr); a third is refused plainly. The round
+    covers the client's facts and claims and the
     creator's voice. The client may change facts and claims only, not the
     creator's tone. The creator may decline a line that is not
     true for them or that they would not say; a declined must-say

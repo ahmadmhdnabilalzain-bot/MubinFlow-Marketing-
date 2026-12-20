@@ -32,9 +32,10 @@ const agent: MarketingConceptAgent = async (i) => {
   const last = i.turns.at(-1)!.text.toLowerCase();
   if (last.includes("yes")) return { say: "Lovely. I will take it "
     + "forward.", confirmed: true };
+  const now = i.concepts.find((c) => c.set === i.setsMade)!;
   if (last.includes("warm")) return { request: { concept:
-    i.concepts[0]!.id, change: CHANGE }, say: `So for "${
-    i.concepts[0]!.headline}" the change is: ${CHANGE}. Shall I go `
+    now.id, change: CHANGE }, say: `So for "${
+    now.headline}" the change is: ${CHANGE}. Shall I go `
     + "ahead?" };
   if (last.includes("other")) return { request: { concept:
     "drum-glow", change: CHANGE }, say: `The change: ${CHANGE}. Go on?` };
@@ -90,7 +91,7 @@ describe("the concept chat for the client", () => {
       r.record.change])).toEqual([["bean-path", CHANGE]]);
   });
   it("shows the agent only the concepts the client saw", () => {
-    expect(seen.flat().every((id) => ["bean-path", "drum-glow",
+    expect(seen.flat().every((id) => ["ember-pour", "bean-path", "drum-glow",
       "quoz-map", "cup-layers", "sack-skyline"].includes(id))).toBe(true);
   });
 });

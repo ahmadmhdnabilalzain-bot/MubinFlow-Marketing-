@@ -46,7 +46,7 @@ the agency.
 
 Agency-level margin, realisation and the forecast:
 [agency financials](../frameworks/agency-financials.md). Scope leaks:
-[scope and new orders](scope-and-change-orders.md). Cost per
+[scope and new orders](scope-and-new-orders.md). Cost per
 approved piece and WhatsApp message cost:
 [cost-per-piece-and-messages](cost-per-piece-and-messages.md).
 

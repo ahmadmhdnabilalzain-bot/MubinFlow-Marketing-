@@ -1,0 +1,27 @@
+# node --test tools/*.test.mjs on keen da144416c merged into claude/w-h-engine, 2026-12-20
+# tests 4046, pass 4020, fail 25 (no failure in website-engine, website-steps, website-makers, website-readback, page-clip)
+not ok 43 - 4me: no client-facing Arabic in code bypasses the gate
+not ok 47 - 4me: the queued list is the one the queue document names
+not ok 348 - no source calls a Gemini text route outside the allowed list
+not ok 795 - planted: flow.json edited by hand is stale
+not ok 797 - the flow map on disk is what the code gives, with no problem
+not ok 885 - 4pa, 4pc: no removed model is named in a generation path
+not ok 1662 - 6 index links every file; one router item at the end
+not ok 1677 - 6 index links every file; router has the line
+not ok 2056 - seo: the router names every playbook within 250 lines
+not ok 228 - tools/logo-kit-marks.test.mjs
+not ok 229 - tools/logo-kit.test.mjs
+not ok 231 - tools/logo-pay.test.mjs
+not ok 232 - tools/logo-routes.test.mjs
+not ok 234 - tools/logo-stamp.test.mjs
+not ok 2445 - every source that reaches a Gemini address uses the door
+not ok 2456 - every Google call site is a picture, film or speech route
+not ok 2461 - 4qt: no client-facing path offers hosting by us
+not ok 2663 - the real data is up to date
+not ok 2934 - 1a: every brief but the listed old ones carries the three
+not ok 2941 - 4aw: no platform scraper tool, library or live use
+not ok 3030 - 4dd: no course file, digest or long quotation is in the repo
+not ok 3075 - 4fq: no pack or agent gains a mention of another country
+not ok 3111 - 4ic: no TikTok data purchase or Meta set-up step in the org
+not ok 3199 - the repository check passes with its named gaps only
+not ok 348 - tools/social-order-pay.test.mjs

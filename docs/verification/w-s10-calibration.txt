@@ -1,0 +1,21 @@
+Calibration of the pre-call estimate (LEDGER 4td), measured 2026-12-20.
+
+1. Why 9,500 tokens on one path and 20,316 on the other: it is not the path.
+   The same door text through tools/claude-seat.mjs and through claudeAsk
+   gives the same call: 20,385 tokens in, USD 0.0816 cold, on both (the
+   run: node tools/claude-seat.mjs --work reply, then claudeAsk, same
+   system line and task). With one 44,689-character system text sent to the
+   claude command by hand, as plain json and as stream-json, both counted
+   19,636 tokens. The earlier 9,300 to 9,500 was measured while the door
+   carried one standards file (docs/standards/ui-bans.md, 4.9 KB); commit
+   0de7f7d4 then added ui-bans-2 and ui-bans-3 (30 KB) to every agent's
+   door (LEDGER 4sk, 4su: the whole rule set goes to every agent, no
+   slice). The door is now 43,320 characters. That is the rule, not waste.
+2. Price: 20,383 tokens cost USD 0.0816, so 4.0 USD per million written
+   tokens when the cache is cold; a warm call reads the cache and costs a
+   fifth (USD 0.0187 for the refund draft).
+3. The estimate now uses 4,300 tokens for the command, 2.6 characters a
+   token, USD 4.0 a million for the cold write and 600 output tokens. For the
+   door case: 21.0 thousand tokens against 20.4 measured (1.03 times) and
+   USD 0.093 against 0.0816 (1.14 times). Tests: tools/seat-cost.test.mjs.
+   Haiku and Opus prices in the estimate are not measured.

@@ -50,8 +50,8 @@ to a person.
   A service with no set price takes the higher end of three dated UAE
   sources (4fz).
 - Two rounds on clear feedback, on the agency, with no revision
-  line on the quote (4gg); work to avoid revisions. A rework or new
-  direction is a new order, paid first (4qr).
+  line on the quote (4gg); work to avoid revisions. A new direction after the
+  pick is refused: the pick is locked (4rk) (4qr).
 - Payment in advance and committed spend are final; no cancellation.
 Worked sum and spec-cost: [tools.md](tools.md), "The edit suite and the
 cost sheet"; the shoot method: "A shoot".

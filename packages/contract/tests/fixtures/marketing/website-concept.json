@@ -729,6 +729,25 @@
     "conceptReview": {
       "job": "client",
       "shownToClient": false
-    }
+    },
+    "earlierSets": [
+      [
+        {
+          "id": "ember-pour",
+          "headline": "Pour it slow",
+          "centralIdea": "A slow pour as the page",
+          "distinct": {
+            "name": "Ember pour",
+            "idea": "The pour is the page",
+            "story": "A cup is poured as the visitor scrolls",
+            "structure": "single scroll",
+            "visualWorld": "warm studio",
+            "heroDevice": "pour",
+            "paletteFamily": "ember",
+            "differsFrom": "A plate, not a pour"
+          }
+        }
+      ]
+    ]
   }
 }

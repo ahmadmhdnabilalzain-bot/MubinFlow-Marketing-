@@ -1387,7 +1387,15 @@
    "packages/client-api/tests/api.test.ts",
    "apps/web/tests/client-api.test.ts",
    "test: 4qw: the client record keeps the phone; no phone sign-in path exists",
-   "test: takes no phone number as a way in"
+   "test: takes no phone number as a way in",
+   "apps/web/tests/sign-in-security.test.ts: its tries are limited",
+   "apps/web/tests/limit-store.test.ts: limits in memory, Postgres",
+   "apps/web/tests/sign-in-code.test.ts: a code lapses",
+   "apps/web/tests/safe.test.ts: frames only on named hosts",
+   "packages/signup/tests/parts.test.ts: finish needs the own proof",
+   "apps/web/tests/shared-devices.test.ts: devices in the store",
+   "packages/host-prod/tests/sessions.test.ts: sessions shared",
+   "docs/verification/live-security-2026-12-20.md"
   ],
   "why": "owner: email OTP only; phone kept in the client record"
  },
@@ -1429,8 +1437,13 @@
  {
   "id": "4ra",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/owner-readonly.test.ts",
+   "apps/web/tests/owner-write-areas.test.ts",
+   "apps/web/tests/owner-access.test.ts",
+   "apps/web/tests/owner-export.test.ts"
+  ],
   "why": "owner: private read-only dashboard with reports"
  },
  {
@@ -1465,22 +1478,33 @@
  {
   "id": "4re",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: client pays before concepts"
  },
  {
   "id": "4rf",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "tools/logo-routes.test.mjs"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: another five distinct concepts"
  },
  {
   "id": "4rg",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-scheduler.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: reminders when a paying client goes silent"
  },
  {
@@ -1507,8 +1531,12 @@
  {
   "id": "4rl",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: fact corrections outside the revision rounds"
  },
  {
@@ -1521,15 +1549,25 @@
  {
   "id": "4rm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: 7-day silence email; support page with FAQ and form"
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/support-page.test.tsx",
+   "apps/web/tests/support-file.test.ts",
+   "packages/marketing/tests/marketing/support-answer.test.ts",
+   "packages/site-deploy/tests/order-rules.test.ts",
+   "packages/client-api/tests/api.test.ts"
+  ],
+  "why": "support page, routing, seat replies and the 7-day email"
  },
  {
   "id": "4rn",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: concept pick can change for 5 minutes, then locks"
  },
  {
@@ -1542,8 +1580,12 @@
  {
   "id": "4rp",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
+   "packages/worker-service/tests/logo-ports.test.ts"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: concepts made and shown straight after payment"
  },
  {
@@ -1551,6 +1593,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
+   "packages/worker-service/tests/logo-order.test.ts",
    "packages/marketing/tests/marketing/concept-chat.test.ts",
    "tools/rules-4rq.test.mjs",
    "test: 4rq: a third set is refused, and the refusal says what to do",
@@ -1570,16 +1613,24 @@
  {
   "id": "4rs",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "partial",
+  "evidence": [
+   "tools/logo-kit.test.mjs",
+   "tools/logo-zip.test.mjs"
+  ],
+  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: every site comes in English and Arabic"
  },
  {
   "id": "4rt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every support-form entry is emailed to management"
+  "grade": "enforced",
+  "evidence": [
+   "packages/marketing/tests/marketing/support-entry.test.ts",
+   "apps/web/tests/support-file.test.ts"
+  ],
+  "why": "owner: every support-form entry is emailed to management",
+  "fix": "None needed"
  },
  {
   "id": "4ru",
@@ -1608,7 +1659,8 @@
   "grade": "enforced",
   "evidence": [
    "packages/marketing/tests/marketing/zip-guide.test.ts: guide pages",
-   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run"
+   "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run",
+   "tools/logo-zip.test.mjs: the logo zip's guide"
   ],
   "fix": "None needed"
  },
@@ -1768,5 +1820,262 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: nothing is done until an acceptance record and gate prove it"
+ },
+ {
+  "id": "4su",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every agent on an order carries the same rules and brief"
+ },
+ {
+  "id": "4sv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: every product is named MubinFlow - <Product>"
+ },
+ {
+  "id": "4sw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: only Marketing is self-serve; others go to Contact"
+ },
+ {
+  "id": "4sx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Marketing shows Live and links to our client app"
+ },
+ {
+  "id": "4sy",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no workflow gaps, zero bugs, full suites green"
+ },
+ {
+  "id": "4sz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: agents skip guidelines; visual work stops until checker"
+ },
+ {
+  "id": "4ta",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: 150-item logo blacklist, gated and in every logo seat"
+ },
+ {
+  "id": "4tb",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner card bans; gates and standard pending"
+ },
+ {
+  "id": "4tc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/seo-geo-gates.test.mjs",
+   "tools/site-layer.test.mjs",
+   "tools/seo-geo-standard.test.mjs"
+  ],
+  "why": "61 gates in build, deploy and check; live site run open."
+ },
+ {
+  "id": "4td",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/seat-work.test.mjs",
+   "tools/judging-hold.test.mjs"
+  ],
+  "why": "owner: hold scoped to judge calls; seats may draft"
+ },
+ {
+  "id": "4te",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: products section and pages; upgraded copy"
+ },
+ {
+  "id": "4tf",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Insurance Brokers live; facts from the MubinFlow repo"
+ },
+ {
+  "id": "4tg",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Projects Management half built; facts from its repo"
+ },
+ {
+  "id": "4th",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: Factories almost built; facts from its repo"
+ },
+ {
+  "id": "4ti",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no Figma or ChatGPT apps; unfinished never live"
+ },
+ {
+  "id": "4tj",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no templates or ready-made sites; all bespoke"
+ },
+ {
+  "id": "4tk",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no game assets, no courses"
+ },
+ {
+  "id": "4tl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/element-library.test.mjs",
+   "tools/effects-void.test.mjs"
+  ],
+  "why": "Catalogue and six checks enforced; no element passes yet."
+ },
+ {
+  "id": "4tm",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: all-in-one products, not only CRM or ERP"
+ },
+ {
+  "id": "4tn",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: guidelines enforced in code before making"
+ },
+ {
+  "id": "4to",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: AI allowed for product integration only"
+ },
+ {
+  "id": "4tp",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: pre-make gate, refuse before spending"
+ },
+ {
+  "id": "4tq",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: CD review bar is perfection"
+ },
+ {
+  "id": "4tr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: past visuals garbage; making paused"
+ },
+ {
+  "id": "4ts",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: no judging now; bugs first"
+ },
+ {
+  "id": "4tt",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pool index, search for every seat, rules by kind of work.",
+  "note": "Knowledge pool (W-POOL)."
+ },
+ {
+  "id": "4tu",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Sections and segments; seats open only what they need.",
+  "note": "Pool as a map (W-POOL)."
+ },
+ {
+  "id": "4tv",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "New knowledge lands in a segment; audit before confirmation.",
+  "note": "Pool is the one home; lead audit."
+ },
+ {
+  "id": "4tw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Service sections, same segments each, shared section linked.",
+  "note": "Pool split by service (4rw)."
+ },
+ {
+  "id": "4tx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Generated copies per service; copy-equals-source test.",
+  "note": "Duplicate into each service."
+ },
+ {
+  "id": "4ty",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip.",
+  "note": "Five-step generation loop (W-LOOP)."
+ },
+ {
+  "id": "4tz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Every seat call names its service and carries its segments.",
+  "note": "Pool before every action."
+ },
+ {
+  "id": "4ua",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "gen-loop review switch held; nothing final while held.",
+  "note": "Review step held until zero bugs."
+ },
+ {
+  "id": "4ub",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "Owner: use more sub sessions; lead's working pace.",
+  "note": "Process instruction to the lead; up to 30 workers."
  }
 ]

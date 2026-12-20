@@ -90,6 +90,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { trailProblems } from './lib/approval-gate.mjs';
+import { approveCommand } from './lib/approve-command.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
@@ -102,8 +104,10 @@ import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
+import { materialCommand } from './lib/visual-flow-material.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
+import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import {
   logo, motion, pick,
@@ -125,6 +129,7 @@ import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems, nextStep,
   sourceShapeProblems,
@@ -158,7 +163,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
     businessVersion: order.businessRead?.version }),
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
-  ...sectorReadyProblems(order),
+  ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
   ...startProblems(rec.artifact, order.signed, needs),
     ...(rec.artifact === 'council-record' ? []
       : chainProblems(rec.artifact, order.signed, order.scenario)),
@@ -168,6 +173,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
       ? councilProblems(doc?.body) : []),
     ...designBuildProblems(rec.artifact, rec, order),
     ...openPoints(other), ...approvalProblems(rec),
+    ...trailProblems(order, rec),
     ...selfSignProblems(rec, producer),
     ...(rec.artifact === 'website-concept-pictures'
       && rec.kind === 'sign-off' ? floorSignProblems(order, doc?.body) : []),
@@ -242,12 +248,14 @@ function step(file, recFile, opts) {
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
-function build(file, recFile) {
+async function build(file, recFile) {
   const order = read(file);
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
   const bad = [...startProblems('website-build', order.signed, needs),
-    ...payProblems(row, order)];
+    ...payProblems(row, order), ...seoGeoRefusals(rec, file)];
+  // 4tc: the lab vitals run, only on a build that passed every gate
+  if (bad.length === 0) bad.push(...await vitalsRefusals(rec, file));
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
@@ -287,16 +295,24 @@ const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
 
 export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
+  if ((cmd === 'make' || cmd === 'signoff') && !(file && rec)) {
+    console.log(`usage: node tools/visual-flow.mjs ${cmd} <order.json> `
+      + '<artifact> [--job-number <n>]');
+    process.exitCode = 1;
+    return;
+  }
   // make and signoff make and judge no picture: text products only
-  if (!['init', 'paid', 'next', 'reintake', 'make', 'signoff',
-    'amend', 'spend', ...CLIENT_TALK]
+  // a maker's own record judges no picture (4sm): no references needed
+  const makeRecord = cmd === 'step' && read(rec).kind === 'make';
+  if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
+    'signoff', 'amend', 'material', 'spend', 'approve', ...CLIENT_TALK]
     .includes(cmd)) {
     await ensureReferences({ pack: ['creative-director'],
       guidelines: true, evidence: true });
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council',
-    'amend', 'spend', ...CLIENT_TALK, ...NO_FILE]
+    'amend', 'material', 'spend', ...CLIENT_TALK, ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -313,7 +329,13 @@ export async function main(argv) {
     await clientCommand(cmd, file, opts, { read, write });
   }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
+  else if (cmd === 'material') {
+    await materialCommand(file, opts, { read, write });
+  }
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
+  else if (cmd === 'approve') {
+    await approveCommand(file, rec, opts, { read, write, needsOf });
+  }
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'make' || cmd === 'signoff') {
     await makeDispatch(cmd, file, rec, opts,
@@ -340,7 +362,7 @@ export async function main(argv) {
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') {
-    build(file, rec);
+    await build(file, rec);
     if (opts.doc && !process.exitCode) {
       await deliveryCommand('file-build', file, opts.doc, opts);
     }

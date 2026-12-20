@@ -1,0 +1,34 @@
+// A model session that goes through the knowledge door (LEDGER 4sk):
+// each call is metered by the usage gateway, which assembles the
+// role's knowledge packs and rules and refuses the call when any is
+// missing; the text it hands over is added to the call's system
+// prompt, and the usage line records what the call carried. The caller
+// names its job, step and role with `withUsage`.
+import { gatedCommand } from "../../../tools/lib/usage.mjs";
+import type { ModelSession } from "./types";
+
+/** The system text of a call with the door's knowledge: the stable
+ * rules first (so a call can cache them), the call's own system, then
+ * the agent's pack list. */
+export const knowledgeSystem = (system: string,
+  k: { prefix: string; tail: string }): string =>
+  `${k.prefix}\n\n${system}\n\n${k.tail}`;
+
+export type DoorSessionSpec = { model?: string; estimateUsd: number };
+
+/** `inner`, with every run carrying the door's knowledge and rules. */
+export function doorSession(inner: ModelSession,
+  spec: DoorSessionSpec): ModelSession {
+  return { run: async (r) => {
+    let end!: Awaited<ReturnType<ModelSession["run"]>>;
+    await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
+      estimateUsd: spec.estimateUsd }, async (k) => {
+      end = await inner.run({ ...r,
+        system: knowledgeSystem(r.system, k) });
+      return { costUsd: end.costMicros / 1e6, units: {
+        tokensIn: end.usage.inputTokens + end.usage.cachedTokens,
+        tokensOut: end.usage.outputTokens } };
+    });
+    return end;
+  } };
+}

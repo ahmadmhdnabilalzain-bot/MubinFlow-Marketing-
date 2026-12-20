@@ -1,5 +1,8 @@
 ROLE: WORKER
 
+Branch: claude/w-k-ui-bans. Report to the lead session with
+send_message when done.
+
 # W-K3: banned patterns, part 2 (LEDGER 4se)
 
 Goal: file the rulings and lists below as the standard
@@ -15,6 +18,12 @@ B and C; the picture, visual and copy judges carry the rest and fail
 on a breach; a picture judge asks "would a viewer guess this was
 generated?" and a yes fails; tests prove each with a planted fault;
 4se is mapped. Same checks and limits as W-K2.
+
+## Branch and report
+
+Work on the branch the lead names for W-K3 (the W-K2 branch carries both
+files). Report to the lead session with the sha, the checks run and the
+planted-fault tests.
 
 ## Text to file as docs/standards/ui-bans-2.md
 

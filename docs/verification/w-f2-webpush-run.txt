@@ -1,0 +1,17 @@
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/notify
+stdout | tests/web-push.test.ts > web push, end to end over TLS to a local endpoint > signs with the VAPID key, encrypts for the browser, and the browser reads it
+[web-push] decrypted by the browser: {"title":"تصاميمك جاهزة","body":"ألقِ نظرة واختر التصميم الذي يعجبك.","url":"/marketing/client/job/C-0001-J001/concepts","tag":"concepts-ready:C-0001-J001","kind":"concepts-ready","lang":"ar"}
+ ✓ tests/web-push.test.ts > web push, end to end over TLS to a local endpoint > signs with the VAPID key, encrypts for the browser, and the browser reads it 20ms
+ ✓ tests/web-push.test.ts > web push, end to end over TLS to a local endpoint > a push signed with another key does not verify 10ms
+ ✓ tests/web-push.test.ts > web push, end to end over TLS to a local endpoint > answers 'gone' for 404/410 and drops the device; 'failed' for 500 11ms
+ ✓ tests/web-push.test.ts > web push, end to end over TLS to a local endpoint > holds the push at night and sends it at 08:00, for real 4ms
+ ✓ tests/pg-store.test.ts > the notification store in the database > keeps devices per client, and removes only the client's own 1361ms
+ ✓ tests/pg-store.test.ts > the notification store in the database > two stores on one database tell once for a key 1122ms
+ ✓ tests/pg-store.test.ts > the notification store in the database > keeps the bell newest first, per client, and marks it read 1170ms
+ ✓ tests/pg-store.test.ts > the notification store in the database > holds pushes and gives each to one taker 1151ms
+ ✓ tests/pg-store.test.ts > the notification store in the database > behaves as the memory store does 0ms
+ ✓ tests/pg-store.test.ts > answers in an intake's notes > reads the Answer lines, and nothing else 0ms
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  06:00:47
+   Duration  8.67s (tests 51%, transform 31%, import 17%)

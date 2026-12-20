@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { JOBS } from "../src/jobs-table";
-import { orderJobs } from "../src/website-order";
+import { orderJobs, orderNow } from "../src/website-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { plainProblems, queuedMessages } from "../src/client-messages";
@@ -51,7 +51,8 @@ function rig(order: ReturnType<typeof stubOrder>,
   const s = { tick: () => orderJobs(e, row, "demo-bakery",
     new Date(t).toISOString(), "Asia/Dubai") };
   const c = { hours: (h: number) => { t += h * 3_600_000; } };
-  return { s, rec, c, notified, p: { close: async () => {} } };
+  return { s, rec, c, notified, e, row, env: e,
+    p: { close: async () => {} } };
 }
 
 const LADDER = ["council-record", "website-concept", "concept-preview",
@@ -110,6 +111,19 @@ describe("the website order job", () => {
       expect(o.ran).toEqual([]);
       const m = await queuedMessages(rec, "demo-bakery");
       expect(m.some((x) => x.key.includes("/payment/"))).toBe(true);
+      await p.close();
+    });
+
+  it("a pre-make refusal holds the step and asks the client nothing",
+    async () => {
+      const o = stubOrder(["website-design"]);
+      o.ports.maySpend = async () => ({ ok: false,
+        reason: "premake: 4tr: visual making is paused" });
+      const { s, p, rec } = rig(o);
+      await s.tick();
+      expect(o.ran).toEqual([]);
+      const m = await queuedMessages(rec, "demo-bakery");
+      expect(m.some((x) => x.key.includes("/payment/"))).toBe(false);
       await p.close();
     });
 
@@ -188,4 +202,19 @@ describe("the website order job", () => {
         x.kind === "delay")).toBe(true);
       await p.close();
     });
+
+  it("4rp: a verified payment starts the concept run at once, with no "
+    + "tick between", async () => {
+    const o = stubOrder(["payment", ...LADDER.slice(0, 3), "pick"]);
+    const { s, p } = rig(o);
+    await s.tick();
+    expect(o.ran).toEqual([]); // waits on payment: nothing runs
+    o.client(); // the verified event
+    const r = rig(o);
+    await orderNow(r.env, r.row, "demo-bakery", "o1",
+      new Date().toISOString(), "Asia/Dubai");
+    expect(o.ran).toEqual(["council-record", "website-concept",
+      "concept-preview"]);
+    await p.close();
+  });
 });

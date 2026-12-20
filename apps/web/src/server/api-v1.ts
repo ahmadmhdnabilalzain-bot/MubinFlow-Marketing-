@@ -7,7 +7,8 @@ import { apiPorts } from "./api-ports";
 import { authOf, scriptedCode } from "./auth";
 import { config, kit } from "./host";
 import { SESSION_COOKIE, type Seat } from "./seat";
-import { clientIp, wait } from "./rate-limit";
+import { tries } from "./limit-store";
+import { clientIp } from "./rate-limit";
 import { devicesOf, endDevice, issue, refresh, revokeRefresh,
   seatOfAccess } from "./api-tokens";
 import { cleanEmail, openSession, sendCode } from "./sign-in-core";
@@ -85,12 +86,13 @@ export async function seatOfRequest(req: Request): Promise<Seat | null> {
 async function authRoute(r: Route, req: Request, body: any, ip: string):
 Promise<Response> {
   const email = cleanEmail(body.email);
-  const w = (k: string, n: number) => wait(`${r.id}:${k}`, n, 10 * MIN);
-  const late = Math.max(w(`ip:${ip}`, 40), email ? w(email, 8) : 0);
+  const w = (k: string, n: number) => tries(`${r.id}:${k}`, n, 10 * MIN);
+  const late = Math.max(await w(`ip:${ip}`, 40),
+    email ? await w(email, 8) : 0);
   if (late) return tooMany(late);
   if (r.id === "code") {
     const s = await sendCode(email, ip);
-    if (s === "limited") return tooMany();
+    if (typeof s === "object") return tooMany(s.limited);
     if (s === "bad-email") return fail(400, "bad-email", "not an address");
     if (s === "no-provider") return fail(503, "no-provider", "no sign-in");
     // the scripted provider sends nothing: it says the code, as its
@@ -111,7 +113,7 @@ Promise<Response> {
 async function tokenRoute(email: string, body: any, ip: string) {
   const o = await openSession(email, String(body.code), ip);
   if (!o.ok) {
-    if (o.error === "limited") return tooMany();
+    if (o.error === "limited") return tooMany(o.retryAfter);
     return o.error === "no-provider" ? fail(503, "no-provider", "no sign-in")
       : o.error === "refused" ? fail(403, "refused", "not allowed")
         : fail(401, "bad-code", "that code is not right");
@@ -120,7 +122,7 @@ async function tokenRoute(email: string, body: any, ip: string) {
     (await kit()).signOut(o.session);
     return fail(403, "wrong-role", "this API is for a client's people");
   }
-  return json(200, issue({ signer: o.signer, client: o.client,
+  return json(200, await issue({ signer: o.signer, client: o.client,
     session: o.session, device: body.device }));
 }
 
@@ -148,31 +150,34 @@ Promise<Response> {
     && !req.headers.get("x-requested-with")) {
     return fail(403, "csrf", "send this as JSON from the app");
   }
-  const slow = r.method === "GET" ? 0 : writeWait(who, ipOf(req));
+  const slow = r.method === "GET" ? 0 : await writeWait(who, ipOf(req));
   if (slow) return tooMany(slow);
   const refused = bad();
   if (refused) return refused;
   if (r.id === "devices" || r.id === "device-end") {
     return devices(r.id, who, id);
   }
-  const span = new URL(req.url).searchParams.get("span") ?? undefined;
+  const sp = new URL(req.url).searchParams;
+  const span = sp.get("span") ?? undefined;
+  const service = sp.get("service") ?? undefined;
   const out = await r.run!(apiPorts, who.seat as ApiSeat,
-    { ...(id ? { id } : {}), body: raw, ...(span ? { span } : {}) });
+    { ...(id ? { id } : {}), body: raw, ...(span ? { span } : {}),
+      ...(service ? { service } : {}) });
   return json(out.status, out.body);
 }
 
 /** Writes are counted for the person and for the caller: 30 a
  * minute for a person, 120 for an address. */
-const writeWait = (who: Who, ip: string) => Math.max(
-  wait(`write:p:${who.seat.client ?? "-"}/${who.seat.signer.userId}`,
+const writeWait = async (who: Who, ip: string) => Math.max(
+  await tries(`write:p:${who.seat.client ?? "-"}/${who.seat.signer.userId}`,
     30, MIN),
-  wait(`write:i:${ip}`, 120, MIN));
+  await tries(`write:i:${ip}`, 120, MIN));
 
 async function devices(which: string, who: Who, id?: string) {
   if (who.seat.reader !== "client") {
     return fail(403, "wrong-role", "this API is for a client's people");
   }
-  if (which === "devices") return json(200, devicesOf(who.seat,
+  if (which === "devices") return json(200, await devicesOf(who.seat,
     who.device));
   return (await endDevice(who.seat, id!)) ? json(200, { ok: true })
     : fail(404, "not-found", "no such device");

@@ -10,16 +10,9 @@ const rows = ["d", "d2", "d3"].flatMap((p) => JSON.parse(readFileSync(
 
 describe("rows held by this package", () => {
   const mine = rows.filter((r) => r.verdict !== undefined);
-  // 4op voided the earlier judgings: a row keeps its verdict only once
-  // it is judged again, so none may hold one now; each that does must
-  // name a winning verdict file.
-  it("every row that holds a verdict names a winning verdict file", () => {
-    for (const r of mine) {
-      expect(r.gap, r.url).toBeUndefined();
-      expect(existsSync(join(root, r.verdict!)), r.url).toBe(true);
-      const v = JSON.parse(readFileSync(join(root, r.verdict!), "utf8")) as
-        { rounds: { outcome: string }[] };
-      expect(v.rounds[v.rounds.length - 1]?.outcome, r.url).toBe("win");
+  it("claim no win: every earlier verdict is void (LEDGER 4tl)", () => {
+    expect(mine.map((r) => r.url)).toEqual([]);
+    for (const r of rows) {
       for (const f of r.ours ?? []) {
         expect(existsSync(join(root, f)), `${r.url} ${f}`).toBe(true);
       }

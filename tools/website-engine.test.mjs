@@ -1,6 +1,7 @@
 // The engine over the bound steps (LEDGER 4lc, 4qp): order of steps,
 // waits on the client with a reminder, a paid step held without an
 // allowance, a re-tick that does nothing twice. Stubbed flow and maker.
+import './lib/gate-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,6 +11,7 @@ import { register } from 'tsx/esm/api';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
 register();
+const PAID = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
 const { orderJobs } = await import(
   '../packages/worker-service/src/website-order.ts');
 const { memoryRecords } = await import(
@@ -21,7 +23,9 @@ const { SERVICE_DEFAULTS } = await import(
 
 const base = { client: 'c', brand: { kind: 'existing' }, orderVersion: 1,
   signed: ['website-concept'], records: [{ artifact: 'council-record' },
-    { artifact: 'website-concept' }, { artifact: 'concept-preview' }] };
+    { artifact: 'website-concept' }, { artifact: 'concept-preview' }],
+  // LEDGER 4re: concept steps need the order paid
+  orderId: 'o-1', payments: [{ order: 'o-1', paid: true }] };
 
 /** A flow whose `step` files the record the maker made, as a pass. */
 function rig(extra) {
@@ -58,36 +62,37 @@ function rig(extra) {
 
 test('runs the picture step, then waits on the client for the pick',
   async () => {
-    const r = rig({ spend: { cap: 'none' } });
+    const r = rig({ spend: { cap: 'none' }, ...PAID });
     const out = await r.tick();
     assert.deepEqual(r.calls, ['maker', 'step']);
     assert.equal(out.at(-1).slot, 'pick');
     assert.equal(out.at(-1).state, 'waiting-client');
   });
 
-test('a re-tick files nothing twice; the reminders are the scheduler\'s',
+// LEDGER 4rg: the order job sends no reminder; the scheduler owns them
+test('a re-tick files nothing twice and queues nothing more',
   async () => {
-    const r = rig({ spend: { cap: 'none' } });
+    const r = rig({ spend: { cap: 'none' }, ...PAID });
     await r.tick();
     const first = (await queuedMessages(r.records)).length;
     await r.tick('2026-12-07T05:00:00Z');
+    await r.tick('2026-12-10T05:00:00Z');
+    await r.tick('2026-12-30T06:00:00Z');
+    const kinds = (await queuedMessages(r.records)).map((m) => m.kind);
+    assert.equal(kinds.filter((k) => k === 'reminder').length, 0);
     assert.deepEqual(r.calls, ['maker', 'step']);
     assert.equal((await queuedMessages(r.records)).length, first);
-    // days on, this job still files nothing and sends no reminder: the
-    // daily reminders and the close are the scheduler's (LEDGER 4rg)
-    await r.tick('2026-12-10T05:00:00Z');
-    await r.tick('2026-12-10T06:00:00Z');
-    assert.equal((await queuedMessages(r.records)).length, first);
-    assert.equal((await queuedMessages(r.records))
-      .filter((m) => m.kind === 'reminder').length, 0);
   });
 
 test('without an allowance the paid step is held and the client told',
   async () => {
-    const r = rig({});
+    const r = rig({ payments: [] });
     const out = await r.tick();
     assert.deepEqual(r.calls, []);
     assert.notEqual(out.at(-1)?.state, 'done');
     const keys = (await queuedMessages(r.records)).map((m) => m.key);
-    assert.ok(keys.some((k) => k.includes('/payment/')), keys.join());
+    // unpaid and the brief not yet confirmed: the client is asked to
+    // confirm the brief first (LEDGER 4re)
+    assert.ok(keys.some((k) => /\/(payment|brief-confirm)/.test(k)),
+      keys.join());
   });

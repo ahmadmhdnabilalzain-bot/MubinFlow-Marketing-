@@ -210,7 +210,7 @@ item. Each names the file the agent must open.
   and refused, recommended row, dates.
 - P4. "Cut the budget to 40 per cent; drop the revision too." Opens the
   small-budget playbook; items and finish cut, revision kept, kept
-  prices unchanged, second round a change order.
+  prices unchanged, second round a new order.
 - P5. "Caliper 0.08 mm per leaf, 18 pages: creep?" Opens print
   arithmetic; both readings, round 18 to 20, margin check.
 - P6. "Our letterhead: can you test it reads well?" Opens the stationery

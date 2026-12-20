@@ -12,14 +12,16 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  runJobs, serviceSettings, type JobPorts,
+  runJobs, serviceSettings, type JobPorts, type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import type { OrderMachine, SearchWiring } from "./order-machines";
 import {
   applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
   type OrderDeps,
 } from "./runner-orders";
 import { pgRecords } from "./kv";
+import { allOrderWatch } from "./order-watch";
 import { outboxChannel } from "./runner-outbox";
 import { serviceHost, serviceJobs } from "./service-host";
 
@@ -35,12 +37,23 @@ export type RunnerWiring = {
   builds?: string; hostIp?: string;
   /** The orders that wait on the client (4rg, 4rm). */
   orders?: OrderWatch;
+  /** Watches of the other machines' orders (LEDGER 4sy). */
+  watches?: OrderWatch[];
   /** Parts of the jobs table the host has joined (website orders). */
   jobs?: Partial<JobPorts>;
   /** Steps that other work registers (a seat's replies, ...). */
   steps?: RunnerStep[];
   /** The order files and the flow behind the website order. */
   order?: OrderDeps;
+  /** The social order's doors (SocialOrderPorts). */
+  social?: SocialOrderPorts;
+  /** The search order's doors and rules. */
+  search?: SearchWiring;
+  /** The logo order's machine: its hook (joined when it lands). */
+  logo?: OrderMachine;
+  /** The scheduling and campaigns order's machine: its hook, the
+   * same as the logo's (joined when it lands). */
+  campaigns?: OrderMachine;
   /** Delivers a built site as a zip (the app's `deliverSiteZip`). */
   deliver?: Deliver;
   /** The app's base path, for the links in a push. */
@@ -64,6 +77,11 @@ export function notifyDepsOf(h: ProdHost, w: RunnerWiring): NotifyDeps {
 const clientsOf = (h: ProdHost) => async () => {
   const r = await h.ports.store.operatorViewClientIds();
   return r.ok ? r.clients : [];
+};
+
+const orderWatchOf = (h: ProdHost, w: RunnerWiring) => {
+  const o = allOrderWatch(h, w);
+  return o ? { orders: o } : {};
 };
 
 function schedulerStep(h: ProdHost, w: RunnerWiring,
@@ -93,13 +111,15 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
     },
-    resolver: systemResolver, ...(w.orders ? { orders: w.orders } : {}),
+    resolver: systemResolver, ...orderWatchOf(h, w),
   }) };
 }
 
-function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
-  const orders = w.order ? { websiteOrders: websiteOrders(h, w.order) }
-    : {};
+export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
+  const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
+    w.order) } : {}), ...(w.social ? { socialOrders: w.social } : {}),
+  ...(w.search ? { searchOrders: { ...w.search.ports,
+    rules: w.search.rules } } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
     ports: { ...serviceJobs(h), ...orders, ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };

@@ -1,0 +1,128 @@
+filed: 2026-12-20
+command: node tools/check-ui-bans.mjs --list lab/app-directions apps
+lab/app-directions on keen holds a, a2 and b2; there is no c2 folder
+on keen or on this branch, so there is no C2 sphere to flag yet.
+Run 2 plants a stand-in c2 (scratch copy outside the repo).
+
+== Run 1: lab/app-directions and apps/ ==
+apps/web/public/offline.html:8 banned-fonts unstyled font system-ui
+apps/web/public/offline.html:6 viewport-100vh 100vh without dvh
+apps/web/src/app/client/job/[job]/concepts/page.tsx:60 img-dims <img> without
+    width and height
+apps/web/src/components/app/avatar.tsx:34 img-dims <img> without width and
+    height
+apps/web/src/components/client/piece-frame.tsx:33 img-dims <img> without width
+    and height
+apps/web/src/components/client/preview-viewer.tsx:4 img-dims <img> without
+    width and height
+apps/web/src/components/client/preview-viewer.tsx:4 img-alt <img> without alt
+apps/web/src/components/shell.tsx:68 outline-none focus indicator removed with
+    no replacement
+lab/app-directions/a/css/concepts.css:19 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/home.css:13 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/hub.css:17 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/job.css:14 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/messages.css:7 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/shell.css:27 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/spine.css:12 layout-animation animates layout or
+    `all` (use transform and opacity)
+lab/app-directions/a/css/spine.css:32 layout-animation animates layout or
+    `all` (use transform and opacity)
+lab/app-directions/a/css/spine.css:7 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/support.css:12 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a/css/ui.css:61 outline-none focus indicator removed with
+    no replacement
+lab/app-directions/a/css/ui.css:104 layout-animation animates layout or `all`
+    (use transform and opacity)
+lab/app-directions/a/css/ui.css:10 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/a2/assets/mubinflow-wordmark-paper.svg:1 svg-art <svg> of
+    5739 px (4sf)
+lab/app-directions/a2/css/fonts.css:17 fonts-max-two 3 font families (at most
+    two)
+lab/app-directions/a2/css/screens2.css:8 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/b2/css/glass.css:40 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/b2/css/screens2.css:7 outline-none focus indicator removed
+    with no replacement
+lab/app-directions/b2/css/screens2.css:54 no-reduced-motion motion without a
+    reduced-motion rule
+lab/app-directions/b2/css/tokens.css:21 fonts-max-two 3 font families (at most
+    two)
+lab/app-directions/b2/mubinflow-wordmark-paper.svg:1 svg-art <svg> of 5739 px
+    (4sf)
+NEW lab/app-directions/a/css/concepts.css [no-reduced-motion] 0 -> 1 19:
+    motion without a reduced-motion rule
+NEW lab/app-directions/a/css/home.css [no-reduced-motion] 0 -> 1 13: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a/css/hub.css [no-reduced-motion] 0 -> 1 17: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a/css/job.css [no-reduced-motion] 0 -> 1 14: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a/css/messages.css [no-reduced-motion] 0 -> 1 7: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a/css/shell.css [no-reduced-motion] 0 -> 1 27: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a/css/spine.css [layout-animation] 0 -> 2 12: animates
+    layout or `all` (use transform and opacity); 32: animates layout or `all`
+    (use transform and opacity)
+NEW lab/app-directions/a/css/spine.css [no-reduced-motion] 0 -> 1 7: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a/css/support.css [no-reduced-motion] 0 -> 1 12: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a/css/ui.css [outline-none] 0 -> 1 61: focus indicator
+    removed with no replacement
+NEW lab/app-directions/a/css/ui.css [layout-animation] 0 -> 1 104: animates
+    layout or `all` (use transform and opacity)
+NEW lab/app-directions/a/css/ui.css [no-reduced-motion] 0 -> 1 10: motion
+    without a reduced-motion rule
+NEW lab/app-directions/a2/assets/mubinflow-wordmark-paper.svg [svg-art] 0 -> 1
+    1: <svg> of 5739 px (4sf)
+NEW lab/app-directions/a2/css/fonts.css [fonts-max-two] 0 -> 1 17: 3 font
+    families (at most two)
+NEW lab/app-directions/a2/css/screens2.css [no-reduced-motion] 0 -> 1 8:
+    motion without a reduced-motion rule
+NEW lab/app-directions/b2/css/glass.css [no-reduced-motion] 0 -> 1 40: motion
+    without a reduced-motion rule
+NEW lab/app-directions/b2/css/screens2.css [outline-none] 0 -> 1 7: focus
+    indicator removed with no replacement
+NEW lab/app-directions/b2/css/screens2.css [no-reduced-motion] 0 -> 1 54:
+    motion without a reduced-motion rule
+NEW lab/app-directions/b2/css/tokens.css [fonts-max-two] 0 -> 1 21: 3 font
+    families (at most two)
+NEW lab/app-directions/b2/mubinflow-wordmark-paper.svg [svg-art] 0 -> 1 1:
+    <svg> of 5739 px (4sf)
+ui-bans: 439 files, 29 breaches, 20 new, 0 stale
+
+== Run 2: stand-in c2 ==
+lab/app-directions/c2/index.html:1 svg-art <svg> of 400 px (4sf)
+lab/app-directions/c2/index.html:1 pure-black pure black background (#000)
+lab/app-directions/c2/index.html:2 neon-glow neon glow (coloured, blur 30px)
+lab/app-directions/c2/scene.js:3 decorative-3d code-drawn decorative 3D object
+    (SphereGeometry) (4sz)
+lab/app-directions/c2/scene.js:2 webgl-budget WebGL not paused off screen or
+    when hidden
+lab/app-directions/c2/scene.js:2 webgl-budget WebGL without a device pixel
+    ratio cap of 2
+lab/app-directions/c2/scene.js:2 webgl-budget WebGL without a reduced-motion
+    fallback
+NEW lab/app-directions/c2/index.html [svg-art] 0 -> 1 1: <svg> of 400 px (4sf)
+NEW lab/app-directions/c2/index.html [pure-black] 0 -> 1 1: pure black
+    background (#000)
+NEW lab/app-directions/c2/index.html [neon-glow] 0 -> 1 2: neon glow
+    (coloured, blur 30px)
+NEW lab/app-directions/c2/scene.js [decorative-3d] 0 -> 1 3: code-drawn
+    decorative 3D object (SphereGeometry) (4sz)
+NEW lab/app-directions/c2/scene.js [webgl-budget] 0 -> 3 2: WebGL not paused
+    off screen or when hidden; 2: WebGL without a device pixel ratio cap of 2;
+    2: WebGL without a reduced-motion fallback
+ui-bans: 2 files, 7 breaches, 5 new, 0 stale

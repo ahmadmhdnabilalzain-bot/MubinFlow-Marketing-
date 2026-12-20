@@ -113,7 +113,7 @@ test("6 index links every file; one router item at the end", () => {
   const hits = skill.filter((l) => l.includes("library/g9/index.md"));
   assert.equal(hits.length, 1);
   const lastItem = skill.map((l, i) => [l, i]).filter(([l]) =>
-    /^- /.test(l)).pop()[1];
+    /^- /.test(l) && !l.includes("ambition-index.md")).pop()[1];
   assert.equal(skill[lastItem], hits[0]);
 });
 

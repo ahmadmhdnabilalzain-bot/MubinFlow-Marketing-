@@ -7,6 +7,9 @@
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
 import {
+  deliveryZip, searchLine, searchPreviewLink, show, watchSilence,
+} from "./search-client";
+import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
@@ -25,6 +28,9 @@ export const SEARCH_STEPS: readonly Step[] = [
   { id: "audit-geo", who: "agent", seat: "seo-specialist" },
   { id: "change-set", who: "agent", seat: "seo-specialist" },
   { id: "approval", who: "agent", seat: "performance-lead" },
+  // 4sy: the same client steps as every other service
+  { id: "preview", who: "agent", seat: "account-manager" },
+  { id: "client-approval", who: "client" },
   { id: "handover", who: "agent", seat: "account-manager" },
   { id: "monthly-report", who: "agent", seat: "marketing-analyst" },
 ];
@@ -36,22 +42,43 @@ export type SearchOrder = {
   id: string; client: string; site: string; monthly: boolean;
   done: string[]; paid: boolean; findings: FindingIn[];
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
-  stuck?: string; attempts: Record<string, number>; log: string[];
+  stuck?: string;
+  /** The client's steps (4ry): when the preview began to wait, whether
+   * its one reminder went, which preview this is, the free revision,
+   * and who approved it. */
+  shownAt?: string; reminded: boolean; stage: "first" | "final";
+  revised: boolean; request?: string; approvedBy?: "client" | "silence";
+  zip?: { name: string; paths: string[] };
+  /** Closed by the scheduler after 30 silent days (4rg). */
+  closed?: boolean; attempts: Record<string, number>; log: string[];
 };
 
 export const newOrder = (id: string, client: string, site: string,
   monthly: boolean): SearchOrder => ({ id, client, site, monthly,
-  done: [], paid: false, findings: [], returns: 0, attempts: {}, log: [] });
+  done: [], paid: false, findings: [], returns: 0, attempts: {}, log: [],
+  reminded: false, stage: "first", revised: false });
 
 /** The rules the approval follows, from org/approvals.json. */
 export type Rules = { seat: string; escalateTo: string;
-  maxReturns: number };
+  maxReturns: number;
+  /** A regulated client's change set is never approved by silence. */
+  regulated?: boolean };
 
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
   audit(step: string, site: string): Promise<FindingIn[]>;
   approve(set: ChangeSet, seat: string): Promise<Approval>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
+  /** Keeps the delivery zip and its set-up guide. */
+  storeZip?(order: SearchOrder, name: string, bytes: Uint8Array):
+  Promise<void>;
+  /** Queues one message to the client, once per key (the outbox). */
+  tell?(order: SearchOrder, key: string, kind: string,
+    line: { en: string; ar: string }, at: string, link?: string):
+  Promise<void>;
+  /** Writes the set again from the seat's notes after a return; absent:
+   * the set is made again from the findings. */
+  revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
 }
 
@@ -67,6 +94,8 @@ export function clientStep(o: SearchOrder, id: string, proof?: string) {
   const s = SEARCH_STEPS.find((x) => x.id === id);
   if (!s || s.who !== "client") return { ok: false as const,
     why: `${id} is not a step of the client` };
+  if (id === "client-approval") return { ok: false as const,
+    why: "the client approves or comments on the preview" };
   const i = SEARCH_STEPS.indexOf(s);
   const before = SEARCH_STEPS.slice(0, i).find((x) => !o.done.includes(
     x.id));
@@ -85,6 +114,9 @@ const need = (o: SearchOrder, id: string): string | null => {
   if (id === "handover" && o.set?.approval?.verdict !== "approved") {
     return "no hand-over before the change set is approved";
   }
+  if (id === "handover" && !o.approvedBy) {
+    return "no hand-over before the client approves (or silence does)";
+  }
   return null;
 };
 
@@ -97,15 +129,27 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "change-set") {
     const lost = unwritten(o.findings);
     if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
-    o.set = changeSetOf(o.site, at, o.findings);
+    const back = o.set?.approval?.verdict === "returned" ? o.set : null;
+    const asked = o.request && o.set ? o.set : null;
+    o.set = asked && p.revise ? await p.revise(asked, [o.request!])
+      : back && p.revise ? await p.revise(back, back.approval!.notes)
+        : changeSetOf(o.site, at, o.findings);
+    delete o.request;
     const bad = setProblems(o.set);
     if (bad.length > 0) throw new Error(bad.join("; "));
   } else if (s.id === "approval") {
     await approve(o, p, at, r);
     if (o.set?.approval?.verdict !== "approved") return false;
+  } else if (s.id === "preview") {
+    await show(o, p, at);
   } else if (s.id === "handover") {
     o.pack = packFiles(o.set as ChangeSet);
     await p.store(o, o.pack);
+    const z = deliveryZip(o.pack);
+    await p.storeZip?.(o, z.name, z.bytes);
+    o.zip = { name: z.name, paths: z.paths };
+    await p.tell?.(o, `search/${o.id}/delivery`, "stage",
+      searchLine("delivery"), at, searchPreviewLink(o));
   } else if (s.id === "monthly-report") {
     if (!o.monthly || !p.report) throw new Error("no report sold");
     o.log.push(await p.report(o));
@@ -134,7 +178,8 @@ async function approve(o: SearchOrder, p: SearchPorts, at: string,
 export async function tick(o: SearchOrder, p: SearchPorts, at: string,
   r: Rules): Promise<{ ran: string[]; waitingFor: string | null }> {
   const ran: string[] = [];
-  for (let n = 0; n < 20 && !o.stuck; n += 1) {
+  await watchSilence(o, p, at, r.regulated ?? false);
+  for (let n = 0; n < 20 && !o.stuck && !o.closed; n += 1) {
     const s = nextStep(o);
     if (!s) return { ran, waitingFor: null };
     if (s.who === "client") return { ran, waitingFor: s.id };
