@@ -28,7 +28,6 @@ ul,ol{list-style:none;padding:0}
 @media (min-width:900px){
   .page-h{font-size:var(--t6);line-height:var(--l6);letter-spacing:-.025em}
 }
-html[lang=ar] *{letter-spacing:0!important}
 .w5{font-weight:500}.w6{font-weight:600}
 .mute{color:var(--tx2)}.dim{color:var(--tx3)}.ac{color:var(--ac-tx)}
 .num,time{font-variant-numeric:tabular-nums}

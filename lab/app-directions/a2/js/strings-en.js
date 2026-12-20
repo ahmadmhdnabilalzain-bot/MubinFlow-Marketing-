@@ -17,6 +17,8 @@ export default {
   st_ok: 'You are all caught up',
   st_ok_s: 'Nothing needs you now. We will tell you when it does.',
   jump: 'Jump to', j_wait: 'What waits for me', j_msg: 'Messages',
+  rc_stage: 'Stage {n} of 7', rc_con: 'Concepts reviewed {n} of 5',
+  rc_clk: 'Time left {n}%',
   lg_stage: 'Order stage', lg_con: 'Concepts reviewed',
   lg_rev: 'Free revision', lg_clk: 'Approval clock',
   lg_stage_v: '3 of 7', lg_con_v: '3 of 5', lg_rev_v: 'Unused',

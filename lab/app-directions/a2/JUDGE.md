@@ -5,7 +5,7 @@ the recording. Score 1 to 5. Anything under 4 is fixed or named as a gap.
 
 | Clause | Now | What I did or what is missing |
 |---|---|---|
-| Smooth 3D UI motion | 4 | Springs (300/28/0.8) drive every move; camera push-in 450 ms on each screen; steady 60 fps could not be proven on a phone GPU. |
+| Smooth 3D UI motion | 4 | Springs (300/28/0.8) drive every move; camera push-in 300 ms on each screen; steady 60 fps could not be proven on a phone GPU. |
 | Translucent frosted glass dashboard | 4 | One deck: layered radial light, 40 px blur, 0.5 px specular edge. Backdrop is a flat gradient, so blur has little to show yet. |
 | Floating in dark space | 4 | Void #08080a, amber rim light low in the frame, film grain. Floats on desktop; fills the screen on phone. |
 | Glowing holographic data rings | 4 | Real WebGL arcs with glow: stage, concepts, rounds, clock. Not holographic enough: no depth layering of the rings yet. |
@@ -23,6 +23,16 @@ studio set, clearly better than the stand-in renders, but still show the
 smooth, centred look of generated images and share one bottle shape. A
 fair viewer may still guess they were generated, so the Octane line is
 scored 3, not higher, and the pass mark is not claimed.
+
+## After the lead's rulings (4st, 4sz)
+
+Every ring is now labelled in words with its live value, in the centre
+of the large ring or under the small one ("Stage 4 of 7"). Rings are
+removed where there is no order to show (sign-in, help). Push-in is 300
+ms; the scene pauses when the tab is hidden; reduced motion and low-power
+devices get a still scene; pixel ratio is capped at 2; Arabic text is
+16 px or more at 1.7. `node tools/check-ui-bans.mjs lab/app-directions/a2`
+reports 0 breaches. Not done: the lit-object atmosphere around the deck.
 
 ## Loop used
 

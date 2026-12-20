@@ -138,3 +138,10 @@
   .copt img{display:none}
   .copt{grid-template-columns:1fr}
 }
+.ringcap{position:absolute;display:grid;gap:2px;justify-items:center;
+  text-align:center;pointer-events:none}
+.ringarea .ringcap{inset-inline-start:50%;top:50%;width:34%;
+  transform:translate(-50%,-50%)}
+[dir=rtl] .ringarea .ringcap{transform:translate(50%,-50%)}
+.miniring .ringcap{inset-inline:-60px;top:100%;margin-top:6px;
+  white-space:nowrap}

@@ -1,11 +1,11 @@
 {
-  "throttle": "4x CPU, 390x844 @2x, software GL (SwiftShader)",
-  "frames": 338,
-  "median_ms": 33.3,
+  "throttle": "4x CPU, 390x844, software GL",
+  "frames": 378,
+  "median_ms": 16.7,
   "p95_ms": 33.4,
-  "p99_ms": 50,
-  "worst_ms": 50.1,
-  "over_16_7": 193,
-  "fps_median": 30,
+  "p99_ms": 33.4,
+  "worst_ms": 50,
+  "over_16_7": 156,
+  "fps_median": 59.9,
   "note": "Headless software GL, not a phone GPU: indicative only."
 }

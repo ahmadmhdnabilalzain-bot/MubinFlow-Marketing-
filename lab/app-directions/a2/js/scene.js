@@ -63,7 +63,16 @@ export function createScene(canvas, ringCanvas) {
   const gl = new THREE.WebGLRenderer({ canvas, antialias: true,
     powerPreference: 'high-performance' });
   const narrow = innerWidth < 700;
-  gl.setPixelRatio(Math.min(devicePixelRatio || 1, narrow ? 1 : 1.75));
+  // Calm: reduced motion or a low-power device gets a still scene that
+  // only redraws on a change. Hidden tabs draw nothing.
+  const reducedMotion = reduced;
+  const calm = reducedMotion || navigator.connection?.saveData
+    || (navigator.hardwareConcurrency || 8) <= 2;
+  let hidden = document.hidden;
+  document.addEventListener('visibilitychange', () => {
+    hidden = document.hidden; });
+  gl.setPixelRatio(Math.min(Math.min(devicePixelRatio || 1, 2),
+    narrow ? 1 : 1.75));
   const gl2 = new THREE.WebGLRenderer({ canvas: ringCanvas, alpha: true,
     antialias: true, premultipliedAlpha: true });
   gl2.setPixelRatio(gl.getPixelRatio()); gl2.setClearColor(0, 0);
@@ -140,8 +149,8 @@ export function createScene(canvas, ringCanvas) {
   };
   api.dir = (d) => { dir = d; rings.forEach((r) => {
     r.m.material.uniforms.uDir.value = d; }); };
-  /** Camera push-in, 450 ms ease-out, on every screen change. */
-  api.push = () => { if (!reduced) { push = 1; pushAt = t; } };
+  /** Camera push-in, 300 ms ease-out, on every screen change. */
+  api.push = () => { if (!calm) { push = 1; pushAt = t; } };
   api.look = (nx, ny) => { tilt.x.set(-ny * .06); tilt.y.set(nx * .08); };
   api.edge = () => (t * .6) % (Math.PI * 2);
   api.snap = () => {
@@ -150,13 +159,14 @@ export function createScene(canvas, ringCanvas) {
   };
 
   function update(time, dt) {
+    if (hidden) return;
     t = time;
-    const camT = pushAt >= 0 ? Math.min(1, (t - pushAt) / .45) : 1;
+    const camT = pushAt >= 0 ? Math.min(1, (t - pushAt) / .3) : 1;
     const ease = 1 - Math.pow(1 - camT, 3);
     push = pushAt >= 0 ? 1 - ease : 0;
     cam.position.z = z0 * (1 + .12 * push);
     cam.updateProjectionMatrix();
-    let moving = camT < 1 || !reduced;
+    let moving = camT < 1 || !calm;
     [pos.x, pos.y, pos.s, grow, tilt.x, tilt.y].forEach((s) => {
       s.step(dt); if (!s.rest) moving = true; });
     group.position.set(pos.x.x, pos.y.x, 0);
@@ -169,9 +179,9 @@ export function createScene(canvas, ringCanvas) {
       const u = r.m.material.uniforms;
       const rad = r.d.k * (1 + (1 - r.a.x) * -.3);
       r.m.scale.set(rad, rad, 1);
-      if (!reduced) r.m.rotation.z += r.d.spin * dt * dir;
+      if (!calm) r.m.rotation.z += r.d.spin * dt * dir;
       u.uProg.value = r.d.key ? Math.max(0, Math.min(1, r.p.x)) : 0;
-      u.uGlide.value = reduced ? .3 + i * .1 : (t * .1 + i * .17) % 1;
+      u.uGlide.value = calm ? .3 + i * .1 : (t * .1 + i * .17) % 1;
       u.uAlpha.value = Math.max(0, Math.min(1, r.a.x)) * (shown ? 1 : 0);
     });
     if (moving || dirty) {

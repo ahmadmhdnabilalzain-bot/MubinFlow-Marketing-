@@ -21,7 +21,18 @@ ctx.state = q.get('state') || '';
 ctx.q = q;
 ctx.go = (to) => { location.hash = '#/' + to; };
 ctx.sheet = (o) => sheet(o);
-ctx.ring = (s) => scene.setState(s);
+let live = {};
+function caption() {
+  const el = document.querySelector('.ringcap');
+  if (!el) return;
+  const n = (k, v) => ctx.t(k).replace('{n}', ctx.n(v));
+  const p = [];
+  if (live.stage > 0) p.push(n('rc_stage', Math.ceil(live.stage * 7)));
+  if (live.concepts > 0) p.push(n('rc_con', Math.round(live.concepts * 5)));
+  if (live.clock > 0) p.push(n('rc_clk', Math.round(live.clock * 100)));
+  el.innerHTML = p.map((x) => `<span>${x}</span>`).join('');
+}
+ctx.ring = (s) => { live = { ...live, ...s }; scene.setState(s); caption(); };
 
 const app = document.getElementById('app');
 function sheet(o) {
@@ -97,7 +108,14 @@ function render() {
   scr.bind?.(view, ctx);
   flip.play(app);
   const anchor = view.querySelector('[data-ring]');
-  scene.setState(scr.ring || {});
+  live = { ...(scr.ring || {}) };
+  scene.setState(live);
+  if (anchor && route !== 'home') {
+    anchor.style.position = 'relative';
+    anchor.insertAdjacentHTML('beforeend',
+      '<div class="ringcap sm mid" aria-live="polite"></div>');
+    caption();
+  }
   placeRings(anchor);
   if (!first || true) scene.push();
   view.querySelectorAll('[data-in]').forEach((e, i) => enter(e, i));
@@ -105,7 +123,8 @@ function render() {
 }
 
 function placeRings(anchor) {
-  const a = anchor || document.getElementById('deck');
+  if (!anchor) { scene.anchor(null); return; }
+  const a = anchor;
   const r = a.getBoundingClientRect();
   const warm = r.top + r.height * .92;
   scene.anchor(r, anchor ? .47 : .5, !anchor,

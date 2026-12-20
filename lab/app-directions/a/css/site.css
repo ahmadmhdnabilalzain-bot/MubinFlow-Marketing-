@@ -23,7 +23,7 @@
   transparent 55%);pointer-events:none}
 .site .ey{color:#d9a233;letter-spacing:.2em;text-transform:uppercase;
   font-size:13px;margin-bottom:18px}
-.site[dir=rtl] .ey{letter-spacing:0;font-size:15px}
+.site[dir=rtl] .ey{letter-spacing:normal;font-size:16px}
 .site h2{font:500 72px/1.04 "IBM Plex Sans",sans-serif;margin-bottom:22px}
 .site[dir=rtl] h2{font:500 56px/1.35 "IBM Plex Sans Arabic",sans-serif}
 .site h2 i{color:#f4d58a}
@@ -33,7 +33,7 @@
   border-radius:150px 150px 0 0;border:3px solid #d9a233;
   background:#14504d;display:grid;place-items:end center;
   padding-bottom:30px;
-  box-shadow:0 0 90px rgba(217,162,51,.3)}
+  box-shadow:0 0 40px rgba(244,246,248,.06)}
 .site .arch svg{width:130px}
 .site .col{padding:70px 56px;background:#0b2a2a}
 .site h3{font:500 40px "IBM Plex Sans",sans-serif;margin-bottom:28px}

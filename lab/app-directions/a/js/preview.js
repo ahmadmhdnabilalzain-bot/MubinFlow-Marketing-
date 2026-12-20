@@ -19,10 +19,8 @@
         ['زهرة النخلة', 'ياسمين، زهر النخيل'],
         ['ساعة العنبر', 'عنبر، أرز دافئ']], foot: 'أتيليه نخلة، دبي' }
   };
-  var BOTTLE = '<svg viewBox="-50 -110 100 180" aria-hidden="true">' +
-    '<g fill="#d9a233"><rect x="-14" y="-96" width="28" height="30" ' +
-    'rx="4"/><rect x="-8" y="-66" width="16" height="14"/>' +
-    '<rect x="-40" y="-52" width="80" height="112" rx="22"/></g></svg>';
+  var BOTTLE = '<img alt="" src="../a2/assets/art/c3.jpg" ' +
+    'style="width:100%;height:100%;object-fit:cover">';
   MF.site = function (lang, mobile) {
     var t = T[lang];
     return '<div class="site' + (mobile ? ' m' : '') + '" lang="' + lang +
