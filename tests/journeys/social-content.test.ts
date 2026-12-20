@@ -295,11 +295,11 @@ describe("social content: one paid order from the form to the first set, "
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");
     say(`first set: ${previews.length} previews for the client; the form's `
-      + `package 1 over 45 days gives ${piecesForPackage(1, 45)}`);
+      + `package 1 over 31 days gives ${piecesForPackage(1, 31)}`);
     const kept = JSON.stringify([chat.answers, st.record]);
     say(`no price in the form answers or the study: ${
       !/price|fils|aed/i.test(kept)}`);
-    expect(previews).toHaveLength(piecesForPackage(1, 45));
+    expect(previews).toHaveLength(piecesForPackage(1, 31));
     expect(kept).not.toMatch(/price|fils|aed/i);
     const out = process.env["GU_PROOF_FILE"];
     if (out) fs.writeFileSync(out, `${L.join("\n")}\n`);

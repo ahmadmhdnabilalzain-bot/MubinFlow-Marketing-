@@ -6,9 +6,13 @@ import os from "node:os";
 import path from "node:path";
 import { workRound } from "../../packages/queue/src";
 import {
-  hostServices, machinesOf, orderStarter, wiringOf,
+  hostServices, machinesOf, orderStarter, scheduleWiringOf, wiringOf,
 } from "../../packages/host-prod/src";
-import { FULL, freshDb, hand, host } from "../../packages/host-prod/tests/kit";
+import { socialFiles } from "../../packages/host-prod/src/schedule-doors";
+import type { Http } from "../../packages/connect-zernio/src";
+import {
+  ENV, FULL, freshDb, hand, host,
+} from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { pgRecords } from "../../packages/host-prod/src/kv";
@@ -32,21 +36,37 @@ const stripeHttp = async (r: { method: string; url: string }) => {
 
 /** `social`: the production social machine joined, its seats scripted
  * at the seat boundary (no model call, no picture). */
-export async function world(o: { social?: boolean } = {}) {
+export async function world(o: { social?: boolean;
+  /** The scheduling door on, its network edge this stand-in. */
+  zernio?: Http } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
   const clock = hand();
-  const h = await host(db, { http: { stripe: stripeHttp }, now: clock }, {
-    secrets: { ...FULL.secrets, "stripe-hook": "HOOK" },
+  const z = o.zernio;
+  const h = await host(db, { http: { stripe: stripeHttp }, now: clock,
+    env: { ...ENV, ZERNIO_KEY: "zk_test_0001" } }, {
+    secrets: { ...FULL.secrets, "stripe-hook": "HOOK",
+      ...(z ? { "zernio-key": "ZERNIO_KEY" } : {}) },
+    ...(z ? { app: { origin: "https://app.example.test" } } : {}),
     vendors: { stripe: { on: true, keySecret: "stripe-key",
-      webhookSecret: "stripe-hook" } } });
+      webhookSecret: "stripe-hook" },
+    ...(z ? { zernio: { on: true, keySecret: "zernio-key", live: true,
+      agencyAccountIds: ["ours1"] } } : {}) } });
   const s = await hostServices(h).signup();
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;
   if (social) wiring.social = social;
+  if (z) {
+    // the host's own scheduling door; only its network edge is scripted
+    const sw = await scheduleWiringOf(h, { http: z,
+      files: socialFiles(path.join(ordersDir, "social")) });
+    if ("off" in sw) throw new Error(sw.off);
+    h.queue.handlers["social-post"] = sw.handler;
+    wiring.schedule = sw.ports;
+  }
   h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "journey")));
   const round = () => workRound({ db, now: h.time.ms,
     handlers: h.queue.handlers, id: "w", slots: 1,
