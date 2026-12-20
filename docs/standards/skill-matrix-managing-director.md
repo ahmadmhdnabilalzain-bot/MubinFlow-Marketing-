@@ -207,7 +207,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
   room, who decides, how to say no, how to present in both languages.
 - Proof task: write the client note for a Ramadan-week delay in both
   languages and have a Gulf reader mark it.
-- Measured by: the reader panel; engine Gulf calendar tests for dates.
+- Measured by: the Arabic gate (4me); engine Gulf calendar tests for dates.
 - Pass line: the reader accepts tone and terms with no change; dates
   and working days match the calendar test.
 - Taught in: frameworks/arabic-and-uae-leadership.md,

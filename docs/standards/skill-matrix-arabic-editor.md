@@ -26,7 +26,7 @@ Tools named here:
   changed between a script and a transcript; protected terms.
 - **arabic ready** (`arabic-ready.ts`): the gate before Arabic leaves.
 - **lexicon** (`lexicon-*.ts`): attestation of a Gulf word.
-- **The reader panel** (`packages/reader-panel`): three blind model
+- **The Arabic gate (4me)** (`packages/reader-panel`): three blind model
   readers who did not edit the piece
   ([automated review](automated-review.md)). Built; recorded answers
   only; a live run waits on the key (4eg).
@@ -136,8 +136,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   any that break their register.
 - Measured by: the registers framework and lexicon attestation.
 - Pass line: every dialect word in the set is attested for the country or marked
-  unsure; the reader panel agrees with 12 of 12 verdicts. Reference: the Gulf
-  Arabic corpus work the pack cites (CAMeL Lab, Gumar), technique only.
+  unsure; the Arabic gate (4me) agrees with 12 of 12 verdicts. Reference: the
+  Gulf Arabic corpus work the pack cites (CAMeL Lab, Gumar), technique only.
 - State: partly built
 - Taught in: frameworks/registers.md, frameworks/gulf-dialect-by-placement.md,
   frameworks/religious-and-cultural-phrases.md, frameworks/sector-vocabulary.md
@@ -259,7 +259,7 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   skills/arabic-editor/playbooks/handle-disagreement-with-author.md,
   skills/arabic-editor/frameworks/severity-ranking.md
 - Gap: none for the gate. It does not judge the writing, and no package yet
-  calls the reader panel or arabic-check to feed it.
+  calls the Arabic gate (4me) or arabic-check to feed it.
 
 ### AE11. Machine check of a rendered piece
 

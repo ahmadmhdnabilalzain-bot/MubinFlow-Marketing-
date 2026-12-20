@@ -356,6 +356,6 @@ the file matrix.
 - Backed by: packages/engine/src/marketing/arabic-text-brand.ts,
   packages/engine/src/marketing/arabic-terms.ts,
   packages/reader-panel/src/panel.ts
-- Gap: The brand sheet and term checks run; the reader panel runs on recorded
-  answers (4eg). No check that the mark's Arabic equals the sheet's spelling.
-  Size S.
+- Gap: The brand sheet and term checks run; the Arabic gate (4me) runs on
+  recorded answers (4eg). No check that the mark's Arabic equals the sheet's
+  spelling. Size S.
