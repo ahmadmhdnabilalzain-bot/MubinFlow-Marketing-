@@ -1,0 +1,7 @@
+probe: 400x400, 30 fps, 60 frames (2s), 2 layers, version 5.7.0
+probe: unsupported none
+render: 60 frames at 540x540, 2.4s
+alpha: corners 0, 0 (0 is clear); centre 255 (255 is solid)
+alpha: solid pixels frame 1 32029, frame 30 154472, frame 60 157235
+film: 60 frames, 1426297 bytes, 12.681s (1080x1920, 30 fps, badge over the plate through overlay)
+composite at frame 59 against the plate alone: 160972 pixels changed inside the 540x540 box, 0 outside it

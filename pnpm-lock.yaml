@@ -2559,6 +2559,9 @@ importers:
       esbuild:
         specifier: 0.25.12
         version: 0.25.12
+      lottie-web:
+        specifier: 5.13.0
+        version: 5.13.0
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
@@ -5947,6 +5950,9 @@ packages:
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
+
+  lottie-web@5.13.0:
+    resolution: {integrity: sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==}
 
   lucide-react@1.88.0:
     resolution: {integrity: sha512-kXYtoW6WrOopqyMdqOogyUb1LgTQp2RkXtvq3OyQz2owX895fkxaVwQO/eS63ToBCqrUa/BXyd4XM47dzLVs5Q==}
@@ -9393,6 +9399,8 @@ snapshots:
   loose-envify@1.4.0:
     dependencies:
       js-tokens: 4.0.0
+
+  lottie-web@5.13.0: {}
 
   lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:

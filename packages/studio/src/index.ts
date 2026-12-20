@@ -32,3 +32,5 @@ export {
 } from './sound/pack-sound';
 export { pathMorph as marketingStudioPathMorph } from './families/path-morph';
 export { family as MARKETING_STUDIO_TEXT_WARP } from './families/text-warp';
+export { probeLottie as marketingStudioLottieProbe,
+  renderLottie as marketingStudioLottieRender } from './lottie';

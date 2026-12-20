@@ -1,0 +1,124 @@
+// Rendered tests: the file is drawn in Chromium, so they skip where no
+// browser or stand-in assets exist (the same rule as the other rendered
+// tests).
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { renderLottie } from '../../src/lottie/render-lottie';
+import { decodePng } from '../../src/pngcodec';
+import { rgbBytes } from '../../src/media';
+import { open, skipReason } from '../rendered-kit';
+import { badge, layer } from './fixtures';
+
+const reason = skipReason();
+const FONTS = [['plex', 'en', 400, 'IBMPlexSans-Regular'],
+  ['plex', 'en', 700, 'IBMPlexSans-Bold'],
+  ['plex-ar', 'ar', 400, 'IBMPlexSansArabic-Regular'],
+  ['plex-ar', 'ar', 700, 'IBMPlexSansArabic-Bold']].map(
+  ([id, lang, weight, f]) => ({ id, lang, weight,
+    file: `assets/fonts/${f}.woff2`, scale: 1 }));
+
+const at = (r: { rgba: Uint8Array; width: number }, x: number, y: number) =>
+  [0, 1, 2, 3].map((k) => r.rgba[(y * r.width + x) * 4 + k] as number);
+
+function opaque(r: { rgba: Uint8Array }): number {
+  let n = 0;
+  for (let i = 3; i < r.rgba.length; i += 4) {
+    if ((r.rgba[i] as number) > 200) n++;
+  }
+  return n;
+}
+
+describe.skipIf(reason !== null)('renderLottie', () => {
+  let dir = '';
+  const file = () => path.join(dir, 'badge.json');
+  beforeAll(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lottie-in-'));
+    fs.writeFileSync(file(), JSON.stringify(badge()));
+  });
+  afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  it('writes the frame count the file holds, numbered from 00001',
+    async () => {
+      const r = await renderLottie({ file: file(), outDir: `${dir}/all` });
+      expect([r.count, r.fps, r.width, r.height]).toEqual([60, 30, 400, 400]);
+      const names = fs.readdirSync(`${dir}/all`).sort();
+      expect(names).toHaveLength(60);
+      expect([names[0], names[59]]).toEqual(['00001.png', '00060.png']);
+      expect(r.pattern).toBe(`${dir}/all/%05d.png`);
+    }, 120_000);
+
+  it('writes alpha PNGs: clear corners, an opaque disc, growing',
+    async () => {
+      const first = decodePng(fs.readFileSync(`${dir}/all/00001.png`));
+      const last = decodePng(fs.readFileSync(`${dir}/all/00060.png`));
+      expect([last.width, last.height]).toEqual([400, 400]);
+      expect(at(last, 5, 5)[3]).toBe(0);
+      expect(at(last, 395, 395)[3]).toBe(0);
+      const c = at(last, 200, 200);
+      expect(c[0]).toBeGreaterThan(240);
+      expect(c[1]).toBeLessThan(15);
+      expect(c[3]).toBe(255);
+      // half size at the start: a quarter of the area
+      expect(opaque(first)).toBeLessThan(opaque(last) * 0.35);
+      expect(opaque(first)).toBeGreaterThan(opaque(last) * 0.15);
+    });
+
+  it('writes only the frames asked for, at the width asked for',
+    async () => {
+      const r = await renderLottie({ file: file(), outDir: `${dir}/few`,
+        frames: 5, width: 200 });
+      expect([r.count, r.width, r.height]).toEqual([5, 200, 200]);
+      const png = decodePng(fs.readFileSync(`${dir}/few/00005.png`));
+      expect([png.width, png.height]).toEqual([200, 200]);
+      expect(fs.readdirSync(`${dir}/few`)).toHaveLength(5);
+    }, 120_000);
+
+  it('refuses more frames than the file holds, in words', async () => {
+    await expect(renderLottie({ file: file(), outDir: `${dir}/x`,
+      frames: 61 })).rejects.toThrow('holds 60');
+  });
+
+  it('reports what it could not draw', async () => {
+    const f = path.join(dir, 'flat.json');
+    fs.writeFileSync(f, JSON.stringify(badge({ layers: [layer({ ty: 4,
+      nm: 'cube', ddd: 1, shapes: [] })] })));
+    const r = await renderLottie({ file: f, outDir: `${dir}/t`, frames: 1 });
+    expect(r.unsupported[0]).toContain('3D layer "cube"');
+  }, 120_000);
+
+  it('gives a sequence the overlay clip composites over a plate',
+    async () => {
+      const r = await renderLottie({ file: file(), outDir: `${dir}/ov`,
+        frames: 60 });
+      const scene = { id: 'scene', kind: 'footage',
+        path: 'assets/standin/scene.webm' };
+      const comp = (clips: object[], sources: object[]) => ({
+        canvas: { width: 1080, height: 1920, fps: 30, frames: 60 },
+        safe: { top: 269, bottom: 672, left: 65, right: 65 },
+        fonts: FONTS, sources, tracks: [{ id: 'main', clips }] });
+      const plate = { id: 'u', component: 'picture', from: 0, to: 59,
+        props: { source: 'scene', scrim: 'none' } };
+      const ov = { id: 'o', component: 'overlay', from: 0, to: 59, layer: 2,
+        props: { source: 'badge', width: 0.5 } };
+      const withIt = await open(comp([plate, ov], [scene, r.source('badge')]));
+      const without = await open(comp([plate], [scene]));
+      try {
+        const [a] = await withIt.capture([59]);
+        const [b] = await without.capture([59]);
+        const ra = await rgbBytes(a as Buffer, null);
+        const rb = await rgbBytes(b as Buffer, null);
+        const px = (v: Uint8Array, x: number, y: number) =>
+          [0, 1, 2].map((k) => v[(y * 1080 + x) * 3 + k] as number);
+        expect(px(ra, 540, 960)[0]).toBeGreaterThan(240);
+        expect(px(ra, 540, 960)[1]).toBeLessThan(15);
+        // inside the overlay box (540 wide) but outside the disc
+        expect(px(ra, 540 - 250, 960 - 250)).toEqual(px(rb, 540 - 250,
+          960 - 250));
+      } finally {
+        await withIt.close();
+        await without.close();
+      }
+    }, 180_000);
+});
