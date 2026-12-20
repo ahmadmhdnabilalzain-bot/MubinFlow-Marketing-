@@ -90,6 +90,8 @@ Ans<{ made: Made }> {
   const s = marketingParse(TikTokSettings, spec.platform.settings,
     "invalid-input");
   if (!s.ok) return s;
+  if (new Set(spec.common.audiences).size !== spec.common.audiences
+    .length) return bad("an audience is listed twice");
   const why = judge(spec, s.value);
   if ("code" in why) return why;
   const auds = await audiencesOf(ctx, client, spec.common.audiences);

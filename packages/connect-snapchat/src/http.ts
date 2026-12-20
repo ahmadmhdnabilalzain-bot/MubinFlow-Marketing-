@@ -3,7 +3,7 @@
 // only place a request leaves the package. A redirect is a refusal,
 // the time limit stops the request, and the bytes read are capped.
 export type HttpRequest = {
-  method: "GET" | "POST" | "DELETE"; url: string;
+  method: "GET" | "POST" | "PUT" | "DELETE"; url: string;
   headers: Record<string, string>;
   /** The bytes sent, for a POST. */
   body?: Uint8Array;

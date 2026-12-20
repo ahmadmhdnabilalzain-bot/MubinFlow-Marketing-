@@ -125,13 +125,15 @@ describe("a campaign from a plan", () => {
     expect(await make(3, spec({}, { total: "301.00" }))).toMatchObject({
       ok: false, code: "idempotency-conflict" });
   });
-  it("a lost answer resumes without a second campaign", async () => {
+  it("a lost answer is unknown: a repeat sends nothing (4vd)", async () => {
     const { h, make } = await ready({ dropGroups: 1 });
     expect(await make(4)).toMatchObject({ ok: false,
       code: "platform-error" });
-    expect(await make(4)).toMatchObject({ ok: true });
-    expect(writes(h).filter((x) => x === "POST campaigns")).toHaveLength(
-      1);
+    const n = h.calls.length;
+    const b: any = await make(4);
+    expect(b).toMatchObject({ ok: false, code: "platform-error" });
+    expect(b.message).toContain("outcome unknown");
+    expect(h.calls).toHaveLength(n);
   });
   it("only the worker writes, and with a key", async () => {
     const { r, c } = await ready();

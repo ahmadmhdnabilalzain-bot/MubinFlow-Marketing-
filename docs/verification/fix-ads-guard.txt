@@ -1,0 +1,31 @@
+FIX-ADS-GUARD live proof (LEDGER 4kg), 2026-12-20
+Plan: UAE, two audiences (two ad groups for Google), AED 50.00 a day, AED 300.00 total; every platform is a scripted stand-in; no real account or credential (4uo).
+
+PROOF pinterest | USD account | ok=false code=invalid-input | the ad account counts in USD; plans are in AED | writes=0
+PROOF pinterest | doubled audience | ok=false code=invalid-input | an audience is listed twice | writes=0
+PROOF pinterest | 503 answer | ok=false code=platform-error | Pinterest answered, try again: HTTP 503 1: unavailable | writes=1
+PROOF pinterest | 503 repeat | ok=false code=platform-error | outcome unknown: look at the account | writes=1
+PROOF pinterest | ACTIVE reply | ok=false code=platform-error | Pinterest made a campaigns that was not paused; it was paused again | writes=1
+PROOF tiktok | USD account | ok=false code=invalid-input | the plan's money is in dirhams; the ad account is not | writes=0
+PROOF tiktok | doubled audience | ok=false code=invalid-input | an audience is listed twice | writes=0
+PROOF tiktok | 503 answer | ok=false code=platform-error | TikTok answered, try again: HTTP 503 50000 system error | writes=1
+PROOF tiktok | 503 repeat | ok=false code=platform-error | outcome unknown: look at the account | writes=1
+PROOF x | USD account | ok=false code=invalid-input | the funding instrument counts in USD; plans are in AED | writes=0
+PROOF x | doubled audience | ok=false code=invalid-input | an audience is listed twice | writes=0
+PROOF x | 503 answer | ok=false code=platform-error | X answered, try again: HTTP 503 {"errors":[{"code":"SERVICE_UNAVAILABLE"}]} | writes=1
+PROOF x | 503 repeat | ok=false code=platform-error | outcome unknown: look at the account | writes=1
+PROOF x | ACTIVE reply | ok=false code=platform-error | X made a thing that was not paused; it was paused again | writes=1
+PROOF google | USD account | ok=false code=invalid-input | nothing was sent: the plan's money is in dirhams (AED) | writes=0
+PROOF google | same-named ad groups | ok=false code=invalid-input | nothing was sent: two ad groups share a name | writes=0
+PROOF google | 503 answer | ok=false code=provider-error | google ads answered, try again: HTTP 503 unavailable | writes=1
+PROOF google | 503 repeat | ok=false code=provider-error | outcome unknown: the earlier request with this key got no clear answer; check th | writes=1
+PROOF google | campaign built live | ok=false code=invalid-input | nothing was sent: a campaign must be created PAUSED; none is started | writes=0
+PROOF snapchat | campaign ACTIVE | ok=false code=platform-error | Snapchat said: the item was ACTIVE, not paused; it was paused again | writes=1
+PROOF snapchat | ad squad ACTIVE | ok=false code=platform-error | Snapchat said: the item was ACTIVE, not paused; it was paused again | writes=1
+PROOF linkedin | group ACTIVE | ok=false code=platform-error | LinkedIn said: the campaign group is ACTIVE, not paused; it was paused again | writes=1
+PROOF linkedin | campaign ACTIVE | ok=false code=platform-error | LinkedIn said: the campaign is ACTIVE, not paused; it was paused again | writes=1
+PROOF linkedin | non-UAE place | ok=false code=invalid-input | does not match its schema at uaeGeo | writes=0
+
+Test counts (vitest, all files; before -> after), tsc --noEmit clean, line check ok:
+pinterest 71 -> 75 | tiktok 129 -> 132 | x 59 -> 63 | google 110 -> 114
+snapchat 73 -> 78 | linkedin 101 -> 104
