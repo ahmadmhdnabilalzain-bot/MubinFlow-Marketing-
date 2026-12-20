@@ -1575,9 +1575,12 @@
           "fn": "promptFaults",
           "found": true,
           "calledBy": [
+            "tools/lib/pre-make.mjs",
             "tools/lib/preview-run.mjs"
           ],
-          "runners": []
+          "runners": [
+            "tools/asset-3d.mjs"
+          ]
         },
         {
           "file": "tools/lib/preview-flow.mjs",
@@ -8400,10 +8403,6 @@
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
       ]
-    },
-    {
-      "step": "previews",
-      "gap": "promptFaults is run by no tool"
     },
     {
       "step": "details",
