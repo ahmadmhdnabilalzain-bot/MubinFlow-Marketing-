@@ -1070,7 +1070,7 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
-  packages/fx-distort:
+  packages/fx-blur-lens:
     dependencies:
       '@payroll/marketing-layer-stack':
         specifier: workspace:*
