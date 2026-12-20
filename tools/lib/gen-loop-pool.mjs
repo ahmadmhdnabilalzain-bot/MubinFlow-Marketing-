@@ -17,10 +17,10 @@ export const POOL_MODULE = path.join(ROOT, "tools", "lib",
   "knowledge-pool.mjs");
 
 /** { service, segments: [{ id, sha256, text }] } or a refusal. */
-export function openPool(job, root = ROOT) {
+export function openPool(job, root = ROOT, cfg = {}) {
   if (!job.service) throw new LoopRefusal(`job ${job.id} names no `
     + "service, so it opens no pool segment");
-  const segs = job.segments ?? [];
+  const segs = job.segments ?? cfg.stubPool?.[job.service] ?? [];
   if (segs.length === 0) throw new LoopRefusal(`job ${job.id} opened `
     + `no segment of the ${job.service} pool`);
   const segments = segs.map((s) => {

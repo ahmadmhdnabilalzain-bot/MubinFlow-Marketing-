@@ -1,0 +1,157 @@
+{
+ "note": [
+  "Generation sites (LEDGER 4ty): routes (call generate) and open",
+  "(not yet routed: each names what is needed; the list may only",
+  "shrink). Files that make no generation are in gen-loop-skip.json.",
+  "A scan test fails on a file in none of the lists."
+ ],
+ "routes": [
+  {
+   "files": [
+    "tools/claude-seat.mjs"
+   ],
+   "kind": "text",
+   "why": "a seat's own drafting (--work)"
+  }
+ ],
+ "open": [
+  {
+   "needs": "chat reply: wire runChat",
+   "files": [
+    "apps/web/scripts/w-c8-chat-run.ts"
+   ]
+  },
+  {
+   "needs": "chat replies of the onboarding seats",
+   "files": [
+    "apps/web/src/server/chat-people.ts"
+   ]
+  },
+  {
+   "needs": "the seats the host wires",
+   "files": [
+    "packages/host-prod/src/build.ts"
+   ]
+  },
+  {
+   "needs": "the seats the pilot host wires",
+   "files": [
+    "packages/pilot/src/host.ts"
+   ]
+  },
+  {
+   "needs": "the queue's SDK seat",
+   "files": [
+    "packages/queue/src/metered-session.ts"
+   ]
+  },
+  {
+   "needs": "Writer: hook, cover, beats",
+   "files": [
+    "packages/package-plan/src/live.ts"
+   ]
+  },
+  {
+   "needs": "floor-guidelines seats",
+   "files": [
+    "packages/runner/src/floor-seats.ts"
+   ]
+  },
+  {
+   "needs": "source pictures",
+   "files": [
+    "packages/image-effects/live/sources.mjs"
+   ]
+  },
+  {
+   "needs": "demo screen pictures",
+   "files": [
+    "tools/app-art.mjs"
+   ]
+  },
+  {
+   "needs": "atlas card pictures",
+   "files": [
+    "tools/card-art.mjs"
+   ]
+  },
+  {
+   "needs": "template pictures",
+   "files": [
+    "tools/template-art.mjs"
+   ]
+  },
+  {
+   "needs": "effects imagery",
+   "files": [
+    "tools/effects-imagery.mjs"
+   ]
+  },
+  {
+   "needs": "3D models and environments",
+   "files": [
+    "tools/asset-3d.mjs"
+   ]
+  },
+  {
+   "needs": "website concept document",
+   "files": [
+    "tools/lib/make-concept-run.mjs"
+   ]
+  },
+  {
+   "needs": "concept preview prompt and picture",
+   "files": [
+    "tools/lib/make-preview.mjs"
+   ]
+  },
+  {
+   "needs": "file-order host seats",
+   "files": [
+    "tools/lib/make-host.mjs"
+   ]
+  },
+  {
+   "needs": "the later website steps",
+   "files": [
+    "tools/lib/website-makers.mjs"
+   ]
+  },
+  {
+   "needs": "client questions and reminders",
+   "files": [
+    "tools/lib/client-flow-commands.mjs"
+   ]
+  },
+  {
+   "needs": "concept preview picture",
+   "files": [
+    "tools/lib/preview-image.mjs"
+   ]
+  },
+  {
+   "needs": "social content pictures",
+   "files": [
+    "tools/lib/social-pictures.mjs"
+   ]
+  },
+  {
+   "needs": "profile pictures",
+   "files": [
+    "tools/profile-pictures.mjs"
+   ]
+  },
+  {
+   "needs": "website build page",
+   "files": [
+    "tools/lib/website-build-maker.mjs"
+   ]
+  },
+  {
+   "needs": "logo routes",
+   "files": [
+    "tools/logo-live-run.mjs"
+   ]
+  }
+ ]
+}

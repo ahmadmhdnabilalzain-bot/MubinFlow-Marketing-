@@ -33,10 +33,14 @@ const FORM = {
 };
 
 async function ask(ctx, step, model, task) {
-  const system = `${FORM[step]}\n\n${carried(ctx.pool.segments)}`;
+  // the segments ride in the message, not the system argument: the
+  // command line's argument limit is already near the door's size
+  const seg = carried(ctx.pool.segments);
+  const system = FORM[step];
   const want = step === "review" ? isOpus : isSonnet;
   if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
-  const a = await ctx.ports.model({ step, model, system, task,
+  const a = await ctx.ports.model({ step, model, system, carried: seg,
+    task: `${seg}\n\n--- job ---\n${task}`,
     segments: ctx.pool.segments, job: ctx.job });
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
@@ -103,7 +107,7 @@ export async function generate(job, ports) {
   const cfg = ports.config ?? loopConfig();
   const models = loopModels(cfg);
   const { media } = kindInfo(cfg, job.kind);
-  const pool = (ports.pool ?? openPool)(job);
+  const pool = (ports.pool ?? ((j) => openPool(j, undefined, cfg)))(job);
   const record = { version: 1, job: job.id, kind: job.kind,
     service: pool.service, pool: { segments: pool.segments.map((s) => ({
       id: s.id, sha256: s.sha256 })) }, draftModel: models.draft,

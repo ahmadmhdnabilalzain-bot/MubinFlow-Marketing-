@@ -33,9 +33,8 @@ test("draft and review carry the same segments, with shas", async () => {
   assert.deepEqual(d.segments, r.segments);
   assert.equal(a.record.pool.segments.length, 2);
   assert.match(a.record.pool.segments[0].sha256, /^[0-9a-f]{64}$/);
-  assert.ok(calls[0].system.includes("segment logo-bans"));
-  assert.equal(calls[0].system.includes("segment logo-bans"),
-    calls[1].system.includes("segment logo-bans"));
+  assert.ok(calls[0].task.includes("segment logo-bans"));
+  assert.equal(calls[0].carried, calls[1].carried);
 });
 
 test("a draft on a non-Sonnet model is refused", async () => {
