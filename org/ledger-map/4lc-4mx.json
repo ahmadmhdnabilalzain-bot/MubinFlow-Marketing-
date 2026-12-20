@@ -1819,5 +1819,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: no workflow gaps, zero bugs, full suites green"
+ },
+ {
+  "id": "4sz",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: agents skip guidelines; visual work stops until checker"
  }
 ]

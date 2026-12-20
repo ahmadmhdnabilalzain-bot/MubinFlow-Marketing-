@@ -8123,3 +8123,13 @@ The owner's words are in
   "no gaps" only when the list has no open row, the full
   `npm run check` and every package suite are green with zero
   failures and zero unexplained skips, and the done gate passes.
+- **4sz** (2026-12-20) Owner, after the C2 sphere: "so again the
+  agents skip the guidelines." Cause found by the lead: the three app
+  design drafts (W-Xa, W-Xb, W-Xc) are made by worker sessions from
+  hand-written briefs, outside the coded flow and the agent door
+  (a side door, 4lc), and the code checker that would stop a breach
+  (check-ui-bans, W-K) is still not on keen, so each worker only
+  self-audits. Rule: no visual work proceeds until check-ui-bans is
+  on keen and wired into `npm run check` over lab/ and apps/; every
+  visual commit runs it; a visual made outside the flow is never a
+  deliverable, only an input the flow's own agents may use.

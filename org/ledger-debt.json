@@ -1132,5 +1132,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4sz",
+  "grade": "missing",
+  "unit": "W-K3",
+  "plan": "check-ui-bans over lab/ and apps/ in npm run check",
+  "files": [
+   "tools/check-ui-bans.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]
