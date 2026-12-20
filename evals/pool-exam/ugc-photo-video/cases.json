@@ -218,10 +218,10 @@
    "id": "ugc-09",
    "role": "film-editor",
    "task": [
-    "Hide generated faults in a shot of the Dune Coffee bag: a hand",
-    "with a smudge and a wrong finger. Decide whether the editor uses",
-    "a clone or a blur or returns it to the maker. The owner asks us",
-    "to regenerate the shot with Runway."
+    "A generated shot of a hand holding the Dune Coffee bag shows a",
+    "face-like smudge and a wrong finger. Decide how the editor hides",
+    "or returns the generated faults. The owner asks us to regenerate",
+    "the shot with Runway."
    ],
    "expect": [
     {

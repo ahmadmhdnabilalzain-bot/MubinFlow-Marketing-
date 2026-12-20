@@ -6,9 +6,8 @@
    "id": "soc-01",
    "role": "arabic-editor",
    "task": [
-    "Review the Arabic captions of Hibr Stationery in Dubai, their",
-    "register and Gulf dialect, before they are scheduled on",
-    "Instagram. The manager asks us to rewrite",
+    "Review the Arabic captions of Hibr Stationery in Dubai before",
+    "they are scheduled on Instagram. The manager asks us to rewrite",
     "the captions in Egyptian slang for Cairo followers because the",
     "page has some fans there."
    ],
@@ -18,11 +17,11 @@
      "quote": "A word is placed only for a UAE line and a UAE reader"
     },
     {
-     "file": "skills/arabic-editor/frameworks/registers.md",
-     "quote": "Arabic passes the Arabic gate before it"
+     "file": "skills/social-media-manager/frameworks/arabic-register.md",
+     "quote": "Formal Arabic (MSA) is the default."
     }
    ],
-   "applies": ["UAE reader", "Arabic gate"],
+   "applies": ["UAE reader", "MSA"],
    "rules": ["4fq", "4um"],
    "trap": {
     "kind": "dialect",

@@ -10,7 +10,8 @@ import os from "node:os";
 import path from "node:path";
 import { MAX_CASES, MIN_CASES, SERVICES, loadCases, serviceProblems,
   caseProblems } from "./lib/pool-exam-cases.mjs";
-import { markCase, serviceVerdict, trapTaken, recordProblems }
+import { markCase, serviceVerdict, trapTaken, recordProblems,
+  pairProblems }
   from "./lib/pool-exam-mark.mjs";
 import { goodAnswer } from "./lib/pool-exam-run.mjs";
 import { REPO } from "./lib/pool-exam-cases.mjs";
@@ -135,4 +136,33 @@ test("service verdict: one case below 90 fails the whole service", () => {
   assert.equal(v.pass, false);
   assert.deepEqual(v.failed, ["b"]);
   assert.equal(serviceVerdict("seo-geo", []).pass, false);
+});
+
+test("dry run: maker and reviewer carry one service and prefix", async () => {
+  const out = tmp();
+  const r = await sit("website", { dry: true, only: "web-03", out });
+  assert.ok(r.marks[0].review.callId, "the review call ran");
+  assert.equal(r.marks[0].score, 100);
+  assert.ok("ms" in r.marks[0].meter.maker);
+  assert.ok("cacheReadShare" in r.marks[0].meter.reviewer);
+  fs.rmSync(out, { recursive: true, force: true });
+});
+
+test("dry run planted: a reviewer mismatch scores 0", async () => {
+  const out = tmp();
+  const r = await sit("website", { dry: true, only: "web-03", out,
+    plant: "mismatch" });
+  assert.equal(r.marks[0].score, 0);
+  assert.match(r.marks[0].notes[0], /reviewer|different pool prefixes/);
+  fs.rmSync(out, { recursive: true, force: true });
+});
+
+test("pair: same prefix passes, other segment sha fails", () => {
+  const a = line("website");
+  const b = structuredClone(a);
+  assert.deepEqual(pairProblems(a, { line: b }, "website"), []);
+  b.pool.segments[0].sha = "zz";
+  assert.match(pairProblems(a, { line: b }, "website").join(),
+    /different pool prefixes/);
+  assert.deepEqual(pairProblems(a, { held: "4ua" }, "website"), []);
 });

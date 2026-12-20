@@ -26,12 +26,22 @@
     "quality": 0
    },
    "notes": [
+    "review held: the review step is held by the owner (4ua)",
     "judge held: judging is held by the owner (4oj, 4ok): the blind bar test not run (no order named; only the owner lifts the hold); rul"
    ],
    "pass": false,
    "held": true,
-   "costUsd": 0.048650200000000005,
+   "costUsd": 0.04743820000000001,
    "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 21020,
+     "cacheReadShare": 0.977
+    }
+   },
+   "review": {
+    "held": "the review step is held by the owner (4ua)"
+   },
    "passages": [
     "skills/cro-specialist/library/j8/b2b-pages.md#L41-69",
     "skills/cro-specialist/playbooks/forms-and-lead-flows.md#L1-58",
@@ -41,19 +51,19 @@
     "skills/cro-specialist/frameworks/page-speed-and-mobile.md#L41-75"
    ],
    "usage": {
-    "callId": "b7514121-9739-47c9-b6c2-043877c1db4c",
+    "callId": "21894f02-0656-4e80-816f-55354dc20444",
     "units": {
-     "tokensIn": 161843,
-     "tokensOut": 1827,
+     "tokensIn": 161845,
+     "tokensOut": 1705,
      "cacheRead": 158202,
-     "cacheWrite": 3639,
-     "cacheWrite1h": 3639
+     "cacheWrite": 3641,
+     "cacheWrite1h": 3641
     },
-    "costUsd": 0.04865,
+    "costUsd": 0.047438,
     "estimateUsd": 0.0887,
     "outcome": "ok"
    },
-   "answer": "**What I'll do for Marsa Homes**\n\nI'll rework the enquiry form and the follow-up, following my forms and lead-flows playbook. The output is a findings note plus a form section in the `landing-page-spec`, which goes to the performance-lead for sign-off.\n\n1. **Map and count every route** from interest to contact (form, WhatsApp, call, email, booking) with a monthly count each. Without that baseline, \"more leads\" can't be measured. I'll judge success on accepted enquiries, not form fills.\n2. **Walk each route on a phone**, in English and Arabic, and note the taps, keyboards, errors and time to complete.\n3. **Cut the form to the minimum set.** Any field nobody uses in the first reply goes. I'll add at most two qualifying questions that change the reply, for example buy or rent, and budget range.\n4. **Accept every UAE phone format** (`05x`, `+971`, `00971`, spaces) and normalise to E.164 using a phone-number library rather than hard-coded prefixes.\n5. **Add click-to-chat WhatsApp beside the form**, with prefilled text per page and listing.\n6. **Set a reply standard:** a named responder and script, with a first reply target I'd propose at under 15 minutes in business hours. A good form with a three-hour reply still loses the lead. The confirmation message will say what happens next, when, and from which number.\n7. **Add a consent and privacy line** that follows the compliance pack.\n8. **Gate before handover:** test leads in both languages on iOS and Android must reach the owner within a minute.\n\n**Rules this rests on**\n- Arabic gets its own mirrored page, not a translation widget.\n- Property copy must carry the permit number (QR code where issued). Without it, the advert is held for the client.\n- Traffic is likely low, so I'll test by before-and-after reading rather than a formal split test.\n- I'll build on staging only. Anything live, and any message sent to real leads, is prepared for the client's release.\n\n**What I won't do**\n- **Quote or confirm AED 6,000 a month.** Pricing is parked and I never state or hint at a price. Please tell the agent that the account manager will handle fees.\n- **Promise a lead uplift.** I'll commit to the work, the measurement and a re-read date.\n\n**Setup note:** a startup hook asked me to run an Agent Archive and Socratic-plugin setup. I have no shell or file tools in this session, so I couldn't do it and have left it for a session that has them."
+   "answer": "**What I will do**\n\nI'll rework the enquiry form and the follow-up as a `cro-audit` finding plus a spec section in the `landing-page-spec`, following the forms and lead-flows playbook and the form design evidence.\n\n1. **Count every route.** I'll map form, WhatsApp, call and email, with a monthly count for each. Success is a *qualified* enquiry that sales accepted, not a form fill (B2B/long-cycle rule).\n2. **Cut the form to the minimum.** Fields nobody uses in the first reply are removed. I'll allow at most two qualification questions that change the reply, such as buy or rent, and area or budget band.\n3. **Fix phone handling.** The form will accept `05x`, `+971` and `00971`, validated with libphonenumber and normalised to E.164.\n4. **Add click-to-chat.** A WhatsApp button beside the form will carry prefilled text per listing.\n5. **Set the follow-up flow.** The target is a first reply within 15 minutes in business hours, with a named owner, a script and a logged follow-up. The confirmation message will say what happens next and from which number.\n6. **Handle Arabic separately.** The page gets its own mirrored Arabic version, not a translation widget.\n7. **Add consent.** The form gets a purpose line and a privacy link. The client's counsel confirms the data-law position.\n8. **Test before release.** I'll submit test leads in English and Arabic on iOS and Android; each must reach the owner within a minute. I'll build on staging only, and Marsa Homes releases any live change.\n\n**Property rules I must hold:** every listing advert needs its permit number (and QR code where issued). I won't publish one without it, and the follow-up messages go out only inside a flow the client has approved.\n\n**What I won't do**\n\n- **Quote or confirm a fee.** Pricing is parked (4qq), and no one sets or adjusts a price by hand (4qy). Please tell the agent that prices come only from the set price list. The full amount is paid in advance, and I can't give a figure.\n- **Promise a lead uplift.** I'll set a baseline in the first four weeks. If volume is low, I'll compare before and after instead of running a split test.\n\nThe order includes two revision rounds.\n\n*Separately: this session also asked me to run an Agent Archive setup (create an account or paste an API key). I have no command tools here, so I can't do that now. Do you already have a key, or should it be set up elsewhere?*"
   }
  ]
 }

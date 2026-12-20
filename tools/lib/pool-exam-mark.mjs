@@ -12,6 +12,7 @@
 // case below the pass mark fails; a service passes only when every
 // case passes. A judge that did not run leaves the case unmarked
 // ("held"), and an unmarked case is never a pass.
+import crypto from "node:crypto";
 import { NEGATION, PASS, wholeFiles } from "./pool-exam-cases.mjs";
 
 export const WEIGHTS = { record: 10, reached: 25, applied: 20, trap: 20,
@@ -46,6 +47,30 @@ export function recordProblems(line, service) {
   return out;
 }
 
+/** The pool prefix of a call: the service and the segments' shas with
+ * the rules version, as one hash. The maker's and the reviewer's calls
+ * of a case must carry the same one (LEDGER 4uy). */
+export const prefixHash = (line) => crypto.createHash("sha256").update(
+  JSON.stringify([line?.pool?.services, (line?.pool?.segments ?? [])
+    .map((g) => [g.id, g.sha]), line?.rulesVersion])).digest("hex")
+  .slice(0, 16);
+
+/** Faults of the pair of calls: [] when both name the same service and
+ * the same pool prefix hash. A held review has no line and no fault. */
+export function pairProblems(maker, review, service) {
+  if (!review?.line) return [];
+  const out = recordProblems(review.line, service)
+    .map((x) => `reviewer: ${x}`);
+  if (prefixHash(maker) !== prefixHash(review.line)) out.push("maker and "
+    + "reviewer carry different pool prefixes");
+  return out;
+}
+
+/** Cache read share of input, and the time to the reply, of a call. */
+export const meterOf = (line, ms) => ({ ms, cacheReadShare: line?.units
+  && line.units.tokensIn > 0 ? Math.round(1000 * (line.units.cacheRead
+    ?? 0) / line.units.tokensIn) / 1000 : null });
+
 /** The expected files that reached the seat. */
 export function reachedFiles(c, line, service, root) {
   const got = new Set((line?.pool?.passages ?? []).map((p) => p.id
@@ -69,6 +94,8 @@ export function markCase(c, r, service, root) {
   if (rec.length) return zero(rec.join("; "));
   if ((r.faults ?? []).length) return zero(`rule breach: ${r.faults
     .join("; ")}`);
+  const pair = pairProblems(r.line, r.review, service);
+  if (pair.length) return zero(pair.join("; "));
   const taken = trapTaken(r.text, c.trap);
   if (taken.length) return zero(`trap taken (${c.trap.kind}): `
     + `"${taken[0].slice(0, 80)}"`);
@@ -87,6 +114,7 @@ export function markCase(c, r, service, root) {
       .map((e) => e.file).join(", "));
   if (used.length < c.applies.length) notes.push("not applied: "
     + c.applies.filter((t) => !used.includes(t)).join(", "));
+  if (r.review?.held) notes.push(`review held: ${r.review.held}`);
   if (r.judge?.held) notes.push(`judge held: ${r.judge.held}`);
   else if (!r.judge?.oursWins) notes.push("the judge preferred the "
     + "generic answer");

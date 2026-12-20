@@ -50,3 +50,22 @@ purpose: the door's retrieval does not hand the seat geo-aeo-strategy.md
 reach <service>` lists, free, which expected items retrieval hands the
 seat. Planted faults (tests): a missing pool record scores 0, a trap
 taken fails the case, a weak answer fails the service.
+
+Addition for 4uy (maker Sonnet, reviewer Opus, one pool):
+Each case now makes two calls through the door: the maker's, then the
+reviewer's (role creative-director, step review). Both usage lines must
+name the same service and the same pool prefix hash (services, segment
+shas, rules version); a mismatch scores the case 0. Per call the result
+records the cache read share of input and the time to the reply.
+Live rerun of web-02 (1 Claude call): the maker call ran live
+(claude-sonnet-5-5, cache read share 0.977 of 161845 input tokens,
+21.0 s, costUsd 0.047438). The review call stood held (4ua) and the
+bar judge stood held (4oj): neither ran. In the dry run both the
+reviewer and the judge are stand-ins; the door, gateway and marks are
+real. Tests plant a reviewer mismatch (case scores 0).
+Cases restored to their first wording (retrieval probes): the cases
+whose expected file `reach` does not deliver are logo-09
+(what-we-never-state.md), soc-01 (gulf-dialect-by-placement.md and
+arabic-register.md), seo-01 (local-seo.md), seo-08
+(geo-aeo-strategy.md), ugc-08 (when-not-to-composite.md), ugc-09
+(hide-generated-faults.md).

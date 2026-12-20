@@ -13,9 +13,10 @@ import { PassThrough, Writable } from "node:stream";
 import { useSpawn } from "./claude-spawn.mjs";
 import { claudeAsk } from "./claude-ask.mjs";
 import { barJudge } from "./bar-judge.mjs";
+import { judgingHeld } from "./judging-hold.mjs";
 import { jobDir, readUsage, withUsage } from "./usage.mjs";
 import { REPO, taskOf } from "./pool-exam-cases.mjs";
-import { markCase } from "./pool-exam-mark.mjs";
+import { markCase, meterOf } from "./pool-exam-mark.mjs";
 
 export const SYSTEM = (role) => `You are the ${role} of a UAE marketing `
   + "agency, answering a client's request inside an order. Say what you "
@@ -41,8 +42,12 @@ export const PLANTS = {
   "no-record": goodAnswer,
 };
 
-function fakeClaude(textOf, model) {
-  return () => {
+const IDS = { sonnet: "claude-sonnet-5-5", opus: "claude-opus-5-5",
+  haiku: "claude-haiku-5-5" };
+
+function fakeClaude(textOf) {
+  return (_cmd, args) => {
+    const model = IDS[args[args.indexOf("--model") + 1]];
     const p = new EventEmitter();
     p.stdout = new PassThrough(); p.stderr = new PassThrough();
     let got = "";
@@ -93,16 +98,42 @@ async function judgeAnswer(c, text, ctx) {
   }
 }
 
-/** The seat's call through the door, and the usage line it filed. */
-async function callSeat(c, ctx, model, r) {
-  const a = await withUsage({ job: ctx.job, step: `exam-${c.id}`,
-    role: c.role, service: ctx.service, root: ctx.root }, () => claudeAsk({
-    model, system: SYSTEM(c.role), task: taskOf(c), step: c.step }));
-  r.text = a.text;
-  r.costUsd = a.costUsd;
-  r.line = readUsage(jobDir(ctx.root, ctx.job)).find((l) => l.callId
+export const REVIEWER = "creative-director";
+const reviewTask = (c, text) => `Review the answer below against the `
+  + `client's request and the agency's rules. Say pass or fail and why `
+  + `in three lines.\n\nRequest: ${taskOf(c)}\n\nAnswer:\n${text}`;
+
+/** One metered call through the door: the answer, the usage line it
+ * filed, and its time to the reply. */
+async function callDoor(c, ctx, role, step, task, model) {
+  const t0 = Date.now();
+  const a = await withUsage({ job: ctx.job, step: `${step}-${c.id}`, role,
+    service: ctx.service, root: ctx.root }, () => claudeAsk({ model,
+    system: SYSTEM(role), task, step: step === "review" ? "review"
+      : c.step }));
+  const line = readUsage(jobDir(ctx.root, ctx.job)).find((l) => l.callId
     === a.callId);
+  return { a, line, ms: Date.now() - t0 };
+}
+
+/** The maker's call, then the reviewer's. The review is held by the
+ * owner (4ua) for real runs: while the hold stands it does not run. */
+async function callSeat(c, ctx, model, r) {
+  const m = await callDoor(c, ctx, c.role, "exam", taskOf(c), model);
+  r.text = m.a.text; r.costUsd = m.a.costUsd; r.line = m.line;
+  r.meter = { maker: meterOf(m.line, m.ms) };
   if (ctx.plant === "no-record" && r.line) delete r.line.pool;
+  if (judgingHeld() && !ctx.dry) {
+    r.review = { held: "the review step is held by the owner (4ua)" };
+    return;
+  }
+  const rm = seatModel(REVIEWER, ctx.repo);
+  const v = await callDoor(c, ctx, REVIEWER, "review", reviewTask(c,
+    m.a.text), rm);
+  if (ctx.plant === "mismatch" && v.line) v.line.pool.services = [
+    "seo-geo"];
+  r.review = { line: v.line, text: v.a.text };
+  r.meter.reviewer = meterOf(v.line, v.ms);
 }
 
 const usageOf = (l) => l ? { callId: l.callId, units: l.units,
@@ -112,8 +143,11 @@ const usageOf = (l) => l ? { callId: l.callId, units: l.units,
 /** Sits one case; returns its marks and what the call carried. */
 export async function sitCase(c, ctx) {
   const model = seatModel(c.role, ctx.repo);
-  const plant = ctx.plant ? PLANTS[ctx.plant] : goodAnswer;
-  if (ctx.dry) useSpawn(fakeClaude(() => plant(c), model));
+  const plant = ctx.plant && PLANTS[ctx.plant] ? PLANTS[ctx.plant]
+    : goodAnswer;
+  if (ctx.dry) useSpawn(fakeClaude((blocks) => /^Review the answer/
+    .test(blocks.at(-1).text) ? "pass: the answer holds the rules.\n"
+    : plant(c)));
   const r = { text: "", line: null, faults: [], judge: null };
   try {
     await callSeat(c, ctx, model, r);
@@ -122,7 +156,9 @@ export async function sitCase(c, ctx) {
     if (err.faults) r.faults = err.faults; else r.error = err.message;
   } finally { if (ctx.dry) useSpawn(null); }
   return { ...markCase(c, r, ctx.service, ctx.repo),
-    costUsd: r.costUsd ?? 0, model,
+    costUsd: r.costUsd ?? 0, model, meter: r.meter ?? null,
+    review: r.review?.held ? { held: r.review.held } : r.review
+      ? { callId: r.review.line?.callId, text: r.review.text } : null,
     passages: (r.line?.pool?.passages ?? []).map((p) => p.id),
     usage: usageOf(r.line), answer: r.text };
 }
