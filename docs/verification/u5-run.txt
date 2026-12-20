@@ -198,3 +198,66 @@ DOOR TRACE: 9 metered calls; the first carried {"agent":"account-manager","role"
 every call carried the door: true
 
 calls 9, cost USD 0.122 (cap 0.2)
+
+== W-C6 2026-12-20: five launch services, live run ==
+(node:11912) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11924) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11940) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11940) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+SIGN-UP website: order kestrel-bakery-2027-02-01-30d, job C-0012-J002
+SIGN-UP logo-identity: order kestrel-bakery-2027-03-01-30d, job C-0012-J003
+SIGN-UP organic-social: order kestrel-bakery-2027-04-01-30d, job C-0012-J004
+SIGN-UP search-optimisation: order kestrel-bakery-2027-05-01-30d, job C-0012-J005
+SIGN-UP paid-social: order kestrel-bakery-2027-06-01-30d, job C-0012-J006
+
+START search-optimisation: {"ok":true}
+
+CLIENT 1: We are Al Noor Furniture Workshop, a family business in Sharjah since 2009. Our site is ex...
+AGENT: Thank you, and noted: Al Noor Furniture Workshop, not the bakery. I have your site as example.com and the areas as Sharjah, Dubai and Ajman. Three quick questions: 1. What is your name, and what is the best number or email to reach you on? The sign-up number may belong to the test. 2. In one plain sentence, who is your ideal buyer for custom majlis furniture? 3. What should bet
+[ok=true ready=false]
+
+CLIENT 2: We sell handmade majlis seating and cabinets to families furnishing a majlis, and to hotel...
+AGENT: Thank you, Khalid. I have your contact as 050 123 4567, and I'll use that instead of the sign-up number. Handmade in your own workshop is a strong point. Two more questions: 1. What should better visibility bring you: calls, bookings, sales or trust? About how many enquiries do you get per month today? 2. Who are your top two competitors, and why do customers pick you over them
+[ok=true ready=false]
+
+CLIENT 3: The site is on WordPress; our nephew looks after it and can make the changes you tell him....
+AGENT: Thank you, Khalid. I have noted that the site is on WordPress, your nephew makes the changes, the work is in Arabic and English with Arabic first, and you want it done within a month. Please don't send any passwords in this chat. We will ask for access through a safe route. Three questions: 1. What should better visibility bring you (calls, bookings, sales or trust), and about 
+[ok=true ready=false]
+
+CLIENT 4: We want more enquiries, by phone and WhatsApp: about 10 a month now and 30 within six mont...
+AGENT: Thank you, Khalid. I have your goal as more phone and WhatsApp enquiries: about 10 a month now, and 30 within six months as your target. Your priorities are majlis sets and custom cabinets in Sharjah, Dubai and Ajman, and no licence number is needed on the site. Two questions on taste and materials: 1. Can you name two or three sites that rank well or that you admire, with what
+[ok=true ready=false]
+
+CLIENT 5: One workshop only, in Sharjah, and it has a Google Business Profile. Please lean on route ...
+AGENT: Thank you, Khalid. I have one workshop in Sharjah with a Google Business Profile, and we will lean on local visibility first (maps, reviews and area pages), then guides. Three questions: 1. Do you already have page copy, customer reviews, photos of your pieces and a logo we can use, or must some of them be written or made? 2. Who can give us Search Console, analytics and WordPr
+[ok=true ready=false]
+
+CLIENT 6: We can start on Sunday 3 January 2027. The nephew is the developer....
+AGENT: Thank you, Khalid. I have the start as Sunday 3 January 2027, and your nephew as the developer who makes the changes. Two things are still open. 1. Do you already have page copy, customer reviews, photos of your pieces and a logo we can use, or must some of them be written or made? Please answer for each one. 2. Who owns the Search Console and analytics access, you or your neph
+[ok=true ready=false]
+
+CLIENT 7: Page copy and customer reviews: need. Photos of our pieces: have. Logo: have....
+AGENT: Thank you, Khalid. I have noted that you have photos of your pieces and a logo, and that page copy and customer reviews are needed. We will write placeholder copy, marked as placeholders for you to check. One last question before I read the plan back: who can give us Search Console, analytics and WordPress editor access, you or your nephew? Please send no passwords here, as we 
+[ok=true ready=false]
+
+CLIENT 8: My nephew holds Search Console, analytics and the WordPress editor; I hold the Google Busi...
+AGENT: Thank you, Khalid. I have your nephew holding Search Console, analytics and the WordPress editor, and you holding the Google Business Profile. We will ask for each through a safe route, so please send no passwords here. Here is the exact list of what we will deliver: 1. Majlis sets and custom cabinets pages in Arabic (Modern Standard Arabic) and English, with the page copy writ
+[ok=true ready=true]
+
+CONFIRM: {"ok":true}
+HAND-OVER: {"ok":true,"machine":"search-order"}  <- the machine started
+HOOK website: {"service":"website","machine":"website-order","ok":true}
+HOOK logo-identity: {"service":"logo-identity","machine":"logo-order","ok":false,"code":"hook-pending","message":"logo-order is not built yet: unit U6"}
+HOOK organic-social: {"service":"organic-social","machine":"social-order","ok":true}
+HOOK paid-social: {"service":"paid-social","machine":"campaigns-order","ok":false,"code":"hook-pending","message":"campaigns-order is not built yet: unit W-J2"}
+
+JOB HISTORY (order-machine): [["C-0012-J001","website-order","website-order started from the signed intake"],["C-0012-J003","logo-order","logo-order: logo-order is not built yet: unit U6"],["C-0012-J004","social-order","social-order started from the signed intake"],["C-0012-J005","search-order","search-order started from the signed intake"],["C-0012-J006","campaigns-order","campaigns-order: campaigns-order is not built yet: unit W-J2"]]
+
+calls 12, cost USD 0.483 (stop at 0.80)
+-- checks: tools launch-services 18/18; client-api 62; marketing 2780;
+-- web service-flow 7, e2e services 3; signup 76; line length ok
+-- web baseline failures (10) identical on clean keen: not W-C6

@@ -38,6 +38,6 @@ export async function runChat(a: ChatAct) {
     ...(p.reader ? { reader: p.reader } : {}) }, a);
 }
 
-export async function viewChat(client: string) {
-  return chatView((await kit()).ports, client);
+export async function viewChat(client: string, service?: string) {
+  return chatView((await kit()).ports, client, service);
 }
