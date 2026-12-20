@@ -3188,6 +3188,10 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/ledger-scope.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
    "match": "org/pool-ingests.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },

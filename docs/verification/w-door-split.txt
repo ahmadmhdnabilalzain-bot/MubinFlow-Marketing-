@@ -1,0 +1,58 @@
+DOOR SIZES (LEDGER 4vn): the owner rules a door carries, before (the whole digest of the entries not cut for the lead) and after (the service's own rule cards). Tokens are check 8's, at four characters to a token; the new ceiling is the size now plus 5 per cent.
+
+website: digest 78496 -> 11148 bytes; door 105358 -> 88521 tokens (16837 fewer); ceiling 92948
+logo-and-identity: digest 78496 -> 7441 bytes; door 108615 -> 90851 tokens (17764 fewer); ceiling 95394
+social-content: digest 78496 -> 8175 bytes; door 115990 -> 98410 tokens (17580 fewer); ceiling 103331
+seo-geo: digest 78496 -> 6776 bytes; door 84444 -> 66514 tokens (17930 fewer); ceiling 69840
+social-campaigns: digest 78496 -> 7969 bytes; door 83379 -> 65747 tokens (17632 fewer); ceiling 69035
+ugc-photo-video: digest 78496 -> 7862 bytes; door 99799 -> 82140 tokens (17659 fewer); ceiling 86247
+
+Door split A/B (LEDGER 4vn): today's door (A) against the same door with only the service's own owner-rule cards (B), same Sonnet maker, blind Opus judge, seat calls only.
+Businesses are a site letter only; no brief text is quoted.
+
+s01 site A website (copywriter) winner B
+  arm A: gate faults 8, judge-seen faults 2, prefix tokens 165636 (door text 407825 chars), cache read 0 write 165634, USD 0.71, 52.6 s
+  arm B: gate faults 0, judge-seen faults 2, prefix tokens 139537 (door text 340406 chars), cache read 0 write 139535, USD 0.61, 50 s
+
+s02 site B logo-and-identity (logo-designer) winner B
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 168514 (door text 421039 chars), cache read 0 write 168512, USD 0.75, 98.1 s
+  arm B: gate faults 0, judge-seen faults 1, prefix tokens 141062 (door text 349912 chars), cache read 0 write 141060, USD 0.65, 88.3 s
+
+s04 site D seo-geo (seo-specialist) winner A
+  arm A: gate faults 0, judge-seen faults 4, prefix tokens 133525 (door text 323694 chars), cache read 0 write 133523, USD 0.71, 144.2 s
+  arm B: gate faults 0, judge-seen faults 3, prefix tokens 105865 (door text 251903 chars), cache read 0 write 105863, USD 0.52, 80 s
+
+s05 site E social-campaigns (ppc-specialist) winner B
+  arm A: gate faults 0, judge-seen faults 4, prefix tokens 132594 (door text 319457 chars), cache read 0 write 132592, USD 0.57, 61.8 s
+  arm B: gate faults 0, judge-seen faults 3, prefix tokens 105295 (door text 248859 chars), cache read 0 write 105293, USD 0.47, 53.5 s
+
+s06 site F ugc-photo-video (social-media-manager) winner A
+  arm A: gate faults 0, judge-seen faults 3, prefix tokens 155389 (door text 385991 chars), cache read 0 write 155387, USD 0.67, 68.4 s
+  arm B: gate faults 0, judge-seen faults 2, prefix tokens 128068 (door text 315286 chars), cache read 0 write 128066, USD 0.55, 41.2 s
+
+TOTALS
+briefs 5, B wins 3 (60.00 %)
+arm A: gate faults 8, judge-seen faults 16, mean prefix tokens 151132, mean cost USD 0.68, mean 85.02 s
+arm B: gate faults 0, judge-seen faults 11, mean prefix tokens 123965, mean cost USD 0.56, mean 62.60 s
+judge calls USD 5.33; all calls USD 11.54
+
+NOTES
+Prefix tokens are what the call read in all (input, cache read, cache write), the command's own overhead included.
+Cost is confounded by the cache: arm A's second brief of a service read its warm prefix; arm B's prefix holds the role's own pack, so a different role of the same service starts cold.
+Arm B's usage lines carry today's door record: the gateway opens today's door for its record and gates; arm B's own text is what was sent, and its size is measured here.
+Gate faults are checkOutput's; judge-seen faults are the blind judge's own list, unchecked.
+
+STATUS (the run of the live A/B, same day)
+Five of the six briefs ran: website (s01), logo (s02), SEO (s04), ads (s05),
+UGC (s06). Social content (s03) did not: the five cost USD 11.54 and one
+trial call made while checking the Claude command cost USD 0.38 (it carried
+the session's own plug-in context, outside door-ab), so USD 11.92 of the
+USD 12 cap is spent; a brief costs USD 1.95 to 2.59 and s03's door is the
+largest, so about USD 2.7 more is needed.
+B won 3 of 5 (website, logo, ads), A won 2 (SEO, UGC). Gate faults: A 8 (all
+in the website brief), B 0, so B has no gate fault A lacks. The brief asks
+for B to win or tie at least 4 of 6: it can still reach 4 only if B wins s03.
+The result is not decided, so the doors are NOT switched: org/ledger-scope.json
+has "active": false, the ceilings of org/door-size.json are unchanged, and
+audit check 9 informs. After a passing run: node tools/door-split.mjs switch,
+then node tools/build-pool.mjs (the ceilings above are then written).

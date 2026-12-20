@@ -7,6 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { SERVICES, SEGMENTS, SOURCES } from "./pool-seed.mjs";
 import { namedServices } from "./pool-names.mjs";
+import { DIGEST_FILE } from "./ledger-digest.mjs";
+import { serviceDigest } from "./ledger-scope.mjs";
 
 export { SERVICES, SEGMENTS };
 export const MAP_FILE = "org/knowledge-map.json";
@@ -243,6 +245,16 @@ export function groupsOf(rule, rel, root) {
   return [...by.values()];
 }
 
+/** What a service carries of a source, in bytes: the source less its
+ * cut items, and a digest as the service's own rule cards (4vn). */
+function sizeOf(root, rel, text, cuts, services) {
+  const own = rel === DIGEST_FILE && services.length === 1
+    ? serviceDigest(root, services[0]) : null;
+  if (own) return Buffer.byteLength(own);
+  return cuts.length && !isJson(rel) ? Buffer.byteLength(stripScoped(
+    text.toString("utf8"), rel, services, { scoped: cuts })) : text.length;
+}
+
 /** Every source with its services, segment and copy paths. Orphans
  * (no rule) are listed apart. A source seated differently for some
  * services is one entry per place. */
@@ -257,11 +269,12 @@ export function plan(root, map) {
     for (const g of groupsOf(rule, rel, root)) {
       // a source with cut items has one entry a service: its size is
       // what that service carries, not the source's
-      for (const services of cuts.length && !isJson(rel)
+      const own = (cuts.length && !isJson(rel))
+        || (rel === DIGEST_FILE && serviceDigest(root, g.services[0]));
+      for (const services of own
         ? g.services.map((s) => [s]) : [g.services]) {
-        entries.push({ source: rel, sha: sha16(text), size: cuts.length
-          && !isJson(rel) ? Buffer.byteLength(stripScoped(text.toString(
-            "utf8"), rel, services, { scoped: cuts })) : text.length,
+        entries.push({ source: rel, sha: sha16(text), size: sizeOf(root,
+          rel, text, cuts, services),
         segment: g.segment, services, inline: g.inline, cuts,
         copies: services.map((s) => copyPath(s, g.segment, rel)) });
       }
