@@ -16,6 +16,7 @@
   "dependencies": {
     "@dimforge/rapier2d-compat": "0.21.0",
     "esbuild": "0.25.12",
+    "lottie-web": "5.13.0",
     "playwright-core": "1.63.0",
     "zod": "4.6.7"
   },
