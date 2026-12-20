@@ -45,6 +45,9 @@ const open = (r: ReturnType<typeof memoryRecords>) => openSocialOrder(r, {
   client: "dune", order: "o1", business: "Dune Bakery", count: 2,
   regulated: false });
 
+const pay = (id: string, amount: number) => ({ order: "o1",
+  paid: true as const, event: { id, amount, currency: "AED", at: AT } });
+
 describe("the facts of an order", () => {
   it("opens unconfirmed and unpaid, once", async () => {
     const r = memoryRecords();
@@ -58,16 +61,14 @@ describe("the facts of an order", () => {
     async () => {
       const r = memoryRecords();
       await open(r);
-      const a = await markSocialPaid(r, "dune", "o1", { event: "evt_1",
-        amount: 90000, currency: "AED", at: AT });
-      const b = await markSocialPaid(r, "dune", "o1", { event: "evt_2",
-        amount: 1, currency: "AED", at: AT });
+      const a = await markSocialPaid(r, "dune", "o1", pay("evt_1", 90000));
+      const b = await markSocialPaid(r, "dune", "o1", pay("evt_2", 1));
       expect(a.payment?.event).toBe("evt_1");
       expect(b.payment?.event).toBe("evt_1");
     });
   it("planted: an order that was never opened cannot be paid", async () => {
-    await expect(markSocialPaid(memoryRecords(), "dune", "nope", {
-      event: "e", amount: 1, currency: "AED", at: AT })).rejects.toThrow();
+    await expect(markSocialPaid(memoryRecords(), "dune", "nope",
+      pay("e", 1))).rejects.toThrow();
   });
 });
 
@@ -84,8 +85,7 @@ describe("three holders of one folder", () => {
       expect(await socialPieces(job.rec, "dune", "o1")).toEqual([]);
       // the payment call-back, a second process on the same folder
       const callback = fileRecords(dir);
-      await markSocialPaid(callback, "dune", "o1", { event: "evt",
-        amount: 90000, currency: "AED", at: AT });
+      await markSocialPaid(callback, "dune", "o1", pay("evt", 90000));
       await job.tick();
       const screen = fileRecords(dir);
       expect((await socialPieceView(screen, "dune", "o1", "p1"))?.status)
@@ -106,8 +106,7 @@ describe("three holders of one folder", () => {
     await open(job.rec);
     await confirmSocialBrief(job.rec, "dune", "o1", { business: "D",
       sector: "f", goals: "g", tone: "t", days: [] });
-    await markSocialPaid(job.rec, "dune", "o1", { event: "e", amount: 1,
-      currency: "AED", at: AT });
+    await markSocialPaid(job.rec, "dune", "o1", pay("e", 1));
     await job.tick();
     await recordSocialAct(job.rec, "olive", "o1", { piece: "p1",
       kind: "approve" }, AT);

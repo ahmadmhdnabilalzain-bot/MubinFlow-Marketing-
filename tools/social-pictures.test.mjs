@@ -1,24 +1,32 @@
-// Visual making is paused (LEDGER 4tr): the picture step makes no call
-// and no money moves unless MARKETING_PICTURES=1; the order goes on with
-// a labelled stand-in. Each rule has a planted fault.
+// Visual making is paused (LEDGER 4tr): the picture step asks the
+// pre-make gate and is refused while org/pre-make.json says paused,
+// whatever the environment holds; the order goes on with a labelled
+// stand-in. Each rule has a planted fault.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  makePicture, picturesPaused, standInPng,
-} from './lib/social-pictures.mjs';
+import { makePicture, standInPng } from './lib/social-pictures.mjs';
+import { config } from './lib/pre-make.mjs';
 
-test('paused by default, open only on the owner\'s word', () => {
-  assert.equal(picturesPaused({}), true);
-  assert.equal(picturesPaused({ MARKETING_PICTURES: '0' }), true);
-  assert.equal(picturesPaused({ MARKETING_PICTURES: '1' }), false);
-});
-test('planted: a paused run makes no call and says why', async () => {
-  const was = process.env.MARKETING_PICTURES;
-  delete process.env.MARKETING_PICTURES;
-  const r = await makePicture({ prompt: 'bread', job: 'INT-x', dir: '/x' });
-  if (was !== undefined) process.env.MARKETING_PICTURES = was;
+const on = () => ({ ...config(), visualMaking: { paused: true } });
+const ask = { prompt: 'fresh bread, natural light', job: 'INT-x',
+  dir: '/nonexistent' };
+
+test('planted: paused, a picture is refused with rule 4tr', async () => {
+  const r = await makePicture({ ...ask, premake: on() });
   assert.equal(r.ok, false);
-  assert.match(r.why, /paused \(4tr\)/);
+  assert.equal(r.rule, '4tr');
+  assert.match(r.why, /refused \(4tr\)/);
+});
+test('planted: no env var lifts the pause', async () => {
+  const was = process.env.MARKETING_PICTURES;
+  process.env.MARKETING_PICTURES = '1';
+  const r = await makePicture({ ...ask, premake: on() });
+  if (was === undefined) delete process.env.MARKETING_PICTURES;
+  else process.env.MARKETING_PICTURES = was;
+  assert.equal(r.rule, '4tr');
+});
+test('the real file holds the pause on', () => {
+  assert.equal(config().visualMaking.paused, true);
 });
 test('the stand-in is a real PNG', () => {
   const b = standInPng();

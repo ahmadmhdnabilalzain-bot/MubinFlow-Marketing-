@@ -3,7 +3,7 @@
 // screen are separate processes; they meet here, in records (files
 // when the host gives a folder). Four collections: `social-facts` (the
 // brief and the payment), `social-order` (the job's record), and
-// `social-acts` (what the client did). `markPaid` is the only way an
+// `social-acts` (what the client did). `markSocialPaid` is the only way an
 // order becomes paid, and it is called only by the verified Stripe
 // path; the writer, the seat and the maker are injected seams.
 import type { ServiceRecords } from "./records";
@@ -55,14 +55,21 @@ export async function socialOrderOpen(r: ServiceRecords, client: string,
   return (await r.get("social-facts", key(client, order))) !== undefined;
 }
 
-/** A verified payment event pays the order. Never called from a screen,
- * an action or a command: the call-back that verified the signature is
- * its one caller (LEDGER 4qx). A second event changes nothing. */
+/** The record `paymentRecord` (packages/signup) makes of a verified
+ * event: the one writer of the paid state (LEDGER 4qx). */
+export type VerifiedPayment = { order: string; paid: boolean; event: {
+  id: string; amount: number; currency: string; at: string } };
+
+/** A verified payment pays the order, taken as `paymentRecord` made it:
+ * this store writes no paid state of its own. Never called from a
+ * screen, an action or a command. A second event changes nothing. */
 export async function markSocialPaid(r: ServiceRecords, client: string,
-  order: string, p: NonNullable<FactsRecord["payment"]>) {
+  order: string, rec: VerifiedPayment) {
   const f = await facts(r, client, order);
   if (f.paid) return f;
-  const next = { ...f, paid: true, payment: p };
+  const next = { ...f, paid: rec.paid === true, payment: { event: rec.event.id,
+    amount: rec.event.amount, currency: rec.event.currency,
+    at: rec.event.at } };
   await r.put("social-facts", key(client, order), next);
   return next;
 }
