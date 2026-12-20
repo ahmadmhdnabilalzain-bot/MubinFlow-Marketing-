@@ -30,6 +30,17 @@ the official logo followed by " - <Product>". Add to the check: any
 per-product logo file or icon used in place of the official logo
 (scan shipped site assets and app manifests) is a fault.
 
+Owner (LEDGER 4sw): "all those apps will be tailored systems that
+will be sold for related companies. only the marketing app is what
+lives on our website. the rest are directed to contact page for demo
+booking or any inquiry". Only MubinFlow - Marketing is self-serve
+(until launch its Start opens Contact with Marketing preselected).
+Every other product's card and page: no sign-up, price or start;
+only Contact for a demo or inquiry with that product preselected.
+File this in the same amendment as the names; the check also fails
+on a sign-up, price or self-serve start for any product but
+Marketing in shipped site copy.
+
 ## Done when
 
 1. `org/product-names.json`: the list above, one source of truth.

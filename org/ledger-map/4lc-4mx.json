@@ -1788,5 +1788,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "owner: every product is named MubinFlow - <Product>"
+ },
+ {
+  "id": "4sw",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: only Marketing is self-serve; others go to Contact"
  }
 ]
