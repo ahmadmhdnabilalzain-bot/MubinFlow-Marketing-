@@ -1089,6 +1089,9 @@ importers:
       '@payroll/marketing-connect-youtube':
         specifier: workspace:*
         version: link:../connect-youtube
+      '@payroll/marketing-connect-zernio':
+        specifier: workspace:*
+        version: link:../connect-zernio
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles

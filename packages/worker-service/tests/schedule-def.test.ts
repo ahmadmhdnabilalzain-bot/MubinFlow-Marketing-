@@ -7,7 +7,7 @@ import { CFG } from "./schedule-kit";
 const ROOT = path.resolve(__dirname, "../../..");
 const def = (JSON.parse(readFileSync(path.join(ROOT, "org/packages.json"),
   "utf8")) as { services: Record<string, unknown>[] }).services
-  .find((s) => s.id === "social-campaigns") as Record<string, any>;
+  .find((s) => s.id === "social-content-scheduling") as Record<string, any>;
 
 describe("the service definition in org/packages.json", () => {
   it("exists with the id the owner's service map uses", () => {

@@ -38,6 +38,7 @@ describe("the scheduling chain on the real queue", () => {
         now: () => NOW, settings: { agencyAccountIds: ["ours1"], zernio: {
           keySecret: "zernio-key", redirectUrl: "https://app.example/ok",
           live: true } }, secrets: { get: async () => "k" },
+        files: { read: async () => new Uint8Array(8).fill(3) },
         socialFacts: async () => ({ regulated: false }),
         maySpend: async () => ({ ok: true }),
         enqueue: (u) => enqueue(db, clock, u) });

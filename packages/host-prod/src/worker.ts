@@ -13,7 +13,11 @@ import {
 import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
+<<<<<<< HEAD
 import { socialOf } from "./runner-wiring";
+=======
+import { registerSchedule } from "./schedule-doors";
+>>>>>>> 2328eef701ce48a0720cdbe77b8ccea3f84d7dce
 import { serviceHost, serviceJobs } from "./service-host";
 
 const MIN = 60_000;
@@ -42,6 +46,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   const now = h.time.ms;
   const id = o.id ?? `worker-${process.pid}`;
   const host = serviceHost(h);
+  await registerSchedule(h).catch((e) => o.log?.(String(e)));
   const root = path.resolve(import.meta.dirname, "../../..");
   const social = await socialOf(h, process.env).catch(() => undefined);
   const service = createService({ host,

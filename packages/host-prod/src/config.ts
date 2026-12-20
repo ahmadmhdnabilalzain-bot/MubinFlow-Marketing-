@@ -103,10 +103,20 @@ export const HostConfigSchema = z.strictObject({
     google: Vendor.default({ on: false }),
     stripe: Switch.extend({ keySecret: Name.optional(),
       webhookSecret: Name.optional() }).default({ on: false }),
+    /** The scheduling and campaigns service's connector (LEDGER 4rw):
+     * the agency's one key, by the name of its secret. `live` is off
+     * until the owner turns it on: while off, nothing that posts or
+     * spends is sent. `agencyAccountIds` are accounts of ours that must
+     * never be a target. */
+    zernio: Switch.extend({ keySecret: Name.optional(),
+      live: z.boolean().default(false),
+      agencyAccountIds: z.array(z.string().min(1)).default([]) })
+      .default({ on: false, live: false, agencyAccountIds: [] }),
   }).default({ model: { on: false, tier: "start",
     name: "claude-fable-5-2" }, media: {},
   publicProvider: { on: false }, google: { on: false },
-  stripe: { on: false } }),
+  stripe: { on: false },
+  zernio: { on: false, live: false, agencyAccountIds: [] } }),
   /** Site set-up: host access and integration keys are the client's,
    * sealed by the secure form; the operator names only the login of
    * the protected staging copy. */
@@ -176,6 +186,7 @@ export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "payment-callback", priority: 6, perClient: 2 },
   { kind: "website-order-start", priority: 6, perClient: 2 },
   { kind: "finish-act", priority: 3, perClient: 2 },
+  { kind: "social-post", priority: 6, perClient: 2 },
 ];
 
 /** Checks a configuration; says plainly what is wrong. */
@@ -205,6 +216,7 @@ export function usedSecrets(c: HostConfig): string[] {
   for (const x of [v.model, v.publicProvider, v.google,
     ...Object.values(v.media)]) if (x?.on) out.push(x.keySecret);
   if (v.stripe.on) out.push(v.stripe.keySecret, v.stripe.webhookSecret);
+  if (v.zernio.on) out.push(v.zernio.keySecret);
   if (c.site.on) out.push(c.site.reviewUserSecret,
     c.site.reviewPassSecret);
   if (c.objects.kind === "s3") out.push(c.objects.keyIdSecret,

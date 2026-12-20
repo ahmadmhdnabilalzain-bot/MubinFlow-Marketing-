@@ -16,8 +16,10 @@ secret read by name only: ["zernio-key"]
 2026-12-21T08:00:00Z  campaign started as approved
    -> monitor:done
    campaigns at the fake: 1
+   files uploaded once for the same bytes: 1 upload for 2 posts; attached: ["https://cdn.fake/m1","https://cdn.fake/m1"]
+   what storage was sent: [{"type":"image/png","bytes":16}]
    any call naming an account of ours: false
-   with live off: refused: live posting is off: nothing was sent; posts at the fake unchanged: true
+   with live off: refused: post refused: instagram needs a picture or a video; posts at the fake unchanged: true
 
 Messages queued for the client:
    [schedule/o1/calendar/4] Your posting calendar is ready: 4 posts, the first on 2026-12-21 12:30. Each one goes out only after you approve it.

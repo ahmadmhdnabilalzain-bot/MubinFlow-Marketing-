@@ -12,6 +12,7 @@ import type { RunnerWiring } from "./runner-steps";
 import { logoWiring } from "./logo-wiring";
 import { httpsMailTransport } from "./mail-transport";
 import { reportMail } from "./runner-mail";
+import { registerSchedule } from "./schedule-doors";
 
 type Env = Record<string, string | undefined>;
 
@@ -190,11 +191,13 @@ Promise<RunnerWiring> {
     .catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT! }), open: openSearch(h) } : undefined;
+  const schedule = await registerSchedule(h).catch(() => undefined);
   const mail = httpsMailTransport(env);
   await sayWhat(h, env, tools, mail);
   const self: { w?: RunnerWiring } = {};
   const logo = logoWiring(h, () => self.w!, "runner");
   const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
+    ...(schedule ? { schedule } : {}),
     logo: logo.machine, jobs: logo.jobs,
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools } } : {}),

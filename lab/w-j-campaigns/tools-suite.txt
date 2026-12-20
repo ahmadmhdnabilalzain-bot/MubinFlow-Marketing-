@@ -1,39 +1,16 @@
-Tools suite 2026-12-20T07:59:49Z, after the real doors (round 3)
-$ node --test tools/*.test.mjs   (this branch)
-# tests 4049
-# pass 4021
-# fail 27
-$ node --test tools/*.test.mjs   (keen 5e3fc8a59, detached)
-# tests 4049
-# pass 4021
-# fail 27
-New failures against keen: 0. Fixed: 0 (comm of the name lists is empty both ways).
+Tools suite 2026-12-20T11:11:58Z, W-J3 (split, files door, scheduling in the content service, ads journeys parked)
+$ node --test tools/*.test.mjs   (before merging keen 01e35ad6f and regenerating the rules register)
+# tests 4799
+# pass 4795
+# fail 3
+Failing there: 3.
+every file with a rule line has a row, and every row is true
+the real map, index and copies are current and sound
+the sweep files are current
 
-Failing on keen too:
-1a: every brief but the listed old ones carries the three
-4aw: no platform scraper tool, library or live use
-4dd: no course file, digest or long quotation is in the repo
-4fq: no pack or agent gains a mention of another country
-4ic: no TikTok data purchase or Meta set-up step in the org
-4me: no client-facing Arabic in code bypasses the gate
-4me: the queued list is the one the queue document names
-4pa, 4pc: no removed model is named in a generation path
-4qt: no client-facing path offers hosting by us
-4td: the cold cost of a reply is estimated within 1.5 times
-4td: the estimate is within 1.5 times of what was measured
-6 index links every file; one router item at the end
-6 index links every file; router has the line
-every Google call site is a picture, film or speech route
-every source that reaches a Gemini address uses the door
-no source calls a Gemini text route outside the allowed list
-planted: flow.json edited by hand is stale
-seo: the router names every playbook within 250 lines
-the flow map on disk is what the code gives, with no problem
-the real data is up to date
-the repository check passes with its named gaps only
-tools/logo-kit-marks.test.mjs
-tools/logo-kit.test.mjs
-tools/logo-pay.test.mjs
-tools/logo-routes.test.mjs
-tools/logo-stamp.test.mjs
-tools/social-order-pay.test.mjs
+Then: merged keen 01e35ad6f; ran node tools/rules-register.mjs build (the register's two sweep files list this branch's new test file and files); re-ran:
+$ node --test tools/rules-register-sweep.test.mjs tools/rules-register.test.mjs tools/parked-journeys.test.mjs tools/rival-gaps.test.mjs
+# pass 46
+# fail 0
+The knowledge pool test (the real map, index and copies) fails on keen's own tip too: pool/ copies, no pool file changed here.
+host-prod walk test times out on keen's own tip too.

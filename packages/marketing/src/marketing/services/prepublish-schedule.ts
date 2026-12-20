@@ -15,7 +15,9 @@ export type SchedulePiece = { id: string; platform: MarketingPlatform;
   accountId: string; publishAt: string; fingerprint: string;
   shownAt: string; approval: ScheduleApproval | undefined;
   /** A regulated client's piece is never approved by silence. */
-  regulated: boolean; aiMade: boolean; aiLabelSet: boolean };
+  regulated: boolean; aiMade: boolean; aiLabelSet: boolean;
+  /** Why the files cannot go out (missing, wrong type, too big). */
+  mediaFault?: string };
 
 export type ScheduleContext = { now: string; profileId: string;
   linked: { accountId: string; platform: string; profileId: string }[];
@@ -26,7 +28,7 @@ export type ScheduleContext = { now: string; profileId: string;
 export type ScheduleFinding = { code: "not-approved" | "silence-early"
   | "silence-refused" | "file-changed" | "account-agency"
   | "account-not-linked" | "account-other-client" | "past" | "clash"
-  | "label"; message: string };
+  | "label" | "media"; message: string };
 export type ScheduleResult = { piece: string; clear: boolean;
   findings: ScheduleFinding[] };
 
@@ -84,13 +86,19 @@ function labelFindings(p: SchedulePiece): ScheduleFinding[] {
       `${p.id}: the AI label (${rule.field}) is not set` }] : [];
 }
 
+function mediaFindings(p: SchedulePiece): ScheduleFinding[] {
+  return p.mediaFault ? [{ code: "media", message:
+    `${p.id}: ${p.mediaFault}` }] : [];
+}
+
 /** One result per piece. A piece in the same batch counts as taken for
  * the others, so two posts on one account cannot land together. */
 export function marketingSchedulePrepublish(pieces: SchedulePiece[],
   c: ScheduleContext): ScheduleResult[] {
   return pieces.map((p) => {
     const findings = [...approvalFindings(p, c), ...accountFindings(p, c),
-      ...timeFindings(p, c, pieces), ...labelFindings(p)];
+      ...timeFindings(p, c, pieces), ...labelFindings(p),
+      ...mediaFindings(p)];
     return { piece: p.id, clear: findings.length === 0, findings };
   });
 }

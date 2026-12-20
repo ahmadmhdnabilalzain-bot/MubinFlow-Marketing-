@@ -12,7 +12,8 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  runJobs, serviceSettings, type JobPorts, type SocialOrderPorts,
+  runJobs, serviceSettings, type JobPorts, type SchedulePorts,
+  type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import type { OrderMachine, SearchWiring } from "./order-machines";
@@ -51,6 +52,8 @@ export type RunnerWiring = {
   social?: SocialOrderPorts;
   /** The search order's doors and rules. */
   search?: SearchWiring;
+  /** The scheduling and campaigns order's ports (schedule-doors.ts). */
+  schedule?: SchedulePorts;
   /** The logo order's machine: its hook (joined when it lands). */
   logo?: OrderMachine;
   /** The scheduling and campaigns order's machine: its hook, the
@@ -122,8 +125,15 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
+<<<<<<< HEAD
     w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
     rules: w.search.rules } } : {}) };
+=======
+    w.order) } : {}), ...(w.social ? { socialOrders: w.social } : {}),
+  ...(w.search ? { searchOrders: { ...w.search.ports,
+    rules: w.search.rules } } : {}),
+  ...(w.schedule ? { scheduleOrders: w.schedule } : {}) };
+>>>>>>> 2328eef701ce48a0720cdbe77b8ccea3f84d7dce
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
     ports: { ...serviceJobs(h, w.social), ...orders, ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
