@@ -55,8 +55,10 @@ export {
   registerSchedule, scheduleWiringOf, type ScheduleWiring,
 } from "./schedule-doors";
 export {
-  actAds, adsDoorsOf, adsOrderPort, adsViewOf, metaInputsOf,
+  actAds, adsDoorsOf, adsOrderPort, adsViewOf, liftAds, metaInputsOf,
   type AdsActInput, type AdsDoors, type AdsSeams,
 } from "./ads-doors";
 export { briefGated, replyFactsOf, repliesStep } from "./ads-replies-door";
 export { adsFormStore } from "./ads-form";
+export { adsFormGate, FILL_THE_FORM } from "./ads-checkout";
+export { adsMaker, creativesFrom, panelReadOver } from "./ads-maker";

@@ -9,20 +9,24 @@ import { adsFormStore } from "../../packages/host-prod/src/ads-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
-  queuedMessages, runJobs, type AdsInbound, type JobEnv,
+  queuedMessages, runJobs, standInCreatives, type AdsInbound, type JobEnv,
 } from "../../packages/worker-service/src";
 import { payAndStart, signUp, type World } from "./world";
 
 export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english",
-    "emirati-arabic"], monthlyAdBudgetAed: 3000, tier: null };
+    "emirati-arabic"], monthlyAdBudgetAed: 3000, tier: null,
+  destination: { kind: "instant-form", pageId: "100200300",
+    formId: "400500600", link: "https://bakery.example/enquire" } };
 
 /** The recorded platform: what it was asked, what it "spent" on each
  * Gulf day (set by the journey), the comments waiting, what was sent. */
 export function recordedPlatform() {
   const log: string[] = [], spend = new Map<string, number>();
   const inbox: AdsInbound[] = [], sent: string[] = [];
-  const seams: AdsSeams = {
+  // the creative maker is a recorded stand-in here (4sm): a paid order
+  // on the production door has no canned maker (WLA-01)
+  const seams: AdsSeams = { creatives: standInCreatives,
     accounts: { linked: async () => [{ platform: "meta" as const,
       accountId: "acct-meta", username: "demobakery", owned: true }],
     connectUrl: async (_c, _o, p) => `https://connect.example.test/${p}` },

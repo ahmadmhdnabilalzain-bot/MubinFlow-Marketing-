@@ -74,7 +74,9 @@ describe("ruling d: the build key does not move with the clock", () => {
     dailyAed: 50, days: 6, totalAed: 300 };
   const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
     goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-    monthlyAdBudgetAed: 3000, tier: null };
+    monthlyAdBudgetAed: 3000, tier: null,
+  destination: { kind: "instant-form", pageId: "100200300",
+    formId: "400500600", link: "https://bakery.example/enquire" } };
   it("takes the start from the order's stored start on every try",
     async () => {
       const h = await host(await freshDb());
@@ -84,6 +86,8 @@ describe("ruling d: the build key does not move with the clock", () => {
         at: h.time.iso() }, false);
       await adsFormStore(h.db, h.time.iso).save(CLIENT, "o1", FIELDS);
       await rec.put("ads-posts", `${CLIENT}/o1`, { "cr-meta": "1001_501" });
+      await rec.put("ads-images", `${CLIENT}/o1`,
+        { "cr-meta": "b".repeat(32) });
       expect(await rec.get(ADS_ORDERS, `${CLIENT}/o1`)).toBeDefined();
       const stored = (await adsOrderPort(h).config(CLIENT, "o1"))
         .periodStart;

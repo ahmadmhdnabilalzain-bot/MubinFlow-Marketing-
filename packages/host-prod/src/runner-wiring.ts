@@ -164,7 +164,7 @@ Promise<RunnerWiring> {
   const ads = await adsDoorsOf(h);
   const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
     ...(schedule ? { schedule } : {}),
-    logo: logo.machine, jobs: { ...logo.jobs, adsOrders: ads.ports },
+    logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs },
     campaigns: adsMachine(ads.ports, ads.env),
     watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),

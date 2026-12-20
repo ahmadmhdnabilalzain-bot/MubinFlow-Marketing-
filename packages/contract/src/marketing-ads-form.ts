@@ -154,7 +154,7 @@ export function marketingAdsFormFields(f: {
     languages: f.getAll("language").map(String),
     monthlyAdBudgetAed: /^\d+$/.test(budget) ? Number(budget) : NaN,
     tier: s("tier") || null,
-    destination: destinationOf(s),
+    ...(destinationOf(s) ? { destination: destinationOf(s) } : {}),
   };
 }
 

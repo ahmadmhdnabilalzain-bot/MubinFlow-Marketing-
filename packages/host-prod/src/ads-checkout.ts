@@ -39,7 +39,7 @@ export function adsFormGate(h: ProdHost) {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;
       const all = await h.ports.store.list(client, "signup-order",
         (x) => x.service === ADS_SERVICE && x.id !== o.id
-          && x.createdAt < o.createdAt);
+          && x.createdAt <= o.createdAt);
       const before = (all.ok ? all.records.map((r) => r.record) : [])
         .sort((a, b) => a.createdAt < b.createdAt ? 1 : -1);
       for (const x of before) {

@@ -114,6 +114,25 @@ export function adsAccountsPort(d: AdsAccountsDeps): AdsAccountsPort & {
 export const adsReturnUrl = (origin: string) =>
   `${new URL(origin).origin}/client/connect/zernio/return`;
 
+const PROFILES = "ads-profile";
+
+/** The client's profile at Zernio, made once for the client (not for
+ * each order) and its id kept: a second order, or a second process,
+ * finds it. Two processes that make it at once keep the first id. */
+export function keptProfile(rec: { get<T>(c: string, k: string):
+  Promise<T | undefined>; putIfAbsent(c: string, k: string, v: unknown):
+  Promise<boolean> }, zernio: { createProfile(i: { name: string;
+  externalId: string }): Promise<string> }) {
+  return async (client: string, _order?: string): Promise<string> => {
+    const kept = await rec.get<string>(PROFILES, client);
+    if (kept) return kept;
+    const id = await zernio.createProfile({ name: client,
+      externalId: client });
+    return await rec.putIfAbsent(PROFILES, client, id) ? id
+      : await rec.get<string>(PROFILES, client) ?? id;
+  };
+}
+
 /** The door over a running host: the host's own Zernio key from the
  * vault, the form record from the database, the client's profile (made
  * once; a second call finds it). Off, with the reason, when the
@@ -139,8 +158,7 @@ Promise<ReturnType<typeof adsAccountsPort> | { off: string }> {
     ordersOf: async (client) => (await Promise.all((await forms.orders())
       .map(async (o) => [o, await forms.read(o)] as const)))
       .filter(([, f]) => f?.client === client).map(([o]) => o),
-    profileOf: (client, order) => zernio.createProfile({ name: client,
-      externalId: `${client}/${order}` }),
+    profileOf: keptProfile(rec, zernio),
     redirectUrl: () => adsReturnUrl(origin),
     agencyAccountIds: z.agencyAccountIds });
 }
