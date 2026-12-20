@@ -5,6 +5,7 @@
 // time is ahead, and no other post sits on the same account that
 // close. Pure: it reads, it never sends.
 import type { MarketingPlatform } from "@payroll/contract";
+import { marketingSilenceVerdict } from "@payroll/engine/marketing";
 import { MARKETING_LABEL_RULES } from "./prepublish-rules";
 
 export type ScheduleApproval = { how: "client-signed-in" | "silence";
@@ -18,7 +19,7 @@ export type SchedulePiece = { id: string; platform: MarketingPlatform;
 
 export type ScheduleContext = { now: string; profileId: string;
   linked: { accountId: string; platform: string; profileId: string }[];
-  agencyAccountIds: string[]; silenceHours: number;
+  agencyAccountIds: string[]; silenceHours: number | "never";
   /** Posts already sent or queued, by account. */
   taken: { accountId: string; at: string }[]; clashMinutes: number };
 
@@ -29,7 +30,6 @@ export type ScheduleFinding = { code: "not-approved" | "silence-early"
 export type ScheduleResult = { piece: string; clear: boolean;
   findings: ScheduleFinding[] };
 
-const HOUR = 3_600_000;
 const at = (s: string) => Date.parse(s);
 
 function approvalFindings(p: SchedulePiece, c: ScheduleContext) {
@@ -40,12 +40,12 @@ function approvalFindings(p: SchedulePiece, c: ScheduleContext) {
   if (a.fingerprint !== p.fingerprint) out.push({ code: "file-changed",
     message: `${p.id} changed after it was approved` });
   if (a.how === "silence") {
-    if (p.regulated) out.push({ code: "silence-refused", message:
-      `${p.id}: a regulated client's piece is never approved by silence` });
-    else if (at(a.at) - at(p.shownAt) < c.silenceHours * HOUR) {
-      out.push({ code: "silence-early", message: `${p.id}: silence `
-        + `approved it before ${c.silenceHours} hours` });
-    }
+    // one silence rule: the engine's (LEDGER 4ry, 4ft)
+    const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
+      step: "client-approve", shownAt: p.shownAt, now: a.at,
+      window: c.silenceHours, regulated: p.regulated });
+    if (!v.approved) out.push({ code: v.why === "not-yet" ? "silence-early"
+      : "silence-refused", message: `${p.id}: ${v.message}` });
   }
   return out;
 }

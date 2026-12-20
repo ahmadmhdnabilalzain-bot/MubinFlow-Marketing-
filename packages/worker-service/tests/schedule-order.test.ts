@@ -87,9 +87,18 @@ describe("approval and the 48 hours of silence", () => {
     expect((await said(r)).filter((k) => k.includes("remind"))).toHaveLength(1);
     expect(r.queue).toHaveLength(0);
     await r.tick("2026-12-22T08:00:00Z");
+    expect(r.approvedSilence).toEqual([]); // exactly 48 hours still waits
+    await r.tick("2026-12-22T08:01:00Z");
     expect(r.approvedSilence).toEqual(["s1"]);
     expect(r.queue).toHaveLength(1);
   });
+  it("planted: a client who set silence to never is never approved by it",
+    async () => {
+      const r = rig({ pieces: [piece()], cfg: { silenceHours: "never" } });
+      await r.tick("2026-12-30T08:00:00Z");
+      expect(r.approvedSilence).toEqual([]);
+      expect(r.queue).toHaveLength(0);
+    });
   it("planted: silence never approves a regulated client's piece",
     async () => {
       const r = rig({ pieces: [piece({ regulated: true })] });

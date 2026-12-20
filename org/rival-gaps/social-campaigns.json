@@ -3181,8 +3181,8 @@
    },
    "ours": "Not in this service.",
    "gap": [
-    "Scope for the owner: outside scheduling and campaigns;",
-    "not one of the 4so exceptions."
+    "Not an exception (4sn): to be built; unit to be named by",
+    "the lead."
    ],
    "unit": "W-J2 social-campaigns",
    "status": "open"
@@ -3204,8 +3204,8 @@
     "themselves."
    ],
    "gap": [
-    "Scope for the owner: a reseller view is not one of the",
-    "4so exceptions."
+    "Not an exception (4sn): to be built; unit to be named by",
+    "the lead."
    ],
    "unit": "W-J2 social-campaigns",
    "status": "open"
@@ -3244,7 +3244,10 @@
     ]
    },
    "ours": "Not built.",
-   "gap": "Scope for the owner: outside scheduling.",
+   "gap": [
+    "Not an exception (4sn): to be built; unit to be named by",
+    "the lead."
+   ],
    "unit": "W-J2 social-campaigns",
    "status": "open"
   },

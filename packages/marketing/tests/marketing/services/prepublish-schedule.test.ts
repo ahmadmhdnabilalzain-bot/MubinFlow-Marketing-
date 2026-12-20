@@ -24,10 +24,15 @@ describe("the schedule gate", () => {
   it("planted: no approval holds it", () => {
     expect(codes(piece({ approval: undefined }))).toEqual(["not-approved"]);
   });
-  it("silence counts after 48 hours and not before", () => {
-    const late = { how: "silence" as const, at: "2026-12-21T08:00:00Z",
+  it("silence counts after 48 hours and not before (the engine's rule)",
+    () => {
+    const late = { how: "silence" as const, at: "2026-12-21T08:01:00Z",
       fingerprint: "f1" };
     expect(codes(piece({ approval: late }))).toEqual([]);
+    expect(codes(piece({ approval: { ...late, at: "2026-12-21T08:00:00Z" } })))
+      .toEqual(["silence-early"]); // exactly the window still waits
+    expect(codes(piece({ approval: late }), { ...ctx,
+      silenceHours: "never" })).toEqual(["silence-refused"]);
     expect(codes(piece({ approval: { ...late,
       at: "2026-12-21T07:59:00Z" } }))).toEqual(["silence-early"]);
     expect(codes(piece({ approval: { ...late, at: "2026-12-20T09:00:00Z" } })))

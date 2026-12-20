@@ -15,6 +15,9 @@ import {
 } from "@payroll/marketing-connect-zernio";
 import type { createZernio } from "@payroll/marketing-connect-zernio";
 import {
+  marketingSilenceVerdict, MARKETING_REMINDER_HOURS, marketingWindowFloor,
+} from "@payroll/engine/marketing";
+import {
   marketingSchedulePrepublish, type ScheduleApproval, type SchedulePiece,
 } from "@payroll/marketing/marketing";
 import {
@@ -28,7 +31,7 @@ export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
   & { caption: string };
 export type ScheduleConfig = { profileId: string; platforms: string[];
   campaign: boolean; periodStart: string; periodDays: number;
-  silenceHours: number;
+  silenceHours: number | "never";
   agencyAccountIds: string[]; closed?: boolean };
 export type Money = { ok: true } | { ok: false; reason: string };
 
@@ -119,7 +122,7 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
   for (const x of pieces.filter((y) => !r.s.planned[y.id])) {
     const acc = r.s.linked.find((a) => a.platform === x.platform);
     const from = x.approval ? Date.parse(r.at) : Math.max(Date.parse(r.at),
-      Date.parse(x.shownAt) + r.cfg.silenceHours * HOUR);
+      Date.parse(x.shownAt) + windowHours(r) * HOUR);
     const [t] = freeInstants(STARTING_SLOTS, new Date(from), 1, taken);
     if (!acc || !t) continue;
     taken.push(t);
@@ -135,6 +138,11 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
   return "next";
 }
 
+/** The silence window in hours: the client's own, never below 48. */
+const windowHours = (r: Run) => typeof r.cfg.silenceHours === "number"
+  ? Math.max(r.cfg.silenceHours, marketingWindowFloor("first"))
+  : marketingWindowFloor("first");
+
 /** The client's sign-in approves; 48 hours of silence approves a piece
  * that may be approved so, after one reminder. */
 async function approve(r: Run): Promise<"next" | "wait"> {
@@ -142,16 +150,19 @@ async function approve(r: Run): Promise<"next" | "wait"> {
   for (const x of pieces) {
     if (!r.s.planned[x.id] || r.s.approvals[x.id]) continue;
     if (x.approval) { r.s.approvals[x.id] = x.approval; continue; }
-    const age = Date.parse(r.at) - Date.parse(x.shownAt);
     if (x.regulated) continue;
-    if (age >= r.cfg.silenceHours * HOUR) {
+    const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
+      step: "client-approve", shownAt: x.shownAt, now: r.at,
+      window: r.cfg.silenceHours, regulated: false });
+    const age = Date.parse(r.at) - Date.parse(x.shownAt);
+    if (v.approved) {
       r.s.approvals[x.id] = await r.p.approveBySilence(r.client, r.order,
         x.id, r.at);
-    } else if (age >= r.cfg.silenceHours * HOUR / 2
+    } else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
       && !r.s.reminded.includes(x.id)) {
       r.s.reminded.push(x.id);
       await tell(r, `remind/${x.id}`, say.silenceReminder(x.id, gulf(
-        new Date(Date.parse(x.shownAt) + r.cfg.silenceHours * HOUR)
+        new Date(Date.parse(x.shownAt) + windowHours(r) * HOUR)
           .toISOString())));
     }
   }
@@ -312,6 +323,12 @@ export async function scheduleOrderJobs(e: JobEnv, p: SchedulePorts,
   }
   return out;
 }
+
+/** The clock's adapter: the order jobs' own signature. */
+export const scheduleJobs = async (e: JobEnv, _row: unknown,
+  client: string, at: string): Promise<JobRan[]> =>
+  e.ports.scheduleOrders
+    ? scheduleOrderJobs(e, e.ports.scheduleOrders, client, at) : [];
 
 /** What a queue worker does with one post unit: the gate again, now,
  * on the record as it stands; then one send to the client's own
