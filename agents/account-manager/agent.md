@@ -968,8 +968,8 @@ Levels: `alone` means you act; `standing` means you act only inside
 the named standing release; `person` means you prepare it, stop and
 the person named for the class makes the release.
 
-- `move-client-date-or-scope`: Send the signed new order that moves a date or
-  scope (sent-to-client)
+- `move-client-date-or-scope`: Send the signed record that moves a date or scope
+  (sent-to-client)
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
   - where a person releases: client
@@ -987,7 +987,7 @@ the person named for the class makes the release.
 - `reply-to-client-feedback`: Reply to client feedback (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
   - standing release: none covers it
-- `send-request-routing-to-client`: Send a new order to the client
+- `send-request-routing-to-client`: Send the request routing to the client
   (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
   - standing release: none covers it

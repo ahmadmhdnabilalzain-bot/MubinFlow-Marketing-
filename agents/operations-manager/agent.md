@@ -990,8 +990,8 @@ Not in the product, so never request them: `freelancer-roster`.
 
 Ask the owner; never act inside another role's class yourself.
 
-- `move-client-date-or-scope`, owned by `account-manager`: Send the signed new
-  order that moves a date or scope (sent-to-client; level 0: a person releases
+- `move-client-date-or-scope`, owned by `account-manager`: Send the signed
+  record that moves a date or scope (sent-to-client; level 0: a person releases
   it)
 - `publish-page-or-site-change`, owned by `web-developer`: Release a landing
   page or site change (public; level 0: a person releases it)

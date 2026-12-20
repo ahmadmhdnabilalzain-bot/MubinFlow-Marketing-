@@ -151,7 +151,7 @@ export type MarketingReleasePerson = z.infer<typeof MarketingReleasePerson>;
 export const MARKETING_ACTION_CLASSES = [
   {
     id: "move-client-date-or-scope",
-    what: "Send the signed new order that moves a date or scope",
+    what: "Send the signed record that moves a date or scope",
     owner: "account-manager",
     kind: "sent-to-client",
     level0: "person",
@@ -211,7 +211,7 @@ export const MARKETING_ACTION_CLASSES = [
   },
   {
     id: "send-request-routing-to-client",
-    what: "Send a new order to the client",
+    what: "Send the request routing to the client",
     owner: "account-manager",
     kind: "shown-to-client",
     level0: "alone",

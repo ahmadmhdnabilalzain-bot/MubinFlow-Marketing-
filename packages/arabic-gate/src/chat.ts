@@ -14,13 +14,15 @@ const faultsFor = (text: string, digits: "western" | "arabic-indic") => {
 };
 
 /** What is wrong with an Arabic reply, as sentences; [] when nothing. */
-export function marketingArabicChatFaults(text: string): string[] {
+export function marketingArabicChatFaults(text: string,
+  variety: "msa" | "gulf" = "msa"): string[] {
   const west = faultsFor(text, "western");
   const indic = new Set(faultsFor(text, "arabic-indic")
     .map((f) => `${f.rule}:${f.start}`));
   const out = west.filter((f) => indic.has(`${f.rule}:${f.start}`))
     .map((f) => `"${f.excerpt}": ${f.message}`);
-  for (const r of marketingArabicRules([{ id: "reply", ar: text }])) {
+  for (const r of marketingArabicRules([{ id: "reply", ar: text }],
+    variety)) {
     out.push(`"${r.excerpt}": ${r.message}`);
   }
   return out;

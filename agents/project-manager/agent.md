@@ -936,8 +936,8 @@ You review or sign none.
 
 Ask the owner; never act inside another role's class yourself.
 
-- `move-client-date-or-scope`, owned by `account-manager`: Send the signed new
-  order that moves a date or scope (sent-to-client; level 0: a person releases
+- `move-client-date-or-scope`, owned by `account-manager`: Send the signed
+  record that moves a date or scope (sent-to-client; level 0: a person releases
   it)
 - `send-client-update`, owned by `account-manager`: Send a routine client update
   (shown-to-client; level 0: alone)

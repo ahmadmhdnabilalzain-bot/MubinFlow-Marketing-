@@ -141,6 +141,7 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
   "Lessons shown": "lessonsShown",
   "Landing concepts": "landingConcepts",
   "Concept comments": "conceptComments",
+  "Earlier sets": "earlierSets",
   "Concept review": "conceptReview",
   "Page map": "pageMap",
   "Look and motion": "lookAndMotion",

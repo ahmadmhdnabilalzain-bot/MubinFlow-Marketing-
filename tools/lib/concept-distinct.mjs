@@ -111,9 +111,12 @@ const pairs = (items) => items.flatMap((a, i) => items.slice(i + 1)
  * are named by concept id. `earlier`: concepts of an earlier set the
  * client turned down (4rf: one more set of five), each also compared
  * with every one of these. */
-export function distinctProblems(approved, earlier = []) {
+export function distinctProblems(approved, earlier = [], adjusted = []) {
   const out = approved.flatMap(recordProblems);
-  const ready = approved.filter((c) => recordProblems(c).length === 0);
+  // an adjusted concept is not compared again (LEDGER 4rq): distinctness
+  // is between sets, not within an adjustment
+  const ready = approved.filter((c) => recordProblems(c).length === 0
+    && !adjusted.includes(c.id));
   const tell = (a, b, p) => out.push(`concepts ${a.id}, ${b.id}: ${
     p.join('; ')}: five concepts are totally different, not one `
     + 'concept in another layout, font or colour');
@@ -122,7 +125,8 @@ export function distinctProblems(approved, earlier = []) {
     if (p.length > 0) tell(a, b, p);
   }
   for (const a of ready) {
-    for (const b of earlier.filter((e) => recordProblems(e).length === 0)) {
+    for (const b of earlier.filter((e) => recordProblems(e).length === 0
+      && !adjusted.includes(e.id))) {
       const p = pairProblems(a, b);
       if (p.length > 0) tell(a, { id: `${b.id} (the first set)` }, p);
     }

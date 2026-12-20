@@ -12,8 +12,8 @@
 //     output, LEDGER 4lm) or, for our own site (--job agency-only)
 //     only, --stand-in-brief <file> (the recorded stand-in for the
 //     chat); neither: refused
-//     [--read-back required]  (a signed-intake order: no step before the
-//     read-back seat has restated the brief and the client confirmed)
+//     (a signed-intake order always: no step before the read-back seat
+//     has restated the brief and the client confirmed)
 //     [--brand existing|none --brand-file source.json --guidelines yes
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)

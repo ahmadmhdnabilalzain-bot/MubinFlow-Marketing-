@@ -434,13 +434,13 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"2cc6f1ea91",
+   "hash":"5412ae3110",
    "tags":[
    "hessa","order","video","chat","scope","inside","november","posts"
   ],"sections":[
    [1,1,"Where a request goes: scope and dates (request-routing)"],
    [12,2,"Request"],
-   [21,2,"Routing"],
+   [21,2,"Change"],
    [30,2,"Effect"],
    [36,2,"Options"],
    [43,2,"Recommendation"],
@@ -691,16 +691,16 @@
   ]},
   {"file":
    "inside-an-order.md",
-   "hash":"fa21476a06",
+   "hash":"3fa6f77ff4",
    "tags":[
    "concepts","chat","client","never","pick","text","third","change"
   ],"sections":[
    [1,1,"Framework: what is inside an order, and how the chat st…"],
    [9,2,"Inside every order"],
    [23,2,"Outside this chat"],
-   [30,2,"The pick"],
-   [38,2,"After the second set: reason like a senior salesperson …"],
-   [55,2,"Traps"]
+   [31,2,"The pick"],
+   [39,2,"After the second set: reason like a senior salesperson …"],
+   [56,2,"Traps"]
   ]},
   {"file":
    "negotiation-scope.md",
@@ -1761,9 +1761,9 @@
   ]},
   {"file":
    "request-routing.md",
-   "hash":"5506d189d6",
+   "hash":"c914d8a567",
    "tags":[
-   "client","dates","yyyy-mm-dd","request","change","line","scope",
+   "client","dates","yyyy-mm-dd","change","request","line","scope",
    "signed"
   ],"sections":[
    [1,1,"Template: request-routing"],

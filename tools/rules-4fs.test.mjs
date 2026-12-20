@@ -35,7 +35,9 @@ test('4fs: the prospect talks to one agent in a chat, not a form', () => {
   const page = read(`${WEB}/client/chat/page.tsx`);
   assert.match(page, /sendChat/);
   assert.match(page, /uploadChat/);
-  assert.match(page, /data-testid="chat-turns"/);
+  assert.match(page, /<Thread /);
+  assert.match(read('apps/web/src/components/client/thread.tsx'),
+    /data-testid="thread"/);
   assert.deepEqual(dropZones(page), []);
   assert.equal(dropZones('<div onDrop={x} />').length, 1);
 });

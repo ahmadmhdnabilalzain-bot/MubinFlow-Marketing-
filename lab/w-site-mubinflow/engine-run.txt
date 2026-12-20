@@ -17,3 +17,6 @@ MSG [stage] EN: Your turn: please choose the website concept you like best. We c
 #   would be refused for metering); now INT-mubinflow-ae-site, read from
 #   the internal job folder beside the order.
 # - spend: allowed (own site, recorded spend rule); nothing was run.
+
+# Re-run after the gap-closing brief (2026-12-20T04:44:56Z): worker-service
+# full suite 14 files passed, 1 skipped; 57 tests passed, 1 skipped.

@@ -47,7 +47,7 @@ export function TabBar() {
   const on = (h: string, also: readonly string[]) =>
     tabOn(here, h, also);
   return <nav aria-label={t("label")} className={
-    "fixed inset-x-0 bottom-0 z-20 bg-app-surface/95 backdrop-blur-md "
+    "fixed inset-x-0 bottom-0 z-20 bg-app-surface "
     + "shadow-[0_-1px_0_var(--app-line)] md:hidden "
     + "pb-[env(safe-area-inset-bottom)]"
   }>

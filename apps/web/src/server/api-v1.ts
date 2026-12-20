@@ -1,7 +1,7 @@
 // The client API as one function of a request: matches the route
 // table, finds the seat (bearer token, or the web cookie), runs the
 // handler. The route file only hands requests to this.
-import { ROUTES, type ApiSeat, type Route } from
+import { RETRY_AFTER_SECONDS, ROUTES, type ApiSeat, type Route } from
   "@payroll/marketing-client-api";
 import { apiPorts } from "./api-ports";
 import { authOf, scriptedCode } from "./auth";
@@ -70,8 +70,10 @@ async function bodyOf(req: Request): Promise<unknown | Response> {
   }
 }
 
-const tooMany = () => fail(429, "too-many",
-  "too many tries, wait a few minutes");
+/** The tries are counted over 10 minutes: that is the longest wait. */
+const tooMany = () => json(429, { error: { code: "too-many",
+  message: "too many tries, wait a few minutes" } },
+{ "retry-after": String(RETRY_AFTER_SECONDS) });
 
 /** Sign-in routes: e-mailed code in, tokens out. */
 async function authRoute(r: Route, req: Request, body: any, ip: string):

@@ -1,4 +1,8 @@
-import { marketingIsPieceDocument } from "@payroll/engine/marketing";
+import { randomUUID } from "node:crypto";
+import {
+  marketingIsPieceDocument, marketingSilenceVerdict,
+} from "@payroll/engine/marketing";
+import { marketingPieceIdOf } from "@payroll/marketing/marketing";
 import { drive } from "@payroll/marketing-pilot";
 import { describe, expect, it } from "vitest";
 import { planned } from
@@ -102,10 +106,13 @@ describe("silence approves a piece", () => {
         marketingIsPieceDocument(x.record.envelope.artifact));
       for (const d of docs) {
         const r = await p.ports.store.create(CLIENT, "client-change", {
-          id: `rev-${d.record.key}`, client: CLIENT, by: "client",
-          about: { type: "piece", post: d.record.key, action: "x" },
+          id: randomUUID(), client: CLIENT, by: { userId: "u-owner-1",
+            name: "Owner", role: "client-owner" },
+          about: { type: "piece", post: marketingPieceIdOf(CLIENT,
+              d.record.key, "slot"),
+            action: randomUUID() },
           revision: "minor", wordsData: "colour", at: NOW } as never);
-        expect(r.ok).toBe(true);
+        expect(r.ok, JSON.stringify(r)).toBe(true);
       }
       await s.tick();
       c.hours(23);
@@ -163,4 +170,22 @@ describe("4ft: which preview is the final one", () => {
     expect(isFinalPreview(step(1, "k2"), { ...none, built })).toBe(false);
     expect(isFinalPreview(step(2, "k2"), { ...none, built })).toBe(true);
   });
+});
+
+describe("4rm: silence never approves a website delivery", () => {
+  const facts = (artifact: string, window: number | "never" = 48) => ({
+    artifact, step: "client-approve" as const, regulated: false,
+    shownAt: "2026-11-01T00:00:00.000Z", now: "2026-12-07T09:00:00.000Z",
+    window, stage: "final" as const });
+  it("the launch, the build and the live check wait for the client",
+    () => {
+      for (const a of ["website-launch", "website-build", "qa-report",
+        "website-concept"]) {
+        for (const w of [24, 48, 720] as const) {
+          const v = marketingSilenceVerdict(facts(a, w));
+          expect(v.approved, `${a} ${w}`).toBe(false);
+          if (!v.approved) expect(v.why).toBe("not-a-piece");
+        }
+      }
+    });
 });

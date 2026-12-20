@@ -938,8 +938,8 @@ Not in the product, so never request them: `invoice-chase-release`,
 
 Ask the owner; never act inside another role's class yourself.
 
-- `send-request-routing-to-client`, owned by `account-manager`: Send a new order
-  to the client (shown-to-client; level 0: alone)
+- `send-request-routing-to-client`, owned by `account-manager`: Send the request
+  routing to the client (shown-to-client; level 0: alone)
 - `send-strategy-to-client`, owned by `account-manager`: Show a document needing
   client approval, a film included (shown-to-client; level 0: alone)
 - `adopt-signed-off-sop`, owned by `operations-manager`: Adopt a new or changed

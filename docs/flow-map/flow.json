@@ -1177,6 +1177,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/brand-source.mjs",
+            "tools/lib/concept-distinct-paid.mjs",
             "tools/lib/concept-gates.mjs",
             "tools/lib/concept-show.mjs",
             "tools/lib/make-concept-run.mjs",
@@ -1185,6 +1186,7 @@
             "tools/lib/step-loop.mjs"
           ],
           "runners": [
+            "tools/concept-distinct.mjs",
             "tools/concept-gates.mjs",
             "tools/visual-flow.mjs"
           ]
@@ -7376,7 +7378,7 @@
       "id": "creative-director",
       "path": "skills/creative-director",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 6,
         "frameworks": 50,

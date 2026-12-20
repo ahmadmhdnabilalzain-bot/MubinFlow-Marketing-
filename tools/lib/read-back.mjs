@@ -147,6 +147,13 @@ export async function readBack(order, deps) {
     return { problems: ['the read-back seat did not answer in the shape '
       + 'asked'] };
   }
+  return recordReadBack(order, got, deps);
+}
+
+/** What the seat answered, checked and recorded: the same diff, page
+ * faults and client queue whoever asked the seat (a model, or a test's
+ * stub translator). `got` is { summary: {en, ar}, facts }. */
+export function recordReadBack(order, got, deps = {}) {
   const facts = factsOf(order);
   const diff = factDiff(facts, got.facts);
   const faults = summaryProblems(got.summary, got.facts);
@@ -188,13 +195,17 @@ export function confirmReadBack(order, typed, by, isWord, now = new Date()) {
       .slice(0, 40) } } };
 }
 
-/** Why `step` is held by the read-back; [] when it is not. An order
- * that neither requires nor holds one is never held. */
+const needed = (o) => o?.readBackRequired === true
+  || o?.intake?.kind === 'chat';
+
+/** Why `step` is held by the read-back; [] when it is not. An order on
+ * a signed intake always needs one (the flag is not what holds it, so
+ * removing the flag frees nothing); a stand-in order never does. */
 export function readBackHolds(order, step) {
   if (FREE_STEPS.includes(step)) return [];
   const r = order?.readBack;
   if (!r) {
-    return order?.readBackRequired === true ? [`held-by-read-back: no `
+    return needed(order) ? [`held-by-read-back: no `
       + `read-back of the signed brief is made; ${step} waits for it`] : [];
   }
   if (r.status === 'confirmed' && r.factsHash === hashOf(factsOf(order))) {

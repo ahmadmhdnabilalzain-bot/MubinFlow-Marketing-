@@ -79,7 +79,7 @@ function fake(docs: unknown[]) {
 }
 
 describe("the alarm on a return", () => {
-  it("raises at the second return of two, naming the new order",
+  it("raises at the second return of two, saying there is no third round",
     async () => {
       const f = fake([proposal(2), piece(1)]);
       expect(await f.raise(1)).toEqual([]);
@@ -89,7 +89,7 @@ describe("the alarm on a return", () => {
       expect(a).toMatchObject({ owner: "account-manager",
         subject: "copy-deliverable" });
       expect(String(a!.figures)).toMatch(/request-routing/);
-      expect(String(a!.clientWords)).toMatch(/new order/);
+      expect(String(a!.clientWords)).toMatch(/no third round/);
     });
   it("raises at 80 per cent, and each kind only once", async () => {
     const f = fake([proposal(5), piece(4)]);

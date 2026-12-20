@@ -86,6 +86,10 @@ refused with a reason. An approved concept has no comment open.
 | Concept | Point | Status | Answer |
 |---------|-------|--------|--------|
 
+## Earlier sets
+The set the client turned down, when it asked for another; the new set
+must differ from it. Empty otherwise.
+
 ## Page map
 Written from the chosen concept, after it is chosen.
 | Page | Purpose | Main sections | Languages | Visitor action |

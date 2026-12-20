@@ -89,7 +89,8 @@ export async function judgeSet(approved, ask, seed = 1) {
 /** Why a judge file does not clear the set; [] when every pair of the
  * five is rated at the bar or above. The bar is the code's, not the
  * file's; every pair of the five is rated, each once. */
-export function judgeProblems(file, read, approved, fingerprint) {
+export function judgeProblems(file, read, approved, fingerprint,
+  adjusted = []) {
   const at = 'website-concept: the distinctness judge';
   if (!file) return [`${at} is not recorded; each pair of the five is `
     + 'rated before the owner sees them'];
@@ -106,7 +107,8 @@ export function judgeProblems(file, read, approved, fingerprint) {
   if (r.model !== JUDGE_MODEL) out.push(`${at} was not made by `
     + JUDGE_MODEL);
   if (!(r.costUsd >= 0)) out.push(`${at} has no recorded cost`);
-  const ids = approved.map((c) => c.id);
+  // an adjusted concept is not rated again (LEDGER 4rq)
+  const ids = approved.map((c) => c.id).filter((i) => !adjusted.includes(i));
   const want = new Set(pairs(ids).map((p) => [...p].sort().join('|')));
   const got = new Map(list(r.pairs).map((p) => [[p.a, p.b].sort()
     .join('|'), p]));
