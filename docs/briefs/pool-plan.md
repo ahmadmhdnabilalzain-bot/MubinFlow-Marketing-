@@ -29,3 +29,10 @@ order where one feeds the next; at most 6 workers at once (4up).
 6. Cost: per-order token and cost figures, cold and warm, for the
    owner. No API key or batch route before go-live (4us); the batch
    route is priced for go-live only.
+7. Clean injection (4uv): `node tools/pool.mjs ingest <file>
+   --service <s|common> --segment <g>` places, copies, audits the
+   change per service and refuses any new finding; the check fails on
+   a pool source added or changed outside ingest. Built before stage 8.
+8. Gaps (4uv, 4sq): the 26 open rows of `org/workflow-gaps.json`
+   (80 proven) are closed in units; any knowledge a gap adds goes in
+   through stage 7.

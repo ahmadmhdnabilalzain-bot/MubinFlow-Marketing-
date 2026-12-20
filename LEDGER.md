@@ -3576,3 +3576,18 @@ The owner's words are in
     service read the stable part from the cache, measured live; a
     target of at least 90 per cent of a warm call's input tokens read
     from the cache, and a test fails on any break of the stable part.
+- **4uv** (2026-12-20) Owner: "once we finish with the pool, we will go
+  back to the gaps ... I asked for the rivals row comparison and there
+  were many gaps and we need to finish them all. Maybe some of those
+  gaps would also be injected to the knowledge, so when we inject
+  anything after having the pool perfected, it has to be injected in
+  the right way so that we don't keep on auditing with the new errors.
+  So we inject things cleanly from now on." Rule:
+  - Order: the pool first (4ur, 4ut); then every open gap of the rival
+    comparison (4sq, `org/workflow-gaps.json`) is closed.
+  - Clean injection: once the pool passes, new knowledge enters only
+    through one ingest command that places it by the map (service and
+    segment), copies common knowledge into every service that needs it,
+    runs the per-service audit on the change and refuses it when it
+    adds any finding (conflict, duplicate gap, wrong scope, cache
+    break). A pool file added or changed any other way fails the check.
