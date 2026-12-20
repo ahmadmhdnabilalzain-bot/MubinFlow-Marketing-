@@ -6,3 +6,4 @@ export * from "./transitions";
 export * from "./motion-checks";
 export * from "./contact-sheet";
 export * from "./frames";
+export * from "./animatic";
