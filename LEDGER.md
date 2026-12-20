@@ -3556,3 +3556,23 @@ The owner's words are in
   runs on the session (no Anthropic API key, no batch route); the API
   key, and the batch route for non-urgent work, come at go-live. Cost
   work before launch is caching and carrying less (4ur).
+- **4ut** (2026-12-20) Owner, defining 4ur's "perfect": "The knowledge
+  is split correctly, stuff that are needed in multiple, like the
+  common knowledge that is needed in every service is duplicated, and
+  every service is then in terms of the pool audited fully for no
+  conflicts and in the best way possible, and then we get it merged and
+  green ... It should pass the test. It should be accessible by agents
+  in a optimized way so that they don't keep on burning so much tokens.
+  So the prompt caching is really important and it has to be done
+  perfectly." Rule:
+  - Split: each service holds what its work needs; common knowledge is
+    copied into every service that needs it (4tx), never left out.
+  - Audit per service: each service's own pool is checked whole for
+    conflicts, gaps and leftovers, and every finding is fixed, not
+    listed; zero findings per service.
+  - Merged and green: the fixes land on the integration branch, every
+    check and test passes, and the pool audit is a gate.
+  - Caching done perfectly: for every call path, warm calls of a
+    service read the stable part from the cache, measured live; a
+    target of at least 90 per cent of a warm call's input tokens read
+    from the cache, and a test fails on any break of the stable part.
