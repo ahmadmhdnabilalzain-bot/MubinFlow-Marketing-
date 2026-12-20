@@ -26437,6 +26437,29 @@
    "kinds": "all"
   },
   {
+   "id": "L-4vd",
+   "source": {
+    "ledger": "4vd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"You want to open more subsessions? I'm giving you full ",
+    "permission. Open 20, 30, I don't mind. What matters to me, ",
+    "we don't compromise on the quality. We're aiming for 0 ",
+    "bugs. Everything has to be tested. Nothing just get merged ",
+    "like that and then we struggle in the troubleshooting. ",
+    "Everything has to be organized.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

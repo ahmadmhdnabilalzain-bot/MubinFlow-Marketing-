@@ -11,12 +11,13 @@ const flat = (t) => t.replace(/\*/g, '').replace(/\s+/g, ' ');
 const MAX_HANDOVER = 250;
 
 const MUST = [
-  /up to 20 \(4uz\)/,
+  /up to 30 \(4vd\)/,
+  /independent review worker[^.]*\(`docs\/briefs\/w-review\.md`, 4vd\)/,
   /every 15 to 20 minutes \(4up\)/,
   /worker reads its brief only, not `HANDOVER\.md` or `LEDGER\.md`/,
   /Read your brief, not `HANDOVER\.md` or `LEDGER\.md`/,
 ];
-const MUST_NOT = [/up to 6\b/, /up to 30\b/, /every 5 minutes/];
+const MUST_NOT = [/up to 6\b/, /up to 20 \(4uz\)/, /every 5 minutes/];
 
 export const claudeProblems = (text) => {
   const t = flat(text);
@@ -35,12 +36,15 @@ test('4up: CLAUDE.md says 20 sessions, 15 to 20 minutes, brief only', () => {
 
 test('4up: a CLAUDE.md with the rule removed or old is refused', () => {
   const c = read('CLAUDE.md');
-  assert.ok(claudeProblems(c.replace('up to 20 (4uz)', 'up to 30')).length);
-  assert.ok(claudeProblems(c.replace('up to 20 (4uz)', 'up to 6')).length);
-  assert.ok(claudeProblems(c.replace('up to 20 (4uz)',
+  assert.ok(claudeProblems(c.replace('up to 30 (4vd)',
+    'up to 20 (4uz)')).length);
+  assert.ok(claudeProblems(c.replace('up to 30 (4vd)', 'up to 6')).length);
+  assert.ok(claudeProblems(c.replace('up to 30 (4vd)',
     'up to 6 (4up)')).length);
   assert.ok(claudeProblems(c.replace('15\n   to 20 minutes (4up)',
     '5\n   minutes')).length);
+  assert.ok(claudeProblems(c.replace('independent review worker',
+    'review worker')).length);
   assert.ok(claudeProblems(c.replace(/Read your brief, not/,
     'Read the notes, not')).length);
   assert.ok(claudeProblems(c.replace('A worker reads its brief only',
