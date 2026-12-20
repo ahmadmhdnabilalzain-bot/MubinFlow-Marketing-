@@ -27,20 +27,24 @@ test('a route that uses a banned mark is refused for its sector', () => {
 
 test('only unbanned marks are offered to the agent', () => {
   const lines = catalogueLines('hospitality');
-  assert.doesNotMatch(lines, /north-star|pixel-plus/);
+  assert.doesNotMatch(lines, /north-star|pixel-plus|arc-trio|leaf-duo/);
   assert.match(lines, /flourish/);
   assert.match(catalogueLines(), /north-star/);
 });
 
-test('the clean pool is smaller than a set: no routes, no model call',
+test('the clean pool still makes a set; an exhausted one makes none',
   async () => {
     const pool = markPool([], 'hospitality');
-    assert.equal(pool.enough, false);
-    assert.equal(pool.left, cleanMarks(OFFERED, 'hospitality').length);
-    assert.equal(markPool([]).enough, true);
+    assert.equal(pool.enough, true);
+    const clean = cleanMarks(OFFERED, 'hospitality').map((l) => l.id);
+    assert.equal(pool.left, clean.length);
+    assert.ok(clean.length < OFFERED.length, 'some marks are banned');
+    // earlier sets used all but three clean marks: no set of five is left
+    const earlier = clean.slice(0, clean.length - 3);
+    assert.equal(markPool(earlier, 'hospitality').enough, false);
     let asked = 0;
     const r = await makeRoutes({ brief: {}, name: 'N', sector: 'hospitality',
-      ask: async () => { asked++; return ''; } });
+      earlier, ask: async () => { asked++; return ''; } });
     assert.equal(r.ok, false);
     assert.equal(r.code, 'no-marks');
     assert.match(r.problems[0], /banned clichés/);

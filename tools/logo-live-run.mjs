@@ -18,6 +18,7 @@ import { makers, orderStore } from './lib/logo-run.mjs';
 import { markPool, OFFERED } from './lib/logo-routes.mjs';
 import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
+import { cleanMarks } from './lib/logo-ban-cliche.mjs';
 
 export async function main() {
   const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
@@ -79,7 +80,8 @@ export async function main() {
     'quiet geometric tile garden'];
   const dryRoutes = (taken = []) => {
     const seen = new Set();
-    const pool = OFFERED.filter((l) => !taken.includes(l.id));
+    const pool = cleanMarks(OFFERED, cafeSheet().sector)
+      .filter((l) => !taken.includes(l.id));
   const first = pool.filter((l) => !seen.has(l.family)
       && seen.add(l.family));
     const ms = [...first, ...pool.filter((l) => !first.includes(l))]

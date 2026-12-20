@@ -134,8 +134,8 @@ PART C: faults planted in the real delivery
   light version on the void (60): ban-60 low-contrast
 
 PART D: the kit of the logo order (no model call): the route maker, then the kit the order builds, under every gate
-  route maker, sector hospitality: 7 clean marks in 3 families; a set needs 5 in 4: NO SET CAN BE MADE (the order stops at its routes)
-  route maker, sector security-hardware: 7 clean marks in 3 families; a set needs 5 in 4: NO SET CAN BE MADE (the order stops at its routes)
+  route maker, sector hospitality: 14 clean marks in 6 families; a set needs 5 in 4: ok
+  route maker, sector security-hardware: 14 clean marks in 6 families; a set needs 5 in 4: ok
   kit of 122 files, 55 of its own checks ok: true
   faults under the logo bans: 18 (the order's gates step now stops on every one)
     ban-105 missing x4: logo-stacked-ar.svg is not in the kit
@@ -149,19 +149,50 @@ PART D: the kit of the logo order (no model call): the route maker, then the kit
     ban-74 cmyk x2: #566421: CMYK missing or not near 14,0,67,61
     ban-74 pantone x2: #566421: no Pantone reference
 
+DRY ORDER (stand-in agents, real order job, makers, kit and gates): command: node --import tsx tools/logo-live-run.mjs --dry --out <dir>
+== before payment (nothing may run): payment:waiting-client -> next: payment
+== after payment: five routes: L1:routes:done, pick:waiting-client -> next: pick
+== the second set of five: L1:routes-more:done, pick:waiting-client -> next: pick
+== feedback: one route adjusted: L1:adjust:done, pick:waiting-client -> next: pick
+== inside the five minutes: no work starts: pick:waiting-client -> next: pick
+== pick locked: kit, gates, approval: L1:kit:done, L1:kit-gates:retrying -> next: kit-gates
+== revision and correction, kit rebuilt: nothing to run -> next: fix
+== accepted: delivery: nothing to run -> next: fix
+FAILED: expected done, got fix
+the order's gates.json logoBans:
+  ban-116 fractional: off the 0.5 grid: anchor 25.34 45.41, anchor 26.45 44.44, anchor 27.87 43.07, anchor 29.53 41.38
+  ban-137 loose-viewbox: wasted margin: left 17.3%, right 17.3%, top 32.9%, bottom 32.9%
+  ban-74 cmyk: #3a0ca3: CMYK missing or not near 64,93,0,36
+  ban-74 pantone: #3a0ca3: no Pantone reference
+  ban-74 cmyk: #3a0ca3: CMYK missing or not near 64,93,0,36
+  ban-74 pantone: #3a0ca3: no Pantone reference
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (591 px near 521,139)
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (840 px near 168,160)
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (1194 px near 436,220)
+  ban-33 stroke-too-thin: a stroke under 1.5 pt at business-card size (393 px near 240,223)
+  ban-105 missing: logo-stacked-ar.svg is not in the kit
+  ban-105 missing: app-icon.svg is not in the kit
+  ban-105 missing: wordmark-en.svg is not in the kit
+  ban-105 missing: wordmark-ar.svg is not in the kit
+  ban-115 not-square: logo-stacked-en.svg is 1.95:1; a social avatar needs 0.75 to 1.25
+  ban-146 missing: favicon.svg is not in the kit
+  ban-146 missing: og-image.png is not in the kit
+  ban-146 no-version: the kit has no version (it is not under version control)
+  ban-143 no-bespoke-cut: no bespoke optical cut or proportion is recorded for this client
+
 TESTS
 command: node --import tsx --test tools/model-door.test.mjs tools/logo-bans.test.mjs tools/logo-bans-b.test.mjs tools/logo-bans-routes.test.mjs tools/option-keep.test.mjs
-# tests 85
-# pass 85
+# tests 92
+# pass 92
 # fail 0
 command: node --import tsx --test tools/logo-routes.test.mjs tools/logo-kit.test.mjs tools/logo-zip.test.mjs tools/logo-live-run.test.mjs
-# tests 23
-# pass 23
+# tests 25
+# pass 25
 # fail 0
 command: pnpm --filter @payroll/marketing-logo-library test
  Test Files  4 passed (4)
-      Tests  190 passed (190)
+      Tests  203 passed (203)
 command: node tools/check-lines.mjs
 line length ok (max 80)
 
-FULL SUITE: node --import tsx --test tools/*.test.mjs: failures left that are not in W-N3 files: 4me Arabic bypass (2 tests, also on base), Gemini route scans, 4pa, pack index 6, 4qt, 4re, product-policy-5 generated doc, 1a brief headers (w-k-ui-bans-2.md, w-n-card-bans-list.md are the lead's files), 4dd tracked pdf, 4ic. 29 files fail on the base commit c7666c62 too when run without tsx.
+FULL SUITE: node --import tsx --test tools/*.test.mjs: failures left that are not in W-N3 files: 4me Arabic bypass (2 tests, also on base), Gemini route scans, 4pa, pack index 6, 4qt, 4re, product-policy-5 generated doc, 1a brief headers (w-k-ui-bans-2.md and w-n-card-bans-list.md are the lead's files), 4dd tracked pdf, 4ic.

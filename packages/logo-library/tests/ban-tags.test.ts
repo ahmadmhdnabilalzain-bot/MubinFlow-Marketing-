@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MARKETING_LOGOS } from "../src";
+import { MARKETING_KIT_LOGOS, MARKETING_LOGOS } from "../src/catalogue";
 import { BAN_TAGS } from "../src/ban-tags";
 
 const vocab = JSON.parse(fs.readFileSync(path.join(__dirname,
@@ -10,7 +10,8 @@ const vocab = JSON.parse(fs.readFileSync(path.join(__dirname,
 
 describe("the ban tags", () => {
   it("name only marks of the library", () => {
-    const ids = new Set(MARKETING_LOGOS.map((l) => l.id));
+    const ids = new Set([...MARKETING_LOGOS, ...MARKETING_KIT_LOGOS]
+      .map((l) => l.id));
     for (const id of Object.keys(BAN_TAGS)) expect(ids.has(id)).toBe(true);
   });
   it("use only the vocabulary of org/logo-bans.json", () => {

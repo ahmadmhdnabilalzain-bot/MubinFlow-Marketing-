@@ -25,11 +25,12 @@ export const MARKETING_LOGOS: MarketingLogo[] = MARKS.map((m) => {
 });
 
 /** Marks drawn for the kit: beside the catalogue's 75, not among them. */
-export const MARKETING_KIT_LOGOS: MarketingLogo[] = KIT_LOGOS;
+export const MARKETING_KIT_LOGOS: MarketingLogo[] = KIT_LOGOS.map((l) => ({
+  ...l, tags: [...l.tags, ...(BAN_TAGS[l.id] ?? [])] }));
 
 export const marketingLogo = (id: string): MarketingLogo => {
   const l = MARKETING_LOGOS.find((x) => x.id === id)
-    ?? KIT_LOGOS.find((x) => x.id === id);
+    ?? MARKETING_KIT_LOGOS.find((x) => x.id === id);
   if (!l) throw new Error(`no logo "${id}" in the library`);
   return l;
 };

@@ -30,4 +30,8 @@ export const BAN_TAGS: Record<string, string[]> = {
   "ring-core": ["target"],
   "pixel-plus": ["pixel-grid"],
   "asterisk-hand": ["hand-drawn"],
+  "arc-trio": ["wifi"],
+  "block-grid": ["pixel-grid"],
+  "step-tower": ["skyline"],
+  "bold-ring": ["target"],
 };
