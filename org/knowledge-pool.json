@@ -620,8 +620,8 @@
    "bytes": 14591234
   },
   "logo-and-identity/studies": {
-   "files": 2243,
-   "bytes": 11172228
+   "files": 2244,
+   "bytes": 11186889
   },
   "social-content/studies": {
    "files": 2497,
@@ -656,8 +656,8 @@
    "bytes": 307135
   },
   "website/craft": {
-   "files": 1653,
-   "bytes": 10868750
+   "files": 1654,
+   "bytes": 10883411
   },
   "logo-and-identity/craft": {
    "files": 886,
@@ -10836,6 +10836,13 @@
      ]
     },
     "website": {
+     "cm-b-know.md": [
+      "Playbook: 3D and immersive website blocks (web-...",
+      "Use when a client's site order asks for somethi...",
+      "4ab47e2f0a0cabe9",
+      "studies",
+      14661
+     ],
      "rv-k-site-commerce.md": [
       "Playbook: booking, enquiries, a blog and sellin...",
       "Use when a small UAE business wants its own sit...",

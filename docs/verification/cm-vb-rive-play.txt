@@ -1,0 +1,38 @@
+cm-vb-rive-play: live proof, 20 December 2026
+Unit: Rive file to an alpha PNG sequence (closes t33)
+
+Code: packages/studio/src/rive/ (inputs, runtime, page, render-rive).
+Run through our real renderRive and probeRive in headless Chromium
+with the Rive web runtime; the clock is stepped by hand, so a frame
+is the same every run. No fal call, no model step: spend USD 0.
+
+File played: lab/cap-map/video-b/cm-vb-rive-play/source/birb.riv
+Source: rive-app/rive-wasm, js/examples/_frameworks/parcel_example_canvas
+Licence: MIT, the licence of that repository (Copyright Rive). The
+repository states no separate licence for this example asset.
+
+Output: lab/cap-map/video-b/cm-vb-rive-play/idle/ and dance/, each 60
+transparent PNG frames, 384x384, 30 fps. Run output:
+
+runtime: @rive-app/canvas 2.61.0
+contents: {"artboards":[{"name":"birb","animations":["idle","lookUp","slowDance"],"machines":[{"name":"birb","inputs":[{"name":"dance","kind":"boolean"},{"name":"look up","kind":"trigger"}]}]},{"name":"tileAnimate","animations":["on","off","idle","mouseover"],"machines":[{"name":"tileAnimateSm","inputs":[{"name":"hover","kind":"boolean"},{"name":"offTrigger","kind":"trigger"}]}]},{"name":"tileBird","animations":["off","on","idle"],"machines":[{"name":"tileBird","inputs":[{"name":"on","kind":"boolean"}]}]},{"name":"LayoutStatic","animations":["Animation 1"],"machines":[]},{"name":"starSingle","animations":["starBurst"],"machines":[]}]}
+idle: 60 frames 384x384 @30fps artboard="birb" machine="birb" inputs=[{"name":"dance","kind":"boolean","value":false}] visible px min/max 57404/58382 of 147456
+dance: 60 frames 384x384 @30fps artboard="birb" machine="birb" inputs=[{"name":"dance","kind":"boolean","value":true}] visible px min/max 57355/59392 of 147456
+refusal: The state machine "birb" has no input named "dancing". Its inputs are: dance (boolean), look up (trigger).
+
+Reading of the run: both states give 60 frames with alpha (about 39 per
+cent of pixels visible, the rest transparent); 58 of 60 frame pairs
+differ between dance=false and dance=true; each state has 59 distinct
+frames. The unknown input "dancing" was refused in words and no folder
+was written.
+
+Checks, run with RIVE_RUNTIME_DIR set to the installed runtime
+(@rive-app/canvas 2.61.0), since the package is not yet a dependency:
+- tests/rive: before the change 2 files fail (module missing); after,
+  13 tests pass.
+- studio, all files: 925 pass, 519 skipped (assets not fetched here),
+  1 fails: tests/families.test.ts expects eight family folders and the
+  base already holds more (data-race, path-morph, text-warp, write-on).
+  Not caused by this unit; not fixed.
+- tsc --noEmit (both configs): clean.
+- node tools/check-lines.mjs, node tools/pool.mjs ingest-check: pass.

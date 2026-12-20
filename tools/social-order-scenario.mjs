@@ -188,7 +188,7 @@ async function main() {
   say(`${stamp()} the client confirms the read-back brief`);
   await tick();
   now += HOUR;
-  await payment();
+  await payStep();
   await tick();
   say(`${stamp()} first set made: ${(await state()).pieces.map((p) =>
     `${p.id}:${p.status}`).join(' ')}`);
@@ -213,7 +213,7 @@ async function main() {
   report(s);
 }
 
-async function payment() {
+async function payStep() {
   const good = fakeEvent({ client: C, order: ORDER, amount: 90000,
     secret: SECRET, nowMs: now, id: 'a' });
   const tries = [['wrong secret', { ...good, secret: 'whsec_x' }],

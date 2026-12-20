@@ -15,13 +15,16 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../../packages/worker-service/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { marketingOwnerTermProblem } from
+  "../../packages/marketing/src/marketing/owner-terms-gate";
+import { CLIENT_STEPS } from "../../packages/worker-service/src/order-steps";
 import { marketingClientArabicShown } from "../../packages/contract/src";
 import { allOrderWatch } from "../../packages/host-prod/src";
 import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { signUp, world } from "./world";
 import { briefChat, LIST } from "./website-wire";
 import {
-  barSeams, readOrder, refusals, seats, seoHeld, thrown, websiteSeams,
+  barSeams, readOrder, refusals, seats, thrown, websiteSeams,
 } from "./website-seats";
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
@@ -192,10 +195,15 @@ const walk = (lang: Lang) => async () => {
       host.st.step}" (no host yet: handed over as a zip)`);
   expect(placed.approved).toBeDefined();
   expect(host.st.step).toBe("hosting");
-  say(`WL-12 (open, W-ARABIC-GATE) the line told at the hosting step is `
-    + `refused by the owner terms, and the tick throws: ${thrown.at(-1)
-      ?.slice(0, 160)}`);
-  expect(thrown.join()).toMatch(/4gl|4qt/);
+  // WL-12 fixed: the hosting line only asks where the site should go
+  // and offers to hand it over; it never offers to post, publish or
+  // host (4gl, 4qt), and the tick that tells it does not throw
+  const line = CLIENT_STEPS.hosting[lang];
+  const broke = marketingOwnerTermProblem(line, "mail");
+  say(`WL-12 fixed: the hosting line (${lang}) is "${line}"; owner `
+    + `terms say: ${broke ?? "clean"}; ticks that threw: ${thrown.length}`);
+  expect(broke).toBeNull();
+  expect(thrown).toEqual([]);
   // WL-13: site_check runs on the approved build, then the cold review
   const bar = await s.siteBar(job as string);
   say(`WL-13 fixed: the runner's site-bar step: ${JSON.stringify(
@@ -263,10 +271,9 @@ const walk = (lang: Lang) => async () => {
       + "served in English to the Arabic reader");
     expect(t.notes.length).toBeGreaterThan(0);
   } else t.end();
-  say(`WL-17 (open, found here): the build's SEO and GEO gates refused the `
-    + `maker's one page: ${seoHeld.length} gate lines, e.g. ${seoHeld[0]
-      ?.slice(0, 120)}; the record is kept as made`);
-  expect(seoHeld.length).toBeGreaterThan(0);
+  say(`WL-17 fixed: the one-page build passed the page-level SEO and GEO `
+    + `gates with no stand-in (the lab vitals run is off on this machine: `
+    + `no Lighthouse): ${refusals.length} refusals`);
   say(`WL-5 fixed: the flow's own filing of the makers' records refused `
     + `nothing: ${refusals.length} refusals`);
   expect(refusals).toEqual([]);

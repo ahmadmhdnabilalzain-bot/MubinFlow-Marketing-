@@ -11773,6 +11773,19 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "docs/references/website/cm-b-know.md",
+   "services": [
+    "logo-and-identity",
+    "website"
+   ],
+   "segment": "studies",
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }

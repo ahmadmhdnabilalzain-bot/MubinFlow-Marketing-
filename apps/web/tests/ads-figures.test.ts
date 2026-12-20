@@ -125,7 +125,7 @@ describe("the client's ads figures", () => {
   it("is in Arabic as well, numbers kept left to right", async () => {
     const h = await page("ar");
     expect(h).toContain("أرقام إعلاناتكم");
-    expect(h).toContain("فيسبوك وإنستغرام");
+    expect(h).toContain("Facebook وInstagram");
     expect(h).toContain("صُرف 2,980 درهماً من 3,000 درهماً");
     expect(h).toContain('dir="ltr"');
     expect(h).not.toMatch(/\{\w+\}/);
