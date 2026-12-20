@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_OPTIONS=--import=tsx next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "NODE_OPTIONS=--import=tsx next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "demo": "tsx scripts/make-demo-run.ts"
@@ -23,6 +23,7 @@
     "@payroll/marketing-host-prod": "workspace:*",
     "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-notify": "workspace:*",
+    "@payroll/marketing-worker-service": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "@payroll/marketing-signup": "workspace:*",

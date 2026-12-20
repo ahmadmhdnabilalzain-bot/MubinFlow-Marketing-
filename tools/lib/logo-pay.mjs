@@ -6,6 +6,9 @@
 // no network and no real money. The product's own price table is
 // empty (4qq), so the amount here is the one a run names.
 import { createHmac } from 'node:crypto';
+import { register } from 'tsx/esm/api';
+
+register();
 
 const { paymentRecord } = await import(new URL(
   '../../packages/signup/src/callback.ts', import.meta.url).href);

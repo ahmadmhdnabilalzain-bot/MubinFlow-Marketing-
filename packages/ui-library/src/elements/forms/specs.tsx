@@ -34,6 +34,7 @@ export const FORM_ELEMENTS: ElementSpec[] = [
       <ElOtp label={w(l).code!} name="otp"
         cellLabel={(i, n) => `${w(l).digit} ${i} ${w(l).of} ${n}`} />
       <ElOtp label={w(l).codeBad!} name="otp2" state="error"
+        defaultValue="428190"
         cellLabel={(i, n) => `${w(l).digit} ${i} ${w(l).of} ${n}`} />
     </div>) },
   { id: "phone-field", name: "UAE phone field", family: "inputs",

@@ -41,7 +41,7 @@ export function Tick({ name, value, label, checked, type = "checkbox",
     + "has-[:checked]:bg-accent-wash"
   }>
     <input type={type} name={name} value={value} defaultChecked={checked}
-      className="size-5 accent-[var(--color-accent)]" />
+      className="size-6 accent-[var(--color-accent)]" />
     <span className="flex-1 text-sm">{label}</span>
     {note ? <span className="text-xs text-ink-3">{note}</span> : null}
   </label>;

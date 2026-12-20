@@ -64,3 +64,10 @@ test('both modules go to every role, in the stable registry order', () => {
   assert.equal(assemble('seo-specialist').prefix,
     assemble('copywriter').prefix);
 });
+
+test('the header says regional words are read as the UAE (4fq)', () => {
+  const head = doc.slice(0, doc.indexOf('## The owner'));
+  assert.match(head, /read as the\nUAE \(4fq\)/);
+  assert.match(head, /no seat takes them as a target market/);
+  assert.ok(assemble('copywriter').prefix.includes('(4fq)'));
+});

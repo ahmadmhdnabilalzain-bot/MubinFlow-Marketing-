@@ -4,21 +4,28 @@
 // Prints passed against target for each kind, and what exists in code
 // (counted, not checked). Exit 0: the gap is tracked in
 // org/ledger-debt.json (4tl), not by a red test.
-import { catalogue, existing, standing } from './lib/element-library.mjs';
+import { catalogue, existing, refusals, standing }
+  from './lib/element-library.mjs';
 
 const pad = (v, n) => String(v).padStart(n);
 
 export function statusLines(cat = catalogue(), rows = standing(cat),
-  have = {}) {
-  const out = ['kind              theirs  exists  passed  target  short'];
+  have = {}, refused = []) {
+  const out = ['kind              theirs  exists   ready  passed  target'
+    + '  short'];
   for (const k of cat.kinds) {
     const s = rows.find((r) => r.id === k.id);
-    out.push(`${k.id.padEnd(16)} ${pad(k.theirs, 7)} ${pad(have[k.id] ?? 0, 7)}`
-      + ` ${pad(s.passed, 7)} ${pad(k.target, 7)} ${pad(
-        Math.max(0, k.target - s.passed), 6)}`);
+    const short = Math.max(0, k.target - s.passed);
+    out.push(`${k.id.padEnd(16)} ${pad(k.theirs, 7)} `
+      + `${pad(have[k.id] ?? 0, 7)} ${pad(s.ready ?? 0, 7)} `
+      + `${pad(s.passed, 7)} ${pad(k.target, 7)} ${pad(short, 6)}`);
   }
   const short = rows.filter((r) => r.passed < r.target).length;
   out.push(`${short} of ${rows.length} kinds short of target`);
+  out.push(`${refused.length} records refused by the guidelines (4tn)`);
+  for (const x of refused) {
+    out.push(`  refused ${x.kind} ${x.id}: ${x.reasons.join('; ')}`);
+  }
   return out;
 }
 
@@ -28,6 +35,6 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     process.exit(2);
   }
   const cat = catalogue();
-  console.log(statusLines(cat, standing(cat), await existing(cat))
-    .join('\n'));
+  console.log(statusLines(cat, standing(cat, undefined, {}),
+    await existing(cat), refusals(cat)).join('\n'));
 }

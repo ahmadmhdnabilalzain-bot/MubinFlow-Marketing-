@@ -8328,3 +8328,70 @@ The owner's words are in
   the map, then only the segments its task needs; nothing loads the
   whole pool. Every file sits in exactly one segment; a test fails on
   an orphan file, an empty segment or a segment with no entry (W-POOL).
+- **4tv** (2026-12-20) Owner: "from now one anything that is related
+  to the pool will be injected directly there. once the pool is fully
+  done, you are going to audit it fully for conflicts and upgrades.
+  and once its done, you will give me a confirmation that is perfect".
+  Rule: the pool (4tt, 4tu) is the one home for knowledge. Every new
+  rule, list, standard, study, reference or taste item lands in a
+  pool segment in the same change; a check fails a knowledge file
+  added outside the map. When the pool is built the lead audits all
+  of it: conflicting rules, duplicates, stale or weaker versions,
+  gaps and upgrades, each settled at its source. The lead confirms to
+  the owner only on evidence (the audit filed, every check green);
+  anything not yet perfect is named, never glossed.
+- **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
+  want this way. split the pool as per our services breakdown". Rule:
+  the pool's top level is the services of 4rw: website; logo and
+  identity (business cards, email signatures, stamps); social media
+  content creation; SEO, GEO and related; social media scheduling and
+  campaign management; and UGC, photography and videography (later
+  launch, held). Each service section holds everything for that
+  service in the same segments: rules and bans, craft, taste, studies
+  and references, review bar, order steps. Knowledge used by more
+  than one service sits once in a shared section, and each service's
+  entry points to the shared segments it uses (links, never copies).
+- **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if
+  the same thing applies on multiples services then you duplicate it".
+  Rule: no shared section. Each service section is complete on its
+  own: anything that applies to several services is copied into each.
+  To keep the copies from drifting, each item has one source file;
+  the copies in the services are generated from it, and a test fails
+  when any copy differs from its source or a source lacks a copy in a
+  service it applies to. Edits are made at the source only.
+- **4ty** (2026-12-20) Owner, the workflow before any generation: "1-
+  prior any generation, the agent will go the related part of pool 2-
+  generate on sonnet 3- review by opus 4- apply adjustment 5- final
+  version generated. this applies to every type of generation wether
+  it was media or text or whatever". Rule: every generation, of any
+  kind, runs one loop in code: (1) the seat opens its service's pool
+  segments (4tt-4tx) and the call carries them; (2) Sonnet writes the
+  draft, or for media the full plan and prompt the media model renders
+  from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4) Sonnet
+  applies every adjustment; (5) the final version is made from the
+  adjusted draft or plan. No step can be skipped; a generation that
+  did not pass all five is refused and not delivered. Media models
+  stay as approved per kind (Nano Banana 3 for pictures, 4sg); the
+  pre-make gate (4tp) runs before any spend; the 4tr pause and the
+  4ts judging hold stay until the owner lifts them.
+- **4tz** (2026-12-20) Owner: "so every agent has to refer to the pool
+  prior doing any action". Rule: not only generation (4ty) but every
+  agent action (a chat reply, a read-back, a triage, an approval, a
+  plan, a report, a message to a client) opens the pool first. Every
+  seat call names its service (from its order or chat, 4rk) and
+  carries that service's pool segments; a call that touches several
+  services carries each one's. A seat call without a pool record is
+  refused, and a scan test fails on any model call that bypasses it.
+- **4ua** (2026-12-20) Owner, on whether step 3 of the generation loop
+  (4ty, the Opus review) runs now: "yea the review step remains on
+  hold till we build everything pending and you confirm 0 bugs".
+  Rule: the loop's review step stays held (with 4ts and 4sm) until
+  every pending unit is built and the lead confirms zero bugs on
+  evidence (full checks green, live runs filed). Until then seats may
+  draft (steps 1-2) and nothing becomes final; the lead flips the
+  review switch in org/gen-loop.json only after the owner's word.
+- **4ub** (2026-12-20) Owner, on the pace of the build: "use more sub
+  sessions". Rule: the lead runs more workers in parallel, up to the
+  30 cap (4fn, 4sq), splitting work into units whose files do not
+  overlap; read-only audit workers report by message only.

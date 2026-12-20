@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9284a0c12a",
+   "hash":"ab9a2c7c97",
    "tags":[
-   "frameworks","reads","playbooks","briefs","client","review","signing",
+   "frameworks","reads","playbooks","briefs","review","client","signing",
    "creative"
   ],"sections":[
    [14,1,"Creative Director"],
@@ -305,6 +305,18 @@
    [49,2,"Agree when"],
    [54,2,"The note"],
    [62,2,"When the win-plan reaches you as a reviewer"]
+  ]},
+  {"file":
+   "review-bar.md",
+   "hash":"08e54bf194",
+   "tags":[
+   "brand","hook","arabic","copy","proof","restraint","every","piece"
+  ],"sections":[
+   [1,1,"The creative director's review bar"],
+   [8,2,"How the director scores a piece"],
+   [50,2,"Sign-off: must pass (a single failure is a decline)"],
+   [101,2,"Sign-off: should pass"],
+   [113,2,"Before hand-off: all artifacts"]
   ]},
   {"file":
    "sign-assessments.md",

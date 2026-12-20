@@ -228,7 +228,7 @@ Templates, examples, checklists:
   [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
 - [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
 - [t](templates/council-record.md) [e](examples/najma-council-record.md)
-- [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
+- [Review bar](checklists/review-bar.md), [hand-off](checklists/pre-handoff.md).
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): the consult.

@@ -15,8 +15,7 @@ import {
   runJobs, serviceSettings, type JobPorts, type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { searchTick, type OrderMachine, type SearchWiring }
-  from "./order-machines";
+import type { OrderMachine, SearchWiring } from "./order-machines";
 import {
   applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
   type OrderDeps,
@@ -52,6 +51,9 @@ export type RunnerWiring = {
   search?: SearchWiring;
   /** The logo order's machine: its hook (joined when it lands). */
   logo?: OrderMachine;
+  /** The scheduling and campaigns order's machine: its hook, the
+   * same as the logo's (joined when it lands). */
+  campaigns?: OrderMachine;
   /** Delivers a built site as a zip (the app's `deliverSiteZip`). */
   deliver?: Deliver;
   /** The app's base path, for the links in a push. */
@@ -115,7 +117,9 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
-    w.order) } : {}), ...(w.social ? { socialOrders: w.social } : {}) };
+    w.order) } : {}), ...(w.social ? { socialOrders: w.social } : {}),
+  ...(w.search ? { searchOrders: { ...w.search.ports,
+    rules: w.search.rules } } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
     ports: { ...serviceJobs(h), ...orders, ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };
@@ -162,7 +166,5 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     jobsStep(h, w, owner), deliveryStep(h, w),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({
       ...nd, ops: h.ports.store, clients: clientsOf(h) }) },
-    ...(w.search ? [{ id: "search-orders", everyMs: 5 * MIN,
-      run: () => searchTick(h, w.search!) }] : []),
     ...(w.steps ?? [])];
 }

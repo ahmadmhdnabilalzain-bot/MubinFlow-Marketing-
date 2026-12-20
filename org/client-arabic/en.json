@@ -616,6 +616,32 @@
     "msg.done": [
       "Your changes and guide are ready in your ",
       "pack."
+    ],
+    "msg.preview": [
+      "Your change set is ready to read. Sign in to see it, then ",
+      "approve it or send your comments. You have one free revision. ",
+      "If we hear nothing in {hours} hours, we approve it."
+    ],
+    "msg.reminder": [
+      "A reminder: your change set is waiting for you. Sign in to ",
+      "approve it or send your comments. After {hours} hours of ",
+      "silence we approve it."
+    ],
+    "msg.silence": [
+      "We heard nothing in {hours} hours, so your change set is ",
+      "approved and your pack is being prepared."
+    ],
+    "msg.revising": [
+      "We are changing your change set as you asked. You will see it ",
+      "again to approve."
+    ],
+    "msg.revision-used": [
+      "Your free revision is used. We would be glad to make you a ",
+      "new change set instead."
+    ],
+    "msg.delivery": [
+      "Your pack is ready: the change set, the guide and the set-up ",
+      "steps for your domain and host, in English and Arabic."
     ]
   }
 }

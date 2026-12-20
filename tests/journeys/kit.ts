@@ -2,6 +2,8 @@
 // first-missing-step error, a signed Stripe test event, and a check
 // that a client line reads in its own language. Outside services are
 // the only stand-ins; each journey names the ones it uses.
+import fs from "node:fs";
+import path from "node:path";
 import { createHmac } from "node:crypto";
 
 export const LANGS = ["en", "ar"] as const;
@@ -85,4 +87,26 @@ export function signedPaid(o: { session: string; client: string;
 export function wired(t: Trail, jobs: object, port: string, step: string,
   row: string, why: string) {
   if (!(port in jobs)) t.stop(step, row, why);
+}
+
+/** Whether a path of the client app has a page or a route file, with
+ * dynamic folders ([id]) matching any one segment. The app's own base
+ * path is not part of the path. */
+export function appHasRoute(appDir: string, urlPath: string): boolean {
+  const segs = urlPath.split(/[?#]/)[0]!.split("/").filter(Boolean);
+  const walk = (dir: string, i: number): boolean => {
+    if (i === segs.length) {
+      return ["page.tsx", "page.ts", "route.ts"]
+        .some((f) => fs.existsSync(path.join(dir, f)));
+    }
+    if (!fs.existsSync(dir)) return false;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!e.isDirectory()) continue;
+      const lit = e.name === segs[i];
+      const dyn = /^\[[^\]]+\]$/.test(e.name);
+      if ((lit || dyn) && walk(path.join(dir, e.name), i + 1)) return true;
+    }
+    return false;
+  };
+  return walk(appDir, 0);
 }
