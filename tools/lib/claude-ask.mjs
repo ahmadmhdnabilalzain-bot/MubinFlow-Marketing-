@@ -12,7 +12,7 @@ import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
-import { withKnowledge } from "./model-door.mjs";
+import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { isWarm, markWarm } from "./prefix-warmth.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
@@ -81,7 +81,6 @@ const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
 export async function claudeAsk({ model, system = "", task, files = [],
   step }) {
   const alias = aliasOf(model);
-  const content = contentOf(task, files);
   return gatedCommand({ provider: "anthropic", model, query: task,
     stepKind: step === "review" ? "review" : "make",
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
@@ -91,7 +90,8 @@ export async function claudeAsk({ model, system = "", task, files = [],
     const full = withKnowledge(system, k);
     // no cap holds a call (LEDGER 4ui): its cost is logged against the
     // estimate and a call over it is flagged
-    const j = await run(alias, full, content);
+    const j = await run(alias, full, contentOf(withPassages(task, k),
+      files));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix);
     const served = Object.keys(j.modelUsage ?? {});

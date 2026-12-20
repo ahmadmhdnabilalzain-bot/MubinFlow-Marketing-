@@ -77,6 +77,9 @@ run: (knowledge: DoorKnowledge) => Promise<T>): Promise<T>;
  * into its system prompt, and the record of what it carries. */
 export type DoorKnowledge = { agent: string; text: string;
   prefix: string; tail: string;
+  /** This call's passages, to go in front of its message, not in the
+   * system text (the system must stay byte-identical for the cache). */
+  passageBlock: string;
   packs: { id: string; sha256: string }[];
   rules: { version: string; modules: { id: string; sha256: string }[] } };
 export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;

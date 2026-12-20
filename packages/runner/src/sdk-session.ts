@@ -33,7 +33,8 @@ function content(r: ToolReply) {
 function usageOf(u: Record<string, number> | undefined): RunUsage {
   return { inputTokens: u?.["input_tokens"] ?? 0,
     outputTokens: u?.["output_tokens"] ?? 0,
-    cachedTokens: u?.["cache_read_input_tokens"] ?? 0 };
+    cachedTokens: u?.["cache_read_input_tokens"] ?? 0,
+    cacheWriteTokens: u?.["cache_creation_input_tokens"] ?? 0 };
 }
 
 /** An in-process tool server that shows the model each tool's JSON
@@ -118,9 +119,10 @@ export class Follow {
     this.paid.set(id, { ...usageOf(u), inputTokens:
       (u?.["input_tokens"] ?? 0) + (u?.["cache_creation_input_tokens"] ?? 0) });
     const all = [...this.paid.values()];
-    const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + x[k], 0);
+    const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + (x[k] ?? 0), 0);
     return { inputTokens: sum("inputTokens"),
-      outputTokens: sum("outputTokens"), cachedTokens: sum("cachedTokens") };
+      outputTokens: sum("outputTokens"), cachedTokens: sum("cachedTokens"),
+      cacheWriteTokens: sum("cacheWriteTokens") };
   }
 
   private call(b: Msg): void {
