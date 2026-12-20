@@ -40339,6 +40339,59 @@
    ]
   },
   {
+   "id": "org/pool-baseline.json:4",
+   "file": "org/pool-baseline.json",
+   "line": 4,
+   "words": [
+    "\"when the pool was green (LEDGER 4uv). A file not here ",
+    "must have an\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-ingest.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-baseline.json:2158",
+   "file": "org/pool-baseline.json",
+   "line": 2158,
+   "words": [
+    "\"what-we-never-state.md\": \"a7a896ac6d04aa35\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-ingest.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-baseline.json:5028",
+   "file": "org/pool-baseline.json",
+   "line": 5028,
+   "words": [
+    "\"never-in-a-request.md\": \"be6ec22315e30975\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-ingest.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-baseline.json:6906",
+   "file": "org/pool-baseline.json",
+   "line": 6906,
+   "words": [
+    "\"never-ship-may-bend.md\": \"a180a569216947df\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-ingest.test.mjs"
+   ]
+  },
+  {
    "id": "org/pool-rule-scope.json:4",
    "file": "org/pool-rule-scope.json",
    "line": 4,

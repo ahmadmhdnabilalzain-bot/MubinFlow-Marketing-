@@ -34093,6 +34093,64 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-core.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** Spreading the month: the days a plan covers at most. ",
+    "*/ ⏎ * most 30 days, the total of each never above its ",
+    "share. The plan holds"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-order.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-order-texts.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// outbox refuses them). The money is always the client's ",
+    "own, paid to ⏎ // the platforms; our fee is never named ",
+    "here (prices are held)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-order.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// approve wording (after a reminder), never money. Each ",
+    "tick takes the ⏎ * sign-in counts for nothing; money ",
+    "counts only when it was asked and"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-kit.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-ports.ts",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "/** The client's own silence window in hours, or never. */ ",
+    "⏎ /** An ad account the client linked. `owned` is true ",
+    "only when it is the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-kit.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/client-messages.ts",
    "rules": 1,
    "kinds": "all",
@@ -34246,8 +34304,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/calendar-walk.test.ts",
-    "packages/worker-service/tests/child.ts"
+    "packages/worker-service/tests/ads-kit.ts",
+    "packages/worker-service/tests/calendar-walk.test.ts"
    ]
   },
   {
@@ -34420,8 +34478,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/figures-proof.test.ts",
-    "packages/worker-service/tests/logo-ports.test.ts"
+    "packages/worker-service/tests/ads-kit.ts",
+    "packages/worker-service/tests/figures-proof.test.ts"
    ]
   },
   {
