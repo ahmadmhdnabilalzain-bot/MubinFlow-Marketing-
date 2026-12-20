@@ -69,8 +69,11 @@ function disagree(run, verdict) {
 
 async function atSeat(run, seat) {
   const top = nextSeat(run.matrix, seat) === null;
-  let returns = 0;
+  let returns = run.prior(seat);
   run.consults = [];
+  if (!top && returns >= run.matrix.maxReturns) {
+    return { up: escalate(run, seat, `${returns} returns`) };
+  }
   for (;;) {
     const r = await review(run, seat);
     const bad = disagree(run, r.verdict);
@@ -89,6 +92,7 @@ async function atSeat(run, seat) {
     }
     file(run, { kind: 'return', verdict: 'return', ...base });
     returns++;
+    if (run.stopOnReturn) return { returned: seat };
     await run.rework(run.artifact, r.reasons ?? [], seat);
     run.consults = [];
     if (returns >= run.matrix.maxReturns) {
@@ -99,20 +103,28 @@ async function atSeat(run, seat) {
 }
 
 /** Run the approval of one artefact. Resolves to { status, by, records }:
- * 'signed-off' by the seat that approved, or 'held' by the final seat
- * when it too sent the document back twice (no person is asked). */
+ * 'signed-off' by the seat that approved, 'held' by the final seat
+ * when it too sent the document back twice (no person is asked), or
+ * 'returned' when `stopOnReturn` ends the run at the first send-back (the
+ * maker remakes, then the approval is run again; `prior(seat)` counts the
+ * returns of earlier runs, so two returns still send it up). */
 export async function approve(opts) {
   const { artifact, matrix, ask, rework, agents } = opts;
   const matter = Object.keys(matrix.matters).find(
-    (k) => matrix.matters[k].artifacts.includes(artifact));
+    (k) => matrix.matters[k].artifacts.includes(artifact))
+    ?? matrix.decisions?.[artifact];
   const run = { artifact, matrix, ask, agents: new Set(agents), matter,
     rework: rework ?? (async () => {}), records: [], consults: [],
+    stopOnReturn: opts.stopOnReturn === true,
+    prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()) };
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);
     const r = await atSeat(run, seat);
     if (r.signed) return { status: 'signed-off', by: r.signed,
+      records: run.records };
+    if (r.returned) return { status: 'returned', by: r.returned,
       records: run.records };
     if (r.held) return { status: 'held', by: r.held, records: run.records };
     seat = r.up;

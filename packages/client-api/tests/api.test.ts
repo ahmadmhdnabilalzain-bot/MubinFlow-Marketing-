@@ -223,6 +223,22 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
       expect((await say.run!(ports, B, { id: "ord-a",
         body: { text: "hi" } })).status).toBe(404);
     });
+  it("a service's own chat is reached by its service (LEDGER 4rw)",
+    async () => {
+      const ports = fakePorts();
+      const seen: (string | undefined)[] = [];
+      const chat = ports.chat;
+      ports.chat = async (s, c, service) => (seen.push(service),
+        chat(s, c, service));
+      const r = ROUTES.find((x) => x.id === "messages")!;
+      await r.run!(ports, A, { service: "logo-identity" });
+      await r.run!(ports, A, {});
+      expect(seen).toEqual(["logo-identity", undefined]);
+      expect(r.query).toContain("service");
+      const brief = ROUTES.find((x) => x.id === "brief-approve")!;
+      await brief.run!(ports, A, { service: "organic-social" });
+      expect(ports.said.at(-1)).toBe("approve:");
+    });
   it("brief: read back and one click to approve", async () => {
     const b = await call("brief", A);
     expect(b.body).toMatchObject({ state: "ready",

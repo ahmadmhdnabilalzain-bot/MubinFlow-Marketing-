@@ -83,7 +83,11 @@ Promise<string[]> {
   for (const r of rows) {
     const e = JSON.parse(String(r.value)) as { client: string;
       order: string; event: string; at: string };
-    const file = files(e.client)[e.order];
+    const all = files(e.client);
+    const file = all[e.order] ?? Object.values(all).find((f) => {
+      try { return JSON.parse(fs.readFileSync(f, "utf8")).orderId
+        === e.order; } catch { return false; }
+    });
     if (file) {
       const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
         orderId?: string; payments?: { order: string; event?: string }[] };

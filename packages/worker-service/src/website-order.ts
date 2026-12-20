@@ -11,7 +11,7 @@ import { dateAfter, queueClientMessage } from "./client-messages";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import {
-  daysFor, isClientStep, PAID_STEPS, stretch,
+  daysFor, isClientStep, isHeldStep, PAID_STEPS, stretch,
 } from "./order-steps";
 import type { WebsiteOrderPorts } from "./types";
 import * as say from "./order-texts";
@@ -79,6 +79,13 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         "stage", say.finished());
       await e.records.put(k.record, rk, { step: "done", since: at,
         done: true });
+      return;
+    }
+    if (isHeldStep(st.step)) {
+      await e.records.put("website-order", rk, { step: st.step,
+        since: rec?.step === st.step ? rec.since : at });
+      out.push({ job: `website-order:${order}`, slot: st.step,
+        state: "held" });
       return;
     }
     if (rec === undefined || rec.step !== st.step) {

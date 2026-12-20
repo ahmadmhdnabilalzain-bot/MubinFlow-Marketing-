@@ -27,6 +27,10 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(call, order)' },
   { file: 'tools/logo-live-run.mjs', call: 'logo order agents',
     needle: 'orderAsk(raw, orderFile)' },
+  { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
+    needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];

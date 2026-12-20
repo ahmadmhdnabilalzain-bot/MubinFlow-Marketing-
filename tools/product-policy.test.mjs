@@ -78,7 +78,7 @@ test('every part of the table says each row and stays within 80', () => {
     'the person the held item names', 'own grant, never by the plan',
     '#### `replies`', 'Creates cal on the plan screen',
     '#### `queue`', 'Grants: cal (client)', 'Gesture: confirm.',
-    'Client approval: always. Release: yes, by person.',
+    'Client approval: always. Release: yes, by client.',
     'Needs: copy (has-copy).', 'Service: always. Cadence: monthly.',
     'Screen: plan.', 'no-one (the product never does it']) {
     assert.ok(text.includes(need), need);

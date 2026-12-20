@@ -117,12 +117,14 @@ describe("the page", () => {
     expect(Object.keys(en.support.topics)).toEqual(["complaint",
       "payment", "delivery", "account", "other"]);
   });
-  it("links each service's own chat from the order answer", async () => {
+  it("links each launching service's own chat, by name", async () => {
     const h = await page();
     for (const id of ["website", "logo", "social-content", "seo-geo",
       "social-campaigns"]) {
       expect(h).toContain(`href="/start?service=${id}"`);
     }
+    expect(h).not.toContain("service=ugc");
+    expect(plain(h)).toContain("Website");
   });
   it("prefills a signed-in client's e-mail (read-only) and orders",
     async () => {

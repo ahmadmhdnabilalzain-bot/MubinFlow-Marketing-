@@ -1,0 +1,14 @@
+W-T3 live run, 2026-12-20: scratch order nakhla-site, copied from lab/w-flow-make
+
+ANSWERS
+copywriter: Nakhla Tea Rooms is a family-run tea room and pastry kitchen in Sharjah (open since 2016) that also sells boxed Eid gift trays and catering trays to offices and wedding planners, and the brief asks for a warm, hospitable and exact tone (stated by the owner, Mariam, and not yet observed on any posts)
+account-manager: On 2026-12-18 Mariam's Nakhla Tea Rooms confirmed brief version 1 by typing "تم التأكيد", which covers a bilingual (English and Arabic) one-page website upgrade with a WhatsApp link, aimed at raising catering tray enquiries from about 15 to 40 a month by June 2027, launching before Ramadan 2027 with
+web-developer: The first screen must tell office managers and wedding planners in Sharjah and Dubai that Nakhla Tea Rooms, a family-run tea room and pastry kitchen in Sharjah, makes catering trays for offices, weddings and events, and it must give one clear WhatsApp action to ask about a tray, in English and Arabi
+
+TRACE (agent, step, cost, rules version, brief sha256)
+copywriter writer USD 0.071772 rules 7efc047dd073 (mistakes-of-agents, ui-bans, ambition-copy) brief 48206bbc659fe3d0f4581274586c9c01e03acb5fcdaeca252485807ef80b0793 v1 packs 15
+account-manager account USD 0.075066 rules 7efc047dd073 (mistakes-of-agents, ui-bans, ambition-copy) brief 48206bbc659fe3d0f4581274586c9c01e03acb5fcdaeca252485807ef80b0793 v1 packs 13
+web-developer build USD 0.0751 rules 7efc047dd073 (mistakes-of-agents, ui-bans, ambition-copy) brief 48206bbc659fe3d0f4581274586c9c01e03acb5fcdaeca252485807ef80b0793 v1 packs 15
+
+CONSISTENCY CHECK
+no fault: one rules version and one brief hash on every call

@@ -1,0 +1,250 @@
+// The makers of the later steps (LEDGER 4lc, 4sm): stand-in seams, no
+// money. Dry by default, a MAKE record only, "ready to judge" after it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { register } from 'tsx/esm/api';
+import {
+  GAPS, makersFor, PICTURE_MAKERS,
+} from './lib/website-makers.mjs';
+import { runBound } from './lib/website-steps.mjs';
+import { banFaults } from './lib/website-build-maker.mjs';
+import { stateOf } from './lib/website-state.mjs';
+import { websiteOrderPort } from './lib/website-order-port.mjs';
+
+register();
+const PAID = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
+const { orderJobs } = await import(
+  '../packages/worker-service/src/website-order.ts');
+const { memoryRecords } = await import(
+  '../packages/worker-service/src/records.ts');
+const { queuedMessages } = await import(
+  '../packages/worker-service/src/client-messages.ts');
+const { SERVICE_DEFAULTS } = await import(
+  '../packages/worker-service/src/settings.ts');
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wm-'));
+const concept = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
+  layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' };
+const docFile = path.join(dir, 'concept.json');
+fs.writeFileSync(docFile, JSON.stringify({ body: {
+  landingConcepts: [concept] } }));
+const base = (extra = {}) => ({ client: 'c', brand: { kind: 'existing' },
+  orderVersion: 1, signed: ['website-concept'], picks: [],
+  records: [{ artifact: 'council-record' }, { artifact: 'concept-preview' },
+    { artifact: 'website-concept', files: [docFile] }], ...extra });
+const put = (o) => {
+  const f = path.join(fs.mkdtempSync(path.join(dir, 'o-')), 'order.json');
+  fs.writeFileSync(f, JSON.stringify(o));
+  return f;
+};
+const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+const wm = path.join(dir, 'wm.png');
+fs.writeFileSync(wm, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
+const seams = (log, live = true) => ({ live, wordmark: wm,
+  ask: async (r) => { log.push(`ask:${r.model}`);
+    return { text: 'a prompt', costUsd: 0.1, model: 'm' }; },
+  image: async (r) => { log.push(`image:${r.prompt}`);
+    return { png, costUsd: 0.2 }; } });
+const flow = (file, log) => ({ main: async (argv) => {
+  log.push(argv[0]);
+  const o = JSON.parse(fs.readFileSync(file, 'utf8'));
+  o.records.push(JSON.parse(fs.readFileSync(argv[2], 'utf8')));
+  fs.writeFileSync(file, JSON.stringify(o));
+} });
+
+test('three picture makers, the build and the floor, one named gap', () => {
+  assert.deepEqual(PICTURE_MAKERS, ['website-concept-pictures',
+    'website-visuals', 'website-design']);
+  assert.deepEqual(Object.keys(GAPS), ['website-motion']);
+});
+
+test('dry by default: no model call, no image call', async () => {
+  const log = [];
+  const m = makersFor({ ...seams(log), live: false });
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const r = await m['website-concept-pictures']({ order: JSON.parse(
+    fs.readFileSync(f, 'utf8')), file: f, jobNumber: 'j' });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /dry/);
+  assert.deepEqual(log, []);
+});
+
+test('a named gap refuses and says why', async () => {
+  const m = makersFor({ live: true });
+  for (const s of Object.keys(GAPS)) {
+    const r = await m[s]({});
+    assert.equal(r.ok, false);
+    assert.match(r.message, /named gap/);
+  }
+});
+
+test('live (stand-ins): one make record, the png written, then held',
+  async () => {
+    const log = [];
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const r = await runBound('website-concept-pictures', { file: f,
+      flow: flow(f, log), jobNumber: 'j', makers: makersFor(seams(log)) });
+    assert.equal(r.ok, true, JSON.stringify(r));
+    assert.deepEqual(log.map((x) => x.split(':')[0]),
+      ['ask', 'image', 'step']);
+    const o = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const rec = o.records.at(-1);
+    assert.equal(rec.kind, 'make');
+    assert.equal(rec.costUsd, 0.30000000000000004);
+    assert.ok(fs.existsSync(path.resolve(rec.files[0])));
+    assert.equal(stateOf(o).step, 'ready-to-judge');
+    assert.equal(stateOf(o).of, 'website-concept-pictures');
+  });
+
+test('the engine holds a made step: no message, no second run',
+  async () => {
+    const log = [];
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const records = memoryRecords();
+    const e = { records, settings: SERVICE_DEFAULTS, owner: 't',
+      ports: { websiteOrders: websiteOrderPort('c', { c: f },
+        flow(f, log), false, makersFor(seams(log))) },
+      host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
+        store: { get: async () => ({ ok: false }),
+          acquireRunLease: async () => ({ ok: true }),
+          releaseRunLease: async () => ({ ok: true }) } } } };
+    const row = { id: 'website-order', every: 'order', hour: 0, what: '' };
+    const tick = (at) => orderJobs(e, row, 'c', at, 'Asia/Dubai');
+    const a = await tick('2026-12-07T04:00:00Z');
+    assert.equal(a.at(-1).state, 'held');
+    assert.equal(a.at(-1).slot, 'ready-to-judge');
+    const n = log.length;
+    const kinds = (await queuedMessages(records)).map((m) => m.kind);
+    await tick('2026-12-20T04:00:00Z');
+    assert.equal(log.length, n);
+    assert.equal((await queuedMessages(records)).map((m) => m.kind)
+      .filter((k) => k === 'reminder').length, kinds
+      .filter((k) => k === 'reminder').length);
+  });
+
+test('without a spend allowance the live maker never runs', async () => {
+  const log = [];
+  const f = put(base());
+  const r = await runBound('website-concept-pictures', { file: f,
+    flow: flow(f, log), makers: makersFor(seams(log)) });
+  assert.equal(r.code, 'not-connected');
+  assert.deepEqual(log, []);
+});
+
+const floorRun = (worst, calls) => async (args) => {
+  calls.push(args.join(' '));
+  return { code: 0, out: args.includes('--preflight')
+    ? `worst case USD ${worst} in all (writer and checker)\nPREFLIGHT` : '' };
+};
+
+test('floor-guidelines: estimates, refuses above the cap, no run', async () => {
+  const calls = [];
+  const m = makersFor({ live: true, floorCapUsd: 3,
+    floorRun: floorRun('41.20', calls) })['floor-guidelines'];
+  const r = await m({ jobNumber: 'j' });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /41\.20 is above the cap USD 3/);
+  assert.deepEqual(calls, ['--preflight --job j']);
+});
+
+test('floor-guidelines: within the cap, dry runs nothing, live runs it',
+  async () => {
+    const calls = [];
+    const dry = makersFor({ live: false, floorCapUsd: 5,
+      floorRun: floorRun('2.50', calls) })['floor-guidelines'];
+    assert.match((await dry({ jobNumber: 'j' })).message, /dry/);
+    assert.deepEqual(calls, ['--preflight --job j']);
+    const live = makersFor({ live: true, floorCapUsd: 5,
+      floorRun: floorRun('2.50', calls) })['floor-guidelines'];
+    assert.equal((await live({ jobNumber: 'j' })).ok, true);
+    assert.deepEqual(calls.slice(1), ['--preflight --job j', '--job j']);
+  });
+
+test('floor-guidelines: no cap given, no run', async () => {
+  const m = makersFor({ live: true, floorRun: floorRun('0.10', []) })[
+    'floor-guidelines'];
+  assert.match((await m({ jobNumber: 'j' })).message, /none given/);
+});
+
+const PAGE = `<!doctype html>\n<html lang="en" dir="ltr"><head><title>Mubin
+</title></head><body><header>Mubin</header><main><h1>Clear</h1>${'<p>x</p>'
+  .repeat(400)}</main></body></html>`;
+
+test('the build maker: dry calls nothing; live keeps a checked page',
+  async () => {
+    const log = [];
+    const ask = async (r) => { log.push(r.model);
+      return { text: PAGE, costUsd: 0.2, model: 'm' }; };
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const dry = makersFor({ live: false, ask })['website-build'];
+    assert.match((await dry({ order, file: f })).message, /dry/);
+    assert.deepEqual(log, []);
+    const m = makersFor({ live: true, ask, model: 'sonnet-x',
+      clip: async () => [] })[
+      'website-build'];
+    const r = await m({ order, file: f, jobNumber: 'j' });
+    assert.deepEqual(log, ['sonnet-x']);
+    assert.equal(r.records[0].artifact, 'website-build');
+    assert.equal(r.records[0].role, 'web-developer');
+    assert.ok(fs.existsSync(path.resolve(r.records[0].files[0])));
+  });
+
+test('the build maker refuses a page that fails its checks', async () => {
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const ask = async () => ({ text: '<html><h1>a</h1><h1>b</h1>',
+    costUsd: 0.1 });
+  const r = await makersFor({ live: true, ask, clip: async () => [] })[
+    'website-build']({ order, file: f, jobNumber: 'j' });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /no doctype.*not one h1/);
+});
+
+test('a clipped page gets one repair round, then is dropped', async () => {
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const asks = [];
+  const ask = async (r) => { asks.push(r.task.includes('refused'));
+    return { text: PAGE, costUsd: 0.1 }; };
+  const clip = async () => ['360 px ltr: text "Business" is clipped'];
+  const m = makersFor({ live: true, ask, clip })['website-build'];
+  const r = await m({ order, file: f, jobNumber: 'j' });
+  assert.deepEqual(asks, [false, true]);
+  assert.equal(r.ok, false);
+  assert.match(r.message, /clipped/);
+  assert.ok(!fs.existsSync(path.join(path.dirname(f), 'build',
+    'index.html')));
+  let n = 0;
+  const heal = async () => (n++ === 0 ? ['x is clipped'] : []);
+  const ok = await makersFor({ live: true, ask, clip: heal })[
+    'website-build']({ order, file: f, jobNumber: 'j' });
+  assert.ok(ok.records, JSON.stringify(ok));
+  assert.equal(ok.records[0].costUsd, 0.2);
+});
+
+test('the build maker runs the ui bans: a drawn svg is repaired once',
+  async () => {
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const art = PAGE.replace('<header>', '<svg viewBox="0 0 200 200" '
+      + 'width="200" height="200"><g/></svg><header>');
+    assert.deepEqual(banFaults(PAGE), []);
+    assert.match(banFaults(art)[0], /^svg-art/);
+    const tasks = [];
+    const ask = async (r) => { tasks.push(r.task);
+      return { text: tasks.length === 1 ? art : PAGE, costUsd: 0.1 }; };
+    const m = makersFor({ live: true, ask, clip: async () => [] })[
+      'website-build'];
+    const r = await m({ order, file: f, jobNumber: 'j' });
+    assert.ok(r.records, JSON.stringify(r));
+    assert.equal(tasks.length, 2);
+    assert.match(tasks[0], /No hand-drawn SVG illustration/);
+    assert.match(tasks[1], /refused: svg-art/);
+    const kept = fs.readFileSync(path.resolve(r.records[0].files[0]),
+      'utf8');
+    assert.ok(!/<svg/.test(kept));
+  });
