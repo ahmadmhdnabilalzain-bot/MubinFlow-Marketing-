@@ -332,14 +332,14 @@
       "foundLead": "وجدناها في موقعك: هل كل منها لك؟ ألغِ التحديد أو صحّح.",
       "foundOnSite": "وُجد في موقعك",
       "platform": {
-        "instagram": "إنستغرام",
-        "facebook": "فيسبوك",
-        "tiktok": "تيك توك",
-        "youtube": "يوتيوب",
-        "x": "إكس",
-        "linkedin": "لينكدإن",
-        "snapchat": "سناب شات",
-        "google-business-profile": "ملف نشاطي التجاري على جوجل"
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "x": "X",
+        "linkedin": "LinkedIn",
+        "snapchat": "Snapchat",
+        "google-business-profile": "ملف نشاطي التجاري على Google"
       },
       "addressHint": "https://… عنوان الحساب",
       "address": "عنوان حساب {p}",
@@ -415,14 +415,14 @@
     },
     "piece": {
       "platform": {
-        "instagram": "إنستغرام",
-        "facebook": "فيسبوك",
-        "tiktok": "تيك توك",
-        "youtube": "يوتيوب",
-        "x": "إكس",
-        "linkedin": "لينكدإن",
-        "snapchat": "سناب شات",
-        "google-business-profile": "ملف نشاطي التجاري على جوجل"
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "x": "X",
+        "linkedin": "LinkedIn",
+        "snapchat": "Snapchat",
+        "google-business-profile": "ملف نشاطي التجاري على Google"
       },
       "film": "الفيلم",
       "picture": "الصورة {n}",
@@ -488,14 +488,14 @@
       },
       "needs": "ما تحتاجه هذه الشاشة من المخزن",
       "platform": {
-        "instagram": "إنستغرام",
-        "facebook": "فيسبوك",
-        "tiktok": "تيك توك",
-        "youtube": "يوتيوب",
-        "x": "إكس",
-        "linkedin": "لينكدإن",
-        "snapchat": "سناب شات",
-        "google-business-profile": "ملف نشاطي التجاري على جوجل"
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "x": "X",
+        "linkedin": "LinkedIn",
+        "snapchat": "Snapchat",
+        "google-business-profile": "ملف نشاطي التجاري على Google"
       },
       "lead": "أين يقف كل هدف يوماً بيوم، من حساباتك.",
       "spanLabel": "الفترة",
@@ -637,13 +637,13 @@
       "moneyDone": "وافقتم على هذه الميزانية. شكراً لكم.",
       "moneyWait": "يمكنكم الموافقة على الميزانية حين يصبح كل إعلان جاهزاً.",
       "name": {
-        "meta": "فيسبوك وإنستغرام",
-        "tiktok": "تيك توك",
-        "google": "غوغل",
-        "snapchat": "سناب شات",
-        "linkedin": "لينكدإن",
-        "x": "إكس",
-        "pinterest": "بينترست"
+        "meta": "Facebook و Instagram",
+        "tiktok": "TikTok",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "pinterest": "Pinterest"
       }
     },
     "chat": {
@@ -703,7 +703,7 @@
         "present": {
           "picture post": "منشور بصورة",
           "carousel post": "منشور متعدد الصور",
-          "reel": "فيديو قصير (ريلز)",
+          "reel": "فيديو قصير (Reels)",
           "short film": "فيلم قصير",
           "story": "ستوري",
           "creator-style film": "فيلم بأسلوب صنّاع المحتوى"
@@ -899,7 +899,7 @@
           "arabic": "الصفحات العربية والإنجليزية تُقرأ بالاتجاه الصحيح",
           "forms": "النماذج تُرسل وتصلنا",
           "speed": "الصفحات تُحمَّل بسرعة",
-          "links": "الروابط وأزرار الهاتف وواتساب تعمل",
+          "links": "الروابط وأزرار الهاتف و WhatsApp تعمل",
           "mail": "سجلات البريد الإلكتروني مضبوطة",
           "access": "يعمل بلوحة المفاتيح والتكبير وقارئات الشاشة"
         }
