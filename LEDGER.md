@@ -7633,3 +7633,8 @@ The owner's words are in
   prices, payment, deposits, receipts, change-order pricing or
   billing until the owner reopens them; the flow must not block on
   them meanwhile.
+- **4qr** (2026-12-20) Owner: "Yeah, 2 rounds of revisions. That's
+  the maximum that we can do." Rule: every client order includes two
+  revision rounds and no more; the client is told this up front, the
+  flow counts the rounds, and a third request is not taken as a
+  revision round.

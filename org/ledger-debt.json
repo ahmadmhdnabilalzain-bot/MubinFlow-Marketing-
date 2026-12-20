@@ -907,5 +907,16 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
+ },
+ {
+  "id": "4qr",
+  "grade": "missing",
+  "unit": "revision-rounds",
+  "plan": "count rounds; cap at 2; tell client up front",
+  "files": [
+   "tools/lib/visual-flow-adjust.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-20"
  }
 ]

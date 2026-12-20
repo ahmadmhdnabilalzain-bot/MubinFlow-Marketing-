@@ -1303,5 +1303,12 @@
   "grade": "n/a",
   "evidence": [],
   "why": "owner parked pricing and payment work; nothing to enforce"
+ },
+ {
+  "id": "4qr",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "owner: two revision rounds per order, no more"
  }
 ]
