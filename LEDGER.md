@@ -8351,3 +8351,11 @@ The owner's words are in
   and references, review bar, order steps. Knowledge used by more
   than one service sits once in a shared section, and each service's
   entry points to the shared segments it uses (links, never copies).
+- **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if
+  the same thing applies on multiples services then you duplicate it".
+  Rule: no shared section. Each service section is complete on its
+  own: anything that applies to several services is copied into each.
+  To keep the copies from drifting, each item has one source file;
+  the copies in the services are generated from it, and a test fails
+  when any copy differs from its source or a source lacks a copy in a
+  service it applies to. Edits are made at the source only.

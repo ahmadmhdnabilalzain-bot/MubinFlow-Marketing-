@@ -2032,5 +2032,13 @@
   "evidence": [],
   "why": "Service sections, same segments each, shared section linked.",
   "note": "Pool split by service (4rw)."
+ },
+ {
+  "id": "4tx",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "Generated copies per service; copy-equals-source test.",
+  "note": "Duplicate into each service."
  }
 ]

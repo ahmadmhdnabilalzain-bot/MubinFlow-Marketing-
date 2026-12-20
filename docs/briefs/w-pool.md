@@ -163,3 +163,26 @@ the shared segments it uses as links. Tests: every service has all
 six segments (an empty one says why); a link to a missing shared
 segment fails; a file in two places fails; a service seat's door
 carries its service's rules and bans plus the shared rules, whole.
+
+## Addendum 4 (owner, LEDGER 4tx): duplicate, no shared section
+
+The owner: "if the same thing applies on multiples services then you
+duplicate it". Drop the shared section. Each service section is
+complete on its own; anything that applies to several services is
+copied into each of them.
+
+- One source, many copies: each item keeps one source file where it
+  lives today. `tools/build-pool.mjs` writes the copies into each
+  service it applies to (under `pool/<service>/<segment>/`), with a
+  first line naming the source and its sha. Copies are generated,
+  never hand-edited.
+- Tests with planted faults: a copy that differs from its source
+  fails; a source missing from a service it is mapped to fails; a
+  hand edit to a copy fails; `--check` fails on any stale copy and
+  runs in `npm run check`.
+- The which-services mapping for each source lives in
+  `org/knowledge-map.json`. Report the per-service counts and the
+  total size of the copies.
+- Line rule: copies keep their source's lines, so they pass
+  check-lines as the source does; if a generated header line would
+  pass 80 characters, wrap it.
