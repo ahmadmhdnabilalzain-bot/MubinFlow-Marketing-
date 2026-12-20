@@ -18974,6 +18974,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-ads-form.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* have none yet: the study finds that, the form does not ",
+    "refuse. */ ⏎ * platforms. Never added to our fee, never ",
+    "taken by us. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-alternatives.ts",
    "rules": 1,
    "kinds": "all",

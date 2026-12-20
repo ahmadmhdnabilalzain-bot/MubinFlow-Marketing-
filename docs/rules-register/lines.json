@@ -38838,9 +38838,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:4327",
+   "id": "org/knowledge-map.json:3200",
    "file": "org/knowledge-map.json",
-   "line": 4327,
+   "line": 3200,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38853,9 +38853,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:4331",
+   "id": "org/knowledge-map.json:3204",
    "file": "org/knowledge-map.json",
-   "line": 4331,
+   "line": 3204,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38868,9 +38868,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:4335",
+   "id": "org/knowledge-map.json:3208",
    "file": "org/knowledge-map.json",
-   "line": 4335,
+   "line": 3208,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38883,9 +38883,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:4339",
+   "id": "org/knowledge-map.json:3212",
    "file": "org/knowledge-map.json",
-   "line": 4339,
+   "line": 3212,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -38898,9 +38898,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:4343",
+   "id": "org/knowledge-map.json:3216",
    "file": "org/knowledge-map.json",
-   "line": 4343,
+   "line": 3216,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40336,6 +40336,38 @@
    "evidence": [
     "packages/spec-cost/tests/spec-cost.test.ts",
     "packages/worker-service/tests/schedule-def.test.ts"
+   ]
+  },
+  {
+   "id": "org/pool-rule-scope.json:4",
+   "file": "org/pool-rule-scope.json",
+   "line": 4,
+   "words": [
+    "\"services do not carry whole. Default: every entry reaches ",
+    "every agent\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/pool-rule-scope.json:8",
+   "file": "org/pool-rule-scope.json",
+   "line": 8,
+   "words": [
+    "\"prices, UAE only, the judging and making holds) never ",
+    "gets a row.\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
