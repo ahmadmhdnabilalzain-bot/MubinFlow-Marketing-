@@ -1,0 +1,11 @@
+entry sp-operator-own-0001: payment, seat managing-director, escalatesTo null
+pass: {"answered":0,"escalated":0,"held":0,"owner":1,"failed":0,"deferred":0}
+
+WHAT THE CLIENT READS (to client@placeholder.example):
+EN: I understand you have changed your mind about the website and would like your money back. I cannot decide on a refund myself. Please send us your order details and a short note on what you would like, and we will look at it. Please note that payment is in full and in advance. This needs a decision from MubinFlow's management; you will hear back within 2 working days.
+AR: فهمنا أنك غيّرت رأيك بشأن الموقع وتطلب استرداد المبلغ. لا يمكنني البتّ في الاسترداد بنفسي. يُرجى إرسال تفاصيل طلبك مع ملاحظة قصيرة عمّا ترغب به، وسيُنظر في الأمر. ونذكّرك بأن الدفع يكون كاملاً ومقدّماً. يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال يومَي عمل.
+
+OWNER'S QUEUE: od-sp-operator-own-0001 | payment | promised 2 working days | open
+  they wrote: I changed my mind about the website. Please refund me.
+
+usage: support-managing-director-r1 USD 0.0187 (budget USD 0.10)

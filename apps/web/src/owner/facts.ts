@@ -30,6 +30,17 @@ export type SupportFact = {
   id: string; client: string; kind: "stuck" | "complaint";
   subject: string; state: string; at: string; channel: string | null;
 };
+/** One support-form entry (LEDGER 4rm): what it is about, the seat it
+ * went to, and where it stands (answered, with the owner, or open). */
+export type EntryFact = { id: string; client: string; topic: string;
+  at: string; seat: string; forward: string; subject: string;
+  stands: "open" | "answered" | "owner" };
+/** A matter that needs the owner's decision (LEDGER 4td). */
+export type DecisionFact = { id: string; client: string; topic: string;
+  at: string; promisedDays: number; subject: string; state: string };
+/** An item of the operations inbox (what the operator is told). */
+export type InboxFact = { id: string; client: string; kind: string;
+  refersTo: string; at: string; read: boolean };
 export type TaskFact = TaskRow & { client: string; stage: string };
 export type RuleFact = { id: string; title: string; grade: string;
   cls: string; evidence: string[] };
@@ -48,6 +59,9 @@ export type Facts = {
   costs: CostFact[];
   /** Support-form entries and complaints (LEDGER 4rt). */
   support: SupportFact[];
+  entries: EntryFact[];
+  decisions: DecisionFact[];
+  inbox: InboxFact[];
   standing: StandingRow[];
   firstShot: FirstShotView | null;
   costTable: CostsView | null;
@@ -63,5 +77,6 @@ export const STAGES = ["onboarding", "strategy", "planning",
 
 export const emptyFacts = (asOf: string): Facts => ({ asOf, clients: [],
   views: {}, tasks: [], orders: [], runs: [], costs: [], support: [],
-  standing: [], firstShot: null, costTable: null, health: null, agents: [],
+  entries: [], decisions: [], inbox: [], standing: [], firstShot: null,
+  costTable: null, health: null, agents: [],
   rules: [] });

@@ -1,0 +1,7 @@
+0 pictures: 20316 tokens in, USD 0.0813
+1 pictures: 21174 tokens in, USD 0.0216
+2 pictures: 22100 tokens in, USD 0.0253
+4 pictures: 27973 tokens in, USD 0.0488
+1 pictures: 858 tokens for each picture
+2 pictures: 892 tokens for each picture
+4 pictures: 1914 tokens for each picture
